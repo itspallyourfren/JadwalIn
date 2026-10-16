@@ -1,0 +1,71 @@
+// src/store/gameTutorial.test.ts - Unit tests for Tutorial Sandbox state machine
+import { describe, expect, it } from 'vitest'
+import { createTutorialRunState, finishTutorialState, startTutorialState } from './gameTutorial'
+import { useGameStore } from './useGameStore'
+
+describe('gameTutorial sandbox unit tests', () => {
+  it('creates deterministic tutorial initial state correctly', () => {
+    const run = createTutorialRunState()
+    expect(run.characterId).toBe('CHR-01')
+    expect(run.cycle).toBe(1)
+    expect(run.phase).toBe('Pagi')
+    expect(run.stats.energy).toBe(8)
+    expect(run.stats.joy).toBe(7)
+    expect(run.stats.stress).toBe(2)
+    expect(run.hand).toEqual(['TEK_01', 'TEK_08', 'TEK_04'])
+    expect(run.drawPile).toEqual(['TEK_02', 'TEK_09', 'TEK_15', 'TEK_28'])
+    expect(run.pinnedTaskIds).toEqual(['TSK-0101', 'TSK-0102'])
+    expect(run.selectedTaskId).toBe('TSK-0101')
+    expect(run.activeTasks.find((t) => t.id === 'TSK-0101')?.targetProgress).toBe(4)
+  })
+
+  it('safely backups and restores active run via startTutorialState and finishTutorialState', () => {
+    const fakeActiveRun = { ...createTutorialRunState(), cycle: 8, seed: 999 }
+    const initialState = {
+      currentRun: fakeActiveRun,
+      archive: { unlockedEndings: [], completedRuns: [] },
+      isTutorialMode: false,
+      backupRun: null,
+    }
+
+    const started = startTutorialState(initialState)
+    expect(started.isTutorialMode).toBe(true)
+    expect(started.backupRun).toBe(fakeActiveRun)
+    expect(started.currentRun?.cycle).toBe(1)
+    expect(started.currentRun?.characterId).toBe('CHR-01')
+
+    const finished = finishTutorialState({
+      ...initialState,
+      ...started,
+      currentRun: started.currentRun!,
+      backupRun: started.backupRun!,
+      isTutorialMode: true,
+    })
+
+    expect(finished.isTutorialMode).toBe(false)
+    expect(finished.backupRun).toBeNull()
+    expect(finished.currentRun).toBe(fakeActiveRun)
+    expect(finished.currentRun?.cycle).toBe(8)
+  })
+
+  it('integrates seamlessly with useGameStore actions', () => {
+    const store = useGameStore.getState()
+    store.initRun('CHR-02', 12345)
+    const realRun = useGameStore.getState().currentRun
+    expect(realRun?.characterId).toBe('CHR-02')
+
+    // Start tutorial
+    store.startTutorialRun()
+    const tutState = useGameStore.getState()
+    expect(tutState.isTutorialMode).toBe(true)
+    expect(tutState.backupRun?.characterId).toBe('CHR-02')
+    expect(tutState.currentRun?.characterId).toBe('CHR-01')
+
+    // Quit/Finish tutorial
+    store.finishTutorialRun()
+    const restoredState = useGameStore.getState()
+    expect(restoredState.isTutorialMode).toBe(false)
+    expect(restoredState.backupRun).toBeNull()
+    expect(restoredState.currentRun?.characterId).toBe('CHR-02')
+  })
+})

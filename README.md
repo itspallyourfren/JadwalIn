@@ -1,71 +1,125 @@
-# Jadwal-In! — Production Release (Cloudflare) 🎓⚡
+# Jadwal-In! — Roguelike RPG Mahasiswa 🎓🎴
 
-> **Branch:** `main` (Production Release Siap Main)  
-> **Source Code & R&D:** Silakan beralih ke branch [`development`](https://github.com/itspallyourfren/JadwalIn/tree/development).
+> **"Kendalikan energimu, atur jadwalmu, dan pertaruhkan kewarasanmu demi selembar ijazah!"**
 
-Branch ini didedikasikan khusus untuk **file bundel produksi final** game *Jadwal-In! Roguelike RPG Mahasiswa* yang siap dimainkan dan di-deploy langsung secara daring via **Cloudflare** menggunakan **Wrangler** atau **Cloudflare Pages**.
+**Jadwal-In!** adalah game single-player *Deckbuilding Roguelike RPG* bertema kehidupan perkuliahan mahasiswa di Indonesia. Kamu berperan sebagai mahasiswa semester akhir yang harus bertahan selama 16 siklus (hari), menyeimbangkan energi, kebahagiaan (*joy*), dan stres, sembari menyelesaikan setumpuk tugas kuliah, tugas akhir (skripsi), serta kuliah umum demi meraih kelulusan impian.
 
 ---
 
-## 🚀 Panduan Deployment ke Cloudflare
+## 🌟 Fitur Utama
 
-### Opsi 1: Deploy Langsung via Wrangler CLI (Rekomendasi)
+- **Deckbuilding Siklus Mahasiswa:** Bangun kombinasi kartu teknik belajar, istirahat, dan strategi adaptif untuk mengatasi beban mental tugas.
+- **Sistem 3 Stat Kritis:** 
+  - ⚡ **Energi (0–10):** Stamina untuk memainkan kartu teknik dan menghadiri perkuliahan.
+  - ❤️ **Joy (0–10):** Kesehatan mental dan mood. Jika mencapai 0 selama 4 babak beruntun, kamu mengalami *Apathy Drop-Out*.
+  - ⚠️ **Stres (0–10):** Tekanan akademis. Jika mencapai $\ge 10$ selama 3 babak beruntun, kamu akan terkena *Total Burnout*.
+- **6 Karakter Mahasiswa Unik:**
+  - **Raden (Ilmu Komunikasi):** Ahli diplomasi dan networking.
+  - **Nirmala (Sastra Indonesia):** Ahli literasi, stabil dalam pemahaman materi.
+  - **Celyn (Desain Komunikasi Visual):** Master kartu visual dengan burst pemahaman tinggi.
+  - **Fabian (Manajemen Bisnis):** Ahli efisiensi beban mental dan delegasi.
+  - **Divan (Pendidikan Matematika):** Konsisten dan terstruktur dalam pemecahan masalah.
+  - **Sheva (Teknik Informatika):** Problem solver dengan kapabilitas pengerjaan tugas ekstrem.
+- **The 85% Rule (Clutch Submission):** Mekanik penyelamat Tugas Akhir saat batas waktu semakin mendesak.
+- **Multiple Endings (10 Variasi Ending):** Dari predikat tertinggi *Mahakarya Paripurna (Cum Laude S-Tier)* hingga *Aktivis Kampus*, *Lulus Tertatih*, maupun *Drop-Out*.
+- **Interactive Tutorial Mode:** Panduan langkah demi langkah interaktif (*step-by-step onboarding*) bagi pemain baru dengan integrasi Driver.js.
+- **Modern Anime Game UI:** Desain antarmuka *Crystal Glass Geometric* dengan rasio tetap 16:9 (1920×1080 design stage), audio imersif (BGM & SFX), serta transisi animasi halus.
 
-1. Pastikan Anda sudah login ke akun Cloudflare di terminal:
+---
+
+## 🛠️ Tech Stack & Arsitektur
+
+Game ini dibangun dengan arsitektur web modern yang dirancang menyerupai *game console/desktop HUD*:
+
+- **Frontend Core:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) (Strict mode, pure union types)
+- **Bundler & Tooling:** [Vite](https://vite.dev/)
+- **Styling & Design Tokens:** [Tailwind CSS v4](https://tailwindcss.com/) dengan material *Crystal Glass* tematik
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand) (dengan sinkronisasi `persist` lokal)
+- **Animasi:** [Framer Motion](https://www.framer.com/motion/)
+- **Testing:** [Vitest](https://vitest.dev/) (100% tes murni untuk game engine & formula)
+- **Tutorial Onboarding:** [Driver.js](https://driverjs.com/)
+
+---
+
+## 📂 Struktur Proyek
+
+```
+JadwalIn/
+├── docs/                 # Dokumentasi PRD, SPEC, laporan simulasi 100x & 250x
+├── game/                 # Source code aplikasi Vite & engine game
+│   ├── public/assets/    # Aset statis asli (audio, background, kartu, sprite karakter)
+│   ├── scripts/          # Skrip sinkronisasi data sheet & simulasi headless
+│   └── src/
+│       ├── components/   # Komponen UI game reusable (GlassPanel, TopBar, Tutorial)
+│       ├── data/         # Data karakter, kartu, tugas, konstanta, dan tipe TS
+│       ├── engine/       # Fungsi murni engine game (deck, formula, grade, rng)
+│       ├── screens/      # Halaman layar game (MainMenu, Gameplay, Ending, dll.)
+│       └── store/        # Zustand state store (useGameStore, useSettingsStore)
+└── sheet.xlsx            # Master Google Sheets data game
+```
+
+---
+
+## 🚀 Memulai Pengembangan (Local Development)
+
+### Prasyarat
+- [Node.js](https://nodejs.org/) (versi 18+)
+- `npm` atau package manager favoritmu
+
+### Langkah Instalasi
+1. Clone repositori ini:
    ```bash
-   npx wrangler login
+   git clone https://github.com/itspallyourfren/JadwalIn.git
+   cd JadwalIn/game
    ```
 
-2. Jalankan perintah deploy Cloudflare Pages:
+2. Instal dependensi:
    ```bash
-   npm run deploy
-   # atau:
-   npx wrangler pages deploy ./production --project-name=jadwalin
+   npm install
    ```
 
-3. Jalankan server preview lokal Cloudflare (opsional):
+3. Jalankan server pengembangan lokal:
    ```bash
    npm run dev
-   # atau:
-   npx wrangler pages dev ./production
+   ```
+   Buka peramban di `http://localhost:5173`.
+
+4. Menjalankan Unit Test Game Engine:
+   ```bash
+   npm test
    ```
 
----
-
-### Opsi 2: Sambungkan Git Otomatis di Cloudflare Dashboard
-
-1. Masuk ke dashboard [Cloudflare](https://dash.cloudflare.com/) > **Compute (Workers & Pages)** > **Create** > **Pages** > **Connect to Git**.
-2. Pilih repositori `itspallyourfren/JadwalIn`.
-3. Pada pengaturan konfigurasi:
-   - **Production branch:** `main`
-   - **Framework preset:** `None`
-   - **Build command:** *(kosongkan / None)*
-   - **Build output directory:** `production`
-4. Klik **Save and Deploy**. Game akan otomatis di-deploy setiap kali ada push ke branch `main`.
+5. Membangun Bundel Produksi:
+   ```bash
+   npm run build
+   ```
+   Hasil build tersimpan di `game/dist/`.
 
 ---
 
-## 📂 Struktur Branch `main`
+## 🎮 Kesiapan Rilis & Deployment (itch.io & Cloudflare)
 
-```
-JadwalIn/ (branch: main)
-├── production/          # Bundel web game mandiri siap main
-│   ├── assets/          # Script, CSS, sprite karakter, kartu, BGM, dan SFX
-│   ├── index.html       # Entry point web game (rasio 16:9)
-│   └── README.md        # Catatan bundel produksi
-├── wrangler.jsonc       # Konfigurasi Cloudflare Pages / Static Assets
-├── package.json         # Skrip perintah Wrangler
-└── README.md            # Dokumentasi rilis produksi
-```
+Bundel build produksi dihasilkan secara mandiri lewat perintah `npm run build` di folder `game/`:
+1. Jalankan `npm run build` di root atau di dalam `game/`.
+2. Zip seluruh isi folder `game/dist/` menjadi file `.zip`.
+3. Buka dashboard proyek di [itch.io](https://itch.io/), pilih jenis proyek **HTML**.
+4. Unggah file zip dan aktifkan centang *"This file will be played in the browser"*.
+5. Atur resolusi layar ke **1280×720** atau **1920×1080** (rasio 16:9).
 
 ---
 
-## 🛠️ Ingin Melihat Source Code & R&D Lengkap?
+## 📊 Hasil Uji Simulasi Headless (250 Run)
 
-Seluruh kode sumber Vite + React 19 + TypeScript, suite pengujian Vitest (153 tests), skrip simulasi 250x, lembar data game Google Sheets, dan dokumen arsitektur PRD/SPEC tersimpan lengkap pada branch:
-👉 **[`development`](https://github.com/itspallyourfren/JadwalIn/tree/development)**
+Untuk memastikan keseimbangan permainan (*game balancing*) yang adil dan menyenangkan, game telah melalui simulasi headless otomatis sebanyak **250 run** tanpa crash:
+- **Tingkat Kelulusan (Win Rate):** **96.0%** (240 menang / 10 kalah)
+- **Rata-rata IPK:** **3.30** (Rentang: 1.83 s.d. 4.00)
+- **Mahakarya Paripurna (Cum Laude S-Tier):** **77 run (30.8%)**
+- **Risiko Burnout:** **3.6%** (Menjaga tensi roguelike tetap menantang)
 
-Untuk beralih di lokal:
-```bash
-git checkout development
-```
+Laporan lengkap dapat dibaca pada [docs/REPORT_SIMULASI_250X.md](./docs/REPORT_SIMULASI_250X.md).
+
+---
+
+## 📜 Lisensi & Kredit
+
+Hak cipta © 2026 Tim Pengembang Jadwal-In!. Dibuat dengan cinta untuk seluruh mahasiswa yang sedang berjuang menyelesaikan studinya.

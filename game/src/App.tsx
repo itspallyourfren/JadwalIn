@@ -1,0 +1,224 @@
+import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { AudioPlayer } from './components/AudioPlayer'
+import { InitialPreloader } from './components/InitialPreloader'
+import { StageContainer } from './components/StageContainer'
+import type { CharacterId } from './data/types'
+import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
+import { EndingScreen } from './screens/EndingScreen'
+import { GameplayScreen } from './screens/GameplayScreen'
+import { MainMenuScreen } from './screens/MainMenuScreen'
+import { useGameStore } from './store/useGameStore'
+
+const screenTransitionVariants = {
+  initial: { opacity: 0, x: 28 },
+  animate: { opacity: 1, x: 0 },
+  exit: { opacity: 0, x: -28 },
+}
+
+interface ErrorBoundaryProps {
+  children: ReactNode
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean
+}
+
+class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error('JadwalIn Uncaught Error:', error, errorInfo)
+  }
+
+  handleReset = () => {
+    try {
+      useGameStore.getState().quitToMainMenu()
+    } catch {
+      localStorage.removeItem('jadwalin-run')
+    }
+    this.setState({ hasError: false })
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#061638] text-white">
+          <h2 className="text-2xl font-black mb-2 text-[#ff7a1a]">Terjadi Kendala Memuat Layar</h2>
+          <p className="text-xs text-[#a9c3ea] mb-6 max-w-md">
+            Sistem mendeteksi inkonsistensi status sementara. Klik tombol di bawah untuk memulihkan dan kembali ke Menu Utama.
+          </p>
+          <button
+            onClick={this.handleReset}
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff7a1a] to-[#ffa62b] text-[#061638] font-black text-sm shadow-xl cursor-pointer hover:brightness-110 active:scale-95 transition-all"
+          >
+            Kembali ke Menu Utama
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
+export function App() {
+  const currentRun = useGameStore((s) => s.currentRun)
+  const initRun = useGameStore((s) => s.initRun)
+  const quitToMainMenu = useGameStore((s) => s.quitToMainMenu)
+
+  const [isInitialLoading, setIsInitialLoading] = useState(() => {
+    try {
+      if (typeof window !== 'undefined' && window.location.search.includes('preloader=1')) return true
+      return !sessionStorage.getItem('jadwalin_initial_loaded')
+    } catch {
+      return false
+    }
+  })
+  const [isCharSelect, setIsCharSelect] = useState(false)
+
+  // Idle prefetching for smoother initial card/board render
+  useEffect(() => {
+    const preloadAssets = [
+      '/assets/bg/tabletop_game.webp',
+      '/assets/cards/tek_01_pomodoro.webp',
+      '/assets/cards/tek_02_task_chunking.webp',
+      '/assets/cards/tek_03_temptation_bundling.webp',
+      '/assets/cards/tek_04_zeigarnik.webp',
+      '/assets/cards/tek_05_seinfeld.webp',
+      '/assets/cards/tek_06_85_rule.webp',
+      '/assets/cards/tek_07_ulysses.webp',
+    ]
+    const prefetch = () => {
+      for (const src of preloadAssets) {
+        const img = new Image()
+        img.src = src
+      }
+    }
+    if ('requestIdleCallback' in window) {
+      (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prefetch)
+    } else {
+      setTimeout(prefetch, 1200)
+    }
+  }, [])
+
+  const handleStartNewRun = () => {
+    setIsCharSelect(true)
+  }
+
+  const handleSelectCharacter = (charId: CharacterId) => {
+    setIsCharSelect(false)
+    initRun(charId)
+  }
+
+  const handleResumeRun = () => {
+    setIsCharSelect(false)
+  }
+
+  const handleReturnToMainMenu = () => {
+    quitToMainMenu()
+    setIsCharSelect(false)
+  }
+
+  const getScreenKey = () => {
+    if (isCharSelect) return 'char_select'
+    if (!currentRun) return 'main_menu'
+    if (
+      currentRun.gameState === 'STATE_RUN_COMPLETE' ||
+      currentRun.gameState === 'STATE_GAME_OVER'
+    ) {
+      return 'ending'
+    }
+    return 'gameplay'
+  }
+
+  const screenKey = getScreenKey()
+  const audioScreen: 'menu' | 'game' | 'ending' = screenKey === 'gameplay' ? 'game' : screenKey === 'ending' ? 'ending' : 'menu'
+
+  return (
+    <StageContainer>
+      <AnimatePresence>
+        {isInitialLoading && (
+          <InitialPreloader
+            onComplete={() => setIsInitialLoading(false)}
+            freeze={typeof window !== 'undefined' && window.location.search.includes('freeze_preloader=1')}
+          />
+        )}
+      </AnimatePresence>
+      <AudioPlayer screen={audioScreen} />
+      <ErrorBoundary>
+        <AnimatePresence mode="wait">
+          {screenKey === 'char_select' && (
+            <motion.div
+              key="char_select"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="w-full h-full relative overflow-hidden"
+            >
+              <CharacterSelectScreen
+                onSelectCharacter={handleSelectCharacter}
+                onBack={() => setIsCharSelect(false)}
+              />
+            </motion.div>
+          )}
+
+          {screenKey === 'main_menu' && (
+            <motion.div
+              key="main_menu"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="w-full h-full relative overflow-hidden"
+            >
+              <MainMenuScreen
+                onStartNewRun={handleStartNewRun}
+                onResumeRun={handleResumeRun}
+              />
+            </motion.div>
+          )}
+
+          {screenKey === 'ending' && (
+            <motion.div
+              key="ending"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="w-full h-full relative overflow-hidden"
+            >
+              <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
+            </motion.div>
+          )}
+
+          {screenKey === 'gameplay' && (
+            <motion.div
+              key="gameplay"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="w-full h-full relative overflow-hidden"
+            >
+              <GameplayScreen
+                onQuit={handleReturnToMainMenu}
+                onStartNewRun={handleStartNewRun}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </ErrorBoundary>
+    </StageContainer>
+  )
+}
+
+export default App

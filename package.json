@@ -1,13 +1,16 @@
 {
-  "name": "jadwalin",
+  "name": "jadwalin-root",
   "version": "1.0.0",
   "private": true,
-  "description": "Jadwal-In! Roguelike RPG Mahasiswa - Production Release for Cloudflare",
+  "description": "Jadwal-In! Roguelike RPG Mahasiswa - Workspace & Cloudflare Deployment",
   "scripts": {
-    "deploy": "wrangler pages deploy ./production --project-name=jadwalin",
+    "build": "npm --prefix game run build",
+    "deploy": "npm --prefix game run build && wrangler pages deploy ./game/dist --project-name=jadwalin",
     "deploy:worker": "wrangler deploy",
-    "dev": "wrangler pages dev ./production",
-    "preview": "wrangler pages dev ./production"
+    "dev": "npm --prefix game run dev",
+    "dev:prod": "wrangler pages dev ./game/dist",
+    "preview": "npm --prefix game run preview",
+    "test": "npm --prefix game test"
   },
   "devDependencies": {
     "wrangler": "^4.151.1"

@@ -135,7 +135,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
             <div className="w-28">
               <StatGauge label="Stres" value={run.stats.stress} type="stress" />
             </div>
-            <div className="w-24">
+            <div className="w-28">
               <StatGauge label="Beban" value={mentalBurden} max={6} type="burden" />
             </div>
           </GlassPanel>

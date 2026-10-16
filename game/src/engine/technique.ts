@@ -77,6 +77,7 @@ export const calculateTechniqueEffect = (
       consumeInterleaving = true
     } else {
       extraUnderstanding = Math.round(extraUnderstanding * 1.5)
+      progressGain += 4
     }
   }
   if (hasBuff('buff_novel_reading')) extraUnderstanding = Math.round(extraUnderstanding * 1.1)
@@ -185,11 +186,18 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'seinfeld_streak', name: `Seinfeld Streak x${streak}`, durationTurns: 2 })
       break
     }
-    case 'TEK_06': // The 85% Rule: auto complete regular tasks if >= 85% (excluding Tugas Akhir)
-      if (targetTask?.scale !== 'Tugas Akhir' && (curProgress + progressGain) / targetProgress >= 0.85) {
-        targetCompletedInstant = true
+    case 'TEK_06': { // The 85% Rule: Anti-perfectionism zone bonus (50%-85%)
+      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+      if (ratio >= 0.50 && ratio <= 0.85) {
+        progressGain += 6
+        nextStress = clampStat(nextStress - 3)
+        nextJoy = clampStat(nextJoy + 3)
+      } else if (ratio < 0.50) {
+        extraUnderstanding += 3
+        nextStress = clampStat(nextStress - 1)
       }
       break
+    }
     case 'TEK_08': // The 10-Minute Rule: Joy > 5 gives 50:50 RNG roll: +15% target progress to random task OR +10% understanding to random course
       if (run.stats.joy > 5) {
         if (rng() < 0.5) {
@@ -218,16 +226,31 @@ export const calculateTechniqueEffect = (
         }
       }
       break
-    case 'TEK_09': // Eat That Frog: <20% gives +7 und, >=20% gives +13% target progress
-      if (targetProgress > 0 && curProgress / targetProgress < 0.2) extraUnderstanding += 7
-      else progressGain += Math.round(targetProgress * 0.13)
+    case 'TEK_09': { // Eat That Frog: Dynamic inverse scaling (high bonus if low progress, small if high)
+      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+      if (ratio < 0.25) {
+        progressGain += 12
+        nextStress = clampStat(nextStress - 2)
+      } else if (ratio < 0.60) {
+        progressGain += 6
+      } else {
+        progressGain += 2
+      }
       break
+    }
     case 'TEK_10': // Pareto 80/20: < 80 gives +50% curUnd (max 12)
       if (curUnderstanding < 80) extraUnderstanding += Math.min(12, Math.round(curUnderstanding * 0.5))
       break
-    case 'TEK_11': // The 1-3-5 Rule: next rest recovery 2x
+    case 'TEK_11': { // The 1-3-5 Rule: +3 progress to a secondary active task & boost next rest
+      const otherActive = run.activeTasks.filter(
+        (t) => t.id !== targetTask?.id && t.status === 'ACTIVE'
+      )
+      if (otherActive.length > 0) {
+        addOtherTaskBonus(otherActive[0].id, 3)
+      }
       newConditions.push({ key: 'buff_135_rule', name: '1-3-5 Rest 2x', durationTurns: 2 })
       break
+    }
     case 'TEK_12': // Time Blocking: 4 turns no rest, 1.5x stats
       newConditions.push({ key: 'buff_time_blocking', name: 'Time Blocking (No Rest, 1.5x)', durationTurns: 4 })
       break
@@ -251,8 +274,8 @@ export const calculateTechniqueEffect = (
     case 'TEK_18': // Blurting: 2 turns splash progress
       newConditions.push({ key: 'buff_blurting', name: 'Blurting (Splash Progres)', durationTurns: 2 })
       break
-    case 'TEK_19': // Interleaving: 5 turns alternating subject bonus
-      newConditions.push({ key: 'buff_interleaving', name: 'Interleaving (+50% Paham)', durationTurns: 5 })
+    case 'TEK_19': // Interleaving: 4 turns alternating subject bonus (+50% Paham, +4 Progres)
+      newConditions.push({ key: 'buff_interleaving', name: 'Interleaving (+50% Paham, +4 Progres)', durationTurns: 4 })
       break
     case 'TEK_20': // Leitner: +15% understanding for 3 turns
       newConditions.push({ key: 'buff_leitner', name: 'Leitner (+15% Paham)', durationTurns: 3 })
@@ -268,35 +291,35 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_23': // Side Hustle: Fabian exclusive, -1 mental burden buff
-      newConditions.push({ key: 'buff_side_hustle', name: 'Side Hustle (-1 Beban Mental)', durationTurns: 1 })
+    case 'TEK_23': // Side Hustle: Fabian exclusive, -1 mental burden buff for 3 turns
+      newConditions.push({ key: 'buff_side_hustle', name: 'Side Hustle (-1 Beban Mental)', durationTurns: 3 })
       break
     case 'TEK_25': // Matriks Eisenhower: +4 flat progress per turn for 3 turns
       newConditions.push({ key: 'buff_eisenhower', name: 'Matriks Eisenhower (+4 Progres)', durationTurns: 3 })
       break
-    case 'TEK_26': { // Structured Procrastination: +3 Joy instan, -2 Stress instan, +30% target progress to up to 2 other active tasks
-      nextJoy = clampStat(nextJoy + 3)
-      nextStress = clampStat(nextStress - 2)
+    case 'TEK_26': { // Structured Procrastination: +2 Joy instan, -1 Stress instan, +12% target progress to up to 2 other active tasks
+      nextJoy = clampStat(nextJoy + 2)
+      nextStress = clampStat(nextStress - 1)
       const otherActive = run.activeTasks.filter(
         (t) => t.id !== targetTask?.id && t.status === 'ACTIVE' && t.progress < t.targetProgress
       )
       if (otherActive.length > 0) {
         otherActive.slice(0, 2).forEach((t) => {
-          addOtherTaskBonus(t.id, Math.max(1, Math.round(t.targetProgress * 0.30)))
+          addOtherTaskBonus(t.id, Math.max(1, Math.round(t.targetProgress * 0.12)))
         })
       }
       break
     }
-    case 'TEK_27': // Action Method Sprint: if energy > 7 -> 2x progress
-      if (run.stats.energy > 7) progressGain *= 2
+    case 'TEK_27': // Action Method Sprint: if energy > 7 -> +8 bonus progress
+      if (run.stats.energy > 7) progressGain += 8
       extraUnderstanding = 0
       break
     case 'TEK_28': // Ivy Lee Method: -50% energy consumption on next morning
       newConditions.push({ key: 'buff_ivy_lee', name: 'Ivy Lee Method (-50% Energi Pagi)', durationTurns: 2 })
       break
-    case 'TEK_29': // Flow State Sprint: if stress < 6 -> +10 progress & lock stress for next turn
+    case 'TEK_29': // Flow State Sprint: if stress < 6 -> +6 progress & lock stress for next turn
       if (run.stats.stress < 6) {
-        progressGain += 10
+        progressGain += 6
         newConditions.push({ key: 'buff_flow_state', name: 'Flow State (Stres Terkunci)', durationTurns: 2 })
       }
       break
@@ -313,7 +336,7 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_32': { // Rubber Duck Debugging: 2x understanding, +1 energy, -1 stress if previous action was study
+    case 'TEK_32': { // Rubber Duck Debugging: 2x understanding, +2 energy refund, -3 stress, +2 joy
       const lastAction = run.actionHistory?.[0]
       let wasStudy = false
       if (lastAction) {
@@ -327,31 +350,32 @@ export const calculateTechniqueEffect = (
       }
       if (wasStudy || hasBuff('last_action_study')) {
         extraUnderstanding *= 2
-        energyCost += 1
-        nextStress = clampStat(nextStress - 1)
+        energyCost += 2
+        nextStress = clampStat(nextStress - 3)
+        nextJoy = clampStat(nextJoy + 2)
       }
       break
     }
-    case 'TEK_33': // Biological Prime Time: adaptive phase bonus
+    case 'TEK_33': // Biological Prime Time: buffed adaptive phase bonus
       if (run.phase === 'Pagi') {
         nextJoy = clampStat(nextJoy + 3)
-        extraUnderstanding += 10
+        extraUnderstanding += 12
       } else if (run.phase === 'Siang') {
         nextStress = clampStat(nextStress - 4)
-        progressGain += 10
+        progressGain += 12
       } else if (run.phase === 'Sore') {
         energyCost += 3
         nextJoy = clampStat(nextJoy + 2)
         nextStress = clampStat(nextStress - 2)
       } else if (run.phase === 'Malam') {
-        energyCost += 5 // tek.energy is -5; refund +5 makes the action free of energy cost
+        energyCost += 5
         nextJoy = clampStat(nextJoy + 2)
         nextStress = clampStat(nextStress - 2)
       }
       break
-    case 'TEK_34': // Hukum Parkinson: if remaining <= 4 babak (1 cycle) -> progress *= 2 (total 44), stress +3
+    case 'TEK_34': // Hukum Parkinson: if remaining <= 4 babak (1 cycle) -> +10 progress, stress +3
       if (targetTask && targetTask.remainingBabak <= 4) {
-        progressGain *= 2
+        progressGain += 10
         nextStress = clampStat(nextStress + 3)
       }
       break

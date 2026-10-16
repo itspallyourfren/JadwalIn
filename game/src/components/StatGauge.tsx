@@ -45,6 +45,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
 }) => {
   const cfg = STAT_CONFIG[type];
   const clamped = Math.max(0, Math.min(max, value));
+  const isOverloaded = value > max;
   const Icon = cfg.icon;
 
   return (
@@ -52,16 +53,25 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
       {/* Label, Icon, and Numbers */}
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="flex items-center gap-1.5 font-extrabold tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={14} className={cfg.textColor} />
+          <Icon size={14} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
-          <span className={`text-sm font-extrabold ${cfg.textColor} leading-none`}>
-            {clamped}
+          <span
+            className={`text-sm font-extrabold leading-none ${
+              isOverloaded ? 'text-rose-400 font-black animate-pulse' : cfg.textColor
+            }`}
+          >
+            {value}
           </span>
           <span className="text-[11px] text-[var(--color-ink-muted)] font-extrabold">
             /{max}
           </span>
+          {isOverloaded && (
+            <span className="text-[9px] font-black text-rose-400 bg-rose-500/20 px-1 py-0.5 rounded-xs leading-none">
+              OVER
+            </span>
+          )}
           {delta !== undefined && delta !== 0 && (
             <motion.span
               initial={{ opacity: 0, y: -4 }}
@@ -86,7 +96,9 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             <div
               key={i}
               className={`h-2 flex-1 rounded-[1px] transition-all duration-200 ${
-                isFilled
+                isOverloaded
+                  ? 'bg-rose-500 shadow-xs shadow-rose-500/50'
+                  : isFilled
                   ? `${cfg.color} shadow-xs`
                   : 'bg-white/10'
               }`}

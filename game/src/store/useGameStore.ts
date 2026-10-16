@@ -63,6 +63,7 @@ export type GameActions = {
   popModal: () => void
   resolveFinalRun: () => void
   quitToMainMenu: () => void
+  clearArchive: () => void
   startTutorialRun: () => void
   finishTutorialRun: () => void
   quitTutorialRun: () => void
@@ -479,6 +480,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         else set({ currentRun: null })
       },
 
+      clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] } }),
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),
       quitTutorialRun: () => set(finishTutorialState(get())),

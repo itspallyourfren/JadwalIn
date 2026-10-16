@@ -1,13 +1,12 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with Crystal Glass Geometric UI
 import React, { useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
-import { X } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
-import { GlassPanel } from '../components/GlassPanel';
-import { ModalBackdrop } from '../components/ModalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
+import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
+import { DeckViewerModal } from '../components/DeckViewerModal';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
 
@@ -221,6 +220,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showGallery, setShowGallery] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
+  const [showCatalogModal, setShowCatalogModal] = useState(false);
 
   // 3D Mouse Parallax Coordinates
   const mouseX = useMotionValue(0);
@@ -405,70 +405,27 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </span>
       </div>
 
-      {/* Modal Galeri Kelulusan */}
-      {showGallery && (
-        <ModalBackdrop zIndex="z-50" onClose={() => setShowGallery(false)}>
-          <GlassPanel
-            shape="cutBoth"
-            tone="glass-strong"
-            className="w-[820px] max-h-[580px]"
-            innerClassName="p-7 flex flex-col justify-between"
-          >
-            <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
-              <div>
-                <h3 className="font-black text-xl text-[var(--color-accent-amber)]">
-                  GALERI KELULUSAN & ARSIP RUN
-                </h3>
-                <p className="text-xs text-[var(--color-ink-muted)]">
-                  Daftar seluruh semester yang telah kamu tempuh
-                </p>
-              </div>
-              <button
-                onClick={() => setShowGallery(false)}
-                className="p-1.5 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div className="overflow-y-auto my-4 flex-1 space-y-2 pr-2">
-              {(archive?.completedRuns?.length ?? 0) === 0 ? (
-                <p className="text-[var(--color-ink-muted)] text-center py-16 italic text-xs">
-                  Belum ada riwayat run yang selesai. Selesaikan semester pertamamu!
-                </p>
-              ) : (
-                (archive?.completedRuns ?? []).map((r, i) => (
-                  <div
-                    key={i}
-                    className="p-3 bg-white/5 border border-white/10 rounded flex justify-between items-center text-xs"
-                  >
-                    <div>
-                      <span className="font-bold text-[var(--color-accent-amber)] mr-2">
-                        {r.characterId}
-                      </span>
-                      <span className="font-semibold text-[var(--color-ink)]">{r.endingId}</span>
-                      <span className="text-[var(--color-ink-muted)] ml-2">({r.date})</span>
-                    </div>
-                    <div className="flex gap-4">
-                      <span>
-                        IPK:{' '}
-                        <strong className="text-[var(--color-blue-sky)]">
-                          {r.finalGpa.toFixed(2)}
-                        </strong>
-                      </span>
-                      <span>
-                        Skor:{' '}
-                        <strong className="text-[var(--color-accent-amber)]">
-                          {r.finalScore}
-                        </strong>
-                      </span>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </GlassPanel>
-        </ModalBackdrop>
-      )}
+      {/* Modal Galeri Kelulusan & Arsip Sesi */}
+      <ArchiveGalleryModal
+        isOpen={showGallery}
+        onClose={() => setShowGallery(false)}
+        onOpenCatalog={() => {
+          setShowGallery(false);
+          setShowCatalogModal(true);
+        }}
+      />
+
+      {/* Modal Katalog 35 Teknik (Ensiklopedia) */}
+      <DeckViewerModal
+        isOpen={showCatalogModal}
+        onClose={() => setShowCatalogModal(false)}
+        deck={[]}
+        drawPile={[]}
+        hand={[]}
+        discardPile={[]}
+        exhaustPile={[]}
+        initialTab="CATALOG"
+      />
 
       {/* Audio Settings Modal */}
       {showSettings && <AudioSettingsModal onClose={() => setShowSettings(false)} />}

@@ -31,15 +31,22 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.energyCost).toBe(-3)
   })
 
-  it('calculates TEK_02 Task Chunking splitting task into 3 sub-tasks', () => {
+  it('calculates TEK_02 Task Chunking splitting task into 3 sub-tasks with progressGain bonus', () => {
     const run = createMockRun()
     run.activeTasks[0].targetProgress = 30
     run.activeTasks[0].progress = 5
     const res = calculateTechniqueEffect(run, 'TEK_02', 'TSK-0101', rng)
     expect(res.chunkedTasks?.length).toBe(3)
     expect(res.chunkedTasks?.[0].targetProgress).toBe(10) // 30 / 3 = 10
-    expect(res.chunkedTasks?.[0].progress).toBe(2) // ceil(5 / 3) = 2
+    expect(res.chunkedTasks?.[0].progress).toBe(7) // ceil((5 + 15) / 3) = 7
     expect(res.chunkedTasks?.[0].name).toContain('[Chunk-1]')
+  })
+
+  it('does not re-chunk already chunked tasks', () => {
+    const run = createMockRun()
+    run.activeTasks[0].name = '[Chunk-1] Makalah Teori Belajar'
+    const res = calculateTechniqueEffect(run, 'TEK_02', 'TSK-0101', rng)
+    expect(res.chunkedTasks).toBeUndefined()
   })
 
   it('does not allow TEK_02 to chunk Tugas Akhir', () => {

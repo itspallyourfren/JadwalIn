@@ -2,6 +2,7 @@ import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActiveRunState, EndingId, RunSummary, TaskRunState } from '../data/types'
 import { resolveEnding } from '../engine/ending'
 import { calcFinalScore, calcGpa, rollGrade } from '../engine/grade'
+import { evaluateMaps15 } from '../engine/mapsReflection'
 import { createRng } from '../engine/rng'
 
 export const computeRunResolution = (
@@ -39,6 +40,8 @@ export const computeRunResolution = (
     isVictory
   )
 
+  const maps15 = evaluateMaps15({ ...run, activeTasks: gradedTasks })
+
   const summary: RunSummary = {
     runId: `RUN-${Date.now()}`,
     characterId: run.characterId,
@@ -47,6 +50,7 @@ export const computeRunResolution = (
     finalScore,
     completedTasksCount: gradedTasks.filter((t) => t.status === 'COMPLETED').length,
     date: new Date().toLocaleDateString('id-ID'),
+    maps15,
   }
 
   return { endingId, gpa, finalScore, summary, isVictory, gradedTasks }

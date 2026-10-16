@@ -145,11 +145,17 @@ export const calculateTechniqueEffect = (
     case 'TEK_01': // Pomodoro: +0.14 * curUnderstanding (min 1)
       extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.14))
       break
-    case 'TEK_02': // Task Chunking: split target task into 3 sub-tasks (not applicable to Tugas Akhir)
-      if (targetTask && targetTask.status === 'ACTIVE' && targetTask.scale !== 'Tugas Akhir') {
+    case 'TEK_02': // Task Chunking: split target task into 3 sub-tasks (not applicable to Tugas Akhir or already chunked tasks)
+      if (
+        targetTask &&
+        targetTask.status === 'ACTIVE' &&
+        targetTask.scale !== 'Tugas Akhir' &&
+        !targetTask.name.startsWith('[Chunk-')
+      ) {
         const cleanName = targetTask.name.replace(/^\[Chunk-\d\]\s*/, '')
         const newTarget = Math.max(1, Math.ceil(targetTask.targetProgress / 3))
-        const newProgress = Math.ceil(targetTask.progress / 3)
+        const totalProgress = targetTask.progress + progressGain
+        const newProgress = Math.ceil(totalProgress / 3)
         chunkedTasks = [1, 2, 3].map((num) => ({
           ...targetTask,
           id: `${targetTask.id}-C${num}` as TaskId,
@@ -158,6 +164,9 @@ export const calculateTechniqueEffect = (
           targetProgress: newTarget,
           progress: Math.min(newTarget, newProgress),
           status: newProgress >= newTarget ? ('COMPLETED' as const) : ('ACTIVE' as const),
+          unstartedBabakCount: 0,
+          firstTouchedDelayBabak:
+            targetTask.firstTouchedDelayBabak ?? (targetTask.unstartedBabakCount ?? 0),
         }))
       }
       break

@@ -164,13 +164,9 @@ export const calcGpa = (
       // Step penalty: -0.15 points per incomplete/expired task in that course
       coursePts = Math.max(0.0, Math.min(4.0, baseAvg + undBonus - failedCount * 0.15))
     } else {
-      // Partial credit for tasks active when semester ended
-      const activeTask = courseTasks.find((t) => t.status === 'ACTIVE')
-      if (activeTask && activeTask.targetProgress > 0) {
-        const pct = activeTask.progress / activeTask.targetProgress
-        coursePts = pct >= 0.85 ? 3.7 : pct >= 0.65 ? 3.3 : pct >= 0.40 ? 2.5 : 1.5
-      } else if (understanding > 0) {
-        // Did not finish task, but attended lectures & gained theoretical understanding (UTS/UAS)
+      // Tidak ada tugas COMPLETED: mengandalkan pemahaman kuliah dasar dikurangi penalti tugas tidak tuntas
+      const uncompletedCount = courseTasks.filter((t) => t.status !== 'COMPLETED').length
+      if (understanding > 0) {
         const baseUndPts =
           understanding >= 80 ? 3.0 : // B
           understanding >= 60 ? 2.7 : // B-
@@ -178,7 +174,7 @@ export const calcGpa = (
           understanding >= 20 ? 2.0 : // C
           understanding >= 10 ? 1.0 : // D
           0.0 // E
-        const penalty = failedCount > 0 ? failedCount * 0.3 : 0.0
+        const penalty = uncompletedCount * 0.3
         coursePts = Math.max(0.0, baseUndPts - penalty)
       } else {
         coursePts = 0.0

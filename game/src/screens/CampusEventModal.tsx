@@ -1,7 +1,7 @@
 // src/screens/CampusEventModal.tsx - Anime Visual Novel Story Prompt with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareQuote, Sparkles, Zap, Sun, AlertTriangle, BookOpen, CheckCircle2 } from 'lucide-react';
+import { MessageSquareQuote, Sun, AlertTriangle, BookOpen, CheckCircle2 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -32,85 +32,46 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
   };
 
   const renderDeltaBadges = (choice: CampusEventChoice) => {
-    const badges: React.ReactNode[] = [];
+    const indicators: React.ReactNode[] = [];
 
-    if (choice.energy !== 0) {
-      const isPositive = choice.energy > 0;
-      badges.push(
+    if (choice.progress > 0 || choice.understanding > 0) {
+      indicators.push(
         <span
-          key="energy"
-          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
-            isPositive
-              ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
-              : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
-          }`}
-        >
-          <Zap size={12} />
-          <span>{isPositive ? `+${choice.energy}` : choice.energy} Energi</span>
-        </span>
-      );
-    }
-
-    if (choice.joy !== 0) {
-      const isPositive = choice.joy > 0;
-      badges.push(
-        <span
-          key="joy"
-          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
-            isPositive
-              ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-              : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
-          }`}
-        >
-          <Sun size={12} />
-          <span>{isPositive ? `+${choice.joy}` : choice.joy} Joy</span>
-        </span>
-      );
-    }
-
-    if (choice.stress !== 0) {
-      const isRelief = choice.stress < 0;
-      badges.push(
-        <span
-          key="stress"
-          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
-            isRelief
-              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-              : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
-          }`}
-        >
-          <AlertTriangle size={12} />
-          <span>{choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres</span>
-        </span>
-      );
-    }
-
-    if (choice.understanding !== 0) {
-      badges.push(
-        <span
-          key="und"
+          key="academic"
           className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-emerald-500/20 text-emerald-300 border-emerald-400/40 flex items-center gap-1"
         >
           <BookOpen size={12} />
-          <span>+{choice.understanding} Pemahaman</span>
+          <span>Fokus Akademik</span>
         </span>
       );
     }
 
-    if (choice.progress !== 0) {
-      badges.push(
+    if (choice.joy > 0 || choice.energy > 0) {
+      indicators.push(
         <span
-          key="prog"
-          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-sky-500/20 text-sky-300 border-sky-400/40 flex items-center gap-1"
+          key="recovery"
+          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-amber-500/20 text-amber-300 border-amber-400/40 flex items-center gap-1"
         >
-          <Sparkles size={12} />
-          <span>+{choice.progress} Progres Tugas</span>
+          <Sun size={12} />
+          <span>Pemulihan / Sosial</span>
+        </span>
+      );
+    }
+
+    if (choice.stress > 2 || choice.energy <= -4) {
+      indicators.push(
+        <span
+          key="drain"
+          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-rose-950/40 text-rose-300 border-rose-500/40 flex items-center gap-1"
+        >
+          <AlertTriangle size={12} />
+          <span>Menguras Fisik & Mental</span>
         </span>
       );
     }
 
     if (choice.targetScope && choice.targetScope !== 'Tidak Ada') {
-      badges.push(
+      indicators.push(
         <span
           key="scope"
           className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-indigo-500/20 text-indigo-300 border-indigo-400/40 flex items-center gap-1"
@@ -121,18 +82,11 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
     }
 
     return (
-      <div className="flex flex-col gap-1.5 mt-2">
-        <div className="flex flex-wrap gap-1.5">
-          {badges.length > 0 ? (
-            badges
-          ) : (
-            <span className="text-[11px] text-slate-400 font-bold italic">Tanpa perubahan stat langsung</span>
-          )}
-        </div>
-        {choice.specialStatus && choice.specialStatus !== 'Tidak Ada' && (
-          <div className="text-[11px] text-amber-200/90 bg-amber-950/40 border border-amber-500/30 rounded p-1.5 leading-relaxed font-medium">
-            <span className="font-bold text-amber-300">Status Khusus:</span> {choice.specialStatus}
-          </div>
+      <div className="flex flex-wrap gap-1.5 mt-2">
+        {indicators.length > 0 ? (
+          indicators
+        ) : (
+          <span className="text-[11px] text-slate-400 font-bold italic">Keputusan Spontan</span>
         )}
       </div>
     );

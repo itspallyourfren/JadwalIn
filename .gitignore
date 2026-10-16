@@ -1,32 +1,16 @@
-# Dependencies
+# Cloudflare & Wrangler
+.wrangler/
+.mf/
+
+# Node
 node_modules/
-**/node_modules/
+package-lock.json
 
-# Prototype build output (keep production/ as standalone release bundle)
-prototype/dist/
-dist/
-
-# IDE & Editor files
+# IDE & OS
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
-
-# OS Files
 .DS_Store
 Thumbs.db
-ehthumbs.db
-
-# Logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Local environment & caches
-.env.local
-.env.*.local
-*.local
 .gemini/
 .tmp/

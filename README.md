@@ -46,11 +46,7 @@ Game ini dibangun dengan arsitektur web modern yang dirancang menyerupai *game c
 ```
 JadwalIn/
 ├── docs/                 # Dokumentasi PRD, SPEC, laporan simulasi 100x & 250x
-├── production/           # Standalone Production Build siap unggah (itch.io / web host)
-│   ├── assets/           # Bundled JS, CSS, gambar, BGM, dan SFX
-│   ├── index.html        # Entry point web game
-│   └── README.md         # Panduan deployment itch.io
-├── prototype/            # Source code aplikasi Vite & engine
+├── game/                 # Source code aplikasi Vite & engine game
 │   ├── public/assets/    # Aset statis asli (audio, background, kartu, sprite karakter)
 │   ├── scripts/          # Skrip sinkronisasi data sheet & simulasi headless
 │   └── src/
@@ -74,7 +70,7 @@ JadwalIn/
 1. Clone repositori ini:
    ```bash
    git clone https://github.com/itspallyourfren/JadwalIn.git
-   cd JadwalIn/prototype
+   cd JadwalIn/game
    ```
 
 2. Instal dependensi:
@@ -97,16 +93,18 @@ JadwalIn/
    ```bash
    npm run build
    ```
+   Hasil build tersimpan di `game/dist/`.
 
 ---
 
-## 🎮 Kesiapan Rilis Produksi (itch.io)
+## 🎮 Kesiapan Rilis & Deployment (itch.io & Cloudflare)
 
-Folder [`production/`](./production/) sudah disiapkan sebagai bundel produksi yang bersih dan mandiri (*standalone build*):
-1. Zip seluruh isi folder `production/` menjadi file `.zip`.
-2. Buka dashboard proyek di [itch.io](https://itch.io/), pilih jenis proyek **HTML**.
-3. Unggah file zip dan aktifkan centang *"This file will be played in the browser"*.
-4. Atur resolusi layar ke **1280×720** atau **1920×1080** (rasio 16:9).
+Bundel build produksi dihasilkan secara mandiri lewat perintah `npm run build` di folder `game/`:
+1. Jalankan `npm run build` di root atau di dalam `game/`.
+2. Zip seluruh isi folder `game/dist/` menjadi file `.zip`.
+3. Buka dashboard proyek di [itch.io](https://itch.io/), pilih jenis proyek **HTML**.
+4. Unggah file zip dan aktifkan centang *"This file will be played in the browser"*.
+5. Atur resolusi layar ke **1280×720** atau **1920×1080** (rasio 16:9).
 
 ---
 

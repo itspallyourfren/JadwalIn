@@ -13,7 +13,7 @@ d:\JadwalIn\
 ├─ docs/                     # PRD.md, SPEC.md, catatan desain
 ├─ tasks/                    # plan.md, todo.md
 ├─ sheet.xlsx · sheet_dump.json # basis data Google Sheets master
-└─ prototype/                # root aplikasi Vite (playable game)
+└─ game/                     # root aplikasi Vite (playable game)
    ├─ package.json · vite.config.ts
    ├─ scripts/sync-sheet.ts  # skrip ekstraksi data sheet -> src/data/*.json
    ├─ public/assets/         # art, audio (bg/, char/, card/, sfx/, bgm/)
@@ -27,7 +27,7 @@ d:\JadwalIn\
       └─ components/         # UI game reusable (dipakai ≥ 2 screen)
 ```
 
-Tidak boleh membuat folder top-level baru di dalam `prototype/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
+Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
 
 ## Batas Ukuran & Prinsip YAGNI
 - File kode: **maksimal 500 baris** (termasuk import). JSON data dikecualikan.

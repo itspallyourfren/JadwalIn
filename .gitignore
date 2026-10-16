@@ -6,8 +6,8 @@ node_modules/
 .wrangler/
 .mf/
 
-# Prototype build output (keep production/ as standalone release bundle)
-prototype/dist/
+# Game build output
+game/dist/
 dist/
 
 # IDE & Editor files

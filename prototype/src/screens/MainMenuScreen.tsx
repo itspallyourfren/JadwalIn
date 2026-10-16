@@ -401,7 +401,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <div className="absolute right-14 bottom-6 z-30 pointer-events-none flex items-center gap-3 text-xs text-[var(--color-ink-muted)] font-bold">
         <span>Ending Terbuka:</span>
         <span className="text-sm font-extrabold text-[var(--color-accent-amber)]">
-          {archive.unlockedEndings.length} / 10
+          {archive?.unlockedEndings?.length ?? 0} / 10
         </span>
       </div>
 
@@ -431,12 +431,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </button>
             </div>
             <div className="overflow-y-auto my-4 flex-1 space-y-2 pr-2">
-              {archive.completedRuns.length === 0 ? (
+              {(archive?.completedRuns?.length ?? 0) === 0 ? (
                 <p className="text-[var(--color-ink-muted)] text-center py-16 italic text-xs">
                   Belum ada riwayat run yang selesai. Selesaikan semester pertamamu!
                 </p>
               ) : (
-                archive.completedRuns.map((r, i) => (
+                (archive?.completedRuns ?? []).map((r, i) => (
                   <div
                     key={i}
                     className="p-3 bg-white/5 border border-white/10 rounded flex justify-between items-center text-xs"

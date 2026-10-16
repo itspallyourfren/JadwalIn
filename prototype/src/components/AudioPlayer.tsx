@@ -20,6 +20,24 @@ class ProceduralSoundManager {
   private ambienceAudio: HTMLAudioElement | null = null
   private currentAmbiencePreset = ''
 
+  preloadSfx() {
+    const commonSfx = [
+      '/assets/sfx/ui_click.mp3',
+      '/assets/sfx/ui_hover.mp3',
+      '/assets/sfx/ui_open.mp3',
+      '/assets/sfx/ui_close.mp3',
+      '/assets/sfx/card_play.mp3',
+      '/assets/sfx/task_success.mp3',
+    ]
+    for (const src of commonSfx) {
+      if (!this.audioCache.has(src)) {
+        const audio = new Audio(src)
+        audio.preload = 'auto'
+        this.audioCache.set(src, audio)
+      }
+    }
+  }
+
   playSfx(type: 'click' | 'hover' | 'open' | 'close' | 'card' | 'success' | 'arrival' | 'penalty' | 'rest' | 'reroll' | 'levelup' | 'bell' | 'stamp_high' | 'stamp_low' | 'victory' | 'defeat') {
     this.init()
     const settings = useSettingsStore.getState()
@@ -52,13 +70,21 @@ class ProceduralSoundManager {
         let audio = this.audioCache.get(soundPath)
         if (!audio) {
           audio = new Audio(soundPath)
+          audio.preload = 'auto'
           this.audioCache.set(soundPath, audio)
         }
-        audio.volume = vol
-        audio.currentTime = 0
-        audio.play().catch(() => {
-          this.playProceduralFallback(type, vol)
-        })
+        
+        if (!audio.paused && (type === 'hover' || type === 'click' || type === 'card')) {
+          const clone = audio.cloneNode() as HTMLAudioElement
+          clone.volume = vol
+          clone.play().catch(() => {})
+        } else {
+          audio.volume = vol
+          audio.currentTime = 0
+          audio.play().catch(() => {
+            this.playProceduralFallback(type, vol)
+          })
+        }
         return
       } catch {
         // Fallback to Web Audio oscillator
@@ -186,6 +212,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ screen = 'menu' }) => 
     const handleFirstClick = () => {
       if (!isStarted.current) {
         isStarted.current = true
+        soundManager.preloadSfx()
         syncAudio()
       }
     }

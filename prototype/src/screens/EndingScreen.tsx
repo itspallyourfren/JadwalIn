@@ -17,17 +17,22 @@ interface EndingScreenProps {
 
 export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }) => {
   const currentRun = useGameStore((s) => s.currentRun);
-  if (!currentRun) return null;
+  const lastRunRef = React.useRef(currentRun);
+  if (currentRun) {
+    lastRunRef.current = currentRun;
+  }
+  const displayRun = currentRun ?? lastRunRef.current;
+  if (!displayRun) return null;
 
-  const endingId = currentRun.finalEndingId ?? 'END_06';
+  const endingId = displayRun.finalEndingId ?? 'END_06';
   const ending =
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
-  const charAsset = getCharacterAsset(currentRun.characterId);
+  const charAsset = getCharacterAsset(displayRun.characterId);
   const charData = (karakterJson as CharacterData[]).find(
-    (c) => c.id === currentRun.characterId
+    (c) => c.id === displayRun.characterId
   );
 
-  const isVictory = currentRun.gameState === 'STATE_RUN_COMPLETE';
+  const isVictory = displayRun.gameState === 'STATE_RUN_COMPLETE';
 
   React.useEffect(() => {
     if (isVictory) {
@@ -143,7 +148,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-7xl font-extrabold tracking-tight text-[var(--color-blue-sky)] leading-none">
-                    {currentRun.finalGpa.toFixed(2)}
+                    {displayRun.finalGpa.toFixed(2)}
                   </span>
                   <span className="text-sm text-[var(--color-ink-muted)] font-bold">
                     / 4.00
@@ -157,7 +162,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </span>
                 <div className="flex items-baseline gap-1.5 mt-2">
                   <span className="text-5xl font-extrabold tracking-tight text-[var(--color-accent-amber)] leading-none">
-                    {currentRun.finalScore}
+                    {displayRun.finalScore}
                   </span>
                   <span className="text-xs text-[var(--color-ink-muted)] font-bold">
                     pts
@@ -172,7 +177,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 STATUS KETUNTASAN TUGAS & SKRIPSI:
               </span>
               <div className="max-h-52 overflow-y-auto space-y-2 pr-1.5">
-                {currentRun.activeTasks.filter((t) => t.status !== 'QUEUED').map((t) => {
+                {displayRun.activeTasks.filter((t) => t.status !== 'QUEUED').map((t) => {
                   const isCompleted = t.status === 'COMPLETED';
                   const grade = isCompleted ? t.finalGrade ?? 'A' : 'E';
 

@@ -5,10 +5,10 @@
   "description": "Jadwal-In! Roguelike RPG Mahasiswa - Workspace & Cloudflare Deployment",
   "scripts": {
     "build": "npm --prefix game run build",
-    "deploy": "npm --prefix game run build && wrangler pages deploy ./game/dist --project-name=jadwalin",
-    "deploy:worker": "wrangler deploy",
+    "deploy": "npm --prefix game run build && npx wrangler pages deploy ./game/dist --project-name=jadwalin",
+    "deploy:worker": "npx wrangler deploy",
     "dev": "npm --prefix game run dev",
-    "dev:prod": "wrangler pages dev ./game/dist",
+    "dev:prod": "npx wrangler pages dev ./game/dist",
     "preview": "npm --prefix game run preview",
     "test": "npm --prefix game test"
   },

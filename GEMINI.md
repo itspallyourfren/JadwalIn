@@ -9,7 +9,7 @@ Detail aturan ada di `.agents/rules/`:
 - `02-naming-glossary.md` — nama variabel, ID, tipe, konstanta (WAJIB dicek sebelum menamai apa pun).
 - `03-game-ui.md` — guardrail visual anime game UI.
 
-## 10 Hukum Tidak Bisa Ditawar
+## 11 Hukum Tidak Bisa Ditawar
 
 1. **Sumber kebenaran = Google Sheets** (12 sheet). Jangan mengarang angka/mekanik. Ambigu atau kontradiktif → TANYA user, jangan menebak.
 2. **Batas file kode maks 500 baris (YAGNI).** Hindari over-splitting atau membuat belasan file kecil prematur. Pecah file hanya jika mendekati batas 500 baris atau memang memiliki tanggung jawab arsitektur yang berbeda.
@@ -21,6 +21,7 @@ Detail aturan ada di `.agents/rules/`:
 8. **Edit > buat baru.** Cek file/fungsi yang sudah ada sebelum membuat yang baru.
 9. **Semua acak lewat `src/engine/rng.ts`** (seeded) agar run bisa di-save/load secara deterministik.
 10. **Definition of Done**: `npx tsc --noEmit` bersih, tes engine terkait lulus, tidak ada file > 500 baris, tidak ada nama di luar glossary.
+11. **Git Guardrail**: Jangan pernah commit/merge/push ke `main` tanpa perintah eksplisit dari user. Selalu push commit ke branch `development` sebagai backup.
 
 ## Bahasa
 - Identifier kode: **English camelCase** (lihat glossary).

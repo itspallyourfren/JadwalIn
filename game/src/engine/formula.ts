@@ -1,7 +1,6 @@
 import {
   CYCLES_PER_CHAPTER,
   MENTAL_BURDEN_BY_SCALE,
-  MENTAL_BURDEN_THRESHOLD,
   PHASES,
   STAT_MAX,
   STAT_MIN,
@@ -44,7 +43,11 @@ export const getChapter = (cycle: number): number => {
 export const calcMentalBurden = (tasks: TaskRunState[], conditions?: ConditionState[]): number => {
   const base = tasks
     .filter((t) => t.status === 'ACTIVE')
-    .reduce((acc, t) => acc + (MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1), 0)
+    .reduce((acc, t) => {
+      const scaleBurden = MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1
+      const initiationBurden = t.progress === 0 && (t.unstartedBabakCount ?? 0) >= 4 ? 1 : 0
+      return acc + scaleBurden + initiationBurden
+    }, 0)
   const discount = conditions?.some((c) => c.key === 'buff_side_hustle') ? 1 : 0
   return Math.max(0, base - discount)
 }
@@ -81,7 +84,7 @@ export const calcDailyTransition = (
     ? 10
     : clampStat(stats.energy + 3, STAT_MIN, STAT_MAX)
   const nextJoy = stats.joy
-  const stressDelta = burden > MENTAL_BURDEN_THRESHOLD ? 1 : -1
+  const stressDelta = burden >= 8 ? 1 : burden <= 5 ? -1 : 0
   const nextStress = clampStat(stats.stress + stressDelta, STAT_MIN, STAT_MAX)
 
   return {

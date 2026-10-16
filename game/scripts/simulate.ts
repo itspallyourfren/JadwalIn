@@ -377,7 +377,7 @@ async function main() {
   try {
     const fs = await import('fs')
     const path = await import('path')
-    const outPath = path.resolve(process.cwd(), `../docs/SIMULATION_REPORT_${TOTAL_RUNS}X.json`)
+    const outPath = path.resolve(process.cwd(), '../docs/SIMULATION_REPORT.json')
     fs.writeFileSync(outPath, JSON.stringify({ summary: analyticsSummary, reports }, null, 2), 'utf-8')
     console.log(`Saved full report to ${outPath}`)
   } catch (err) {

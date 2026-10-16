@@ -34,6 +34,7 @@ export type ProgressChange = {
   prevProgress: number
   newProgress: number
   targetProgress: number
+  remainingBabak?: number
 }
 
 export type UnderstandingChange = {
@@ -60,6 +61,7 @@ export type ActionLogEntry = {
   cycle: number
   phase: Phase
   type: 'CARD' | 'REST' | 'LECTURE' | 'EVENT' | 'TASK' | 'TURN_IN' | 'NIGHT'
+  techniqueId?: TechniqueId
   title: string
   description: string
   deltaStats?: { energy?: number; joy?: number; stress?: number }
@@ -113,6 +115,8 @@ export type TaskRunState = {
   submittedProgress?: number
   submittedUnderstanding?: number
   isSubmittedInvalid?: boolean
+  unstartedBabakCount?: number
+  firstTouchedDelayBabak?: number
 }
 
 export type ActiveModalType =
@@ -165,6 +169,20 @@ export type ActiveRunState = {
   lastStudiedCourse?: string
 }
 
+export type Maps15DimensionScore = {
+  score: number // 0 - 100 (semakin tinggi = regulasi diri semakin baik)
+  label: 'Perlu Perhatian' | 'Cukup Terkendali' | 'Regulasi Optimal'
+  primaryFact: string
+  secondaryFact: string
+}
+
+export type Maps15Evaluation = {
+  initiation: Maps15DimensionScore
+  timeManagement: Maps15DimensionScore
+  focusPersistence: Maps15DimensionScore
+  overallSelfRegulation: number
+}
+
 export type RunSummary = {
   runId: string
   characterId: CharacterId
@@ -173,6 +191,7 @@ export type RunSummary = {
   finalScore: number
   completedTasksCount: number
   date: string
+  maps15?: Maps15Evaluation
 }
 
 export type GameStoreState = {

@@ -70,3 +70,8 @@ Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest` (khusus `engine/`), 
 
 ## Larangan Over-Engineering
 Tidak ada: event bus, plugin system, ECS, abstract base, generic "manager", config loader, feature flag, logger custom, error boundary berlapis, service worker, SSR, monorepo.
+
+## Git Branching & Remote Guardrails
+- **Branch `development` (Active Working Branch)**: Seluruh proses koding, refactor, dan penambahan fitur wajib berada di branch `development`. Setiap perubahan yang di-commit **wajib langsung di-push ke remote** (`git push origin development`) sebagai cadangan/backup otomatis.
+- **Branch `main` (Strictly Protected)**: **DILARANG KERAS** melakukan commit, merge, atau push ke branch `main` tanpa instruksi eksplisit dari pengguna (misal: "push ke main", "merge ke main", "deploy ke main").
+

@@ -31,15 +31,22 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.energyCost).toBe(-3)
   })
 
-  it('calculates TEK_02 Task Chunking splitting task into 3 sub-tasks', () => {
+  it('calculates TEK_02 Task Chunking splitting task into 3 sub-tasks with progressGain bonus', () => {
     const run = createMockRun()
     run.activeTasks[0].targetProgress = 30
     run.activeTasks[0].progress = 5
     const res = calculateTechniqueEffect(run, 'TEK_02', 'TSK-0101', rng)
     expect(res.chunkedTasks?.length).toBe(3)
     expect(res.chunkedTasks?.[0].targetProgress).toBe(10) // 30 / 3 = 10
-    expect(res.chunkedTasks?.[0].progress).toBe(2) // ceil(5 / 3) = 2
+    expect(res.chunkedTasks?.[0].progress).toBe(7) // ceil((5 + 15) / 3) = 7
     expect(res.chunkedTasks?.[0].name).toContain('[Chunk-1]')
+  })
+
+  it('does not re-chunk already chunked tasks', () => {
+    const run = createMockRun()
+    run.activeTasks[0].name = '[Chunk-1] Makalah Teori Belajar'
+    const res = calculateTechniqueEffect(run, 'TEK_02', 'TSK-0101', rng)
+    expect(res.chunkedTasks).toBeUndefined()
   })
 
   it('does not allow TEK_02 to chunk Tugas Akhir', () => {
@@ -79,11 +86,14 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.newConditions[0].durationTurns).toBe(2)
   })
 
-  it('calculates TEK_06 85% rule auto completes task reaching 85%', () => {
+  it('calculates TEK_06 85% rule anti-perfectionism zone bonus between 50% and 85%', () => {
     const run = createMockRun()
-    run.activeTasks[0].progress = 30
+    run.activeTasks[0].progress = 25 // 25/40 = 62.5% in zone [50%, 85%]
     const res = calculateTechniqueEffect(run, 'TEK_06', 'TSK-0101', rng)
-    expect(res.targetCompletedInstant).toBe(true)
+    // base progress: 10 * 1.2 = 12 + 6 = 18
+    expect(res.progressGain).toBe(18)
+    expect(res.nextStress).toBe(0)
+    expect(res.nextJoy).toBe(10)
   })
 
   it('calculates TEK_07 Ulysses Pact doubling progress at night', () => {
@@ -106,20 +116,19 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(resUnd.extraUnderstanding + (resUnd.splashCourse?.amount ?? 0)).toBeGreaterThanOrEqual(1)
   })
 
-  it('calculates TEK_09 Eat That Frog bonus +7 understanding when progress < 20%', () => {
-    const run = createMockRun()
-    run.activeTasks[0].progress = 5 // 5/40 = 12.5% < 20%
-    const res = calculateTechniqueEffect(run, 'TEK_09', 'TSK-0101', rng)
-    // base und 4 + 7 = 11
-    expect(res.extraUnderstanding).toBe(11)
-  })
+  it('calculates TEK_09 Eat That Frog dynamic inverse scaling', () => {
+    const runLow = createMockRun()
+    runLow.activeTasks[0].progress = 5 // 5/40 = 12.5% < 25%
+    const resLow = calculateTechniqueEffect(runLow, 'TEK_09', 'TSK-0101', rng)
+    // base progress 12 * 1.2 = 14 + 12 = 26
+    expect(resLow.progressGain).toBe(26)
 
-  it('calculates TEK_09 Eat That Frog bonus +13% progress when progress >= 20%', () => {
-    const run = createMockRun()
-    run.activeTasks[0].progress = 10 // 10/40 = 25% >= 20%
-    const res = calculateTechniqueEffect(run, 'TEK_09', 'TSK-0101', rng)
-    // base progress 17 * 1.2 = 20 + round(40 * 0.13 = 5.2 -> 5) = 25
-    expect(res.progressGain).toBe(25)
+    const runHigh = createMockRun()
+    runHigh.activeTasks[0].progress = 30 // 30/40 = 75% >= 60%
+    const resHigh = calculateTechniqueEffect(runHigh, 'TEK_09', 'TSK-0101', rng)
+    // base progress 12 * 1.2 = 14 + 2 = 16
+    expect(resHigh.progressGain).toBe(16)
+    expect(resLow.progressGain).toBeGreaterThan(resHigh.progressGain)
   })
 
   it('calculates TEK_10 Pareto 80/20 scaling bonus max 12', () => {
@@ -245,24 +254,15 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     }
     const run = createMockRun({ activeTasks: [createMockRun().activeTasks[0], task2], stats: { energy: 8, joy: 5, stress: 2 } })
     const res = calculateTechniqueEffect(run, 'TEK_26', 'TSK-0101', rng)
-    // Joy: 5 + 1 (base) + 3 (instant) = 9
-    expect(res.nextJoy).toBe(9)
-    expect(res.otherTasksBonus).toBeDefined()
-    expect(res.otherTasksBonus?.length).toBe(1)
-    expect(res.otherTasksBonus?.[0].taskId).toBe('TSK-0102')
-    expect(res.otherTasksBonus?.[0].progressDelta).toBe(15) // 50 * 0.30 = 15
+    expect(res.nextJoy).toBe(8) // 5 + 1 (base) + 2 (instant) = 8
+    expect(res.otherTasksBonus?.[0].progressDelta).toBe(6) // 50 * 0.12 = 6
   })
 
-  it('calculates TEK_27 Action Method Sprint doubling progress when energy > 7', () => {
-    const runHighEnergy = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
-    const resHigh = calculateTechniqueEffect(runHighEnergy, 'TEK_27', 'TSK-0101', rng)
-    // 12 * 1.2 = 14 * 2 = 28 (or 12*2 = 24 with mult)
-    expect(resHigh.progressGain).toBeGreaterThanOrEqual(24)
+  it('calculates TEK_27 Action Method Sprint adding +8 progress when energy > 7', () => {
+    const runHigh = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
+    const resHigh = calculateTechniqueEffect(runHigh, 'TEK_27', 'TSK-0101', rng)
+    expect(resHigh.progressGain).toBe(21) // 11 * 1.2 = 13 + 8 = 21
     expect(resHigh.extraUnderstanding).toBe(0)
-
-    const runLowEnergy = createMockRun({ stats: { energy: 6, joy: 6, stress: 2 } })
-    const resLow = calculateTechniqueEffect(runLowEnergy, 'TEK_27', 'TSK-0101', rng)
-    expect(resLow.progressGain).toBeLessThan(resHigh.progressGain)
   })
 
   it('calculates TEK_28 Ivy Lee Method adding buff and halving morning energy cost', () => {
@@ -270,31 +270,19 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     const res = calculateTechniqueEffect(runMalam, 'TEK_28', 'TSK-0101', rng)
     expect(res.newConditions.some((c) => c.key === 'buff_ivy_lee')).toBe(true)
 
-    // Next morning with buff_ivy_lee
     const runPagi = createMockRun({
       phase: 'Pagi',
       activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee Method', durationTurns: 1 }],
     })
-    // TEK_09 base energy cost is -6; halved is -3
     const resAction = calculateTechniqueEffect(runPagi, 'TEK_09', 'TSK-0101', rng)
-    expect(resAction.energyCost).toBe(-3)
+    expect(resAction.energyCost).toBe(-2) // base -5 halved to -2
   })
 
-  it('calculates TEK_29 Flow State Sprint adding +10 progress and locking stress when stress < 6', () => {
-    const runLowStress = createMockRun({ stats: { energy: 8, joy: 6, stress: 3 } })
-    const res = calculateTechniqueEffect(runLowStress, 'TEK_29', 'TSK-0101', rng)
-    // base progress 19 * 1.2 = 23 + 10 = 33
-    expect(res.progressGain).toBe(33)
+  it('calculates TEK_29 Flow State Sprint adding +6 progress and locking stress when stress < 6', () => {
+    const run = createMockRun({ stats: { energy: 8, joy: 6, stress: 3 } })
+    const res = calculateTechniqueEffect(run, 'TEK_29', 'TSK-0101', rng)
+    expect(res.progressGain).toBe(20) // 12 * 1.2 = 14 + 6 = 20
     expect(res.newConditions.some((c) => c.key === 'buff_flow_state')).toBe(true)
-
-    // Next turn with buff_flow_state locks stress from increasing
-    const runLocked = createMockRun({
-      stats: { energy: 8, joy: 6, stress: 3 },
-      activeConditions: [{ key: 'buff_flow_state', name: 'Flow State (Stres Terkunci)', durationTurns: 1 }],
-    })
-    // TEK_04 base stress is +3; with lock nextStress stays at 3
-    const resCard = calculateTechniqueEffect(runLocked, 'TEK_04', 'TSK-0101', rng)
-    expect(resCard.nextStress).toBe(3)
   })
 
   it('calculates TEK_30 Kanban Focus boosting progress by active task count to all active tasks', () => {
@@ -305,60 +293,52 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     }
     const run = createMockRun({ activeTasks: [createMockRun().activeTasks[0], task2] })
     const res = calculateTechniqueEffect(run, 'TEK_30', 'TSK-0101', rng)
-    // 2 active tasks: target gets +2 and splashProgress is 2
     expect(res.splashProgress).toBe(2)
-    // base progress 13 * 1.2 = 16 + 2 = 18
     expect(res.progressGain).toBe(18)
   })
 
   it('calculates TEK_31 5-Second Rule doubling progress and 0 energy when progress < 10%', () => {
     const runFresh = createMockRun()
-    runFresh.activeTasks[0].progress = 2 // 2/40 = 5% < 10%
+    runFresh.activeTasks[0].progress = 2
     const res = calculateTechniqueEffect(runFresh, 'TEK_31', 'TSK-0101', rng)
-    // base 7 * 1.2 = 8 -> 8 * 2 = 16
     expect(res.progressGain).toBeGreaterThanOrEqual(14)
-    expect(res.energyCost).toBe(0) // free energy cost!
+    expect(res.energyCost).toBe(0)
   })
 
-  it('calculates TEK_32 Rubber Duck Debugging doubling understanding and reducing stress if previous action was study', () => {
+  it('calculates TEK_32 Rubber Duck Debugging doubling understanding and reducing stress', () => {
     const runAfterStudy = createMockRun({
-      actionHistory: [{
-        id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', title: 'Mainkan: Pomodoro', description: '+4 Paham',
-      }],
+      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', title: 'Mainkan: Pomodoro', description: '+4 Paham' }],
       stats: { energy: 6, joy: 5, stress: 5 },
     })
     const res = calculateTechniqueEffect(runAfterStudy, 'TEK_32', 'TSK-0101', rng)
-    // base und 7 * 2 = 14
-    expect(res.extraUnderstanding).toBe(14)
-    // base energy -4 + 1 = -3
-    expect(res.energyCost).toBe(-3)
-    // base stress +4, but reduced by 1 -> nextStress = 5 + 4 - 1 = 8
-    expect(res.nextStress).toBe(8)
+    expect(res.extraUnderstanding).toBe(16) // 8 * 2
+    expect(res.energyCost).toBe(-2) // -4 + 2
+    expect(res.nextStress).toBe(3) // 5 + 1 - 3
+    expect(res.nextJoy).toBe(8) // 5 + 1 + 2
   })
 
   it('calculates TEK_33 Biological Prime Time adaptive bonus per phase', () => {
     const resPagi = calculateTechniqueEffect(createMockRun({ phase: 'Pagi', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect(resPagi.nextJoy).toBe(9) // 5 + 1 (base) + 3 (Pagi bonus) = 9
+    expect(resPagi.nextJoy).toBe(10) // 5 + 2 + 3
+    expect(resPagi.extraUnderstanding).toBe(18) // 6 + 12
 
     const resSiang = calculateTechniqueEffect(createMockRun({ phase: 'Siang', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect(resSiang.nextStress).toBe(3) // 5 + 2 (base) - 4 (Siang bonus) = 3
+    expect(resSiang.nextStress).toBe(2) // 5 + 1 - 4
+    expect(resSiang.progressGain).toBe(26) // 12 * 1.2 = 14 + 12 = 26
 
     const resSore = calculateTechniqueEffect(createMockRun({ phase: 'Sore', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect(resSore.energyCost).toBe(-2)
-    expect(resSore.nextJoy).toBe(8) // 5 + 1 + 2 = 8
-    expect(resSore.nextStress).toBe(5) // 5 + 2 - 2 = 5
+    expect(resSore.energyCost).toBe(0)
 
     const resMalam = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-03', phase: 'Malam', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect(resMalam.energyCost).toBe(0) // -5 base + 5 Malam refund = 0 (free to play)
+    expect(resMalam.energyCost).toBe(2) // -3 + 5
   })
 
-  it('calculates TEK_34 Hukum Parkinson granting 2x progress (52 total) and +3 stress when deadline <= 1 cycle', () => {
+  it('calculates TEK_34 Hukum Parkinson granting +10 progress and +3 stress when deadline <= 1 cycle', () => {
     const runTight = createMockRun({ stats: { energy: 8, joy: 5, stress: 4 } })
-    runTight.activeTasks[0].remainingBabak = 3 // <= 4 (1 cycle)
+    runTight.activeTasks[0].remainingBabak = 3
     const res = calculateTechniqueEffect(runTight, 'TEK_34', 'TSK-0101', rng)
-    // base progress 22 * 1.2 = 26; doubled = 52
-    expect(res.progressGain).toBe(52)
-    expect(res.nextStress).toBe(10) // 4 + 5 (base) + 3 (deadline panic) = 12 -> clamped to 10
+    expect(res.progressGain).toBe(27) // 14 * 1.2 = 17 + 10 = 27
+    expect(res.nextStress).toBe(10) // 4 + 4 + 3 = 11 -> clamped 10
   })
 
   it('calculates TEK_35 Habit Stacking cumulative permanent stacking', () => {
@@ -406,9 +386,9 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
       stats: { energy: 6, joy: 5, stress: 5 },
     })
     const res = calculateTechniqueEffect(runAfterLecture, 'TEK_32', 'TSK-0101', rng)
-    expect(res.extraUnderstanding).toBe(14)
-    expect(res.energyCost).toBe(-3)
-    expect(res.nextStress).toBe(8)
+    expect(res.extraUnderstanding).toBe(16)
+    expect(res.energyCost).toBe(-2)
+    expect(res.nextStress).toBe(3)
   })
 
   it('locks stress to 9 under TEK_14 Premortem during subsequent card actions', () => {

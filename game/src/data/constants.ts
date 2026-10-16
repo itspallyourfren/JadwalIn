@@ -36,7 +36,7 @@ export const LIFESPAN_BABAK_BY_SCALE: Record<TaskScale, number> = {
   'Tugas Akhir': 64, // s/d Cycle 16 Malam
 }
 
-export const MENTAL_BURDEN_THRESHOLD = 10
+export const MENTAL_BURDEN_THRESHOLD = 6
 export const HIGH_STRESS_THRESHOLD = 8
 export const CLUTCH_SUBMIT_THRESHOLD = 85
 export const ABSENCE_TOLERANCE = 1

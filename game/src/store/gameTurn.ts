@@ -50,7 +50,11 @@ export const applyTechniqueToRun = (
         const newProg = res.targetCompletedInstant
           ? Math.max(t.targetProgress, t.progress + res.progressGain)
           : t.progress + res.progressGain
-        return { ...t, progress: newProg }
+        const touchedDelay =
+          t.progress === 0 && newProg > 0
+            ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
+            : t.firstTouchedDelayBabak
+        return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
       let extra = 0
       if (res.splashProgress && t.status === 'ACTIVE') {
@@ -61,7 +65,11 @@ export const applyTechniqueToRun = (
       }
       if (extra > 0) {
         const newProg = t.progress + extra
-        return { ...t, progress: newProg }
+        const touchedDelay =
+          t.progress === 0 && newProg > 0
+            ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
+            : t.firstTouchedDelayBabak
+        return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
       return t
     })
@@ -112,6 +120,7 @@ export const applyTechniqueToRun = (
         prevProgress: targetTask.progress,
         newProgress: updatedTarget.progress,
         targetProgress: targetTask.targetProgress,
+        remainingBabak: targetTask.remainingBabak,
       })
     }
   }
@@ -126,6 +135,7 @@ export const applyTechniqueToRun = (
           prevProgress: orig.progress,
           newProgress: upd.progress,
           targetProgress: orig.targetProgress,
+          remainingBabak: orig.remainingBabak,
         })
       }
     })
@@ -210,6 +220,7 @@ export const applyTechniqueToRun = (
     cycle: run.cycle,
     phase: run.phase,
     type: 'CARD' as const,
+    techniqueId,
     title: `Mainkan: ${tek.name}`,
     description: desc,
     deltaStats: {
@@ -417,6 +428,7 @@ export const decrementTasksCountdown = (
         remaining = Math.min(remaining, semesterRemaining)
       }
     }
+    const unstarted = t.progress === 0 ? (t.unstartedBabakCount ?? 0) + step : (t.unstartedBabakCount ?? 0)
     if (remaining <= 0) {
       const isClutchValid = t.scale === 'Tugas Akhir' && t.progress >= 85
       if (t.progress >= t.targetProgress || isClutchValid) {
@@ -425,11 +437,12 @@ export const decrementTasksCountdown = (
           remainingBabak: 0,
           status: 'COMPLETED' as const,
           submittedProgress: t.progress,
+          unstartedBabakCount: unstarted,
         }
       }
-      return { ...t, remainingBabak: 0, status: 'EXPIRED' as const }
+      return { ...t, remainingBabak: 0, status: 'EXPIRED' as const, unstartedBabakCount: unstarted }
     }
-    return { ...t, remainingBabak: remaining }
+    return { ...t, remainingBabak: remaining, unstartedBabakCount: unstarted }
   })
 }
 

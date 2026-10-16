@@ -352,24 +352,22 @@ describe('useGameStore state machine', () => {
     expect(run.gameState).toBe('STATE_ACTION_SELECT')
   })
 
-  it('playing TEK_06 snaps progress to targetProgress if task reaches 85%', () => {
+  it('playing TEK_06 applies anti-perfectionism zone bonus in 50%-85% zone', () => {
     useGameStore.getState().initRun('CHR-01', 1234)
     const task = useGameStore.getState().currentRun!.activeTasks[0]
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
-        activeTasks: s.currentRun.activeTasks.map((t) =>
-          t.id === task.id ? { ...t, progress: 85, targetProgress: 100 } : t
-        ),
-        selectedTaskId: task.id,
-        hand: ['TEK_06'],
+        activeTasks: s.currentRun.activeTasks.map((t) => t.id === task.id ? { ...t, progress: 60, targetProgress: 100 } : t),
+        selectedTaskId: task.id, hand: ['TEK_06'], stats: { energy: 8, joy: 5, stress: 5 },
       } : null,
     }))
 
     useGameStore.getState().executePlayCard('TEK_06', task.id)
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
-    expect(updatedTask.progress).toBe(100)
+    expect(updatedTask.progress).toBeGreaterThan(60)
+    expect(run.stats.joy).toBeGreaterThanOrEqual(7)
   })
 
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {

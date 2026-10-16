@@ -230,7 +230,12 @@ export const applyCampusEventChoice = (
 ): ActiveRunState => {
   const hasPremortem = (run.activeConditions ?? []).some((c) => c.key === 'buff_premortem')
   const hasFlowState = (run.activeConditions ?? []).some((c) => c.key === 'buff_flow_state')
-  let nextStress = clampStat(run.stats.stress + choice.stress)
+  const hasWoop = (run.activeConditions ?? []).some((c) => c.key === 'buff_woop')
+  let stressGain = choice.stress
+  if (hasWoop && stressGain > 1) {
+    stressGain = 1
+  }
+  let nextStress = clampStat(run.stats.stress + stressGain)
   if (hasFlowState && nextStress > run.stats.stress) nextStress = run.stats.stress
   if (hasPremortem) nextStress = 9
 
@@ -253,7 +258,11 @@ export const applyCampusEventChoice = (
     updatedTasks = run.activeTasks.map((t) => {
       if (t.id === targetTask.id) {
         const nextProg = Math.max(0, Math.min(maxCap, t.progress + choice.progress))
-        return { ...t, progress: nextProg }
+        const touchedDelay =
+          t.progress === 0 && nextProg > 0
+            ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
+            : t.firstTouchedDelayBabak
+        return { ...t, progress: nextProg, firstTouchedDelayBabak: touchedDelay }
       }
       return t
     })

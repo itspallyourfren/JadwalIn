@@ -2,6 +2,10 @@
 node_modules/
 **/node_modules/
 
+# Cloudflare & Wrangler
+.wrangler/
+.mf/
+
 # Prototype build output (keep production/ as standalone release bundle)
 prototype/dist/
 dist/

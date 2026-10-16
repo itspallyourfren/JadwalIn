@@ -1,0 +1,143 @@
+# Jadwal-In! — Master Implementation Plan
+
+**Arsitektur:** Pure Engine + Zustand Persist State Machine + 16:9 Anime UI  
+**Target File Limit:** Maksimal 500 baris per file (Prinsip YAGNI)  
+**Prinsip Kerja:** TDD Red-Green (Engine First) -> Store Integration -> Visual UI Layer -> Polish  
+
+---
+
+## Dependency Graph Tugas
+
+```mermaid
+flowchart TD
+    subgraph Phase1 [Fase 1: Setup Proyek, Data & Engine]
+        T1_1[1.1 Inisialisasi Vite + React + Tailwind + Vitest] --> T1_2[1.2 Sync Script: Sheet to JSON Data Pipeline]
+        T1_2 --> T1_3[1.3 Types & Constants Definition (Lifespans, Scores, Modifiers)]
+        T1_3 --> T1_4[1.4 Engine: Seeded RNG Mulberry32]
+        T1_4 --> T1_5[1.5 Engine: Formula, Clamping & Transisi Harian Malam-ke-Pagi]
+        T1_5 --> T1_6[1.6 Engine: Deck Cycle, Reshuffle & Priority Cards]
+        T1_6 --> T1_7[1.7 Engine: Weighted Grade, Mental Modifiers, GPA & Skor Akhir]
+        T1_7 --> T1_8[1.8 Engine: 10 Ending Hierarchy Resolver]
+    end
+
+    subgraph Phase2 [Fase 2: State Machine & Zustand Stores]
+        T1_8 --> T2_1[2.1 useSettingsStore dengan Persist & Audio Controls]
+        T1_8 --> T2_2[2.2 useGameStore Architecture & Granular Ironman Persist]
+        T2_2 --> T2_3[2.3 State Machine Actions: Inisialisasi Karakter (6-9 Tugas & Lifespan)]
+        T2_3 --> T2_4[2.4 State Machine Actions: Phase Turn Draw, Card Play & Task Countdown]
+        T2_4 --> T2_5[2.5 State Machine Actions: Lecture Attended / Bolos (Kuota Toleransi 1x)]
+        T2_5 --> T2_6[2.6 State Machine Actions: 10 Campus Event Resolution]
+        T2_6 --> T2_7[2.7 State Machine Actions: Night Transition, Cycle Increment & Ending Climax]
+    end
+
+    subgraph Phase3 [Fase 3: Stage 16:9 & Komponen Game Reusable]
+        T2_7 --> T3_1[3.1 Fixed 16:9 Stage Container & Index CSS Theme Tokens]
+        T3_1 --> T3_2[3.2 Motion Presets & Game Typography]
+        T3_2 --> T3_3[3.3 Stat Gauges: Energi, Joy, Stres, Beban Mental]
+        T3_3 --> T3_4[3.4 Physical Card Component: Technique, Rest, Lecture]
+        T3_4 --> T3_5[3.5 Procedural Web Audio Synth & Audio Player]
+    end
+
+    subgraph Phase4 [Fase 4: Layar Permainan (Screens) & Modul]
+        T3_5 --> T4_1[4.1 PG-01 Main Menu Screen]
+        T4_1 --> T4_2[4.2 PG-02 Character Select Screen]
+        T4_2 --> T4_3[4.3 PG-03 Gameplay Study Desk Screen]
+        T4_3 --> T4_4[4.4 PG-04 Collapsible Academic Sidebar Drawer]
+        T4_4 --> T4_5[4.5 PG-05 Card Drafting Modal & PG-06 Thinning Modal]
+        T4_5 --> T4_6[4.6 PG-07 Campus Event Modal & PG-08 Lecture Banner]
+        T4_6 --> T4_7[4.7 PG-09 Audio Settings Modal & PG-10 Pause Menu]
+        T4_7 --> T4_8[4.8 PG-11 Ending Screen & KHS Transcript Cinematic]
+        T4_8 --> T4_9[4.9 POP-01 s.d. POP-07 Pop-up Catalog Integration]
+    end
+
+    subgraph Phase5 [Fase 5: Verifikasi, QA & Polish]
+        T4_9 --> T5_1[5.1 TypeScript Strict Audit & File Size Gatekeeper (<200 lines)]
+        T5_1 --> T5_2[5.2 Vitest Engine Full Suite Run]
+        T5_2 --> T5_3[5.3 Full Playthrough Smoke Test: Prolog to Graduation/Burnout]
+    end
+```
+
+---
+
+## Rincian Paket Kerja Atomik
+
+### Paket 1: Engine Murni & Pipeline Data
+
+- **1.1 Setup Project:** Konfigurasi `package.json`, Vite, TypeScript, Tailwind v4, Vitest.
+- **1.2 Data Sync Script:** `scripts/sync-sheet.ts` membaca `sheet.xlsx` $\rightarrow$ mengekstrak ke `src/data/*.json` dengan konversi teks angka bersih.
+- **1.3 Types & Constants:** `src/data/types.ts` dan `src/data/constants.ts` sesuai glossary (durasi lifespan tugas, starting stats karakter, bobot skor akhir).
+- **1.4 RNG:** `src/engine/rng.ts` dan `src/engine/rng.test.ts` (Mulberry32 PRNG).
+- **1.5 Formula:** `src/engine/formula.ts` dan `src/engine/formula.test.ts` (clamp, multiplier pemahaman, penalti stres, kalkulasi transisi malam-ke-pagi).
+- **1.6 Deck:** `src/engine/deck.ts` dan `src/engine/deck.test.ts` (draw 3 kartu, auto-reshuffle, priority cards, exhaust handling).
+- **1.7 Grade & Score:** `src/engine/grade.ts` dan `src/engine/grade.test.ts` (weighted roll grade, confidence boost Joy>7, penalti stres $\ge 8$, The 85% rule penalty, IPK, dan formula skor total run).
+- **1.8 Ending Resolver:** `src/engine/ending.ts` dan `src/engine/ending.test.ts` (hierarki 10 ending).
+
+### Paket 2: Zustand Stores & State Machine
+
+- **2.1 useSettingsStore:** Volume sliders, dynamic ducking toggle, ambience presets, persist key `jadwalin-settings`.
+- **2.2 useGameStore:** Persist key `jadwalin-run`, granular auto-save, struktur `currentRun` dan `archive`.
+- **2.3 Actions Setup:** Inisialisasi karakter (starting stat individual), RNG task pool (6-9 tugas ber-lifespan), starter deck 7 kartu.
+- **2.4 Actions Turn:** Draw 3 hand, play card, countdown lifespan tugas, evaluasi tugas gugur jika expired, quick rest, reroll hand.
+- **2.5 Actions Kuliah:** Slot kartu kuliah wajib di meja, attend vs bolos, kuota toleransi 1x (bolos $\ge 2\times \rightarrow$ END_09).
+- **2.6 Actions Event & Climax:** Event trigger EVT_01..10, transisi harian malam-ke-pagi, chapter transitions (Cycle 4, 8, 12), finale (Cycle 16), rolling KHS evaluation.
+
+### Paket 3: Visual Foundation & Anime Game Components
+
+- **3.1 Stage 16:9:** `src/components/StageContainer.tsx` dengan letterbox background & border anime.
+- **3.2 Tokens & CSS:** `@theme` tokens di `src/index.css` (warna stat, frame rarity, font display).
+- **3.3 Stat Gauges:** `src/components/StatGauge.tsx` bersegmen tebal dan floating number indicators.
+- **3.4 Physical Cards:** `src/components/CardView.tsx` dengan rarity frame, energy cost badge, hover lift + tilt.
+- **3.5 Audio Synth:** `src/components/AudioPlayer.tsx` Web Audio API procedural sound fallback.
+
+### Paket 4: Layar & Modul Interaktif (PG-01 s.d. PG-11)
+
+- **4.1 Main Menu (PG-01):** Layar utama, tombol mulai/lanjut/pengaturan/arsip.
+- **4.2 Karakter & Setup (PG-02):** Carousel 6 karakter MBTI, preview trait, jadwal dan SKS.
+- **4.3 Meja Belajar (PG-03):** Persistent HUD meja belajar, kalender babak, 3 kartu playable di tangan.
+- **4.4 Academic Sidebar (PG-04):** Drawer kanan 300ms, Shared Pool radial gauge, countdown timer tugas bar, tombol 85% rule & drop tugas.
+- **4.5 Drafting & Thinning (PG-05 & PG-06):** Modal 3 kartu baru (cycle genap) & modal buang kartu (tiap chapter).
+- **4.6 Event & Kuliah (PG-07 & PG-08):** Dialog naratif event kampus & banner transisi kuliah pasif.
+- **4.7 Audio Settings & Pause (PG-09 & PG-10):** Modal volume audio & pause quick menu (Esc key).
+- **4.8 Ending Screen (PG-11):** Transkrip KHS, rolling grade dramatis, IPK, skor run, epilog narasi & tombol kembali.
+
+### Paket 8: Balancing & Update Kartu Teknik (TEK_01 - TEK_35) dan Pool Istirahat (IST_01 - IST_08)
+
+- **8.1 Data Pipeline Update:** Sinkronisasi master data `live_teknik.csv` (35 kartu) dan `live_istirahat.csv` (8 rest) ke dalam `sheet_dump.json` dan `src/data/*.json`.
+- **8.2 Asset Mapping Fallback:** Registrasi 11 kartu baru ke visual asset mapping tanpa broken link.
+- **8.3 TDD Engine Tests:** Test suite Vitest komprehensif untuk seluruh perubahan formula lama dan 11 mekanik kartu baru.
+- **8.4 Engine Logic Implementation:** Implementasi pure function di `src/engine/technique.ts` dan `src/engine/rest.ts`.
+- **8.5 Store & State Integration:** Penanganan buff berkelanjutan, splash progress tugas, dan stack kumulatif run.
+
+### Paket 11: Mode Tutorial Interaktif (Driver.js UI Tour + Demo 1 Cycle Sandbox)
+
+- **11.1 Asset Pipeline & Main Menu Entry:** Konversi & kompresi `D:\Download\aset jadwalin\button\btn_tutorial.png` ke `prototype/public/assets/menu/btn_tutorial.webp` (525x700, ~120KB). Tambahkan dialog pilihan di tombol [03] "CARA BERMAIN" (Pilihan: Panduan Teks vs Mode Tutorial Interaktif).
+- **11.2 In-Memory Sandbox Store State:** Tambahkan `isTutorialMode` dan `backupRun` di `useGameStore` untuk mengisolasi sesi demo 1 Cycle tanpa menimpa atau merusak save data run aktif di `localStorage`.
+- **11.3 Driver.js Crystal Glass Anime Theme:** Konfigurasi library `driver.js` dengan styling kustom kaca kristal biru, tipografi *Plus Jakarta Sans*, tombol oranye-emas, serta SFX audio terintegrasi.
+- **11.4 8-Step UI Tour:** Implementasi tur visual terarah menyorot Vitals, Waktu, Perkuliahan, Tugas Aktif, Tangan Kartu, Inspektur Kartu, Aksi Cepat/Reroll, dan Edge Dock/Tab.
+- **11.5 Guided Interactive Demo 1 Cycle:** Simulasi babak Pagi s.d. Malam terpandu langkah demi langkah (pilih kartu Pomodoro, pilih tugas target, eksekusi, manajemen istirahat/kuliah siang, penyelesaian tugas sore, dan evaluasi malam).
+- **11.6 Tutorial Completion & Exit Flow:** Modal selebrasi Crystal Glass penyelesaian tutorial ("Kembali ke Menu" atau "Mulai Semester Baru"), serta opsi "Lewati / Keluar Tutorial" kapan saja.
+
+### Paket 12: Anti-Frustration & Game Balance Tweaks (Pilar 1–3)
+
+- **12.1 Pilar 1 Joy Stabilizer:**
+  - `gameActionsHelper.ts`: `applyLectureAttendance` Joy delta disesuaikan dari `-2` ke `-1`.
+  - `formula.ts`: `calcDailyTransition` mempertahankan Joy jika `tookSleepRest === true` (penalti `-1 Joy` hanya untuk begadang).
+  - `constants.ts`: `APATHY_STREAK` dinaikkan dari `4` ke `5` babak.
+- **12.2 Pilar 2 Stress Dampener:**
+  - `constants.ts`: `MENTAL_BURDEN_THRESHOLD` dinaikkan dari `6` ke `7` (memberi ruang saat TA aktif).
+  - `formula.ts`: `calcProgressMultiplier` saat stres 10 disesuaikan ke `0.65x` (dari `0.50x`), dan stres 8-9 ke `0.85x` (dari `0.75x`).
+  - `rest.ts`: Penurunan stres minimal `-2` saat Quick Rest dipilih pada kondisi kritis (Stres ≥ 8).
+- **12.3 Pilar 3 TA Focus & Catch-Up Mechanic:**
+  - `taskSpawn.ts`: Throttling tugas baru jika Tugas Akhir sudah berstatus `ACTIVE` dan pemain memegang ≥3 tugas aktif.
+  - `useGameStore.ts`: Bobot draw kartu darurat `TEK_24` (Exhaust SKS) dinaikkan dari `10%` ke `25%` di Cycle 14–16 jika TA < 85%.
+- **12.4 Verification Suite:**
+  - Vitest regression test di `formula.test.ts`, `taskSpawn.test.ts`, dan `deck.test.ts`.
+  - 10x Headless simulation re-run via `scripts/simulate.ts` untuk memverifikasi rasio kelulusan naik dan `END_08` tereliminasi di early game.
+
+### Paket 5: Quality Gate & Verification
+
+- `npx tsc --noEmit` bersih tanpa kompromi.
+- Semua file kode TypeScript/TSX di bawah batas 500 baris.
+- Seluruh test suite engine Vitest lulus 100%.
+- Save/load ironman terverifikasi mulus saat reload browser.
+

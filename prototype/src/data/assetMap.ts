@@ -1,0 +1,123 @@
+// src/data/assetMap.ts - Asset Mapping Registry for Characters, Cards, and Backgrounds
+import type { CharacterId, TechniqueId } from './types'
+
+export const CHARACTER_ASSETS: Record<
+  CharacterId,
+  {
+    name: string
+    avatar: string
+    sprite: string
+    splash: string
+    bg: string
+    themeColor: string
+    themeBorder: string
+    tintBg: string
+  }
+> = {
+  'CHR-01': {
+    name: 'Raden',
+    avatar: '/assets/char/avatars/avatar_chr_01_raden.webp',
+    sprite: '/assets/char/sprites/sprite_chr_01_raden.webp',
+    splash: '/assets/char/splash/splash_chr_01_raden.webp',
+    bg: '/assets/char/bg/bg_chr_01_raden.webp',
+    themeColor: '#f59e0b',
+    themeBorder: 'border-amber-400/40',
+    tintBg: 'bg-amber-500/10',
+  },
+  'CHR-02': {
+    name: 'Nirmala',
+    avatar: '/assets/char/avatars/avatar_chr_02_nirmala.webp',
+    sprite: '/assets/char/sprites/sprite_chr_02_nirmala.webp',
+    splash: '/assets/char/splash/splash_chr_02_nirmala.webp',
+    bg: '/assets/char/bg/bg_chr_02_nirmala.webp',
+    themeColor: '#6366f1',
+    themeBorder: 'border-indigo-400/40',
+    tintBg: 'bg-indigo-500/10',
+  },
+  'CHR-03': {
+    name: 'Celyn',
+    avatar: '/assets/char/avatars/avatar_chr_03_celyn.webp',
+    sprite: '/assets/char/sprites/sprite_chr_03_celyn.webp',
+    splash: '/assets/char/splash/splash_chr_03_celyn.webp',
+    bg: '/assets/char/bg/bg_chr_03_celyn.webp',
+    themeColor: '#f43f5e',
+    themeBorder: 'border-rose-400/40',
+    tintBg: 'bg-rose-500/10',
+  },
+  'CHR-04': {
+    name: 'Fabian',
+    avatar: '/assets/char/avatars/avatar_chr_04_fabian.webp',
+    sprite: '/assets/char/sprites/sprite_chr_04_fabian.webp',
+    splash: '/assets/char/splash/splash_chr_04_fabian.webp',
+    bg: '/assets/char/bg/bg_chr_04_fabian.webp',
+    themeColor: '#10b981',
+    themeBorder: 'border-emerald-400/40',
+    tintBg: 'bg-emerald-500/10',
+  },
+  'CHR-05': {
+    name: 'Divan',
+    avatar: '/assets/char/avatars/avatar_chr_05_divan.webp',
+    sprite: '/assets/char/sprites/sprite_chr_05_divan.webp',
+    splash: '/assets/char/splash/splash_chr_05_divan.webp',
+    bg: '/assets/char/bg/bg_chr_05_divan.webp',
+    themeColor: '#0ea5e9',
+    themeBorder: 'border-sky-400/40',
+    tintBg: 'bg-sky-500/10',
+  },
+  'CHR-06': {
+    name: 'Sheva',
+    avatar: '/assets/char/avatars/avatar_chr_06_sheva.webp',
+    sprite: '/assets/char/sprites/sprite_chr_06_sheva.webp',
+    splash: '/assets/char/splash/splash_chr_06_sheva.webp',
+    bg: '/assets/char/bg/bg_chr_06_sheva.webp',
+    themeColor: '#e11d48',
+    themeBorder: 'border-rose-500/40',
+    tintBg: 'bg-rose-950/20',
+  },
+}
+
+export const CARD_ASSETS: Record<TechniqueId, string> = {
+  TEK_01: '/assets/cards/tek_01_pomodoro.webp',
+  TEK_02: '/assets/cards/tek_02_task_chunking.webp',
+  TEK_03: '/assets/cards/tek_03_temptation_bundling.webp',
+  TEK_04: '/assets/cards/tek_04_zeigarnik.webp',
+  TEK_05: '/assets/cards/tek_05_seinfeld.webp',
+  TEK_06: '/assets/cards/tek_06_85_rule.webp',
+  TEK_07: '/assets/cards/tek_07_ulysses.webp',
+  TEK_08: '/assets/cards/tek_08_10_minute.webp',
+  TEK_09: '/assets/cards/tek_09_eat_that_frog.webp',
+  TEK_10: '/assets/cards/tek_10_pareto.webp',
+  TEK_11: '/assets/cards/tek_11_1_3_5.webp',
+  TEK_12: '/assets/cards/tek_12_time_blocking.webp',
+  TEK_13: '/assets/cards/tek_13_woop.webp',
+  TEK_14: '/assets/cards/tek_14_premortem.webp',
+  TEK_15: '/assets/cards/tek_15_feynman.webp',
+  TEK_16: '/assets/cards/tek_16_recall.webp',
+  TEK_17: '/assets/cards/tek_17_sq3r.webp',
+  TEK_18: '/assets/cards/tek_18_blurting.webp',
+  TEK_19: '/assets/cards/tek_19_interleaving.webp',
+  TEK_20: '/assets/cards/tek_20_leitner.webp',
+  TEK_21: '/assets/cards/tek_21_mind_mapping.webp',
+  TEK_22: '/assets/cards/tek_22_dual_coding.webp',
+  TEK_23: '/assets/cards/tek_23_side_hustle.webp',
+  TEK_24: '/assets/cards/tek_24_exhaust.webp',
+  TEK_25: '/assets/cards/tek_25_eisenhower_matrix.webp',
+  TEK_26: '/assets/cards/tek_26_structured_procrastination.webp',
+  TEK_27: '/assets/cards/tek_27_action_method_sprint.webp',
+  TEK_28: '/assets/cards/tek_28_ivy_lee_method.webp',
+  TEK_29: '/assets/cards/tek_29_flow_state_sprint.webp',
+  TEK_30: '/assets/cards/tek_30_kanban_focus.webp',
+  TEK_31: '/assets/cards/tek_31_5_second_rule.webp',
+  TEK_32: '/assets/cards/tek_32_rubber_duck_debugging.webp',
+  TEK_33: '/assets/cards/tek_33_biological_prime_time.webp',
+  TEK_34: '/assets/cards/tek_34_parkinson_law.webp',
+  TEK_35: '/assets/cards/tek_35_habit_stacking.webp',
+}
+
+export function getCharacterAsset(id: CharacterId) {
+  return CHARACTER_ASSETS[id] ?? CHARACTER_ASSETS['CHR-01']
+}
+
+export function getCardAsset(id: TechniqueId): string {
+  return CARD_ASSETS[id] ?? '/assets/cards/tek_01_pomodoro.webp'
+}

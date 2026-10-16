@@ -1,0 +1,119 @@
+# Jadwal-In! — Master Tasks Checklist (todo.md)
+
+## [Fase 1: Setup Proyek, Data Pipeline & Pure Engine]
+
+- [x] 1.1 Inisialisasi Vite + React + TypeScript + Tailwind CSS + Framer Motion + Zustand + Vitest
+- [x] 1.2 Buat skrip sinkronisasi data `scripts/sync-sheet.ts` (Google Sheets / `sheet.xlsx` -> `src/data/*.json`)
+- [x] 1.3 Jalankan sync data & buat `src/data/types.ts` dan `src/data/constants.ts` (termasuk lifespan timer & bobot skor)
+- [x] 1.4 Implementasi `src/engine/rng.ts` (Mulberry32) + unit test `rng.test.ts`
+- [x] 1.5 Implementasi `src/engine/formula.ts` (clampStat, mentalBurden, multiplier pemahaman, penalti stres 0.50x/0.75x, transisi harian malam-ke-pagi) + unit test `formula.test.ts`
+- [x] 1.6 Implementasi `src/engine/deck.ts` (drawHand, reroll, reshuffle, exhaust TEK_24) + unit test `deck.test.ts`
+- [x] 1.7 Implementasi `src/engine/grade.ts` (rollGrade, Confidence Boost Joy>7, penalti stres, calcGpa, calcFinalScore) + unit test `grade.test.ts`
+- [x] 1.8 Implementasi `src/engine/ending.ts` (10 Ending resolver hierarchy) + unit test `ending.test.ts`
+- [x] 1.9 Verifikasi Definition of Done Fase 1: `npx vitest run` 100% lulus
+
+## [Fase 2: Zustand Stores & State Machine]
+
+- [x] 2.1 Buat `src/store/useSettingsStore.ts` (Audio, volume, preset, persist key `jadwalin-settings`)
+- [x] 2.2 Buat `src/store/useGameStore.ts` (State tree: currentRun + archive, persist key `jadwalin-run`)
+- [x] 2.3 Implementasi action `initRun` (Pilih karakter, starting stat individual, undi 6-9 tugas ber-lifespan, starter deck 7 kartu)
+- [x] 2.4 Implementasi action `drawPhaseHand` dan `playTechniqueCard` (Kalkulasi biaya, progres, update countdown lifespan tugas)
+- [x] 2.5 Implementasi action `takeQuickRest` dan `rerollHand`
+- [x] 2.6 Implementasi action `handleLectureAction` (Kartu Kuliah Wajib di hand: Hadir vs Bolos, toleransi 1x, bolos $\ge 2\times \rightarrow$ END_09)
+- [x] 2.7 Implementasi action `advancePhase` & transisi waktu (Pagi -> Siang -> Sore -> Malam)
+- [x] 2.8 Implementasi action `evaluateDayEnd` (Transisi harian malam-ke-pagi: energi +3 atau full 10 tidur, Joy -1, Stres +/- 1, cek burnout streak)
+- [x] 2.9 Implementasi action `resolveFinalRun` (Rolling KHS, kalkulasi IPK, kalkulasi skor akhir run, simpan arsip galeri)
+
+## [Fase 3: Stage 16:9 & Komponen Game Reusable]
+
+- [x] 3.1 Setup design tokens & anime styles di `src/index.css` (@theme colors, fonts, cut corners)
+- [x] 3.2 Buat `src/components/StageContainer.tsx` (Fixed 16:9 1920x1080 letterbox wrapper)
+- [x] 3.3 Buat `src/components/motion.ts` (Shared Framer Motion springs & animations)
+- [x] 3.4 Buat `src/components/StatGauge.tsx` (Segmented gauges untuk Energi, Joy, Stres, Beban Mental)
+- [x] 3.5 Buat `src/components/CardView.tsx` (Fisik kartu anime, rarity border, energy cost badge, tilt)
+- [x] 3.6 Buat `src/components/AudioPlayer.tsx` (Web Audio API procedural synth & ambient audio player)
+
+## [Fase 4: Layar Permainan (Screens) & Modul Interaktif]
+
+- [x] 4.1 Buat `src/screens/MainMenuScreen.tsx` (PG-01: Main menu anime, new run, resume, settings, gallery)
+- [x] 4.2 Buat `src/screens/CharacterSelectScreen.tsx` (PG-02: 6 karakter MBTI carousel & trait detail)
+- [x] 4.3 Buat `src/screens/GameplayScreen.tsx` (PG-03: Meja belajar, kalender babak, 3 kartu playable di tangan, slot kuliah wajib)
+- [x] 4.4 Buat `src/screens/AcademicSidebar.tsx` (PG-04: Drawer 300ms, Shared Pool gauge, tugas countdown bar, drop & 85% rule)
+- [x] 4.5 Buat `src/screens/CardDraftModal.tsx` (PG-05: Drafting kartu baru di cycle genap)
+- [x] 4.6 Buat `src/screens/DeckThinningModal.tsx` (PG-06: Deck management & thinning 1 kartu per chapter)
+- [x] 4.7 Buat `src/screens/CampusEventModal.tsx` (PG-07: Dialog dilema kampus 10 event EVT_01..10 Opsi A vs B)
+- [x] 4.8 Buat `src/screens/LectureBanner.tsx` (PG-08: Transisi sesi kuliah pasif off-cycle)
+- [x] 4.9 Buat `src/screens/AudioSettingsModal.tsx` (PG-09: Modal pengaturan suara & preset suasana)
+- [x] 4.10 Buat `src/screens/PauseMenu.tsx` (PG-10: Quick pause menu via tombol Esc)
+- [x] 4.11 Buat `src/screens/EndingScreen.tsx` (PG-11: Transkrip KHS sinematik, rolling grade, IPK, skor total & epilog)
+- [x] 4.12 Integrasikan pop-up catalog (POP-01 s.d. POP-07) dan transisi (TR-01 s.d. TR-04)
+
+## [Fase 5: Verifikasi, Polish & Definition of Done]
+
+- [x] 5.1 Audit baris kode: Pastikan seluruh file di bawah batas 500 baris (YAGNI, tidak ada over-splitting)
+- [x] 5.2 Jalankan `npx tsc --noEmit` dan pastikan zero error
+- [x] 5.3 Jalankan seluruh test engine Vitest (`npm test`)
+- [x] 5.4 Uji playthrough end-to-end (Prolog s.d. Ending Screen) dan uji reload browser (ironman auto-save)
+
+## [Fase 6: Bug Fixes & Strict Alignment against Master Sheet]
+
+- [x] 6.1 Turn/Action Flow: 1 Aksi per Babak (Kartu / Istirahat), seleksi visual (lift & ring), konfirmasi lewat tombol eksekusi (`EKSEKUSI [NAMA] ▶`), auto-advance babak (Pagi -> Siang -> Sore -> Malam)
+- [x] 6.2 Sistem Istirahat Otomatis: Rest picker manual dihapus, memilih istirahat otomatis menggulir weighted RNG dari `istirahat.json`, menampilkan banner hasil rest (mis. Power Nap bonus Siang, Tidur Nyenyak Malam 1.5x, IST_03 kebablasan skip babak, IST_06 joy fix, distribusi pemahaman acak), dan auto-advance babak
+- [x] 6.3 Progressive Task Spawning: Pengundian 6-8 tugas per run, hanya 2-3 tugas Kecil/Sedang aktif di awal (sisanya `QUEUED`), tugas Besar spawn di Chapter 2 (Cycle 5), Tugas Akhir spawn sesuai arketipe MBTI karakter (Cycle 5 untuk Early Planner, Cycle 9 untuk Deadline Fighter & Penyeimbang), freeze spawn di Chapter 4
+- [x] 6.4 Desktop-Only Stage Guard: Warning responsive bila dibuka pada mobile viewport / portrait (< 768px)
+- [x] 6.5 File limit audit: 100% file di bawah 500 baris (Prinsip YAGNI diutamakan)
+
+## [Fase 7: Implementasi Penuh 24 Kartu Teknik (TEK_01 s/d TEK_24)]
+
+- [x] 7.1 Pure engine `src/engine/technique.ts` (184 baris) menangani seluruh 24 kartu teknik: skill aktif instan (TEK_01, TEK_02, TEK_03, TEK_04, TEK_06, TEK_07, TEK_08, TEK_09, TEK_10, TEK_16, TEK_17, TEK_22, TEK_24) dan pasif durasi (TEK_05, TEK_11, TEK_12, TEK_13, TEK_14, TEK_15, TEK_18, TEK_19, TEK_20, TEK_21, TEK_23)
+- [x] 7.2 Integrasi buff durasi babak ke `activeConditions` di `src/store/gameTurn.ts` & `src/store/useGameStore.ts`
+- [x] 7.3 Unit test suite `src/engine/technique.test.ts` (16 tes unit, 100% pass)
+- [x] 7.4 Zero compiler errors (`npx tsc -b`) dan total 63 vitest tests lolos
+
+## [Fase 8: Balancing & Update Kartu Teknik (TEK_01 - TEK_35) dan Pool Istirahat (IST_01 - IST_08)]
+
+- [x] 8.1 Sinkronisasi data pipeline (`scripts/sync-sheet.ts` & `sheet_dump.json`): Update dataset `teknik.json` (35 kartu) & `istirahat.json` (8 kartu).
+- [x] 8.2 Asset mapping fallback: Daftarkan `TEK_25` s/d `TEK_35` di `src/data/assetMap.ts` dengan mapping ilustrasi yang valid.
+- [x] 8.3 TDD Unit tests (RED): Tambahkan test case untuk rebalancing formula `TEK_01`..`TEK_24`, 11 kartu baru `TEK_25`..`TEK_35`, dan update `IST_02` serta `IST_08`.
+- [x] 8.4 Engine implementation (GREEN): Implementasikan logika efek di `src/engine/technique.ts` dan `src/engine/rest.ts`.
+- [x] 8.5 Store & turn integration: Hubungkan durasi buff, splash progres multi-tugas (`TEK_26`, `TEK_30`), dan permanent run stacking (`TEK_35`).
+- [x] 8.6 Quality Assurance & Verification: Jalankan `npm test` (100% pass) dan `npx tsc --noEmit` (0 error), audit ukuran baris file < 500 baris.
+
+## [Fase 9: Pembaruan Database Tugas Karakter v2.0 (126 Tugas, Closed Single-Draw Pool TA, Rentang Cycle, & Kuota Garansi)]
+
+- [x] 9.1 Sinkronisasi data pipeline (`scripts/sync-sheet.ts` & `sheet_dump.json`): Update 126 tugas di `src/data/tugas_karakter.json` lengkap dengan parsing `spawnRange` (`minCycle`, `maxCycle`) dan `probability`.
+- [x] 9.2 Kontrak tipe `src/data/types.ts`: Tambahkan `TaskProbability`, `TaskSpawnRange`, `RawTaskData`, dan perluas `TaskRunState`.
+- [x] 9.3 Engine TDD `src/engine/taskSpawn.test.ts`: Uji Anti-Double TA (100 iterasi), verifikasi target TA (100/100, 110-115/125-130, 120/150), kuota garansi (>=2 Kecil, >=1 Sedang, >=1 Besar across 50 seed), starter tasks (2-3 aktif di Cycle 1), freeze window (Cycle 14-16), dan penjadwalan deterministik TA per arketipe (Cycle 5, 8, 9).
+- [x] 9.4 Pure engine implementation `src/engine/taskSpawn.ts`: Closed Single-Draw Pool TA berbobot (65%/25%/10%), seleksi tugas reguler berbasis probabilitas + safety-catch kuota garansi, serta penjadwalan arrival bertahap.
+
+## [Fase 10: Pembaruan Database Event Kampus v2.0 (12 Event, Two-Tier Header, Target_Tugas, Status_Khusus Buff/Debuff)]
+
+- [x] 10.1 Sinkronisasi data pipeline (`scripts/sync-sheet.ts` & `sheet_dump.json`): Update 12 event di `src/data/event_kampus.json` dengan two-tier header parsing, konversi numerik `PLUS X`/`MINUS X`/`0.0`, pemetaan `targetScope`, dan `specialStatus`.
+- [x] 10.2 Kontrak tipe `src/data/types.ts`: Tambahkan `EventTargetScope`, perbarui `CampusEventChoice` dan `CampusEventData`.
+- [x] 10.3 Pure engine implementation `src/engine/campusEvent.ts`: Implementasi `rollCampusEvent` dengan peluang chapter `Mekanik_Game` I37:K42 (0.05, 0.07, 0.09, 0.11), `isChapterEligible`, `isPhaseEligible`, serta pure helper `resolveEventTargetTask` dan `parseSpecialStatus`.
+- [x] 10.4 Engine TDD `src/engine/campusEvent.test.ts`: Uji parsing data bersih 12 event, uji peluang chapter, uji filter waktu pemicu dan chapter, uji penargetan `resolveEventTargetTask` untuk seluruh variasi scope, dan uji durasi babak/hari/chapter `parseSpecialStatus`.
+- [x] 10.5 Integrasi store & UI dialog: `CampusEventModal.tsx` & `gameActionsHelper.ts` mendukung resolusi target tugas dinamis, pendaftaran buff/debuff ke `activeConditions`, Zero Phase Cost, dan visual badges terarah.
+- [x] 10.6 Quality Assurance & Verification: `npm test` 130 tests 100% lulus, `npx tsc --noEmit` 0 error, build produksi `npm run build` sukses, dan 0 file > 500 baris.
+
+## [Fase 11: Mode Tutorial Interaktif (Driver.js UI Tour + Demo 1 Cycle Sandbox)]
+
+- [x] 11.1 Asset Pipeline: Konversi & kompresi `D:\Download\aset jadwalin\button\btn_tutorial.png` ke `prototype/public/assets/menu/btn_tutorial.webp` (525x700, format WebP, 127KB).
+- [x] 11.2 Main Menu Entry: Tambahkan modal dialog pilihan di tombol [03] "CARA BERMAIN" (Pilihan: "Baca Panduan Teks" vs "Mulai Tutorial Interaktif").
+- [x] 11.3 Sandbox Store State: Implementasi `startTutorialRun`, `finishTutorialRun`, `quitTutorialRun`, `backupRun`, dan `isTutorialMode` di `useGameStore`.
+- [x] 11.4 Driver.js Crystal Glass Theme: Tambahkan CSS kustom anime glass untuk Driver.js dan SFX integration.
+- [x] 11.5 8-Step UI Tour: Berikan data/id tutorial pada elemen HUD `GameplayScreen` dan integrasikan tur Driver.js.
+- [x] 11.6 Guided Interactive Demo 1 Cycle: Rancang quest step per babak (Pagi -> Siang -> Sore -> Malam) dengan deteksi aksi pemain.
+- [x] 11.7 Tutorial Completion & Exit: Buat `TutorialCompletionModal` dan handler tombol keluar kapan saja.
+- [x] 11.8 Quality Gate: Verifikasi `npx tsc --noEmit` lolos 0 error dan semua file di bawah 500 baris.
+
+## [Fase 12: Anti-Frustration & Game Balance Tweaks (Pilar 1–3)]
+
+- [x] 12.1 Pilar 1 (Joy Stabilizer): Perbarui `applyLectureAttendance` Joy delta `-1` (dari `-2`), pertahankan Joy di `calcDailyTransition` saat transisi malam ke pagi, dan sesuaikan `APATHY_STREAK = 5`.
+- [x] 12.2 Pilar 2 (Stress Dampener): Perbarui `MENTAL_BURDEN_THRESHOLD = 10` (sesuai instruksi user), sesuaikan kurva penalti `calcProgressMultiplier` (0.65x pada stres 10, 0.85x pada stres 8-9), dan pasang *emergency stress floor* min -2 di `quickRest`.
+- [x] 12.3 Pilar 3 (TA Pacing & Catch-Up): Implementasi *arrival task hold* saat TA aktif & ≥3 tugas aktif di `taskSpawn.ts`, dan naikkan peluang `TEK_24` ke 25% di Cycle 14–16.
+- [x] 12.4 Engine Regression & Vitest Suite: Update tes `formula.test.ts`, `taskSpawn.test.ts`, `ending.test.ts`, `gameStore.test.ts` agar selaras dengan angka balancing baru.
+- [x] 12.5 Headless Flash Simulation Re-Run: Jalankan `scripts/simulate.ts` 50x dan buktikan eliminasi `END_08` early-game (0%), penurunan drastis burnout `END_07` (2%), dan simpan `docs/SIMULATION_REPORT_50X.json`.
+- [x] 12.6 Quality Gate: `npm test` 146 tests (100%) pass, `npx tsc --noEmit` 0 error, dan verifikasi file < 500 baris.
+
+
+

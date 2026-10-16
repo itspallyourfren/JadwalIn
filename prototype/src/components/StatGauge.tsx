@@ -59,14 +59,14 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           <span className={`text-sm font-extrabold ${cfg.textColor} leading-none`}>
             {clamped}
           </span>
-          <span className="text-[10px] text-[var(--color-ink-muted)] font-bold">
+          <span className="text-[11px] text-[var(--color-ink-muted)] font-extrabold">
             /{max}
           </span>
           {delta !== undefined && delta !== 0 && (
             <motion.span
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`text-[10px] font-bold ${
+              className={`text-[11px] font-black ${
                 delta > 0
                   ? 'text-[var(--color-understanding)]'
                   : 'text-[var(--color-stress)]'

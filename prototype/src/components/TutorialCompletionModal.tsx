@@ -34,7 +34,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
           </div>
 
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black tracking-widest text-amber-300 uppercase px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-300/40">
+            <span className="text-[11px] font-black tracking-widest text-amber-300 uppercase px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-300/40">
               SIMULASI BERHASIL
             </span>
           </div>

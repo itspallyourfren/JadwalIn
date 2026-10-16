@@ -52,15 +52,15 @@ export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
                 soundManager.playSfx('click');
                 item.action();
               }}
-              className="w-13 h-13 bg-white/5 hover:bg-sky-500/20 border border-sky-400/30 hover:border-amber-400/80 flex flex-col items-center justify-center gap-0.5 text-sky-200 hover:text-white transition-all cursor-pointer group relative shadow-md"
+              className="w-14 h-14 bg-white/5 hover:bg-sky-500/20 border border-sky-400/30 hover:border-amber-400/80 flex flex-col items-center justify-center gap-0.5 text-sky-200 hover:text-white transition-all cursor-pointer group relative shadow-md"
               style={{
                 clipPath: 'polygon(5px 0%, 100% 0%, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0% 100%, 0% 5px)',
               }}
               title={`${item.label} (Shortcut: ${item.key})`}
             >
-              <Icon size={17} className={`group-hover:scale-115 transition-transform ${item.accent}`} />
-              <span className="text-[8px] font-black tracking-widest">{item.label}</span>
-              <span className="absolute -top-1 -right-1 px-1 bg-[#020816] border border-sky-400/60 text-[7px] font-mono text-sky-300 font-extrabold shadow-sm">
+              <Icon size={18} className={`group-hover:scale-115 transition-transform ${item.accent}`} />
+              <span className="text-[11px] font-black tracking-wider leading-none mt-0.5">{item.label}</span>
+              <span className="absolute -top-1 -right-1 px-1 bg-[#020816] border border-sky-400/60 text-[10px] font-mono text-sky-300 font-extrabold shadow-sm">
                 {item.key}
               </span>
             </motion.button>

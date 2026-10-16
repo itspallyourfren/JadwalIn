@@ -78,7 +78,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border border-black flex items-center justify-center text-[7px] font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border border-black flex items-center justify-center text-[9px] font-bold text-white shadow"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -102,7 +102,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   <Info size={13} />
                 </button>
               </div>
-              <p className="text-[10px] text-sky-200/80 font-extrabold tracking-wide mt-1 leading-none">
+              <p className="text-[11px] text-sky-200/90 font-extrabold tracking-wide mt-1 leading-none">
                 {charData?.major ?? 'Mahasiswa'} · <span className="text-amber-300">Chapter {chapter}</span>
               </p>
             </div>
@@ -160,10 +160,10 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   title="Klik untuk memilih tugas yang ingin disematkan"
                 >
                   <Pin size={16} className="text-sky-300 group-hover:text-amber-400 transition-colors" />
-                  <span className="text-[10px] font-black tracking-wider text-sky-200 group-hover:text-white uppercase">
+                  <span className="text-[11px] font-black tracking-wider text-sky-200 group-hover:text-white uppercase">
                     + PIN TUGAS [{slotIndex + 1}]
                   </span>
-                  <span className="text-[8px] font-bold text-sky-300/60">PILIH DARI DOSSIER [TAB]</span>
+                  <span className="text-[11px] font-bold text-sky-300/80">PILIH DARI DOSSIER [TAB]</span>
                 </motion.button>
               );
             }
@@ -210,14 +210,14 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 <div className="flex items-center justify-between gap-1 leading-none">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
-                      className={`text-[9px] font-black uppercase tracking-wider ${
+                      className={`text-[11px] font-black uppercase tracking-wider ${
                         task.scale === 'Tugas Akhir' ? 'text-amber-400' : 'text-sky-300'
                       }`}
                     >
                       {task.scale === 'Tugas Akhir' ? '★ SKRIPSI' : `◆ ${task.scale.toUpperCase()}`}
                     </span>
                     {isSelected && (
-                      <span className="px-1 py-0.5 rounded-none bg-amber-400 text-slate-950 text-[7px] font-black uppercase">
+                      <span className="px-1.5 py-0.5 rounded-none bg-amber-400 text-slate-950 text-[11px] font-black uppercase">
                         AKTIF
                       </span>
                     )}
@@ -239,20 +239,20 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                       const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
                       if (rem <= 2) {
                         return (
-                          <span className="px-1.5 py-0.5 bg-rose-500/40 text-rose-200 border border-rose-400 text-[9px] font-black animate-pulse shrink-0">
+                          <span className="px-1.5 py-0.5 bg-rose-500/40 text-rose-200 border border-rose-400 text-[11px] font-black animate-pulse shrink-0">
                             ⏱ {rem} babak (KRITIS)
                           </span>
                         );
                       }
                       if (rem <= 4) {
                         return (
-                          <span className="px-1.5 py-0.5 bg-amber-500/30 text-amber-200 border border-amber-400 text-[9px] font-black shrink-0">
+                          <span className="px-1.5 py-0.5 bg-amber-500/30 text-amber-200 border border-amber-400 text-[11px] font-black shrink-0">
                             ⏱ {rem} babak (SEGERA)
                           </span>
                         );
                       }
                       return (
-                        <span className="text-[9px] font-extrabold text-sky-200/80 shrink-0">
+                        <span className="text-[11px] font-extrabold text-sky-200/80 shrink-0">
                           ⏱ {rem} babak
                         </span>
                       );
@@ -272,7 +272,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 <div className="space-y-1 mt-0.5">
                   {/* Row 1 (Atas): Pemahaman Matkul */}
                   <div className="space-y-0.5">
-                    <div className="flex justify-between items-center text-[8px] font-bold leading-none">
+                    <div className="flex justify-between items-center text-[11px] font-bold leading-none">
                       <span className="text-sky-200/80 truncate max-w-[130px]">
                         Paham {task.course}:
                       </span>
@@ -292,7 +292,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
 
                   {/* Row 2 (Bawah): Progres Pengerjaan */}
                   <div className="space-y-0.5">
-                    <div className="flex justify-between items-center text-[8px] font-bold leading-none">
+                    <div className="flex justify-between items-center text-[11px] font-bold leading-none">
                       <span className="text-amber-200/80">
                         Progres Tugas:
                       </span>
@@ -331,10 +331,10 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
           title="Buka Academic Dossier Lengkap (Shortcut: TAB)"
         >
           <ListChecks size={20} className="text-amber-400 group-hover:scale-110 transition-transform" />
-          <span className="text-[9px] font-black tracking-wider text-white leading-tight">
+          <span className="text-[11px] font-black tracking-wider text-white leading-tight">
             DOSSIER
           </span>
-          <span className="text-[8px] font-black text-sky-300 px-1.5 py-0.5 bg-sky-950/90 rounded-none border border-sky-400/40">
+          <span className="text-[11px] font-black text-sky-300 px-1.5 py-0.5 bg-sky-950/90 rounded-none border border-sky-400/40">
             [TAB]
           </span>
         </motion.button>
@@ -351,16 +351,16 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
               <span className="text-xs font-black text-white tracking-wide flex items-center gap-2">
                 <span>TUGAS SIAP DIKUMPULKAN:</span>
                 <span className="text-emerald-300">{readyTasks[0].name}</span>
-                <span className="text-[10px] text-white/70">
+                <span className="text-[11px] text-white/80">
                   ({readyTasks[0].progress}/{readyTasks[0].targetProgress})
                 </span>
                 {readyTasks.length > 1 && (
-                  <span className="text-[10px] px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
+                  <span className="text-[11px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
                     +{readyTasks.length - 1} lainnya
                   </span>
                 )}
               </span>
-              <span className="text-[10px] text-emerald-200/70 font-bold">
+              <span className="text-[11px] text-emerald-200/90 font-bold">
                 Klik kumpulkan untuk menyerahkan tugas ke dosen dan mengunci nilai progres.
               </span>
             </div>

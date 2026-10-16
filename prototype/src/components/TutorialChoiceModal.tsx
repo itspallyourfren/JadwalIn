@@ -33,7 +33,7 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
         <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black tracking-widest text-cyan-300 uppercase px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-400/30">
+              <span className="text-[11px] font-black tracking-widest text-cyan-300 uppercase px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-400/30">
                 PANDUAN AKADEMIK
               </span>
               <span className="text-xs text-[var(--color-ink-muted)]">· Mahasiswa Baru</span>
@@ -118,7 +118,7 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
           >
             {/* Recommended Tag */}
             <div className="absolute top-3 right-3 z-20">
-              <span className="text-[9px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md">
+              <span className="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md">
                 DIREKOMENDASIKAN
               </span>
             </div>

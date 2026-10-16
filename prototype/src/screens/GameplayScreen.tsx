@@ -280,7 +280,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             <span className="text-[11px] font-black uppercase tracking-wider text-white mt-1.5 leading-none">
               Reroll
             </span>
-            <span className="text-[10px] font-extrabold text-sky-300 leading-none mt-1">
+            <span className="text-[11px] font-extrabold text-sky-300 leading-none mt-1">
               {run.rerollsLeft}/2 Kuota
             </span>
           </div>
@@ -296,7 +296,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               {/* Specular Sheen Top Line */}
               <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
 
-              <span className="text-[10px] uppercase tracking-widest font-black text-amber-950/80 leading-tight">
+              <span className="text-[11px] uppercase tracking-widest font-black text-amber-950/80 leading-tight">
                 {selectedCard || isRestSelected ? 'AKSI TERPILIH' : 'AKSI DEFAULT'}
               </span>
               <span className="text-sm font-black text-slate-950 truncate max-w-[210px] leading-tight mt-0.5">

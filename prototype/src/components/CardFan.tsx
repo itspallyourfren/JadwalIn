@@ -215,7 +215,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                     <span className="text-xs uppercase tracking-wider font-black text-rose-100 group-hover:text-white drop-shadow">
                       Batal Pilih Kartu
                     </span>
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 group-hover:bg-rose-500/50">
+                    <span className="text-[11px] font-black px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 group-hover:bg-rose-500/50">
                       ESC
                     </span>
                   </div>

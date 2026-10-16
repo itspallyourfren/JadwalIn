@@ -13,9 +13,18 @@ describe('evaluateViewport engine', () => {
     expect(res.isPortrait).toBe(true)
   })
 
-  it('identifies small landscape mobile as SCREEN_TOO_SMALL', () => {
-    // Smartphone in landscape: 844x390 (width < 960 or height < 500)
+  it('approves landscape mobile (844x390) as DESKTOP_READY', () => {
+    // Smartphone in landscape: 844x390 (iPhone 14)
     const res = evaluateViewport(844, 390)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.isPortrait).toBe(false)
+    expect(res.isTooSmall).toBe(false)
+    expect(res.scale).toBeCloseTo(390 / DESIGN_HEIGHT, 4)
+  })
+
+  it('identifies extreme micro landscape window as SCREEN_TOO_SMALL', () => {
+    // Extreme tiny window: 300x150 (< 480x270)
+    const res = evaluateViewport(300, 150)
     expect(res.mode).toBe('SCREEN_TOO_SMALL')
     expect(res.isPortrait).toBe(false)
     expect(res.isTooSmall).toBe(true)

@@ -1,6 +1,7 @@
 import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AudioPlayer } from './components/AudioPlayer'
+import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
 import type { CharacterId } from './data/types'
 import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
@@ -69,6 +70,14 @@ export function App() {
   const initRun = useGameStore((s) => s.initRun)
   const quitToMainMenu = useGameStore((s) => s.quitToMainMenu)
 
+  const [isInitialLoading, setIsInitialLoading] = useState(() => {
+    try {
+      if (typeof window !== 'undefined' && window.location.search.includes('preloader=1')) return true
+      return !sessionStorage.getItem('jadwalin_initial_loaded')
+    } catch {
+      return false
+    }
+  })
   const [isCharSelect, setIsCharSelect] = useState(false)
 
   // Idle prefetching for smoother initial card/board render
@@ -131,6 +140,14 @@ export function App() {
 
   return (
     <StageContainer>
+      <AnimatePresence>
+        {isInitialLoading && (
+          <InitialPreloader
+            onComplete={() => setIsInitialLoading(false)}
+            freeze={typeof window !== 'undefined' && window.location.search.includes('freeze_preloader=1')}
+          />
+        )}
+      </AnimatePresence>
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
         <AnimatePresence mode="wait">

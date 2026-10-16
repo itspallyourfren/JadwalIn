@@ -273,7 +273,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-black tracking-widest text-amber-300 uppercase px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40">
+                    <span className="text-[11px] font-black tracking-widest text-amber-300 uppercase px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40">
                       {guide.stepBadge}
                     </span>
                     <h4 className="text-xs font-black text-white">{guide.title}</h4>
@@ -281,7 +281,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
                   <p className="text-xs text-slate-200 font-semibold mt-1 leading-snug">
                     {guide.instruction}
                   </p>
-                  <p className="text-[10px] text-sky-300/80 font-bold mt-1">
+                  <p className="text-[11px] text-sky-300/90 font-bold mt-1">
                     💡 {guide.tip}
                   </p>
                 </div>

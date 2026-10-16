@@ -83,10 +83,10 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-black uppercase tracking-[0.22em] text-emerald-400 bg-emerald-950/70 px-2 py-0.5 rounded border border-emerald-500/30">
+                    <span className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-400 bg-emerald-950/70 px-2.5 py-0.5 rounded border border-emerald-500/30">
                       HASIL REHAT MAHASISWA
                     </span>
-                    <span className="text-[10px] text-emerald-300/80 font-bold">
+                    <span className="text-[11px] text-emerald-300/80 font-bold">
                       (Informasi)
                     </span>
                   </div>
@@ -148,7 +148,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                 {result.specialEffects.map((eff, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-1.5 text-[10px] text-emerald-300/90 font-semibold"
+                    className="flex items-center gap-1.5 text-[11px] text-emerald-300/90 font-semibold"
                   >
                     <Sparkles size={11} className="text-emerald-400 shrink-0" />
                     <span className="truncate">{eff}</span>
@@ -165,7 +165,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[9px] text-[var(--color-ink-muted)]">
+              <div className="flex items-center justify-between text-[11px] text-[var(--color-ink-muted)]">
                 <span>Tercatat otomatis di Jurnal (L)</span>
                 <span>Klik untuk menutup</span>
               </div>

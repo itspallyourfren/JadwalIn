@@ -27,18 +27,18 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({ task, onAcce
           <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-3">
             <div className="flex items-center gap-2">
               <BellRing size={16} className="text-[var(--color-accent-amber)]" />
-              <span className="text-[10px] font-bold text-[var(--color-accent-amber)] tracking-wider uppercase">
+              <span className="text-[11px] font-bold text-[var(--color-accent-amber)] tracking-wider uppercase">
                 TUGAS BARU TIBA DARI DOSEN
               </span>
             </div>
-            <span className="text-[10px] font-extrabold text-[var(--color-blue-sky)] uppercase">
+            <span className="text-[11px] font-extrabold text-[var(--color-blue-sky)] uppercase">
               SKALA {task.scale}
             </span>
           </div>
 
           {/* Task Title & Course */}
           <div>
-            <span className="text-[10px] text-[var(--color-blue-sky)] uppercase font-extrabold tracking-wider">
+            <span className="text-[11px] text-[var(--color-blue-sky)] uppercase font-extrabold tracking-wider">
               {task.course}
             </span>
             <h2 className="text-xl font-black text-[var(--color-ink)] mt-0.5 leading-snug">
@@ -49,7 +49,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({ task, onAcce
           {/* Requirements Grid */}
           <div className="grid grid-cols-3 gap-2 bg-white/5 border border-white/10 rounded-xl p-3 text-center">
             <div>
-              <span className="block text-[9px] text-[var(--color-ink-muted)] uppercase font-bold">
+              <span className="block text-[11px] text-[var(--color-ink-muted)] uppercase font-bold">
                 Target Progres
               </span>
               <span className="text-xs font-black text-[var(--color-blue-sky)]">
@@ -57,7 +57,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({ task, onAcce
               </span>
             </div>
             <div>
-              <span className="block text-[9px] text-[var(--color-ink-muted)] uppercase font-bold">
+              <span className="block text-[11px] text-[var(--color-ink-muted)] uppercase font-bold">
                 Syarat Paham
               </span>
               <span className="text-xs font-black text-[var(--color-understanding)]">
@@ -65,7 +65,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({ task, onAcce
               </span>
             </div>
             <div>
-              <span className="block text-[9px] text-[var(--color-ink-muted)] uppercase font-bold">
+              <span className="block text-[11px] text-[var(--color-ink-muted)] uppercase font-bold">
                 Batas Waktu
               </span>
               <span className="text-xs font-black text-[var(--color-accent-amber)]">

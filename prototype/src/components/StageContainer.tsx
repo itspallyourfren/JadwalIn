@@ -101,13 +101,13 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           </div>
 
           <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[var(--color-blue-sky)]">
-            KHUSUS KOMPUTER / DESKTOP
+            PERINGATAN RESOLUSI
           </span>
           <h1 className="text-2xl font-black text-white mb-3">
             LAYAR TERLALU KECIL
           </h1>
           <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed mb-5">
-            Layar horizontal saat ini terlalu sempit untuk tata letak HUD meja belajar. Perbesar jendela peramban atau buka melalui PC / Laptop desktop Anda.
+            Jendela layar saat ini terlalu sempit untuk tata letak panggung game. Silakan perbesar jendela atau gunakan resolusi horizontal minimal.
           </p>
           <div className="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-[var(--color-ink-muted)] flex flex-col gap-1 text-left">
             <div className="flex justify-between">
@@ -118,7 +118,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             </div>
             <div className="flex justify-between">
               <span>Batas Minimum:</span>
-              <span className="text-[var(--color-blue-sky)] font-bold">960 × 500 px</span>
+              <span className="text-[var(--color-blue-sky)] font-bold">480 × 270 px</span>
             </div>
           </div>
         </div>

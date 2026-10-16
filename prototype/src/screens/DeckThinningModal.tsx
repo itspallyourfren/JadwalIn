@@ -119,16 +119,16 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                     <h4 className="font-black text-xs text-[var(--color-ink)] truncate">
                       {card.name}
                     </h4>
-                    <div className="flex justify-between text-[10px] text-[var(--color-ink-muted)] font-bold mt-0.5">
+                    <div className="flex justify-between text-[11px] text-[var(--color-ink-muted)] font-bold mt-0.5">
                       <span>⚡{card.energy}</span>
                       <span className="text-[var(--color-accent-amber)]">{card.rarity}</span>
                     </div>
                   </div>
                   <button
                     onClick={() => handleRemoveCard(card.id)}
-                    className="mt-2.5 py-1.5 bg-[var(--color-stress)]/20 hover:bg-[var(--color-stress)]/30 border border-[var(--color-stress)]/40 text-[var(--color-stress)] text-[10px] font-black rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="mt-2.5 py-1.5 bg-[var(--color-stress)]/20 hover:bg-[var(--color-stress)]/30 border border-[var(--color-stress)]/40 text-[var(--color-stress)] text-[11px] font-black rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
-                    <Trash2 size={12} />
+                    <Trash2 size={13} />
                     <span>BUANG PERMANEN</span>
                   </button>
                 </div>

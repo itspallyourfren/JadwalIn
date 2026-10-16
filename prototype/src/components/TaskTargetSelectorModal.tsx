@@ -38,7 +38,7 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
             <div className="flex items-center gap-2.5">
               <Target size={18} className="text-[var(--color-blue-sky)]" />
               <div>
-                <span className="text-[10px] font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
+                <span className="text-[11px] font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
                   TARGET MEJA BELAJAR
                 </span>
                 <h2 className="text-lg font-black text-[var(--color-ink)] mt-0.5">
@@ -80,7 +80,7 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                     }`}
                   >
                     <div className="flex flex-col gap-0.5 truncate mr-2">
-                      <span className="text-[10px] text-[var(--color-accent-amber)] font-extrabold uppercase">
+                      <span className="text-[11px] text-[var(--color-accent-amber)] font-extrabold uppercase">
                         {task.course} · Skala {task.scale}
                       </span>
                       <span className="text-sm font-black text-[var(--color-ink)] truncate">

@@ -128,7 +128,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 <ScrollText size={20} />
               </div>
               <div>
-                <span className="text-[10px] font-black text-amber-400 tracking-widest uppercase">
+                <span className="text-[11px] font-black text-amber-400 tracking-widest uppercase">
                   JURNAL AKADEMIK MAHASISWA
                 </span>
                 <h2 className="text-xl font-black text-[var(--color-ink)] mt-0.5">
@@ -249,7 +249,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`flex items-center gap-1.5 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-md border ${config.bg} ${config.text} ${config.border}`}
+                          className={`flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md border ${config.bg} ${config.text} ${config.border}`}
                         >
                           <IconComponent size={12} />
                           <span>{config.label}</span>
@@ -258,7 +258,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           {item.title}
                         </h4>
                       </div>
-                      <span className="text-[10px] font-extrabold text-amber-300/80 bg-black/30 px-2.5 py-0.5 rounded border border-white/5 whitespace-nowrap">
+                      <span className="text-[11px] font-extrabold text-amber-300/80 bg-black/30 px-2.5 py-0.5 rounded border border-white/5 whitespace-nowrap">
                         HARI {item.cycle} · {item.phase.toUpperCase()}
                       </span>
                     </div>
@@ -321,7 +321,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {/* Section 2: Progress Fluctuations */}
                     {item.deltaProgress && item.deltaProgress.length > 0 && (
                       <div className="flex flex-col gap-2 pt-2 border-t border-white/5">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-indigo-400">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-indigo-400">
                           Fluktuasi Progres Pengerjaan Tugas:
                         </span>
                         {item.deltaProgress.map((p, idx) => {
@@ -343,7 +343,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                                   <span className="font-black text-indigo-300">
                                     {p.delta > 0 ? `▲ +${p.delta}%` : p.delta < 0 ? `▼ ${p.delta}%` : '0%'}
                                   </span>
-                                  <span className="text-[10px] text-indigo-200/70">
+                                  <span className="text-[11px] text-indigo-200/70">
                                     ({p.prevProgress}% → {p.newProgress}% / {p.targetProgress}%)
                                   </span>
                                 </div>
@@ -364,7 +364,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               </div>
 
                               {isComplete && (
-                                <div className="flex items-center gap-1 text-[10px] font-extrabold text-emerald-300">
+                                <div className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-300">
                                   <CheckCircle2 size={12} />
                                   <span>Target Tercapai (100%) · Siap Dikumpulkan!</span>
                                 </div>
@@ -378,7 +378,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {/* Section 3: Understanding Fluctuations */}
                     {item.deltaUnderstanding && item.deltaUnderstanding.length > 0 && (
                       <div className="flex flex-col gap-2 pt-2 border-t border-white/5">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-sky-400">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-sky-400">
                           Fluktuasi Poin Pemahaman Mata Kuliah:
                         </span>
                         {item.deltaUnderstanding.map((u, idx) => {
@@ -399,10 +399,10 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                                   <span className="font-black text-sky-300">
                                     {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} Paham
                                   </span>
-                                  <span className="text-[10px] text-sky-200/70">
+                                  <span className="text-[11px] text-sky-200/70">
                                     ({u.prevUnderstanding} → {u.newUnderstanding}/120)
                                   </span>
-                                  <span className={`text-[10px] font-extrabold ${tier.color}`}>
+                                  <span className={`text-[11px] font-extrabold ${tier.color}`}>
                                     [{tier.label}]
                                   </span>
                                 </div>
@@ -424,7 +424,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {/* Section 4: Special Effects & Buff/Debuff Explanations */}
                     {item.specialEffects && item.specialEffects.length > 0 && (
                       <div className="flex flex-col gap-1.5 pt-2 border-t border-white/5">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
                           Efek Khusus & Kondisi Terpicu:
                         </span>
                         <div className="flex flex-col gap-1">

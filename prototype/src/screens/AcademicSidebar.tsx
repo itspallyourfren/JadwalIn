@@ -141,7 +141,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     <h3 className="text-base font-black text-white leading-tight">
                       DOSSIER AKADEMIK MAHASISWA
                     </h3>
-                    <span className="text-[10px] text-sky-300 font-extrabold tracking-wider">
+                    <span className="text-[11px] text-sky-300 font-extrabold tracking-wider">
                       {charInfo?.name ?? 'Mahasiswa'} · {charInfo?.faculty ?? 'Akademik'} ({charInfo?.major ?? 'Semester 1'})
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     <GraduationCap size={14} />
                     <span>MATA KULIAH ({characterCourses.length}) · PROGRES PEMAHAMAN</span>
                   </span>
-                  <span className="text-[9px] text-sky-300/70 font-bold">
+                  <span className="text-[11px] text-sky-300/80 font-bold">
                     Target Nilai Akhir
                   </span>
                 </div>
@@ -185,36 +185,36 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         <div className="flex items-start justify-between gap-1 mb-1">
                           <div className="min-w-0 flex-1">
                             <h4
-                              className="font-black text-[11px] text-white truncate leading-tight"
+                              className="font-black text-xs text-white truncate leading-tight"
                               title={course.name}
                             >
                               {course.name}
                             </h4>
                             <div className="flex items-center gap-1.5 mt-0.5">
-                              <span className="px-1 py-0.2 bg-sky-950 border border-sky-400/40 text-[8px] font-black text-sky-300">
+                              <span className="px-1.5 py-0.5 bg-sky-950 border border-sky-400/40 text-[11px] font-black text-sky-300">
                                 {course.sks} SKS
                               </span>
-                              <span className="text-[8px] text-sky-200/60 font-bold">
+                              <span className="text-[11px] text-sky-200/80 font-bold">
                                 {course.taskCount > 0 ? `${course.completedCount}/${course.taskCount} tugas` : 'Belum ada tugas'}
                               </span>
                             </div>
                           </div>
 
-                          <span className={`px-1.5 py-0.5 border text-[9px] font-black uppercase tracking-wider shrink-0 flex items-center gap-0.5 ${gradeStyle}`}>
-                            <Award size={10} />
+                          <span className={`px-1.5 py-0.5 border text-[11px] font-black uppercase tracking-wider shrink-0 flex items-center gap-0.5 ${gradeStyle}`}>
+                            <Award size={11} />
                             <span>{course.projectedGrade}</span>
                           </span>
                         </div>
 
                         {/* Bottom: Mini Gauge */}
                         <div className="space-y-0.5">
-                          <div className="flex justify-between text-[8px] font-extrabold leading-none">
+                          <div className="flex justify-between text-[11px] font-extrabold leading-none">
                             <span className="text-slate-400">Poin</span>
                             <span className={isOvercap ? 'text-amber-300 font-black' : 'text-emerald-400 font-black'}>
                               {course.understanding}/120 pt {isOvercap && '★'}
                             </span>
                           </div>
-                          <div className="w-full h-1 bg-black/60 rounded-none overflow-hidden border border-white/10">
+                          <div className="w-full h-1.5 bg-black/60 rounded-none overflow-hidden border border-white/10">
                             <div
                               className={`h-full transition-all duration-300 ${
                                 isOvercap
@@ -243,7 +243,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
                   {/* Compact Mental Burden Chip */}
                   <div
-                    className={`px-2 py-0.5 text-[10px] font-black flex items-center gap-1.5 border ${
+                    className={`px-2 py-0.5 text-[11px] font-black flex items-center gap-1.5 border ${
                       mentalBurden > MENTAL_BURDEN_THRESHOLD
                         ? 'bg-rose-950/80 border-rose-500/70 text-rose-300'
                         : 'bg-[#181a4a]/80 border-purple-400/50 text-purple-200'
@@ -264,7 +264,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                       <button
                         key={sc}
                         onClick={() => setFilterScale(sc)}
-                        className={`px-2.5 py-1 text-[9px] font-black uppercase transition-all whitespace-nowrap cursor-pointer rounded-none border ${
+                        className={`px-2.5 py-1 text-[11px] font-black uppercase transition-all whitespace-nowrap cursor-pointer rounded-none border ${
                           filterScale === sc
                             ? 'bg-sky-400 text-slate-950 border-sky-300 shadow-md'
                             : 'bg-white/5 border-white/10 text-sky-200 hover:bg-white/15 hover:text-white'
@@ -285,7 +285,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     <span className="text-xs font-black uppercase tracking-wider text-sky-200">
                       Belum Ada Tugas Diterima
                     </span>
-                    <span className="text-[10px] text-sky-300/60 font-semibold mt-1 max-w-[280px] leading-relaxed">
+                    <span className="text-[11px] text-sky-300/70 font-semibold mt-1 max-w-[280px] leading-relaxed">
                       Tugas diberikan secara acak oleh dosen pengampu di awal cycle perkuliahan atau setelah tugas sebelumnya selesai dikumpulkan.
                     </span>
                   </div>
@@ -324,7 +324,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
 
               {/* 5. Bottom Footer Bar */}
-              <div className="pt-2 border-t border-white/15 text-center text-[9px] text-sky-300/70 font-bold shrink-0 mt-2">
+              <div className="pt-2 border-t border-white/15 text-center text-[11px] text-sky-300/80 font-bold shrink-0 mt-2">
                 Klik kartu tugas untuk target babak · Gunakan [PIN KE MEJA] untuk pasang ke HUD meja belajar
               </div>
             </GlassPanel>

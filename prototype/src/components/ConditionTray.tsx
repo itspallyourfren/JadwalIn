@@ -144,7 +144,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
             <Icon size={16} />
 
             {item.turns > 0 && (
-              <span className="absolute -bottom-1 -right-1 px-1 bg-black/90 border border-white/20 rounded-full text-[8px] font-black text-[var(--color-accent-amber)] leading-none">
+              <span className="absolute -bottom-1 -right-1 px-1 bg-black/90 border border-white/20 rounded-full text-[9px] font-black text-[var(--color-accent-amber)] leading-none">
                 {item.turns}
               </span>
             )}
@@ -163,7 +163,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
                       {item.meta.title}
                     </span>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider uppercase ${
+                      className={`px-1.5 py-0.5 rounded text-[11px] font-black tracking-wider uppercase ${
                         item.meta.type === 'BUFF'
                           ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-300'
                           : 'bg-rose-500/25 border border-rose-400/50 text-rose-300'

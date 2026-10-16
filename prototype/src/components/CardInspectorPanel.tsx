@@ -48,12 +48,12 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       {/* Header: Title & Badges */}
       <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-white/10 mt-0.5">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold text-sky-300 mb-0.5">
-            {isLocked && <Pin size={11} className="text-amber-400 animate-pulse" />}
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-sky-300 mb-0.5">
+            {isLocked && <Pin size={12} className="text-amber-400 animate-pulse" />}
             <span>{card.id}</span>
             <span className="text-white/40">·</span>
             <span
-              className={`px-1.5 py-0.5 rounded border text-[9px] font-black uppercase ${getRarityBadgeStyle(
+              className={`px-1.5 py-0.5 rounded border text-[11px] font-black uppercase ${getRarityBadgeStyle(
                 card.rarity
               )}`}
             >
@@ -65,8 +65,8 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           </h3>
         </div>
 
-        <div className="shrink-0 flex items-center gap-1 text-[11px] font-bold text-sky-200 bg-white/10 border border-white/15 px-2 py-0.5 rounded-md mt-0.5">
-          <Clock size={12} className="text-sky-300" />
+        <div className="shrink-0 flex items-center gap-1 text-xs font-bold text-sky-200 bg-white/10 border border-white/15 px-2 py-0.5 rounded-md mt-0.5">
+          <Clock size={13} className="text-sky-300" />
           <span>{card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
         </div>
       </div>
@@ -74,19 +74,19 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
       <div className="grid grid-cols-3 gap-2 py-2.5 border-b border-white/10">
         <div className="bg-[#0b284e]/80 border border-sky-400/40 rounded-lg p-1.5 text-center">
-          <span className="block text-[9px] font-bold text-sky-300/80">ENERGI</span>
+          <span className="block text-[11px] font-extrabold text-sky-300/90">ENERGI</span>
           <span className="text-xs font-black text-sky-300">
             {card.energy > 0 ? `+${card.energy}` : card.energy}
           </span>
         </div>
         <div className="bg-[#382b0a]/80 border border-amber-400/40 rounded-lg p-1.5 text-center">
-          <span className="block text-[9px] font-bold text-amber-300/80">JOY</span>
+          <span className="block text-[11px] font-extrabold text-amber-300/90">JOY</span>
           <span className="text-xs font-black text-amber-300">
             {card.joy > 0 ? `+${card.joy}` : card.joy}
           </span>
         </div>
         <div className="bg-[#380e18]/80 border border-rose-400/40 rounded-lg p-1.5 text-center">
-          <span className="block text-[9px] font-bold text-rose-300/80">STRES</span>
+          <span className="block text-[11px] font-extrabold text-rose-300/90">STRES</span>
           <span className="text-xs font-black text-rose-300">
             {card.stress > 0 ? `+${card.stress}` : card.stress}
           </span>
@@ -96,13 +96,13 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       {/* Output Points Row: Pemahaman & Progres */}
       <div className="grid grid-cols-2 gap-2 py-2.5 border-b border-white/10">
         <div className="bg-emerald-950/60 border border-emerald-500/40 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-[10px] font-bold text-emerald-300">Pemahaman</span>
+          <span className="text-[11px] font-bold text-emerald-300">Pemahaman</span>
           <span className="text-sm font-black text-[var(--color-understanding)]">
             +{card.understanding} pt
           </span>
         </div>
         <div className="bg-sky-950/60 border border-sky-500/40 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-[10px] font-bold text-sky-300">Progres</span>
+          <span className="text-[11px] font-bold text-sky-300">Progres</span>
           <span className="text-sm font-black text-sky-300">
             +{card.progress} pt
           </span>
@@ -117,9 +117,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
         {card.specialEffect && (
           <div className="bg-amber-400/15 border border-amber-400/40 rounded-lg p-2.5 text-amber-200 text-xs font-medium leading-relaxed flex items-start gap-1.5">
-            <Sparkles size={13} className="text-amber-400 shrink-0 mt-0.5" />
+            <Sparkles size={14} className="text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <span className="font-black text-[10px] text-amber-300 uppercase tracking-wider block mb-0.5">
+              <span className="font-black text-[11px] text-amber-300 uppercase tracking-wider block mb-0.5">
                 EFEK KHUSUS
               </span>
               <span>{card.specialEffect}</span>
@@ -131,7 +131,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       {/* Status Footer Stamp */}
       <div className="pt-1">
         <div
-          className={`w-full py-1.5 px-3 rounded-lg text-center text-[10px] font-black uppercase tracking-wider transition-colors ${isLocked
+          className={`w-full py-1.5 px-3 rounded-lg text-center text-[11px] font-black uppercase tracking-wider transition-colors ${isLocked
             ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-black shadow-md'
             : 'bg-sky-500/20 border border-sky-400/50 text-sky-300 font-extrabold'
             }`}

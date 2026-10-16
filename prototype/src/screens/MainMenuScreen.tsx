@@ -156,7 +156,7 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
               [{index}]
             </span>
             {isHero && (
-              <span className="text-[10px] font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
+              <span className="text-[11px] font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
                 HERO CTA
               </span>
             )}
@@ -180,8 +180,8 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
         {/* Action Prompt */}
         <div className="flex items-center gap-1 text-[11px] font-bold text-white/70 group-hover:text-white transition-colors">
-          <span className="text-[10px]">▶</span>
-          <span className="tracking-wider uppercase text-[10px]">
+          <span className="text-[11px]">▶</span>
+          <span className="tracking-wider uppercase text-[11px]">
             {isHero ? 'Mulai Sekarang' : 'Akses'}
           </span>
         </div>

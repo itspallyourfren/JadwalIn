@@ -100,7 +100,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 ROSTER MAHASISWA
               </span>
             </div>
-            <span className="text-[10px] font-bold text-[var(--color-ink-muted)]">
+            <span className="text-[11px] font-bold text-[var(--color-ink-muted)]">
               6 PILIHAN
             </span>
           </div>
@@ -160,7 +160,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     {/* Active Geometric Badge "SELECTED" in top right corner */}
                     {isSelected && (
                       <div
-                        className="absolute top-0 right-2 z-30 bg-cyan-400 text-[var(--color-blue-abyss)] px-2.5 py-0.5 text-[9px] font-black tracking-widest uppercase shadow-md flex items-center gap-1"
+                        className="absolute top-0 right-2 z-30 bg-cyan-400 text-[var(--color-blue-abyss)] px-2.5 py-0.5 text-[11px] font-black tracking-widest uppercase shadow-md flex items-center gap-1"
                         style={{ clipPath: 'polygon(0 0, 100% 0, 90% 100%, 10% 100%)' }}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-950 animate-ping inline-block" />
@@ -196,7 +196,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       <h4 className="font-black text-base truncate leading-tight text-[var(--color-ink)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                         {c.name}
                       </h4>
-                      <p className="text-[10px] font-bold text-[var(--color-ink-muted)] truncate mt-0.5">
+                      <p className="text-[11px] font-bold text-[var(--color-ink-muted)] truncate mt-0.5">
                         {c.major}
                       </p>
                     </div>
@@ -276,7 +276,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               <div className="w-[360px] shrink-0 flex flex-col justify-center px-6 py-2.5 border-r border-white/10">
                 <div className="space-y-1.5">
                   {/* Energi */}
-                  <div className="flex items-center gap-2 text-[10px] font-black">
+                  <div className="flex items-center gap-2 text-[11px] font-black">
                     <span className="w-16 flex items-center gap-1 text-[var(--color-energy)]">
                       <span>⚡</span>
                       <span>ENERGI</span>
@@ -304,7 +304,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </div>
 
                   {/* Joy */}
-                  <div className="flex items-center gap-2 text-[10px] font-black">
+                  <div className="flex items-center gap-2 text-[11px] font-black">
                     <span className="w-16 flex items-center gap-1 text-[var(--color-joy)]">
                       <span>✨</span>
                       <span>JOY</span>
@@ -332,7 +332,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </div>
 
                   {/* Stres */}
-                  <div className="flex items-center gap-2 text-[10px] font-black">
+                  <div className="flex items-center gap-2 text-[11px] font-black">
                     <span className="w-16 flex items-center gap-1 text-[var(--color-stress)]">
                       <span>🔥</span>
                       <span>STRES</span>
@@ -417,7 +417,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             >
               <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-3">
                 <div>
-                  <span className="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">
+                  <span className="text-[11px] text-cyan-300 font-bold uppercase tracking-wider">
                     TRAIT MAHASISWA · {current.id}
                   </span>
                   <h3 className="font-black text-lg text-[var(--color-ink)]">

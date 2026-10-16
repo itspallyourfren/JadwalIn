@@ -39,13 +39,13 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="energy"
-          className={`px-2 py-0.5 rounded text-[10px] font-black border flex items-center gap-1 ${
+          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
             isPositive
               ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
               : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
           }`}
         >
-          <Zap size={11} />
+          <Zap size={12} />
           <span>{isPositive ? `+${choice.energy}` : choice.energy} Energi</span>
         </span>
       );
@@ -56,13 +56,13 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="joy"
-          className={`px-2 py-0.5 rounded text-[10px] font-black border flex items-center gap-1 ${
+          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
             isPositive
               ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
               : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
           }`}
         >
-          <Sun size={11} />
+          <Sun size={12} />
           <span>{isPositive ? `+${choice.joy}` : choice.joy} Joy</span>
         </span>
       );
@@ -73,13 +73,13 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="stress"
-          className={`px-2 py-0.5 rounded text-[10px] font-black border flex items-center gap-1 ${
+          className={`px-2.5 py-0.5 rounded text-[11px] font-black border flex items-center gap-1 ${
             isRelief
               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
               : 'bg-rose-950/40 text-rose-300 border-rose-500/40'
           }`}
         >
-          <AlertTriangle size={11} />
+          <AlertTriangle size={12} />
           <span>{choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres</span>
         </span>
       );
@@ -89,9 +89,9 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="und"
-          className="px-2 py-0.5 rounded text-[10px] font-black border bg-emerald-500/20 text-emerald-300 border-emerald-400/40 flex items-center gap-1"
+          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-emerald-500/20 text-emerald-300 border-emerald-400/40 flex items-center gap-1"
         >
-          <BookOpen size={11} />
+          <BookOpen size={12} />
           <span>+{choice.understanding} Pemahaman</span>
         </span>
       );
@@ -101,9 +101,9 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="prog"
-          className="px-2 py-0.5 rounded text-[10px] font-black border bg-sky-500/20 text-sky-300 border-sky-400/40 flex items-center gap-1"
+          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-sky-500/20 text-sky-300 border-sky-400/40 flex items-center gap-1"
         >
-          <Sparkles size={11} />
+          <Sparkles size={12} />
           <span>+{choice.progress} Progres Tugas</span>
         </span>
       );
@@ -113,7 +113,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       badges.push(
         <span
           key="scope"
-          className="px-2 py-0.5 rounded text-[10px] font-black border bg-indigo-500/20 text-indigo-300 border-indigo-400/40 flex items-center gap-1"
+          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-indigo-500/20 text-indigo-300 border-indigo-400/40 flex items-center gap-1"
         >
           <span>🎯 {choice.targetScope}</span>
         </span>
@@ -126,11 +126,11 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
           {badges.length > 0 ? (
             badges
           ) : (
-            <span className="text-[10px] text-slate-400 font-bold italic">Tanpa perubahan stat langsung</span>
+            <span className="text-[11px] text-slate-400 font-bold italic">Tanpa perubahan stat langsung</span>
           )}
         </div>
         {choice.specialStatus && choice.specialStatus !== 'Tidak Ada' && (
-          <div className="text-[10px] text-amber-200/90 bg-amber-950/40 border border-amber-500/30 rounded p-1.5 leading-relaxed font-medium">
+          <div className="text-[11px] text-amber-200/90 bg-amber-950/40 border border-amber-500/30 rounded p-1.5 leading-relaxed font-medium">
             <span className="font-bold text-amber-300">Status Khusus:</span> {choice.specialStatus}
           </div>
         )}
@@ -157,11 +157,11 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
           <div className="flex items-center justify-between border-b border-white/15 pb-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-[9px] font-black tracking-widest text-amber-300 uppercase">
+                <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-[11px] font-black tracking-widest text-amber-300 uppercase">
                   DILEMA KEHIDUPAN KAMPUS · {event.id}
                 </span>
                 <span className="text-slate-400 text-xs">·</span>
-                <span className="text-[10px] text-sky-300 font-bold">
+                <span className="text-[11px] text-sky-300 font-bold">
                   Siklus {currentRun.cycle}/16
                 </span>
               </div>
@@ -171,7 +171,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             </div>
 
             <div className="text-right">
-              <span className="px-3 py-1 rounded-lg bg-sky-950/80 border border-sky-400/40 text-[10px] font-black text-sky-300 uppercase tracking-wider block">
+              <span className="px-3 py-1 rounded-lg bg-sky-950/80 border border-sky-400/40 text-[11px] font-black text-sky-300 uppercase tracking-wider block">
                 Fase: {currentRun.phase.toUpperCase()}
               </span>
             </div>
@@ -189,7 +189,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border border-black flex items-center justify-center text-[9px] font-bold text-white shadow"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -198,7 +198,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
 
             {/* Narrative Text */}
             <div className="flex-1 pr-6 flex flex-col justify-center min-h-[80px]">
-              <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest block mb-1">
+              <span className="text-[11px] font-black text-amber-300 uppercase tracking-widest block mb-1">
                 {charAsset.name} berkata:
               </span>
               <p className="text-xs text-sky-100/90 leading-relaxed italic font-medium">
@@ -227,10 +227,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[9px] uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider">
                       OPSI A
                     </span>
-                    <span className="text-[10px] text-slate-400 font-bold group-hover:text-amber-200 transition-colors">
+                    <span className="text-[11px] text-slate-400 font-bold group-hover:text-amber-200 transition-colors">
                       Pilihan Keputusan
                     </span>
                   </div>
@@ -264,10 +264,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-black text-[9px] uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-black text-[11px] uppercase tracking-wider">
                       OPSI B
                     </span>
-                    <span className="text-[10px] text-slate-400 font-bold group-hover:text-sky-200 transition-colors">
+                    <span className="text-[11px] text-slate-400 font-bold group-hover:text-sky-200 transition-colors">
                       Pilihan Keputusan
                     </span>
                   </div>

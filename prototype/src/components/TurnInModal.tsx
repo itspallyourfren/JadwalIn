@@ -65,7 +65,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                   <h3 className="font-black text-sm tracking-wide text-white uppercase">
                     {isReady ? 'Konfirmasi Pengumpulan Tugas' : 'Peringatan: Kumpulkan Tugas Belum Selesai?'}
                   </h3>
-                  <span className="text-[10px] font-bold text-sky-200/70">
+                  <span className="text-[11px] font-bold text-sky-200/80">
                     {task.course} · Skala {task.scale}
                   </span>
                 </div>
@@ -84,7 +84,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             }`}>
               <div className="flex justify-between items-start mb-2">
                 <span className="font-extrabold text-sm text-white">{task.name}</span>
-                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
+                <span className={`text-[11px] font-black uppercase px-2 py-0.5 rounded ${
                   isReady ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'
                 }`}>
                   {isReady ? (isClutch ? '85% Clutch' : '100% Selesai') : `${percent}% Selesai`}
@@ -93,13 +93,13 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-white/10">
                 <div>
-                  <span className="text-[10px] text-white/60 block font-bold">Progres Pengerjaan</span>
+                  <span className="text-[11px] text-white/70 block font-bold">Progres Pengerjaan</span>
                   <span className="font-extrabold text-white">
                     {task.progress} / {task.targetProgress} ({percent}%)
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-white/60 block font-bold">Pemahaman Matkul Saat Ini</span>
+                  <span className="text-[11px] text-white/70 block font-bold">Pemahaman Matkul Saat Ini</span>
                   <span className="font-extrabold text-sky-300">
                     {currentUnderstanding} Poin
                   </span>
@@ -125,7 +125,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                     <li>Nilai tugas ini otomatis menjadi <strong className="text-rose-400">E (0.0)</strong>.</li>
                     <li>Kamu tidak dapat mengerjakan atau memperbaiki tugas ini lagi.</li>
                   </ul>
-                  <p className="text-[10px] text-white/60 pt-1 italic">
+                  <p className="text-[11px] text-white/70 pt-1 italic">
                     Gunakan opsi ini hanya jika kamu terpaksa melepas tugas untuk mengurangi beban mental.
                   </p>
                 </div>

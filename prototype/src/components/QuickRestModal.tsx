@@ -48,7 +48,7 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
             <div className="flex items-center gap-2.5">
               <Coffee size={18} className="text-[var(--color-understanding)]" />
               <div>
-                <span className="text-[10px] font-bold text-[var(--color-understanding)] tracking-wider uppercase">
+                <span className="text-[11px] font-bold text-[var(--color-understanding)] tracking-wider uppercase">
                   PEMULIHAN STAMINA MAHASISWA
                 </span>
                 <h3 className="text-xl font-black text-[var(--color-ink)]">
@@ -80,17 +80,17 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
                   innerClassName="p-4 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] text-[var(--color-ink-muted)] font-bold block mb-1">
+                    <span className="text-[11px] text-[var(--color-ink-muted)] font-bold block mb-1">
                       ISTIRAHAT · {r.rarity}
                     </span>
                     <h4 className="font-black text-sm text-[var(--color-ink)]">
                       {r.name}
                     </h4>
-                    <p className="text-[10px] text-[var(--color-ink-muted)] mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] text-[var(--color-ink-muted)] mt-1 line-clamp-2 leading-relaxed">
                       {r.description}
                     </p>
                   </div>
-                  <div className="flex gap-2 text-[10px] font-bold mt-3 pt-2 border-t border-[var(--color-glass-edge-soft)]">
+                  <div className="flex gap-2 text-[11px] font-bold mt-3 pt-2 border-t border-[var(--color-glass-edge-soft)]">
                     <span className="text-[var(--color-energy)]">⚡ +{r.energy}</span>
                     <span className="text-[var(--color-joy)]">
                       ★ {r.joy >= 0 ? `+${r.joy}` : r.joy}

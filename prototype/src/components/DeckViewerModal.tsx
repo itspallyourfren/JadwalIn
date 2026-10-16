@@ -64,7 +64,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
             <div className="flex items-center gap-2.5">
               <Layers size={18} className="text-[var(--color-blue-sky)]" />
               <div>
-                <span className="text-[10px] font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
+                <span className="text-[11px] font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
                   GRIMOIRE TEKNIK BELAJAR
                 </span>
                 <h2 className="text-xl font-black text-[var(--color-ink)]">
@@ -131,7 +131,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     <h4 className="font-black text-[var(--color-ink)] text-xs truncate">
                       {card.name}
                     </h4>
-                    <div className="flex justify-between text-[10px] text-[var(--color-ink-muted)] font-bold mt-0.5">
+                    <div className="flex justify-between text-[11px] text-[var(--color-ink-muted)] font-bold mt-0.5">
                       <span>⚡{card.energy}</span>
                       <span className="text-[var(--color-accent-amber)]">{card.rarity}</span>
                     </div>

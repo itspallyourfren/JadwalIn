@@ -79,7 +79,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
         {/* Tier Rank: Large 120px Hexagon Glass-Accent */}
         <div className="flex items-center gap-6">
           <div className="text-right">
-            <span className="text-[10px] text-[var(--color-ink-muted)] block uppercase font-bold tracking-wider">
+            <span className="text-[11px] text-[var(--color-ink-muted)] block uppercase font-bold tracking-wider">
               STATUS KELULUSAN
             </span>
             <span
@@ -107,7 +107,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               <span className="text-5xl font-black text-[var(--color-blue-abyss)] leading-none">
                 {ending.tierRank}
               </span>
-              <span className="text-[9px] font-black tracking-widest uppercase text-[var(--color-blue-abyss)]/75 mt-0.5">
+              <span className="text-[11px] font-black tracking-widest uppercase text-[var(--color-blue-abyss)]/75 mt-0.5">
                 RANK
               </span>
             </GlassPanel>
@@ -131,11 +131,11 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <h4 className="font-black text-xs tracking-widest text-[var(--color-ink)] uppercase">
                   JADWAL-IN UNIVERSITY OF ARTS & TECH
                 </h4>
-                <p className="text-[10px] text-[var(--color-ink-muted)] font-bold tracking-wider">
+                <p className="text-[11px] text-[var(--color-ink-muted)] font-bold tracking-wider">
                   BIRO ADMINISTRASI AKADEMIK & KELULUSAN MAHASISWA
                 </p>
               </div>
-              <span className="text-[10px] font-bold text-[var(--color-ink-muted)] uppercase">
+              <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase">
                 DOC: KHS-2026/S1
               </span>
             </div>
@@ -143,7 +143,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             {/* GPA (text-7xl 800) & Total Score Display */}
             <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
               <div>
-                <span className="text-[10px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
                   INDEKS PRESTASI KUMULATIF
                 </span>
                 <div className="flex items-baseline gap-2 mt-1">
@@ -157,7 +157,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               </div>
 
               <div>
-                <span className="text-[10px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
                   TOTAL SKOR AKADEMIK
                 </span>
                 <div className="flex items-baseline gap-1.5 mt-2">
@@ -203,7 +203,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                             {t.name}
                           </span>
                         </div>
-                        <span className="text-[10px] text-[var(--color-ink-muted)] ml-5 block truncate font-bold">
+                        <span className="text-[11px] text-[var(--color-ink-muted)] ml-5 block truncate font-bold">
                           {t.course} · Skala {t.scale}
                         </span>
                       </div>
@@ -229,7 +229,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             </div>
           </div>
 
-          <div className="pt-2 text-[10px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
+          <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
             *Evaluasi akhir disahkan berdasarkan bobot SKS, mutu pemahaman materi, dan ketuntasan tugas.
           </div>
         </GlassPanel>

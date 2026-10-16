@@ -64,7 +64,7 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
                 <Pin size={16} />
               </div>
               <div>
-                <span className="text-[10px] font-black tracking-widest text-amber-400 uppercase">
+                <span className="text-[11px] font-black tracking-widest text-amber-400 uppercase">
                   SLOT PIN MEJA BELAJAR PENUH (3/3)
                 </span>
                 <h3 className="text-lg font-black text-white leading-tight">
@@ -83,11 +83,11 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
           {/* New Task Banner */}
           <div className="p-3 rounded-none bg-amber-500/15 border border-amber-400/40 flex items-center justify-between">
             <div>
-              <span className="text-[9px] font-black text-amber-300 tracking-wider uppercase block">
+              <span className="text-[11px] font-black text-amber-300 tracking-wider uppercase block">
                 TUGAS BARU YANG AKAN DISEMATKAN:
               </span>
               <h4 className="text-sm font-black text-white mt-0.5">{newTask.name}</h4>
-              <p className="text-[10px] text-amber-200/80 font-bold mt-0.5">
+              <p className="text-[11px] text-amber-200/90 font-bold mt-0.5">
                 {newTask.course} · Skala {newTask.scale} · Sisa {newTaskRemaining} babak
               </p>
             </div>
@@ -112,7 +112,7 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
                     onClick={() => handleSelectSlot(idx)}
                     className="h-28 rounded-none border-2 border-dashed border-sky-400/40 bg-white/5 hover:bg-sky-500/20 hover:border-amber-400 p-3 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer group"
                   >
-                    <span className="text-[9px] font-black text-sky-300 uppercase">SLOT {idx + 1} (KOSONG)</span>
+                    <span className="text-[11px] font-black text-sky-300 uppercase">SLOT {idx + 1} (KOSONG)</span>
                     <span className="text-xs font-black text-white group-hover:text-amber-300">Gunakan Slot Ini ▶</span>
                   </motion.button>
                 );
@@ -129,19 +129,19 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
                   className="rounded-none border border-sky-400/40 hover:border-amber-400 bg-[#071638]/90 hover:bg-[#0c2458] p-3 flex flex-col justify-between transition-all cursor-pointer group shadow-lg"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[9px] font-black text-sky-300 mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-black text-sky-300 mb-1">
                       <span>SLOT {idx + 1}</span>
                       <span className="text-amber-400">{task.scale}</span>
                     </div>
                     <h5 className="font-black text-xs text-white line-clamp-2 leading-snug group-hover:text-amber-200 transition-colors">
                       {task.name}
                     </h5>
-                    <span className="text-[9px] text-slate-400 mt-1 block">
+                    <span className="text-[11px] text-slate-400 mt-1 block">
                       ⏱ {taskRemaining} babak tersisa
                     </span>
                   </div>
 
-                  <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-center text-[10px] font-black text-amber-300 group-hover:text-amber-200">
+                  <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-center text-[11px] font-black text-amber-300 group-hover:text-amber-200">
                     GANTIKAN SLOT INI ▶
                   </div>
                 </motion.div>

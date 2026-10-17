@@ -1,0 +1,1202 @@
+{
+  "timestamp": "2026-10-17T07:26:09.350Z",
+  "suites": {
+    "cards": {
+      "totalCardsTested": 35,
+      "passedCardsCount": 35,
+      "failedCardsCount": 0,
+      "results": [
+        {
+          "id": "TEK_01",
+          "name": "Pomodoro Technique",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +13 prog, 10 und"
+          ]
+        },
+        {
+          "id": "TEK_02",
+          "name": "Task Chunking",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +17 prog, 0 und"
+          ]
+        },
+        {
+          "id": "TEK_03",
+          "name": "Temptation Bundling",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +11 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_04",
+          "name": "The Zeigarnik Effect",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +14 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_05",
+          "name": "Seinfeld Strategy",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +10 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_06",
+          "name": "The 85% Rule",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +20 prog, 4 und"
+          ]
+        },
+        {
+          "id": "TEK_07",
+          "name": "Ulysses Pact",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +20 prog, 2 und"
+          ]
+        },
+        {
+          "id": "TEK_08",
+          "name": "The 10-Minute Rule",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +26 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_09",
+          "name": "Eat That Frog!",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +29 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_10",
+          "name": "Prinsip Pareto (80/20)",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +18 prog, 17 und"
+          ]
+        },
+        {
+          "id": "TEK_11",
+          "name": "The 1-3-5 Rule",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +15 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_12",
+          "name": "Time Blocking",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +14 prog, 5 und"
+          ]
+        },
+        {
+          "id": "TEK_13",
+          "name": "WOOP Framework",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +10 prog, 4 und"
+          ]
+        },
+        {
+          "id": "TEK_14",
+          "name": "Premortem Analysis",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +13 prog, 4 und"
+          ]
+        },
+        {
+          "id": "TEK_15",
+          "name": "Metode Feynman",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +6 prog, 10 und"
+          ]
+        },
+        {
+          "id": "TEK_16",
+          "name": "Active Recall & Flashcard",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +10 prog, 11 und"
+          ]
+        },
+        {
+          "id": "TEK_17",
+          "name": "SQ3R Method",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +25 prog, 8 und"
+          ]
+        },
+        {
+          "id": "TEK_18",
+          "name": "The Blurting Method",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +10 prog, 6 und"
+          ]
+        },
+        {
+          "id": "TEK_19",
+          "name": "Interleaving Method",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +11 prog, 6 und"
+          ]
+        },
+        {
+          "id": "TEK_20",
+          "name": "Leitner System",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +7 prog, 8 und"
+          ]
+        },
+        {
+          "id": "TEK_21",
+          "name": "Mind Mapping",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +17 prog, 5 und"
+          ]
+        },
+        {
+          "id": "TEK_22",
+          "name": "Dual Coding",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +10 prog, 6 und"
+          ]
+        },
+        {
+          "id": "TEK_23",
+          "name": "Side Hustle (Kartu Eksklusif Fabian)",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +14 prog, 0 und"
+          ]
+        },
+        {
+          "id": "TEK_24",
+          "name": "Exhaust SKS",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +39 prog, 0 und"
+          ]
+        },
+        {
+          "id": "TEK_25",
+          "name": "Matriks Eisenhower",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +18 prog, 2 und"
+          ]
+        },
+        {
+          "id": "TEK_26",
+          "name": "Structured Procrastination",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +17 prog, 2 und"
+          ]
+        },
+        {
+          "id": "TEK_27",
+          "name": "Action Method Sprint",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +23 prog, 0 und"
+          ]
+        },
+        {
+          "id": "TEK_28",
+          "name": "Ivy Lee Method",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +13 prog, 2 und"
+          ]
+        },
+        {
+          "id": "TEK_29",
+          "name": "Flow State Sprint",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +23 prog, 3 und"
+          ]
+        },
+        {
+          "id": "TEK_30",
+          "name": "Kanban Focus",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +19 prog, 2 und"
+          ]
+        },
+        {
+          "id": "TEK_31",
+          "name": "5-Second Rule",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +14 prog, 1 und"
+          ]
+        },
+        {
+          "id": "TEK_32",
+          "name": "Rubber Duck Debugging",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +11 prog, 8 und"
+          ]
+        },
+        {
+          "id": "TEK_33",
+          "name": "Biological Prime Time",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +0 prog, 6 und"
+          ]
+        },
+        {
+          "id": "TEK_34",
+          "name": "Hukum Parkinson",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +20 prog, 0 und"
+          ]
+        },
+        {
+          "id": "TEK_35",
+          "name": "Habit Stacking",
+          "passed": true,
+          "assertionsCount": 4,
+          "notes": [
+            "Resolved cleanly. Delta: +14 prog, 3 und"
+          ]
+        }
+      ],
+      "buffTestsPassed": true,
+      "specialMechanicsPassed": true
+    },
+    "events": {
+      "totalEventsTested": 12,
+      "passedEventsCount": 12,
+      "failedEventsCount": 0,
+      "results": [
+        {
+          "id": "EVT_01",
+          "title": "Jurus Kilat Prompt AI vs Riset Mandiri",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Gas Prompt AI! (Beres Cepat)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Ketik Manual dari Nol! (Riset Tulen)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_02",
+          "title": "Dilema 23.00: Turu Nyenyak vs Kebut Semalam",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Bantai Sampe Subuh! (Mode Kopi Hitam)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Tarik Selimut, Turu Ae! (Recharge Total)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_03",
+          "title": "Side Quest Dosen: Katrol Nilai Ambis",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Sikat Tugas Ekstra! (Ambis Nilai A)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Skip Dulu, Fokus Proyek Utama!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_04",
+          "title": "Perang Referensi: War Perpus vs Jebol Dompet",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Beli Buku Ori! (Dompet Menangis)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Masuk Waiting List Perpus Aja!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_05",
+          "title": "Dilema Nugas: Kafe Hits Hore vs Pertapaan Kos",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Otw Kafe Bareng! (Nugas Sambil Nongkrong)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Bertapa di Kamar Kos! (Deep Work Mode)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_06",
+          "title": "Drama Kelompok: Beban Free-Rider Menghilang",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Gendong Sendiri Sampe Tuntas! (Solo Carry)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Adukan ke Dosen & Kerjakan Bagian Sendiri!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_07",
+          "title": "Ajakan Ngopi Santai Saat Deadline Mengintai",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Gas Nongkrong Dulu! (Solidaritas Sirkel)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Bertahan di Kamar! (Tahan Godaan Tongkrongan)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_08",
+          "title": "Tragedi Layar Biru: BSOD Menjelang Dateline!",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Oprek Mandiri Sampe Nyala! (Jiwa Teknisi)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Lempar ke Tukang Servis & Melipir ke Lab!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_09",
+          "title": "Tumbang Karena Pola Hidup: Alarm Darurat Lambung!",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Bedrest Total & Minum Obat! (Patuhi Dokter)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Telan Obat Warung, Gas Kuliah! (Nekat Abis)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_10",
+          "title": "Bentrok Prioritas: Cuan Lembur vs Solidaritas Kelompok",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Ambil Cuan Lembur! (Rezeki Mahasiswa)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Hadir Rapat Kelompok! (Jaga Sinergi Tim)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_11",
+          "title": "Responden Ghosting: Krisis Sampel Skripsi Macet",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Bikin Giveaway E-Wallet! (Pancingan Cepat)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Turun ke Lapangan! (Wawancara Empat Mata)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_12",
+          "title": "Dilema Ambisi: Magang Idaman MSIB vs Jalur Cepat Sarjana",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Sikat Magang Idaman! (Mode Multitasking)",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        }
+      ],
+      "totalStatusModifiersTested": 17,
+      "passedStatusModifiersCount": 17,
+      "modifierResults": [
+        {
+          "key": "evt_pemahaman_dangkal",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_fondasi_teori_kuat",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_fokus_tunggal",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_referensi_lengkap",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_mood_booster",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_konsentrasi_penuh",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_solo_carry",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_drama_kelompok",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_recharge_sosial",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_fomo_tongkrongan",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_teknisi_mandiri",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_masa_pemulihan",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_tubuh_ringkih",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_uang_saku_tebal",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_kompak_bareng_tim",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_pengalaman_industri",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_fokus_kelulusan",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        }
+      ]
+    },
+    "traits": {
+      "totalCharactersTested": 6,
+      "passedCharactersCount": 6,
+      "failedCharactersCount": 0,
+      "characterResults": [
+        {
+          "characterId": "CHR-04",
+          "name": "Fabian",
+          "passed": true,
+          "assertionsCount": 4,
+          "details": [
+            "Pagi hand size = 4 verified",
+            "Starter deck has 8 cards with exclusive TEK_23 verified",
+            "Rest -2 Energy penalty verified",
+            "Fabian -50% deadline stress reduction verified"
+          ]
+        },
+        {
+          "characterId": "CHR-02",
+          "name": "Nirmala",
+          "passed": true,
+          "assertionsCount": 3,
+          "details": [
+            "Pagi hand size = 2 verified",
+            "Nirmala 1.5x Night Surge on Malam verified",
+            "Nirmala -50% Pagi rest energy recovery verified"
+          ]
+        },
+        {
+          "characterId": "CHR-06",
+          "name": "Sheva",
+          "passed": true,
+          "assertionsCount": 3,
+          "details": [
+            "Sheva +10% base understanding verified",
+            "Sheva The Zone +20% progress & extra -1 energy cost verified",
+            "Sheva social battery low -50% energy verified"
+          ]
+        },
+        {
+          "characterId": "CHR-01",
+          "name": "Raden",
+          "passed": true,
+          "assertionsCount": 2,
+          "details": [
+            "Raden +1 energy cost in Malam verified",
+            "Raden +2 Joy on Sore rest verified"
+          ]
+        },
+        {
+          "characterId": "CHR-03",
+          "name": "Celyn",
+          "passed": true,
+          "assertionsCount": 3,
+          "details": [
+            "Celyn +1 stress on low progress (<10) card verified",
+            "Celyn prohibition of 85% Rule and TA clutch submit verified"
+          ]
+        },
+        {
+          "characterId": "CHR-05",
+          "name": "Divan",
+          "passed": true,
+          "assertionsCount": 2,
+          "details": [
+            "Divan -10% progress penalty on 0-understanding card verified",
+            "Divan +1 Joy on rest verified"
+          ]
+        }
+      ]
+    },
+    "endings": {
+      "totalEndingsTested": 10,
+      "allEndingsAchieved": true,
+      "hierarchyAssertionsPassed": true,
+      "achievedEndingsList": [
+        "END_01",
+        "END_02",
+        "END_03",
+        "END_04",
+        "END_05",
+        "END_06",
+        "END_07",
+        "END_08",
+        "END_09",
+        "END_10"
+      ],
+      "archetypeResults": [
+        {
+          "endingId": "END_01",
+          "targetEnding": "END_01",
+          "achieved": true,
+          "characterId": "CHR-01",
+          "gpa": 4,
+          "stats": {
+            "energy": 8,
+            "joy": 8,
+            "stress": 2
+          },
+          "description": "Persona for END_01"
+        },
+        {
+          "endingId": "END_02",
+          "targetEnding": "END_02",
+          "achieved": true,
+          "characterId": "CHR-01",
+          "gpa": 4,
+          "stats": {
+            "energy": 4,
+            "joy": 2,
+            "stress": 4
+          },
+          "description": "Persona for END_02"
+        },
+        {
+          "endingId": "END_03",
+          "targetEnding": "END_03",
+          "achieved": true,
+          "characterId": "CHR-02",
+          "gpa": 3.83,
+          "stats": {
+            "energy": 7,
+            "joy": 6,
+            "stress": 5
+          },
+          "description": "Persona for END_03"
+        },
+        {
+          "endingId": "END_04",
+          "targetEnding": "END_04",
+          "achieved": true,
+          "characterId": "CHR-05",
+          "gpa": 3.32,
+          "stats": {
+            "energy": 6,
+            "joy": 5,
+            "stress": 6
+          },
+          "description": "Persona for END_04"
+        },
+        {
+          "endingId": "END_05",
+          "targetEnding": "END_05",
+          "achieved": true,
+          "characterId": "CHR-06",
+          "gpa": 3.2,
+          "stats": {
+            "energy": 5,
+            "joy": 5,
+            "stress": 6
+          },
+          "description": "Persona for END_05"
+        },
+        {
+          "endingId": "END_06",
+          "targetEnding": "END_06",
+          "achieved": true,
+          "characterId": "CHR-01",
+          "gpa": 2.59,
+          "stats": {
+            "energy": 3,
+            "joy": 2,
+            "stress": 8
+          },
+          "description": "Persona for END_06"
+        },
+        {
+          "endingId": "END_07",
+          "targetEnding": "END_07",
+          "achieved": true,
+          "characterId": "CHR-03",
+          "gpa": 0,
+          "stats": {
+            "energy": 1,
+            "joy": 2,
+            "stress": 10
+          },
+          "description": "Persona for END_07"
+        },
+        {
+          "endingId": "END_08",
+          "targetEnding": "END_08",
+          "achieved": true,
+          "characterId": "CHR-02",
+          "gpa": 0,
+          "stats": {
+            "energy": 5,
+            "joy": 0,
+            "stress": 3
+          },
+          "description": "Persona for END_08"
+        },
+        {
+          "endingId": "END_09",
+          "targetEnding": "END_09",
+          "achieved": true,
+          "characterId": "CHR-01",
+          "gpa": 0,
+          "stats": {
+            "energy": 9,
+            "joy": 6,
+            "stress": 0
+          },
+          "description": "Persona for END_09"
+        },
+        {
+          "endingId": "END_10",
+          "targetEnding": "END_10",
+          "achieved": true,
+          "characterId": "CHR-05",
+          "gpa": 0.19,
+          "stats": {
+            "energy": 5,
+            "joy": 5,
+            "stress": 4
+          },
+          "description": "Persona for END_10"
+        }
+      ]
+    }
+  },
+  "matrix": {
+    "totalRuns": 120,
+    "victories": 114,
+    "defeats": 6,
+    "winRate": "95.0%",
+    "gpaStats": {
+      "min": 0.59,
+      "max": 3.52,
+      "mean": 2.65,
+      "median": 2.69
+    },
+    "scoreStats": {
+      "min": 2059,
+      "max": 18300,
+      "mean": 13411.73,
+      "median": 14031.5
+    },
+    "averageCyclesSurvived": 16.9,
+    "averageTasksCompleted": 8.1,
+    "averageTasksDropped": 0,
+    "endingDistribution": {
+      "END_06": 92,
+      "END_03": 18,
+      "END_01": 2,
+      "END_07": 2,
+      "END_10": 4,
+      "END_04": 1,
+      "END_05": 1
+    },
+    "characterBreakdown": [
+      {
+        "characterId": "CHR-01",
+        "name": "Raden",
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": 2.61,
+        "avgScore": 12572,
+        "endings": {
+          "END_06": 15,
+          "END_03": 4,
+          "END_07": 1
+        }
+      },
+      {
+        "characterId": "CHR-02",
+        "name": "Nirmala",
+        "runs": 20,
+        "wins": 17,
+        "winRate": "85.0%",
+        "avgGpa": 2.71,
+        "avgScore": 13674,
+        "endings": {
+          "END_06": 12,
+          "END_01": 1,
+          "END_07": 1,
+          "END_03": 4,
+          "END_10": 2
+        }
+      },
+      {
+        "characterId": "CHR-03",
+        "name": "Celyn",
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": 2.32,
+        "avgScore": 11898,
+        "endings": {
+          "END_06": 19,
+          "END_10": 1
+        }
+      },
+      {
+        "characterId": "CHR-04",
+        "name": "Fabian",
+        "runs": 20,
+        "wins": 20,
+        "winRate": "100.0%",
+        "avgGpa": 2.54,
+        "avgScore": 13174,
+        "endings": {
+          "END_06": 20
+        }
+      },
+      {
+        "characterId": "CHR-05",
+        "name": "Divan",
+        "runs": 20,
+        "wins": 20,
+        "winRate": "100.0%",
+        "avgGpa": 2.83,
+        "avgScore": 14338,
+        "endings": {
+          "END_06": 17,
+          "END_03": 3
+        }
+      },
+      {
+        "characterId": "CHR-06",
+        "name": "Sheva",
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": 2.89,
+        "avgScore": 14813,
+        "endings": {
+          "END_03": 7,
+          "END_06": 9,
+          "END_10": 1,
+          "END_04": 1,
+          "END_01": 1,
+          "END_05": 1
+        }
+      }
+    ],
+    "cardFrequency": [
+      {
+        "id": "TEK_32",
+        "name": "Rubber Duck Debugging",
+        "count": 607,
+        "percentage": "15.9%"
+      },
+      {
+        "id": "TEK_01",
+        "name": "Pomodoro Technique",
+        "count": 581,
+        "percentage": "15.2%"
+      },
+      {
+        "id": "TEK_26",
+        "name": "Structured Procrastination",
+        "count": 478,
+        "percentage": "12.5%"
+      },
+      {
+        "id": "TEK_06",
+        "name": "The 85% Rule",
+        "count": 293,
+        "percentage": "7.7%"
+      },
+      {
+        "id": "TEK_16",
+        "name": "Active Recall & Flashcard",
+        "count": 276,
+        "percentage": "7.2%"
+      },
+      {
+        "id": "TEK_22",
+        "name": "Dual Coding",
+        "count": 229,
+        "percentage": "6.0%"
+      },
+      {
+        "id": "TEK_11",
+        "name": "The 1-3-5 Rule",
+        "count": 214,
+        "percentage": "5.6%"
+      },
+      {
+        "id": "TEK_31",
+        "name": "5-Second Rule",
+        "count": 179,
+        "percentage": "4.7%"
+      },
+      {
+        "id": "TEK_21",
+        "name": "Mind Mapping",
+        "count": 162,
+        "percentage": "4.2%"
+      },
+      {
+        "id": "TEK_08",
+        "name": "The 10-Minute Rule",
+        "count": 122,
+        "percentage": "3.2%"
+      },
+      {
+        "id": "TEK_15",
+        "name": "Metode Feynman",
+        "count": 116,
+        "percentage": "3.0%"
+      },
+      {
+        "id": "TEK_19",
+        "name": "Interleaving Method",
+        "count": 85,
+        "percentage": "2.2%"
+      },
+      {
+        "id": "TEK_03",
+        "name": "Temptation Bundling",
+        "count": 67,
+        "percentage": "1.8%"
+      },
+      {
+        "id": "TEK_20",
+        "name": "Leitner System",
+        "count": 64,
+        "percentage": "1.7%"
+      },
+      {
+        "id": "TEK_10",
+        "name": "Prinsip Pareto (80/20)",
+        "count": 57,
+        "percentage": "1.5%"
+      },
+      {
+        "id": "TEK_23",
+        "name": "Side Hustle (Kartu Eksklusif Fabian)",
+        "count": 51,
+        "percentage": "1.3%"
+      },
+      {
+        "id": "TEK_28",
+        "name": "Ivy Lee Method",
+        "count": 40,
+        "percentage": "1.0%"
+      },
+      {
+        "id": "TEK_29",
+        "name": "Flow State Sprint",
+        "count": 40,
+        "percentage": "1.0%"
+      },
+      {
+        "id": "TEK_17",
+        "name": "SQ3R Method",
+        "count": 35,
+        "percentage": "0.9%"
+      },
+      {
+        "id": "TEK_33",
+        "name": "Biological Prime Time",
+        "count": 24,
+        "percentage": "0.6%"
+      },
+      {
+        "id": "TEK_13",
+        "name": "WOOP Framework",
+        "count": 20,
+        "percentage": "0.5%"
+      },
+      {
+        "id": "TEK_35",
+        "name": "Habit Stacking",
+        "count": 19,
+        "percentage": "0.5%"
+      },
+      {
+        "id": "TEK_12",
+        "name": "Time Blocking",
+        "count": 17,
+        "percentage": "0.4%"
+      },
+      {
+        "id": "TEK_09",
+        "name": "Eat That Frog!",
+        "count": 12,
+        "percentage": "0.3%"
+      },
+      {
+        "id": "TEK_04",
+        "name": "The Zeigarnik Effect",
+        "count": 9,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_18",
+        "name": "The Blurting Method",
+        "count": 8,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_05",
+        "name": "Seinfeld Strategy",
+        "count": 7,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_25",
+        "name": "Matriks Eisenhower",
+        "count": 6,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_02",
+        "name": "Task Chunking",
+        "count": 5,
+        "percentage": "0.1%"
+      },
+      {
+        "id": "TEK_30",
+        "name": "Kanban Focus",
+        "count": 2,
+        "percentage": "0.1%"
+      },
+      {
+        "id": "TEK_14",
+        "name": "Premortem Analysis",
+        "count": 1,
+        "percentage": "0.0%"
+      },
+      {
+        "id": "TEK_07",
+        "name": "Ulysses Pact",
+        "count": 0,
+        "percentage": "0.0%"
+      },
+      {
+        "id": "TEK_24",
+        "name": "Exhaust SKS",
+        "count": 0,
+        "percentage": "0.0%"
+      },
+      {
+        "id": "TEK_27",
+        "name": "Action Method Sprint",
+        "count": 0,
+        "percentage": "0.0%"
+      },
+      {
+        "id": "TEK_34",
+        "name": "Hukum Parkinson",
+        "count": 0,
+        "percentage": "0.0%"
+      }
+    ]
+  }
+}

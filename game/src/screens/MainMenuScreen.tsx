@@ -13,6 +13,7 @@ import { AudioSettingsModal } from './AudioSettingsModal';
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
+  onStartInteractiveTutorial?: () => void;
 }
 
 type PuzzleTheme = 'amber' | 'cyan' | 'emerald' | 'purple';
@@ -211,6 +212,7 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
+  onStartInteractiveTutorial,
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const currentRun = useGameStore((s) => s.currentRun);
@@ -441,6 +443,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         onSelectInteractive={() => {
           setShowGuideChoice(false);
           useGameStore.getState().startTutorialRun();
+          onStartInteractiveTutorial?.();
         }}
       />
 

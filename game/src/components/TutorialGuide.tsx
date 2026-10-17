@@ -181,10 +181,16 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     return () => {
       isCancelled = true
       clearTimeout(timer)
-      if (driverInstanceRef.current?.isActive()) {
-        driverInstanceRef.current.destroy()
+      if (driverInstanceRef.current) {
+        try {
+          driverInstanceRef.current.destroy()
+        } catch {
+          // ignore
+        }
         driverInstanceRef.current = null
       }
+      document.body.classList.remove('driver-active', 'driver-fade', 'driver-simple', 'driver-no-scroll')
+      document.querySelectorAll('.driver-overlay, .driver-popover').forEach((el) => el.remove())
     }
   }, [])
 

@@ -1,9 +1,13 @@
 // src/store/gameTutorial.test.ts - Unit tests for Tutorial Sandbox state machine
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { createTutorialRunState, finishTutorialState, startTutorialState } from './gameTutorial'
 import { useGameStore } from './useGameStore'
 
 describe('gameTutorial sandbox unit tests', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null, backupRun: null, isTutorialMode: false })
+  })
+
   it('creates deterministic tutorial initial state correctly', () => {
     const run = createTutorialRunState()
     expect(run.characterId).toBe('CHR-01')
@@ -85,5 +89,21 @@ describe('gameTutorial sandbox unit tests', () => {
     store.turnInTask('TSK-0101')
     const completedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0101')!
     expect(completedTask.status).toBe('COMPLETED')
+  })
+
+  it('allows starting tutorial, quitting to main menu, and restarting tutorial again cleanly', () => {
+    const store = useGameStore.getState()
+    store.startTutorialRun()
+    expect(useGameStore.getState().isTutorialMode).toBe(true)
+
+    // Quit to main menu
+    store.quitToMainMenu()
+    expect(useGameStore.getState().isTutorialMode).toBe(false)
+    expect(useGameStore.getState().currentRun).toBeNull()
+
+    // Restart tutorial again from main menu
+    store.startTutorialRun()
+    expect(useGameStore.getState().isTutorialMode).toBe(true)
+    expect(useGameStore.getState().currentRun?.characterId).toBe('CHR-01')
   })
 })

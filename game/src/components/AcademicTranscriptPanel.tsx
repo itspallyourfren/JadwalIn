@@ -68,7 +68,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         innerClassName="p-5 flex flex-col justify-between"
       >
         <div className="space-y-3">
-          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
+          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between pr-6">
             <div>
               <h4 className="font-black text-xs tracking-widest text-[var(--color-ink)] uppercase">
                 KARTU HASIL STUDI (KHS) RESMI
@@ -77,7 +77,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                 Jadwal-In University of Arts & Tech
               </p>
             </div>
-            <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase">
+            <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase bg-black/40 px-2 py-0.5 rounded border border-white/10">
               DOC: KHS-2026/S1
             </span>
           </div>
@@ -150,7 +150,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           </div>
         </div>
 
-        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10">
+        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10 pl-5">
           *Penilaian mata kuliah menggabungkan pemahaman materi dan penuntasan tugas terkait.
         </div>
       </GlassPanel>
@@ -163,14 +163,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         innerClassName="p-5 flex flex-col justify-between"
       >
         <div className="space-y-3">
-          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
+          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between pr-6">
             <div className="flex items-center gap-2 text-[var(--color-accent-amber)]">
               <GraduationCap size={18} />
               <h4 className="font-black text-xs tracking-widest uppercase">
                 STATUS KETUNTASAN TUGAS & SKRIPSI
               </h4>
             </div>
-            <span className="text-xs font-bold text-[var(--color-ink-muted)]">
+            <span className="text-xs font-bold text-[var(--color-ink-muted)] bg-black/40 px-2 py-0.5 rounded border border-white/10">
               {currentRun.activeTasks.filter((t) => t.status === 'COMPLETED').length}/
               {currentRun.activeTasks.filter((t) => t.status !== 'QUEUED').length} Tuntas
             </span>

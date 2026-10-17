@@ -206,7 +206,7 @@ export async function runSingleSimulation(runIndex: number, charId: CharacterId,
       .map((id) => techniquesData.find((t) => t.id === id))
       .filter((c): c is typeof techniquesData[0] => {
         if (!c) return false
-        const cost = Math.abs(c.energy)
+        const cost = c.id === 'TEK_17' ? 4 : c.id === 'TEK_33' ? (run.phase === 'Pagi' ? 2 : 0) : c.energy < 0 ? Math.abs(c.energy) : 0
         if (run.stats.energy < cost) return false
         return c.timeRequirement === 'Bebas' || c.timeRequirement === run.phase
       })
@@ -214,10 +214,15 @@ export async function runSingleSimulation(runIndex: number, charId: CharacterId,
     if (playableCards.length > 0) {
       const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId)
       const curUnd = selectedTask ? (run.courseUnderstanding[selectedTask.course] ?? 0) : 0
+      const taskRatio = selectedTask && selectedTask.targetProgress > 0 ? selectedTask.progress / selectedTask.targetProgress : 0
 
       playableCards.sort((a, b) => {
         const scorePlay = (c: typeof a) => {
           let score = c.progress * 1.5 + c.understanding * 2.5 + c.joy * 3.5
+          if (c.id === 'TEK_06' && taskRatio >= 0.85) score += 40
+          if (c.id === 'TEK_33') {
+            score += run.phase === 'Pagi' ? 25 : run.stats.energy <= 5 ? 35 : 15
+          }
           if (curUnd < 80 && c.understanding > 0) score += 25
           if (c.joy > 0) score += c.joy * 5
           if (c.stress < 0) score += Math.abs(c.stress) * 6

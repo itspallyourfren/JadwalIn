@@ -1,0 +1,644 @@
+{
+  "transaction_id": "6531864594065146814",
+  "page_index": 5,
+  "pages": [
+    {
+      "page_id": "PBQjQwlhvzpzpJ1q",
+      "page_number": 1,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsCpJhVCvM8kGm2",
+      "page_number": 2,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBspPjF1spR72MTz",
+      "page_number": 3,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBPBgmRDhMRyhdpd",
+      "page_number": 4,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQtfVNHV0j9qBKk",
+      "page_number": 5,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3Z5XXplGlVybpV",
+      "page_number": 6,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBCg3y2tChdL1g2d",
+      "page_number": 7,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBF0cnCkYhV8xnkY",
+      "page_number": 8,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBk6FxmNSQBbfp2z",
+      "page_number": 9,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQmnxLbZLtfknTG",
+      "page_number": 10,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB5ksgfRWVxbrYJK",
+      "page_number": 11,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8h3NCW5bvb60Hd",
+      "page_number": 12,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBKDGMx2XDZwBTgB",
+      "page_number": 13,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBrBWRPCm7B84zKx",
+      "page_number": 14,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBq7NNncj9Yg7ZHS",
+      "page_number": 15,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBDv1xwNnjs0HQww",
+      "page_number": 16,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBp8dB0mQt7NmVhT",
+      "page_number": 17,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8wJjPn90sgzphL",
+      "page_number": 18,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB480l8cCVXZVS2w",
+      "page_number": 19,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBY4gYxWrwjRTB8C",
+      "page_number": 20,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBwX0R7HhgfSxvcZ",
+      "page_number": 21,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsL0pNQFf3mZ8kf",
+      "page_number": 22,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB2jZZSjjBFwgDz0",
+      "page_number": 23,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB409KGfScfbpqzB",
+      "page_number": 24,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBbdD0S8j7j9zBGN",
+      "page_number": 25,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBvSSB7kfgjQ6wfQ",
+      "page_number": 26,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBblP0xKpRTFz2HT",
+      "page_number": 27,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB388y1Tdw7BLyST",
+      "page_number": 28,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBc525TzbMdL0Z6X",
+      "page_number": 29,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqZpc1syHwSSySr",
+      "page_number": 30,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3hx7CXg9FtVGcq",
+      "page_number": 31,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqnZ2G9dZwPpq63",
+      "page_number": 32,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBxqqVMkdFjBKvcV",
+      "page_number": 33,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBjXvVJZ950J7fZF",
+      "page_number": 34,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBXq007LxHzm1VZG",
+      "page_number": 35,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    }
+  ],
+  "operations": [
+    {
+      "type": "replace_text",
+      "element_id": "PBQtfVNHV0j9qBKk-LB2rgtqyxqPLg2h6",
+      "text": "-1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBk6FxmNSQBbfp2z-LBp7b6pJkyp95fy2",
+      "text": "-5"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBk6FxmNSQBbfp2z-LBYFj1VcwZJFHdc9",
+      "text": "+3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBk6FxmNSQBbfp2z-LBgLt1yhN1RYm0zx",
+      "text": "+3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBk6FxmNSQBbfp2z-LBmdPMnv6Tk8vZb4",
+      "text": "+12"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB5ksgfRWVxbrYJK-LBVH2HHjYrX9nyH4",
+      "text": "+11"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB8h3NCW5bvb60Hd-LBsH3f830lRJdnVm",
+      "text": "-4"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB8h3NCW5bvb60Hd-LBxmNf5t4pYQTSJ1",
+      "text": "-1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB8h3NCW5bvb60Hd-LB9PB9QmGYdgs9fN",
+      "text": "+2"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBrBWRPCm7B84zKx-LBT2KG3mYp12k2Tb",
+      "text": "-4"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBrBWRPCm7B84zKx-LB7LVNqbSytdYSRz",
+      "text": "-3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBDv1xwNnjs0HQww-LBWDSsZ026Fsgqyp",
+      "text": "+7"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LBY8vKtnwdKj3tsm",
+      "text": "-5"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LBYr3X5syLnXM4XK",
+      "text": "-2"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LB48TNzSrJ41tSDs",
+      "text": "+3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LBpRXFHYW2Tzvcz9",
+      "text": "+8"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LBcg1cgPWXwfrmxf",
+      "text": "+18"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB480l8cCVXZVS2w-LBccZSsgTWXhHVt3",
+      "text": "-3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB480l8cCVXZVS2w-LB4bMsbwRMKptkCn",
+      "text": "-1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB480l8cCVXZVS2w-LBf391SKWWwSxch2",
+      "text": "+1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB480l8cCVXZVS2w-LBHCby3BcSSVx3rk",
+      "text": "+6"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB480l8cCVXZVS2w-LBtYC1R8sFvD03Wy",
+      "text": "+8"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBY4gYxWrwjRTB8C-LBrT6N9b2Lbdtqxq",
+      "text": "-3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBY4gYxWrwjRTB8C-LB2jcCp8Kr2CM1rV",
+      "text": "+8"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB2jZZSjjBFwgDz0-LBJlzbzZb804443Z",
+      "text": "-2"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB2jZZSjjBFwgDz0-LBz3pzHVMc6f0yqw",
+      "text": "+4"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB2jZZSjjBFwgDz0-LBftWP5TZlcps4QX",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB2jZZSjjBFwgDz0-LBQczn9ln0HbTHMz",
+      "text": "+10"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBblP0xKpRTFz2HT-LBrXw8Zp1xfxD17C",
+      "text": "-5"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBblP0xKpRTFz2HT-LBD3D6JQtww8lwrB",
+      "text": "+2"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBblP0xKpRTFz2HT-LBNw63T1xJ3LhcH0",
+      "text": "+11"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB388y1Tdw7BLyST-LBlcTlR1DW8Bv1vF",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBc525TzbMdL0Z6X-LByLPyNY5f93zkSx",
+      "text": "-5"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBc525TzbMdL0Z6X-LBfV9y4qPq4gmLpf",
+      "text": "-1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBc525TzbMdL0Z6X-LBcQ6nbk3hdNwpdx",
+      "text": "+2"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBc525TzbMdL0Z6X-LBkFrnS7tWHljwk5",
+      "text": "+12"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBqnZ2G9dZwPpq63-LBN8XPkPfmxVRMmJ",
+      "text": "+1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBqnZ2G9dZwPpq63-LBYLlYJ8lD3TWlFb",
+      "text": "+1"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBqnZ2G9dZwPpq63-LBbgvl2YqnbqzHln",
+      "text": "+8"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBqnZ2G9dZwPpq63-LBlnwvYD8LyCdP9x",
+      "text": "+8"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LBB9MPzb4BZVJyyl",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LBkvR6j5dThVVQg0",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LB2VVDkwdyVrzBBx",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LB4tyMWDhSK2Nh30",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LBc0GTJD2ZwGNXC2",
+      "text": "0"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBjXvVJZ950J7fZF-LBz1TDLgKThm2TM1",
+      "text": "-6"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBjXvVJZ950J7fZF-LB7WpbTkRhwhrj2x",
+      "text": "+3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBjXvVJZ950J7fZF-LBn9JrJlpLQJSZNj",
+      "text": "+14"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBXq007LxHzm1VZG-LBjgRwclmfT804NY",
+      "text": "-3"
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBXq007LxHzm1VZG-LBZlLhX6VPsRfvnD",
+      "text": "-1"
+    }
+  ],
+  "user_intent": "Update all 50 stat values across technique cards to match the latest game balance in teknik.json"
+}

@@ -1,6 +1,8 @@
 // src/engine/campusEvent.test.ts - Unit tests for Campus Event Engine v2.0
 import { describe, expect, it } from 'vitest'
 import {
+  applyEventRestModifiers,
+  applyEventTechniqueModifiers,
   getCampusEventData,
   isChapterEligible,
   isPhaseEligible,
@@ -10,6 +12,7 @@ import {
 } from './campusEvent'
 import eventJson from '../data/event_kampus.json'
 import type { CampusEventData, EventTargetScope, Phase, TaskRunState } from '../data/types'
+import { useGameStore } from '../store/useGameStore'
 
 describe('Campus Event Engine v2.0', () => {
   it('Uji Parsing Data: All 12 events have clean numeric values and valid types', () => {
@@ -279,4 +282,138 @@ describe('Campus Event Engine v2.0', () => {
       expect(res?.durationTurns).toBe(12)
     })
   })
+
+  describe('Active evt_* Condition Modifiers & Character Rebalances', () => {
+    it('applyEventTechniqueModifiers applies active evt_* buffs and debuffs to card output', () => {
+      const taTask: TaskRunState = {
+        id: 'TSK-0105', characterId: 'CHR-01', course: 'Skripsi', name: 'TA',
+        scale: 'Tugas Akhir', targetUnderstanding: 80, targetProgress: 100, progress: 20,
+        lifespanBabak: 64, remainingBabak: 30, status: 'ACTIVE',
+        spawnRange: { minCycle: 1, maxCycle: 16 }, probability: 'Pasti',
+      }
+      const mod = applyEventTechniqueModifiers(
+        [
+          { key: 'evt_referensi_lengkap', name: 'Referensi Lengkap', durationTurns: 4 },
+          { key: 'evt_drama_kelompok', name: 'Drama Kelompok', durationTurns: 4 },
+          { key: 'evt_fokus_kelulusan', name: 'Fokus Kelulusan', durationTurns: 4 },
+        ],
+        'Siang',
+        taTask,
+        { energy: 8, joy: 5, stress: 3 },
+        { progressGain: 20, extraUnderstanding: 10, energyCost: -4, nextJoy: 5, nextStress: 5 }
+      )
+      // evt_referensi_lengkap: +2 und; evt_fokus_kelulusan: +3 prog on TA; evt_drama_kelompok: -1 joy & +1 energy refund
+      expect(mod.extraUnderstanding).toBe(12)
+      expect(mod.progressGain).toBe(23)
+      expect(mod.energyCost).toBe(-3)
+      expect(mod.nextJoy).toBe(4)
+    })
+
+    it('applyEventRestModifiers applies active evt_* buffs and debuffs to rest recovery', () => {
+      const mod = applyEventRestModifiers(
+        [
+          { key: 'evt_masa_pemulihan', name: 'Masa Pemulihan', durationTurns: 4 },
+          { key: 'evt_uang_saku_tebal', name: 'Uang Saku Tebal', durationTurns: 4 },
+        ],
+        { deltaJoy: 1, deltaStress: -1 }
+      )
+      // evt_masa_pemulihan: +2 restJoy, -2 restStress; evt_uang_saku_tebal: +2 restJoy
+      expect(mod.deltaJoy).toBe(5)
+      expect(mod.deltaStress).toBe(-3)
+    })
+
+    it('Fabian (CHR-04) draws 4 cards in Pagi and reduces night deadline stress by 50%', () => {
+      useGameStore.getState().initRun('CHR-04', 2026)
+      const runPagi = useGameStore.getState().currentRun!
+      expect(runPagi.phase).toBe('Pagi')
+      expect(runPagi.hand.length).toBe(4)
+
+      // Advance from Malam with adrenalineRush active (deadline <= 4 babak) to verify -50% stress (+2 instead of +4)
+      const task = runPagi.activeTasks[0]
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Malam',
+          stats: { energy: 5, joy: 5, stress: 2 },
+          activeConditions: [{ key: 'adrenalineRush', name: 'Adrenaline Rush', durationTurns: 1 }],
+          activeTasks: s.currentRun.activeTasks.map((t) =>
+            t.id === task.id ? { ...t, scale: 'Besar', progress: 10, targetProgress: 100, remainingBabak: 2 } : t
+          ),
+        } : null,
+      }))
+      useGameStore.getState().advancePhase()
+      const afterNight = useGameStore.getState().currentRun!
+      // Base stress 2 - 1 (burden <= 5) + 2 (Fabian 50% of +4 adrenalineRush) = 3 (would be 5 without Fabian passive)
+      expect(afterNight.stats.stress).toBe(3)
+    })
+
+    it('Time Blocking (buff_time_blocking) and evt_masa_pemulihan report modified joy in lastRestResult and actionHistory', () => {
+      useGameStore.getState().initRun('CHR-05', 2026) // Divan gets +1 joy on rest
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Siang',
+          stats: { energy: 2, joy: 3, stress: 6 },
+          activeConditions: [
+            { key: 'buff_time_blocking', name: 'Time Blocking (2 Babak)', durationTurns: 2 },
+            { key: 'evt_masa_pemulihan', name: 'Masa Pemulihan', durationTurns: 4 },
+          ],
+        } : null,
+      }))
+      useGameStore.getState().executeQuickRest()
+      const afterRest = useGameStore.getState().currentRun!
+      expect(afterRest.phase).toBe('Sore')
+      expect(afterRest.stats.energy).toBeGreaterThanOrEqual(3)
+      expect(afterRest.lastRestResult?.joy).toBe(afterRest.stats.joy - 3)
+      expect(afterRest.actionHistory[0].deltaStats?.joy).toBe(afterRest.stats.joy - 3)
+    })
+
+    it('handles TEK_33 in Sore with stacked evt_* conditions and clamps understanding at 0', () => {
+      useGameStore.getState().initRun('CHR-01', 2026)
+      const task = useGameStore.getState().currentRun!.activeTasks[0]
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Sore',
+          stats: { energy: 4, joy: 5, stress: 6 },
+          courseUnderstanding: { [task.course]: 2 },
+          activeConditions: [
+            { key: 'evt_referensi_lengkap', name: 'Referensi Lengkap', durationTurns: 4 },
+            { key: 'evt_fokus_tunggal', name: 'Fokus Tunggal', durationTurns: 4 },
+            { key: 'evt_solo_carry', name: 'Solo Carry', durationTurns: 3 },
+          ],
+        } : null,
+      }))
+      useGameStore.getState().executePlayCard('TEK_33', task.id)
+      const afterPlay = useGameStore.getState().currentRun!
+      // Understanding 2 - 4 clamped to 0; Sore TEK_33 gives +3 energy, -3 stress, 0 progress
+      expect(afterPlay.courseUnderstanding[task.course]).toBe(0)
+      expect(afterPlay.stats.energy).toBe(7)
+      expect(afterPlay.stats.stress).toBe(3)
+      expect(afterPlay.actionHistory[0].description).toContain('-4 Paham, +3⚡')
+    })
+
+    it('preserves TEK_06 Finisher 100% completion even under evt_masa_pemulihan night study penalty', () => {
+      useGameStore.getState().initRun('CHR-01', 2026)
+      const task = useGameStore.getState().currentRun!.activeTasks[0]
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Malam',
+          stats: { energy: 8, joy: 5, stress: 3 },
+          activeConditions: [{ key: 'evt_masa_pemulihan', name: 'Masa Pemulihan', durationTurns: 4 }],
+          activeTasks: s.currentRun.activeTasks.map((t) =>
+            t.id === task.id ? { ...t, progress: 170, targetProgress: 200 } : t
+          ),
+        } : null,
+      }))
+      useGameStore.getState().executePlayCard('TEK_06', task.id)
+      const updated = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === task.id)!
+      expect(updated.progress).toBe(200)
+      const cardLog = useGameStore.getState().currentRun!.actionHistory.find((e) => e.type === 'CARD')
+      expect(cardLog?.deltaProgress?.[0].delta).toBeGreaterThanOrEqual(30)
+    })
+  })
 })
+
+

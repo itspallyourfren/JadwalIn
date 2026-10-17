@@ -357,7 +357,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           <div className="flex flex-col items-center">
             {(() => {
               const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking');
-              const isRestDisabled = isTutorialMode || isTimeBlocking;
+              const isRestDisabled = isTutorialMode;
               return (
                 <>
                   <motion.button
@@ -377,7 +377,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                         ? 'bg-gradient-to-b from-[#4a300a] to-[#261503] border-2 border-amber-400 ring-4 ring-amber-400/40 shadow-[0_0_25px_rgba(251,191,36,0.4)] text-amber-300 cursor-pointer'
                         : 'bg-gradient-to-b from-[#0a2f26] to-[#071928] border-2 border-emerald-400/70 hover:border-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] text-emerald-300 cursor-pointer'
                     }`}
-                    title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat dilarang selama Time Blocking aktif!' : 'Istirahat cepat untuk memulihkan energi dan joy'}
+                    title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat cepat (Time Blocking aktif: efisiensi pemulihan -50%)' : 'Istirahat cepat untuk memulihkan energi dan joy'}
                   >
                     <Coffee
                       size={22}

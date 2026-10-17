@@ -1,0 +1,842 @@
+{
+  "transaction_id": "6531864594065146814",
+  "pages": [
+    {
+      "page_id": "PBQjQwlhvzpzpJ1q",
+      "page_number": 1,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsCpJhVCvM8kGm2",
+      "page_number": 2,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBspPjF1spR72MTz",
+      "page_number": 3,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBPBgmRDhMRyhdpd",
+      "page_number": 4,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQtfVNHV0j9qBKk",
+      "page_number": 5,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3Z5XXplGlVybpV",
+      "page_number": 6,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBCg3y2tChdL1g2d",
+      "page_number": 7,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBF0cnCkYhV8xnkY",
+      "page_number": 8,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBk6FxmNSQBbfp2z",
+      "page_number": 9,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQmnxLbZLtfknTG",
+      "page_number": 10,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB5ksgfRWVxbrYJK",
+      "page_number": 11,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8h3NCW5bvb60Hd",
+      "page_number": 12,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBKDGMx2XDZwBTgB",
+      "page_number": 13,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBrBWRPCm7B84zKx",
+      "page_number": 14,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBq7NNncj9Yg7ZHS",
+      "page_number": 15,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBDv1xwNnjs0HQww",
+      "page_number": 16,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBp8dB0mQt7NmVhT",
+      "page_number": 17,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8wJjPn90sgzphL",
+      "page_number": 18,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB480l8cCVXZVS2w",
+      "page_number": 19,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBY4gYxWrwjRTB8C",
+      "page_number": 20,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBwX0R7HhgfSxvcZ",
+      "page_number": 21,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsL0pNQFf3mZ8kf",
+      "page_number": 22,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB2jZZSjjBFwgDz0",
+      "page_number": 23,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB409KGfScfbpqzB",
+      "page_number": 24,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBbdD0S8j7j9zBGN",
+      "page_number": 25,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBvSSB7kfgjQ6wfQ",
+      "page_number": 26,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBblP0xKpRTFz2HT",
+      "page_number": 27,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB388y1Tdw7BLyST",
+      "page_number": 28,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBc525TzbMdL0Z6X",
+      "page_number": 29,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqZpc1syHwSSySr",
+      "page_number": 30,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3hx7CXg9FtVGcq",
+      "page_number": 31,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqnZ2G9dZwPpq63",
+      "page_number": 32,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBxqqVMkdFjBKvcV",
+      "page_number": 33,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBjXvVJZ950J7fZF",
+      "page_number": 34,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBXq007LxHzm1VZG",
+      "page_number": 35,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    }
+  ],
+  "diffs": [
+    {
+      "page": 5,
+      "cardId": "TEK_05",
+      "name": "Seinfeld Strategy",
+      "stat": "joy",
+      "currentInCanva": "-2",
+      "targetInJson": "-1",
+      "element_id": "PBQtfVNHV0j9qBKk-LB2rgtqyxqPLg2h6"
+    },
+    {
+      "page": 9,
+      "cardId": "TEK_09",
+      "name": "Eat That Frog!",
+      "stat": "energy",
+      "currentInCanva": "-6",
+      "targetInJson": "-5",
+      "element_id": "PBk6FxmNSQBbfp2z-LBp7b6pJkyp95fy2"
+    },
+    {
+      "page": 9,
+      "cardId": "TEK_09",
+      "name": "Eat That Frog!",
+      "stat": "stress",
+      "currentInCanva": "+4",
+      "targetInJson": "+3",
+      "element_id": "PBk6FxmNSQBbfp2z-LBYFj1VcwZJFHdc9"
+    },
+    {
+      "page": 9,
+      "cardId": "TEK_09",
+      "name": "Eat That Frog!",
+      "stat": "understanding",
+      "currentInCanva": "+4",
+      "targetInJson": "+3",
+      "element_id": "PBk6FxmNSQBbfp2z-LBgLt1yhN1RYm0zx"
+    },
+    {
+      "page": 9,
+      "cardId": "TEK_09",
+      "name": "Eat That Frog!",
+      "stat": "progress",
+      "currentInCanva": "+17",
+      "targetInJson": "+12",
+      "element_id": "PBk6FxmNSQBbfp2z-LBmdPMnv6Tk8vZb4"
+    },
+    {
+      "page": 11,
+      "cardId": "TEK_11",
+      "name": "The 1-3-5 Rule",
+      "stat": "progress",
+      "currentInCanva": "+12",
+      "targetInJson": "+11",
+      "element_id": "PB5ksgfRWVxbrYJK-LBVH2HHjYrX9nyH4"
+    },
+    {
+      "page": 12,
+      "cardId": "TEK_12",
+      "name": "Time Blocking",
+      "stat": "energy",
+      "currentInCanva": "-6",
+      "targetInJson": "-4",
+      "element_id": "PB8h3NCW5bvb60Hd-LBsH3f830lRJdnVm"
+    },
+    {
+      "page": 12,
+      "cardId": "TEK_12",
+      "name": "Time Blocking",
+      "stat": "joy",
+      "currentInCanva": "-4",
+      "targetInJson": "-1",
+      "element_id": "PB8h3NCW5bvb60Hd-LBxmNf5t4pYQTSJ1"
+    },
+    {
+      "page": 12,
+      "cardId": "TEK_12",
+      "name": "Time Blocking",
+      "stat": "stress",
+      "currentInCanva": "+5",
+      "targetInJson": "+2",
+      "element_id": "PB8h3NCW5bvb60Hd-LB9PB9QmGYdgs9fN"
+    },
+    {
+      "page": 14,
+      "cardId": "TEK_14",
+      "name": "Premortem Analysis",
+      "stat": "energy",
+      "currentInCanva": "-5",
+      "targetInJson": "-4",
+      "element_id": "PBrBWRPCm7B84zKx-LBT2KG3mYp12k2Tb"
+    },
+    {
+      "page": 14,
+      "cardId": "TEK_14",
+      "name": "Premortem Analysis",
+      "stat": "joy",
+      "currentInCanva": "-5",
+      "targetInJson": "-3",
+      "element_id": "PBrBWRPCm7B84zKx-LB7LVNqbSytdYSRz"
+    },
+    {
+      "page": 16,
+      "cardId": "TEK_16",
+      "name": "Active Recall & Flashcard",
+      "stat": "progress",
+      "currentInCanva": "+4",
+      "targetInJson": "+7",
+      "element_id": "PBDv1xwNnjs0HQww-LBWDSsZ026Fsgqyp"
+    },
+    {
+      "page": 17,
+      "cardId": "TEK_17",
+      "name": "SQ3R Method",
+      "stat": "energy",
+      "currentInCanva": "-7",
+      "targetInJson": "-5",
+      "element_id": "PBp8dB0mQt7NmVhT-LBY8vKtnwdKj3tsm"
+    },
+    {
+      "page": 17,
+      "cardId": "TEK_17",
+      "name": "SQ3R Method",
+      "stat": "joy",
+      "currentInCanva": "-4",
+      "targetInJson": "-2",
+      "element_id": "PBp8dB0mQt7NmVhT-LBYr3X5syLnXM4XK"
+    },
+    {
+      "page": 17,
+      "cardId": "TEK_17",
+      "name": "SQ3R Method",
+      "stat": "stress",
+      "currentInCanva": "+5",
+      "targetInJson": "+3",
+      "element_id": "PBp8dB0mQt7NmVhT-LB48TNzSrJ41tSDs"
+    },
+    {
+      "page": 17,
+      "cardId": "TEK_17",
+      "name": "SQ3R Method",
+      "stat": "understanding",
+      "currentInCanva": "+9",
+      "targetInJson": "+8",
+      "element_id": "PBp8dB0mQt7NmVhT-LBpRXFHYW2Tzvcz9"
+    },
+    {
+      "page": 17,
+      "cardId": "TEK_17",
+      "name": "SQ3R Method",
+      "stat": "progress",
+      "currentInCanva": "+7",
+      "targetInJson": "+18",
+      "element_id": "PBp8dB0mQt7NmVhT-LBcg1cgPWXwfrmxf"
+    },
+    {
+      "page": 19,
+      "cardId": "TEK_19",
+      "name": "Interleaving Method",
+      "stat": "energy",
+      "currentInCanva": "-5",
+      "targetInJson": "-3",
+      "element_id": "PB480l8cCVXZVS2w-LBccZSsgTWXhHVt3"
+    },
+    {
+      "page": 19,
+      "cardId": "TEK_19",
+      "name": "Interleaving Method",
+      "stat": "joy",
+      "currentInCanva": "-3",
+      "targetInJson": "-1",
+      "element_id": "PB480l8cCVXZVS2w-LB4bMsbwRMKptkCn"
+    },
+    {
+      "page": 19,
+      "cardId": "TEK_19",
+      "name": "Interleaving Method",
+      "stat": "stress",
+      "currentInCanva": "+2",
+      "targetInJson": "+1",
+      "element_id": "PB480l8cCVXZVS2w-LBf391SKWWwSxch2"
+    },
+    {
+      "page": 19,
+      "cardId": "TEK_19",
+      "name": "Interleaving Method",
+      "stat": "understanding",
+      "currentInCanva": "+5",
+      "targetInJson": "+6",
+      "element_id": "PB480l8cCVXZVS2w-LBHCby3BcSSVx3rk"
+    },
+    {
+      "page": 19,
+      "cardId": "TEK_19",
+      "name": "Interleaving Method",
+      "stat": "progress",
+      "currentInCanva": "+7",
+      "targetInJson": "+8",
+      "element_id": "PB480l8cCVXZVS2w-LBtYC1R8sFvD03Wy"
+    },
+    {
+      "page": 20,
+      "cardId": "TEK_20",
+      "name": "Leitner System",
+      "stat": "energy",
+      "currentInCanva": "-5",
+      "targetInJson": "-3",
+      "element_id": "PBY4gYxWrwjRTB8C-LBrT6N9b2Lbdtqxq"
+    },
+    {
+      "page": 20,
+      "cardId": "TEK_20",
+      "name": "Leitner System",
+      "stat": "understanding",
+      "currentInCanva": "+6",
+      "targetInJson": "+8",
+      "element_id": "PBY4gYxWrwjRTB8C-LB2jcCp8Kr2CM1rV"
+    },
+    {
+      "page": 23,
+      "cardId": "TEK_23",
+      "name": "Side Hustle (Kartu Eksklusif Fabian)",
+      "stat": "energy",
+      "currentInCanva": "-3",
+      "targetInJson": "-2",
+      "element_id": "PB2jZZSjjBFwgDz0-LBJlzbzZb804443Z"
+    },
+    {
+      "page": 23,
+      "cardId": "TEK_23",
+      "name": "Side Hustle (Kartu Eksklusif Fabian)",
+      "stat": "joy",
+      "currentInCanva": "+3",
+      "targetInJson": "+4",
+      "element_id": "PB2jZZSjjBFwgDz0-LBz3pzHVMc6f0yqw"
+    },
+    {
+      "page": 23,
+      "cardId": "TEK_23",
+      "name": "Side Hustle (Kartu Eksklusif Fabian)",
+      "stat": "stress",
+      "currentInCanva": "+1",
+      "targetInJson": "0",
+      "element_id": "PB2jZZSjjBFwgDz0-LBftWP5TZlcps4QX"
+    },
+    {
+      "page": 23,
+      "cardId": "TEK_23",
+      "name": "Side Hustle (Kartu Eksklusif Fabian)",
+      "stat": "progress",
+      "currentInCanva": "+8",
+      "targetInJson": "+10",
+      "element_id": "PB2jZZSjjBFwgDz0-LBQczn9ln0HbTHMz"
+    },
+    {
+      "page": 27,
+      "cardId": "TEK_27",
+      "name": "Action Method Sprint",
+      "stat": "energy",
+      "currentInCanva": "-6",
+      "targetInJson": "-5",
+      "element_id": "PBblP0xKpRTFz2HT-LBrXw8Zp1xfxD17C"
+    },
+    {
+      "page": 27,
+      "cardId": "TEK_27",
+      "name": "Action Method Sprint",
+      "stat": "stress",
+      "currentInCanva": "+3",
+      "targetInJson": "+2",
+      "element_id": "PBblP0xKpRTFz2HT-LBD3D6JQtww8lwrB"
+    },
+    {
+      "page": 27,
+      "cardId": "TEK_27",
+      "name": "Action Method Sprint",
+      "stat": "progress",
+      "currentInCanva": "+17",
+      "targetInJson": "+11",
+      "element_id": "PBblP0xKpRTFz2HT-LBNw63T1xJ3LhcH0"
+    },
+    {
+      "page": 28,
+      "cardId": "TEK_28",
+      "name": "Ivy Lee Method",
+      "stat": "energy",
+      "currentInCanva": "+2",
+      "targetInJson": "0",
+      "element_id": "PB388y1Tdw7BLyST-LBlcTlR1DW8Bv1vF"
+    },
+    {
+      "page": 29,
+      "cardId": "TEK_29",
+      "name": "Flow State Sprint",
+      "stat": "energy",
+      "currentInCanva": "-7",
+      "targetInJson": "-5",
+      "element_id": "PBc525TzbMdL0Z6X-LByLPyNY5f93zkSx"
+    },
+    {
+      "page": 29,
+      "cardId": "TEK_29",
+      "name": "Flow State Sprint",
+      "stat": "joy",
+      "currentInCanva": "-2",
+      "targetInJson": "-1",
+      "element_id": "PBc525TzbMdL0Z6X-LBfV9y4qPq4gmLpf"
+    },
+    {
+      "page": 29,
+      "cardId": "TEK_29",
+      "name": "Flow State Sprint",
+      "stat": "stress",
+      "currentInCanva": "-2",
+      "targetInJson": "+2",
+      "element_id": "PBc525TzbMdL0Z6X-LBcQ6nbk3hdNwpdx"
+    },
+    {
+      "page": 29,
+      "cardId": "TEK_29",
+      "name": "Flow State Sprint",
+      "stat": "progress",
+      "currentInCanva": "+19",
+      "targetInJson": "+12",
+      "element_id": "PBc525TzbMdL0Z6X-LBkFrnS7tWHljwk5"
+    },
+    {
+      "page": 32,
+      "cardId": "TEK_32",
+      "name": "Rubber Duck Debugging",
+      "stat": "joy",
+      "currentInCanva": "0",
+      "targetInJson": "+1",
+      "element_id": "PBqnZ2G9dZwPpq63-LBN8XPkPfmxVRMmJ"
+    },
+    {
+      "page": 32,
+      "cardId": "TEK_32",
+      "name": "Rubber Duck Debugging",
+      "stat": "stress",
+      "currentInCanva": "+4",
+      "targetInJson": "+1",
+      "element_id": "PBqnZ2G9dZwPpq63-LBYLlYJ8lD3TWlFb"
+    },
+    {
+      "page": 32,
+      "cardId": "TEK_32",
+      "name": "Rubber Duck Debugging",
+      "stat": "understanding",
+      "currentInCanva": "+7",
+      "targetInJson": "+8",
+      "element_id": "PBqnZ2G9dZwPpq63-LBbgvl2YqnbqzHln"
+    },
+    {
+      "page": 32,
+      "cardId": "TEK_32",
+      "name": "Rubber Duck Debugging",
+      "stat": "progress",
+      "currentInCanva": "+7",
+      "targetInJson": "+8",
+      "element_id": "PBqnZ2G9dZwPpq63-LBlnwvYD8LyCdP9x"
+    },
+    {
+      "page": 33,
+      "cardId": "TEK_33",
+      "name": "Biological Prime Time",
+      "stat": "energy",
+      "currentInCanva": "-5",
+      "targetInJson": "0",
+      "element_id": "PBxqqVMkdFjBKvcV-LBB9MPzb4BZVJyyl"
+    },
+    {
+      "page": 33,
+      "cardId": "TEK_33",
+      "name": "Biological Prime Time",
+      "stat": "joy",
+      "currentInCanva": "+1",
+      "targetInJson": "0",
+      "element_id": "PBxqqVMkdFjBKvcV-LBkvR6j5dThVVQg0"
+    },
+    {
+      "page": 33,
+      "cardId": "TEK_33",
+      "name": "Biological Prime Time",
+      "stat": "stress",
+      "currentInCanva": "+2",
+      "targetInJson": "0",
+      "element_id": "PBxqqVMkdFjBKvcV-LB2VVDkwdyVrzBBx"
+    },
+    {
+      "page": 33,
+      "cardId": "TEK_33",
+      "name": "Biological Prime Time",
+      "stat": "understanding",
+      "currentInCanva": "+5",
+      "targetInJson": "0",
+      "element_id": "PBxqqVMkdFjBKvcV-LB4tyMWDhSK2Nh30"
+    },
+    {
+      "page": 33,
+      "cardId": "TEK_33",
+      "name": "Biological Prime Time",
+      "stat": "progress",
+      "currentInCanva": "+10",
+      "targetInJson": "0",
+      "element_id": "PBxqqVMkdFjBKvcV-LBc0GTJD2ZwGNXC2"
+    },
+    {
+      "page": 34,
+      "cardId": "TEK_34",
+      "name": "Hukum Parkinson",
+      "stat": "energy",
+      "currentInCanva": "-7",
+      "targetInJson": "-6",
+      "element_id": "PBjXvVJZ950J7fZF-LBz1TDLgKThm2TM1"
+    },
+    {
+      "page": 34,
+      "cardId": "TEK_34",
+      "name": "Hukum Parkinson",
+      "stat": "stress",
+      "currentInCanva": "+5",
+      "targetInJson": "+3",
+      "element_id": "PBjXvVJZ950J7fZF-LB7WpbTkRhwhrj2x"
+    },
+    {
+      "page": 34,
+      "cardId": "TEK_34",
+      "name": "Hukum Parkinson",
+      "stat": "progress",
+      "currentInCanva": "+22",
+      "targetInJson": "+14",
+      "element_id": "PBjXvVJZ950J7fZF-LBn9JrJlpLQJSZNj"
+    },
+    {
+      "page": 35,
+      "cardId": "TEK_35",
+      "name": "Habit Stacking",
+      "stat": "energy",
+      "currentInCanva": "-4",
+      "targetInJson": "-3",
+      "element_id": "PBXq007LxHzm1VZG-LBjgRwclmfT804NY"
+    },
+    {
+      "page": 35,
+      "cardId": "TEK_35",
+      "name": "Habit Stacking",
+      "stat": "joy",
+      "currentInCanva": "-3",
+      "targetInJson": "-1",
+      "element_id": "PBXq007LxHzm1VZG-LBZlLhX6VPsRfvnD"
+    }
+  ]
+}

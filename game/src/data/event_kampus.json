@@ -51,9 +51,9 @@
     "choiceB": {
       "label": "Tarik Selimut, Turu Ae! (Recharge Total)",
       "text": "Tarik Selimut, Turu Ae! (Recharge Total)",
-      "energy": 6,
-      "joy": 2,
-      "stress": -3,
+      "energy": 4,
+      "joy": 1,
+      "stress": -2,
       "understanding": 0,
       "progress": 0,
       "targetScope": "Tidak Ada",
@@ -229,8 +229,8 @@
       "energy": -5,
       "joy": -3,
       "stress": 5,
-      "understanding": -7,
-      "progress": -10,
+      "understanding": -2,
+      "progress": -4,
       "targetScope": "Acak (Semua Tugas Aktif)",
       "specialStatus": "BUFF \"Teknisi Mandiri\" (3 Hari): Pengalaman memperbaiki perangkat sendiri memberikan wawasan teknis, menambah bonus POIN PEMAHAMAN sebesar PLUS 2 poin pada setiap aksi berikutnya."
     },
@@ -322,7 +322,7 @@
       "energy": -1,
       "joy": -2,
       "stress": -1,
-      "understanding": -10,
+      "understanding": -4,
       "progress": 12,
       "targetScope": "Eksklusif Skripsi / TA",
       "specialStatus": "Tidak Ada"

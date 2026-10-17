@@ -6,10 +6,116 @@ import type {
   EventId,
   EventTargetScope,
   Phase,
+  PlayerStats,
   TaskId,
   TaskRunState,
+  TaskScale,
 } from '../data/types'
-import { getChapter } from './formula'
+import { clampStat, getChapter } from './formula'
+
+export type EventModifierRule = {
+  understandingDelta?: number
+  morningUnderstandingDelta?: number
+  progressDelta?: number
+  progressScales?: TaskScale[]
+  targetProgressPct?: number
+  energyDelta?: number
+  energyRefundOnCost?: number
+  energyRefundScales?: TaskScale[]
+  joyDelta?: number
+  stressDelta?: number
+  stressGainMult?: number
+  lockJoyIncrease?: boolean
+  nightStudyPenalty?: boolean
+  restJoyDelta?: number
+  restStressDelta?: number
+}
+
+export const EVENT_CONDITION_MODIFIERS: Record<string, EventModifierRule> = {
+  evt_pemahaman_dangkal: { understandingDelta: -2 },
+  evt_fondasi_teori_kuat: { understandingDelta: 1 },
+  evt_fokus_tunggal: { progressDelta: 2, progressScales: ['Besar', 'Tugas Akhir'] },
+  evt_referensi_lengkap: { understandingDelta: 2 },
+  evt_mood_booster: { joyDelta: 1, energyDelta: -1 },
+  evt_konsentrasi_penuh: { understandingDelta: 2 },
+  evt_solo_carry: { targetProgressPct: 0.05, progressScales: ['Besar'], energyDelta: -1, stressDelta: 1 },
+  evt_drama_kelompok: { joyDelta: -1, energyRefundOnCost: 1 },
+  evt_recharge_sosial: { stressGainMult: 0.7, morningUnderstandingDelta: -2 },
+  evt_fomo_tongkrongan: { joyDelta: -1, energyRefundOnCost: 1, energyRefundScales: ['Kecil'] },
+  evt_teknisi_mandiri: { understandingDelta: 2 },
+  evt_masa_pemulihan: { restJoyDelta: 2, restStressDelta: -2, nightStudyPenalty: true },
+  evt_tubuh_ringkih: { energyDelta: -1, lockJoyIncrease: true },
+  evt_uang_saku_tebal: { restJoyDelta: 2, progressDelta: -2, progressScales: ['Besar'] },
+  evt_kompak_bareng_tim: { energyRefundOnCost: 1, energyRefundScales: ['Besar'] },
+  evt_pengalaman_industri: { stressDelta: -1 },
+  evt_fokus_kelulusan: { progressDelta: 3, progressScales: ['Tugas Akhir'] },
+}
+
+export const applyEventTechniqueModifiers = (
+  conditions: ConditionState[] | undefined,
+  phase: Phase,
+  targetTask: TaskRunState | undefined,
+  baseStats: PlayerStats,
+  current: { progressGain: number; extraUnderstanding: number; energyCost: number; nextJoy: number; nextStress: number }
+) => {
+  const out = { ...current }
+  for (const cond of conditions ?? []) {
+    const rule = EVENT_CONDITION_MODIFIERS[cond.key]
+    if (!rule) continue
+    const scaleMatch = (scales?: TaskScale[]) => !scales || (!!targetTask && scales.includes(targetTask.scale))
+    const isScaleMatched = scaleMatch(rule.progressScales)
+    if (rule.understandingDelta) {
+      if (rule.understandingDelta < 0 && out.extraUnderstanding > 0) {
+        out.extraUnderstanding = Math.max(0, out.extraUnderstanding + rule.understandingDelta)
+      } else if (rule.understandingDelta > 0 && out.extraUnderstanding > 0) {
+        out.extraUnderstanding += rule.understandingDelta
+      }
+    }
+    if (rule.morningUnderstandingDelta && phase === 'Pagi' && out.extraUnderstanding > 0) {
+      out.extraUnderstanding = Math.max(0, out.extraUnderstanding + rule.morningUnderstandingDelta)
+    }
+    if (rule.progressDelta && isScaleMatched && out.progressGain > 0) {
+      out.progressGain = Math.max(0, out.progressGain + rule.progressDelta)
+    }
+    if (rule.targetProgressPct && isScaleMatched && out.progressGain > 0) {
+      out.progressGain += Math.max(1, Math.round((targetTask?.targetProgress ?? 100) * rule.targetProgressPct))
+    }
+    if (rule.nightStudyPenalty && phase === 'Malam') {
+      out.progressGain = Math.round(out.progressGain * 0.5)
+      if (out.extraUnderstanding > 0) out.extraUnderstanding = Math.round(out.extraUnderstanding * 0.5)
+    }
+    if (rule.energyDelta && isScaleMatched && (out.energyCost < 0 || out.progressGain > 0 || out.extraUnderstanding > 0)) {
+      out.energyCost += rule.energyDelta
+    }
+    if (rule.energyRefundOnCost && out.energyCost < 0 && scaleMatch(rule.energyRefundScales)) {
+      out.energyCost = Math.min(0, out.energyCost + rule.energyRefundOnCost)
+    }
+    if (rule.joyDelta) out.nextJoy = clampStat(out.nextJoy + rule.joyDelta)
+    if (rule.stressDelta && isScaleMatched) out.nextStress = clampStat(out.nextStress + rule.stressDelta)
+    if (rule.stressGainMult && out.nextStress > baseStats.stress) {
+      const gain = out.nextStress - baseStats.stress
+      out.nextStress = clampStat(baseStats.stress + Math.floor(gain * rule.stressGainMult))
+    }
+    if (rule.lockJoyIncrease && out.nextJoy > baseStats.joy) {
+      out.nextJoy = baseStats.joy
+    }
+  }
+  return out
+}
+
+export const applyEventRestModifiers = (
+  conditions: ConditionState[] | undefined,
+  current: { deltaJoy: number; deltaStress: number }
+) => {
+  let { deltaJoy, deltaStress } = current
+  for (const cond of conditions ?? []) {
+    const rule = EVENT_CONDITION_MODIFIERS[cond.key]
+    if (!rule) continue
+    if (rule.restJoyDelta) deltaJoy += rule.restJoyDelta
+    if (rule.restStressDelta) deltaStress += rule.restStressDelta
+  }
+  return { deltaJoy, deltaStress }
+}
 
 export const getCampusEventData = (id: EventId): CampusEventData | undefined => {
   return (eventJson as CampusEventData[]).find((e) => e.id === id)
@@ -124,3 +230,4 @@ export const parseSpecialStatus = (statusStr?: string, currentCycle?: number): C
 
   return { key, name, durationTurns }
 }
+

@@ -1,6 +1,7 @@
 // src/engine/technique.ts - Pure Calculation for Card Techniques TEK_01 to TEK_35
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
+import { applyEventTechniqueModifiers } from './campusEvent'
 import { clampStat, calcProgressMultiplier } from './formula'
 
 export type TechniqueResolution = {
@@ -50,10 +51,12 @@ export const calculateTechniqueEffect = (
   const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress)
   let bonusMult = 0
 
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.25
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
   if (run.characterId === 'CHR-05' && tek.understanding === 0) bonusMult -= 0.1
+  if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.2
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
-  if (hasBuff('buff_time_blocking') || hasBuff('buff_premortem')) bonusMult += 0.5
+  if (hasBuff('buff_time_blocking')) bonusMult += 0.35
+  if (hasBuff('buff_premortem')) bonusMult += 0.5
   if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / doubles base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
@@ -67,7 +70,7 @@ export const calculateTechniqueEffect = (
   }
 
   // Buff pemahaman & character traits
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') extraUnderstanding = Math.round(extraUnderstanding * 1.25)
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') extraUnderstanding = Math.round(extraUnderstanding * 1.5)
   if (run.characterId === 'CHR-06') extraUnderstanding = Math.round(extraUnderstanding * 1.1)
   if (hasBuff('buff_feynman')) extraUnderstanding = Math.round(extraUnderstanding * 1.2)
   if (hasBuff('buff_leitner')) extraUnderstanding = Math.round(extraUnderstanding * 1.15)
@@ -81,13 +84,14 @@ export const calculateTechniqueEffect = (
     }
   }
   if (hasBuff('buff_novel_reading')) extraUnderstanding = Math.round(extraUnderstanding * 1.1)
-  if (hasBuff('buff_time_blocking') || hasBuff('buff_premortem')) extraUnderstanding = Math.round(extraUnderstanding * 1.5)
+  if (hasBuff('buff_premortem')) extraUnderstanding = Math.round(extraUnderstanding * 1.5)
 
   // Energy modification
   let energyCost = tek.energy
   if (run.characterId === 'CHR-01' && run.phase === 'Malam') energyCost -= 1
   if (hasBuff('theZone') && energyCost < 0) energyCost += 1
-  if (hasBuff('buff_time_blocking')) energyCost = Math.round(energyCost * 1.5)
+  if (run.characterId === 'CHR-06' && hasBuff('theZone') && energyCost < 0) energyCost += 1
+  if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1
   let consumeIvyLee = false
   if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee') && energyCost < 0) {
     energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
@@ -171,9 +175,9 @@ export const calculateTechniqueEffect = (
         }))
       }
       break
-    case 'TEK_03': // Temptation Bundling: priority locks Joy to 7 & Stress to 3
-      nextJoy = 7
-      nextStress = 3
+    case 'TEK_03': // Temptation Bundling: priority locks Joy to 5 & Stress to 5
+      nextJoy = 5
+      nextStress = 5
       break
     case 'TEK_04': // The Zeigarnik Effect: +16 if curUnderstanding < 30
       if (curUnderstanding < 30) extraUnderstanding += 16
@@ -186,15 +190,11 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'seinfeld_streak', name: `Seinfeld Streak x${streak}`, durationTurns: 2 })
       break
     }
-    case 'TEK_06': { // The 85% Rule: Anti-perfectionism zone bonus (50%-85%)
+    case 'TEK_06': { // The 85% Rule: Finisher murni (hanya aktif jika progres >= 85% untuk menuntaskan 100%)
       const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
-      if (ratio >= 0.50 && ratio <= 0.85) {
-        progressGain += 6
-        nextStress = clampStat(nextStress - 3)
-        nextJoy = clampStat(nextJoy + 3)
-      } else if (ratio < 0.50) {
-        extraUnderstanding += 3
-        nextStress = clampStat(nextStress - 1)
+      if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
+        targetCompletedInstant = true
+        progressGain = Math.max(progressGain, targetProgress - curProgress)
       }
       break
     }
@@ -251,8 +251,8 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'buff_135_rule', name: '1-3-5 Rest 2x', durationTurns: 2 })
       break
     }
-    case 'TEK_12': // Time Blocking: 4 turns no rest, 1.5x stats
-      newConditions.push({ key: 'buff_time_blocking', name: 'Time Blocking (No Rest, 1.5x)', durationTurns: 4 })
+    case 'TEK_12': // Time Blocking: 2 turns, +35% progress, -1 energy cost, -50% rest recovery
+      newConditions.push({ key: 'buff_time_blocking', name: 'Time Blocking (+35% Progres, -1⚡, Rest -50%)', durationTurns: 2 })
       break
     case 'TEK_13': // WOOP: max +1 stress for 4 turns
       newConditions.push({ key: 'buff_woop', name: 'WOOP Shield (+1 Stress Cap)', durationTurns: 4 })
@@ -264,12 +264,10 @@ export const calculateTechniqueEffect = (
     case 'TEK_15': // Feynman: +20% understanding for 3 turns
       newConditions.push({ key: 'buff_feynman', name: 'Metode Feynman (+20% Paham)', durationTurns: 3 })
       break
-    case 'TEK_16': // Active Recall: +3% total understanding
-      extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.03))
+    case 'TEK_16': // Active Recall: +12% total understanding
+      extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.12))
       break
-    case 'TEK_17': // SQ3R: +20 instant progress & skip next phase
-      progressGain += 20
-      skipNextPhase = true
+    case 'TEK_17': // SQ3R: Deep Night Session murni (no skipNextPhase)
       break
     case 'TEK_18': // Blurting: 2 turns splash progress
       newConditions.push({ key: 'buff_blurting', name: 'Blurting (Splash Progres)', durationTurns: 2 })
@@ -356,40 +354,75 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_33': // Biological Prime Time: buffed adaptive phase bonus
+    case 'TEK_33': // Biological Prime Time: 4-Phase Trade-off Regen
       if (run.phase === 'Pagi') {
-        nextJoy = clampStat(nextJoy + 3)
-        extraUnderstanding += 12
+        energyCost = -2
+        nextJoy = clampStat(run.stats.joy + 3)
+        nextStress = run.stats.stress
+        extraUnderstanding = 6
+        progressGain = 0
       } else if (run.phase === 'Siang') {
-        nextStress = clampStat(nextStress - 4)
-        progressGain += 12
+        energyCost = 4
+        nextJoy = run.stats.joy
+        nextStress = clampStat(run.stats.stress + (hasBuff('buff_woop') ? 1 : 2))
+        extraUnderstanding = 0
+        progressGain = 4
       } else if (run.phase === 'Sore') {
-        energyCost += 3
-        nextJoy = clampStat(nextJoy + 2)
-        nextStress = clampStat(nextStress - 2)
+        energyCost = 3
+        nextJoy = run.stats.joy
+        nextStress = clampStat(run.stats.stress - 3)
+        extraUnderstanding = -4
+        progressGain = 0
       } else if (run.phase === 'Malam') {
-        energyCost += 5
-        nextJoy = clampStat(nextJoy + 2)
-        nextStress = clampStat(nextStress - 2)
+        energyCost = 4
+        nextJoy = clampStat(run.stats.joy - 2)
+        nextStress = clampStat(run.stats.stress - 2)
+        extraUnderstanding = 0
+        progressGain = 0
       }
       break
-    case 'TEK_34': // Hukum Parkinson: if remaining <= 4 babak (1 cycle) -> +10 progress, stress +3
+    case 'TEK_34': // Hukum Parkinson: if remaining <= 4 babak (1 cycle) -> +10 progress, stress +2 (max +5 total)
       if (targetTask && targetTask.remainingBabak <= 4) {
         progressGain += 10
-        nextStress = clampStat(nextStress + 3)
+        nextStress = clampStat(nextStress + 2)
       }
       break
-    case 'TEK_35': { // Habit Stacking: permanent cumulative +3 progress per play
+    case 'TEK_35': { // Habit Stacking: permanent cumulative +4 progress per play
       const habitCond = run.activeConditions?.find((c) => c.key === 'habit_stacking_count')
       const count = habitCond ? parseInt(habitCond.name.match(/\d+/)?.[0] ?? '0', 10) : 0
       const nextCount = count + 1
-      progressGain += nextCount * 3
+      progressGain += nextCount * 4
       newConditions.push({ key: 'habit_stacking_count', name: `Habit Stacking x${nextCount}`, durationTurns: -1 })
       break
     }
   }
 
-  if (hasBuff('buff_blurting') && techniqueId !== 'TEK_30') {
+  // Apply Campus Event active condition modifiers (evt_*)
+  const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, run.stats, {
+    progressGain,
+    extraUnderstanding,
+    energyCost,
+    nextJoy,
+    nextStress,
+  })
+  progressGain = evtMod.progressGain
+  extraUnderstanding = evtMod.extraUnderstanding
+  energyCost = evtMod.energyCost
+  nextJoy = evtMod.nextJoy
+  nextStress = evtMod.nextStress
+
+  // Enforce Priority Effect Locks & Finisher Guarantee
+  if (targetCompletedInstant) {
+    progressGain = Math.max(progressGain, targetProgress - curProgress)
+  }
+  if (techniqueId === 'TEK_03') {
+    nextJoy = 5
+    nextStress = 5
+  }
+  if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress
+  if (hasBuff('buff_premortem') || techniqueId === 'TEK_14') nextStress = 9
+
+  if (hasBuff('buff_blurting') && techniqueId !== 'TEK_30' && extraUnderstanding > 0) {
     splashProgress = Math.max(1, Math.round(extraUnderstanding * 2))
   }
 

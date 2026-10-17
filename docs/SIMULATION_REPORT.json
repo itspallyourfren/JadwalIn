@@ -1,73 +1,75 @@
 {
   "summary": {
-    "totalRuns": 100,
-    "victoryCount": 100,
-    "defeatCount": 0,
-    "winRate": "100.0%",
+    "totalRuns": 120,
+    "victoryCount": 109,
+    "defeatCount": 11,
+    "winRate": "90.8%",
     "earlyApathyCount": 0,
-    "burnoutCount": 0,
-    "unfinishedCount": 0,
+    "burnoutCount": 6,
+    "unfinishedCount": 5,
     "averages": {
-      "gpa": "3.53",
-      "finalScore": 15968,
-      "tasksCompleted": "9.2",
-      "cyclesSurvived": "17.0"
+      "gpa": "2.64",
+      "finalScore": 13144,
+      "tasksCompleted": "8.1",
+      "cyclesSurvived": "16.7"
     },
     "endingDistribution": {
-      "END_03": 34,
-      "END_01": 48,
+      "END_06": 85,
+      "END_03": 19,
+      "END_07": 6,
       "END_05": 3,
-      "END_06": 12,
-      "END_02": 3
+      "END_10": 5,
+      "END_01": 1,
+      "END_04": 1
     },
     "characterBreakdown": [
       {
         "name": "Raden",
-        "runs": 17,
-        "wins": 17,
-        "winRate": "100.0%",
-        "avgGpa": "3.42",
-        "avgScore": 15444
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": "2.78",
+        "avgScore": 12825
       },
       {
         "name": "Nirmala",
-        "runs": 17,
+        "runs": 20,
         "wins": 17,
-        "winRate": "100.0%",
-        "avgGpa": "3.54",
-        "avgScore": 16147
+        "winRate": "85.0%",
+        "avgGpa": "2.67",
+        "avgScore": 13144
       },
       {
         "name": "Celyn",
-        "runs": 17,
-        "wins": 17,
-        "winRate": "100.0%",
-        "avgGpa": "3.57",
-        "avgScore": 15464
+        "runs": 20,
+        "wins": 15,
+        "winRate": "75.0%",
+        "avgGpa": "2.25",
+        "avgScore": 10989
       },
       {
         "name": "Fabian",
-        "runs": 17,
-        "wins": 17,
-        "winRate": "100.0%",
-        "avgGpa": "3.47",
-        "avgScore": 15593
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": "2.50",
+        "avgScore": 13100
       },
       {
         "name": "Divan",
-        "runs": 16,
-        "wins": 16,
+        "runs": 20,
+        "wins": 20,
         "winRate": "100.0%",
-        "avgGpa": "3.54",
-        "avgScore": 16189
+        "avgGpa": "2.85",
+        "avgScore": 13754
       },
       {
         "name": "Sheva",
-        "runs": 16,
-        "wins": 16,
-        "winRate": "100.0%",
-        "avgGpa": "3.63",
-        "avgScore": 17045
+        "runs": 20,
+        "wins": 19,
+        "winRate": "95.0%",
+        "avgGpa": "2.77",
+        "avgScore": 15048
       }
     ]
   },
@@ -79,17 +81,17 @@
       "seed": 120,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.68,
-      "finalScore": 17763,
-      "tasksCompleted": 10,
+      "gpa": 2.9,
+      "finalScore": 11606,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 6
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -100,17 +102,17 @@
       "seed": 233,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.62,
-      "finalScore": 17169,
-      "tasksCompleted": 10,
+      "gpa": 2.96,
+      "finalScore": 17200,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
+        "energy": 10,
         "joy": 10,
-        "stress": 4
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -123,15 +125,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.43,
-      "finalScore": 16125,
-      "tasksCompleted": 9,
+      "gpa": 3.01,
+      "finalScore": 15825,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -142,11 +144,11 @@
       "seed": 459,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.83,
-      "finalScore": 16150,
-      "tasksCompleted": 9,
+      "gpa": 2.4,
+      "finalScore": 11431,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -163,52 +165,10 @@
       "seed": 572,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 4,
-      "finalScore": 19875,
-      "tasksCompleted": 12,
-      "tasksDropped": 0,
-      "absences": 0,
-      "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 2
-      },
-      "status": "NORMAL"
-    },
-    {
-      "runIndex": 6,
-      "characterId": "CHR-06",
-      "characterName": "Sheva",
-      "seed": 685,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_05",
-      "isVictory": true,
-      "gpa": 3.75,
-      "finalScore": 17175,
-      "tasksCompleted": 9,
-      "tasksDropped": 0,
-      "absences": 1,
-      "finalStats": {
-        "energy": 1,
-        "joy": 10,
-        "stress": 4
-      },
-      "status": "NORMAL"
-    },
-    {
-      "runIndex": 7,
-      "characterId": "CHR-01",
-      "characterName": "Raden",
-      "seed": 798,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
-      "isVictory": true,
-      "gpa": 3.01,
-      "finalScore": 16169,
+      "gpa": 2.75,
+      "finalScore": 16006,
       "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
@@ -220,17 +180,59 @@
       "status": "NORMAL"
     },
     {
+      "runIndex": 6,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 685,
+      "cyclesSurvived": 4,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 0.77,
+      "finalScore": 2111,
+      "tasksCompleted": 0,
+      "tasksDropped": 0,
+      "absences": 1,
+      "finalStats": {
+        "energy": 5,
+        "joy": 10,
+        "stress": 10
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 7,
+      "characterId": "CHR-01",
+      "characterName": "Raden",
+      "seed": 798,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_05",
+      "isVictory": true,
+      "gpa": 2.82,
+      "finalScore": 12406,
+      "tasksCompleted": 8,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
       "runIndex": 8,
       "characterId": "CHR-02",
       "characterName": "Nirmala",
       "seed": 911,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.52,
-      "finalScore": 18638,
-      "tasksCompleted": 11,
+      "gpa": 2.94,
+      "finalScore": 14113,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -247,17 +249,17 @@
       "seed": 1024,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.58,
-      "finalScore": 17775,
-      "tasksCompleted": 10,
+      "gpa": 2.37,
+      "finalScore": 13169,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -268,17 +270,17 @@
       "seed": 1137,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.2,
-      "finalScore": 15069,
-      "tasksCompleted": 9,
+      "gpa": 2.63,
+      "finalScore": 13375,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -289,17 +291,17 @@
       "seed": 1250,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.85,
-      "finalScore": 15931,
-      "tasksCompleted": 9,
+      "gpa": 2.2,
+      "finalScore": 10481,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 2
+        "energy": 8,
+        "joy": 8,
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -310,15 +312,15 @@
       "seed": 1363,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.66,
-      "finalScore": 17213,
+      "gpa": 2.56,
+      "finalScore": 16006,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
         "stress": 0
       },
@@ -333,15 +335,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.41,
-      "finalScore": 15313,
-      "tasksCompleted": 9,
+      "gpa": 3.06,
+      "finalScore": 13681,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 7,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -352,11 +354,11 @@
       "seed": 1589,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_05",
+      "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.77,
-      "finalScore": 15050,
-      "tasksCompleted": 8,
+      "gpa": 3.39,
+      "finalScore": 17488,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -371,19 +373,19 @@
       "characterId": "CHR-03",
       "characterName": "Celyn",
       "seed": 1702,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 3.68,
-      "finalScore": 18388,
-      "tasksCompleted": 10,
+      "cyclesSurvived": 12,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 1.41,
+      "finalScore": 4680,
+      "tasksCompleted": 5,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
-        "energy": 10,
+        "energy": 5,
         "joy": 10,
-        "stress": 0
+        "stress": 10
       },
       "status": "NORMAL"
     },
@@ -394,17 +396,17 @@
       "seed": 1815,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.46,
-      "finalScore": 16156,
-      "tasksCompleted": 10,
+      "gpa": 2.57,
+      "finalScore": 14081,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -415,11 +417,11 @@
       "seed": 1928,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.74,
-      "finalScore": 18363,
-      "tasksCompleted": 11,
+      "gpa": 2.46,
+      "finalScore": 12150,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -436,17 +438,17 @@
       "seed": 2041,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.88,
-      "finalScore": 17063,
+      "gpa": 3.31,
+      "finalScore": 16494,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 9,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -457,17 +459,17 @@
       "seed": 2154,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.58,
-      "finalScore": 16675,
-      "tasksCompleted": 10,
+      "gpa": 3.42,
+      "finalScore": 15175,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -480,15 +482,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.26,
-      "finalScore": 16863,
-      "tasksCompleted": 10,
+      "gpa": 3.16,
+      "finalScore": 14994,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 9,
-        "stress": 0
+        "energy": 1,
+        "joy": 10,
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -499,17 +501,17 @@
       "seed": 2380,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.95,
-      "finalScore": 16469,
-      "tasksCompleted": 8,
+      "gpa": 2.35,
+      "finalScore": 13088,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 3
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -519,18 +521,18 @@
       "characterName": "Fabian",
       "seed": 2493,
       "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 3.85,
-      "finalScore": 15363,
-      "tasksCompleted": 8,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_10",
+      "isVictory": false,
+      "gpa": 1.65,
+      "finalScore": 3375,
+      "tasksCompleted": 3,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 8,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -543,15 +545,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.36,
-      "finalScore": 12156,
-      "tasksCompleted": 6,
+      "gpa": 3.1,
+      "finalScore": 15463,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 6
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -562,17 +564,17 @@
       "seed": 2719,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_06",
+      "endingId": "END_01",
       "isVictory": true,
-      "gpa": 2.95,
-      "finalScore": 14875,
-      "tasksCompleted": 9,
+      "gpa": 3.52,
+      "finalScore": 18981,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
-        "joy": 8,
-        "stress": 9
+        "energy": 10,
+        "joy": 10,
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -583,17 +585,17 @@
       "seed": 2832,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.58,
-      "finalScore": 16500,
-      "tasksCompleted": 10,
+      "gpa": 2.89,
+      "finalScore": 15756,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 8,
+        "joy": 8,
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -604,17 +606,17 @@
       "seed": 2945,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.72,
-      "finalScore": 17275,
-      "tasksCompleted": 10,
+      "gpa": 2.64,
+      "finalScore": 13763,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 8
       },
       "status": "NORMAL"
     },
@@ -625,17 +627,17 @@
       "seed": 3058,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.72,
-      "finalScore": 18406,
-      "tasksCompleted": 10,
+      "gpa": 2.75,
+      "finalScore": 15444,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 8
       },
       "status": "NORMAL"
     },
@@ -646,17 +648,17 @@
       "seed": 3171,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.44,
-      "finalScore": 16019,
-      "tasksCompleted": 9,
+      "gpa": 2.32,
+      "finalScore": 13544,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
-        "joy": 9,
-        "stress": 0
+        "joy": 10,
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -669,15 +671,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.35,
-      "finalScore": 15888,
-      "tasksCompleted": 9,
+      "gpa": 2.79,
+      "finalScore": 12925,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -688,17 +690,17 @@
       "seed": 3397,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.88,
-      "finalScore": 19425,
-      "tasksCompleted": 11,
+      "gpa": 2.04,
+      "finalScore": 9350,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 1,
+        "joy": 9,
+        "stress": 8
       },
       "status": "NORMAL"
     },
@@ -709,17 +711,17 @@
       "seed": 3510,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.62,
-      "finalScore": 15431,
-      "tasksCompleted": 11,
+      "gpa": 2.43,
+      "finalScore": 10469,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -730,17 +732,17 @@
       "seed": 3623,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.24,
-      "finalScore": 17613,
-      "tasksCompleted": 11,
+      "gpa": 2.63,
+      "finalScore": 13413,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 6
+        "energy": 1,
+        "joy": 9,
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -750,18 +752,18 @@
       "characterName": "Celyn",
       "seed": 3736,
       "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 4,
-      "finalScore": 15856,
-      "tasksCompleted": 8,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_10",
+      "isVictory": false,
+      "gpa": 1.59,
+      "finalScore": 4856,
+      "tasksCompleted": 5,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -772,17 +774,17 @@
       "seed": 3849,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.12,
-      "finalScore": 13206,
-      "tasksCompleted": 8,
+      "gpa": 2.26,
+      "finalScore": 13588,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 1,
       "finalStats": {
-        "energy": 1,
+        "energy": 9,
         "joy": 10,
-        "stress": 4
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -793,32 +795,11 @@
       "seed": 3962,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.58,
-      "finalScore": 17125,
-      "tasksCompleted": 12,
-      "tasksDropped": 0,
-      "absences": 0,
-      "finalStats": {
-        "energy": 8,
-        "joy": 10,
-        "stress": 0
-      },
-      "status": "NORMAL"
-    },
-    {
-      "runIndex": 36,
-      "characterId": "CHR-06",
-      "characterName": "Sheva",
-      "seed": 4075,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 3.8,
-      "finalScore": 16613,
-      "tasksCompleted": 8,
+      "gpa": 2.91,
+      "finalScore": 10919,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -829,17 +810,38 @@
       "status": "NORMAL"
     },
     {
+      "runIndex": 36,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 4075,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_05",
+      "isVictory": true,
+      "gpa": 3.24,
+      "finalScore": 15319,
+      "tasksCompleted": 13,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 9,
+        "stress": 6
+      },
+      "status": "NORMAL"
+    },
+    {
       "runIndex": 37,
       "characterId": "CHR-01",
       "characterName": "Raden",
       "seed": 4188,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.26,
-      "finalScore": 15388,
-      "tasksCompleted": 10,
+      "gpa": 2.94,
+      "finalScore": 10425,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -856,17 +858,17 @@
       "seed": 4301,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.87,
-      "finalScore": 15744,
+      "gpa": 2.4,
+      "finalScore": 13550,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -879,15 +881,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.17,
-      "finalScore": 14619,
+      "gpa": 2.6,
+      "finalScore": 13669,
       "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -898,17 +900,17 @@
       "seed": 4527,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.32,
-      "finalScore": 15681,
-      "tasksCompleted": 9,
+      "gpa": 2.43,
+      "finalScore": 14575,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -921,15 +923,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.38,
-      "finalScore": 16156,
-      "tasksCompleted": 12,
+      "gpa": 3,
+      "finalScore": 15038,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 8,
-        "stress": 6
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -940,17 +942,17 @@
       "seed": 4753,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.88,
-      "finalScore": 18288,
-      "tasksCompleted": 10,
+      "gpa": 2.94,
+      "finalScore": 15288,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 9,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 8
       },
       "status": "NORMAL"
     },
@@ -961,15 +963,15 @@
       "seed": 4866,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.75,
-      "finalScore": 15675,
-      "tasksCompleted": 9,
+      "gpa": 2.28,
+      "finalScore": 11725,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 6,
         "joy": 10,
         "stress": 0
       },
@@ -981,18 +983,18 @@
       "characterName": "Nirmala",
       "seed": 4979,
       "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 3.9,
-      "finalScore": 13481,
-      "tasksCompleted": 6,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_10",
+      "isVictory": false,
+      "gpa": 1.75,
+      "finalScore": 4253,
+      "tasksCompleted": 4,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -1003,17 +1005,17 @@
       "seed": 5092,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.61,
-      "finalScore": 15513,
+      "gpa": 2.88,
+      "finalScore": 14438,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1024,17 +1026,17 @@
       "seed": 5205,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.53,
-      "finalScore": 15550,
-      "tasksCompleted": 9,
+      "gpa": 2.63,
+      "finalScore": 11506,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 1,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 1,
+        "joy": 7,
+        "stress": 10
       },
       "status": "NORMAL"
     },
@@ -1045,17 +1047,17 @@
       "seed": 5318,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.85,
-      "finalScore": 16756,
-      "tasksCompleted": 10,
+      "gpa": 2.71,
+      "finalScore": 13000,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1066,11 +1068,11 @@
       "seed": 5431,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.79,
-      "finalScore": 17944,
-      "tasksCompleted": 9,
+      "gpa": 2.78,
+      "finalScore": 18225,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -1087,17 +1089,17 @@
       "seed": 5544,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.14,
-      "finalScore": 14538,
+      "gpa": 2.58,
+      "finalScore": 13488,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 7,
-        "joy": 10,
-        "stress": 0
+        "energy": 10,
+        "joy": 8,
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -1108,17 +1110,17 @@
       "seed": 5657,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.16,
-      "finalScore": 15725,
-      "tasksCompleted": 10,
+      "gpa": 2.85,
+      "finalScore": 14194,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
-        "stress": 0
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -1129,17 +1131,17 @@
       "seed": 5770,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.9,
-      "finalScore": 16713,
-      "tasksCompleted": 8,
+      "gpa": 2.44,
+      "finalScore": 12688,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 7,
+        "energy": 1,
         "joy": 10,
-        "stress": 1
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -1150,17 +1152,17 @@
       "seed": 5883,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.62,
-      "finalScore": 14300,
-      "tasksCompleted": 7,
+      "gpa": 2.7,
+      "finalScore": 14563,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1171,11 +1173,11 @@
       "seed": 5996,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.38,
-      "finalScore": 16769,
-      "tasksCompleted": 10,
+      "gpa": 2.94,
+      "finalScore": 12638,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -1192,15 +1194,15 @@
       "seed": 6109,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.66,
-      "finalScore": 18938,
-      "tasksCompleted": 10,
+      "gpa": 3.3,
+      "finalScore": 15056,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
         "stress": 1
       },
@@ -1215,15 +1217,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 2.81,
-      "finalScore": 13638,
-      "tasksCompleted": 9,
+      "gpa": 2.93,
+      "finalScore": 13256,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
-        "stress": 2
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -1232,19 +1234,19 @@
       "characterId": "CHR-02",
       "characterName": "Nirmala",
       "seed": 6335,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
-      "isVictory": true,
-      "gpa": 3.45,
-      "finalScore": 16494,
-      "tasksCompleted": 10,
+      "cyclesSurvived": 12,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 1.3,
+      "finalScore": 2606,
+      "tasksCompleted": 2,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
-        "energy": 1,
-        "joy": 10,
-        "stress": 4
+        "energy": 3,
+        "joy": 7,
+        "stress": 10
       },
       "status": "NORMAL"
     },
@@ -1255,17 +1257,17 @@
       "seed": 6448,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.99,
-      "finalScore": 13288,
+      "gpa": 2.43,
+      "finalScore": 10994,
       "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 6,
+        "energy": 1,
         "joy": 10,
-        "stress": 1
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -1276,15 +1278,15 @@
       "seed": 6561,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.7,
-      "finalScore": 18469,
-      "tasksCompleted": 11,
+      "gpa": 2.7,
+      "finalScore": 15313,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
         "stress": 0
       },
@@ -1299,15 +1301,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.5,
-      "finalScore": 16838,
+      "gpa": 3.32,
+      "finalScore": 16056,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 9,
+        "joy": 8,
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1318,17 +1320,17 @@
       "seed": 6787,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_05",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.04,
-      "finalScore": 10850,
-      "tasksCompleted": 6,
+      "gpa": 2.96,
+      "finalScore": 15325,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 9
       },
       "status": "NORMAL"
     },
@@ -1341,15 +1343,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 2.86,
-      "finalScore": 13038,
-      "tasksCompleted": 8,
+      "gpa": 2.83,
+      "finalScore": 14238,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 4
+        "stress": 9
       },
       "status": "NORMAL"
     },
@@ -1362,15 +1364,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.45,
-      "finalScore": 18119,
-      "tasksCompleted": 11,
+      "gpa": 3.05,
+      "finalScore": 14906,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 5
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1383,15 +1385,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 2.71,
-      "finalScore": 8331,
-      "tasksCompleted": 4,
+      "gpa": 2.47,
+      "finalScore": 10838,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 9,
-        "stress": 4
+        "energy": 1,
+        "joy": 8,
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -1402,17 +1404,17 @@
       "seed": 7239,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.27,
-      "finalScore": 16238,
-      "tasksCompleted": 10,
+      "gpa": 2.48,
+      "finalScore": 12063,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -1423,11 +1425,11 @@
       "seed": 7352,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.55,
-      "finalScore": 12675,
-      "tasksCompleted": 6,
+      "gpa": 3,
+      "finalScore": 13306,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -1444,15 +1446,15 @@
       "seed": 7465,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.22,
-      "finalScore": 15706,
-      "tasksCompleted": 9,
+      "gpa": 2.85,
+      "finalScore": 17450,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
+        "energy": 10,
         "joy": 10,
         "stress": 4
       },
@@ -1465,17 +1467,17 @@
       "seed": 7578,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.2,
-      "finalScore": 16213,
-      "tasksCompleted": 10,
+      "gpa": 2.91,
+      "finalScore": 14856,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 7,
+        "energy": 6,
         "joy": 10,
-        "stress": 0
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -1488,15 +1490,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.89,
-      "finalScore": 15106,
-      "tasksCompleted": 10,
+      "gpa": 3.05,
+      "finalScore": 15156,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
+        "energy": 10,
         "joy": 10,
-        "stress": 7
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1509,9 +1511,9 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.04,
-      "finalScore": 11575,
-      "tasksCompleted": 6,
+      "gpa": 1.96,
+      "finalScore": 8875,
+      "tasksCompleted": 5,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -1528,17 +1530,17 @@
       "seed": 7917,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.21,
-      "finalScore": 15669,
-      "tasksCompleted": 9,
+      "gpa": 2.61,
+      "finalScore": 14156,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1549,17 +1551,17 @@
       "seed": 8030,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.71,
-      "finalScore": 17106,
-      "tasksCompleted": 9,
+      "gpa": 2.7,
+      "finalScore": 14256,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
-        "stress": 3
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1570,17 +1572,17 @@
       "seed": 8143,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.93,
-      "finalScore": 17438,
+      "gpa": 2.7,
+      "finalScore": 15481,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 10,
-        "stress": 1
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1591,17 +1593,17 @@
       "seed": 8256,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.46,
-      "finalScore": 15100,
-      "tasksCompleted": 8,
+      "gpa": 2.87,
+      "finalScore": 14556,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -1612,17 +1614,17 @@
       "seed": 8369,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_02",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.79,
-      "finalScore": 13494,
-      "tasksCompleted": 7,
+      "gpa": 2.67,
+      "finalScore": 18363,
+      "tasksCompleted": 11,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1633,17 +1635,17 @@
       "seed": 8482,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.72,
-      "finalScore": 14581,
+      "gpa": 2.36,
+      "finalScore": 11650,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 6
+        "stress": 9
       },
       "status": "NORMAL"
     },
@@ -1656,15 +1658,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.42,
-      "finalScore": 15731,
-      "tasksCompleted": 9,
+      "gpa": 2.67,
+      "finalScore": 13950,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 7,
-        "stress": 9
+        "stress": 6
       },
       "status": "NORMAL"
     },
@@ -1675,16 +1677,16 @@
       "seed": 8708,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.59,
-      "finalScore": 17275,
-      "tasksCompleted": 11,
+      "gpa": 2.86,
+      "finalScore": 15431,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 9,
-        "joy": 10,
+        "energy": 7,
+        "joy": 8,
         "stress": 3
       },
       "status": "NORMAL"
@@ -1696,17 +1698,17 @@
       "seed": 8821,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.53,
-      "finalScore": 16844,
-      "tasksCompleted": 9,
+      "gpa": 2.61,
+      "finalScore": 11744,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 8,
-        "stress": 0
+        "energy": 1,
+        "joy": 10,
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -1716,17 +1718,17 @@
       "characterName": "Raden",
       "seed": 8934,
       "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
-      "isVictory": true,
-      "gpa": 3.59,
-      "finalScore": 15844,
-      "tasksCompleted": 10,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_10",
+      "isVictory": false,
+      "gpa": 2.25,
+      "finalScore": 5715,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
-        "joy": 8,
+        "joy": 10,
         "stress": 6
       },
       "status": "NORMAL"
@@ -1740,15 +1742,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 2.92,
-      "finalScore": 14194,
-      "tasksCompleted": 11,
+      "gpa": 2.37,
+      "finalScore": 11094,
+      "tasksCompleted": 7,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "joy": 5,
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1759,17 +1761,17 @@
       "seed": 9160,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.85,
-      "finalScore": 17931,
-      "tasksCompleted": 10,
+      "gpa": 2.86,
+      "finalScore": 15000,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 8,
+        "joy": 9,
+        "stress": 3
       },
       "status": "NORMAL"
     },
@@ -1780,17 +1782,17 @@
       "seed": 9273,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.64,
-      "finalScore": 16713,
+      "gpa": 2.69,
+      "finalScore": 14925,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 5
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -1803,15 +1805,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_03",
       "isVictory": true,
-      "gpa": 3.4,
-      "finalScore": 15056,
-      "tasksCompleted": 9,
+      "gpa": 3.17,
+      "finalScore": 15819,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 1
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -1822,17 +1824,17 @@
       "seed": 9499,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.76,
-      "finalScore": 21575,
-      "tasksCompleted": 13,
+      "gpa": 2.53,
+      "finalScore": 14088,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 8
       },
       "status": "NORMAL"
     },
@@ -1843,17 +1845,17 @@
       "seed": 9612,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_05",
       "isVictory": true,
-      "gpa": 3.68,
-      "finalScore": 17831,
-      "tasksCompleted": 10,
+      "gpa": 2.14,
+      "finalScore": 7738,
+      "tasksCompleted": 5,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 9
       },
       "status": "NORMAL"
     },
@@ -1866,15 +1868,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.12,
-      "finalScore": 13525,
-      "tasksCompleted": 8,
+      "gpa": 2.9,
+      "finalScore": 14631,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
-        "joy": 10,
-        "stress": 8
+        "joy": 9,
+        "stress": 4
       },
       "status": "NORMAL"
     },
@@ -1887,15 +1889,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.25,
-      "finalScore": 14081,
+      "gpa": 2.25,
+      "finalScore": 13875,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -1906,17 +1908,17 @@
       "seed": 9951,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.78,
-      "finalScore": 17494,
+      "gpa": 2.75,
+      "finalScore": 14831,
       "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 1
+        "stress": 3
       },
       "status": "NORMAL"
     },
@@ -1927,17 +1929,17 @@
       "seed": 10064,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.33,
-      "finalScore": 14350,
-      "tasksCompleted": 7,
+      "gpa": 2.9,
+      "finalScore": 12244,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 10,
-        "stress": 0
+        "energy": 6,
+        "joy": 8,
+        "stress": 1
       },
       "status": "NORMAL"
     },
@@ -1948,17 +1950,17 @@
       "seed": 10177,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.99,
-      "finalScore": 17325,
-      "tasksCompleted": 9,
+      "gpa": 2.96,
+      "finalScore": 17338,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
-        "joy": 9,
-        "stress": 1
+        "energy": 9,
+        "joy": 10,
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -1969,11 +1971,11 @@
       "seed": 10290,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.87,
-      "finalScore": 13925,
-      "tasksCompleted": 7,
+      "gpa": 2.9,
+      "finalScore": 13781,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
@@ -1990,17 +1992,17 @@
       "seed": 10403,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.98,
-      "finalScore": 17225,
-      "tasksCompleted": 11,
+      "gpa": 2.64,
+      "finalScore": 14225,
+      "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 8,
+        "energy": 10,
         "joy": 10,
-        "stress": 0
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -2009,19 +2011,19 @@
       "characterId": "CHR-03",
       "characterName": "Celyn",
       "seed": 10516,
-      "cyclesSurvived": 17,
-      "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
-      "isVictory": true,
-      "gpa": 3.77,
-      "finalScore": 16313,
-      "tasksCompleted": 8,
+      "cyclesSurvived": 12,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 1.33,
+      "finalScore": 4519,
+      "tasksCompleted": 4,
       "tasksDropped": 0,
-      "absences": 0,
+      "absences": 1,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 0
+        "stress": 10
       },
       "status": "NORMAL"
     },
@@ -2034,15 +2036,15 @@
       "finalState": "STATE_RUN_COMPLETE",
       "endingId": "END_06",
       "isVictory": true,
-      "gpa": 2.89,
-      "finalScore": 14263,
+      "gpa": 2.74,
+      "finalScore": 13888,
       "tasksCompleted": 8,
       "tasksDropped": 0,
       "absences": 1,
       "finalStats": {
         "energy": 10,
         "joy": 10,
-        "stress": 4
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -2053,17 +2055,17 @@
       "seed": 10742,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.07,
-      "finalScore": 16706,
-      "tasksCompleted": 11,
+      "gpa": 2.86,
+      "finalScore": 14181,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 1,
         "joy": 10,
-        "stress": 1
+        "stress": 5
       },
       "status": "NORMAL"
     },
@@ -2074,17 +2076,17 @@
       "seed": 10855,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.32,
-      "finalScore": 15444,
-      "tasksCompleted": 9,
+      "gpa": 2.85,
+      "finalScore": 17019,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
+        "energy": 10,
         "joy": 10,
-        "stress": 4
+        "stress": 0
       },
       "status": "NORMAL"
     },
@@ -2095,17 +2097,17 @@
       "seed": 10968,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_02",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.6,
-      "finalScore": 13513,
-      "tasksCompleted": 8,
+      "gpa": 2.66,
+      "finalScore": 15913,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 1,
+        "energy": 10,
         "joy": 10,
-        "stress": 9
+        "stress": 2
       },
       "status": "NORMAL"
     },
@@ -2116,17 +2118,17 @@
       "seed": 11081,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_02",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.6,
-      "finalScore": 18788,
-      "tasksCompleted": 11,
+      "gpa": 2.86,
+      "finalScore": 15650,
+      "tasksCompleted": 10,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
         "energy": 1,
         "joy": 10,
-        "stress": 8
+        "stress": 7
       },
       "status": "NORMAL"
     },
@@ -2137,15 +2139,15 @@
       "seed": 11194,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_03",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.39,
-      "finalScore": 16931,
-      "tasksCompleted": 10,
+      "gpa": 2.64,
+      "finalScore": 14381,
+      "tasksCompleted": 9,
       "tasksDropped": 0,
       "absences": 0,
       "finalStats": {
-        "energy": 10,
+        "energy": 9,
         "joy": 9,
         "stress": 0
       },
@@ -2158,17 +2160,437 @@
       "seed": 11307,
       "cyclesSurvived": 17,
       "finalState": "STATE_RUN_COMPLETE",
-      "endingId": "END_01",
+      "endingId": "END_06",
       "isVictory": true,
-      "gpa": 3.64,
-      "finalScore": 13006,
-      "tasksCompleted": 7,
+      "gpa": 2.19,
+      "finalScore": 9900,
+      "tasksCompleted": 6,
       "tasksDropped": 0,
       "absences": 1,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 2
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 101,
+      "characterId": "CHR-05",
+      "characterName": "Divan",
+      "seed": 11420,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.21,
+      "finalScore": 10956,
+      "tasksCompleted": 7,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 8,
+        "stress": 6
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 102,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 11533,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_03",
+      "isVictory": true,
+      "gpa": 3.03,
+      "finalScore": 16750,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
       "finalStats": {
         "energy": 10,
         "joy": 10,
         "stress": 2
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 103,
+      "characterId": "CHR-01",
+      "characterName": "Raden",
+      "seed": 11646,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.79,
+      "finalScore": 13856,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 8,
+        "stress": 1
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 104,
+      "characterId": "CHR-02",
+      "characterName": "Nirmala",
+      "seed": 11759,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.99,
+      "finalScore": 13863,
+      "tasksCompleted": 8,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 10,
+        "stress": 0
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 105,
+      "characterId": "CHR-03",
+      "characterName": "Celyn",
+      "seed": 11872,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.14,
+      "finalScore": 10775,
+      "tasksCompleted": 6,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 10,
+        "stress": 3
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 106,
+      "characterId": "CHR-04",
+      "characterName": "Fabian",
+      "seed": 11985,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.35,
+      "finalScore": 13113,
+      "tasksCompleted": 8,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 107,
+      "characterId": "CHR-05",
+      "characterName": "Divan",
+      "seed": 12098,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.83,
+      "finalScore": 14419,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 8,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 108,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 12211,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_03",
+      "isVictory": true,
+      "gpa": 3.07,
+      "finalScore": 16731,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 5
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 109,
+      "characterId": "CHR-01",
+      "characterName": "Raden",
+      "seed": 12324,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_03",
+      "isVictory": true,
+      "gpa": 3.29,
+      "finalScore": 14088,
+      "tasksCompleted": 8,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 110,
+      "characterId": "CHR-02",
+      "characterName": "Nirmala",
+      "seed": 12437,
+      "cyclesSurvived": 12,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 2.13,
+      "finalScore": 5801,
+      "tasksCompleted": 5,
+      "tasksDropped": 0,
+      "absences": 1,
+      "finalStats": {
+        "energy": 3,
+        "joy": 10,
+        "stress": 10
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 111,
+      "characterId": "CHR-03",
+      "characterName": "Celyn",
+      "seed": 12550,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_10",
+      "isVictory": false,
+      "gpa": 1.87,
+      "finalScore": 6289,
+      "tasksCompleted": 7,
+      "tasksDropped": 0,
+      "absences": 1,
+      "finalStats": {
+        "energy": 9,
+        "joy": 10,
+        "stress": 0
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 112,
+      "characterId": "CHR-04",
+      "characterName": "Fabian",
+      "seed": 12663,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.49,
+      "finalScore": 14319,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 9,
+        "joy": 10,
+        "stress": 0
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 113,
+      "characterId": "CHR-05",
+      "characterName": "Divan",
+      "seed": 12776,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_03",
+      "isVictory": true,
+      "gpa": 3.12,
+      "finalScore": 14406,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 1,
+        "joy": 10,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 114,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 12889,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.56,
+      "finalScore": 15175,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 9,
+        "joy": 10,
+        "stress": 2
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 115,
+      "characterId": "CHR-01",
+      "characterName": "Raden",
+      "seed": 13002,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.71,
+      "finalScore": 13769,
+      "tasksCompleted": 7,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 10,
+        "stress": 0
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 116,
+      "characterId": "CHR-02",
+      "characterName": "Nirmala",
+      "seed": 13115,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.65,
+      "finalScore": 13619,
+      "tasksCompleted": 10,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 9,
+        "stress": 2
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 117,
+      "characterId": "CHR-03",
+      "characterName": "Celyn",
+      "seed": 13228,
+      "cyclesSurvived": 12,
+      "finalState": "STATE_GAME_OVER",
+      "endingId": "END_07",
+      "isVictory": false,
+      "gpa": 1.36,
+      "finalScore": 4733,
+      "tasksCompleted": 5,
+      "tasksDropped": 0,
+      "absences": 1,
+      "finalStats": {
+        "energy": 2,
+        "joy": 10,
+        "stress": 10
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 118,
+      "characterId": "CHR-04",
+      "characterName": "Fabian",
+      "seed": 13341,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_06",
+      "isVictory": true,
+      "gpa": 2.8,
+      "finalScore": 15513,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 9,
+        "joy": 10,
+        "stress": 1
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 119,
+      "characterId": "CHR-05",
+      "characterName": "Divan",
+      "seed": 13454,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_03",
+      "isVictory": true,
+      "gpa": 3.27,
+      "finalScore": 15388,
+      "tasksCompleted": 9,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 9,
+        "joy": 10,
+        "stress": 4
+      },
+      "status": "NORMAL"
+    },
+    {
+      "runIndex": 120,
+      "characterId": "CHR-06",
+      "characterName": "Sheva",
+      "seed": 13567,
+      "cyclesSurvived": 17,
+      "finalState": "STATE_RUN_COMPLETE",
+      "endingId": "END_04",
+      "isVictory": true,
+      "gpa": 2.84,
+      "finalScore": 17038,
+      "tasksCompleted": 10,
+      "tasksDropped": 0,
+      "absences": 0,
+      "finalStats": {
+        "energy": 10,
+        "joy": 6,
+        "stress": 3
       },
       "status": "NORMAL"
     }

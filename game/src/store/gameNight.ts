@@ -37,11 +37,20 @@ export const advanceNightTransition = (
   }
 
   const hasAdrenaline = run.activeConditions?.some((c) => c.key === 'adrenalineRush')
+  const hasIndustri = run.activeConditions?.some((c) => c.key === 'evt_pengalaman_industri')
   const burden = calcMentalBurden(updatedTasks, run.activeConditions)
   const nextStats = calcDailyTransition(run.stats, burden, tookSleepRest)
+  if (run.characterId === 'CHR-04' && nextStats.stress > run.stats.stress) {
+    const rawDelta = nextStats.stress - run.stats.stress
+    nextStats.stress = clampStat(run.stats.stress + Math.floor(rawDelta * 0.5))
+  }
   if (hasAdrenaline) {
-    nextStats.stress = clampStat(nextStats.stress + 4)
+    const adrenalineStress = run.characterId === 'CHR-04' ? 2 : 4
+    nextStats.stress = clampStat(nextStats.stress + adrenalineStress)
     nextStats.energy = 1
+  }
+  if (hasIndustri && nextStats.energy > 9) {
+    nextStats.energy = 9
   }
   const morningBurnoutStreak = (nextStats.stress >= 10 && !hasPremortem) ? malamBurnoutStreak : 0
   const morningApathyStreak = nextStats.joy === 0 ? malamApathyStreak : 0
@@ -75,7 +84,11 @@ export const advanceNightTransition = (
       : `Beban Mental Terkendali (${burden}/${MENTAL_BURDEN_THRESHOLD}): Stres berkurang -1`,
   ]
   if (hasAdrenaline) {
-    specialEffects.push('Penalti Adrenaline Rush: Begadang ekstrem semalam memicu +4 Stres dan Energi drop ke 1')
+    specialEffects.push(
+      run.characterId === 'CHR-04'
+        ? 'Penalti Adrenaline Rush (Reduksi Fabian -50%): +2 Stres dan Energi drop ke 1'
+        : 'Penalti Adrenaline Rush: Begadang ekstrem semalam memicu +4 Stres dan Energi drop ke 1'
+    )
   }
 
   const nightLogEntry: ActionLogEntry = {

@@ -98,9 +98,19 @@ export const CardFan: React.FC<CardFanProps> = ({
           card.timeRequirement === 'Bebas' ||
           card.timeRequirement === currentPhase;
         const isTaMatch = card.id !== 'TEK_24' || !!hasActiveFinalProject;
+        const reqEnergy =
+          card.id === 'TEK_17'
+            ? 4
+            : card.id === 'TEK_33'
+            ? currentPhase === 'Pagi'
+              ? 2
+              : 0
+            : card.energy < 0
+            ? Math.abs(card.energy)
+            : 0;
         const isPlayable =
           isCardAllowed &&
-          currentEnergy >= Math.abs(card.energy) &&
+          currentEnergy >= reqEnergy &&
           isTimeMatch &&
           isTaMatch;
         const handIndex = handCards.indexOf(cardId);

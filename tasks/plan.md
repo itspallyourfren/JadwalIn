@@ -134,10 +134,19 @@ flowchart TD
   - Vitest regression test di `formula.test.ts`, `taskSpawn.test.ts`, dan `deck.test.ts`.
   - 10x Headless simulation re-run via `scripts/simulate.ts` untuk memverifikasi rasio kelulusan naik dan `END_08` tereliminasi di early game.
 
+### Paket 14: Toleransi Evaluasi Nilai Tugas Tidak Tuntas & Sinkronisasi KHS-ke-IPK (Academic Partial Credit)
+
+- **14.1 Pure Engine Formula:** Implementasi `calcPartialGrade` di `src/engine/grade.ts` dengan fokus utama progres (bobot 75% progres, 25% pemahaman), aturan batas E (< 20% progres), dan plafon batas nilai maksimal 'C' (Grade Point 2.0).
+- **14.2 Comprehensive GPA Calculation:** Refactor `calcGpa` di `src/engine/grade.ts` agar mengevaluasi seluruh kurikulum mata kuliah karakter (`courseSks`), menggabungkan nilai tugas tuntas dan tugas parsial, serta mencerminkan penalti kegagalan secara proporsional.
+- **14.3 State Resolution Integration:** Integrasikan `calcPartialGrade` di `src/store/runResolution.ts` untuk mengisi `finalGrade` tugas non-COMPLETED dan filter `sksMap` spesifik untuk karakter aktif (`run.characterId`).
+- **14.4 UI Academic Transcript Sync:** Perbarui `src/components/AcademicTranscriptPanel.tsx` agar menampilkan nilai matkul berdasarkan `finalGrade` tugas nyata (termasuk nilai parsial/toleransi) dan pemahaman materi.
+- **14.5 Mock Preview Run Alignment:** Sinkronkan `MOCK_PREVIEW_RUN` di `src/screens/EndingScreen.tsx` dengan data tugas & pemahaman yang konsisten sehingga nilai IPK mock terhitung akurat sesuai KHS.
+
 ### Paket 5: Quality Gate & Verification
 
 - `npx tsc --noEmit` bersih tanpa kompromi.
 - Semua file kode TypeScript/TSX di bawah batas 500 baris.
 - Seluruh test suite engine Vitest lulus 100%.
 - Save/load ironman terverifikasi mulus saat reload browser.
+
 

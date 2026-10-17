@@ -1,7 +1,7 @@
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActiveRunState, EndingId, RunSummary, TaskRunState } from '../data/types'
 import { resolveEnding } from '../engine/ending'
-import { calcFinalScore, calcGpa, rollGrade } from '../engine/grade'
+import { calcFinalScore, calcGpa, calcPartialGrade, rollGrade } from '../engine/grade'
 import { evaluateMaps15 } from '../engine/mapsReflection'
 import { createRng } from '../engine/rng'
 
@@ -9,8 +9,10 @@ export const computeRunResolution = (
   run: ActiveRunState
 ): { endingId: EndingId; gpa: number; finalScore: number; summary: RunSummary; isVictory: boolean; gradedTasks: TaskRunState[] } => {
   const sksMap: Record<string, number> = {}
-  for (const j of jadwalJson as Array<{ course: string; sks: number }>) {
-    sksMap[j.course] = j.sks
+  for (const j of jadwalJson as Array<{ characterId?: string; course?: string; sks?: number }>) {
+    if (j.characterId === run.characterId && j.course && j.sks) {
+      sksMap[j.course] = j.sks
+    }
   }
 
   const rng = createRng(run.seed + run.cycle * 100 + run.stats.joy * 11)
@@ -22,8 +24,12 @@ export const computeRunResolution = (
       const grade = rollGrade(und, isClutch, run.stats.joy, run.stats.stress, rng)
       return { ...t, finalGrade: grade }
     }
-    return { ...t, finalGrade: 'E' as const }
+    // Toleransi tugas tidak tuntas / expired / dropped (fokus progres, max C, E jika < 20%)
+    const und = run.courseUnderstanding[t.course] ?? 0
+    const partialGrade = calcPartialGrade(t.progress, t.targetProgress, und, t.targetUnderstanding)
+    return { ...t, finalGrade: partialGrade }
   })
+
 
   const gpa = calcGpa(gradedTasks, sksMap, run.courseUnderstanding)
   const endingId: EndingId = run.finalEndingId ?? resolveEnding(run, gpa)

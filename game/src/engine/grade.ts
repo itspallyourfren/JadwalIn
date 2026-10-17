@@ -129,6 +129,43 @@ export const getProjectedGrade = (understanding: number): Grade => {
   return bestGrade
 }
 
+export const calcPartialGrade = (
+  progress: number,
+  targetProgress: number,
+  understanding: number,
+  targetUnderstanding = 40
+): Grade => {
+  const safeTargetProg = Math.max(1, targetProgress)
+  const progRatio = Math.max(0, Math.min(1.0, progress / safeTargetProg))
+
+  // E tuh berarti emang ga diapa-apain atau cuma dikit banget (< 20% progres)
+  if (progRatio < 0.20) {
+    return 'E'
+  }
+
+  const safeTargetUnd = Math.max(1, targetUnderstanding)
+  const undRatio = Math.max(0, Math.min(1.0, understanding / safeTargetUnd))
+
+  // Fokus utama liat di progres (karena mungkin aja pemahaman full tapi progres ga kekejar)
+  // Progres membatasi tier capaian maksimum:
+  // >= 75% progres -> plafon toleransi maksimal C (2.0)
+  // >= 50% progres -> C- (1.7)
+  // >= 20% progres -> D (1.0)
+  const composite = progRatio * 0.75 + undRatio * 0.25
+
+  if (progRatio >= 0.75 || composite >= 0.80) {
+    return 'C'
+  }
+  if (progRatio >= 0.50 || composite >= 0.55) {
+    return 'C-'
+  }
+  if (progRatio >= 0.20 || composite >= 0.25) {
+    return 'D'
+  }
+  return 'E'
+}
+
+
 export const calcGpa = (
   tasks: TaskRunState[],
   courseSks: Record<CourseName, number>,
@@ -141,11 +178,16 @@ export const calcGpa = (
     courseTasksMap[t.course].push(t)
   }
 
+  const allCourses = Array.from(
+    new Set([...Object.keys(courseTasksMap), ...Object.keys(courseSks)])
+  )
+
   let totalWeighted = 0
   let totalSks = 0
 
-  for (const [course, courseTasks] of Object.entries(courseTasksMap)) {
+  for (const course of allCourses) {
     const sks = courseSks[course] ?? 2
+    const courseTasks = courseTasksMap[course] ?? []
     const completedTasks = courseTasks.filter((t) => t.status === 'COMPLETED')
     const failedCount = courseTasks.filter(
       (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'
@@ -153,20 +195,35 @@ export const calcGpa = (
     const understanding = courseUnderstanding?.[course] ?? 0
 
     let coursePts = 0
-    if (completedTasks.length > 0) {
-      const sumPts = completedTasks.reduce((acc, t) => {
-        const grade = t.finalGrade ?? 'C'
-        return acc + (GRADE_POINT_MAP[grade] ?? 2.0)
-      }, 0)
-      const baseAvg = sumPts / completedTasks.length
-      // If student built strong lecture understanding, grant up to +0.2 bonus
-      const undBonus = understanding >= 80 ? 0.2 : understanding >= 50 ? 0.1 : 0.0
-      // Step penalty: -0.15 points per incomplete/expired task in that course
-      coursePts = Math.max(0.0, Math.min(4.0, baseAvg + undBonus - failedCount * 0.15))
-    } else {
-      // Tidak ada tugas COMPLETED: mengandalkan pemahaman kuliah dasar dikurangi penalti tugas tidak tuntas
-      const uncompletedCount = courseTasks.filter((t) => t.status !== 'COMPLETED').length
-      if (understanding > 0) {
+
+    if (courseTasks.length > 0) {
+      // Hitung poin untuk setiap tugas di mata kuliah ini (termasuk toleransi tugas tidak tuntas / parsial)
+      const taskPointsList = courseTasks.map((t) => {
+        if (t.finalGrade) {
+          return GRADE_POINT_MAP[t.finalGrade] ?? 0.0
+        }
+        if (t.status === 'COMPLETED') {
+          return 2.0
+        }
+        const partialGrade = calcPartialGrade(
+          t.progress ?? 0,
+          t.targetProgress ?? 100,
+          understanding,
+          t.targetUnderstanding ?? 40
+        )
+        return GRADE_POINT_MAP[partialGrade] ?? 0.0
+      })
+
+      const taskAvg = taskPointsList.reduce((acc, p) => acc + p, 0) / taskPointsList.length
+
+      if (completedTasks.length > 0) {
+        // Ada tugas tuntas: tambahkan bonus pemahaman jika materi dikuasai
+        const undBonus = understanding >= 80 ? 0.2 : understanding >= 50 ? 0.1 : 0.0
+        // Penalti ringan per tugas yang gugur/expired jika ada tugas lain yang selesai
+        coursePts = Math.max(0.0, Math.min(4.0, taskAvg + undBonus - failedCount * 0.15))
+      } else {
+        // Tidak ada tugas COMPLETED: nilai dihitung dari progres parsial tugas (max C)
+        // atau pemahaman kuliah dasar (dikurangi penalti) jika mahasiswa rajin masuk kuliah
         const baseUndPts =
           understanding >= 80 ? 3.0 : // B
           understanding >= 60 ? 2.7 : // B-
@@ -174,8 +231,19 @@ export const calcGpa = (
           understanding >= 20 ? 2.0 : // C
           understanding >= 10 ? 1.0 : // D
           0.0 // E
-        const penalty = uncompletedCount * 0.3
-        coursePts = Math.max(0.0, baseUndPts - penalty)
+        const lecturePts = Math.max(0.0, baseUndPts - courseTasks.length * 0.3)
+        coursePts = Math.max(taskAvg, lecturePts)
+      }
+    } else {
+      // Mata kuliah tanpa penugasan aktif: dinilai dari kehadiran dan pemahaman kuliah
+      if (understanding > 0) {
+        coursePts =
+          understanding >= 80 ? 3.3 : // B+
+          understanding >= 65 ? 3.0 : // B
+          understanding >= 50 ? 2.7 : // B-
+          understanding >= 35 ? 2.0 : // C
+          understanding >= 20 ? 1.0 : // D
+          0.0 // E
       } else {
         coursePts = 0.0
       }
@@ -188,6 +256,7 @@ export const calcGpa = (
   if (totalSks === 0) return 0
   return Math.round((totalWeighted / totalSks) * 100) / 100
 }
+
 
 export const calcFinalScore = (
   gpa: number,

@@ -10,34 +10,36 @@ import { calculateTechniqueEffect } from './technique'
 describe('Simulasi Pelatihan MAPS-15 & 4 Bug Fix Verification', () => {
   const rng = createRng(42)
 
-  it('Verifikasi Bug 1: Celah Nilai KHS calcGpa ditutup (tugas ACTIVE tanpa Turn In tidak dapat IPK gratis)', () => {
-    const tasks: TaskRunState[] = [
-      {
-        id: 'TSK-0101',
-        characterId: 'CHR-01',
-        course: 'Psikologi Umum',
-        name: 'Tugas Gantung 80%',
-        scale: 'Sedang',
-        targetUnderstanding: 40,
-        targetProgress: 50,
-        progress: 40, // 80% progres, tapi TIDAK PERNAH DI-TURN-IN (status tetap ACTIVE)
-        lifespanBabak: 28,
-        remainingBabak: 0,
-        status: 'ACTIVE',
-        spawnRange: { minCycle: 1, maxCycle: 4 },
-        probability: 'Pasti',
-      },
-    ]
+  it('Verifikasi Toleransi KHS calcGpa (tugas tak tuntas <20% dapat E, cicilan progres dapat toleransi max C)', () => {
+    // Kasus A: Tugas ga diapa-apain atau cuma dikit (<20% progres) -> WAJIB 0.0 (E)
+    const taskUntouched: TaskRunState = {
+      id: 'TSK-0101',
+      characterId: 'CHR-01',
+      course: 'Psikologi Umum',
+      name: 'Tugas Terbengkalai 10%',
+      scale: 'Sedang',
+      targetUnderstanding: 40,
+      targetProgress: 50,
+      progress: 5, // 10% progres (< 20%) -> E
+      lifespanBabak: 28,
+      remainingBabak: 0,
+      status: 'ACTIVE',
+      spawnRange: { minCycle: 1, maxCycle: 4 },
+      probability: 'Pasti',
+    }
+    const gpaUntouched = calcGpa([taskUntouched], { 'Psikologi Umum': 3 }, { 'Psikologi Umum': 0 })
+    expect(gpaUntouched).toBe(0.0)
 
-    // Kasus A: Pemahaman 0 (bolos kuliah / tidak paham) -> dulu dapat 3.3 (B+), sekarang WAJIB 0.0 (E)
-    const gpaNoUnderstanding = calcGpa(tasks, { 'Psikologi Umum': 3 }, { 'Psikologi Umum': 0 })
-    expect(gpaNoUnderstanding).toBe(0.0)
-
-    // Kasus B: Pemahaman kuliah ada (60, UTS/UAS), tapi tugas tidak dikumpulkan (penalti 1 * 0.3)
-    // base 2.7 - 0.3 = 2.4
-    const gpaWithLecture = calcGpa(tasks, { 'Psikologi Umum': 3 }, { 'Psikologi Umum': 60 })
-    expect(gpaWithLecture).toBe(2.4)
+    // Kasus B: Tugas dicicil hingga 80% progres tapi tidak di-turn-in -> dapat toleransi parsial maksimal C (2.0)
+    const taskPartial: TaskRunState = {
+      ...taskUntouched,
+      name: 'Tugas Dicicil 80%',
+      progress: 40, // 80% progres -> C (2.0)
+    }
+    const gpaPartial = calcGpa([taskPartial], { 'Psikologi Umum': 3 }, { 'Psikologi Umum': 0 })
+    expect(gpaPartial).toBe(2.0)
   })
+
 
   it('Verifikasi Bug 2: Ambang Beban Mental = 6 & 3 Zona Stres Malam', () => {
     expect(MENTAL_BURDEN_THRESHOLD).toBe(6)

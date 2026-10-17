@@ -3,8 +3,8 @@ import React, { useMemo } from 'react';
 import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
 import { GlassPanel, shapeToClipPath } from './GlassPanel';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
-import type { ActiveRunState } from '../data/types';
-import { getProjectedGrade } from '../engine/grade';
+import type { ActiveRunState, Grade } from '../data/types';
+import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
 
 interface AcademicTranscriptPanelProps {
   currentRun: ActiveRunState;
@@ -38,10 +38,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
       );
       const completedTasks = tasksForCourse.filter((t) => t.status === 'COMPLETED');
 
-      let grade = getProjectedGrade(val);
+      let grade: Grade = getProjectedGrade(val);
       if (completedTasks.length > 0 && completedTasks[0].finalGrade) {
         grade = completedTasks[0].finalGrade;
+      } else if (tasksForCourse.length > 0) {
+        const topTask = tasksForCourse[0];
+        grade = topTask.finalGrade ?? calcPartialGrade(topTask.progress, topTask.targetProgress, val, topTask.targetUnderstanding);
       }
+
 
       return {
         name: courseName,
@@ -180,7 +184,16 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
               .filter((t) => t.status !== 'QUEUED')
               .map((t) => {
                 const isCompleted = t.status === 'COMPLETED';
-                const grade = isCompleted ? t.finalGrade ?? 'A' : 'E';
+                const grade =
+                  t.finalGrade ??
+                  (isCompleted
+                    ? 'A'
+                    : calcPartialGrade(
+                        t.progress,
+                        t.targetProgress,
+                        currentRun.courseUnderstanding[t.course] ?? 0,
+                        t.targetUnderstanding
+                      ));
                 const progressPct = Math.min(
                   100,
                   Math.round((t.progress / t.targetProgress) * 100)
@@ -234,9 +247,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                       </span>
                       <div
                         className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-xs shadow-md ${
-                          isCompleted
-                            ? 'bg-[var(--color-understanding)]/20 text-[var(--color-understanding)] border-[var(--color-understanding)]/50'
-                            : 'bg-[var(--color-stress)]/20 text-[var(--color-stress)] border-[var(--color-stress)]/50'
+                          GRADE_COLOR_MAP[grade] ?? GRADE_COLOR_MAP.E
                         }`}
                       >
                         {grade}
@@ -244,6 +255,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
                   </div>
                 );
+
               })}
           </div>
         </div>

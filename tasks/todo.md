@@ -124,3 +124,13 @@
 - [x] 13.4 Navigasi & Transisi Dua Tahap: State transition yang mulus antara `STAGE_CLIMAX` dan `STAGE_REPORT` dengan Framer Motion, tombol CTA mencolok "Buka Rapor Akademik & Refleksi →", tombol "← Lihat Cerita Ending Lagi", dan tombol "Kembali ke Menu Utama".
 - [x] 13.5 Quality Gate & Verification: Audit strict TypeScript (`npx tsc --noEmit`), verifikasi test engine (`npm test`), pastikan seluruh file < 500 baris, dan verifikasi visual di browser.
 
+## [Fase 14: Toleransi Nilai Tugas Tidak Tuntas & Sinkronisasi KHS-ke-IPK]
+
+- [x] 14.1 Implementasi `calcPartialGrade` di `src/engine/grade.ts` (Toleransi progres, fokus bobot progres 75%, threshold E < 20%, plafon nilai max 'C')
+- [x] 14.2 Refactor `calcGpa` di `src/engine/grade.ts` mengevaluasi seluruh kurikulum matkul karakter dan mengintegrasikan nilai tugas parsial
+- [x] 14.3 Integrasikan `calcPartialGrade` di `src/store/runResolution.ts` dan filter `sksMap` per `run.characterId`
+- [x] 14.4 Perbarui `src/components/AcademicTranscriptPanel.tsx` agar membaca `finalGrade` tugas secara konsisten
+- [x] 14.5 Sinkronkan `MOCK_PREVIEW_RUN` di `src/screens/EndingScreen.tsx` agar transkrip KHS dan nilai IPK konsisten matematis
+- [x] 14.6 TDD Vitest test cases di `src/engine/grade.test.ts` & Quality Gate: `npm test` 100% lulus, `npx tsc --noEmit` 0 error, dan file < 500 baris
+
+

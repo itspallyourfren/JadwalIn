@@ -98,7 +98,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     if (prevScore === undefined) {
       return (
         <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
-          BASELINE RUN #1
+          SESI PERDANA
         </span>
       );
     }
@@ -137,21 +137,21 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     {
       title: '1. Inisiasi Tugas (Anti-Penundaan)',
       icon: <Compass size={18} className="text-[var(--color-blue-sky)] shrink-0" />,
-      sub: 'Mengatasi Core Procrastination (LO 1)',
+      sub: 'Strategi Inisiasi & Memulai Tugas',
       data: evaluation.initiation,
       prevScore: prevEvaluation?.initiation.score,
     },
     {
       title: '2. Manajemen Waktu & Beban',
       icon: <Clock size={18} className="text-[var(--color-accent-amber)] shrink-0" />,
-      sub: 'Mengatasi Poor Time Management (LO 2)',
+      sub: 'Alokasi Waktu & Pengendalian Beban',
       data: evaluation.timeManagement,
       prevScore: prevEvaluation?.timeManagement.score,
     },
     {
       title: '3. Ketahanan Fokus & Perisai Distraksi',
       icon: <ShieldCheck size={18} className="text-[var(--color-understanding)] shrink-0" />,
-      sub: 'Mengatasi Work Disconnection (LO 3)',
+      sub: 'Konsistensi Fokus & Perisai Distraksi',
       data: evaluation.focusPersistence,
       prevScore: prevEvaluation?.focusPersistence.score,
     },
@@ -161,8 +161,8 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
   return (
     <>
-      <div className="relative z-10 grid grid-cols-2 gap-7 my-auto h-[580px] items-stretch">
-        {/* KOLOM KIRI: 3 Dimensi MAPS-15 & Kecepatan Kognitif */}
+      <div className="relative z-10 grid grid-cols-2 gap-7 mt-2.5 mb-2 h-[605px] items-stretch">
+        {/* KOLOM KIRI: 3 Dimensi Regulasi Diri & Kecepatan Kognitif */}
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
@@ -174,10 +174,10 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             <div className="border-b border-white/15 pb-3 flex items-center justify-between pr-7">
               <div>
                 <h4 className="font-black text-sm tracking-widest text-[var(--color-blue-sky)] uppercase">
-                  CERMIN REGULASI DIRI (MAPS-15) · RUN #{runNumber}
+                  CERMIN REGULASI DIRI · EVALUASI PERILAKU
                 </h4>
                 <p className="text-xs text-[var(--color-ink-muted)] font-bold mt-0.5">
-                  Stealth Behavioral & Decision Latency Assessment
+                  Refleksi Gaya Belajar & Pola Kebiasaan Mahasiswa
                 </p>
               </div>
               <div className="text-right flex items-center gap-2.5">
@@ -302,13 +302,13 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           innerClassName="p-6 flex flex-col justify-between overflow-y-auto"
         >
           <div className="space-y-3">
-            {/* Kartu Arketipe Dominan Kelompok */}
+            {/* Kartu Arketipe Dominan */}
             <div className="p-3.5 bg-gradient-to-r from-amber-500/15 via-blue-900/40 to-sky-500/15 border border-amber-400/40 rounded-xl space-y-2 mr-0.5">
               <div className="flex items-center justify-between pr-7">
                 <div className="flex items-center gap-2 text-[var(--color-accent-amber)]">
                   <Flame size={18} />
                   <span className="text-xs font-black tracking-widest uppercase">
-                    ARKETIPE REGULASI TIM: {archetype.shortCode}
+                    ARKETIPE GAYA BELAJAR: {archetype.shortCode}
                   </span>
                 </div>
                 <span className="text-xs font-bold text-sky-200 bg-sky-950/70 px-2.5 py-0.5 rounded border border-sky-400/30">
@@ -317,12 +317,12 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
               </div>
               <h5 className="text-base font-black text-white leading-tight">{archetype.title}</h5>
               <p className="text-sm text-amber-200 font-semibold">
-                Akar Psikologis: {archetype.psychologicalRoot}
+                Akar Perilaku: {archetype.psychologicalRoot}
               </p>
               <div className="grid grid-cols-2 gap-2.5 pt-1 text-sm font-medium">
                 <div className="p-2.5 rounded-xl bg-emerald-950/70 border border-emerald-400/40 text-emerald-100">
                   <strong className="block text-emerald-300 text-xs uppercase font-black tracking-wider mb-1">
-                    Kekuatan Tim:
+                    Kekuatan Utama:
                   </strong>
                   <p className="leading-snug text-slate-100">{archetype.strengthFact}</p>
                 </div>
@@ -374,12 +374,12 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
               )}
             </div>
 
-            {/* Bahan Diskusi Kelompok */}
+            {/* Catatan Refleksi Mahasiswa */}
             <div className="p-3 bg-[var(--color-blue-core)]/25 border border-[var(--color-blue-sky)]/40 rounded-xl">
               <div className="flex items-center gap-2 text-[var(--color-accent-yellow)] mb-1">
                 <Users size={16} />
                 <h5 className="font-black text-xs uppercase tracking-wider">
-                  PANDUAN DISKUSI & AUDIT KELOMPOK (LK-01 / LK-02)
+                  CATATAN REFLEKSI & STRATEGI MAHASISWA
                 </h5>
               </div>
               <p className="text-sm text-slate-100 leading-relaxed italic font-medium">
@@ -392,7 +392,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           <div className="pt-3 border-t border-white/15 space-y-2.5 pl-4 pr-3 pb-1">
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-2 bg-black/60 border border-white/25 rounded-xl px-3 py-2 shrink-0">
-                <span className="text-xs font-black text-slate-300 uppercase">KELOMPOK:</span>
+                <span className="text-xs font-black text-slate-300 uppercase">ID SESI:</span>
                 <input
                   type="text"
                   value={groupCode}
@@ -416,7 +416,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 className="px-4 py-3 rounded-xl bg-[var(--color-accent-amber)] hover:brightness-110 text-[var(--color-blue-abyss)] font-black text-xs tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 {copiedCode ? <Check size={16} /> : <Copy size={16} />}
-                <span>{copiedCode ? 'KODE RAPOR TERSALIN!' : 'SALIN KODE RAPOR (GOOGLE FORM)'}</span>
+                <span>{copiedCode ? 'KODE EVALUASI TERSALIN!' : 'SALIN KODE EVALUASI'}</span>
               </button>
 
               <button

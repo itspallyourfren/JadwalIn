@@ -326,8 +326,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
           >
             {/* Header Stage 2: Streamlined Academic Header + Tabs */}
             <div className="relative z-20 flex items-center justify-between pb-3.5 border-b border-white/15">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full border-2 border-white/20 overflow-hidden shadow-md">
+              <div className="flex items-center gap-3.5 bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-lg">
+                <div className="w-13 h-13 rounded-full border-2 border-white/20 overflow-hidden shadow-md shrink-0">
                   <img
                     src={charAsset.avatar}
                     alt={charAsset.name}
@@ -344,7 +344,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       {ending.title}
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-white mt-0.5">
+                  <h3 className="text-lg font-black text-white mt-0.5 leading-snug">
                     {charData?.name} · {charData?.major}
                   </h3>
                 </div>
@@ -380,21 +380,21 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   }`}
                 >
                   <Compass size={16} />
-                  <span>CERMIN REGULASI DIRI (MAPS-15)</span>
+                  <span>CERMIN REGULASI DIRI</span>
                 </button>
               </div>
 
               {/* Quick Summary Chips */}
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3.5 bg-slate-900/85 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-xl">
                 <div className="text-right">
-                  <span className="text-xs text-[var(--color-ink-muted)] block uppercase font-bold tracking-wider">
+                  <span className="text-slate-300 text-xs font-bold tracking-wider block uppercase">
                     IPK AKHIR
                   </span>
-                  <span className="text-xl font-black text-[var(--color-blue-sky)]">
+                  <span className="text-2xl font-black text-amber-300 leading-none">
                     {displayRun.finalGpa.toFixed(2)}
                   </span>
                 </div>
-                <div className="w-12 h-12 rounded-xl bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] font-black text-xl flex items-center justify-center shadow-md">
+                <div className="w-11 h-11 rounded-xl bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] font-black text-xl flex items-center justify-center shadow-md">
                   {ending.tierRank}
                 </div>
               </div>
@@ -415,12 +415,20 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   soundManager.playSfx('click');
-                  setStage('CLIMAX');
+                  if (activeTab === 'REFLECTION') {
+                    setActiveTab('TRANSCRIPT');
+                  } else {
+                    setStage('CLIMAX');
+                  }
                 }}
-                className="px-6 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-sm tracking-wider flex items-center gap-2.5 transition-all cursor-pointer"
+                className="px-6 py-3 rounded-xl border border-white/20 bg-slate-900/80 hover:bg-slate-800/90 backdrop-blur-md text-white font-bold text-sm tracking-wider flex items-center gap-2.5 transition-all cursor-pointer shadow-lg"
               >
                 <ArrowLeft size={16} />
-                <span>LIHAT CERITA ENDING LAGI</span>
+                <span>
+                  {activeTab === 'REFLECTION'
+                    ? 'KEMBALI KE KHS & NILAI TUGAS'
+                    : 'LIHAT CERITA ENDING LAGI'}
+                </span>
               </motion.button>
 
               <motion.button
@@ -429,17 +437,25 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   soundManager.playSfx('click');
-                  onReturnToMainMenu();
+                  if (activeTab === 'TRANSCRIPT') {
+                    setActiveTab('REFLECTION');
+                  } else {
+                    onReturnToMainMenu();
+                  }
                 }}
                 className="cursor-pointer bg-transparent border-0 p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-sky)] rounded-xl"
               >
                 <GlassPanel
                   shape="chevron"
                   tone="glass-accent"
-                  className="w-80 h-14 sheen"
+                  className="w-88 h-14 sheen"
                   innerClassName="flex items-center justify-center gap-2.5 px-6 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
                 >
-                  <span>KEMBALI KE MENU UTAMA</span>
+                  <span>
+                    {activeTab === 'TRANSCRIPT'
+                      ? 'LANJUT KE CERMIN REGULASI DIRI'
+                      : 'KEMBALI KE MENU UTAMA'}
+                  </span>
                   <ArrowRight size={17} />
                 </GlassPanel>
               </motion.button>

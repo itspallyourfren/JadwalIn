@@ -103,12 +103,12 @@ const resolveArchetype = (
       id: 'ARCH_STRATEGIC',
       shortCode: 'STRATEGIC',
       title: 'Arsitek Akademik Strategis (Self-Regulated)',
-      subtitle: 'Regulasi Diri Optimal · Tempo Deliberatif',
-      psychologicalRoot: 'Efikasi Diri Akademik & Regulasi Metakognitif (Zimmerman, 2002)',
+      subtitle: 'Regulasi Diri Optimal · Tempo Terencana',
+      psychologicalRoot: 'Efikasi Diri Tinggi & Pengendalian Metakognitif Mandiri',
       strengthFact: 'Mampu menjaga ritme inisiasi dini, mengendalikan beban kognitif di bawah ambang batas, dan tahan terhadap distraksi.',
       blindSpotFact: 'Waspadai perfeksionisme berlebih saat menghadapi Tugas Akhir berskala besar.',
       discussionPrompt:
-        'Diskusikan bersama kelompokmu: Strategi pembagian kartu dan pengaturan energi apa yang paling krusial membuat tim kalian berhasil menjaga keseimbangan semester ini?',
+        'Refleksi diri: Strategi pembagian kartu dan pengaturan energi apa yang paling krusial membuat ritme belajarmu tetap seimbang semester ini?',
     }
   }
 
@@ -124,12 +124,12 @@ const resolveArchetype = (
       id: 'ARCH_HESITANT',
       shortCode: 'HESITANT',
       title: 'Penunda Inisiasi (The Hesitant Starter)',
-      subtitle: 'Dominan Core Procrastination (LO 1)',
-      psychologicalRoot: 'Task Aversion & Kecemasan Memulai (Blunt & Pychyl, 2000)',
-      strengthFact: 'Saat tugas sudah berhasil disentuh melewati langkah pertama, tim mampu mengejar ketertinggalan progres.',
+      subtitle: 'Fokus Refleksi: Inisiasi Tugas',
+      psychologicalRoot: 'Kecemasan Memulai & Keengganan Langkah Pertama',
+      strengthFact: 'Saat tugas sudah berhasil disentuh melewati langkah pertama, kamu mampu mengejar ketertinggalan progres.',
       blindSpotFact: 'Sering membiarkan tugas baru mengendap di 0% terlalu lama hingga memicu penalti Beban Inisiasi.',
       discussionPrompt:
-        'Diskusikan bersama kelompokmu: Mengapa banyak tugas baru yang kalian biarkan 0% di awal? Buka [Katalog 35 Teknik] di Menu Utama dan temukan kartu yang memberi keuntungan khusus saat progres tugas masih di bawah 10%–20%!',
+        'Refleksi diri: Mengapa banyak tugas baru yang dibiarkan 0% di awal? Buka [Katalog 35 Teknik] di Menu Utama dan temukan kartu yang memberi keuntungan khusus saat progres tugas masih di bawah 10%–20%!',
     }
   }
 
@@ -138,12 +138,12 @@ const resolveArchetype = (
       id: 'ARCH_DEADLINER',
       shortCode: 'DEADLINER',
       title: 'Pejuang Tenggat Panik (The Panic Deadliner)',
-      subtitle: 'Dominan Poor Time Management (LO 2)',
-      psychologicalRoot: 'Hyperbolic Discounting & Planning Fallacy (Steel, 2007)',
+      subtitle: 'Fokus Refleksi: Manajemen Waktu',
+      psychologicalRoot: 'Bias Perencanaan & Tergoda Menunda ke Detik Terakhir',
       strengthFact: 'Memiliki daya dobrak tinggi di saat genting (Adrenaline Rush) untuk menyelamatkan tugas di detik akhir.',
       blindSpotFact: 'Menumpuk terlalu banyak tugas aktif secara bersamaan hingga memicu Overload malam dan mengandalkan aksi mepet tenggat.',
       discussionPrompt:
-        'Diskusikan bersama kelompokmu: Bagaimana pola beban mental kalian saat mendekati batas tenggat waktu? Temukan teknik di katalog yang membantu memecah tugas atau menyusun prioritas sebelum malam tiba!',
+        'Refleksi diri: Bagaimana pola beban mentalmu saat mendekati batas tenggat waktu? Temukan teknik di katalog yang membantu memecah tugas atau menyusun prioritas sebelum malam tiba!',
     }
   }
 
@@ -151,12 +151,12 @@ const resolveArchetype = (
     id: 'ARCH_SWAPPER',
     shortCode: 'SWAPPER',
     title: 'Pelompat Fokus Impulsif (The Distracted Swapper)',
-    subtitle: 'Dominan Work Disconnection (LO 3)',
-    psychologicalRoot: 'Attention Residue & Kegagalan Kontrol Impuls (Leroy, 2009)',
-    strengthFact: 'Responsif terhadap dinamika kampus dan cepat beradaptasi mencoba berbagai variasi kartu teknik.',
+    subtitle: 'Fokus Refleksi: Konsistensi Fokus',
+    psychologicalRoot: 'Residu Perhatian & Mudah Tergoda Pengalihan Fokus',
+    strengthFact: 'Responsif terhadap dinamika semester dan cepat beradaptasi mencoba berbagai variasi kartu teknik.',
     blindSpotFact: 'Terlalu sering berpindah-pindah target tugas sebelum tuntas dan mudah tergoda memilih opsi jalan pintas yang merugikan.',
     discussionPrompt:
-      'Diskusikan bersama kelompokmu: Apa yang paling sering memecah konsentrasi kalian di tengah jalan? Cari tahu teknik komitmen dan perisai fokus di katalog untuk menahan godaan distraksi kampus!',
+      'Refleksi diri: Apa yang paling sering memecah konsentrasimu di tengah jalan? Cari tahu teknik komitmen dan perisai fokus di katalog untuk menahan godaan distraksi kampus!',
   }
 }
 

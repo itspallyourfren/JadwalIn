@@ -59,7 +59,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
   }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks]);
 
   return (
-    <div className="relative z-10 grid grid-cols-2 gap-8 my-auto h-[580px] items-stretch">
+    <div className="relative z-10 grid grid-cols-2 gap-8 mt-2.5 mb-2 h-[605px] items-stretch">
       {/* KOLOM KIRI: Transkrip Mata Kuliah & Skor */}
       <GlassPanel
         shape="cutBoth"

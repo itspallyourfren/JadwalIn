@@ -274,6 +274,67 @@ export function runCardSimulations(): CardSimulationReport {
     }
   }
 
+  // Test buff_blurting (splash progress = 2x extraUnderstanding)
+  {
+    const blurtingRun = createMockRun({
+      activeConditions: [{ key: 'buff_blurting', name: 'Blurting', durationTurns: 2 }],
+    })
+    const resBlurting = calculateTechniqueEffect(blurtingRun, 'TEK_01', blurtingRun.selectedTaskId, createRng(1))
+    if (!resBlurting.splashProgress || resBlurting.splashProgress !== Math.max(1, Math.round(resBlurting.extraUnderstanding * 2))) {
+      buffTestsPassed = false
+    }
+  }
+
+  // Test buff_interleaving (different course vs same course)
+  {
+    const interRunDiff = createMockRun({
+      lastStudiedCourse: 'Mata Kuliah Lain',
+      activeConditions: [{ key: 'buff_interleaving', name: 'Interleaving', durationTurns: 4 }],
+    })
+    const interRunSame = createMockRun({
+      lastStudiedCourse: 'Komunikasi Massa',
+      activeConditions: [{ key: 'buff_interleaving', name: 'Interleaving', durationTurns: 4 }],
+    })
+    const baseRun = createMockRun()
+    const resBase = calculateTechniqueEffect(baseRun, 'TEK_01', baseRun.selectedTaskId, createRng(1))
+    const resDiff = calculateTechniqueEffect(interRunDiff, 'TEK_01', interRunDiff.selectedTaskId, createRng(1))
+    const resSame = calculateTechniqueEffect(interRunSame, 'TEK_01', interRunSame.selectedTaskId, createRng(1))
+    if (
+      resDiff.progressGain !== resBase.progressGain + 4 ||
+      resDiff.extraUnderstanding <= resBase.extraUnderstanding ||
+      !resSame.consumeInterleaving
+    ) {
+      buffTestsPassed = false
+    }
+  }
+
+  // Verify all cards that spawn active conditions
+  const conditionSpawners: Array<{ id: TechniqueId; expectedKey: string; stateOverrides?: Partial<ActiveRunState> }> = [
+    { id: 'TEK_05', expectedKey: 'seinfeld_streak' },
+    { id: 'TEK_11', expectedKey: 'buff_135_rule' },
+    { id: 'TEK_12', expectedKey: 'buff_time_blocking' },
+    { id: 'TEK_13', expectedKey: 'buff_woop' },
+    { id: 'TEK_14', expectedKey: 'buff_premortem' },
+    { id: 'TEK_15', expectedKey: 'buff_feynman' },
+    { id: 'TEK_18', expectedKey: 'buff_blurting' },
+    { id: 'TEK_19', expectedKey: 'buff_interleaving' },
+    { id: 'TEK_20', expectedKey: 'buff_leitner' },
+    { id: 'TEK_21', expectedKey: 'buff_mind_mapping' },
+    { id: 'TEK_23', expectedKey: 'buff_side_hustle' },
+    { id: 'TEK_25', expectedKey: 'buff_eisenhower' },
+    { id: 'TEK_28', expectedKey: 'buff_ivy_lee' },
+    { id: 'TEK_29', expectedKey: 'buff_flow_state', stateOverrides: { stats: { energy: 8, joy: 6, stress: 3 } } },
+    { id: 'TEK_35', expectedKey: 'habit_stacking_count' },
+  ]
+
+  for (const item of conditionSpawners) {
+    const run = createMockRun(item.stateOverrides)
+    const res = calculateTechniqueEffect(run, item.id, run.selectedTaskId, createRng(1))
+    if (!res.newConditions.some((c) => c.key === item.expectedKey)) {
+      buffTestsPassed = false
+    }
+  }
+
   // 3. Situational Special Mechanics Verification
   let specialMechanicsPassed = true
 

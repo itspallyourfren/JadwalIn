@@ -1,4 +1,5 @@
 // game/scripts/simulate_full_matrix.ts - Exhaustive Simulation & Mechanics Verification Master Runner
+import './mock_storage'
 import fs from 'node:fs'
 import path from 'node:path'
 import { runCardSimulations, type CardSimulationReport } from './simulate_cards'
@@ -161,13 +162,21 @@ export async function runFullMatrixSimulation(totalRuns: number = 120): Promise<
     },
   }
 
+  // Determine docs directory
+  const docsDir = fs.existsSync(path.resolve(process.cwd(), 'docs'))
+    ? path.resolve(process.cwd(), 'docs')
+    : path.resolve(process.cwd(), '../docs')
+  if (!fs.existsSync(docsDir)) {
+    fs.mkdirSync(docsDir, { recursive: true })
+  }
+
   // Write JSON report
-  const jsonPath = path.resolve(process.cwd(), '../docs/EXHAUSTIVE_SIMULATION_REPORT.json')
+  const jsonPath = path.join(docsDir, 'EXHAUSTIVE_SIMULATION_REPORT.json')
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2), 'utf-8')
   console.log(`Saved master raw report to ${jsonPath}`)
 
   // Write Markdown analysis report
-  const mdPath = path.resolve(process.cwd(), '../docs/SIMULATION_ANALYSIS.md')
+  const mdPath = path.join(docsDir, 'SIMULATION_ANALYSIS.md')
   const mdContent = generateMarkdownAnalysis(report)
   fs.writeFileSync(mdPath, mdContent, 'utf-8')
   console.log(`Saved human-readable analysis to ${mdPath}`)
@@ -243,7 +252,9 @@ ${Object.entries(m.endingDistribution)
 ${m.characterBreakdown
   .map((c) => {
     const topEnding = Object.entries(c.endings).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '-'
-    return `| **${c.name}** (\`${c.characterId}\`) | ${c.characterId} | ${c.runs} | ${c.wins} | **${c.winRate}** | **${c.avgGpa}** | **${c.avgScore.toLocaleString()}** | \`${topEnding}\` |`
+    const char = (characterData as Array<{ id: string; faculty: string; mbti: string }>).find((ch) => ch.id === c.characterId)
+    const facultyMbti = char ? `${char.faculty} (${char.mbti})` : c.characterId
+    return `| **${c.name}** (\`${c.characterId}\`) | ${facultyMbti} | ${c.runs} | ${c.wins} | **${c.winRate}** | **${c.avgGpa}** | **${c.avgScore.toLocaleString()}** | \`${topEnding}\` |`
   })
   .join('\n')}
 

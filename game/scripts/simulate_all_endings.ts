@@ -1,4 +1,5 @@
 // game/scripts/simulate_all_endings.ts - Player Archetypes & 10 Endings Coverage Verification
+import './mock_storage'
 import { useGameStore } from '../src/store/useGameStore'
 import { resolveEnding } from '../src/engine/ending'
 import type {
@@ -154,6 +155,7 @@ export function runEndingSimulations(): EndingSimulationReport {
   const simulateEndingForArchetype = (
     targetEnding: EndingId,
     charId: CharacterId,
+    description: string,
     setupState: (run: ActiveRunState) => ActiveRunState,
     triggerResolution: () => void
   ): ArchetypeRunResult => {
@@ -173,15 +175,16 @@ export function runEndingSimulations(): EndingSimulationReport {
       characterId: charId,
       gpa: finalRun.finalGpa,
       stats: finalRun.stats,
-      description: `Persona for ${targetEnding}`,
+      description,
     }
   }
 
-  // Archetype END_01 (The Overachiever Cum Laude)
+  // Archetype END_01 (Tryhard Academic)
   archetypes.push(
     simulateEndingForArchetype(
       'END_01',
       'CHR-01',
+      'Tryhard Academic (The Overachiever Cum Laude)',
       (r) => {
         const ta = r.activeTasks.find((t) => t.scale === 'Tugas Akhir') ?? r.activeTasks[0]
         return {
@@ -197,11 +200,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_02 (The Workaholic Hollow Winner: GPA >= 3.51, Joy <= 3 or Stress >= 8)
+  // Archetype END_02 (Stressed Overachiever)
   archetypes.push(
     simulateEndingForArchetype(
       'END_02',
       'CHR-01',
+      'Stressed Overachiever (The Workaholic Hollow Winner)',
       (r) => ({
         ...r,
         cycle: 16,
@@ -214,11 +218,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_03 (The Balanced Bohemian)
+  // Archetype END_03 (Balanced Bohemian)
   archetypes.push(
     simulateEndingForArchetype(
       'END_03',
       'CHR-02',
+      'Balanced Bohemian (The Harmonious Student)',
       (r) => ({
         ...r,
         cycle: 16,
@@ -231,11 +236,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_04 (The Pragmatic Minimalist)
+  // Archetype END_04 (Minimalist Pass)
   archetypes.push(
     simulateEndingForArchetype(
       'END_04',
       'CHR-05',
+      'Minimalist Pass (The Pragmatic Survivor)',
       (r) => ({
         ...r,
         cycle: 16,
@@ -248,11 +254,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_05 (The Clutch Gambler)
+  // Archetype END_05 (Clutch Submitter)
   archetypes.push(
     simulateEndingForArchetype(
       'END_05',
       'CHR-06',
+      'Clutch Submitter (The 85% Rule Gambler)',
       (r) => {
         const ta = r.activeTasks.find((t) => t.scale === 'Tugas Akhir') ?? r.activeTasks[0]
         return {
@@ -273,11 +280,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_06 (The Bare Minimum Survivor: TA completed, GPA 2.00 - 2.50)
+  // Archetype END_06 (Average Joe)
   archetypes.push(
     simulateEndingForArchetype(
       'END_06',
       'CHR-01',
+      'Average Joe (The Bare Minimum Completer)',
       (r) => ({
         ...r,
         cycle: 16,
@@ -294,11 +302,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_07 (The Total Burnout Collapse)
+  // Archetype END_07 (Burnout Victim)
   archetypes.push(
     simulateEndingForArchetype(
       'END_07',
       'CHR-03',
+      'Burnout Victim (Total Mental Collapse)',
       (r) => ({
         ...r,
         phase: 'Siang',
@@ -309,11 +318,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_08 (The Apathy Drop-Out)
+  // Archetype END_08 (Apathetic Quitter)
   archetypes.push(
     simulateEndingForArchetype(
       'END_08',
       'CHR-02',
+      'Apathetic Quitter (Zero Joy Apathy Drop-Out)',
       (r) => ({
         ...r,
         phase: 'Siang',
@@ -324,11 +334,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_09 (The Chronic Truant)
+  // Archetype END_09 (Chronic Absentee)
   archetypes.push(
     simulateEndingForArchetype(
       'END_09',
       'CHR-01',
+      'Chronic Absentee (Drop Out Attendance)',
       (r) => ({
         ...r,
         cycle: 1,
@@ -340,11 +351,12 @@ export function runEndingSimulations(): EndingSimulationReport {
     )
   )
 
-  // Archetype END_10 (The Thesis Procrastinator Drop-Out)
+  // Archetype END_10 (Thesis Procrastinator)
   archetypes.push(
     simulateEndingForArchetype(
       'END_10',
       'CHR-05',
+      'Thesis Procrastinator (Unfinished Thesis)',
       (r) => ({
         ...r,
         cycle: 16,

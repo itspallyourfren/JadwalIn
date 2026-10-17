@@ -1,4 +1,5 @@
 // game/scripts/simulate.ts - Headless Automated Simulation & Analytics
+import './mock_storage'
 import { useGameStore } from '../src/store/useGameStore'
 import { checkLectureScheduled } from '../src/store/gameTurn'
 import { generateDraftOptions } from '../src/engine/deck'

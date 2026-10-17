@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-17T07:26:09.350Z",
+  "timestamp": "2026-10-17T09:30:08.706Z",
   "suites": {
     "cards": {
       "totalCardsTested": 35,
@@ -748,7 +748,7 @@
             "joy": 8,
             "stress": 2
           },
-          "description": "Persona for END_01"
+          "description": "Tryhard Academic (The Overachiever Cum Laude)"
         },
         {
           "endingId": "END_02",
@@ -761,7 +761,7 @@
             "joy": 2,
             "stress": 4
           },
-          "description": "Persona for END_02"
+          "description": "Stressed Overachiever (The Workaholic Hollow Winner)"
         },
         {
           "endingId": "END_03",
@@ -774,7 +774,7 @@
             "joy": 6,
             "stress": 5
           },
-          "description": "Persona for END_03"
+          "description": "Balanced Bohemian (The Harmonious Student)"
         },
         {
           "endingId": "END_04",
@@ -787,7 +787,7 @@
             "joy": 5,
             "stress": 6
           },
-          "description": "Persona for END_04"
+          "description": "Minimalist Pass (The Pragmatic Survivor)"
         },
         {
           "endingId": "END_05",
@@ -800,7 +800,7 @@
             "joy": 5,
             "stress": 6
           },
-          "description": "Persona for END_05"
+          "description": "Clutch Submitter (The 85% Rule Gambler)"
         },
         {
           "endingId": "END_06",
@@ -813,7 +813,7 @@
             "joy": 2,
             "stress": 8
           },
-          "description": "Persona for END_06"
+          "description": "Average Joe (The Bare Minimum Completer)"
         },
         {
           "endingId": "END_07",
@@ -826,7 +826,7 @@
             "joy": 2,
             "stress": 10
           },
-          "description": "Persona for END_07"
+          "description": "Burnout Victim (Total Mental Collapse)"
         },
         {
           "endingId": "END_08",
@@ -839,7 +839,7 @@
             "joy": 0,
             "stress": 3
           },
-          "description": "Persona for END_08"
+          "description": "Apathetic Quitter (Zero Joy Apathy Drop-Out)"
         },
         {
           "endingId": "END_09",
@@ -852,7 +852,7 @@
             "joy": 6,
             "stress": 0
           },
-          "description": "Persona for END_09"
+          "description": "Chronic Absentee (Drop Out Attendance)"
         },
         {
           "endingId": "END_10",
@@ -865,7 +865,7 @@
             "joy": 5,
             "stress": 4
           },
-          "description": "Persona for END_10"
+          "description": "Thesis Procrastinator (Unfinished Thesis)"
         }
       ]
     }

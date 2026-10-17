@@ -1,6 +1,6 @@
 # Laporan Analisis Simulasi Menyeluruh (Exhaustive Simulation & Mechanics Verification)
 
-**Tanggal Eksekusi:** 2026-10-17T07:26:09.350Z  
+**Tanggal Eksekusi:** 2026-10-17T09:30:08.706Z  
 **Total Run Playthrough:** 120 Run (6 Karakter x 20 Run)  
 **Dokumen Data Mentah:** [`docs/EXHAUSTIVE_SIMULATION_REPORT.json`](file:///d:/JadwalIn/docs/EXHAUSTIVE_SIMULATION_REPORT.json)  
 
@@ -60,12 +60,12 @@ END_05  :                                1 (0.8%)
 
 | Karakter | Fakultas & MBTI | Run | Menang | Win Rate | Rata-rata IPK | Rata-rata Skor | Ending Dominan |
 |---|---|---|---|---|---|---|---|
-| **Raden** (`CHR-01`) | CHR-01 | 20 | 19 | **95.0%** | **2.61** | **12.572** | `END_06` |
-| **Nirmala** (`CHR-02`) | CHR-02 | 20 | 17 | **85.0%** | **2.71** | **13.674** | `END_06` |
-| **Celyn** (`CHR-03`) | CHR-03 | 20 | 19 | **95.0%** | **2.32** | **11.898** | `END_06` |
-| **Fabian** (`CHR-04`) | CHR-04 | 20 | 20 | **100.0%** | **2.54** | **13.174** | `END_06` |
-| **Divan** (`CHR-05`) | CHR-05 | 20 | 20 | **100.0%** | **2.83** | **14.338** | `END_06` |
-| **Sheva** (`CHR-06`) | CHR-06 | 20 | 19 | **95.0%** | **2.89** | **14.813** | `END_06` |
+| **Raden** (`CHR-01`) | Fakultas Ilmu Komunikasi (ENFJ) | 20 | 19 | **95.0%** | **2.61** | **12.572** | `END_06` |
+| **Nirmala** (`CHR-02`) | Fakultas Ilmu Budaya (INFP) | 20 | 17 | **85.0%** | **2.71** | **13.674** | `END_06` |
+| **Celyn** (`CHR-03`) | Fakultas Seni Rupa dan Desain (ISFP) | 20 | 19 | **95.0%** | **2.32** | **11.898** | `END_06` |
+| **Fabian** (`CHR-04`) | Fakultas Ekonomi dan Bisnis (ENTJ) | 20 | 20 | **100.0%** | **2.54** | **13.174** | `END_06` |
+| **Divan** (`CHR-05`) | Fakultas Keguruan dan Ilmu Pendidikan (ESFJ) | 20 | 20 | **100.0%** | **2.83** | **14.338** | `END_06` |
+| **Sheva** (`CHR-06`) | Fakultas Matematika dan Ilmu Pengetahuan Alam (INTJ) | 20 | 19 | **95.0%** | **2.89** | **14.813** | `END_06` |
 
 ---
 

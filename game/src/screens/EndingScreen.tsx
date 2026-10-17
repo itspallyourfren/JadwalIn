@@ -421,14 +421,15 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <span>LIHAT CERITA ENDING LAGI</span>
               </motion.button>
 
-              <motion.div
+              <motion.button
+                type="button"
                 whileHover={{ scale: 1.03, x: 2 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   soundManager.playSfx('click');
                   onReturnToMainMenu();
                 }}
-                className="cursor-pointer"
+                className="cursor-pointer bg-transparent border-0 p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-sky)] rounded-xl"
               >
                 <GlassPanel
                   shape="chevron"
@@ -439,7 +440,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   <span>KEMBALI KE MENU UTAMA</span>
                   <ArrowRight size={15} />
                 </GlassPanel>
-              </motion.div>
+              </motion.button>
             </div>
           </motion.div>
         )}

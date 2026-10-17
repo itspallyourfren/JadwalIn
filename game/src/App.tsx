@@ -123,15 +123,25 @@ export function App() {
   }
 
   const handleReturnToMainMenu = () => {
+    try {
+      if (typeof window !== 'undefined' && window.location.search.includes('preview=')) {
+        const url = new URL(window.location.href)
+        url.searchParams.delete('preview')
+        window.history.replaceState({}, '', url.pathname + (url.search ? url.search : ''))
+      }
+    } catch {
+      // ignore
+    }
     quitToMainMenu()
     setIsCharSelect(false)
     setIsMainMenu(true)
   }
 
   const getScreenKey = () => {
-    if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
+    if (isMainMenu) return 'main_menu'
     if (isCharSelect) return 'char_select'
-    if (isMainMenu || !currentRun) return 'main_menu'
+    if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
+    if (!currentRun) return 'main_menu'
     if (
       currentRun.gameState === 'STATE_RUN_COMPLETE' ||
       currentRun.gameState === 'STATE_GAME_OVER'

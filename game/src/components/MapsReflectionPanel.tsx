@@ -143,11 +143,11 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           shape="cutBoth"
           tone="glass-strong"
           className="w-full h-full"
-          innerClassName="p-4 flex flex-col justify-between bg-[var(--color-blue-abyss)]/90 overflow-y-auto"
-          style={{ clipPath: shapeToClipPath('cutBoth') }}
+          innerClassName="p-4 px-5 flex flex-col justify-between overflow-y-auto"
         >
           <div className="space-y-2.5">
-            <div className="border-b border-white/10 pb-2 flex items-center justify-between">
+            {/* Header: Bersih dengan margin aman dari sudut miring */}
+            <div className="border-b border-white/15 pb-2 flex items-center justify-between pr-4">
               <div>
                 <h4 className="font-black text-xs tracking-widest text-[var(--color-blue-sky)] uppercase">
                   CERMIN REGULASI DIRI (MAPS-15) · RUN #{runNumber}
@@ -159,10 +159,10 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
               <div className="text-right flex items-center gap-2">
                 {renderDeltaBadge(evaluation.overallSelfRegulation, prevEvaluation?.overallSelfRegulation)}
                 <div>
-                  <span className="text-[9px] text-[var(--color-ink-muted)] block font-bold uppercase tracking-wider">
+                  <span className="text-[9px] text-[var(--color-ink-muted)] block font-black uppercase tracking-wider">
                     INDEKS REGULASI
                   </span>
-                  <span className="text-xl font-black text-[var(--color-accent-amber)]">
+                  <span className="text-xl font-black text-[var(--color-accent-amber)] leading-none">
                     {evaluation.overallSelfRegulation}{' '}
                     <span className="text-[11px] text-[var(--color-ink-muted)] font-bold">/ 100</span>
                   </span>
@@ -170,6 +170,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
               </div>
             </div>
 
+            {/* 3 Kartu Dimensi MAPS-15 dengan teks jelas dan kontras tinggi */}
             <div className="space-y-2">
               {dimensions.map((dim, idx) => (
                 <div
@@ -180,10 +181,10 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                     <div className="flex items-center gap-2">
                       {dim.icon}
                       <div>
-                        <h5 className="font-extrabold text-xs text-[var(--color-ink)] leading-none">
+                        <h5 className="font-black text-xs text-white leading-none">
                           {dim.title}
                         </h5>
-                        <span className="text-[10px] text-[var(--color-ink-muted)] font-semibold mt-0.5 block">
+                        <span className="text-[10px] text-sky-200/80 font-bold mt-0.5 block">
                           {dim.sub}
                         </span>
                       </div>
@@ -197,25 +198,27 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                         {dim.data.label}
                       </span>
                       {renderDeltaBadge(dim.data.score, dim.prevScore)}
-                      <span className="text-lg font-black text-[var(--color-ink)] min-w-[26px] text-right">
+                      <span className="text-lg font-black text-white min-w-[26px] text-right">
                         {dim.data.score}
                       </span>
                     </div>
                   </div>
 
-                  <div className="w-full h-1.5 rounded-full bg-black/40 overflow-hidden border border-white/10">
+                  <div className="w-full h-2 rounded-full bg-black/50 overflow-hidden border border-white/15">
                     <div
                       className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[var(--color-blue-sky)] to-[var(--color-accent-amber)]"
                       style={{ width: `${Math.min(100, Math.max(0, dim.data.score))}%` }}
                     />
                   </div>
 
-                  <div className="space-y-0.5 text-[11px] text-[var(--color-ink-muted)] bg-black/25 p-1.5 rounded-lg border border-white/5">
-                    <p className="leading-tight">
-                      <strong className="text-white/90">•</strong> {dim.data.primaryFact}
+                  <div className="space-y-1 text-xs text-slate-200 bg-black/40 p-2 rounded-lg border border-white/10">
+                    <p className="leading-relaxed">
+                      <strong className="text-[var(--color-blue-sky)] mr-1">•</strong>
+                      {dim.data.primaryFact}
                     </p>
-                    <p className="leading-tight">
-                      <strong className="text-white/90">•</strong> {dim.data.secondaryFact}
+                    <p className="leading-relaxed">
+                      <strong className="text-[var(--color-blue-sky)] mr-1">•</strong>
+                      {dim.data.secondaryFact}
                     </p>
                   </div>
                 </div>
@@ -223,40 +226,41 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             </div>
 
             {/* Panel Telemetri Latensi Keputusan & Rasio Aksi */}
-            <div className="p-2.5 bg-sky-950/35 border border-sky-400/25 rounded-xl space-y-1.5">
+            <div className="p-2.5 bg-sky-950/60 border border-sky-400/35 rounded-xl space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
                   <Timer size={13} />
                   <span>TELEMETRI KECEPATAN KEPUTUSAN & RASIO AKSI</span>
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-sky-500/25 text-sky-100 border border-sky-400/40">
                   {latency.tempoLabel}
                 </span>
               </div>
 
               <div className="grid grid-cols-4 gap-1.5 text-center text-[10px]">
-                <div className="bg-black/30 p-1.5 rounded border border-white/5">
-                  <span className="text-[var(--color-ink-muted)] block font-bold">RATA-RATA</span>
+                <div className="bg-black/50 p-1.5 rounded-lg border border-white/10">
+                  <span className="text-slate-400 block font-bold">RATA-RATA</span>
                   <span className="text-xs font-black text-white">{latency.avgDecisionSeconds.toFixed(1)} dtk</span>
                 </div>
-                <div className="bg-black/30 p-1.5 rounded border border-white/5">
-                  <span className="text-[var(--color-ink-muted)] block font-bold">IMPULSIF (&lt;2.5s)</span>
+                <div className="bg-black/50 p-1.5 rounded-lg border border-white/10">
+                  <span className="text-slate-400 block font-bold">IMPULSIF (&lt;2.5s)</span>
                   <span className="text-xs font-black text-amber-300">{latency.impulsiveRate}% ({latency.impulsiveCount}x)</span>
                 </div>
-                <div className="bg-black/30 p-1.5 rounded border border-white/5">
-                  <span className="text-[var(--color-ink-muted)] block font-bold">RAGU (&gt;15s)</span>
+                <div className="bg-black/50 p-1.5 rounded-lg border border-white/10">
+                  <span className="text-slate-400 block font-bold">RAGU (&gt;15s)</span>
                   <span className="text-xs font-black text-rose-300">{latency.hesitationRate}% ({latency.hesitationCount}x)</span>
                 </div>
-                <div className="bg-black/30 p-1.5 rounded border border-white/5">
-                  <span className="text-[var(--color-ink-muted)] block font-bold">RASIO & PINDAH</span>
+                <div className="bg-black/50 p-1.5 rounded-lg border border-white/10">
+                  <span className="text-slate-400 block font-bold">RASIO & PINDAH</span>
                   <span className="text-xs font-black text-emerald-300">
                     {actionCounts.card}C/{actionCounts.rest}R/{actionCounts.lecture}L · {taskSwitchCount}x
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-[var(--color-ink-muted)] pt-0.5">
-                <span className="font-bold">Latensi per Chapter (Ch1–Ch4):</span>
+              {/* Baris Chapter: Diberi indent kiri aman agar tidak terpotong sudut miring */}
+              <div className="flex items-center justify-between text-[11px] text-slate-300 pt-0.5 pl-3 pr-2">
+                <span className="font-bold">Latensi per Chapter:</span>
                 <span className="font-black text-sky-200">
                   Ch1: {latency.chapterAvgSeconds[0].toFixed(1)}s · Ch2: {latency.chapterAvgSeconds[1].toFixed(1)}s · Ch3:{' '}
                   {latency.chapterAvgSeconds[2].toFixed(1)}s · Ch4: {latency.chapterAvgSeconds[3].toFixed(1)}s
@@ -271,13 +275,12 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           shape="cutBoth"
           tone="glass-strong"
           className="w-full h-full"
-          innerClassName="p-4 flex flex-col justify-between bg-[var(--color-blue-abyss)]/90 overflow-y-auto"
-          style={{ clipPath: shapeToClipPath('cutBoth') }}
+          innerClassName="p-4 px-5 flex flex-col justify-between overflow-y-auto"
         >
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {/* Kartu Arketipe Dominan Kelompok */}
-            <div className="p-3 bg-gradient-to-r from-amber-500/15 via-blue-900/30 to-sky-500/15 border border-amber-400/35 rounded-xl space-y-1.5">
-              <div className="flex items-center justify-between">
+            <div className="p-3 bg-gradient-to-r from-amber-500/15 via-blue-900/40 to-sky-500/15 border border-amber-400/40 rounded-xl space-y-1.5">
+              <div className="flex items-center justify-between pr-4">
                 <div className="flex items-center gap-1.5 text-[var(--color-accent-amber)]">
                   <Flame size={16} />
                   <span className="text-[10px] font-black tracking-widest uppercase">
@@ -287,17 +290,21 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 <span className="text-[10px] font-bold text-sky-300">{archetype.subtitle}</span>
               </div>
               <h5 className="text-sm font-black text-white leading-tight">{archetype.title}</h5>
-              <p className="text-[11px] text-amber-200/90 font-semibold">
+              <p className="text-xs text-amber-200/90 font-semibold">
                 Akar Psikologis: {archetype.psychologicalRoot}
               </p>
-              <div className="grid grid-cols-2 gap-2 pt-1 text-[10px]">
-                <div className="p-1.5 rounded bg-emerald-950/40 border border-emerald-400/25 text-emerald-200">
-                  <strong className="block text-emerald-300 uppercase">Kekuatan Tim:</strong>
-                  {archetype.strengthFact}
+              <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+                <div className="p-2 rounded-lg bg-emerald-950/60 border border-emerald-400/35 text-emerald-100">
+                  <strong className="block text-emerald-300 text-[10px] uppercase font-black tracking-wider mb-0.5">
+                    Kekuatan Tim:
+                  </strong>
+                  <p className="leading-snug">{archetype.strengthFact}</p>
                 </div>
-                <div className="p-1.5 rounded bg-rose-950/40 border border-rose-400/25 text-rose-200">
-                  <strong className="block text-rose-300 uppercase">Titik Buta (Blind Spot):</strong>
-                  {archetype.blindSpotFact}
+                <div className="p-2 rounded-lg bg-rose-950/60 border border-rose-400/35 text-rose-100">
+                  <strong className="block text-rose-300 text-[10px] uppercase font-black tracking-wider mb-0.5">
+                    Titik Buta (Blind Spot):
+                  </strong>
+                  <p className="leading-snug">{archetype.blindSpotFact}</p>
                 </div>
               </div>
             </div>
@@ -305,16 +312,16 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             {/* 3 Kartu Teknik Terbanyak Dimainkan */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase tracking-wider">
+                <span className="text-xs font-black text-white uppercase tracking-wider">
                   3 KARTU TEKNIK TERFAVORIT:
                 </span>
-                <span className="text-[10px] font-bold text-sky-300">
+                <span className="text-[11px] font-bold text-sky-300">
                   Tag: Inisiasi {evaluation.categoryCounts.init}x · Rencana {evaluation.categoryCounts.plan}x · Perisai{' '}
                   {evaluation.categoryCounts.shield}x
                 </span>
               </div>
               {topPlayedCards.length === 0 ? (
-                <p className="text-xs text-[var(--color-ink-muted)] italic p-2.5 bg-white/5 rounded-lg border border-white/10">
+                <p className="text-xs text-slate-300 italic p-2.5 bg-white/5 rounded-lg border border-white/10">
                   Belum ada kartu teknik yang dimainkan pada run ini.
                 </p>
               ) : (
@@ -322,16 +329,16 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   {topPlayedCards.map((c) => (
                     <div
                       key={c.id}
-                      className="p-2 bg-white/5 border border-white/10 rounded-xl flex items-center gap-2 hover:border-amber-400/30 transition-colors"
+                      className="p-2 bg-black/40 border border-white/15 rounded-xl flex items-center gap-2.5 hover:border-amber-400/40 transition-colors"
                     >
-                      <div className="w-10 aspect-[3/4] rounded overflow-hidden shrink-0 border border-white/10">
+                      <div className="w-11 aspect-[3/4] rounded-md overflow-hidden shrink-0 border border-white/20 shadow-md">
                         <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-[11px] font-bold text-[var(--color-ink)] truncate block">
+                        <span className="text-xs font-black text-white truncate block">
                           {c.name}
                         </span>
-                        <span className="text-[11px] font-black text-[var(--color-accent-amber)] block">
+                        <span className="text-xs font-black text-[var(--color-accent-amber)] block mt-0.5">
                           {c.count}x Main
                         </span>
                       </div>
@@ -342,24 +349,24 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             </div>
 
             {/* Bahan Diskusi Kelompok */}
-            <div className="p-3 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/30 rounded-xl">
+            <div className="p-2.5 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/35 rounded-xl">
               <div className="flex items-center gap-1.5 text-[var(--color-accent-yellow)] mb-1">
                 <Users size={15} />
                 <h5 className="font-black text-[11px] uppercase tracking-wider">
                   PANDUAN DISKUSI & AUDIT KELOMPOK (LK-01 / LK-02)
                 </h5>
               </div>
-              <p className="text-xs text-[var(--color-ink)] leading-snug italic font-medium">
+              <p className="text-xs text-slate-100 leading-relaxed italic font-medium">
                 "{archetype.discussionPrompt}"
               </p>
             </div>
           </div>
 
           {/* Panel Kode Rapor Tunggal & Tombol Rekaman 64 Babak */}
-          <div className="pt-2.5 border-t border-white/15 space-y-2">
+          <div className="pt-2 border-t border-white/15 space-y-2 pl-3 pr-2">
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 bg-black/40 border border-white/15 rounded-lg px-2.5 py-1.5 shrink-0">
-                <span className="text-[10px] font-black text-[var(--color-ink-muted)] uppercase">KELOMPOK:</span>
+              <div className="flex items-center gap-1.5 bg-black/50 border border-white/20 rounded-lg px-2.5 py-1.5 shrink-0">
+                <span className="text-[10px] font-black text-slate-300 uppercase">KELOMPOK:</span>
                 <input
                   type="text"
                   value={groupCode}
@@ -369,8 +376,8 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   className="w-12 bg-transparent text-xs font-black text-amber-300 outline-none text-center border-b border-amber-400/50"
                 />
               </div>
-              <div className="flex-1 bg-black/50 border border-white/10 rounded-lg px-2.5 py-1.5 overflow-hidden">
-                <p className="text-[10px] text-sky-200/90 font-bold truncate select-all" title={telemetryCode}>
+              <div className="flex-1 bg-black/60 border border-sky-400/30 rounded-lg px-2.5 py-1.5 overflow-hidden">
+                <p className="text-[10px] font-mono text-sky-200 font-bold truncate select-all" title={telemetryCode}>
                   {telemetryCode}
                 </p>
               </div>
@@ -380,7 +387,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="px-3 py-2 rounded-xl bg-[var(--color-accent-amber)] hover:brightness-110 text-[var(--color-blue-abyss)] font-black text-xs tracking-wider flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                className="px-3 py-2.5 rounded-xl bg-[var(--color-accent-amber)] hover:brightness-110 text-[var(--color-blue-abyss)] font-black text-xs tracking-wider flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
               >
                 {copiedCode ? <Check size={15} /> : <Copy size={15} />}
                 <span>{copiedCode ? 'KODE RAPOR TERSALIN!' : 'SALIN KODE RAPOR (GOOGLE FORM)'}</span>
@@ -392,7 +399,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   soundManager.playSfx('click');
                   setIsLogOpen(true);
                 }}
-                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-sky-400/40 text-sky-200 font-black text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="px-3 py-2.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-400/50 text-sky-200 font-black text-xs tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 <ScrollText size={15} />
                 <span>BUKA REKAMAN 64 BABAK</span>

@@ -245,7 +245,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               tone="glass-strong"
               className="w-full h-[126px]"
               innerClassName="flex items-stretch overflow-hidden p-0"
-              style={{ clipPath: shapeToClipPath('cutBoth') }}
             >
               {/* KOLOM 1: IDENTITAS UTAMA (KIRI) */}
               <div className="flex-1 flex flex-col justify-center px-8 py-2.5 min-w-0 border-r border-white/10">

@@ -22,9 +22,9 @@ export interface GlassPanelProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const SHAPE_POINTS: Record<GlassShape, string> = {
   rect: '0,0 100,0 100,100 0,100',
-  cutTR: '0,0 92,0 100,14 100,100 0,100',
-  cutBL: '0,0 100,0 100,100 8,100 0,86',
-  cutBoth: '0,0 92,0 100,14 100,100 8,100 0,86',
+  cutTR: '0,0 95,0 100,8 100,100 0,100',
+  cutBL: '0,0 100,0 100,100 5,100 0,92',
+  cutBoth: '0,0 95,0 100,8 100,100 5,100 0,92',
   parallelogram: '6,0 100,0 94,100 0,100',
   chevron: '0,0 90,0 100,50 90,100 0,100 6,50',
   hexagon: '25,0 75,0 100,50 75,100 25,100 0,50',

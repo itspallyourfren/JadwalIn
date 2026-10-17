@@ -65,8 +65,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
-        style={{ clipPath: shapeToClipPath('cutBoth') }}
+        innerClassName="p-5 flex flex-col justify-between"
       >
         <div className="space-y-3">
           <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
@@ -161,8 +160,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
-        style={{ clipPath: shapeToClipPath('cutBoth') }}
+        innerClassName="p-5 flex flex-col justify-between"
       >
         <div className="space-y-3">
           <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">

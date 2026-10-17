@@ -309,14 +309,14 @@ def build_dok03():
     set_table_borders(tbl_l1)
     style_Header_Row(tbl_l1, ["No", "Aspek & Pernyataan Kuesioner Level 1 (Skala 1 = STS s.d. 5 = SS)", "Skala Nilai"])
     populate_table_rows(tbl_l1, [
-        ("1", "Simulasi game Jadwal-In! menggambarkan dilema perkuliahan dan beban tugas mahasiswa secara realistis.", "1 - 2 - 3 - 4 - 5"),
-        ("2", "Tampilan antarmuka (UI) kartu teknik, bar stat, dan meja belajar mudah dipahami selama sesi berlangsung.", "1 - 2 - 3 - 4 - 5"),
-        ("3", "Rapor Cermin Regulasi Diri (MAPS-15) di akhir permainan membantu saya menyadari pola penundaan saya.", "1 - 2 - 3 - 4 - 5"),
-        ("4", "Informasi kecepatan berpikir (latensi detik per babak) memberikan wawasan baru tentang cara saya mengambil keputusan.", "1 - 2 - 3 - 4 - 5"),
-        ("5", "Sesi diskusi kelompok menggunakan LK-01 memudahkan tim menyusun strategi yang lebih matang untuk Run #2.", "1 - 2 - 3 - 4 - 5"),
-        ("6", "Katalog 35 Kartu Teknik memberikan contoh strategi regulasi belajar yang konkret dan mudah dipraktikkan.", "1 - 2 - 3 - 4 - 5"),
-        ("7", "Durasi pelatihan 90 menit berjalan efektif, interaktif, dan tidak membosankan.", "1 - 2 - 3 - 4 - 5"),
-        ("8", "Secara keseluruhan, pelatihan berbasis game ini bermanfaat untuk membantu saya mengelola tugas kuliah nyata.", "1 - 2 - 3 - 4 - 5"),
+        ("1", "Pelatihan ini membantu saya mengenali secara jelas pemicu emosional dan pola penundaan tugas yang selama ini sering saya lakukan di bangku kuliah.", "1 - 2 - 3 - 4 - 5"),
+        ("2", "Skenario beban tugas dan dinamika energi-stres dalam pelatihan ini sangat mencerminkan kesulitan nyata yang saya hadapi dalam mengatur waktu perkuliahan.", "1 - 2 - 3 - 4 - 5"),
+        ("3", "Teknik inisiasi yang dipelajari memberikan pemahaman konkret tentang cara memulai tugas lebih awal tanpa harus menunggu 'mood' atau motivasi.", "1 - 2 - 3 - 4 - 5"),
+        ("4", "Pelatihan ini menyadarkan saya tentang bahaya menumpuk tugas (planning fallacy) dan pentingnya membatasi beban tugas aktif harian.", "1 - 2 - 3 - 4 - 5"),
+        ("5", "Strategi perisai distraksi memberi saya cara praktis untuk melindungi fokus belajar dari godaan media sosial, smartphone, atau ajakan nongkrong.", "1 - 2 - 3 - 4 - 5"),
+        ("6", "Setelah mengikuti pelatihan ini, saya merasa lebih yakin dan percaya diri mampu mengendalikan jadwal belajar serta menyelesaikan tugas tepat waktu.", "1 - 2 - 3 - 4 - 5"),
+        ("7", "Latihan studi kasus tugas nyata mempermudah saya merancang langkah operasional untuk menyelesaikan tugas-tugas perkuliahan minggu ini.", "1 - 2 - 3 - 4 - 5"),
+        ("8", "Secara keseluruhan, pelatihan ini sangat bernilai dan berdampak positif dalam membantu saya mengatasi kebiasaan prokrastinasi akademik.", "1 - 2 - 3 - 4 - 5"),
     ], font_size=7.8, center_cols=(0, 2))
 
     add_formula_box(

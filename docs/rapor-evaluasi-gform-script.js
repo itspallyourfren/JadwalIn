@@ -144,14 +144,14 @@ function buatFormDanSpreadsheetLengkap() {
   l1Header.setHelpText("Pilihlah skala 1 (Sangat Tidak Setuju) s.d. 5 (Sangat Setuju) untuk 8 pernyataan berikut:");
 
   const l1Statements = [
-    "1. Simulasi game Jadwal-In! menggambarkan dilema perkuliahan dan beban tugas mahasiswa secara realistis.",
-    "2. Tampilan antarmuka (UI) kartu teknik, bar stat, dan meja belajar mudah dipahami selama sesi berlangsung.",
-    "3. Rapor Cermin Regulasi Diri (MAPS-15) di akhir permainan membantu saya menyadari pola penundaan saya.",
-    "4. Informasi kecepatan berpikir (latensi detik per babak) memberikan wawasan baru tentang cara saya mengambil keputusan.",
-    "5. Sesi diskusi kelompok menggunakan LK-01 memudahkan tim menyusun strategi yang lebih matang untuk Run #2.",
-    "6. Katalog 35 Kartu Teknik memberikan contoh strategi regulasi belajar yang konkret dan mudah dipraktikkan.",
-    "7. Durasi pelatihan 90 menit berjalan efektif, interaktif, dan tidak membosankan.",
-    "8. Secara keseluruhan, pelatihan berbasis game ini bermanfaat untuk membantu saya mengelola tugas kuliah nyata."
+    "1. Pelatihan ini membantu saya mengenali secara jelas pemicu emosional dan pola penundaan tugas yang selama ini sering saya lakukan di bangku kuliah.",
+    "2. Skenario beban tugas dan dinamika energi-stres dalam pelatihan ini sangat mencerminkan kesulitan nyata yang saya hadapi dalam mengatur waktu perkuliahan.",
+    "3. Teknik inisiasi yang dipelajari memberikan pemahaman konkret tentang cara memulai tugas lebih awal tanpa harus menunggu 'mood' atau motivasi.",
+    "4. Pelatihan ini menyadarkan saya tentang bahaya menumpuk tugas (planning fallacy) dan pentingnya membatasi beban tugas aktif harian.",
+    "5. Strategi perisai distraksi memberi saya cara praktis untuk melindungi fokus belajar dari godaan media sosial, smartphone, atau ajakan nongkrong.",
+    "6. Setelah mengikuti pelatihan ini, saya merasa lebih yakin dan percaya diri mampu mengendalikan jadwal belajar serta menyelesaikan tugas tepat waktu.",
+    "7. Latihan studi kasus tugas nyata mempermudah saya merancang langkah operasional untuk menyelesaikan tugas-tugas perkuliahan minggu ini.",
+    "8. Secara keseluruhan, pelatihan ini sangat bernilai dan berdampak positif dalam membantu saya mengatasi kebiasaan prokrastinasi akademik."
   ];
 
   for (let s = 0; s < l1Statements.length; s++) {

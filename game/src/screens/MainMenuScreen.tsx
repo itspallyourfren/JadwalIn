@@ -223,6 +223,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
+  const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
 
   // 3D Mouse Parallax Coordinates
   const mouseX = useMotionValue(0);
@@ -411,13 +412,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <ArchiveGalleryModal
         isOpen={showGallery}
         onClose={() => setShowGallery(false)}
-        onOpenCatalog={() => {
+        onOpenCatalog={(tab = 'CATALOG') => {
+          setCatalogInitialTab(tab);
           setShowGallery(false);
           setShowCatalogModal(true);
         }}
       />
 
-      {/* Modal Katalog 35 Teknik (Ensiklopedia) */}
+      {/* Modal Katalog 35 Teknik (Ensiklopedia & Realita) */}
       <DeckViewerModal
         isOpen={showCatalogModal}
         onClose={() => setShowCatalogModal(false)}
@@ -426,7 +428,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         hand={[]}
         discardPile={[]}
         exhaustPile={[]}
-        initialTab="CATALOG"
+        initialTab={catalogInitialTab}
+        allowRealWorldCatalog={true}
       />
 
       {/* Audio Settings Modal */}

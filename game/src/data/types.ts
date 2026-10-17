@@ -325,3 +325,22 @@ export type EndingData = {
   epilogue: string
   reflection: string
 }
+
+export type RealWorldCategory =
+  | 'Manajemen Waktu'
+  | 'Metode Belajar Kognitif'
+  | 'Regulasi Diri & Psikologi'
+  | 'Strategi Eksekusi & Fokus'
+
+export type RealWorldTechnique = {
+  id: TechniqueId
+  name: string
+  category: RealWorldCategory
+  creator: string
+  originYear: string
+  sourceBookOrPaper: string
+  realDefinition: string
+  cognitiveMechanism: string
+  practicalApplication: string
+  gameplayContext: string
+}

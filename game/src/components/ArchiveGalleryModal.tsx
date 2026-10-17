@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 interface ArchiveGalleryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onOpenCatalog: () => void;
+  onOpenCatalog: (initialTab?: 'CATALOG' | 'REAL_WORLD') => void;
 }
 
 export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
@@ -58,14 +58,25 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
 
         {/* Action Buttons Top Bar */}
         <div className="flex items-center justify-between gap-3 my-4">
-          <button
-            type="button"
-            onClick={onOpenCatalog}
-            className="px-5 py-2.5 rounded-xl text-xs font-black tracking-wider bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] flex items-center gap-2.5 hover:scale-[1.02] transition-all cursor-pointer shadow-md"
-          >
-            <BookOpen size={18} />
-            <span>BUKA KATALOG 35 TEKNIK BELAJAR</span>
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onOpenCatalog('CATALOG')}
+              className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md"
+            >
+              <BookOpen size={16} />
+              <span>KATALOG GAME (35)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenCatalog('REAL_WORLD')}
+              className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md border border-amber-300"
+            >
+              <BookOpen size={16} />
+              <span>TEORI DUNIA NYATA (33)</span>
+            </button>
+          </div>
 
           <button
             type="button"

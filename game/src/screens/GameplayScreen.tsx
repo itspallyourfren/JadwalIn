@@ -17,7 +17,7 @@ import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
 import type { TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
-import { calcMentalBurden, getChapter } from '../engine/formula';
+import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void }> = ({
@@ -70,6 +70,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, [run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget]);
 
   const selectedTaskId = run?.selectedTaskId ?? null;
+  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
+  const minActiveTaskRemaining = run
+    ? run.activeTasks
+        .filter((t) => t.status === 'ACTIVE')
+        .reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
+    : Infinity;
+  const tension = run
+    ? calcTensionMetrics(run.stats.stress, mentalBurden, minActiveTaskRemaining)
+    : { tensionIndex: 0, dimOpacity: 0, vignetteSpread: 60, vignetteOpacity: 0, heartbeatIntervalMs: 1150 };
 
   useEffect(() => {
     setSelectedCardId(null);
@@ -84,15 +93,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
   }, [run?.cycle, run?.lastDraftCycle, isDraftOpen]);
 
-  // Audio Tension: Heartbeat Loop when Stress >= 8
+  // Audio Tension: Dynamic Heartbeat driven by cumulative tension
   useEffect(() => {
-    if (!run || run.stats.stress < 8 || isPauseOpen) return;
+    if (!run || tension.tensionIndex < 0.25 || isPauseOpen) return;
     soundManager.playHeartbeat();
     const interval = setInterval(() => {
       soundManager.playHeartbeat();
-    }, 1150);
+    }, tension.heartbeatIntervalMs);
     return () => clearInterval(interval);
-  }, [run?.stats.stress, isPauseOpen]);
+  }, [tension.tensionIndex, tension.heartbeatIntervalMs, isPauseOpen, run]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -160,7 +169,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     : undefined;
 
   const chapter = getChapter(run.cycle);
-  const mentalBurden = calcMentalBurden(run.activeTasks, run.activeConditions);
   const selectedCard =
     (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const validHoveredCardId =
@@ -280,11 +288,22 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 0. Layer Latar: CrystalBackdrop dengan tabletop_game.webp + Blue Color Grading */}
       <CrystalBackdrop src="/assets/bg/tabletop_game.webp" />
 
-      {/* 0.1 High Stress Tension Vignette & Pulse Warning FX */}
-      {run.stats.stress >= 8 && (
+      {/* 0.1 Dynamic Background Dimming (Latar meja belajar menggelap proporsional terhadap tensi) */}
+      {tension.dimOpacity > 0 && (
         <div
-          className="absolute inset-0 pointer-events-none z-10 shadow-[inset_0_0_120px_rgba(244,63,94,0.45)] animate-pulse"
-          style={{ animationDuration: '1.15s' }}
+          className="absolute inset-0 pointer-events-none z-[1] bg-[#020817] transition-opacity duration-700 ease-out"
+          style={{ opacity: tension.dimOpacity }}
+        />
+      )}
+
+      {/* 0.2 Cumulative Crimson Tension Vignette (Makin tebal saat stres, beban & deadline gabung) */}
+      {tension.vignetteOpacity > 0 && (
+        <div
+          className="absolute inset-0 pointer-events-none z-10 animate-pulse transition-all duration-500 ease-out"
+          style={{
+            animationDuration: `${Math.max(0.7, tension.heartbeatIntervalMs / 1000)}s`,
+            boxShadow: `inset 0 0 ${tension.vignetteSpread}px rgba(244, 63, 94, ${tension.vignetteOpacity}), inset 0 0 ${Math.round(tension.vignetteSpread * 0.4)}px rgba(225, 29, 72, ${Math.min(1, tension.vignetteOpacity * 0.9)})`,
+          }}
         />
       )}
 

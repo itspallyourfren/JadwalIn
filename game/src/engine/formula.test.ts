@@ -9,6 +9,7 @@ import {
   clampStat,
   getChapter,
   getTaskEffectiveRemainingBabak,
+  calcTensionMetrics,
 } from './formula'
 
 describe('formula engine', () => {
@@ -95,5 +96,27 @@ describe('formula engine', () => {
     const regularTask = { scale: 'Sedang' as const, remainingBabak: 20 }
     expect(getTaskEffectiveRemainingBabak(regularTask, 15, 'Malam')).toBe(5)
     expect(getTaskEffectiveRemainingBabak({ scale: 'Kecil' as const, remainingBabak: 3 }, 15, 'Malam')).toBe(3)
+  })
+
+  it('calcTensionMetrics computes cumulative tension, dim opacity, and heartbeat tempo', () => {
+    // 1. Calm state (stress 3, burden 2, deadline 10 babak)
+    const calm = calcTensionMetrics(3, 2, 10)
+    expect(calm.tensionIndex).toBe(0)
+    expect(calm.dimOpacity).toBe(0)
+    expect(calm.vignetteOpacity).toBe(0)
+
+    // 2. High stress alone (stress 9, burden 2, deadline 10 babak)
+    const highStress = calcTensionMetrics(9, 2, 10)
+    expect(highStress.stressFactor).toBeCloseTo(0.833, 2)
+    expect(highStress.tensionIndex).toBeGreaterThan(0.4)
+    expect(highStress.vignetteOpacity).toBeGreaterThan(0.4)
+
+    // 3. Extreme compounding tension (stress 9, burden 8, deadline 1 babak)
+    const extreme = calcTensionMetrics(9, 8, 1)
+    expect(extreme.tensionIndex).toBeGreaterThan(0.85)
+    expect(extreme.dimOpacity).toBeGreaterThanOrEqual(0.4)
+    expect(extreme.vignetteOpacity).toBeGreaterThanOrEqual(0.8)
+    expect(extreme.vignetteSpread).toBeGreaterThan(160)
+    expect(extreme.heartbeatIntervalMs).toBeLessThanOrEqual(800)
   })
 })

@@ -93,3 +93,55 @@ export const calcDailyTransition = (
     stress: nextStress,
   }
 }
+
+export interface TensionMetrics {
+  stressFactor: number
+  burdenFactor: number
+  deadlineFactor: number
+  tensionIndex: number
+  dimOpacity: number
+  vignetteSpread: number
+  vignetteOpacity: number
+  heartbeatIntervalMs: number
+}
+
+export const calcTensionMetrics = (
+  stress: number,
+  mentalBurden: number,
+  minRemainingBabak: number
+): TensionMetrics => {
+  const stressFactor = Math.min(1.0, Math.max(0, (stress - 4) / 6))
+  const burdenFactor = Math.min(1.0, Math.max(0, (mentalBurden - 4) / 6))
+
+  let deadlineFactor = 0
+  if (minRemainingBabak <= 1) {
+    deadlineFactor = 1.0
+  } else if (minRemainingBabak <= 2) {
+    deadlineFactor = 0.75
+  } else if (minRemainingBabak <= 3) {
+    deadlineFactor = 0.45
+  } else if (minRemainingBabak <= 4) {
+    deadlineFactor = 0.2
+  }
+
+  const tensionIndex = Math.min(
+    1.0,
+    stressFactor * 0.5 + burdenFactor * 0.25 + deadlineFactor * 0.35
+  )
+
+  const dimOpacity = tensionIndex > 0.08 ? Math.min(0.48, Math.round(tensionIndex * 0.52 * 100) / 100) : 0
+  const vignetteSpread = Math.round(60 + tensionIndex * 140)
+  const vignetteOpacity = tensionIndex > 0.08 ? Math.min(0.92, Math.round((0.2 + tensionIndex * 0.75) * 100) / 100) : 0
+  const heartbeatIntervalMs = Math.max(680, Math.round(1180 - tensionIndex * 460))
+
+  return {
+    stressFactor,
+    burdenFactor,
+    deadlineFactor,
+    tensionIndex,
+    dimOpacity,
+    vignetteSpread,
+    vignetteOpacity,
+    heartbeatIntervalMs,
+  }
+}

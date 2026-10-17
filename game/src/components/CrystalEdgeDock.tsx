@@ -1,7 +1,7 @@
 // src/components/CrystalEdgeDock.tsx - Vertical Sharp Crystal Dock for Secondary Controls
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ScrollText, Pause, BookOpen } from 'lucide-react';
+import { Layers, ScrollText, Pause, BookOpen, HelpCircle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 
 export interface CrystalEdgeDockProps {
@@ -9,6 +9,7 @@ export interface CrystalEdgeDockProps {
   onOpenLog: () => void;
   onOpenDossier: () => void;
   onOpenPause: () => void;
+  onOpenHelp?: () => void;
   id?: string;
 }
 
@@ -17,12 +18,14 @@ export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
   onOpenLog,
   onOpenDossier,
   onOpenPause,
+  onOpenHelp,
   id,
 }) => {
   const dockItems = [
     { label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-amber-400' },
     { label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-sky-300' },
     { label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-sky-300' },
+    { label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-emerald-400' },
     { label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-rose-300' },
   ];
 

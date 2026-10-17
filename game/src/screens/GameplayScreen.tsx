@@ -7,6 +7,7 @@ import { CardFan } from '../components/CardFan';
 import { CardInspectorPanel } from '../components/CardInspectorPanel';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
+import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { LectureSlot } from '../components/LectureSlot';
@@ -127,6 +128,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (e.key === 'l' || e.key === 'L') {
         e.preventDefault();
         setLogOpen((v) => !v);
+      }
+      if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        startGameplayHelpTour();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -414,6 +419,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           onOpenDossier={() => setSidebarOpen(true)}
           onOpenDeck={() => setDeckOpen(true)}
           onOpenLog={() => setLogOpen(true)}
+          onOpenHelp={() => startGameplayHelpTour()}
           onOpenPause={() => setPauseOpen(true)}
         />
       </div>

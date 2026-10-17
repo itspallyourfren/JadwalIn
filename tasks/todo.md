@@ -105,6 +105,7 @@
 - [x] 11.6 Guided Interactive Demo 1 Cycle: Rancang quest step per babak (Pagi -> Siang -> Sore -> Malam) dengan deteksi aksi pemain.
 - [x] 11.7 Tutorial Completion & Exit: Buat `TutorialCompletionModal` dan handler tombol keluar kapan saja.
 - [x] 11.8 Quality Gate: Verifikasi `npx tsc --noEmit` lolos 0 error dan semua file di bawah 500 baris.
+- [x] 11.9 On-Demand Help Menu: Tombol BANTUAN [H] di CrystalEdgeDock untuk memicu tur Driver.js panduan seluruh HUD permainan kapan saja berulang kali.
 
 ## [Fase 12: Anti-Frustration & Game Balance Tweaks (Pilar 1–3)]
 

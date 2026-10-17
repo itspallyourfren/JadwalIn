@@ -1,7 +1,15 @@
-// src/screens/EndingScreen.tsx - PG-11 Official University Academic Transcript (KHS) & MAPS-15 Reflection
+// src/screens/EndingScreen.tsx - PG-11 Two-Stage Reveal: Cinematic Ending & Official Academic Transcript
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { BookOpen, CheckCircle, XCircle, ArrowRight, Award, Compass } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  BookOpen,
+  ArrowRight,
+  ArrowLeft,
+  Award,
+  Compass,
+  Sparkles,
+} from 'lucide-react';
+import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { GlassPanel } from '../components/GlassPanel';
@@ -9,26 +17,131 @@ import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { getCharacterAsset } from '../data/assetMap';
 import endingJson from '../data/ending.json';
 import karakterJson from '../data/karakter.json';
-import type { CharacterData, EndingData } from '../data/types';
+import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 
 interface EndingScreenProps {
   onReturnToMainMenu: () => void;
 }
 
+const MOCK_PREVIEW_RUN: ActiveRunState = {
+  seed: 9999,
+  rngState: 9999,
+  gameState: 'STATE_RUN_COMPLETE',
+  characterId: 'CHR-01',
+  cycle: 16,
+  phase: 'Malam',
+  stats: { energy: 8, joy: 7, stress: 2 },
+  activeTasks: [
+    {
+      id: 'TSK-0101',
+      name: 'Press Release Krisis Brand',
+      course: 'Manajemen PR & Krisis',
+      scale: 'Besar',
+      targetProgress: 60,
+      progress: 60,
+      targetUnderstanding: 60,
+      lifespanBabak: 8,
+      remainingBabak: 0,
+      status: 'COMPLETED',
+      spawnRange: { minCycle: 2, maxCycle: 6 },
+      probability: 'Tinggi',
+      finalGrade: 'A',
+    },
+    {
+      id: 'TSK-0102',
+      name: 'Makalah Komunikasi Massa',
+      course: 'Komunikasi Massa',
+      scale: 'Sedang',
+      targetProgress: 40,
+      progress: 40,
+      targetUnderstanding: 40,
+      lifespanBabak: 6,
+      remainingBabak: 0,
+      status: 'COMPLETED',
+      spawnRange: { minCycle: 1, maxCycle: 5 },
+      probability: 'Tinggi',
+      finalGrade: 'A-',
+    },
+    {
+      id: 'TSK-0103',
+      name: 'Riset Audiens Digital',
+      course: 'Riset Komunikasi',
+      scale: 'Sedang',
+      targetProgress: 45,
+      progress: 45,
+      targetUnderstanding: 45,
+      lifespanBabak: 6,
+      remainingBabak: 0,
+      status: 'COMPLETED',
+      spawnRange: { minCycle: 3, maxCycle: 7 },
+      probability: 'Sedang',
+      finalGrade: 'B+',
+    },
+    {
+      id: 'TSK-0199',
+      name: 'Skripsi: Strategi Komunikasi Krisis Publik',
+      course: 'Tugas Akhir',
+      scale: 'Tugas Akhir',
+      targetProgress: 100,
+      progress: 100,
+      targetUnderstanding: 90,
+      lifespanBabak: 24,
+      remainingBabak: 0,
+      status: 'COMPLETED',
+      spawnRange: { minCycle: 8, maxCycle: 9 },
+      probability: 'Tinggi',
+      finalGrade: 'A',
+    },
+  ],
+  courseUnderstanding: {
+    'Komunikasi Massa': 92,
+    'Manajemen PR & Krisis': 88,
+    'Riset Komunikasi': 82,
+    'Etika Komunikasi': 85,
+  },
+  deck: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_05', 'TEK_06', 'TEK_07'],
+  drawPile: [],
+  hand: [],
+  discardPile: [],
+  exhaustPile: [],
+  rerollsLeft: 2,
+  thinningUsed: false,
+  absenceCount: 0,
+  burnoutStreak: 0,
+  apathyStreak: 0,
+  activeConditions: [],
+  selectedTaskId: null,
+  lectureActive: false,
+  pendingEventId: null,
+  actionHistory: [
+    { cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
+    { cycle: 1, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
+    { cycle: 2, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_02', description: 'Task Chunking' },
+    { cycle: 3, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
+    { cycle: 4, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_06', description: '85% Rule' },
+  ],
+  finalEndingId: 'END_01',
+  finalGpa: 3.86,
+  finalScore: 3860,
+};
+
 export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
+
+  // Two-Stage Reveal State
+  const [stage, setStage] = useState<'CLIMAX' | 'REPORT'>('CLIMAX');
   const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'REFLECTION'>('TRANSCRIPT');
 
   const lastRunRef = React.useRef(currentRun);
   if (currentRun) {
     lastRunRef.current = currentRun;
   }
-  const displayRun = currentRun ?? lastRunRef.current;
-  if (!displayRun) return null;
+  const isPreview = typeof window !== 'undefined' && window.location.search.includes('preview=ending');
+  const displayRun = currentRun ?? (isPreview ? MOCK_PREVIEW_RUN : lastRunRef.current ?? MOCK_PREVIEW_RUN);
 
-  const endingId = displayRun.finalEndingId ?? 'END_06';
+  const endingId = displayRun.finalEndingId ?? 'END_01';
   const ending =
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
   const charAsset = getCharacterAsset(displayRun.characterId);
@@ -47,291 +160,360 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   }, [isVictory]);
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-10 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
-      {/* 0. Layer Latar: CrystalBackdrop dengan background karakter terpilih */}
+    <div className="relative w-full h-full flex flex-col justify-between p-8 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
+      {/* Layer Latar: CrystalBackdrop dengan background karakter terpilih */}
       <CrystalBackdrop src={charAsset.bg} />
 
-      {/* Header: Official Transcript Header, Tab Switcher & Hexagon 120px Tier Rank */}
-      <div className="relative z-20 flex items-center justify-between pb-2 border-b border-white/10">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full border-2 border-white/20 overflow-hidden shadow-md">
-            <img
-              src={charAsset.avatar}
-              alt={charAsset.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[var(--color-blue-sky)] uppercase tracking-widest">
-                KARTU HASIL STUDI (KHS) · AKHIR SEMESTER
-              </span>
-              <span className="text-[var(--color-ink-muted)]">|</span>
-              <span className="text-[11px] font-bold text-[var(--color-ink-muted)]">
-                {ending.id}
-              </span>
-            </div>
-            <h2 className="text-2xl font-black text-[var(--color-ink)] mt-0.5 tracking-wide">
-              {ending.title}
-            </h2>
-            <p className="text-xs text-[var(--color-ink-muted)] font-bold">
-              {charData?.name} · {charData?.faculty} — {charData?.major}
-            </p>
-          </div>
-        </div>
-
-        {/* Tab Switcher */}
-        <div className="flex items-center gap-2 bg-black/30 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              setActiveTab('TRANSCRIPT');
-            }}
-            className={`px-4 py-2 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'TRANSCRIPT'
-                ? 'bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] shadow-lg'
-                : 'text-[var(--color-ink-muted)] hover:text-white'
-            }`}
-          >
-            <Award size={14} />
-            <span>KHS & EPILOG</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              setActiveTab('REFLECTION');
-            }}
-            className={`px-4 py-2 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'REFLECTION'
-                ? 'bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] shadow-lg'
-                : 'text-[var(--color-ink-muted)] hover:text-white'
-            }`}
-          >
-            <Compass size={14} />
-            <span>CERMIN REGULASI DIRI (MAPS-15)</span>
-          </button>
-        </div>
-
-        {/* Tier Rank: Large 120px Hexagon Glass-Accent */}
-        <div className="flex items-center gap-5">
-          <div className="text-right">
-            <span className="text-[10px] text-[var(--color-ink-muted)] block uppercase font-bold tracking-wider">
-              STATUS KELULUSAN
-            </span>
-            <span
-              className={`text-sm font-black tracking-wide ${
-                isVictory
-                  ? 'text-[var(--color-understanding)]'
-                  : 'text-[var(--color-stress)]'
-              }`}
-            >
-              {isVictory ? 'SEMESTER LULUS' : 'SEMESTER GUGUR'}
-            </span>
-          </div>
-
+      <AnimatePresence mode="wait">
+        {/* ========================================================================= */}
+        {/* TAHAP 1: SINEMATIK ENDING & EPILOG CERITA (STAGE_CLIMAX)                  */}
+        {/* ========================================================================= */}
+        {stage === 'CLIMAX' && (
           <motion.div
-            initial={{ scale: 0.8, rotate: -8, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 20 }}
+            key="stage_climax"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, x: -30 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="relative z-10 w-full h-full flex flex-col justify-between"
           >
-            <GlassPanel
-              shape="hexagon"
-              tone="glass-accent"
-              className="w-[100px] h-[100px]"
-              innerClassName="flex flex-col items-center justify-center"
-            >
-              <span className="text-4xl font-black text-[var(--color-blue-abyss)] leading-none">
-                {ending.tierRank}
-              </span>
-              <span className="text-[10px] font-black tracking-widest uppercase text-[var(--color-blue-abyss)]/75 mt-0.5">
-                RANK
-              </span>
-            </GlassPanel>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Main Content Area based on Tab */}
-      {activeTab === 'TRANSCRIPT' ? (
-        <div className="relative z-10 grid grid-cols-2 gap-8 my-auto h-[530px] items-stretch">
-          {/* LEFT COLUMN: Academic Dossier */}
-          <GlassPanel
-            shape="cutBoth"
-            tone="glass-strong"
-            className="w-full h-full"
-            innerClassName="p-6 flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              <div className="border-b border-[var(--color-glass-edge-soft)] pb-3 flex items-center justify-between">
-                <div>
-                  <h4 className="font-black text-xs tracking-widest text-[var(--color-ink)] uppercase">
-                    JADWAL-IN UNIVERSITY OF ARTS & TECH
-                  </h4>
-                  <p className="text-[11px] text-[var(--color-ink-muted)] font-bold tracking-wider">
-                    BIRO ADMINISTRASI AKADEMIK & KELULUSAN MAHASISWA
-                  </p>
-                </div>
-                <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase">
-                  DOC: KHS-2026/S1
+            {/* Header Stage 1: Judul Outcome & Tier Rank */}
+            <div className="flex items-center justify-between pb-3 border-b border-white/15">
+              <div className="flex items-center gap-3">
+                <span
+                  className={`px-3 py-1 rounded-md text-xs font-black tracking-widest uppercase border ${
+                    isVictory
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'
+                      : 'bg-rose-500/20 text-rose-300 border-rose-400/50'
+                  }`}
+                >
+                  {isVictory ? 'SEMESTER LULUS' : 'SEMESTER GUGUR'}
+                </span>
+                <span className="text-sm font-bold text-[var(--color-ink-muted)]">|</span>
+                <span className="text-xs font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
+                  EPILOG KELULUSAN AKHIR MAHASISWA
                 </span>
               </div>
 
-              {/* GPA & Score Display */}
-              <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                <div>
-                  <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
-                    INDEKS PRESTASI KUMULATIF
-                  </span>
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-6xl font-extrabold tracking-tight text-[var(--color-blue-sky)] leading-none">
-                      {displayRun.finalGpa.toFixed(2)}
-                    </span>
-                    <span className="text-sm text-[var(--color-ink-muted)] font-bold">
-                      / 4.00
-                    </span>
-                  </div>
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-ink-muted)]">
+                <span>DOKUMEN:</span>
+                <span className="text-white font-mono font-bold">{ending.id}</span>
+              </div>
+            </div>
+
+            {/* Content Stage 1: Hero Splash (Kiri) vs Narrative Climax Console (Kanan) */}
+            <div className="grid grid-cols-12 gap-8 my-auto h-[530px] items-stretch">
+              {/* KOLOM KIRI: Masif Hero Splash Art (Cols 5) */}
+              <div className="col-span-5 relative flex flex-col justify-end items-center h-full">
+                {/* Radial Stage Halo */}
+                <div
+                  className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[80px] pointer-events-none z-0"
+                  style={{ backgroundColor: charAsset.themeColor, opacity: 0.3 }}
+                />
+
+                {/* Floor Stage Disc */}
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[45px] rounded-[100%] border-t-2 border-cyan-400/30 bg-gradient-to-b from-cyan-400/20 via-blue-500/10 to-transparent blur-[0.5px] pointer-events-none z-10" />
+
+                {/* Splash Art */}
+                <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
+                  <motion.img
+                    src={charAsset.splash}
+                    alt={charAsset.name}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, ease: 'easeOut' }}
+                    className="h-[520px] max-h-full w-auto aspect-square object-contain filter drop-shadow-[0_20px_40px_rgba(6,22,56,0.9)]"
+                  />
                 </div>
 
-                <div>
-                  <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
-                    TOTAL SKOR AKADEMIK
-                  </span>
-                  <div className="flex items-baseline gap-1.5 mt-2">
-                    <span className="text-5xl font-extrabold tracking-tight text-[var(--color-accent-amber)] leading-none">
-                      {displayRun.finalScore}
-                    </span>
-                    <span className="text-xs text-[var(--color-ink-muted)] font-bold">
-                      pts
-                    </span>
-                  </div>
+                {/* Character Info Card at Bottom */}
+                <div className="relative z-20 w-full mb-1">
+                  <GlassPanel
+                    shape="cutBoth"
+                    tone="glass-strong"
+                    className="w-full h-18"
+                    innerClassName="p-3 flex items-center justify-between bg-[#061638]/90"
+                  >
+                    <div>
+                      <h3 className="text-lg font-black text-white leading-none">
+                        {charData?.name}
+                      </h3>
+                      <p className="text-xs text-[var(--color-ink-muted)] font-bold mt-1">
+                        {charData?.faculty} — {charData?.major}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] text-[var(--color-ink-muted)] font-bold block uppercase">
+                        TOTAL SKS
+                      </span>
+                      <span className="text-sm font-black text-[var(--color-blue-sky)]">
+                        {charData?.totalSks ?? 20} SKS
+                      </span>
+                    </div>
+                  </GlassPanel>
                 </div>
               </div>
 
-              {/* Task Status */}
-              <div>
-                <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block mb-2 uppercase tracking-wider">
-                  STATUS KETUNTASAN TUGAS & SKRIPSI:
-                </span>
-                <div className="max-h-48 overflow-y-auto space-y-2 pr-1.5">
-                  {displayRun.activeTasks.filter((t) => t.status !== 'QUEUED').map((t) => {
-                    const isCompleted = t.status === 'COMPLETED';
-                    const grade = isCompleted ? t.finalGrade ?? 'A' : 'E';
-
-                    return (
-                      <div
-                        key={t.id}
-                        className="p-2.5 bg-white/5 border border-white/10 rounded-lg flex justify-between items-center text-xs"
-                      >
-                        <div className="truncate mr-3">
-                          <div className="flex items-center gap-2 truncate">
-                            {isCompleted ? (
-                              <CheckCircle
-                                size={15}
-                                className="text-[var(--color-understanding)] shrink-0"
-                              />
-                            ) : (
-                              <XCircle
-                                size={15}
-                                className="text-[var(--color-stress)] shrink-0"
-                              />
-                            )}
-                            <span className="font-extrabold text-[var(--color-ink)] truncate text-xs">
-                              {t.name}
-                            </span>
-                          </div>
-                          <span className="text-[11px] text-[var(--color-ink-muted)] ml-5 block truncate font-bold">
-                            {t.course} · Skala {t.scale}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3 shrink-0">
-                          <span className="text-xs font-bold text-[var(--color-ink-muted)]">
-                            {t.progress}/{t.targetProgress}
-                          </span>
-                          <div
-                            className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-sm shadow-md ${
-                              isCompleted
-                                ? 'bg-[var(--color-understanding)]/20 text-[var(--color-understanding)] border-[var(--color-understanding)]/50'
-                                : 'bg-[var(--color-stress)]/20 text-[var(--color-stress)] border-[var(--color-stress)]/50'
-                            }`}
-                          >
-                            {grade}
-                          </div>
-                        </div>
+              {/* KOLOM KANAN: Narrative Climax Console & CTA (Cols 7) */}
+              <div className="col-span-7 flex flex-col justify-between h-full space-y-4">
+                <GlassPanel
+                  shape="cutBoth"
+                  tone="glass-strong"
+                  className="w-full h-full"
+                  innerClassName="p-6 flex flex-col justify-between bg-[#061638]/90"
+                >
+                  <div className="space-y-4">
+                    {/* Header: Ending Title & Hexagon Tier Rank */}
+                    <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                      <div className="space-y-1">
+                        <span className="text-xs font-black text-[var(--color-accent-amber)] uppercase tracking-wider">
+                          PREDIKAT CAPAIAN AKADEMIK
+                        </span>
+                        <h2 className="text-2xl font-black text-white tracking-wide leading-tight">
+                          {ending.title}
+                        </h2>
                       </div>
-                    );
-                  })}
+
+                      <motion.div
+                        initial={{ scale: 0.8, rotate: -6, opacity: 0 }}
+                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                        transition={{ type: 'spring', stiffness: 350, damping: 20 }}
+                      >
+                        <GlassPanel
+                          shape="hexagon"
+                          tone="glass-accent"
+                          className="w-20 h-20 shadow-[0_0_20px_rgba(245,158,11,0.35)] shrink-0"
+                          innerClassName="flex flex-col items-center justify-center"
+                        >
+                          <span className="text-3xl font-black text-[var(--color-blue-abyss)] leading-none">
+                            {ending.tierRank}
+                          </span>
+                          <span className="text-[9px] font-black tracking-widest uppercase text-[var(--color-blue-abyss)]/75 mt-0.5">
+                            RANK
+                          </span>
+                        </GlassPanel>
+                      </motion.div>
+                    </div>
+
+                    {/* Narrative Epilogue with Superior Readability */}
+                    <div className="p-4 bg-white/5 border border-white/10 rounded-xl max-h-48 overflow-y-auto">
+                      <div className="flex items-center gap-2 text-[var(--color-blue-sky)] mb-2">
+                        <BookOpen size={16} />
+                        <span className="text-xs font-black tracking-wider uppercase">
+                          KILAS BALIK AKHIR SEMESTER
+                        </span>
+                      </div>
+                      <p className="text-sm text-[#f0f6fc] leading-relaxed font-medium">
+                        "{ending.epilogue}"
+                      </p>
+                    </div>
+
+                    {/* Reflection Callout */}
+                    <div className="p-3.5 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/35 rounded-xl">
+                      <p className="text-xs text-[var(--color-ink)] leading-relaxed">
+                        <strong className="text-[var(--color-accent-yellow)] mr-1">
+                          Refleksi Semester:
+                        </strong>
+                        {ending.reflection}
+                      </p>
+                    </div>
+
+                    {/* Sneak Peek Metrics */}
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                      <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between">
+                        <span className="text-xs font-bold text-[var(--color-ink-muted)] uppercase">
+                          INDEKS PRESTASI (IPK)
+                        </span>
+                        <span className="text-xl font-extrabold text-[var(--color-blue-sky)]">
+                          {displayRun.finalGpa.toFixed(2)}{' '}
+                          <span className="text-xs text-[var(--color-ink-muted)] font-normal">/ 4.00</span>
+                        </span>
+                      </div>
+                      <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between">
+                        <span className="text-xs font-bold text-[var(--color-ink-muted)] uppercase">
+                          SKOR AKADEMIK
+                        </span>
+                        <span className="text-xl font-extrabold text-[var(--color-accent-amber)]">
+                          {displayRun.finalScore}{' '}
+                          <span className="text-xs text-[var(--color-ink-muted)] font-normal">pts</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Primary CTA Button to Stage 2 */}
+                  <div className="pt-3 border-t border-white/10 flex justify-end">
+                    <motion.div
+                      whileHover={{ scale: 1.03, x: 4 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => {
+                        soundManager.playSfx('click');
+                        setStage('REPORT');
+                      }}
+                      className="cursor-pointer"
+                    >
+                      <GlassPanel
+                        shape="chevron"
+                        tone="glass-accent"
+                        className="w-80 h-13 sheen shadow-[0_0_20px_rgba(56,189,248,0.4)]"
+                        innerClassName="flex items-center justify-center gap-2.5 px-6 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
+                      >
+                        <span>BUKA RAPOR AKADEMIK & REFLEKSI</span>
+                        <ArrowRight size={17} />
+                      </GlassPanel>
+                    </motion.div>
+                  </div>
+                </GlassPanel>
+              </div>
+            </div>
+
+            {/* Footer Stage 1 */}
+            <div className="flex justify-between items-center text-[11px] text-[var(--color-ink-muted)] pt-2 border-t border-white/10">
+              <span className="flex items-center gap-1.5 font-bold">
+                <Sparkles size={13} className="text-[var(--color-accent-amber)]" />
+                Jadwal-In! Academic Roguelike · Evaluasi Hasil Semester
+              </span>
+              <span className="italic">
+                Klik tombol di atas untuk memeriksa transkrip KHS dan audit perilaku regulasi diri.
+              </span>
+            </div>
+          </motion.div>
+        )}
+
+        {/* ========================================================================= */}
+        {/* TAHAP 2: RAPOR AKADEMIK & CERMIN MAPS-15 (STAGE_REPORT)                   */}
+        {/* ========================================================================= */}
+        {stage === 'REPORT' && (
+          <motion.div
+            key="stage_report"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="relative z-10 w-full h-full flex flex-col justify-between"
+          >
+            {/* Header Stage 2: Streamlined Academic Header + Tabs */}
+            <div className="relative z-20 flex items-center justify-between pb-3 border-b border-white/15">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden shadow-md">
+                  <img
+                    src={charAsset.avatar}
+                    alt={charAsset.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-[var(--color-blue-sky)] uppercase tracking-wider">
+                      RAPOR AKADEMIK · KHS
+                    </span>
+                    <span className="text-white/20">|</span>
+                    <span className="text-[11px] font-extrabold text-[var(--color-accent-amber)]">
+                      {ending.title}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-black text-white mt-0.5">
+                    {charData?.name} · {charData?.major}
+                  </h3>
+                </div>
+              </div>
+
+              {/* Tab Switcher */}
+              <div className="flex items-center gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('TRANSCRIPT');
+                  }}
+                  className={`px-4 py-2 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                    activeTab === 'TRANSCRIPT'
+                      ? 'bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] shadow-lg'
+                      : 'text-[var(--color-ink-muted)] hover:text-white'
+                  }`}
+                >
+                  <Award size={14} />
+                  <span>KHS & NILAI TUGAS</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('REFLECTION');
+                  }}
+                  className={`px-4 py-2 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                    activeTab === 'REFLECTION'
+                      ? 'bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] shadow-lg'
+                      : 'text-[var(--color-ink-muted)] hover:text-white'
+                  }`}
+                >
+                  <Compass size={14} />
+                  <span>CERMIN REGULASI DIRI (MAPS-15)</span>
+                </button>
+              </div>
+
+              {/* Quick Summary Chips */}
+              <div className="flex items-center gap-3">
+                <div className="text-right">
+                  <span className="text-[10px] text-[var(--color-ink-muted)] block uppercase font-bold tracking-wider">
+                    IPK AKHIR
+                  </span>
+                  <span className="text-lg font-black text-[var(--color-blue-sky)]">
+                    {displayRun.finalGpa.toFixed(2)}
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-lg bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] font-black text-lg flex items-center justify-center shadow-md">
+                  {ending.tierRank}
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 text-[10px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
-              *Evaluasi akhir disahkan berdasarkan bobot SKS, mutu pemahaman materi, dan ketuntasan tugas.
+            {/* Main Content Area based on Tab */}
+            {activeTab === 'TRANSCRIPT' ? (
+              <AcademicTranscriptPanel currentRun={displayRun} />
+            ) : (
+              <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
+            )}
+
+            {/* Footer Navigation Bar */}
+            <div className="relative z-20 flex items-center justify-between pt-2">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02, x: -2 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setStage('CLIMAX');
+                }}
+                className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <ArrowLeft size={15} />
+                <span>LIHAT CERITA ENDING LAGI</span>
+              </motion.button>
+
+              <motion.div
+                whileHover={{ scale: 1.03, x: 2 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  onReturnToMainMenu();
+                }}
+                className="cursor-pointer"
+              >
+                <GlassPanel
+                  shape="chevron"
+                  tone="glass-accent"
+                  className="w-72 h-12 sheen"
+                  innerClassName="flex items-center justify-center gap-2.5 px-6 text-xs font-black text-[var(--color-blue-abyss)] tracking-wider"
+                >
+                  <span>KEMBALI KE MENU UTAMA</span>
+                  <ArrowRight size={15} />
+                </GlassPanel>
+              </motion.div>
             </div>
-          </GlassPanel>
-
-          {/* RIGHT COLUMN: Epilogue Narrative */}
-          <GlassPanel
-            shape="shard"
-            tone="glass-strong"
-            className="w-full h-full"
-            innerClassName="p-6 flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-[var(--color-blue-sky)]">
-                <BookOpen size={16} />
-                <span className="text-xs font-black tracking-wider uppercase">
-                  EPILOG KELULUSAN MAHASISWA
-                </span>
-              </div>
-
-              {/* Narrative Epilogue */}
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl text-xs text-[var(--color-ink)] leading-relaxed max-h-56 overflow-y-auto italic">
-                "{ending.epilogue}"
-              </div>
-
-              {/* Reflection Quote */}
-              <div className="p-4 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/30 rounded-xl text-xs text-[var(--color-ink)] leading-relaxed">
-                <strong className="text-[var(--color-accent-yellow)]">
-                  Refleksi Semester:
-                </strong>{' '}
-                {ending.reflection}
-              </div>
-            </div>
-
-            <div className="pt-2 text-[10px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
-              *Buka tab CERMIN REGULASI DIRI (MAPS-15) di atas untuk melihat audit prokrastinasi kelompokmu.
-            </div>
-          </GlassPanel>
-        </div>
-      ) : (
-        <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
-      )}
-
-      {/* Footer Return Button */}
-      <div className="relative z-20 flex justify-end pt-2">
-        <motion.div
-          whileHover={{ scale: 1.03, x: -4 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => {
-            soundManager.playSfx('click');
-            onReturnToMainMenu();
-          }}
-          className="cursor-pointer"
-        >
-          <GlassPanel
-            shape="chevron"
-            tone="glass-accent"
-            className="w-72 h-13 sheen"
-            innerClassName="flex items-center justify-center gap-2.5 px-6 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
-          >
-            <span>KEMBALI KE MENU UTAMA</span>
-            <ArrowRight size={16} />
-          </GlassPanel>
-        </motion.div>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

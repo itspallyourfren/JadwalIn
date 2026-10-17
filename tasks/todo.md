@@ -116,5 +116,11 @@
 - [x] 12.5 Headless Flash Simulation Re-Run: Jalankan `scripts/simulate.ts` 50x dan buktikan eliminasi `END_08` early-game (0%), penurunan drastis burnout `END_07` (2%), dan simpan `docs/SIMULATION_REPORT_50X.json`.
 - [x] 12.6 Quality Gate: `npm test` 146 tests (100%) pass, `npx tsc --noEmit` 0 error, dan verifikasi file < 500 baris.
 
+## [Fase 13: Redesign Result & Ending Screen (PG-11) Two-Stage Reveal & Readability Polish]
 
+- [x] 13.1 Tahap 1 Sinematik Ending (`STAGE_CLIMAX`): Implementasi Anime Visual Novel Cutscene dengan Hero Splash Art besar, dynamic aura halo, Banner Status Kelulusan (SEMESTER LULUS / GUGUR), Ending ID & Title, Hexagon Tier Rank masif, dan epilog narasi yang nyaman dibaca (font 15–16px, leading-relaxed).
+- [x] 13.2 Tahap 2 Rapor Akademik (`STAGE_REPORT`) - Tab KHS & Nilai Tugas: Implementasi bar ringkasan atas, tabel transkrip mata kuliah resmi (SKS, poin pemahaman bar, dan grade huruf A/B/C) di kolom kiri, serta daftar tugas tuntas/gugur dengan progress bar dan grade di kolom kanan.
+- [x] 13.3 Tahap 2 Rapor Akademik (`STAGE_REPORT`) - Tab Cermin Regulasi Diri (MAPS-15): Pemolesan readability & visual hierarchy di `MapsReflectionPanel.tsx`, meningkatkan kontras, font label 12–14px, gauge bar dimensi, delta perbandingan run lalu yang jelas, serta kartu strategi & prompt diskusi 15 menit.
+- [x] 13.4 Navigasi & Transisi Dua Tahap: State transition yang mulus antara `STAGE_CLIMAX` dan `STAGE_REPORT` dengan Framer Motion, tombol CTA mencolok "Buka Rapor Akademik & Refleksi →", tombol "← Lihat Cerita Ending Lagi", dan tombol "Kembali ke Menu Utama".
+- [x] 13.5 Quality Gate & Verification: Audit strict TypeScript (`npx tsc --noEmit`), verifikasi test engine (`npm test`), pastikan seluruh file < 500 baris, dan verifikasi visual di browser.
 

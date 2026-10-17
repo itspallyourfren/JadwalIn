@@ -129,6 +129,7 @@ export function App() {
   }
 
   const getScreenKey = () => {
+    if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
     if (isCharSelect) return 'char_select'
     if (isMainMenu || !currentRun) return 'main_menu'
     if (

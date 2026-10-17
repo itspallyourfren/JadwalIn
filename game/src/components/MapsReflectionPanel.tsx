@@ -72,7 +72,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   const renderDeltaBadge = (currentScore: number, prevScore?: number) => {
     if (prevScore === undefined) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
+        <span className="px-2.5 py-1 rounded-md text-[11px] font-black tracking-wider uppercase bg-amber-400/20 text-amber-300 border border-amber-400/40">
           BASELINE RUN #1
         </span>
       );
@@ -80,52 +80,52 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     const diff = currentScore - prevScore;
     if (diff > 0) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-          <TrendingUp size={12} />
+        <span className="px-2.5 py-1 rounded-md text-[11px] font-black tracking-wider flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+          <TrendingUp size={13} />
           <span>+{diff} pt vs Run Lalu</span>
         </span>
       );
     }
     if (diff < 0) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-rose-500/20 text-rose-300 border border-rose-400/40">
-          <TrendingDown size={12} />
+        <span className="px-2.5 py-1 rounded-md text-[11px] font-black tracking-wider flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-400/40">
+          <TrendingDown size={13} />
           <span>{diff} pt vs Run Lalu</span>
         </span>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-sky-500/20 text-sky-300 border border-sky-400/40">
-        <Minus size={12} />
+      <span className="px-2.5 py-1 rounded-md text-[11px] font-black tracking-wider flex items-center gap-1.5 bg-sky-500/20 text-sky-300 border border-sky-400/40">
+        <Minus size={13} />
         <span>Tetap</span>
       </span>
     );
   };
 
   const getStatusColor = (label: string) => {
-    if (label === 'Regulasi Optimal') return 'text-[var(--color-understanding)] border-[var(--color-understanding)]/40 bg-[var(--color-understanding)]/15';
-    if (label === 'Cukup Terkendali') return 'text-[var(--color-accent-amber)] border-[var(--color-accent-amber)]/40 bg-[var(--color-accent-amber)]/15';
-    return 'text-[var(--color-stress)] border-[var(--color-stress)]/40 bg-[var(--color-stress)]/15';
+    if (label === 'Regulasi Optimal') return 'text-[var(--color-understanding)] border-[var(--color-understanding)]/50 bg-[var(--color-understanding)]/15';
+    if (label === 'Cukup Terkendali') return 'text-[var(--color-accent-amber)] border-[var(--color-accent-amber)]/50 bg-[var(--color-accent-amber)]/15';
+    return 'text-[var(--color-stress)] border-[var(--color-stress)]/50 bg-[var(--color-stress)]/15';
   };
 
   const dimensions = [
     {
       title: '1. Inisiasi Tugas (Anti-Penundaan)',
-      icon: <Compass size={18} className="text-[var(--color-blue-sky)]" />,
+      icon: <Compass size={20} className="text-[var(--color-blue-sky)] shrink-0" />,
       sub: 'Mengatasi Core Procrastination (LO 1)',
       data: evaluation.initiation,
       prevScore: prevEvaluation?.initiation.score,
     },
     {
       title: '2. Manajemen Waktu & Beban',
-      icon: <Clock size={18} className="text-[var(--color-accent-amber)]" />,
+      icon: <Clock size={20} className="text-[var(--color-accent-amber)] shrink-0" />,
       sub: 'Mengatasi Poor Time Management (LO 2)',
       data: evaluation.timeManagement,
       prevScore: prevEvaluation?.timeManagement.score,
     },
     {
       title: '3. Ketahanan Fokus & Perisai Distraksi',
-      icon: <ShieldCheck size={18} className="text-[var(--color-understanding)]" />,
+      icon: <ShieldCheck size={20} className="text-[var(--color-understanding)] shrink-0" />,
       sub: 'Mengatasi Work Disconnection (LO 3)',
       data: evaluation.focusPersistence,
       prevScore: prevEvaluation?.focusPersistence.score,
@@ -133,63 +133,72 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   ];
 
   return (
-    <div className="relative z-10 grid grid-cols-2 gap-8 my-auto h-[550px] items-stretch">
+    <div className="relative z-10 grid grid-cols-2 gap-7 my-auto h-[530px] items-stretch">
       {/* KOLOM KIRI: 3 Dimensi MAPS-15 */}
       <GlassPanel
         shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-6 flex flex-col justify-between"
+        innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
       >
         <div className="space-y-3">
-          <div className="border-b border-[var(--color-glass-edge-soft)] pb-2 flex items-center justify-between">
+          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
             <div>
               <h4 className="font-black text-xs tracking-widest text-[var(--color-blue-sky)] uppercase">
                 CERMIN REGULASI DIRI (MAPS-15)
               </h4>
-              <p className="text-[11px] text-[var(--color-ink-muted)] font-bold">
+              <p className="text-xs text-[var(--color-ink-muted)] font-bold mt-0.5">
                 Stealth Behavioral Assessment Hasil Run Ini
               </p>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-[var(--color-ink-muted)] block font-bold uppercase">
-                INDICE REGULASI DIRI
+              <span className="text-[10px] text-[var(--color-ink-muted)] block font-bold uppercase tracking-wider">
+                INDEKS REGULASI DIRI
               </span>
-              <span className="text-xl font-black text-[var(--color-accent-amber)]">
-                {evaluation.overallSelfRegulation} <span className="text-xs text-[var(--color-ink-muted)]">/ 100</span>
+              <span className="text-2xl font-black text-[var(--color-accent-amber)]">
+                {evaluation.overallSelfRegulation}{' '}
+                <span className="text-xs text-[var(--color-ink-muted)] font-bold">/ 100</span>
               </span>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {dimensions.map((dim, idx) => (
               <div
                 key={idx}
                 className="p-3 bg-white/5 border border-white/10 rounded-xl flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     {dim.icon}
                     <div>
-                      <h5 className="font-black text-xs text-[var(--color-ink)] leading-none">
+                      <h5 className="font-extrabold text-sm text-[var(--color-ink)] leading-none">
                         {dim.title}
                       </h5>
-                      <span className="text-[10px] text-[var(--color-ink-muted)] font-medium">
+                      <span className="text-[11px] text-[var(--color-ink-muted)] font-semibold mt-0.5 block">
                         {dim.sub}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     {renderDeltaBadge(dim.data.score, dim.prevScore)}
-                    <span className="text-lg font-black text-[var(--color-ink)]">
+                    <span className="text-xl font-black text-[var(--color-ink)] min-w-[28px] text-right">
                       {dim.data.score}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between">
+                {/* Progress bar visualizer */}
+                <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden border border-white/10">
+                  <div
+                    className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[var(--color-blue-sky)] to-[var(--color-accent-amber)]"
+                    style={{ width: `${Math.min(100, Math.max(0, dim.data.score))}%` }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between mt-0.5">
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-black border ${getStatusColor(
+                    className={`px-2.5 py-0.5 rounded text-[11px] font-black border ${getStatusColor(
                       dim.data.label
                     )}`}
                   >
@@ -197,12 +206,12 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   </span>
                 </div>
 
-                <div className="space-y-1 text-[11px] text-[var(--color-ink-muted)] bg-black/20 p-2 rounded-lg border border-white/5">
+                <div className="space-y-1 text-xs text-[var(--color-ink-muted)] bg-black/25 p-2 rounded-lg border border-white/5">
                   <p className="leading-snug">
-                    <strong className="text-white/80">•</strong> {dim.data.primaryFact}
+                    <strong className="text-white/90">•</strong> {dim.data.primaryFact}
                   </p>
                   <p className="leading-snug">
-                    <strong className="text-white/80">•</strong> {dim.data.secondaryFact}
+                    <strong className="text-white/90">•</strong> {dim.data.secondaryFact}
                   </p>
                 </div>
               </div>
@@ -210,7 +219,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           </div>
         </div>
 
-        <div className="pt-2 text-[10px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
+        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10">
           *Skor dihitung dari rekaman aksi pengerjaan, inisiasi, tumpukan beban malam, dan respon dilema kampus.
         </div>
       </GlassPanel>
@@ -220,10 +229,10 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
         shape="shard"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-6 flex flex-col justify-between"
+        innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
       >
         <div className="space-y-4">
-          <div className="border-b border-[var(--color-glass-edge-soft)] pb-2 flex items-center gap-2 text-[var(--color-accent-amber)]">
+          <div className="border-b border-white/10 pb-2.5 flex items-center gap-2 text-[var(--color-accent-amber)]">
             <Flame size={18} />
             <span className="text-xs font-black tracking-wider uppercase">
               STRATEGI & POLA PERILAKU KELOMPOK
@@ -232,7 +241,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
           {/* Kartu Paling Sering Dimainkan */}
           <div>
-            <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block mb-2 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[var(--color-ink-muted)] block mb-2 uppercase tracking-wider">
               3 KARTU TEKNIK TERBANYAK DIMAINKAN:
             </span>
             {topPlayedCards.length === 0 ? (
@@ -244,16 +253,16 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 {topPlayedCards.map((c) => (
                   <div
                     key={c.id}
-                    className="p-2 bg-white/5 border border-white/10 rounded-xl flex flex-col items-center text-center"
+                    className="p-2.5 bg-white/5 border border-white/10 rounded-xl flex flex-col items-center text-center hover:border-amber-400/30 transition-colors"
                   >
-                    <div className="w-16 aspect-[3/4] rounded-md overflow-hidden mb-1.5 shadow-md">
+                    <div className="w-20 aspect-[3/4] rounded-md overflow-hidden mb-2 shadow-md border border-white/10">
                       <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-[11px] font-extrabold text-[var(--color-ink)] truncate w-full">
+                    <span className="text-xs font-bold text-[var(--color-ink)] truncate w-full">
                       {c.name}
                     </span>
-                    <span className="text-[10px] font-black text-[var(--color-accent-amber)] mt-0.5">
-                      {c.count}x Main
+                    <span className="text-xs font-black text-[var(--color-accent-amber)] mt-1">
+                      {c.count}x Dimainkan
                     </span>
                   </div>
                 ))}
@@ -262,24 +271,24 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           </div>
 
           {/* Dynamic Group Reflection Prompt */}
-          <div className="p-4 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/30 rounded-xl">
-            <div className="flex items-center gap-2 text-[var(--color-accent-yellow)] mb-1.5">
-              <Users size={16} />
+          <div className="p-4 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/30 rounded-xl shadow-lg">
+            <div className="flex items-center gap-2 text-[var(--color-accent-yellow)] mb-2">
+              <Users size={18} />
               <h5 className="font-black text-xs uppercase tracking-wider">
                 BAHAN DISKUSI KELOMPOK (15 MENIT)
               </h5>
             </div>
-            <p className="text-xs text-[var(--color-ink)] leading-relaxed italic">
+            <p className="text-sm text-[var(--color-ink)] leading-relaxed italic font-medium">
               "{discussionPrompt}"
             </p>
-            <div className="mt-3 pt-2 border-t border-white/10 flex items-center gap-1.5 text-[10px] text-[var(--color-blue-sky)] font-bold">
-              <Sparkles size={12} />
+            <div className="mt-3.5 pt-2.5 border-t border-white/10 flex items-center gap-2 text-xs text-[var(--color-blue-sky)] font-bold">
+              <Sparkles size={14} className="shrink-0" />
               <span>Gunakan jeda diskusi ini untuk menyusun strategi dek sebelum memulai Run #2!</span>
             </div>
           </div>
         </div>
 
-        <div className="pt-2 text-[10px] text-[var(--color-ink-muted)] italic border-t border-[var(--color-glass-edge-soft)]">
+        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10">
           *Pola regulasi diri kelompok Anda dapat diasah kembali melalui pemilihan teknik yang tepat di Run berikutnya.
         </div>
       </GlassPanel>

@@ -19,6 +19,7 @@ interface GameplayTopBarProps {
   chapter: number;
   mentalBurden: number;
   isTutorialMode?: boolean;
+  previewDeltas?: { energy?: number; joy?: number; stress?: number };
   onSelectTaskId: (taskId: TaskId) => void;
   onOpenSidebar: () => void;
   onOpenPause: () => void;
@@ -31,6 +32,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
   chapter,
   mentalBurden,
   isTutorialMode = false,
+  previewDeltas,
   onSelectTaskId,
   onOpenSidebar,
   onOpenPause: _onOpenPause,
@@ -124,13 +126,28 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
             innerClassName="px-5 py-2 flex items-center gap-3.5"
           >
             <div className="w-36">
-              <StatGauge label="Energi" value={run.stats.energy} type="energy" />
+              <StatGauge
+                label="Energi"
+                value={run.stats.energy}
+                type="energy"
+                delta={previewDeltas?.energy}
+              />
             </div>
             <div className="w-36">
-              <StatGauge label="Joy" value={run.stats.joy} type="joy" />
+              <StatGauge
+                label="Joy"
+                value={run.stats.joy}
+                type="joy"
+                delta={previewDeltas?.joy}
+              />
             </div>
             <div className="w-36">
-              <StatGauge label="Stres" value={run.stats.stress} type="stress" />
+              <StatGauge
+                label="Stres"
+                value={run.stats.stress}
+                type="stress"
+                delta={previewDeltas?.stress}
+              />
             </div>
             <div className="w-36">
               <StatGauge label="Beban" value={mentalBurden} max={6} type="burden" />

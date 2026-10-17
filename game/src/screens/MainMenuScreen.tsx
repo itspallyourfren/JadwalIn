@@ -7,6 +7,7 @@ import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
 import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
 import { DeckViewerModal } from '../components/DeckViewerModal';
+import { EndingGalleryModal } from '../components/EndingGalleryModal';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
 
@@ -220,6 +221,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
+  const [showEndingGallery, setShowEndingGallery] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
@@ -400,13 +402,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
-      {/* Pojok Bawah Kanan: Info Ending Terbuka (Ink-Muted) */}
-      <div className="absolute right-14 bottom-6 z-30 pointer-events-none flex items-center gap-3 text-sm text-[var(--color-ink-muted)] font-bold">
+      {/* Pojok Bawah Kanan: Info Ending Terbuka (Interactive Button with Trophy) */}
+      <motion.button
+        type="button"
+        whileHover={{ scale: 1.05, y: -2 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => {
+          soundManager.playSfx('click');
+          setShowEndingGallery(true);
+        }}
+        className="absolute right-14 bottom-6 z-30 pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 text-sm text-[var(--color-ink-muted)] hover:text-white font-bold cursor-pointer transition-all shadow-md group"
+        title="Klik untuk membuka Galeri 10 Ending Mahasiswa"
+      >
+        <span className="text-amber-400 group-hover:scale-110 transition-transform">🏆</span>
         <span>Ending Terbuka:</span>
         <span className="text-base font-black text-[var(--color-accent-amber)]">
           {archive?.unlockedEndings?.length ?? 0} / 10
         </span>
-      </div>
+      </motion.button>
+
+      {/* Modal Galeri 10 Ending Mahasiswa */}
+      <EndingGalleryModal
+        isOpen={showEndingGallery}
+        onClose={() => setShowEndingGallery(false)}
+      />
 
       {/* Modal Galeri Kelulusan & Arsip Sesi */}
       <ArchiveGalleryModal

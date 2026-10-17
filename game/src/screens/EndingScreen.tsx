@@ -14,7 +14,7 @@ import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { GlassPanel } from '../components/GlassPanel';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
-import { getCharacterAsset } from '../data/assetMap';
+import { getCharacterAsset, getEndingAsset } from '../data/assetMap';
 import endingJson from '../data/ending.json';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
@@ -87,6 +87,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
     }
   }, [isVictory]);
 
+  const endingAsset = getEndingAsset(endingId);
+  const [useEndingArt, setUseEndingArt] = useState(true);
+
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-8 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
       {/* Layer Latar: CrystalBackdrop dengan background karakter terpilih */}
@@ -142,11 +145,12 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 {/* Floor Stage Disc */}
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[45px] rounded-[100%] border-t-2 border-cyan-400/30 bg-gradient-to-b from-cyan-400/20 via-blue-500/10 to-transparent blur-[0.5px] pointer-events-none z-10" />
 
-                {/* Splash Art */}
+                {/* Splash Art: Tampilkan Art Ending khusus jika ada, fallback ke Char Splash Art */}
                 <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
                   <motion.img
-                    src={charAsset.splash}
-                    alt={charAsset.name}
+                    src={useEndingArt ? endingAsset.image : charAsset.splash}
+                    onError={() => setUseEndingArt(false)}
+                    alt={ending.title}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, ease: 'easeOut' }}

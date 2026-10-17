@@ -1,18 +1,20 @@
 // src/screens/GameplayScreen.tsx - PG-03 Core Gameplay Focused Study Desk HUD with Crystal Glass UI
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Coffee, Play, Check } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
 import { soundManager } from '../components/AudioPlayer';
 import { CardFan } from '../components/CardFan';
 import { CardInspectorPanel } from '../components/CardInspectorPanel';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
+import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
 import { startGameplayHelpTour } from '../components/GameplayHelpTour';
+import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { LectureSlot } from '../components/LectureSlot';
 import { TurnInModal } from '../components/TurnInModal';
 import { TutorialGuide } from '../components/TutorialGuide';
+import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
 import type { TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, getChapter } from '../engine/formula';
@@ -38,12 +40,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isDraftOpen, setDraftOpen] = useState(false);
   const [isThinningOpen, setThinningOpen] = useState(false);
   const [isDeckOpen, setDeckOpen] = useState(false);
+  const [deckInitialTab, setDeckInitialTab] = useState<TabType>('ALL');
   const [isLogOpen, setLogOpen] = useState(false);
   const [isTargetModalOpen, setTargetModalOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
+  const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
 
   const runRef = useRef(run);
   const selectedCardIdRef = useRef(selectedCardId);
@@ -123,6 +127,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       }
       if (e.key === 'd' || e.key === 'D') {
         e.preventDefault();
+        setDeckInitialTab('ALL');
         setDeckOpen((v) => !v);
       }
       if (e.key === 'l' || e.key === 'L') {
@@ -181,14 +186,74 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setIsRestSelected(false);
   };
 
+  // Preview Deltas for TopBar StatGauges
+  const previewDeltas = (() => {
+    if (selectedCard) {
+      return {
+        energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
+        joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
+        stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
+      };
+    }
+    if (isRestSelected) {
+      // Resting restores energy and reduces stress
+      return {
+        energy: Math.min(3, 10 - run.stats.energy),
+        stress: -2,
+      };
+    }
+    return undefined;
+  })();
+
+  const triggerFloatingNotification = (newItems: Omit<FloatingItem, 'id'>[]) => {
+    const timestamp = Date.now();
+    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({
+      ...item,
+      id: `fx-${timestamp}-${idx}`,
+    }));
+    setFloatingItems((prev) => [...prev, ...itemsWithId]);
+  };
+
   const handleExecute = () => {
-    if (selectedCardId) {
+    if (selectedCardId && selectedCard) {
       soundManager.playSfx('card');
+
+      const items: Omit<FloatingItem, 'id'>[] = [];
+      if (selectedCard.progress > 0) {
+        items.push({ text: `+${selectedCard.progress} Progres`, type: 'progress' });
+      }
+      if (selectedCard.understanding > 0) {
+        items.push({ text: `+${selectedCard.understanding} Pemahaman`, type: 'gain' });
+      }
+      if (selectedCard.energy !== 0) {
+        items.push({
+          text: `${selectedCard.energy > 0 ? '+' : ''}${selectedCard.energy} Energi`,
+          type: selectedCard.energy > 0 ? 'gain' : 'loss',
+        });
+      }
+      if (selectedCard.joy !== 0) {
+        items.push({
+          text: `${selectedCard.joy > 0 ? '+' : ''}${selectedCard.joy} Joy`,
+          type: selectedCard.joy > 0 ? 'gain' : 'loss',
+        });
+      }
+      if (selectedCard.stress !== 0) {
+        items.push({
+          text: `${selectedCard.stress > 0 ? '+' : ''}${selectedCard.stress} Stres`,
+          type: 'stress',
+        });
+      }
+      if (items.length > 0) triggerFloatingNotification(items);
+
       executePlayCard(selectedCardId, selectedTaskId ?? undefined);
       setSelectedCardId(null);
       setHoveredCardId(null);
     } else if (isRestSelected) {
       soundManager.playSfx('rest');
+      triggerFloatingNotification([
+        { text: '+3 Energi', type: 'gain' },
+        { text: '-2 Stres', type: 'gain' },
+      ]);
       executeQuickRest();
       setIsRestSelected(false);
       setHoveredCardId(null);
@@ -225,6 +290,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         chapter={chapter}
         mentalBurden={mentalBurden}
         isTutorialMode={isTutorialMode}
+        previewDeltas={previewDeltas}
         onSelectTaskId={handleSelectTask}
         onOpenSidebar={() => setSidebarOpen(true)}
         onOpenPause={() => setPauseOpen(true)}
@@ -265,133 +331,32 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         </div>
 
         {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
-        <div id="tutorial-quick-actions" className="z-20 flex items-center justify-center gap-6 pt-2 pb-1">
-          {/* REROLL (Circular Button with text outside) */}
-          <div className="flex flex-col items-center">
-            <motion.button
-              whileHover={!isTutorialMode && run.rerollsLeft > 0 ? { scale: 1.1, rotate: -15 } : {}}
-              whileTap={!isTutorialMode && run.rerollsLeft > 0 ? { scale: 0.92 } : {}}
-              onClick={() => {
-                if (!isTutorialMode && run.rerollsLeft > 0) {
-                  soundManager.playSfx('card');
-                  rerollHand();
-                }
-              }}
-              disabled={isTutorialMode || run.rerollsLeft <= 0}
-              className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${!isTutorialMode && run.rerollsLeft > 0
-                ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
-                : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
-                }`}
-              title={isTutorialMode ? 'Reroll dinonaktifkan dalam tutorial' : 'Kocok ulang kartu di tangan'}
-            >
-              <RotateCcw size={26} className="text-sky-300" />
-            </motion.button>
-            <span className="text-xs font-black uppercase tracking-wider text-white mt-1.5 leading-none">
-              Reroll
-            </span>
-            <span className="text-xs font-black text-sky-300 leading-none mt-1">
-              {run.rerollsLeft}/2 Kuota
-            </span>
-          </div>
-
-          {/* EXECUTE (Center Hero: Fixed w-96 h-18 with 2-line layout & absolute icon) */}
-          <div id="tutorial-execute-button" className="flex flex-col items-center">
-            <motion.button
-              whileHover={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.03 } : {}}
-              whileTap={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
-              onClick={handleExecute}
-              disabled={isTutorialMode && selectedCardId !== 'TEK_01'}
-              className={`w-96 h-18 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-7 transition-all select-none relative overflow-hidden ${isTutorialMode && selectedCardId !== 'TEK_01'
-                ? 'opacity-40 grayscale cursor-not-allowed'
-                : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
-                }`}
-            >
-              {/* Specular Sheen Top Line */}
-              <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
-
-              <span className="text-xs uppercase tracking-widest font-black text-amber-950/80 leading-tight">
-                {selectedCard || isRestSelected ? 'AKSI TERPILIH' : 'AKSI DEFAULT'}
-              </span>
-              <span className="text-base font-black text-slate-950 truncate max-w-[280px] leading-tight mt-0.5">
-                {selectedCard
-                  ? selectedCard.name.toUpperCase()
-                  : isRestSelected
-                    ? 'ISTIRAHAT CEPAT'
-                    : 'LEWATI BABAK INI'}
-              </span>
-              <div className="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/20 border border-amber-950/20 flex items-center justify-center text-slate-950">
-                {selectedCard || isRestSelected ? (
-                  <Check size={22} className="stroke-[3]" />
-                ) : (
-                  <Play size={20} fill="currentColor" />
-                )}
-              </div>
-            </motion.button>
-            {/* Secondary cancel shortcut below execute button when action is selected */}
-            <div className="h-[26px] flex items-center justify-center mt-1">
-              <AnimatePresence>
-                {!isTutorialMode && (selectedCard || isRestSelected) && (
-                  <motion.button
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setSelectedCardId(null);
-                      setIsRestSelected(false);
-                    }}
-                    className="flex items-center gap-1.5 text-xs font-black text-rose-300 hover:text-rose-100 cursor-pointer transition-all px-3 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 select-none shadow-sm"
-                    title="Batalkan pilihan aksi ini (ESC)"
-                  >
-                    <RotateCcw size={14} className="stroke-[3]" />
-                    <span>Batal Pilih (Esc)</span>
-                  </motion.button>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* REST (Circular Button with text outside) */}
-          <div className="flex flex-col items-center">
-            {(() => {
-              const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking');
-              const isRestDisabled = isTutorialMode;
-              return (
-                <>
-                  <motion.button
-                    whileHover={!isRestDisabled ? { scale: 1.1 } : {}}
-                    whileTap={!isRestDisabled ? { scale: 0.92 } : {}}
-                    disabled={isRestDisabled}
-                    onClick={() => {
-                      if (isRestDisabled) return;
-                      soundManager.playSfx('click');
-                      setIsRestSelected(!isRestSelected);
-                      setSelectedCardId(null);
-                    }}
-                    className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${isRestDisabled
-                      ? 'bg-slate-900 border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
-                      : isRestSelected
-                        ? 'bg-gradient-to-b from-[#4a300a] to-[#261503] border-2 border-amber-400 ring-4 ring-amber-400/40 shadow-[0_0_25px_rgba(251,191,36,0.4)] text-amber-300 cursor-pointer'
-                        : 'bg-gradient-to-b from-[#0a2f26] to-[#071928] border-2 border-emerald-400/70 hover:border-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] text-emerald-300 cursor-pointer'
-                      }`}
-                    title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat cepat (Time Blocking aktif: efisiensi pemulihan -50%)' : 'Istirahat cepat untuk memulihkan energi dan joy'}
-                  >
-                    <Coffee
-                      size={26}
-                      className={isRestSelected && !isRestDisabled ? 'text-amber-300 scale-110' : 'text-emerald-300'}
-                    />
-                  </motion.button>
-                  <span
-                    className={`text-xs font-black uppercase tracking-wider mt-1.5 leading-none ${isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
-                      }`}
-                  >
-                    Istirahat
-                  </span>
-                </>
-              );
-            })()}
-            <div className="h-[14px]" />
-          </div>
+        <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
+          <GameplayBottomControls
+            rerollsLeft={run.rerollsLeft}
+            isTutorialMode={isTutorialMode}
+            selectedCard={selectedCard}
+            selectedCardId={selectedCardId}
+            isRestSelected={isRestSelected}
+            isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
+            onReroll={() => {
+              if (!isTutorialMode && run.rerollsLeft > 0) {
+                soundManager.playSfx('card');
+                rerollHand();
+              }
+            }}
+            onExecute={handleExecute}
+            onCancelSelection={() => {
+              soundManager.playSfx('click');
+              setSelectedCardId(null);
+              setIsRestSelected(false);
+            }}
+            onToggleRest={() => {
+              soundManager.playSfx('click');
+              setIsRestSelected(!isRestSelected);
+              setSelectedCardId(null);
+            }}
+          />
         </div>
       </div>
 
@@ -413,7 +378,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         <CrystalEdgeDock
           id="tutorial-edge-dock"
           onOpenDossier={() => setSidebarOpen(true)}
-          onOpenDeck={() => setDeckOpen(true)}
+          onOpenDeck={() => {
+            setDeckInitialTab('ALL');
+            setDeckOpen(true);
+          }}
           onOpenLog={() => setLogOpen(true)}
           onOpenHelp={() => startGameplayHelpTour()}
           onOpenPause={() => setPauseOpen(true)}
@@ -431,6 +399,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         </div>
       )}
 
+      {/* Floating Action Numbers & Status FX */}
+      <FloatingNumbersFx
+        items={floatingItems}
+        onCompleteItem={(id) => setFloatingItems((prev) => prev.filter((it) => it.id !== id))}
+      />
+
       {/* 7. Modals & Overlays Container */}
       <GameplayModals
         run={run}
@@ -445,6 +419,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isThinningOpen={isThinningOpen}
         onCloseThinning={() => setThinningOpen(false)}
         isDeckOpen={isDeckOpen}
+        deckInitialTab={deckInitialTab}
         onCloseDeck={() => setDeckOpen(false)}
         isLogOpen={isLogOpen}
         onCloseLog={() => setLogOpen(false)}

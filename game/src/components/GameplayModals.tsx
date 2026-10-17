@@ -6,7 +6,7 @@ import { CardDraftModal } from '../screens/CardDraftModal'
 import { DeckThinningModal } from '../screens/DeckThinningModal'
 import { PauseMenu } from '../screens/PauseMenu'
 import { ActionLogModal } from './ActionLogModal'
-import { DeckViewerModal } from './DeckViewerModal'
+import { DeckViewerModal, type TabType } from './DeckViewerModal'
 import { PinReplaceModal } from './PinReplaceModal'
 import { TaskArrivalModal } from './TaskArrivalModal'
 import { TaskTargetSelectorModal } from './TaskTargetSelectorModal'
@@ -28,6 +28,7 @@ type GameplayModalsProps = {
   isThinningOpen: boolean
   onCloseThinning: () => void
   isDeckOpen: boolean
+  deckInitialTab?: TabType
   onCloseDeck: () => void
   isLogOpen: boolean
   onCloseLog: () => void
@@ -51,6 +52,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isThinningOpen,
   onCloseThinning,
   isDeckOpen,
+  deckInitialTab,
   onCloseDeck,
   isLogOpen,
   onCloseLog,
@@ -97,6 +99,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         hand={run.hand}
         discardPile={run.discardPile}
         exhaustPile={run.exhaustPile}
+        initialTab={deckInitialTab}
+        allowRealWorldCatalog={true}
       />
       <ActionLogModal
         isOpen={isLogOpen}

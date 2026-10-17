@@ -142,4 +142,14 @@
 - [x] 15.5 Runner Induk & Laporan Komprehensif (`game/scripts/simulate_full_matrix.ts`): Orkestrasi pengujian, matriks 120 run, `docs/EXHAUSTIVE_SIMULATION_REPORT.json` & `docs/SIMULATION_ANALYSIS.md`.
 - [x] 15.6 Quality Gate & Verification: `npx tsc --noEmit` 0 error, `npx vitest run` 177 tests 100% lulus, 0 file > 500 baris.
 
+## [Fase 16: QoL Gameplay, Ensiklopedia Ending, & Polish Smoothness Juiciness]
+
+- [x] 16.1 Ensiklopedia Ending Mahasiswa (`src/components/EndingGalleryModal.tsx`): Showcase 10 Ending (`END_01` s/d `END_10`), unlock status tracking via archive store, indikator tier rank S/A/B/C/F, target prasyarat kelulusan, dan epilog narasi refleksi.
+- [x] 16.2 Integrasi Entry Point Galeri Ending: Tombol interaktif piala "Ending Terbuka X/10" di pojok kanan bawah `MainMenuScreen.tsx` dan tombol "GALERI 10 ENDING" di `ArchiveGalleryModal.tsx`.
+- [x] 16.3 Dynamic Stat Preview & Ghost Segment Bars (`src/components/StatGauge.tsx` & `GameplayTopBar.tsx`): Indikator visual proyeksi kenaikan/penurunan bar Energi, Joy, dan Stres secara real-time saat kartu atau istirahat dipilih di meja belajar.
+- [x] 16.4 Anime RPG Combat-Style Floating Numbers FX (`src/components/FloatingNumbersFx.tsx`): Animasi angka mengambang saat aksi kartu/istirahat dieksekusi (`+Progress`, `+Pemahaman`, `-Energi`, `+Joy`, `+Stres`).
+- [x] 16.5 Refactoring Desk Bottom Controls (`src/components/GameplayBottomControls.tsx`): Ekstraksi kontrol meja belajar (Reroll, Execute, Rest) agar `GameplayScreen.tsx` tetap ramping di 463 baris (< 500 baris, Ponytail YAGNI).
+- [x] 16.6 Ending Visual Illustration Hook & Fallback (`src/data/assetMap.ts` & `src/screens/EndingScreen.tsx`): Menyediakan resolver gambar aset visual ending per ID (`/assets/ending/end_01.webp` s/d `end_10.webp`) dengan fallback aman ke hero splash art karakter.
+- [x] 16.7 Quality Gate & Verification: `npx tsc -b` & `npm run build` sukses 0 error, `npm test` 184 tests 100% pass, dan seluruh file < 500 baris.
+
 

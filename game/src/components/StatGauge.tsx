@@ -17,21 +17,29 @@ const STAT_CONFIG = {
   energy: {
     color: 'bg-[var(--color-energy)]',
     textColor: 'text-[var(--color-energy)]',
+    ghostGain: 'bg-[var(--color-energy)]/40 border border-[var(--color-energy)] animate-pulse',
+    ghostLoss: 'bg-rose-500/50 border border-rose-400 animate-pulse',
     icon: Zap,
   },
   joy: {
     color: 'bg-[var(--color-joy)]',
     textColor: 'text-[var(--color-joy)]',
+    ghostGain: 'bg-[var(--color-joy)]/40 border border-[var(--color-joy)] animate-pulse',
+    ghostLoss: 'bg-rose-500/50 border border-rose-400 animate-pulse',
     icon: Sun,
   },
   stress: {
     color: 'bg-[var(--color-stress)]',
     textColor: 'text-[var(--color-stress)]',
+    ghostGain: 'bg-rose-500/60 border border-rose-400 animate-pulse',
+    ghostLoss: 'bg-emerald-400/40 border border-emerald-400 animate-pulse',
     icon: AlertTriangle,
   },
   burden: {
     color: 'bg-[var(--color-burden)]',
     textColor: 'text-[var(--color-burden)]',
+    ghostGain: 'bg-rose-500/60 border border-rose-400 animate-pulse',
+    ghostLoss: 'bg-sky-400/40 border border-sky-400 animate-pulse',
     icon: Brain,
   },
 };
@@ -47,6 +55,9 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   const clamped = Math.max(0, Math.min(max, value));
   const isOverloaded = value > max;
   const Icon = cfg.icon;
+
+  // Projected value with delta
+  const projectedVal = delta !== undefined ? Math.max(0, Math.min(max, value + delta)) : null;
 
   return (
     <div className="flex flex-col gap-1.5 px-2 select-none">
@@ -74,12 +85,16 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           )}
           {delta !== undefined && delta !== 0 && (
             <motion.span
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`text-xs font-black ${
+              initial={{ opacity: 0, scale: 0.8, x: -2 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              className={`text-xs font-black px-1 py-0.2 rounded border ${
                 delta > 0
-                  ? 'text-[var(--color-understanding)]'
-                  : 'text-[var(--color-stress)]'
+                  ? type === 'stress'
+                    ? 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+                    : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                  : type === 'stress'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                  : 'bg-rose-500/20 text-rose-300 border-rose-400/40'
               }`}
             >
               {delta > 0 ? `+${delta}` : delta}
@@ -88,17 +103,26 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
         </div>
       </div>
 
-      {/* 10 Segmented Linear Game Gauge */}
+      {/* 10 Segmented Linear Game Gauge with Ghost Preview */}
       <div className="flex gap-1 items-center">
         {Array.from({ length: max }).map((_, i) => {
-          const isFilled = i < clamped;
+          const isCurrentlyFilled = i < clamped;
+          const isProjectedLoss =
+            delta !== undefined && delta < 0 && projectedVal !== null && i >= projectedVal && i < clamped;
+          const isProjectedGain =
+            delta !== undefined && delta > 0 && projectedVal !== null && i >= clamped && i < projectedVal;
+
           return (
             <div
               key={i}
               className={`h-2.5 flex-1 rounded-[2px] transition-all duration-200 ${
                 isOverloaded
                   ? 'bg-rose-500 shadow-xs shadow-rose-500/50'
-                  : isFilled
+                  : isProjectedLoss
+                  ? cfg.ghostLoss
+                  : isProjectedGain
+                  ? cfg.ghostGain
+                  : isCurrentlyFilled
                   ? `${cfg.color} shadow-xs`
                   : 'bg-white/10'
               }`}

@@ -39,6 +39,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<RealWorldCategory | 'Semua'>('Semua');
   const [selectedRealWorldCardId, setSelectedRealWorldCardId] = useState<TechniqueId | null>(null);
 
+  React.useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialTab);
+      setSelectedCardId(null);
+    }
+  }, [isOpen, initialTab]);
+
   if (!isOpen) return null;
 
   const allTeknik = teknikJson as TechniqueData[];

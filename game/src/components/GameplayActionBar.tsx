@@ -9,6 +9,8 @@ interface GameplayActionBarProps {
   onReroll: () => void;
   onOpenSidebar: () => void;
   onOpenDeck: () => void;
+  drawCount?: number;
+  discardCount?: number;
   onOpenLog: () => void;
   executeLabel: string;
   hasSelection: boolean;
@@ -23,6 +25,8 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
   onReroll,
   onOpenSidebar,
   onOpenDeck,
+  drawCount,
+  discardCount,
   onOpenLog,
   executeLabel,
   hasSelection,
@@ -61,14 +65,19 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
           </GlassPanel>
         </button>
 
-        <button onClick={onOpenDeck} className="cursor-pointer">
+        <button onClick={onOpenDeck} className="cursor-pointer" title="Buka Grimoire & Status Dek (D)">
           <GlassPanel
             shape="cutTR"
             tone="glass"
-            className="w-32 h-11"
-            innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-blue-sky)]"
+            className="w-38 h-11"
+            innerClassName="flex items-center justify-center gap-1.5 font-extrabold text-xs text-[var(--color-blue-sky)]"
           >
-            🃏 DECK (D)
+            <span>🃏 DECK (D)</span>
+            {drawCount !== undefined && discardCount !== undefined && (
+              <span className="text-[10px] text-white/50 font-mono">
+                [{drawCount}/{discardCount}]
+              </span>
+            )}
           </GlassPanel>
         </button>
 

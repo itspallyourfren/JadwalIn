@@ -121,3 +121,11 @@ export function getCharacterAsset(id: CharacterId) {
 export function getCardAsset(id: TechniqueId): string {
   return CARD_ASSETS[id] ?? '/assets/cards/tek_01_pomodoro.webp'
 }
+
+export function getEndingAsset(endingId: string) {
+  const endingNum = endingId.replace('END_', '');
+  return {
+    image: `/assets/ending/end_${endingNum}.webp`,
+    badgeIcon: endingId.startsWith('END_0') && Number(endingNum) <= 6 ? '🎓' : '⚠️',
+  }
+}

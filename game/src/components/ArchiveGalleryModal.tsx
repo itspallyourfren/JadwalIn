@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { BookOpen, RotateCcw, Check, X } from 'lucide-react';
+import { BookOpen, RotateCcw, Check, X, Trophy } from 'lucide-react';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
+import { EndingGalleryModal } from './EndingGalleryModal';
 import { useGameStore } from '../store/useGameStore';
 
 interface ArchiveGalleryModalProps {
@@ -18,6 +19,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
   const archive = useGameStore((s) => s.archive);
   const clearArchive = useGameStore((s) => s.clearArchive);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showEndingGallery, setShowEndingGallery] = useState(false);
 
   if (!isOpen) return null;
 
@@ -31,52 +33,62 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
   };
 
   return (
-    <ModalBackdrop zIndex="z-50" onClose={onClose}>
-      <GlassPanel
-        shape="cutBoth"
-        tone="glass-strong"
-        className="w-[1100px] max-w-[95vw] max-h-[760px]"
-        innerClassName="p-8 flex flex-col justify-between"
-      >
-        {/* Header */}
-        <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
-          <div>
-            <h3 className="font-black text-2xl text-[var(--color-accent-amber)]">
-              GALERI KELULUSAN & ARSIP SESI
-            </h3>
-            <p className="text-sm text-[var(--color-ink-muted)] mt-1">
-              Daftar seluruh semester yang telah kamu tempuh & evaluasi regulasi diri
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
-          >
-            <X size={26} />
-          </button>
-        </div>
-
-        {/* Action Buttons Top Bar */}
-        <div className="flex items-center justify-between gap-3 my-4">
-          <div className="flex items-center gap-2.5">
+    <>
+      <ModalBackdrop zIndex="z-50" onClose={onClose}>
+        <GlassPanel
+          shape="cutBoth"
+          tone="glass-strong"
+          className="w-[1100px] max-w-[95vw] max-h-[760px]"
+          innerClassName="p-8 flex flex-col justify-between"
+        >
+          {/* Header */}
+          <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
+            <div>
+              <h3 className="font-black text-2xl text-[var(--color-accent-amber)]">
+                GALERI KELULUSAN & ARSIP SESI
+              </h3>
+              <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+                Daftar seluruh semester yang telah kamu tempuh & evaluasi regulasi diri
+              </p>
+            </div>
             <button
-              type="button"
-              onClick={() => onOpenCatalog('CATALOG')}
-              className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md"
+              onClick={onClose}
+              className="p-2 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
             >
-              <BookOpen size={16} />
-              <span>KATALOG GAME (35)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenCatalog('REAL_WORLD')}
-              className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md border border-amber-300"
-            >
-              <BookOpen size={16} />
-              <span>TEORI DUNIA NYATA (33)</span>
+              <X size={26} />
             </button>
           </div>
+
+          {/* Action Buttons Top Bar */}
+          <div className="flex items-center justify-between gap-3 my-4">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowEndingGallery(true)}
+                className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-gradient-to-r from-amber-500 to-orange-500 text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md border border-amber-300"
+              >
+                <Trophy size={16} />
+                <span>GALERI 10 ENDING</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenCatalog('CATALOG')}
+                className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md"
+              >
+                <BookOpen size={16} />
+                <span>KATALOG GAME (35)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenCatalog('REAL_WORLD')}
+                className="px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-white/10 text-amber-300 flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer shadow-md border border-amber-300/40"
+              >
+                <BookOpen size={16} />
+                <span>TEORI DUNIA NYATA (33)</span>
+              </button>
+            </div>
 
           <button
             type="button"
@@ -160,5 +172,11 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
         </div>
       </GlassPanel>
     </ModalBackdrop>
+
+    <EndingGalleryModal
+      isOpen={showEndingGallery}
+      onClose={() => setShowEndingGallery(false)}
+    />
+  </>
   );
 };

@@ -133,4 +133,13 @@
 - [x] 14.5 Sinkronkan `MOCK_PREVIEW_RUN` di `src/screens/EndingScreen.tsx` agar transkrip KHS dan nilai IPK konsisten matematis
 - [x] 14.6 TDD Vitest test cases di `src/engine/grade.test.ts` & Quality Gate: `npm test` 100% lulus, `npx tsc --noEmit` 0 error, dan file < 500 baris
 
+## [Fase 15: Exhaustive Simulation & Mechanics Verification Suite]
+
+- [x] 15.1 Uji 35 Kartu Teknik (`game/scripts/simulate_cards.ts`): Verifikasi matematika & eksekusi 35 kartu teknik, status buffs, dan efek situasional.
+- [x] 15.2 Uji 12 Event Kampus & 17 Status Modifier (`game/scripts/simulate_events.ts`): Verifikasi Pilihan A & B 12 event dan pengaruh 17 `evt_*` modifiers pada formula kartu & istirahat.
+- [x] 15.3 Uji Asimetri & Pasif 6 Karakter (`game/scripts/simulate_traits.ts`): Verifikasi sifat unik Fabian, Nirmala, Sheva, Raden, Celyn, Divan.
+- [x] 15.4 Multi-Persona Simulation Runner & All 10 Endings Coverage (`game/scripts/simulate_all_endings.ts`): Pembuktian ketercapaian 10 ending (`END_01` s/d `END_10`) dan hierarki ending resolver.
+- [x] 15.5 Runner Induk & Laporan Komprehensif (`game/scripts/simulate_full_matrix.ts`): Orkestrasi pengujian, matriks 120 run, `docs/EXHAUSTIVE_SIMULATION_REPORT.json` & `docs/SIMULATION_ANALYSIS.md`.
+- [x] 15.6 Quality Gate & Verification: `npx tsc --noEmit` 0 error, `npx vitest run` 177 tests 100% lulus, 0 file > 500 baris.
+
 

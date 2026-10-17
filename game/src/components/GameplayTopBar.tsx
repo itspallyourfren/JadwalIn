@@ -18,6 +18,7 @@ interface GameplayTopBarProps {
   targetTask: TaskRunState | undefined;
   chapter: number;
   mentalBurden: number;
+  isTutorialMode?: boolean;
   onSelectTaskId: (taskId: TaskId) => void;
   onOpenSidebar: () => void;
   onOpenPause: () => void;
@@ -29,6 +30,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
   targetTask: _targetTask,
   chapter,
   mentalBurden,
+  isTutorialMode = false,
   onSelectTaskId,
   onOpenSidebar,
   onOpenPause: _onOpenPause,
@@ -190,10 +192,13 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 whileHover={{ scale: isSelected ? 1.02 : 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
+                  if (isTutorialMode) return;
                   soundManager.playSfx('card');
                   onSelectTaskId(task.id);
                 }}
-                className={`h-[88px] rounded-none p-2.5 flex flex-col justify-between transition-all duration-200 select-none cursor-pointer relative overflow-hidden group ${
+                className={`h-[88px] rounded-none p-2.5 flex flex-col justify-between transition-all duration-200 select-none ${
+                  isTutorialMode ? 'cursor-default' : 'cursor-pointer'
+                } relative overflow-hidden group ${
                   isSelected
                     ? 'bg-[#0e2554]/95 border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]'
                     : task.scale === 'Tugas Akhir'
@@ -224,17 +229,19 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        soundManager.playSfx('click');
-                        useGameStore.getState().unpinTask(task.id);
-                      }}
-                      className="p-0.5 text-slate-400/80 hover:text-rose-300 hover:bg-rose-500/30 rounded-none cursor-pointer transition-colors"
-                      title="Lepas sematan tugas ini dari HUD meja belajar"
-                    >
-                      <X size={12} className="stroke-[2.5]" />
-                    </button>
+                    {!isTutorialMode && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          soundManager.playSfx('click');
+                          useGameStore.getState().unpinTask(task.id);
+                        }}
+                        className="p-0.5 text-slate-400/80 hover:text-rose-300 hover:bg-rose-500/30 rounded-none cursor-pointer transition-colors"
+                        title="Lepas sematan tugas ini dari HUD meja belajar"
+                      >
+                        <X size={12} className="stroke-[2.5]" />
+                      </button>
+                    )}
                     {(() => {
                       const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
                       if (rem <= 2) {
@@ -367,6 +374,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
           </div>
 
           <button
+            id="tutorial-turnin-button"
             onClick={() => {
               soundManager.playSfx('click');
               onTurnInClick?.(readyTasks[0]);

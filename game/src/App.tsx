@@ -79,6 +79,7 @@ export function App() {
     }
   })
   const [isCharSelect, setIsCharSelect] = useState(false)
+  const [isMainMenu, setIsMainMenu] = useState(false)
 
   // Idle prefetching for smoother initial card/board render
   useEffect(() => {
@@ -107,25 +108,29 @@ export function App() {
 
   const handleStartNewRun = () => {
     setIsCharSelect(true)
+    setIsMainMenu(false)
   }
 
   const handleSelectCharacter = (charId: CharacterId) => {
     setIsCharSelect(false)
+    setIsMainMenu(false)
     initRun(charId)
   }
 
   const handleResumeRun = () => {
     setIsCharSelect(false)
+    setIsMainMenu(false)
   }
 
   const handleReturnToMainMenu = () => {
     quitToMainMenu()
     setIsCharSelect(false)
+    setIsMainMenu(true)
   }
 
   const getScreenKey = () => {
     if (isCharSelect) return 'char_select'
-    if (!currentRun) return 'main_menu'
+    if (isMainMenu || !currentRun) return 'main_menu'
     if (
       currentRun.gameState === 'STATE_RUN_COMPLETE' ||
       currentRun.gameState === 'STATE_GAME_OVER'

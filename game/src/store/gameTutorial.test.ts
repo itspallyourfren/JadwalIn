@@ -68,4 +68,22 @@ describe('gameTutorial sandbox unit tests', () => {
     expect(restoredState.backupRun).toBeNull()
     expect(restoredState.currentRun?.characterId).toBe('CHR-02')
   })
+
+  it('progresses TSK-0101 to completion via TEK_01 play and turnInTask', () => {
+    const store = useGameStore.getState()
+    store.startTutorialRun()
+    const run = useGameStore.getState().currentRun!
+    expect(run.selectedTaskId).toBe('TSK-0101')
+
+    // Execute TEK_01 (Pomodoro Sprint)
+    store.executePlayCard('TEK_01', 'TSK-0101')
+    const updatedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0101')!
+    expect(updatedTask.progress).toBe(10)
+    expect(updatedTask.progress >= updatedTask.targetProgress).toBe(true)
+
+    // Turn in task
+    store.turnInTask('TSK-0101')
+    const completedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0101')!
+    expect(completedTask.status).toBe('COMPLETED')
+  })
 })

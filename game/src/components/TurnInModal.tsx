@@ -12,6 +12,7 @@ interface TurnInModalProps {
   currentUnderstanding?: number;
   isOpen: boolean;
   isCelyn?: boolean;
+  isTutorialMode?: boolean;
   onClose: () => void;
   onConfirm: (taskId: TaskId) => void;
 }
@@ -21,6 +22,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   currentUnderstanding = 0,
   isOpen,
   isCelyn = false,
+  isTutorialMode = false,
   onClose,
   onConfirm,
 }) => {
@@ -70,12 +72,14 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                   </span>
                 </div>
               </div>
-              <button
-                onClick={onClose}
-                className="p-1 rounded hover:bg-white/10 text-white/60 hover:text-white transition-colors cursor-pointer"
-              >
-                <X size={16} />
-              </button>
+              {!isTutorialMode && (
+                <button
+                  onClick={onClose}
+                  className="p-1 rounded hover:bg-white/10 text-white/60 hover:text-white transition-colors cursor-pointer"
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
 
             {/* Task Card Info */}
@@ -134,16 +138,19 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
 
             {/* Actions */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              {!isTutorialMode && (
+                <button
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    onClose();
+                  }}
+                  className="px-4 py-2 text-xs font-black uppercase tracking-wider text-white/70 hover:text-white rounded bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  Batal
+                </button>
+              )}
               <button
-                onClick={() => {
-                  soundManager.playSfx('click');
-                  onClose();
-                }}
-                className="px-4 py-2 text-xs font-black uppercase tracking-wider text-white/70 hover:text-white rounded bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                Batal
-              </button>
-              <button
+                id="tutorial-confirm-turnin"
                 onClick={() => {
                   if (isReady) soundManager.playSfx('success');
                   else soundManager.playSfx('rest');

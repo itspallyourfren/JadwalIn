@@ -11,6 +11,7 @@ export type CardFanProps = {
   currentEnergy: number;
   currentPhase?: Phase;
   hasActiveFinalProject?: boolean;
+  allowedCardId?: TechniqueId | null;
   onPlayCard: (id: TechniqueId) => void;
   onCancelCard: () => void;
   onHoverCard?: (id: TechniqueId | null) => void;
@@ -42,6 +43,7 @@ export const CardFan: React.FC<CardFanProps> = ({
   currentEnergy,
   currentPhase,
   hasActiveFinalProject,
+  allowedCardId,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -90,13 +92,17 @@ export const CardFan: React.FC<CardFanProps> = ({
         if (!card) return null;
 
         const isPlayed = cardId === selectedCardId;
+        const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
         const isTimeMatch =
           !currentPhase ||
           card.timeRequirement === 'Bebas' ||
           card.timeRequirement === currentPhase;
         const isTaMatch = card.id !== 'TEK_24' || !!hasActiveFinalProject;
         const isPlayable =
-          currentEnergy >= Math.abs(card.energy) && isTimeMatch && isTaMatch;
+          isCardAllowed &&
+          currentEnergy >= Math.abs(card.energy) &&
+          isTimeMatch &&
+          isTaMatch;
         const handIndex = handCards.indexOf(cardId);
         const isHovered = cardId === hoveredId;
 
@@ -133,10 +139,11 @@ export const CardFan: React.FC<CardFanProps> = ({
         return (
           <motion.div
             key={cardId}
+            id={`tutorial-card-${cardId}`}
             animate={target}
             transition={cardTransition}
             style={{ bottom: isPlayed ? 12 : -30, marginLeft: -cardWidth / 2, zIndex }}
-            className="absolute left-1/2"
+            className={`absolute left-1/2 ${!isCardAllowed && !isPlayed ? 'opacity-30 pointer-events-none' : ''}`}
           >
             <motion.div
               drag={isPlayed || !isPlayable ? false : 'y'}

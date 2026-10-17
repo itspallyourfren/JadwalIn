@@ -81,6 +81,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isTutorialMode) return;
       if (e.key === 'Tab' || e.key === 'm' || e.key === 'M') {
         e.preventDefault();
         setSidebarOpen((v) => !v);
@@ -218,6 +219,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         targetTask={targetTask}
         chapter={chapter}
         mentalBurden={mentalBurden}
+        isTutorialMode={isTutorialMode}
         onSelectTaskId={handleSelectTask}
         onOpenSidebar={() => setSidebarOpen(true)}
         onOpenPause={() => setPauseOpen(true)}
@@ -243,11 +245,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             selectedCardId={selectedCardId}
             currentEnergy={run.stats.energy}
             currentPhase={run.phase}
+            allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
             hasActiveFinalProject={run.activeTasks.some(
               (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
             )}
             onPlayCard={handleCardPlayInitiate}
             onCancelCard={() => {
+              if (isTutorialMode) return;
               soundManager.playSfx('click');
               setSelectedCardId(null);
             }}
@@ -260,20 +264,21 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           {/* REROLL (Circular Button with text outside) */}
           <div className="flex flex-col items-center">
             <motion.button
-              whileHover={run.rerollsLeft > 0 ? { scale: 1.1, rotate: -15 } : {}}
-              whileTap={run.rerollsLeft > 0 ? { scale: 0.92 } : {}}
+              whileHover={!isTutorialMode && run.rerollsLeft > 0 ? { scale: 1.1, rotate: -15 } : {}}
+              whileTap={!isTutorialMode && run.rerollsLeft > 0 ? { scale: 0.92 } : {}}
               onClick={() => {
-                if (run.rerollsLeft > 0) {
+                if (!isTutorialMode && run.rerollsLeft > 0) {
                   soundManager.playSfx('card');
                   rerollHand();
                 }
               }}
-              disabled={run.rerollsLeft <= 0}
-              className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${run.rerollsLeft > 0
-                ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
-                : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
-                }`}
-              title="Kocok ulang kartu di tangan"
+              disabled={isTutorialMode || run.rerollsLeft <= 0}
+              className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${
+                !isTutorialMode && run.rerollsLeft > 0
+                  ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
+                  : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
+              }`}
+              title={isTutorialMode ? 'Reroll dinonaktifkan dalam tutorial' : 'Kocok ulang kartu di tangan'}
             >
               <RotateCcw size={22} className="text-sky-300" />
             </motion.button>
@@ -288,10 +293,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           {/* EXECUTE (Center Hero: Fixed w-80 h-14 with 2-line layout & absolute icon) */}
           <div id="tutorial-execute-button" className="flex flex-col items-center">
             <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.03 } : {}}
+              whileTap={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
               onClick={handleExecute}
-              className="w-80 h-14 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 hover:from-amber-400 hover:to-orange-400 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-6 transition-all cursor-pointer relative overflow-hidden select-none"
+              disabled={isTutorialMode && selectedCardId !== 'TEK_01'}
+              className={`w-80 h-14 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-6 transition-all select-none relative overflow-hidden ${
+                isTutorialMode && selectedCardId !== 'TEK_01'
+                  ? 'opacity-40 grayscale cursor-not-allowed'
+                  : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
+              }`}
             >
               {/* Specular Sheen Top Line */}
               <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
@@ -317,7 +327,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             {/* Secondary cancel shortcut below execute button when action is selected */}
             <div className="h-[26px] flex items-center justify-center mt-1">
               <AnimatePresence>
-                {(selectedCard || isRestSelected) && (
+                {!isTutorialMode && (selectedCard || isRestSelected) && (
                   <motion.button
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -342,35 +352,36 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           <div className="flex flex-col items-center">
             {(() => {
               const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking');
+              const isRestDisabled = isTutorialMode || isTimeBlocking;
               return (
                 <>
                   <motion.button
-                    whileHover={!isTimeBlocking ? { scale: 1.1 } : {}}
-                    whileTap={!isTimeBlocking ? { scale: 0.92 } : {}}
-                    disabled={isTimeBlocking}
+                    whileHover={!isRestDisabled ? { scale: 1.1 } : {}}
+                    whileTap={!isRestDisabled ? { scale: 0.92 } : {}}
+                    disabled={isRestDisabled}
                     onClick={() => {
-                      if (isTimeBlocking) return;
+                      if (isRestDisabled) return;
                       soundManager.playSfx('click');
                       setIsRestSelected(!isRestSelected);
                       setSelectedCardId(null);
                     }}
                     className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${
-                      isTimeBlocking
+                      isRestDisabled
                         ? 'bg-slate-900 border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
                         : isRestSelected
                         ? 'bg-gradient-to-b from-[#4a300a] to-[#261503] border-2 border-amber-400 ring-4 ring-amber-400/40 shadow-[0_0_25px_rgba(251,191,36,0.4)] text-amber-300 cursor-pointer'
                         : 'bg-gradient-to-b from-[#0a2f26] to-[#071928] border-2 border-emerald-400/70 hover:border-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] text-emerald-300 cursor-pointer'
                     }`}
-                    title={isTimeBlocking ? 'Istirahat dilarang selama Time Blocking aktif!' : 'Istirahat cepat untuk memulihkan energi dan joy'}
+                    title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat dilarang selama Time Blocking aktif!' : 'Istirahat cepat untuk memulihkan energi dan joy'}
                   >
                     <Coffee
                       size={22}
-                      className={isRestSelected && !isTimeBlocking ? 'text-amber-300 scale-110' : 'text-emerald-300'}
+                      className={isRestSelected && !isRestDisabled ? 'text-amber-300 scale-110' : 'text-emerald-300'}
                     />
                   </motion.button>
                   <span
                     className={`text-[11px] font-black uppercase tracking-wider mt-1.5 leading-none ${
-                      isTimeBlocking ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
+                      isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
                     }`}
                   >
                     Istirahat
@@ -397,13 +408,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       </div>
 
       {/* 6. Right Side Vertical Utility Toolbar (CrystalEdgeDock) */}
-      <CrystalEdgeDock
-        id="tutorial-edge-dock"
-        onOpenDossier={() => setSidebarOpen(true)}
-        onOpenDeck={() => setDeckOpen(true)}
-        onOpenLog={() => setLogOpen(true)}
-        onOpenPause={() => setPauseOpen(true)}
-      />
+      <div className={isTutorialMode ? 'pointer-events-none opacity-30' : ''}>
+        <CrystalEdgeDock
+          id="tutorial-edge-dock"
+          onOpenDossier={() => setSidebarOpen(true)}
+          onOpenDeck={() => setDeckOpen(true)}
+          onOpenLog={() => setLogOpen(true)}
+          onOpenPause={() => setPauseOpen(true)}
+        />
+      </div>
 
       {/* 6. Lecture Pop-up if Active */}
       {run.lectureActive && (
@@ -443,7 +456,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         currentUnderstanding={turnInTaskTarget ? (run.courseUnderstanding[turnInTaskTarget.course] ?? 0) : 0}
         isOpen={!!turnInTaskTarget}
         isCelyn={run.characterId === 'CHR-03'}
-        onClose={() => setTurnInTaskTarget(null)}
+        isTutorialMode={isTutorialMode}
+        onClose={() => {
+          if (isTutorialMode) return;
+          setTurnInTaskTarget(null);
+        }}
         onConfirm={(id) => {
           turnInTask(id);
           setTurnInTaskTarget(null);
@@ -456,6 +473,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           phase={run.phase}
           cycle={run.cycle}
           activeTasks={run.activeTasks}
+          selectedCardId={selectedCardId}
+          isTurnInModalOpen={!!turnInTaskTarget}
           onStartNewRun={() => {
             if (onStartNewRun) onStartNewRun();
             else onQuit();

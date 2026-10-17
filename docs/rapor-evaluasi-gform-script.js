@@ -1,87 +1,43 @@
 /**
  * Jadwal-In! — Google Form & Auto-Parser Generator (Pelatihan Regulasi Diri MAPS-15 UAS)
  * 
- * Skrip ini 100% otomatis membuat:
- * 1. Google Form "Rapor Telemetri & Regulasi Diri Jadwal-In!"
- * 2. Spreadsheet Google Sheets yang terhubung langsung
- * 3. Tab "DATA_TERURAI_OTOMATIS" yang memecah string kode menjadi kolom numerik siap olah (Inisiasi, Manajemen Waktu, Fokus, Latensi, Arketipe)
- * 4. Tab "KOMPARASI_RUN1_VS_RUN2" yang langsung menghitung delta kenaikan tiap kelompok (Pre vs Post)
- * 5. Tab "RINGKASAN_KELAS_UAS" yang langsung menghitung rata-rata kelas, persentase peningkatan (% Gain), dan tabel siap copy-paste ke Bab 4 Laporan UAS!
+ * CARA PAKAI DI SPREADSHEET YANG SUDAH TERBUKA:
+ * 1. Di Google Sheets kamu (yang ada tab "Jawaban Formulir 1"):
+ *    Klik menu: Ekstensi ➔ Apps Script
+ * 2. Hapus kode bawaan, lalu paste SELURUH isi file ini.
+ * 3. Pilih fungsi: `setupAnalisisDiSheetIni`, lalu klik "▷ Run".
+ *    (Beri izin otorisasi jika Google meminta: Review Permissions -> Advanced -> Allow).
+ * 4. SELESAI! 3 tab analisis otomatis langsung muncul di samping tab Jawaban Formulir 1:
+ *    - DATA_TERURAI_OTOMATIS (memecah kode rapor jadi kolom angka bersih)
+ *    - KOMPARASI_RUN1_VS_RUN2 (menghitung delta peningkatan tiap kelompok)
+ *    - RINGKASAN_KELAS_UAS (tabel ringkasan pre-post & % gain untuk laporan UAS)
  * 
- * CARA PAKAI (CUKUP 30 DETIK):
- * 1. Buka browser: https://script.google.com
- * 2. Klik "+ Project Baru" (New Project)
- * 3. Hapus semua teks bawaan, lalu paste (Ctrl+V) seluruh isi file ini.
- * 4. Klik ikon Save (Ctrl+S).
- * 5. Klik tombol "▷ Run" (Jalankan) dengan fungsi terpilih: `createJadwalInEvaluationForm`.
- * 6. Jika Google meminta izin otorisasi, klik "Review Permissions" -> Pilih akun Google -> "Advanced" -> "Go to Untitled project (unsafe)" -> "Allow".
- * 7. Buka tab "Execution log" di bagian bawah layar untuk mengambil link Form dan link Spreadsheet!
+ * BONUS:
+ * Jalankan fungsi `isiContohDataSimulasi` jika ingin menguji dengan data contoh langsung!
  */
 
-function createJadwalInEvaluationForm() {
-  const formTitle = "Rapor Telemetri Regulasi Diri Jadwal-In! (Evaluasi Pelatihan UAS)";
-  const formDescription = 
-    "Halo Peserta Pelatihan Regulasi Diri & Anti-Prokrastinasi Jadwal-In!\n\n" +
-    "Formulir ini digunakan untuk merekam data telemetri dan skor cermin regulasi diri (MAPS-15) kelompok kamu setelah menyelesaikan permainan.\n\n" +
-    "PETUNJUK PENGISIAN:\n" +
-    "1. Selesaikan permainan hingga muncul layar akhir (Ending & Cermin Regulasi Diri).\n" +
-    "2. Masukkan nomor kelompokmu di kotak 'KELOMPOK' (misal: 01).\n" +
-    "3. Klik tombol kuning 'SALIN KODE RAPOR (GOOGLE FORM)'.\n" +
-    "4. Tempelkan (Paste / Ctrl+V) kode tersebut pada pertanyaan ke-3 di form ini.\n" +
-    "5. Klik Kirim (Submit).";
-
-  // 1. Buat Google Form
-  const form = FormApp.create(formTitle);
-  form.setDescription(formDescription);
-  form.setIsQuiz(false);
-  form.setCollectEmail(false);
-  form.setAllowResponseEdits(false);
-  form.setConfirmationMessage(
-    "Terima kasih! Kode rapor kelompok kalian telah berhasil direkam ke sistem.\n\n" +
-    "Silakan sekarang buka Lembar Kerja LK-02 (Evaluasi Capaian & Transfer Skill Individu) dan diskusikan bersama fasilitator."
-  );
-
-  // Pertanyaan 1: Nomor Kelompok
-  const groupChoices = [];
-  for (let i = 1; i <= 12; i++) {
-    const num = i < 10 ? "0" + i : "" + i;
-    groupChoices.push("Kelompok " + num);
+// =========================================================================
+// FUNGSI UTAMA: Pasang Tab Analisis Langsung di Spreadsheet yang Sedang Aktif
+// =========================================================================
+function setupAnalisisDiSheetIni() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // 1. Deteksi sheet respon form bawaan
+  let respSheet = ss.getSheetByName("Jawaban Formulir 1") || ss.getSheetByName("Form Responses 1");
+  if (!respSheet) {
+    const sheets = ss.getSheets();
+    respSheet = sheets.find(s => s.getFormUrl() !== null) || sheets[0];
   }
-  form.addListItem()
-    .setTitle("1. Nomor Kelompok")
-    .setHelpText("Pilih identitas kelompok kalian.")
-    .setChoiceValues(groupChoices)
-    .setRequired(true);
+  const respName = respSheet.getName();
 
-  // Pertanyaan 2: Sesi Permainan (Run)
-  form.addMultipleChoiceItem()
-    .setTitle("2. Sesi Permainan (Putaran Run)")
-    .setHelpText("Pilih tahapan permainan yang baru saja kalian selesaikan.")
-    .setChoiceValues([
-      "Run #1 — Baseline (Sebelum Pembahasan Materi / LK-01)",
-      "Run #2 — Evaluasi Akhir (Setelah Intervensi Strategi Regulasi Diri / LK-02)"
-    ])
-    .setRequired(true);
+  // 2. Buat atau perbarui TAB 1: DATA_TERURAI_OTOMATIS
+  let parseSheet = ss.getSheetByName("DATA_TERURAI_OTOMATIS");
+  if (parseSheet) {
+    parseSheet.clear();
+  } else {
+    parseSheet = ss.insertSheet("DATA_TERURAI_OTOMATIS");
+  }
 
-  // Pertanyaan 3: Kode Rapor (String Telemetri Kompak)
-  form.addParagraphTextItem()
-    .setTitle("3. Kode Rapor Game Jadwal-In!")
-    .setHelpText("Tempelkan (Paste / Ctrl+V) kode rapor yang telah kamu salin dari tombol kuning di layar akhir game. Contoh: JADWALIN-V2|KEL:01|R:1|CHR:CHR-01|...")
-    .setRequired(true);
-
-  // Pertanyaan 4: Refleksi Singkat Dinamika Kelompok (Opsional)
-  form.addParagraphTextItem()
-    .setTitle("4. Catatan Refleksi Singkat Kelompok (Opsional)")
-    .setHelpText("Tuliskan 1 hal yang paling menantang atau strategi regulasi diri yang paling berdampak bagi kelompok kalian selama run ini.")
-    .setRequired(false);
-
-  // 2. Buat Google Sheets Penampung & Hubungkan
-  const ssTitle = "Database Respon & Analisis Rapor Jadwal-In (UAS Psikologi UPI)";
-  const ss = SpreadsheetApp.create(ssTitle);
-  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
-
-  // 3. TAB 1: DATA_TERURAI_OTOMATIS (Ekstraksi Regex Real-Time dari Form Responses 1)
-  const parseSheet = ss.insertSheet("DATA_TERURAI_OTOMATIS");
   const parseHeaders = [
     "Baris", "Timestamp", "Kelompok_Input", "Sesi_Run",
     "Kelompok_ID", "Run_No", "Karakter", "IPK", "Skor_Game",
@@ -91,17 +47,15 @@ function createJadwalInEvaluationForm() {
     "Rasio_Aksi", "Top_Kartu", "Tag_Kategori", "Ganti_Tugas_x", "Arketipe", "Kode_Raw"
   ];
   parseSheet.getRange(1, 1, 1, parseHeaders.length).setValues([parseHeaders]);
-  parseSheet.getRange(1, 1, 1, parseHeaders.length).setFontWeight("bold");
-  parseSheet.getRange(1, 1, 1, parseHeaders.length).setBackground("#0b2559");
-  parseSheet.getRange(1, 1, 1, parseHeaders.length).setFontColor("#ffffff");
+  parseSheet.getRange(1, 1, 1, parseHeaders.length).setFontWeight("bold").setBackground("#0b2559").setFontColor("#ffffff");
   parseSheet.setFrozenRows(1);
 
   // Pasang Rumus Auto-Extract untuk 50 baris pertama
   for (let r = 2; r <= 50; r++) {
-    const rawRef = "'Form Responses 1'!D" + r;
-    const tsRef = "'Form Responses 1'!A" + r;
-    const grpRef = "'Form Responses 1'!B" + r;
-    const runRef = "'Form Responses 1'!C" + r;
+    const rawRef = `'${respName}'!D` + r;
+    const tsRef = `'${respName}'!A` + r;
+    const grpRef = `'${respName}'!B` + r;
+    const runRef = `'${respName}'!C` + r;
 
     parseSheet.getRange(r, 1).setValue(r - 1);
     parseSheet.getRange(r, 2).setFormula(`=IF(${rawRef}="","", ${tsRef})`);
@@ -154,8 +108,14 @@ function createJadwalInEvaluationForm() {
     parseSheet.getRange(r, 26).setFormula(`=IF(${rawRef}="","", ${rawRef})`);
   }
 
-  // 4. TAB 2: KOMPARASI_RUN1_VS_RUN2 (Menghitung Peningkatan Pre vs Post per Kelompok)
-  const compSheet = ss.insertSheet("KOMPARASI_RUN1_VS_RUN2");
+  // 3. Buat atau perbarui TAB 2: KOMPARASI_RUN1_VS_RUN2
+  let compSheet = ss.getSheetByName("KOMPARASI_RUN1_VS_RUN2");
+  if (compSheet) {
+    compSheet.clear();
+  } else {
+    compSheet = ss.insertSheet("KOMPARASI_RUN1_VS_RUN2");
+  }
+
   const compHeaders = [
     "Kelompok",
     "LO1_Run1", "LO1_Run2", "Delta_LO1",
@@ -167,9 +127,7 @@ function createJadwalInEvaluationForm() {
     "Arketipe_Run1", "Arketipe_Run2"
   ];
   compSheet.getRange(1, 1, 1, compHeaders.length).setValues([compHeaders]);
-  compSheet.getRange(1, 1, 1, compHeaders.length).setFontWeight("bold");
-  compSheet.getRange(1, 1, 1, compHeaders.length).setBackground("#1e3a8a");
-  compSheet.getRange(1, 1, 1, compHeaders.length).setFontColor("#ffffff");
+  compSheet.getRange(1, 1, 1, compHeaders.length).setFontWeight("bold").setBackground("#1e3a8a").setFontColor("#ffffff");
   compSheet.setFrozenRows(1);
 
   for (let i = 1; i <= 12; i++) {
@@ -177,44 +135,50 @@ function createJadwalInEvaluationForm() {
     const grpCode = i < 10 ? "0" + i : "" + i;
     compSheet.getRange(row, 1).setValue("Kelompok " + grpCode);
 
-    // Rumus Look up Run 1 dan Run 2 dari DATA_TERURAI_OTOMATIS
-    // LO1 Inisiasi: Col 10
-    compSheet.getRange(row, 2).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$J$2:$J$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 3).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$J$2:$J$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // Filter formula: lookup nilai Run 1 dan Run 2
+    // LO1: Col J
+    compSheet.getRange(row, 2).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$J$2:$J$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 3).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$J$2:$J$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 4).setFormula(`=IF(OR(B${row}="-", C${row}="-"), "-", C${row}-B${row})`);
 
-    // LO2 Manajemen Waktu: Col 11
-    compSheet.getRange(row, 5).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$K$2:$K$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 6).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$K$2:$K$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // LO2: Col K
+    compSheet.getRange(row, 5).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$K$2:$K$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 6).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$K$2:$K$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 7).setFormula(`=IF(OR(E${row}="-", F${row}="-"), "-", F${row}-E${row})`);
 
-    // LO3 Fokus: Col 12
-    compSheet.getRange(row, 8).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$L$2:$L$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 9).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$L$2:$L$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // LO3: Col L
+    compSheet.getRange(row, 8).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$L$2:$L$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 9).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$L$2:$L$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 10).setFormula(`=IF(OR(H${row}="-", I${row}="-"), "-", I${row}-H${row})`);
 
-    // Komposit: Col 13
-    compSheet.getRange(row, 11).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$M$2:$M$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 12).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$M$2:$M$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // Komposit: Col M
+    compSheet.getRange(row, 11).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$M$2:$M$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 12).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$M$2:$M$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 13).setFormula(`=IF(OR(K${row}="-", L${row}="-"), "-", L${row}-K${row})`);
 
-    // IPK: Col 8
-    compSheet.getRange(row, 14).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$H$2:$H$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 15).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$H$2:$H$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // IPK: Col H
+    compSheet.getRange(row, 14).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$H$2:$H$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 15).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$H$2:$H$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 16).setFormula(`=IF(OR(N${row}="-", O${row}="-"), "-", ROUND(O${row}-N${row}, 2))`);
 
-    // Latensi: Col 14
-    compSheet.getRange(row, 17).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$N$2:$N$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 18).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$N$2:$N$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // Latensi: Col N
+    compSheet.getRange(row, 17).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$N$2:$N$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 18).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$N$2:$N$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
     compSheet.getRange(row, 19).setFormula(`=IF(OR(Q${row}="-", R${row}="-"), "-", ROUND(R${row}-Q${row}, 1))`);
 
-    // Arketipe: Col 25
-    compSheet.getRange(row, 20).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$Y$2:$Y$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 0)), "-")`);
-    compSheet.getRange(row, 21).setFormula(`=IFERROR(INDEX(DATA_TERURAI_OTOMATIS!$Y$2:$Y$50, MATCH(1, (DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}")*(DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 0)), "-")`);
+    // Arketipe: Col Y
+    compSheet.getRange(row, 20).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$Y$2:$Y$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=1), 1), "-")`);
+    compSheet.getRange(row, 21).setFormula(`=IFERROR(INDEX(FILTER(DATA_TERURAI_OTOMATIS!$Y$2:$Y$50, DATA_TERURAI_OTOMATIS!$E$2:$E$50="${grpCode}", DATA_TERURAI_OTOMATIS!$F$2:$F$50=2), 1), "-")`);
   }
 
-  // 5. TAB 3: RINGKASAN_KELAS_UAS (Tabel Ringkas Bab 4 Makalah / Presentasi UAS)
-  const sumSheet = ss.insertSheet("RINGKASAN_KELAS_UAS");
+  // 4. Buat atau perbarui TAB 3: RINGKASAN_KELAS_UAS
+  let sumSheet = ss.getSheetByName("RINGKASAN_KELAS_UAS");
+  if (sumSheet) {
+    sumSheet.clear();
+  } else {
+    sumSheet = ss.insertSheet("RINGKASAN_KELAS_UAS");
+  }
+
   sumSheet.getRange("A1").setValue("RINGKASAN EVALUASI PELATIHAN REGULASI DIRI (LEVEL 2 KIRKPATRICK)");
   sumSheet.getRange("A1").setFontWeight("bold").setFontSize(13);
   sumSheet.getRange("A2").setValue("Program Studi Psikologi UPI — Praktikum Intervensi Akademik Jadwal-In!");
@@ -260,20 +224,26 @@ function createJadwalInEvaluationForm() {
     sumSheet.getRange(rIdx, 6).setFormula(`=IF(D${rIdx}="-", "Menunggu Data", IF(D${rIdx}>0, "✅ Meningkat Signifikan", IF(D${rIdx}=0, "➖ Tetap", "⚠️ Menurun")))`);
   }
 
-  // Desain & Border
   sumSheet.getRange(4, 1, 7, sumHeaders.length).setBorder(true, true, true, true, true, true);
   compSheet.getRange(1, 1, 13, compHeaders.length).setBorder(true, true, true, true, true, true);
 
-  // Output URL ke Execution Log
-  const publishedUrl = form.getPublishedUrl();
-  const editUrl = form.getEditUrl();
-  const sheetUrl = ss.getUrl();
+  SpreadsheetApp.flush();
+  Logger.log("✅ 3 Tab Analisis Berhasil Dipasang!");
+}
 
-  Logger.log("==================================================================");
-  Logger.log("🎉 GOOGLE FORM & SPREADSHEET ANALISIS OTOMATIS BERHASIL DIBUAT!");
-  Logger.log("==================================================================");
-  Logger.log("🔗 LINK FORM MAHASISWA: " + publishedUrl);
-  Logger.log("✏️ LINK EDIT FORM: " + editUrl);
-  Logger.log("📊 LINK SPREADSHEET HASIL: " + sheetUrl);
-  Logger.log("==================================================================");
+// =========================================================================
+// FUNGSI BONUS: Masukkan 2 Baris Data Contoh Simulasi (Untuk Uji Coba Cepat)
+// =========================================================================
+function isiContohDataSimulasi() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let respSheet = ss.getSheetByName("Jawaban Formulir 1") || ss.getSheetByName("Form Responses 1") || ss.getSheets()[0];
+
+  const dummy1 = "JADWALIN-V2|KEL:01|R:1|CHR:CHR-01|GPA:2.75|SCR:2450|MAPS:48,35,55,46|LAT:7.5s,I20%,H12%|CH_LAT:5.0,6.5,8.2,10.1|RATIO:35C/18R/11L|TOP:TEK_01:4,TEK_08:3,TEK_02:2|TAGS:INIT:4,PLAN:3,SHLD:2|SWTCH:7|ARCH:DEADLINER";
+  const dummy2 = "JADWALIN-V2|KEL:01|R:2|CHR:CHR-01|GPA:3.65|SCR:3820|MAPS:85,78,88,84|LAT:5.2s,I10%,H5%|CH_LAT:4.8,5.1,5.3,5.6|RATIO:44C/12R/8L|TOP:TEK_01:8,TEK_04:6,TEK_09:5|TAGS:INIT:12,PLAN:9,SHLD:7|SWTCH:2|ARCH:STRATEGIC";
+
+  respSheet.appendRow([new Date(), "Kelompok 01", "Run #1 — Baseline (Sebelum Pembahasan Materi / LK-01)", dummy1, "Simulasi Run 1 (Banyak menunda di awal)"]);
+  respSheet.appendRow([new Date(), "Kelompok 01", "Run #2 — Evaluasi Akhir (Setelah Intervensi Strategi Regulasi Diri / LK-02)", dummy2, "Simulasi Run 2 (Menerapkan teknik Pomodoro & Perisai)"]);
+
+  SpreadsheetApp.flush();
+  Logger.log("✅ Data simulasi Kelompok 01 (Run 1 & Run 2) berhasil dimasukkan! Buka tab KOMPARASI dan RINGKASAN.");
 }

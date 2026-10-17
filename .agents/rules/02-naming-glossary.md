@@ -57,6 +57,8 @@ Mata kuliah tidak punya ID di sheet → `CourseName = string` (nama verbatim, mi
 | Reroll | `rerollsLeft` | |
 | Thinning | `thinningUsed` | per chapter |
 | The 85% Rule (mekanik submit TA) | `clutchSubmit` | ≠ kartu `TEK_06` yang bernama sama |
+| Latensi Keputusan / Waktu Pikir | `decisionTimeMs` | milidetik per aksi pemain |
+| Timestamp Mulai Aksi | `decisionStartedAt` | `Date.now()` saat babak/aksi dimulai |
 
 ## 3. Union Types (nilai verbatim dari sheet)
 
@@ -71,7 +73,11 @@ type TierRank = 'S' | 'A' | 'B' | 'C' | 'F'
 type EndingCategory = 'Victory' | 'Defeat'
 type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
 type AmbiencePreset = 'Lo-Fi Cozy Study' | 'Kafe Kampus Ramai' | 'Hujan & Perpustakaan' | 'Hening Malam Kamar Kos'
+type ProcrastinationArchetypeId = 'ARCH_STRATEGIC' | 'ARCH_HESITANT' | 'ARCH_DEADLINER' | 'ARCH_SWAPPER'
 ```
+
+Tipe Evaluasi & Telemetri (`src/data/types.ts`):
+`Maps15DimensionScore` · `Maps15Evaluation` · `DecisionLatencyMetrics` · `ProcrastinationArchetype`
 
 `ConditionKey` (sheet Kondisi tidak punya ID → key kode terkunci):
 `theZone` · `adrenalineRush` · `calmNoon` · `taskFreeze` · `chronicBurnout` · `sleepDebt` · `mentalBurden` · `highStress` · `absencePanic` · `clutchSubmit` · `priorityEffect` · `overCapMastery`
@@ -105,7 +111,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `resolveEnding` · `createRng`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `createRng`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 

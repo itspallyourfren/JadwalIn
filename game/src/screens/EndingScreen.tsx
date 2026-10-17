@@ -20,9 +20,9 @@ import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 
-interface EndingScreenProps {
+type EndingScreenProps = {
   onReturnToMainMenu: () => void;
-}
+};
 
 const MOCK_PREVIEW_RUN: ActiveRunState = {
   seed: 9999, rngState: 9999, gameState: 'STATE_RUN_COMPLETE', characterId: 'CHR-01', cycle: 16, phase: 'Malam',
@@ -43,11 +43,11 @@ const MOCK_PREVIEW_RUN: ActiveRunState = {
   rerollsLeft: 2, thinningUsed: false, absenceCount: 0, burnoutStreak: 0, apathyStreak: 0,
   activeConditions: [], selectedTaskId: null, lectureActive: false, pendingEventId: null,
   actionHistory: [
-    { id: 'act-1', title: 'Aksi Pomodoro', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
-    { id: 'act-2', title: 'Aksi Pomodoro', cycle: 1, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
-    { id: 'act-3', title: 'Aksi Chunking', cycle: 2, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_02', description: 'Task Chunking' },
-    { id: 'act-4', title: 'Aksi Pomodoro', cycle: 3, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus' },
-    { id: 'act-5', title: 'Aksi 85% Rule', cycle: 4, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_06', description: '85% Rule' },
+    { id: 'act-1', title: 'Aksi Pomodoro', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus', decisionTimeMs: 4800 },
+    { id: 'act-2', title: 'Aksi Pomodoro', cycle: 5, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus', decisionTimeMs: 5600 },
+    { id: 'act-3', title: 'Aksi Chunking', cycle: 9, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_02', description: 'Task Chunking', decisionTimeMs: 6400 },
+    { id: 'act-4', title: 'Aksi Pomodoro', cycle: 12, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', description: 'Pomodoro Focus', decisionTimeMs: 7100 },
+    { id: 'act-5', title: 'Aksi 85% Rule', cycle: 15, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_06', description: '85% Rule', decisionTimeMs: 8200 },
   ],
   finalEndingId: 'END_01', finalGpa: 3.13, finalScore: 3130,
 };

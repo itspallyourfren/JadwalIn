@@ -64,6 +64,7 @@ export type ActionLogEntry = {
   techniqueId?: TechniqueId
   title: string
   description: string
+  decisionTimeMs?: number
   deltaStats?: { energy?: number; joy?: number; stress?: number }
   deltaProgress?: ProgressChange[]
   deltaUnderstanding?: UnderstandingChange[]
@@ -167,6 +168,7 @@ export type ActiveRunState = {
   isClutchSubmitted?: boolean
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
+  decisionStartedAt?: number
 }
 
 export type Maps15DimensionScore = {
@@ -176,11 +178,39 @@ export type Maps15DimensionScore = {
   secondaryFact: string
 }
 
+export type DecisionLatencyMetrics = {
+  avgDecisionSeconds: number
+  chapterAvgSeconds: [number, number, number, number]
+  impulsiveRate: number
+  impulsiveCount: number
+  hesitationRate: number
+  hesitationCount: number
+  deliberationScore: number
+  tempoLabel: 'Impulsif-Reaktif' | 'Deliberatif-Seimbang' | 'Overthinking / Ragu'
+}
+
+export type ProcrastinationArchetype = {
+  id: 'ARCH_STRATEGIC' | 'ARCH_HESITANT' | 'ARCH_DEADLINER' | 'ARCH_SWAPPER'
+  shortCode: 'STRATEGIC' | 'HESITANT' | 'DEADLINER' | 'SWAPPER'
+  title: string
+  subtitle: string
+  psychologicalRoot: string
+  strengthFact: string
+  blindSpotFact: string
+  discussionPrompt: string
+}
+
 export type Maps15Evaluation = {
   initiation: Maps15DimensionScore
   timeManagement: Maps15DimensionScore
   focusPersistence: Maps15DimensionScore
   overallSelfRegulation: number
+  latency: DecisionLatencyMetrics
+  actionCounts: { card: number; rest: number; lecture: number }
+  topCards: Array<{ id: TechniqueId; count: number }>
+  categoryCounts: { init: number; plan: number; shield: number }
+  taskSwitchCount: number
+  archetype: ProcrastinationArchetype
 }
 
 export type RunSummary = {

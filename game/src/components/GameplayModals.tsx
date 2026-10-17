@@ -15,7 +15,7 @@ import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
 import { useGameStore } from '../store/useGameStore'
 
-interface GameplayModalsProps {
+type GameplayModalsProps = {
   run: ActiveRunState
   isSidebarOpen: boolean
   onCloseSidebar: () => void
@@ -118,7 +118,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         eventId={!isDraftOpen && !isThinningOpen ? run.pendingEventId : null}
         onClose={() =>
           useGameStore.setState((s) => ({
-            currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT' } : null,
+            currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT', decisionStartedAt: Date.now() } : null,
           }))
         }
       />

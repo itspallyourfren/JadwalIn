@@ -214,6 +214,7 @@ export const applyTechniqueToRun = (
     }
   }
 
+  const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     cycle: run.cycle,
@@ -222,6 +223,7 @@ export const applyTechniqueToRun = (
     techniqueId,
     title: `Mainkan: ${tek.name}`,
     description: desc,
+    decisionTimeMs,
     deltaStats: {
       energy: clampStat(run.stats.energy + res.energyCost) - run.stats.energy,
       joy: res.nextJoy - run.stats.joy,
@@ -392,6 +394,7 @@ export const applyRestToRun = (
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
+  const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     cycle: run.cycle,
@@ -399,6 +402,7 @@ export const applyRestToRun = (
     type: 'REST' as const,
     title: `Istirahat: ${roll.rest.name}`,
     description: roll.bonusNote ? `${roll.rest.description} — ${roll.bonusNote}` : roll.rest.description,
+    decisionTimeMs,
     deltaStats: { energy: deltaEnergy, joy: deltaJoy, stress: deltaStress },
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
@@ -427,23 +431,13 @@ export const decrementTasksCountdown = (
     if (t.status !== 'ACTIVE') return t
     let remaining = Math.max(0, t.remainingBabak - step)
     if (semesterRemaining !== undefined) {
-      if (t.scale === 'Tugas Akhir') {
-        remaining = semesterRemaining
-      } else {
-        remaining = Math.min(remaining, semesterRemaining)
-      }
+      remaining = t.scale === 'Tugas Akhir' ? semesterRemaining : Math.min(remaining, semesterRemaining)
     }
     const unstarted = t.progress === 0 ? (t.unstartedBabakCount ?? 0) + step : (t.unstartedBabakCount ?? 0)
     if (remaining <= 0) {
       const isClutchValid = t.scale === 'Tugas Akhir' && t.progress >= 85
       if (t.progress >= t.targetProgress || isClutchValid) {
-        return {
-          ...t,
-          remainingBabak: 0,
-          status: 'COMPLETED' as const,
-          submittedProgress: t.progress,
-          unstartedBabakCount: unstarted,
-        }
+        return { ...t, remainingBabak: 0, status: 'COMPLETED' as const, submittedProgress: t.progress, unstartedBabakCount: unstarted }
       }
       return { ...t, remainingBabak: 0, status: 'EXPIRED' as const, unstartedBabakCount: unstarted }
     }

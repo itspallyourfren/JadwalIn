@@ -1,7 +1,7 @@
-// src/engine/mapsReflection.test.ts - Unit Tests for MAPS-15 Evaluation
+// src/engine/mapsReflection.test.ts - Unit Tests for MAPS-15 Evaluation & Telemetry
 import { describe, expect, it } from 'vitest'
 import type { ActiveRunState, TaskRunState } from '../data/types'
-import { evaluateMaps15 } from './mapsReflection'
+import { evaluateMaps15, generateTelemetryCode } from './mapsReflection'
 
 const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => ({
   seed: 12345,
@@ -74,6 +74,7 @@ const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => (
       techniqueId: 'TEK_31',
       title: 'Mainkan: 5-Second Rule',
       description: 'Mulai instan',
+      decisionTimeMs: 4200,
       deltaProgress: [
         {
           taskName: 'Makalah Teori Belajar',
@@ -87,12 +88,13 @@ const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => (
     },
     {
       id: 'act-2',
-      cycle: 2,
+      cycle: 5,
       phase: 'Siang',
       type: 'CARD',
       techniqueId: 'TEK_01',
       title: 'Mainkan: Teknik Pomodoro',
       description: 'Fokus intensif',
+      decisionTimeMs: 5800,
       deltaProgress: [
         {
           taskName: 'Makalah Teori Belajar',
@@ -111,8 +113,8 @@ const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => (
   ...overrides,
 })
 
-describe('evaluateMaps15', () => {
-  it('calculates optimal self regulation for proactive disciplined play', () => {
+describe('evaluateMaps15 & Telemetry', () => {
+  it('calculates optimal self regulation and ARCH_STRATEGIC for proactive disciplined play', () => {
     const run = createMockRun()
     const result = evaluateMaps15(run)
 
@@ -123,6 +125,8 @@ describe('evaluateMaps15', () => {
     expect(result.focusPersistence.score).toBeGreaterThanOrEqual(75)
     expect(result.focusPersistence.label).toBe('Regulasi Optimal')
     expect(result.overallSelfRegulation).toBeGreaterThanOrEqual(75)
+    expect(result.archetype.id).toBe('ARCH_STRATEGIC')
+    expect(result.archetype.shortCode).toBe('STRATEGIC')
   })
 
   it('detects severe procrastination and initiation drag', () => {
@@ -187,7 +191,17 @@ describe('evaluateMaps15', () => {
           type: 'CARD',
           title: 'SKS Panik',
           description: 'Aksi pengerjaan panik',
-          deltaProgress: [{ taskName: 'Tugas Terbengkalai 1', delta: 5, prevProgress: 0, newProgress: 5, targetProgress: 75, remainingBabak: 2 }],
+          decisionTimeMs: 1800,
+          deltaProgress: [
+            {
+              taskName: 'Tugas Terbengkalai 1',
+              delta: 5,
+              prevProgress: 0,
+              newProgress: 5,
+              targetProgress: 75,
+              remainingBabak: 2,
+            },
+          ],
         },
         {
           id: 'act-event-distract',
@@ -196,7 +210,16 @@ describe('evaluateMaps15', () => {
           type: 'EVENT',
           title: 'Nongkrong Malam',
           description: 'Memilih nongkrong',
-          deltaProgress: [{ taskName: 'Tugas Terbengkalai 1', delta: -5, prevProgress: 0, newProgress: 0, targetProgress: 75 }],
+          decisionTimeMs: 1200,
+          deltaProgress: [
+            {
+              taskName: 'Tugas Terbengkalai 1',
+              delta: -5,
+              prevProgress: 0,
+              newProgress: 0,
+              targetProgress: 75,
+            },
+          ],
         },
       ],
     })
@@ -211,5 +234,227 @@ describe('evaluateMaps15', () => {
     expect(result.timeManagement.secondaryFact).toContain('2 malam')
 
     expect(result.focusPersistence.secondaryFact).toContain('1 dilema kampus')
+    expect(result.archetype.id).toBe('ARCH_HESITANT')
+  })
+
+  it('computes decision latency per chapter, impulsivity, hesitation, and action ratios accurately', () => {
+    const run = createMockRun({
+      actionHistory: [
+        {
+          id: 'a1',
+          cycle: 2, // Ch 1
+          phase: 'Pagi',
+          type: 'CARD',
+          techniqueId: 'TEK_31',
+          title: 'Card 1',
+          description: 'Desc',
+          decisionTimeMs: 2000, // Impulsive (< 2.5s)
+        },
+        {
+          id: 'a2',
+          cycle: 6, // Ch 2
+          phase: 'Siang',
+          type: 'REST',
+          title: 'Rest 1',
+          description: 'Desc',
+          decisionTimeMs: 6000, // Normal (6.0s)
+        },
+        {
+          id: 'a3',
+          cycle: 10, // Ch 3
+          phase: 'Sore',
+          type: 'LECTURE',
+          title: 'Lecture 1',
+          description: 'Desc',
+          decisionTimeMs: 16000, // Hesitant (> 15.0s)
+        },
+        {
+          id: 'a4',
+          cycle: 14, // Ch 4
+          phase: 'Malam',
+          type: 'CARD',
+          techniqueId: 'TEK_02',
+          title: 'Card 2',
+          description: 'Desc',
+          decisionTimeMs: 8000, // Normal (8.0s)
+        },
+      ],
+    })
+
+    const evalData = evaluateMaps15(run)
+    expect(evalData.latency.avgDecisionSeconds).toBe(8.0)
+    expect(evalData.latency.chapterAvgSeconds).toEqual([2.0, 6.0, 16.0, 8.0])
+    expect(evalData.latency.impulsiveCount).toBe(1)
+    expect(evalData.latency.impulsiveRate).toBe(25)
+    expect(evalData.latency.hesitationCount).toBe(1)
+    expect(evalData.latency.hesitationRate).toBe(25)
+    expect(evalData.latency.tempoLabel).toBe('Overthinking / Ragu')
+    expect(evalData.actionCounts).toEqual({ card: 2, rest: 1, lecture: 1 })
+    expect(evalData.categoryCounts).toEqual({ init: 1, plan: 1, shield: 0 })
+  })
+
+  it('generates compact 1-line telemetry code matching the JADWALIN-V2 specification', () => {
+    const run = createMockRun({
+      finalGpa: 3.42,
+      finalScore: 3420,
+    })
+    const evalData = evaluateMaps15(run)
+    const code = generateTelemetryCode(run, evalData, 'KEL-01', 1)
+
+    expect(code).toContain('JADWALIN-V2|KEL:01|R:1|CHR:CHR-01|GPA:3.42|SCR:3420|')
+    expect(code).toContain('|MAPS:')
+    expect(code).toContain('|LAT:5.0s,I0%,H0%|CH_LAT:4.2,5.8,0.0,0.0|')
+    expect(code).toContain('|RATIO:2C/0R/0L|')
+    expect(code).toContain('|TOP:TEK_31:1,TEK_01:1|TAGS:INIT:1,PLAN:0,SHLD:1|SWTCH:0|ARCH:STRATEGIC')
+  })
+
+  it('detects overloadNights from NIGHT specialEffects and formats TOP:NONE when 0 cards played', () => {
+    const run = createMockRun({
+      actionHistory: [
+        {
+          id: 'night-1',
+          cycle: 2,
+          phase: 'Malam',
+          type: 'NIGHT',
+          title: 'Transisi Hari: Hari 2 -> Hari 3',
+          description: 'Tidur cukup pada malam hari',
+          specialEffects: ['Beban Mental Overload (9 >= 8): Stres meningkat +1 di pagi hari'],
+        },
+        {
+          id: 'lec-1',
+          cycle: 1,
+          phase: 'Pagi',
+          type: 'LECTURE',
+          title: 'Bolos Kuliah: Psikologi Umum',
+          description: 'Membolos sesi kuliah (1/1 toleransi)',
+          decisionTimeMs: 3200,
+        },
+        {
+          id: 'lec-2',
+          cycle: 1,
+          phase: 'Siang',
+          type: 'LECTURE',
+          title: 'Bolos Kuliah: Statistika Psikologi',
+          description: 'Membolos sesi kuliah (2/1 toleransi)',
+          decisionTimeMs: 4800,
+        },
+      ],
+    })
+    const evalData = evaluateMaps15(run)
+    expect(evalData.timeManagement.secondaryFact).toContain('1 malam dengan tumpukan Beban Mental berlebih (Overload ≥ 8)')
+    expect(evalData.actionCounts).toEqual({ card: 0, rest: 0, lecture: 2 })
+    expect(evalData.topCards).toEqual([])
+
+    const code = generateTelemetryCode(run, evalData, '02', 1)
+    expect(code).toContain('|RATIO:0C/0R/2L|TOP:NONE|')
+  })
+
+  it('does not penalize taskSwitchCount when switching tasks after TURN_IN (e.g. 85% Clutch Submit), but penalizes true unfinished task hopping (ARCH_SWAPPER)', () => {
+    const clutchRun = createMockRun({
+      actionHistory: [
+        {
+          id: 'c3',
+          cycle: 3,
+          phase: 'Pagi',
+          type: 'CARD',
+          techniqueId: 'TEK_31',
+          title: 'Card Tugas B',
+          description: 'Kerjakan B',
+          decisionTimeMs: 4000,
+          deltaProgress: [{ taskName: 'Tugas B', delta: 20, prevProgress: 0, newProgress: 20, targetProgress: 50, remainingBabak: 12 }],
+        },
+        {
+          id: 'c2',
+          cycle: 2,
+          phase: 'Siang',
+          type: 'TURN_IN',
+          title: 'Kumpulkan: Skripsi TA',
+          description: 'Clutch submit 85%',
+          decisionTimeMs: 3000,
+          deltaProgress: [{ taskName: 'Skripsi TA', delta: 0, prevProgress: 85, newProgress: 85, targetProgress: 100 }],
+        },
+        {
+          id: 'c1',
+          cycle: 2,
+          phase: 'Pagi',
+          type: 'CARD',
+          techniqueId: 'TEK_31',
+          title: 'Card Skripsi',
+          description: 'Kerjakan TA sampai 85%',
+          decisionTimeMs: 4000,
+          deltaProgress: [{ taskName: 'Skripsi TA', delta: 15, prevProgress: 70, newProgress: 85, targetProgress: 100, remainingBabak: 14 }],
+        },
+      ],
+    })
+    expect(evaluateMaps15(clutchRun).taskSwitchCount).toBe(0)
+
+    const swapperRun = createMockRun({
+      actionHistory: [
+        {
+          id: 's6',
+          cycle: 3,
+          phase: 'Siang',
+          type: 'EVENT',
+          title: 'Event Distraksi 2',
+          description: 'Tergoda nongkrong',
+          decisionTimeMs: 1800,
+          deltaProgress: [{ taskName: 'Tugas B', delta: -5, prevProgress: 20, newProgress: 15, targetProgress: 50 }],
+        },
+        {
+          id: 's5',
+          cycle: 3,
+          phase: 'Pagi',
+          type: 'EVENT',
+          title: 'Event Distraksi 1',
+          description: 'Tergoda jalan pintas',
+          decisionTimeMs: 1800,
+          deltaUnderstanding: [{ course: 'Psikologi Umum', delta: -5, prevUnderstanding: 50, newUnderstanding: 45 }],
+        },
+        {
+          id: 's4',
+          cycle: 2,
+          phase: 'Malam',
+          type: 'CARD',
+          title: 'Card B2',
+          description: 'Lompat ke B',
+          decisionTimeMs: 3500,
+          deltaProgress: [{ taskName: 'Tugas B', delta: 10, prevProgress: 10, newProgress: 20, targetProgress: 50, remainingBabak: 12 }],
+        },
+        {
+          id: 's3',
+          cycle: 2,
+          phase: 'Sore',
+          type: 'CARD',
+          title: 'Card A2',
+          description: 'Lompat balik ke A',
+          decisionTimeMs: 3500,
+          deltaProgress: [{ taskName: 'Tugas A', delta: 10, prevProgress: 10, newProgress: 20, targetProgress: 50, remainingBabak: 12 }],
+        },
+        {
+          id: 's2',
+          cycle: 2,
+          phase: 'Siang',
+          type: 'CARD',
+          title: 'Card B1',
+          description: 'Lompat ke B',
+          decisionTimeMs: 3500,
+          deltaProgress: [{ taskName: 'Tugas B', delta: 10, prevProgress: 0, newProgress: 10, targetProgress: 50, remainingBabak: 12 }],
+        },
+        {
+          id: 's1',
+          cycle: 2,
+          phase: 'Pagi',
+          type: 'CARD',
+          title: 'Card A1',
+          description: 'Mulai A',
+          decisionTimeMs: 3500,
+          deltaProgress: [{ taskName: 'Tugas A', delta: 10, prevProgress: 0, newProgress: 10, targetProgress: 50, remainingBabak: 12 }],
+        },
+      ],
+    })
+    const swapperEval = evaluateMaps15(swapperRun)
+    expect(swapperEval.taskSwitchCount).toBe(3)
+    expect(swapperEval.focusPersistence.score).toBe(58)
+    expect(swapperEval.archetype.id).toBe('ARCH_SWAPPER')
   })
 })

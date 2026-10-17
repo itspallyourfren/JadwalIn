@@ -75,13 +75,18 @@ export const advanceNightTransition = (
     cleanedSelectedId = cleanedPins[0] ?? spawnedTasks.find((t) => t.status === 'ACTIVE')?.id ?? null
   }
 
+  const burdenEffectText =
+    burden >= 8
+      ? `Beban Mental Overload (${burden} >= 8): Stres meningkat +1 di pagi hari`
+      : burden >= MENTAL_BURDEN_THRESHOLD
+      ? `Beban Mental Waspada (${burden}/${MENTAL_BURDEN_THRESHOLD}): Stres tertahan netral (0) di pagi hari`
+      : `Beban Mental Terkendali (${burden}/${MENTAL_BURDEN_THRESHOLD}): Stres berkurang -1`
+
   const specialEffects: string[] = [
     tookSleepRest
       ? 'Tidur Cukup: Terhindar dari penalti Begadang, Energi pulih maksimal'
       : 'Penalti Begadang: Kurang tidur menghambat pemulihan energi penuh (-2 Joy, pemulihan energi dibatasi)',
-    burden > MENTAL_BURDEN_THRESHOLD
-      ? `Beban Mental Tinggi (${burden}/${MENTAL_BURDEN_THRESHOLD}): Stres meningkat +1 di pagi hari`
-      : `Beban Mental Terkendali (${burden}/${MENTAL_BURDEN_THRESHOLD}): Stres berkurang -1`,
+    burdenEffectText,
   ]
   if (hasAdrenaline) {
     specialEffects.push(

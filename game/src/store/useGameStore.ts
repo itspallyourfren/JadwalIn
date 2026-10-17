@@ -2,7 +2,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, BURNOUT_STREAK, PHASES } from '../data/constants'
-import type { ActiveModalType, CampusEventChoice, CharacterId, GameStoreState, Phase, TaskId, TaskRunState, TechniqueId } from '../data/types'
+import type { ActiveModalType, CampusEventChoice, CharacterId, GameStoreState, Phase, TaskId, TechniqueId } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
 import { calcSemesterRemainingBabak } from '../engine/formula'
 import { createRng } from '../engine/rng'
@@ -12,8 +12,13 @@ import {
   applyCampusEventChoice,
   applyDropTask,
   applyLectureAttendance,
+  applyPinTask,
+  applySelectTask,
   applySubmitClutch,
+  applySwapPinnedSlot,
   applyTurnInTask,
+  applyUnpinTask,
+  sanitizePinsAndSelected,
 } from './gameActionsHelper'
 import { createInitialRunState } from './gameInit'
 import { advanceNightTransition } from './gameNight'
@@ -29,16 +34,6 @@ import {
 } from './gameTurn'
 import { computeRunResolution } from './runResolution'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
-
-const sanitizePinsAndSelected = (tasks: TaskRunState[], pinnedIds: TaskId[] = [], selectedId: TaskId | null) => {
-  const activeIds = new Set(tasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
-  const cleanedPins = pinnedIds.filter((id) => activeIds.has(id))
-  let cleanedSelected = selectedId
-  if (cleanedSelected && !activeIds.has(cleanedSelected)) {
-    cleanedSelected = cleanedPins[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
-  }
-  return { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected }
-}
 
 export type GameActions = {
   initRun: (characterId: CharacterId, seed?: number) => void
@@ -124,6 +119,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             drawPile,
             discardPile,
             lectureActive: isScheduled,
+            decisionStartedAt: Date.now(),
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
           },
         })
@@ -148,7 +144,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       clearLastRestResult: () => {
         const run = get().currentRun
         if (!run) return
-        set({ currentRun: { ...run, lastRestResult: null } })
+        set({ currentRun: { ...run, lastRestResult: null, decisionStartedAt: Date.now() } })
       },
 
       rerollHandAction: () => {
@@ -280,7 +276,6 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               activeConditions: updatedConditions,
               burnoutStreak,
               apathyStreak,
-              // Transisi intra-day (Pagi -> Siang -> Sore) TIDAK memunculkan tugas baru
               pendingTaskArrival: run.pendingTaskArrival,
               pendingEventId: rolledEvent ?? run.pendingEventId,
             },
@@ -291,135 +286,30 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       setSelectedTaskId: (id) => {
         const run = get().currentRun
-        if (!run) return
-        if (!id) {
-          set({ currentRun: { ...run, selectedTaskId: null } })
-          return
-        }
-
-        const targetTask = run.activeTasks.find((t) => t.id === id)
-        // Hanya tugas yang berstatus ACTIVE yang dapat dijadikan target aktif
-        if (!targetTask || targetTask.status !== 'ACTIVE') {
-          return
-        }
-
-        // Rule: Tugas yang aktif/target harus dipin ke meja belajar
-        const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(run.activeTasks, run.pinnedTaskIds, run.selectedTaskId)
-        if (currentPins.includes(id)) {
-          set({
-            currentRun: {
-              ...run,
-              pinnedTaskIds: currentPins,
-              selectedTaskId: id,
-            },
-          })
-          return
-        }
-
-        // Auto-pin active task jika belum tersemat
-        let nextPins: TaskId[]
-        if (currentPins.length < 3) {
-          nextPins = [...currentPins, id]
-        } else {
-          // Gantikan slot selain target sebelumnya, default slot ke-3 (index 2)
-          const replaceIdx = currentPins.findIndex((pid) => pid !== run.selectedTaskId)
-          const slotToSwap = replaceIdx >= 0 ? replaceIdx : 2
-          nextPins = [...currentPins]
-          nextPins[slotToSwap] = id
-        }
-
-        set({
-          currentRun: {
-            ...run,
-            selectedTaskId: id,
-            pinnedTaskIds: nextPins.slice(0, 3),
-          },
-        })
+        if (run) set({ currentRun: applySelectTask(run, id) })
       },
 
       acceptArrivalTask: () => {
         const run = get().currentRun
-        if (!run) return
-        set({ currentRun: applyAcceptArrivalTask(run) })
+        if (run) set({ currentRun: applyAcceptArrivalTask(run) })
       },
 
       pinTask: (taskId) => {
         const run = get().currentRun
         if (!run) return false
-        const targetTask = run.activeTasks.find((t) => t.id === taskId)
-        // Hanya tugas berstatus ACTIVE yang dapat disematkan ke meja belajar
-        if (!targetTask || targetTask.status !== 'ACTIVE') {
-          return false
-        }
-
-        const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(run.activeTasks, run.pinnedTaskIds, run.selectedTaskId)
-        if (currentPins.includes(taskId)) return true
-        if (currentPins.length < 3) {
-          const nextSelected = run.selectedTaskId && currentPins.includes(run.selectedTaskId) ? run.selectedTaskId : taskId
-          set({
-            currentRun: {
-              ...run,
-              pinnedTaskIds: [...currentPins, taskId],
-              selectedTaskId: nextSelected,
-            },
-          })
-          return true
-        }
-        set({
-          currentRun: {
-            ...run,
-            pinnedTaskIds: currentPins,
-            pendingPinSwapTaskId: taskId,
-            modalQueue: [...(run.modalQueue ?? []).filter((m) => m !== 'PIN_REPLACE'), 'PIN_REPLACE'],
-          },
-        })
-        return false
+        const { nextRun, pinned } = applyPinTask(run, taskId)
+        set({ currentRun: nextRun })
+        return pinned
       },
 
       unpinTask: (taskId) => {
         const run = get().currentRun
-        if (!run) return
-        const remainingPins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
-        let nextSelectedId = run.selectedTaskId
-
-        // Jika tugas yang dilepas pin adalah tugas aktif, target aktif dialihkan ke pin lain yang tersisa
-        if (run.selectedTaskId === taskId) {
-          nextSelectedId = remainingPins.length > 0 ? remainingPins[0] : null
-        }
-
-        set({
-          currentRun: {
-            ...run,
-            pinnedTaskIds: remainingPins,
-            selectedTaskId: nextSelectedId,
-          },
-        })
+        if (run) set({ currentRun: applyUnpinTask(run, taskId) })
       },
 
       swapPinnedSlot: (indexToReplace, newTaskId) => {
         const run = get().currentRun
-        if (!run) return
-        const targetTask = run.activeTasks.find((t) => t.id === newTaskId)
-        if (!targetTask || targetTask.status !== 'ACTIVE') {
-          return
-        }
-
-        const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(run.activeTasks, run.pinnedTaskIds, run.selectedTaskId)
-        const nextPins = [...currentPins]
-        if (indexToReplace >= 0 && indexToReplace < 3) {
-          nextPins[indexToReplace] = newTaskId
-        } else {
-          nextPins.push(newTaskId)
-        }
-        set({
-          currentRun: {
-            ...run,
-            pinnedTaskIds: nextPins.slice(0, 3),
-            selectedTaskId: newTaskId,
-            pendingPinSwapTaskId: null,
-            modalQueue: (run.modalQueue ?? []).filter((m) => m !== 'PIN_REPLACE'),
-          },
-        })
+        if (run) set({ currentRun: applySwapPinnedSlot(run, indexToReplace, newTaskId) })
       },
 
       setPendingPinSwapTaskId: (taskId) => {

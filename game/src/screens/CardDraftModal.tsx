@@ -13,10 +13,10 @@ import { getChapter } from '../engine/formula';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
 
-interface CardDraftModalProps {
+type CardDraftModalProps = {
   isOpen: boolean;
   onClose: () => void;
-}
+};
 
 export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
@@ -40,6 +40,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
           deck: [...s.currentRun.deck, cardId],
           drawPile: [...s.currentRun.drawPile, cardId],
           lastDraftCycle: s.currentRun.cycle,
+          decisionStartedAt: Date.now(),
         },
       };
     });
@@ -54,6 +55,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         currentRun: {
           ...s.currentRun,
           lastDraftCycle: s.currentRun.cycle,
+          decisionStartedAt: Date.now(),
         },
       };
     });

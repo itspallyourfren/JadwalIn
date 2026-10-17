@@ -11,10 +11,10 @@ import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 
-interface DeckThinningModalProps {
+type DeckThinningModalProps = {
   isOpen: boolean;
   onClose: () => void;
-}
+};
 
 export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
@@ -53,6 +53,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
           discardPile: nextDiscard,
           hand: nextHand,
           thinningUsed: true,
+          decisionStartedAt: Date.now(),
         },
       };
     });
@@ -88,7 +89,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               onClick={() => {
                 soundManager.playSfx('click');
                 useGameStore.setState((s) => ({
-                  currentRun: s.currentRun ? { ...s.currentRun, thinningUsed: true } : null,
+                  currentRun: s.currentRun ? { ...s.currentRun, thinningUsed: true, decisionStartedAt: Date.now() } : null,
                 }));
                 onClose();
               }}
@@ -147,6 +148,9 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               whileTap={{ scale: 0.98 }}
               onClick={() => {
                 soundManager.playSfx('click');
+                useGameStore.setState((s) => ({
+                  currentRun: s.currentRun ? { ...s.currentRun, decisionStartedAt: Date.now() } : null,
+                }));
                 onClose();
               }}
               className="cursor-pointer"

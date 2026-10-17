@@ -1,5 +1,5 @@
 import { ABSENCE_TOLERANCE, UNDERSTANDING_CAP } from '../data/constants'
-import type { ActiveRunState, CampusEventChoice, TaskId } from '../data/types'
+import type { ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
 import { calcSemesterRemainingBabak, clampStat } from '../engine/formula'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
 import { checkLectureScheduled } from './gameTurn'
@@ -7,11 +7,122 @@ import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 
 export { parseSpecialStatus, resolveEventTargetTask }
 
+export const calcDecisionTimeMs = (run: ActiveRunState): number | undefined => {
+  if (!run.decisionStartedAt) return undefined
+  return Math.max(100, Date.now() - run.decisionStartedAt)
+}
+
+export const sanitizePinsAndSelected = (
+  tasks: TaskRunState[],
+  pinnedIds: TaskId[] = [],
+  selectedId: TaskId | null
+) => {
+  const activeIds = new Set(tasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
+  const cleanedPins = pinnedIds.filter((id) => activeIds.has(id))
+  let cleanedSelected = selectedId
+  if (cleanedSelected && !activeIds.has(cleanedSelected)) {
+    cleanedSelected = cleanedPins[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
+  }
+  return { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected }
+}
+
+export const applySelectTask = (run: ActiveRunState, id: TaskId | null): ActiveRunState => {
+  if (!id) return { ...run, selectedTaskId: null }
+  const targetTask = run.activeTasks.find((t) => t.id === id)
+  if (!targetTask || targetTask.status !== 'ACTIVE') return run
+
+  const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(
+    run.activeTasks,
+    run.pinnedTaskIds,
+    run.selectedTaskId
+  )
+  if (currentPins.includes(id)) {
+    return { ...run, pinnedTaskIds: currentPins, selectedTaskId: id }
+  }
+
+  let nextPins: TaskId[]
+  if (currentPins.length < 3) {
+    nextPins = [...currentPins, id]
+  } else {
+    const replaceIdx = currentPins.findIndex((pid) => pid !== run.selectedTaskId)
+    const slotToSwap = replaceIdx >= 0 ? replaceIdx : 2
+    nextPins = [...currentPins]
+    nextPins[slotToSwap] = id
+  }
+  return { ...run, selectedTaskId: id, pinnedTaskIds: nextPins.slice(0, 3) }
+}
+
+export const applyPinTask = (
+  run: ActiveRunState,
+  taskId: TaskId
+): { nextRun: ActiveRunState; pinned: boolean } => {
+  const targetTask = run.activeTasks.find((t) => t.id === taskId)
+  if (!targetTask || targetTask.status !== 'ACTIVE') return { nextRun: run, pinned: false }
+
+  const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(
+    run.activeTasks,
+    run.pinnedTaskIds,
+    run.selectedTaskId
+  )
+  if (currentPins.includes(taskId)) return { nextRun: run, pinned: true }
+  if (currentPins.length < 3) {
+    const nextSelected =
+      run.selectedTaskId && currentPins.includes(run.selectedTaskId) ? run.selectedTaskId : taskId
+    return {
+      nextRun: { ...run, pinnedTaskIds: [...currentPins, taskId], selectedTaskId: nextSelected },
+      pinned: true,
+    }
+  }
+  return {
+    nextRun: {
+      ...run,
+      pinnedTaskIds: currentPins,
+      pendingPinSwapTaskId: taskId,
+      modalQueue: [...(run.modalQueue ?? []).filter((m) => m !== 'PIN_REPLACE'), 'PIN_REPLACE'],
+    },
+    pinned: false,
+  }
+}
+
+export const applyUnpinTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
+  const remainingPins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
+  const nextSelectedId =
+    run.selectedTaskId === taskId ? (remainingPins.length > 0 ? remainingPins[0] : null) : run.selectedTaskId
+  return { ...run, pinnedTaskIds: remainingPins, selectedTaskId: nextSelectedId }
+}
+
+export const applySwapPinnedSlot = (
+  run: ActiveRunState,
+  indexToReplace: number,
+  newTaskId: TaskId
+): ActiveRunState => {
+  const targetTask = run.activeTasks.find((t) => t.id === newTaskId)
+  if (!targetTask || targetTask.status !== 'ACTIVE') return run
+
+  const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(
+    run.activeTasks,
+    run.pinnedTaskIds,
+    run.selectedTaskId
+  )
+  const nextPins = [...currentPins]
+  if (indexToReplace >= 0 && indexToReplace < 3) nextPins[indexToReplace] = newTaskId
+  else nextPins.push(newTaskId)
+
+  return {
+    ...run,
+    pinnedTaskIds: nextPins.slice(0, 3),
+    selectedTaskId: newTaskId,
+    pendingPinSwapTaskId: null,
+    modalQueue: (run.modalQueue ?? []).filter((m) => m !== 'PIN_REPLACE'),
+  }
+}
+
 export const applyLectureAttendance = (
   run: ActiveRunState,
   attended: boolean
 ): { nextRun: ActiveRunState; isGameOver: boolean } => {
   const entryId = `act-${Date.now()}`
+  const decisionTimeMs = calcDecisionTimeMs(run)
   const { course } = checkLectureScheduled(run.characterId, run.cycle, run.phase)
   const targetCourse = course ?? (run.activeTasks[0]?.course || 'Umum')
 
@@ -43,6 +154,7 @@ export const applyLectureAttendance = (
       type: 'LECTURE' as const,
       title: `Hadir Kuliah: ${targetCourse}`,
       description: `Hadir perkuliahan ${targetCourse} (+${bonusUnd} Paham, ${energyDelta}⚡, +1⚠)`,
+      decisionTimeMs,
       deltaStats: { energy: energyDelta, joy: 0, stress: 1 },
       deltaUnderstanding: [{
         course: targetCourse,
@@ -64,6 +176,7 @@ export const applyLectureAttendance = (
         courseUnderstanding: nextUnderstanding,
         activeConditions: updatedConditions,
         lectureActive: false,
+        decisionStartedAt: Date.now(),
         actionHistory: [logEntry, ...(run.actionHistory ?? [])],
       },
       isGameOver: false,
@@ -71,13 +184,6 @@ export const applyLectureAttendance = (
   }
 
   const nextAbsence = run.absenceCount + 1
-  if (nextAbsence > ABSENCE_TOLERANCE) {
-    return {
-      nextRun: { ...run, absenceCount: nextAbsence, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_09' },
-      isGameOver: true,
-    }
-  }
-
   const logEntry = {
     id: entryId,
     cycle: run.cycle,
@@ -85,13 +191,30 @@ export const applyLectureAttendance = (
     type: 'LECTURE' as const,
     title: `Bolos Kuliah: ${targetCourse}`,
     description: `Membolos sesi kuliah (${nextAbsence}/${ABSENCE_TOLERANCE} toleransi)`,
+    decisionTimeMs,
     specialEffects: [`Peringatan Absensi: Bolos ke-${nextAbsence} (Batas Toleransi: ${ABSENCE_TOLERANCE})`],
   }
+
+  if (nextAbsence > ABSENCE_TOLERANCE) {
+    return {
+      nextRun: {
+        ...run,
+        absenceCount: nextAbsence,
+        lectureActive: false,
+        gameState: 'STATE_GAME_OVER',
+        finalEndingId: 'END_09',
+        actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+      },
+      isGameOver: true,
+    }
+  }
+
   return {
     nextRun: {
       ...run,
       absenceCount: nextAbsence,
       lectureActive: false,
+      decisionStartedAt: Date.now(),
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     },
     isGameOver: false,
@@ -101,6 +224,7 @@ export const applyLectureAttendance = (
 export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
   if (!run.pendingTaskArrival) return run
   const arrival = run.pendingTaskArrival
+  const decisionTimeMs = calcDecisionTimeMs(run)
   const semBabak = calcSemesterRemainingBabak(run.cycle, run.phase)
   const actualRemaining = arrival.scale === 'Tugas Akhir' ? semBabak : Math.min(arrival.remainingBabak, semBabak)
   const tasks = run.activeTasks.map((t) =>
@@ -113,6 +237,7 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
     type: 'TASK' as const,
     title: `Tugas Masuk: ${arrival.name}`,
     description: `Menerima tugas kuliah resmi dari dosen pengampu: ${arrival.course} (Skala: ${arrival.scale})`,
+    decisionTimeMs,
     specialEffects: [
       `Mata Kuliah: ${arrival.course}`,
       `Skala: ${arrival.scale}`,
@@ -125,6 +250,7 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
     activeTasks: tasks,
     selectedTaskId: run.selectedTaskId ?? arrival.id,
     pendingTaskArrival: null,
+    decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
   }
 }
@@ -133,6 +259,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const target = run.activeTasks.find((t) => t.id === taskId)
   if (!target) return run
 
+  const decisionTimeMs = calcDecisionTimeMs(run)
   const isTA = target.scale === 'Tugas Akhir'
   const isClutchValid = isTA && run.characterId !== 'CHR-03' && target.progress >= 85
   const isReady = target.progress >= target.targetProgress || isClutchValid
@@ -183,6 +310,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     description: isReady
       ? `Tugas ${target.name} berhasil dikumpulkan (${target.progress}/${target.targetProgress} progres, ${curUnd} pemahaman).`
       : `Tugas ${target.name} dikumpulkan sebelum rampung (${target.progress}/${target.targetProgress} progres). Tugas dinyatakan ditolak/invalid.`,
+    decisionTimeMs,
     deltaProgress: [{
       taskName: target.name,
       delta: 0,
@@ -208,6 +336,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     selectedTaskId: nextSelectedId,
     isClutchSubmitted: run.isClutchSubmitted || (isClutchValid && target.progress < target.targetProgress),
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,
+    decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
   }
 }
@@ -228,6 +357,7 @@ export const applyCampusEventChoice = (
   choice: CampusEventChoice,
   eventTitle: string
 ): ActiveRunState => {
+  const decisionTimeMs = calcDecisionTimeMs(run)
   const hasPremortem = (run.activeConditions ?? []).some((c) => c.key === 'buff_premortem')
   const hasFlowState = (run.activeConditions ?? []).some((c) => c.key === 'buff_flow_state')
   const hasWoop = (run.activeConditions ?? []).some((c) => c.key === 'buff_woop')
@@ -309,6 +439,7 @@ export const applyCampusEventChoice = (
     type: 'EVENT' as const,
     title: `Event: ${eventTitle}`,
     description: `Pilihan: "${choiceTitle}"`,
+    decisionTimeMs,
     deltaStats: { energy: choice.energy, joy: choice.joy, stress: choice.stress },
     deltaProgress,
     deltaUnderstanding,
@@ -323,6 +454,7 @@ export const applyCampusEventChoice = (
     activeConditions: updatedConditions,
     pendingEventId: null,
     gameState: 'STATE_ACTION_SELECT',
+    decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
   }
 }

@@ -174,9 +174,14 @@ Fungsi murni `evaluateMaps15(run: ActiveRunState): Maps15Evaluation` yang menghi
       - Skor `0–100` & Status Label (`Regulasi Optimal` / `Cukup Terkendali` / `Perlu Perhatian`).
       - **Indikator Perbandingan Otomatis (Khusus Run #2 dst.):** Jika di `archive.completedRuns` terdapat run sebelumnya yang memiliki data `maps15`, tampilkan selisihnya (mis. `▲ +22 pt vs Run #1` berwarna hijau atau `▼ -8 pt` berwarna merah). Jika baru Run #1, tampilkan penanda `BASELINE RUN #1`.
       - 2 baris bukti perilaku konkret (`primaryFact` & `secondaryFact`).
-    - **Kolom Kanan:** **Ringkasan Pola Bermain & Pertanyaan Diskusi Kelompok** (tanpa membocorkan nama kartu rekomendasi):
-      - Menampilkan 3 kartu yang paling sering dimainkan kelompok pada run ini.
-      - Menampilkan **Prompt Diskusi Kelompok** dinamis berdasarkan dimensi dengan skor terendah mereka (misal jika Inisiasi terendah: *"Diskusikan bersama kelompokmu: Mengapa banyak tugas baru yang kalian biarkan 0% di awal? Buka [Katalog 35 Teknik] di Menu Utama dan temukan kartu yang memberi keuntungan khusus saat progres tugas masih di bawah 10%–20%!"*).
+    - **Kolom Kanan:** **Kartu Insight Diagnostik Mandiri Peserta**:
+      - **Diagnosis Tipe Prokrastinasi Tim:** Menentukan pola dominan tim (misal: *The Hesitant Starter*, *The High-Stress Deadliner*, atau *The Distracted Swapper*).
+      - **Kekuatan Utama Tim:** Mengapresiasi perilaku positif yang berhasil dilakukan tim (misal: *Ketahanan Joy Terjaga*, *Keberanian Menolak Distraksi*).
+      - **Blind Spot & Titik Rawan:** Menjelaskan akar masalah psikologis yang membuat karakter tim sempat tertekan.
+      - **Pertanyaan Refleksi Mandiri:** Pertanyaan pemantik diskusi untuk mengisi LK-01 tanpa membocorkan nama kartu jawaban.
+    - **Fitur Aksi Bawah:**
+      - **Tombol "Salin Ringkasan Rapor (Teks Insight)":** Menyalin narasi insight rapi ke clipboard peserta agar bisa langsung dibaca dan disimpan di catatan HP / WA kelompok.
+      - **Tombol "Salin Kode Evaluasi (Format Form)":** Menyalin kode telemetri ringkas untuk submit Google Form evaluasi UAS (`JADWALIN-V2|KEL:...`).
 
 #### 3. `src/components/DeckViewerModal.tsx` & `src/screens/MainMenuScreen.tsx` — Katalog 35 Teknik Belajar & Reset Sesi
 - **Di `DeckViewerModal.tsx`:**

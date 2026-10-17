@@ -75,5 +75,6 @@ export const createInitialRunState = (
     finalScore: 0,
     isClutchSubmitted: false,
     lastRestResult: null,
+    decisionStartedAt: Date.now(),
   }
 }

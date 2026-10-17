@@ -21,11 +21,11 @@ import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import type { ActionLogEntry } from '../data/types';
 
-interface ActionLogModalProps {
+type ActionLogModalProps = {
   isOpen: boolean;
   onClose: () => void;
   actionHistory: ActionLogEntry[];
-}
+};
 
 type FilterCategory = 'ALL' | 'CARD' | 'REST' | 'LECTURE' | 'EVENT' | 'TASK' | 'NIGHT';
 
@@ -258,9 +258,16 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           {item.title}
                         </h4>
                       </div>
-                      <span className="text-[11px] font-extrabold text-amber-300/80 bg-black/30 px-2.5 py-0.5 rounded border border-white/5 whitespace-nowrap">
-                        HARI {item.cycle} · {item.phase.toUpperCase()}
-                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {item.decisionTimeMs !== undefined && item.decisionTimeMs > 0 && (
+                          <span className="text-[11px] font-extrabold text-sky-300 bg-sky-950/60 px-2 py-0.5 rounded border border-sky-400/30 whitespace-nowrap">
+                            ⏱ {(item.decisionTimeMs / 1000).toFixed(1)} dtk
+                          </span>
+                        )}
+                        <span className="text-[11px] font-extrabold text-amber-300/80 bg-black/30 px-2.5 py-0.5 rounded border border-white/5 whitespace-nowrap">
+                          HARI {item.cycle} · {item.phase.toUpperCase()}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Narrative Description */}

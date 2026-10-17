@@ -19,12 +19,12 @@ export type CardFanProps = {
 
 type PileTransform = { rotate: number; x: number; y: number };
 
-const cardWidth = 246;
-const hoverLift = 72;
-const pileLift = -260;
+const cardWidth = 285;
+const hoverLift = 80;
+const pileLift = -270;
 const playThresholdY = -80;
 const playThresholdVelocity = -500;
-const fanSpacing = 155;
+const fanSpacing = 180;
 
 function randomBetween(min: number, max: number) {
   return min + Math.random() * (max - min);
@@ -86,7 +86,7 @@ export const CardFan: React.FC<CardFanProps> = ({
   };
 
   return (
-    <div className="relative h-[430px] w-full flex items-end justify-center select-none">
+    <div className="relative h-[460px] w-full flex items-end justify-center select-none">
       {hand.map((cardId) => {
         const card = allTeknik.find((t) => t.id === cardId);
         if (!card) return null;
@@ -216,23 +216,23 @@ export const CardFan: React.FC<CardFanProps> = ({
                     e.stopPropagation();
                     onCancelCard();
                   }}
-                  className="group relative h-11 px-5 rounded-xl bg-gradient-to-r from-[#220c18]/95 via-[#0c162e]/95 to-[#220c18]/95 border-2 border-rose-400/90 hover:border-rose-300 shadow-[0_0_25px_rgba(244,63,94,0.45)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] text-white cursor-pointer transition-all flex items-center gap-3 select-none overflow-hidden"
+                  className="group relative h-13 px-6 rounded-2xl bg-gradient-to-r from-[#220c18]/95 via-[#0c162e]/95 to-[#220c18]/95 border-2 border-rose-400/90 hover:border-rose-300 shadow-[0_0_25px_rgba(244,63,94,0.45)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] text-white cursor-pointer transition-all flex items-center gap-3.5 select-none overflow-hidden"
                   title="Batalkan pilihan kartu ini (bisa tekan tombol ini, tombol ESC, atau klik kartu langsung)"
                 >
                   {/* Top Specular Sheen Highlight Line */}
                   <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
 
                   {/* Glowing Crimson Emblem Icon */}
-                  <div className="w-7 h-7 rounded-full bg-rose-500/25 border border-rose-400/80 flex items-center justify-center text-rose-300 group-hover:bg-rose-500 group-hover:text-white group-hover:border-rose-200 transition-all shadow-[0_0_12px_rgba(244,63,94,0.4)]">
-                    <RotateCcw size={15} className="stroke-[2.5]" />
+                  <div className="w-8 h-8 rounded-full bg-rose-500/25 border border-rose-400/80 flex items-center justify-center text-rose-300 group-hover:bg-rose-500 group-hover:text-white group-hover:border-rose-200 transition-all shadow-[0_0_12px_rgba(244,63,94,0.4)]">
+                    <RotateCcw size={18} className="stroke-[2.5]" />
                   </div>
 
                   {/* Label & Shortcut Badge */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs uppercase tracking-wider font-black text-rose-100 group-hover:text-white drop-shadow">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-sm uppercase tracking-wider font-black text-rose-100 group-hover:text-white drop-shadow">
                       Batal Pilih Kartu
                     </span>
-                    <span className="text-[11px] font-black px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 group-hover:bg-rose-500/50">
+                    <span className="text-xs font-black px-2 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 group-hover:bg-rose-500/50">
                       ESC
                     </span>
                   </div>

@@ -36,35 +36,35 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[820px]"
+        className="w-[1120px] max-w-[95vw] select-none"
       >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full"
-          innerClassName="p-6 flex flex-col gap-4"
+          className="w-full shadow-2xl"
+          innerClassName="p-7 flex flex-col gap-5"
         >
-          <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-3">
-            <div className="flex items-center gap-2.5">
-              <Coffee size={18} className="text-[var(--color-understanding)]" />
+          <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
+            <div className="flex items-center gap-3">
+              <Coffee size={24} className="text-[var(--color-understanding)]" />
               <div>
-                <span className="text-[11px] font-bold text-[var(--color-understanding)] tracking-wider uppercase">
+                <span className="text-xs font-black text-[var(--color-understanding)] tracking-wider uppercase">
                   PEMULIHAN STAMINA MAHASISWA
                 </span>
-                <h3 className="text-xl font-black text-[var(--color-ink)]">
+                <h3 className="text-2xl font-black text-[var(--color-ink)] mt-0.5">
                   PILIH AKTIVITAS ISTIRAHAT
                 </h3>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
             >
-              <X size={18} />
+              <X size={22} />
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 my-2">
+          <div className="grid grid-cols-3 gap-4 my-2">
             {restOptions.map((r) => (
               <motion.div
                 key={r.id}
@@ -77,20 +77,20 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
                   shape="parallelogram"
                   tone="glass"
                   className="w-full h-full"
-                  innerClassName="p-4 flex flex-col justify-between"
+                  innerClassName="p-5 flex flex-col justify-between min-h-[175px]"
                 >
                   <div>
-                    <span className="text-[11px] text-[var(--color-ink-muted)] font-bold block mb-1">
-                      ISTIRAHAT · {r.rarity}
+                    <span className="text-xs text-[var(--color-ink-muted)] font-black block mb-1">
+                      ISTIRAHAT · {r.rarity.toUpperCase()}
                     </span>
-                    <h4 className="font-black text-sm text-[var(--color-ink)]">
+                    <h4 className="font-black text-lg text-[var(--color-ink)] leading-snug">
                       {r.name}
                     </h4>
-                    <p className="text-[11px] text-[var(--color-ink-muted)] mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-[var(--color-ink-muted)] mt-1.5 line-clamp-3 leading-relaxed">
                       {r.description}
                     </p>
                   </div>
-                  <div className="flex gap-2 text-[11px] font-bold mt-3 pt-2 border-t border-[var(--color-glass-edge-soft)]">
+                  <div className="flex gap-3 text-sm font-black mt-3 pt-2.5 border-t border-[var(--color-glass-edge-soft)]">
                     <span className="text-[var(--color-energy)]">⚡ +{r.energy}</span>
                     <span className="text-[var(--color-joy)]">
                       ★ {r.joy >= 0 ? `+${r.joy}` : r.joy}

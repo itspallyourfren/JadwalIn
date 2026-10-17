@@ -49,59 +49,59 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.2 }}
-        className="w-[720px] select-none"
+        className="w-[960px] max-w-[95vw] select-none"
       >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
           className="w-full"
-          innerClassName="p-6 flex flex-col gap-4 text-white"
+          innerClassName="p-8 flex flex-col gap-5 text-white"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
-                <Pin size={16} />
+          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                <Pin size={24} />
               </div>
               <div>
-                <span className="text-[11px] font-black tracking-widest text-amber-400 uppercase">
+                <span className="text-xs font-black tracking-widest text-amber-400 uppercase">
                   SLOT PIN MEJA BELAJAR PENUH (3/3)
                 </span>
-                <h3 className="text-lg font-black text-white leading-tight">
+                <h3 className="text-2xl font-black text-white leading-tight">
                   Pilih Slot yang Ingin Digantikan
                 </h3>
               </div>
             </div>
             <button
               onClick={onCancel}
-              className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
             >
-              <X size={18} />
+              <X size={24} />
             </button>
           </div>
 
           {/* New Task Banner */}
-          <div className="p-3 rounded-none bg-amber-500/15 border border-amber-400/40 flex items-center justify-between">
+          <div className="p-5 rounded-none bg-amber-500/15 border border-amber-400/40 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-black text-amber-300 tracking-wider uppercase block">
+              <span className="text-xs font-black text-amber-300 tracking-wider uppercase block">
                 TUGAS BARU YANG AKAN DISEMATKAN:
               </span>
-              <h4 className="text-sm font-black text-white mt-0.5">{newTask.name}</h4>
-              <p className="text-[11px] text-amber-200/90 font-bold mt-0.5">
+              <h4 className="text-lg font-black text-white mt-1">{newTask.name}</h4>
+              <p className="text-sm text-amber-200/90 font-bold mt-1">
                 {newTask.course} · Skala {newTask.scale} · Sisa {newTaskRemaining} babak
               </p>
             </div>
-            <div className="w-8 h-8 rounded-none bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
-              <ArrowRightLeft size={16} />
+            <div className="w-12 h-12 rounded-none bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
+              <ArrowRightLeft size={22} />
             </div>
           </div>
 
-          <p className="text-xs text-sky-200/80 leading-relaxed">
+          <p className="text-sm text-sky-200/90 leading-relaxed font-medium">
             Klik salah satu slot tugas di bawah untuk digantikan dengan tugas baru:
           </p>
 
           {/* 3 Existing Slots to Replace */}
-          <div className="grid grid-cols-3 gap-3 my-1">
+          <div className="grid grid-cols-3 gap-4 my-2">
             {currentPinnedTasks.map((task, idx) => {
               if (!task) {
                 return (
@@ -110,10 +110,10 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectSlot(idx)}
-                    className="h-28 rounded-none border-2 border-dashed border-sky-400/40 bg-white/5 hover:bg-sky-500/20 hover:border-amber-400 p-3 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer group"
+                    className="h-36 rounded-none border-2 border-dashed border-sky-400/40 bg-white/5 hover:bg-sky-500/20 hover:border-amber-400 p-4 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group"
                   >
-                    <span className="text-[11px] font-black text-sky-300 uppercase">SLOT {idx + 1} (KOSONG)</span>
-                    <span className="text-xs font-black text-white group-hover:text-amber-300">Gunakan Slot Ini ▶</span>
+                    <span className="text-xs font-black text-sky-300 uppercase">SLOT {idx + 1} (KOSONG)</span>
+                    <span className="text-sm font-black text-white group-hover:text-amber-300">Gunakan Slot Ini ▶</span>
                   </motion.button>
                 );
               }
@@ -126,22 +126,22 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handleSelectSlot(idx)}
-                  className="rounded-none border border-sky-400/40 hover:border-amber-400 bg-[#071638]/90 hover:bg-[#0c2458] p-3 flex flex-col justify-between transition-all cursor-pointer group shadow-lg"
+                  className="rounded-none border border-sky-400/40 hover:border-amber-400 bg-[#071638]/90 hover:bg-[#0c2458] p-4.5 flex flex-col justify-between transition-all cursor-pointer group shadow-lg min-h-[175px]"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[11px] font-black text-sky-300 mb-1">
+                    <div className="flex items-center justify-between text-xs font-black text-sky-300 mb-1.5">
                       <span>SLOT {idx + 1}</span>
-                      <span className="text-amber-400">{task.scale}</span>
+                      <span className="text-amber-400 font-bold">{task.scale}</span>
                     </div>
-                    <h5 className="font-black text-xs text-white line-clamp-2 leading-snug group-hover:text-amber-200 transition-colors">
+                    <h5 className="font-black text-sm text-white line-clamp-2 leading-snug group-hover:text-amber-200 transition-colors">
                       {task.name}
                     </h5>
-                    <span className="text-[11px] text-slate-400 mt-1 block">
+                    <span className="text-xs text-slate-300 mt-2 block font-semibold">
                       ⏱ {taskRemaining} babak tersisa
                     </span>
                   </div>
 
-                  <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-center text-[11px] font-black text-amber-300 group-hover:text-amber-200">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center text-xs font-black text-amber-300 group-hover:text-amber-200">
                     GANTIKAN SLOT INI ▶
                   </div>
                 </motion.div>
@@ -150,10 +150,10 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="pt-2 border-t border-[var(--color-glass-edge-soft)] flex justify-end">
+          <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] flex justify-end">
             <button
               onClick={onCancel}
-              className="px-4 py-2 rounded-none bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="px-6 py-3 rounded-none bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-bold text-slate-300 hover:text-white transition-colors cursor-pointer"
             >
               Batal (Tetapkan Pin Saat Ini)
             </button>

@@ -49,7 +49,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
   if (!result) return null;
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-full max-w-lg px-4 pointer-events-none select-none">
+    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-full max-w-2xl px-4 pointer-events-none select-none">
       <AnimatePresence>
         <motion.div
           key={result.id || result.name}
@@ -64,33 +64,33 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
           <GlassPanel
             shape="cutBoth"
             tone="glass-strong"
-            className="w-full shadow-[0_16px_50px_rgba(0,0,0,0.7),0_0_35px_rgba(16,185,129,0.3)] border border-emerald-400/40 relative overflow-hidden"
-            innerClassName="p-4 flex flex-col gap-2.5 relative"
+            className="w-full shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(16,185,129,0.35)] border border-emerald-400/50 relative overflow-hidden"
+            innerClassName="p-6 flex flex-col gap-3.5 relative"
           >
             {/* Ambient Background Aura */}
-            <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-teal-500/15 blur-2xl pointer-events-none" />
+            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-emerald-500/25 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-teal-500/20 blur-2xl pointer-events-none" />
 
             {/* Top Bar: Icon, Title, and Close Button */}
-            <div className="flex items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/30 via-teal-600/20 to-sky-500/10 border border-emerald-400/40 shadow-[0_0_15px_rgba(52,211,153,0.3)] flex items-center justify-center text-emerald-300 relative shrink-0">
-                  <div className="absolute -top-1 -right-1">
-                    <Sparkles size={13} className="text-amber-300 animate-pulse" />
+            <div className="flex items-center justify-between gap-4 relative z-10">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/35 via-teal-600/25 to-sky-500/15 border border-emerald-400/50 shadow-[0_0_20px_rgba(52,211,153,0.35)] flex items-center justify-center text-emerald-300 relative shrink-0">
+                  <div className="absolute -top-1.5 -right-1.5">
+                    <Sparkles size={16} className="text-amber-300 animate-pulse" />
                   </div>
-                  {result.id === 'IST_02' ? <Moon size={20} /> : <Coffee size={20} />}
+                  {result.id === 'IST_02' ? <Moon size={26} /> : <Coffee size={26} />}
                 </div>
 
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-[0.22em] text-emerald-400 bg-emerald-950/70 px-2.5 py-0.5 rounded border border-emerald-500/30">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-black uppercase tracking-[0.22em] text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded border border-emerald-500/40">
                       HASIL REHAT MAHASISWA
                     </span>
-                    <span className="text-[11px] text-emerald-300/80 font-bold">
+                    <span className="text-xs text-emerald-300/90 font-bold">
                       (Informasi)
                     </span>
                   </div>
-                  <h3 className="text-base font-black text-[var(--color-ink)] tracking-wide mt-0.5 leading-snug">
+                  <h3 className="text-2xl font-black text-[var(--color-ink)] tracking-wide mt-1 leading-snug">
                     {result.name}
                   </h3>
                 </div>
@@ -101,42 +101,42 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                   e.stopPropagation();
                   onClose();
                 }}
-                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/70 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-white/70 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
                 title="Tutup (Esc)"
               >
-                <X size={15} />
+                <X size={18} />
               </button>
             </div>
 
             {/* Description Text */}
-            <p className="text-[11px] text-[var(--color-ink-muted)] leading-relaxed relative z-10 pl-0.5">
+            <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed relative z-10 pl-0.5">
               {result.description}
             </p>
 
             {/* Stat Deltas Row */}
-            <div className="flex flex-wrap items-center gap-2 relative z-10">
+            <div className="flex flex-wrap items-center gap-2.5 relative z-10">
               {/* Energy */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-500/30 text-xs font-bold text-amber-300">
-                <Zap size={12} fill="currentColor" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-sm font-black text-amber-300">
+                <Zap size={16} fill="currentColor" />
                 <span>{result.energy >= 0 ? `+${result.energy}` : result.energy} Energi</span>
               </div>
 
               {/* Joy */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pink-950/40 border border-pink-500/30 text-xs font-bold text-pink-300">
-                <Heart size={12} fill="currentColor" />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-pink-950/50 border border-pink-500/40 text-sm font-black text-pink-300">
+                <Heart size={16} fill="currentColor" />
                 <span>{result.joy >= 0 ? `+${result.joy}` : result.joy} Joy</span>
               </div>
 
               {/* Stress */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-950/40 border border-teal-500/30 text-xs font-bold text-teal-300">
-                <AlertTriangle size={12} />
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-teal-950/50 border border-teal-500/40 text-sm font-black text-teal-300">
+                <AlertTriangle size={16} />
                 <span>{result.stress <= 0 ? `${result.stress}` : `+${result.stress}`} Stres</span>
               </div>
 
               {/* Understanding Bonus if present */}
               {result.understandingBonus && (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-950/50 border border-sky-400/40 text-xs font-bold text-sky-200">
-                  <BookOpen size={12} className="text-sky-300 shrink-0" />
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-950/60 border border-sky-400/50 text-sm font-black text-sky-200">
+                  <BookOpen size={16} className="text-sky-300 shrink-0" />
                   <span>+{result.understandingBonus.amount} Paham ({result.understandingBonus.course})</span>
                 </div>
               )}
@@ -144,13 +144,13 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
             {/* Special Conditions or Effects if present */}
             {result.specialEffects && result.specialEffects.length > 0 && (
-              <div className="flex flex-col gap-1 relative z-10 pt-1 border-t border-white/5">
+              <div className="flex flex-col gap-1.5 relative z-10 pt-2 border-t border-white/10">
                 {result.specialEffects.map((eff, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-1.5 text-[11px] text-emerald-300/90 font-semibold"
+                    className="flex items-center gap-2 text-xs text-emerald-300 font-bold"
                   >
-                    <Sparkles size={11} className="text-emerald-400 shrink-0" />
+                    <Sparkles size={14} className="text-emerald-400 shrink-0" />
                     <span className="truncate">{eff}</span>
                   </div>
                 ))}
@@ -158,14 +158,14 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
             )}
 
             {/* Auto-Dismiss Progress Bar & Footer */}
-            <div className="flex flex-col gap-1 relative z-10 pt-1 mt-0.5">
-              <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+            <div className="flex flex-col gap-1.5 relative z-10 pt-1 mt-0.5">
+              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-75 ease-linear"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] text-[var(--color-ink-muted)]">
+              <div className="flex items-center justify-between text-xs text-[var(--color-ink-muted)]">
                 <span>Tercatat otomatis di Jurnal (L)</span>
                 <span>Klik untuk menutup</span>
               </div>

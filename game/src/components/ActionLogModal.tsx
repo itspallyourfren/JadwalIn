@@ -114,24 +114,24 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
-      <div className="relative w-full max-w-4xl max-h-[90vh]">
+      <div className="relative w-full max-w-6xl w-[1200px] max-h-[90vh] select-none">
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
           className="w-full h-full shadow-[0_24px_70px_rgba(0,0,0,0.8)] border border-amber-500/30"
-          innerClassName="p-6 flex flex-col gap-3.5 max-h-[90vh]"
+          innerClassName="p-7 flex flex-col gap-4 max-h-[90vh]"
         >
           {/* Modal Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-amber-600/10 border border-amber-400/40 flex items-center justify-center text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
-                <ScrollText size={20} />
+          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-amber-500/35 to-amber-600/15 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.3)] shrink-0">
+                <ScrollText size={24} />
               </div>
               <div>
-                <span className="text-[11px] font-black text-amber-400 tracking-widest uppercase">
+                <span className="text-xs font-black text-amber-400 tracking-widest uppercase">
                   JURNAL AKADEMIK MAHASISWA
                 </span>
-                <h2 className="text-xl font-black text-[var(--color-ink)] mt-0.5">
+                <h2 className="text-2xl font-black text-[var(--color-ink)] mt-0.5">
                   Riwayat & Fluktuasi Semester ({actionHistory.length} Catatan)
                 </h2>
               </div>
@@ -139,17 +139,17 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center cursor-pointer transition-colors"
               title="Tutup (Esc)"
             >
-              <X size={18} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Cycle Selector & Filter Tabs */}
-          <div className="flex flex-col sm:flex-row gap-2 justify-between items-stretch sm:items-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
             {/* Filter Tabs */}
-            <div className="flex gap-1 overflow-x-auto pb-1 text-xs">
+            <div className="flex gap-1.5 overflow-x-auto pb-1 text-sm">
               {(
                 [
                   { id: 'ALL', label: `Semua (${cycleHistory.length})` },
@@ -164,9 +164,9 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => setFilter(tab.id)}
-                  className={`px-3 py-1 rounded-lg font-bold text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-xl font-black text-xs whitespace-nowrap transition-all cursor-pointer ${
                     filter === tab.id
-                      ? 'bg-amber-400/20 border border-amber-400/50 text-amber-300 shadow-sm'
+                      ? 'bg-amber-400/25 border border-amber-400/60 text-amber-300 shadow-md'
                       : 'bg-white/5 hover:bg-white/10 border border-white/5 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                   }`}
                 >
@@ -176,7 +176,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
             </div>
 
             {/* Cycle / Hari Filter Selector */}
-            <div className="flex items-center gap-1 shrink-0 bg-black/40 border border-white/10 rounded-lg p-1 self-end sm:self-auto">
+            <div className="flex items-center gap-1.5 shrink-0 bg-black/40 border border-white/15 rounded-xl p-1.5 self-end sm:self-auto">
               <button
                 type="button"
                 disabled={selectedCycle === 'ALL' || (availableCycles.length > 0 && selectedCycle <= availableCycles[0])}
@@ -185,17 +185,17 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   const idx = availableCycles.indexOf(selectedCycle);
                   if (idx > 0) setSelectedCycle(availableCycles[idx - 1]);
                 }}
-                className="w-6 h-6 rounded flex items-center justify-center text-amber-300 hover:text-white disabled:opacity-25 disabled:cursor-not-allowed hover:bg-white/10 text-xs font-black transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-amber-300 hover:text-white disabled:opacity-25 disabled:cursor-not-allowed hover:bg-white/10 text-sm font-black transition-colors cursor-pointer"
                 title="Hari Sebelumnya"
               >
                 ‹
               </button>
-              <div className="flex items-center gap-1.5 px-1.5">
-                <CalendarDays size={13} className="text-amber-400 shrink-0" />
+              <div className="flex items-center gap-2 px-2">
+                <CalendarDays size={15} className="text-amber-400 shrink-0" />
                 <select
                   value={selectedCycle}
                   onChange={(e) => setSelectedCycle(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value))}
-                  className="bg-transparent text-amber-300 font-extrabold text-xs outline-none cursor-pointer"
+                  className="bg-transparent text-amber-300 font-black text-sm outline-none cursor-pointer"
                 >
                   <option value="ALL" className="bg-slate-900 text-white">Semua Hari</option>
                   {availableCycles.map((c) => (
@@ -216,7 +216,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   const idx = availableCycles.indexOf(selectedCycle);
                   if (idx < availableCycles.length - 1) setSelectedCycle(availableCycles[idx + 1]);
                 }}
-                className="w-6 h-6 rounded flex items-center justify-center text-amber-300 hover:text-white disabled:opacity-25 disabled:cursor-not-allowed hover:bg-white/10 text-xs font-black transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-amber-300 hover:text-white disabled:opacity-25 disabled:cursor-not-allowed hover:bg-white/10 text-sm font-black transition-colors cursor-pointer"
                 title="Hari Berikutnya"
               >
                 ›
@@ -225,10 +225,10 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
           </div>
 
           {/* History Entries List */}
-          <div className="flex-1 overflow-y-auto pr-1 pb-4 flex flex-col gap-3">
+          <div className="flex-1 overflow-y-auto pr-2 pb-4 flex flex-col gap-3.5">
             {filteredHistory.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[var(--color-ink-muted)] bg-white/5 rounded-2xl border border-white/10 flex flex-col items-center gap-2">
-                <ScrollText size={28} className="opacity-40 text-amber-300" />
+              <div className="p-14 text-center text-sm text-[var(--color-ink-muted)] bg-white/5 rounded-2xl border border-white/10 flex flex-col items-center gap-3">
+                <ScrollText size={32} className="opacity-40 text-amber-300" />
                 <span>
                   {selectedCycle !== 'ALL'
                     ? `Belum ada tindakan pada Hari ${selectedCycle} untuk kategori ini.`
@@ -243,35 +243,35 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="bg-white/5 border border-white/10 hover:border-white/20 rounded-xl p-4 flex flex-col gap-2.5 transition-all text-xs relative overflow-hidden shadow-sm shrink-0"
+                    className="bg-white/5 border border-white/10 hover:border-white/20 rounded-2xl p-4.5 flex flex-col gap-3 transition-all text-sm relative overflow-hidden shadow-sm shrink-0"
                   >
                     {/* Entry Top Header */}
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
                         <span
-                          className={`flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md border ${config.bg} ${config.text} ${config.border}`}
+                          className={`flex items-center gap-1.5 text-xs font-black uppercase px-3 py-1 rounded-md border ${config.bg} ${config.text} ${config.border}`}
                         >
-                          <IconComponent size={12} />
+                          <IconComponent size={14} />
                           <span>{config.label}</span>
                         </span>
-                        <h4 className="font-extrabold text-[var(--color-ink)] text-sm tracking-wide">
+                        <h4 className="font-extrabold text-[var(--color-ink)] text-base tracking-wide">
                           {item.title}
                         </h4>
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         {item.decisionTimeMs !== undefined && item.decisionTimeMs > 0 && (
-                          <span className="text-[11px] font-extrabold text-sky-300 bg-sky-950/60 px-2 py-0.5 rounded border border-sky-400/30 whitespace-nowrap">
+                          <span className="text-xs font-black text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded border border-sky-400/40 whitespace-nowrap">
                             ⏱ {(item.decisionTimeMs / 1000).toFixed(1)} dtk
                           </span>
                         )}
-                        <span className="text-[11px] font-extrabold text-amber-300/80 bg-black/30 px-2.5 py-0.5 rounded border border-white/5 whitespace-nowrap">
+                        <span className="text-xs font-black text-amber-300 bg-black/40 px-3 py-1 rounded border border-white/10 whitespace-nowrap">
                           HARI {item.cycle} · {item.phase.toUpperCase()}
                         </span>
                       </div>
                     </div>
 
                     {/* Narrative Description */}
-                    <p className="text-[12px] text-[var(--color-ink-muted)] leading-relaxed">
+                    <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed font-medium">
                       {item.description}
                     </p>
 

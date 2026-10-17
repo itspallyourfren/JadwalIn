@@ -36,7 +36,7 @@ export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
     >
       {/* Outer Dock Panel: Faceted Crystal Chamfered Frame */}
       <div
-        className="bg-gradient-to-b from-[#0a2355]/95 via-[#061638]/95 to-[#020816]/98 border border-sky-400/50 p-2 flex flex-col gap-2 shadow-[0_10px_35px_rgba(2,8,22,0.85),0_0_15px_rgba(56,189,248,0.25)] relative"
+        className="bg-gradient-to-b from-[#0a2355]/95 via-[#061638]/95 to-[#020816]/98 border border-sky-400/50 p-2.5 flex flex-col gap-2.5 shadow-[0_10px_35px_rgba(2,8,22,0.85),0_0_15px_rgba(56,189,248,0.25)] relative"
         style={{
           clipPath: 'polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px)',
         }}
@@ -55,15 +55,15 @@ export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
                 soundManager.playSfx('click');
                 item.action();
               }}
-              className="w-14 h-14 bg-white/5 hover:bg-sky-500/20 border border-sky-400/30 hover:border-amber-400/80 flex flex-col items-center justify-center gap-0.5 text-sky-200 hover:text-white transition-all cursor-pointer group relative shadow-md"
+              className="w-18 h-18 bg-white/5 hover:bg-sky-500/20 border border-sky-400/30 hover:border-amber-400/80 flex flex-col items-center justify-center gap-1 text-sky-200 hover:text-white transition-all cursor-pointer group relative shadow-md"
               style={{
-                clipPath: 'polygon(5px 0%, 100% 0%, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0% 100%, 0% 5px)',
+                clipPath: 'polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px)',
               }}
               title={`${item.label} (Shortcut: ${item.key})`}
             >
-              <Icon size={18} className={`group-hover:scale-115 transition-transform ${item.accent}`} />
-              <span className="text-[11px] font-black tracking-wider leading-none mt-0.5">{item.label}</span>
-              <span className="absolute -top-1 -right-1 px-1 bg-[#020816] border border-sky-400/60 text-[10px] font-mono text-sky-300 font-extrabold shadow-sm">
+              <Icon size={24} className={`group-hover:scale-115 transition-transform ${item.accent}`} />
+              <span className="text-xs font-black tracking-wider leading-none mt-0.5">{item.label}</span>
+              <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#020816] border border-sky-400/60 text-xs text-sky-300 font-extrabold shadow-sm leading-none">
                 {item.key}
               </span>
             </motion.button>

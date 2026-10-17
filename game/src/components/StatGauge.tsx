@@ -49,26 +49,26 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   const Icon = cfg.icon;
 
   return (
-    <div className="flex flex-col gap-1 px-2 select-none">
+    <div className="flex flex-col gap-1.5 px-2 select-none">
       {/* Label, Icon, and Numbers */}
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="flex items-center gap-1.5 font-extrabold tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={14} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
+        <span className="flex items-center gap-1.5 font-black tracking-wider uppercase text-[var(--color-ink)]">
+          <Icon size={16} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
           <span
-            className={`text-sm font-extrabold leading-none ${
-              isOverloaded ? 'text-rose-400 font-black animate-pulse' : cfg.textColor
+            className={`text-base font-black leading-none ${
+              isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor
             }`}
           >
             {value}
           </span>
-          <span className="text-[11px] text-[var(--color-ink-muted)] font-extrabold">
+          <span className="text-xs text-[var(--color-ink-muted)] font-extrabold">
             /{max}
           </span>
           {isOverloaded && (
-            <span className="text-[9px] font-black text-rose-400 bg-rose-500/20 px-1 py-0.5 rounded-xs leading-none">
+            <span className="text-[10px] font-black text-rose-400 bg-rose-500/20 px-1 py-0.5 rounded-xs leading-none">
               OVER
             </span>
           )}
@@ -76,7 +76,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             <motion.span
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`text-[11px] font-black ${
+              className={`text-xs font-black ${
                 delta > 0
                   ? 'text-[var(--color-understanding)]'
                   : 'text-[var(--color-stress)]'
@@ -95,7 +95,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           return (
             <div
               key={i}
-              className={`h-2 flex-1 rounded-[1px] transition-all duration-200 ${
+              className={`h-2.5 flex-1 rounded-[2px] transition-all duration-200 ${
                 isOverloaded
                   ? 'bg-rose-500 shadow-xs shadow-rose-500/50'
                   : isFilled

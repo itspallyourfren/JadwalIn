@@ -69,40 +69,40 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[920px]"
+        className="w-[1180px] max-w-[95vw] select-none"
       >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full"
+          className="w-full shadow-2xl"
           innerClassName="p-8 flex flex-col items-center gap-6"
         >
           {/* Header */}
           <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-1">
-              <Sparkles size={16} className="text-[var(--color-accent-amber)]" />
-              <span className="text-xs font-bold text-[var(--color-accent-amber)] uppercase tracking-widest">
+            <div className="flex items-center justify-center gap-2 mb-1.5">
+              <Sparkles size={20} className="text-[var(--color-accent-amber)]" />
+              <span className="text-sm font-black text-[var(--color-accent-amber)] uppercase tracking-widest">
                 EVALUASI SIKLUS GENAP · DRAFT KARTU
               </span>
             </div>
-            <h2 className="text-3xl font-black text-[var(--color-ink)]">
+            <h2 className="text-4xl font-black text-[var(--color-ink)]">
               PILIH 1 TEKNIK BELAJAR BARU
             </h2>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1">
+            <p className="text-sm text-[var(--color-ink-muted)] mt-1 font-medium">
               Perkuat rotasi deck teknikmu untuk menghadapi babak-babak mendatang.
             </p>
           </div>
 
           {/* 3 Card Options */}
-          <div className="flex gap-8 items-center justify-center my-2">
+          <div className="flex gap-10 items-center justify-center my-2">
             {draftOptions.map((card) => {
               const cardImg = getCardAsset(card.id);
 
               return (
-                <div key={card.id} className="flex flex-col items-center gap-3.5">
+                <div key={card.id} className="flex flex-col items-center gap-4">
                   <motion.div
                     whileHover={{ scale: 1.05, y: -6 }}
-                    className="w-52 aspect-[3/4] rounded-xl overflow-hidden shadow-2xl border border-white/20 hover:border-[var(--color-accent-amber)] cursor-pointer transition-all"
+                    className="w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 hover:border-[var(--color-accent-amber)] cursor-pointer transition-all"
                     onClick={() => handlePickCard(card.id)}
                   >
                     <img
@@ -121,8 +121,8 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                     <GlassPanel
                       shape="chevron"
                       tone="glass-accent"
-                      className="w-44 h-11 sheen"
-                      innerClassName="flex items-center justify-center text-xs font-black text-[var(--color-blue-abyss)] tracking-wider"
+                      className="w-56 h-13 sheen"
+                      innerClassName="flex items-center justify-center text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
                     >
                       AMBIL KARTU
                     </GlassPanel>
@@ -133,7 +133,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
           </div>
 
           {/* Skip Button */}
-          <div className="pt-2 border-t border-[var(--color-glass-edge-soft)] w-full flex justify-center">
+          <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] w-full flex justify-center">
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -143,8 +143,8 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
               <GlassPanel
                 shape="cutTR"
                 tone="glass"
-                className="w-52 h-10"
-                innerClassName="flex items-center justify-center text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
+                className="w-64 h-12"
+                innerClassName="flex items-center justify-center text-sm font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
               >
                 LEWATI DRAFT (SKIP)
               </GlassPanel>

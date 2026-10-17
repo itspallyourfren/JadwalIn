@@ -1,7 +1,7 @@
 // src/components/AcademicTranscriptPanel.tsx - Official Academic Transcript (KHS) & Task Completion Panel
 import React, { useMemo } from 'react';
 import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
-import { GlassPanel, shapeToClipPath } from './GlassPanel';
+import { GlassPanel } from './GlassPanel';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState, Grade } from '../data/types';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
@@ -59,54 +59,54 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
   }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks]);
 
   return (
-    <div className="relative z-10 grid grid-cols-2 gap-7 my-auto h-[530px] items-stretch">
+    <div className="relative z-10 grid grid-cols-2 gap-8 my-auto h-[580px] items-stretch">
       {/* KOLOM KIRI: Transkrip Mata Kuliah & Skor */}
       <GlassPanel
         shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-5 flex flex-col justify-between"
+        innerClassName="p-6 flex flex-col justify-between"
       >
-        <div className="space-y-3">
-          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between pr-6">
+        <div className="space-y-4">
+          <div className="border-b border-white/10 pb-3 flex items-center justify-between pr-6">
             <div>
-              <h4 className="font-black text-xs tracking-widest text-[var(--color-ink)] uppercase">
+              <h4 className="font-black text-sm tracking-widest text-[var(--color-ink)] uppercase">
                 KARTU HASIL STUDI (KHS) RESMI
               </h4>
-              <p className="text-xs text-[var(--color-ink-muted)] font-bold mt-0.5">
+              <p className="text-sm text-[var(--color-ink-muted)] font-bold mt-0.5">
                 Jadwal-In University of Arts & Tech
               </p>
             </div>
-            <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase bg-black/40 px-2 py-0.5 rounded border border-white/10">
+            <span className="text-xs font-bold text-[var(--color-ink-muted)] uppercase bg-black/40 px-2.5 py-1 rounded border border-white/10">
               DOC: KHS-2026/S1
             </span>
           </div>
 
           {/* GPA & Score Display Box */}
-          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
             <div>
-              <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
                 INDEKS PRESTASI KUMULATIF
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-5xl font-black tracking-tight text-[var(--color-blue-sky)] leading-none">
+                <span className="text-6xl font-black tracking-tight text-[var(--color-blue-sky)] leading-none">
                   {currentRun.finalGpa.toFixed(2)}
                 </span>
-                <span className="text-xs text-[var(--color-ink-muted)] font-bold">
+                <span className="text-sm text-[var(--color-ink-muted)] font-black">
                   / 4.00
                 </span>
               </div>
             </div>
 
             <div>
-              <span className="text-[11px] font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
                 TOTAL SKOR AKADEMIK
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
-                <span className="text-4xl font-black tracking-tight text-[var(--color-accent-amber)] leading-none">
+                <span className="text-5xl font-black tracking-tight text-[var(--color-accent-amber)] leading-none">
                   {currentRun.finalScore}
                 </span>
-                <span className="text-xs text-[var(--color-ink-muted)] font-bold">
+                <span className="text-sm text-[var(--color-ink-muted)] font-black">
                   pts
                 </span>
               </div>
@@ -115,20 +115,20 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
           {/* Course Breakdown Table */}
           <div>
-            <span className="text-xs font-bold text-[var(--color-ink-muted)] block mb-2 uppercase tracking-wider">
+            <span className="text-xs font-black text-[var(--color-ink-muted)] block mb-2.5 uppercase tracking-wider">
               TRANSKRIP NILAI MATA KULIAH:
             </span>
-            <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
               {characterCourses.map((c, idx) => (
                 <div
                   key={idx}
-                  className="p-2.5 bg-white/5 border border-white/10 rounded-lg flex items-center justify-between"
+                  className="p-3 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between"
                 >
                   <div className="truncate mr-3">
-                    <h5 className="font-extrabold text-xs text-white truncate">
+                    <h5 className="font-black text-sm text-white truncate">
                       {c.name}
                     </h5>
-                    <div className="flex items-center gap-2 mt-0.5 text-[11px] text-[var(--color-ink-muted)]">
+                    <div className="flex items-center gap-2 mt-1 text-xs text-[var(--color-ink-muted)] font-medium">
                       <span>{c.sks} SKS</span>
                       <span>•</span>
                       <span>Pemahaman: {c.understanding}/120</span>
@@ -137,7 +137,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div
-                      className={`w-8 h-8 rounded-lg border-2 flex items-center justify-center font-black text-xs shadow-md ${
+                      className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black text-sm shadow-md ${
                         GRADE_COLOR_MAP[c.grade] ?? GRADE_COLOR_MAP.C
                       }`}
                     >
@@ -150,7 +150,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           </div>
         </div>
 
-        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10 pl-5">
+        <div className="pt-2.5 text-xs text-[var(--color-ink-muted)] italic border-t border-white/10 pl-5">
           *Penilaian mata kuliah menggabungkan pemahaman materi dan penuntasan tugas terkait.
         </div>
       </GlassPanel>
@@ -160,24 +160,24 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
-        innerClassName="p-5 flex flex-col justify-between"
+        innerClassName="p-6 flex flex-col justify-between"
       >
-        <div className="space-y-3">
-          <div className="border-b border-white/10 pb-2.5 flex items-center justify-between pr-6">
-            <div className="flex items-center gap-2 text-[var(--color-accent-amber)]">
-              <GraduationCap size={18} />
-              <h4 className="font-black text-xs tracking-widest uppercase">
+        <div className="space-y-4">
+          <div className="border-b border-white/10 pb-3 flex items-center justify-between pr-6">
+            <div className="flex items-center gap-2.5 text-[var(--color-accent-amber)]">
+              <GraduationCap size={22} />
+              <h4 className="font-black text-sm tracking-widest uppercase">
                 STATUS KETUNTASAN TUGAS & SKRIPSI
               </h4>
             </div>
-            <span className="text-xs font-bold text-[var(--color-ink-muted)] bg-black/40 px-2 py-0.5 rounded border border-white/10">
+            <span className="text-xs font-black text-[var(--color-ink-muted)] bg-black/40 px-2.5 py-1 rounded border border-white/10">
               {currentRun.activeTasks.filter((t) => t.status === 'COMPLETED').length}/
               {currentRun.activeTasks.filter((t) => t.status !== 'QUEUED').length} Tuntas
             </span>
           </div>
 
           {/* Task List with Progress Bars & Grade Badges */}
-          <div className="max-h-[380px] overflow-y-auto space-y-2 pr-1">
+          <div className="max-h-[400px] overflow-y-auto space-y-2.5 pr-1">
             {currentRun.activeTasks
               .filter((t) => t.status !== 'QUEUED')
               .map((t) => {
@@ -200,34 +200,34 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                 return (
                   <div
                     key={t.id}
-                    className="p-3 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between text-xs"
+                    className="p-3.5 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between text-sm"
                   >
                     <div className="truncate mr-3 flex-1">
                       <div className="flex items-center gap-2 truncate">
                         {isCompleted ? (
                           <CheckCircle
-                            size={16}
+                            size={18}
                             className="text-[var(--color-understanding)] shrink-0"
                           />
                         ) : (
                           <XCircle
-                            size={16}
+                            size={18}
                             className="text-[var(--color-stress)] shrink-0"
                           />
                         )}
-                        <span className="font-extrabold text-white truncate text-xs">
+                        <span className="font-black text-white truncate text-sm">
                           {t.name}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-1 text-[11px] text-[var(--color-ink-muted)] font-medium">
+                      <div className="flex items-center gap-2 mt-1 text-xs text-[var(--color-ink-muted)] font-medium">
                         <span>{t.course}</span>
                         <span>•</span>
                         <span>Skala: {t.scale}</span>
                       </div>
 
                       {/* Mini Progress Bar */}
-                      <div className="w-full h-1.5 rounded-full bg-black/40 overflow-hidden border border-white/10 mt-1.5">
+                      <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden border border-white/10 mt-2">
                         <div
                           className={`h-full rounded-full transition-all ${
                             isCompleted
@@ -240,11 +240,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[11px] font-bold text-[var(--color-ink-muted)]">
+                      <span className="text-xs font-bold text-[var(--color-ink-muted)]">
                         {t.progress}/{t.targetProgress}
                       </span>
                       <div
-                        className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-xs shadow-md ${
+                        className={`w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-sm shadow-md ${
                           GRADE_COLOR_MAP[grade] ?? GRADE_COLOR_MAP.E
                         }`}
                       >
@@ -258,7 +258,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           </div>
         </div>
 
-        <div className="pt-2 text-[11px] text-[var(--color-ink-muted)] italic border-t border-white/10">
+        <div className="pt-2.5 text-xs text-[var(--color-ink-muted)] italic border-t border-white/10">
           *Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.
         </div>
       </GlassPanel>

@@ -141,22 +141,22 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
       {/* 2. Text Content Area */}
       <div
         className={`relative z-10 h-full flex flex-col justify-between pointer-events-none ${isHero
-            ? 'p-5 pr-32'
+            ? 'p-6 pr-36'
             : theme === 'cyan'
-              ? 'p-3.5 pr-18'
-              : 'p-4 pr-22'
+              ? 'p-4.5 pr-22'
+              : 'p-5 pr-26'
           }`}
       >
         <div>
           {/* Index & Badge */}
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className={`inline-flex items-center px-2 py-0.5 text-[11px] font-black tracking-widest rounded border backdrop-blur-sm ${t.indexBadge}`}
+              className={`inline-flex items-center px-2.5 py-0.5 text-xs font-black tracking-widest rounded border backdrop-blur-sm ${t.indexBadge}`}
             >
               [{index}]
             </span>
             {isHero && (
-              <span className="text-[11px] font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
+              <span className="text-xs font-extrabold tracking-wider px-2 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
                 HERO CTA
               </span>
             )}
@@ -164,7 +164,7 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
           {/* Title */}
           <h3
-            className={`font-black tracking-wide leading-tight text-white ${isHero ? 'text-lg' : 'text-sm'
+            className={`font-black tracking-wide leading-tight text-white ${isHero ? 'text-xl' : 'text-base'
               } drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
           >
             {title}
@@ -172,16 +172,16 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
           {/* Subtitle */}
           <p
-            className={`text-xs font-semibold tracking-normal mt-1 leading-snug ${t.subtitleColor}`}
+            className={`text-sm font-semibold tracking-normal mt-1.5 leading-snug ${t.subtitleColor}`}
           >
             {subtitle}
           </p>
         </div>
 
         {/* Action Prompt */}
-        <div className="flex items-center gap-1 text-[11px] font-bold text-white/70 group-hover:text-white transition-colors">
-          <span className="text-[11px]">▶</span>
-          <span className="tracking-wider uppercase text-[11px]">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-white/70 group-hover:text-white transition-colors">
+          <span className="text-xs">▶</span>
+          <span className="tracking-wider uppercase text-xs">
             {isHero ? 'Mulai Sekarang' : 'Akses'}
           </span>
         </div>
@@ -201,8 +201,8 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
           tap: { scale: 0.98, y: 0 },
         }}
         className={`absolute bottom-0 pointer-events-none z-20 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.4)] ${isHero
-            ? 'right-2 h-[210px]'
-            : 'right-[-2px] h-[195px]'
+            ? 'right-2 h-[235px]'
+            : 'right-[-2px] h-[215px]'
           }`}
       />
     </motion.button>
@@ -327,18 +327,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </motion.div>
 
       {/* LAYER 3: Manga/Polaroid Puzzle Collage Menu Cluster (Right Side) */}
-      <div className="absolute right-9 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3 w-[552px] select-none group/cluster">
+      <div className="absolute right-10 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
+        <div className="relative z-20 flex flex-col gap-3.5 w-[640px] select-none group/cluster">
           {/* Header Label Menu (Kecil & Bersih ala Anime) */}
-          <div className="flex items-center gap-2 pl-2 mb-0.5">
-            <span className="text-sm font-black tracking-widest text-cyan-300 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+          <div className="flex items-center gap-2.5 pl-2 mb-0.5">
+            <span className="text-base font-black tracking-widest text-cyan-300 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
               ACADEMIC TERMINAL
             </span>
             <div className="h-0.5 flex-1 bg-gradient-to-r from-cyan-400/60 to-transparent" />
           </div>
 
           {/* BARIS ATAS: [01] Mulai Semester (Hero) & [02] Arsip & Galeri */}
-          <div className="flex gap-3 items-end">
+          <div className="flex gap-3.5 items-end">
             {hasActiveRun ? (
               <PuzzleCardButton
                 index="01"
@@ -347,7 +347,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 imageSrc="/assets/menu/btn_continue.webp"
                 theme="amber"
                 isHero={true}
-                className="w-[325px] h-[175px] -rotate-[1deg]"
+                className="w-[380px] h-[200px] -rotate-[1deg]"
                 onClick={onResumeRun}
               />
             ) : (
@@ -358,7 +358,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 imageSrc="/assets/menu/btn_start.webp"
                 theme="amber"
                 isHero={true}
-                className="w-[325px] h-[175px] -rotate-[1deg]"
+                className="w-[380px] h-[200px] -rotate-[1deg]"
                 onClick={onStartNewRun}
               />
             )}
@@ -369,20 +369,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               subtitle="Transkrip & Riwayat"
               imageSrc="/assets/menu/btn_archive.webp"
               theme="cyan"
-              className="w-[215px] h-[175px] rotate-[1.2deg]"
+              className="w-[245px] h-[200px] rotate-[1.2deg]"
               onClick={() => setShowGallery(true)}
             />
           </div>
 
           {/* BARIS BAWAH: [03] Cara Bermain & [04] Pengaturan */}
-          <div className="flex gap-3 items-start mt-1">
+          <div className="flex gap-3.5 items-start mt-1">
             <PuzzleCardButton
               index="03"
               title="CARA BERMAIN"
               subtitle="Panduan Mahasiswa"
               imageSrc="/assets/menu/btn_tutorial.webp"
               theme="emerald"
-              className="w-[270px] h-[165px] rotate-[1deg]"
+              className="w-[314px] h-[190px] rotate-[1deg]"
               onClick={() => setShowGuideChoice(true)}
             />
 
@@ -392,17 +392,17 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               subtitle="Audio & Ambience"
               imageSrc="/assets/menu/btn_setting.webp"
               theme="purple"
-              className="w-[270px] h-[165px] -rotate-[1.2deg]"
+              className="w-[314px] h-[190px] -rotate-[1.2deg]"
               onClick={() => setShowSettings(true)}
             />
           </div>
         </div>
       </div>
 
-      {/* Pojok Bawah Kanan: Info Ending Terbuka (Kecil, Ink-Muted) */}
-      <div className="absolute right-14 bottom-6 z-30 pointer-events-none flex items-center gap-3 text-xs text-[var(--color-ink-muted)] font-bold">
+      {/* Pojok Bawah Kanan: Info Ending Terbuka (Ink-Muted) */}
+      <div className="absolute right-14 bottom-6 z-30 pointer-events-none flex items-center gap-3 text-sm text-[var(--color-ink-muted)] font-bold">
         <span>Ending Terbuka:</span>
-        <span className="text-sm font-extrabold text-[var(--color-accent-amber)]">
+        <span className="text-base font-black text-[var(--color-accent-amber)]">
           {archive?.unlockedEndings?.length ?? 0} / 10
         </span>
       </div>

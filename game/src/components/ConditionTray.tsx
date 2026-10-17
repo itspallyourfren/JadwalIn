@@ -139,31 +139,31 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
             key={item.key}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey(null)}
-            className={`relative w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer transition-transform hover:scale-110 ${item.meta.colorClass}`}
+            className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-110 ${item.meta.colorClass}`}
           >
-            <Icon size={16} />
+            <Icon size={20} />
 
             {item.turns > 0 && (
-              <span className="absolute -bottom-1 -right-1 px-1 bg-black/90 border border-white/20 rounded-full text-[9px] font-black text-[var(--color-accent-amber)] leading-none">
+              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-black/90 border border-white/20 rounded-full text-[10px] font-black text-[var(--color-accent-amber)] leading-none">
                 {item.turns}
               </span>
             )}
 
             {/* GlassPanel Popover Tooltip (Appears to the LEFT of cursor/icon with z-50) */}
             {hoveredKey === item.key && (
-              <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-64 pointer-events-none text-left select-none">
+              <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-80 pointer-events-none text-left select-none">
                 <GlassPanel
                   shape="cutTR"
                   tone="glass-strong"
                   className="w-full shadow-2xl border border-sky-400/40"
-                  innerClassName="p-3.5 space-y-1.5"
+                  innerClassName="p-4 space-y-2"
                 >
-                  <div className="flex items-center justify-between border-b border-white/15 pb-1">
-                    <span className="font-black text-xs text-white">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
+                    <span className="font-black text-sm text-white">
                       {item.meta.title}
                     </span>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[11px] font-black tracking-wider uppercase ${
+                      className={`px-2 py-0.5 rounded text-xs font-black tracking-wider uppercase ${
                         item.meta.type === 'BUFF'
                           ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-300'
                           : 'bg-rose-500/25 border border-rose-400/50 text-rose-300'
@@ -172,7 +172,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
                       {item.meta.type}
                     </span>
                   </div>
-                  <p className="text-[11px] text-sky-100 font-medium leading-relaxed">
+                  <p className="text-xs text-sky-100 font-medium leading-relaxed">
                     {item.meta.desc}
                   </p>
                 </GlassPanel>

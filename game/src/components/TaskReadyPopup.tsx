@@ -70,7 +70,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
       id="tutorial-task-ready-popup"
       className={`fixed top-6 left-1/2 -translate-x-1/2 ${
         isTutorialMode ? 'z-[50000]' : 'z-[110]'
-      } w-full max-w-lg px-4 pointer-events-none select-none`}
+      } w-full max-w-3xl px-4 pointer-events-none select-none`}
     >
       <AnimatePresence>
         <motion.div
@@ -84,33 +84,33 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
           <GlassPanel
             shape="cutBoth"
             tone="glass-strong"
-            className="w-full shadow-[0_16px_50px_rgba(0,0,0,0.7),0_0_35px_rgba(16,185,129,0.35)] border border-emerald-400/50 relative overflow-hidden"
-            innerClassName="p-4 flex flex-col gap-2.5 relative text-white"
+            className="w-full shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(16,185,129,0.4)] border border-emerald-400/60 relative overflow-hidden"
+            innerClassName="p-6 flex flex-col gap-3.5 relative text-white"
           >
             {/* Ambient Aura Background */}
-            <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-teal-500/15 blur-2xl pointer-events-none" />
+            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-emerald-500/25 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-teal-500/20 blur-2xl pointer-events-none" />
 
             {/* Top Row: Icon, Badges, Title & Close Button */}
-            <div className="flex items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/30 via-teal-600/20 to-sky-500/10 border border-emerald-400/50 shadow-[0_0_15px_rgba(52,211,153,0.3)] flex items-center justify-center text-emerald-300 relative shrink-0">
-                  <div className="absolute -top-1 -right-1">
-                    <Sparkles size={13} className="text-amber-300 animate-pulse" />
+            <div className="flex items-center justify-between gap-4 relative z-10">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/35 via-teal-600/25 to-sky-500/15 border border-emerald-400/60 shadow-[0_0_20px_rgba(52,211,153,0.35)] flex items-center justify-center text-emerald-300 relative shrink-0">
+                  <div className="absolute -top-1.5 -right-1.5">
+                    <Sparkles size={16} className="text-amber-300 animate-pulse" />
                   </div>
-                  <CheckCircle2 size={20} />
+                  <CheckCircle2 size={26} />
                 </div>
 
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded border border-emerald-500/40">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-300 bg-emerald-950/90 px-3 py-1 rounded border border-emerald-500/50">
                       TUGAS SIAP DIKUMPULKAN
                     </span>
-                    <span className="text-[11px] text-emerald-200/80 font-bold">
+                    <span className="text-xs text-emerald-200/90 font-extrabold">
                       {isClutch ? '★ 85% Clutch' : '✓ Target Selesai'}
                     </span>
                   </div>
-                  <h3 className="text-base font-black text-white tracking-wide mt-0.5 leading-snug">
+                  <h3 className="text-2xl font-black text-white tracking-wide mt-1 leading-snug">
                     {task.name}
                   </h3>
                 </div>
@@ -119,24 +119,24 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
               {!isTutorialMode && (
                 <button
                   onClick={onClose}
-                  className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/70 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                  className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-white/70 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
                   title="Tutup notifikasi (Esc)"
                 >
-                  <X size={15} />
+                  <X size={18} />
                 </button>
               )}
             </div>
 
             {/* Meta Row: Course, Scale, Progress */}
-            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#041624]/70 border border-emerald-500/30 text-xs relative z-10">
-              <div className="flex items-center gap-2">
-                <BookOpen size={13} className="text-sky-300" />
-                <span className="text-sky-200 font-extrabold">{task.course}</span>
+            <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#041624]/80 border border-emerald-500/40 text-sm relative z-10">
+              <div className="flex items-center gap-2.5">
+                <BookOpen size={16} className="text-sky-300" />
+                <span className="text-sky-100 font-extrabold text-base">{task.course}</span>
                 <span className="text-slate-400">·</span>
                 <span className="text-amber-300 font-bold">Skala {task.scale}</span>
               </div>
-              <div className="flex items-center gap-1.5 font-black text-emerald-300">
-                <Clock size={13} />
+              <div className="flex items-center gap-2 font-black text-emerald-300 text-base">
+                <Clock size={16} />
                 <span>
                   Progres: {task.progress}/{task.targetProgress} ({percent}%)
                 </span>
@@ -144,16 +144,16 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
             </div>
 
             {/* Actions Bar */}
-            <div className="flex items-center justify-between gap-2.5 pt-1 relative z-10">
-              <span className="text-[11px] text-slate-300 font-semibold leading-tight">
+            <div className="flex items-center justify-between gap-3 pt-1 relative z-10">
+              <span className="text-sm text-slate-200 font-semibold leading-relaxed">
                 Bisa dikumpulkan sekarang atau nanti lewat Dossier/Pinned.
               </span>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
                 {!isTutorialMode && (
                   <button
                     onClick={onClose}
-                    className="px-3 py-1.5 rounded text-xs font-black uppercase tracking-wider text-white/70 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl text-sm font-black uppercase tracking-wider text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors cursor-pointer"
                   >
                     Nanti Saja
                   </button>
@@ -164,9 +164,9 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                     soundManager.playSfx('click');
                     onTurnIn(task);
                   }}
-                  className="px-4 py-1.5 rounded bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg flex items-center gap-2 transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                 >
-                  <Sparkles size={13} />
+                  <Sparkles size={16} />
                   <span>Kumpulkan Sekarang</span>
                 </button>
               </div>
@@ -174,14 +174,14 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
 
             {/* Auto-Dismiss Progress Bar (hidden in tutorial mode) */}
             {!isTutorialMode && (
-              <div className="flex flex-col gap-1 relative z-10 pt-1 mt-0.5">
-                <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+              <div className="flex flex-col gap-1.5 relative z-10 pt-1 mt-0.5">
+                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-75 ease-linear"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium">
+                <div className="flex items-center justify-between text-xs text-slate-300 font-medium">
                   <span>Otomatis ditutup dalam beberapa detik</span>
                   <span>Tekan Esc / Nanti Saja untuk menutup</span>
                 </div>

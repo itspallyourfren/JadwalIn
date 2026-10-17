@@ -99,43 +99,43 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[880px] select-none"
+        className="w-[1180px] max-w-[95vw] select-none"
       >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
           className="w-full shadow-2xl"
-          innerClassName="p-7 flex flex-col gap-5 text-white"
+          innerClassName="p-8 flex flex-col gap-6 text-white"
         >
           {/* 1. Header Banner */}
-          <div className="flex items-center justify-between border-b border-white/15 pb-3">
+          <div className="flex items-center justify-between border-b border-white/15 pb-4">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-[11px] font-black tracking-widest text-amber-300 uppercase">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="px-2.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-xs font-black tracking-widest text-amber-300 uppercase">
                   DILEMA KEHIDUPAN KAMPUS · {event.id}
                 </span>
                 <span className="text-slate-400 text-xs">·</span>
-                <span className="text-[11px] text-sky-300 font-bold">
+                <span className="text-xs text-sky-300 font-extrabold">
                   Siklus {currentRun.cycle}/16
                 </span>
               </div>
-              <h2 className="text-2xl font-black text-white tracking-wide">
+              <h2 className="text-3xl font-black text-white tracking-wide">
                 {event.title}
               </h2>
             </div>
 
             <div className="text-right">
-              <span className="px-3 py-1 rounded-lg bg-sky-950/80 border border-sky-400/40 text-[11px] font-black text-sky-300 uppercase tracking-wider block">
+              <span className="px-3.5 py-1.5 rounded-lg bg-sky-950/80 border border-sky-400/40 text-xs font-black text-sky-300 uppercase tracking-wider block">
                 Fase: {currentRun.phase.toUpperCase()}
               </span>
             </div>
           </div>
 
           {/* 2. Visual Novel Dialogue Area */}
-          <div className="flex items-start gap-4 bg-[#030d24]/85 border border-sky-400/30 rounded-2xl p-4 shadow-inner relative">
+          <div className="flex items-center gap-5 bg-[#030d24]/90 border border-sky-400/40 rounded-2xl p-5 shadow-inner relative">
             {/* Character Avatar Portrait */}
             <div className="relative shrink-0">
-              <div className="w-20 h-20 rounded-xl overflow-hidden border-2 border-sky-400/50 shadow-md">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-lg">
                 <img
                   src={charAsset.avatar}
                   alt={charAsset.name}
@@ -143,7 +143,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border border-black flex items-center justify-center text-[9px] font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-black flex items-center justify-center text-[10px] font-bold text-white shadow"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -151,21 +151,21 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             </div>
 
             {/* Narrative Text */}
-            <div className="flex-1 pr-6 flex flex-col justify-center min-h-[80px]">
-              <span className="text-[11px] font-black text-amber-300 uppercase tracking-widest block mb-1">
+            <div className="flex-1 pr-8 flex flex-col justify-center min-h-[90px]">
+              <span className="text-xs font-black text-amber-300 uppercase tracking-widest block mb-1">
                 {charAsset.name} berkata:
               </span>
-              <p className="text-xs text-sky-100/90 leading-relaxed italic font-medium">
+              <p className="text-base text-sky-100 font-medium leading-relaxed italic">
                 "{event.narrative}"
               </p>
             </div>
 
             {/* Decorative Quote Icon */}
-            <MessageSquareQuote size={24} className="text-sky-400/25 absolute top-3 right-3 pointer-events-none" />
+            <MessageSquareQuote size={28} className="text-sky-400/30 absolute top-4 right-4 pointer-events-none" />
           </div>
 
           {/* 3. Decision Choices (Two Large Tactile Crystal Cards) */}
-          <div className="grid grid-cols-2 gap-4 pt-1">
+          <div className="grid grid-cols-2 gap-5 pt-1">
             {/* OPSI A */}
             <motion.div
               whileHover={{ scale: 1.02, y: -2 }}
@@ -177,27 +177,27 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                 shape="cutTR"
                 tone="glass"
                 className="h-full group-hover:border-amber-400/80 transition-all duration-200"
-                innerClassName="p-4 flex flex-col justify-between gap-3 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
+                innerClassName="p-5 flex flex-col justify-between gap-4 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
                       OPSI A
                     </span>
-                    <span className="text-[11px] text-slate-400 font-bold group-hover:text-amber-200 transition-colors">
+                    <span className="text-xs text-slate-400 font-bold group-hover:text-amber-200 transition-colors">
                       Pilihan Keputusan
                     </span>
                   </div>
-                  <h4 className="font-black text-sm text-white group-hover:text-amber-200 transition-colors mt-1.5 leading-snug">
+                  <h4 className="font-black text-lg text-white group-hover:text-amber-200 transition-colors mt-2 leading-snug">
                     {event.choiceA.label || event.choiceA.text}
                   </h4>
                 </div>
 
                 <div>
                   {renderDeltaBadges(event.choiceA)}
-                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-black text-amber-300 group-hover:text-amber-200">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-sm font-black text-amber-300 group-hover:text-amber-200">
                     <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
+                    <CheckCircle2 size={18} />
                   </div>
                 </div>
               </GlassPanel>
@@ -214,27 +214,27 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                 shape="cutBoth"
                 tone="glass"
                 className="h-full group-hover:border-sky-400/80 transition-all duration-200"
-                innerClassName="p-4 flex flex-col justify-between gap-3 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
+                innerClassName="p-5 flex flex-col justify-between gap-4 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-black text-[11px] uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="px-2.5 py-1 rounded bg-sky-400 text-slate-950 font-black text-xs uppercase tracking-wider">
                       OPSI B
                     </span>
-                    <span className="text-[11px] text-slate-400 font-bold group-hover:text-sky-200 transition-colors">
+                    <span className="text-xs text-slate-400 font-bold group-hover:text-sky-200 transition-colors">
                       Pilihan Keputusan
                     </span>
                   </div>
-                  <h4 className="font-black text-sm text-white group-hover:text-sky-200 transition-colors mt-1.5 leading-snug">
+                  <h4 className="font-black text-lg text-white group-hover:text-sky-200 transition-colors mt-2 leading-snug">
                     {event.choiceB.label || event.choiceB.text}
                   </h4>
                 </div>
 
                 <div>
                   {renderDeltaBadges(event.choiceB)}
-                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs font-black text-sky-300 group-hover:text-sky-200">
+                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-sm font-black text-sky-300 group-hover:text-sky-200">
                     <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
+                    <CheckCircle2 size={18} />
                   </div>
                 </div>
               </GlassPanel>

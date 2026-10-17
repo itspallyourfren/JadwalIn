@@ -278,30 +278,30 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                 }
               }}
               disabled={isTutorialMode || run.rerollsLeft <= 0}
-              className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${!isTutorialMode && run.rerollsLeft > 0
+              className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${!isTutorialMode && run.rerollsLeft > 0
                 ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
                 : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
                 }`}
               title={isTutorialMode ? 'Reroll dinonaktifkan dalam tutorial' : 'Kocok ulang kartu di tangan'}
             >
-              <RotateCcw size={22} className="text-sky-300" />
+              <RotateCcw size={26} className="text-sky-300" />
             </motion.button>
-            <span className="text-[11px] font-black uppercase tracking-wider text-white mt-1.5 leading-none">
+            <span className="text-xs font-black uppercase tracking-wider text-white mt-1.5 leading-none">
               Reroll
             </span>
-            <span className="text-[11px] font-extrabold text-sky-300 leading-none mt-1">
+            <span className="text-xs font-black text-sky-300 leading-none mt-1">
               {run.rerollsLeft}/2 Kuota
             </span>
           </div>
 
-          {/* EXECUTE (Center Hero: Fixed w-80 h-14 with 2-line layout & absolute icon) */}
+          {/* EXECUTE (Center Hero: Fixed w-96 h-18 with 2-line layout & absolute icon) */}
           <div id="tutorial-execute-button" className="flex flex-col items-center">
             <motion.button
               whileHover={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.03 } : {}}
               whileTap={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
               onClick={handleExecute}
               disabled={isTutorialMode && selectedCardId !== 'TEK_01'}
-              className={`w-80 h-14 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-6 transition-all select-none relative overflow-hidden ${isTutorialMode && selectedCardId !== 'TEK_01'
+              className={`w-96 h-18 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-7 transition-all select-none relative overflow-hidden ${isTutorialMode && selectedCardId !== 'TEK_01'
                 ? 'opacity-40 grayscale cursor-not-allowed'
                 : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
                 }`}
@@ -309,21 +309,21 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               {/* Specular Sheen Top Line */}
               <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
 
-              <span className="text-[11px] uppercase tracking-widest font-black text-amber-950/80 leading-tight">
+              <span className="text-xs uppercase tracking-widest font-black text-amber-950/80 leading-tight">
                 {selectedCard || isRestSelected ? 'AKSI TERPILIH' : 'AKSI DEFAULT'}
               </span>
-              <span className="text-sm font-black text-slate-950 truncate max-w-[210px] leading-tight mt-0.5">
+              <span className="text-base font-black text-slate-950 truncate max-w-[280px] leading-tight mt-0.5">
                 {selectedCard
                   ? selectedCard.name.toUpperCase()
                   : isRestSelected
                     ? 'ISTIRAHAT CEPAT'
                     : 'LEWATI BABAK INI'}
               </span>
-              <div className="absolute right-5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/20 border border-amber-950/20 flex items-center justify-center text-slate-950">
+              <div className="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/20 border border-amber-950/20 flex items-center justify-center text-slate-950">
                 {selectedCard || isRestSelected ? (
-                  <Check size={18} className="stroke-[3]" />
+                  <Check size={22} className="stroke-[3]" />
                 ) : (
-                  <Play size={16} fill="currentColor" />
+                  <Play size={20} fill="currentColor" />
                 )}
               </div>
             </motion.button>
@@ -340,10 +340,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                       setSelectedCardId(null);
                       setIsRestSelected(false);
                     }}
-                    className="flex items-center gap-1.5 text-xs font-black text-rose-300 hover:text-rose-100 cursor-pointer transition-all px-2.5 py-0.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 select-none shadow-sm"
+                    className="flex items-center gap-1.5 text-xs font-black text-rose-300 hover:text-rose-100 cursor-pointer transition-all px-3 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 select-none shadow-sm"
                     title="Batalkan pilihan aksi ini (ESC)"
                   >
-                    <RotateCcw size={12} className="stroke-[3]" />
+                    <RotateCcw size={14} className="stroke-[3]" />
                     <span>Batal Pilih (Esc)</span>
                   </motion.button>
                 )}
@@ -368,7 +368,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                       setIsRestSelected(!isRestSelected);
                       setSelectedCardId(null);
                     }}
-                    className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${isRestDisabled
+                    className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${isRestDisabled
                       ? 'bg-slate-900 border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
                       : isRestSelected
                         ? 'bg-gradient-to-b from-[#4a300a] to-[#261503] border-2 border-amber-400 ring-4 ring-amber-400/40 shadow-[0_0_25px_rgba(251,191,36,0.4)] text-amber-300 cursor-pointer'
@@ -377,12 +377,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                     title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat cepat (Time Blocking aktif: efisiensi pemulihan -50%)' : 'Istirahat cepat untuk memulihkan energi dan joy'}
                   >
                     <Coffee
-                      size={22}
+                      size={26}
                       className={isRestSelected && !isRestDisabled ? 'text-amber-300 scale-110' : 'text-emerald-300'}
                     />
                   </motion.button>
                   <span
-                    className={`text-[11px] font-black uppercase tracking-wider mt-1.5 leading-none ${isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
+                    className={`text-xs font-black uppercase tracking-wider mt-1.5 leading-none ${isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
                       }`}
                   >
                     Istirahat

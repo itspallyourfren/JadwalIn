@@ -1,348 +1,186 @@
 /**
- * Jadwal-In! — Google Form & Auto-Parser Generator (Pelatihan Regulasi Diri MAPS-15 UAS)
+ * Jadwal-In! — Google Form & Auto-Parser Generator (Lengkap 4 Level Kirkpatrick)
  * 
- * SOLUSI ANTI-ERROR FORMULA:
- * Menggunakan pemrosesan JavaScript murni (Pure Apps Script Engine) yang 100% kebal
- * dari masalah bahasa / regional setting (titik vs koma, koma vs titik-koma).
- * Nilai angka langsung dihitung dan ditulis bersih ke dalam sel tanpa rumus bermasalah!
+ * MENGAKOMODASI SELURUH TAHAPAN EVALUASI 90 MENIT (DOK-03):
+ * 1. CHECK-IN AWAL (Menit 00-10): Kondisi emosi, tingkat stres, dan kebiasaan menunda sebelum simulasi.
+ * 2. RUN #1 BASELINE (Menit 30-40): Submit kode rapor telemetri pra-intervensi.
+ * 3. RUN #2 EVALUASI AKHIR (Menit 70-75): Submit kode rapor telemetri pasca-intervensi.
+ * 4. KUESIONER LEVEL 1 KEPUASAN (Menit 85-90): 8 aitem Skala Likert 1-5 (muncul otomatis saat Run #2).
  * 
- * CARA PAKAI DI SPREADSHEET KAMU:
- * 1. Di Google Sheets kamu (yang saat ini menampilkan #ERROR!):
- *    Klik menu: Ekstensi ➔ Apps Script
- * 2. Hapus seluruh isi lama, lalu PASTE SELURUH KODE DI BAWAH INI.
- * 3. Klik tombol Save (Ctrl+S).
- * 4. Pastikan fungsi terpilih adalah: `prosesSemuaData`, lalu klik "▷ Run".
- * 5. Buka kembali tab Google Sheets kamu: Seluruh #ERROR! langsung hilang dan berganti
- *    menjadi tabel data bersih, rapi, dan terhitung otomatis!
- * 6. (Ada menu baru "🎮 Jadwal-In" di menu bar atas untuk update 1-klik kapan saja).
+ * SEMUANYA DALAM 1 LINK GOOGLE FORM YANG SAMA (Bercabang otomatis tanpa bikin bingung).
+ * 
+ * CARA PAKAI:
+ * 1. Buka https://script.google.com
+ * 2. Buat Project Baru (atau buka project yang tadi), hapus isinya dan PASTE KODE INI.
+ * 3. Pilih fungsi: `buatFormDanSpreadsheetLengkap`, lalu klik "▷ Run".
+ * 4. Link Google Form baru yang sudah memuat 8 aitem & check-in awal akan langsung muncul di Execution Log!
  */
 
-// =========================================================================
-// 1. MENU KHUSUS DI GOOGLE SHEETS
-// =========================================================================
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu("🎮 Jadwal-In")
-    .addItem("🔄 Perbarui Rekap & Analisis", "prosesSemuaData")
-    .addSeparator()
-    .addItem("🧪 Masukkan Contoh Data Simulasi", "isiContohDataSimulasi")
-    .addToUi();
-}
+function buatFormDanSpreadsheetLengkap() {
+  const formTitle = "Evaluasi Pelatihan Regulasi Diri & Anti-Prokrastinasi Jadwal-In! (UAS Psikologi UPI)";
+  const formDescription = 
+    "Selamat datang di instrumen evaluasi pelatihan Jadwal-In!\n\n" +
+    "Formulir ini digunakan dalam 3 tahapan selama 90 menit:\n" +
+    "• Menit 05: Check-in kondisi & beban emosional awal\n" +
+    "• Menit 40: Submit Kode Rapor Run #1 (Baseline)\n" +
+    "• Menit 75: Submit Kode Rapor Run #2 + Kuesioner Kepuasan Pelatihan (Level 1)\n\n" +
+    "Cukup pilih tahapan yang sedang berlangsung di bawah ini.";
 
-// =========================================================================
-// 2. MESIN PENGURAI DATA UTAMA (PURE APPS SCRIPT PARSER)
-// =========================================================================
-function prosesSemuaData() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  
-  // 1. Ambil data respon formulir
-  let respSheet = ss.getSheetByName("Jawaban Formulir 1") || ss.getSheetByName("Form Responses 1") || ss.getSheets()[0];
-  const lastRow = respSheet.getLastRow();
-  
-  const rawRows = lastRow >= 2 ? respSheet.getRange(2, 1, lastRow - 1, 5).getValues() : [];
+  const form = FormApp.create(formTitle);
+  form.setDescription(formDescription);
+  form.setIsQuiz(false);
+  form.setCollectEmail(false);
+  form.setAllowResponseEdits(false);
 
-  // 2. Siapkan Tab DATA_TERURAI_OTOMATIS
-  let parseSheet = ss.getSheetByName("DATA_TERURAI_OTOMATIS") || ss.insertSheet("DATA_TERURAI_OTOMATIS");
-  parseSheet.clear();
-  
-  const parseHeaders = [
-    "No", "Timestamp", "Kelompok_Input", "Sesi_Run",
-    "Kelompok_ID", "Run_No", "Karakter", "IPK", "Skor_Game",
-    "LO1_Inisiasi", "LO2_ManajemenWaktu", "LO3_FokusPersistence", "Skor_Komposit",
-    "Rata2_Latensi_dtk", "Persen_Impulsif", "Persen_Ragu",
-    "Latensi_Ch1", "Latensi_Ch2", "Latensi_Ch3", "Latensi_Ch4",
-    "Rasio_Aksi", "Top_Kartu", "Tag_Kategori", "Ganti_Tugas_x", "Arketipe", "Catatan_Refleksi"
-  ];
-  parseSheet.getRange(1, 1, 1, parseHeaders.length).setValues([parseHeaders])
-    .setFontWeight("bold").setBackground("#0b2559").setFontColor("#ffffff");
-  parseSheet.setFrozenRows(1);
-
-  // Struktur penyimpanan data terstruktur per kelompok
-  // groupData["01"][1] = data run 1, groupData["01"][2] = data run 2
-  const groupData = {};
+  // =========================================================================
+  // HALAMAN 1: IDENTITAS & PEMILIHAN TAHAPAN SESI
+  // =========================================================================
+  const groupChoices = [];
   for (let i = 1; i <= 12; i++) {
-    const code = i < 10 ? "0" + i : "" + i;
-    groupData[code] = { 1: null, 2: null };
+    groupChoices.push("Kelompok " + (i < 10 ? "0" + i : i));
   }
+  
+  form.addListItem()
+    .setTitle("1. Nomor Kelompok")
+    .setHelpText("Pilih identitas kelompok kalian.")
+    .setChoiceValues(groupChoices)
+    .setRequired(true);
 
-  const parsedOutputRows = [];
+  // Buat halaman/section untuk masing-masing alur
+  const secCheckIn = form.addPageBreakItem().setTitle("Tahap 1: Check-In Kondisi & Beban Emosional Awal (Menit 05)");
+  const secRun1 = form.addPageBreakItem().setTitle("Tahap 2: Submit Kode Rapor Run #1 Baseline (Menit 40)");
+  const secRun2 = form.addPageBreakItem().setTitle("Tahap 3: Submit Kode Rapor Run #2 & Evaluasi Pelatihan (Menit 75)");
 
-  for (let i = 0; i < rawRows.length; i++) {
-    const row = rawRows[i];
-    const timestamp = row[0];
-    const groupInput = String(row[1] || "");
-    const sessionInput = String(row[2] || "");
-    const rawCode = String(row[3] || "").trim();
-    const notes = String(row[4] || "");
+  // Pertanyaan percabangan di Halaman 1
+  const sessionItem = form.addMultipleChoiceItem();
+  sessionItem.setTitle("2. Tahapan Sesi yang Sedang Dijalani")
+    .setHelpText("Pilih kegiatan yang sedang berlangsung di kelas saat ini.")
+    .setChoices([
+      sessionItem.createChoice("Sesi Pembukaan: Check-In Kondisi Awal (Menit 00-10)", secCheckIn),
+      sessionItem.createChoice("Selesai Main Run #1: Kirim Kode Rapor Baseline (Menit 30-40)", secRun1),
+      sessionItem.createChoice("Selesai Main Run #2: Kirim Kode Rapor & Evaluasi Akhir (Menit 70-85)", secRun2)
+    ])
+    .setRequired(true);
 
-    if (!rawCode || !rawCode.startsWith("JADWALIN-V2")) {
-      continue;
-    }
+  // Pindahkan letak pertanyaan percabangan agar berada di Halaman 1 (sebelum page break pertama)
+  form.moveItem(sessionItem.getIndex(), 1);
 
-    // Parsing token tanda pipa (|)
-    const tokens = {};
-    const parts = rawCode.split("|");
-    for (let p = 1; p < parts.length; p++) {
-      const colonIdx = parts[p].indexOf(":");
-      if (colonIdx > -1) {
-        const k = parts[p].slice(0, colonIdx);
-        const v = parts[p].slice(colonIdx + 1);
-        tokens[k] = v;
-      }
-    }
+  // =========================================================================
+  // HALAMAN 2: CHECK-IN KONDISI & BEBAN EMOSIONAL AWAL (Menit 00-10)
+  // =========================================================================
+  secCheckIn.setHelpText(
+    "Jawablah 3 pertanyaan singkat ini sesuai kondisi nyata yang kamu rasakan menghadapi tugas perkuliahan belakangan ini."
+  );
 
-    const kelId = tokens["KEL"] || (groupInput.replace(/[^0-9]/g, "").padStart(2, "0")) || "01";
-    const runNo = parseInt(tokens["R"] || (sessionInput.includes("Run #2") ? "2" : "1"), 10) || 1;
-    const charId = tokens["CHR"] || "-";
-    const gpa = parseFloat(tokens["GPA"] || "0") || 0;
-    const score = parseInt(tokens["SCR"] || "0", 10) || 0;
+  form.addScaleItem()
+    .setTitle("Tingkat Stres / Beban Pikiran Menghadapi Tugas Kuliah Saat Ini")
+    .setBounds(1, 10)
+    .setLabels("Sangat Tenang & Terkendali", "Sangat Tertekan & Kewalahan")
+    .setRequired(true);
 
-    // MAPS: init, time, focus, composite
-    const mapsArr = (tokens["MAPS"] || "0,0,0,0").split(",").map(n => parseInt(n, 10) || 0);
-    const lo1 = mapsArr[0] || 0;
-    const lo2 = mapsArr[1] || 0;
-    const lo3 = mapsArr[2] || 0;
-    const comp = mapsArr[3] || 0;
+  form.addMultipleChoiceItem()
+    .setTitle("Seberapa Sering Kalian Menunda Memulai Tugas (Prokrastinasi) 2 Minggu Terakhir?")
+    .setChoiceValues([
+      "1 - Hampir tidak pernah (Selalu cicil di awal)",
+      "2 - Jarang (Hanya di tugas tertentu)",
+      "3 - Kadang-kadang (Tergantung mood & kesulitan)",
+      "4 - Sering (Biasanya baru mulai H-2)",
+      "5 - Selalu (Hampir selalu Sistem Kebut Semalam / H-1)"
+    ])
+    .setRequired(true);
 
-    // LAT: 6.8s,I15%,H9%
-    let avgLat = 0, impRate = 0, hestRate = 0;
-    const latStr = tokens["LAT"] || "";
-    const latMatch = latStr.match(/([0-9.]+)s/);
-    if (latMatch) avgLat = parseFloat(latMatch[1]);
-    const impMatch = latStr.match(/I([0-9.]+)%/);
-    if (impMatch) impRate = parseFloat(impMatch[1]);
-    const hestMatch = latStr.match(/H([0-9.]+)%/);
-    if (hestMatch) hestRate = parseFloat(hestMatch[1]);
+  form.addMultipleChoiceItem()
+    .setTitle("Emosi Utama yang Paling Sering Muncul Saat Melihat Daftar Tugas Menumpuk")
+    .setChoiceValues([
+      "Cemas & Overwhelmed (Bingung mau mulai dari mana, akhirnya buka medsos)",
+      "Perfeksionis Takut Gagal (Ingin hasil sempurna, jadi takut mulai sebelum siap)",
+      "Santai Meremehkan (Yakin masih ada waktu, baru panik di detik akhir)",
+      "Lelah Emosional / Burnout (Sudah tidak ada energi mental untuk mikir)"
+    ])
+    .setRequired(true);
 
-    // CH_LAT: 5.2,6.1,7.8,8.2
-    const chLatArr = (tokens["CH_LAT"] || "0,0,0,0").split(",").map(n => parseFloat(n) || 0);
-    const ch1 = chLatArr[0] || 0;
-    const ch2 = chLatArr[1] || 0;
-    const ch3 = chLatArr[2] || 0;
-    const ch4 = chLatArr[3] || 0;
+  // Setelah submit check-in, langsung selesai
+  secCheckIn.setGoToPage(FormApp.PageNavigationType.SUBMIT);
 
-    const ratio = tokens["RATIO"] || "-";
-    const topCards = tokens["TOP"] || "-";
-    const tags = tokens["TAGS"] || "-";
-    const swtch = parseInt(tokens["SWTCH"] || "0", 10) || 0;
-    const arch = tokens["ARCH"] || "-";
+  // =========================================================================
+  // HALAMAN 3: SUBMIT KODE RAPOR RUN #1 BASELINE (Menit 30-40)
+  // =========================================================================
+  secRun1.setHelpText(
+    "Salin kode rapor dari tombol kuning 'SALIN KODE RAPOR (GOOGLE FORM)' pada layar Cermin Regulasi Diri di akhir Run #1."
+  );
 
-    const parsedEntry = {
-      kelId, runNo, charId, gpa, score,
-      lo1, lo2, lo3, comp,
-      avgLat, impRate, hestRate,
-      ch1, ch2, ch3, ch4,
-      ratio, topCards, tags, swtch, arch
-    };
+  form.addParagraphTextItem()
+    .setTitle("Kode Rapor Game Run #1 (Baseline)")
+    .setHelpText("Klik kanan lalu Paste (atau tekan Ctrl+V) di kotak ini.")
+    .setRequired(true);
 
-    if (groupData[kelId]) {
-      groupData[kelId][runNo] = parsedEntry;
-    }
+  form.addParagraphTextItem()
+    .setTitle("Refleksi Singkat Run #1: Apa jebakan terbesar yang dialami tim di Run 1?")
+    .setHelpText("Misal: Terlalu banyak ambil tugas sekaligus, lupa rehat sehingga burnout, dll.")
+    .setRequired(false);
 
-    parsedOutputRows.push([
-      i + 1, timestamp, groupInput, sessionInput,
-      kelId, runNo, charId, gpa, score,
-      lo1, lo2, lo3, comp,
-      avgLat, impRate + "%", hestRate + "%",
-      ch1, ch2, ch3, ch4,
-      ratio, topCards, tags, swtch, arch, notes
-    ]);
-  }
+  secRun1.setGoToPage(FormApp.PageNavigationType.SUBMIT);
 
-  if (parsedOutputRows.length > 0) {
-    parseSheet.getRange(2, 1, parsedOutputRows.length, parseHeaders.length).setValues(parsedOutputRows);
-    parseSheet.getRange(2, 8, parsedOutputRows.length, 1).setNumberFormat("0.00"); // Format IPK
-  }
+  // =========================================================================
+  // HALAMAN 4: SUBMIT KODE RAPOR RUN #2 & KUESIONER LEVEL 1 KEPUASAN (Menit 70-85)
+  // =========================================================================
+  secRun2.setHelpText(
+    "Salin kode rapor Run #2 kalian, lalu isi 8 pernyataan kuesioner evaluasi kepuasan pelatihan di bawahnya."
+  );
 
-  // 3. Siapkan Tab KOMPARASI_RUN1_VS_RUN2
-  let compSheet = ss.getSheetByName("KOMPARASI_RUN1_VS_RUN2") || ss.insertSheet("KOMPARASI_RUN1_VS_RUN2");
-  compSheet.clear();
+  form.addParagraphTextItem()
+    .setTitle("Kode Rapor Game Run #2 (Evaluasi Akhir)")
+    .setHelpText("Klik kanan lalu Paste (atau tekan Ctrl+V) dari layar akhir Run #2.")
+    .setRequired(true);
 
-  const compHeaders = [
-    "Kelompok",
-    "LO1_Run1", "LO1_Run2", "Delta_LO1",
-    "LO2_Run1", "LO2_Run2", "Delta_LO2",
-    "LO3_Run1", "LO3_Run2", "Delta_LO3",
-    "Komposit_Run1", "Komposit_Run2", "Delta_Komposit",
-    "IPK_Run1", "IPK_Run2", "Delta_IPK",
-    "Latensi_Run1", "Latensi_Run2", "Delta_Latensi",
-    "Arketipe_Run1", "Arketipe_Run2"
-  ];
-  compSheet.getRange(1, 1, 1, compHeaders.length).setValues([compHeaders])
-    .setFontWeight("bold").setBackground("#1e3a8a").setFontColor("#ffffff");
-  compSheet.setFrozenRows(1);
+  form.addParagraphTextItem()
+    .setTitle("Strategi Regulasi Diri yang Paling Efektif Membantu Tim di Run #2")
+    .setHelpText("Misal: Memakai teknik Pomodoro, pasang Perisai Distraksi, batasi tugas aktif maks 2, dll.")
+    .setRequired(false);
 
-  const compRows = [];
-  const statCollect = {
-    lo1_r1: [], lo1_r2: [],
-    lo2_r1: [], lo2_r2: [],
-    lo3_r1: [], lo3_r2: [],
-    comp_r1: [], comp_r2: [],
-    gpa_r1: [], gpa_r2: [],
-    lat_r1: [], lat_r2: []
-  };
+  // 8 AITEM LEVEL 1 KIRKPATRICK (SKALA LIKERT 1-5 SESUAI DOK-03)
+  const l1Header = form.addSectionHeaderItem();
+  l1Header.setTitle("Kuesioner Evaluasi Kepuasan Pelatihan (Level 1 Kirkpatrick)");
+  l1Header.setHelpText("Pilihlah skala 1 (Sangat Tidak Setuju) s.d. 5 (Sangat Setuju) untuk 8 pernyataan berikut:");
 
-  for (let i = 1; i <= 12; i++) {
-    const code = i < 10 ? "0" + i : "" + i;
-    const r1 = groupData[code][1];
-    const r2 = groupData[code][2];
-
-    const lo1_1 = r1 ? r1.lo1 : "-";
-    const lo1_2 = r2 ? r2.lo1 : "-";
-    const d_lo1 = (r1 && r2) ? (r2.lo1 - r1.lo1) : "-";
-
-    const lo2_1 = r1 ? r1.lo2 : "-";
-    const lo2_2 = r2 ? r2.lo2 : "-";
-    const d_lo2 = (r1 && r2) ? (r2.lo2 - r1.lo2) : "-";
-
-    const lo3_1 = r1 ? r1.lo3 : "-";
-    const lo3_2 = r2 ? r2.lo3 : "-";
-    const d_lo3 = (r1 && r2) ? (r2.lo3 - r1.lo3) : "-";
-
-    const cp_1 = r1 ? r1.comp : "-";
-    const cp_2 = r2 ? r2.comp : "-";
-    const d_cp = (r1 && r2) ? (r2.comp - r1.comp) : "-";
-
-    const gpa_1 = r1 ? r1.gpa.toFixed(2) : "-";
-    const gpa_2 = r2 ? r2.gpa.toFixed(2) : "-";
-    const d_gpa = (r1 && r2) ? (r2.gpa - r1.gpa).toFixed(2) : "-";
-
-    const lat_1 = r1 ? r1.avgLat.toFixed(1) : "-";
-    const lat_2 = r2 ? r2.avgLat.toFixed(1) : "-";
-    const d_lat = (r1 && r2) ? (r2.avgLat - r1.avgLat).toFixed(1) : "-";
-
-    const arch_1 = r1 ? r1.arch : "-";
-    const arch_2 = r2 ? r2.arch : "-";
-
-    if (r1) {
-      statCollect.lo1_r1.push(r1.lo1);
-      statCollect.lo2_r1.push(r1.lo2);
-      statCollect.lo3_r1.push(r1.lo3);
-      statCollect.comp_r1.push(r1.comp);
-      statCollect.gpa_r1.push(r1.gpa);
-      statCollect.lat_r1.push(r1.avgLat);
-    }
-    if (r2) {
-      statCollect.lo1_r2.push(r2.lo1);
-      statCollect.lo2_r2.push(r2.lo2);
-      statCollect.lo3_r2.push(r2.lo3);
-      statCollect.comp_r2.push(r2.comp);
-      statCollect.gpa_r2.push(r2.gpa);
-      statCollect.lat_r2.push(r2.avgLat);
-    }
-
-    compRows.push([
-      "Kelompok " + code,
-      lo1_1, lo1_2, d_lo1,
-      lo2_1, lo2_2, d_lo2,
-      lo3_1, lo3_2, d_lo3,
-      cp_1, cp_2, d_cp,
-      gpa_1, gpa_2, d_gpa,
-      lat_1, lat_2, d_lat,
-      arch_1, arch_2
-    ]);
-  }
-
-  compSheet.getRange(2, 1, compRows.length, compHeaders.length).setValues(compRows);
-  compSheet.getRange(1, 1, 13, compHeaders.length).setBorder(true, true, true, true, true, true);
-
-  // 4. Siapkan Tab RINGKASAN_KELAS_UAS
-  let sumSheet = ss.getSheetByName("RINGKASAN_KELAS_UAS") || ss.insertSheet("RINGKASAN_KELAS_UAS");
-  sumSheet.clear();
-
-  sumSheet.getRange("A1").setValue("RINGKASAN EVALUASI PELATIHAN REGULASI DIRI (LEVEL 2 KIRKPATRICK)")
-    .setFontWeight("bold").setFontSize(13);
-  sumSheet.getRange("A2").setValue("Program Studi Psikologi UPI — Praktikum Intervensi Akademik Jadwal-In!")
-    .setFontStyle("italic").setFontColor("#475569");
-
-  const sumHeaders = [
-    "Dimensi Evaluasi Regulasi Diri (MAPS-15)",
-    "Rata-rata Pre (Run #1)",
-    "Rata-rata Post (Run #2)",
-    "Peningkatan Absolut (+Δ)",
-    "Persentase Kenaikan (% Gain)",
-    "Status Efektivitas Intervensi"
-  ];
-  sumSheet.getRange(4, 1, 1, sumHeaders.length).setValues([sumHeaders])
-    .setFontWeight("bold").setBackground("#0f766e").setFontColor("#ffffff");
-
-  function calcAvg(arr) {
-    if (!arr || arr.length === 0) return null;
-    return arr.reduce((a, b) => a + b, 0) / arr.length;
-  }
-
-  const dims = [
-    { name: "LO 1: Inisiasi Tugas (Mengatasi Core Procrastination)", r1: statCollect.lo1_r1, r2: statCollect.lo1_r2, isDec: false },
-    { name: "LO 2: Manajemen Waktu & Beban (Mengatasi Poor Time Management)", r1: statCollect.lo2_r1, r2: statCollect.lo2_r2, isDec: false },
-    { name: "LO 3: Ketahanan Fokus & Perisai (Mengatasi Work Disconnection)", r1: statCollect.lo3_r1, r2: statCollect.lo3_r2, isDec: false },
-    { name: "Skor Regulasi Diri Komposit (MAPS-15 Overall)", r1: statCollect.comp_r1, r2: statCollect.comp_r2, isDec: false },
-    { name: "Indeks Prestasi Kumulatif (IPK Akademik)", r1: statCollect.gpa_r1, r2: statCollect.gpa_r2, isDec: false },
-    { name: "Rata-rata Kecepatan Keputusan (Detik)", r1: statCollect.lat_r1, r2: statCollect.lat_r2, isDec: true }
+  const l1Statements = [
+    "1. Simulasi game Jadwal-In! menggambarkan dilema perkuliahan dan beban tugas mahasiswa secara realistis.",
+    "2. Tampilan antarmuka (UI) kartu teknik, bar stat, dan meja belajar mudah dipahami selama sesi berlangsung.",
+    "3. Rapor Cermin Regulasi Diri (MAPS-15) di akhir permainan membantu saya menyadari pola penundaan saya.",
+    "4. Informasi kecepatan berpikir (latensi detik per babak) memberikan wawasan baru tentang cara saya mengambil keputusan.",
+    "5. Sesi diskusi kelompok menggunakan LK-01 memudahkan tim menyusun strategi yang lebih matang untuk Run #2.",
+    "6. Katalog 35 Kartu Teknik memberikan contoh strategi regulasi belajar yang konkret dan mudah dipraktikkan.",
+    "7. Durasi pelatihan 90 menit berjalan efektif, interaktif, dan tidak membosankan.",
+    "8. Secara keseluruhan, pelatihan berbasis game ini bermanfaat untuk membantu saya mengelola tugas kuliah nyata."
   ];
 
-  const sumRows = [];
-  for (let d = 0; d < dims.length; d++) {
-    const item = dims[d];
-    const avg1 = calcAvg(item.r1);
-    const avg2 = calcAvg(item.r2);
-
-    if (avg1 !== null && avg2 !== null) {
-      const delta = avg2 - avg1;
-      const gain = avg1 !== 0 ? (delta / avg1) * 100 : 0;
-      let status = "➖ Tetap";
-      if (item.isDec) {
-        status = delta < 0 ? "✅ Lebih Cepat / Sigap" : "⚠️ Melambat";
-      } else {
-        status = delta > 0 ? "✅ Meningkat Signifikan" : (delta === 0 ? "➖ Tetap" : "⚠️ Menurun");
-      }
-
-      sumRows.push([
-        item.name,
-        avg1.toFixed(2),
-        avg2.toFixed(2),
-        (delta > 0 ? "+" : "") + delta.toFixed(2),
-        (gain > 0 ? "+" : "") + gain.toFixed(1) + "%",
-        status
-      ]);
-    } else if (avg1 !== null) {
-      sumRows.push([
-        item.name,
-        avg1.toFixed(2),
-        "Menunggu Run 2",
-        "-", "-", "Menunggu Data Run 2"
-      ]);
-    } else {
-      sumRows.push([
-        item.name,
-        "Menunggu Data",
-        "Menunggu Data",
-        "-", "-", "Belum Ada Data"
-      ]);
-    }
+  for (let s = 0; s < l1Statements.length; s++) {
+    form.addScaleItem()
+      .setTitle(l1Statements[s])
+      .setBounds(1, 5)
+      .setLabels("Sangat Tidak Setuju", "Sangat Setuju")
+      .setRequired(true);
   }
 
-  sumSheet.getRange(5, 1, sumRows.length, sumHeaders.length).setValues(sumRows);
-  sumSheet.getRange(4, 1, sumRows.length + 1, sumHeaders.length).setBorder(true, true, true, true, true, true);
+  form.setConfirmationMessage(
+    "Terima kasih atas partisipasi aktif kalian dalam pelatihan Jadwal-In!\n\n" +
+    "Silakan sekarang selesaikan Lembar Kerja Individu LK-02 (Transfer Kasus Makalah) dan kumpulkan ke fasilitator."
+  );
 
-  SpreadsheetApp.flush();
-  Logger.log("✅ Pemrosesan Data Berhasil 100%! Buka kembali Google Sheet.");
-}
+  // Hubungkan ke Google Sheets
+  const ssTitle = "Database Evaluasi Pelatihan Jadwal-In (Lengkap Level 1-4)";
+  const ss = SpreadsheetApp.create(ssTitle);
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
 
-// =========================================================================
-// 3. FUNGSI CONTOH SIMULASI (LANGSUNG ISI DATA DAN HITUNG DETIK ITU JUGA)
-// =========================================================================
-function isiContohDataSimulasi() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let respSheet = ss.getSheetByName("Jawaban Formulir 1") || ss.getSheetByName("Form Responses 1") || ss.getSheets()[0];
+  const publishedUrl = form.getPublishedUrl();
+  const editUrl = form.getEditUrl();
+  const sheetUrl = ss.getUrl();
 
-  const dummy1 = "JADWALIN-V2|KEL:01|R:1|CHR:CHR-01|GPA:2.75|SCR:2450|MAPS:48,35,55,46|LAT:7.5s,I20%,H12%|CH_LAT:5.0,6.5,8.2,10.1|RATIO:35C/18R/11L|TOP:TEK_01:4,TEK_08:3,TEK_02:2|TAGS:INIT:4,PLAN:3,SHLD:2|SWTCH:7|ARCH:DEADLINER";
-  const dummy2 = "JADWALIN-V2|KEL:01|R:2|CHR:CHR-01|GPA:3.65|SCR:3820|MAPS:85,78,88,84|LAT:5.2s,I10%,H5%|CH_LAT:4.8,5.1,5.3,5.6|RATIO:44C/12R/8L|TOP:TEK_01:8,TEK_04:6,TEK_09:5|TAGS:INIT:12,PLAN:9,SHLD:7|SWTCH:2|ARCH:STRATEGIC";
-
-  respSheet.appendRow([new Date(), "Kelompok 01", "Run #1 — Baseline (Sebelum Pembahasan Materi / LK-01)", dummy1, "Simulasi Run 1 (Banyak menunda di awal)"]);
-  respSheet.appendRow([new Date(), "Kelompok 01", "Run #2 — Evaluasi Akhir (Setelah Intervensi Strategi Regulasi Diri / LK-02)", dummy2, "Simulasi Run 2 (Menerapkan teknik Pomodoro & Perisai)"]);
-
-  // Langsung jalankan pemrosesan otomatis
-  prosesSemuaData();
-  SpreadsheetApp.flush();
-  Logger.log("✅ Data simulasi Kelompok 01 (Run 1 & Run 2) berhasil dimasukkan dan langsung dihitung!");
+  Logger.log("==================================================================");
+  Logger.log("🎉 GOOGLE FORM LENGKAP 4 LEVEL KIRKPATRICK BERHASIL DIBUAT!");
+  Logger.log("==================================================================");
+  Logger.log("🔗 LINK FORM MAHASISWA: " + publishedUrl);
+  Logger.log("✏️ LINK EDIT FORM: " + editUrl);
+  Logger.log("📊 LINK SPREADSHEET: " + sheetUrl);
+  Logger.log("==================================================================");
 }

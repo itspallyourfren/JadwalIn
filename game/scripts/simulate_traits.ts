@@ -10,7 +10,6 @@ import { getHandSizeForPhase } from '../src/store/gameTurn'
 import { rollRandomRest } from '../src/engine/rest'
 import { generateStarterDeck } from '../src/engine/deck'
 import { createRng } from '../src/engine/rng'
-import { calcDailyTransition } from '../src/engine/formula'
 import { advanceNightTransition } from '../src/store/gameNight'
 import { applySubmitClutch } from '../src/store/gameActionsHelper'
 
@@ -39,10 +38,10 @@ const createMockTask = (overrides?: Partial<TaskRunState>): TaskRunState => ({
   progress: 20,
   targetUnderstanding: 60,
   status: 'ACTIVE',
+  lifespanBabak: 20,
   remainingBabak: 20,
-  probability: 1.0,
-  minCycle: 1,
-  maxCycle: 16,
+  probability: 'Pasti',
+  spawnRange: { minCycle: 1, maxCycle: 16 },
   unstartedBabakCount: 0,
   ...overrides,
 })

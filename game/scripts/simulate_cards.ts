@@ -2,8 +2,6 @@
 import teknikJson from '../src/data/teknik.json'
 import type {
   ActiveRunState,
-  ConditionState,
-  PlayerStats,
   TaskId,
   TaskRunState,
   TechniqueData,
@@ -41,10 +39,10 @@ const createMockTask = (overrides?: Partial<TaskRunState>): TaskRunState => ({
   progress: 20,
   targetUnderstanding: 60,
   status: 'ACTIVE',
+  lifespanBabak: 20,
   remainingBabak: 20,
-  probability: 1.0,
-  minCycle: 1,
-  maxCycle: 16,
+  probability: 'Pasti',
+  spawnRange: { minCycle: 1, maxCycle: 16 },
   unstartedBabakCount: 0,
   ...overrides,
 })
@@ -434,7 +432,7 @@ export function runCardSimulations(): CardSimulationReport {
 
     // TEK_32 Rubber Duck Debugging study combo
     const studyActionRun = createMockRun({
-      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique' }],
+      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique', description: 'Pomodoro played' }],
     })
     const resStudyDuck = calculateTechniqueEffect(studyActionRun, 'TEK_32', studyActionRun.selectedTaskId, createRng(1))
     const resNoStudyDuck = calculateTechniqueEffect(baseRun, 'TEK_32', baseRun.selectedTaskId, createRng(1))
@@ -452,7 +450,7 @@ export function runCardSimulations(): CardSimulationReport {
         { key: 'buff_premortem', name: 'Premortem', durationTurns: 3 },
         { key: 'buff_woop', name: 'WOOP', durationTurns: 3 },
       ],
-      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique' }],
+      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique', description: 'Pomodoro played' }],
     })
     const resAttack = calculateTechniqueEffect(attackRun, 'TEK_32', attackRun.selectedTaskId, createRng(1))
     const turnAttack = applyTechniqueToRun({ ...attackRun, hand: ['TEK_32'] }, 'TEK_32', attackRun.selectedTaskId)

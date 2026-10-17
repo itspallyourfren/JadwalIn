@@ -10,7 +10,7 @@ import { ALL_PERSONAS, runSingleSimulation, type RunReport } from './simulate'
 import { useGameStore } from '../src/store/useGameStore'
 import characterData from '../src/data/karakter.json'
 import techniquesData from '../src/data/teknik.json'
-import type { CharacterId, EndingId, TechniqueId } from '../src/data/types'
+import type { CharacterId, TechniqueId } from '../src/data/types'
 
 const characters: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
 

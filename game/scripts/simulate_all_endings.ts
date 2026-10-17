@@ -46,10 +46,10 @@ const createMockTask = (overrides?: Partial<TaskRunState>): TaskRunState => ({
   progress: 100,
   targetUnderstanding: 60,
   status: 'COMPLETED',
+  lifespanBabak: 0,
   remainingBabak: 0,
-  probability: 1.0,
-  minCycle: 1,
-  maxCycle: 16,
+  probability: 'Pasti',
+  spawnRange: { minCycle: 1, maxCycle: 16 },
   unstartedBabakCount: 0,
   ...overrides,
 })

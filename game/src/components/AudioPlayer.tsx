@@ -124,6 +124,36 @@ class ProceduralSoundManager {
     osc.stop(now + (type === 'success' || type === 'levelup' || type === 'victory' ? 0.45 : 0.15))
   }
 
+  playHeartbeat(customVol?: number) {
+    this.init()
+    if (!this.ctx) return
+    const settings = useSettingsStore.getState()
+    if (settings.isMuted) return
+    const vol = customVol ?? Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    if (vol <= 0) return
+
+    const now = this.ctx.currentTime
+    // Lub (first thump, deeper resonance)
+    this.playHeartbeatThump(now, 58, 38, vol * 0.45, 0.09)
+    // Dub (second thump, slightly lower)
+    this.playHeartbeatThump(now + 0.13, 50, 32, vol * 0.35, 0.08)
+  }
+
+  private playHeartbeatThump(time: number, freqStart: number, freqEnd: number, volume: number, duration: number) {
+    if (!this.ctx) return
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(freqStart, time)
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, time + duration)
+    gain.gain.setValueAtTime(volume, time)
+    gain.gain.exponentialRampToValueAtTime(0.001, time + duration)
+    osc.connect(gain)
+    gain.connect(this.ctx.destination)
+    osc.start(time)
+    osc.stop(time + duration + 0.02)
+  }
+
   updateMusic(screen: 'menu' | 'game' | 'ending', volume: number, isMuted: boolean, isFocusDucking: boolean) {
     this.init()
     const duckingMultiplier = (isFocusDucking && screen === 'game') ? 0.65 : 1.0
@@ -209,15 +239,22 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ screen = 'menu' }) => 
   }
 
   useEffect(() => {
-    const handleFirstClick = () => {
+    const handleFirstInteraction = () => {
       if (!isStarted.current) {
         isStarted.current = true
         soundManager.preloadSfx()
         syncAudio()
       }
     }
-    window.addEventListener('click', handleFirstClick, { once: true })
-    return () => window.removeEventListener('click', handleFirstClick)
+    const events = ['click', 'keydown', 'touchstart']
+    for (const evt of events) {
+      window.addEventListener(evt, handleFirstInteraction, { once: true, passive: true })
+    }
+    return () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, handleFirstInteraction)
+      }
+    }
   }, [screen, ambiencePreset, masterVolume, bgmVolume, isMuted, isFocusDucking])
 
   useEffect(() => {

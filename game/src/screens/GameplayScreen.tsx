@@ -84,6 +84,16 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
   }, [run?.cycle, run?.lastDraftCycle, isDraftOpen]);
 
+  // Audio Tension: Heartbeat Loop when Stress >= 8
+  useEffect(() => {
+    if (!run || run.stats.stress < 8 || isPauseOpen) return;
+    soundManager.playHeartbeat();
+    const interval = setInterval(() => {
+      soundManager.playHeartbeat();
+    }, 1150);
+    return () => clearInterval(interval);
+  }, [run?.stats.stress, isPauseOpen]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isTutorialMode) return;
@@ -270,6 +280,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 0. Layer Latar: CrystalBackdrop dengan tabletop_game.webp + Blue Color Grading */}
       <CrystalBackdrop src="/assets/bg/tabletop_game.webp" />
 
+      {/* 0.1 High Stress Tension Vignette & Pulse Warning FX */}
+      {run.stats.stress >= 8 && (
+        <div
+          className="absolute inset-0 pointer-events-none z-10 shadow-[inset_0_0_120px_rgba(244,63,94,0.45)] animate-pulse"
+          style={{ animationDuration: '1.15s' }}
+        />
+      )}
+
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[40%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
@@ -361,7 +379,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       </div>
 
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
-      <div id="tutorial-card-inspector" className="absolute left-[60%] md:left-[65%] bottom-80 z-30 pointer-events-auto">
+      <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-auto">
         <AnimatePresence mode="wait">
           {inspectedCard && (
             <CardInspectorPanel

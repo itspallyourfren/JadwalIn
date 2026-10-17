@@ -63,11 +63,35 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
   const handleCopyCode = () => {
     soundManager.playSfx('click');
+    const setSuccess = () => {
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2500);
+    };
+
     if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(telemetryCode).catch(() => {});
+      navigator.clipboard.writeText(telemetryCode).then(setSuccess).catch(() => {
+        fallbackCopy();
+      });
+      return;
     }
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2500);
+    fallbackCopy();
+
+    function fallbackCopy() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = telemetryCode;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setSuccess();
+      } catch {
+        // Silent catch
+      }
+    }
   };
 
   const renderDeltaBadge = (currentScore: number, prevScore?: number) => {

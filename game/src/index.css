@@ -210,3 +210,9 @@ body {
 .driver-popover.crystal-driver-popover .driver-popover-arrow-side-right {
   border-right-color: rgba(6, 22, 56, 0.98) !important;
 }
+
+/* Interactive tutorial sandbox: hide driver footer navigation buttons so only real game action is clickable */
+.driver-popover.interactive-step-popover .driver-popover-footer {
+  display: none !important;
+}
+

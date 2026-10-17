@@ -35,7 +35,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
 
   return (
     <AnimatePresence>
-      <ModalBackdrop zIndex="z-[130]" onClose={onClose}>
+      <ModalBackdrop zIndex={isTutorialMode ? 'z-[50000]' : 'z-[130]'} onClose={onClose}>
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

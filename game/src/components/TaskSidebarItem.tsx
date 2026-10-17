@@ -95,6 +95,8 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           ? 'opacity-75 bg-[#040d22]/80 border-slate-700/40 cursor-default'
           : isSelected
           ? 'bg-[#0a2355]/95 border-2 border-amber-400 ring-1 ring-amber-400/50 shadow-lg cursor-pointer'
+          : isProgMet || (canClutch && !isCelyn)
+          ? 'bg-[#06241a]/95 border-2 border-emerald-400/80 shadow-[0_0_15px_rgba(52,211,153,0.25)] cursor-pointer'
           : 'bg-[#061430]/90 border-sky-400/30 hover:border-sky-400/60 hover:bg-[#081a40] cursor-pointer'
       }`}
     >

@@ -206,14 +206,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       <CrystalBackdrop src="/assets/bg/tabletop_game.webp" />
 
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
-      <div id="tutorial-cycle-phase" className="absolute top-[20%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
-        <span className="text-3xl font-black text-white/20 tracking-[0.28em]">
+      <div id="tutorial-cycle-phase" className="absolute top-[40%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
+        <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
           HARI {run.cycle}/16
         </span>
-        <span className="text-6xl font-black text-white/25 tracking-[0.25em] my-0.5">
+        <span className="text-8xl font-black text-white/40 tracking-[0.25em] my-0.5">
           {run.phase.toUpperCase()}
         </span>
-        <span className="text-xl font-black text-white/20 tracking-[0.35em]">
+        <span className="text-3xl font-black text-white/30 tracking-[0.35em]">
           CHAPTER {chapter}
         </span>
       </div>
@@ -278,11 +278,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                 }
               }}
               disabled={isTutorialMode || run.rerollsLeft <= 0}
-              className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${
-                !isTutorialMode && run.rerollsLeft > 0
-                  ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
-                  : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
-              }`}
+              className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${!isTutorialMode && run.rerollsLeft > 0
+                ? 'bg-gradient-to-b from-[#133374] to-[#071638] border-2 border-sky-400/70 hover:border-sky-300 text-sky-300 hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] cursor-pointer active:brightness-95'
+                : 'bg-[#0a1428] border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
+                }`}
               title={isTutorialMode ? 'Reroll dinonaktifkan dalam tutorial' : 'Kocok ulang kartu di tangan'}
             >
               <RotateCcw size={22} className="text-sky-300" />
@@ -302,11 +301,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               whileTap={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
               onClick={handleExecute}
               disabled={isTutorialMode && selectedCardId !== 'TEK_01'}
-              className={`w-80 h-14 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-6 transition-all select-none relative overflow-hidden ${
-                isTutorialMode && selectedCardId !== 'TEK_01'
-                  ? 'opacity-40 grayscale cursor-not-allowed'
-                  : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
-              }`}
+              className={`w-80 h-14 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-6 transition-all select-none relative overflow-hidden ${isTutorialMode && selectedCardId !== 'TEK_01'
+                ? 'opacity-40 grayscale cursor-not-allowed'
+                : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
+                }`}
             >
               {/* Specular Sheen Top Line */}
               <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
@@ -370,13 +368,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                       setIsRestSelected(!isRestSelected);
                       setSelectedCardId(null);
                     }}
-                    className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${
-                      isRestDisabled
-                        ? 'bg-slate-900 border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
-                        : isRestSelected
+                    className={`w-14 h-14 rounded-full flex items-center justify-center transition-all select-none shadow-xl ${isRestDisabled
+                      ? 'bg-slate-900 border-2 border-slate-700/60 opacity-40 grayscale cursor-not-allowed text-slate-500'
+                      : isRestSelected
                         ? 'bg-gradient-to-b from-[#4a300a] to-[#261503] border-2 border-amber-400 ring-4 ring-amber-400/40 shadow-[0_0_25px_rgba(251,191,36,0.4)] text-amber-300 cursor-pointer'
                         : 'bg-gradient-to-b from-[#0a2f26] to-[#071928] border-2 border-emerald-400/70 hover:border-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] text-emerald-300 cursor-pointer'
-                    }`}
+                      }`}
                     title={isTutorialMode ? 'Istirahat dinonaktifkan dalam tutorial' : isTimeBlocking ? 'Istirahat cepat (Time Blocking aktif: efisiensi pemulihan -50%)' : 'Istirahat cepat untuk memulihkan energi dan joy'}
                   >
                     <Coffee
@@ -385,9 +382,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                     />
                   </motion.button>
                   <span
-                    className={`text-[11px] font-black uppercase tracking-wider mt-1.5 leading-none ${
-                      isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
-                    }`}
+                    className={`text-[11px] font-black uppercase tracking-wider mt-1.5 leading-none ${isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
+                      }`}
                   >
                     Istirahat
                   </span>
@@ -455,6 +451,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isTargetModalOpen={isTargetModalOpen}
         onCloseTargetModal={() => setTargetModalOpen(false)}
         onAcceptArrivalTask={acceptArrivalTask}
+        onTurnInTask={(task) => setTurnInTaskTarget(task)}
+        isTutorialMode={isTutorialMode}
       />
 
       <TurnInModal

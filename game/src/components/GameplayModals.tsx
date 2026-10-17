@@ -1,6 +1,6 @@
 // src/components/GameplayModals.tsx - Container for all Gameplay Overlay Modals
-import React from 'react'
-import type { ActiveRunState, TaskId } from '../data/types'
+import React, { useState } from 'react'
+import type { ActiveRunState, TaskId, TaskRunState } from '../data/types'
 import { AcademicSidebar } from '../screens/AcademicSidebar'
 import { CardDraftModal } from '../screens/CardDraftModal'
 import { DeckThinningModal } from '../screens/DeckThinningModal'
@@ -12,6 +12,7 @@ import { TaskArrivalModal } from './TaskArrivalModal'
 import { TaskTargetSelectorModal } from './TaskTargetSelectorModal'
 import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
+import { TaskReadyPopup } from './TaskReadyPopup'
 import { useGameStore } from '../store/useGameStore'
 
 interface GameplayModalsProps {
@@ -33,6 +34,8 @@ interface GameplayModalsProps {
   isTargetModalOpen: boolean
   onCloseTargetModal: () => void
   onAcceptArrivalTask: () => void
+  onTurnInTask?: (task: TaskRunState) => void
+  isTutorialMode?: boolean
 }
 
 export const GameplayModals: React.FC<GameplayModalsProps> = ({
@@ -54,7 +57,19 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isTargetModalOpen,
   onCloseTargetModal,
   onAcceptArrivalTask,
+  onTurnInTask,
+  isTutorialMode = false,
 }) => {
+  const [dismissedReadyTaskIds, setDismissedReadyTaskIds] = useState<TaskId[]>([])
+  const isCelyn = run.characterId === 'CHR-03'
+
+  const readyTaskToNotify = run.activeTasks.find((t) => {
+    if (t.status !== 'ACTIVE') return false
+    if (dismissedReadyTaskIds.includes(t.id)) return false
+    const isTA = t.scale === 'Tugas Akhir'
+    const isClutch = isTA && !isCelyn && t.progress >= 85
+    return t.progress >= t.targetProgress || isClutch
+  }) ?? null
   return (
     <>
       <AcademicSidebar
@@ -110,6 +125,24 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       <RestOutcomeModal
         result={run.lastRestResult ?? null}
         onClose={() => useGameStore.getState().clearLastRestResult()}
+      />
+      <TaskReadyPopup
+        task={readyTaskToNotify}
+        isCelyn={isCelyn}
+        isTutorialMode={isTutorialMode}
+        onClose={() => {
+          if (readyTaskToNotify) {
+            setDismissedReadyTaskIds((prev) =>
+              prev.includes(readyTaskToNotify.id) ? prev : [...prev, readyTaskToNotify.id]
+            );
+          }
+        }}
+        onTurnIn={(task) => {
+          setDismissedReadyTaskIds((prev) =>
+            prev.includes(task.id) ? prev : [...prev, task.id]
+          );
+          onTurnInTask?.(task);
+        }}
       />
     </>
   )

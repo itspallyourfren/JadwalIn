@@ -230,7 +230,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         targetElement = '#tutorial-turnin-button'
         title = '3. Kumpulkan Tugas Selesai!'
         description =
-          'Hebat! Progres tugas Review Jurnal telah mencapai 100%! Klik tombol "Kumpulkan Sekarang" pada bilah hijau di atas untuk menyerahkan tugas ke dosen.'
+          'Hebat! Progres tugas Review Jurnal telah mencapai 100%! Klik tombol "Kumpulkan Sekarang" untuk menyerahkan tugas ke dosen.'
         side = 'bottom'
         align = 'end'
         break

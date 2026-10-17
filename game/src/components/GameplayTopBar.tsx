@@ -40,12 +40,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
   const charAsset = getCharacterAsset(run.characterId);
   const charData = (karakterJson as CharacterData[]).find((c) => c.id === run.characterId);
 
-  const readyTasks = run.activeTasks.filter((t) => {
-    if (t.status !== 'ACTIVE') return false;
-    const isTA = t.scale === 'Tugas Akhir';
-    const isClutch = isTA && run.characterId !== 'CHR-03' && t.progress >= 85;
-    return t.progress >= t.targetProgress || isClutch;
-  });
+
 
   // Derive 3 pinned tasks strictly based on player selection (empty slots remain empty)
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
@@ -180,6 +175,9 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
             const isUnderstandingMet = currentUnderstanding >= reqUnderstanding;
 
             const isCelyn = run.characterId === 'CHR-03';
+            const isTA = task.scale === 'Tugas Akhir';
+            const isClutch = isTA && !isCelyn && task.progress >= 85 && task.progress < task.targetProgress;
+            const isReady = task.progress >= task.targetProgress || isClutch;
             const maxProgCap = isCelyn ? 1.2 : 1.0;
             const progressPercent = Math.min(
               100 * maxProgCap,
@@ -201,6 +199,8 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 } relative overflow-hidden group ${
                   isSelected
                     ? 'bg-[#0e2554]/95 border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]'
+                    : isReady
+                    ? 'bg-[#06241a]/95 border-2 border-emerald-400/80 shadow-[0_0_20px_rgba(52,211,153,0.3)]'
                     : task.scale === 'Tugas Akhir'
                     ? 'bg-[#0d1a38]/90 border border-amber-400/40 hover:border-amber-400/80 shadow-md'
                     : 'bg-[#081530]/90 border border-sky-400/35 hover:border-sky-400/70 shadow-md'
@@ -216,7 +216,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
                       className={`text-[11px] font-black uppercase tracking-wider ${
-                        task.scale === 'Tugas Akhir' ? 'text-amber-400' : 'text-sky-300'
+                        task.scale === 'Tugas Akhir' ? 'text-amber-400' : isReady ? 'text-emerald-300' : 'text-sky-300'
                       }`}
                     >
                       {task.scale === 'Tugas Akhir' ? '★ SKRIPSI' : `◆ ${task.scale.toUpperCase()}`}
@@ -226,9 +226,28 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                         AKTIF
                       </span>
                     )}
+                    {isReady && !isSelected && (
+                      <span className="px-1.5 py-0.5 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-[10px] font-black uppercase">
+                        {isClutch ? 'CLUTCH' : 'SELESAI'}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-1.5">
+                    {isReady && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          soundManager.playSfx('click');
+                          onTurnInClick?.(task);
+                        }}
+                        className="px-2 py-0.5 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-[10px] uppercase tracking-wider rounded-none shadow flex items-center gap-1 cursor-pointer animate-pulse transition-transform hover:scale-105 active:scale-95 shrink-0"
+                        title={isClutch ? '85% Clutch: Kumpulkan Skripsi sekarang' : 'Kumpulkan tugas ini sekarang'}
+                      >
+                        <Sparkles size={10} />
+                        <span>KUMPULKAN</span>
+                      </button>
+                    )}
                     {!isTutorialMode && (
                       <button
                         onClick={(e) => {
@@ -347,45 +366,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
         </motion.button>
       </div>
 
-      {/* 3. Notification Banner: Tugas Siap Dikumpulkan */}
-      {readyTasks.length > 0 && (
-        <div className="w-full flex items-center justify-between px-4 py-2 bg-gradient-to-r from-emerald-950/95 via-[#06241d]/95 to-emerald-950/95 border-2 border-emerald-400/80 shadow-[0_0_25px_rgba(52,211,153,0.3)] pointer-events-auto select-none mt-1">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded-full bg-emerald-500/25 border border-emerald-400 flex items-center justify-center text-emerald-300 animate-pulse shrink-0">
-              <Sparkles size={13} />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xs font-black text-white tracking-wide flex items-center gap-2">
-                <span>TUGAS SIAP DIKUMPULKAN:</span>
-                <span className="text-emerald-300">{readyTasks[0].name}</span>
-                <span className="text-[11px] text-white/80">
-                  ({readyTasks[0].progress}/{readyTasks[0].targetProgress})
-                </span>
-                {readyTasks.length > 1 && (
-                  <span className="text-[11px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded">
-                    +{readyTasks.length - 1} lainnya
-                  </span>
-                )}
-              </span>
-              <span className="text-[11px] text-emerald-200/90 font-bold">
-                Klik kumpulkan untuk menyerahkan tugas ke dosen dan mengunci nilai progres.
-              </span>
-            </div>
-          </div>
 
-          <button
-            id="tutorial-turnin-button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              onTurnInClick?.(readyTasks[0]);
-            }}
-            className="px-4 py-1.5 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-xs uppercase tracking-wider cursor-pointer shadow-lg transition-transform hover:scale-105 active:scale-95 flex items-center gap-1.5 shrink-0"
-          >
-            <Sparkles size={13} />
-            <span>Kumpulkan Sekarang</span>
-          </button>
-        </div>
-      )}
 
       {/* Character Profile Modal Pop-up (ModalBackdrop tanpa blur) */}
       {showCharModal && (

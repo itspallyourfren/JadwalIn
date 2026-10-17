@@ -1,0 +1,444 @@
+{
+  "transaction_id": "631023186120063175",
+  "page_index": 6,
+  "pages": [
+    {
+      "page_id": "PBQjQwlhvzpzpJ1q",
+      "page_number": 1,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsCpJhVCvM8kGm2",
+      "page_number": 2,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBspPjF1spR72MTz",
+      "page_number": 3,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBPBgmRDhMRyhdpd",
+      "page_number": 4,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQtfVNHV0j9qBKk",
+      "page_number": 5,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3Z5XXplGlVybpV",
+      "page_number": 6,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBCg3y2tChdL1g2d",
+      "page_number": 7,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBF0cnCkYhV8xnkY",
+      "page_number": 8,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBk6FxmNSQBbfp2z",
+      "page_number": 9,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBQmnxLbZLtfknTG",
+      "page_number": 10,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB5ksgfRWVxbrYJK",
+      "page_number": 11,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8h3NCW5bvb60Hd",
+      "page_number": 12,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBKDGMx2XDZwBTgB",
+      "page_number": 13,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBrBWRPCm7B84zKx",
+      "page_number": 14,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBq7NNncj9Yg7ZHS",
+      "page_number": 15,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBDv1xwNnjs0HQww",
+      "page_number": 16,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBp8dB0mQt7NmVhT",
+      "page_number": 17,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB8wJjPn90sgzphL",
+      "page_number": 18,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB480l8cCVXZVS2w",
+      "page_number": 19,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBY4gYxWrwjRTB8C",
+      "page_number": 20,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBwX0R7HhgfSxvcZ",
+      "page_number": 21,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBsL0pNQFf3mZ8kf",
+      "page_number": 22,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB2jZZSjjBFwgDz0",
+      "page_number": 23,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB409KGfScfbpqzB",
+      "page_number": 24,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBbdD0S8j7j9zBGN",
+      "page_number": 25,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBvSSB7kfgjQ6wfQ",
+      "page_number": 26,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBblP0xKpRTFz2HT",
+      "page_number": 27,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB388y1Tdw7BLyST",
+      "page_number": 28,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBc525TzbMdL0Z6X",
+      "page_number": 29,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqZpc1syHwSSySr",
+      "page_number": 30,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PB3hx7CXg9FtVGcq",
+      "page_number": 31,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBqnZ2G9dZwPpq63",
+      "page_number": 32,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBxqqVMkdFjBKvcV",
+      "page_number": 33,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBjXvVJZ950J7fZF",
+      "page_number": 34,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBXq007LxHzm1VZG",
+      "page_number": 35,
+      "dimension": {
+        "width": 1088,
+        "height": 1456
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    }
+  ],
+  "operations": [
+    {
+      "type": "replace_text",
+      "element_id": "PB3Z5XXplGlVybpV-LBjCwSRvnvhMm48t",
+      "text": "Menuntaskan tugas secara instan jika progres sudah mencapai minimal 85% tanpa terjebak perfeksionisme."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBk6FxmNSQBbfp2z-LBSMzfGMd7NQqqQk",
+      "text": "Mengerjakan tugas tersulit di awal untuk lonjakan progres besar dan meredakan stres saat baru mulai."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB5ksgfRWVxbrYJK-LBc384xzK9kxZvXz",
+      "text": "Membagi +3 progres ke tugas lain dan melipatgandakan pemulihan pada aksi istirahat berikutnya."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB8h3NCW5bvb60Hd-LBmM9XJr9qYMHHvZ",
+      "text": "Blok fokus 2 babak: progres nugas +35% dan hemat -1⚡, namun efisiensi aksi istirahat berkurang 50%."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBDv1xwNnjs0HQww-LB8jtqkw0Mz7TKTN",
+      "text": "Menguji ingatan mandiri untuk memperoleh bonus instan +12% dari total pemahaman yang telah dikuasai."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBp8dB0mQt7NmVhT-LBMpcg51hF3k8pW4",
+      "text": "Sesi nugas malam mendalam (khusus Malam, Energi ≥ 4) untuk lonjakan masif +18 Progres dan +8 Pemahaman."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PB388y1Tdw7BLyST-LBTGJXQXqf74RfGP",
+      "text": "Merencanakan prioritas malam ini untuk diskon 50% biaya energi belajar di babak Pagi esok hari."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBxqqVMkdFjBKvcV-LBQs6HKSlDgTqHpB",
+      "text": "Regen ritme biologis dengan trade-off di tiap fase: pulihkan Energi, Joy, atau Stres sesuai babak."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBjXvVJZ950J7fZF-LBL6Rmy8BxDzKMwT",
+      "text": "Melesatkan +10 progres tugas saat mendekati deadline (≤ 1 cycle), dengan lonjakan stres terkontrol."
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBXq007LxHzm1VZG-LBWLfyJyWMZFWMnp",
+      "text": "Membangun kebiasaan rutin yang menambah +4 progres permanen pada run setiap kali kartu ini dimainkan."
+    }
+  ],
+  "user_intent": "Update card copywriting descriptions across 10 technique cards to match latest gameplay mechanics"
+}

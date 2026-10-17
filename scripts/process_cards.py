@@ -4,7 +4,7 @@ import os
 import urllib.request
 from PIL import Image
 
-output_path = r"C:\Users\itspallyourfren\.gemini\antigravity\brain\70a06211-e99b-4c12-85a6-a5355b5dff19\.system_generated\steps\96\output.txt"
+output_path = r"C:\Users\itspallyourfren\.gemini\antigravity\brain\70a06211-e99b-4c12-85a6-a5355b5dff19\.system_generated\steps\175\output.txt"
 with open(output_path, "r", encoding="utf-8") as f:
     txt = f.read()
 
@@ -59,7 +59,6 @@ os.makedirs(temp_dir, exist_ok=True)
 
 processed_count = 0
 for idx, url in enumerate(urls):
-    # Match the page index from the URL path: e.g. /0005-7819894087083189183.png
     match = re.search(r"/(\d{4})-[^?]+\.png", url)
     if not match:
         print(f"URL {idx} no page pattern match: {url[:80]}")
@@ -73,20 +72,19 @@ for idx, url in enumerate(urls):
     temp_png = os.path.join(temp_dir, f"page_{page_num:02d}.png")
     final_webp = os.path.join(target_dir, filename)
 
-    print(f"Downloading Page {page_num} -> {filename}...")
+    print(f"Downloading Page {page_num:02d} -> {filename}...")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req) as resp, open(temp_png, "wb") as out_f:
         out_f.write(resp.read())
 
-    # Open with PIL and convert to WebP with transparency preserved and compressed
+    # Open with PIL, preserve RGBA transparency, and compress to WebP
     with Image.open(temp_png) as img:
         img = img.convert("RGBA")
-        # Save as optimized webp
         img.save(final_webp, "WEBP", quality=85, method=6)
 
     orig_size = os.path.getsize(temp_png)
     webp_size = os.path.getsize(final_webp)
-    print(f"  Saved {filename}: {orig_size / 1024:.1f} KB PNG -> {webp_size / 1024:.1f} KB WebP")
+    print(f"  [{page_num:02d}] {filename}: {orig_size / 1024:.1f} KB PNG -> {webp_size / 1024:.1f} KB WebP")
     processed_count += 1
 
-print(f"\nSuccessfully processed {processed_count} card assets!")
+print(f"\nSuccessfully downloaded and converted all {processed_count} card assets to WebP!")

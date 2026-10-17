@@ -28,6 +28,7 @@ export interface CardSimulationReport {
   results: CardSimulationResult[]
   buffTestsPassed: boolean
   specialMechanicsPassed: boolean
+  extremeLockPassed: boolean
 }
 
 const createMockTask = (overrides?: Partial<TaskRunState>): TaskRunState => ({
@@ -62,7 +63,7 @@ const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => {
     pinnedTaskIds: [task.id],
     modalQueue: [],
     pendingPinSwapTaskId: null,
-    courseUnderstanding: { 'Komunikasi Massa': 40 },
+    courseUnderstanding: { 'Komunikasi Massa': 40, 'Mata Kuliah Lain': 20 },
     deck: ['TEK_01'],
     drawPile: [],
     hand: ['TEK_01'],
@@ -100,7 +101,6 @@ export function runCardSimulations(): CardSimulationReport {
     let cardAssertions = 0
 
     try {
-      // Direct effect calculation
       const rng = createRng(1001)
       const baseRun = createMockRun()
       const res = calculateTechniqueEffect(baseRun, card.id, baseRun.selectedTaskId, rng)
@@ -111,14 +111,82 @@ export function runCardSimulations(): CardSimulationReport {
         cardNotes.push(`Negative progressGain: ${res.progressGain}`)
       }
 
-      // Energy verification
       if (typeof res.energyCost !== 'number') {
         cardPassed = false
         cardNotes.push(`Invalid energyCost: ${res.energyCost}`)
       }
       cardAssertions++
 
-      // Play via store turn logic
+      // Card-specific deterministic formula verifications
+      switch (card.id) {
+        case 'TEK_01':
+          if (res.extraUnderstanding !== card.understanding + Math.max(1, Math.round(40 * 0.14))) {
+            cardPassed = false
+            cardNotes.push('TEK_01 formula mismatch')
+          }
+          break
+        case 'TEK_03':
+          if (res.nextJoy !== 5 || res.nextStress !== 5) {
+            cardPassed = false
+            cardNotes.push('TEK_03 joy/stress equalizing failed')
+          }
+          break
+        case 'TEK_04': {
+          const lowUndRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 25 } })
+          const resLow = calculateTechniqueEffect(lowUndRun, 'TEK_04', lowUndRun.selectedTaskId, createRng(1))
+          if (resLow.extraUnderstanding !== card.understanding + 16) {
+            cardPassed = false
+            cardNotes.push('TEK_04 <30 understanding bonus failed')
+          }
+          break
+        }
+        case 'TEK_07': {
+          const nightRun = createMockRun({ phase: 'Malam' })
+          const resNight = calculateTechniqueEffect(nightRun, 'TEK_07', nightRun.selectedTaskId, createRng(1))
+          if (resNight.progressGain <= res.progressGain) {
+            cardPassed = false
+            cardNotes.push('TEK_07 night doubling failed')
+          }
+          break
+        }
+        case 'TEK_10': {
+          const lowRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 20 } })
+          const resLow = calculateTechniqueEffect(lowRun, 'TEK_10', lowRun.selectedTaskId, createRng(1))
+          if (resLow.extraUnderstanding !== card.understanding + Math.min(12, Math.round(20 * 0.5))) {
+            cardPassed = false
+            cardNotes.push('TEK_10 pareto bonus failed')
+          }
+          break
+        }
+        case 'TEK_26':
+          if (res.nextJoy < baseRun.stats.joy + 2) {
+            cardPassed = false
+            cardNotes.push('TEK_26 joy bonus failed')
+          }
+          break
+        case 'TEK_27': {
+          const lowEnergyRun = createMockRun({ stats: { energy: 6, joy: 6, stress: 3 } })
+          const resLow = calculateTechniqueEffect(lowEnergyRun, 'TEK_27', lowEnergyRun.selectedTaskId, createRng(1))
+          if (res.progressGain !== resLow.progressGain + 8) {
+            cardPassed = false
+            cardNotes.push('TEK_27 >7 energy sprint bonus failed')
+          }
+          break
+        }
+        case 'TEK_34': {
+          const deadlineTask = createMockTask({ remainingBabak: 3 })
+          const dlRun = createMockRun({ activeTasks: [deadlineTask], selectedTaskId: deadlineTask.id })
+          const resDL = calculateTechniqueEffect(dlRun, 'TEK_34', deadlineTask.id, createRng(1))
+          if (resDL.progressGain !== res.progressGain + 10) {
+            cardPassed = false
+            cardNotes.push('TEK_34 deadline sprint bonus failed')
+          }
+          break
+        }
+      }
+      cardAssertions++
+
+      // Turn logic & pile verification
       const turnRes = applyTechniqueToRun(
         { ...baseRun, hand: [card.id] },
         card.id,
@@ -131,20 +199,18 @@ export function runCardSimulations(): CardSimulationReport {
         cardNotes.push('Failed to produce nextRun')
       }
 
-      // Exhaust check for TEK_24
       if (card.id === 'TEK_24') {
         if (!turnRes.nextRun.exhaustPile.includes('TEK_24')) {
           cardPassed = false
           cardNotes.push('TEK_24 was not moved to exhaustPile')
         }
-        cardAssertions++
       } else {
         if (!turnRes.nextRun.discardPile.includes(card.id)) {
           cardPassed = false
           cardNotes.push(`${card.id} was not moved to discardPile`)
         }
-        cardAssertions++
       }
+      cardAssertions++
 
       cardNotes.push(`Resolved cleanly. Delta: +${res.progressGain} prog, ${res.extraUnderstanding} und`)
     } catch (err: any) {
@@ -230,7 +296,6 @@ export function runCardSimulations(): CardSimulationReport {
       stats: { energy: 8, joy: 6, stress: 4 },
       activeConditions: [{ key: 'buff_flow_state', name: 'Flow State', durationTurns: 2 }],
     })
-    // TEK_02 has stress +2 -> nextStress should remain 4 due to lock
     const resFlow = calculateTechniqueEffect(flowRun, 'TEK_02', flowRun.selectedTaskId, createRng(1))
     if (resFlow.nextStress !== 4) {
       buffTestsPassed = false
@@ -243,7 +308,6 @@ export function runCardSimulations(): CardSimulationReport {
       phase: 'Pagi',
       activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 2 }],
     })
-    // TEK_02 costs -4 energy -> half cost is -2
     const resIvy = calculateTechniqueEffect(ivyRun, 'TEK_02', ivyRun.selectedTaskId, createRng(1))
     if (resIvy.energyCost !== -2 || !resIvy.consumeIvyLee) {
       buffTestsPassed = false
@@ -256,7 +320,6 @@ export function runCardSimulations(): CardSimulationReport {
       activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x3', durationTurns: 2 }],
     })
     const resStreak = calculateTechniqueEffect(streakRun, 'TEK_05', streakRun.selectedTaskId, createRng(1))
-    // x3 means 3 streaks, next streak is x4 -> bonus is (4-1)*7 = 21 progress
     if (resStreak.progressGain < 21) {
       buffTestsPassed = false
     }
@@ -268,13 +331,12 @@ export function runCardSimulations(): CardSimulationReport {
       activeConditions: [{ key: 'habit_stacking_count', name: 'Habit Stacking x2', durationTurns: -1 }],
     })
     const resHabit = calculateTechniqueEffect(habitRun, 'TEK_35', habitRun.selectedTaskId, createRng(1))
-    // x2 existing -> next is x3 -> bonus is 3 * 4 = 12 progress
     if (resHabit.progressGain < 12) {
       buffTestsPassed = false
     }
   }
 
-  // Test buff_blurting (splash progress = 2x extraUnderstanding)
+  // Test buff_blurting & buff_interleaving
   {
     const blurtingRun = createMockRun({
       activeConditions: [{ key: 'buff_blurting', name: 'Blurting', durationTurns: 2 }],
@@ -283,10 +345,7 @@ export function runCardSimulations(): CardSimulationReport {
     if (!resBlurting.splashProgress || resBlurting.splashProgress !== Math.max(1, Math.round(resBlurting.extraUnderstanding * 2))) {
       buffTestsPassed = false
     }
-  }
 
-  // Test buff_interleaving (different course vs same course)
-  {
     const interRunDiff = createMockRun({
       lastStudiedCourse: 'Mata Kuliah Lain',
       activeConditions: [{ key: 'buff_interleaving', name: 'Interleaving', durationTurns: 4 }],
@@ -308,7 +367,7 @@ export function runCardSimulations(): CardSimulationReport {
     }
   }
 
-  // Verify all cards that spawn active conditions
+  // Verify all 15 cards that spawn active conditions
   const conditionSpawners: Array<{ id: TechniqueId; expectedKey: string; stateOverrides?: Partial<ActiveRunState> }> = [
     { id: 'TEK_05', expectedKey: 'seinfeld_streak' },
     { id: 'TEK_11', expectedKey: 'buff_135_rule' },
@@ -338,7 +397,7 @@ export function runCardSimulations(): CardSimulationReport {
   // 3. Situational Special Mechanics Verification
   let specialMechanicsPassed = true
 
-  // TEK_06 (The 85% Rule finisher)
+  // TEK_06 (85% Finisher)
   {
     const taskLow = createMockTask({ progress: 80, targetProgress: 100 })
     const taskHigh = createMockTask({ progress: 85, targetProgress: 100 })
@@ -351,11 +410,10 @@ export function runCardSimulations(): CardSimulationReport {
     }
   }
 
-  // TEK_33 (Biological Prime Time 4 Trade-off Phases)
+  // TEK_33 (4-Phase Trade-offs)
   {
     const phases = ['Pagi', 'Siang', 'Sore', 'Malam'] as const
     for (const p of phases) {
-      // Use CHR-03 which has no phase energy/understanding modifier
       const runPhase = createMockRun({ characterId: 'CHR-03', phase: p })
       const res = calculateTechniqueEffect(runPhase, 'TEK_33', runPhase.selectedTaskId, createRng(1))
       if (p === 'Pagi' && (res.energyCost !== -2 || res.extraUnderstanding !== 6)) specialMechanicsPassed = false
@@ -365,20 +423,41 @@ export function runCardSimulations(): CardSimulationReport {
     }
   }
 
-  // TEK_17 (SQ3R: Deep Night Session)
+  // TEK_17 (SQ3R: Deep Night Session) & TEK_02 (Chunking) & TEK_32 (Rubber Duck combo)
   {
     const tek17 = getTechniqueData('TEK_17')
-    if (tek17?.timeRequirement !== 'Malam' || tek17?.energy !== -5) {
-      specialMechanicsPassed = false
-    }
-  }
+    if (tek17?.timeRequirement !== 'Malam' || tek17?.energy !== -5) specialMechanicsPassed = false
 
-  // TEK_02 (Chunking: split into 3 sub-tasks)
-  {
     const baseRun = createMockRun()
     const resChunk = calculateTechniqueEffect(baseRun, 'TEK_02', baseRun.selectedTaskId, createRng(1))
-    if (!resChunk.chunkedTasks || resChunk.chunkedTasks.length !== 3) {
-      specialMechanicsPassed = false
+    if (!resChunk.chunkedTasks || resChunk.chunkedTasks.length !== 3) specialMechanicsPassed = false
+
+    // TEK_32 Rubber Duck Debugging study combo
+    const studyActionRun = createMockRun({
+      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique' }],
+    })
+    const resStudyDuck = calculateTechniqueEffect(studyActionRun, 'TEK_32', studyActionRun.selectedTaskId, createRng(1))
+    const resNoStudyDuck = calculateTechniqueEffect(baseRun, 'TEK_32', baseRun.selectedTaskId, createRng(1))
+    if (resStudyDuck.extraUnderstanding <= resNoStudyDuck.extraUnderstanding) specialMechanicsPassed = false
+  }
+
+  // 4. Reviewer Attack Vector: Extreme Priority Stat Lock
+  // Test buff_premortem (lock stress 9) + buff_woop (cap stress +1) + CHR-03 (low progress +1) + TEK_32 (-3 stress)
+  let extremeLockPassed = true
+  {
+    const attackRun = createMockRun({
+      characterId: 'CHR-03',
+      stats: { energy: 8, joy: 6, stress: 3 },
+      activeConditions: [
+        { key: 'buff_premortem', name: 'Premortem', durationTurns: 3 },
+        { key: 'buff_woop', name: 'WOOP', durationTurns: 3 },
+      ],
+      actionHistory: [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_01', title: 'Mainkan: Pomodoro Technique' }],
+    })
+    const resAttack = calculateTechniqueEffect(attackRun, 'TEK_32', attackRun.selectedTaskId, createRng(1))
+    const turnAttack = applyTechniqueToRun({ ...attackRun, hand: ['TEK_32'] }, 'TEK_32', attackRun.selectedTaskId)
+    if (resAttack.nextStress !== 9 || turnAttack.nextRun.stats.stress !== 9) {
+      extremeLockPassed = false
     }
   }
 
@@ -390,6 +469,7 @@ export function runCardSimulations(): CardSimulationReport {
     results,
     buffTestsPassed,
     specialMechanicsPassed,
+    extremeLockPassed,
   }
 }
 
@@ -400,7 +480,8 @@ if (process.argv[1]?.includes('simulate_cards.ts')) {
   console.log(`Passed: ${report.passedCardsCount} / ${report.totalCardsTested}`)
   console.log(`Buff Tests Passed: ${report.buffTestsPassed}`)
   console.log(`Special Mechanics Passed: ${report.specialMechanicsPassed}`)
-  if (report.failedCardsCount > 0) {
+  console.log(`Extreme Lock Attack Vector Passed: ${report.extremeLockPassed}`)
+  if (report.failedCardsCount > 0 || !report.extremeLockPassed) {
     console.error('Failed Cards:', report.results.filter((r) => !r.passed))
     process.exit(1)
   } else {

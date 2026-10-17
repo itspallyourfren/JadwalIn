@@ -213,7 +213,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               ...nextRun,
               pinnedTaskIds: cleanedPins,
               selectedTaskId: cleanedSelected,
-              cycle: nextCycle,
+              cycle: nextRun.cycle,
               activeConditions: updatedConditions,
               pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
               pendingEventId: rolledEvent ?? nextRun.pendingEventId,

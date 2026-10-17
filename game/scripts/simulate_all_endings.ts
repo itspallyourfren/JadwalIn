@@ -2,6 +2,7 @@
 import './mock_storage'
 import { useGameStore } from '../src/store/useGameStore'
 import { resolveEnding } from '../src/engine/ending'
+import { ALL_PERSONAS, runSingleSimulation, type RunReport } from './simulate'
 import type {
   ActiveRunState,
   CharacterId,
@@ -26,6 +27,13 @@ export interface EndingSimulationReport {
   hierarchyAssertionsPassed: boolean
   achievedEndingsList: EndingId[]
   archetypeResults: ArchetypeRunResult[]
+  monteCarloSummary: {
+    totalRuns: number
+    scoreRange: { min: number; max: number }
+    gpaRange: { min: number; max: number }
+    cyclesRange: { min: number; max: number }
+    endingsDistribution: Record<string, number>
+  }
 }
 
 const createMockTask = (overrides?: Partial<TaskRunState>): TaskRunState => ({
@@ -146,12 +154,12 @@ export function verifyEndingHierarchy(): boolean {
 }
 
 // 2. Multi-Persona End-to-End Simulation Runner
-export function runEndingSimulations(): EndingSimulationReport {
+export async function runEndingSimulations(): Promise<EndingSimulationReport> {
   const hierarchyPassed = verifyEndingHierarchy()
   const archetypes: ArchetypeRunResult[] = []
   const store = useGameStore.getState()
 
-  // Setup helper for test runs
+  // Setup helper for deterministic archetype resolution checks
   const simulateEndingForArchetype = (
     targetEnding: EndingId,
     charId: CharacterId,
@@ -166,7 +174,7 @@ export function runEndingSimulations(): EndingSimulationReport {
     }))
     triggerResolution()
     const finalRun = useGameStore.getState().currentRun!
-    const achievedEnding = finalRun.finalEndingId ?? (finalRun.gameState === 'STATE_GAME_OVER' ? 'END_07' : 'UNKNOWN') as EndingId
+    const achievedEnding = (finalRun.finalEndingId ?? 'UNKNOWN') as EndingId
 
     return {
       endingId: achievedEnding,
@@ -185,17 +193,14 @@ export function runEndingSimulations(): EndingSimulationReport {
       'END_01',
       'CHR-01',
       'Tryhard Academic (The Overachiever Cum Laude)',
-      (r) => {
-        const ta = r.activeTasks.find((t) => t.scale === 'Tugas Akhir') ?? r.activeTasks[0]
-        return {
-          ...r,
-          cycle: 16,
-          phase: 'Malam',
-          stats: { energy: 8, joy: 8, stress: 2 },
-          activeTasks: r.activeTasks.map((t) => ({ ...t, status: 'COMPLETED', progress: t.targetProgress })),
-          courseUnderstanding: Object.fromEntries(Object.keys(r.courseUnderstanding).map((k) => [k, 110])),
-        }
-      },
+      (r) => ({
+        ...r,
+        cycle: 16,
+        phase: 'Malam',
+        stats: { energy: 8, joy: 8, stress: 2 },
+        activeTasks: r.activeTasks.map((t) => ({ ...t, status: 'COMPLETED', progress: t.targetProgress })),
+        courseUnderstanding: Object.fromEntries(Object.keys(r.courseUnderstanding).map((k) => [k, 110])),
+      }),
       () => store.resolveFinalRun()
     )
   )
@@ -260,22 +265,19 @@ export function runEndingSimulations(): EndingSimulationReport {
       'END_05',
       'CHR-06',
       'Clutch Submitter (The 85% Rule Gambler)',
-      (r) => {
-        const ta = r.activeTasks.find((t) => t.scale === 'Tugas Akhir') ?? r.activeTasks[0]
-        return {
-          ...r,
-          cycle: 16,
-          phase: 'Malam',
-          stats: { energy: 5, joy: 5, stress: 6 },
-          isClutchSubmitted: true,
-          activeTasks: r.activeTasks.map((t) =>
-            t.scale === 'Tugas Akhir'
-              ? { ...t, status: 'ACTIVE', progress: 88, targetProgress: 100 }
-              : { ...t, status: 'COMPLETED', progress: t.targetProgress }
-          ),
-          courseUnderstanding: Object.fromEntries(Object.keys(r.courseUnderstanding).map((k) => [k, 70])),
-        }
-      },
+      (r) => ({
+        ...r,
+        cycle: 16,
+        phase: 'Malam',
+        stats: { energy: 5, joy: 5, stress: 6 },
+        isClutchSubmitted: true,
+        activeTasks: r.activeTasks.map((t) =>
+          t.scale === 'Tugas Akhir'
+            ? { ...t, status: 'ACTIVE', progress: 88, targetProgress: 100 }
+            : { ...t, status: 'COMPLETED', progress: t.targetProgress }
+        ),
+        courseUnderstanding: Object.fromEntries(Object.keys(r.courseUnderstanding).map((k) => [k, 70])),
+      }),
       () => store.resolveFinalRun()
     )
   )
@@ -312,7 +314,7 @@ export function runEndingSimulations(): EndingSimulationReport {
         ...r,
         phase: 'Siang',
         stats: { energy: 1, joy: 2, stress: 10 },
-        burnoutStreak: 2, // Next step hits 3
+        burnoutStreak: 2,
       }),
       () => store.advancePhase()
     )
@@ -328,7 +330,7 @@ export function runEndingSimulations(): EndingSimulationReport {
         ...r,
         phase: 'Siang',
         stats: { energy: 5, joy: 0, stress: 3 },
-        apathyStreak: 4, // Next step hits 5 (APATHY_STREAK)
+        apathyStreak: 4,
       }),
       () => store.advancePhase()
     )
@@ -347,7 +349,7 @@ export function runEndingSimulations(): EndingSimulationReport {
         absenceCount: 1,
         lectureActive: true,
       }),
-      () => store.handleLectureAction(false) // Bolos 2nd time -> absenceCount = 2 -> END_09
+      () => store.handleLectureAction(false)
     )
   )
 
@@ -377,27 +379,63 @@ export function runEndingSimulations(): EndingSimulationReport {
   ]
   const allAchieved = all10List.every((id) => achievedSet.has(id))
 
+  // 3. Multi-Persona Monte Carlo Exploratory Mapping
+  const mcReports: RunReport[] = []
+  const assignedChars: CharacterId[] = ['CHR-01', 'CHR-04', 'CHR-02', 'CHR-05', 'CHR-06', 'CHR-01', 'CHR-03', 'CHR-02', 'CHR-01', 'CHR-05']
+  for (let i = 0; i < ALL_PERSONAS.length; i++) {
+    const rep = await runSingleSimulation(i + 1, assignedChars[i], 10007 + i * 53, ALL_PERSONAS[i])
+    mcReports.push(rep)
+  }
+
+  const scores = mcReports.map((r) => r.finalScore)
+  const gpas = mcReports.map((r) => r.gpa)
+  const cycles = mcReports.map((r) => r.cyclesSurvived)
+  const endingsDist: Record<string, number> = {}
+  for (const r of mcReports) {
+    const eid = r.endingId ?? 'UNKNOWN'
+    endingsDist[eid] = (endingsDist[eid] ?? 0) + 1
+  }
+
+  const monteCarloSummary = {
+    totalRuns: mcReports.length,
+    scoreRange: { min: Math.min(...scores), max: Math.max(...scores) },
+    gpaRange: { min: Math.min(...gpas), max: Math.max(...gpas) },
+    cyclesRange: { min: Math.min(...cycles), max: Math.max(...cycles) },
+    endingsDistribution: endingsDist,
+  }
+
   return {
     totalEndingsTested: all10List.length,
     allEndingsAchieved: allAchieved,
     hierarchyAssertionsPassed: hierarchyPassed,
     achievedEndingsList: Array.from(achievedSet),
     archetypeResults: archetypes,
+    monteCarloSummary,
   }
 }
 
 if (process.argv[1]?.includes('simulate_all_endings.ts')) {
   console.log('--- Running Multi-Persona Simulation & All 10 Endings Coverage Suite ---')
-  const report = runEndingSimulations()
-  console.log(`Hierarchy Assertions: ${report.hierarchyAssertionsPassed ? 'PASSED' : 'FAILED'}`)
-  console.log(`All 10 Endings Achieved: ${report.allEndingsAchieved ? 'YES (100% COVERAGE)' : 'NO'}`)
-  for (const a of report.archetypeResults) {
-    console.log(`[${a.targetEnding}] Achieved: ${a.endingId} | Match: ${a.achieved ? 'OK' : 'MISMATCH'} (Char: ${a.characterId}, GPA: ${a.gpa})`)
-  }
-  if (!report.allEndingsAchieved || !report.hierarchyAssertionsPassed) {
-    console.error('Ending coverage incomplete or hierarchy failed!')
+  runEndingSimulations().then((report) => {
+    console.log(`Hierarchy Assertions: ${report.hierarchyAssertionsPassed ? 'PASSED' : 'FAILED'}`)
+    console.log(`All 10 Endings Achieved: ${report.allEndingsAchieved ? 'YES (100% COVERAGE)' : 'NO'}`)
+    for (const a of report.archetypeResults) {
+      console.log(`[${a.targetEnding}] Achieved: ${a.endingId} | Match: ${a.achieved ? 'OK' : 'MISMATCH'} (Char: ${a.characterId}, GPA: ${a.gpa})`)
+    }
+    console.log('\nMonte Carlo Multi-Persona Exploration:')
+    console.log(`Runs: ${report.monteCarloSummary.totalRuns}`)
+    console.log(`GPA Range: ${report.monteCarloSummary.gpaRange.min} - ${report.monteCarloSummary.gpaRange.max}`)
+    console.log(`Score Range: ${report.monteCarloSummary.scoreRange.min} - ${report.monteCarloSummary.scoreRange.max}`)
+    console.log(`Cycles Survived Range: ${report.monteCarloSummary.cyclesRange.min} - ${report.monteCarloSummary.cyclesRange.max}`)
+    console.log('Endings Distribution:', report.monteCarloSummary.endingsDistribution)
+    if (!report.allEndingsAchieved || !report.hierarchyAssertionsPassed) {
+      console.error('Ending coverage incomplete or hierarchy failed!')
+      process.exit(1)
+    } else {
+      console.log('All 10 Endings (END_01 to END_10) verified with 100% coverage!')
+    }
+  }).catch((err) => {
+    console.error('Failed ending simulations:', err)
     process.exit(1)
-  } else {
-    console.log('All 10 Endings (END_01 to END_10) verified with 100% coverage!')
-  }
+  })
 }

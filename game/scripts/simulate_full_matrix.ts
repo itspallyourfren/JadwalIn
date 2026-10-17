@@ -6,7 +6,7 @@ import { runCardSimulations, type CardSimulationReport } from './simulate_cards'
 import { runEventSimulations, type EventSimulationReport } from './simulate_events'
 import { runTraitSimulations, type TraitSimulationReport } from './simulate_traits'
 import { runEndingSimulations, type EndingSimulationReport } from './simulate_all_endings'
-import { runSingleSimulation, type RunReport } from './simulate'
+import { ALL_PERSONAS, runSingleSimulation, type RunReport } from './simulate'
 import { useGameStore } from '../src/store/useGameStore'
 import characterData from '../src/data/karakter.json'
 import techniquesData from '../src/data/teknik.json'
@@ -69,16 +69,17 @@ export async function runFullMatrixSimulation(totalRuns: number = 120): Promise<
   const traitsSuite = runTraitSimulations()
 
   console.log('=== Step 4/5: Running 10 Endings Coverage & Hierarchy Suite ===')
-  const endingsSuite = runEndingSimulations()
+  const endingsSuite = await runEndingSimulations()
 
-  console.log(`=== Step 5/5: Running Headless Playthrough Matrix (${totalRuns} Runs across 6 Characters) ===`)
+  console.log(`=== Step 5/5: Running Headless Playthrough Matrix (${totalRuns} Runs across 6 Characters & 10 Personas) ===`)
   const runReports: RunReport[] = []
   const cardCounts: Record<TechniqueId, number> = {}
 
   for (let i = 0; i < totalRuns; i++) {
     const charId = characters[i % characters.length]
+    const persona = ALL_PERSONAS[i % ALL_PERSONAS.length]
     const seed = 10007 + i * 997
-    const rep = await runSingleSimulation(i + 1, charId, seed)
+    const rep = await runSingleSimulation(i + 1, charId, seed, persona)
     runReports.push(rep)
 
     // Collect card play frequency from action history

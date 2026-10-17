@@ -1,6 +1,6 @@
 # Laporan Analisis Simulasi Menyeluruh (Exhaustive Simulation & Mechanics Verification)
 
-**Tanggal Eksekusi:** 2026-10-17T09:30:08.706Z  
+**Tanggal Eksekusi:** 2026-10-17T09:55:12.622Z  
 **Total Run Playthrough:** 120 Run (6 Karakter x 20 Run)  
 **Dokumen Data Mentah:** [`docs/EXHAUSTIVE_SIMULATION_REPORT.json`](file:///d:/JadwalIn/docs/EXHAUSTIVE_SIMULATION_REPORT.json)  
 
@@ -22,24 +22,26 @@
 
 | Metrik Gameplay | Nilai Rata-rata | Nilai Minimum | Nilai Median | Nilai Maksimum |
 |---|---|---|---|---|
-| **Indeks Prestasi Kumulatif (IPK)** | **2.65** | 0.59 | **2.69** | **3.52** |
-| **Total Skor Akhir** | **13.411,73** | 2.059 | **14.031,5** | **18.300** |
-| **Tugas Tuntas per Run** | **8.1 tugas** | — | — | — |
-| **Cycle Bertahan** | **16.9 cycle** | — | — | — |
-| **Tingkat Kelulusan (Win Rate)** | **95.0%** (114 menang / 6 kalah) | — | — | — |
+| **Indeks Prestasi Kumulatif (IPK)** | **1.9** | 0 | **2.23** | **3.78** |
+| **Total Skor Akhir** | **8.678,63** | 1.125 | **10.337,5** | **19.494** |
+| **Tugas Tuntas per Run** | **5.7 tugas** | — | — | — |
+| **Cycle Bertahan** | **12.1 cycle** | — | — | — |
+| **Tingkat Kelulusan (Win Rate)** | **52.5%** (63 menang / 57 kalah) | — | — | — |
 
 ---
 
 ## 3. Distribusi Capaian Ending
 
 ```
-END_06  : ███████████████████████        92 (76.7%)
-END_03  : █████                          18 (15.0%)
-END_01  : █                              2 (1.7%)
-END_07  : █                              2 (1.7%)
-END_10  : █                              4 (3.3%)
+END_06  : █████████████                  53 (44.2%)
+END_10  : █████                          18 (15.0%)
+END_07  : █████                          21 (17.5%)
+END_09  : ████                           16 (13.3%)
+END_03  : ██                             6 (5.0%)
+END_05  : █                              2 (1.7%)
+END_01  :                                1 (0.8%)
+END_08  : █                              2 (1.7%)
 END_04  :                                1 (0.8%)
-END_05  :                                1 (0.8%)
 ```
 
 ### Cakupan 10 Ending:
@@ -60,12 +62,12 @@ END_05  :                                1 (0.8%)
 
 | Karakter | Fakultas & MBTI | Run | Menang | Win Rate | Rata-rata IPK | Rata-rata Skor | Ending Dominan |
 |---|---|---|---|---|---|---|---|
-| **Raden** (`CHR-01`) | Fakultas Ilmu Komunikasi (ENFJ) | 20 | 19 | **95.0%** | **2.61** | **12.572** | `END_06` |
-| **Nirmala** (`CHR-02`) | Fakultas Ilmu Budaya (INFP) | 20 | 17 | **85.0%** | **2.71** | **13.674** | `END_06` |
-| **Celyn** (`CHR-03`) | Fakultas Seni Rupa dan Desain (ISFP) | 20 | 19 | **95.0%** | **2.32** | **11.898** | `END_06` |
-| **Fabian** (`CHR-04`) | Fakultas Ekonomi dan Bisnis (ENTJ) | 20 | 20 | **100.0%** | **2.54** | **13.174** | `END_06` |
-| **Divan** (`CHR-05`) | Fakultas Keguruan dan Ilmu Pendidikan (ESFJ) | 20 | 20 | **100.0%** | **2.83** | **14.338** | `END_06` |
-| **Sheva** (`CHR-06`) | Fakultas Matematika dan Ilmu Pengetahuan Alam (INTJ) | 20 | 19 | **95.0%** | **2.89** | **14.813** | `END_06` |
+| **Raden** (`CHR-01`) | Fakultas Ilmu Komunikasi (ENFJ) | 20 | 9 | **45.0%** | **1.64** | **7.311** | `END_06` |
+| **Nirmala** (`CHR-02`) | Fakultas Ilmu Budaya (INFP) | 20 | 12 | **60.0%** | **2.12** | **9.680** | `END_06` |
+| **Celyn** (`CHR-03`) | Fakultas Seni Rupa dan Desain (ISFP) | 20 | 10 | **50.0%** | **1.56** | **7.906** | `END_06` |
+| **Fabian** (`CHR-04`) | Fakultas Ekonomi dan Bisnis (ENTJ) | 20 | 12 | **60.0%** | **2** | **8.990** | `END_06` |
+| **Divan** (`CHR-05`) | Fakultas Keguruan dan Ilmu Pendidikan (ESFJ) | 20 | 9 | **45.0%** | **1.81** | **7.979** | `END_03` |
+| **Sheva** (`CHR-06`) | Fakultas Matematika dan Ilmu Pengetahuan Alam (INTJ) | 20 | 11 | **55.0%** | **2.29** | **10.206** | `END_06` |
 
 ---
 
@@ -73,21 +75,21 @@ END_05  :                                1 (0.8%)
 
 | Peringkat | ID Kartu | Nama Kartu | Total Dimainkan | Porsi Penggunaan |
 |---|---|---|---|---|
-| 1 | `TEK_32` | Rubber Duck Debugging | 607x | 15.9% |
-| 2 | `TEK_01` | Pomodoro Technique | 581x | 15.2% |
-| 3 | `TEK_26` | Structured Procrastination | 478x | 12.5% |
-| 4 | `TEK_06` | The 85% Rule | 293x | 7.7% |
-| 5 | `TEK_16` | Active Recall & Flashcard | 276x | 7.2% |
-| 6 | `TEK_22` | Dual Coding | 229x | 6.0% |
-| 7 | `TEK_11` | The 1-3-5 Rule | 214x | 5.6% |
-| 8 | `TEK_31` | 5-Second Rule | 179x | 4.7% |
-| 9 | `TEK_21` | Mind Mapping | 162x | 4.2% |
-| 10 | `TEK_08` | The 10-Minute Rule | 122x | 3.2% |
-| 11 | `TEK_15` | Metode Feynman | 116x | 3.0% |
-| 12 | `TEK_19` | Interleaving Method | 85x | 2.2% |
-| 13 | `TEK_03` | Temptation Bundling | 67x | 1.8% |
-| 14 | `TEK_20` | Leitner System | 64x | 1.7% |
-| 15 | `TEK_10` | Prinsip Pareto (80/20) | 57x | 1.5% |
+| 1 | `TEK_32` | Rubber Duck Debugging | 352x | 13.3% |
+| 2 | `TEK_01` | Pomodoro Technique | 291x | 11.0% |
+| 3 | `TEK_26` | Structured Procrastination | 256x | 9.7% |
+| 4 | `TEK_06` | The 85% Rule | 228x | 8.6% |
+| 5 | `TEK_22` | Dual Coding | 143x | 5.4% |
+| 6 | `TEK_21` | Mind Mapping | 136x | 5.2% |
+| 7 | `TEK_16` | Active Recall & Flashcard | 132x | 5.0% |
+| 8 | `TEK_27` | Action Method Sprint | 120x | 4.5% |
+| 9 | `TEK_11` | The 1-3-5 Rule | 110x | 4.2% |
+| 10 | `TEK_34` | Hukum Parkinson | 110x | 4.2% |
+| 11 | `TEK_19` | Interleaving Method | 77x | 2.9% |
+| 12 | `TEK_15` | Metode Feynman | 73x | 2.8% |
+| 13 | `TEK_31` | 5-Second Rule | 71x | 2.7% |
+| 14 | `TEK_20` | Leitner System | 66x | 2.5% |
+| 15 | `TEK_03` | Temptation Bundling | 52x | 2.0% |
 
 ---
 

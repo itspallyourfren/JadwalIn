@@ -306,14 +306,14 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 Jadwal-In! Academic Roguelike · Evaluasi Hasil Semester
               </span>
               <span className="italic">
-                Klik tombol di atas untuk memeriksa transkrip KHS dan audit perilaku regulasi diri.
+                Klik tombol di atas untuk memeriksa transkrip KHS dan refleksi gaya belajar regulasi diri.
               </span>
             </div>
           </motion.div>
         )}
 
         {/* ========================================================================= */}
-        {/* TAHAP 2: RAPOR AKADEMIK & CERMIN MAPS-15 (STAGE_REPORT)                   */}
+        {/* TAHAP 2: RAPOR AKADEMIK & CERMIN REGULASI DIRI (STAGE_REPORT)             */}
         {/* ========================================================================= */}
         {stage === 'REPORT' && (
           <motion.div
@@ -325,9 +325,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             className="relative z-10 w-full h-full flex flex-col justify-between"
           >
             {/* Header Stage 2: Streamlined Academic Header + Tabs */}
-            <div className="relative z-20 flex items-center justify-between pb-3.5 border-b border-white/15">
+            <div className="relative z-20 flex items-center justify-between pb-3.5 border-b border-white/15 shrink-0">
               <div className="flex items-center gap-3.5 bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-lg">
-                <div className="w-13 h-13 rounded-full border-2 border-white/20 overflow-hidden shadow-md shrink-0">
+                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden shadow-md shrink-0">
                   <img
                     src={charAsset.avatar}
                     alt={charAsset.name}
@@ -337,7 +337,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-black text-[var(--color-blue-sky)] uppercase tracking-wider">
-                      RAPOR AKADEMIK · KHS
+                      {activeTab === 'TRANSCRIPT' ? 'RAPOR AKADEMIK · KHS' : 'EVALUASI DIRI · REFLEKSI'}
                     </span>
                     <span className="text-white/20">|</span>
                     <span className="text-xs font-black text-[var(--color-accent-amber)]">
@@ -384,17 +384,17 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </button>
               </div>
 
-              {/* Quick Summary Chips */}
-              <div className="flex items-center gap-3.5 bg-slate-900/85 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-xl">
+              {/* Quick Summary Chips: High-Contrast IPK & Rank */}
+              <div className="flex items-center gap-3.5 bg-slate-900/90 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/25 shadow-xl">
                 <div className="text-right">
                   <span className="text-slate-300 text-xs font-bold tracking-wider block uppercase">
                     IPK AKHIR
                   </span>
-                  <span className="text-2xl font-black text-amber-300 leading-none">
+                  <span className="text-3xl font-black text-amber-300 leading-none drop-shadow-sm">
                     {displayRun.finalGpa.toFixed(2)}
                   </span>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] font-black text-xl flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-[var(--color-blue-abyss)] font-black text-2xl flex items-center justify-center shadow-md border border-amber-300/40">
                   {ending.tierRank}
                 </div>
               </div>
@@ -408,7 +408,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             )}
 
             {/* Footer Navigation Bar */}
-            <div className="relative z-20 flex items-center justify-between pt-2.5">
+            <div className="relative z-20 flex items-center justify-between pt-2.5 shrink-0">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.02, x: -2 }}
@@ -448,7 +448,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <GlassPanel
                   shape="chevron"
                   tone="glass-accent"
-                  className="w-88 h-14 sheen"
+                  className="w-[350px] h-14 sheen"
                   innerClassName="flex items-center justify-center gap-2.5 px-6 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
                 >
                   <span>

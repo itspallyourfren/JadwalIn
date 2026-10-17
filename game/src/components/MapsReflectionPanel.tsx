@@ -5,7 +5,7 @@ import {
   Clock,
   ShieldCheck,
   Flame,
-  Users,
+  Lightbulb,
   TrendingUp,
   TrendingDown,
   Minus,
@@ -161,7 +161,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
   return (
     <>
-      <div className="relative z-10 grid grid-cols-2 gap-7 mt-2.5 mb-2 h-[605px] items-stretch">
+      <div className="relative z-10 grid grid-cols-2 gap-7 my-2.5 flex-1 min-h-0 items-stretch">
         {/* KOLOM KIRI: 3 Dimensi Regulasi Diri & Kecepatan Kognitif */}
         <GlassPanel
           shape="cutBoth"
@@ -377,7 +377,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             {/* Catatan Refleksi Mahasiswa */}
             <div className="p-3 bg-[var(--color-blue-core)]/25 border border-[var(--color-blue-sky)]/40 rounded-xl">
               <div className="flex items-center gap-2 text-[var(--color-accent-yellow)] mb-1">
-                <Users size={16} />
+                <Lightbulb size={16} />
                 <h5 className="font-black text-xs uppercase tracking-wider">
                   CATATAN REFLEKSI & STRATEGI MAHASISWA
                 </h5>

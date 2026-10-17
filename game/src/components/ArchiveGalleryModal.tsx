@@ -165,7 +165,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
 
         {/* Footer Note */}
         <div className="pt-4 border-t border-[var(--color-glass-edge-soft)] flex justify-between items-center text-xs text-[var(--color-ink-muted)]">
-          <span>*Fasilitator dapat me-reset arsip sesi saat berganti kelompok pelatihan baru.</span>
+          <span>*Riwayat permainan tersimpan di browser ini. Gunakan reset jika ingin mengulang dari awal.</span>
           <span className="font-bold text-[var(--color-accent-amber)]">
             Total Run Selesai: {archive?.completedRuns?.length ?? 0}
           </span>

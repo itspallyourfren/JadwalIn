@@ -133,10 +133,11 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
         style={{
           width: `${DESIGN_WIDTH}px`,
           height: `${DESIGN_HEIGHT}px`,
-          transform: `scale(${viewport.scale})`,
+          transform: `scale(${viewport.scale}) translateZ(0)`,
           transformOrigin: 'center center',
+          willChange: 'transform',
         }}
-        className="relative overflow-hidden bg-[var(--color-blue-abyss)] shadow-[0_0_80px_rgba(6,22,56,0.95)] select-none shrink-0 transition-transform duration-75 ease-out"
+        className="relative overflow-hidden bg-[var(--color-blue-abyss)] shadow-[0_0_80px_rgba(6,22,56,0.95)] select-none shrink-0 transform-gpu transition-transform duration-75 ease-out"
       >
         {children}
       </div>

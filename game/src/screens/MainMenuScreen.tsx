@@ -227,7 +227,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
 
-  // 3D Mouse Parallax Coordinates
+  // 3D Mouse Parallax Coordinates (Zero React Re-render, Direct GPU Transform)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -241,8 +241,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const mascotX = useTransform(smoothX, [-1, 1], [-10, 10]);
   const mascotY = useTransform(smoothY, [-1, 1], [-8, 8]);
 
-  const [mouseCoords, setMouseCoords] = useState({ x: 0, y: 0 });
-
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       const { innerWidth, innerHeight } = window;
@@ -250,10 +248,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       const yNorm = (e.clientY / innerHeight) * 2 - 1;
       mouseX.set(xNorm);
       mouseY.set(yNorm);
-      setMouseCoords({ x: xNorm * 40, y: yNorm * 40 });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [mouseX, mouseY]);
 
@@ -265,15 +262,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[var(--color-blue-abyss)]">
       {/* LAYER 0: Crystal Backdrop with Lighter Grading & Floating Crystals */}
-      <CrystalBackdrop
-        src="/assets/bg/bg_main_menu.webp"
-        mousePosition={mouseCoords}
-      />
+      <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
       {/* LAYER 1: 3D Parallax Game Logo with Looping White-to-Cyan Gleam */}
       <motion.div
         style={{ x: logoX, y: logoY }}
-        className="absolute top-[-15%] left-[0%] z-10 pointer-events-none"
+        className="absolute top-[-15%] left-[0%] z-10 pointer-events-none transform-gpu"
       >
         <div className="relative inline-block">
           <img
@@ -320,7 +314,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 2: Foreground Mascot Anna */}
       <motion.div
         style={{ x: mascotX, y: mascotY }}
-        className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end"
+        className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end transform-gpu"
       >
         <img
           src="/assets/char/mascot_anna.webp"

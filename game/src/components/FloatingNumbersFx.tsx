@@ -77,8 +77,9 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({ items, onC
                 times: [0, 0.15, 0.7, 1],
                 ease: 'easeOut',
               }}
+              style={{ willChange: 'transform, opacity' }}
               onAnimationComplete={() => onCompleteItem?.(item.id)}
-              className={`absolute px-4 py-1.5 rounded-2xl border-2 font-black text-sm tracking-wider flex items-center gap-2 select-none ${cfg.color} ${cfg.border} ${cfg.glow}`}
+              className={`absolute transform-gpu px-4 py-1.5 rounded-2xl border-2 font-black text-sm tracking-wider flex items-center gap-2 select-none ${cfg.color} ${cfg.border} ${cfg.glow}`}
             >
               <span className="text-xs">{cfg.icon}</span>
               <span className="font-extrabold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">

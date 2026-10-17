@@ -1,3 +1,4 @@
+import React, { memo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { GlassShape, SHAPE_POINTS, shapeToClipPath } from './GlassPanel';
 
@@ -83,15 +84,12 @@ export interface CrystalBackdropProps {
   children?: React.ReactNode;
 }
 
-export function CrystalBackdrop({
+function CrystalBackdropComponent({
   src,
   srcClassName = '',
-  mousePosition,
   children,
 }: CrystalBackdropProps) {
   const shouldReduceMotion = useReducedMotion();
-  const mouseX = mousePosition?.x ?? 0;
-  const mouseY = mousePosition?.y ?? 0;
 
   return (
     <div className="absolute inset-0 -z-0 pointer-events-none overflow-hidden select-none">
@@ -139,31 +137,28 @@ export function CrystalBackdrop({
         />
       </div>
 
-      {/* Lapisan 4: 4 Kristal Geometris Sudut Melayang (Halus & Transparan) */}
+      {/* Lapisan 4: 4 Kristal Geometris Sudut Melayang (Hardware Accelerated & Zero Backdrop-Filter) */}
       <div className="absolute inset-0">
         {SEEDED_CRYSTALS.map((crystal) => {
           const points = SHAPE_POINTS[crystal.shape];
           const clipPath = shapeToClipPath(crystal.shape);
-          const pxOffset = mouseX * crystal.parallaxFactor;
-          const pyOffset = mouseY * crystal.parallaxFactor;
 
           return (
             <motion.div
               key={crystal.id}
-              className="absolute"
+              className="absolute transform-gpu"
               style={{
                 left: crystal.left,
                 top: crystal.top,
                 width: crystal.width,
                 height: crystal.height,
-                x: pxOffset,
-                y: pyOffset,
+                willChange: 'transform',
               }}
               animate={
                 shouldReduceMotion
                   ? { rotate: crystal.baseRotate }
                   : {
-                      y: [pyOffset, pyOffset - crystal.yDelta, pyOffset, pyOffset + crystal.yDelta, pyOffset],
+                      y: [0, -crystal.yDelta, 0, crystal.yDelta, 0],
                       rotate: [
                         crystal.baseRotate,
                         crystal.baseRotate + crystal.rotDelta,
@@ -184,15 +179,15 @@ export function CrystalBackdrop({
                     }
               }
             >
-              {/* Sibling Shadow */}
+              {/* Sibling Shadow (No blur filter for 60fps) */}
               <div
-                className="absolute inset-0 translate-y-1 bg-[var(--color-blue-abyss)]/15 blur-sm -z-10"
+                className="absolute inset-0 translate-y-1 bg-[var(--color-blue-abyss)]/20 -z-10"
                 style={{ clipPath }}
               />
 
-              {/* Crystal Glass Body (Opacity tipis 0.14) */}
+              {/* Crystal Glass Body (Crisp Translucent Gradient without backdrop-filter) */}
               <div
-                className="relative w-full h-full glass opacity-15"
+                className="relative w-full h-full bg-gradient-to-br from-white/20 via-[var(--color-blue-sky)]/12 to-white/5 border border-white/25"
                 style={{ clipPath }}
               />
 
@@ -261,3 +256,5 @@ export function CrystalBackdrop({
     </div>
   );
 }
+
+export const CrystalBackdrop = memo(CrystalBackdropComponent);

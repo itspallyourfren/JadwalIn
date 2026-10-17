@@ -182,7 +182,8 @@ export function App() {
               animate="animate"
               exit="exit"
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="w-full h-full relative overflow-hidden"
+              className="w-full h-full relative overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <CharacterSelectScreen
                 onSelectCharacter={handleSelectCharacter}
@@ -199,7 +200,8 @@ export function App() {
               animate="animate"
               exit="exit"
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="w-full h-full relative overflow-hidden"
+              className="w-full h-full relative overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
@@ -217,7 +219,8 @@ export function App() {
               animate="animate"
               exit="exit"
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="w-full h-full relative overflow-hidden"
+              className="w-full h-full relative overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -231,7 +234,8 @@ export function App() {
               animate="animate"
               exit="exit"
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="w-full h-full relative overflow-hidden"
+              className="w-full h-full relative overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <GameplayScreen
                 onQuit={handleReturnToMainMenu}

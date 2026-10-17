@@ -152,14 +152,15 @@ export const CardFan: React.FC<CardFanProps> = ({
             id={`tutorial-card-${cardId}`}
             animate={target}
             transition={cardTransition}
-            style={{ bottom: isPlayed ? 12 : -30, marginLeft: -cardWidth / 2, zIndex }}
-            className={`absolute left-1/2 ${!isCardAllowed && !isPlayed ? 'opacity-30 pointer-events-none' : ''}`}
+            style={{ bottom: isPlayed ? 12 : -30, marginLeft: -cardWidth / 2, zIndex, willChange: 'transform' }}
+            className={`absolute left-1/2 transform-gpu ${!isCardAllowed && !isPlayed ? 'opacity-30 pointer-events-none' : ''}`}
           >
             <motion.div
               drag={isPlayed || !isPlayable ? false : 'y'}
               dragConstraints={{ bottom: 0, top: -380 }}
               dragElastic={0.15}
               dragSnapToOrigin
+              style={{ willChange: isPlayed ? 'auto' : 'transform' }}
               onDragEnd={(_e, info) => {
                 if (
                   info.offset.y < playThresholdY ||
@@ -182,13 +183,13 @@ export const CardFan: React.FC<CardFanProps> = ({
                 setHoveredId(null);
                 onHoverCard?.(null);
               }}
-              className={
+              className={`transform-gpu ${
                 isPlayed
                   ? 'cursor-pointer'
                   : isPlayable
                   ? 'cursor-grab active:cursor-grabbing'
                   : 'cursor-not-allowed'
-              }
+              }`}
             >
               <AnimeCardView
                 card={card}

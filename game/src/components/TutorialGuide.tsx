@@ -181,10 +181,16 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     return () => {
       isCancelled = true
       clearTimeout(timer)
-      if (driverInstanceRef.current?.isActive()) {
-        driverInstanceRef.current.destroy()
+      if (driverInstanceRef.current) {
+        try {
+          driverInstanceRef.current.destroy()
+        } catch {
+          // ignore
+        }
         driverInstanceRef.current = null
       }
+      document.body.classList.remove('driver-active', 'driver-fade', 'driver-simple', 'driver-no-scroll')
+      document.querySelectorAll('.driver-overlay, .driver-popover').forEach((el) => el.remove())
     }
   }, [])
 
@@ -247,9 +253,18 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
     if (!targetElement) return
 
-    const timer = setTimeout(() => {
+    let attempts = 0
+    let retryTimer: ReturnType<typeof setTimeout> | null = null
+
+    const highlightStep = () => {
       const el = document.querySelector(targetElement)
-      if (!el) return
+      if (!el) {
+        if (attempts < 5) {
+          attempts++
+          retryTimer = setTimeout(highlightStep, 60)
+        }
+        return
+      }
 
       if (driverInstanceRef.current?.isActive()) {
         driverInstanceRef.current.destroy()
@@ -263,7 +278,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         overlayClickBehavior: 'none',
         stagePadding: 8,
         stageRadius: 12,
-        popoverClass: 'crystal-driver-popover',
+        popoverClass: 'crystal-driver-popover interactive-step-popover',
         showButtons: [],
         onPopoverRender: () => {
           soundManager.playSfx('open')
@@ -281,9 +296,14 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
           showButtons: [],
         },
       })
-    }, 100)
+    }
 
-    return () => clearTimeout(timer)
+    const timer = setTimeout(highlightStep, 100)
+
+    return () => {
+      clearTimeout(timer)
+      if (retryTimer) clearTimeout(retryTimer)
+    }
   }, [tourCompleted, currentStep])
 
   const handleSkipTutorial = () => {
@@ -334,12 +354,8 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         }
       case 'CLICK_TURN_IN':
       case 'CONFIRM_TURN_IN':
-        return {
-          stepBadge: 'PRAKTIK 3/3 · KUMPULKAN TUGAS',
-          title: 'Tuntaskan & Kumpulkan Tugas!',
-          instruction: 'Progres tugas Review Jurnal telah 100%! Klik "Kumpulkan Sekarang" untuk menyerahkan tugas.',
-          tip: 'Tugas yang dikumpulkan tepat waktu akan mendapatkan nilai grade maksimal di akhir semester.',
-        }
+        // TaskReadyPopup and TurnInModal already present focused UI; avoid overlapping top banner
+        return null
       default:
         return null
     }

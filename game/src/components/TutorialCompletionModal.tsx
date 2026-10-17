@@ -20,7 +20,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
   if (!isOpen) return null
 
   return (
-    <ModalBackdrop zIndex="z-50" onClose={() => {}}>
+    <ModalBackdrop zIndex="z-[50000]" onClose={() => {}}>
       <GlassPanel
         shape="cutBoth"
         tone="glass-strong"

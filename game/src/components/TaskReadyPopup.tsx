@@ -66,7 +66,12 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
   const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[110] w-full max-w-lg px-4 pointer-events-none select-none">
+    <div
+      id="tutorial-task-ready-popup"
+      className={`fixed top-6 left-1/2 -translate-x-1/2 ${
+        isTutorialMode ? 'z-[50000]' : 'z-[110]'
+      } w-full max-w-lg px-4 pointer-events-none select-none`}
+    >
       <AnimatePresence>
         <motion.div
           key={task.id}

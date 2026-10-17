@@ -67,6 +67,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
 export function App() {
   const currentRun = useGameStore((s) => s.currentRun)
+  const isTutorialMode = useGameStore((s) => s.isTutorialMode)
   const initRun = useGameStore((s) => s.initRun)
   const quitToMainMenu = useGameStore((s) => s.quitToMainMenu)
 
@@ -122,6 +123,11 @@ export function App() {
     setIsMainMenu(false)
   }
 
+  const handleStartInteractiveTutorial = () => {
+    setIsCharSelect(false)
+    setIsMainMenu(false)
+  }
+
   const handleReturnToMainMenu = () => {
     try {
       if (typeof window !== 'undefined' && window.location.search.includes('preview=')) {
@@ -138,6 +144,7 @@ export function App() {
   }
 
   const getScreenKey = () => {
+    if (isTutorialMode && currentRun) return 'gameplay'
     if (isMainMenu) return 'main_menu'
     if (isCharSelect) return 'char_select'
     if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
@@ -197,6 +204,7 @@ export function App() {
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
                 onResumeRun={handleResumeRun}
+                onStartInteractiveTutorial={handleStartInteractiveTutorial}
               />
             </motion.div>
           )}

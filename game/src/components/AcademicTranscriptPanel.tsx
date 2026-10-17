@@ -1,7 +1,7 @@
 // src/components/AcademicTranscriptPanel.tsx - Official Academic Transcript (KHS) & Task Completion Panel
 import React, { useMemo } from 'react';
 import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
-import { GlassPanel } from './GlassPanel';
+import { GlassPanel, shapeToClipPath } from './GlassPanel';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState } from '../data/types';
 import { getProjectedGrade } from '../engine/grade';
@@ -62,6 +62,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         tone="glass-strong"
         className="w-full h-full"
         innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
+        style={{ clipPath: shapeToClipPath('cutBoth') }}
       >
         <div className="space-y-3">
           <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
@@ -153,10 +154,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
       {/* KOLOM KANAN: Status Ketuntasan Tugas & Skripsi */}
       <GlassPanel
-        shape="shard"
+        shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
         innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
+        style={{ clipPath: shapeToClipPath('cutBoth') }}
       >
         <div className="space-y-3">
           <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">

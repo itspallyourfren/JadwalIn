@@ -12,7 +12,7 @@ import {
 import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
-import { GlassPanel } from '../components/GlassPanel';
+import { GlassPanel, shapeToClipPath } from '../components/GlassPanel';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { getCharacterAsset } from '../data/assetMap';
 import endingJson from '../data/ending.json';
@@ -233,6 +233,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     tone="glass-strong"
                     className="w-full h-18"
                     innerClassName="p-3 flex items-center justify-between bg-[#061638]/90"
+                    style={{ clipPath: shapeToClipPath('cutBoth') }}
                   >
                     <div>
                       <h3 className="text-lg font-black text-white leading-none">
@@ -261,6 +262,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   tone="glass-strong"
                   className="w-full h-full"
                   innerClassName="p-6 flex flex-col justify-between bg-[#061638]/90"
+                  style={{ clipPath: shapeToClipPath('cutBoth') }}
                 >
                   <div className="space-y-4">
                     {/* Header: Ending Title & Hexagon Tier Rank */}

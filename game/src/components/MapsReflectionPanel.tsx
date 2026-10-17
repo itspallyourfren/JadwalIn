@@ -1,7 +1,7 @@
 // src/components/MapsReflectionPanel.tsx - Cermin Regulasi Diri MAPS-15 Panel with Crystal Glass UI
 import React, { useMemo } from 'react';
 import { Compass, Clock, ShieldCheck, Flame, Users, Sparkles, TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import { GlassPanel } from './GlassPanel';
+import { GlassPanel, shapeToClipPath } from './GlassPanel';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Maps15Evaluation, RunSummary, TechniqueData, TechniqueId } from '../data/types';
@@ -140,6 +140,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
         tone="glass-strong"
         className="w-full h-full"
         innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
+        style={{ clipPath: shapeToClipPath('cutBoth') }}
       >
         <div className="space-y-3">
           <div className="border-b border-white/10 pb-2.5 flex items-center justify-between">
@@ -226,10 +227,11 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
       {/* KOLOM KANAN: Kartu Favorit & Prompt Diskusi Kelompok */}
       <GlassPanel
-        shape="shard"
+        shape="cutBoth"
         tone="glass-strong"
         className="w-full h-full"
         innerClassName="p-5 flex flex-col justify-between bg-[#061638]/90"
+        style={{ clipPath: shapeToClipPath('cutBoth') }}
       >
         <div className="space-y-4">
           <div className="border-b border-white/10 pb-2.5 flex items-center gap-2 text-[var(--color-accent-amber)]">

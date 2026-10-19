@@ -1,5 +1,5 @@
 import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, type Variants } from 'framer-motion'
 import { AudioPlayer } from './components/AudioPlayer'
 import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
@@ -10,10 +10,16 @@ import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
 import { useGameStore } from './store/useGameStore'
 
-const screenTransitionVariants = {
-  initial: { opacity: 0, x: 28 },
-  animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -28 },
+const screenTransitionVariants: Variants = {
+  initial: { opacity: 0 },
+  animate: {
+    opacity: 1,
+    transition: { duration: 0.18, ease: 'easeOut' },
+  },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.12, ease: 'easeIn' },
+  },
 }
 
 interface ErrorBoundaryProps {
@@ -181,9 +187,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <CharacterSelectScreen
                 onSelectCharacter={handleSelectCharacter}
@@ -199,9 +204,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
@@ -218,9 +222,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -233,9 +236,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.35, ease: 'easeOut' }}
               className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <GameplayScreen
                 onQuit={handleReturnToMainMenu}
@@ -250,3 +252,4 @@ export function App() {
 }
 
 export default App
+

@@ -104,8 +104,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             key="stage_climax"
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, x: -30 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             className="relative z-10 w-full h-full flex flex-col justify-between"
           >
             {/* Header Stage 1: Judul Outcome & Tier Rank */}
@@ -318,10 +318,10 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
         {stage === 'REPORT' && (
           <motion.div
             key="stage_report"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             className="relative z-10 w-full h-full flex flex-col justify-between"
           >
             {/* Header Stage 2: Streamlined Academic Header + Tabs */}

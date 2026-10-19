@@ -38,19 +38,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between px-12 py-8 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
-      {/* Dynamic Crystal Backdrop based on Selected Character with Crossfade */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: 'easeInOut' }}
-          className="absolute inset-0 pointer-events-none"
-        >
-          <CrystalBackdrop src={currentAsset.bg} />
-        </motion.div>
-      </AnimatePresence>
+      {/* Dynamic Crystal Backdrop based on Selected Character */}
+      <div className="absolute inset-0 pointer-events-none">
+        <CrystalBackdrop src={currentAsset.bg} />
+      </div>
 
       {/* Depth Vignette on the Right Side (Stage Spotlight & Background Separation) */}
       <div className="absolute inset-y-0 right-0 w-[65%] bg-gradient-to-l from-[var(--color-blue-abyss)]/55 via-[var(--color-blue-abyss)]/30 to-transparent pointer-events-none z-10" />
@@ -229,10 +220,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 key={current.id}
                 src={currentAsset.splash}
                 alt={current.name}
-                initial={{ opacity: 0, scale: 0.96, x: 24 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.96, x: -24 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
                 className="h-[900px] max-h-[92%] w-auto aspect-square object-contain filter drop-shadow-[0_30px_60px_rgba(6,22,56,0.8)]"
               />
             </AnimatePresence>
@@ -251,10 +242,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
                     className="min-w-0"
                   >
                     <div className="font-mono text-sm font-bold text-cyan-400 tracking-wider mb-1 flex items-center gap-1.5">
@@ -288,18 +279,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         transition={{ duration: 0.25, ease: 'easeOut' }}
                       />
                     </div>
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={`${current.id}-energy`}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-base"
-                      >
-                        {current.initialEnergy}/10
-                      </motion.span>
-                    </AnimatePresence>
+                    <span className="w-8 text-right text-white font-black text-base">
+                      {current.initialEnergy}/10
+                    </span>
                   </div>
 
                   {/* Joy */}
@@ -316,18 +298,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         transition={{ duration: 0.25, ease: 'easeOut' }}
                       />
                     </div>
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={`${current.id}-joy`}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-base"
-                      >
-                        {current.initialJoy}/10
-                      </motion.span>
-                    </AnimatePresence>
+                    <span className="w-8 text-right text-white font-black text-base">
+                      {current.initialJoy}/10
+                    </span>
                   </div>
 
                   {/* Stres */}
@@ -344,18 +317,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         transition={{ duration: 0.25, ease: 'easeOut' }}
                       />
                     </div>
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={`${current.id}-stress`}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-base"
-                      >
-                        {current.initialStress}/10
-                      </motion.span>
-                    </AnimatePresence>
+                    <span className="w-8 text-right text-white font-black text-base">
+                      {current.initialStress}/10
+                    </span>
                   </div>
                 </div>
 
@@ -368,18 +332,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   className="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-white font-bold transition-colors cursor-pointer mt-2 group w-fit"
                 >
                   <Sparkles size={16} className="text-cyan-400 group-hover:text-cyan-200 animate-pulse" />
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={`${current.id}-trait`}
-                      initial={{ opacity: 0, x: -4 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 4 }}
-                      transition={{ duration: 0.25 }}
-                      className="truncate max-w-[300px]"
-                    >
-                      Lihat Efek Trait & Skripsi ({current.traitName})
-                    </motion.span>
-                  </AnimatePresence>
+                  <span className="truncate max-w-[300px]">
+                    Lihat Efek Trait & Skripsi ({current.traitName})
+                  </span>
                   <span className="text-cyan-400 group-hover:translate-x-0.5 transition-transform text-xs">▶</span>
                 </button>
               </div>

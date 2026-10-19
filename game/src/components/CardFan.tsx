@@ -9,6 +9,7 @@ import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 export type CardFanProps = {
   hand: TechniqueId[];
   selectedCardId: TechniqueId | null;
+  hoveredCardId?: TechniqueId | null;
   currentEnergy: number;
   currentPhase?: Phase;
   hasActiveFinalProject?: boolean;
@@ -41,6 +42,7 @@ function fanTransform(index: number, count: number, spacing: number) {
 export const CardFan: React.FC<CardFanProps> = ({
   hand,
   selectedCardId,
+  hoveredCardId,
   currentEnergy,
   currentPhase,
   hasActiveFinalProject,
@@ -51,27 +53,31 @@ export const CardFan: React.FC<CardFanProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const pileTransforms = useRef(new Map<string, PileTransform>());
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [internalHoveredId, setInternalHoveredId] = useState<string | null>(null);
   const allTeknik = teknikJson as TechniqueData[];
+
+  const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
+
+  const updateHover = (id: TechniqueId | null) => {
+    setInternalHoveredId(id);
+    onHoverCard?.(id);
+  };
 
   useEffect(() => {
     for (const id of pileTransforms.current.keys()) {
       if (id !== selectedCardId) pileTransforms.current.delete(id);
     }
-    // Bersihkan hover state saat status kartu terpilih berubah (dipilih, dibatalkan, atau berganti)
-    setHoveredId(null);
-    onHoverCard?.(null);
-  }, [selectedCardId, onHoverCard]);
+    updateHover(null);
+  }, [selectedCardId]);
 
   useEffect(() => {
-    if (hoveredId && !hand.includes(hoveredId as TechniqueId)) {
-      setHoveredId(null);
-      onHoverCard?.(null);
+    if (activeHoveredId && !hand.includes(activeHoveredId as TechniqueId)) {
+      updateHover(null);
     }
-  }, [hand, hoveredId, onHoverCard]);
+  }, [hand, activeHoveredId]);
 
   const handCards = hand.filter((id) => id !== selectedCardId);
-  const hoveredIndex = hoveredId ? handCards.indexOf(hoveredId as TechniqueId) : -1;
+  const hoveredIndex = activeHoveredId ? handCards.indexOf(activeHoveredId as TechniqueId) : -1;
 
   const cardTransition = shouldReduceMotion
     ? { duration: 0.16, ease: 'easeOut' as const }
@@ -92,14 +98,8 @@ export const CardFan: React.FC<CardFanProps> = ({
   return (
     <div
       className="relative h-[460px] w-full flex items-end justify-center select-none"
-      onMouseLeave={() => {
-        setHoveredId(null);
-        onHoverCard?.(null);
-      }}
-      onPointerLeave={() => {
-        setHoveredId(null);
-        onHoverCard?.(null);
-      }}
+      onMouseLeave={() => updateHover(null)}
+      onPointerLeave={() => updateHover(null)}
     >
       {hand.map((cardId) => {
         const card = allTeknik.find((t) => t.id === cardId);
@@ -115,7 +115,7 @@ export const CardFan: React.FC<CardFanProps> = ({
           allowedCardId
         );
         const handIndex = handCards.indexOf(cardId);
-        const isHovered = cardId === hoveredId;
+        const isHovered = cardId === activeHoveredId;
 
         let target: { rotate: number; scale: number; x: number; y: number };
         let zIndex: number;
@@ -163,8 +163,7 @@ export const CardFan: React.FC<CardFanProps> = ({
               dragSnapToOrigin
               style={{ willChange: isPlayed ? 'auto' : 'transform' }}
               onDragEnd={(_e, info) => {
-                setHoveredId(null);
-                onHoverCard?.(null);
+                updateHover(null);
                 if (
                   info.offset.y < playThresholdY ||
                   info.velocity.y < playThresholdVelocity
@@ -173,25 +172,15 @@ export const CardFan: React.FC<CardFanProps> = ({
                 }
               }}
               onTap={() => {
-                setHoveredId(null);
-                onHoverCard?.(null);
+                updateHover(null);
                 if (isPlayed) onCancelCard();
                 else if (isPlayable) onPlayCard(cardId);
               }}
               onMouseEnter={() => {
-                if (!isPlayed) {
-                  setHoveredId(cardId);
-                  onHoverCard?.(cardId);
-                }
+                if (!isPlayed) updateHover(cardId);
               }}
               onMouseLeave={() => {
-                setHoveredId((current) => {
-                  if (current === cardId) {
-                    onHoverCard?.(null);
-                    return null;
-                  }
-                  return current;
-                });
+                updateHover(null);
               }}
               className={`transform-gpu ${
                 isPlayed
@@ -225,8 +214,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   whileTap={{ scale: 0.95 }}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setHoveredId(null);
-                    onHoverCard?.(null);
+                    updateHover(null);
                     onCancelCard();
                   }}
                   className="group relative h-13 px-6 rounded-2xl bg-gradient-to-r from-[#220c18]/95 via-[#0c162e]/95 to-[#220c18]/95 border-2 border-rose-400/90 hover:border-rose-300 shadow-[0_0_25px_rgba(244,63,94,0.45)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] text-white cursor-pointer transition-all flex items-center gap-3.5 select-none overflow-hidden"

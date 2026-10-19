@@ -126,26 +126,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           setHoveredCardId(null);
           return;
         }
-        if (s.isSidebarOpen) {
-          setSidebarOpen(false);
-          return;
-        }
-        if (s.isDeckOpen) {
-          setDeckOpen(false);
-          return;
-        }
-        if (s.isLogOpen) {
-          setLogOpen(false);
-          return;
-        }
-        if (s.isTargetModalOpen) {
-          setTargetModalOpen(false);
-          return;
-        }
-        if (s.turnInTaskTarget !== null) {
-          setTurnInTaskTarget(null);
-          return;
-        }
+        if (s.isSidebarOpen) { setSidebarOpen(false); return; }
+        if (s.isDeckOpen) { setDeckOpen(false); return; }
+        if (s.isLogOpen) { setLogOpen(false); return; }
+        if (s.isTargetModalOpen) { setTargetModalOpen(false); return; }
+        if (s.turnInTaskTarget !== null) { setTurnInTaskTarget(null); return; }
         setPauseOpen((v) => !v);
       }
       if (e.key === 'd' || e.key === 'D') {
@@ -169,9 +154,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const targetTask = selectedTaskId && run ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE') : undefined;
   const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
-  const validHoveredCardId = hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
-  const validSelectedCardId = selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
-  const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode ? 'TEK_01' : null);
+  const isOverlayOpen = Boolean(
+    isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
+    isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
+    run?.pendingEventId || run?.pendingPinSwapTaskId || run?.pendingTaskArrival || run?.lastRestResult
+  );
+  useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
+  const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
+  const validSelectedCardId = !isOverlayOpen && selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
+  const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode && !isOverlayOpen ? 'TEK_01' : null);
   const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
@@ -349,7 +340,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
       <div
         className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
-        onClick={(e) => { if (e.target === e.currentTarget) setHoveredCardId(null); }}
+        onClick={() => { if (hoveredCardId) setHoveredCardId(null); }}
       >
         {/* Top Emergency SKS Alert Banner if active */}
         <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
@@ -366,6 +357,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           <CardFan
             hand={run.hand}
             selectedCardId={selectedCardId}
+            hoveredCardId={hoveredCardId}
             currentEnergy={run.stats.energy}
             currentPhase={run.phase}
             allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
@@ -404,10 +396,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               key={inspectedCard.id}
               card={inspectedCard}
               isLocked={selectedCardId === inspectedCard.id}
-              onClose={() => {
-                setHoveredCardId(null);
-                if (selectedCardId === inspectedCard.id) setSelectedCardId(null);
-              }}
             />
           )}
         </AnimatePresence>

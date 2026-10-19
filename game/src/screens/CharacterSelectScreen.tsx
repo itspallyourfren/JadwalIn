@@ -165,7 +165,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
                   {/* Card Base Box (No overflow-hidden: character pops out cleanly from the top!) */}
                   <div
-                    className={`relative h-[255px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 flat-sheen ${
+                    className={`relative h-[255px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
                       isSelected
                         ? 'border-[3px] bg-white shadow-xl'
                         : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
@@ -208,15 +208,15 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       )}
                     </div>
 
-                    {/* POP-OUT CHARACTER SPRITE (Z-25: Breaks out above top border, NO clipping!) */}
-                    <div className="absolute inset-x-0 bottom-[56px] top-[-38px] flex items-end justify-center pointer-events-none z-25 overflow-visible">
+                    {/* POP-OUT CHARACTER SPRITE (Z-25: Breaks out cleanly above top border, NO clipping!) */}
+                    <div className="absolute inset-x-0 -top-5 bottom-[54px] flex items-start justify-center pointer-events-none z-25 overflow-visible">
                       <img
                         src={asset.sprite}
                         alt={c.name}
-                        className={`h-[126%] w-auto max-w-[130%] object-contain object-bottom pointer-events-none transition-all duration-250 ${
+                        className={`h-[232px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
                           isSelected
-                            ? 'scale-120 -translate-y-2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.28)]'
-                            : 'group-hover:scale-115 group-hover:-translate-y-1.5 drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]'
+                            ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]'
+                            : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                         }`}
                       />
                     </div>

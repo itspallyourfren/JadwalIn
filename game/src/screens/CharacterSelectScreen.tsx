@@ -126,68 +126,104 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     if (!isSelected) soundManager.playSfx('hover');
                   }}
                   onClick={() => handleSelect(i)}
-                  className="relative group cursor-pointer select-none"
+                  className={`relative group cursor-pointer select-none transition-all duration-200 ${
+                    isSelected
+                      ? '-translate-y-2.5 z-20'
+                      : 'hover:-translate-y-1.5 opacity-85 hover:opacity-100 z-10'
+                  }`}
                 >
                   {/* Stacked Paper Sheet Underneath */}
                   <div
-                    className={`absolute inset-0 rounded-2xl -z-10 transition-transform duration-150 ${
+                    className={`absolute inset-0 rounded-2xl -z-10 transition-all duration-200 ${
                       isSelected
-                        ? 'bg-[#B45309] translate-x-1.5 translate-y-1.5'
-                        : 'bg-[#D4C3A3] translate-x-1 translate-y-1 group-hover:translate-x-1.5 group-hover:translate-y-1.5'
+                        ? 'bg-[#B45309] translate-x-2 translate-y-2 shadow-md'
+                        : 'bg-[#D4C3A3] translate-x-1 translate-y-1 group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:bg-[#CBB59D]'
                     }`}
                   />
 
                   {/* Pinned Paperclip on selected card */}
                   {isSelected && (
-                    <Paperclip className="absolute -top-3 left-3 z-30" color="#B45309" />
+                    <Paperclip className="absolute -top-3 left-4 z-30" color="#B45309" />
                   )}
 
                   <div
-                    className={`relative h-[242px] w-full rounded-2xl overflow-hidden border-2 flex flex-col justify-between transition-all duration-150 flat-sheen ${
+                    className={`relative h-[246px] w-full rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 flat-sheen ${
                       isSelected
-                        ? 'border-[#B45309] bg-[#FAF6EE] z-20 shadow-md'
-                        : 'border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] z-10'
+                        ? 'border-[3px] border-[#B45309] bg-[#FFFFFF] shadow-xl ring-2 ring-[#B45309]/30'
+                        : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
                     }`}
                   >
                     {/* Top ID Stamp / Selected Stamp */}
-                    <div className="absolute top-2 left-2 right-2 z-30 flex items-center justify-between pointer-events-none">
-                      <span className="text-[9px] font-black tracking-widest text-[#5C3D28] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
+                    <div className="absolute top-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between pointer-events-none">
+                      <span
+                        className={`text-[9px] font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
+                          isSelected
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#B45309]'
+                            : 'bg-[#EADBCE] text-[#5C3D28] border-[#CBB59D]'
+                        }`}
+                      >
                         {c.id}
                       </span>
                       {isSelected ? (
-                        <span className="border-2 border-dashed border-[#B45309] bg-[#FEF3C7] text-[#B45309] px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs">
-                          TERPILIH
+                        <span className="border border-[#D4AF37] bg-[#B45309] text-white px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1">
+                          <span>★</span>
+                          <span>TERPILIH</span>
                         </span>
                       ) : (
-                        <span className="text-[9px] font-bold text-[#8C6D53] bg-[#EADBCE]/80 px-1.5 py-0.5 rounded">
+                        <span className="text-[9px] font-black text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
                           {c.mbti}
                         </span>
                       )}
                     </div>
 
-                    {/* Sprite Framing */}
-                    <div className="relative z-10 w-full h-[175px] overflow-hidden flex items-start justify-center pt-3 bg-[#EADBCE]/35">
+                    {/* Sprite Framing (Natural fit, anchored at bottom without being cropped) */}
+                    <div
+                      className={`relative z-10 w-full h-[178px] flex items-center justify-center p-2 pt-6 transition-colors ${
+                        isSelected
+                          ? 'bg-[#FAF6EE]'
+                          : 'bg-[#EADBCE]/30 group-hover:bg-[#EADBCE]/50'
+                      }`}
+                    >
                       <img
                         src={asset.sprite}
                         alt={c.name}
-                        className={`h-full w-auto max-w-none object-contain object-top pointer-events-none transition-transform duration-150 ${
-                          isSelected ? 'scale-130' : 'scale-120 group-hover:scale-125'
-                        }`}
+                        className="h-full w-full object-contain object-bottom pointer-events-none"
                       />
                     </div>
 
-                    {/* Bottom: Name & Major Card */}
+                    {/* Bottom: Name & Major Card (Inverted High Contrast when Selected) */}
                     <div
-                      className={`relative z-20 px-3 py-2 border-t transition-colors ${
+                      className={`relative z-20 px-3.5 py-2.5 border-t transition-all ${
                         isSelected
-                          ? 'bg-[#FAF6EE] border-[#B45309]/30'
-                          : 'bg-[#F5EFE6] border-[#D4C3A3]'
+                          ? 'bg-[#3D2614] border-t-2 border-[#B45309]'
+                          : 'bg-[#EADBCE] group-hover:bg-[#E5D4C3] border-[#D4C3A3]'
                       }`}
                     >
-                      <h4 className="font-black text-sm truncate leading-tight text-[#3D2614]">
-                        {c.name}
-                      </h4>
-                      <p className="text-[11px] font-bold text-[#7A583A] truncate mt-0.5">
+                      <div className="flex items-center justify-between">
+                        <h4
+                          className={`font-black text-sm truncate leading-tight ${
+                            isSelected
+                              ? 'text-[#FAF6EE]'
+                              : 'text-[#3D2614] group-hover:text-[#5C3D28]'
+                          }`}
+                        >
+                          {c.name}
+                        </h4>
+                        <span
+                          className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                            isSelected
+                              ? 'bg-[#5C3D24] text-[#D4AF37]'
+                              : 'text-[#7A583A]'
+                          }`}
+                        >
+                          {c.totalSks} SKS
+                        </span>
+                      </div>
+                      <p
+                        className={`text-[11px] font-bold truncate mt-0.5 ${
+                          isSelected ? 'text-[#D4AF37]' : 'text-[#7A583A]'
+                        }`}
+                      >
                         {c.major}
                       </p>
                     </div>

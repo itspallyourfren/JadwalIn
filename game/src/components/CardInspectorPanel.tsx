@@ -1,17 +1,19 @@
 // src/components/CardInspectorPanel.tsx - Glassy Anime Asymmetric Geometric Card Inspector
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, Sparkles, Pin } from 'lucide-react';
+import { Clock, Sparkles, Pin, X } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
   isLocked: boolean;
+  onClose?: () => void;
 }
 
 export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   card,
   isLocked,
+  onClose,
 }) => {
   const getRarityBadgeStyle = (rarity: string) => {
     switch (rarity) {
@@ -65,9 +67,24 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           </h3>
         </div>
 
-        <div className="shrink-0 flex items-center gap-1.5 text-sm font-bold text-sky-200 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg mt-0.5">
-          <Clock size={16} className="text-sky-300" />
-          <span>{card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+        <div className="shrink-0 flex items-center gap-2 mt-0.5">
+          <div className="flex items-center gap-1.5 text-sm font-bold text-sky-200 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg">
+            <Clock size={16} className="text-sky-300" />
+            <span>{card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+          </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-colors cursor-pointer border border-white/15"
+              title="Tutup pratinjau kartu"
+            >
+              <X size={16} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -130,16 +147,18 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
       {/* Status Footer Stamp */}
       <div className="pt-1.5">
-        <div
+        <button
+          type="button"
+          onClick={!isLocked && onClose ? onClose : undefined}
           className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors ${isLocked
-            ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-black shadow-md'
-            : 'bg-sky-500/20 border border-sky-400/50 text-sky-300 font-black'
+            ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-black shadow-md cursor-default'
+            : 'bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 font-black cursor-pointer'
             }`}
         >
           {isLocked
             ? 'TERKUNCI DI MEJA · SIAP DIEKSEKUSI ▶'
-            : 'PRATINJAU KARTU · KLIK UNTUK MEMILIH'}
-        </div>
+            : 'PRATINJAU KARTU · KLIK UNTUK MENUTUP'}
+        </button>
       </div>
     </motion.div>
   );

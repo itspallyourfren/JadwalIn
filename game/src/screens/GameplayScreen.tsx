@@ -27,9 +27,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const lastRunRef = useRef(currentRun);
-  if (currentRun) {
-    lastRunRef.current = currentRun;
-  }
+  if (currentRun) lastRunRef.current = currentRun;
   const run = currentRun ?? lastRunRef.current;
   const isTutorialMode = useGameStore((s) => s.isTutorialMode);
   const executePlayCard = useGameStore((s) => s.executePlayCard);
@@ -120,7 +118,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         if (s.selectedCardId !== null || s.isRestSelected) {
           soundManager.playSfx('click');
           setSelectedCardId(null);
+          setHoveredCardId(null);
           setIsRestSelected(false);
+          return;
+        }
+        if (hoveredCardId !== null) {
+          setHoveredCardId(null);
           return;
         }
         if (s.isSidebarOpen) {
@@ -177,16 +180,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setTargetModalOpen(false);
   }, [setSelectedTaskIdStore]);
 
-  const handleOpenSidebar = useCallback(() => setSidebarOpen(true), []);
-  const handleOpenPause = useCallback(() => setPauseOpen(true), []);
-  const handleTurnInClick = useCallback((task: TaskRunState) => setTurnInTaskTarget(task), []);
-
-  const handleOpenDeck = useCallback(() => {
-    setDeckInitialTab('ALL');
-    setDeckOpen(true);
-  }, []);
-  const handleOpenLog = useCallback(() => setLogOpen(true), []);
-  const handleOpenHelp = useCallback(() => startGameplayHelpTour(), []);
+  const handleOpenSidebar = useCallback(() => { setHoveredCardId(null); setSidebarOpen(true); }, []);
+  const handleOpenPause = useCallback(() => { setHoveredCardId(null); setPauseOpen(true); }, []);
+  const handleTurnInClick = useCallback((task: TaskRunState) => { setHoveredCardId(null); setTurnInTaskTarget(task); }, []);
+  const handleOpenDeck = useCallback(() => { setHoveredCardId(null); setDeckInitialTab('ALL'); setDeckOpen(true); }, []);
+  const handleOpenLog = useCallback(() => { setHoveredCardId(null); setLogOpen(true); }, []);
+  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(); }, []);
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
@@ -205,6 +204,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
     soundManager.playSfx('card');
     setSelectedCardId(id);
+    setHoveredCardId(null);
     setIsRestSelected(false);
   }, []);
 
@@ -212,11 +212,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (isTutorialMode) return;
     soundManager.playSfx('click');
     setSelectedCardId(null);
+    setHoveredCardId(null);
   }, [isTutorialMode]);
 
   const handleReroll = useCallback(() => {
     if (!isTutorialMode && (stateRef.current.run?.rerollsLeft ?? 0) > 0) {
       soundManager.playSfx('card');
+      setSelectedCardId(null);
+      setHoveredCardId(null);
       rerollHand();
     }
   }, [isTutorialMode, rerollHand]);
@@ -224,6 +227,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleCancelSelection = useCallback(() => {
     soundManager.playSfx('click');
     setSelectedCardId(null);
+    setHoveredCardId(null);
     setIsRestSelected(false);
   }, []);
 
@@ -231,6 +235,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     soundManager.playSfx('click');
     setIsRestSelected((prev) => !prev);
     setSelectedCardId(null);
+    setHoveredCardId(null);
   }, []);
 
   // Preview Deltas for TopBar StatGauges (Memoized)
@@ -242,12 +247,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
       };
     }
-    if (isRestSelected && run) {
-      return {
-        energy: Math.min(3, 10 - run.stats.energy),
-        stress: -2,
-      };
-    }
+    if (isRestSelected && run) return { energy: Math.min(3, 10 - run.stats.energy), stress: -2 };
     return undefined;
   }, [selectedCard, isRestSelected, run?.stats.energy]);
 
@@ -347,7 +347,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       />
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
-      <div className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1">
+      <div
+        className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
+        onClick={(e) => { if (e.target === e.currentTarget) setHoveredCardId(null); }}
+      >
         {/* Top Emergency SKS Alert Banner if active */}
         <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
           {run.hand.includes('TEK_24') && (
@@ -401,6 +404,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               key={inspectedCard.id}
               card={inspectedCard}
               isLocked={selectedCardId === inspectedCard.id}
+              onClose={() => {
+                setHoveredCardId(null);
+                if (selectedCardId === inspectedCard.id) setSelectedCardId(null);
+              }}
             />
           )}
         </AnimatePresence>
@@ -479,10 +486,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           activeTasks={run.activeTasks}
           selectedCardId={selectedCardId}
           isTurnInModalOpen={!!turnInTaskTarget}
-          onStartNewRun={() => {
-            if (onStartNewRun) onStartNewRun();
-            else onQuit();
-          }}
+          onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}
           onQuit={onQuit}
         />
       )}

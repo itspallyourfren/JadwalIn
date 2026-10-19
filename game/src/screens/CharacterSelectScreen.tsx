@@ -1,10 +1,9 @@
 // src/screens/CharacterSelectScreen.tsx - PG-02 Hero Character Selection with School Utility & Student Notebook UI
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, X, ShieldAlert, Award } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
-import { ModalBackdrop } from '../components/ModalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
 import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
@@ -40,7 +39,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 }) => {
   const characters = karakterJson as CharacterData[];
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [showTraitModal, setShowTraitModal] = useState(false);
 
   const current = characters[selectedIdx];
   const currentAsset = getCharacterAsset(current.id);
@@ -255,22 +253,90 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
           </div>
         </div>
 
-        {/* C & D. Kolom Kanan: Panggung Hero Showcase + Integrated Podium Dock */}
+        {/* C & D. Kolom Kanan: Panggung Hero Showcase + Dedicated Trait Dossier + Integrated Podium Dock */}
         <div className="relative flex-1 flex flex-col justify-end h-full min-h-0">
-          {/* Massive 1:1 Hero Splash Art */}
-          <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
+          {/* Massive 1:1 Hero Splash Art (Anchored center-left of the right column) */}
+          <div className="absolute inset-y-0 left-0 right-[350px] bottom-4 flex items-center justify-center pointer-events-none z-10">
             <AnimatePresence mode="wait">
               <motion.img
                 key={current.id}
                 src={currentAsset.splash}
                 alt={current.name}
-                initial={{ opacity: 0, scale: 0.98 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="h-[940px] max-h-[96%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
+                className="h-[840px] max-h-[92%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
               />
             </AnimatePresence>
+          </div>
+
+          {/* DEDICATED TRAIT & ACADEMIC DOSSIER PANEL (Area Kanan Splash Art) */}
+          <div className="absolute top-2 right-0 bottom-[154px] w-[350px] z-20 flex flex-col justify-center select-none">
+            <div className="relative group/panel">
+              {/* Stacked Paper Backing with Character Theme Accent */}
+              <div
+                className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl -z-10 transition-colors duration-200"
+                style={{ backgroundColor: currentTheme.primary }}
+              />
+
+              <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 shadow-xl">
+                {/* Paperclip Pinned on Top Right */}
+                <Paperclip className="absolute -top-3.5 right-6 z-30" color={currentTheme.primary} />
+
+                {/* Panel Header */}
+                <div className="border-b border-[#D4C3A3] pb-2 mb-2.5">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span
+                      className="text-[9px] font-black tracking-widest text-white px-2 py-0.5 rounded uppercase"
+                      style={{ backgroundColor: currentTheme.primary }}
+                    >
+                      {current.id}
+                    </span>
+                    <span className="text-[9px] font-black text-[#8C6D53] tracking-widest uppercase">
+                      BERKAS TRAIT MAHASISWA
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">
+                    <Sparkles size={16} style={{ color: currentTheme.primary }} className="shrink-0" />
+                    <span className="truncate">{current.traitName}</span>
+                  </h3>
+                </div>
+
+                {/* 3 Trait Dossier Sections */}
+                <div className="space-y-2 text-xs leading-relaxed">
+                  <div className="p-2.5 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl">
+                    <div className="flex items-center gap-1.5 text-[#166534] font-black text-[10px] uppercase tracking-wider mb-1">
+                      <Check size={13} className="shrink-0" />
+                      <span>TRAIT POSITIF MAHASISWA</span>
+                    </div>
+                    <p className="text-[#14532D] font-bold text-xs leading-snug">
+                      {current.positiveTrait}
+                    </p>
+                  </div>
+
+                  <div className="p-2.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl">
+                    <div className="flex items-center gap-1.5 text-[#991B1B] font-black text-[10px] uppercase tracking-wider mb-1">
+                      <ShieldAlert size={13} className="shrink-0" />
+                      <span>TRAIT NEGATIF / HAMBATAN</span>
+                    </div>
+                    <p className="text-[#7F1D1D] font-bold text-xs leading-snug">
+                      {current.negativeTrait}
+                    </p>
+                  </div>
+
+                  <div className="p-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl">
+                    <div className="flex items-center gap-1.5 text-[#92400E] font-black text-[10px] uppercase tracking-wider mb-1">
+                      <Award size={13} className="shrink-0" />
+                      <span>SYARAT TUGAS AKHIR (SKRIPSI)</span>
+                    </div>
+                    <p className="text-[#78350F] font-bold text-xs leading-snug">
+                      {current.finalProjectSpawn}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* D. Integrated Hero Podium Dock (Map Berkas Mahasiswa) */}
@@ -329,7 +395,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
               {/* KOLOM 2: 3 GAUGE VITALITAS TERUKUR (TENGAH) */}
               <div className="w-[370px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
-                <div className="space-y-1.5">
+                <div className="space-y-2.5">
                   {[
                     { label: 'ENERGI', icon: '⚡', val: current.initialEnergy, bar: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
                     { label: 'JOY', icon: '★', val: current.initialJoy, bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
@@ -340,7 +406,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         <span>{stat.icon}</span>
                         <span>{stat.label}</span>
                       </span>
-                      <div className="flex-1 h-2.5 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
+                      <div className="flex-1 h-3 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
                         <div
                           className={`h-full ${stat.bar} rounded-full transition-all duration-300`}
                           style={{ width: `${(stat.val / 10) * 100}%` }}
@@ -351,49 +417,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       </span>
                     </div>
                   ))}
-                </div>
-
-                {/* Pemicu Modal Trait (High-Contrast Stationery Memo Plaque) */}
-                <div className="relative mt-1.5 group/trait">
-                  <div
-                    className="absolute inset-0 translate-x-1 translate-y-1 rounded-xl -z-10 transition-transform group-hover/trait:translate-x-1.5 group-hover/trait:translate-y-1.5"
-                    style={{ backgroundColor: currentTheme.primary }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setShowTraitModal(true);
-                    }}
-                    className="relative w-full px-3 py-1 rounded-xl bg-white hover:bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-between transition-all cursor-pointer shadow-xs overflow-hidden"
-                  >
-                    {/* Ribbon Bookmark Accent */}
-                    <div
-                      className="absolute top-0 left-0 w-2 h-full"
-                      style={{ backgroundColor: currentTheme.primary }}
-                    />
-                    <div className="flex flex-col items-start pl-2 text-left truncate mr-2">
-                      <div className="flex items-center gap-1">
-                        <Sparkles size={11} style={{ color: currentTheme.primary }} className="shrink-0" />
-                        <span
-                          className="text-[9px] font-black uppercase tracking-wider"
-                          style={{ color: currentTheme.primary }}
-                        >
-                          TRAIT &amp; SYARAT KELULUSAN
-                        </span>
-                      </div>
-                      <span className="text-xs font-black text-[#3D2614] truncate max-w-[190px] leading-tight">
-                        {current.traitName}
-                      </span>
-                    </div>
-                    <span
-                      className="px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider text-white shrink-0 flex items-center gap-1 transition-transform group-hover/trait:scale-105"
-                      style={{ backgroundColor: currentTheme.primary }}
-                    >
-                      <span>BACA DETAIL</span>
-                      <span>▶</span>
-                    </span>
-                  </button>
                 </div>
               </div>
 
@@ -421,76 +444,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
           </div>
         </div>
       </div>
-
-      {/* E. Trait & Skripsi Pop-Up Modal */}
-      {showTraitModal && (
-        <ModalBackdrop zIndex="z-50" onClose={() => setShowTraitModal(false)}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="w-[720px] relative select-none"
-          >
-            {/* Stacked Paper Backing */}
-            <div className="absolute inset-0 translate-x-2 translate-y-2 bg-[#CBB59D] rounded-3xl -z-10" />
-
-            <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl p-7 shadow-xl">
-              <div className="flex items-center justify-between border-b-2 border-dashed border-[#D4C3A3] pb-4 mb-5">
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase">
-                      {current.id}
-                    </span>
-                    <span className="text-xs text-[#8C6D53] font-black tracking-wider uppercase">
-                      TRAIT MAHASISWA &amp; SYARAT KELULUSAN
-                    </span>
-                  </div>
-                  <h3 className="font-black text-2xl text-[#3D2614]">
-                    {current.name} &mdash; {current.traitName}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => { soundManager.playSfx('click'); setShowTraitModal(false); }}
-                  className="p-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] border border-[#CBB59D] transition-colors cursor-pointer"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-xs leading-relaxed">
-                {[
-                  { title: 'TRAIT POSITIF MAHASISWA', icon: <Check size={16} />, text: current.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', color: 'text-[#166534]', body: 'text-[#14532D]' },
-                  { title: 'TRAIT NEGATIF / HAMBATAN', icon: <ShieldAlert size={16} />, text: current.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', color: 'text-[#991B1B]', body: 'text-[#7F1D1D]' },
-                  { title: 'SYARAT TUGAS AKHIR (SKRIPSI)', icon: <Award size={16} />, text: current.finalProjectSpawn, bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', color: 'text-[#92400E]', body: 'text-[#78350F]' },
-                ].map((item) => (
-                  <div key={item.title} className={`p-4 ${item.bg} border-2 ${item.border} rounded-2xl`}>
-                    <div className={`flex items-center gap-2 ${item.color} font-black mb-1.5 text-xs uppercase tracking-wider`}>
-                      {item.icon}
-                      <span>{item.title}</span>
-                    </div>
-                    <p className={`${item.body} font-bold text-sm leading-snug`}>{item.text}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-4 border-t-2 border-dashed border-[#D4C3A3] flex items-center justify-between">
-                <span className="text-xs text-[#7A583A] font-bold">
-                  Karakter ini mengambil total beban kuliah {current.totalSks} SKS.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => { soundManager.playSfx('click'); setShowTraitModal(false); }}
-                  className="px-6 h-11 bg-[#3D2614] hover:bg-[#4F321B] text-[#FAF6EE] text-xs font-black rounded-xl cursor-pointer transition-colors flat-sheen"
-                >
-                  Tutup Informasi Trait
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </ModalBackdrop>
-      )}
     </div>
   );
 };

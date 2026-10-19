@@ -29,6 +29,19 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({
   </svg>
 );
 
+// Personal Student Color Identity Palette
+const CHARACTER_THEMES: Record<
+  CharacterId,
+  { primary: string; badgeBg: string; badgeText: string; photoBg: string }
+> = {
+  'CHR-01': { primary: '#0284C7', badgeBg: 'bg-[#E0F2FE]', badgeText: 'text-[#0369A1]', photoBg: 'bg-[#F0F9FF]' },
+  'CHR-02': { primary: '#DB2777', badgeBg: 'bg-[#FCE7F3]', badgeText: 'text-[#9D174D]', photoBg: 'bg-[#FDF2F8]' },
+  'CHR-03': { primary: '#7C3AED', badgeBg: 'bg-[#EDE9FE]', badgeText: 'text-[#5B21B6]', photoBg: 'bg-[#F5F3FF]' },
+  'CHR-04': { primary: '#D97706', badgeBg: 'bg-[#FEF3C7]', badgeText: 'text-[#92400E]', photoBg: 'bg-[#FFFBEB]' },
+  'CHR-05': { primary: '#16A34A', badgeBg: 'bg-[#DCFCE7]', badgeText: 'text-[#15803D]', photoBg: 'bg-[#F0FDF4]' },
+  'CHR-06': { primary: '#4F46E5', badgeBg: 'bg-[#EEF2FF]', badgeText: 'text-[#3730A3]', photoBg: 'bg-[#F8FAFC]' },
+};
+
 interface CharacterSelectScreenProps {
   onSelectCharacter: (charId: CharacterId) => void;
   onBack: () => void;
@@ -44,6 +57,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
   const current = characters[selectedIdx];
   const currentAsset = getCharacterAsset(current.id);
+  const currentTheme = CHARACTER_THEMES[current.id];
 
   const handleSelect = (idx: number) => {
     soundManager.playSfx('click');
@@ -100,8 +114,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
       {/* Main Content: Left Column Roster + Right Column Showcase & Integrated Podium Dock */}
       <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 my-auto">
-        {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards) */}
-        <div className="w-[560px] shrink-0 flex flex-col justify-center">
+        {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
+        <div className="w-[660px] shrink-0 flex flex-col justify-center">
           <div className="flex items-center justify-between mb-3 px-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-black tracking-widest text-[#8C6D53] uppercase">
@@ -114,10 +128,11 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-3 gap-4">
             {characters.map((c, i) => {
               const isSelected = i === selectedIdx;
               const asset = getCharacterAsset(c.id);
+              const theme = CHARACTER_THEMES[c.id];
 
               return (
                 <div
@@ -129,75 +144,82 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   className={`relative group cursor-pointer select-none transition-all duration-200 ${
                     isSelected
                       ? '-translate-y-2.5 z-20'
-                      : 'hover:-translate-y-1.5 opacity-85 hover:opacity-100 z-10'
+                      : 'hover:-translate-y-1.5 opacity-90 hover:opacity-100 z-10'
                   }`}
                 >
-                  {/* Stacked Paper Sheet Underneath */}
+                  {/* Stacked Paper Sheet Underneath (Toned with personal color when selected) */}
                   <div
                     className={`absolute inset-0 rounded-2xl -z-10 transition-all duration-200 ${
                       isSelected
-                        ? 'bg-[#B45309] translate-x-2 translate-y-2 shadow-md'
+                        ? 'translate-x-2.5 translate-y-2.5 shadow-md'
                         : 'bg-[#D4C3A3] translate-x-1 translate-y-1 group-hover:translate-x-1.5 group-hover:translate-y-1.5 group-hover:bg-[#CBB59D]'
                     }`}
+                    style={isSelected ? { backgroundColor: theme.primary } : undefined}
                   />
 
                   {/* Pinned Paperclip on selected card */}
                   {isSelected && (
-                    <Paperclip className="absolute -top-3 left-4 z-30" color="#B45309" />
+                    <Paperclip className="absolute -top-3 left-4 z-30" color={theme.primary} />
                   )}
 
                   <div
-                    className={`relative h-[246px] w-full rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 flat-sheen ${
+                    className={`relative h-[272px] w-full rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 flat-sheen ${
                       isSelected
-                        ? 'border-[3px] border-[#B45309] bg-[#FFFFFF] shadow-xl ring-2 ring-[#B45309]/30'
+                        ? 'border-[3px] bg-[#FFFFFF] shadow-xl'
                         : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
                     }`}
+                    style={isSelected ? { borderColor: theme.primary } : undefined}
                   >
                     {/* Top ID Stamp / Selected Stamp */}
                     <div className="absolute top-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between pointer-events-none">
                       <span
                         className={`text-[9px] font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
                           isSelected
-                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#B45309]'
-                            : 'bg-[#EADBCE] text-[#5C3D28] border-[#CBB59D]'
+                            ? 'text-white border-transparent'
+                            : 'text-[#5C3D28] bg-[#EADBCE] border-[#CBB59D]'
                         }`}
+                        style={isSelected ? { backgroundColor: theme.primary } : undefined}
                       >
                         {c.id}
                       </span>
                       {isSelected ? (
-                        <span className="border border-[#D4AF37] bg-[#B45309] text-white px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1">
+                        <span
+                          className="text-white px-2.5 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60"
+                          style={{ backgroundColor: theme.primary }}
+                        >
                           <span>★</span>
                           <span>TERPILIH</span>
                         </span>
                       ) : (
-                        <span className="text-[9px] font-black text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
+                        <span
+                          className={`text-[9px] font-black px-1.5 py-0.5 rounded border border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}
+                        >
                           {c.mbti}
                         </span>
                       )}
                     </div>
 
-                    {/* Sprite Framing (Natural fit, anchored at bottom without being cropped) */}
+                    {/* Sprite Framing (Zoomed, expressive character bust portrait anchored cleanly) */}
                     <div
-                      className={`relative z-10 w-full h-[178px] flex items-center justify-center p-2 pt-6 transition-colors ${
-                        isSelected
-                          ? 'bg-[#FAF6EE]'
-                          : 'bg-[#EADBCE]/30 group-hover:bg-[#EADBCE]/50'
+                      className={`relative z-10 w-full h-[195px] flex items-center justify-center p-2 pt-6 transition-colors ${
+                        isSelected ? 'bg-white' : theme.photoBg
                       }`}
                     >
                       <img
                         src={asset.sprite}
                         alt={c.name}
-                        className="h-full w-full object-contain object-bottom pointer-events-none"
+                        className="h-full w-full object-contain object-bottom pointer-events-none scale-115 origin-bottom transition-transform duration-200 group-hover:scale-120"
                       />
                     </div>
 
-                    {/* Bottom: Name & Major Card (Inverted High Contrast when Selected) */}
+                    {/* Bottom: Name & Major Card */}
                     <div
                       className={`relative z-20 px-3.5 py-2.5 border-t transition-all ${
                         isSelected
-                          ? 'bg-[#3D2614] border-t-2 border-[#B45309]'
-                          : 'bg-[#EADBCE] group-hover:bg-[#E5D4C3] border-[#D4C3A3]'
+                          ? 'bg-[#2B1810] border-t-2'
+                          : 'bg-[#FAF6EE] group-hover:bg-[#F5EFE6] border-[#D4C3A3]'
                       }`}
+                      style={isSelected ? { borderTopColor: theme.primary } : undefined}
                     >
                       <div className="flex items-center justify-between">
                         <h4
@@ -210,19 +232,19 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           {c.name}
                         </h4>
                         <span
-                          className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                          className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-xs ${
                             isSelected
-                              ? 'bg-[#5C3D24] text-[#D4AF37]'
-                              : 'text-[#7A583A]'
+                              ? 'text-white'
+                              : `${theme.badgeBg} ${theme.badgeText}`
                           }`}
+                          style={isSelected ? { backgroundColor: theme.primary } : undefined}
                         >
                           {c.totalSks} SKS
                         </span>
                       </div>
                       <p
-                        className={`text-[11px] font-bold truncate mt-0.5 ${
-                          isSelected ? 'text-[#D4AF37]' : 'text-[#7A583A]'
-                        }`}
+                        className="text-[11px] font-bold truncate mt-0.5"
+                        style={{ color: isSelected ? theme.primary : '#7A583A' }}
                       >
                         {c.major}
                       </p>
@@ -276,10 +298,15 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     className="min-w-0 pl-4"
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase">
+                      <span
+                        className="text-[10px] font-black tracking-widest text-white px-2 py-0.5 rounded uppercase"
+                        style={{ backgroundColor: currentTheme.primary }}
+                      >
                         {current.id}
                       </span>
-                      <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D] uppercase">
+                      <span
+                        className={`text-[10px] font-black px-2 py-0.5 rounded border border-[#CBB59D] uppercase ${currentTheme.badgeBg} ${currentTheme.badgeText}`}
+                      >
                         {current.mbti} &middot; {current.totalSks} SKS
                       </span>
                       <span className="border border-dashed border-[#8C6D53] px-1.5 py-0.5 rounded text-[8px] font-black tracking-widest text-[#8C6D53] uppercase rotate-[-2deg]">
@@ -290,7 +317,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <h3 className="text-3xl font-black text-[#3D2614] tracking-tight leading-tight">
                       {current.name}
                     </h3>
-                    <p className="text-xs text-[#7A583A] font-bold truncate max-w-[360px] mt-0.5">
+                    <p
+                      className="text-xs font-bold truncate max-w-[360px] mt-0.5"
+                      style={{ color: currentTheme.primary }}
+                    >
                       {current.faculty} &mdash; {current.major}
                     </p>
                   </motion.div>
@@ -300,56 +330,27 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               {/* KOLOM 2: 3 GAUGE VITALITAS TERUKUR (TENGAH) */}
               <div className="w-[370px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
                 <div className="space-y-1.5">
-                  {/* Energi */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-16 flex items-center gap-1 text-[#1D4ED8]">
-                      <span>⚡</span>
-                      <span>ENERGI</span>
-                    </span>
-                    <div className="flex-1 h-2.5 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
-                      <div
-                        className="h-full bg-[#1D4ED8] rounded-full transition-all duration-300"
-                        style={{ width: `${(current.initialEnergy / 10) * 100}%` }}
-                      />
+                  {[
+                    { label: 'ENERGI', icon: '⚡', val: current.initialEnergy, bar: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
+                    { label: 'JOY', icon: '★', val: current.initialJoy, bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
+                    { label: 'STRES', icon: '⚠', val: current.initialStress, bar: 'bg-[#B91C1C]', text: 'text-[#B91C1C]' },
+                  ].map((stat) => (
+                    <div key={stat.label} className="flex items-center gap-2 text-xs font-black">
+                      <span className={`w-16 flex items-center gap-1 ${stat.text}`}>
+                        <span>{stat.icon}</span>
+                        <span>{stat.label}</span>
+                      </span>
+                      <div className="flex-1 h-2.5 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
+                        <div
+                          className={`h-full ${stat.bar} rounded-full transition-all duration-300`}
+                          style={{ width: `${(stat.val / 10) * 100}%` }}
+                        />
+                      </div>
+                      <span className="w-8 text-right text-[#3D2614] font-black text-xs">
+                        {stat.val}/10
+                      </span>
                     </div>
-                    <span className="w-8 text-right text-[#3D2614] font-black text-xs">
-                      {current.initialEnergy}/10
-                    </span>
-                  </div>
-
-                  {/* Joy */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-16 flex items-center gap-1 text-[#D97706]">
-                      <span>★</span>
-                      <span>JOY</span>
-                    </span>
-                    <div className="flex-1 h-2.5 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
-                      <div
-                        className="h-full bg-[#D97706] rounded-full transition-all duration-300"
-                        style={{ width: `${(current.initialJoy / 10) * 100}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-right text-[#3D2614] font-black text-xs">
-                      {current.initialJoy}/10
-                    </span>
-                  </div>
-
-                  {/* Stres */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-16 flex items-center gap-1 text-[#B91C1C]">
-                      <span>⚠</span>
-                      <span>STRES</span>
-                    </span>
-                    <div className="flex-1 h-2.5 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
-                      <div
-                        className="h-full bg-[#B91C1C] rounded-full transition-all duration-300"
-                        style={{ width: `${(current.initialStress / 10) * 100}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-right text-[#3D2614] font-black text-xs">
-                      {current.initialStress}/10
-                    </span>
-                  </div>
+                  ))}
                 </div>
 
                 {/* Pemicu Modal Trait (Sticky Note Badge) */}
@@ -375,11 +376,17 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="relative shrink-0 min-w-[240px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-2 border-[#8C6D53] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
+                className="relative shrink-0 min-w-[240px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
+                style={{ borderLeftColor: currentTheme.primary }}
               >
                 <div className="flex items-center gap-2.5 text-base tracking-wide">
                   <span>MASUK SEMESTER</span>
-                  <Play size={18} fill="currentColor" className="text-[#D4AF37] group-hover/btn:translate-x-0.5 transition-transform" />
+                  <Play
+                    size={18}
+                    fill="currentColor"
+                    style={{ color: currentTheme.primary }}
+                    className="group-hover/btn:translate-x-0.5 transition-transform"
+                  />
                 </div>
                 <span className="text-[10px] font-bold text-[#D4C3A3] tracking-widest uppercase">
                   Mulai Perjalanan &middot; 16 Cycle

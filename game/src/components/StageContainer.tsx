@@ -5,11 +5,33 @@ import {
   type ViewportStatus,
 } from '../engine/viewport';
 
+// Guard against external libraries (such as driver.js) scrolling the letterboxed 16:9 canvas
+if (typeof window !== 'undefined') {
+  Element.prototype.scrollIntoView = function () {
+    // No-op in 16:9 fixed-stage game environment to preserve letterbox centering
+  };
+  (HTMLElement.prototype as any).scrollIntoView = function () {
+    // No-op for HTMLElement
+  };
+  if ('scrollIntoViewIfNeeded' in Element.prototype) {
+    (Element.prototype as any).scrollIntoViewIfNeeded = function () {
+      // No-op
+    };
+  }
+  const originalFocus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options?: FocusOptions) {
+    originalFocus.call(this, { ...options, preventScroll: true });
+  };
+}
+
 interface StageContainerProps {
   children: React.ReactNode;
 }
 
 export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+
   const [viewport, setViewport] = useState<ViewportStatus>(() =>
     typeof window !== 'undefined'
       ? evaluateViewport(window.innerWidth, window.innerHeight)
@@ -37,6 +59,29 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
     };
+  }, []);
+
+  // Captured scroll enforcement: reset any scrollLeft/scrollTop on any element instantly
+  useEffect(() => {
+    const forceZeroScroll = () => {
+      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
+      if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
+      if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
+      if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
+      if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+      if (containerRef.current && containerRef.current.scrollLeft !== 0) containerRef.current.scrollLeft = 0;
+      if (containerRef.current && containerRef.current.scrollTop !== 0) containerRef.current.scrollTop = 0;
+      if (wrapperRef.current && wrapperRef.current.scrollLeft !== 0) wrapperRef.current.scrollLeft = 0;
+      if (wrapperRef.current && wrapperRef.current.scrollTop !== 0) wrapperRef.current.scrollTop = 0;
+      const stage = document.getElementById('game-stage');
+      if (stage && (stage.scrollLeft !== 0 || stage.scrollTop !== 0)) {
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+      }
+    };
+
+    window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: false });
+    return () => window.removeEventListener('scroll', forceZeroScroll, { capture: true });
   }, []);
 
   if (viewport.mode === 'NEED_LANDSCAPE') {
@@ -126,20 +171,43 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     );
   }
 
+  const scaledWidth = Math.round(viewport.stageWidth * viewport.scale);
+  const scaledHeight = Math.round(viewport.stageHeight * viewport.scale);
+
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#1A0F0A] flex items-center justify-center select-none">
+    <div
+      id="stage-viewport-container"
+      ref={containerRef}
+      className="relative w-screen h-screen overflow-hidden bg-[#1A0F0A] flex items-center justify-center select-none"
+    >
       <div
-        id="game-stage"
+        id="stage-viewport-wrapper"
+        ref={wrapperRef}
         style={{
-          width: `${viewport.stageWidth}px`,
-          height: `${viewport.stageHeight}px`,
-          transform: `scale(${viewport.scale}) translateZ(0)`,
-          transformOrigin: 'center center',
-          willChange: 'transform',
+          width: `${scaledWidth}px`,
+          height: `${scaledHeight}px`,
+          position: 'relative',
+          overflow: 'hidden',
+          flexShrink: 0,
+          contain: 'strict',
         }}
-        className="relative overflow-hidden bg-[#FAF6EE] shadow-2xl select-none shrink-0 transform-gpu"
       >
-        {children}
+        <div
+          id="game-stage"
+          style={{
+            width: `${viewport.stageWidth}px`,
+            height: `${viewport.stageHeight}px`,
+            transform: `scale(${viewport.scale}) translateZ(0)`,
+            transformOrigin: 'top left',
+            willChange: 'transform',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+          }}
+          className="overflow-hidden bg-[#FAF6EE] shadow-2xl select-none transform-gpu"
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

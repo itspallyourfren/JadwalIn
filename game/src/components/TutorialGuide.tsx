@@ -75,11 +75,21 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   const stepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const currentModalViewRef = useRef<TutorialModalView>('NONE')
 
-  // Zero-scroll lock to prevent window/stage from shifting horizontally
+  // Zero-scroll lock to prevent any element or window from shifting horizontally
   useEffect(() => {
-    const lockScroll = () => { if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0) }
-    window.addEventListener('scroll', lockScroll, { passive: true })
-    return () => window.removeEventListener('scroll', lockScroll)
+    const lockScroll = () => {
+      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0)
+      if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0
+      if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0
+      const container = document.getElementById('stage-viewport-container')
+      if (container && container.scrollLeft !== 0) container.scrollLeft = 0
+      const wrapper = document.getElementById('stage-viewport-wrapper')
+      if (wrapper && wrapper.scrollLeft !== 0) wrapper.scrollLeft = 0
+      const stage = document.getElementById('game-stage')
+      if (stage && stage.scrollLeft !== 0) stage.scrollLeft = 0
+    }
+    window.addEventListener('scroll', lockScroll, { capture: true, passive: true })
+    return () => window.removeEventListener('scroll', lockScroll, { capture: true })
   }, [])
 
   useEffect(() => {
@@ -327,7 +337,16 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
         overlayOpacity: 0.65, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
         popoverClass: 'crystal-driver-popover interactive-step-popover', showButtons: [],
-        onPopoverRender: () => { window.scrollTo(0, 0); soundManager.playSfx('open') },
+        onPopoverRender: () => {
+          window.scrollTo(0, 0)
+          const c = document.getElementById('stage-viewport-container')
+          if (c && c.scrollLeft !== 0) c.scrollLeft = 0
+          const w = document.getElementById('stage-viewport-wrapper')
+          if (w && w.scrollLeft !== 0) w.scrollLeft = 0
+          const s = document.getElementById('game-stage')
+          if (s && s.scrollLeft !== 0) s.scrollLeft = 0
+          soundManager.playSfx('open')
+        },
       })
 
       driverInstanceRef.current = interactiveDriver
@@ -337,7 +356,8 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       })
     }
 
-    const timer = setTimeout(highlightStep, 100)
+    const delay = isSidebarOpen && currentStep === 'PRACTICE_PIN_TASK' ? 350 : 100
+    const timer = setTimeout(highlightStep, delay)
     return () => { clearTimeout(timer); if (retryTimer) clearTimeout(retryTimer) }
   }, [tourCompleted, currentStep, isSidebarOpen])
 

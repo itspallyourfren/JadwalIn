@@ -311,13 +311,16 @@ body.driver-active:not(.driver-interactive-sandbox) #tutorial-dossier-launcher {
 }
 
 /* Zero-scroll viewport lock to prevent horizontal / vertical stage shifting */
-html, body {
+html, body, #root, #stage-viewport-container, #stage-viewport-wrapper, #game-stage {
   overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+html, body {
   width: 100vw;
   height: 100vh;
   margin: 0;
   padding: 0;
-  overscroll-behavior: none;
 }
 
 

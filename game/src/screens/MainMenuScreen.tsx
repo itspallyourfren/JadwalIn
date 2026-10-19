@@ -434,15 +434,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         onClose={() => setShowEndingGallery(false)}
       />
 
-      {/* Modal Galeri Kelulusan & Arsip Sesi */}
+      {/* Modal Arsip Permainan & Histori Sesi */}
       <ArchiveGalleryModal
         isOpen={showGallery}
         onClose={() => setShowGallery(false)}
-        onOpenCatalog={(tab = 'CATALOG') => {
-          setCatalogInitialTab(tab);
-          setShowGallery(false);
-          setShowCatalogModal(true);
-        }}
       />
 
       {/* Modal Katalog 35 Teknik (Ensiklopedia & Realita) */}

@@ -98,9 +98,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       </div>
 
       {/* Main Content: Left Column Roster + Right Column Showcase & Integrated Podium Dock */}
-      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 my-auto">
+      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-1 mb-1">
         {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
-        <div className="w-[660px] shrink-0 flex flex-col justify-center">
+        <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1">
           <div className="flex items-center gap-2 mb-2 px-1">
             <div className="relative">
               <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10" />
@@ -114,7 +114,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
           </div>
 
           {/* Grid Container with padding and gap for pop-out character heads */}
-          <div className="grid grid-cols-3 gap-x-4 gap-y-8 pt-8">
+          <div className="grid grid-cols-3 gap-x-4 gap-y-7 pt-7">
             {characters.map((c, i) => {
               const isSelected = i === selectedIdx;
               const asset = getCharacterAsset(c.id);
@@ -150,7 +150,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
                   {/* Card Base Box (No overflow-hidden: character pops out cleanly from the top!) */}
                   <div
-                    className={`relative h-[255px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
+                    className={`relative h-[262px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
                       isSelected
                         ? 'border-[3px] bg-white shadow-xl'
                         : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
@@ -256,7 +256,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         {/* C & D. Kolom Kanan: Panggung Hero Showcase + Dedicated Trait Dossier + Integrated Podium Dock */}
         <div className="relative flex-1 flex flex-col justify-end h-full min-h-0">
           {/* Massive 1:1 Hero Splash Art (Anchored center-left of the right column) */}
-          <div className="absolute inset-y-0 left-0 right-[350px] bottom-4 flex items-center justify-center pointer-events-none z-10">
+          <div className="absolute inset-y-0 left-0 right-[350px] bottom-2 flex items-center justify-center pointer-events-none z-10">
             <AnimatePresence mode="wait">
               <motion.img
                 key={current.id}
@@ -266,13 +266,13 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="h-[840px] max-h-[92%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
+                className="h-[880px] max-h-[95%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
               />
             </AnimatePresence>
           </div>
 
           {/* DEDICATED TRAIT & ACADEMIC DOSSIER PANEL (Area Kanan Splash Art) */}
-          <div className="absolute top-2 right-0 bottom-[154px] w-[350px] z-20 flex flex-col justify-center select-none">
+          <div className="absolute top-1 right-0 w-[350px] z-20 flex flex-col justify-start select-none">
             <div className="relative group/panel">
               {/* Stacked Paper Backing with Character Theme Accent */}
               <div
@@ -304,8 +304,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </div>
 
                 {/* 3 Trait Dossier Sections */}
-                <div className="space-y-2 text-xs leading-relaxed">
-                  <div className="p-2.5 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl">
+                <div className="space-y-2.5 text-xs leading-relaxed">
+                  <div className="p-3 bg-[#F0FDF4] border border-[#86EFAC] rounded-xl">
                     <div className="flex items-center gap-1.5 text-[#166534] font-black text-[10px] uppercase tracking-wider mb-1">
                       <Check size={13} className="shrink-0" />
                       <span>TRAIT POSITIF MAHASISWA</span>
@@ -315,7 +315,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-2.5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl">
+                  <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-xl">
                     <div className="flex items-center gap-1.5 text-[#991B1B] font-black text-[10px] uppercase tracking-wider mb-1">
                       <ShieldAlert size={13} className="shrink-0" />
                       <span>TRAIT NEGATIF / HAMBATAN</span>
@@ -325,7 +325,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl">
+                  <div className="p-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl">
                     <div className="flex items-center gap-1.5 text-[#92400E] font-black text-[10px] uppercase tracking-wider mb-1">
                       <Award size={13} className="shrink-0" />
                       <span>SYARAT TUGAS AKHIR (SKRIPSI)</span>

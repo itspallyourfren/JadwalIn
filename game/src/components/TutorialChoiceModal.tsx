@@ -64,37 +64,49 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
             }}
             className="relative rounded-2xl bg-[#F4EBE1] border-2 border-[#D4C3A3] hover:border-[#8C6D52] shadow-sm hover:shadow-md p-6 flex flex-col justify-between cursor-pointer group transition-all overflow-hidden"
           >
-            <div className="flex justify-between items-start z-10">
-              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
-                OPSI [A]
-              </span>
-              <BookOpen size={24} className="text-[#5C3D24] group-hover:scale-110 transition-transform" />
-            </div>
-
-            {/* Illustration */}
-            <div className="my-3 flex justify-center items-center h-48">
-              <img
-                src="/assets/menu/btn_quick_guide.webp"
-                alt="Quick Guide"
-                className="max-h-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-
-            {/* Title & Description */}
-            <div className="z-10">
-              <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
-                QUICK GUIDE
-              </h4>
-              <p className="text-xs font-bold text-[#8C6D52] mt-1">
-                Buku Pedoman & Mekanik Akademik
-              </p>
-              <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5 line-clamp-3">
-                Baca pedoman teks lengkap, rincian 4 bar vitalitas mahasiswa, aturan absensi kuliah, hingga hierarki 10 ending kelulusan.
-              </p>
-              <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#3D2614]">BACA MANUAL</span>
-                <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
+            <div>
+              <div className="flex justify-between items-start">
+                <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
+                  OPSI [A] · MANUAL
+                </span>
+                <div className="w-10 h-10 rounded-xl bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center text-[#5C3D24] group-hover:scale-105 transition-transform">
+                  <BookOpen size={20} />
+                </div>
               </div>
+
+              {/* Title & Description */}
+              <div className="mt-4">
+                <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
+                  QUICK GUIDE
+                </h4>
+                <p className="text-xs font-bold text-[#8C6D52] mt-1">
+                  Buku Pedoman &amp; Mekanik Akademik
+                </p>
+                <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5">
+                  Baca pedoman teks lengkap, rincian 4 bar vitalitas mahasiswa, aturan absensi kuliah, hingga hierarki 10 ending kelulusan.
+                </p>
+              </div>
+
+              {/* Feature Points */}
+              <div className="mt-4 space-y-2 text-xs text-[#5C3D24] font-semibold bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Rincian 4 Vitalitas: Energi, Joy, Stres, Pemahaman</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Siklus 16 Hari: Pagi, Siang, Sore, Malam</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Aturan Absensi Kuliah &amp; Hierarki 10 Ending</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
+              <span className="text-xs font-extrabold text-[#3D2614]">BACA MANUAL SEKARANG</span>
+              <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
             </div>
           </motion.div>
 
@@ -115,37 +127,49 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               </span>
             </div>
 
-            <div className="flex justify-between items-start z-10">
-              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
-                OPSI [B]
-              </span>
-              <Sparkles size={24} className="text-[#B45309] group-hover:scale-110 transition-transform" />
-            </div>
-
-            {/* Illustration */}
-            <div className="my-3 flex justify-center items-center h-48">
-              <img
-                src="/assets/menu/btn_tutorial_interactive.webp"
-                alt="Tutorial Interaktif"
-                className="max-h-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-
-            {/* Title & Description */}
-            <div className="z-10">
-              <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
-                TUTORIAL INTERAKTIF
-              </h4>
-              <p className="text-xs font-bold text-[#8C6D52] mt-1">
-                Tur Meja Belajar + Praktik 1 Cycle
-              </p>
-              <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5 line-clamp-3">
-                Tur sorotan HUD Driver.js di meja belajar mahasiswa dan simulasi praktik bermain kartu teknik terbimbing dari Pagi hingga Malam.
-              </p>
-              <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#3D2614]">MULAI PRAKTIK</span>
-                <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
+            <div>
+              <div className="flex justify-between items-start">
+                <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
+                  OPSI [B] · PRAKTIK
+                </span>
+                <div className="w-10 h-10 rounded-xl bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center text-[#B45309] group-hover:scale-105 transition-transform">
+                  <Sparkles size={20} />
+                </div>
               </div>
+
+              {/* Title & Description */}
+              <div className="mt-4">
+                <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
+                  TUTORIAL INTERAKTIF
+                </h4>
+                <p className="text-xs font-bold text-[#8C6D52] mt-1">
+                  Tur Meja Belajar + Praktik 1 Cycle
+                </p>
+                <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5">
+                  Tur sorotan HUD meja belajar mahasiswa dan simulasi praktik bermain kartu teknik terbimbing langsung dari babak Pagi hingga Malam.
+                </p>
+              </div>
+
+              {/* Feature Points */}
+              <div className="mt-4 space-y-2 text-xs text-[#5C3D24] font-semibold bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Tur Sorotan Elemen HUD Meja Belajar</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Simulasi Praktik Kartu Teknik Hari Ke-1</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#8C6D53] font-bold">•</span>
+                  <span>Bebas Dilewati / Diulang Kapan Saja</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
+              <span className="text-xs font-extrabold text-[#3D2614]">MULAI PRAKTIK INTERAKTIF</span>
+              <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
             </div>
           </motion.div>
         </div>

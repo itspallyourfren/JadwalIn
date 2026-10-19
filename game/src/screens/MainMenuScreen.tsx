@@ -1,5 +1,6 @@
-// src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with Crystal Glass Geometric UI
+// src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState } from 'react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -16,85 +17,29 @@ interface MainMenuScreenProps {
   onStartInteractiveTutorial?: () => void;
 }
 
-type PuzzleTheme = 'amber' | 'cyan' | 'emerald' | 'purple';
-
-interface PuzzleCardButtonProps {
+interface MenuActionButtonProps {
   index: string;
+  badgeText: string;
+  badgeStyle: string;
   title: string;
   subtitle: string;
-  imageSrc: string;
-  theme: PuzzleTheme;
-  isHero?: boolean;
-  className?: string;
+  icon: React.ReactNode;
+  cardBg?: string;
+  hoverBorder?: string;
   onClick: () => void;
 }
 
-type ThemeConfig = {
-  bg: string;
-  hoverBg: string;
-  border: string;
-  hoverBorder: string;
-  indexBadge: string;
-  titleColor: string;
-  subtitleColor: string;
-  actionColor: string;
-};
-
-const THEME_STYLES: Record<PuzzleTheme, ThemeConfig> = {
-  amber: {
-    bg: 'bg-[var(--color-coffee-roast)]',
-    hoverBg: 'hover:bg-[var(--color-coffee-umber)]',
-    border: 'border-2 border-[var(--color-leather-cedar)]',
-    hoverBorder: 'hover:border-[var(--color-accent-amber)]',
-    indexBadge: 'bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] border-[var(--color-accent-amber)]',
-    titleColor: 'text-white',
-    subtitleColor: 'text-[var(--color-peanut-tan)]',
-    actionColor: 'text-[var(--color-accent-amber)]',
-  },
-  cyan: {
-    bg: 'bg-[var(--color-paper-card)]',
-    hoverBg: 'hover:bg-[var(--color-paper-light)]',
-    border: 'border-2 border-[var(--color-coffee-umber)]/35',
-    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
-    indexBadge: 'bg-[var(--color-peanut-tan)]/40 text-[var(--color-coffee-roast)] border-[var(--color-coffee-umber)]/30',
-    titleColor: 'text-[var(--color-coffee-roast)]',
-    subtitleColor: 'text-[var(--color-coffee-umber)]',
-    actionColor: 'text-[var(--color-coffee-roast)]',
-  },
-  emerald: {
-    bg: 'bg-[var(--color-paper-card)]',
-    hoverBg: 'hover:bg-[var(--color-paper-light)]',
-    border: 'border-2 border-[var(--color-coffee-umber)]/35',
-    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
-    indexBadge: 'bg-[var(--color-understanding)]/20 text-[var(--color-coffee-roast)] border-[var(--color-understanding)]/40',
-    titleColor: 'text-[var(--color-coffee-roast)]',
-    subtitleColor: 'text-[var(--color-coffee-umber)]',
-    actionColor: 'text-[var(--color-understanding)]',
-  },
-  purple: {
-    bg: 'bg-[var(--color-paper-card)]',
-    hoverBg: 'hover:bg-[var(--color-paper-light)]',
-    border: 'border-2 border-[var(--color-coffee-umber)]/35',
-    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
-    indexBadge: 'bg-[var(--color-burden)]/20 text-[var(--color-coffee-roast)] border-[var(--color-burden)]/40',
-    titleColor: 'text-[var(--color-coffee-roast)]',
-    subtitleColor: 'text-[var(--color-coffee-umber)]',
-    actionColor: 'text-[var(--color-burden)]',
-  },
-};
-
-const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
+const MenuActionButton: React.FC<MenuActionButtonProps> = ({
   index,
+  badgeText,
+  badgeStyle,
   title,
   subtitle,
-  imageSrc,
-  theme,
-  isHero = false,
-  className = '',
+  icon,
+  cardBg = 'bg-[#FAF6EE]',
+  hoverBorder = 'hover:border-[#8C6D53]',
   onClick,
 }) => {
-  const t = THEME_STYLES[theme];
-
   return (
     <button
       type="button"
@@ -102,67 +47,30 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
         soundManager.playSfx('click');
         onClick();
       }}
-      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl ${t.bg} ${t.hoverBg} ${t.border} ${t.hoverBorder} transition-colors duration-150 will-change-transform z-10 hover:z-30 flat-sheen ${className}`}
+      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[96px] flex flex-col justify-between`}
     >
-      {/* Text Content Area */}
-      <div
-        className={`relative z-10 h-full flex flex-col justify-between pointer-events-none ${
-          isHero
-            ? 'p-6 pr-36'
-            : theme === 'cyan'
-            ? 'p-4.5 pr-22'
-            : 'p-5 pr-26'
-        }`}
-      >
-        <div>
-          {/* Index & Badge */}
-          <div className="flex items-center gap-2 mb-1.5">
-            <span
-              className={`inline-flex items-center px-2 py-0.5 text-xs font-black tracking-widest rounded border ${t.indexBadge}`}
-            >
-              [{index}]
-            </span>
-            {isHero && (
-              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] uppercase">
-                UTAMA
-              </span>
-            )}
-          </div>
-
-          {/* Title */}
-          <h3
-            className={`font-black tracking-wide leading-tight ${t.titleColor} ${
-              isHero ? 'text-2xl' : 'text-lg'
-            }`}
-          >
-            {title}
-          </h3>
-
-          {/* Subtitle */}
-          <p
-            className={`text-sm font-semibold tracking-normal mt-1 leading-snug ${t.subtitleColor}`}
-          >
-            {subtitle}
-          </p>
-        </div>
-
-        {/* Action Prompt */}
-        <div className={`flex items-center gap-2 text-xs font-black uppercase ${t.actionColor} mt-2`}>
-          <span>▶</span>
-          <span className="tracking-wider">
-            {isHero ? 'Mulai Sekarang' : 'Buka'}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
+            [{index}]
           </span>
+          <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>
+            {badgeText}
+          </span>
+        </div>
+        <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">
+          {icon}
         </div>
       </div>
 
-      {/* Pop-out Character Illustration */}
-      <img
-        src={imageSrc}
-        alt={title}
-        className={`absolute bottom-0 pointer-events-none z-20 object-contain group-hover:-translate-y-1 group-hover:scale-105 transition-transform duration-200 ease-out will-change-transform ${
-          isHero ? 'right-2 h-[235px]' : 'right-[-2px] h-[215px]'
-        }`}
-      />
+      <div>
+        <h4 className="font-black text-base text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
+          {title}
+        </h4>
+        <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">
+          {subtitle}
+        </p>
+      </div>
     </button>
   );
 };
@@ -213,73 +121,111 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         />
       </div>
 
-      {/* LAYER 3: Manga/Polaroid Puzzle Collage Menu Cluster (Right Side) */}
-      <div className="absolute right-10 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 w-[640px] select-none">
+      {/* LAYER 3: Clean Notebook Action Buttons Cluster (Right Side) */}
+      <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
+        <div className="relative z-20 flex flex-col gap-3.5 w-[580px] select-none">
           {/* Header Label Menu */}
-          <div className="flex items-center gap-2.5 pl-2 mb-0.5">
-            <span className="text-xs font-black tracking-widest text-[var(--color-burden)] uppercase">
-              BUKU AGENDA SEMESTER
+          <div className="flex items-center gap-2.5 pl-1 mb-0.5">
+            <span className="text-xs font-black tracking-widest text-[#8C6D53] uppercase">
+              AGENDA SEMESTER MAHASISWA
             </span>
-            <div className="h-0.5 flex-1 bg-[var(--color-coffee-umber)]/30" />
+            <div className="h-0.5 flex-1 bg-[#D4C3A3]" />
           </div>
 
-          {/* BARIS ATAS: [01] Mulai Semester (Hero) & [02] Arsip & Galeri */}
-          <div className="flex gap-3.5 items-end">
-            {hasActiveRun ? (
-              <PuzzleCardButton
-                index="01"
-                title="LANJUTKAN RUN"
-                subtitle={`Semester Hari ${currentRun.cycle} · ${currentRun.phase.toUpperCase()}`}
-                imageSrc="/assets/menu/btn_continue.webp"
-                theme="amber"
-                isHero={true}
-                className="w-[380px] h-[200px] -rotate-[1deg]"
-                onClick={onResumeRun}
-              />
-            ) : (
-              <PuzzleCardButton
-                index="01"
-                title="MULAI SEMESTER"
-                subtitle="Pilih Mahasiswa & Tempur"
-                imageSrc="/assets/menu/btn_start.webp"
-                theme="amber"
-                isHero={true}
-                className="w-[380px] h-[200px] -rotate-[1deg]"
-                onClick={onStartNewRun}
-              />
-            )}
+          {/* BARIS 1: Tombol Utama (Persegi Panjang Penuh / Full Width Rectangle) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playSfx('click');
+              if (hasActiveRun) {
+                onResumeRun();
+              } else {
+                onStartNewRun();
+              }
+            }}
+            className="relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4A373] p-5 px-6 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[94px]"
+          >
+            <div className="flex items-center justify-between h-full">
+              <div className="flex flex-col justify-center">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase">
+                    [01] UTAMA
+                  </span>
+                  <span className="text-xs text-[#D4C3A3] font-bold">
+                    {hasActiveRun ? 'Sesi Tersimpan' : 'Semester Baru'}
+                  </span>
+                </div>
 
-            <PuzzleCardButton
+                <h3 className="font-black text-xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
+                  {hasActiveRun ? 'LANJUTKAN RUN AKTIF' : 'MULAI SEMESTER BARU'}
+                </h3>
+                <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
+                  {hasActiveRun
+                    ? `Semester Hari Ke-${currentRun.cycle} · Babak ${currentRun.phase.toUpperCase()}`
+                    : 'Pilih Mahasiswa & Tempur di Meja Belajar'}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0">
+                <Play size={15} fill="currentColor" />
+                <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
+              </div>
+            </div>
+          </button>
+
+          {/* BARIS 2: [02] Arsip Permainan & [03] Galeri Kartu */}
+          <div className="grid grid-cols-2 gap-3.5">
+            <MenuActionButton
               index="02"
-              title="ARSIP & GALERI"
-              subtitle="Transkrip & Riwayat"
-              imageSrc="/assets/menu/btn_archive.webp"
-              theme="cyan"
-              className="w-[245px] h-[200px] rotate-[1.2deg]"
+              badgeText="HISTORI"
+              badgeStyle="bg-[#EADBCE] text-[#5C3D28] border-[#CBB59D]"
+              title="ARSIP PERMAINAN"
+              subtitle="Riwayat & Transkrip KHS"
+              icon={<BookMarked size={20} className="text-[#5C3D28]" />}
+              cardBg="bg-[#FAF6EE]"
+              hoverBorder="hover:border-[#5C3D28]"
               onClick={() => setShowGallery(true)}
+            />
+
+            <MenuActionButton
+              index="03"
+              badgeText="GRIMOIRE"
+              badgeStyle="bg-[#EADBCE] text-[#8B5235] border-[#CBB59D]"
+              title="GALERI KARTU"
+              subtitle="35 Teknik & Riset Nyata"
+              icon={<Layers size={20} className="text-[#8B5235]" />}
+              cardBg="bg-[#F5EFE6]"
+              hoverBorder="hover:border-[#8B5235]"
+              onClick={() => {
+                setCatalogInitialTab('CATALOG');
+                setShowCatalogModal(true);
+              }}
             />
           </div>
 
-          {/* BARIS BAWAH: [03] Cara Bermain & [04] Pengaturan */}
-          <div className="flex gap-3.5 items-start mt-1">
-            <PuzzleCardButton
-              index="03"
+          {/* BARIS 3: [04] Cara Bermain & [05] Pengaturan */}
+          <div className="grid grid-cols-2 gap-3.5">
+            <MenuActionButton
+              index="04"
+              badgeText="PANDUAN"
+              badgeStyle="bg-[#E8F5E9] text-[#2D6A4F] border-[#C8E6C9]"
               title="CARA BERMAIN"
-              subtitle="Panduan Mahasiswa"
-              imageSrc="/assets/menu/btn_tutorial.webp"
-              theme="emerald"
-              className="w-[314px] h-[190px] rotate-[1deg]"
+              subtitle="Pedoman & Simulasi Praktik"
+              icon={<HelpCircle size={20} className="text-[#2D6A4F]" />}
+              cardBg="bg-[#FAF6EE]"
+              hoverBorder="hover:border-[#2D6A4F]"
               onClick={() => setShowGuideChoice(true)}
             />
 
-            <PuzzleCardButton
-              index="04"
+            <MenuActionButton
+              index="05"
+              badgeText="SISTEM"
+              badgeStyle="bg-[#F3E8FF] text-[#6B21A8] border-[#E9D5FF]"
               title="PENGATURAN"
-              subtitle="Audio & Ambience"
-              imageSrc="/assets/menu/btn_setting.webp"
-              theme="purple"
-              className="w-[314px] h-[190px] -rotate-[1.2deg]"
+              subtitle="Audio & Suasana Belajar"
+              icon={<Settings size={20} className="text-[#6B21A8]" />}
+              cardBg="bg-[#FAF6EE]"
+              hoverBorder="hover:border-[#6B21A8]"
               onClick={() => setShowSettings(true)}
             />
           </div>
@@ -293,12 +239,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           soundManager.playSfx('click');
           setShowEndingGallery(true);
         }}
-        className="absolute right-14 bottom-6 z-30 pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/30 text-xs text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] font-bold cursor-pointer transition-colors flat-sheen"
-        title="Buka Galeri 10 Ending Mahasiswa"
+        className="absolute right-12 bottom-6 z-30 pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs hover:shadow-sm flat-sheen"
+        title="Buka Ensiklopedia 10 Ending Mahasiswa"
       >
-        <span>🏆</span>
+        <Trophy size={16} className="text-[#B45309]" />
         <span>Ending Terbuka:</span>
-        <span className="text-xs font-black text-[var(--color-coffee-roast)]">
+        <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
           {archive?.unlockedEndings?.length ?? 0} / 10
         </span>
       </button>

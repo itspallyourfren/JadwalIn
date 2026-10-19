@@ -1,6 +1,6 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with Crystal Glass Geometric UI
-import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -113,9 +113,9 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
       }}
       className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-visible opacity-95 group-hover/cluster:opacity-90 hover:!opacity-100 transition-opacity duration-200 ${className}`}
     >
-      {/* 1. Low-Blur Glass Frame Card with Increased Opacity on Hover */}
+      {/* 1. Glass Frame Card with Increased Opacity on Hover */}
       <div
-        className={`absolute inset-0 rounded-2xl ${t.tint} ${t.hoverTint} backdrop-blur-sm ${t.border} ${t.hoverBorder} ${t.glow} transition-all duration-200 overflow-hidden`}
+        className={`absolute inset-0 rounded-2xl ${t.tint} ${t.hoverTint} ${t.border} ${t.hoverBorder} ${t.glow} transition-all duration-200 overflow-hidden`}
       >
         {/* Subtle Glass Reflection Gradient */}
         <div
@@ -215,7 +215,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onResumeRun,
   onStartInteractiveTutorial,
 }) => {
-  const shouldReduceMotion = useReducedMotion();
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
 
@@ -227,41 +226,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
 
-  // 3D Mouse Parallax Coordinates (Zero React Re-render, Direct GPU Transform)
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const smoothX = useSpring(mouseX, { damping: 28, stiffness: 140 });
-  const smoothY = useSpring(mouseY, { damping: 28, stiffness: 140 });
-
-  // Parallax layers transform
-  const logoX = useTransform(smoothX, [-1, 1], [-6, 6]);
-  const logoY = useTransform(smoothY, [-1, 1], [-6, 6]);
-
-  const mascotX = useTransform(smoothX, [-1, 1], [-10, 10]);
-  const mascotY = useTransform(smoothY, [-1, 1], [-8, 8]);
-
-  useEffect(() => {
-    let rafId: number | null = null;
-    const handleMouseMove = (e: MouseEvent) => {
-      if (rafId !== null) return;
-      rafId = requestAnimationFrame(() => {
-        const { innerWidth, innerHeight } = window;
-        const xNorm = (e.clientX / innerWidth) * 2 - 1;
-        const yNorm = (e.clientY / innerHeight) * 2 - 1;
-        mouseX.set(xNorm);
-        mouseY.set(yNorm);
-        rafId = null;
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, [mouseX, mouseY]);
-
   const hasActiveRun =
     currentRun &&
     currentRun.gameState !== 'STATE_RUN_COMPLETE' &&
@@ -272,54 +236,23 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 0: Crystal Backdrop with Lighter Grading & Floating Crystals */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 1: 3D Parallax Game Logo with Looping White-to-Cyan Gleam */}
-      <motion.div
-        style={{ x: logoX, y: logoY }}
-        className="absolute top-[-15%] left-[0%] z-10 pointer-events-none transform-gpu"
-      >
-        <div className="relative inline-block">
-          <img
-            src="/assets/logo/logo_jadwalin.webp"
-            alt="Jadwal-In! Logo"
-            className="w-[1300px] drop-shadow-[0_16px_36px_rgba(6,22,56,0.9)]"
-          />
+      {/* LAYER 1: Game Logo (Static High-Performance) */}
+      <div className="absolute top-[-15%] left-[0%] z-10 pointer-events-none">
+        <img
+          src="/assets/logo/logo_jadwalin.webp"
+          alt="Jadwal-In! Logo"
+          className="w-[1300px] drop-shadow-[0_12px_28px_rgba(6,22,56,0.85)]"
+        />
+      </div>
 
-          {/* Looping Light Sheen / Kilasan Cahaya (Pure GPU Compositor CSS) */}
-          {!shouldReduceMotion && (
-            <div
-              className="absolute inset-0 pointer-events-none overflow-hidden"
-              style={{
-                maskImage: 'url(/assets/logo/logo_jadwalin.webp)',
-                WebkitMaskImage: 'url(/assets/logo/logo_jadwalin.webp)',
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-              }}
-            >
-              <div
-                className="absolute inset-y-0 w-80 pointer-events-none mix-blend-screen logo-sheen-sweep"
-                style={{
-                  background:
-                    'linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.85) 50%, rgba(90, 220, 255, 0.8) 60%, transparent 90%)',
-                }}
-              />
-            </div>
-          )}
-        </div>
-      </motion.div>
-
-      {/* LAYER 2: Foreground Mascot Anna */}
-      <motion.div
-        style={{ x: mascotX, y: mascotY }}
-        className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end transform-gpu"
-      >
+      {/* LAYER 2: Foreground Mascot Anna (Static High-Performance) */}
+      <div className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end">
         <img
           src="/assets/char/mascot_anna.webp"
           alt="Mascot Anna"
-          className="h-full object-contain drop-shadow-[0_25px_45px_rgba(6,22,56,0.85)] filter brightness-105"
+          className="h-full object-contain filter brightness-105"
         />
-      </motion.div>
+      </div>
 
       {/* LAYER 3: Manga/Polaroid Puzzle Collage Menu Cluster (Right Side) */}
       <div className="absolute right-10 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">

@@ -1,7 +1,6 @@
 // src/components/DeckViewerModal.tsx - Grimoire / Deck Collection & 35 Technique Catalog Modal
 import React, { useState } from 'react';
 import { Layers, X, Zap, Sparkles, BookOpen, User, ArrowUpRight } from 'lucide-react';
-import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { RealWorldDetailModal } from './RealWorldDetailModal';
 import { getCardAsset } from '../data/assetMap';
@@ -100,21 +99,16 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
       <div className="relative w-full w-[1280px] max-w-[96vw] max-h-[92vh] select-none">
-        <GlassPanel
-          shape="cutBoth"
-          tone="glass-strong"
-          className="w-full h-full shadow-2xl"
-          innerClassName="p-7 flex flex-col gap-4 max-h-[92vh]"
-        >
+        <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 flex flex-col gap-4 max-h-[92vh] shadow-xl">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4">
             <div className="flex items-center gap-3">
-              <Layers size={26} className="text-[var(--color-blue-sky)]" />
+              <Layers size={26} className="text-[#5C3D28]" />
               <div>
-                <span className="text-xs font-black text-[var(--color-blue-sky)] tracking-wider uppercase">
+                <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase">
                   GRIMOIRE TEKNIK BELAJAR
                 </span>
-                <h2 className="text-2xl font-black text-[var(--color-ink)] mt-0.5">
+                <h2 className="text-2xl font-black text-[#3D2614] mt-0.5">
                   {activeTab === 'REAL_WORLD'
                     ? 'Ensiklopedia 33 Teknik Belajar (Teori & Sains Nyata)'
                     : activeTab === 'CATALOG'
@@ -125,14 +119,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
+              className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] cursor-pointer transition-colors"
             >
-              <X size={22} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Tab Selector */}
-          <div className="flex items-center gap-2.5 border-b border-[var(--color-glass-edge-soft)] pb-3 overflow-x-auto">
+          <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 overflow-x-auto">
             {[
               { id: 'ALL' as TabType, label: `Semua Dek (${deck.length})` },
               { id: 'DRAW' as TabType, label: `Draw Pile (${drawPile.length})` },
@@ -147,19 +141,17 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   setActiveTab(tab.id);
                   setSelectedCardId(null);
                 }}
-                className={`px-4 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap border ${
                   activeTab === tab.id
-                    ? tab.id === 'CATALOG'
-                      ? 'bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] font-black shadow-md'
-                      : 'bg-[var(--color-blue-sky)]/20 text-[var(--color-blue-sky)] border border-[var(--color-blue-sky)]/40 font-black'
-                    : 'bg-white/5 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] border border-transparent'
+                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                    : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
                 }`}
               >
                 {tab.label}
               </button>
             ))}
 
-            {/* Noticeable Real-World Tab (Only accessible when allowed, e.g. from Main Menu) */}
+            {/* Noticeable Real-World Tab */}
             {allowRealWorldCatalog && (
               <button
                 type="button"
@@ -167,13 +159,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   setActiveTab('REAL_WORLD');
                   setSelectedCardId(null);
                 }}
-                className={`ml-auto px-5 py-2 rounded-xl text-sm font-black transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border shadow-lg ${
+                className={`flat-sheen ml-auto px-4 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 border-2 shadow-sm ${
                   activeTab === 'REAL_WORLD'
-                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-[var(--color-blue-abyss)] border-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-[1.02]'
-                    : 'bg-amber-400/15 text-amber-300 border-amber-400/40 hover:bg-amber-400/25 hover:border-amber-300'
+                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                    : 'bg-[#EADBCE] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#FAF6EE]'
                 }`}
               >
-                <BookOpen size={16} />
+                <BookOpen size={15} />
                 <span>🔬 Teori Dunia Nyata (33)</span>
               </button>
             )}
@@ -184,7 +176,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
             <div className="flex-1 overflow-hidden flex flex-col gap-3.5">
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
-                <span className="text-xs font-black text-amber-300 uppercase tracking-wider mr-1">
+                <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider mr-1">
                   Kategori:
                 </span>
                 {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus'] as const).map((cat) => (
@@ -192,10 +184,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wide transition-all cursor-pointer whitespace-nowrap border ${
+                    className={`flat-sheen px-3 py-1 rounded-lg text-xs font-black tracking-wide transition-colors cursor-pointer whitespace-nowrap border ${
                       selectedCategory === cat
-                        ? 'bg-amber-400 text-[var(--color-blue-abyss)] border-amber-300 shadow-md'
-                        : 'bg-white/5 text-slate-300 border-white/10 hover:border-amber-400/40 hover:text-white'
+                        ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                        : 'bg-[#FAF6EE] text-[#6F5643] border-[#D4C3A3] hover:border-[#8C6D53] hover:text-[#3D2614]'
                     }`}
                   >
                     {cat} {cat === 'Semua' ? `(${allRealWorld.length})` : ''}
@@ -203,7 +195,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                 ))}
               </div>
 
-              {/* Real World Cards Grid (Full-Width Gallery) */}
+              {/* Real World Cards Grid */}
               <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 max-h-[62vh]">
                 {filteredRealWorld.map((item) => {
                   const cardImg = getCardAsset(item.id);
@@ -212,33 +204,33 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     <div
                       key={item.id}
                       onClick={() => setSelectedRealWorldCardId(item.id)}
-                      className="group bg-white/5 border border-white/10 hover:border-amber-400/60 rounded-2xl p-3 flex flex-col justify-between transition-all cursor-pointer hover:scale-[1.03] hover:bg-amber-400/10 hover:shadow-xl"
+                      className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-sm hover:bg-[#F5EFE6]"
                     >
                       <div>
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-md bg-black/40 relative">
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-sm bg-[#EADBCE] relative border border-[#D4C3A3]">
                           <img
                             src={cardImg}
                             alt={item.name}
-                            className="w-full h-full object-contain filter group-hover:brightness-110 transition-all"
+                            className="w-full h-full object-contain"
                           />
-                          <span className="absolute top-1.5 left-1.5 text-[10px] font-black px-1.5 py-0.5 rounded bg-black/70 text-cyan-300 border border-white/10">
+                          <span className="absolute top-1.5 left-1.5 text-[10px] font-black px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
                             {item.id}
                           </span>
                         </div>
 
-                        <h4 className="font-black text-white text-sm line-clamp-1 group-hover:text-amber-300 transition-colors">
+                        <h4 className="font-black text-[#3D2614] text-sm line-clamp-1 group-hover:text-[#5C3D28] transition-colors">
                           {item.name}
                         </h4>
 
-                        <div className="flex items-center gap-1 text-[11px] text-[var(--color-ink-muted)] font-medium mt-0.5 truncate">
-                          <User size={12} className="text-amber-300 shrink-0" />
+                        <div className="flex items-center gap-1 text-[11px] text-[#6F5643] font-semibold mt-0.5 truncate">
+                          <User size={12} className="text-[#8C6D53] shrink-0" />
                           <span className="truncate">{item.creator}</span>
                         </div>
                       </div>
 
-                      <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-amber-300 font-black">
+                      <div className="mt-2 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-[11px] text-[#5C3D28] font-black">
                         <span className="truncate max-w-[120px]">{item.category}</span>
-                        <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight size={14} />
                       </div>
                     </div>
                   );
@@ -251,7 +243,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               {/* Cards Grid */}
               <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 max-h-[64vh]">
                 {currentCards.length === 0 ? (
-                  <div className="col-span-4 p-12 text-center text-sm text-[var(--color-ink-muted)] bg-white/5 rounded-2xl border border-white/10">
+                  <div className="col-span-4 p-12 text-center text-sm text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
                     Tidak ada kartu di kategori ini.
                   </div>
                 ) : (
@@ -265,13 +257,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                       <div
                         key={`${cardId}-${index}`}
                         onClick={() => setSelectedCardId(card.id)}
-                        className={`bg-white/5 border rounded-2xl p-3 flex flex-col justify-between transition-all cursor-pointer hover:scale-[1.02] ${
+                        className={`border-2 rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-sm ${
                           isSelected
-                            ? 'border-[var(--color-accent-amber)] bg-amber-400/15 shadow-xl'
-                            : 'border-white/10 hover:border-[var(--color-blue-sky)]/50'
+                            ? 'border-[#8C6D53] bg-[#EADBCE]'
+                            : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'
                         }`}
                       >
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-md bg-black/30">
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-sm bg-[#EADBCE] border border-[#D4C3A3]">
                           <img
                             src={cardImg}
                             alt={card.name}
@@ -279,14 +271,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                           />
                         </div>
 
-                        <h4 className="font-black text-[var(--color-ink)] text-sm truncate">
+                        <h4 className="font-black text-[#3D2614] text-sm truncate">
                           {card.name}
                         </h4>
-                        <div className="flex justify-between text-xs text-[var(--color-ink-muted)] font-black mt-1">
-                          <span className="flex items-center gap-1 text-sky-300">
+                        <div className="flex justify-between text-xs font-black mt-1">
+                          <span className="flex items-center gap-1 text-[#1D4ED8]">
                             <Zap size={13} /> {card.energy} Energi
                           </span>
-                          <span className="text-[var(--color-accent-amber)]">{card.rarity}</span>
+                          <span className="text-[#B45309]">{card.rarity}</span>
                         </div>
                       </div>
                     );
@@ -296,9 +288,9 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Sidebar Detail Card Info (When Selected or Default) */}
               {activeDetailCard && (
-                <div className="w-88 bg-black/40 border border-white/15 rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[64vh]">
-                  <div className="space-y-3.5">
-                    <div className="w-44 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-2xl border-2 border-white/20">
+                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[64vh] shadow-sm">
+                  <div className="space-y-3">
+                    <div className="w-40 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-sm border-2 border-[#D4C3A3]">
                       <img
                         src={getCardAsset(activeDetailCard.id)}
                         alt={activeDetailCard.name}
@@ -307,46 +299,46 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     </div>
 
                     <div className="text-center">
-                      <span className="text-xs font-black text-[var(--color-blue-sky)] uppercase tracking-wider block">
+                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
                         {activeDetailCard.id} · {activeDetailCard.timeRequirement}
                       </span>
-                      <h3 className="font-black text-xl text-white mt-1">
+                      <h3 className="font-black text-lg text-[#3D2614] mt-0.5">
                         {activeDetailCard.name}
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-3 bg-white/5 rounded-xl border border-white/10">
-                      <span className="text-sky-300">⚡ Energi: {activeDetailCard.energy}</span>
-                      <span className="text-amber-300">★ {activeDetailCard.rarity}</span>
-                      <span className="text-emerald-300">📈 Progres: +{activeDetailCard.progress}</span>
-                      <span className="text-indigo-300">📖 Paham: +{activeDetailCard.understanding}</span>
+                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-2.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
+                      <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
+                      <span className="text-[#B45309]">★ {activeDetailCard.rarity}</span>
+                      <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
+                      <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
                     </div>
 
                     {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' && (
-                      <div className="p-3 bg-amber-400/10 border border-amber-400/30 rounded-xl">
-                        <div className="flex items-center gap-1.5 text-amber-300 text-xs font-black uppercase mb-1">
+                      <div className="p-3 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
+                        <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
                           <Sparkles size={14} />
                           <span>Efek Khusus</span>
                         </div>
-                        <p className="text-xs text-amber-100/90 leading-relaxed font-medium">
+                        <p className="text-xs text-[#3D2614] leading-relaxed font-semibold">
                           {activeDetailCard.specialEffect}
                         </p>
                       </div>
                     )}
 
-                    <p className="text-xs text-slate-200 leading-relaxed italic bg-white/5 p-3 rounded-xl border border-white/5 font-medium">
+                    <p className="text-xs text-[#4A321F] leading-relaxed italic bg-[#FAF6EE] p-3 rounded-xl border border-[#D4C3A3] font-medium">
                       "{activeDetailCard.description}"
                     </p>
                   </div>
 
-                  <div className="pt-2.5 text-center text-xs text-slate-400 border-t border-white/10 mt-3 font-medium">
+                  <div className="pt-2 text-center text-xs text-[#8C6D53] border-t-2 border-[#EADBCE] mt-3 font-semibold">
                     Klik kartu lain di grid untuk membaca efek lengkapnya.
                   </div>
                 </div>
               )}
             </div>
           )}
-        </GlassPanel>
+        </div>
       </div>
 
       {/* Pop-up Detail Modal Terpusat untuk Teori Sains & Realita */}

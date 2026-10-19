@@ -22,56 +22,42 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   id,
 }) => {
   const dockItems = [
-    { label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-amber-400' },
-    { label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-sky-300' },
-    { label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-sky-300' },
-    { label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-emerald-400' },
-    { label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-rose-300' },
+    { label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]' },
+    { label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]' },
+    { label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]' },
+    { label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]' },
+    { label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]' },
   ];
 
   return (
     <div
       id={id ?? 'tutorial-edge-dock'}
-      className="absolute right-3 bottom-24 z-30 flex flex-col gap-2 select-none pointer-events-auto"
+      className="absolute right-4 bottom-24 z-30 flex flex-col gap-2 select-none pointer-events-auto"
     >
-      {/* Outer Dock Panel: Faceted Crystal Chamfered Frame */}
-      <div
-        className="bg-gradient-to-b from-[#0a2355]/95 via-[#061638]/95 to-[#020816]/98 border border-sky-400/50 p-2.5 flex flex-col gap-2.5 shadow-[0_10px_35px_rgba(2,8,22,0.85),0_0_15px_rgba(56,189,248,0.25)] relative"
-        style={{
-          clipPath: 'polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px)',
-        }}
-      >
-        {/* Top Crystal Accent Notch */}
-        <div className="absolute top-0 left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-sky-300 to-transparent opacity-80" />
-
+      {/* Outer Dock Panel: Flat Desk Paper Bar */}
+      <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] p-2 rounded-2xl flex flex-col gap-2 shadow-md">
         {dockItems.map((item) => {
           const Icon = item.icon;
           return (
             <motion.button
               key={item.label}
-              whileHover={{ x: -4, scale: 1.04 }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ x: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => {
                 soundManager.playSfx('click');
                 item.action();
               }}
-              className="w-18 h-18 bg-white/5 hover:bg-sky-500/20 border border-sky-400/30 hover:border-amber-400/80 flex flex-col items-center justify-center gap-1 text-sky-200 hover:text-white transition-all cursor-pointer group relative shadow-md"
-              style={{
-                clipPath: 'polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px)',
-              }}
+              className="flat-sheen w-16 h-16 bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[#3D2614] transition-colors cursor-pointer relative shadow-sm"
               title={`${item.label} (Shortcut: ${item.key})`}
             >
-              <Icon size={24} className={`group-hover:scale-115 transition-transform ${item.accent}`} />
-              <span className="text-xs font-black tracking-wider leading-none mt-0.5">{item.label}</span>
-              <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#020816] border border-sky-400/60 text-xs text-sky-300 font-extrabold shadow-sm leading-none">
+              <Icon size={20} className={item.accent} />
+              <span className="text-[10px] font-black tracking-wider leading-none mt-0.5">{item.label}</span>
+              <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#3D2614] border border-[#8C6D53] text-[9px] text-[#FAF6EE] font-black rounded-md shadow-xs leading-none">
                 {item.key}
               </span>
             </motion.button>
           );
         })}
-
-        {/* Bottom Crystal Accent Notch */}
-        <div className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
       </div>
     </div>
   );

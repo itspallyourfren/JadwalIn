@@ -222,23 +222,20 @@ export const CardFan: React.FC<CardFanProps> = ({
                     updateHover(null);
                     onCancelCard();
                   }}
-                  className="group relative h-13 px-6 rounded-2xl bg-gradient-to-r from-[#220c18]/95 via-[#0c162e]/95 to-[#220c18]/95 border-2 border-rose-400/90 hover:border-rose-300 shadow-[0_0_25px_rgba(244,63,94,0.45)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] text-white cursor-pointer transition-all flex items-center gap-3.5 select-none overflow-hidden"
+                  className="flat-sheen relative h-12 px-5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#B91C1C] text-[#B91C1C] cursor-pointer transition-colors flex items-center gap-3 select-none shadow-sm"
                   title="Batalkan pilihan kartu ini (bisa tekan tombol ini, tombol ESC, atau klik kartu langsung)"
                 >
-                  {/* Top Specular Sheen Highlight Line */}
-                  <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
-
-                  {/* Glowing Crimson Emblem Icon */}
-                  <div className="w-8 h-8 rounded-full bg-rose-500/25 border border-rose-400/80 flex items-center justify-center text-rose-300 group-hover:bg-rose-500 group-hover:text-white group-hover:border-rose-200 transition-all shadow-[0_0_12px_rgba(244,63,94,0.4)]">
-                    <RotateCcw size={18} className="stroke-[2.5]" />
+                  {/* Emblem Icon */}
+                  <div className="w-7 h-7 rounded-lg bg-[#FEE2E2] border border-[#FCA5A5] flex items-center justify-center text-[#B91C1C]">
+                    <RotateCcw size={16} className="stroke-[2.5]" />
                   </div>
 
                   {/* Label & Shortcut Badge */}
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-sm uppercase tracking-wider font-black text-rose-100 group-hover:text-white drop-shadow">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs uppercase tracking-wider font-black text-[#B91C1C]">
                       Batal Pilih Kartu
                     </span>
-                    <span className="text-xs font-black px-2 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 group-hover:bg-rose-500/50">
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
                       ESC
                     </span>
                   </div>

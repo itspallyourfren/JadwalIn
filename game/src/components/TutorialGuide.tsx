@@ -371,7 +371,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
           onClick={handleSkipTutorial}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-950/70 hover:bg-rose-900/90 border border-rose-500/50 hover:border-rose-400 text-rose-200 text-xs font-black tracking-wide shadow-lg cursor-pointer transition-all select-none backdrop-blur-md"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE] hover:bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-black tracking-wide shadow-sm cursor-pointer transition-all select-none relative overflow-hidden flat-sheen"
           title="Keluar dari tutorial dan kembali ke menu utama"
         >
           <LogOut size={13} />
@@ -386,25 +386,25 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
             initial={{ opacity: 0, y: -20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             className="absolute top-20 left-1/2 -translate-x-1/2 z-[1000000001] pointer-events-none select-none w-[680px] max-w-[92vw]"
           >
-            <div className="rounded-xl bg-gradient-to-r from-[#0a2048]/95 via-[#061638]/95 to-[#082250]/95 border-2 border-amber-400/60 shadow-[0_8px_30px_rgba(0,0,0,0.6)] backdrop-blur-md p-3 px-4 flex items-center justify-between gap-4">
+            <div className="rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xl p-3 px-4 flex items-center justify-between gap-4 text-[#3D2614]">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center text-[#B45309] shrink-0 mt-0.5">
                   <Sparkles size={16} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black tracking-widest text-amber-300 uppercase px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40">
+                    <span className="text-[10px] font-black tracking-widest text-[#B45309] uppercase px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#FDE68A]">
                       {banner.stepBadge}
                     </span>
-                    <h4 className="text-xs font-black text-white">{banner.title}</h4>
+                    <h4 className="text-xs font-black text-[#3D2614]">{banner.title}</h4>
                   </div>
-                  <p className="text-xs text-slate-200 font-semibold mt-1 leading-snug">
+                  <p className="text-xs text-[#5C3D24] font-medium mt-1 leading-snug">
                     {banner.instruction}
                   </p>
-                  <p className="text-[11px] text-sky-300/90 font-bold mt-1">
+                  <p className="text-[11px] text-[#8C6D52] font-bold mt-1">
                     💡 {banner.tip}
                   </p>
                 </div>

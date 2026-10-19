@@ -29,20 +29,20 @@ function getBadgeConfig(item: FloatingItem) {
   // 1. Progres Tugas
   if (text.includes('Progres') || item.type === 'progress') {
     return {
-      bg: 'bg-gradient-to-r from-cyan-950/90 to-[#041624]/90',
-      border: 'border-cyan-400/70',
-      text: 'text-cyan-200',
-      icon: <Sparkles size={14} className="text-cyan-300 shrink-0" />,
+      bg: 'bg-[#FEF3C7]',
+      border: 'border-[#D97706]',
+      text: 'text-[#B45309]',
+      icon: <Sparkles size={14} className="text-[#D97706] shrink-0" />,
     };
   }
 
   // 2. Pemahaman Matkul
   if (text.includes('Pemahaman')) {
     return {
-      bg: 'bg-gradient-to-r from-emerald-950/90 to-[#041624]/90',
-      border: 'border-emerald-400/70',
-      text: 'text-emerald-200',
-      icon: <BookOpen size={14} className="text-emerald-300 shrink-0" />,
+      bg: 'bg-[#E8F5E9]',
+      border: 'border-[#2D6A4F]',
+      text: 'text-[#1B4332]',
+      icon: <BookOpen size={14} className="text-[#2D6A4F] shrink-0" />,
     };
   }
 
@@ -51,17 +51,17 @@ function getBadgeConfig(item: FloatingItem) {
     const isRelief = text.startsWith('-');
     if (isRelief) {
       return {
-        bg: 'bg-gradient-to-r from-teal-950/90 to-[#041624]/90',
-        border: 'border-teal-400/70',
-        text: 'text-teal-200',
-        icon: <CheckCircle2 size={14} className="text-teal-300 shrink-0" />,
+        bg: 'bg-[#E8F5E9]',
+        border: 'border-[#2D6A4F]',
+        text: 'text-[#1B4332]',
+        icon: <CheckCircle2 size={14} className="text-[#2D6A4F] shrink-0" />,
       };
     }
     return {
-      bg: 'bg-gradient-to-r from-rose-950/95 to-[#1a050d]/90',
-      border: 'border-rose-500/70',
-      text: 'text-rose-200',
-      icon: <Flame size={14} className="text-rose-400 shrink-0" />,
+      bg: 'bg-[#FEE2E2]',
+      border: 'border-[#B91C1C]',
+      text: 'text-[#7F1D1D]',
+      icon: <Flame size={14} className="text-[#B91C1C] shrink-0" />,
     };
   }
 
@@ -70,17 +70,17 @@ function getBadgeConfig(item: FloatingItem) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     if (isGain) {
       return {
-        bg: 'bg-gradient-to-r from-sky-950/90 to-[#041624]/90',
-        border: 'border-sky-400/70',
-        text: 'text-sky-200',
-        icon: <Zap size={14} className="text-sky-300 shrink-0" />,
+        bg: 'bg-[#EFF6FF]',
+        border: 'border-[#1D4ED8]',
+        text: 'text-[#1E3A8A]',
+        icon: <Zap size={14} className="text-[#1D4ED8] shrink-0" />,
       };
     }
     return {
-      bg: 'bg-gradient-to-r from-amber-950/90 to-[#1e1303]/90',
-      border: 'border-amber-400/70',
-      text: 'text-amber-200',
-      icon: <Zap size={14} className="text-amber-300 shrink-0" />,
+      bg: 'bg-[#F5EFE6]',
+      border: 'border-[#8C6D53]',
+      text: 'text-[#3D2614]',
+      icon: <Zap size={14} className="text-[#8C6D53] shrink-0" />,
     };
   }
 
@@ -88,37 +88,35 @@ function getBadgeConfig(item: FloatingItem) {
   if (text.includes('Joy')) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     return {
-      bg: isGain
-        ? 'bg-gradient-to-r from-yellow-950/90 to-[#1e1704]/90'
-        : 'bg-gradient-to-r from-amber-950/90 to-[#1e1303]/90',
-      border: isGain ? 'border-yellow-400/70' : 'border-amber-400/70',
-      text: isGain ? 'text-yellow-200' : 'text-amber-300',
-      icon: <Smile size={14} className={isGain ? 'text-yellow-300 shrink-0' : 'text-amber-300 shrink-0'} />,
+      bg: isGain ? 'bg-[#FEF3C7]' : 'bg-[#F5EFE6]',
+      border: isGain ? 'border-[#D97706]' : 'border-[#8C6D53]',
+      text: isGain ? 'text-[#B45309]' : 'text-[#6F5643]',
+      icon: <Smile size={14} className={isGain ? 'text-[#D97706] shrink-0' : 'text-[#8C6D53] shrink-0'} />,
     };
   }
 
   // Fallback
   if (item.type === 'gain') {
     return {
-      bg: 'bg-gradient-to-r from-emerald-950/90 to-[#041624]/90',
-      border: 'border-emerald-400/70',
-      text: 'text-emerald-200',
-      icon: <Sparkles size={14} className="text-emerald-300 shrink-0" />,
+      bg: 'bg-[#E8F5E9]',
+      border: 'border-[#2D6A4F]',
+      text: 'text-[#1B4332]',
+      icon: <Sparkles size={14} className="text-[#2D6A4F] shrink-0" />,
     };
   }
   if (item.type === 'loss') {
     return {
-      bg: 'bg-gradient-to-r from-amber-950/90 to-[#1e1303]/90',
-      border: 'border-amber-400/70',
-      text: 'text-amber-200',
-      icon: <Zap size={14} className="text-amber-300 shrink-0" />,
+      bg: 'bg-[#F5EFE6]',
+      border: 'border-[#8C6D53]',
+      text: 'text-[#3D2614]',
+      icon: <Zap size={14} className="text-[#8C6D53] shrink-0" />,
     };
   }
   return {
-    bg: 'bg-[#061638]/90',
-    border: 'border-blue-400/50',
-    text: 'text-blue-100',
-    icon: <Sparkles size={14} className="text-blue-300 shrink-0" />,
+    bg: 'bg-[#FAF6EE]',
+    border: 'border-[#8C6D53]',
+    text: 'text-[#3D2614]',
+    icon: <Sparkles size={14} className="text-[#8C6D53] shrink-0" />,
   };
 }
 
@@ -180,10 +178,10 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({
               return (
                 <div
                   key={item.id}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.5)] whitespace-nowrap select-none font-black text-xs md:text-sm tracking-wide shrink-0 ${cfg.bg} ${cfg.border} ${cfg.text}`}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 shadow-sm whitespace-nowrap select-none font-black text-xs md:text-sm tracking-wide shrink-0 ${cfg.bg} ${cfg.border} ${cfg.text}`}
                 >
                   {cfg.icon}
-                  <span className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">{item.text}</span>
+                  <span>{item.text}</span>
                 </div>
               );
             })}

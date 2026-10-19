@@ -41,11 +41,11 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
 
   if (viewport.mode === 'NEED_LANDSCAPE') {
     return (
-      <div className="w-screen h-screen bg-[var(--color-blue-abyss)] flex flex-col items-center justify-center p-6 text-center select-none text-white overflow-hidden relative">
-        <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#0b1b3d]/90 border border-white/20 p-8 rounded-xl shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 flex items-center justify-center mb-5">
+      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+        <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
+          <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#B45309]">
             <svg
-              className="w-8 h-8 text-[var(--color-accent-amber)] animate-spin"
+              className="w-8 h-8 animate-spin"
               style={{ animationDuration: '4s' }}
               fill="none"
               viewBox="0 0 24 24"
@@ -60,18 +60,18 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             </svg>
           </div>
 
-          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[var(--color-accent-amber)]">
+          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[#B45309]">
             ORIENTASI PORTRAIT TERDETEKSI
           </span>
-          <h1 className="text-2xl font-black text-white mb-3">
+          <h1 className="text-2xl font-black text-[#3D2614] mb-3">
             PUTAR KE MODE LANDSCAPE
           </h1>
-          <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed mb-5">
+          <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
             Jadwal-In! menggunakan format panggung 16:9 meja belajar. Silakan miringkan layar gawai Anda ke posisi horizontal atau mainkan di PC / Laptop.
           </p>
-          <div className="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-[var(--color-ink-muted)] flex justify-between">
+          <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex justify-between">
             <span>Resolusi Layar:</span>
-            <span className="text-[var(--color-accent-amber)] font-bold">
+            <span className="text-[#3D2614] font-bold">
               {viewport.width} × {viewport.height} px
             </span>
           </div>
@@ -82,11 +82,11 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
 
   if (viewport.mode === 'SCREEN_TOO_SMALL') {
     return (
-      <div className="w-screen h-screen bg-[var(--color-blue-abyss)] flex flex-col items-center justify-center p-6 text-center select-none text-white overflow-hidden relative">
-        <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#0b1b3d]/90 border border-white/20 p-8 rounded-xl shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-[var(--color-blue-sky)]/20 border border-[var(--color-blue-sky)]/40 flex items-center justify-center mb-5">
+      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+        <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
+          <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#5C3D24]">
             <svg
-              className="w-8 h-8 text-[var(--color-blue-sky)]"
+              className="w-8 h-8"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -100,25 +100,25 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             </svg>
           </div>
 
-          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[var(--color-blue-sky)]">
+          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[#5C3D24]">
             PERINGATAN RESOLUSI
           </span>
-          <h1 className="text-2xl font-black text-white mb-3">
+          <h1 className="text-2xl font-black text-[#3D2614] mb-3">
             LAYAR TERLALU KECIL
           </h1>
-          <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed mb-5">
+          <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
             Jendela layar saat ini terlalu sempit untuk tata letak panggung game. Silakan perbesar jendela atau gunakan resolusi horizontal minimal.
           </p>
-          <div className="w-full bg-black/40 border border-white/10 rounded-lg p-2.5 text-xs text-[var(--color-ink-muted)] flex flex-col gap-1 text-left">
+          <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex flex-col gap-1 text-left">
             <div className="flex justify-between">
               <span>Resolusi Saat Ini:</span>
-              <span className="text-[var(--color-stress)] font-bold">
+              <span className="text-[#991B1B] font-bold">
                 {viewport.width} × {viewport.height} px
               </span>
             </div>
             <div className="flex justify-between">
               <span>Batas Minimum:</span>
-              <span className="text-[var(--color-blue-sky)] font-bold">480 × 270 px</span>
+              <span className="text-[#3D2614] font-bold">480 × 270 px</span>
             </div>
           </div>
         </div>
@@ -127,7 +127,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
   }
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[var(--color-blue-abyss)] flex items-center justify-center select-none">
+    <div className="relative w-screen h-screen overflow-hidden bg-[#1A0F0A] flex items-center justify-center select-none">
       <div
         id="game-stage"
         style={{
@@ -137,7 +137,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           transformOrigin: 'center center',
           willChange: 'transform',
         }}
-        className="relative overflow-hidden bg-[var(--color-blue-abyss)] shadow-[0_0_50px_rgba(6,22,56,0.9)] select-none shrink-0 transform-gpu"
+        className="relative overflow-hidden bg-[#FAF6EE] shadow-2xl select-none shrink-0 transform-gpu"
       >
         {children}
       </div>

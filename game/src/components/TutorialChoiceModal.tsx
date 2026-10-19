@@ -1,9 +1,8 @@
-// src/components/TutorialChoiceModal.tsx - Crystal Glass Dual Card Guide Selector
+// src/components/TutorialChoiceModal.tsx - Flat Paper Notebook Guide Selector
 import React from 'react'
 import { motion } from 'framer-motion'
 import { BookOpen, Sparkles, X } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
-import { GlassPanel } from './GlassPanel'
 import { ModalBackdrop } from './ModalBackdrop'
 
 interface TutorialChoiceModalProps {
@@ -23,25 +22,20 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-50" onClose={onClose}>
-      <GlassPanel
-        shape="cutBoth"
-        tone="glass-strong"
-        className="w-[1040px] max-w-[95vw]"
-        innerClassName="p-8 flex flex-col justify-between select-none"
-      >
+      <div className="w-[1040px] max-w-[95vw] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-8 flex flex-col justify-between select-none">
         {/* Header Bar */}
-        <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
+        <div className="flex justify-between items-center border-b border-[#D4C3A3] pb-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="text-xs font-black tracking-widest text-cyan-300 uppercase px-3 py-1 rounded-lg bg-cyan-950/60 border border-cyan-400/30">
+              <span className="text-xs font-black tracking-widest text-[#5C3D24] uppercase px-3 py-1 rounded-lg bg-[#EADBCE] border border-[#CBB59D]">
                 PANDUAN AKADEMIK
               </span>
-              <span className="text-sm text-[var(--color-ink-muted)]">· Mahasiswa Baru</span>
+              <span className="text-sm text-[#8C6D52]">· Mahasiswa Baru</span>
             </div>
-            <h3 className="font-black text-3xl text-[var(--color-accent-amber)] mt-1.5 tracking-wide">
+            <h3 className="font-black text-3xl text-[#3D2614] mt-1.5 tracking-wide">
               PILIH FORMAT PANDUAN
             </h3>
-            <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+            <p className="text-sm text-[#5C3D24] mt-1 font-medium">
               Tentukan metode belajar yang paling nyaman sebelum memulai semester
             </p>
           </div>
@@ -51,7 +45,7 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               soundManager.playSfx('click')
               onClose()
             }}
-            className="p-2 rounded-lg hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#5C3D24] hover:text-[#3D2614] transition-colors cursor-pointer"
             title="Tutup Modal"
           >
             <X size={26} />
@@ -68,15 +62,13 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               soundManager.playSfx('click')
               onSelectQuickGuide()
             }}
-            className="relative rounded-3xl bg-gradient-to-b from-[#0a2f4c]/80 via-[#061e38]/90 to-[#041226]/95 border-2 border-cyan-400/40 hover:border-cyan-300 shadow-xl hover:shadow-[0_12px_32px_rgba(6,182,212,0.35)] p-6 flex flex-col justify-between cursor-pointer group transition-all overflow-hidden"
+            className="relative rounded-2xl bg-[#F4EBE1] border-2 border-[#D4C3A3] hover:border-[#8C6D52] shadow-sm hover:shadow-md p-6 flex flex-col justify-between cursor-pointer group transition-all overflow-hidden"
           >
-            {/* Background Sheen & Decors */}
-            <div className="absolute top-0 right-0 w-36 h-36 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex justify-between items-start z-10">
-              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-300/40">
+              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
                 OPSI [A]
               </span>
-              <BookOpen size={24} className="text-cyan-300 group-hover:scale-110 transition-transform" />
+              <BookOpen size={24} className="text-[#5C3D24] group-hover:scale-110 transition-transform" />
             </div>
 
             {/* Illustration */}
@@ -84,24 +76,24 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               <img
                 src="/assets/menu/btn_quick_guide.webp"
                 alt="Quick Guide"
-                className="max-h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
+                className="max-h-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Title & Description */}
             <div className="z-10">
-              <h4 className="text-2xl font-black text-white group-hover:text-cyan-200 transition-colors">
+              <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
                 QUICK GUIDE
               </h4>
-              <p className="text-xs font-bold text-cyan-300/90 mt-1">
+              <p className="text-xs font-bold text-[#8C6D52] mt-1">
                 Buku Pedoman & Mekanik Akademik
               </p>
-              <p className="text-sm text-slate-300/90 font-medium leading-relaxed mt-2.5 line-clamp-3">
+              <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5 line-clamp-3">
                 Baca pedoman teks lengkap, rincian 4 bar vitalitas mahasiswa, aturan absensi kuliah, hingga hierarki 10 ending kelulusan.
               </p>
-              <div className="mt-5 pt-3.5 border-t border-cyan-400/20 flex items-center justify-between">
-                <span className="text-xs font-extrabold text-cyan-200">BACA MANUAL</span>
-                <span className="text-base text-cyan-300 group-hover:translate-x-1 transition-transform">➔</span>
+              <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[#3D2614]">BACA MANUAL</span>
+                <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
               </div>
             </div>
           </motion.div>
@@ -114,22 +106,20 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               soundManager.playSfx('click')
               onSelectInteractive()
             }}
-            className="relative rounded-3xl bg-gradient-to-b from-[#3a2006]/85 via-[#231505]/90 to-[#140c03]/95 border-2 border-amber-400/50 hover:border-amber-300 shadow-xl hover:shadow-[0_12px_32px_rgba(245,158,11,0.4)] p-6 flex flex-col justify-between cursor-pointer group transition-all overflow-hidden"
+            className="relative rounded-2xl bg-[#F4EBE1] border-2 border-[#8C6D52] hover:border-[#5C3D24] shadow-sm hover:shadow-md p-6 flex flex-col justify-between cursor-pointer group transition-all overflow-hidden"
           >
             {/* Recommended Tag */}
             <div className="absolute top-4 right-4 z-20">
-              <span className="text-xs font-black tracking-wider uppercase px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md">
+              <span className="text-xs font-black tracking-wider uppercase px-3 py-1 rounded-full bg-[#B45309] text-[#FAF6EE] shadow-sm">
                 DIREKOMENDASIKAN
               </span>
             </div>
 
-            {/* Background Sheen & Decors */}
-            <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex justify-between items-start z-10">
-              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-300/40">
+              <span className="text-xs font-black tracking-widest px-3 py-1 rounded-lg bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]">
                 OPSI [B]
               </span>
-              <Sparkles size={24} className="text-amber-300 group-hover:scale-110 transition-transform" />
+              <Sparkles size={24} className="text-[#B45309] group-hover:scale-110 transition-transform" />
             </div>
 
             {/* Illustration */}
@@ -137,35 +127,35 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               <img
                 src="/assets/menu/btn_tutorial_interactive.webp"
                 alt="Tutorial Interaktif"
-                className="max-h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
+                className="max-h-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Title & Description */}
             <div className="z-10">
-              <h4 className="text-2xl font-black text-white group-hover:text-amber-200 transition-colors">
+              <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
                 TUTORIAL INTERAKTIF
               </h4>
-              <p className="text-xs font-bold text-amber-300/90 mt-1">
+              <p className="text-xs font-bold text-[#8C6D52] mt-1">
                 Tur Meja Belajar + Praktik 1 Cycle
               </p>
-              <p className="text-sm text-slate-300/90 font-medium leading-relaxed mt-2.5 line-clamp-3">
+              <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5 line-clamp-3">
                 Tur sorotan HUD Driver.js di meja belajar mahasiswa dan simulasi praktik bermain kartu teknik terbimbing dari Pagi hingga Malam.
               </p>
-              <div className="mt-5 pt-3.5 border-t border-amber-400/20 flex items-center justify-between">
-                <span className="text-xs font-extrabold text-amber-200">MULAI PRAKTIK</span>
-                <span className="text-base text-amber-300 group-hover:translate-x-1 transition-transform">➔</span>
+              <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[#3D2614]">MULAI PRAKTIK</span>
+                <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
               </div>
             </div>
           </motion.div>
         </div>
 
         {/* Footer Tip */}
-        <div className="flex items-center justify-between pt-4 border-t border-white/10 text-sm text-[var(--color-ink-muted)]">
+        <div className="flex items-center justify-between pt-4 border-t border-[#D4C3A3] text-sm text-[#8C6D52]">
           <span>💡 Kamu dapat melewati tutorial sewaktu-waktu di dalam game.</span>
-          <span className="font-semibold text-slate-400">Tekan [ESC] untuk batal</span>
+          <span className="font-semibold text-[#8C6D52]">Tekan [ESC] untuk batal</span>
         </div>
-      </GlassPanel>
+      </div>
     </ModalBackdrop>
   )
 }

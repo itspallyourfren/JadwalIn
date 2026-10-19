@@ -63,14 +63,14 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#061638] text-white">
-          <h2 className="text-2xl font-black mb-2 text-[#ff7a1a]">Terjadi Kendala Memuat Layar</h2>
-          <p className="text-xs text-[#a9c3ea] mb-6 max-w-md">
+        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#FAF6EE] text-[#3D2614]">
+          <h2 className="text-2xl font-black mb-2 text-[#991B1B]">Terjadi Kendala Memuat Layar</h2>
+          <p className="text-xs text-[#5C3D24] mb-6 max-w-md">
             Sistem mendeteksi inkonsistensi status sementara. Klik tombol di bawah untuk memulihkan dan kembali ke Menu Utama.
           </p>
           <button
             onClick={this.handleReset}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff7a1a] to-[#ffa62b] text-[#061638] font-black text-sm shadow-xl cursor-pointer hover:brightness-110 active:scale-95 transition-all"
+            className="px-6 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-sm shadow-sm cursor-pointer active:scale-95 transition-all relative overflow-hidden flat-sheen"
           >
             Kembali ke Menu Utama
           </button>

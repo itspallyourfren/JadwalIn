@@ -189,39 +189,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     currentRun.gameState !== 'STATE_GAME_OVER';
 
   return (
-    <div className="relative w-full h-full overflow-hidden select-none bg-[var(--color-blue-abyss)]">
-      {/* LAYER 0: Crystal Backdrop with Lighter Grading & Floating Crystals */}
+    <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
+      {/* LAYER 0: Backdrop */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 1: Game Logo with Gentle Float & Flashy Light Gleam */}
+      {/* LAYER 1: Game Logo with Gentle Float */}
       <div className="absolute top-[-15%] left-[0%] z-10 pointer-events-none logo-floating">
         <div className="relative inline-block">
           <img
             src="/assets/logo/logo_jadwalin.webp"
             alt="Jadwal-In! Logo"
-            className="w-[1300px] drop-shadow-[0_12px_28px_rgba(6,22,56,0.85)]"
+            className="w-[1300px] drop-shadow-[0_12px_28px_rgba(26,15,10,0.85)]"
           />
-
-          {/* Flashy Light Sheen / Kilasan Cahaya Putih-ke-Cyan (Pure GPU Compositor) */}
-          <div
-            className="absolute inset-0 pointer-events-none overflow-hidden"
-            style={{
-              maskImage: 'url(/assets/logo/logo_jadwalin.webp)',
-              WebkitMaskImage: 'url(/assets/logo/logo_jadwalin.webp)',
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-            }}
-          >
-            <div
-              className="absolute inset-y-0 w-96 pointer-events-none mix-blend-screen logo-sheen-sweep"
-              style={{
-                background:
-                  'linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.95) 50%, rgba(90, 220, 255, 0.9) 65%, transparent 90%)',
-              }}
-            />
-          </div>
         </div>
       </div>
 

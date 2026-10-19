@@ -308,18 +308,18 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 0.1 Dynamic Background Dimming (Latar meja belajar menggelap proporsional terhadap tensi) */}
       {tension.dimOpacity > 0 && (
         <div
-          className="absolute inset-0 pointer-events-none z-[1] bg-[#020817] transition-opacity duration-700 ease-out"
+          className="absolute inset-0 pointer-events-none z-[1] bg-[#1A0F0A] transition-opacity duration-700 ease-out"
           style={{ opacity: tension.dimOpacity }}
         />
       )}
 
-      {/* 0.2 Cumulative Crimson Tension Vignette (GPU compositor radial gradient) */}
+      {/* 0.2 Cumulative Flat Crimson Tension Border (Notebook Warning Frame) */}
       {tension.vignetteOpacity > 0 && (
         <div
-          className="absolute inset-0 pointer-events-none z-10 animate-pulse transition-opacity duration-500 ease-out"
+          className="absolute inset-0 pointer-events-none z-10 border-4 border-[#991B1B] animate-pulse transition-opacity duration-500 ease-out"
           style={{
             animationDuration: `${Math.max(0.7, tension.heartbeatIntervalMs / 1000)}s`,
-            background: `radial-gradient(circle at center, transparent 60%, rgba(225, 29, 72, ${Math.min(0.65, tension.vignetteOpacity * 0.85)}) 100%)`,
+            opacity: Math.min(0.85, tension.vignetteOpacity),
           }}
         />
       )}

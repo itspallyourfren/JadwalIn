@@ -27,6 +27,7 @@ export interface TutorialGuideProps {
 export type TutorialInteractiveStep =
   | 'TOUR'
   | 'PRACTICE_PIN_TASK'
+  | 'PRACTICE_ACTIVATE_TASK'
   | 'PRACTICE_REROLL'
   | 'PRACTICE_REST'
   | 'PRACTICE_EXECUTE_REST'
@@ -66,12 +67,20 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   const [tourCompleted, setTourCompleted] = useState(false)
   const [showLecturePreview, setShowLecturePreview] = useState(false)
   const [isCompletedModalOpen, setIsCompletedModalOpen] = useState(false)
+  const [hasPracticedActivateTask, setHasPracticedActivateTask] = useState(false)
   const [hasPracticedRest, setHasPracticedRest] = useState(false)
   const prevRestResultRef = useRef<boolean>(false)
 
   const driverInstanceRef = useRef<Driver | null>(null)
   const stepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const currentModalViewRef = useRef<TutorialModalView>('NONE')
+
+  // Zero-scroll lock to prevent window/stage from shifting horizontally
+  useEffect(() => {
+    const lockScroll = () => { if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0) }
+    window.addEventListener('scroll', lockScroll, { passive: true })
+    return () => window.removeEventListener('scroll', lockScroll)
+  }, [])
 
   useEffect(() => {
     const hasResult = Boolean(currentRun?.lastRestResult)
@@ -85,15 +94,13 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     return () => document.body.classList.remove('driver-interactive-sandbox')
   }, [tourCompleted])
 
-  const applyModalView = useCallback(
-    (view: TutorialModalView) => {
-      currentModalViewRef.current = view
-      window.dispatchEvent(new CustomEvent('jadwalin:tutorial-char-modal', { detail: view === 'CHAR_MODAL' }))
-      setShowLecturePreview(view === 'LECTURE_PREVIEW')
-      onSetSidebarOpen?.(view === 'DOSSIER')
-    },
-    [onSetSidebarOpen]
-  )
+  const applyModalView = useCallback((view: TutorialModalView) => {
+    window.scrollTo(0, 0)
+    currentModalViewRef.current = view
+    window.dispatchEvent(new CustomEvent('jadwalin:tutorial-char-modal', { detail: view === 'CHAR_MODAL' }))
+    setShowLecturePreview(view === 'LECTURE_PREVIEW')
+    onSetSidebarOpen?.(view === 'DOSSIER')
+  }, [onSetSidebarOpen])
 
   const isTask3Pinned = (currentRun?.pinnedTaskIds ?? []).includes('TSK-0103')
   const hasRerolled = (currentRun?.rerollsLeft ?? 2) < 2
@@ -103,7 +110,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
   useEffect(() => {
     if (tourCompleted && isTask3Pinned && isSidebarOpen) {
-      const timer = setTimeout(() => onSetSidebarOpen?.(false), 350)
+      const timer = setTimeout(() => { onSetSidebarOpen?.(false); window.scrollTo(0, 0) }, 350)
       return () => clearTimeout(timer)
     }
   }, [tourCompleted, isTask3Pinned, isSidebarOpen, onSetSidebarOpen])
@@ -118,6 +125,8 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     ? 'CLICK_TURN_IN'
     : !isTask3Pinned
     ? 'PRACTICE_PIN_TASK'
+    : !hasPracticedActivateTask
+    ? 'PRACTICE_ACTIVATE_TASK'
     : !hasRerolled
     ? 'PRACTICE_REROLL'
     : currentRun?.lastRestResult
@@ -128,29 +137,40 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     ? 'EXECUTE_POMODORO'
     : 'SELECT_POMODORO'
 
-  // 1. Comprehensive 25-Step Driver.js UI & Live Pop-up Walkthrough on mount
+  // Click listener for PRACTICE_ACTIVATE_TASK step
+  useEffect(() => {
+    if (currentStep !== 'PRACTICE_ACTIVATE_TASK') return
+    const handleCardClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement
+      if (target.closest('#tutorial-task-card-TSK-0101') || target.closest('#tutorial-pin-slots')) {
+        soundManager.playSfx('card')
+        useGameStore.getState().setSelectedTaskId('TSK-0101')
+        setHasPracticedActivateTask(true)
+      }
+    }
+    window.addEventListener('click', handleCardClick, true)
+    return () => window.removeEventListener('click', handleCardClick, true)
+  }, [currentStep])
+
+  // 1. Comprehensive 25-Step Driver.js UI Walkthrough on mount
   useEffect(() => {
     let isCancelled = false
-
     const navigateToStep = (targetIdx: number) => {
+      window.scrollTo(0, 0)
       if (isCancelled || !driverInstanceRef.current) return
       if (stepTimerRef.current) clearTimeout(stepTimerRef.current)
       if (targetIdx < 0) return
       if (targetIdx >= INTERACTIVE_TUTORIAL_STEPS.length) {
-        applyModalView('NONE')
-        setTourCompleted(true)
-        driverInstanceRef.current.destroy()
-        return
+        applyModalView('NONE'); setTourCompleted(true); driverInstanceRef.current.destroy(); return
       }
-
       const targetDef = INTERACTIVE_TUTORIAL_STEPS[targetIdx]
       const prevView = currentModalViewRef.current
       const nextView = targetDef.modalView
-
       if (prevView !== nextView) {
         applyModalView(nextView)
         const waitMs = nextView === 'DOSSIER' ? 280 : prevView === 'DOSSIER' ? 220 : 90
         stepTimerRef.current = setTimeout(() => {
+          window.scrollTo(0, 0)
           if (!isCancelled && driverInstanceRef.current) driverInstanceRef.current.moveTo(targetIdx)
         }, waitMs)
       } else {
@@ -165,21 +185,13 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
     const timer = setTimeout(() => {
       if (isCancelled) return
+      window.scrollTo(0, 0)
       const driverObj = driver({
-        animate: true,
-        allowClose: false,
-        allowKeyboardControl: false,
-        overlayOpacity: 0.72,
-        overlayClickBehavior: 'none',
-        stagePadding: 8,
-        stageRadius: 12,
-        popoverClass: 'crystal-driver-popover',
-        nextBtnText: 'Lanjut ▶',
-        prevBtnText: '◀ Kembali',
-        doneBtnText: 'Mulai Praktik! ⚡',
-        showProgress: true,
-        progressText: 'Tahap {{current}} dari {{total}}',
-        onPopoverRender: () => soundManager.playSfx('open'),
+        animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
+        overlayOpacity: 0.72, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
+        popoverClass: 'crystal-driver-popover', nextBtnText: 'Lanjut ▶', prevBtnText: '◀ Kembali',
+        doneBtnText: 'Mulai Praktik! ⚡', showProgress: true, progressText: 'Tahap {{current}} dari {{total}}',
+        onPopoverRender: () => { window.scrollTo(0, 0); soundManager.playSfx('open') },
         onNextClick: (_el, _step, { state }) => navigateToStep((state.activeIndex ?? 0) + 1),
         onPrevClick: (_el, _step, { state }) => navigateToStep((state.activeIndex ?? 0) - 1),
         onDoneClick: () => { applyModalView('NONE'); setTourCompleted(true); driverObj.destroy() },
@@ -209,114 +221,79 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       case 'PRACTICE_PIN_TASK':
         return isSidebarOpen
           ? {
-              element: '#task-pin-button-TSK-0103',
-              title: 'Praktik 1/6: Sematkan Tugas ke Meja',
+              element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Sematkan Tugas ke Meja',
               description: 'Klik tombol [+ PIN KE MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
-              side: 'left',
-              align: 'center',
-              badge: 'PRAKTIK 1/6 · PIN TUGAS',
-              bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik [+ PIN KE MEJA] pada tugas TSK-0103 di Dossier.',
-              tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
+              side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
+              instruction: 'Klik [+ PIN KE MEJA] pada tugas TSK-0103 di Dossier.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
             }
           : {
               element: document.querySelector('#tutorial-empty-pin-slot-2') ? '#tutorial-empty-pin-slot-2' : '#tutorial-pin-slots',
-              title: 'Praktik 1/6: Sematkan Tugas Baru',
+              title: 'Praktik 1/7: Sematkan Tugas Baru',
               description: 'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ PIN TUGAS] atau buka DOSSIER [TAB] untuk memilih tugas.',
-              side: 'bottom',
-              align: 'center',
-              badge: 'PRAKTIK 1/6 · PIN TUGAS',
-              bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik slot kosong [+ PIN TUGAS [3]] atau buka Dossier.',
-              tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
+              side: 'bottom', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
+              instruction: 'Klik slot kosong [+ PIN TUGAS [3]] atau buka Dossier.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
             }
+      case 'PRACTICE_ACTIVATE_TASK':
+        return {
+          element: document.querySelector('#tutorial-task-card-TSK-0101') ? '#tutorial-task-card-TSK-0101' : '#tutorial-pin-slots',
+          title: 'Praktik 2/7: Aktifkan Tugas sebagai Target',
+          description: 'TANDA TUGAS AKTIF: (1) Border emas tebal, (2) Strip emas di atas kartu, dan (3) Badge [TARGET AKTIF]! Klik kartu Review Jurnal (TSK-0101) di meja untuk memastikannya terpilih sebagai target belajar.',
+          side: 'bottom', align: 'start', badge: 'PRAKTIK 2/7 · TARGET TUGAS', bannerTitle: 'Tanda & Cara Aktifkan Tugas',
+          instruction: 'Klik kartu tugas Review Jurnal (TSK-0101) di meja belajar.', tip: 'Tugas yang aktif ditandai strip & border emas serta badge TARGET AKTIF.',
+        }
       case 'PRACTICE_REROLL':
         return {
-          element: '#tutorial-reroll',
-          title: 'Praktik 2/6: Reroll Kartu Tangan',
+          element: '#tutorial-reroll', title: 'Praktik 3/7: Reroll Kartu Tangan',
           description: 'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x Reroll per cycle! Klik tombol Reroll [R] sekarang.',
-          side: 'top',
-          align: 'center',
-          badge: 'PRAKTIK 2/6 · REROLL KARTU',
-          bannerTitle: 'Kocok Ulang Kartu Tangan',
-          instruction: 'Klik tombol Reroll [R] di bawah tangan kartu.',
-          tip: 'Kuota 2x Reroll di-reset kembali setiap awal Pagi.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 3/7 · REROLL KARTU', bannerTitle: 'Kocok Ulang Kartu Tangan',
+          instruction: 'Klik tombol Reroll [R] di bawah tangan kartu.', tip: 'Kuota 2x Reroll di-reset kembali setiap awal Pagi.',
         }
       case 'PRACTICE_REST':
         return {
-          element: '#tutorial-rest-button',
-          title: 'Praktik 3/6: Pilih Rehat Cepat',
+          element: '#tutorial-rest-button', title: 'Praktik 4/7: Pilih Rehat Cepat',
           description: 'Aksi instan tanpa kartu: memulihkan +3 Energi dan -2 Stres. Klik tombol Rehat Cepat di sebelah tombol eksekusi!',
-          side: 'top',
-          align: 'center',
-          badge: 'PRAKTIK 3/6 · REHAT MAHASISWA',
-          bannerTitle: 'Pemulihan Energi & Stres Instan',
-          instruction: 'Pilih tombol Rehat Cepat di sebelah tombol eksekusi.',
-          tip: 'Rehat memulihkan +3 Energi dan membuang -2 Stres.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Pemulihan Energi & Stres Instan',
+          instruction: 'Pilih tombol Rehat Cepat di sebelah tombol eksekusi.', tip: 'Rehat memulihkan +3 Energi dan membuang -2 Stres.',
         }
       case 'PRACTICE_EXECUTE_REST':
         return {
-          element: '#tutorial-execute-button',
-          title: 'Praktik 3/6: Eksekusi Rehat Mahasiswa',
+          element: '#tutorial-execute-button', title: 'Praktik 4/7: Eksekusi Rehat Mahasiswa',
           description: 'Tombol tengah kini berubah menjadi REHAT MAHASISWA! Klik untuk mengeksekusi rehat dan melihat pop-up hasil istirahatmu.',
-          side: 'top',
-          align: 'center',
-          badge: 'PRAKTIK 3/6 · REHAT MAHASISWA',
-          bannerTitle: 'Jalankan Rehat Mahasiswa',
-          instruction: 'Tekan tombol REHAT MAHASISWA di tengah meja.',
-          tip: 'Rehat menuntaskan babak dan menghasilkan catatan rehat santai.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Jalankan Rehat Mahasiswa',
+          instruction: 'Tekan tombol REHAT MAHASISWA di tengah meja.', tip: 'Rehat menuntaskan babak dan menghasilkan catatan rehat santai.',
         }
       case 'PRACTICE_REST_OUTCOME':
         return {
-          element: '#tutorial-rest-outcome-card',
-          title: 'Praktik 4/6: Pop-up Hasil Rehat Mahasiswa',
+          element: '#tutorial-rest-outcome-card', title: 'Praktik 5/7: Pop-up Hasil Rehat Mahasiswa',
           description: 'Inilah pop-up hasil rehat! Setiap rehat memulihkan vitalitas sekaligus memicu event istirahat ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
-          side: 'bottom',
-          align: 'center',
-          badge: 'PRAKTIK 4/6 · HASIL REHAT',
-          bannerTitle: 'Notifikasi Hasil Rehat',
-          instruction: 'Klik pop-up hasil rehat atau tekan [ESC] untuk menutup.',
-          tip: 'Informasi hasil rehat mencatat stat vitalitas yang diperoleh.',
+          side: 'bottom', align: 'center', badge: 'PRAKTIK 5/7 · HASIL REHAT', bannerTitle: 'Notifikasi Hasil Rehat',
+          instruction: 'Klik pop-up hasil rehat atau tekan [ESC] untuk menutup.', tip: 'Informasi hasil rehat mencatat stat vitalitas yang diperoleh.',
         }
       case 'SELECT_POMODORO':
         return {
-          element: '#tutorial-card-TEK_01',
-          title: 'Praktik 5/6: Pilih Kartu Pomodoro',
+          element: '#tutorial-card-TEK_01', title: 'Praktik 6/7: Pilih Kartu Pomodoro',
           description: 'Sekarang saatnya mengerjakan tugas! Klik kartu Pomodoro Technique (TEK_01) di tanganmu (-1 Energi, +3 Progres Dasar) untuk menguncinya di meja belajar.',
-          side: 'top',
-          align: 'center',
-          badge: 'PRAKTIK 5/6 · PILIH KARTU',
-          bannerTitle: 'Tugas Pertama: Fokus Pomodoro',
-          instruction: 'Pilih kartu Teknik Pomodoro (TEK_01) di tangan bawah.',
-          tip: 'Rumus Progres = Progres Dasar × (1 + Pemahaman/100) × Pengali Stres.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · PILIH KARTU', bannerTitle: 'Tugas Pertama: Fokus Pomodoro',
+          instruction: 'Pilih kartu Teknik Pomodoro (TEK_01) di tangan bawah.', tip: 'Rumus Progres = Progres Dasar × (1 + Pemahaman/100) × Pengali Stres.',
         }
       case 'EXECUTE_POMODORO':
         return {
-          element: '#tutorial-execute-button',
-          title: 'Praktik 5/6: Eksekusi Kartu (AKSI TERPILIH)',
+          element: '#tutorial-execute-button', title: 'Praktik 6/7: Eksekusi Kartu (AKSI TERPILIH)',
           description: 'Klik tombol eksekusi yang kini menyala untuk menerapkan Pomodoro ke tugas Review Jurnal Media Massa dan menuntaskan progresnya hingga 100%!',
-          side: 'top',
-          align: 'center',
-          badge: 'PRAKTIK 5/6 · EKSEKUSI TEKNIK',
-          bannerTitle: 'Jalankan Teknik Belajar',
-          instruction: 'Tekan tombol Eksekusi di tengah untuk menerapkan Pomodoro.',
-          tip: 'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100%.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · EKSEKUSI TEKNIK', bannerTitle: 'Jalankan Teknik Belajar',
+          instruction: 'Tekan tombol Eksekusi di tengah untuk menerapkan Pomodoro.', tip: 'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100%.',
         }
       case 'CLICK_TURN_IN':
         return {
-          element: '#tutorial-turnin-button',
-          title: 'Praktik 6/6: Kumpulkan Tugas 100%!',
+          element: '#tutorial-turnin-button', title: 'Praktik 7/7: Kumpulkan Tugas 100%!',
           description: 'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang" pada pop-up notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
-          side: 'left',
-          align: 'start',
+          side: 'left', align: 'start',
         }
       case 'CONFIRM_TURN_IN':
         return {
-          element: '#tutorial-confirm-turnin',
-          title: 'Praktik 6/6: Kunci Pemahaman & Nilai',
+          element: '#tutorial-confirm-turnin', title: 'Praktik 7/7: Kunci Pemahaman & Nilai',
           description: 'Saat dikumpulkan, poin pemahaman mata kuliah saat ini akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban mental tugas ini langsung terangkat dari pundakmu. Klik "Kumpulkan Tugas"!',
-          side: 'top',
-          align: 'center',
+          side: 'top', align: 'center',
         }
       default:
         return null
@@ -328,44 +305,29 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   // 2. Interactive Phase Step Spotlight via Driver.js
   useEffect(() => {
     if (!tourCompleted) return
-
     if (currentStep === 'COMPLETED') {
-      if (driverInstanceRef.current?.isActive()) {
-        driverInstanceRef.current.destroy()
-        driverInstanceRef.current = null
-      }
-      setIsCompletedModalOpen(true)
-      return
+      if (driverInstanceRef.current?.isActive()) { driverInstanceRef.current.destroy(); driverInstanceRef.current = null }
+      setIsCompletedModalOpen(true); return
     }
-
     if (!stepDef) return
 
     let attempts = 0
     let retryTimer: ReturnType<typeof setTimeout> | null = null
 
     const highlightStep = () => {
+      window.scrollTo(0, 0)
       const el = document.querySelector(stepDef.element)
       if (!el) {
-        if (attempts < 6) {
-          attempts++
-          retryTimer = setTimeout(highlightStep, 80)
-        }
+        if (attempts < 6) { attempts++; retryTimer = setTimeout(highlightStep, 80) }
         return
       }
 
       if (driverInstanceRef.current?.isActive()) driverInstanceRef.current.destroy()
-
       const interactiveDriver = driver({
-        animate: true,
-        allowClose: false,
-        allowKeyboardControl: false,
-        overlayOpacity: 0.65,
-        overlayClickBehavior: 'none',
-        stagePadding: 8,
-        stageRadius: 12,
-        popoverClass: 'crystal-driver-popover interactive-step-popover',
-        showButtons: [],
-        onPopoverRender: () => soundManager.playSfx('open'),
+        animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
+        overlayOpacity: 0.65, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
+        popoverClass: 'crystal-driver-popover interactive-step-popover', showButtons: [],
+        onPopoverRender: () => { window.scrollTo(0, 0); soundManager.playSfx('open') },
       })
 
       driverInstanceRef.current = interactiveDriver
@@ -376,19 +338,14 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     }
 
     const timer = setTimeout(highlightStep, 100)
-    return () => {
-      clearTimeout(timer)
-      if (retryTimer) clearTimeout(retryTimer)
-    }
+    return () => { clearTimeout(timer); if (retryTimer) clearTimeout(retryTimer) }
   }, [tourCompleted, currentStep, isSidebarOpen])
 
   const exitTour = (action: () => void) => {
+    window.scrollTo(0, 0)
     soundManager.playSfx('click')
     applyModalView('NONE')
-    if (driverInstanceRef.current?.isActive()) {
-      driverInstanceRef.current.destroy()
-      driverInstanceRef.current = null
-    }
+    if (driverInstanceRef.current?.isActive()) { driverInstanceRef.current.destroy(); driverInstanceRef.current = null }
     action()
   }
 

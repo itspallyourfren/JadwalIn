@@ -104,9 +104,9 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   {
     element: '#tutorial-pin-slots',
     modalView: 'NONE',
-    title: '10. Meja Belajar (3 Slot Pin) & 2 Bar Indikator Tugas',
+    title: '10. Meja Belajar (3 Slot Pin) & Tanda Tugas Aktif',
     description:
-      'Klik kartu tugas di meja untuk menjadikannya Target Aktif. Tiap tugas punya 2 bar: (1) BAR ATAS = Poin Pemahaman Matkul (Shared Pool 0–120 pt: menentukan Nilai A s/d E sekaligus menaikkan Rumus Pengali Progres hingga 2.0x lewat rumus 1 + Pemahaman/100), dan (2) BAR BAWAH = Progres Pengerjaan (wajib 100% sebelum sisa babak ⏱ habis).',
+      'Klik kartu tugas di meja untuk menjadikannya TARGET AKTIF. TANDA TUGAS AKTIF: (1) Border emas tebal, (2) Strip emas di atas kartu, dan (3) Badge [TARGET AKTIF]! Semua kartu teknik belajar yang kamu mainkan akan diarahkan ke tugas aktif ini. Tiap tugas punya 2 bar: BAR ATAS = Poin Pemahaman (Shared 0–120 pt), BAR BAWAH = Progres Pengerjaan (wajib 100%).',
     side: 'bottom',
     align: 'start',
   },
@@ -429,6 +429,8 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     animate: true,
     allowClose: true,
     allowKeyboardControl: true,
+    allowScroll: false,
+    smoothScroll: false,
     overlayOpacity: 0.75,
     stagePadding: 8,
     stageRadius: 12,

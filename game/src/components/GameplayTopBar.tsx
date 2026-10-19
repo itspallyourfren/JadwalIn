@@ -214,18 +214,16 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             return (
               <motion.div
                 key={task.id}
+                id={`tutorial-task-card-${task.id}`}
                 whileHover={{ scale: isSelected ? 1.02 : 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
-                  if (isTutorialMode) return;
                   soundManager.playSfx('card');
                   onSelectTaskId(task.id);
                 }}
-                className={`h-[128px] rounded-xl p-3.5 flex flex-col justify-between transition-all duration-150 select-none flat-sheen ${
-                  isTutorialMode ? 'cursor-default' : 'cursor-pointer'
-                } relative overflow-hidden group ${
+                className={`h-[128px] rounded-xl p-3.5 flex flex-col justify-between transition-all duration-150 select-none flat-sheen cursor-pointer relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)]'
+                    ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)] shadow-md'
                     : isReady
                     ? 'bg-emerald-50 border-2 border-emerald-600'
                     : task.scale === 'Tugas Akhir'
@@ -235,7 +233,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               >
                 {/* Active Indicator Top Strip */}
                 {isSelected && (
-                  <div className="absolute top-0 inset-x-0 h-1 bg-[var(--color-accent-amber)]" />
+                  <div className="absolute top-0 inset-x-0 h-1.5 bg-[var(--color-accent-amber)]" />
                 )}
 
                 {/* Top Row: Scale Tag, Active Marker, Direct Unpin & Countdown */}
@@ -249,8 +247,9 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                       {task.scale === 'Tugas Akhir' ? '★ SKRIPSI' : `◆ ${task.scale.toUpperCase()}`}
                     </span>
                     {isSelected && (
-                      <span className="px-2 py-0.5 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-dark)] text-xs font-black uppercase">
-                        AKTIF
+                      <span className="px-2 py-0.5 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-dark)] text-xs font-black uppercase flex items-center gap-1 shadow-xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3D2614] animate-pulse" />
+                        TARGET AKTIF
                       </span>
                     )}
                     {isReady && !isSelected && (

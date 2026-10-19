@@ -310,4 +310,14 @@ body.driver-active:not(.driver-interactive-sandbox) #tutorial-dossier-launcher {
   background: #8C6D53;
 }
 
+/* Zero-scroll viewport lock to prevent horizontal / vertical stage shifting */
+html, body {
+  overflow: hidden !important;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
 

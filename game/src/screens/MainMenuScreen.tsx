@@ -233,17 +233,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 0: Backdrop */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 1: Game Logo with Gentle Float */}
-      <div className="absolute top-[-15%] left-[0%] z-10 pointer-events-none logo-floating">
-        <div className="relative inline-block">
-          <img
-            src="/assets/logo/logo_jadwalin.webp"
-            alt="Jadwal-In! Logo"
-            className="w-[1300px] drop-shadow-[0_12px_28px_rgba(26,15,10,0.85)]"
-          />
-        </div>
-      </div>
-
       {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
       <div className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
         <img
@@ -253,9 +242,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         />
       </div>
 
-      {/* LAYER 3: Clean Notebook Action Buttons Cluster (Right Side) */}
+      {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
         <div className="relative z-20 flex flex-col gap-3.5 w-[580px] select-none">
+          {/* Game Logo with Gentle Float */}
+          <div className="flex justify-center items-center pb-1 select-none pointer-events-none logo-floating">
+            <img
+              src="/assets/logo/logo_jadwalin.webp"
+              alt="Jadwal-In! Logo"
+              className="w-[520px] max-w-full drop-shadow-[0_8px_20px_rgba(26,15,10,0.65)] object-contain"
+            />
+          </div>
+
           {/* Header Label Menu */}
           <div className="flex items-center gap-2.5 pl-1 mb-0.5">
             <span className="text-xs font-black tracking-widest text-[#8C6D53] uppercase">

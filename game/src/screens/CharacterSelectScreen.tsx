@@ -10,22 +10,9 @@ import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
-const Paperclip: React.FC<{ className?: string; color?: string }> = ({
-  className = '',
-  color = '#8C6D53',
-}) => (
-  <svg
-    viewBox="0 0 20 42"
-    fill="none"
-    className={`w-3.5 h-8 select-none pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] ${className}`}
-  >
-    <path
-      d="M10 3 C5 3 3 6 3 12 L3 32 C3 37 6 40 10.5 40 C15 40 17.5 37 17.5 32 L17.5 10 C17.5 7 15.5 5 12 5 C8.5 5 7 7 7 10 L7 28 C7 30 8 31 10 31 C12 31 13 30 13 28 L13 11"
-      stroke={color}
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className = '', color = '#8C6D53' }) => (
+  <svg viewBox="0 0 20 42" fill="none" className={`w-3.5 h-8 select-none pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] ${className}`}>
+    <path d="M10 3 C5 3 3 6 3 12 L3 32 C3 37 6 40 10.5 40 C15 40 17.5 37 17.5 32 L17.5 10 C17.5 7 15.5 5 12 5 C8.5 5 7 7 7 10 L7 28 C7 30 8 31 10 31 C12 31 13 30 13 28 L13 11" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -366,23 +353,48 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   ))}
                 </div>
 
-                {/* Pemicu Modal Trait (Sticky Note Badge) */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setShowTraitModal(true);
-                  }}
-                  className="mt-2 px-3 py-1.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] border border-[#F59E0B]/50 font-black text-xs flex items-center justify-between transition-colors cursor-pointer w-full flat-sheen"
-                >
-                  <div className="flex items-center gap-1.5 truncate">
-                    <Sparkles size={13} className="shrink-0 text-[#B45309]" />
-                    <span className="truncate">Trait: {current.traitName}</span>
-                  </div>
-                  <span className="text-[10px] tracking-wider uppercase font-black shrink-0 text-[#B45309]">
-                    LIHAT SKRIPSI ▶
-                  </span>
-                </button>
+                {/* Pemicu Modal Trait (High-Contrast Stationery Memo Plaque) */}
+                <div className="relative mt-1.5 group/trait">
+                  <div
+                    className="absolute inset-0 translate-x-1 translate-y-1 rounded-xl -z-10 transition-transform group-hover/trait:translate-x-1.5 group-hover/trait:translate-y-1.5"
+                    style={{ backgroundColor: currentTheme.primary }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setShowTraitModal(true);
+                    }}
+                    className="relative w-full px-3 py-1 rounded-xl bg-white hover:bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-between transition-all cursor-pointer shadow-xs overflow-hidden"
+                  >
+                    {/* Ribbon Bookmark Accent */}
+                    <div
+                      className="absolute top-0 left-0 w-2 h-full"
+                      style={{ backgroundColor: currentTheme.primary }}
+                    />
+                    <div className="flex flex-col items-start pl-2 text-left truncate mr-2">
+                      <div className="flex items-center gap-1">
+                        <Sparkles size={11} style={{ color: currentTheme.primary }} className="shrink-0" />
+                        <span
+                          className="text-[9px] font-black uppercase tracking-wider"
+                          style={{ color: currentTheme.primary }}
+                        >
+                          TRAIT &amp; SYARAT KELULUSAN
+                        </span>
+                      </div>
+                      <span className="text-xs font-black text-[#3D2614] truncate max-w-[190px] leading-tight">
+                        {current.traitName}
+                      </span>
+                    </div>
+                    <span
+                      className="px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider text-white shrink-0 flex items-center gap-1 transition-transform group-hover/trait:scale-105"
+                      style={{ backgroundColor: currentTheme.primary }}
+                    >
+                      <span>BACA DETAIL</span>
+                      <span>▶</span>
+                    </span>
+                  </button>
+                </div>
               </div>
 
               {/* KOLOM 3: CTA MASUK SEMESTER (KANAN) */}
@@ -440,10 +452,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setShowTraitModal(false);
-                  }}
+                  onClick={() => { soundManager.playSfx('click'); setShowTraitModal(false); }}
                   className="p-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] border border-[#CBB59D] transition-colors cursor-pointer"
                 >
                   <X size={20} />
@@ -472,10 +481,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setShowTraitModal(false);
-                  }}
+                  onClick={() => { soundManager.playSfx('click'); setShowTraitModal(false); }}
                   className="px-6 h-11 bg-[#3D2614] hover:bg-[#4F321B] text-[#FAF6EE] text-xs font-black rounded-xl cursor-pointer transition-colors flat-sheen"
                 >
                   Tutup Informasi Trait

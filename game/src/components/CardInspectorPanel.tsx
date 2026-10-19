@@ -46,7 +46,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       />
 
       {/* Header: Title & Badges */}
-      <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--color-coffee-roast)]/20 mt-1">
+      <div id="tutorial-inspector-header" className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--color-coffee-roast)]/20 mt-1">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
             {isLocked && <Pin size={15} className="text-[var(--color-accent-amber)]" />}
@@ -72,7 +72,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       </div>
 
       {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
-      <div className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
+      <div id="tutorial-inspector-vitals" className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
         <div className="bg-blue-50/80 border border-blue-300 rounded-xl p-2.5 text-center">
           <span className="block text-xs font-black text-blue-900 mb-0.5">ENERGI</span>
           <span className="text-xl font-black text-blue-700">
@@ -94,7 +94,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       </div>
 
       {/* Output Points Row: Pemahaman & Progres */}
-      <div className="grid grid-cols-2 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
+      <div id="tutorial-inspector-output" className="grid grid-cols-2 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
         <div className="bg-emerald-50/80 border border-emerald-300 rounded-xl px-4 py-2.5 flex items-center justify-between">
           <span className="text-sm font-bold text-emerald-900">Pemahaman</span>
           <span className="text-lg font-black text-emerald-700">
@@ -109,37 +109,39 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         </div>
       </div>
 
-      {/* Description & Special Effect */}
-      <div className="py-3 space-y-2.5">
-        <p className="text-base text-[var(--color-ink)] leading-relaxed font-medium">
-          {card.description}
-        </p>
+      {/* Description, Special Effect & Status Footer Stamp */}
+      <div id="tutorial-inspector-footer">
+        <div className="py-3 space-y-2.5">
+          <p className="text-base text-[var(--color-ink)] leading-relaxed font-medium">
+            {card.description}
+          </p>
 
-        {card.specialEffect && (
-          <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 rounded-xl p-3.5 text-[var(--color-ink)] text-sm font-medium leading-relaxed flex items-start gap-2.5">
-            <Sparkles size={18} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
-            <div>
-              <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
-                EFEK KHUSUS
-              </span>
-              <span className="text-[var(--color-ink)] font-semibold">{card.specialEffect}</span>
+          {card.specialEffect && (
+            <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 rounded-xl p-3.5 text-[var(--color-ink)] text-sm font-medium leading-relaxed flex items-start gap-2.5">
+              <Sparkles size={18} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
+              <div>
+                <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
+                  EFEK KHUSUS
+                </span>
+                <span className="text-[var(--color-ink)] font-semibold">{card.specialEffect}</span>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
 
-      {/* Status Footer Stamp */}
-      <div className="pt-1.5">
-        <div
-          className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors flat-sheen ${
-            isLocked
-              ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)] border border-[var(--color-coffee-umber)]'
-              : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/50 text-[var(--color-ink)]'
-          }`}
-        >
-          {isLocked
-            ? 'TERKUNCI DI MEJA · SIAP DIEKSEKUSI ▶'
-            : 'PRATINJAU KARTU · KLIK UNTUK MEMILIH'}
+        {/* Status Footer Stamp */}
+        <div className="pt-1.5">
+          <div
+            className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors flat-sheen ${
+              isLocked
+                ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)] border border-[var(--color-coffee-umber)]'
+                : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/50 text-[var(--color-ink)]'
+            }`}
+          >
+            {isLocked
+              ? 'TERKUNCI DI MEJA · SIAP DIEKSEKUSI ▶'
+              : 'PRATINJAU KARTU · KLIK UNTUK MEMILIH'}
+          </div>
         </div>
       </div>
     </motion.div>

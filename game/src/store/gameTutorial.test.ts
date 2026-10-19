@@ -1,11 +1,40 @@
 // src/store/gameTutorial.test.ts - Unit tests for Tutorial Sandbox state machine
 import { beforeEach, describe, expect, it } from 'vitest'
+import { INTERACTIVE_TUTORIAL_STEPS } from '../components/GameplayHelpTour'
 import { createTutorialRunState, finishTutorialState, startTutorialState } from './gameTutorial'
 import { useGameStore } from './useGameStore'
 
 describe('gameTutorial sandbox unit tests', () => {
   beforeEach(() => {
     useGameStore.setState({ currentRun: null, backupRun: null, isTutorialMode: false })
+  })
+
+  it('defines 22 comprehensive interactive tutorial steps covering stats, pop-ups, card inspector, dossier, and dock', () => {
+    expect(INTERACTIVE_TUTORIAL_STEPS).toHaveLength(22)
+    const elements = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.element)
+    expect(elements).toContain('#tutorial-char-crest')
+    expect(elements).toContain('#tutorial-char-modal-card')
+    expect(elements).toContain('#tutorial-condition-tray')
+    expect(elements).toContain('#tutorial-stat-energy')
+    expect(elements).toContain('#tutorial-stat-joy')
+    expect(elements).toContain('#tutorial-stat-stress')
+    expect(elements).toContain('#tutorial-stat-burden')
+    expect(elements).toContain('#tutorial-lecture-card')
+    expect(elements).toContain('#tutorial-dossier-courses')
+    expect(elements).toContain('#tutorial-dossier-tasks')
+    expect(elements).toContain('#tutorial-inspector-header')
+    expect(elements).toContain('#tutorial-inspector-vitals')
+    expect(elements).toContain('#tutorial-inspector-output')
+    expect(elements).toContain('#tutorial-inspector-footer')
+    expect(elements).toContain('#tutorial-reroll')
+    expect(elements).toContain('#tutorial-rest-button')
+    expect(elements).toContain('#tutorial-execute-button')
+    expect(elements).toContain('#tutorial-edge-dock')
+
+    const modalViews = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.modalView)
+    expect(modalViews).toContain('CHAR_MODAL')
+    expect(modalViews).toContain('LECTURE_PREVIEW')
+    expect(modalViews).toContain('DOSSIER')
   })
 
   it('creates deterministic tutorial initial state correctly', () => {

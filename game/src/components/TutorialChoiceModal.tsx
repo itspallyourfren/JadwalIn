@@ -140,13 +140,13 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               {/* Title & Description */}
               <div className="mt-4">
                 <h4 className="text-2xl font-black text-[#3D2614] group-hover:text-[#5C3D24] transition-colors">
-                  TUTORIAL INTERAKTIF
+                  TUTORIAL INTERAKTIF LENGKAP
                 </h4>
                 <p className="text-xs font-bold text-[#8C6D52] mt-1">
-                  Tur Meja Belajar + Praktik 1 Cycle
+                  Tur Langsung 22 Elemen &amp; Pop-up + Simulasi Praktik
                 </p>
                 <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5">
-                  Tur sorotan HUD meja belajar mahasiswa dan simulasi praktik bermain kartu teknik terbimbing langsung dari babak Pagi hingga Malam.
+                  Tur interaktif menyeluruh yang langsung menunjuk setiap elemen UI, membuka pop-up Karakter, Dossier &amp; Pin Tugas, Simulasi Kuliah, membedah Kotak Detail Kartu, hingga rumus &amp; standar lulus.
                 </p>
               </div>
 
@@ -154,21 +154,21 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               <div className="mt-4 space-y-2 text-xs text-[#5C3D24] font-semibold bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Tur Sorotan Elemen HUD Meja Belajar</span>
+                  <span>Bedah 3 Stat + Beban, Pop-up Karakter &amp; Anatomi Kotak Detail Kartu</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Simulasi Praktik Kartu Teknik Hari Ke-1</span>
+                  <span>Simulasi Langsung Pop-up Kuliah, Dossier (Cara &amp; Kapan Pin), &amp; 5 Side Button</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Bebas Dilewati / Diulang Kapan Saja</span>
+                  <span>Praktik Kartu Pomodoro, Turn-In Tugas &amp; Ringkasan Rumus / Cara Menang</span>
                 </div>
               </div>
             </div>
 
             <div className="mt-5 pt-3.5 border-t border-[#D4C3A3] flex items-center justify-between">
-              <span className="text-xs font-extrabold text-[#3D2614]">MULAI PRAKTIK INTERAKTIF</span>
+              <span className="text-xs font-extrabold text-[#3D2614]">MULAI TUTORIAL INTERAKTIF</span>
               <span className="text-base text-[#5C3D24] group-hover:translate-x-1 transition-transform">➔</span>
             </div>
           </motion.div>

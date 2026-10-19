@@ -1,10 +1,12 @@
-// src/components/TutorialGuide.tsx - Driver.js 8-Step UI Tour & Interactive Guided Sandbox
-import React, { useEffect, useRef, useState } from 'react'
+// src/components/TutorialGuide.tsx - Comprehensive Interactive UI Tour (with Live Pop-ups) & Guided Sandbox
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { driver, type Driver } from 'driver.js'
+import { driver, type Driver, type DriveStep } from 'driver.js'
 import 'driver.js/dist/driver.css'
 import { LogOut, Sparkles } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
+import { INTERACTIVE_TUTORIAL_STEPS, type TutorialModalView } from './GameplayHelpTour'
+import { LectureSlot } from './LectureSlot'
 import { TutorialCompletionModal } from './TutorialCompletionModal'
 import type { Phase, TaskRunState, TechniqueId } from '../data/types'
 import { useGameStore } from '../store/useGameStore'
@@ -15,6 +17,7 @@ export interface TutorialGuideProps {
   activeTasks: TaskRunState[]
   selectedCardId?: TechniqueId | null
   isTurnInModalOpen?: boolean
+  onSetSidebarOpen?: (open: boolean) => void
   onStartNewRun: () => void
   onQuit: () => void
 }
@@ -31,15 +34,33 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   activeTasks,
   selectedCardId = null,
   isTurnInModalOpen = false,
+  onSetSidebarOpen,
   onStartNewRun,
   onQuit,
 }) => {
   const [tourCompleted, setTourCompleted] = useState(false)
+  const [showLecturePreview, setShowLecturePreview] = useState(false)
   const [isCompletedModalOpen, setIsCompletedModalOpen] = useState(false)
   const driverInstanceRef = useRef<Driver | null>(null)
+  const stepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const currentModalViewRef = useRef<TutorialModalView>('NONE')
 
   const finishTutorialRun = useGameStore((s) => s.finishTutorialRun)
   const quitTutorialRun = useGameStore((s) => s.quitTutorialRun)
+
+  const applyModalView = useCallback(
+    (view: TutorialModalView) => {
+      currentModalViewRef.current = view
+      window.dispatchEvent(
+        new CustomEvent('jadwalin:tutorial-char-modal', {
+          detail: view === 'CHAR_MODAL',
+        })
+      )
+      setShowLecturePreview(view === 'LECTURE_PREVIEW')
+      onSetSidebarOpen?.(view === 'DOSSIER')
+    },
+    [onSetSidebarOpen]
+  )
 
   const journalTask = activeTasks.find((t) => t.id === 'TSK-0101')
   const isJournalCompleted = !journalTask || journalTask.status === 'COMPLETED'
@@ -57,9 +78,48 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     ? 'EXECUTE_POMODORO'
     : 'SELECT_POMODORO'
 
-  // 1. Initial 8-Step Driver.js UI Walkthrough on mount
+  // 1. Comprehensive 22-Step Driver.js UI & Live Pop-up Walkthrough on mount
   useEffect(() => {
     let isCancelled = false
+
+    const navigateToStep = (targetIdx: number) => {
+      if (isCancelled || !driverInstanceRef.current) return
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current)
+
+      if (targetIdx < 0) return
+      if (targetIdx >= INTERACTIVE_TUTORIAL_STEPS.length) {
+        applyModalView('NONE')
+        setTourCompleted(true)
+        driverInstanceRef.current.destroy()
+        return
+      }
+
+      const targetDef = INTERACTIVE_TUTORIAL_STEPS[targetIdx]
+      const prevView = currentModalViewRef.current
+      const nextView = targetDef.modalView
+
+      if (prevView !== nextView) {
+        applyModalView(nextView)
+        const waitMs = nextView === 'DOSSIER' ? 280 : prevView === 'DOSSIER' ? 220 : 90
+        stepTimerRef.current = setTimeout(() => {
+          if (!isCancelled && driverInstanceRef.current) {
+            driverInstanceRef.current.moveTo(targetIdx)
+          }
+        }, waitMs)
+      } else {
+        driverInstanceRef.current.moveTo(targetIdx)
+      }
+    }
+
+    const driveSteps: DriveStep[] = INTERACTIVE_TUTORIAL_STEPS.map((step) => ({
+      element: step.element,
+      popover: {
+        title: step.title,
+        description: step.description,
+        side: step.side,
+        align: step.align,
+      },
+    }))
 
     const timer = setTimeout(() => {
       if (isCancelled) return
@@ -68,7 +128,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         animate: true,
         allowClose: false,
         allowKeyboardControl: false,
-        overlayOpacity: 0.75,
+        overlayOpacity: 0.72,
         overlayClickBehavior: 'none',
         stagePadding: 8,
         stageRadius: 12,
@@ -77,110 +137,41 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         prevBtnText: '◀ Kembali',
         doneBtnText: 'Mulai Praktik! ⚡',
         showProgress: true,
-        progressText: '{{current}} dari {{total}}',
+        progressText: 'Tahap {{current}} dari {{total}}',
         onPopoverRender: () => {
           soundManager.playSfx('open')
         },
+        onNextClick: (_el, _step, { state }) => {
+          const idx = state.activeIndex ?? 0
+          navigateToStep(idx + 1)
+        },
+        onPrevClick: (_el, _step, { state }) => {
+          const idx = state.activeIndex ?? 0
+          navigateToStep(idx - 1)
+        },
         onDoneClick: () => {
+          applyModalView('NONE')
           setTourCompleted(true)
           driverObj.destroy()
         },
         onDestroyed: () => {
           if (!isCancelled) {
+            applyModalView('NONE')
             setTourCompleted(true)
           }
         },
-        steps: [
-          {
-            element: '#tutorial-vitals',
-            popover: {
-              title: 'Indikator Vital Mahasiswa',
-              description:
-                'Menampilkan Energi (stamina aksi), Joy (kebahagiaan & motivasi), Stres (tekanan mental), dan Beban Mental (akumulasi beban tugas). Jaga agar Stres tidak mencapai 10 (Burnout) dan Joy tidak menyentuh 0 (Apatis)!',
-              side: 'bottom',
-              align: 'end',
-            },
-          },
-          {
-            element: '#tutorial-cycle-phase',
-            popover: {
-              title: 'Kalender & Jam Kampus',
-              description:
-                'Satu semester berlangsung selama 16 Hari (Cycle). Setiap hari terbagi menjadi 4 babak berurutan: Pagi, Siang, Sore, dan Malam.',
-              side: 'bottom',
-              align: 'center',
-            },
-          },
-          {
-            element: '#tutorial-active-tasks',
-            popover: {
-              title: 'Daftar Tugas & Quick-Dock',
-              description:
-                'Daftar tugas perkuliahan aktif di meja belajarmu. Tiap tugas memiliki target progres dan tenggat babak waktu. Selesaikan progres hingga 100% untuk mengumpulkan tugas dan meraih nilai!',
-              side: 'bottom',
-              align: 'start',
-            },
-          },
-          {
-            element: '#tutorial-hand-cards',
-            popover: {
-              title: 'Tangan Kartu Teknik Belajar',
-              description:
-                'Kamu menarik kartu teknik dari deck di setiap babak. Kartu memerlukan Energi dan memberikan progres tugas, relaksasi stres, atau peningkatan pemahaman matkul.',
-              side: 'top',
-              align: 'center',
-            },
-          },
-          {
-            element: '#tutorial-card-inspector',
-            popover: {
-              title: 'Panel Detail Efek Teknik',
-              description:
-                'Saat sebuah kartu teknik dipilih, panel ini menunjukkan rincian biaya energi, syarat babak pengerjaan (Pagi/Siang/Sore/Malam/Bebas), serta efek pasif/aktifnya.',
-              side: 'left',
-              align: 'center',
-            },
-          },
-          {
-            element: '#tutorial-quick-actions',
-            popover: {
-              title: 'Istirahat Cepat & Reroll',
-              description:
-                'Opsi Istirahat Cepat untuk memulihkan energi & joy tanpa kartu, serta kuota Reroll (2x per hari) jika tangan kartu yang ditarik kurang menguntungkan.',
-              side: 'top',
-              align: 'center',
-            },
-          },
-          {
-            element: '#tutorial-execute-button',
-            popover: {
-              title: 'Tombol Eksekusi Aksi (Anti-Skip)',
-              description:
-                'Tombol utama untuk menjalankan aksi. Tombol otomatis terkunci redup (PILIH AKSI DULU) agar babak tidak sengaja terlewat. Tombol baru menyala aktif (AKSI TERPILIH) setelah kartu atau istirahat dipilih!',
-              side: 'top',
-              align: 'center',
-            },
-          },
-          {
-            element: '#tutorial-edge-dock',
-            popover: {
-              title: 'Terminal Samping & [Tab]',
-              description:
-                'Dock kanan menyediakan Deck Tracker, Log Riwayat, Pengaturan, dan shortcut [Tab] untuk membuka Transkrip Nilai Akademik kapan saja.',
-              side: 'left',
-              align: 'center',
-            },
-          },
-        ],
+        steps: driveSteps,
       })
 
       driverInstanceRef.current = driverObj
-      driverObj.drive()
+      driverObj.drive(0)
     }, 80)
 
     return () => {
       isCancelled = true
       clearTimeout(timer)
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current)
+      applyModalView('NONE')
       if (driverInstanceRef.current) {
         try {
           driverInstanceRef.current.destroy()
@@ -192,7 +183,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       document.body.classList.remove('driver-active', 'driver-fade', 'driver-simple', 'driver-no-scroll')
       document.querySelectorAll('.driver-overlay, .driver-popover').forEach((el) => el.remove())
     }
-  }, [])
+  }, [applyModalView])
 
   // 2. Interactive Phase Step Spotlight via Driver.js
   useEffect(() => {
@@ -216,36 +207,36 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     switch (currentStep) {
       case 'SELECT_POMODORO':
         targetElement = '#tutorial-card-TEK_01'
-        title = '1. Pilih Kartu Pomodoro'
+        title = 'Praktik 1/4: Pilih Kartu Pomodoro'
         description =
-          'Klik kartu Pomodoro Technique (TEK_01) di tanganmu (-3 Energi, +9 Progres). Perhatikan tombol eksekusi di tengah yang awalnya redup (PILIH AKSI DULU) langsung aktif menyala (AKSI TERPILIH)!'
+          'Klik kartu Pomodoro Technique (TEK_01) di tanganmu (-1 Energi, +3 Progres Dasar). Perhatikan Kotak Detail di kanan berubah menjadi TERKUNCI DI MEJA dan tombol eksekusi di tengah langsung menyala!'
         side = 'top'
         align = 'center'
         break
 
       case 'EXECUTE_POMODORO':
         targetElement = '#tutorial-execute-button'
-        title = '2. Eksekusi Kartu (AKSI TERPILIH)'
+        title = 'Praktik 2/4: Eksekusi Kartu (AKSI TERPILIH)'
         description =
-          'Tombol eksekusi kini telah aktif menyala. Tekan tombol ini untuk menjalankan Pomodoro Technique dan menuntaskan tugas Review Jurnal!'
+          'Klik tombol eksekusi yang kini menyala untuk menerapkan Pomodoro ke tugas Review Jurnal Media Massa dan menuntaskan progresnya hingga 100%!'
         side = 'top'
         align = 'center'
         break
 
       case 'CLICK_TURN_IN':
         targetElement = '#tutorial-turnin-button'
-        title = '3. Kumpulkan Tugas Selesai!'
+        title = 'Praktik 3/4: Kumpulkan Tugas 100%!'
         description =
-          'Hebat! Tugas Review Jurnal telah mencapai target 100%! Klik tombol "Kumpulkan Sekarang" pada notifikasi di pojok kanan atas untuk menyerahkan tugas ke dosen.'
+          'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang" pada pop-up notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.'
         side = 'left'
         align = 'start'
         break
 
       case 'CONFIRM_TURN_IN':
         targetElement = '#tutorial-confirm-turnin'
-        title = '4. Konfirmasi Pengumpulan'
+        title = 'Praktik 4/4: Kunci Pemahaman & Nilai'
         description =
-          'Klik tombol "Kumpulkan Tugas" untuk menyerahkan tugas secara resmi, mengunci nilai, dan menuntaskan tugas pertamamu!'
+          'Saat dikumpulkan, poin pemahaman mata kuliah saat ini akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban mental tugas ini langsung terangkat dari pundakmu. Klik "Kumpulkan Tugas"!'
         side = 'top'
         align = 'center'
         break
@@ -308,6 +299,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
   const handleSkipTutorial = () => {
     soundManager.playSfx('click')
+    applyModalView('NONE')
     if (driverInstanceRef.current?.isActive()) {
       driverInstanceRef.current.destroy()
       driverInstanceRef.current = null
@@ -318,6 +310,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
   const handleFinishToCharacterSelect = () => {
     soundManager.playSfx('click')
+    applyModalView('NONE')
     if (driverInstanceRef.current?.isActive()) {
       driverInstanceRef.current.destroy()
       driverInstanceRef.current = null
@@ -328,6 +321,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
   const handleFinishToMainMenu = () => {
     soundManager.playSfx('click')
+    applyModalView('NONE')
     if (driverInstanceRef.current?.isActive()) {
       driverInstanceRef.current.destroy()
       driverInstanceRef.current = null
@@ -340,21 +334,20 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     switch (currentStep) {
       case 'SELECT_POMODORO':
         return {
-          stepBadge: 'PRAKTIK 1/3 · PILIH KARTU',
+          stepBadge: 'PRAKTIK 1/4 · PILIH KARTU',
           title: 'Tugas Pertama: Fokus Pomodoro',
           instruction: 'Pilih kartu Teknik Pomodoro (TEK_01) di tangan bawah.',
-          tip: 'Efek Pomodoro: -1 Energi, +3 Progres Tugas.',
+          tip: 'Rumus Progres = Progres Dasar × (1 + Pemahaman/100) × Pengali Stres.',
         }
       case 'EXECUTE_POMODORO':
         return {
-          stepBadge: 'PRAKTIK 2/3 · EKSEKUSI TEKNIK',
+          stepBadge: 'PRAKTIK 2/4 · EKSEKUSI TEKNIK',
           title: 'Jalankan Teknik Belajar',
-          instruction: 'Tekan tombol "Kerjakan!" untuk menerapkan kartu Pomodoro.',
-          tip: 'Aksi ini akan meningkatkan progres tugas Review Jurnal secara instan.',
+          instruction: 'Tekan tombol Eksekusi di tengah untuk menerapkan kartu Pomodoro.',
+          tip: 'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100%.',
         }
       case 'CLICK_TURN_IN':
       case 'CONFIRM_TURN_IN':
-        // TaskReadyPopup and TurnInModal already present focused UI; avoid overlapping top banner
         return null
       default:
         return null
@@ -365,6 +358,13 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
 
   return (
     <>
+      {/* Simulated Mandatory Lecture Pop-up during Tutorial Tour Step 9 */}
+      {showLecturePreview && (
+        <div className="pointer-events-none">
+          <LectureSlot onAttend={() => {}} onSkip={() => {}} absenceCount={0} />
+        </div>
+      )}
+
       {/* Top Floating Controls Bar during Tutorial */}
       <div className="absolute top-3 right-6 z-[1000000001] flex items-center gap-3 pointer-events-auto">
         <motion.button
@@ -414,7 +414,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Completion Modal */}
+      {/* Completion Modal with Win Standards & Formulas */}
       <TutorialCompletionModal
         isOpen={isCompletedModalOpen}
         onStartNewRun={handleFinishToCharacterSelect}

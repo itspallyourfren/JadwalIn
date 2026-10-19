@@ -169,7 +169,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
 
               {/* 2. Top Section: 2 Columns of Character Course Progress */}
-              <div className="mt-4 shrink-0">
+              <div id="tutorial-dossier-courses" className="mt-4 shrink-0">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
                     <GraduationCap size={18} />
@@ -246,7 +246,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
 
               {/* 3. Middle Section: Tasks Header, Mental Burden & Scale Filters */}
-              <div className="mt-4 shrink-0 border-t border-[var(--color-coffee-roast)]/20 pt-3">
+              <div id="tutorial-dossier-tasks" className="mt-4 shrink-0 border-t border-[var(--color-coffee-roast)]/20 pt-3">
                 <div className="flex items-center justify-between mb-2.5">
                   <div className="flex items-center gap-2">
                     <Layers size={18} className="text-[var(--color-coffee-roast)]" />

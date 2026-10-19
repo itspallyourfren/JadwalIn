@@ -184,7 +184,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
       </div>
 
       {/* 3. REST (Circular Button) */}
-      <div className="flex flex-col items-center">
+      <div id="tutorial-rest-button" className="flex flex-col items-center">
         <motion.button
           whileHover={!isRestDisabled ? { scale: 1.08 } : {}}
           whileTap={!isRestDisabled ? { scale: 0.94 } : {}}

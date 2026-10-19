@@ -42,7 +42,14 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   const charAsset = getCharacterAsset(run.characterId);
   const charData = (karakterJson as CharacterData[]).find((c) => c.id === run.characterId);
 
-
+  React.useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<boolean>).detail;
+      setShowCharModal(Boolean(detail));
+    };
+    window.addEventListener('jadwalin:tutorial-char-modal', handler);
+    return () => window.removeEventListener('jadwalin:tutorial-char-modal', handler);
+  }, []);
 
   // Derive 3 pinned tasks strictly based on player selection (empty slots remain empty)
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
@@ -67,47 +74,49 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             className="h-18"
             innerClassName="px-5 py-2.5 flex items-center gap-4"
           >
-            {/* Avatar Heksagonal Tajam */}
-            <div className="relative group cursor-pointer" onClick={() => setShowCharModal(true)}>
-              <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
-                <img
-                  src={charAsset.avatar}
-                  alt={charAsset.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-[var(--color-coffee-dark)] flex items-center justify-center text-xs font-bold text-white shadow-xs"
-                style={{ backgroundColor: charAsset.themeColor }}
-              >
-                ★
-              </span>
-            </div>
-
-            {/* Nama & Fakultas */}
-            <div className="flex flex-col justify-center">
-              <div className="flex items-center gap-2">
-                <h3 className="font-black text-lg text-[var(--color-ink)] leading-none">
-                  {charAsset.name}
-                </h3>
-                <button
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setShowCharModal(true);
-                  }}
-                  className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
-                  title="Detail Karakter & Trait"
+            {/* Avatar & Nama Karakter */}
+            <div id="tutorial-char-crest" className="flex items-center gap-4">
+              <div className="relative group cursor-pointer" onClick={() => setShowCharModal(true)}>
+                <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
+                  <img
+                    src={charAsset.avatar}
+                    alt={charAsset.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span
+                  className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-[var(--color-coffee-dark)] flex items-center justify-center text-xs font-bold text-white shadow-xs"
+                  style={{ backgroundColor: charAsset.themeColor }}
                 >
-                  <Info size={16} />
-                </button>
+                  ★
+                </span>
               </div>
-              <p className="text-sm text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
-                {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">Chapter {chapter}</span>
-              </p>
+
+              {/* Nama & Fakultas */}
+              <div className="flex flex-col justify-center">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-black text-lg text-[var(--color-ink)] leading-none">
+                    {charAsset.name}
+                  </h3>
+                  <button
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setShowCharModal(true);
+                    }}
+                    className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                    title="Detail Karakter & Trait"
+                  >
+                    <Info size={16} />
+                  </button>
+                </div>
+                <p className="text-sm text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
+                  {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">Chapter {chapter}</span>
+                </p>
+              </div>
             </div>
 
             {/* Mini Condition Tray */}
-            <div className="ml-3 pl-3.5 border-l border-[var(--color-coffee-roast)]/20">
+            <div id="tutorial-condition-tray" className="ml-3 pl-3.5 border-l border-[var(--color-coffee-roast)]/20">
               <ConditionTray
                 conditions={run.activeConditions}
                 characterId={run.characterId}
@@ -125,7 +134,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             className="h-18"
             innerClassName="px-5 py-2 flex items-center gap-3.5"
           >
-            <div className="w-36">
+            <div id="tutorial-stat-energy" className="w-36">
               <StatGauge
                 label="Energi"
                 value={run.stats.energy}
@@ -133,7 +142,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 delta={previewDeltas?.energy}
               />
             </div>
-            <div className="w-36">
+            <div id="tutorial-stat-joy" className="w-36">
               <StatGauge
                 label="Joy"
                 value={run.stats.joy}
@@ -141,7 +150,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 delta={previewDeltas?.joy}
               />
             </div>
-            <div className="w-36">
+            <div id="tutorial-stat-stress" className="w-36">
               <StatGauge
                 label="Stres"
                 value={run.stats.stress}
@@ -149,7 +158,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 delta={previewDeltas?.stress}
               />
             </div>
-            <div className="w-36">
+            <div id="tutorial-stat-burden" className="w-36">
               <StatGauge label="Beban" value={mentalBurden} max={6} type="burden" />
             </div>
           </GlassPanel>
@@ -158,7 +167,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
 
       {/* 2. Desk Pinned Tasks Quick-Dock: 3 Sleek Angle Cards + Dossier Launcher */}
       <div id="tutorial-active-tasks" className="flex items-center justify-between gap-3.5 w-full pointer-events-auto">
-        <div className="grid grid-cols-3 gap-3.5 flex-1">
+        <div id="tutorial-pin-slots" className="grid grid-cols-3 gap-3.5 flex-1">
           {pinnedTasks.map((task, slotIndex) => {
             if (!task) {
               return (
@@ -364,6 +373,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
 
         {/* Far Right: Academic Dossier Quick Launcher */}
         <motion.button
+          id="tutorial-dossier-launcher"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => {
@@ -384,7 +394,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
       {showCharModal && (
         <div className="pointer-events-auto">
           <ModalBackdrop zIndex="z-50" onClose={() => setShowCharModal(false)}>
-            <div className="w-[720px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 space-y-5 select-none text-left">
+            <div id="tutorial-char-modal-card" className="w-[720px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 space-y-5 select-none text-left">
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-4">
                 <div className="flex items-center gap-3.5">
                   <img

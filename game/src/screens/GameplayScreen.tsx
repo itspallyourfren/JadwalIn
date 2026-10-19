@@ -416,7 +416,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       </div>
 
       {/* 6. Right Side Vertical Utility Toolbar (CrystalEdgeDock) */}
-      <div className={isTutorialMode ? 'pointer-events-none opacity-30' : ''}>
+      <div className={isTutorialMode ? 'pointer-events-none' : ''}>
         <CrystalEdgeDock
           id="tutorial-edge-dock"
           onOpenDossier={handleOpenSidebar}
@@ -430,11 +430,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 6. Lecture Pop-up if Active */}
       {run.lectureActive && (
         <div id="tutorial-lecture">
-          <LectureSlot
-            onAttend={() => handleLecture(true)}
-            onSkip={() => handleLecture(false)}
-            absenceCount={run.absenceCount}
-          />
+          <LectureSlot onAttend={() => handleLecture(true)} onSkip={() => handleLecture(false)} absenceCount={run.absenceCount} />
         </div>
       )}
 
@@ -488,6 +484,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           activeTasks={run.activeTasks}
           selectedCardId={selectedCardId}
           isTurnInModalOpen={!!turnInTaskTarget}
+          onSetSidebarOpen={setSidebarOpen}
           onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}
           onQuit={onQuit}
         />

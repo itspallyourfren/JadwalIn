@@ -22,11 +22,11 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   id,
 }) => {
   const dockItems = [
-    { label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]' },
-    { label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]' },
-    { label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]' },
-    { label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]' },
-    { label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]' },
+    { id: 'tutorial-dock-dossier', label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]' },
+    { id: 'tutorial-dock-deck', label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]' },
+    { id: 'tutorial-dock-log', label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]' },
+    { id: 'tutorial-dock-help', label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]' },
+    { id: 'tutorial-dock-pause', label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]' },
   ];
 
   return (
@@ -41,6 +41,7 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
           return (
             <motion.button
               key={item.label}
+              id={item.id}
               whileHover={{ x: -2, scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => {

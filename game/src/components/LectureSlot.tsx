@@ -19,6 +19,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
   return (
     <ModalBackdrop zIndex="z-[110]">
       <motion.div
+        id="tutorial-lecture-card"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
@@ -65,7 +66,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
         {/* 2 Kolom Pilihan Aksi Bersih */}
         <div className="grid grid-cols-2 gap-4">
           {/* Kartu Kiri: HADIRI PERKULIAHAN */}
-          <div className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
+          <div id="tutorial-lecture-attend" className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-blue-900 flex items-center gap-1.5 uppercase tracking-wide">
                 <Check size={16} /> Hadiri Perkuliahan
@@ -93,7 +94,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           </div>
 
           {/* Kartu Kanan: BOLOS KULIAH */}
-          <div className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
+          <div id="tutorial-lecture-skip" className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-rose-900 flex items-center gap-1.5 uppercase tracking-wide">
                 <AlertCircle size={16} /> Bolos Kuliah

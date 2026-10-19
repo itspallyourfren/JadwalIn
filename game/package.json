@@ -12,7 +12,7 @@
     "sync-sheet": "tsx scripts/sync-sheet.ts",
     "simulate": "tsx scripts/simulate.ts",
     "simulate:matrix": "tsx scripts/simulate_full_matrix.ts",
-    "deploy:pages": "npm run build && wrangler pages deploy ./dist --project-name=jadwalin --branch=main"
+    "deploy:pages": "npm run build && npx wrangler pages deploy ./dist --project-name=jadwalin --branch=main"
   },
   "dependencies": {
     "driver.js": "^1.10.1",

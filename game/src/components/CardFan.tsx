@@ -53,7 +53,7 @@ export const CardFan: React.FC<CardFanProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const pileTransforms = useRef(new Map<string, PileTransform>());
-  const [internalHoveredId, setInternalHoveredId] = useState<string | null>(null);
+  const [internalHoveredId, setInternalHoveredId] = useState<TechniqueId | null>(null);
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;

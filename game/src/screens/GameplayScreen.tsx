@@ -151,13 +151,27 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isTutorialMode]);
 
+  useEffect(() => {
+    const handleBlur = () => setHoveredCardId(null);
+    const handleDocMouseLeave = (e: MouseEvent) => {
+      if (!e.relatedTarget && !(e as { toElement?: Element }).toElement) setHoveredCardId(null);
+    };
+    window.addEventListener('blur', handleBlur);
+    document.addEventListener('mouseleave', handleDocMouseLeave);
+    return () => {
+      window.removeEventListener('blur', handleBlur);
+      document.removeEventListener('mouseleave', handleDocMouseLeave);
+    };
+  }, []);
+
   const targetTask = selectedTaskId && run ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE') : undefined;
   const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
-    run?.pendingEventId || run?.pendingPinSwapTaskId || run?.pendingTaskArrival || run?.lastRestResult
+    run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
+    run?.pendingTaskArrival || run?.lastRestResult
   );
   useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;

@@ -89,9 +89,14 @@ export const rollGrade = (
   isClutch: boolean,
   joy: number,
   stress: number,
-  rng: () => number
+  rng: () => number,
+  passiveTargetUnderstanding?: number
 ): Grade => {
-  const u = Math.max(0, Math.min(120, understanding))
+  const effectiveUnd =
+    passiveTargetUnderstanding && passiveTargetUnderstanding > 0
+      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
+      : understanding
+  const u = Math.max(0, Math.min(120, effectiveUnd))
   const entry =
     GRADE_TABLE.find((e) => u >= e.min && u <= e.max) ?? GRADE_TABLE[0]
 
@@ -115,8 +120,20 @@ export const rollGrade = (
   return grade
 }
 
-export const getProjectedGrade = (understanding: number): Grade => {
-  const u = Math.max(0, Math.min(120, understanding))
+export const getProjectedGrade = (
+  understanding: number,
+  isPassive = false,
+  taskCount = 1,
+  passiveTargetUnderstanding?: number
+): Grade => {
+  if (isPassive && taskCount === 0) {
+    return 'L'
+  }
+  const effectiveUnd =
+    isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
+      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
+      : understanding
+  const u = Math.max(0, Math.min(120, effectiveUnd))
   const entry = GRADE_TABLE.find((e) => u >= e.min && u <= e.max) ?? GRADE_TABLE[0]
   let bestGrade = entry.weights[0].grade
   let maxWeight = -1
@@ -169,8 +186,10 @@ export const calcPartialGrade = (
 export const calcGpa = (
   tasks: TaskRunState[],
   courseSks: Record<CourseName, number>,
-  courseUnderstanding?: Record<CourseName, number>
+  courseUnderstanding?: Record<CourseName, number>,
+  passiveCourses?: CourseName[]
 ): number => {
+  const passiveSet = new Set(passiveCourses ?? [])
   // Group tasks by course to prevent SKS duplication from chunked tasks
   const courseTasksMap: Record<CourseName, TaskRunState[]> = {}
   for (const t of tasks) {
@@ -193,6 +212,12 @@ export const calcGpa = (
       (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'
     ).length
     const understanding = courseUnderstanding?.[course] ?? 0
+    const isPassive = passiveSet.has(course)
+
+    // Matkul pasif (Story-Through) yang tidak memiliki tugas di run ini mendapat predikat 'L' (Non-GPA)
+    if (isPassive && courseTasks.length === 0) {
+      continue
+    }
 
     let coursePts = 0
 
@@ -217,8 +242,13 @@ export const calcGpa = (
       const taskAvg = taskPointsList.reduce((acc, p) => acc + p, 0) / taskPointsList.length
 
       if (completedTasks.length > 0) {
+        const refTargetUnd = completedTasks[0].targetUnderstanding
+        const effectiveUnd =
+          isPassive && refTargetUnd && refTargetUnd > 0
+            ? Math.min(120, Math.round((Math.max(0, understanding) / refTargetUnd) * 100))
+            : understanding
         // Ada tugas tuntas: tambahkan bonus pemahaman jika materi dikuasai
-        const undBonus = understanding >= 80 ? 0.2 : understanding >= 50 ? 0.1 : 0.0
+        const undBonus = effectiveUnd >= 80 ? 0.2 : effectiveUnd >= 50 ? 0.1 : 0.0
         // Penalti ringan per tugas yang gugur/expired jika ada tugas lain yang selesai
         coursePts = Math.max(0.0, Math.min(4.0, taskAvg + undBonus - failedCount * 0.15))
       } else {

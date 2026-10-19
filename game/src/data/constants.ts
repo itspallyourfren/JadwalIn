@@ -54,6 +54,7 @@ export const GRADE_POINT_MAP: Record<Grade, number> = {
   'C-': 1.7,
   D: 1.0,
   E: 0.0,
+  L: 0.0,
 }
 
 export const GRADE_HIERARCHY: readonly Grade[] = [

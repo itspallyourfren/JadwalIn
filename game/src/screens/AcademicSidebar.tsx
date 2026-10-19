@@ -40,6 +40,7 @@ const GRADE_COLOR_MAP: Record<string, string> = {
   'C-': 'bg-amber-500/20 text-amber-300 border-amber-400/50',
   D: 'bg-rose-500/20 text-rose-300 border-rose-400/50',
   E: 'bg-rose-950/40 text-rose-400 border-rose-500/50',
+  L: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50',
 };
 
 export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
@@ -64,18 +65,36 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   // Specific courses for the active character
   const characterCourses = useMemo(() => {
     if (!currentRun) return [];
-    const matched = (jadwalKuliahJson as { characterId: string; course: string; sks: number }[])
-      .filter((j) => j.characterId === currentRun.characterId && j.course);
+    const matched = (
+      jadwalKuliahJson as {
+        characterId: string;
+        course: string;
+        sks: number;
+        sessionType?: string;
+        totalActiveSessions?: number;
+      }[]
+    ).filter((j) => j.characterId === currentRun.characterId && j.course);
     const uniqueCourseNames = Array.from(new Set(matched.map((j) => j.course)));
     return uniqueCourseNames.map((courseName) => {
-      const sks = matched.find((j) => j.course === courseName)?.sks ?? 3;
+      const matchedCourse = matched.find((j) => j.course === courseName);
+      const sks = matchedCourse?.sks ?? 3;
+      const isPassive =
+        matchedCourse?.totalActiveSessions === 0 ||
+        Boolean(matchedCourse?.sessionType && matchedCourse.sessionType.includes('Story-Through'));
       const val = currentRun.courseUnderstanding[courseName] ?? 0;
-      const tasksForCourse = currentRun.activeTasks.filter((t) => t.course === courseName && t.status !== 'QUEUED');
+      const tasksForCourse = currentRun.activeTasks.filter(
+        (t) => t.course === courseName && t.status !== 'QUEUED'
+      );
       return {
         name: courseName,
         sks,
         understanding: val,
-        projectedGrade: getProjectedGrade(val),
+        projectedGrade: getProjectedGrade(
+          val,
+          isPassive,
+          tasksForCourse.length,
+          tasksForCourse[0]?.targetUnderstanding
+        ),
         taskCount: tasksForCourse.length,
         completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
       };
@@ -195,7 +214,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                                 {course.sks} SKS
                               </span>
                               <span className="text-sm text-sky-200/90 font-bold">
-                                {course.taskCount > 0 ? `${course.completedCount}/${course.taskCount} tugas` : 'Belum ada tugas'}
+                                {course.projectedGrade === 'L'
+                                  ? 'Ekuivalensi Mandiri'
+                                  : course.taskCount > 0
+                                    ? `${course.completedCount}/${course.taskCount} tugas`
+                                    : 'Belum ada tugas'}
                               </span>
                             </div>
                           </div>
@@ -209,9 +232,13 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         {/* Bottom: Mini Gauge */}
                         <div className="space-y-1">
                           <div className="flex justify-between text-sm font-extrabold leading-none">
-                            <span className="text-slate-400">Poin</span>
-                            <span className={isOvercap ? 'text-amber-300 font-black' : 'text-emerald-400 font-black'}>
-                              {course.understanding}/120 pt {isOvercap && '★'}
+                            <span className="text-slate-400">
+                              {course.projectedGrade === 'L' ? 'Status' : 'Poin'}
+                            </span>
+                            <span className={course.projectedGrade === 'L' ? 'text-indigo-300 font-black' : isOvercap ? 'text-amber-300 font-black' : 'text-emerald-400 font-black'}>
+                              {course.projectedGrade === 'L'
+                                ? 'Bebas SKS (Non-GPA)'
+                                : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
                             </span>
                           </div>
                           <div className="w-full h-2.5 bg-black/60 rounded-none overflow-hidden border border-white/10">

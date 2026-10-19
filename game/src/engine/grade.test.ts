@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TaskRunState } from '../data/types'
-import { calcFinalScore, calcGpa, calcPartialGrade, rollGrade } from './grade'
+import { calcFinalScore, calcGpa, calcPartialGrade, getProjectedGrade, rollGrade } from './grade'
 import { createRng } from './rng'
 
 describe('grade engine', () => {
@@ -140,5 +140,59 @@ describe('grade engine', () => {
     const gpa = calcGpa(tasks as TaskRunState[], sksMap)
     expect(gpa).toBe(2.25)
   })
+
+  describe('passive course mitigation & neutral grade L', () => {
+    it('excludes passive courses with 0 tasks from totalSks divisor in calcGpa', () => {
+      const tasks: Partial<TaskRunState>[] = [
+        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' }, // 4 SKS * 4.0 = 16.0
+        { course: 'Tipografi Aplikatif', status: 'COMPLETED', finalGrade: 'A-' }, // 3 SKS * 3.7 = 11.1
+      ]
+      const sksMap = {
+        'Desain Identitas Visual': 4,
+        'Tipografi Aplikatif': 3,
+        'Sejarah Seni Rupa Modern': 4, // Passive course with 0 tasks
+        'Fotografi Komersial': 3, // Passive course with 0 tasks
+      }
+      const passiveCourses = ['Sejarah Seni Rupa Modern', 'Fotografi Komersial']
+      // Without mitigation, 7 SKS of 0.0 would pull GPA down to 27.1 / 14 = 1.94 (Game Over!)
+      // With mitigation, only active/tasked SKS (4 + 3 = 7) count: 27.1 / 7 = 3.87
+      const gpa = calcGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses)
+      expect(gpa).toBe(3.87)
+    })
+
+    it('includes passive course in calcGpa if it has an expired/dropped task (accountability)', () => {
+      const tasks: Partial<TaskRunState>[] = [
+        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' }, // 4 SKS * 4.0 = 16.0
+        { course: 'Fotografi Komersial', status: 'EXPIRED', progress: 30, targetProgress: 100, finalGrade: 'D' }, // 3 SKS * 1.0 = 3.0
+      ]
+      const sksMap = {
+        'Desain Identitas Visual': 4,
+        'Fotografi Komersial': 3,
+        'Sejarah Seni Rupa Modern': 4, // Passive with 0 tasks -> excluded ('L')
+      }
+      const passiveCourses = ['Fotografi Komersial', 'Sejarah Seni Rupa Modern']
+      // Total SKS: 4 + 3 = 7. Weighted: 16.0 + 3.0 = 19.0 -> 19.0 / 7 = 2.71
+      const gpa = calcGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses)
+      expect(gpa).toBe(2.71)
+    })
+
+    it('scales understanding proportionally in rollGrade when passiveTargetUnderstanding is provided', () => {
+      const rng = createRng(42)
+      // Passive task has targetUnderstanding = 40, player achieved 40 understanding.
+      // Scaled understanding = (40 / 40) * 100 = 100 -> falls in 91-120 tier (A or A-)
+      for (let i = 0; i < 10; i++) {
+        const grade = rollGrade(40, false, 5, 2, rng, 40)
+        expect(['A', 'A-']).toContain(grade)
+      }
+    })
+
+    it('getProjectedGrade returns L for passive course with 0 tasks, and scales when tasks > 0', () => {
+      expect(getProjectedGrade(0, true, 0)).toBe('L')
+      expect(getProjectedGrade(0, false, 0)).toBe('E')
+      // Passive course with 1 task (targetUnderstanding = 35) and understanding = 35 -> scaled to 100 -> A
+      expect(getProjectedGrade(35, true, 1, 35)).toBe('A')
+    })
+  })
 })
+
 

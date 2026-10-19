@@ -78,4 +78,52 @@ describe('Ending & Return to Main Menu Flow', () => {
     const evalData = evaluateMaps15(nextRun)
     expect(evalData.timeManagement.secondaryFact).toContain('1 malam dengan tumpukan Beban Mental berlebih (Overload ≥ 8)')
   })
+
+  it('resolves passive courses fairly: excludes untasked passive courses (L) and scales completed passive tasks', () => {
+    useGameStore.getState().initRun('CHR-03', 4242)
+    const run = useGameStore.getState().currentRun!
+
+    // Setup Celyn's courses:
+    // Active courses with high lecture understanding + completed TA
+    // Fotografi Komersial (passive): 1 completed task with targetUnderstanding 30, achieved 30 -> scaled to 100 (A/A-)
+    // Sejarah Seni Rupa Modern (passive): QUEUED only (0 active tasks) -> excluded as 'L'
+    const customTasks = run.activeTasks.map((t) => {
+      if (t.scale === 'Tugas Akhir') {
+        return { ...t, course: 'Desain Identitas Visual', status: 'COMPLETED' as const, progress: 100, targetProgress: 100, targetUnderstanding: 100, submittedUnderstanding: 100 }
+      }
+      if (t.course === 'Fotografi Komersial') {
+        return { ...t, status: 'COMPLETED' as const, progress: 50, targetProgress: 50, targetUnderstanding: 30, submittedUnderstanding: 30 }
+      }
+      if (t.course === 'Sejarah Seni Rupa Modern') {
+        return { ...t, status: 'QUEUED' as const }
+      }
+      return { ...t, status: 'COMPLETED' as const, progress: t.targetProgress, submittedUnderstanding: 90 }
+    })
+
+    useGameStore.setState({
+      currentRun: {
+        ...run,
+        stats: { energy: 8, joy: 8, stress: 2 },
+        courseUnderstanding: {
+          'Desain Identitas Visual': 100,
+          'Tipografi Aplikatif': 85,
+          'Ilustrasi Digital': 85,
+          'UI/UX Dasar': 85,
+          'Fotografi Komersial': 30,
+          'Sejarah Seni Rupa Modern': 0,
+        },
+        activeTasks: customTasks,
+      },
+    })
+
+    useGameStore.getState().resolveFinalRun()
+    const resolved = useGameStore.getState().currentRun!
+    // Fotografi Komersial task should roll A or A- via relative scaling (30/30 -> 100)
+    const fotoTask = resolved.activeTasks.find((t) => t.course === 'Fotografi Komersial' && t.status === 'COMPLETED')
+    expect(['A', 'A-']).toContain(fotoTask?.finalGrade)
+    // Sejarah Seni Rupa Modern (0 active tasks) is neutralized as 'L' so GPA stays Cum Laude (>= 3.51)
+    expect(resolved.finalGpa).toBeGreaterThanOrEqual(3.51)
+    expect(resolved.finalEndingId).toBe('END_01')
+  })
 })
+

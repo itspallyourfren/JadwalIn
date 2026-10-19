@@ -9,9 +9,19 @@ export const computeRunResolution = (
   run: ActiveRunState
 ): { endingId: EndingId; gpa: number; finalScore: number; summary: RunSummary; isVictory: boolean; gradedTasks: TaskRunState[] } => {
   const sksMap: Record<string, number> = {}
-  for (const j of jadwalJson as Array<{ characterId?: string; course?: string; sks?: number }>) {
+  const passiveCourses: string[] = []
+  for (const j of jadwalJson as Array<{
+    characterId?: string
+    course?: string
+    sks?: number
+    sessionType?: string
+    totalActiveSessions?: number
+  }>) {
     if (j.characterId === run.characterId && j.course && j.sks) {
       sksMap[j.course] = j.sks
+      if (j.totalActiveSessions === 0 || (j.sessionType && j.sessionType.includes('Story-Through'))) {
+        passiveCourses.push(j.course)
+      }
     }
   }
 
@@ -21,7 +31,8 @@ export const computeRunResolution = (
     if (t.status === 'COMPLETED') {
       const und = Math.max(t.submittedUnderstanding ?? 0, run.courseUnderstanding[t.course] ?? 0)
       const isClutch = !!run.isClutchSubmitted && t.scale === 'Tugas Akhir'
-      const grade = rollGrade(und, isClutch, run.stats.joy, run.stats.stress, rng)
+      const passiveTarget = passiveCourses.includes(t.course) ? t.targetUnderstanding : undefined
+      const grade = rollGrade(und, isClutch, run.stats.joy, run.stats.stress, rng, passiveTarget)
       return { ...t, finalGrade: grade }
     }
     // Toleransi tugas tidak tuntas / expired / dropped (fokus progres, max C, E jika < 20%)
@@ -31,7 +42,7 @@ export const computeRunResolution = (
   })
 
 
-  const gpa = calcGpa(gradedTasks, sksMap, run.courseUnderstanding)
+  const gpa = calcGpa(gradedTasks, sksMap, run.courseUnderstanding, passiveCourses)
   const endingId: EndingId = run.finalEndingId ?? resolveEnding(run, gpa)
   const isVictory = !['END_07', 'END_08', 'END_09', 'END_10'].includes(endingId)
 

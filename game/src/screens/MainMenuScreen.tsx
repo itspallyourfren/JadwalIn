@@ -92,30 +92,17 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
   const t = THEME_STYLES[theme];
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={() => {
         soundManager.playSfx('click');
         onClick();
       }}
-      whileHover="hover"
-      whileTap="tap"
-      initial="initial"
-      variants={{
-        initial: { scale: 1, y: 0, zIndex: 10 },
-        hover: {
-          scale: 1.025,
-          y: -3,
-          zIndex: 30,
-          transition: { type: 'spring', stiffness: 450, damping: 25 },
-        },
-        tap: { scale: 0.98, y: 0 },
-      }}
-      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-visible opacity-95 group-hover/cluster:opacity-90 hover:!opacity-100 transition-opacity duration-200 ${className}`}
+      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-visible hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-150 ease-out will-change-transform z-10 hover:z-30 ${className}`}
     >
-      {/* 1. Glass Frame Card with Increased Opacity on Hover */}
+      {/* 1. Glass Frame Card with Instant Hover Lighting */}
       <div
-        className={`absolute inset-0 rounded-2xl ${t.tint} ${t.hoverTint} ${t.border} ${t.hoverBorder} ${t.glow} transition-all duration-200 overflow-hidden`}
+        className={`absolute inset-0 rounded-2xl ${t.tint} ${t.hoverTint} ${t.border} ${t.hoverBorder} ${t.glow} transition-[border-color,box-shadow,background-color] duration-150 overflow-hidden`}
       >
         {/* Subtle Glass Reflection Gradient */}
         <div
@@ -128,7 +115,7 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
         {/* Diagonal Sheen Sweep Effect */}
         <div
-          className="absolute inset-0 -translate-x-[130%] group-hover:translate-x-[130%] transition-transform duration-700 ease-out pointer-events-none bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12"
+          className="absolute inset-0 -translate-x-[130%] group-hover:translate-x-[130%] transition-transform duration-600 ease-out pointer-events-none bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12"
         />
 
         {/* Anime Tech Decors */}
@@ -141,12 +128,13 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
       {/* 2. Text Content Area */}
       <div
-        className={`relative z-10 h-full flex flex-col justify-between pointer-events-none ${isHero
+        className={`relative z-10 h-full flex flex-col justify-between pointer-events-none ${
+          isHero
             ? 'p-6 pr-36'
             : theme === 'cyan'
-              ? 'p-4.5 pr-22'
-              : 'p-5 pr-26'
-          }`}
+            ? 'p-4.5 pr-22'
+            : 'p-5 pr-26'
+        }`}
       >
         <div>
           {/* Index & Badge */}
@@ -165,8 +153,9 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
           {/* Title */}
           <h3
-            className={`font-black tracking-wide leading-tight text-white ${isHero ? 'text-2xl' : 'text-lg'
-              } drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
+            className={`font-black tracking-wide leading-tight text-white ${
+              isHero ? 'text-2xl' : 'text-lg'
+            } drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
           >
             {title}
           </h3>
@@ -188,25 +177,15 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
         </div>
       </div>
 
-      {/* 3. Pop-out Character Illustration (Kepala nembus atas frame) */}
-      <motion.img
+      {/* 3. Pop-out Character Illustration (GPU-composited smooth instant lift on hover) */}
+      <img
         src={imageSrc}
         alt={title}
-        variants={{
-          initial: { scale: 1, y: 0 },
-          hover: {
-            scale: 1.06,
-            y: -5,
-            transition: { type: 'spring', stiffness: 400, damping: 20 },
-          },
-          tap: { scale: 0.98, y: 0 },
-        }}
-        className={`absolute bottom-0 pointer-events-none z-20 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.4)] ${isHero
-            ? 'right-2 h-[235px]'
-            : 'right-[-2px] h-[215px]'
-          }`}
+        className={`absolute bottom-0 pointer-events-none z-20 object-contain group-hover:-translate-y-2 group-hover:scale-105 transition-transform duration-200 ease-out will-change-transform ${
+          isHero ? 'right-2 h-[235px]' : 'right-[-2px] h-[215px]'
+        }`}
       />
-    </motion.button>
+    </button>
   );
 };
 
@@ -236,17 +215,40 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 0: Crystal Backdrop with Lighter Grading & Floating Crystals */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 1: Game Logo (Static High-Performance) */}
-      <div className="absolute top-[-15%] left-[0%] z-10 pointer-events-none">
-        <img
-          src="/assets/logo/logo_jadwalin.webp"
-          alt="Jadwal-In! Logo"
-          className="w-[1300px] drop-shadow-[0_12px_28px_rgba(6,22,56,0.85)]"
-        />
+      {/* LAYER 1: Game Logo with Gentle Float & Flashy Light Gleam */}
+      <div className="absolute top-[-15%] left-[0%] z-10 pointer-events-none logo-floating">
+        <div className="relative inline-block">
+          <img
+            src="/assets/logo/logo_jadwalin.webp"
+            alt="Jadwal-In! Logo"
+            className="w-[1300px] drop-shadow-[0_12px_28px_rgba(6,22,56,0.85)]"
+          />
+
+          {/* Flashy Light Sheen / Kilasan Cahaya Putih-ke-Cyan (Pure GPU Compositor) */}
+          <div
+            className="absolute inset-0 pointer-events-none overflow-hidden"
+            style={{
+              maskImage: 'url(/assets/logo/logo_jadwalin.webp)',
+              WebkitMaskImage: 'url(/assets/logo/logo_jadwalin.webp)',
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+            }}
+          >
+            <div
+              className="absolute inset-y-0 w-96 pointer-events-none mix-blend-screen logo-sheen-sweep"
+              style={{
+                background:
+                  'linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.95) 50%, rgba(90, 220, 255, 0.9) 65%, transparent 90%)',
+              }}
+            />
+          </div>
+        </div>
       </div>
 
-      {/* LAYER 2: Foreground Mascot Anna (Static High-Performance) */}
-      <div className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end">
+      {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
+      <div className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
         <img
           src="/assets/char/mascot_anna.webp"
           alt="Mascot Anna"
@@ -256,7 +258,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 3: Manga/Polaroid Puzzle Collage Menu Cluster (Right Side) */}
       <div className="absolute right-10 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 w-[640px] select-none group/cluster">
+        <div className="relative z-20 flex flex-col gap-3.5 w-[640px] select-none">
           {/* Header Label Menu (Kecil & Bersih ala Anime) */}
           <div className="flex items-center gap-2.5 pl-2 mb-0.5">
             <span className="text-base font-black tracking-widest text-cyan-300 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">

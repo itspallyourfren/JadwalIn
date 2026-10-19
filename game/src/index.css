@@ -99,6 +99,60 @@
   will-change: transform;
 }
 
+/* Ambient Gentle Mascot Floating Idle (Pure GPU Compositor) */
+@keyframes mascotFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.mascot-floating {
+  animation: mascotFloatGentle 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Logo Ambient Breathing */
+@keyframes logoFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.logo-floating {
+  animation: logoFloatSubtle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Flashy Logo Light Gleam (Pure GPU Compositor) */
+@keyframes logoSheenKeyframe {
+  0% {
+    transform: translate3d(-400px, 0, 0);
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.95;
+  }
+  28% {
+    transform: translate3d(1450px, 0, 0);
+    opacity: 0.95;
+  }
+  32%, 100% {
+    transform: translate3d(1450px, 0, 0);
+    opacity: 0;
+  }
+}
+
+.logo-sheen-sweep {
+  animation: logoSheenKeyframe 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-blue-abyss);

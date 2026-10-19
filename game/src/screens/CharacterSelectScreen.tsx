@@ -98,7 +98,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       </div>
 
       {/* Main Content: Left Column Roster + Right Column Showcase & Integrated Podium Dock */}
-      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-1 mb-1">
+      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-6 mb-2">
         {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
         <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1">
           <div className="flex items-center gap-2 mb-2 px-1">

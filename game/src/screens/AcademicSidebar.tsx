@@ -121,13 +121,30 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   });
 
   const sortedTasks = [...filteredTasks].sort((a, b) => {
-    if (a.status === 'EXPIRED' && b.status !== 'EXPIRED') return 1;
-    if (a.status !== 'EXPIRED' && b.status === 'EXPIRED') return -1;
-    // Prioritize unpinned tasks so they are immediately accessible at the top to be pinned
-    const aPinned = pinnedIds.includes(a.id);
-    const bPinned = pinnedIds.includes(b.id);
-    if (!aPinned && bPinned) return -1;
-    if (aPinned && !bPinned) return 1;
+    // 1. Tugas ACTIVE selalu berada di atas tugas yang sudah tuntas / non-aktif
+    const aActive = a.status === 'ACTIVE';
+    const bActive = b.status === 'ACTIVE';
+    if (aActive && !bActive) return -1;
+    if (!aActive && bActive) return 1;
+
+    // 2. Jika sesama ACTIVE: dahulukan yang belum tersemat agar mudah di-pin
+    if (aActive && bActive) {
+      const aPinned = pinnedIds.includes(a.id);
+      const bPinned = pinnedIds.includes(b.id);
+      if (!aPinned && bPinned) return -1;
+      if (aPinned && !bPinned) return 1;
+
+      // 3. Urutkan sisa babak yang paling mendesak lebih dulu
+      if (a.remainingBabak !== b.remainingBabak) {
+        return a.remainingBabak - b.remainingBabak;
+      }
+      return (SCALE_WEIGHT[b.scale] ?? 0) - (SCALE_WEIGHT[a.scale] ?? 0);
+    }
+
+    // 4. Jika sesama non-aktif: COMPLETED lebih di atas dibanding EXPIRED / DROPPED
+    if (a.status === 'COMPLETED' && b.status !== 'COMPLETED') return -1;
+    if (a.status !== 'COMPLETED' && b.status === 'COMPLETED') return 1;
+
     return (SCALE_WEIGHT[b.scale] ?? 0) - (SCALE_WEIGHT[a.scale] ?? 0);
   });
 

@@ -17,6 +17,94 @@ interface MainMenuScreenProps {
   onStartInteractiveTutorial?: () => void;
 }
 
+// Flat Stationery Accessories (School Utility & Student Notebook)
+const Paperclip: React.FC<{ className?: string; color?: string }> = ({
+  className = '',
+  color = '#8C6D53',
+}) => (
+  <svg
+    viewBox="0 0 20 42"
+    fill="none"
+    className={`w-3.5 h-8 select-none pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] ${className}`}
+  >
+    <path
+      d="M10 3 C5 3 3 6 3 12 L3 32 C3 37 6 40 10.5 40 C15 40 17.5 37 17.5 32 L17.5 10 C17.5 7 15.5 5 12 5 C8.5 5 7 7 7 10 L7 28 C7 30 8 31 10 31 C12 31 13 30 13 28 L13 11"
+      stroke={color}
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const BookmarkRibbon: React.FC<{ color?: string; className?: string }> = ({
+  color = '#B45309',
+  className = '',
+}) => (
+  <div
+    className={`w-4 h-6 select-none pointer-events-none shadow-xs ${className}`}
+    style={{
+      backgroundColor: color,
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 75%, 0% 100%)',
+    }}
+  />
+);
+
+const WashiTape: React.FC<{
+  label?: string;
+  bg?: string;
+  textColor?: string;
+  borderColor?: string;
+  rotate?: string;
+  className?: string;
+}> = ({
+  label,
+  bg = 'bg-[#EADBCE]',
+  textColor = 'text-[#5C3D28]',
+  borderColor = 'border-[#CBB59D]',
+  rotate = '-rotate-2',
+  className = '',
+}) => (
+  <div
+    className={`px-2.5 py-0.5 text-[8px] font-black tracking-widest uppercase border ${borderColor} select-none pointer-events-none shadow-xs flex items-center justify-center ${bg} ${textColor} ${rotate} ${className}`}
+    style={{
+      clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)',
+    }}
+  >
+    {label}
+  </div>
+);
+
+const BinderPunchHoles: React.FC<{ count?: number; className?: string }> = ({
+  count = 3,
+  className = '',
+}) => (
+  <div
+    className={`flex flex-col justify-around py-1.5 pr-2.5 pl-1.5 border-r border-dashed border-[#D4C3A3] shrink-0 select-none pointer-events-none ${className}`}
+  >
+    {Array.from({ length: count }).map((_, i) => (
+      <div
+        key={i}
+        className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/75 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]"
+      />
+    ))}
+  </div>
+);
+
+const CornerBrass: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ position }) => {
+  const posClasses = {
+    tl: 'top-1.5 left-1.5 border-t-2 border-l-2',
+    tr: 'top-1.5 right-1.5 border-t-2 border-r-2',
+    bl: 'bottom-1.5 left-1.5 border-b-2 border-l-2',
+    br: 'bottom-1.5 right-1.5 border-b-2 border-r-2',
+  }[position];
+  return (
+    <div className={`absolute w-3.5 h-3.5 border-[#D4AF37] pointer-events-none z-10 ${posClasses}`}>
+      <div className="w-1 h-1 bg-[#D4AF37] rounded-full m-0.5" />
+    </div>
+  );
+};
+
 interface MenuActionButtonProps {
   index: string;
   badgeText: string;
@@ -26,6 +114,12 @@ interface MenuActionButtonProps {
   icon: React.ReactNode;
   cardBg?: string;
   hoverBorder?: string;
+  accessory?: 'paperclip' | 'ribbon' | 'tape';
+  tapeLabel?: string;
+  tapeBg?: string;
+  tapeTextColor?: string;
+  stampText?: string;
+  stampColor?: string;
   onClick: () => void;
 }
 
@@ -38,40 +132,78 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
   icon,
   cardBg = 'bg-[#FAF6EE]',
   hoverBorder = 'hover:border-[#8C6D53]',
+  accessory,
+  tapeLabel,
+  tapeBg = 'bg-[#EADBCE]',
+  tapeTextColor = 'text-[#5C3D28]',
+  stampText,
+  stampColor = 'border-[#8C6D53] text-[#8C6D53]',
   onClick,
 }) => {
   return (
-    <button
-      type="button"
-      onClick={() => {
-        soundManager.playSfx('click');
-        onClick();
-      }}
-      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[96px] flex flex-col justify-between`}
-    >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
-            [{index}]
-          </span>
-          <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>
-            {badgeText}
-          </span>
-        </div>
-        <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">
-          {icon}
-        </div>
-      </div>
+    <div className="relative group w-full">
+      {/* Physical Paper Stack Layer underneath (Tumpukan Lembar Kertas Catatan) */}
+      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
 
-      <div>
-        <h4 className="font-black text-base text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
-          {title}
-        </h4>
-        <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">
-          {subtitle}
-        </p>
-      </div>
-    </button>
+      {/* Stationery Accessories pinned on top edge */}
+      {accessory === 'paperclip' && (
+        <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />
+      )}
+      {accessory === 'ribbon' && (
+        <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />
+      )}
+      {accessory === 'tape' && tapeLabel && (
+        <div className="absolute -top-2.5 right-6 z-20">
+          <WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} />
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => {
+          soundManager.playSfx('click');
+          onClick();
+        }}
+        className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-3.5 pr-4 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[98px] flex items-stretch gap-3`}
+      >
+        {/* Binder Punch Holes on Left Margin */}
+        <BinderPunchHoles count={3} />
+
+        {/* Content Area */}
+        <div className="flex-1 flex flex-col justify-between min-w-0">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
+                [{index}]
+              </span>
+              <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>
+                {badgeText}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {stampText && (
+                <span className={`border border-dashed px-1.5 py-0.5 rounded text-[8px] font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>
+                  {stampText}
+                </span>
+              )}
+              <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">
+                {icon}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-black text-base text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
+              {title}
+            </h4>
+            <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">
+              {subtitle}
+            </p>
+          </div>
+        </div>
+      </button>
+    </div>
   );
 };
 
@@ -132,46 +264,72 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <div className="h-0.5 flex-1 bg-[#D4C3A3]" />
           </div>
 
-          {/* BARIS 1: Tombol Utama (Persegi Panjang Penuh / Full Width Rectangle) */}
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              if (hasActiveRun) {
-                onResumeRun();
-              } else {
-                onStartNewRun();
-              }
-            }}
-            className="relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4A373] p-5 px-6 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[94px]"
-          >
-            <div className="flex items-center justify-between h-full">
-              <div className="flex flex-col justify-center">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase">
-                    [01] UTAMA
-                  </span>
-                  <span className="text-xs text-[#D4C3A3] font-bold">
-                    {hasActiveRun ? 'Sesi Tersimpan' : 'Semester Baru'}
-                  </span>
+          {/* BARIS 1: Tombol Utama (Persegi Panjang Penuh / Master Academic Planner) */}
+          <div className="relative group w-full select-none">
+            {/* Stacked Leather Planner Backing underneath */}
+            <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#26150B] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
+
+            {/* Hanging Bookmark Ribbon */}
+            <BookmarkRibbon className="absolute -top-2 right-44 z-20" color="#D4AF37" />
+
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playSfx('click');
+                if (hasActiveRun) {
+                  onResumeRun();
+                } else {
+                  onStartNewRun();
+                }
+              }}
+              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[98px]"
+            >
+              {/* 4 Corner Brass Protectors */}
+              <CornerBrass position="tl" />
+              <CornerBrass position="tr" />
+              <CornerBrass position="bl" />
+              <CornerBrass position="br" />
+
+              {/* Stitched Seam Inner Line */}
+              <div className="absolute inset-1.5 border border-dashed border-[#8C6D53]/60 rounded-xl pointer-events-none" />
+
+              <div className="flex items-center justify-between h-full pl-2 pr-1 relative z-10">
+                <div className="flex items-center gap-3.5">
+                  {/* Binder Punch Holes */}
+                  <BinderPunchHoles count={3} className="border-r border-dashed border-[#8C6D53]/60" />
+
+                  <div className="flex flex-col justify-center">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase border border-[#D4AF37]/50">
+                        [01] UTAMA
+                      </span>
+                      <span className="text-xs text-[#D4C3A3] font-bold">
+                        {hasActiveRun ? 'Sesi Tersimpan' : 'Semester Baru'}
+                      </span>
+                      {/* Rubber Stamp Seal */}
+                      <span className="border border-dashed border-[#D4AF37] px-2 py-0.5 rounded text-[9px] font-black tracking-widest text-[#D4AF37] uppercase rotate-[-2deg]">
+                        {hasActiveRun ? 'SESI AKTIF' : 'KRS TERDAFTAR'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-black text-xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
+                      {hasActiveRun ? 'LANJUTKAN RUN AKTIF' : 'MULAI SEMESTER BARU'}
+                    </h3>
+                    <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
+                      {hasActiveRun
+                        ? `Semester Hari Ke-${currentRun.cycle} · Babak ${currentRun.phase.toUpperCase()}`
+                        : 'Pilih Mahasiswa & Tempur di Meja Belajar'}
+                    </p>
+                  </div>
                 </div>
 
-                <h3 className="font-black text-xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
-                  {hasActiveRun ? 'LANJUTKAN RUN AKTIF' : 'MULAI SEMESTER BARU'}
-                </h3>
-                <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
-                  {hasActiveRun
-                    ? `Semester Hari Ke-${currentRun.cycle} · Babak ${currentRun.phase.toUpperCase()}`
-                    : 'Pilih Mahasiswa & Tempur di Meja Belajar'}
-                </p>
+                <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
+                  <Play size={15} fill="currentColor" />
+                  <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
+                </div>
               </div>
-
-              <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0">
-                <Play size={15} fill="currentColor" />
-                <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
-              </div>
-            </div>
-          </button>
+            </button>
+          </div>
 
           {/* BARIS 2: [02] Arsip Permainan & [03] Galeri Kartu */}
           <div className="grid grid-cols-2 gap-3.5">
@@ -184,6 +342,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               icon={<BookMarked size={20} className="text-[#5C3D28]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#5C3D28]"
+              accessory="paperclip"
+              stampText="ARSIP"
+              stampColor="border-[#5C3D28] text-[#5C3D28]"
               onClick={() => setShowGallery(true)}
             />
 
@@ -196,6 +357,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               icon={<Layers size={20} className="text-[#8B5235]" />}
               cardBg="bg-[#F5EFE6]"
               hoverBorder="hover:border-[#8B5235]"
+              accessory="ribbon"
+              stampText="35 KARTU"
+              stampColor="border-[#8B5235] text-[#8B5235]"
               onClick={() => {
                 setCatalogInitialTab('CATALOG');
                 setShowCatalogModal(true);
@@ -214,6 +378,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               icon={<HelpCircle size={20} className="text-[#2D6A4F]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#2D6A4F]"
+              accessory="tape"
+              tapeLabel="HANDBOOK"
+              tapeBg="bg-[#E8F5E9]"
+              tapeTextColor="text-[#2D6A4F]"
+              stampText="PANDUAN"
+              stampColor="border-[#2D6A4F] text-[#2D6A4F]"
               onClick={() => setShowGuideChoice(true)}
             />
 
@@ -226,6 +396,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               icon={<Settings size={20} className="text-[#6B21A8]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#6B21A8]"
+              accessory="tape"
+              tapeLabel="AMBIENCE"
+              tapeBg="bg-[#F3E8FF]"
+              tapeTextColor="text-[#6B21A8]"
+              stampText="AUDIO"
+              stampColor="border-[#6B21A8] text-[#6B21A8]"
               onClick={() => setShowSettings(true)}
             />
           </div>
@@ -233,21 +409,24 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </div>
 
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}
-      <button
-        type="button"
-        onClick={() => {
-          soundManager.playSfx('click');
-          setShowEndingGallery(true);
-        }}
-        className="absolute right-12 bottom-6 z-30 pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs hover:shadow-sm flat-sheen"
-        title="Buka Ensiklopedia 10 Ending Mahasiswa"
-      >
-        <Trophy size={16} className="text-[#B45309]" />
-        <span>Ending Terbuka:</span>
-        <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-          {archive?.unlockedEndings?.length ?? 0} / 10
-        </span>
-      </button>
+      <div className="absolute right-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click');
+            setShowEndingGallery(true);
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title="Buka Ensiklopedia 10 Ending Mahasiswa"
+        >
+          <Trophy size={16} className="text-[#B45309]" />
+          <span>Ending Terbuka:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {archive?.unlockedEndings?.length ?? 0} / 10
+          </span>
+        </button>
+      </div>
 
       {/* Modal Galeri 10 Ending Mahasiswa */}
       <EndingGalleryModal

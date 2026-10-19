@@ -234,7 +234,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
       {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
-      <div className="absolute bottom-[-120%] left-[30%] md:left-[-170px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
+      <div className="absolute bottom-[-120%] left-[-230px] md:left-[-230px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
         <img
           src="/assets/char/mascot_anna.webp"
           alt="Mascot Anna"
@@ -244,22 +244,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 w-[580px] select-none">
+        <div className="relative z-20 flex flex-col gap-3.5 w-[650px] select-none">
           {/* Game Logo with Gentle Float */}
-          <div className="flex justify-center items-center pb-1 select-none pointer-events-none logo-floating">
+          <div className="flex justify-center items-center pb-2 select-none pointer-events-none logo-floating">
             <img
               src="/assets/logo/logo_jadwalin.webp"
               alt="Jadwal-In! Logo"
-              className="w-[520px] max-w-full drop-shadow-[0_8px_20px_rgba(26,15,10,0.65)] object-contain"
+              className="w-[620px] max-w-full drop-shadow-[0_10px_24px_rgba(26,15,10,0.65)] object-contain"
             />
-          </div>
-
-          {/* Header Label Menu */}
-          <div className="flex items-center gap-2.5 pl-1 mb-0.5">
-            <span className="text-xs font-black tracking-widest text-[#8C6D53] uppercase">
-              AGENDA SEMESTER MAHASISWA
-            </span>
-            <div className="h-0.5 flex-1 bg-[#D4C3A3]" />
           </div>
 
           {/* BARIS 1: Tombol Utama (Persegi Panjang Penuh / Master Academic Planner) */}
@@ -402,6 +394,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               stampColor="border-[#6B21A8] text-[#6B21A8]"
               onClick={() => setShowSettings(true)}
             />
+          </div>
+
+          {/* CTA Banner: 64 Babak, 16 Hari, 1 Semester! */}
+          <div className="flex justify-center items-center pt-2">
+            <div className="relative group">
+              <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10" />
+              <div className="relative flex items-center gap-3 px-6 py-2 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] select-none">
+                <span className="w-2 h-2 rounded-full bg-[#B45309]" />
+                <span className="text-xs font-black tracking-widest text-[#3D2614] uppercase">
+                  64 Babak, 16 Hari, 1 Semester!
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#B45309]" />
+              </div>
+            </div>
           </div>
         </div>
       </div>

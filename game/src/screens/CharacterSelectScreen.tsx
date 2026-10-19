@@ -116,16 +116,16 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 my-auto">
         {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
         <div className="w-[660px] shrink-0 flex flex-col justify-center">
-          <div className="flex items-center justify-between mb-3 px-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black tracking-widest text-[#8C6D53] uppercase">
-                ROSTER MAHASISWA
-              </span>
-              <div className="h-0.5 w-12 bg-[#D4C3A3]" />
+          <div className="flex items-center gap-2 mb-2 px-1">
+            <div className="relative">
+              <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10" />
+              <div className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#FAF6EE] border border-[#CBB59D]">
+                <span className="text-xs font-black tracking-wider text-[#3D2614] uppercase">
+                  Pilih Karaktermu
+                </span>
+              </div>
             </div>
-            <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
-              6 CALON MAHASISWA
-            </span>
+            <div className="h-0.5 flex-1 bg-[#D4C3A3]/60 rounded-full" />
           </div>
 
           {/* Grid Container with padding and gap for pop-out character heads */}

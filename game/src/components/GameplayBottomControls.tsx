@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Coffee, Play, Check } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
 
-interface GameplayBottomControlsProps {
+export interface GameplayBottomControlsProps {
   rerollsLeft: number;
   isTutorialMode: boolean;
   selectedCard: TechniqueData | null;
@@ -17,7 +17,7 @@ interface GameplayBottomControlsProps {
   onToggleRest: () => void;
 }
 
-export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
+const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = ({
   rerollsLeft,
   isTutorialMode,
   selectedCard,
@@ -145,3 +145,5 @@ export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
     </div>
   );
 };
+
+export const GameplayBottomControls = React.memo(GameplayBottomControlsComponent);

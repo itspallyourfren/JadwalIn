@@ -13,7 +13,7 @@ import type { ActiveRunState, CharacterData, TaskId, TaskRunState } from '../dat
 import { getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
 
-interface GameplayTopBarProps {
+export interface GameplayTopBarProps {
   run: ActiveRunState;
   targetTask: TaskRunState | undefined;
   chapter: number;
@@ -26,7 +26,7 @@ interface GameplayTopBarProps {
   onTurnInClick?: (task: TaskRunState) => void;
 }
 
-export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
+const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   run,
   targetTask: _targetTask,
   chapter,
@@ -466,3 +466,5 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
     </div>
   );
 };
+
+export const GameplayTopBar = React.memo(GameplayTopBarComponent);

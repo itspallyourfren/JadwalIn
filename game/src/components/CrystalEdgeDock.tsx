@@ -13,7 +13,7 @@ export interface CrystalEdgeDockProps {
   id?: string;
 }
 
-export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
+const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   onOpenDeck,
   onOpenLog,
   onOpenDossier,
@@ -76,3 +76,5 @@ export const CrystalEdgeDock: React.FC<CrystalEdgeDockProps> = ({
     </div>
   );
 };
+
+export const CrystalEdgeDock = React.memo(CrystalEdgeDockComponent);

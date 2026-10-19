@@ -57,4 +57,44 @@ describe('evaluateViewport engine', () => {
     expect(res.mode).toBe('DESKTOP_READY')
     expect(res.scale).toBeCloseTo(1280 / DESIGN_WIDTH, 4)
   })
+
+  it('adaptively fills 16:10 laptop (1920x1200) with zero black bars', () => {
+    const res = evaluateViewport(1920, 1200)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageWidth).toBe(1920)
+    expect(res.stageHeight).toBe(1200)
+    expect(res.scale).toBe(1)
+    expect(res.stageWidth * res.scale).toBe(1920)
+    expect(res.stageHeight * res.scale).toBe(1200)
+  })
+
+  it('adaptively fills 16:10 MacBook (1440x900) with zero black bars', () => {
+    const res = evaluateViewport(1440, 900)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageWidth).toBe(1920)
+    expect(res.stageHeight).toBe(1200)
+    expect(res.scale).toBe(0.75)
+    expect(res.stageWidth * res.scale).toBe(1440)
+    expect(res.stageHeight * res.scale).toBe(900)
+  })
+
+  it('adaptively fills 16:10 high-DPI laptop (2560x1600) with zero black bars', () => {
+    const res = evaluateViewport(2560, 1600)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageWidth).toBe(1920)
+    expect(res.stageHeight).toBe(1200)
+    expect(res.scale).toBeCloseTo(2560 / 1920, 4)
+    expect(res.stageWidth * res.scale).toBeCloseTo(2560, 2)
+    expect(res.stageHeight * res.scale).toBeCloseTo(1600, 2)
+  })
+
+  it('adaptively fills 21:9 ultra-wide (2560x1080) with zero black bars', () => {
+    const res = evaluateViewport(2560, 1080)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageHeight).toBe(1080)
+    expect(res.stageWidth).toBe(2560)
+    expect(res.scale).toBe(1)
+    expect(res.stageWidth * res.scale).toBe(2560)
+    expect(res.stageHeight * res.scale).toBe(1080)
+  })
 })

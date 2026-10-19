@@ -11,7 +11,7 @@ interface AnimeCardViewProps {
   width?: number;
 }
 
-export const AnimeCardView: React.FC<AnimeCardViewProps> = ({
+const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
   card,
   isPlayable,
   isPlayed,
@@ -23,7 +23,7 @@ export const AnimeCardView: React.FC<AnimeCardViewProps> = ({
   return (
     <div
       style={{ width }}
-      className={`relative aspect-[3/4] select-none rounded-xl overflow-hidden transition-all duration-200 ${
+      className={`relative aspect-[3/4] select-none rounded-xl overflow-hidden transition-[box-shadow,transform] duration-200 ${
         isPlayed
           ? 'ring-2 ring-[var(--color-accent-amber)] shadow-2xl scale-[1.03]'
           : isHovered
@@ -37,7 +37,7 @@ export const AnimeCardView: React.FC<AnimeCardViewProps> = ({
       <img
         src={cardSrc}
         alt={card.name}
-        className={`w-full h-full object-contain pointer-events-none transition-all duration-200 ${
+        className={`w-full h-full object-contain pointer-events-none transition-[filter] duration-200 ${
           isPlayable ? 'brightness-100' : 'brightness-70'
         }`}
         draggable={false}
@@ -61,3 +61,5 @@ export const AnimeCardView: React.FC<AnimeCardViewProps> = ({
     </div>
   );
 };
+
+export const AnimeCardView = React.memo(AnimeCardViewComponent);

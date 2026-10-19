@@ -1,5 +1,5 @@
 // src/screens/GameplayScreen.tsx - PG-03 Core Gameplay Focused Study Desk HUD with Crystal Glass UI
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { soundManager } from '../components/AudioPlayer';
 import { CardFan } from '../components/CardFan';
@@ -49,25 +49,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
 
-  const runRef = useRef(run);
-  const selectedCardIdRef = useRef(selectedCardId);
-  const isRestSelectedRef = useRef(isRestSelected);
-  const isSidebarOpenRef = useRef(isSidebarOpen);
-  const isDeckOpenRef = useRef(isDeckOpen);
-  const isLogOpenRef = useRef(isLogOpen);
-  const isTargetModalOpenRef = useRef(isTargetModalOpen);
-  const turnInTaskTargetRef = useRef(turnInTaskTarget);
-
+  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
-    runRef.current = run;
-    selectedCardIdRef.current = selectedCardId;
-    isRestSelectedRef.current = isRestSelected;
-    isSidebarOpenRef.current = isSidebarOpen;
-    isDeckOpenRef.current = isDeckOpen;
-    isLogOpenRef.current = isLogOpen;
-    isTargetModalOpenRef.current = isTargetModalOpen;
-    turnInTaskTargetRef.current = turnInTaskTarget;
-  }, [run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget]);
+    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
+  });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
   const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
@@ -112,33 +97,34 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       }
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (runRef.current?.lastRestResult) {
+        const s = stateRef.current;
+        if (s.run?.lastRestResult) {
           useGameStore.getState().clearLastRestResult();
           return;
         }
-        if (selectedCardIdRef.current !== null || isRestSelectedRef.current) {
+        if (s.selectedCardId !== null || s.isRestSelected) {
           soundManager.playSfx('click');
           setSelectedCardId(null);
           setIsRestSelected(false);
           return;
         }
-        if (isSidebarOpenRef.current) {
+        if (s.isSidebarOpen) {
           setSidebarOpen(false);
           return;
         }
-        if (isDeckOpenRef.current) {
+        if (s.isDeckOpen) {
           setDeckOpen(false);
           return;
         }
-        if (isLogOpenRef.current) {
+        if (s.isLogOpen) {
           setLogOpen(false);
           return;
         }
-        if (isTargetModalOpenRef.current) {
+        if (s.isTargetModalOpen) {
           setTargetModalOpen(false);
           return;
         }
-        if (turnInTaskTargetRef.current !== null) {
+        if (s.turnInTaskTarget !== null) {
           setTurnInTaskTarget(null);
           return;
         }
@@ -160,7 +146,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isTutorialMode]);
 
   if (!run) return null;
 
@@ -180,32 +166,70 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const inspectedCard =
     (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
 
-  const handleSelectTask = (id: TaskId) => {
+  const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');
     setSelectedTaskIdStore(id);
     setTargetModalOpen(false);
-  };
+  }, [setSelectedTaskIdStore]);
 
-  const handleCloseDraft = () => {
+  const handleOpenSidebar = useCallback(() => setSidebarOpen(true), []);
+  const handleOpenPause = useCallback(() => setPauseOpen(true), []);
+  const handleTurnInClick = useCallback((task: TaskRunState) => setTurnInTaskTarget(task), []);
+
+  const handleOpenDeck = useCallback(() => {
+    setDeckInitialTab('ALL');
+    setDeckOpen(true);
+  }, []);
+  const handleOpenLog = useCallback(() => setLogOpen(true), []);
+  const handleOpenHelp = useCallback(() => startGameplayHelpTour(), []);
+
+  const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
-    if (!run) return;
-    if ([4, 8, 12].includes(run.cycle) && !run.thinningUsed) {
+    const r = stateRef.current.run;
+    if (!r) return;
+    if ([4, 8, 12].includes(r.cycle) && !r.thinningUsed) {
       setTimeout(() => setThinningOpen(true), 200);
     }
-  };
+  }, []);
 
-  const handleCardPlayInitiate = (id: TechniqueId) => {
-    if (!targetTask) {
+  const handleCardPlayInitiate = useCallback((id: TechniqueId) => {
+    const sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
+    if (!sTaskId) {
       setTargetModalOpen(true);
       return;
     }
     soundManager.playSfx('card');
     setSelectedCardId(id);
     setIsRestSelected(false);
-  };
+  }, []);
 
-  // Preview Deltas for TopBar StatGauges
-  const previewDeltas = (() => {
+  const handleCancelCard = useCallback(() => {
+    if (isTutorialMode) return;
+    soundManager.playSfx('click');
+    setSelectedCardId(null);
+  }, [isTutorialMode]);
+
+  const handleReroll = useCallback(() => {
+    if (!isTutorialMode && (stateRef.current.run?.rerollsLeft ?? 0) > 0) {
+      soundManager.playSfx('card');
+      rerollHand();
+    }
+  }, [isTutorialMode, rerollHand]);
+
+  const handleCancelSelection = useCallback(() => {
+    soundManager.playSfx('click');
+    setSelectedCardId(null);
+    setIsRestSelected(false);
+  }, []);
+
+  const handleToggleRest = useCallback(() => {
+    soundManager.playSfx('click');
+    setIsRestSelected((prev) => !prev);
+    setSelectedCardId(null);
+  }, []);
+
+  // Preview Deltas for TopBar StatGauges (Memoized)
+  const previewDeltas = useMemo(() => {
     if (selectedCard) {
       return {
         energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
@@ -213,60 +237,40 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
       };
     }
-    if (isRestSelected) {
-      // Resting restores energy and reduces stress
+    if (isRestSelected && run) {
       return {
         energy: Math.min(3, 10 - run.stats.energy),
         stress: -2,
       };
     }
     return undefined;
-  })();
+  }, [selectedCard, isRestSelected, run?.stats.energy]);
 
   const triggerFloatingNotification = (newItems: Omit<FloatingItem, 'id'>[]) => {
     const timestamp = Date.now();
-    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({
-      ...item,
-      id: `fx-${timestamp}-${idx}`,
-    }));
+    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `fx-${timestamp}-${idx}` }));
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
   };
 
-  const handleExecute = () => {
-    if (selectedCardId && selectedCard) {
+  const handleExecute = useCallback(() => {
+    const s = stateRef.current;
+    if (s.selectedCardId) {
+      const card = (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId);
+      if (!card) return;
       soundManager.playSfx('card');
 
       const items: Omit<FloatingItem, 'id'>[] = [];
-      if (selectedCard.progress > 0) {
-        items.push({ text: `+${selectedCard.progress} Progres`, type: 'progress' });
-      }
-      if (selectedCard.understanding > 0) {
-        items.push({ text: `+${selectedCard.understanding} Pemahaman`, type: 'gain' });
-      }
-      if (selectedCard.energy !== 0) {
-        items.push({
-          text: `${selectedCard.energy > 0 ? '+' : ''}${selectedCard.energy} Energi`,
-          type: selectedCard.energy > 0 ? 'gain' : 'loss',
-        });
-      }
-      if (selectedCard.joy !== 0) {
-        items.push({
-          text: `${selectedCard.joy > 0 ? '+' : ''}${selectedCard.joy} Joy`,
-          type: selectedCard.joy > 0 ? 'gain' : 'loss',
-        });
-      }
-      if (selectedCard.stress !== 0) {
-        items.push({
-          text: `${selectedCard.stress > 0 ? '+' : ''}${selectedCard.stress} Stres`,
-          type: 'stress',
-        });
-      }
+      if (card.progress > 0) items.push({ text: `+${card.progress} Progres`, type: 'progress' });
+      if (card.understanding > 0) items.push({ text: `+${card.understanding} Pemahaman`, type: 'gain' });
+      if (card.energy !== 0) items.push({ text: `${card.energy > 0 ? '+' : ''}${card.energy} Energi`, type: card.energy > 0 ? 'gain' : 'loss' });
+      if (card.joy !== 0) items.push({ text: `${card.joy > 0 ? '+' : ''}${card.joy} Joy`, type: card.joy > 0 ? 'gain' : 'loss' });
+      if (card.stress !== 0) items.push({ text: `${card.stress > 0 ? '+' : ''}${card.stress} Stres`, type: 'stress' });
       if (items.length > 0) triggerFloatingNotification(items);
 
-      executePlayCard(selectedCardId, selectedTaskId ?? undefined);
+      executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined);
       setSelectedCardId(null);
       setHoveredCardId(null);
-    } else if (isRestSelected) {
+    } else if (s.isRestSelected) {
       soundManager.playSfx('rest');
       triggerFloatingNotification([
         { text: '+3 Energi', type: 'gain' },
@@ -281,7 +285,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setSelectedCardId(null);
       setHoveredCardId(null);
     }
-  };
+  }, [advancePhase, executePlayCard, executeQuickRest]);
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-6 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
@@ -329,9 +333,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isTutorialMode={isTutorialMode}
         previewDeltas={previewDeltas}
         onSelectTaskId={handleSelectTask}
-        onOpenSidebar={() => setSidebarOpen(true)}
-        onOpenPause={() => setPauseOpen(true)}
-        onTurnInClick={(task) => setTurnInTaskTarget(task)}
+        onOpenSidebar={handleOpenSidebar}
+        onOpenPause={handleOpenPause}
+        onTurnInClick={handleTurnInClick}
       />
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
@@ -358,11 +362,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
             )}
             onPlayCard={handleCardPlayInitiate}
-            onCancelCard={() => {
-              if (isTutorialMode) return;
-              soundManager.playSfx('click');
-              setSelectedCardId(null);
-            }}
+            onCancelCard={handleCancelCard}
             onHoverCard={setHoveredCardId}
           />
         </div>
@@ -376,23 +376,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             selectedCardId={selectedCardId}
             isRestSelected={isRestSelected}
             isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
-            onReroll={() => {
-              if (!isTutorialMode && run.rerollsLeft > 0) {
-                soundManager.playSfx('card');
-                rerollHand();
-              }
-            }}
+            onReroll={handleReroll}
             onExecute={handleExecute}
-            onCancelSelection={() => {
-              soundManager.playSfx('click');
-              setSelectedCardId(null);
-              setIsRestSelected(false);
-            }}
-            onToggleRest={() => {
-              soundManager.playSfx('click');
-              setIsRestSelected(!isRestSelected);
-              setSelectedCardId(null);
-            }}
+            onCancelSelection={handleCancelSelection}
+            onToggleRest={handleToggleRest}
           />
         </div>
       </div>
@@ -414,14 +401,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       <div className={isTutorialMode ? 'pointer-events-none opacity-30' : ''}>
         <CrystalEdgeDock
           id="tutorial-edge-dock"
-          onOpenDossier={() => setSidebarOpen(true)}
-          onOpenDeck={() => {
-            setDeckInitialTab('ALL');
-            setDeckOpen(true);
-          }}
-          onOpenLog={() => setLogOpen(true)}
-          onOpenHelp={() => startGameplayHelpTour()}
-          onOpenPause={() => setPauseOpen(true)}
+          onOpenDossier={handleOpenSidebar}
+          onOpenDeck={handleOpenDeck}
+          onOpenLog={handleOpenLog}
+          onOpenHelp={handleOpenHelp}
+          onOpenPause={handleOpenPause}
         />
       </div>
 

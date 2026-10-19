@@ -85,6 +85,34 @@
   }
 }
 
+@keyframes floatCrystalSubtle {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--base-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--base-rot, 0deg) + 2deg));
+  }
+}
+
+.crystal-floating {
+  animation: floatCrystalSubtle 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes logoSheenKeyframe {
+  0%, 70% {
+    transform: translate3d(-350px, 0, 0);
+  }
+  100% {
+    transform: translate3d(1450px, 0, 0);
+  }
+}
+
+.logo-sheen-sweep {
+  animation: logoSheenKeyframe 6s ease-in-out infinite;
+  will-change: transform;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-blue-abyss);

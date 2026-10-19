@@ -231,8 +231,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const smoothX = useSpring(mouseX, { damping: 10, stiffness: 100 });
-  const smoothY = useSpring(mouseY, { damping: 10, stiffness: 100 });
+  const smoothX = useSpring(mouseX, { damping: 28, stiffness: 140 });
+  const smoothY = useSpring(mouseY, { damping: 28, stiffness: 140 });
 
   // Parallax layers transform
   const logoX = useTransform(smoothX, [-1, 1], [-6, 6]);
@@ -242,16 +242,24 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const mascotY = useTransform(smoothY, [-1, 1], [-8, 8]);
 
   useEffect(() => {
+    let rafId: number | null = null;
     const handleMouseMove = (e: MouseEvent) => {
-      const { innerWidth, innerHeight } = window;
-      const xNorm = (e.clientX / innerWidth) * 2 - 1;
-      const yNorm = (e.clientY / innerHeight) * 2 - 1;
-      mouseX.set(xNorm);
-      mouseY.set(yNorm);
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        const { innerWidth, innerHeight } = window;
+        const xNorm = (e.clientX / innerWidth) * 2 - 1;
+        const yNorm = (e.clientY / innerHeight) * 2 - 1;
+        mouseX.set(xNorm);
+        mouseY.set(yNorm);
+        rafId = null;
+      });
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [mouseX, mouseY]);
 
   const hasActiveRun =
@@ -276,7 +284,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             className="w-[1300px] drop-shadow-[0_16px_36px_rgba(6,22,56,0.9)]"
           />
 
-          {/* Looping Light Sheen / Kilasan Cahaya (Putih ke Cyan) */}
+          {/* Looping Light Sheen / Kilasan Cahaya (Pure GPU Compositor CSS) */}
           {!shouldReduceMotion && (
             <div
               className="absolute inset-0 pointer-events-none overflow-hidden"
@@ -289,20 +297,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 WebkitMaskRepeat: 'no-repeat',
               }}
             >
-              <motion.div
-                className="absolute inset-y-0 w-80 pointer-events-none mix-blend-screen"
+              <div
+                className="absolute inset-y-0 w-80 pointer-events-none mix-blend-screen logo-sheen-sweep"
                 style={{
                   background:
                     'linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.85) 50%, rgba(90, 220, 255, 0.8) 60%, transparent 90%)',
-                }}
-                animate={{
-                  x: ['-350px', '1450px'],
-                }}
-                transition={{
-                  duration: 1.5,
-                  ease: 'easeInOut',
-                  repeat: Infinity,
-                  repeatDelay: 4.5,
                 }}
               />
             </div>

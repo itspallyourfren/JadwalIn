@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { GlassShape, SHAPE_POINTS, shapeToClipPath } from './GlassPanel';
 
 interface FloatingCrystalConfig {
@@ -137,47 +137,27 @@ function CrystalBackdropComponent({
         />
       </div>
 
-      {/* Lapisan 4: 4 Kristal Geometris Sudut Melayang (Hardware Accelerated & Zero Backdrop-Filter) */}
-      <div className="absolute inset-0">
+      {/* Lapisan 4: 4 Kristal Geometris Sudut Melayang (Pure GPU CSS Compositor & Zero JS RAF) */}
+      <div className="absolute inset-0 pointer-events-none">
         {SEEDED_CRYSTALS.map((crystal) => {
           const points = SHAPE_POINTS[crystal.shape];
           const clipPath = shapeToClipPath(crystal.shape);
 
           return (
-            <motion.div
+            <div
               key={crystal.id}
-              className="absolute transform-gpu"
+              className={`absolute transform-gpu ${shouldReduceMotion ? '' : 'crystal-floating'}`}
               style={{
                 left: crystal.left,
                 top: crystal.top,
                 width: crystal.width,
                 height: crystal.height,
-                willChange: 'transform',
+                transform: `rotate(${crystal.baseRotate}deg)`,
+                ['--base-rot' as string]: `${crystal.baseRotate}deg`,
+                animationDelay: `${crystal.delay}s`,
+                animationDuration: `${crystal.duration}s`,
+                willChange: shouldReduceMotion ? 'auto' : 'transform',
               }}
-              animate={
-                shouldReduceMotion
-                  ? { rotate: crystal.baseRotate }
-                  : {
-                      y: [0, -crystal.yDelta, 0, crystal.yDelta, 0],
-                      rotate: [
-                        crystal.baseRotate,
-                        crystal.baseRotate + crystal.rotDelta,
-                        crystal.baseRotate,
-                        crystal.baseRotate - crystal.rotDelta,
-                        crystal.baseRotate,
-                      ],
-                    }
-              }
-              transition={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      duration: crystal.duration,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                      delay: crystal.delay,
-                    }
-              }
             >
               {/* Sibling Shadow (No blur filter for 60fps) */}
               <div
@@ -205,51 +185,10 @@ function CrystalBackdropComponent({
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-            </motion.div>
+            </div>
           );
         })}
       </div>
-
-      {/* Lapisan 5: Ornamen Blueprint / Penggaris & Pola Grid Halus */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-6 pointer-events-none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <pattern
-            id="blueprint-grid"
-            width="48"
-            height="48"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 48 0 L 0 0 0 48"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="0.8"
-            />
-          </pattern>
-          <pattern
-            id="diagonal-stripes"
-            width="120"
-            height="120"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(45)"
-          >
-            <line
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="120"
-              stroke="#ffffff"
-              strokeWidth="0.6"
-              strokeDasharray="6 14"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#blueprint-grid)" />
-        <rect width="100%" height="100%" fill="url(#diagonal-stripes)" opacity="0.5" />
-      </svg>
 
       {/* Optional custom children */}
       {children}

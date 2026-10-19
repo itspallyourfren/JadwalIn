@@ -1,8 +1,6 @@
 // src/components/StageContainer.tsx - Responsive 16:9 Stage with Desktop Guard
 import React, { useEffect, useState } from 'react';
 import {
-  DESIGN_HEIGHT,
-  DESIGN_WIDTH,
   evaluateViewport,
   type ViewportStatus,
 } from '../engine/viewport';
@@ -22,6 +20,8 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           isTooSmall: false,
           width: 1920,
           height: 1080,
+          stageWidth: 1920,
+          stageHeight: 1080,
         }
   );
 
@@ -131,8 +131,8 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
       <div
         id="game-stage"
         style={{
-          width: `${DESIGN_WIDTH}px`,
-          height: `${DESIGN_HEIGHT}px`,
+          width: `${viewport.stageWidth}px`,
+          height: `${viewport.stageHeight}px`,
           transform: `scale(${viewport.scale}) translateZ(0)`,
           transformOrigin: 'center center',
           willChange: 'transform',

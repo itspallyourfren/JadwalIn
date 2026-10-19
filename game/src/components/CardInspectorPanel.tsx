@@ -32,7 +32,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 16, scale: 0.96 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`w-[540px] max-w-[95vw] rounded-3xl p-6 text-left select-none relative overflow-hidden transition-all duration-200 border-2 ${isLocked
+      className={`w-[540px] max-w-[95vw] rounded-3xl p-6 text-left select-none relative overflow-hidden transition-colors duration-200 border-2 ${isLocked
         ? 'bg-[#0c224a]/95 border-amber-400 shadow-[0_0_30px_rgba(251,191,36,0.3)]'
         : 'bg-[#081836]/95 border-sky-400/40 shadow-2xl'
         }`}

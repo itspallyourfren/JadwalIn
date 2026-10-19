@@ -162,7 +162,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     <>
       <div className="relative z-10 grid grid-cols-2 gap-7 my-2.5 flex-1 min-h-0 items-stretch">
         {/* KOLOM KIRI: 3 Dimensi Regulasi Diri & Kecepatan Kognitif */}
-        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto">
+        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
           <div className="space-y-3">
             {/* Header: Bersih */}
             <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
@@ -289,7 +289,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
         </div>
 
         {/* KOLOM KANAN: Arketipe Prokrastinasi, Top Kartu, Diskusi, & Kode Rapor */}
-        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto">
+        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
           <div className="space-y-3">
             {/* Kartu Arketipe Dominan */}
             <div className="p-3.5 bg-[#F5EFE6] border-2 border-[#8C6D53] rounded-xl space-y-2">

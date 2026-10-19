@@ -75,121 +75,156 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
     });
   }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks]);
 
+  // Tasks Analysis
+  const relevantTasks = useMemo(
+    () => currentRun.activeTasks.filter((t) => t.status !== 'QUEUED'),
+    [currentRun.activeTasks]
+  );
+  const completedTaskCount = relevantTasks.filter((t) => t.status === 'COMPLETED').length;
+  const totalTaskCount = relevantTasks.length;
+  const taTask = relevantTasks.find((t) => t.scale === 'Tugas Akhir');
+  const hasCompletedTA = taTask?.status === 'COMPLETED';
+  const hasClutchTA = Boolean(
+    taTask &&
+    taTask.status !== 'COMPLETED' &&
+    taTask.progress >= 85
+  );
+
   return (
     <div className="relative z-10 grid grid-cols-2 gap-8 my-2.5 flex-1 min-h-0 items-stretch">
       {/* KOLOM KIRI: Transkrip Mata Kuliah & Skor */}
-      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
-        <div className="space-y-4">
-          <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
-            <div>
-              <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
-                KARTU HASIL STUDI (KHS) RESMI
-              </h4>
-              <p className="text-xs text-[#6F5643] font-bold mt-0.5">
-                Jadwal-In University of Arts & Tech
-              </p>
-            </div>
-            <span className="text-[10px] font-black text-[#6F5643] uppercase bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
-              DOC: KHS-2026/S1
-            </span>
-          </div>
-
-          {/* GPA & Score Display Box */}
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3]">
-            <div>
-              <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
-                INDEKS PRESTASI KUMULATIF
-              </span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-5xl font-black tracking-tight text-[#2D6A4F] leading-none">
-                  {currentRun.finalGpa.toFixed(2)}
-                </span>
-                <span className="text-xs text-[#8C6D53] font-black">
-                  / 4.00
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
-                TOTAL SKOR AKADEMIK
-              </span>
-              <div className="flex items-baseline gap-1.5 mt-1">
-                <span className="text-5xl font-black tracking-tight text-[#B45309] leading-none">
-                  {currentRun.finalScore}
-                </span>
-                <span className="text-xs text-[#8C6D53] font-black">
-                  pts
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Course Breakdown Table */}
+      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col shadow-md overflow-hidden">
+        {/* Header KHS */}
+        <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between shrink-0">
           <div>
-            <span className="text-[11px] font-black text-[#6F5643] block mb-2 uppercase tracking-wider">
-              TRANSKRIP NILAI MATA KULIAH:
-            </span>
-            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-              {characterCourses.map((c, idx) => (
-                <div
-                  key={idx}
-                  className="p-3 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between"
-                >
-                  <div className="truncate mr-3">
-                    <h5 className="font-black text-sm text-[#3D2614] truncate">
-                      {c.name}
-                    </h5>
-                    <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6F5643] font-semibold">
-                      <span>{c.grade === 'L' ? `${c.sks} SKS (Bebas / Non-GPA)` : `${c.sks} SKS`}</span>
-                      <span>•</span>
-                      <span>
-                        {c.grade === 'L' ? 'Ekuivalensi Mandiri' : `Pemahaman: ${c.understanding}/120`}
-                      </span>
-                    </div>
-                  </div>
+            <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
+              KARTU HASIL STUDI (KHS) RESMI
+            </h4>
+            <p className="text-xs text-[#6F5643] font-bold mt-0.5">
+              Jadwal-In University of Arts &amp; Tech
+            </p>
+          </div>
+          <span className="text-[10px] font-black text-[#6F5643] uppercase bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
+            DOC: KHS-2026/S1
+          </span>
+        </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div
-                      className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-sm shadow-sm ${
-                        GRADE_COLOR_MAP[c.grade] ?? GRADE_COLOR_MAP.C
-                      }`}
-                    >
-                      {c.grade}
-                    </div>
-                  </div>
-                </div>
-              ))}
+        {/* GPA & Score Display Box */}
+        <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] shrink-0 mt-3.5">
+          <div>
+            <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
+              INDEKS PRESTASI KUMULATIF
+            </span>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="text-5xl font-black tracking-tight text-[#2D6A4F] leading-none">
+                {currentRun.finalGpa.toFixed(2)}
+              </span>
+              <span className="text-xs text-[#8C6D53] font-black">
+                / 4.00
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
+              TOTAL SKOR AKADEMIK
+            </span>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-5xl font-black tracking-tight text-[#B45309] leading-none">
+                {currentRun.finalScore}
+              </span>
+              <span className="text-xs text-[#8C6D53] font-black">
+                pts
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="pt-2 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE]">
+        {/* Course Breakdown Section: Expands dynamically to fill available height without hard cutoff */}
+        <div className="flex-1 min-h-0 flex flex-col mt-3.5">
+          <div className="flex items-center justify-between mb-2 shrink-0">
+            <span className="text-[11px] font-black text-[#6F5643] block uppercase tracking-wider">
+              TRANSKRIP NILAI MATA KULIAH ({characterCourses.length}):
+            </span>
+            <span className="text-xs text-[#8C6D53] font-bold">
+              Bobot Pemahaman &amp; SKS
+            </span>
+          </div>
+
+          <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1.5 custom-scrollbar">
+            {characterCourses.map((c, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between shadow-xs hover:border-[#8C6D53] transition-colors"
+              >
+                <div className="min-w-0 mr-3 flex-1">
+                  <h5 className="font-black text-sm text-[#3D2614] leading-snug">
+                    {c.name}
+                  </h5>
+                  <div className="flex items-center gap-2 mt-1 text-xs text-[#6F5643] font-semibold">
+                    <span className="px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-[11px] font-bold text-[#3D2614]">
+                      {c.grade === 'L' ? `${c.sks} SKS (Bebas / Non-GPA)` : `${c.sks} SKS`}
+                    </span>
+                    <span>•</span>
+                    <span>
+                      {c.grade === 'L' ? 'Ekuivalensi Mandiri' : `Pemahaman: ${c.understanding}/120`}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <div
+                    className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black text-base shadow-sm ${
+                      GRADE_COLOR_MAP[c.grade] ?? GRADE_COLOR_MAP.C
+                    }`}
+                  >
+                    {c.grade}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer Note */}
+        <div className="pt-2.5 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
           *Penilaian menggabungkan pemahaman materi &amp; tugas. Predikat &apos;L&apos; (Lulus Bebas SKS) diberikan pada matkul literasi mandiri tanpa penugasan dan tidak membebani pembagi IPK.
         </div>
       </div>
 
       {/* KOLOM KANAN: Status Ketuntasan Tugas & Skripsi */}
-      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
-        <div className="space-y-4">
-          <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-2.5 text-[#5C3D28]">
-              <GraduationCap size={20} />
-              <h4 className="font-black text-sm tracking-widest uppercase">
-                STATUS KETUNTASAN TUGAS & SKRIPSI
-              </h4>
-            </div>
-            <span className="text-[10px] font-black text-[#6F5643] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
-              {currentRun.activeTasks.filter((t) => t.status === 'COMPLETED').length}/
-              {currentRun.activeTasks.filter((t) => t.status !== 'QUEUED').length} Tuntas
+      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col shadow-md overflow-hidden">
+        {/* Header Task */}
+        <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5 text-[#5C3D28]">
+            <GraduationCap size={20} />
+            <h4 className="font-black text-sm tracking-widest uppercase">
+              STATUS KETUNTASAN TUGAS &amp; SKRIPSI
+            </h4>
+          </div>
+          <span className="text-[10px] font-black text-[#6F5643] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
+            {completedTaskCount}/{totalTaskCount} Tuntas
+          </span>
+        </div>
+
+        {/* Task List Section: Expands dynamically to fill available height */}
+        <div className="flex-1 min-h-0 flex flex-col mt-3.5">
+          <div className="flex items-center justify-between mb-2 shrink-0">
+            <span className="text-[11px] font-black text-[#6F5643] block uppercase tracking-wider">
+              BERKAS PENUGASAN MAHASISWA ({relevantTasks.length}):
+            </span>
+            <span className="text-xs text-[#8C6D53] font-bold">
+              Progres Akhir &amp; Predikat
             </span>
           </div>
 
-          {/* Task List with Progress Bars & Grade Badges */}
-          <div className="max-h-[380px] overflow-y-auto space-y-2 pr-1">
-            {currentRun.activeTasks
-              .filter((t) => t.status !== 'QUEUED')
-              .map((t) => {
+          <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1.5 custom-scrollbar flex flex-col">
+            {relevantTasks.length === 0 ? (
+              <div className="p-8 text-center bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl text-xs text-[#8C6D53] font-semibold">
+                Tidak ada penugasan tambahan terdaftar pada semester ini.
+              </div>
+            ) : (
+              relevantTasks.map((t) => {
                 const isCompleted = t.status === 'COMPLETED';
                 const grade =
                   t.finalGrade ??
@@ -209,10 +244,10 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                 return (
                   <div
                     key={t.id}
-                    className="p-3 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-sm"
+                    className="p-3.5 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-sm shadow-xs hover:border-[#8C6D53] transition-colors shrink-0"
                   >
-                    <div className="truncate mr-3 flex-1">
-                      <div className="flex items-center gap-2 truncate">
+                    <div className="truncate mr-3 flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
                         {isCompleted ? (
                           <CheckCircle
                             size={16}
@@ -229,14 +264,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6F5643] font-semibold">
+                      <div className="flex items-center gap-2 mt-1 text-xs text-[#6F5643] font-semibold">
                         <span>{t.course}</span>
                         <span>•</span>
-                        <span>Skala: {t.scale}</span>
+                        <span className="text-[#8C6D53]">Skala {t.scale}</span>
                       </div>
 
                       {/* Mini Progress Bar */}
-                      <div className="w-full h-1.5 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3] mt-2">
+                      <div className="w-full h-2 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3] mt-2">
                         <div
                           className={`h-full rounded-full transition-all ${
                             isCompleted
@@ -249,11 +284,16 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-xs font-bold text-[#6F5643]">
-                        {t.progress}/{t.targetProgress}
-                      </span>
+                      <div className="text-right">
+                        <span className="text-xs font-bold text-[#6F5643] block">
+                          {t.progress}/{t.targetProgress}
+                        </span>
+                        <span className="text-[10px] text-[#8C6D53] font-black uppercase">
+                          {isCompleted ? 'TUNTAS' : 'BELUM TUNTAS'}
+                        </span>
+                      </div>
                       <div
-                        className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-sm shadow-sm ${
+                        className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black text-base shadow-sm ${
                           GRADE_COLOR_MAP[grade] ?? GRADE_COLOR_MAP.E
                         }`}
                       >
@@ -262,11 +302,42 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
                   </div>
                 );
-              })}
+              })
+            )}
+
+            {/* Semester Task Performance Summary Card: Fills and anchors the column naturally */}
+            {relevantTasks.length > 0 && (
+              <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] space-y-2.5 mt-auto shrink-0">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#8C6D53]">
+                    RINGKASAN BEBAN &amp; KINERJA PENUGASAN
+                  </span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-[#5C3D28]">
+                    {completedTaskCount} Selesai · {totalTaskCount - completedTaskCount} Gugur
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                    <span className="text-[#6F5643] font-bold">Rasio Ketuntasan:</span>
+                    <strong className="text-[#2D6A4F] font-black">
+                      {totalTaskCount > 0 ? Math.round((completedTaskCount / totalTaskCount) * 100) : 0}%
+                    </strong>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                    <span className="text-[#6F5643] font-bold">Status Tugas Akhir:</span>
+                    <strong className={hasCompletedTA ? 'text-[#2D6A4F] font-black' : hasClutchTA ? 'text-[#B45309] font-black' : 'text-[#B91C1C] font-black'}>
+                      {hasCompletedTA ? 'Tuntas 100%' : hasClutchTA ? '85% Clutch' : taTask ? `${taTask.progress}/${taTask.targetProgress}` : 'Non-Skripsi'}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="pt-2 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE]">
+        {/* Footer Note */}
+        <div className="pt-2.5 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
           *Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.
         </div>
       </div>

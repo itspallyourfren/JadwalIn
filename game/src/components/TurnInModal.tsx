@@ -47,27 +47,27 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             shape="cutBoth"
             tone="glass-strong"
             className={`border-2 ${
-              isReady ? 'border-emerald-400/80 shadow-[0_0_45px_rgba(52,211,153,0.4)]' : 'border-rose-400/80 shadow-[0_0_45px_rgba(244,63,94,0.4)]'
+              isReady ? 'border-[var(--color-understanding)]' : 'border-[var(--color-stress)]'
             }`}
-            innerClassName="p-7 flex flex-col gap-5 text-white"
+            innerClassName="p-7 flex flex-col gap-5 text-[var(--color-coffee-roast)]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/15">
+            <div className="flex items-center justify-between pb-4 border-b border-[var(--color-coffee-umber)]/20">
               <div className="flex items-center gap-3.5">
                 {isReady ? (
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-300 shrink-0">
-                    <CheckCircle2 size={24} />
+                  <div className="w-11 h-11 rounded-xl bg-[var(--color-understanding)]/15 border border-[var(--color-understanding)]/40 flex items-center justify-center text-[var(--color-understanding)] shrink-0">
+                    <CheckCircle2 size={22} />
                   </div>
                 ) : (
-                  <div className="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-400 flex items-center justify-center text-rose-300 shrink-0">
-                    <AlertTriangle size={24} />
+                  <div className="w-11 h-11 rounded-xl bg-[var(--color-stress)]/15 border border-[var(--color-stress)]/40 flex items-center justify-center text-[var(--color-stress)] shrink-0">
+                    <AlertTriangle size={22} />
                   </div>
                 )}
                 <div>
-                  <h3 className="font-black text-xl tracking-wide text-white uppercase">
-                    {isReady ? 'Konfirmasi Pengumpulan Tugas' : 'Peringatan: Kumpulkan Tugas Belum Selesai?'}
+                  <h3 className="font-black text-xl tracking-wide text-[var(--color-coffee-roast)] uppercase">
+                    {isReady ? 'Konfirmasi Pengumpulan Tugas' : 'Peringatan: Kumpulkan Belum Selesai?'}
                   </h3>
-                  <span className="text-sm font-bold text-sky-200/90 mt-0.5 block">
+                  <span className="text-xs font-bold text-[var(--color-coffee-umber)] mt-0.5 block">
                     {task.course} · Skala {task.scale}
                   </span>
                 </div>
@@ -75,36 +75,34 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
               {!isTutorialMode && (
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-lg hover:bg-white/10 text-white/60 hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] border border-[var(--color-coffee-umber)]/20 transition-colors cursor-pointer"
                 >
-                  <X size={20} />
+                  <X size={18} />
                 </button>
               )}
             </div>
 
             {/* Task Card Info */}
-            <div className={`p-5 rounded-xl border ${
-              isReady ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-rose-950/40 border-rose-500/40'
-            }`}>
-              <div className="flex justify-between items-start mb-3">
-                <span className="font-extrabold text-lg text-white">{task.name}</span>
-                <span className={`text-sm font-black uppercase px-3 py-1 rounded ${
-                  isReady ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50' : 'bg-rose-500/25 text-rose-300 border border-rose-400/50'
+            <div className="p-4 rounded-xl border border-[var(--color-coffee-umber)]/25 bg-[var(--color-paper-card)]">
+              <div className="flex justify-between items-start mb-2.5">
+                <span className="font-black text-base text-[var(--color-coffee-roast)]">{task.name}</span>
+                <span className={`text-xs font-black uppercase px-2.5 py-1 rounded border ${
+                  isReady ? 'bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30' : 'bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30'
                 }`}>
                   {isReady ? (isClutch ? '85% Clutch' : '100% Selesai') : `${percent}% Selesai`}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-sm pt-3 border-t border-white/10">
+              <div className="grid grid-cols-2 gap-3 text-xs pt-2.5 border-t border-[var(--color-coffee-umber)]/15">
                 <div>
-                  <span className="text-sm text-white/70 block font-bold">Progres Pengerjaan</span>
-                  <span className="font-extrabold text-white text-lg">
+                  <span className="text-[var(--color-coffee-umber)] block font-bold">Progres Pengerjaan</span>
+                  <span className="font-black text-[var(--color-coffee-roast)] text-base">
                     {task.progress} / {task.targetProgress} ({percent}%)
                   </span>
                 </div>
                 <div>
-                  <span className="text-sm text-white/70 block font-bold">Pemahaman Matkul Saat Ini</span>
-                  <span className="font-extrabold text-sky-300 text-lg">
+                  <span className="text-[var(--color-coffee-umber)] block font-bold">Pemahaman Matkul Saat Ini</span>
+                  <span className="font-black text-[var(--color-understanding)] text-base">
                     {currentUnderstanding} Poin
                   </span>
                 </div>
@@ -112,39 +110,36 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             </div>
 
             {/* Detailed Explanation */}
-            <div className="text-sm leading-relaxed text-white/85">
+            <div className="text-xs leading-relaxed text-[var(--color-coffee-umber)]">
               {isReady ? (
                 <p>
-                  Tugas ini telah memenuhi syarat dan siap diserahkan ke dosen. Setelah dikumpulkan,{' '}
-                  <strong className="text-emerald-300">progres dan poin pemahaman tugas akan dikunci</strong>.
+                  Tugas ini telah memenuhi syarat dan siap diserahkan ke dosen.{' '}
+                  <strong className="text-[var(--color-coffee-roast)] font-black">Progres dan poin pemahaman tugas akan dikunci</strong>.
                   Nilai akhir (Grade) akan dievaluasi saat masa ujian akhir semester.
                 </p>
               ) : (
-                <div className="space-y-2 text-rose-200">
-                  <p className="font-bold text-base">
-                    PERINGATAN: Tugas ini belum selesai! Jika dikumpulkan sekarang:
+                <div className="space-y-1.5 p-3 rounded-xl bg-[var(--color-stress)]/10 border border-[var(--color-stress)]/25 text-[var(--color-coffee-roast)]">
+                  <p className="font-black text-xs text-[var(--color-stress)] uppercase">
+                    Peringatan: Tugas ini belum selesai! Jika dikumpulkan sekarang:
                   </p>
-                  <ul className="list-disc list-inside text-sm space-y-1 text-rose-300/90 pl-1">
-                    <li>Tugas akan berstatus <strong className="text-rose-400">DITOLAK / INVALID</strong>.</li>
-                    <li>Nilai tugas ini otomatis menjadi <strong className="text-rose-400">E (0.0)</strong>.</li>
+                  <ul className="list-disc list-inside text-xs space-y-0.5 text-[var(--color-coffee-umber)] pl-1">
+                    <li>Tugas akan berstatus <strong className="text-[var(--color-stress)]">Ditolak / Invalid</strong>.</li>
+                    <li>Nilai tugas ini otomatis menjadi <strong className="text-[var(--color-stress)]">E (0.0)</strong>.</li>
                     <li>Kamu tidak dapat mengerjakan atau memperbaiki tugas ini lagi.</li>
                   </ul>
-                  <p className="text-sm text-white/70 pt-1 italic">
-                    Gunakan opsi ini hanya jika kamu terpaksa melepas tugas untuk mengurangi beban mental.
-                  </p>
                 </div>
               )}
             </div>
 
             {/* Actions */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--color-coffee-umber)]/20">
               {!isTutorialMode && (
                 <button
                   onClick={() => {
                     soundManager.playSfx('click');
                     onClose();
                   }}
-                  className="px-5 py-3 text-sm font-black uppercase tracking-wider text-white/70 hover:text-white rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
@@ -157,20 +152,20 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                   onConfirm(task.id);
                   onClose();
                 }}
-                className={`px-7 py-3 text-sm font-black uppercase tracking-wider rounded-xl flex items-center gap-2 shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer ${
+                className={`relative overflow-hidden px-6 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer transition-colors flat-sheen ${
                   isReady
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-emerald-500/25'
-                    : 'bg-gradient-to-r from-rose-600 to-red-500 hover:from-rose-500 hover:to-red-400 text-white shadow-rose-600/35'
+                    ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white'
+                    : 'bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white'
                 }`}
               >
                 {isReady ? (
                   <>
-                    <Sparkles size={16} />
+                    <Sparkles size={15} />
                     <span>Kumpulkan Tugas</span>
                   </>
                 ) : (
                   <>
-                    <AlertTriangle size={16} />
+                    <AlertTriangle size={15} />
                     <span>Tetap Kumpulkan (Ditolak)</span>
                   </>
                 )}

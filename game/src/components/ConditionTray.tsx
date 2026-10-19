@@ -10,7 +10,6 @@ import {
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
-import { GlassPanel } from './GlassPanel';
 import type { ConditionState } from '../data/types';
 
 interface ConditionTrayProps {
@@ -30,45 +29,45 @@ interface ConditionMeta {
 const CONDITION_META: Record<string, ConditionMeta> = {
   theZone: {
     title: 'The Zone',
-    desc: 'Fokus tinggi: Bonus +4 Progres dan biaya Energi berkurang 1 poin per aksi.',
+    desc: 'Fokus tinggi: +4 Progres & konsumsi Energi berkurang 1 pt per aksi.',
     type: 'BUFF',
     icon: Zap,
-    colorClass: 'text-[var(--color-energy)] border-[var(--color-energy)]/40 bg-[var(--color-energy)]/15',
+    colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
   },
   adrenalineRush: {
     title: 'Adrenaline Rush',
-    desc: 'Deadline mendesak: Progres pengerjaan 2x lipat di babak Malam & kebal kantuk (Pagi esoknya Stres +4, Energi = 1).',
+    desc: 'Malam: Progres 2x lipat & kebal kantuk (Pagi: Stres +4, Energi = 1).',
     type: 'BUFF',
     icon: Flame,
-    colorClass: 'text-[var(--color-accent-amber)] border-[var(--color-accent-amber)]/40 bg-[var(--color-accent-amber)]/15',
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   calmNoon: {
     title: 'Calm Noon',
-    desc: 'Ketenangan siang: -5 Stres & +2 Joy seketika, bonus +6 Progres ke 2 tugas acak di babak Malam.',
+    desc: 'Siang: -5 Stres & +2 Joy, +6 Progres ke 2 tugas acak saat Malam.',
     type: 'BUFF',
     icon: Sun,
-    colorClass: 'text-[var(--color-joy)] border-[var(--color-joy)]/40 bg-[var(--color-joy)]/15',
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   chronicBurnout: {
     title: 'Burnout Kronis',
     desc: 'Beban mental ekstrem: Batas maksimal Energi terkunci di 5 poin.',
     type: 'DEBUFF',
     icon: Flame,
-    colorClass: 'text-[var(--color-stress)] border-[var(--color-stress)]/40 bg-[var(--color-stress)]/15',
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   sleepDebt: {
     title: 'Sleep Debt',
-    desc: 'Kurang tidur: Energi pagi tidak pulih maksimal (-2 penalti energi).',
+    desc: 'Kurang tidur: Energi pagi terpotong -2 poin.',
     type: 'DEBUFF',
     icon: Moon,
-    colorClass: 'text-[var(--color-blue-sky)] border-[var(--color-blue-sky)]/40 bg-[var(--color-blue-sky)]/15',
+    colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
   },
   taskFreeze: {
     title: 'Task Freeze',
-    desc: 'Stres tinggi: Tidak dapat memainkan teknik berbiaya energi > 5.',
+    desc: 'Stres tinggi: Tidak dapat memainkan teknik dengan biaya Energi > 5.',
     type: 'DEBUFF',
     icon: Snowflake,
-    colorClass: 'text-[var(--color-blue-ice)] border-[var(--color-blue-ice)]/40 bg-[var(--color-blue-ice)]/15',
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
 };
 
@@ -86,7 +85,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: 'Efek aktif pada karakter.',
         type: 'BUFF' as const,
         icon: Sparkles,
-        colorClass: 'text-[var(--color-ink)] border-white/20 bg-white/10',
+        colorClass: 'text-[var(--color-ink)] border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)]',
       };
       return {
         key: c.key,
@@ -107,7 +106,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: `Akumulasi tugas aktif (${mentalBurden}/6): Konsumsi energi meningkat jika beban mental melebihi 6.`,
         type: 'DEBUFF' as const,
         icon: Brain,
-        colorClass: 'text-[var(--color-burden)] border-[var(--color-burden)]/40 bg-[var(--color-burden)]/15',
+        colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
       },
     });
   }
@@ -122,7 +121,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: 'Pasif: Progres pengerjaan kartu meningkat 1.5x lipat saat babak Malam.',
         type: 'BUFF' as const,
         icon: Moon,
-        colorClass: 'text-[var(--color-blue-sky)] border-[var(--color-blue-sky)]/40 bg-[var(--color-blue-sky)]/15',
+        colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
       },
     });
   }
@@ -139,43 +138,38 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
             key={item.key}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey(null)}
-            className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-110 ${item.meta.colorClass}`}
+            className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}
           >
             <Icon size={20} />
 
             {item.turns > 0 && (
-              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-black/90 border border-white/20 rounded-full text-[10px] font-black text-[var(--color-accent-amber)] leading-none">
+              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[var(--color-coffee-dark)] border border-[var(--color-paper-cream)] rounded-full text-[10px] font-black text-[var(--color-paper-cream)] leading-none">
                 {item.turns}
               </span>
             )}
 
-            {/* GlassPanel Popover Tooltip (Appears to the LEFT of cursor/icon with z-50) */}
+            {/* Flat Paper Popover Tooltip */}
             {hoveredKey === item.key && (
               <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-80 pointer-events-none text-left select-none">
-                <GlassPanel
-                  shape="cutTR"
-                  tone="glass-strong"
-                  className="w-full shadow-2xl border border-sky-400/40"
-                  innerClassName="p-4 space-y-2"
-                >
-                  <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
-                    <span className="font-black text-sm text-white">
+                <div className="w-full bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5">
+                    <span className="font-black text-sm text-[var(--color-ink)]">
                       {item.meta.title}
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded text-xs font-black tracking-wider uppercase ${
                         item.meta.type === 'BUFF'
-                          ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-300'
-                          : 'bg-rose-500/25 border border-rose-400/50 text-rose-300'
+                          ? 'bg-emerald-100 border border-emerald-300 text-emerald-800'
+                          : 'bg-rose-100 border border-rose-300 text-rose-800'
                       }`}
                     >
                       {item.meta.type}
                     </span>
                   </div>
-                  <p className="text-xs text-sky-100 font-medium leading-relaxed">
+                  <p className="text-xs text-[var(--color-ink-muted)] font-medium leading-relaxed">
                     {item.meta.desc}
                   </p>
-                </GlassPanel>
+                </div>
               </div>
             )}
           </div>

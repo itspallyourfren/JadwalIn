@@ -52,25 +52,25 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full h-full shadow-[0_25px_60px_rgba(3,10,28,0.95)]"
-          innerClassName="p-7 flex flex-col gap-4 max-h-[92vh]"
+          className="w-full h-full"
+          innerClassName="p-7 flex flex-col gap-4 max-h-[92vh] text-[var(--color-coffee-roast)]"
         >
           {/* Header Bar */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                <BookOpen size={24} />
+              <div className="p-2.5 rounded-xl bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
+                <BookOpen size={22} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-white/10 text-cyan-300 border border-cyan-400/20">
+                  <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded-md bg-[var(--color-peanut-tan)]/40 text-[var(--color-coffee-roast)] border border-[var(--color-coffee-umber)]/25">
                     {technique.id}
                   </span>
-                  <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                  <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded-md bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
                     {technique.category}
                   </span>
                 </div>
-                <h2 className="text-2xl font-black text-white mt-1">
+                <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-1">
                   {technique.name}
                 </h2>
               </div>
@@ -78,74 +78,74 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
 
             {/* Navigation & Controls */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 bg-black/40 border border-white/10 rounded-xl p-1">
+              <div className="flex items-center gap-1.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-xl p-1">
                 <button
                   type="button"
                   onClick={onPrev}
-                  className="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                  className="p-1.5 rounded-lg hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-roast)] transition-colors cursor-pointer flex items-center gap-1 text-xs font-black"
                   title="Kartu Sebelumnya (Panah Kiri)"
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={16} />
                   <span className="hidden sm:inline">Prev</span>
                 </button>
-                <span className="px-2 text-xs font-black text-amber-300 tracking-wider">
+                <span className="px-2 text-xs font-black text-[var(--color-coffee-roast)] tracking-wider">
                   {currentIndex + 1} / {totalCount}
                 </span>
                 <button
                   type="button"
                   onClick={onNext}
-                  className="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition-all cursor-pointer flex items-center gap-1 text-xs font-bold"
+                  className="p-1.5 rounded-lg hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-roast)] transition-colors cursor-pointer flex items-center gap-1 text-xs font-black"
                   title="Kartu Berikutnya (Panah Kanan)"
                 >
                   <span className="hidden sm:inline">Next</span>
-                  <ChevronRight size={18} />
+                  <ChevronRight size={16} />
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-white transition-colors cursor-pointer border border-transparent hover:border-white/10"
+                className="p-1.5 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] border border-[var(--color-coffee-umber)]/20 transition-colors cursor-pointer"
                 title="Tutup (Esc)"
               >
-                <X size={24} />
+                <X size={18} />
               </button>
             </div>
           </div>
 
           {/* Body Content: 2-Column Split */}
-          <div className="flex-1 overflow-hidden flex gap-7">
+          <div className="flex-1 overflow-hidden flex gap-6">
             {/* Left Column: Visual Card & Origin Card */}
-            <div className="w-[330px] shrink-0 flex flex-col gap-3.5">
-              <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-black/40 relative group">
+            <div className="w-[310px] shrink-0 flex flex-col gap-3">
+              <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-umber)]/25 bg-white relative">
                 <img
                   src={cardImg}
                   alt={technique.name}
-                  className="w-full h-full object-contain filter brightness-105"
+                  className="w-full h-full object-contain"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-center">
-                  <span className="text-xs font-bold text-slate-300 tracking-wide">
-                    Teknik Orisinal #{technique.id}
+                <div className="absolute inset-x-0 bottom-0 p-2 bg-[var(--color-coffee-roast)]/90 text-center">
+                  <span className="text-xs font-bold text-white tracking-wide">
+                    Teknik #{technique.id}
                   </span>
                 </div>
               </div>
 
               {/* Creator & Literature Box */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-black uppercase text-amber-300 tracking-wider">
-                  <User size={15} />
+              <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-3.5 space-y-2">
+                <div className="flex items-center gap-1.5 text-xs font-black uppercase text-[var(--color-burden)] tracking-wider">
+                  <User size={14} />
                   <span>Pencetus & Referensi</span>
                 </div>
 
                 <div>
-                  <span className="text-xs text-[var(--color-ink-muted)] block font-medium">Tokoh / Penemu</span>
-                  <span className="text-sm font-black text-white">{technique.creator}</span>
-                  <span className="text-xs text-sky-300 block font-bold mt-0.5">({technique.originYear})</span>
+                  <span className="text-xs text-[var(--color-coffee-umber)] block font-medium">Tokoh / Penemu</span>
+                  <span className="text-sm font-black text-[var(--color-coffee-roast)]">{technique.creator}</span>
+                  <span className="text-xs text-[var(--color-coffee-umber)] block font-bold mt-0.5">({technique.originYear})</span>
                 </div>
 
-                <div className="border-t border-white/10 pt-2">
-                  <span className="text-xs text-[var(--color-ink-muted)] block font-medium">Karya / Publikasi</span>
-                  <span className="text-xs font-bold text-slate-200 italic leading-snug block">
+                <div className="border-t border-[var(--color-coffee-umber)]/15 pt-2">
+                  <span className="text-xs text-[var(--color-coffee-umber)] block font-medium">Karya / Publikasi</span>
+                  <span className="text-xs font-bold text-[var(--color-coffee-roast)] italic leading-snug block">
                     {technique.sourceBookOrPaper}
                   </span>
                 </div>
@@ -153,55 +153,55 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
             </div>
 
             {/* Right Column: Deep Explanation Scrollable Panel */}
-            <div className="flex-1 overflow-y-auto pr-3 space-y-4 max-h-[70vh]">
+            <div className="flex-1 overflow-y-auto pr-2 space-y-3 max-h-[70vh]">
               {/* Section 1: Real-World Definition */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 space-y-2">
-                <div className="flex items-center gap-2 text-sky-300">
-                  <BookOpen size={18} />
-                  <h3 className="text-sm font-black uppercase tracking-wider">
+              <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 rounded-2xl p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-[var(--color-burden)]">
+                  <BookOpen size={16} />
+                  <h3 className="text-xs font-black uppercase tracking-wider">
                     Definisi Asli di Dunia Nyata
                   </h3>
                 </div>
-                <p className="text-base text-slate-100 font-medium leading-relaxed">
+                <p className="text-sm text-[var(--color-coffee-roast)] font-medium leading-relaxed">
                   {technique.realDefinition}
                 </p>
               </div>
 
               {/* Section 2: Cognitive Mechanism */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 space-y-2">
-                <div className="flex items-center gap-2 text-emerald-300">
-                  <Brain size={18} />
-                  <h3 className="text-sm font-black uppercase tracking-wider">
+              <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 rounded-2xl p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-[var(--color-understanding)]">
+                  <Brain size={16} />
+                  <h3 className="text-xs font-black uppercase tracking-wider">
                     Mekanisme Sains & Psikologi Kognitif
                   </h3>
                 </div>
-                <p className="text-base text-slate-200 font-normal leading-relaxed">
+                <p className="text-sm text-[var(--color-coffee-roast)] font-normal leading-relaxed">
                   {technique.cognitiveMechanism}
                 </p>
               </div>
 
               {/* Section 3: Practical Student Application */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 space-y-2">
-                <div className="flex items-center gap-2 text-amber-300">
-                  <GraduationCap size={18} />
-                  <h3 className="text-sm font-black uppercase tracking-wider">
+              <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 rounded-2xl p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-[var(--color-coffee-roast)]">
+                  <GraduationCap size={16} />
+                  <h3 className="text-xs font-black uppercase tracking-wider">
                     Penerapan Praktis Mahasiswa
                   </h3>
                 </div>
-                <p className="text-base text-amber-100/90 font-medium leading-relaxed bg-amber-400/10 p-3.5 rounded-xl border border-amber-400/20">
+                <p className="text-sm text-[var(--color-coffee-roast)] font-medium leading-relaxed bg-[var(--color-paper-light)] p-3 rounded-xl border border-[var(--color-coffee-umber)]/15">
                   {technique.practicalApplication}
                 </p>
               </div>
 
               {/* Section 4: Game Adaptation Context */}
-              <div className="bg-cyan-950/30 border border-cyan-400/25 rounded-2xl p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-cyan-300">
-                  <Gamepad2 size={17} />
+              <div className="bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/25 rounded-2xl p-3.5 space-y-1">
+                <div className="flex items-center gap-2 text-[var(--color-coffee-roast)]">
+                  <Gamepad2 size={15} />
                   <h3 className="text-xs font-black uppercase tracking-wider">
                     Adaptasi Mekanik di Jadwal-In!
                   </h3>
                 </div>
-                <p className="text-sm text-cyan-100/90 font-medium leading-relaxed">
+                <p className="text-xs text-[var(--color-coffee-roast)] font-medium leading-relaxed">
                   {technique.gameplayContext}
                 </p>
               </div>

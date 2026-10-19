@@ -1,81 +1,4 @@
 import React, { memo } from 'react';
-import { useReducedMotion } from 'framer-motion';
-import { GlassShape, SHAPE_POINTS, shapeToClipPath } from './GlassPanel';
-
-interface FloatingCrystalConfig {
-  id: number;
-  shape: GlassShape;
-  left: string;
-  top: string;
-  width: number;
-  height: number;
-  baseRotate: number;
-  duration: number;
-  delay: number;
-  yDelta: number;
-  rotDelta: number;
-  parallaxFactor: number;
-}
-
-// 4 subtle crystals placed strictly at far edges/corners to keep main desk/viewing area clear
-const SEEDED_CRYSTALS: FloatingCrystalConfig[] = [
-  {
-    id: 1,
-    shape: 'hexagon',
-    left: '2%',
-    top: '5%',
-    width: 110,
-    height: 95,
-    baseRotate: -15,
-    duration: 8.5,
-    delay: 0,
-    yDelta: 8,
-    rotDelta: 4,
-    parallaxFactor: 0.02,
-  },
-  {
-    id: 2,
-    shape: 'cutTR',
-    left: '88%',
-    top: '6%',
-    width: 120,
-    height: 90,
-    baseRotate: 18,
-    duration: 9.0,
-    delay: 1.5,
-    yDelta: 9,
-    rotDelta: -4,
-    parallaxFactor: 0.025,
-  },
-  {
-    id: 3,
-    shape: 'cutBoth',
-    left: '2%',
-    top: '84%',
-    width: 95,
-    height: 80,
-    baseRotate: -8,
-    duration: 7.5,
-    delay: 0.8,
-    yDelta: 7,
-    rotDelta: 3,
-    parallaxFactor: 0.03,
-  },
-  {
-    id: 4,
-    shape: 'diamond',
-    left: '90%',
-    top: '82%',
-    width: 85,
-    height: 95,
-    baseRotate: 25,
-    duration: 8.0,
-    delay: 2.1,
-    yDelta: 8,
-    rotDelta: -5,
-    parallaxFactor: 0.03,
-  },
-];
 
 export interface CrystalBackdropProps {
   src?: string;
@@ -84,16 +7,14 @@ export interface CrystalBackdropProps {
   children?: React.ReactNode;
 }
 
-function CrystalBackdropComponent({
+function NotebookBackdropComponent({
   src,
   srcClassName = '',
   children,
 }: CrystalBackdropProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <div className="absolute inset-0 -z-0 pointer-events-none overflow-hidden select-none">
-      {/* Lapisan 1: Art Latar */}
+    <div className="absolute inset-0 -z-0 pointer-events-none overflow-hidden select-none bg-[var(--color-coffee-dark)]">
+      {/* Lapisan 1: Art Latar Gambar Asli */}
       {src && (
         <img
           src={src}
@@ -103,92 +24,8 @@ function CrystalBackdropComponent({
         />
       )}
 
-      {/* Lapisan 2: Color grading biru kristal jernih (menjaga kehangatan art latar) */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(160deg, rgba(11, 44, 120, 0.35) 0%, rgba(31, 95, 255, 0.15) 50%, rgba(6, 22, 56, 0.45) 100%)',
-        }}
-      />
-
-      {/* Lapisan 3: Blob cahaya tergradasi halus (Biru-langit, Oranye-kuning, Biru-core) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Blob Biru-langit top-left */}
-        <div
-          className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(144, 194, 255, 0.22) 0%, rgba(144, 194, 255, 0) 70%)',
-          }}
-        />
-        {/* Blob Oranye-kuning bottom-right */}
-        <div
-          className="absolute -bottom-[15%] -right-[10%] w-[600px] h-[600px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(255, 179, 71, 0.20) 0%, rgba(255, 179, 71, 0) 70%)',
-          }}
-        />
-        {/* Blob Biru-core tengah-kanan */}
-        <div
-          className="absolute top-[35%] right-[20%] w-[450px] h-[450px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(31, 95, 255, 0.16) 0%, rgba(31, 95, 255, 0) 70%)',
-          }}
-        />
-      </div>
-
-      {/* Lapisan 4: 4 Kristal Geometris Sudut Melayang (Pure GPU CSS Compositor & Zero JS RAF) */}
-      <div className="absolute inset-0 pointer-events-none">
-        {SEEDED_CRYSTALS.map((crystal) => {
-          const points = SHAPE_POINTS[crystal.shape];
-          const clipPath = shapeToClipPath(crystal.shape);
-
-          return (
-            <div
-              key={crystal.id}
-              className={`absolute transform-gpu ${shouldReduceMotion ? '' : 'crystal-floating'}`}
-              style={{
-                left: crystal.left,
-                top: crystal.top,
-                width: crystal.width,
-                height: crystal.height,
-                transform: `rotate(${crystal.baseRotate}deg)`,
-                ['--base-rot' as string]: `${crystal.baseRotate}deg`,
-                animationDelay: `${crystal.delay}s`,
-                animationDuration: `${crystal.duration}s`,
-                willChange: shouldReduceMotion ? 'auto' : 'transform',
-              }}
-            >
-              {/* Sibling Shadow (No blur filter for 60fps) */}
-              <div
-                className="absolute inset-0 translate-y-1 bg-[var(--color-blue-abyss)]/20 -z-10"
-                style={{ clipPath }}
-              />
-
-              {/* Crystal Glass Body (Crisp Translucent Gradient without backdrop-filter) */}
-              <div
-                className="relative w-full h-full bg-gradient-to-br from-white/20 via-[var(--color-blue-sky)]/12 to-white/5 border border-white/25"
-                style={{ clipPath }}
-              />
-
-              {/* Crystal Edge SVG Stroke */}
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              >
-                <polygon
-                  points={points}
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.25)"
-                  strokeWidth="0.9"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </div>
-          );
-        })}
-      </div>
+      {/* Lapisan 2: Flat Warm Earth Scrim (Memberikan kejelasan dan keterbacaan teks tanpa blur) */}
+      <div className="absolute inset-0 bg-[var(--color-coffee-dark)]/35 pointer-events-none" />
 
       {/* Optional custom children */}
       {children}
@@ -196,4 +33,5 @@ function CrystalBackdropComponent({
   );
 }
 
-export const CrystalBackdrop = memo(CrystalBackdropComponent);
+export const CrystalBackdrop = memo(NotebookBackdropComponent);
+export const NotebookBackdrop = CrystalBackdrop;

@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 export type GlassShape =
   | 'rect'
@@ -13,7 +13,7 @@ export type GlassShape =
 
 export interface GlassPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   shape?: GlassShape;
-  tone?: 'glass' | 'glass-strong' | 'glass-accent' | 'glass-primary';
+  tone?: 'glass' | 'glass-strong' | 'glass-accent' | 'glass-primary' | 'paper';
   children?: React.ReactNode;
   innerClassName?: string;
   shadowOffset?: string;
@@ -50,27 +50,43 @@ export function GlassPanel({
   tone = 'glass',
   className = '',
   innerClassName = '',
-  shadowOffset = 'translate-y-2',
+  shadowOffset = '',
   strokeColor,
   children,
   ...rest
 }: GlassPanelProps) {
-  const uniqueId = useId().replace(/:/g, '');
-  const gradId = `glass-edge-${uniqueId}`;
   const points = SHAPE_POINTS[shape];
   const clipPath = shapeToClipPath(shape);
 
+  // Flat filled solid colors (School Notebook & Stationery)
+  const getToneClass = () => {
+    switch (tone) {
+      case 'glass-strong':
+        return 'bg-[var(--color-paper-warm)] text-[var(--color-ink)]';
+      case 'glass-accent':
+        return 'bg-[var(--color-peanut-tan)] text-[var(--color-coffee-dark)]';
+      case 'glass-primary':
+        return 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)]';
+      case 'paper':
+        return 'bg-[var(--color-paper-white)] text-[var(--color-ink)]';
+      case 'glass':
+      default:
+        return 'bg-[var(--color-paper-cream)] text-[var(--color-ink)]';
+    }
+  };
+
+  const defaultStroke =
+    tone === 'glass-primary'
+      ? 'var(--color-coffee-umber)'
+      : tone === 'glass-accent'
+      ? 'var(--color-coffee-umber)'
+      : 'var(--color-coffee-roast)';
+
   return (
     <div className={`relative ${className}`} {...rest}>
-      {/* Sibling Shadow Layer: crisp blue-abyss shadow */}
+      {/* Flat Paper Sheet Body */}
       <div
-        className={`absolute inset-0 ${shadowOffset} bg-[var(--color-blue-abyss)]/35 -z-10 pointer-events-none`}
-        style={{ clipPath }}
-      />
-
-      {/* Glass Body with Backdrop Filter (Clipped to Polygon) */}
-      <div
-        className={`absolute inset-0 ${tone} pointer-events-none`}
+        className={`absolute inset-0 ${getToneClass()} pointer-events-none transition-colors duration-150`}
         style={{ clipPath }}
       />
 
@@ -79,43 +95,23 @@ export function GlassPanel({
         {children}
       </div>
 
-      {/* Crisp Crystal Edge SVG Overlay */}
+      {/* Clean Flat Solid Edge Line */}
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
       >
-        <defs>
-          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            {tone === 'glass-primary' ? (
-              <>
-                <stop offset="0%" stopColor="rgba(255, 255, 255, 0.95)" />
-                <stop offset="50%" stopColor="rgba(56, 189, 248, 0.85)" />
-                <stop offset="100%" stopColor="rgba(90, 168, 255, 0.9)" />
-              </>
-            ) : tone === 'glass-accent' ? (
-              <>
-                <stop offset="0%" stopColor="rgba(255, 255, 255, 0.9)" />
-                <stop offset="50%" stopColor="rgba(255, 210, 63, 0.7)" />
-                <stop offset="100%" stopColor="rgba(255, 122, 26, 0.85)" />
-              </>
-            ) : (
-              <>
-                <stop offset="0%" stopColor="rgba(255, 255, 255, 0.75)" />
-                <stop offset="50%" stopColor="rgba(255, 255, 255, 0.25)" />
-                <stop offset="100%" stopColor="rgba(255, 255, 255, 0.55)" />
-              </>
-            )}
-          </linearGradient>
-        </defs>
         <polygon
           points={points}
           fill="none"
-          stroke={strokeColor || `url(#${gradId})`}
-          strokeWidth="1.2"
+          stroke={strokeColor || defaultStroke}
+          strokeWidth="1.5"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
     </div>
   );
 }
+
+// Canonical semantic alias for the new theme
+export const NotebookPanel = GlassPanel;

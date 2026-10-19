@@ -1,7 +1,6 @@
 // src/components/AcademicTranscriptPanel.tsx - Official Academic Transcript (KHS) & Task Completion Panel
 import React, { useMemo } from 'react';
 import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
-import { GlassPanel } from './GlassPanel';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState, Grade } from '../data/types';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
@@ -11,17 +10,17 @@ interface AcademicTranscriptPanelProps {
 }
 
 const GRADE_COLOR_MAP: Record<string, string> = {
-  A: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
-  'A-': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
-  'B+': 'bg-sky-500/20 text-sky-300 border-sky-400/50',
-  B: 'bg-sky-500/20 text-sky-300 border-sky-400/50',
-  'B-': 'bg-sky-500/20 text-sky-300 border-sky-400/50',
-  'C+': 'bg-amber-500/20 text-amber-300 border-amber-400/50',
-  C: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
-  'C-': 'bg-amber-500/20 text-amber-300 border-amber-400/50',
-  D: 'bg-rose-500/20 text-rose-300 border-rose-400/50',
-  E: 'bg-rose-950/40 text-rose-400 border-rose-500/50',
-  L: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50',
+  A: 'bg-[#E8F5E9] text-[#2D6A4F] border-[#81C784]',
+  'A-': 'bg-[#E8F5E9] text-[#2D6A4F] border-[#81C784]',
+  'B+': 'bg-[#EBF5FB] text-[#1D4ED8] border-[#93C5FD]',
+  B: 'bg-[#EBF5FB] text-[#1D4ED8] border-[#93C5FD]',
+  'B-': 'bg-[#EBF5FB] text-[#1D4ED8] border-[#93C5FD]',
+  'C+': 'bg-[#FEF3C7] text-[#B45309] border-[#FCD34D]',
+  C: 'bg-[#FEF3C7] text-[#B45309] border-[#FCD34D]',
+  'C-': 'bg-[#FEF3C7] text-[#B45309] border-[#FCD34D]',
+  D: 'bg-[#FEE2E2] text-[#B91C1C] border-[#FCA5A5]',
+  E: 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]',
+  L: 'bg-[#EDE9FE] text-[#6D28D9] border-[#C4B5FD]',
 };
 
 export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = ({ currentRun }) => {
@@ -79,52 +78,47 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
   return (
     <div className="relative z-10 grid grid-cols-2 gap-8 my-2.5 flex-1 min-h-0 items-stretch">
       {/* KOLOM KIRI: Transkrip Mata Kuliah & Skor */}
-      <GlassPanel
-        shape="cutBoth"
-        tone="glass-strong"
-        className="w-full h-full"
-        innerClassName="p-6 flex flex-col justify-between"
-      >
+      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
         <div className="space-y-4">
-          <div className="border-b border-white/10 pb-3 flex items-center justify-between pr-6">
+          <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
             <div>
-              <h4 className="font-black text-sm tracking-widest text-[var(--color-ink)] uppercase">
+              <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
                 KARTU HASIL STUDI (KHS) RESMI
               </h4>
-              <p className="text-sm text-[var(--color-ink-muted)] font-bold mt-0.5">
+              <p className="text-xs text-[#6F5643] font-bold mt-0.5">
                 Jadwal-In University of Arts & Tech
               </p>
             </div>
-            <span className="text-xs font-bold text-[var(--color-ink-muted)] uppercase bg-black/40 px-2.5 py-1 rounded border border-white/10">
+            <span className="text-[10px] font-black text-[#6F5643] uppercase bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
               DOC: KHS-2026/S1
             </span>
           </div>
 
           {/* GPA & Score Display Box */}
-          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+          <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3]">
             <div>
-              <span className="text-xs font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+              <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
                 INDEKS PRESTASI KUMULATIF
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-6xl font-black tracking-tight text-[var(--color-blue-sky)] leading-none">
+                <span className="text-5xl font-black tracking-tight text-[#2D6A4F] leading-none">
                   {currentRun.finalGpa.toFixed(2)}
                 </span>
-                <span className="text-sm text-[var(--color-ink-muted)] font-black">
+                <span className="text-xs text-[#8C6D53] font-black">
                   / 4.00
                 </span>
               </div>
             </div>
 
             <div>
-              <span className="text-xs font-bold text-[var(--color-ink-muted)] block uppercase tracking-wider">
+              <span className="text-[10px] font-black text-[#8C6D53] block uppercase tracking-wider">
                 TOTAL SKOR AKADEMIK
               </span>
               <div className="flex items-baseline gap-1.5 mt-1">
-                <span className="text-5xl font-black tracking-tight text-[var(--color-accent-amber)] leading-none">
+                <span className="text-5xl font-black tracking-tight text-[#B45309] leading-none">
                   {currentRun.finalScore}
                 </span>
-                <span className="text-sm text-[var(--color-ink-muted)] font-black">
+                <span className="text-xs text-[#8C6D53] font-black">
                   pts
                 </span>
               </div>
@@ -133,20 +127,20 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
           {/* Course Breakdown Table */}
           <div>
-            <span className="text-xs font-black text-[var(--color-ink-muted)] block mb-2.5 uppercase tracking-wider">
+            <span className="text-[11px] font-black text-[#6F5643] block mb-2 uppercase tracking-wider">
               TRANSKRIP NILAI MATA KULIAH:
             </span>
-            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {characterCourses.map((c, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between"
+                  className="p-3 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between"
                 >
                   <div className="truncate mr-3">
-                    <h5 className="font-black text-sm text-white truncate">
+                    <h5 className="font-black text-sm text-[#3D2614] truncate">
                       {c.name}
                     </h5>
-                    <div className="flex items-center gap-2 mt-1 text-xs text-[var(--color-ink-muted)] font-medium">
+                    <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6F5643] font-semibold">
                       <span>{c.grade === 'L' ? `${c.sks} SKS (Bebas / Non-GPA)` : `${c.sks} SKS`}</span>
                       <span>•</span>
                       <span>
@@ -157,7 +151,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div
-                      className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black text-sm shadow-md ${
+                      className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-sm shadow-sm ${
                         GRADE_COLOR_MAP[c.grade] ?? GRADE_COLOR_MAP.C
                       }`}
                     >
@@ -170,34 +164,29 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           </div>
         </div>
 
-        <div className="pt-2.5 text-xs text-[var(--color-ink-muted)] italic border-t border-white/10 pl-5">
+        <div className="pt-2 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE]">
           *Penilaian menggabungkan pemahaman materi &amp; tugas. Predikat &apos;L&apos; (Lulus Bebas SKS) diberikan pada matkul literasi mandiri tanpa penugasan dan tidak membebani pembagi IPK.
         </div>
-      </GlassPanel>
+      </div>
 
       {/* KOLOM KANAN: Status Ketuntasan Tugas & Skripsi */}
-      <GlassPanel
-        shape="cutBoth"
-        tone="glass-strong"
-        className="w-full h-full"
-        innerClassName="p-6 flex flex-col justify-between"
-      >
+      <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
         <div className="space-y-4">
-          <div className="border-b border-white/10 pb-3 flex items-center justify-between pr-6">
-            <div className="flex items-center gap-2.5 text-[var(--color-accent-amber)]">
-              <GraduationCap size={22} />
+          <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 text-[#5C3D28]">
+              <GraduationCap size={20} />
               <h4 className="font-black text-sm tracking-widest uppercase">
                 STATUS KETUNTASAN TUGAS & SKRIPSI
               </h4>
             </div>
-            <span className="text-xs font-black text-[var(--color-ink-muted)] bg-black/40 px-2.5 py-1 rounded border border-white/10">
+            <span className="text-[10px] font-black text-[#6F5643] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
               {currentRun.activeTasks.filter((t) => t.status === 'COMPLETED').length}/
               {currentRun.activeTasks.filter((t) => t.status !== 'QUEUED').length} Tuntas
             </span>
           </div>
 
           {/* Task List with Progress Bars & Grade Badges */}
-          <div className="max-h-[400px] overflow-y-auto space-y-2.5 pr-1">
+          <div className="max-h-[380px] overflow-y-auto space-y-2 pr-1">
             {currentRun.activeTasks
               .filter((t) => t.status !== 'QUEUED')
               .map((t) => {
@@ -220,39 +209,39 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                 return (
                   <div
                     key={t.id}
-                    className="p-3.5 bg-white/5 border border-white/10 rounded-xl flex items-center justify-between text-sm"
+                    className="p-3 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-sm"
                   >
                     <div className="truncate mr-3 flex-1">
                       <div className="flex items-center gap-2 truncate">
                         {isCompleted ? (
                           <CheckCircle
-                            size={18}
-                            className="text-[var(--color-understanding)] shrink-0"
+                            size={16}
+                            className="text-[#2D6A4F] shrink-0"
                           />
                         ) : (
                           <XCircle
-                            size={18}
-                            className="text-[var(--color-stress)] shrink-0"
+                            size={16}
+                            className="text-[#B91C1C] shrink-0"
                           />
                         )}
-                        <span className="font-black text-white truncate text-sm">
+                        <span className="font-black text-[#3D2614] truncate text-sm">
                           {t.name}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 mt-1 text-xs text-[var(--color-ink-muted)] font-medium">
+                      <div className="flex items-center gap-2 mt-0.5 text-xs text-[#6F5643] font-semibold">
                         <span>{t.course}</span>
                         <span>•</span>
                         <span>Skala: {t.scale}</span>
                       </div>
 
                       {/* Mini Progress Bar */}
-                      <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden border border-white/10 mt-2">
+                      <div className="w-full h-1.5 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3] mt-2">
                         <div
                           className={`h-full rounded-full transition-all ${
                             isCompleted
-                              ? 'bg-[var(--color-understanding)]'
-                              : 'bg-[var(--color-accent-amber)]'
+                              ? 'bg-[#2D6A4F]'
+                              : 'bg-[#B45309]'
                           }`}
                           style={{ width: `${progressPct}%` }}
                         />
@@ -260,11 +249,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-xs font-bold text-[var(--color-ink-muted)]">
+                      <span className="text-xs font-bold text-[#6F5643]">
                         {t.progress}/{t.targetProgress}
                       </span>
                       <div
-                        className={`w-11 h-11 rounded-xl border-2 flex items-center justify-center font-black text-sm shadow-md ${
+                        className={`w-9 h-9 rounded-lg border-2 flex items-center justify-center font-black text-sm shadow-sm ${
                           GRADE_COLOR_MAP[grade] ?? GRADE_COLOR_MAP.E
                         }`}
                       >
@@ -273,15 +262,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </div>
                   </div>
                 );
-
               })}
           </div>
         </div>
 
-        <div className="pt-2.5 text-xs text-[var(--color-ink-muted)] italic border-t border-white/10">
+        <div className="pt-2 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE]">
           *Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.
         </div>
-      </GlassPanel>
+      </div>
     </div>
   );
 };

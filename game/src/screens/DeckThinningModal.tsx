@@ -72,16 +72,16 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full h-full shadow-2xl"
+          className="w-full h-full"
           innerClassName="p-8 flex flex-col justify-between"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div>
-              <span className="text-sm font-black text-[var(--color-burden)] tracking-widest uppercase">
+              <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
                 TRANSISI CHAPTER · DECK THINNING
               </span>
-              <h2 className="text-2xl font-black text-[var(--color-ink)] mt-1">
+              <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-1">
                 BUANG 1 KARTU DARI DECK (MAKSIMAL 1X PER CHAPTER)
               </h2>
             </div>
@@ -93,43 +93,43 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                 }));
                 onClose();
               }}
-              className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
+              className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
             >
-              <X size={22} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Deck Cards Grid */}
-          <div className="my-4 overflow-y-auto max-h-[500px] grid grid-cols-4 gap-5 pr-2">
+          <div className="my-4 overflow-y-auto max-h-[480px] grid grid-cols-4 gap-4 pr-2">
             {deckCards.map((card, idx) => {
               const cardImg = getCardAsset(card.id);
 
               return (
                 <div
                   key={`${card.id}-${idx}`}
-                  className="p-4 bg-white/5 border border-white/10 hover:border-[var(--color-stress)]/60 rounded-2xl flex flex-col justify-between transition-all"
+                  className="p-3.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] rounded-2xl flex flex-col justify-between transition-all"
                 >
                   <div>
-                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-md">
+                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 border border-[var(--color-coffee-umber)]/15 bg-white">
                       <img
                         src={cardImg}
                         alt={card.name}
                         className="w-full h-full object-contain"
                       />
                     </div>
-                    <h4 className="font-black text-sm text-[var(--color-ink)] truncate">
+                    <h4 className="font-black text-sm text-[var(--color-coffee-roast)] truncate">
                       {card.name}
                     </h4>
-                    <div className="flex justify-between text-xs text-[var(--color-ink-muted)] font-extrabold mt-1">
-                      <span>⚡{card.energy} Energi</span>
-                      <span className="text-[var(--color-accent-amber)]">{card.rarity}</span>
+                    <div className="flex justify-between text-xs text-[var(--color-coffee-umber)] font-extrabold mt-1">
+                      <span>⚡ {card.energy} Energi</span>
+                      <span className="text-[var(--color-accent-amber)] font-black">{card.rarity}</span>
                     </div>
                   </div>
                   <button
                     onClick={() => handleRemoveCard(card.id)}
-                    className="mt-3 py-2 bg-[var(--color-stress)]/20 hover:bg-[var(--color-stress)]/30 border border-[var(--color-stress)]/40 text-[var(--color-stress)] text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="relative overflow-hidden mt-3 py-2 bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer flat-sheen"
                   >
-                    <Trash2 size={15} />
+                    <Trash2 size={14} />
                     <span>BUANG PERMANEN</span>
                   </button>
                 </div>
@@ -138,14 +138,12 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
           </div>
 
           {/* Footer */}
-          <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] flex justify-between items-center text-sm text-[var(--color-ink-muted)]">
-            <span>
+          <div className="pt-3 border-t border-[var(--color-coffee-umber)]/20 flex justify-between items-center text-sm text-[var(--color-coffee-umber)]">
+            <span className="font-bold">
               Total Kartu di Deck:{' '}
-              <strong className="text-[var(--color-ink)]">{currentRun.deck.length}</strong>
+              <strong className="text-[var(--color-coffee-roast)] font-black">{currentRun.deck.length}</strong>
             </span>
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 soundManager.playSfx('click');
                 useGameStore.setState((s) => ({
@@ -153,17 +151,10 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                 }));
                 onClose();
               }}
-              className="cursor-pointer"
+              className="relative overflow-hidden px-8 h-12 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white text-sm font-black rounded-xl flex items-center justify-center cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass-accent"
-                className="w-56 h-12 sheen"
-                innerClassName="flex items-center justify-center text-sm font-black text-[var(--color-blue-abyss)]"
-              >
-                Simpan & Lanjutkan
-              </GlassPanel>
-            </motion.div>
+              Simpan & Lanjutkan
+            </button>
           </div>
         </GlassPanel>
       </motion.div>

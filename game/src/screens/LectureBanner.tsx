@@ -28,37 +28,28 @@ export const LectureBanner: React.FC<LectureBannerProps> = ({ courseName, onDism
           shape="cutBoth"
           tone="glass-strong"
           className="w-full"
-          innerClassName="p-8 flex flex-col items-center text-center gap-5"
+          innerClassName="p-8 flex flex-col items-center text-center gap-4"
         >
-          <span className="px-3 py-1 rounded-md bg-[var(--color-blue-sky)]/20 text-[var(--color-blue-sky)] text-xs font-bold tracking-widest border border-[var(--color-blue-sky)]/40 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-md bg-[var(--color-energy)]/15 text-[var(--color-energy)] text-xs font-black tracking-widest border border-[var(--color-energy)]/30 flex items-center gap-1.5 uppercase">
             <GraduationCap size={14} />
-            <span>SESI PERKULIAHAN PASIF</span>
+            <span>Pemberitahuan Perkuliahan</span>
           </span>
-          <h3 className="font-black text-2xl text-[var(--color-ink)]">
-            KULIAH HARIAN: {courseName.toUpperCase()}
+          <h3 className="font-black text-2xl text-[var(--color-coffee-roast)]">
+            KULIAH: {courseName.toUpperCase()}
           </h3>
-          <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed max-w-md">
-            Kamu hadir mendengarkan materi kuliah di kampus secara mandiri. Semester tetap berjalan lancar tanpa menguras stamina aktif.
+          <p className="text-sm text-[var(--color-coffee-umber)] leading-relaxed max-w-md">
+            Kamu menghadiri sesi perkuliahan di kampus. Pemahaman materi bertambah secara pasif tanpa menguras energi nugas.
           </p>
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             onClick={() => {
               soundManager.playSfx('click');
               onDismiss();
             }}
-            className="cursor-pointer mt-2"
+            className="relative overflow-hidden mt-2 px-8 h-12 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white text-xs font-black rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
           >
-            <GlassPanel
-              shape="chevron"
-              tone="glass-accent"
-              className="w-72 h-12 sheen"
-              innerClassName="flex items-center justify-center gap-2 text-xs font-black text-[var(--color-blue-abyss)] tracking-wider"
-            >
-              <span>KEMBALI KE MEJA NUGAS</span>
-              <ArrowRight size={14} />
-            </GlassPanel>
-          </motion.div>
+            <span>KEMBALI KE MEJA NUGAS</span>
+            <ArrowRight size={14} />
+          </button>
         </GlassPanel>
       </motion.div>
     </ModalBackdrop>

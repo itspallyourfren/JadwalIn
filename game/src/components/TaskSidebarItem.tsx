@@ -56,27 +56,27 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
   if (isExpired) {
     return (
-      <div className="p-3.5 rounded-none border border-[var(--color-stress)]/30 bg-[var(--color-stress)]/10 text-xs select-none">
+      <div className="p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-xs select-none">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-[var(--color-ink-muted)] line-through truncate max-w-[240px]">
+          <span className="font-bold text-[var(--color-ink-muted)] line-through truncate max-w-[240px]">
             {task.name}
           </span>
-          <span className="text-xs font-black text-[var(--color-stress)]">
+          <span className="text-xs font-black text-rose-700 bg-rose-100 px-2 py-0.5 rounded border border-rose-300">
             GUGUR
           </span>
         </div>
-        <div className="text-[11px] text-[var(--color-stress)]/90 mt-1 font-bold">
+        <div className="text-[11px] text-rose-800 mt-1 font-semibold">
           {task.course} · Batas waktu habis (Nilai E)
         </div>
         {isPinned && onTogglePin && (
-          <div className="mt-2.5 pt-2 border-t border-[var(--color-stress)]/20 flex justify-between items-center">
-            <span className="text-[11px] text-[var(--color-stress)]/80 italic">Tugas telah gugur</span>
+          <div className="mt-2.5 pt-2 border-t border-rose-200 flex justify-between items-center">
+            <span className="text-[11px] text-rose-700 italic">Tugas telah gugur</span>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onTogglePin();
               }}
-              className="px-2 py-0.5 text-[11px] font-black flex items-center gap-1 cursor-pointer transition-all border border-rose-400 bg-rose-500/20 text-rose-200 hover:bg-rose-500/40"
+              className="px-2 py-0.5 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border border-rose-300 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded flat-sheen"
             >
               <X size={12} />
               <span>LEPAS PIN</span>
@@ -90,29 +90,29 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   return (
     <div
       onClick={isAvailable ? onSelect : undefined}
-      className={`p-4.5 rounded-none border text-sm transition-all ${
+      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${
         !isAvailable
-          ? 'opacity-75 bg-[#040d22]/80 border-slate-700/40 cursor-default'
+          ? 'opacity-70 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
           : isSelected
-          ? 'bg-[#0a2355]/95 border-2 border-amber-400 ring-1 ring-amber-400/50 shadow-lg cursor-pointer'
+          ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)] shadow-xs cursor-pointer'
           : isProgMet || (canClutch && !isCelyn)
-          ? 'bg-[#06241a]/95 border-2 border-emerald-400/80 shadow-[0_0_15px_rgba(52,211,153,0.25)] cursor-pointer'
-          : 'bg-[#061430]/90 border-sky-400/30 hover:border-sky-400/60 hover:bg-[#081a40] cursor-pointer'
+          ? 'bg-emerald-50 border-2 border-emerald-600 cursor-pointer'
+          : 'bg-[var(--color-paper-white)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] cursor-pointer'
       }`}
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="font-black text-white text-lg truncate max-w-[440px]">
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="font-black text-[var(--color-ink)] text-base truncate max-w-[440px]">
           {task.name}
         </span>
         <span
-          className={`text-sm font-black uppercase tracking-wider px-3 py-1 rounded-none ${
+          className={`text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded ${
             isCompleted
-              ? 'text-emerald-300 bg-emerald-500/20 border border-emerald-400/40'
+              ? 'text-emerald-800 bg-emerald-100 border border-emerald-300'
               : isDropped
-              ? 'text-rose-300 bg-rose-500/20 border border-rose-400/40'
+              ? 'text-rose-800 bg-rose-100 border border-rose-300'
               : task.status === 'ACTIVE'
-              ? (isProgMet ? 'text-amber-300 bg-amber-500/20 border border-amber-400/50 animate-pulse' : 'text-sky-300 bg-sky-500/20 border border-sky-400/40')
-              : 'text-slate-400 bg-white/5 border border-white/10'
+              ? (isProgMet ? 'text-emerald-800 bg-emerald-100 border border-emerald-300' : 'text-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30')
+              : 'text-[var(--color-ink-muted)] bg-[var(--color-paper-card)]'
           }`}
         >
           {isCompleted
@@ -125,33 +125,33 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </span>
       </div>
 
-      <div className="flex justify-between text-base text-sky-200/90 font-bold mb-2.5">
+      <div className="flex justify-between text-xs text-[var(--color-ink-muted)] font-bold mb-2">
         <span>
           {task.course} · Skala {task.scale}
         </span>
-        <span className="flex items-center gap-1.5 text-amber-300 font-black">
-          <Clock size={16} />
+        <span className="flex items-center gap-1 text-[var(--color-leather-cedar)] font-black">
+          <Clock size={14} />
           <span>Sisa {remainingBabak} babak</span>
         </span>
       </div>
 
       {/* Dual Objectives (Atas-Bawah): 1. Pemahaman Matkul, 2. Progres Tugas */}
-      <div className="space-y-2.5 my-3">
+      <div className="space-y-2 my-2.5">
         {/* Row 1 (Atas): Pemahaman Matkul */}
-        <div className="space-y-1">
-          <div className="flex justify-between items-center text-sm font-bold">
-            <span className="text-sky-200/90 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-sky-400 inline-block" />
+        <div className="space-y-0.5">
+          <div className="flex justify-between items-center text-xs font-bold leading-none">
+            <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
               <span>Target Pemahaman ({task.course}):</span>
             </span>
-            <span className={isUndMet ? 'text-emerald-300 font-black' : 'text-sky-300 font-extrabold'}>
+            <span className={isUndMet ? 'text-emerald-700 font-black' : 'text-[var(--color-ink)] font-extrabold'}>
               {effectiveUnderstanding}/{task.targetUnderstanding} pt ({undPct}%) {isUndMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2.5 bg-black/60 rounded-none overflow-hidden border border-white/10">
+          <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
-              className={`h-full transition-all duration-300 ${
-                isUndMet ? 'bg-emerald-400' : 'bg-sky-400'
+              className={`h-full transition-all duration-200 ${
+                isUndMet ? 'bg-emerald-600' : 'bg-blue-600'
               }`}
               style={{ width: `${undPct}%` }}
             />
@@ -159,24 +159,24 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </div>
 
         {/* Row 2 (Bawah): Progres Pengerjaan Tugas */}
-        <div className="space-y-1">
-          <div className="flex justify-between items-center text-sm font-bold">
-            <span className="text-amber-200/90 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
+        <div className="space-y-0.5">
+          <div className="flex justify-between items-center text-xs font-bold leading-none">
+            <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[var(--color-accent-amber)] inline-block" />
               <span>Progres Pengerjaan:</span>
             </span>
-            <span className={isProgMet ? 'text-emerald-300 font-black' : isTA ? 'text-amber-300 font-black' : 'text-white font-black'}>
+            <span className={isProgMet ? 'text-emerald-700 font-black' : isTA ? 'text-[var(--color-accent-orange)] font-black' : 'text-[var(--color-ink)] font-black'}>
               {effectiveProgress}/{task.targetProgress} ({progPct}%) {isProgMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2.5 bg-black/60 rounded-none overflow-hidden border border-white/10">
+          <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
-              className={`h-full transition-all duration-300 ${
+              className={`h-full transition-all duration-200 ${
                 isProgMet
-                  ? 'bg-emerald-400'
+                  ? 'bg-emerald-600'
                   : isTA
-                  ? 'bg-amber-400'
-                  : 'bg-gradient-to-r from-sky-400 to-amber-400'
+                  ? 'bg-[var(--color-accent-amber)]'
+                  : 'bg-[var(--color-leather-cedar)]'
               }`}
               style={{ width: `${Math.min(100, progPct)}%` }}
             />
@@ -185,40 +185,40 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       </div>
 
       {/* Actions (Pin, Drop, Clutch) */}
-      <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between shrink-0">
+      <div className="mt-2.5 pt-2 border-t border-[var(--color-coffee-roast)]/20 flex items-center justify-between shrink-0">
         {onTogglePin && (canPin || canUnpin) ? (
           <button
             onClick={(e) => {
               e.stopPropagation();
               onTogglePin();
             }}
-            className={`px-3 py-1.5 text-sm font-black flex items-center gap-2 cursor-pointer transition-all border rounded-none ${
+            className={`px-2.5 py-1 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${
               isPinned
-                ? 'border-amber-400/70 bg-gradient-to-r from-amber-500/25 to-yellow-500/20 text-amber-300 hover:bg-rose-500/25 hover:border-rose-400 hover:text-rose-200 group'
-                : 'border-sky-400/40 bg-sky-500/10 text-sky-200 hover:bg-sky-500/25 hover:border-sky-300 hover:text-white'
+                ? 'border-[var(--color-accent-amber)] bg-amber-50 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+                : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
             }`}
             title={isPinned ? 'Klik untuk melepas sematan tugas ini dari HUD meja belajar' : 'Sematkan tugas ini ke HUD meja belajar'}
           >
             {isPinned ? (
               <>
-                <Pin size={15} className="fill-current text-amber-400 group-hover:hidden" />
-                <X size={15} className="hidden group-hover:inline text-rose-300" />
+                <Pin size={13} className="fill-current text-amber-800 group-hover:hidden" />
+                <X size={13} className="hidden group-hover:inline text-rose-700" />
                 <span className="group-hover:hidden tracking-wider">TERSEMAT</span>
                 <span className="hidden group-hover:inline tracking-wider">LEPAS PIN</span>
               </>
             ) : (
               <>
-                <Pin size={15} className="text-sky-300" />
+                <Pin size={13} className="text-[var(--color-coffee-roast)]" />
                 <span className="tracking-wider">+ PIN KE MEJA</span>
               </>
             )}
           </button>
         ) : (
-          <div className="text-sm font-bold italic">
+          <div className="text-xs font-bold italic">
             {isCompleted ? (
-              <span className="text-emerald-400">✓ Tugas telah diterima</span>
+              <span className="text-emerald-700">✓ Tugas telah diterima</span>
             ) : isDropped ? (
-              <span className="text-rose-400">✕ Tugas invalid (Nilai E)</span>
+              <span className="text-rose-700">✕ Tugas invalid (Nilai E)</span>
             ) : (
               ''
             )}
@@ -234,9 +234,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onTurnIn();
                   }}
-                  className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black rounded-none text-sm flex items-center gap-1.5 shadow-md cursor-pointer animate-pulse"
+                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
                 >
-                  <Zap size={15} />
+                  <Zap size={14} />
                   <span>KUMPULKAN TUGAS</span>
                 </button>
               ) : canClutch && !isCelyn ? (
@@ -245,9 +245,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onClutch();
                   }}
-                  className="px-4 py-2 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-yellow)] text-[var(--color-blue-abyss)] font-black rounded-none text-sm flex items-center gap-1.5 shadow-md cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
                 >
-                  <Zap size={15} />
+                  <Zap size={14} />
                   <span>85% CLUTCH KUMPUL</span>
                 </button>
               ) : (
@@ -256,17 +256,17 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onTurnIn();
                   }}
-                  className="px-3 py-1.5 bg-rose-950/30 hover:bg-rose-900/40 border border-rose-500/40 hover:border-rose-400 text-rose-300 rounded-none text-xs flex items-center gap-1.5 cursor-pointer font-bold"
+                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 rounded-lg text-xs flex items-center gap-1 cursor-pointer font-bold flat-sheen"
                   title="Kumpulkan tugas sebelum selesai (Tugas akan berstatus Ditolak / Nilai E)"
                 >
-                  <X size={14} />
+                  <X size={13} />
                   <span>Kumpulkan (Dini)</span>
                 </button>
               )}
             </>
           )}
           {canClutch && isCelyn && (
-            <span className="text-sm text-[var(--color-stress)] font-bold italic">
+            <span className="text-xs text-[var(--color-stress)] font-bold italic">
               [Trait Celyn: Tolak 85%]
             </span>
           )}

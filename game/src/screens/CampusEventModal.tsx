@@ -38,7 +38,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       indicators.push(
         <span
           key="academic"
-          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-emerald-500/20 text-emerald-300 border-emerald-400/40 flex items-center gap-1"
+          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30 flex items-center gap-1"
         >
           <BookOpen size={12} />
           <span>Fokus Akademik</span>
@@ -50,10 +50,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       indicators.push(
         <span
           key="recovery"
-          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-amber-500/20 text-amber-300 border-amber-400/40 flex items-center gap-1"
+          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-joy)]/15 text-[var(--color-coffee-roast)] border-[var(--color-joy)]/40 flex items-center gap-1"
         >
           <Sun size={12} />
-          <span>Pemulihan / Sosial</span>
+          <span>Pemulihan</span>
         </span>
       );
     }
@@ -62,10 +62,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       indicators.push(
         <span
           key="drain"
-          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-rose-950/40 text-rose-300 border-rose-500/40 flex items-center gap-1"
+          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30 flex items-center gap-1"
         >
           <AlertTriangle size={12} />
-          <span>Menguras Fisik & Mental</span>
+          <span>Beban Berat</span>
         </span>
       );
     }
@@ -74,7 +74,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       indicators.push(
         <span
           key="scope"
-          className="px-2.5 py-0.5 rounded text-[11px] font-black border bg-indigo-500/20 text-indigo-300 border-indigo-400/40 flex items-center gap-1"
+          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-energy)]/15 text-[var(--color-energy)] border-[var(--color-energy)]/30 flex items-center gap-1"
         >
           <span>🎯 {choice.targetScope}</span>
         </span>
@@ -86,7 +86,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
         {indicators.length > 0 ? (
           indicators
         ) : (
-          <span className="text-[11px] text-slate-400 font-bold italic">Keputusan Spontan</span>
+          <span className="text-[11px] text-[var(--color-coffee-umber)] font-bold italic">Keputusan Spontan</span>
         )}
       </div>
     );
@@ -99,43 +99,43 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1180px] max-w-[95vw] select-none"
+        className="w-[1080px] max-w-[95vw] select-none"
       >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full shadow-2xl"
-          innerClassName="p-8 flex flex-col gap-6 text-white"
+          className="w-full"
+          innerClassName="p-7 flex flex-col gap-5 text-[var(--color-coffee-roast)]"
         >
           {/* 1. Header Banner */}
-          <div className="flex items-center justify-between border-b border-white/15 pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-xs font-black tracking-widest text-amber-300 uppercase">
-                  DILEMA KEHIDUPAN KAMPUS · {event.id}
+              <div className="flex items-center gap-2 mb-1">
+                <span className="px-2.5 py-0.5 rounded bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 text-xs font-black tracking-widest text-[var(--color-coffee-roast)] uppercase">
+                  DILEMA KAMPUS · {event.id}
                 </span>
-                <span className="text-slate-400 text-xs">·</span>
-                <span className="text-xs text-sky-300 font-extrabold">
+                <span className="text-[var(--color-coffee-umber)]/50 text-xs">·</span>
+                <span className="text-xs text-[var(--color-coffee-umber)] font-extrabold">
                   Siklus {currentRun.cycle}/16
                 </span>
               </div>
-              <h2 className="text-3xl font-black text-white tracking-wide">
+              <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] tracking-wide">
                 {event.title}
               </h2>
             </div>
 
             <div className="text-right">
-              <span className="px-3.5 py-1.5 rounded-lg bg-sky-950/80 border border-sky-400/40 text-xs font-black text-sky-300 uppercase tracking-wider block">
+              <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
                 Fase: {currentRun.phase.toUpperCase()}
               </span>
             </div>
           </div>
 
           {/* 2. Visual Novel Dialogue Area */}
-          <div className="flex items-center gap-5 bg-[#030d24]/90 border border-sky-400/40 rounded-2xl p-5 shadow-inner relative">
+          <div className="flex items-center gap-5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-5 relative">
             {/* Character Avatar Portrait */}
             <div className="relative shrink-0">
-              <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-lg">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-umber)]/40 bg-white">
                 <img
                   src={charAsset.avatar}
                   alt={charAsset.name}
@@ -143,7 +143,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-black flex items-center justify-center text-[10px] font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-[var(--color-coffee-roast)] flex items-center justify-center text-[10px] font-bold text-white shadow"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -151,93 +151,83 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             </div>
 
             {/* Narrative Text */}
-            <div className="flex-1 pr-8 flex flex-col justify-center min-h-[90px]">
-              <span className="text-xs font-black text-amber-300 uppercase tracking-widest block mb-1">
-                {charAsset.name} berkata:
+            <div className="flex-1 pr-8 flex flex-col justify-center min-h-[80px]">
+              <span className="text-xs font-black text-[var(--color-burden)] uppercase tracking-widest block mb-1">
+                {charAsset.name} mencatat:
               </span>
-              <p className="text-base text-sky-100 font-medium leading-relaxed italic">
+              <p className="text-base text-[var(--color-coffee-roast)] font-medium leading-relaxed italic">
                 "{event.narrative}"
               </p>
             </div>
 
             {/* Decorative Quote Icon */}
-            <MessageSquareQuote size={28} className="text-sky-400/30 absolute top-4 right-4 pointer-events-none" />
+            <MessageSquareQuote size={26} className="text-[var(--color-coffee-umber)]/25 absolute top-4 right-4 pointer-events-none" />
           </div>
 
-          {/* 3. Decision Choices (Two Large Tactile Crystal Cards) */}
-          <div className="grid grid-cols-2 gap-5 pt-1">
+          {/* 3. Decision Choices (Two Flat Cards) */}
+          <div className="grid grid-cols-2 gap-4 pt-1">
             {/* OPSI A */}
             <motion.div
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
               onClick={() => handleApplyChoice(event.choiceA)}
               className="cursor-pointer group flex flex-col"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="h-full group-hover:border-amber-400/80 transition-all duration-200"
-                innerClassName="p-5 flex flex-col justify-between gap-4 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
-              >
+              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2.5 py-1 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] font-black text-xs uppercase tracking-wider">
                       OPSI A
                     </span>
-                    <span className="text-xs text-slate-400 font-bold group-hover:text-amber-200 transition-colors">
-                      Pilihan Keputusan
+                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
+                      Pilihan Tindakan
                     </span>
                   </div>
-                  <h4 className="font-black text-lg text-white group-hover:text-amber-200 transition-colors mt-2 leading-snug">
+                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
                     {event.choiceA.label || event.choiceA.text}
                   </h4>
                 </div>
 
                 <div>
                   {renderDeltaBadges(event.choiceA)}
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-sm font-black text-amber-300 group-hover:text-amber-200">
+                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
                     <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={18} />
+                    <CheckCircle2 size={16} />
                   </div>
                 </div>
-              </GlassPanel>
+              </div>
             </motion.div>
 
             {/* OPSI B */}
             <motion.div
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
               onClick={() => handleApplyChoice(event.choiceB)}
               className="cursor-pointer group flex flex-col"
             >
-              <GlassPanel
-                shape="cutBoth"
-                tone="glass"
-                className="h-full group-hover:border-sky-400/80 transition-all duration-200"
-                innerClassName="p-5 flex flex-col justify-between gap-4 h-full bg-[#051330]/90 group-hover:bg-[#092254]/95 transition-colors"
-              >
+              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="px-2.5 py-1 rounded bg-sky-400 text-slate-950 font-black text-xs uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2.5 py-1 rounded bg-[var(--color-energy)] text-white font-black text-xs uppercase tracking-wider">
                       OPSI B
                     </span>
-                    <span className="text-xs text-slate-400 font-bold group-hover:text-sky-200 transition-colors">
-                      Pilihan Keputusan
+                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
+                      Pilihan Tindakan
                     </span>
                   </div>
-                  <h4 className="font-black text-lg text-white group-hover:text-sky-200 transition-colors mt-2 leading-snug">
+                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
                     {event.choiceB.label || event.choiceB.text}
                   </h4>
                 </div>
 
                 <div>
                   {renderDeltaBadges(event.choiceB)}
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-sm font-black text-sky-300 group-hover:text-sky-200">
+                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
                     <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={18} />
+                    <CheckCircle2 size={16} />
                   </div>
                 </div>
-              </GlassPanel>
+              </div>
             </motion.div>
           </div>
         </GlassPanel>

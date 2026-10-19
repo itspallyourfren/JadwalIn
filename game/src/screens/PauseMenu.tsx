@@ -43,116 +43,71 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
           className="w-full"
           innerClassName="p-10 flex flex-col items-center gap-5 text-center"
         >
-          <span className="text-sm font-bold text-[var(--color-blue-sky)] tracking-widest uppercase">
-            PERMAINAN DIJEDA (PAUSE)
+          <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
+            PERMAINAN DIJEDA
           </span>
-          <h3 className="text-4xl font-black text-[var(--color-ink)]">MENU JEDA</h3>
-          <p className="text-sm text-[var(--color-ink-muted)]">
-            Tekan ESC atau klik tombol di bawah untuk melanjutkan.
+          <h3 className="text-3xl font-black text-[var(--color-coffee-roast)]">MENU JEDA</h3>
+          <p className="text-xs text-[var(--color-coffee-umber)]">
+            Tekan ESC atau pilih opsi di bawah untuk melanjutkan.
           </p>
 
-          <div className="flex flex-col gap-3.5 w-full mt-3">
-            {/* LANJUTKAN PERMAINAN (glass-accent chevron) */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+          <div className="flex flex-col gap-3 w-full mt-2">
+            {/* LANJUTKAN PERMAINAN */}
+            <button
               onClick={() => {
                 soundManager.playSfx('click');
                 onResume();
               }}
-              className="cursor-pointer"
+              className="relative overflow-hidden w-full h-14 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white text-sm font-black rounded-xl flex items-center justify-center gap-2.5 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="chevron"
-                tone="glass-accent"
-                className="w-full h-16 sheen"
-                innerClassName="flex items-center justify-center gap-2.5 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
-              >
-                <Play size={20} fill="currentColor" />
-                <span>LANJUTKAN PERMAINAN</span>
-              </GlassPanel>
-            </motion.div>
+              <Play size={18} fill="currentColor" />
+              <span>LANJUTKAN PERMAINAN</span>
+            </button>
 
             {/* PENGATURAN SUARA */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 soundManager.playSfx('click');
                 setShowSettings(true);
               }}
-              className="cursor-pointer"
+              className="relative overflow-hidden w-full h-12 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] text-[var(--color-coffee-roast)] text-xs font-black rounded-xl flex items-center justify-center gap-2 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="w-full h-14"
-                innerClassName="flex items-center justify-center gap-2.5 text-sm font-bold text-[var(--color-ink)] tracking-wider"
-              >
-                <Volume2 size={20} />
-                <span>PENGATURAN SUARA</span>
-              </GlassPanel>
-            </motion.div>
+              <Volume2 size={18} />
+              <span>PENGATURAN SUARA</span>
+            </button>
 
             {/* PANDUAN MEKANIK */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 soundManager.playSfx('click');
                 setShowTutorial(true);
               }}
-              className="cursor-pointer"
+              className="relative overflow-hidden w-full h-12 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] text-[var(--color-coffee-roast)] text-xs font-black rounded-xl flex items-center justify-center gap-2 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="w-full h-14"
-                innerClassName="flex items-center justify-center gap-2.5 text-sm font-bold text-[var(--color-ink)] tracking-wider"
-              >
-                <BookOpen size={20} />
-                <span>PANDUAN MEKANIK (CARA BERMAIN)</span>
-              </GlassPanel>
-            </motion.div>
+              <BookOpen size={18} />
+              <span>PANDUAN MEKANIK</span>
+            </button>
 
             {/* MENYERAH */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={handleSurrender}
-              className="cursor-pointer"
+              className="relative overflow-hidden w-full h-12 bg-[var(--color-stress)]/15 border border-[var(--color-stress)]/40 hover:bg-[var(--color-stress)]/25 text-[var(--color-stress)] text-xs font-black rounded-xl flex items-center justify-center gap-2 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="w-full h-14"
-                innerClassName="flex items-center justify-center gap-2.5 text-sm font-bold text-[var(--color-stress)] tracking-wider"
-              >
-                <AlertOctagon size={20} />
-                <span>MENYERAH & AKHIRI RUN (DO)</span>
-              </GlassPanel>
-            </motion.div>
+              <AlertOctagon size={18} />
+              <span>MENYERAH & AKHIRI RUN (DO)</span>
+            </button>
 
             {/* KELUAR KE MENU UTAMA */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 soundManager.playSfx('click');
                 onQuit();
               }}
-              className="cursor-pointer"
+              className="relative overflow-hidden w-full h-11 border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] text-xs font-bold rounded-xl flex items-center justify-center gap-2 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="w-full h-14"
-                innerClassName="flex items-center justify-center gap-2.5 text-sm font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] tracking-wider"
-              >
-                <LogOut size={20} />
-                <span>KELUAR KE MENU UTAMA</span>
-              </GlassPanel>
-            </motion.div>
+              <LogOut size={16} />
+              <span>KELUAR KE MENU UTAMA</span>
+            </button>
           </div>
         </GlassPanel>
       </motion.div>

@@ -9,8 +9,8 @@
     "energy": -3,
     "joy": 1,
     "stress": 1,
-    "specialEffect": "Saat teknik ini digunakan, memberikan tambahan POIN PEMAHAMAN sebesar 0,14 untuk setiap POIN PEMAHAMAN yang dimiliki saat ini (minimal penambahan 1 poin). Efek aktif setelah POIN PEMAHAMAN dari teknik diterima.",
-    "description": "Belajar dan istirahat secara teratur."
+    "specialEffect": "+14% Pemahaman saat ini (min. +1 pt).",
+    "description": "Belajar dan istirahat berinterval teratur."
   },
   {
     "id": "TEK_02",
@@ -22,8 +22,8 @@
     "energy": -4,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Memecah target pengerjaan tugas menjadi 3 sub-tugas berukuran masing-masing 1/3 dari target progres pengerjaan yang dibutuhkan.",
-    "description": "Memecah tugas agar menjadi lebih kecil."
+    "specialEffect": "Pecah target tugas menjadi 3 sub-tugas masing-masing 1/3 progres.",
+    "description": "Memecah tugas besar menjadi bagian-bagian kecil."
   },
   {
     "id": "TEK_03",
@@ -35,8 +35,8 @@
     "energy": -3,
     "joy": 0,
     "stress": 0,
-    "specialEffect": "Secara instan menetapkan nilai STRES dan JOY menjadi tepat 5 saat teknik ini digunakan. Merupakan EFEK PRIORITAS.",
-    "description": "Menyeimbangkan kesenangan dan kebutuhan."
+    "specialEffect": "Kunci Stres dan Joy langsung tepat di angka 5 (Efek Prioritas).",
+    "description": "Menyeimbangkan tugas penting dengan aktivitas favorit."
   },
   {
     "id": "TEK_04",
@@ -48,8 +48,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Jika POIN PEMAHAMAN saat ini di bawah 30, langsung memberikan tambahan 16 POIN PEMAHAMAN secara instan.",
-    "description": "Mengambil langkah pertama!"
+    "specialEffect": "Jika Pemahaman < 30 pt: langsung +16 Pemahaman instan.",
+    "description": "Memulai langkah awal memicu dorongan menuntaskan tugas."
   },
   {
     "id": "TEK_05",
@@ -61,8 +61,8 @@
     "energy": -3,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Menggunakan teknik ini secara beruntun memberikan bonus bertingkat: penggunaan pertama Plus 0, kedua Plus 7, dan ketiga Plus 14 PROGRES PENGERJAAN (bertambah Plus 7 di setiap kelipatan berikutnya). Selain itu, meningkatkan peluang kemunculan teknik ini sebesar 100% pada kesempatan berikutnya.",
-    "description": "Menjaga konsistensi belajar setiap hari."
+    "specialEffect": "Main beruntun: +0 / +7 / +14 Progres (+7 tiap pemakaian beruntun). Peluang muncul +100%.",
+    "description": "Membangun rantai kebiasaan tanpa putus setiap hari."
   },
   {
     "id": "TEK_06",
@@ -74,8 +74,8 @@
     "energy": -4,
     "joy": 0,
     "stress": 2,
-    "specialEffect": "Finisher Eksekusi: Hanya aktif efek instan-selesai jika progres tugas target sudah mencapai minimal 85% untuk langsung menuntaskan sisa progres hingga 100% (kecuali Tugas Akhir / Celyn).",
-    "description": "Menyelesaikan tugas tanpa terjebak perfeksionisme."
+    "specialEffect": "Jika Progres >= 85%: tuntaskan tugas langsung jadi 100% (Kecuali TA).",
+    "description": "Selesaikan tugas tanpa terjebak perfeksionisme berlebih."
   },
   {
     "id": "TEK_07",
@@ -87,8 +87,8 @@
     "energy": -6,
     "joy": -4,
     "stress": 5,
-    "specialEffect": "Perolehan PROGRES PENGERJAAN tugas pada babak ini dilipatgandakan menjadi 2x lipat.",
-    "description": "Mengikat komitmen untuk fokus maksimal."
+    "specialEffect": "Progres tugas babak ini dilipatgandakan 2x lipat.",
+    "description": "Kunci komitmen kuat untuk fokus maksimal tanpa kompromi."
   },
   {
     "id": "TEK_08",
@@ -100,8 +100,8 @@
     "energy": -2,
     "joy": 1,
     "stress": 1,
-    "specialEffect": "Jika JOY saat ini di atas 5, secara otomatis diundi acak dengan peluang 50:50 antara bonus 15% target PROGRES PENGERJAAN ke 1 tugas acak atau bonus 10% POIN PEMAHAMAN ke 1 mata kuliah acak.",
-    "description": "Fokus sepuluh menit pertama untuk memulai."
+    "specialEffect": "Jika Joy > 5: 50% peluang +15% Progres 1 tugas acak ATAU +10% Pemahaman 1 matkul acak.",
+    "description": "Fokus 10 menit pertama untuk mengatasi keengganan memulai."
   },
   {
     "id": "TEK_09",
@@ -113,8 +113,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Efek berskala dinamis: Jika progres tugas masih rendah (<25%), memberikan bonus besar +12 PROGRES PENGERJAAN dan -2 STRES. Jika progres sedang (25-59%), bonus +6 PROGRES PENGERJAAN. Jika progres sudah tinggi (>=60%), hanya memberikan bonus kecil +2 PROGRES PENGERJAAN.",
-    "description": "Menyelesaikan tugas tersulit lebih awal."
+    "specialEffect": "Bonus dinamis: Progres <25% (+12 Progres, -2 Stres); 25-59% (+6 Progres); >=60% (+2 Progres).",
+    "description": "Tuntaskan tugas tersulit dan terberat di pagi hari."
   },
   {
     "id": "TEK_10",
@@ -126,8 +126,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 2,
-    "specialEffect": "Jika POIN PEMAHAMAN saat ini di bawah 80, pemain memperoleh bonus POIN PEMAHAMAN tambahan sebesar 50% dari total POIN PEMAHAMAN yang sedang dimiliki (maksimal penambahan 12 poin).",
-    "description": "Memprioritaskan hal yang paling berdampak."
+    "specialEffect": "Jika Pemahaman < 80 pt: +50% Pemahaman saat ini (maks. +12 pt).",
+    "description": "Fokus pada 20% materi penting penghasil 80% hasil."
   },
   {
     "id": "TEK_11",
@@ -139,8 +139,8 @@
     "energy": -3,
     "joy": 1,
     "stress": 1,
-    "specialEffect": "Metode 1-3-5: Memberikan progres ke tugas utama, membagikan +3 PROGRES ke 1 tugas aktif lain, serta melipatgandakan efek pemulihan pada aksi istirahat berikutnya.",
-    "description": "Menyusun target harian secara bertingkat."
+    "specialEffect": "+3 Progres ke 1 tugas lain & 2x lipat pemulihan istirahat berikutnya.",
+    "description": "Susun target harian: 1 tugas besar, 3 sedang, 5 kecil."
   },
   {
     "id": "TEK_12",
@@ -152,8 +152,8 @@
     "energy": -4,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Selama 2 babak ke depan, memberikan +35% PROGRES PENGERJAAN dan diskon -1 ENERGI saat mengerjakan tugas, namun efisiensi pemulihan aksi Istirahat berkurang 50%.",
-    "description": "Mengalokasikan blok waktu khusus untuk belajar."
+    "specialEffect": "2 babak ke depan: +35% Progres, diskon -1 Energi nugas, pemulihan Istirahat -50%.",
+    "description": "Kunci blok waktu khusus tanpa gangguan untuk fokus tugas."
   },
   {
     "id": "TEK_13",
@@ -165,8 +165,8 @@
     "energy": -3,
     "joy": -1,
     "stress": 1,
-    "specialEffect": "Membatasi peningkatan STRES selama 4 babak ke depan menjadi hanya Plus 1 per babak (kecuali dipicu oleh EFEK PRIORITAS).",
-    "description": "Merancang rencana dan mengantisipasi hambatan."
+    "specialEffect": "4 babak ke depan: Peningkatan Stres dibatasi maks. +1 per babak.",
+    "description": "Petakan Wish, Outcome, Obstacle, dan Plan secara matang."
   },
   {
     "id": "TEK_14",
@@ -178,8 +178,8 @@
     "energy": -4,
     "joy": -3,
     "stress": 2,
-    "specialEffect": "Mengunci nilai STRES tetap di angka 9 selama 3 babak ke depan (EFEK PRIORITAS) dan memberikan kekebalan Burnout Total. Selama penguncian aktif, seluruh perolehan PROGRES PENGERJAAN dan POIN PEMAHAMAN dikalikan 1,5x lipat.",
-    "description": "Mengidentifikasi potensi kegagalan sejak awal."
+    "specialEffect": "3 babak ke depan: Kunci Stres di angka 9 (kebal burnout). Semua Progres & Pemahaman x1.5.",
+    "description": "Simulasikan skenario kegagalan terburuk sejak awal."
   },
   {
     "id": "TEK_15",
@@ -191,8 +191,8 @@
     "energy": -6,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Meningkatkan perolehan POIN PEMAHAMAN sebesar 20% selama 3 babak ke depan.",
-    "description": "Menjelaskan konsep rumit dengan bahasa sederhana."
+    "specialEffect": "3 babak ke depan: Seluruh perolehan Pemahaman +20%.",
+    "description": "Jelaskan konsep rumit dengan bahasa sederhana dan lugas."
   },
   {
     "id": "TEK_16",
@@ -204,8 +204,8 @@
     "energy": -3,
     "joy": 0,
     "stress": 1,
-    "specialEffect": "Secara instan memberikan bonus POIN PEMAHAMAN tambahan sebesar 12% dari total POIN PEMAHAMAN yang dimiliki saat ini.",
-    "description": "Menguji ingatan secara mandiri tanpa catatan."
+    "specialEffect": "+12% Pemahaman saat ini secara instan.",
+    "description": "Uji ingatan mandiri dengan kartu tanya-jawab tanpa catatan."
   },
   {
     "id": "TEK_17",
@@ -217,8 +217,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Sesi Fokus Malam Mendalam: Hanya dapat dimainkan di babak Malam (syarat Energi minimal 4). Memberikan lonjakan progres dan pemahaman tinggi tanpa melewatkan babak Pagi.",
-    "description": "Membaca dan memahami materi secara terstruktur."
+    "specialEffect": "Hanya babak Malam (min. 4 Energi). Lonjakan progres & pemahaman tanpa skip Pagi.",
+    "description": "Kaji materi mendalam: Survey, Question, Read, Recite, Review."
   },
   {
     "id": "TEK_18",
@@ -230,8 +230,8 @@
     "energy": -5,
     "joy": -3,
     "stress": 3,
-    "specialEffect": "Selama 2 babak ke depan, setiap perolehan 1 POIN PEMAHAMAN akan otomatis menambahkan 2 PROGRES PENGERJAAN untuk setiap tugas yang sedang aktif.",
-    "description": "Menuliskan semua ingatan dengan cepat."
+    "specialEffect": "2 babak ke depan: Tiap +1 Pemahaman otomatis beri +2 Progres ke seluruh tugas aktif.",
+    "description": "Tuliskan seluruh ingatan materi secepat mungkin di kertas."
   },
   {
     "id": "TEK_19",
@@ -243,8 +243,8 @@
     "energy": -3,
     "joy": -1,
     "stress": 1,
-    "specialEffect": "Selama 4 babak ke depan, setiap kali berganti mata kuliah yang dipelajari, peroleh bonus +50% POIN PEMAHAMAN dan +4 PROGRES PENGERJAAN.",
-    "description": "Mempelajari beberapa materi secara bergantian."
+    "specialEffect": "4 babak ke depan: Tiap berganti matkul, dapat +50% Pemahaman dan +4 Progres.",
+    "description": "Pelajari materi berbeda secara bersilangan agar otak segar."
   },
   {
     "id": "TEK_20",
@@ -256,8 +256,8 @@
     "energy": -3,
     "joy": -2,
     "stress": 2,
-    "specialEffect": "Selama 3 babak ke depan, seluruh perolehan POIN PEMAHAMAN mendapatkan bonus tambahan sebesar 15%.",
-    "description": "Mengulang materi sesuai tingkat kesulitan."
+    "specialEffect": "3 babak ke depan: Seluruh perolehan Pemahaman +15%.",
+    "description": "Ulangi materi kartu belajar berdasarkan kotak frekuensi penguasaan."
   },
   {
     "id": "TEK_21",
@@ -269,8 +269,8 @@
     "energy": -5,
     "joy": 0,
     "stress": 2,
-    "specialEffect": "Selama 3 babak ke depan, seluruh perolehan PROGRES PENGERJAAN tugas mendapatkan bonus tambahan sebesar 33%.",
-    "description": "Menghubungkan ide dan konsep secara visual."
+    "specialEffect": "3 babak ke depan: Seluruh perolehan Progres tugas +33%.",
+    "description": "Hubungkan cabang gagasan dan relasi konsep secara visual."
   },
   {
     "id": "TEK_22",
@@ -282,8 +282,8 @@
     "energy": -4,
     "joy": 0,
     "stress": 1,
-    "specialEffect": "Menyalin dan memberikan 30% dari POIN PEMAHAMAN yang baru didapatkan ke 1 bidang pemahaman lain secara acak.",
-    "description": "Menggabungkan teks dan visual untuk memperkuat pemahaman."
+    "specialEffect": "Salin 30% Pemahaman baru ke 1 matkul lain secara acak.",
+    "description": "Padukan narasi teks dan representasi visual bersamaan."
   },
   {
     "id": "TEK_23",
@@ -295,8 +295,8 @@
     "energy": -2,
     "joy": 4,
     "stress": 0,
-    "specialEffect": "Kartu starter eksklusif Fabian (CHR-04). Memberikan buff Side Hustle selama 3 babak ke depan: menurunkan Beban Mental sebesar -1 poin, dan memberikan +4 JOY instan.",
-    "description": "Mengerjakan proyek sampingan di sela-sela waktu kuliah."
+    "specialEffect": "Starter Fabian (CHR-04): 3 babak ke depan Beban Mental -1, dan +4 Joy instan.",
+    "description": "Kerjakan proyek sampingan produktif di sela kuliah."
   },
   {
     "id": "TEK_24",
@@ -308,8 +308,8 @@
     "energy": -9,
     "joy": -6,
     "stress": 6,
-    "specialEffect": "EFEK PRIORITAS & EXHAUST (Hanya dapat digunakan 1 kali per seluruh run semester, kartu langsung dihapus permanen dari deck setelah dimainkan). Kartu penyelamat darurat mendekati deadline akhir.",
-    "description": "Sistem Kebut Semalam darurat dengan memforsir seluruh sisa tenaga."
+    "specialEffect": "Sekali pakai per semester (Exhaust). Sistem Kebut Semalam darurat mendekati deadline.",
+    "description": "Pengerahan seluruh sisa tenaga di saat genting."
   },
   {
     "id": "TEK_25",
@@ -321,8 +321,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 2,
-    "specialEffect": "Selama 3 babak ke depan, setiap aksi yang menghasilkan PROGRES PENGERJAAN mendapatkan bonus flat Plus 4 poin PROGRES PENGERJAAN tambahan per babak.",
-    "description": "Memilah tugas berdasarkan tingkat kepentingan dan urgensi."
+    "specialEffect": "3 babak ke depan: Setiap aksi nugas dapat bonus flat +4 Progres.",
+    "description": "Pilah tugas berdasarkan kuadran urgensi dan kepentingan."
   },
   {
     "id": "TEK_26",
@@ -334,8 +334,8 @@
     "energy": -3,
     "joy": 1,
     "stress": 1,
-    "specialEffect": "Memberikan tambahan instan +2 JOY, -1 STRES, dan menambahkan PROGRES PENGERJAAN sebesar 12% dari target masing-masing ke maksimal 2 tugas aktif lain yang belum selesai.",
-    "description": "Memanfaatkan prokrastinasi secara produktif untuk tugas lain."
+    "specialEffect": "+2 Joy, -1 Stres, dan +12% target Progres ke maks 2 tugas aktif lain.",
+    "description": "Alihkan penundaan ke tugas produktif lain yang lebih ringan."
   },
   {
     "id": "TEK_27",
@@ -347,8 +347,8 @@
     "energy": -5,
     "joy": -2,
     "stress": 2,
-    "specialEffect": "Jika ENERGI saat kartu dimainkan bernilai lebih dari 7 poin, berikan bonus tambahan +8 PROGRES PENGERJAAN (total 19 poin). Tidak memberikan POIN PEMAHAMAN.",
-    "description": "Gerak cepat mengubah konsep belajar menjadi tindakan nyata."
+    "specialEffect": "Jika Energi > 7: Bonus +8 Progres (total 19 pt). Tanpa Pemahaman.",
+    "description": "Ubah konsep belajar menjadi aksi nyata secara cepat."
   },
   {
     "id": "TEK_28",
@@ -360,8 +360,8 @@
     "energy": 0,
     "joy": 1,
     "stress": -1,
-    "specialEffect": "Mengurangi konsumsi ENERGI sebesar 50% (dibulatkan ke atas) pada babak pertama (Phase 1) di hari/cycle berikutnya.",
-    "description": "Menentukan prioritas terpenting malam sebelum hari esok."
+    "specialEffect": "Diskon 50% Energi (dibulatkan ke atas) pada babak Pagi hari berikutnya.",
+    "description": "Tentukan 6 prioritas terpenting malam sebelum esok hari."
   },
   {
     "id": "TEK_29",
@@ -373,8 +373,8 @@
     "energy": -5,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Jika kondisi awal STRES kurang dari 6 saat kartu dimainkan: seketika mendapatkan bonus tambahan +6 PROGRES PENGERJAAN, dan mengunci nilai STRES agar tidak dapat bertambah (Plus 0 STRES) selama 1 babak berikutnya.",
-    "description": "Fokus mendalam tanpa distraksi untuk melipatgandakan hasil."
+    "specialEffect": "Jika Stres < 6: +6 Progres dan kunci Stres tidak bisa naik (+0 Stres) selama 1 babak.",
+    "description": "Masuki zona konsentrasi mendalam tanpa distraksi."
   },
   {
     "id": "TEK_30",
@@ -386,8 +386,8 @@
     "energy": -5,
     "joy": -3,
     "stress": 3,
-    "specialEffect": "Saat kartu ini dimainkan, memberikan bonus PROGRES PENGERJAAN ke seluruh tugas sebesar jumlah total tugas yang sedang aktif (contoh: jika ada 6 tugas aktif, seluruh tugas aktif masing-masing mendapatkan Plus 6 PROGRES PENGERJAAN secara merata).",
-    "description": "Visualisasi alur kerja di papan untuk mendorong progres seluruh tugas secara bersamaan."
+    "specialEffect": "Tambah Progres ke seluruh tugas aktif sebesar jumlah total tugas aktif saat ini.",
+    "description": "Petakan alur kerja tugas di papan kanban visual."
   },
   {
     "id": "TEK_31",
@@ -399,8 +399,8 @@
     "energy": -3,
     "joy": 1,
     "stress": 3,
-    "specialEffect": "Jika digunakan pada tugas yang masih memiliki progres di bawah 10%: melipatgandakan perolehan PROGRES PENGERJAAN menjadi 2x lipat (total Plus 20) dan memulihkan 1 ENERGI (aksi menjadi bebas biaya).",
-    "description": "Hitung mundur 5 detik untuk mengalahkan keraguan dan langsung membuka progres tugas baru."
+    "specialEffect": "Jika progres tugas < 10%: Progres 2x lipat (+20 pt) dan pulihkan 1 Energi.",
+    "description": "Hitung mundur 5 detik untuk mengalahkan ragu dan segera mulai."
   },
   {
     "id": "TEK_32",
@@ -412,8 +412,8 @@
     "energy": -4,
     "joy": 1,
     "stress": 1,
-    "specialEffect": "Jika babak sebelumnya memainkan kartu aksi belajar/pemahaman: melipatgandakan perolehan POIN PEMAHAMAN (2x lipat), memulihkan 2 ENERGI, menurunkan 3 STRES, dan menambah 2 JOY (efek eureka!).",
-    "description": "Menjelaskan konsep secara rinci kepada benda mati untuk mengurai kerumitan berpikir."
+    "specialEffect": "Jika babak lalu belajar: 2x Pemahaman, +2 Energi, -3 Stres, +2 Joy.",
+    "description": "Jelaskan alur masalah ke bebek karet untuk temukan solusi."
   },
   {
     "id": "TEK_33",
@@ -425,8 +425,8 @@
     "energy": 0,
     "joy": 0,
     "stress": 0,
-    "specialEffect": "Regen 4-Fase Trade-off: Pagi (E -2 → J +3, U +6), Siang (S +2 → E +4, P +4), Sore (U -4 → E +3, S -3), Malam (J -2 → E +4, S -2).",
-    "description": "Mengoptimalkan jam puncak energi biologis untuk mencapai produktivitas tertinggi."
+    "specialEffect": "Tukar stat: Pagi (-2E → +3J, +6U), Siang (+2S → +4E, +4P), Sore (-4U → +3E, -3S), Malam (-2J → +4E, -2S).",
+    "description": "Manfaatkan ritme biologis tubuh untuk efisiensi puncak."
   },
   {
     "id": "TEK_34",
@@ -438,8 +438,8 @@
     "energy": -6,
     "joy": -3,
     "stress": 3,
-    "specialEffect": "Jika sisa tenggat tugas aktif kurang dari sama dengan 1 Cycle (status Mendekati Deadline): memberikan tambahan bonus +10 PROGRES PENGERJAAN, namun meningkatkan STRES sebesar +2 poin (total maksimal +5 Stres).",
-    "description": "Menyelesaikan pekerjaan lebih cepat dengan menetapkan batas waktu pengerjaan yang sangat ketat."
+    "specialEffect": "Jika sisa tenggat <= 1 Hari: +10 Progres, namun +2 Stres (total +5 Stres).",
+    "description": "Manfaatkan desakan tenggat ketat untuk memacu kecepatan."
   },
   {
     "id": "TEK_35",
@@ -451,7 +451,7 @@
     "energy": -3,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Setiap kali kartu ini dimainkan, meningkatkan efek kartu secara permanen pada run tersebut dengan menambahkan Plus 4 PROGRES PENGERJAAN.",
-    "description": "Menumpuk kebiasaan baru di atas kebiasaan rutin untuk membangun momentum jangka panjang."
+    "specialEffect": "Permanen: Tiap kartu ini dimainkan, tambah +4 Progres ke kartu ini pada run ini.",
+    "description": "Tumpuk kebiasaan baru di atas rutinitas harian yang sudah mapan."
   }
 ]

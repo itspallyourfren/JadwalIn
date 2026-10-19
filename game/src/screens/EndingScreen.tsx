@@ -12,7 +12,6 @@ import {
 import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
-import { GlassPanel } from '../components/GlassPanel';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { getCharacterAsset, getEndingAsset } from '../data/assetMap';
 import endingJson from '../data/ending.json';
@@ -91,8 +90,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const [useEndingArt, setUseEndingArt] = useState(true);
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between p-8 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
-      {/* Layer Latar: CrystalBackdrop dengan background karakter terpilih */}
+    <div className="relative w-full h-full flex flex-col justify-between p-8 bg-[#2A1810] overflow-hidden select-none">
+      {/* Layer Latar: Notebook Backdrop dengan background karakter terpilih */}
       <CrystalBackdrop src={charAsset.bg} />
 
       <AnimatePresence mode="wait">
@@ -109,26 +108,26 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             className="relative z-10 w-full h-full flex flex-col justify-between"
           >
             {/* Header Stage 1: Judul Outcome & Tier Rank */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-white/15">
+            <div className="flex items-center justify-between pb-3.5 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] px-5 py-2.5 rounded-xl border border-[#D4C3A3]">
               <div className="flex items-center gap-3.5">
                 <span
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-black tracking-widest uppercase border ${
+                  className={`px-3.5 py-1 rounded-md text-xs font-black tracking-widest uppercase border ${
                     isVictory
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'
-                      : 'bg-rose-500/20 text-rose-300 border-rose-400/50'
+                      ? 'bg-[#E8F5E9] text-[#2D6A4F] border-[#81C784]'
+                      : 'bg-[#FEE2E2] text-[#B91C1C] border-[#F87171]'
                   }`}
                 >
                   {isVictory ? 'SEMESTER LULUS' : 'SEMESTER GUGUR'}
                 </span>
-                <span className="text-base font-bold text-[var(--color-ink-muted)]">|</span>
-                <span className="text-sm font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
+                <span className="text-base font-bold text-[#8C6D53]">|</span>
+                <span className="text-xs font-black text-[#5C3D28] tracking-wider uppercase">
                   EPILOG KELULUSAN AKHIR MAHASISWA
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5 text-sm font-bold text-[var(--color-ink-muted)]">
-                <span>DOKUMEN:</span>
-                <span className="text-white font-mono font-black">{ending.id}</span>
+              <div className="flex items-center gap-2.5 text-xs font-bold text-[#6F5643]">
+                <span>DOKUMEN KELULUSAN:</span>
+                <span className="text-[#3D2614] font-mono font-black">{ending.id}</span>
               </div>
             </div>
 
@@ -136,14 +135,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             <div className="grid grid-cols-12 gap-8 my-auto h-[580px] items-stretch">
               {/* KOLOM KIRI: Masif Hero Splash Art (Cols 5) */}
               <div className="col-span-5 relative flex flex-col justify-end items-center h-full">
-                {/* Radial Stage Halo */}
-                <div
-                  className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[80px] pointer-events-none z-0"
-                  style={{ backgroundColor: charAsset.themeColor, opacity: 0.3 }}
-                />
-
-                {/* Floor Stage Disc */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[45px] rounded-[100%] border-t-2 border-cyan-400/30 bg-gradient-to-b from-cyan-400/20 via-blue-500/10 to-transparent blur-[0.5px] pointer-events-none z-10" />
+                {/* Floor Stage Disc (Flat warm tone) */}
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[36px] rounded-[100%] border-t-2 border-[#8C6D53]/40 bg-[#3D2614]/30 pointer-events-none z-10" />
 
                 {/* Splash Art: Tampilkan Art Ending khusus jika ada, fallback ke Char Splash Art */}
                 <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
@@ -153,97 +146,81 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     alt={ending.title}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
-                    className="h-[560px] max-h-full w-auto aspect-square object-contain filter drop-shadow-[0_20px_40px_rgba(6,22,56,0.9)]"
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="h-[560px] max-h-full w-auto aspect-square object-contain"
                   />
                 </div>
 
                 {/* Character Info Card at Bottom */}
                 <div className="relative z-20 w-full mb-1">
-                  <GlassPanel
-                    shape="cutBoth"
-                    tone="glass-strong"
-                    className="w-full h-20"
-                    innerClassName="p-3.5 flex items-center justify-between"
-                  >
+                  <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-xl p-3.5 flex items-center justify-between shadow-sm">
                     <div>
-                      <h3 className="text-xl font-black text-white leading-none">
+                      <h3 className="text-lg font-black text-[#3D2614] leading-none">
                         {charData?.name}
                       </h3>
-                      <p className="text-sm text-[var(--color-ink-muted)] font-bold mt-1">
+                      <p className="text-xs text-[#6F5643] font-bold mt-1">
                         {charData?.faculty} — {charData?.major}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs text-[var(--color-ink-muted)] font-bold block uppercase">
-                        TOTAL SKS
+                      <span className="text-[10px] text-[#8C6D53] font-black block uppercase tracking-wider">
+                        BEBAN SKS
                       </span>
-                      <span className="text-base font-black text-[var(--color-blue-sky)]">
+                      <span className="text-sm font-black text-[#5C3D28]">
                         {charData?.totalSks ?? 20} SKS
                       </span>
                     </div>
-                  </GlassPanel>
+                  </div>
                 </div>
               </div>
 
               {/* KOLOM KANAN: Narrative Climax Console & CTA (Cols 7) */}
-              <div className="col-span-7 flex flex-col justify-between h-full space-y-4">
-                <GlassPanel
-                  shape="cutBoth"
-                  tone="glass-strong"
-                  className="w-full h-full"
-                  innerClassName="p-7 flex flex-col justify-between"
-                >
+              <div className="col-span-7 flex flex-col justify-between h-full">
+                <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
                   <div className="space-y-4">
-                    {/* Header: Ending Title & Hexagon Tier Rank */}
-                    <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-                      <div className="space-y-1.5">
-                        <span className="text-xs font-black text-[var(--color-accent-amber)] uppercase tracking-wider">
+                    {/* Header: Ending Title & Tier Rank Stamp */}
+                    <div className="flex items-start justify-between gap-4 border-b-2 border-[#EADBCE] pb-4">
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider">
                           PREDIKAT CAPAIAN AKADEMIK
                         </span>
-                        <h2 className="text-3xl font-black text-white tracking-wide leading-tight">
+                        <h2 className="text-2xl font-black text-[#3D2614] tracking-tight leading-tight">
                           {ending.title}
                         </h2>
                       </div>
 
                       <motion.div
-                        initial={{ scale: 0.8, rotate: -6, opacity: 0 }}
+                        initial={{ scale: 0.8, rotate: -4, opacity: 0 }}
                         animate={{ scale: 1, rotate: 0, opacity: 1 }}
                         transition={{ type: 'spring', stiffness: 350, damping: 20 }}
+                        className="w-20 h-20 bg-[#3D2614] border-2 border-[#8C6D53] rounded-xl flex flex-col items-center justify-center shrink-0 shadow-sm"
                       >
-                        <GlassPanel
-                          shape="hexagon"
-                          tone="glass-accent"
-                          className="w-22 h-22 shadow-[0_0_20px_rgba(245,158,11,0.35)] shrink-0"
-                          innerClassName="flex flex-col items-center justify-center"
-                        >
-                          <span className="text-4xl font-black text-[var(--color-blue-abyss)] leading-none">
-                            {ending.tierRank}
-                          </span>
-                          <span className="text-[10px] font-black tracking-widest uppercase text-[var(--color-blue-abyss)]/75 mt-0.5">
-                            RANK
-                          </span>
-                        </GlassPanel>
+                        <span className="text-3xl font-black text-[#FAF6EE] leading-none">
+                          {ending.tierRank}
+                        </span>
+                        <span className="text-[9px] font-black tracking-widest uppercase text-[#D4C3A3] mt-0.5">
+                          PREDIKAT
+                        </span>
                       </motion.div>
                     </div>
 
-                    {/* Narrative Epilogue with Superior Readability */}
-                    <div className="p-4.5 bg-white/5 border border-white/10 rounded-xl max-h-56 overflow-y-auto">
-                      <div className="flex items-center gap-2 text-[var(--color-blue-sky)] mb-2">
-                        <BookOpen size={18} />
+                    {/* Narrative Epilogue */}
+                    <div className="p-4 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl max-h-56 overflow-y-auto">
+                      <div className="flex items-center gap-2 text-[#5C3D28] mb-1.5">
+                        <BookOpen size={16} />
                         <span className="text-xs font-black tracking-wider uppercase">
                           KILAS BALIK AKHIR SEMESTER
                         </span>
                       </div>
-                      <p className="text-base text-[#f0f6fc] leading-relaxed font-medium">
+                      <p className="text-sm text-[#3D2614] leading-relaxed font-semibold">
                         "{ending.epilogue}"
                       </p>
                     </div>
 
                     {/* Reflection Callout */}
-                    <div className="p-4 bg-[var(--color-blue-core)]/20 border border-[var(--color-blue-sky)]/35 rounded-xl">
-                      <p className="text-sm text-[var(--color-ink)] leading-relaxed">
-                        <strong className="text-[var(--color-accent-yellow)] mr-1.5">
+                    <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
+                      <p className="text-xs text-[#4A321F] leading-relaxed">
+                        <strong className="text-[#3D2614] mr-1.5 font-black">
                           Refleksi Semester:
                         </strong>
                         {ending.reflection}
@@ -251,62 +228,56 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     </div>
 
                     {/* Sneak Peek Metrics */}
-                    <div className="grid grid-cols-2 gap-3.5 pt-1">
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
-                        <span className="text-xs font-black text-[var(--color-ink-muted)] uppercase">
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                      <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                        <span className="text-[11px] font-black text-[#6F5643] uppercase tracking-wider">
                           INDEKS PRESTASI (IPK)
                         </span>
-                        <span className="text-2xl font-black text-[var(--color-blue-sky)]">
+                        <span className="text-xl font-black text-[#2D6A4F]">
                           {displayRun.finalGpa.toFixed(2)}{' '}
-                          <span className="text-xs text-[var(--color-ink-muted)] font-bold">/ 4.00</span>
+                          <span className="text-xs text-[#8C6D53] font-bold">/ 4.00</span>
                         </span>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
-                        <span className="text-xs font-black text-[var(--color-ink-muted)] uppercase">
+                      <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                        <span className="text-[11px] font-black text-[#6F5643] uppercase tracking-wider">
                           SKOR AKADEMIK
                         </span>
-                        <span className="text-2xl font-black text-[var(--color-accent-amber)]">
+                        <span className="text-xl font-black text-[#B45309]">
                           {displayRun.finalScore}{' '}
-                          <span className="text-xs text-[var(--color-ink-muted)] font-bold">pts</span>
+                          <span className="text-xs text-[#8C6D53] font-bold">pts</span>
                         </span>
                       </div>
                     </div>
                   </div>
 
                   {/* Primary CTA Button to Stage 2 */}
-                  <div className="pt-3.5 border-t border-white/10 flex justify-end">
-                    <motion.div
-                      whileHover={{ scale: 1.03, x: 4 }}
-                      whileTap={{ scale: 0.97 }}
+                  <div className="pt-4 border-t-2 border-[#EADBCE] flex justify-end">
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                       onClick={() => {
                         soundManager.playSfx('click');
                         setStage('REPORT');
                       }}
-                      className="cursor-pointer"
+                      className="flat-sheen px-8 py-3.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-3 text-sm font-black tracking-wider transition-colors cursor-pointer shadow-sm"
                     >
-                      <GlassPanel
-                        shape="chevron"
-                        tone="glass-accent"
-                        className="w-96 h-15 sheen shadow-[0_0_20px_rgba(56,189,248,0.4)]"
-                        innerClassName="flex items-center justify-center gap-3 px-6 text-base font-black text-[var(--color-blue-abyss)] tracking-wider"
-                      >
-                        <span>BUKA RAPOR AKADEMIK & REFLEKSI</span>
-                        <ArrowRight size={20} />
-                      </GlassPanel>
-                    </motion.div>
+                      <span>BUKA RAPOR AKADEMIK & REFLEKSI</span>
+                      <ArrowRight size={18} />
+                    </motion.button>
                   </div>
-                </GlassPanel>
+                </div>
               </div>
             </div>
 
             {/* Footer Stage 1 */}
-            <div className="flex justify-between items-center text-xs text-[var(--color-ink-muted)] pt-2.5 border-t border-white/10">
-              <span className="flex items-center gap-2 font-bold">
-                <Sparkles size={15} className="text-[var(--color-accent-amber)]" />
-                Jadwal-In! Academic Roguelike · Evaluasi Hasil Semester
+            <div className="flex justify-between items-center text-xs text-[#D4C3A3] pt-2.5 border-t border-[#8C6D53]/40">
+              <span className="flex items-center gap-2 font-bold text-[#EADBCE]">
+                <Sparkles size={14} className="text-[#E6C687]" />
+                Jadwal-In! Evaluasi Kelulusan Semester Mahasiswa
               </span>
-              <span className="italic">
-                Klik tombol di atas untuk memeriksa transkrip KHS dan refleksi gaya belajar regulasi diri.
+              <span className="italic text-[#C5B294]">
+                Klik tombol di atas untuk memeriksa transkrip KHS dan cermin regulasi diri mahasiswa.
               </span>
             </div>
           </motion.div>
@@ -325,9 +296,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             className="relative z-10 w-full h-full flex flex-col justify-between"
           >
             {/* Header Stage 2: Streamlined Academic Header + Tabs */}
-            <div className="relative z-20 flex items-center justify-between pb-3.5 border-b border-white/15 shrink-0">
-              <div className="flex items-center gap-3.5 bg-slate-900/80 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-lg">
-                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden shadow-md shrink-0">
+            <div className="relative z-20 flex items-center justify-between pb-3.5 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] px-5 py-3 rounded-xl border border-[#D4C3A3] shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-lg border-2 border-[#8C6D53] overflow-hidden shrink-0 bg-[#EADBCE]">
                   <img
                     src={charAsset.avatar}
                     alt={charAsset.name}
@@ -336,35 +307,35 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-[var(--color-blue-sky)] uppercase tracking-wider">
+                    <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider">
                       {activeTab === 'TRANSCRIPT' ? 'RAPOR AKADEMIK · KHS' : 'EVALUASI DIRI · REFLEKSI'}
                     </span>
-                    <span className="text-white/20">|</span>
-                    <span className="text-xs font-black text-[var(--color-accent-amber)]">
+                    <span className="text-[#C5B294]">|</span>
+                    <span className="text-[10px] font-black text-[#5C3D28]">
                       {ending.title}
                     </span>
                   </div>
-                  <h3 className="text-lg font-black text-white mt-0.5 leading-snug">
+                  <h3 className="text-base font-black text-[#3D2614] mt-0.5 leading-snug">
                     {charData?.name} · {charData?.major}
                   </h3>
                 </div>
               </div>
 
               {/* Tab Switcher */}
-              <div className="flex items-center gap-2 bg-black/40 p-2 rounded-2xl border border-white/15 backdrop-blur-md">
+              <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
                 <button
                   type="button"
                   onClick={() => {
                     soundManager.playSfx('click');
                     setActiveTab('TRANSCRIPT');
                   }}
-                  className={`px-5 py-2.5 rounded-xl text-sm font-black tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
                     activeTab === 'TRANSCRIPT'
-                      ? 'bg-[var(--color-blue-sky)] text-[var(--color-blue-abyss)] shadow-lg'
-                      : 'text-[var(--color-ink-muted)] hover:text-white'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
                   }`}
                 >
-                  <Award size={16} />
+                  <Award size={15} />
                   <span>KHS & NILAI TUGAS</span>
                 </button>
                 <button
@@ -373,28 +344,28 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     soundManager.playSfx('click');
                     setActiveTab('REFLECTION');
                   }}
-                  className={`px-5 py-2.5 rounded-xl text-sm font-black tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
                     activeTab === 'REFLECTION'
-                      ? 'bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)] shadow-lg'
-                      : 'text-[var(--color-ink-muted)] hover:text-white'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
                   }`}
                 >
-                  <Compass size={16} />
+                  <Compass size={15} />
                   <span>CERMIN REGULASI DIRI</span>
                 </button>
               </div>
 
               {/* Quick Summary Chips: High-Contrast IPK & Rank */}
-              <div className="flex items-center gap-3.5 bg-slate-900/90 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/25 shadow-xl">
+              <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
                 <div className="text-right">
-                  <span className="text-slate-300 text-xs font-bold tracking-wider block uppercase">
+                  <span className="text-[#6F5643] text-[10px] font-black tracking-wider block uppercase">
                     IPK AKHIR
                   </span>
-                  <span className="text-3xl font-black text-amber-300 leading-none drop-shadow-sm">
+                  <span className="text-2xl font-black text-[#2D6A4F] leading-none">
                     {displayRun.finalGpa.toFixed(2)}
                   </span>
                 </div>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-[var(--color-blue-abyss)] font-black text-2xl flex items-center justify-center shadow-md border border-amber-300/40">
+                <div className="w-10 h-10 rounded-lg bg-[#3D2614] text-[#FAF6EE] font-black text-xl flex items-center justify-center border border-[#8C6D53]">
                   {ending.tierRank}
                 </div>
               </div>
@@ -411,7 +382,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             <div className="relative z-20 flex items-center justify-between pt-2.5 shrink-0">
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.02, x: -2 }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   soundManager.playSfx('click');
@@ -421,7 +392,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     setStage('CLIMAX');
                   }
                 }}
-                className="px-6 py-3 rounded-xl border border-white/20 bg-slate-900/80 hover:bg-slate-800/90 backdrop-blur-md text-white font-bold text-sm tracking-wider flex items-center gap-2.5 transition-all cursor-pointer shadow-lg"
+                className="px-6 py-2.5 rounded-xl border-2 border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#3D2614] font-black text-xs tracking-wider flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
               >
                 <ArrowLeft size={16} />
                 <span>
@@ -433,8 +404,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03, x: 2 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   soundManager.playSfx('click');
                   if (activeTab === 'TRANSCRIPT') {
@@ -443,21 +414,14 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     onReturnToMainMenu();
                   }
                 }}
-                className="cursor-pointer bg-transparent border-0 p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-blue-sky)] rounded-xl"
+                className="flat-sheen px-8 py-2.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-2.5 text-xs font-black tracking-wider transition-colors cursor-pointer shadow-sm"
               >
-                <GlassPanel
-                  shape="chevron"
-                  tone="glass-accent"
-                  className="w-[350px] h-14 sheen"
-                  innerClassName="flex items-center justify-center gap-2.5 px-6 text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
-                >
-                  <span>
-                    {activeTab === 'TRANSCRIPT'
-                      ? 'LANJUT KE CERMIN REGULASI DIRI'
-                      : 'KEMBALI KE MENU UTAMA'}
-                  </span>
-                  <ArrowRight size={17} />
-                </GlassPanel>
+                <span>
+                  {activeTab === 'TRANSCRIPT'
+                    ? 'LANJUT KE CERMIN REGULASI DIRI'
+                    : 'KEMBALI KE MENU UTAMA'}
+                </span>
+                <ArrowRight size={16} />
               </motion.button>
             </div>
           </motion.div>

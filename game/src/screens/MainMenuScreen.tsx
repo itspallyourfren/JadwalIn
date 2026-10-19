@@ -1,6 +1,5 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with Crystal Glass Geometric UI
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -31,51 +30,56 @@ interface PuzzleCardButtonProps {
 }
 
 type ThemeConfig = {
-  tint: string;
-  hoverTint: string;
+  bg: string;
+  hoverBg: string;
   border: string;
   hoverBorder: string;
   indexBadge: string;
+  titleColor: string;
   subtitleColor: string;
-  glow: string;
+  actionColor: string;
 };
 
 const THEME_STYLES: Record<PuzzleTheme, ThemeConfig> = {
   amber: {
-    tint: 'bg-gradient-to-br from-amber-500/25 via-orange-500/18 to-amber-400/12',
-    hoverTint: 'group-hover:from-amber-500/60 group-hover:via-orange-500/45 group-hover:to-amber-400/35',
-    border: 'border-2 border-white/65',
-    hoverBorder: 'group-hover:border-amber-200 group-hover:shadow-[0_8px_25px_rgba(245,158,11,0.35)]',
-    indexBadge: 'bg-amber-400/25 border-amber-300/60 text-amber-100',
-    subtitleColor: 'text-amber-100/90',
-    glow: 'shadow-[0_6px_18px_rgba(245,158,11,0.18)]',
+    bg: 'bg-[var(--color-coffee-roast)]',
+    hoverBg: 'hover:bg-[var(--color-coffee-umber)]',
+    border: 'border-2 border-[var(--color-leather-cedar)]',
+    hoverBorder: 'hover:border-[var(--color-accent-amber)]',
+    indexBadge: 'bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] border-[var(--color-accent-amber)]',
+    titleColor: 'text-white',
+    subtitleColor: 'text-[var(--color-peanut-tan)]',
+    actionColor: 'text-[var(--color-accent-amber)]',
   },
   cyan: {
-    tint: 'bg-gradient-to-br from-cyan-500/20 via-blue-500/14 to-sky-400/10',
-    hoverTint: 'group-hover:from-cyan-500/50 group-hover:via-blue-500/40 group-hover:to-sky-400/30',
-    border: 'border-2 border-white/65',
-    hoverBorder: 'group-hover:border-cyan-200 group-hover:shadow-[0_8px_22px_rgba(6,182,212,0.3)]',
-    indexBadge: 'bg-cyan-400/20 border-cyan-300/50 text-cyan-100',
-    subtitleColor: 'text-cyan-100/85',
-    glow: 'shadow-[0_6px_16px_rgba(6,182,212,0.15)]',
+    bg: 'bg-[var(--color-paper-card)]',
+    hoverBg: 'hover:bg-[var(--color-paper-light)]',
+    border: 'border-2 border-[var(--color-coffee-umber)]/35',
+    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
+    indexBadge: 'bg-[var(--color-peanut-tan)]/40 text-[var(--color-coffee-roast)] border-[var(--color-coffee-umber)]/30',
+    titleColor: 'text-[var(--color-coffee-roast)]',
+    subtitleColor: 'text-[var(--color-coffee-umber)]',
+    actionColor: 'text-[var(--color-coffee-roast)]',
   },
   emerald: {
-    tint: 'bg-gradient-to-br from-emerald-500/20 via-teal-500/14 to-teal-400/10',
-    hoverTint: 'group-hover:from-emerald-500/50 group-hover:via-teal-500/40 group-hover:to-teal-400/30',
-    border: 'border-2 border-white/65',
-    hoverBorder: 'group-hover:border-emerald-200 group-hover:shadow-[0_8px_22px_rgba(16,185,129,0.3)]',
-    indexBadge: 'bg-emerald-400/20 border-emerald-300/50 text-emerald-100',
-    subtitleColor: 'text-emerald-100/85',
-    glow: 'shadow-[0_6px_16px_rgba(16,185,129,0.15)]',
+    bg: 'bg-[var(--color-paper-card)]',
+    hoverBg: 'hover:bg-[var(--color-paper-light)]',
+    border: 'border-2 border-[var(--color-coffee-umber)]/35',
+    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
+    indexBadge: 'bg-[var(--color-understanding)]/20 text-[var(--color-coffee-roast)] border-[var(--color-understanding)]/40',
+    titleColor: 'text-[var(--color-coffee-roast)]',
+    subtitleColor: 'text-[var(--color-coffee-umber)]',
+    actionColor: 'text-[var(--color-understanding)]',
   },
   purple: {
-    tint: 'bg-gradient-to-br from-purple-500/20 via-indigo-500/14 to-violet-400/10',
-    hoverTint: 'group-hover:from-purple-500/50 group-hover:via-indigo-500/40 group-hover:to-violet-400/30',
-    border: 'border-2 border-white/65',
-    hoverBorder: 'group-hover:border-purple-200 group-hover:shadow-[0_8px_22px_rgba(168,85,247,0.3)]',
-    indexBadge: 'bg-purple-400/20 border-purple-300/50 text-purple-100',
-    subtitleColor: 'text-purple-100/85',
-    glow: 'shadow-[0_6px_16px_rgba(168,85,247,0.15)]',
+    bg: 'bg-[var(--color-paper-card)]',
+    hoverBg: 'hover:bg-[var(--color-paper-light)]',
+    border: 'border-2 border-[var(--color-coffee-umber)]/35',
+    hoverBorder: 'hover:border-[var(--color-coffee-roast)]',
+    indexBadge: 'bg-[var(--color-burden)]/20 text-[var(--color-coffee-roast)] border-[var(--color-burden)]/40',
+    titleColor: 'text-[var(--color-coffee-roast)]',
+    subtitleColor: 'text-[var(--color-coffee-umber)]',
+    actionColor: 'text-[var(--color-burden)]',
   },
 };
 
@@ -98,35 +102,9 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
         soundManager.playSfx('click');
         onClick();
       }}
-      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-visible hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-150 ease-out will-change-transform z-10 hover:z-30 ${className}`}
+      className={`relative text-left select-none cursor-pointer group focus:outline-none block overflow-hidden rounded-2xl ${t.bg} ${t.hoverBg} ${t.border} ${t.hoverBorder} transition-colors duration-150 will-change-transform z-10 hover:z-30 flat-sheen ${className}`}
     >
-      {/* 1. Glass Frame Card with Instant Hover Lighting */}
-      <div
-        className={`absolute inset-0 rounded-2xl ${t.tint} ${t.hoverTint} ${t.border} ${t.hoverBorder} ${t.glow} transition-[border-color,box-shadow,background-color] duration-150 overflow-hidden`}
-      >
-        {/* Subtle Glass Reflection Gradient */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-40"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 100%)',
-          }}
-        />
-
-        {/* Diagonal Sheen Sweep Effect */}
-        <div
-          className="absolute inset-0 -translate-x-[130%] group-hover:translate-x-[130%] transition-transform duration-600 ease-out pointer-events-none bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12"
-        />
-
-        {/* Anime Tech Decors */}
-        <div className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-white/60 pointer-events-none" />
-        <div className="absolute bottom-2.5 left-3 flex items-center gap-1 opacity-35 pointer-events-none">
-          <div className="w-1 h-1 rounded-full bg-white" />
-          <div className="w-3 h-0.5 bg-white" />
-        </div>
-      </div>
-
-      {/* 2. Text Content Area */}
+      {/* Text Content Area */}
       <div
         className={`relative z-10 h-full flex flex-col justify-between pointer-events-none ${
           isHero
@@ -140,48 +118,48 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
           {/* Index & Badge */}
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 text-sm font-black tracking-widest rounded border ${t.indexBadge}`}
+              className={`inline-flex items-center px-2 py-0.5 text-xs font-black tracking-widest rounded border ${t.indexBadge}`}
             >
               [{index}]
             </span>
             {isHero && (
-              <span className="text-sm font-black tracking-wider px-2.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
-                HERO CTA
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] uppercase">
+                UTAMA
               </span>
             )}
           </div>
 
           {/* Title */}
           <h3
-            className={`font-black tracking-wide leading-tight text-white ${
+            className={`font-black tracking-wide leading-tight ${t.titleColor} ${
               isHero ? 'text-2xl' : 'text-lg'
-            } drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
+            }`}
           >
             {title}
           </h3>
 
           {/* Subtitle */}
           <p
-            className={`text-base font-semibold tracking-normal mt-1.5 leading-snug ${t.subtitleColor}`}
+            className={`text-sm font-semibold tracking-normal mt-1 leading-snug ${t.subtitleColor}`}
           >
             {subtitle}
           </p>
         </div>
 
         {/* Action Prompt */}
-        <div className="flex items-center gap-2 text-sm font-bold text-white/80 group-hover:text-white transition-colors">
+        <div className={`flex items-center gap-2 text-xs font-black uppercase ${t.actionColor} mt-2`}>
           <span>▶</span>
-          <span className="tracking-wider uppercase">
-            {isHero ? 'Mulai Sekarang' : 'Akses'}
+          <span className="tracking-wider">
+            {isHero ? 'Mulai Sekarang' : 'Buka'}
           </span>
         </div>
       </div>
 
-      {/* 3. Pop-out Character Illustration (GPU-composited smooth instant lift on hover) */}
+      {/* Pop-out Character Illustration */}
       <img
         src={imageSrc}
         alt={title}
-        className={`absolute bottom-0 pointer-events-none z-20 object-contain group-hover:-translate-y-2 group-hover:scale-105 transition-transform duration-200 ease-out will-change-transform ${
+        className={`absolute bottom-0 pointer-events-none z-20 object-contain group-hover:-translate-y-1 group-hover:scale-105 transition-transform duration-200 ease-out will-change-transform ${
           isHero ? 'right-2 h-[235px]' : 'right-[-2px] h-[215px]'
         }`}
       />
@@ -259,12 +237,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 3: Manga/Polaroid Puzzle Collage Menu Cluster (Right Side) */}
       <div className="absolute right-10 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
         <div className="relative z-20 flex flex-col gap-3.5 w-[640px] select-none">
-          {/* Header Label Menu (Kecil & Bersih ala Anime) */}
+          {/* Header Label Menu */}
           <div className="flex items-center gap-2.5 pl-2 mb-0.5">
-            <span className="text-base font-black tracking-widest text-cyan-300 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              ACADEMIC TERMINAL
+            <span className="text-xs font-black tracking-widest text-[var(--color-burden)] uppercase">
+              BUKU AGENDA SEMESTER
             </span>
-            <div className="h-0.5 flex-1 bg-gradient-to-r from-cyan-400/60 to-transparent" />
+            <div className="h-0.5 flex-1 bg-[var(--color-coffee-umber)]/30" />
           </div>
 
           {/* BARIS ATAS: [01] Mulai Semester (Hero) & [02] Arsip & Galeri */}
@@ -329,24 +307,22 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
-      {/* Pojok Bawah Kanan: Info Ending Terbuka (Interactive Button with Trophy) */}
-      <motion.button
+      {/* Pojok Bawah Kanan: Info Ending Terbuka */}
+      <button
         type="button"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.95 }}
         onClick={() => {
           soundManager.playSfx('click');
           setShowEndingGallery(true);
         }}
-        className="absolute right-14 bottom-6 z-30 pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 text-sm text-[var(--color-ink-muted)] hover:text-white font-bold cursor-pointer transition-all shadow-md group"
-        title="Klik untuk membuka Galeri 10 Ending Mahasiswa"
+        className="absolute right-14 bottom-6 z-30 pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/30 text-xs text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] font-bold cursor-pointer transition-colors flat-sheen"
+        title="Buka Galeri 10 Ending Mahasiswa"
       >
-        <span className="text-amber-400 group-hover:scale-110 transition-transform">🏆</span>
+        <span>🏆</span>
         <span>Ending Terbuka:</span>
-        <span className="text-base font-black text-[var(--color-accent-amber)]">
+        <span className="text-xs font-black text-[var(--color-coffee-roast)]">
           {archive?.unlockedEndings?.length ?? 0} / 10
         </span>
-      </motion.button>
+      </button>
 
       {/* Modal Galeri 10 Ending Mahasiswa */}
       <EndingGalleryModal

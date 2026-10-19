@@ -41,66 +41,57 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full shadow-2xl"
-          innerClassName="p-7 flex flex-col gap-5"
+          className="w-full"
+          innerClassName="p-7 flex flex-col gap-4 text-[var(--color-coffee-roast)]"
         >
-          <div className="flex justify-between items-center border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex justify-between items-center border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
               <Coffee size={24} className="text-[var(--color-understanding)]" />
               <div>
                 <span className="text-xs font-black text-[var(--color-understanding)] tracking-wider uppercase">
                   PEMULIHAN STAMINA MAHASISWA
                 </span>
-                <h3 className="text-2xl font-black text-[var(--color-ink)] mt-0.5">
+                <h3 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-0.5">
                   PILIH AKTIVITAS ISTIRAHAT
                 </h3>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
+              className="p-1.5 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] border border-[var(--color-coffee-umber)]/20 transition-colors cursor-pointer"
             >
-              <X size={22} />
+              <X size={18} />
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 my-2">
+          <div className="grid grid-cols-3 gap-3.5 my-1">
             {restOptions.map((r) => (
-              <motion.div
+              <div
                 key={r.id}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => handleSelect(r.id)}
-                className="cursor-pointer"
+                className="p-4 rounded-xl border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] flex flex-col justify-between min-h-[160px] transition-colors cursor-pointer relative overflow-hidden flat-sheen"
               >
-                <GlassPanel
-                  shape="parallelogram"
-                  tone="glass"
-                  className="w-full h-full"
-                  innerClassName="p-5 flex flex-col justify-between min-h-[175px]"
-                >
-                  <div>
-                    <span className="text-xs text-[var(--color-ink-muted)] font-black block mb-1">
-                      ISTIRAHAT · {r.rarity.toUpperCase()}
-                    </span>
-                    <h4 className="font-black text-lg text-[var(--color-ink)] leading-snug">
-                      {r.name}
-                    </h4>
-                    <p className="text-sm text-[var(--color-ink-muted)] mt-1.5 line-clamp-3 leading-relaxed">
-                      {r.description}
-                    </p>
-                  </div>
-                  <div className="flex gap-3 text-sm font-black mt-3 pt-2.5 border-t border-[var(--color-glass-edge-soft)]">
-                    <span className="text-[var(--color-energy)]">⚡ +{r.energy}</span>
-                    <span className="text-[var(--color-joy)]">
-                      ★ {r.joy >= 0 ? `+${r.joy}` : r.joy}
-                    </span>
-                    <span className="text-[var(--color-stress)]">
-                      ⚠ {r.stress >= 0 ? `+${r.stress}` : r.stress}
-                    </span>
-                  </div>
-                </GlassPanel>
-              </motion.div>
+                <div>
+                  <span className="text-[11px] text-[var(--color-coffee-umber)] font-black block mb-0.5 uppercase">
+                    ISTIRAHAT · {r.rarity.toUpperCase()}
+                  </span>
+                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] leading-snug">
+                    {r.name}
+                  </h4>
+                  <p className="text-xs text-[var(--color-coffee-umber)] mt-1 line-clamp-2 leading-relaxed">
+                    {r.description}
+                  </p>
+                </div>
+                <div className="flex gap-3 text-xs font-black mt-3 pt-2 border-t border-[var(--color-coffee-umber)]/15">
+                  <span className="text-[var(--color-energy)]">⚡ +{r.energy} Energi</span>
+                  <span className="text-[var(--color-coffee-roast)]">
+                    ★ {r.joy >= 0 ? `+${r.joy}` : r.joy} Joy
+                  </span>
+                  <span className="text-[var(--color-stress)]">
+                    ⚠ {r.stress >= 0 ? `+${r.stress}` : r.stress} Stres
+                  </span>
+                </div>
+              </div>
             ))}
           </div>
         </GlassPanel>

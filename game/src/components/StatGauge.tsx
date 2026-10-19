@@ -17,29 +17,29 @@ const STAT_CONFIG = {
   energy: {
     color: 'bg-[var(--color-energy)]',
     textColor: 'text-[var(--color-energy)]',
-    ghostGain: 'bg-[var(--color-energy)]/40 border border-[var(--color-energy)] animate-pulse',
-    ghostLoss: 'bg-rose-500/50 border border-rose-400 animate-pulse',
+    ghostGain: 'bg-[var(--color-energy)]/40 border border-[var(--color-energy)]',
+    ghostLoss: 'bg-rose-600/50 border border-rose-500',
     icon: Zap,
   },
   joy: {
     color: 'bg-[var(--color-joy)]',
     textColor: 'text-[var(--color-joy)]',
-    ghostGain: 'bg-[var(--color-joy)]/40 border border-[var(--color-joy)] animate-pulse',
-    ghostLoss: 'bg-rose-500/50 border border-rose-400 animate-pulse',
+    ghostGain: 'bg-[var(--color-joy)]/40 border border-[var(--color-joy)]',
+    ghostLoss: 'bg-rose-600/50 border border-rose-500',
     icon: Sun,
   },
   stress: {
     color: 'bg-[var(--color-stress)]',
     textColor: 'text-[var(--color-stress)]',
-    ghostGain: 'bg-rose-500/60 border border-rose-400 animate-pulse',
-    ghostLoss: 'bg-emerald-400/40 border border-emerald-400 animate-pulse',
+    ghostGain: 'bg-rose-600/60 border border-rose-500',
+    ghostLoss: 'bg-emerald-600/40 border border-emerald-500',
     icon: AlertTriangle,
   },
   burden: {
     color: 'bg-[var(--color-burden)]',
     textColor: 'text-[var(--color-burden)]',
-    ghostGain: 'bg-rose-500/60 border border-rose-400 animate-pulse',
-    ghostLoss: 'bg-sky-400/40 border border-sky-400 animate-pulse',
+    ghostGain: 'bg-rose-600/60 border border-rose-500',
+    ghostLoss: 'bg-blue-600/40 border border-blue-500',
     icon: Brain,
   },
 };
@@ -64,13 +64,13 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
       {/* Label, Icon, and Numbers */}
       <div className="flex items-center justify-between gap-3 text-sm">
         <span className="flex items-center gap-1.5 font-black tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={17} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
+          <Icon size={17} className={isOverloaded ? 'text-rose-600' : cfg.textColor} />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
           <span
             className={`text-lg font-black leading-none ${
-              isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor
+              isOverloaded ? 'text-rose-600' : cfg.textColor
             }`}
           >
             {value}
@@ -79,7 +79,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             /{max}
           </span>
           {isOverloaded && (
-            <span className="text-xs font-black text-rose-400 bg-rose-500/20 px-1.5 py-0.5 rounded-xs leading-none">
+            <span className="text-xs font-black text-rose-700 bg-rose-100 border border-rose-400 px-1.5 py-0.5 rounded leading-none">
               OVER
             </span>
           )}
@@ -87,14 +87,14 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             <motion.span
               initial={{ opacity: 0, scale: 0.8, x: -2 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              className={`text-sm font-black px-1.5 py-0.5 rounded border ${
+              className={`text-xs font-black px-1.5 py-0.5 rounded border ${
                 delta > 0
                   ? type === 'stress'
-                    ? 'bg-rose-500/20 text-rose-300 border-rose-400/40'
-                    : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                    ? 'bg-rose-100 text-rose-700 border-rose-300'
+                    : 'bg-emerald-100 text-emerald-800 border-emerald-300'
                   : type === 'stress'
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-                  : 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                  : 'bg-rose-100 text-rose-700 border-rose-300'
               }`}
             >
               {delta > 0 ? `+${delta}` : delta}
@@ -115,16 +115,16 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           return (
             <div
               key={i}
-              className={`h-2.5 flex-1 rounded-[2px] transition-all duration-200 ${
+              className={`h-2.5 flex-1 rounded-[2px] transition-all duration-150 ${
                 isOverloaded
-                  ? 'bg-rose-500 shadow-xs shadow-rose-500/50'
+                  ? 'bg-rose-600'
                   : isProjectedLoss
                   ? cfg.ghostLoss
                   : isProjectedGain
                   ? cfg.ghostGain
                   : isCurrentlyFilled
-                  ? `${cfg.color} shadow-xs`
-                  : 'bg-white/10'
+                  ? cfg.color
+                  : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/20'
               }`}
             />
           );

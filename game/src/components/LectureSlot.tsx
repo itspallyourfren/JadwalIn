@@ -22,29 +22,29 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        transition={{ duration: 0.25 }}
-        className="w-[820px] max-w-[95vw] rounded-3xl glass-strong shadow-2xl p-8 flex flex-col gap-6 border border-white/30"
+        transition={{ duration: 0.2 }}
+        className="w-[820px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 flex flex-col gap-5 select-none"
       >
         {/* Header Foto Kelas Sinematik Rounded */}
-        <div className="relative h-60 w-full rounded-2xl overflow-hidden shadow-md">
+        <div className="relative h-56 w-full rounded-xl overflow-hidden border border-[var(--color-coffee-roast)]/30">
           <img
             src="/assets/bg/bg_college_time.webp"
             alt="College Lecture Classroom"
             className="w-full h-full object-cover filter brightness-95"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-blue-abyss)]/90 via-[var(--color-blue-abyss)]/40 to-transparent" />
+          <div className="absolute inset-0 bg-[var(--color-coffee-dark)]/50" />
 
           {/* Top Badges */}
           <div className="absolute top-4 left-5 right-5 flex items-center justify-between">
-            <span className="px-4 py-1.5 rounded-lg bg-[var(--color-blue-sky)]/25 border border-[var(--color-blue-sky)]/40 text-[var(--color-blue-sky)] font-extrabold text-sm flex items-center gap-2">
-              <GraduationCap size={18} />
+            <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-cream)] border border-[var(--color-coffee-roast)] text-[var(--color-ink)] font-black text-xs flex items-center gap-2">
+              <GraduationCap size={16} className="text-[var(--color-coffee-roast)]" />
               JADWAL KULIAH WAJIB
             </span>
             <span
-              className={`px-4 py-1.5 rounded-lg text-sm font-black border ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-black border ${
                 absenceCount >= 1
-                  ? 'bg-[var(--color-stress)]/25 border-[var(--color-stress)]/50 text-[var(--color-stress)]'
-                  : 'bg-white/15 border-white/25 text-[var(--color-ink)]'
+                  ? 'bg-rose-100 border-rose-400 text-rose-800'
+                  : 'bg-[var(--color-paper-cream)] border-[var(--color-coffee-roast)] text-[var(--color-ink)]'
               }`}
             >
               Absen Bolos: {absenceCount}/1
@@ -53,27 +53,27 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
 
           {/* Classroom Title Info */}
           <div className="absolute bottom-4 left-5 right-5">
-            <h3 className="text-2xl font-black text-[var(--color-ink)] tracking-tight">
+            <h3 className="text-2xl font-black text-white tracking-tight">
               Sesi Perkuliahan Tatap Muka
             </h3>
-            <p className="text-sm text-[var(--color-ink-muted)] mt-1">
+            <p className="text-sm text-[var(--color-peanut-light)] mt-1 font-medium">
               Dosen pengampu sedang membagikan materi esensial di kelas tatap muka.
             </p>
           </div>
         </div>
 
         {/* 2 Kolom Pilihan Aksi Bersih */}
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-2 gap-4">
           {/* Kartu Kiri: HADIRI PERKULIAHAN */}
-          <div className="rounded-2xl p-5 border border-[var(--color-blue-sky)]/35 bg-[var(--color-blue-sky)]/10 flex flex-col justify-between gap-4 shadow-inner">
-            <div className="space-y-2">
-              <span className="font-black text-sm text-[var(--color-blue-sky)] flex items-center gap-2 uppercase tracking-wide">
-                <Check size={18} /> Hadiri Perkuliahan
+          <div className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="font-black text-xs text-blue-900 flex items-center gap-1.5 uppercase tracking-wide">
+                <Check size={16} /> Hadiri Perkuliahan
               </span>
-              <p className="text-sm font-bold text-[var(--color-ink)] leading-snug">
+              <p className="text-sm font-bold text-blue-950 leading-snug">
                 +15 Poin Pemahaman materi kuliah bersangkutan.
               </p>
-              <p className="text-xs font-semibold text-[var(--color-ink-muted)]">
+              <p className="text-xs font-semibold text-blue-800/80">
                 Biaya: -3 Energi, -2 Joy, +1 Stres.
               </p>
             </div>
@@ -85,25 +85,25 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 soundManager.playSfx('success');
                 onAttend();
               }}
-              className="w-full h-14 rounded-xl glass-accent font-black text-sm text-[var(--color-blue-abyss)] sheen flex items-center justify-center gap-2 cursor-pointer shadow-md transition-transform"
+              className="w-full h-12 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] font-black text-xs text-[var(--color-paper-cream)] tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
             >
               <span>HADIRI KELAS</span>
-              <Check size={18} className="stroke-[3]" />
+              <Check size={16} className="stroke-[3]" />
             </motion.button>
           </div>
 
           {/* Kartu Kanan: BOLOS KULIAH */}
-          <div className="rounded-2xl p-5 border border-[var(--color-stress)]/35 bg-[var(--color-stress)]/10 flex flex-col justify-between gap-4 shadow-inner">
-            <div className="space-y-2">
-              <span className="font-black text-sm text-[var(--color-stress)] flex items-center gap-2 uppercase tracking-wide">
-                <AlertCircle size={18} /> Bolos Kuliah
+          <div className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="font-black text-xs text-rose-900 flex items-center gap-1.5 uppercase tracking-wide">
+                <AlertCircle size={16} /> Bolos Kuliah
               </span>
-              <p className="text-sm font-bold text-[var(--color-stress)] leading-snug">
+              <p className="text-sm font-bold text-rose-950 leading-snug">
                 {absenceCount >= 1
                   ? 'PERINGATAN KRITIS: Bolos sekarang langsung DO (Game Over)!'
                   : 'Toleransi bolos tersisa 1x. Tidak dapat pemahaman.'}
               </p>
-              <p className="text-xs font-semibold text-[var(--color-ink-muted)]">
+              <p className="text-xs font-semibold text-rose-800/80">
                 Dapat +2 Joy instan santai di kos.
               </p>
             </div>
@@ -115,10 +115,10 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 soundManager.playSfx('rest');
                 onSkip();
               }}
-              className="w-full h-14 rounded-xl glass font-bold text-sm text-[var(--color-stress)] border border-[var(--color-stress)]/30 hover:bg-[var(--color-stress)]/20 flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="w-full h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-xs text-rose-800 tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
             >
               <span>BOLOS KULIAH</span>
-              <X size={18} />
+              <X size={16} />
             </motion.button>
           </div>
         </div>

@@ -58,10 +58,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           innerClassName="p-8 flex flex-col gap-6"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
-              <Volume2 size={26} className="text-[var(--color-blue-sky)]" />
-              <h3 className="font-black text-2xl text-[var(--color-ink)] tracking-wide">
+              <Volume2 size={24} className="text-[var(--color-coffee-roast)]" />
+              <h3 className="font-black text-2xl text-[var(--color-coffee-roast)] tracking-wide">
                 PENGATURAN SUARA & SUASANA
               </h3>
             </div>
@@ -70,18 +70,18 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 soundManager.playSfx('click');
                 onClose();
               }}
-              className="p-2 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+              className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
             >
-              <X size={24} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Volume Sliders */}
-          <div className="flex flex-col gap-5 text-sm font-extrabold text-[var(--color-ink)]">
+          <div className="flex flex-col gap-5 text-sm font-extrabold text-[var(--color-coffee-roast)]">
             <div>
               <div className="flex justify-between mb-1.5">
                 <span>VOLUME MASTER</span>
-                <span className="text-[var(--color-blue-sky)] text-base font-black">
+                <span className="text-[var(--color-energy)] text-base font-black">
                   {Math.round(masterVolume * 100)}%
                 </span>
               </div>
@@ -94,7 +94,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 onChange={(e) =>
                   handleSliderChange(setMasterVolume, parseFloat(e.target.value))
                 }
-                className="w-full accent-[var(--color-blue-sky)] cursor-pointer h-3 bg-black/40 rounded-full"
+                className="w-full accent-[var(--color-energy)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
               />
             </div>
 
@@ -114,7 +114,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 onChange={(e) =>
                   handleSliderChange(setBgmVolume, parseFloat(e.target.value))
                 }
-                className="w-full accent-[var(--color-accent-amber)] cursor-pointer h-3 bg-black/40 rounded-full"
+                className="w-full accent-[var(--color-accent-amber)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
               />
             </div>
 
@@ -134,14 +134,14 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 onChange={(e) =>
                   handleSliderChange(setSfxVolume, parseFloat(e.target.value))
                 }
-                className="w-full accent-[var(--color-understanding)] cursor-pointer h-3 bg-black/40 rounded-full"
+                className="w-full accent-[var(--color-understanding)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
               />
             </div>
           </div>
 
           {/* Ambience Preset Selector */}
           <div>
-            <label className="text-xs font-black text-[var(--color-ink-muted)] mb-2.5 block uppercase tracking-wider">
+            <label className="text-xs font-black text-[var(--color-coffee-umber)] mb-2.5 block uppercase tracking-wider">
               PRESET SUASANA NUGAS (AMBIENCE)
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -152,10 +152,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     soundManager.playSfx('click');
                     setAmbiencePreset(p);
                   }}
-                  className={`p-4 rounded-xl text-sm font-bold text-left border transition-all cursor-pointer ${
+                  className={`p-3.5 rounded-xl text-sm font-bold text-left border transition-all cursor-pointer relative overflow-hidden flat-sheen ${
                     ambiencePreset === p
-                      ? 'bg-[var(--color-blue-sky)]/20 border-[var(--color-blue-sky)] text-[var(--color-blue-sky)] font-black'
-                      : 'bg-white/5 border-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
+                      ? 'bg-[var(--color-coffee-roast)] text-white border-[var(--color-coffee-roast)] font-black'
+                      : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-umber)]/25 text-[var(--color-coffee-roast)] hover:border-[var(--color-coffee-roast)]'
                   }`}
                 >
                   {p}
@@ -165,9 +165,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           </div>
 
           {/* Toggles & Reset */}
-          <div className="flex items-center justify-between pt-4 border-t border-[var(--color-glass-edge-soft)] text-sm font-bold">
+          <div className="flex items-center justify-between pt-4 border-t border-[var(--color-coffee-umber)]/20 text-sm font-bold">
             <div className="flex gap-5">
-              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-ink)]">
+              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-coffee-roast)]">
                 <input
                   type="checkbox"
                   checked={isMuted}
@@ -179,7 +179,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 />
                 Bisukan Suara (Mute)
               </label>
-              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-ink)]">
+              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-coffee-roast)]">
                 <input
                   type="checkbox"
                   checked={isFocusDucking}
@@ -187,7 +187,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     soundManager.playSfx('click');
                     toggleFocusDucking();
                   }}
-                  className="w-4 h-4 accent-[var(--color-blue-sky)]"
+                  className="w-4 h-4 accent-[var(--color-energy)]"
                 />
                 Focus Ducking
               </label>
@@ -197,9 +197,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 soundManager.playSfx('click');
                 resetToDefaults();
               }}
-              className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <RotateCcw size={16} />
+              <RotateCcw size={15} />
               <span>Reset Default</span>
             </button>
           </div>

@@ -1,6 +1,5 @@
 // src/components/GameplayActionBar.tsx - Bottom Action Bar & Turn Execution HUD with GlassPanel
 import React from 'react';
-import { GlassPanel } from './GlassPanel';
 
 interface GameplayActionBarProps {
   isRestSelected: boolean;
@@ -34,102 +33,79 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
   onExecute,
 }) => {
   return (
-    <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] flex items-center justify-between">
-      <div className="flex items-center gap-3">
+    <div className="pt-3 border-t border-[var(--color-coffee-roast)]/20 flex items-center justify-between select-none">
+      <div className="flex items-center gap-2.5">
         <button
           onClick={onToggleRest}
-          className="cursor-pointer"
+          className={`h-11 px-4 rounded-xl border-1.5 transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen ${
+            isRestSelected
+              ? 'bg-[var(--color-peanut-tan)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)]'
+              : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)]'
+          }`}
         >
-          <GlassPanel
-            shape="cutTR"
-            tone={isRestSelected ? 'glass-accent' : 'glass'}
-            className="w-40 h-11"
-            innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-ink)]"
-          >
-            ☕ ISTIRAHAT {isRestSelected ? '✓' : ''}
-          </GlassPanel>
+          <span>☕ ISTIRAHAT</span>
+          {isRestSelected && <span className="font-black">✓</span>}
         </button>
 
         <button
           onClick={onReroll}
           disabled={rerollsLeft <= 0}
-          className={rerollsLeft > 0 ? 'cursor-pointer' : 'cursor-not-allowed opacity-40'}
+          className={`h-11 px-4 rounded-xl border-1.5 transition-colors font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen ${
+            rerollsLeft > 0
+              ? 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] cursor-pointer'
+              : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/20 text-[var(--color-ink-subtle)] cursor-not-allowed opacity-60'
+          }`}
         >
-          <GlassPanel
-            shape="cutTR"
-            tone="glass"
-            className="w-36 h-11"
-            innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-accent-amber)]"
-          >
-            🎲 REROLL ({rerollsLeft}/2)
-          </GlassPanel>
+          🎲 REROLL ({rerollsLeft}/2)
         </button>
 
-        <button onClick={onOpenDeck} className="cursor-pointer" title="Buka Grimoire & Status Dek (D)">
-          <GlassPanel
-            shape="cutTR"
-            tone="glass"
-            className="w-38 h-11"
-            innerClassName="flex items-center justify-center gap-1.5 font-extrabold text-xs text-[var(--color-blue-sky)]"
-          >
-            <span>🃏 DECK (D)</span>
-            {drawCount !== undefined && discardCount !== undefined && (
-              <span className="text-[10px] text-white/50 font-mono">
-                [{drawCount}/{discardCount}]
-              </span>
-            )}
-          </GlassPanel>
+        <button
+          onClick={onOpenDeck}
+          className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
+          title="Buka Grimoire & Status Dek (D)"
+        >
+          <span>🃏 DECK (D)</span>
+          {drawCount !== undefined && discardCount !== undefined && (
+            <span className="text-[11px] text-[var(--color-ink-muted)] font-bold">
+              [{drawCount}/{discardCount}]
+            </span>
+          )}
         </button>
 
-        <button onClick={onOpenLog} className="cursor-pointer">
-          <GlassPanel
-            shape="cutTR"
-            tone="glass"
-            className="w-32 h-11"
-            innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-accent-amber)]"
-          >
-            📜 LOG (L)
-          </GlassPanel>
+        <button
+          onClick={onOpenLog}
+          className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
+        >
+          📜 LOG (L)
         </button>
 
-        <button onClick={onOpenSidebar} className="cursor-pointer">
-          <GlassPanel
-            shape="cutTR"
-            tone="glass"
-            className="w-32 h-11"
-            innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-ink)]"
-          >
-            📋 PANEL (TAB)
-          </GlassPanel>
+        <button
+          onClick={onOpenSidebar}
+          className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
+        >
+          📋 DOSSIER (TAB)
         </button>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         {hasSelection && onCancelSelection && (
           <button
             onClick={onCancelSelection}
-            className="cursor-pointer"
+            className="h-12 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 border-1.5 border-rose-300 text-rose-800 font-extrabold text-xs transition-colors cursor-pointer flat-sheen"
           >
-            <GlassPanel
-              shape="cutTR"
-              tone="glass"
-              className="w-28 h-12"
-              innerClassName="flex items-center justify-center font-extrabold text-xs text-[var(--color-stress)]"
-            >
-              ✕ BATAL
-            </GlassPanel>
+            ✕ BATAL
           </button>
         )}
 
-        <button onClick={onExecute} className="cursor-pointer">
-          <GlassPanel
-            shape="chevron"
-            tone={hasSelection ? 'glass-accent' : 'glass'}
-            className="w-72 h-12 sheen"
-            innerClassName="flex items-center justify-center font-black text-xs tracking-wider text-[var(--color-blue-abyss)]"
-          >
-            <span>{executeLabel}</span>
-          </GlassPanel>
+        <button
+          onClick={onExecute}
+          className={`h-12 px-8 rounded-xl font-black text-xs tracking-wider transition-colors cursor-pointer flat-sheen ${
+            hasSelection
+              ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-umber)]'
+              : 'bg-[var(--color-paper-card)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink-muted)]'
+          }`}
+        >
+          <span>{executeLabel}</span>
         </button>
       </div>
     </div>

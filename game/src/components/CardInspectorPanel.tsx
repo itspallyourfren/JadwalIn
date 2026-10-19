@@ -16,13 +16,13 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   const getRarityBadgeStyle = (rarity: string) => {
     switch (rarity) {
       case 'Tinggi':
-        return 'border-amber-400/60 bg-amber-400/20 text-amber-300';
+        return 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900';
       case 'Sedang':
-        return 'border-purple-400/60 bg-purple-400/20 text-purple-300';
+        return 'border-purple-300 bg-purple-100 text-purple-900';
       case 'Rendah':
-        return 'border-sky-400/60 bg-sky-400/20 text-sky-300';
+        return 'border-blue-300 bg-blue-100 text-blue-900';
       default:
-        return 'border-slate-400/60 bg-slate-400/20 text-slate-300';
+        return 'border-stone-300 bg-stone-100 text-stone-800';
     }
   };
 
@@ -32,78 +32,78 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 16, scale: 0.96 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`w-[540px] max-w-[95vw] rounded-3xl p-6 text-left select-none relative overflow-hidden transition-colors duration-200 border-2 ${isLocked
-        ? 'bg-[#0c224a]/95 border-amber-400 shadow-[0_0_30px_rgba(251,191,36,0.3)]'
-        : 'bg-[#081836]/95 border-sky-400/40 shadow-2xl'
-        }`}
+      className={`w-[540px] max-w-[95vw] rounded-2xl p-6 text-left select-none relative overflow-hidden transition-colors duration-150 border-2 bg-[var(--color-paper-cream)] ${
+        isLocked
+          ? 'border-[var(--color-accent-amber)]'
+          : 'border-[var(--color-coffee-roast)]'
+      }`}
     >
-      {/* Top Geometric Accent Edge */}
+      {/* Top Paper Header Border */}
       <div
-        className={`absolute top-0 inset-x-0 h-1 transition-colors ${isLocked
-          ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300'
-          : 'bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500'
-          }`}
+        className={`absolute top-0 inset-x-0 h-1.5 transition-colors ${
+          isLocked ? 'bg-[var(--color-accent-amber)]' : 'bg-[var(--color-coffee-roast)]'
+        }`}
       />
 
       {/* Header: Title & Badges */}
-      <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/10 mt-0.5">
+      <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--color-coffee-roast)]/20 mt-1">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-sm font-bold text-sky-300 mb-1">
-            {isLocked && <Pin size={15} className="text-amber-400 animate-pulse" />}
+          <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
+            {isLocked && <Pin size={15} className="text-[var(--color-accent-amber)]" />}
             <span>{card.id}</span>
-            <span className="text-white/40">·</span>
+            <span className="text-[var(--color-ink-muted)]">·</span>
             <span
-              className={`px-2.5 py-0.5 rounded border text-xs font-black uppercase ${getRarityBadgeStyle(
+              className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${getRarityBadgeStyle(
                 card.rarity
               )}`}
             >
               {card.rarity}
             </span>
           </div>
-          <h3 className="text-2xl font-black text-white leading-tight truncate">
+          <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
             {card.name}
           </h3>
         </div>
 
-        <div className="shrink-0 flex items-center gap-1.5 text-sm font-bold text-sky-200 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg mt-0.5">
-          <Clock size={16} className="text-sky-300" />
+        <div className="shrink-0 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 px-3 py-1.5 rounded-lg mt-0.5">
+          <Clock size={16} className="text-[var(--color-leather-cedar)]" />
           <span>{card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
         </div>
       </div>
 
       {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
-      <div className="grid grid-cols-3 gap-3 py-3 border-b border-white/10">
-        <div className="bg-[#0b284e]/80 border border-sky-400/40 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-sky-300/90 mb-0.5">ENERGI</span>
-          <span className="text-xl font-black text-sky-300">
+      <div className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
+        <div className="bg-blue-50/80 border border-blue-300 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-blue-900 mb-0.5">ENERGI</span>
+          <span className="text-xl font-black text-blue-700">
             {card.energy > 0 ? `+${card.energy}` : card.energy}
           </span>
         </div>
-        <div className="bg-[#382b0a]/80 border border-amber-400/40 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-amber-300/90 mb-0.5">JOY</span>
-          <span className="text-xl font-black text-amber-300">
+        <div className="bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-amber-900 mb-0.5">JOY</span>
+          <span className="text-xl font-black text-amber-700">
             {card.joy > 0 ? `+${card.joy}` : card.joy}
           </span>
         </div>
-        <div className="bg-[#380e18]/80 border border-rose-400/40 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-rose-300/90 mb-0.5">STRES</span>
-          <span className="text-xl font-black text-rose-300">
+        <div className="bg-rose-50/80 border border-rose-300 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-rose-900 mb-0.5">STRES</span>
+          <span className="text-xl font-black text-rose-700">
             {card.stress > 0 ? `+${card.stress}` : card.stress}
           </span>
         </div>
       </div>
 
       {/* Output Points Row: Pemahaman & Progres */}
-      <div className="grid grid-cols-2 gap-3 py-3 border-b border-white/10">
-        <div className="bg-emerald-950/60 border border-emerald-500/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
-          <span className="text-sm font-bold text-emerald-300">Pemahaman</span>
-          <span className="text-lg font-black text-[var(--color-understanding)]">
+      <div className="grid grid-cols-2 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
+        <div className="bg-emerald-50/80 border border-emerald-300 rounded-xl px-4 py-2.5 flex items-center justify-between">
+          <span className="text-sm font-bold text-emerald-900">Pemahaman</span>
+          <span className="text-lg font-black text-emerald-700">
             +{card.understanding} pt
           </span>
         </div>
-        <div className="bg-sky-950/60 border border-sky-500/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
-          <span className="text-sm font-bold text-sky-300">Progres</span>
-          <span className="text-lg font-black text-sky-300">
+        <div className="bg-amber-50/80 border border-amber-300 rounded-xl px-4 py-2.5 flex items-center justify-between">
+          <span className="text-sm font-bold text-amber-900">Progres</span>
+          <span className="text-lg font-black text-amber-700">
             +{card.progress} pt
           </span>
         </div>
@@ -111,18 +111,18 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
       {/* Description & Special Effect */}
       <div className="py-3 space-y-2.5">
-        <p className="text-base text-slate-100 leading-relaxed font-medium">
+        <p className="text-base text-[var(--color-ink)] leading-relaxed font-medium">
           {card.description}
         </p>
 
         {card.specialEffect && (
-          <div className="bg-amber-400/15 border border-amber-400/40 rounded-xl p-3.5 text-amber-200 text-sm font-medium leading-relaxed flex items-start gap-2.5">
-            <Sparkles size={18} className="text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 rounded-xl p-3.5 text-[var(--color-ink)] text-sm font-medium leading-relaxed flex items-start gap-2.5">
+            <Sparkles size={18} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
             <div>
-              <span className="font-black text-sm text-amber-300 uppercase tracking-wider block mb-0.5">
+              <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
                 EFEK KHUSUS
               </span>
-              <span>{card.specialEffect}</span>
+              <span className="text-[var(--color-ink)] font-semibold">{card.specialEffect}</span>
             </div>
           </div>
         )}
@@ -131,10 +131,11 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
       {/* Status Footer Stamp */}
       <div className="pt-1.5">
         <div
-          className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors ${isLocked
-            ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 text-slate-950 font-black shadow-md'
-            : 'bg-sky-500/20 border border-sky-400/50 text-sky-300 font-black'
-            }`}
+          className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors flat-sheen ${
+            isLocked
+              ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)] border border-[var(--color-coffee-umber)]'
+              : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/50 text-[var(--color-ink)]'
+          }`}
         >
           {isLocked
             ? 'TERKUNCI DI MEJA · SIAP DIEKSEKUSI ▶'

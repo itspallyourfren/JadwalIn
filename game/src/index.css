@@ -1,54 +1,72 @@
 @import "tailwindcss";
 
 @theme {
-  /* Primary — Blue */
-  --color-blue-abyss: #061638;
-  --color-blue-deep:  #0b2c78;
-  --color-blue-core:  #1f5fff;
-  --color-blue-sky:   #5aa8ff;
-  --color-blue-ice:   #d6e9ff;
+  /* School Notebook & Paper Canvas */
+  --color-paper-white:       #ffffff;
+  --color-paper-cream:       #fcf8f0;
+  --color-paper-warm:        #f5ede0;
+  --color-paper-card:        #ede2d1;
 
-  /* Secondary — Logo Orange → Yellow */
-  --color-accent-orange: #ff7a1a;
-  --color-accent-amber:  #ffa62b;
-  --color-accent-yellow: #ffd23f;
+  /* Wood, Leather, Umber & Coffee */
+  --color-coffee-dark:       #241711;
+  --color-coffee-umber:      #362217;
+  --color-coffee-roast:      #4a3325;
+  --color-leather-cedar:     #8b5235;
+  --color-peanut-tan:        #c99865;
+  --color-peanut-light:      #dfc4a4;
+  --color-mahogany:          #541e12;
 
-  /* Glass */
-  /* Glass — Clear Frosted White Tint */
-  --color-glass-tint:        rgba(255, 255, 255, 0.08);
-  --color-glass-tint-strong: rgba(220, 240, 255, 0.16);
-  --color-glass-edge:        rgba(255, 255, 255, 0.45);
-  --color-glass-edge-soft:   rgba(255, 255, 255, 0.16);
-  --color-ink:       #f4f8ff;   /* teks utama */
-  --color-ink-muted: #a9c3ea;   /* teks sekunder */
+  /* Ink & Typography */
+  --color-ink:               #241711;   /* teks utama gelap kontras tinggi */
+  --color-ink-muted:         #6b5446;   /* teks sekunder coklat kopi */
+  --color-ink-subtle:        #9e8778;   /* teks pendukung */
+  --color-ink-light:         #fcf8f0;   /* teks putih/krem di atas latar gelap */
 
-  /* Stat — tetap tonal, selaras palet */
-  --color-energy: #4fb6ff;
-  --color-joy: #ffc93a;
-  --color-stress: #ff5a6e;
-  --color-understanding: #3fd9a8;
-  --color-burden: #9b8cff;
+  /* Backwards-compatibility aliases for seamless refactor */
+  --color-blue-abyss:        #241711;
+  --color-blue-deep:         #362217;
+  --color-blue-core:         #8b5235;
+  --color-blue-sky:          #c99865;
+  --color-blue-ice:          #f5ede0;
 
-  /* Frame rarity */
-  --color-rarity-tinggi: #ffa62b;
-  --color-rarity-sedang: #9b8cff;
-  --color-rarity-rendah: #5aa8ff;
-  --color-rarity-sangat-rendah: #7a9bc7;
+  /* Warm Earth Accents */
+  --color-accent-orange:     #b85d19;
+  --color-accent-amber:      #c97d26;
+  --color-accent-yellow:     #df9f32;
+
+  /* Clean Paper Panel Tokens */
+  --color-glass-tint:        #fcf8f0;
+  --color-glass-tint-strong: #f5ede0;
+  --color-glass-edge:        #4a3325;
+  --color-glass-edge-soft:   #c99865;
+
+  /* Academic Highlighter & Ink (Stats) */
+  --color-energy:            #1d4ed8;   /* Biru Tinta Pulpen Klasik */
+  --color-joy:               #d97706;   /* Kuning Mustard / Madu */
+  --color-stress:            #b91c1c;   /* Merah Terracotta / Bata Kering */
+  --color-understanding:     #15803d;   /* Hijau Sage / Daun Tua */
+  --color-burden:            #6b21a8;   /* Ungu Plum Kayu Gelap */
+
+  /* Frame & Stamp Rarity */
+  --color-rarity-tinggi:        #c97d26;
+  --color-rarity-sedang:        #6b21a8;
+  --color-rarity-rendah:        #1d4ed8;
+  --color-rarity-sangat-rendah: #6b5446;
 
   --font-body: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'Plus Jakarta Sans', sans-serif;
 }
 
 @utility glass {
-  background: linear-gradient(135deg, rgba(11, 44, 120, 0.85) 0%, rgba(6, 22, 56, 0.95) 100%);
-  border: 1px solid rgba(90, 168, 255, 0.35);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(6, 22, 56, 0.45);
+  background-color: var(--color-paper-cream);
+  border: 1.5px solid var(--color-coffee-roast);
+  color: var(--color-ink);
 }
 
 @utility glass-strong {
-  background: linear-gradient(135deg, rgba(14, 48, 128, 0.94) 0%, rgba(6, 22, 56, 0.98) 100%);
-  border: 1px solid rgba(90, 168, 255, 0.5);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 12px 32px rgba(6, 22, 56, 0.65);
+  background-color: var(--color-paper-warm);
+  border: 2px solid var(--color-coffee-umber);
+  color: var(--color-ink);
 }
 
 @utility gpu-accel {
@@ -56,66 +74,60 @@
   transform: translateZ(0);
 }
 
-@utility glass-accent {   /* CTA utama — oranye-kuning logo dengan kilau kaca putih */
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 40%), linear-gradient(110deg, #ff7a1a, #ffa62b 55%, #ffd23f);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(255, 122, 26, 0.3);
-  color: #061638;
+@utility glass-accent {
+  background-color: var(--color-peanut-tan);
+  border: 1.5px solid var(--color-coffee-umber);
+  color: var(--color-coffee-dark);
 }
 
-@utility glass-primary {  /* CTA utama — Crystal Sky Glass: Biru kampus blue-600 ke sky-500 dan kilau cyan-400 */
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 40%), linear-gradient(110deg, #1f5fff, #5aa8ff 55%, #38bdf8);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 8px 24px rgba(31, 95, 255, 0.35);
-  color: #ffffff;
+@utility glass-primary {
+  background-color: var(--color-coffee-roast);
+  border: 1.5px solid var(--color-coffee-umber);
+  color: var(--color-paper-cream);
 }
 
-@utility sheen {          /* kilau diagonal yang menyapu saat hover */
+@utility flat-paper {
+  background-color: var(--color-paper-cream);
+  border: 1.5px solid var(--color-coffee-roast);
+  color: var(--color-ink);
+}
+
+@utility flat-sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+@utility sheen {
   position: relative;
   overflow: hidden;
   &::before {
     content: "";
     position: absolute;
-    inset: -50%;
+    inset: 0;
     pointer-events: none;
-    background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .35) 50%, transparent 60%);
-    transform: translateX(-60%);
-    transition: transform 600ms ease-out;
+    background-color: rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
   }
   &:hover::before {
-    transform: translateX(60%);
+    opacity: 1;
   }
 }
 
-@keyframes floatCrystalSubtle {
-  0%, 100% {
-    transform: translateY(0px) rotate(var(--base-rot, 0deg));
-  }
-  50% {
-    transform: translateY(-8px) rotate(calc(var(--base-rot, 0deg) + 2deg));
-  }
-}
-
-.crystal-floating {
-  animation: floatCrystalSubtle 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Ambient Gentle Mascot Floating Idle (Pure GPU Compositor) */
+/* Subtle Notebook Mascot Floating Idle */
 @keyframes mascotFloatGentle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -12px, 0);
-  }
-}
-
-.mascot-floating {
-  animation: mascotFloatGentle 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Subtle Logo Ambient Breathing */
-@keyframes logoFloatSubtle {
   0%, 100% {
     transform: translate3d(0, 0, 0);
   }
@@ -124,33 +136,24 @@
   }
 }
 
-.logo-floating {
-  animation: logoFloatSubtle 7s ease-in-out infinite;
+.mascot-floating {
+  animation: mascotFloatGentle 6s ease-in-out infinite;
   will-change: transform;
 }
 
-/* Flashy Logo Light Gleam (Pure GPU Compositor) */
-@keyframes logoSheenKeyframe {
-  0% {
-    transform: translate3d(-400px, 0, 0);
-    opacity: 0;
+/* Subtle Plaque Breathing */
+@keyframes logoFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
   }
-  4% {
-    opacity: 0.95;
-  }
-  28% {
-    transform: translate3d(1450px, 0, 0);
-    opacity: 0.95;
-  }
-  32%, 100% {
-    transform: translate3d(1450px, 0, 0);
-    opacity: 0;
+  50% {
+    transform: translate3d(0, -3px, 0);
   }
 }
 
-.logo-sheen-sweep {
-  animation: logoSheenKeyframe 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
+.logo-floating {
+  animation: logoFloatSubtle 7s ease-in-out infinite;
+  will-change: transform;
 }
 
 body {
@@ -161,62 +164,59 @@ body {
   overflow: hidden;
 }
 
-/* Custom Anime Game Frosted Scrollbar */
+/* Custom Student Notebook Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(6, 22, 56, 0.4);
+  background: var(--color-paper-card);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(90, 168, 255, 0.25);
-  border-radius: 2px;
+  background: var(--color-coffee-roast);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(90, 168, 255, 0.5);
+  background: var(--color-coffee-umber);
 }
 
-/* Custom Driver.js Crystal Glass Anime UI Theme */
+/* Custom Driver.js Student Notebook Popover */
 .driver-popover.crystal-driver-popover {
-  background: linear-gradient(135deg, rgba(16, 42, 86, 0.96) 0%, rgba(6, 22, 56, 0.98) 100%) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
-  color: #f1f5f9 !important;
+  background-color: var(--color-paper-cream) !important;
+  border: 2px solid var(--color-coffee-umber) !important;
+  border-radius: 14px !important;
+  color: var(--color-ink) !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
-  padding: 24px 28px !important;
+  padding: 22px 26px !important;
   max-width: 580px !important;
   z-index: 1000000000 !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-title {
-  font-size: 20px !important;
+  font-size: 19px !important;
   font-weight: 900 !important;
-  letter-spacing: 0.05em !important;
-  color: #ffa62b !important;
+  letter-spacing: 0.04em !important;
+  color: var(--color-coffee-umber) !important;
   text-transform: uppercase !important;
   display: block !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-description {
-  font-size: 16px !important;
+  font-size: 15px !important;
   font-weight: 500 !important;
   line-height: 1.6 !important;
-  color: rgba(241, 245, 249, 0.95) !important;
+  color: var(--color-ink-muted) !important;
   margin-top: 10px !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-progress-text {
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  color: rgba(90, 168, 255, 0.95) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--color-leather-cedar) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-footer {
-  margin-top: 20px !important;
+  margin-top: 18px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -224,60 +224,58 @@ body {
 
 .driver-popover.crystal-driver-popover .driver-popover-footer button {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 800 !important;
-  border-radius: 10px !important;
-  padding: 10px 20px !important;
-  transition: all 0.2s ease !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  transition: all 0.15s ease !important;
   cursor: pointer !important;
   text-shadow: none !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-next-btn,
 .driver-popover.crystal-driver-popover .driver-popover-done-btn {
-  background: linear-gradient(to right, #ffa62b, #ff7a1a) !important;
-  color: #061638 !important;
-  border: none !important;
-  box-shadow: 0 4px 14px rgba(255, 122, 26, 0.35) !important;
+  background-color: var(--color-coffee-roast) !important;
+  color: var(--color-paper-cream) !important;
+  border: 1.5px solid var(--color-coffee-umber) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-next-btn:hover,
 .driver-popover.crystal-driver-popover .driver-popover-done-btn:hover {
-  filter: brightness(1.1) !important;
-  transform: translateY(-1px) !important;
+  background-color: var(--color-coffee-umber) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-prev-btn {
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #cbd5e1 !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: var(--color-paper-card) !important;
+  color: var(--color-ink-muted) !important;
+  border: 1.5px solid var(--color-coffee-roast) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-prev-btn:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: #ffffff !important;
+  background-color: var(--color-paper-warm) !important;
+  color: var(--color-ink) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-close-btn {
-  color: rgba(255, 255, 255, 0.6) !important;
-  transition: color 0.2s ease !important;
+  color: var(--color-ink-muted) !important;
+  transition: color 0.15s ease !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-close-btn:hover {
-  color: #ffffff !important;
+  color: var(--color-ink) !important;
 }
 
 .driver-popover.crystal-driver-popover .driver-popover-arrow-side-top {
-  border-top-color: rgba(16, 42, 86, 0.96) !important;
+  border-top-color: var(--color-coffee-umber) !important;
 }
 .driver-popover.crystal-driver-popover .driver-popover-arrow-side-bottom {
-  border-bottom-color: rgba(6, 22, 56, 0.98) !important;
+  border-bottom-color: var(--color-coffee-umber) !important;
 }
 .driver-popover.crystal-driver-popover .driver-popover-arrow-side-left {
-  border-left-color: rgba(16, 42, 86, 0.96) !important;
+  border-left-color: var(--color-coffee-umber) !important;
 }
 .driver-popover.crystal-driver-popover .driver-popover-arrow-side-right {
-  border-right-color: rgba(6, 22, 56, 0.98) !important;
+  border-right-color: var(--color-coffee-umber) !important;
 }
 
 /* Interactive tutorial sandbox: hide driver footer navigation buttons so only real game action is clickable */

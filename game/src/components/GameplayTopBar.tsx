@@ -69,7 +69,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
           >
             {/* Avatar Heksagonal Tajam */}
             <div className="relative group cursor-pointer" onClick={() => setShowCharModal(true)}>
-              <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-sky-400/60 shadow-md group-hover:border-amber-400 transition-colors">
+              <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
                 <img
                   src={charAsset.avatar}
                   alt={charAsset.name}
@@ -77,7 +77,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-black flex items-center justify-center text-xs font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-[var(--color-coffee-dark)] flex items-center justify-center text-xs font-bold text-white shadow-xs"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -95,19 +95,19 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                     soundManager.playSfx('click');
                     setShowCharModal(true);
                   }}
-                  className="p-1 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-sky-300 transition-colors cursor-pointer"
+                  className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                   title="Detail Karakter & Trait"
                 >
                   <Info size={16} />
                 </button>
               </div>
-              <p className="text-sm text-sky-200 font-black tracking-wide mt-1.5 leading-none">
-                {charData?.major ?? 'Mahasiswa'} · <span className="text-amber-300">Chapter {chapter}</span>
+              <p className="text-sm text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
+                {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">Chapter {chapter}</span>
               </p>
             </div>
 
             {/* Mini Condition Tray */}
-            <div className="ml-3 pl-3.5 border-l border-white/15">
+            <div className="ml-3 pl-3.5 border-l border-[var(--color-coffee-roast)]/20">
               <ConditionTray
                 conditions={run.activeConditions}
                 characterId={run.characterId}
@@ -170,14 +170,14 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                     soundManager.playSfx('click');
                     onOpenSidebar();
                   }}
-                  className="h-[128px] rounded-none border border-dashed border-sky-400/40 bg-[#061638]/70 hover:bg-[#061638]/95 hover:border-amber-400/70 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group select-none"
+                  className="h-[128px] rounded-xl border-2 border-dashed border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] hover:border-[var(--color-coffee-roast)] flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group select-none flat-sheen"
                   title="Klik untuk memilih tugas yang ingin disematkan"
                 >
-                  <Pin size={22} className="text-sky-300 group-hover:text-amber-400 transition-colors" />
-                  <span className="text-sm font-black tracking-wider text-sky-200 group-hover:text-white uppercase">
+                  <Pin size={22} className="text-[var(--color-coffee-roast)] group-hover:text-[var(--color-accent-amber)] transition-colors" />
+                  <span className="text-sm font-black tracking-wider text-[var(--color-ink)] uppercase">
                     + PIN TUGAS [{slotIndex + 1}]
                   </span>
-                  <span className="text-xs font-bold text-sky-300/80">PILIH DARI DOSSIER [TAB]</span>
+                  <span className="text-xs font-bold text-[var(--color-ink-muted)]">PILIH DARI DOSSIER [TAB]</span>
                 </motion.button>
               );
             }
@@ -211,40 +211,40 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   soundManager.playSfx('card');
                   onSelectTaskId(task.id);
                 }}
-                className={`h-[128px] rounded-none p-3.5 flex flex-col justify-between transition-all duration-200 select-none ${
+                className={`h-[128px] rounded-xl p-3.5 flex flex-col justify-between transition-all duration-150 select-none flat-sheen ${
                   isTutorialMode ? 'cursor-default' : 'cursor-pointer'
                 } relative overflow-hidden group ${
                   isSelected
-                    ? 'bg-[#0e2554]/95 border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.35)]'
+                    ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)]'
                     : isReady
-                    ? 'bg-[#06241a]/95 border-2 border-emerald-400/80 shadow-[0_0_20px_rgba(52,211,153,0.3)]'
+                    ? 'bg-emerald-50 border-2 border-emerald-600'
                     : task.scale === 'Tugas Akhir'
-                    ? 'bg-[#0d1a38]/90 border border-amber-400/40 hover:border-amber-400/80 shadow-md'
-                    : 'bg-[#081530]/90 border border-sky-400/35 hover:border-sky-400/70 shadow-md'
+                    ? 'bg-[var(--color-paper-warm)] border-2 border-[var(--color-accent-amber)]/60'
+                    : 'bg-[var(--color-paper-cream)] border-1.5 border-[var(--color-coffee-roast)]/40 hover:border-[var(--color-coffee-roast)]'
                 }`}
               >
-                {/* Active Indicator Strip */}
+                {/* Active Indicator Top Strip */}
                 {isSelected && (
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500" />
+                  <div className="absolute top-0 inset-x-0 h-1 bg-[var(--color-accent-amber)]" />
                 )}
 
                 {/* Top Row: Scale Tag, Active Marker, Direct Unpin & Countdown */}
                 <div className="flex items-center justify-between gap-1 leading-none">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className={`text-sm font-black uppercase tracking-wider ${
-                        task.scale === 'Tugas Akhir' ? 'text-amber-400' : isReady ? 'text-emerald-300' : 'text-sky-300'
+                      className={`text-xs font-black uppercase tracking-wider ${
+                        task.scale === 'Tugas Akhir' ? 'text-[var(--color-accent-orange)]' : isReady ? 'text-emerald-700' : 'text-[var(--color-leather-cedar)]'
                       }`}
                     >
                       {task.scale === 'Tugas Akhir' ? '★ SKRIPSI' : `◆ ${task.scale.toUpperCase()}`}
                     </span>
                     {isSelected && (
-                      <span className="px-2 py-0.5 rounded-none bg-amber-400 text-slate-950 text-xs font-black uppercase">
+                      <span className="px-2 py-0.5 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-dark)] text-xs font-black uppercase">
                         AKTIF
                       </span>
                     )}
                     {isReady && !isSelected && (
-                      <span className="px-2 py-0.5 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-xs font-black uppercase">
+                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase">
                         {isClutch ? 'CLUTCH' : 'SELESAI'}
                       </span>
                     )}
@@ -258,7 +258,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                           soundManager.playSfx('click');
                           onTurnInClick?.(task);
                         }}
-                        className="px-2.5 py-1 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-xs uppercase tracking-wider rounded-none shadow flex items-center gap-1 cursor-pointer animate-pulse transition-transform hover:scale-105 active:scale-95 shrink-0"
+                        className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded flex items-center gap-1 cursor-pointer transition-colors shrink-0"
                         title={isClutch ? '85% Clutch: Kumpulkan Skripsi sekarang' : 'Kumpulkan tugas ini sekarang'}
                       >
                         <Sparkles size={13} />
@@ -272,7 +272,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                           soundManager.playSfx('click');
                           useGameStore.getState().unpinTask(task.id);
                         }}
-                        className="p-1 text-slate-400/80 hover:text-rose-300 hover:bg-rose-500/30 rounded-none cursor-pointer transition-colors"
+                        className="p-1 text-[var(--color-ink-muted)] hover:text-rose-600 hover:bg-rose-50 rounded cursor-pointer transition-colors"
                         title="Lepas sematan tugas ini dari HUD meja belajar"
                       >
                         <X size={15} className="stroke-[2.5]" />
@@ -282,20 +282,20 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                       const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
                       if (rem <= 2) {
                         return (
-                          <span className="px-2 py-0.5 bg-rose-500/40 text-rose-200 border border-rose-400 text-xs font-black animate-pulse shrink-0">
-                            ⏱ {rem} babak (KRITIS)
+                          <span className="px-1.5 py-0.5 bg-rose-100 text-rose-700 border border-rose-300 rounded text-xs font-black shrink-0">
+                            ⏱ {rem} babak
                           </span>
                         );
                       }
                       if (rem <= 4) {
                         return (
-                          <span className="px-2 py-0.5 bg-amber-500/30 text-amber-200 border border-amber-400 text-xs font-black shrink-0">
-                            ⏱ {rem} babak (SEGERA)
+                          <span className="px-1.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 rounded text-xs font-black shrink-0">
+                            ⏱ {rem} babak
                           </span>
                         );
                       }
                       return (
-                        <span className="text-sm font-extrabold text-sky-200/90 shrink-0">
+                        <span className="text-xs font-extrabold text-[var(--color-ink-muted)] shrink-0">
                           ⏱ {rem} babak
                         </span>
                       );
@@ -305,7 +305,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
 
                 {/* Mid: Task Name */}
                 <h4
-                  className="font-black text-base text-white truncate leading-snug my-1"
+                  className="font-black text-base text-[var(--color-ink)] truncate leading-snug my-1"
                   title={task.name}
                 >
                   {task.name}
@@ -316,17 +316,17 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   {/* Row 1 (Atas): Pemahaman Matkul */}
                   <div className="space-y-0.5">
                     <div className="flex justify-between items-center text-xs font-bold leading-none">
-                      <span className="text-sky-200/90 truncate max-w-[220px]">
+                      <span className="text-[var(--color-ink-muted)] truncate max-w-[220px]">
                         Paham {task.course}:
                       </span>
-                      <span className={isUnderstandingMet ? 'text-emerald-300 font-black' : 'text-sky-300 font-extrabold'}>
+                      <span className={isUnderstandingMet ? 'text-emerald-700 font-black' : 'text-[var(--color-ink)] font-extrabold'}>
                         {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%) {isUnderstandingMet && '✓'}
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-black/60 rounded-none overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/20 rounded overflow-hidden">
                       <div
                         className={`h-full transition-all ${
-                          isUnderstandingMet ? 'bg-emerald-400' : 'bg-sky-400'
+                          isUnderstandingMet ? 'bg-emerald-600' : 'bg-blue-600'
                         }`}
                         style={{ width: `${understandingPercent}%` }}
                       />
@@ -336,21 +336,21 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   {/* Row 2 (Bawah): Progres Pengerjaan */}
                   <div className="space-y-0.5">
                     <div className="flex justify-between items-center text-xs font-bold leading-none">
-                      <span className="text-amber-200/90">
+                      <span className="text-[var(--color-ink-muted)]">
                         Progres Tugas:
                       </span>
-                      <span className={progressPercent >= 100 ? 'text-emerald-300 font-black' : task.scale === 'Tugas Akhir' ? 'text-amber-300 font-black' : 'text-white font-extrabold'}>
+                      <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : task.scale === 'Tugas Akhir' ? 'text-[var(--color-accent-orange)] font-black' : 'text-[var(--color-ink)] font-extrabold'}>
                         {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-black/60 rounded-none overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/20 rounded overflow-hidden">
                       <div
                         className={`h-full transition-all ${
                           progressPercent >= 100
-                            ? 'bg-emerald-400'
+                            ? 'bg-emerald-600'
                             : task.scale === 'Tugas Akhir'
-                            ? 'bg-amber-400'
-                            : 'bg-gradient-to-r from-sky-400 to-amber-400'
+                            ? 'bg-[var(--color-accent-amber)]'
+                            : 'bg-[var(--color-leather-cedar)]'
                         }`}
                         style={{ width: `${Math.min(100, progressPercent)}%` }}
                       />
@@ -364,103 +364,86 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
 
         {/* Far Right: Academic Dossier Quick Launcher */}
         <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           onClick={() => {
             soundManager.playSfx('click');
             onOpenSidebar();
           }}
-          className="shrink-0 w-28 h-[108px] rounded-none bg-[#081530]/90 border border-sky-400/40 hover:border-amber-400/80 shadow-lg flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer select-none group"
+          className="shrink-0 w-28 h-[128px] rounded-xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer select-none group flat-sheen"
           title="Buka Academic Dossier Lengkap (Shortcut: TAB)"
         >
-          <ListChecks size={24} className="text-amber-400 group-hover:scale-110 transition-transform" />
-          <span className="text-xs font-black tracking-wider text-white leading-tight">
+          <ListChecks size={24} className="text-[var(--color-coffee-roast)] group-hover:text-[var(--color-accent-amber)] transition-colors" />
+          <span className="text-xs font-black tracking-wider text-[var(--color-ink)] leading-tight">
             DOSSIER
-          </span>
-          <span className="text-xs font-black text-sky-300 px-2 py-0.5 bg-sky-950/90 rounded-none border border-sky-400/40">
-            [TAB]
           </span>
         </motion.button>
       </div>
 
-
-
-      {/* Character Profile Modal Pop-up (ModalBackdrop tanpa blur) */}
+      {/* Character Profile Modal Pop-up (Flat School Dossier) */}
       {showCharModal && (
         <div className="pointer-events-auto">
           <ModalBackdrop zIndex="z-50" onClose={() => setShowCharModal(false)}>
-          <GlassPanel
-            shape="cutBoth"
-            tone="glass-strong"
-            className="w-[720px] max-w-[95vw]"
-            innerClassName="p-8 space-y-5"
-          >
-            <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
-              <div className="flex items-center gap-3.5">
-                <img
-                  src={charAsset.avatar}
-                  alt={charAsset.name}
-                  className="w-16 h-16 rounded-2xl border-2 border-white/30 object-cover shadow-md"
-                />
-                <div>
-                  <h3 className="font-black text-2xl text-[var(--color-ink)]">
-                    {charAsset.name} ({charData?.mbti})
-                  </h3>
-                  <p className="text-sm text-[var(--color-blue-sky)] font-bold mt-0.5">
-                    {charData?.faculty} — {charData?.major}
-                  </p>
+            <div className="w-[720px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 space-y-5 select-none text-left">
+              <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-4">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={charAsset.avatar}
+                    alt={charAsset.name}
+                    className="w-16 h-16 rounded-xl border-2 border-[var(--color-coffee-roast)] object-cover shadow-xs"
+                  />
+                  <div>
+                    <h3 className="font-black text-2xl text-[var(--color-ink)]">
+                      {charAsset.name} ({charData?.mbti})
+                    </h3>
+                    <p className="text-sm text-[var(--color-leather-cedar)] font-black mt-0.5">
+                      {charData?.faculty} — {charData?.major}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowCharModal(false)}
+                  className="p-2 rounded hover:bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
+              <div className="p-4 bg-[var(--color-paper-card)] rounded-xl text-sm text-[var(--color-ink)] leading-relaxed border border-[var(--color-coffee-roast)]/20 font-medium">
+                {charData?.description}
+              </div>
+
+              <div className="space-y-3 text-sm">
+                <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
+                  <span className="font-black text-emerald-800 flex items-center gap-1.5">
+                    <Sparkles size={16} /> Trait Positif:
+                  </span>
+                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.positiveTrait}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300">
+                  <span className="font-black text-rose-800">Trait Negatif:</span>
+                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.negativeTrait}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300">
+                  <span className="font-black text-amber-800">
+                    Kemunculan Skripsi (Tugas Akhir):
+                  </span>
+                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.finalProjectSpawn}</p>
                 </div>
               </div>
-              <button
-                onClick={() => setShowCharModal(false)}
-                className="p-2 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
-              >
-                <X size={24} />
-              </button>
-            </div>
 
-            <div className="p-4 bg-white/5 rounded-xl text-sm text-[var(--color-ink)] leading-relaxed border border-white/10">
-              {charData?.description}
-            </div>
-
-            <div className="space-y-3 text-sm">
-              <div className="p-3.5 rounded-xl bg-[var(--color-understanding)]/15 border border-[var(--color-understanding)]/30">
-                <span className="font-black text-[var(--color-understanding)] flex items-center gap-1.5">
-                  <Sparkles size={16} /> Trait Positif:
-                </span>
-                <p className="text-[var(--color-ink)] mt-1">{charData?.positiveTrait}</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[var(--color-stress)]/15 border border-[var(--color-stress)]/30">
-                <span className="font-black text-[var(--color-stress)]">Trait Negatif:</span>
-                <p className="text-[var(--color-ink)] mt-1">{charData?.negativeTrait}</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[var(--color-accent-amber)]/15 border border-[var(--color-accent-amber)]/30">
-                <span className="font-black text-[var(--color-accent-amber)]">
-                  Kemunculan Skripsi (Tugas Akhir):
-                </span>
-                <p className="text-[var(--color-ink)] mt-1">{charData?.finalProjectSpawn}</p>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] flex justify-end">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setShowCharModal(false)}
-                className="cursor-pointer"
-              >
-                <GlassPanel
-                  shape="cutTR"
-                  tone="glass-accent"
-                  className="w-32 h-11"
-                  innerClassName="flex items-center justify-center font-black text-sm text-[var(--color-blue-abyss)]"
+              <div className="pt-3 border-t border-[var(--color-coffee-roast)]/20 flex justify-end">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setShowCharModal(false)}
+                  className="px-6 py-2.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-sm cursor-pointer transition-colors flat-sheen"
                 >
                   Tutup
-                </GlassPanel>
-              </motion.button>
+                </motion.button>
+              </div>
             </div>
-          </GlassPanel>
-        </ModalBackdrop>
+          </ModalBackdrop>
         </div>
       )}
     </div>

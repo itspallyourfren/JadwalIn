@@ -31,17 +31,17 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
           shape="cutBoth"
           tone="glass-strong"
           className="w-full"
-          innerClassName="p-8 flex flex-col gap-5 text-[var(--color-ink)]"
+          innerClassName="p-7 flex flex-col gap-4 text-[var(--color-coffee-roast)]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-glass-edge-soft)] pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
-              <Target size={26} className="text-[var(--color-blue-sky)]" />
+              <Target size={24} className="text-[var(--color-burden)]" />
               <div>
-                <span className="text-xs font-bold text-[var(--color-blue-sky)] tracking-wider uppercase">
-                  TARGET MEJA BELAJAR
+                <span className="text-xs font-black text-[var(--color-burden)] tracking-wider uppercase">
+                  TARGET MEJA NUGAS
                 </span>
-                <h2 className="text-2xl font-black text-[var(--color-ink)] mt-0.5">
+                <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-0.5">
                   Pilih Tugas Fokus Pengerjaan
                 </h2>
               </div>
@@ -49,21 +49,21 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
             {onClose && (
               <button
                 onClick={onClose}
-                className="p-2 rounded hover:bg-white/10 text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] border border-[var(--color-coffee-umber)]/20 transition-colors cursor-pointer"
               >
-                <X size={24} />
+                <X size={18} />
               </button>
             )}
           </div>
 
-          <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+          <p className="text-xs text-[var(--color-coffee-umber)] leading-relaxed">
             Tentukan tugas aktif yang menjadi sasaran efek kartu teknik belajar pada babak ini.
           </p>
 
           {/* Task List */}
-          <div className="flex flex-col gap-3 max-h-96 overflow-y-auto pr-2">
+          <div className="flex flex-col gap-2.5 max-h-96 overflow-y-auto pr-1">
             {selectableTasks.length === 0 ? (
-              <div className="p-8 text-center text-sm text-[var(--color-ink-muted)] bg-white/5 rounded-2xl border border-white/10">
+              <div className="p-8 text-center text-xs text-[var(--color-coffee-umber)] bg-[var(--color-paper-card)] rounded-2xl border border-[var(--color-coffee-umber)]/20">
                 Tidak ada tugas aktif yang tersedia saat ini.
               </div>
             ) : (
@@ -73,22 +73,22 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                   <button
                     key={task.id}
                     onClick={() => onSelectTask(task.id)}
-                    className={`w-full p-4.5 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer ${
+                    className={`w-full p-4 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer relative overflow-hidden flat-sheen ${
                       isSelected
-                        ? 'bg-[var(--color-blue-sky)]/20 border-[var(--color-accent-amber)] shadow-lg'
-                        : 'bg-white/5 hover:bg-white/10 border-white/10'
+                        ? 'bg-[var(--color-paper-light)] border-2 border-[var(--color-coffee-roast)]'
+                        : 'bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/25'
                     }`}
                   >
                     <div className="flex flex-col gap-1 truncate mr-3">
-                      <span className="text-sm text-[var(--color-accent-amber)] font-black uppercase tracking-wider">
+                      <span className="text-xs text-[var(--color-burden)] font-black uppercase tracking-wider">
                         {task.course} · Skala {task.scale}
                       </span>
-                      <span className="text-lg font-black text-[var(--color-ink)] truncate">
+                      <span className="text-base font-black text-[var(--color-coffee-roast)] truncate">
                         {task.name}
                       </span>
-                      <span className="text-sm text-[var(--color-ink-muted)] font-bold">
+                      <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
                         Progres:{' '}
-                        <strong className="text-base font-black text-[var(--color-blue-sky)]">
+                        <strong className="text-sm font-black text-[var(--color-coffee-roast)]">
                           {task.progress}
                         </strong>
                         /{task.targetProgress} Poin
@@ -96,13 +96,13 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                     </div>
 
                     <span
-                      className={`px-4 py-2 rounded-xl text-sm font-black uppercase flex items-center gap-1.5 shrink-0 ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase flex items-center gap-1.5 shrink-0 ${
                         isSelected
-                          ? 'bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)]'
-                          : 'bg-white/10 text-[var(--color-ink-muted)]'
+                          ? 'bg-[var(--color-coffee-roast)] text-white'
+                          : 'bg-[var(--color-peanut-tan)]/35 text-[var(--color-coffee-umber)]'
                       }`}
                     >
-                      {isSelected && <Check size={16} strokeWidth={3} />}
+                      {isSelected && <Check size={14} strokeWidth={3} />}
                       <span>{isSelected ? 'FOKUS' : 'PILIH'}</span>
                     </span>
                   </button>

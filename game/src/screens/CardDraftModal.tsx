@@ -3,7 +3,6 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
-import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
@@ -71,21 +70,16 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         exit="exit"
         className="w-[1180px] max-w-[95vw] select-none"
       >
-        <GlassPanel
-          shape="cutBoth"
-          tone="glass-strong"
-          className="w-full shadow-2xl"
-          innerClassName="p-8 flex flex-col items-center gap-6"
-        >
+        <div className="w-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 flex flex-col items-center gap-6 shadow-xl">
           {/* Header */}
           <div className="text-center">
             <div className="flex items-center justify-center gap-2 mb-1.5">
-              <Sparkles size={20} className="text-[var(--color-accent-amber)]" />
-              <span className="text-sm font-black text-[var(--color-accent-amber)] uppercase tracking-widest">
+              <Sparkles size={20} className="text-[var(--color-leather-cedar)]" />
+              <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
                 EVALUASI SIKLUS GENAP · DRAFT KARTU
               </span>
             </div>
-            <h2 className="text-4xl font-black text-[var(--color-ink)]">
+            <h2 className="text-3xl font-black text-[var(--color-ink)]">
               PILIH 1 TEKNIK BELAJAR BARU
             </h2>
             <p className="text-sm text-[var(--color-ink-muted)] mt-1 font-medium">
@@ -94,15 +88,15 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
           </div>
 
           {/* 3 Card Options */}
-          <div className="flex gap-10 items-center justify-center my-2">
+          <div className="flex gap-8 items-center justify-center my-2">
             {draftOptions.map((card) => {
               const cardImg = getCardAsset(card.id);
 
               return (
-                <div key={card.id} className="flex flex-col items-center gap-4">
+                <div key={card.id} className="flex flex-col items-center gap-3">
                   <motion.div
-                    whileHover={{ scale: 1.05, y: -6 }}
-                    className="w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 hover:border-[var(--color-accent-amber)] cursor-pointer transition-all"
+                    whileHover={{ scale: 1.04, y: -4 }}
+                    className="w-64 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/40 hover:border-[var(--color-coffee-roast)] cursor-pointer transition-all bg-[var(--color-paper-white)]"
                     onClick={() => handlePickCard(card.id)}
                   >
                     <img
@@ -112,45 +106,31 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                     />
                   </motion.div>
 
-                  <motion.div
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => handlePickCard(card.id)}
-                    className="cursor-pointer"
+                    className="w-56 h-11 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-xs tracking-wider flex items-center justify-center cursor-pointer transition-colors flat-sheen"
                   >
-                    <GlassPanel
-                      shape="chevron"
-                      tone="glass-accent"
-                      className="w-56 h-13 sheen"
-                      innerClassName="flex items-center justify-center text-sm font-black text-[var(--color-blue-abyss)] tracking-wider"
-                    >
-                      AMBIL KARTU
-                    </GlassPanel>
-                  </motion.div>
+                    AMBIL KARTU
+                  </motion.button>
                 </div>
               );
             })}
           </div>
 
           {/* Skip Button */}
-          <div className="pt-3 border-t border-[var(--color-glass-edge-soft)] w-full flex justify-center">
-            <motion.div
+          <div className="pt-3 border-t border-[var(--color-coffee-roast)]/20 w-full flex justify-center">
+            <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleSkip}
-              className="cursor-pointer"
+              className="px-8 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 text-xs font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
             >
-              <GlassPanel
-                shape="cutTR"
-                tone="glass"
-                className="w-64 h-12"
-                innerClassName="flex items-center justify-center text-sm font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
-              >
-                LEWATI DRAFT (SKIP)
-              </GlassPanel>
-            </motion.div>
+              LEWATI DRAFT (SKIP)
+            </motion.button>
           </div>
-        </GlassPanel>
+        </div>
       </motion.div>
     </ModalBackdrop>
   );

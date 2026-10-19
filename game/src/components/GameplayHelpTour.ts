@@ -88,9 +88,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
       {
         element: '#tutorial-execute-button',
         popover: {
-          title: 'Tombol "Kerjakan!" (Eksekusi)',
+          title: 'Tombol Eksekusi Aksi (Anti-Skip)',
           description:
-            'Setelah memilih kartu teknik dan tugas tujuan (atau memilih istirahat cepat), tekan tombol ini untuk mengeksekusi aksimu dan memajukan waktu ke babak berikutnya.',
+            'Tombol utama untuk menjalankan aksi. Tombol otomatis terkunci redup (PILIH AKSI DULU) agar babak tidak sengaja terlewat. Tombol baru menyala aktif (AKSI TERPILIH) setelah kartu atau istirahat dipilih!',
           side: 'top',
           align: 'center',
         },

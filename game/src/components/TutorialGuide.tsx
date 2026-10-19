@@ -154,9 +154,9 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
           {
             element: '#tutorial-execute-button',
             popover: {
-              title: 'Tombol "Kerjakan!" (Eksekusi)',
+              title: 'Tombol Eksekusi Aksi (Anti-Skip)',
               description:
-                'Setelah memilih kartu teknik dan tugas tujuan (atau memilih istirahat cepat), tekan tombol ini untuk mengeksekusi aksimu dan memajukan waktu ke babak berikutnya.',
+                'Tombol utama untuk menjalankan aksi. Tombol otomatis terkunci redup (PILIH AKSI DULU) agar babak tidak sengaja terlewat. Tombol baru menyala aktif (AKSI TERPILIH) setelah kartu atau istirahat dipilih!',
               side: 'top',
               align: 'center',
             },
@@ -218,16 +218,16 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         targetElement = '#tutorial-card-TEK_01'
         title = '1. Pilih Kartu Pomodoro'
         description =
-          'Klik kartu Teknik Pomodoro (TEK_01) di tanganmu untuk memilih teknik belajar ini. Efek: -1 Energi, +3 Progres Tugas.'
+          'Klik kartu Pomodoro Technique (TEK_01) di tanganmu (-3 Energi, +9 Progres). Perhatikan tombol eksekusi di tengah yang awalnya redup (PILIH AKSI DULU) langsung aktif menyala (AKSI TERPILIH)!'
         side = 'top'
         align = 'center'
         break
 
       case 'EXECUTE_POMODORO':
         targetElement = '#tutorial-execute-button'
-        title = '2. Eksekusi Kartu (Kerjakan!)'
+        title = '2. Eksekusi Kartu (AKSI TERPILIH)'
         description =
-          'Kartu Pomodoro sudah siap untuk tugas Review Jurnal. Tekan tombol "Kerjakan!" untuk menjalankan aksi belajar!'
+          'Tombol eksekusi kini telah aktif menyala. Tekan tombol ini untuk menjalankan Pomodoro Technique dan menuntaskan tugas Review Jurnal!'
         side = 'top'
         align = 'center'
         break
@@ -236,9 +236,9 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         targetElement = '#tutorial-turnin-button'
         title = '3. Kumpulkan Tugas Selesai!'
         description =
-          'Hebat! Progres tugas Review Jurnal telah mencapai 100%! Klik tombol "Kumpulkan Sekarang" untuk menyerahkan tugas ke dosen.'
-        side = 'bottom'
-        align = 'end'
+          'Hebat! Tugas Review Jurnal telah mencapai target 100%! Klik tombol "Kumpulkan Sekarang" pada notifikasi di pojok kanan atas untuk menyerahkan tugas ke dosen.'
+        side = 'left'
+        align = 'start'
         break
 
       case 'CONFIRM_TURN_IN':

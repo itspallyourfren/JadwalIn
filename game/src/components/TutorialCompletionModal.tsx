@@ -72,9 +72,9 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
           <div className="p-4.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3.5">
             <CheckCircle size={22} className="text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-sm font-black text-white">Kartu Teknik & Progres</h4>
+              <h4 className="text-sm font-black text-white">Kartu Teknik & Eksekusi</h4>
               <p className="text-xs text-slate-300/90 mt-1 leading-snug">
-                Memilih kartu belajar dan menuntaskan progres tugas 100%.
+                Memilih kartu belajar, tombol eksekusi anti-skip, dan menuntaskan tugas 100%.
               </p>
             </div>
           </div>

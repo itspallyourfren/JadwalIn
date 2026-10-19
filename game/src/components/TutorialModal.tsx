@@ -138,6 +138,15 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                         <li>• Kuota 2x Reroll per hari untuk mengganti tangan.</li>
                       </ul>
                     </div>
+
+                    <div className="p-4.5 bg-white/5 rounded-2xl border border-white/10 col-span-2">
+                      <span className="font-black text-base text-[var(--color-accent-amber)] block mb-1">
+                        Tombol Eksekusi & Proteksi Anti-Skip:
+                      </span>
+                      <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                        Tombol tengah otomatis terkunci redup (<em>PILIH AKSI DULU</em>) saat belum ada aksi dipilih, sehingga kamu tidak akan sengaja melewatkan babak. Begitu kamu memilih kartu atau tombol istirahat, tombol akan menyala aktif (<em>AKSI TERPILIH</em>). Jika benar-benar kehabisan energi dan istirahat terkunci, tombol beralih menjadi aksi darurat <em>LEWATI BABAK INI</em>.
+                      </p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -234,11 +243,27 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                       Akademik tanpa harus mencapai 100%!
                     </p>
                   </div>
+                  <div className="p-4.5 bg-white/5 rounded-2xl border border-white/10">
+                    <h5 className="font-black text-base text-emerald-300 mb-1">
+                      Notifikasi Siap Kumpul (Pojok Kanan Atas)
+                    </h5>
+                    <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                      Begitu progres tugas tuntas 100%, notifikasi pop-up siap kumpul akan meluncur di pojok kanan atas meja belajarmu. Kamu bisa langsung mengumpulkan ke dosen (<em>Kumpulkan Sekarang</em>) atau menyimpannya untuk diserahkan nanti (<em>Nanti Saja</em>) lewat Panel Dossier.
+                    </p>
+                  </div>
                 </div>
               )}
 
               {activeTab === 'mechanics' && (
                 <div className="space-y-4">
+                  <div className="p-4.5 bg-white/5 rounded-2xl border border-white/10">
+                    <h5 className="font-black text-base text-emerald-300 mb-1.5">
+                      Istirahat Cepat (Quick Rest)
+                    </h5>
+                    <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
+                      Aksi tanpa kartu via ikon cangkir kopi untuk memulihkan <strong>+3 Energi</strong> dan meredakan <strong>-2 Stres</strong>. Berguna saat kehabisan energi atau ingin menstabilkan vitalitas. Pilihan istirahat dapat dibatalkan kapan saja dengan tombol <em>Batal Pilih (Esc)</em>.
+                    </p>
+                  </div>
                   <div className="p-4.5 bg-white/5 rounded-2xl border border-white/10">
                     <h5 className="font-black text-base text-[var(--color-stress)] mb-1.5">
                       Toleransi Bolos Kuliah

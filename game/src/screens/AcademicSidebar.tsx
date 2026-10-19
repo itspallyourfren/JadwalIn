@@ -55,6 +55,13 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
   const [filterScale, setFilterScale] = useState<TaskScale | 'ALL'>('ALL');
   const [turnInTarget, setTurnInTarget] = useState<TaskRunState | null>(null);
+  const taskListRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (isOpen && taskListRef.current) {
+      taskListRef.current.scrollTop = 0;
+    }
+  }, [isOpen]);
 
   const charInfo = useMemo(() => {
     if (!currentRun) return null;
@@ -116,6 +123,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   const sortedTasks = [...filteredTasks].sort((a, b) => {
     if (a.status === 'EXPIRED' && b.status !== 'EXPIRED') return 1;
     if (a.status !== 'EXPIRED' && b.status === 'EXPIRED') return -1;
+    // Prioritize unpinned tasks so they are immediately accessible at the top to be pinned
+    const aPinned = pinnedIds.includes(a.id);
+    const bPinned = pinnedIds.includes(b.id);
+    if (!aPinned && bPinned) return -1;
+    if (aPinned && !bPinned) return 1;
     return (SCALE_WEIGHT[b.scale] ?? 0) - (SCALE_WEIGHT[a.scale] ?? 0);
   });
 
@@ -291,7 +303,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
 
               {/* 4. Bottom Section: Tasks List - Fills All Remaining Vertical Height down to footer! */}
-              <div className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1.5 mt-1">
+              <div ref={taskListRef} className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1.5 mt-1">
                 {sortedTasks.length === 0 ? (
                   <div className="py-12 px-4 rounded-xl border border-dashed border-[var(--color-coffee-roast)]/30 bg-[var(--color-paper-card)]/50 flex flex-col items-center justify-center text-center select-none">
                     <BookOpen size={30} className="text-[var(--color-coffee-roast)]/40 mb-2" />

@@ -164,7 +164,7 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
           soundManager.playSfx('click');
           onClick();
         }}
-        className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-3.5 pr-4 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[98px] flex items-stretch gap-3`}
+        className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[102px] flex items-stretch gap-3`}
       >
         {/* Binder Punch Holes on Left Margin */}
         <BinderPunchHoles count={3} />
@@ -194,7 +194,7 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
           </div>
 
           <div>
-            <h4 className="font-black text-base text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
+            <h4 className="font-black text-lg text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
               {title}
             </h4>
             <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">
@@ -234,7 +234,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
       {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
-      <div className="absolute bottom-[-120%] left-[-230px] md:left-[-230px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
+      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
         <img
           src="/assets/char/mascot_anna.webp"
           alt="Mascot Anna"
@@ -244,13 +244,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 w-[650px] select-none">
+        <div className="relative z-20 flex flex-col gap-3.5 w-[760px] select-none">
           {/* Game Logo with Gentle Float */}
           <div className="flex justify-center items-center pb-2 select-none pointer-events-none logo-floating">
             <img
               src="/assets/logo/logo_jadwalin.webp"
               alt="Jadwal-In! Logo"
-              className="w-[620px] max-w-full drop-shadow-[0_10px_24px_rgba(26,15,10,0.65)] object-contain"
+              className="w-[740px] max-w-full drop-shadow-[0_12px_28px_rgba(26,15,10,0.7)] object-contain"
             />
           </div>
 
@@ -272,7 +272,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   onStartNewRun();
                 }
               }}
-              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[98px]"
+              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[104px]"
             >
               {/* 4 Corner Brass Protectors */}
               <CornerBrass position="tl" />
@@ -302,7 +302,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="font-black text-xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
+                    <h3 className="font-black text-2xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
                       {hasActiveRun ? 'LANJUTKAN RUN AKTIF' : 'MULAI SEMESTER BARU'}
                     </h3>
                     <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
@@ -313,8 +313,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
-                  <Play size={15} fill="currentColor" />
+                <div className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-sm uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
+                  <Play size={16} fill="currentColor" />
                   <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
                 </div>
               </div>
@@ -397,15 +397,15 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
 
           {/* CTA Banner: 64 Babak, 16 Hari, 1 Semester! */}
-          <div className="flex justify-center items-center pt-2">
+          <div className="flex justify-center items-center pt-2.5">
             <div className="relative group">
-              <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10" />
-              <div className="relative flex items-center gap-3 px-6 py-2 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] select-none">
-                <span className="w-2 h-2 rounded-full bg-[#B45309]" />
-                <span className="text-xs font-black tracking-widest text-[#3D2614] uppercase">
+              <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-xl -z-10" />
+              <div className="relative flex items-center gap-3.5 px-8 py-2.5 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs select-none">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" />
+                <span className="text-sm font-black tracking-widest text-[#3D2614] uppercase">
                   64 Babak, 16 Hari, 1 Semester!
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#B45309]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" />
               </div>
             </div>
           </div>

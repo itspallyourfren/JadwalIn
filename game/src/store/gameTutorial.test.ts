@@ -9,8 +9,8 @@ describe('gameTutorial sandbox unit tests', () => {
     useGameStore.setState({ currentRun: null, backupRun: null, isTutorialMode: false })
   })
 
-  it('defines 22 comprehensive interactive tutorial steps covering stats, pop-ups, card inspector, dossier, and dock', () => {
-    expect(INTERACTIVE_TUTORIAL_STEPS).toHaveLength(22)
+  it('defines 25 comprehensive interactive tutorial steps covering stats, pop-ups, card inspector, dossier, and dock', () => {
+    expect(INTERACTIVE_TUTORIAL_STEPS).toHaveLength(25)
     const elements = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.element)
     expect(elements).toContain('#tutorial-char-crest')
     expect(elements).toContain('#tutorial-char-modal-card')
@@ -29,7 +29,7 @@ describe('gameTutorial sandbox unit tests', () => {
     expect(elements).toContain('#tutorial-reroll')
     expect(elements).toContain('#tutorial-rest-button')
     expect(elements).toContain('#tutorial-execute-button')
-    expect(elements).toContain('#tutorial-edge-dock')
+    expect(elements).toContain('#tutorial-dock-dossier')
 
     const modalViews = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.modalView)
     expect(modalViews).toContain('CHAR_MODAL')
@@ -111,7 +111,7 @@ describe('gameTutorial sandbox unit tests', () => {
     // Execute TEK_01 (Pomodoro Sprint)
     store.executePlayCard('TEK_01', 'TSK-0101')
     const updatedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0101')!
-    expect(updatedTask.progress).toBe(10)
+    expect(updatedTask.progress).toBe(14)
     expect(updatedTask.progress >= updatedTask.targetProgress).toBe(true)
 
     // Turn in task

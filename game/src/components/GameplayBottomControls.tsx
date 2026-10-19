@@ -23,7 +23,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   rerollsLeft,
   isTutorialMode,
   selectedCard,
-  selectedCardId,
+  selectedCardId: _selectedCardId,
   isRestSelected,
   isTimeBlocking,
   hasPlayableCard = true,
@@ -33,7 +33,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   onCancelSelection,
   onToggleRest,
 }) => {
-  const isRestDisabled = isRestDisabledProp ?? isTutorialMode;
+  const isRestDisabled = isRestDisabledProp ?? false;
   const canRest = !isRestDisabled;
   const hasSelectedAction = Boolean(selectedCard || isRestSelected);
   const hasAnyActionAvailable = hasPlayableCard || canRest;
@@ -48,16 +48,16 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
       {/* 1. REROLL (Circular Button) */}
       <div id="tutorial-reroll" className="flex flex-col items-center">
         <motion.button
-          whileHover={rerollsLeft > 0 && !isTutorialMode ? { scale: 1.08 } : {}}
-          whileTap={rerollsLeft > 0 && !isTutorialMode ? { scale: 0.94 } : {}}
-          disabled={rerollsLeft <= 0 || isTutorialMode}
+          whileHover={rerollsLeft > 0 ? { scale: 1.08 } : {}}
+          whileTap={rerollsLeft > 0 ? { scale: 0.94 } : {}}
+          disabled={rerollsLeft <= 0}
           onClick={onReroll}
           className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none border-2 flat-sheen ${
-            rerollsLeft <= 0 || isTutorialMode
+            rerollsLeft <= 0
               ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title={isTutorialMode ? 'Reroll dinonaktifkan dalam tutorial' : 'Kocok ulang kartu di tangan'}
+          title="Kocok ulang kartu di tangan"
         >
           <RotateCcw size={26} className="text-[var(--color-coffee-roast)]" />
         </motion.button>
@@ -72,15 +72,13 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
       {/* 2. EXECUTE (Center Hero) */}
       <div id="tutorial-execute-button" className="flex flex-col items-center">
         <motion.button
-          whileHover={canExecute && !(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.02 } : {}}
-          whileTap={canExecute && !(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.98 } : {}}
+          whileHover={canExecute ? { scale: 1.02 } : {}}
+          whileTap={canExecute ? { scale: 0.98 } : {}}
           onClick={canExecute ? onExecute : undefined}
-          disabled={!canExecute || (isTutorialMode && selectedCardId !== 'TEK_01')}
+          disabled={!canExecute}
           className={`w-96 h-18 rounded-2xl border-2 flex flex-col justify-center px-7 transition-all select-none relative overflow-hidden flat-sheen ${
             hasSelectedAction
-              ? isTutorialMode && selectedCardId !== 'TEK_01'
-                ? 'bg-[var(--color-coffee-roast)]/50 border-[var(--color-coffee-umber)] opacity-40 cursor-not-allowed text-[var(--color-paper-cream)] font-black'
-                : 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] border-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black cursor-pointer'
+              ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] border-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black cursor-pointer'
               : isEmergencySkip
               ? 'bg-[var(--color-peanut-tan)] hover:bg-[var(--color-peanut-light)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] font-black cursor-pointer'
               : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/40 opacity-70 cursor-not-allowed text-[var(--color-ink-muted)] font-black'

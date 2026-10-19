@@ -33,6 +33,21 @@ export const createTutorialRunState = (): ActiveRunState => {
       spawnRange: { minCycle: 3, maxCycle: 7 },
       probability: 'Pasti',
     },
+    {
+      id: 'TSK-0103',
+      characterId: 'CHR-01',
+      course: 'Manajemen PR & Krisis',
+      name: 'Simulasi Konferensi Pers',
+      scale: 'Kecil',
+      targetUnderstanding: 20,
+      targetProgress: 6,
+      progress: 0,
+      lifespanBabak: 12,
+      remainingBabak: 12,
+      status: 'ACTIVE',
+      spawnRange: { minCycle: 1, maxCycle: 4 },
+      probability: 'Pasti',
+    },
   ]
 
   return {
@@ -68,7 +83,13 @@ export const createTutorialRunState = (): ActiveRunState => {
     absenceCount: 0,
     burnoutStreak: 0,
     apathyStreak: 0,
-    activeConditions: [],
+    activeConditions: [
+      {
+        key: 'theZone',
+        name: 'The Zone',
+        durationTurns: 2,
+      },
+    ],
     selectedTaskId: 'TSK-0101',
     lectureActive: false,
     pendingEventId: null,

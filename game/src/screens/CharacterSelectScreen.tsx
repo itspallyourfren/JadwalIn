@@ -128,7 +128,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
+          {/* Grid Container with padding and gap for pop-out character heads */}
+          <div className="grid grid-cols-3 gap-x-4 gap-y-8 pt-8">
             {characters.map((c, i) => {
               const isSelected = i === selectedIdx;
               const asset = getCharacterAsset(c.id);
@@ -143,8 +144,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   onClick={() => handleSelect(i)}
                   className={`relative group cursor-pointer select-none transition-all duration-200 ${
                     isSelected
-                      ? '-translate-y-2.5 z-20'
-                      : 'hover:-translate-y-1.5 opacity-90 hover:opacity-100 z-10'
+                      ? '-translate-y-3 z-30'
+                      : 'hover:-translate-y-2 opacity-90 hover:opacity-100 z-10 hover:z-20'
                   }`}
                 >
                   {/* Stacked Paper Sheet Underneath (Toned with personal color when selected) */}
@@ -157,21 +158,29 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     style={isSelected ? { backgroundColor: theme.primary } : undefined}
                   />
 
-                  {/* Pinned Paperclip on selected card */}
+                  {/* Pinned Paperclip on selected card (Z-40 to sit on top of everything) */}
                   {isSelected && (
-                    <Paperclip className="absolute -top-3 left-4 z-30" color={theme.primary} />
+                    <Paperclip className="absolute -top-5 left-3 z-40" color={theme.primary} />
                   )}
 
+                  {/* Card Base Box (No overflow-hidden: character pops out cleanly from the top!) */}
                   <div
-                    className={`relative h-[272px] w-full rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 flat-sheen ${
+                    className={`relative h-[255px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 flat-sheen ${
                       isSelected
-                        ? 'border-[3px] bg-[#FFFFFF] shadow-xl'
+                        ? 'border-[3px] bg-white shadow-xl'
                         : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
                     }`}
                     style={isSelected ? { borderColor: theme.primary } : undefined}
                   >
-                    {/* Top ID Stamp / Selected Stamp */}
-                    <div className="absolute top-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between pointer-events-none">
+                    {/* Inner Photo Backdrop (Rounded top, clipped inside photo zone) */}
+                    <div
+                      className={`absolute inset-x-0 top-0 bottom-[58px] rounded-t-[13px] overflow-hidden transition-colors ${
+                        isSelected ? 'bg-white' : theme.photoBg
+                      }`}
+                    />
+
+                    {/* Top ID Stamp / Selected Stamp (Z-20) */}
+                    <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
                       <span
                         className={`text-[9px] font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
                           isSelected
@@ -199,22 +208,25 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       )}
                     </div>
 
-                    {/* Sprite Framing (Zoomed, expressive character bust portrait anchored cleanly) */}
-                    <div
-                      className={`relative z-10 w-full h-[195px] flex items-center justify-center p-2 pt-6 transition-colors ${
-                        isSelected ? 'bg-white' : theme.photoBg
-                      }`}
-                    >
+                    {/* POP-OUT CHARACTER SPRITE (Z-25: Breaks out above top border, NO clipping!) */}
+                    <div className="absolute inset-x-0 bottom-[56px] top-[-38px] flex items-end justify-center pointer-events-none z-25 overflow-visible">
                       <img
                         src={asset.sprite}
                         alt={c.name}
-                        className="h-full w-full object-contain object-bottom pointer-events-none scale-115 origin-bottom transition-transform duration-200 group-hover:scale-120"
+                        className={`h-[126%] w-auto max-w-[130%] object-contain object-bottom pointer-events-none transition-all duration-250 ${
+                          isSelected
+                            ? 'scale-120 -translate-y-2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.28)]'
+                            : 'group-hover:scale-115 group-hover:-translate-y-1.5 drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]'
+                        }`}
                       />
                     </div>
 
-                    {/* Bottom: Name & Major Card */}
+                    {/* Spacer for photo zone */}
+                    <div className="flex-1" />
+
+                    {/* Bottom: Name & Major Card (Z-30: anchors sprite lower edge) */}
                     <div
-                      className={`relative z-20 px-3.5 py-2.5 border-t transition-all ${
+                      className={`relative z-30 px-3.5 py-2.5 rounded-b-[13px] border-t transition-all ${
                         isSelected
                           ? 'bg-[#2B1810] border-t-2'
                           : 'bg-[#FAF6EE] group-hover:bg-[#F5EFE6] border-[#D4C3A3]'
@@ -255,6 +267,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             })}
           </div>
         </div>
+
         {/* C & D. Kolom Kanan: Panggung Hero Showcase + Integrated Podium Dock */}
         <div className="relative flex-1 flex flex-col justify-end h-full min-h-0">
           {/* Massive 1:1 Hero Splash Art */}
@@ -268,7 +281,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="h-[900px] max-h-[92%] w-auto aspect-square object-contain"
+                className="h-[940px] max-h-[96%] w-auto aspect-square object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
               />
             </AnimatePresence>
           </div>
@@ -438,29 +451,19 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               </div>
 
               <div className="space-y-3 text-xs leading-relaxed">
-                <div className="p-4 bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-2xl">
-                  <div className="flex items-center gap-2 text-[#166534] font-black mb-1.5 text-xs uppercase tracking-wider">
-                    <Check size={16} />
-                    <span>TRAIT POSITIF MAHASISWA</span>
+                {[
+                  { title: 'TRAIT POSITIF MAHASISWA', icon: <Check size={16} />, text: current.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', color: 'text-[#166534]', body: 'text-[#14532D]' },
+                  { title: 'TRAIT NEGATIF / HAMBATAN', icon: <ShieldAlert size={16} />, text: current.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', color: 'text-[#991B1B]', body: 'text-[#7F1D1D]' },
+                  { title: 'SYARAT TUGAS AKHIR (SKRIPSI)', icon: <Award size={16} />, text: current.finalProjectSpawn, bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', color: 'text-[#92400E]', body: 'text-[#78350F]' },
+                ].map((item) => (
+                  <div key={item.title} className={`p-4 ${item.bg} border-2 ${item.border} rounded-2xl`}>
+                    <div className={`flex items-center gap-2 ${item.color} font-black mb-1.5 text-xs uppercase tracking-wider`}>
+                      {item.icon}
+                      <span>{item.title}</span>
+                    </div>
+                    <p className={`${item.body} font-bold text-sm leading-snug`}>{item.text}</p>
                   </div>
-                  <p className="text-[#14532D] font-bold text-sm leading-snug">{current.positiveTrait}</p>
-                </div>
-
-                <div className="p-4 bg-[#FEF2F2] border-2 border-[#FECACA] rounded-2xl">
-                  <div className="flex items-center gap-2 text-[#991B1B] font-black mb-1.5 text-xs uppercase tracking-wider">
-                    <ShieldAlert size={16} />
-                    <span>TRAIT NEGATIF / HAMBATAN</span>
-                  </div>
-                  <p className="text-[#7F1D1D] font-bold text-sm leading-snug">{current.negativeTrait}</p>
-                </div>
-
-                <div className="p-4 bg-[#FFFBEB] border-2 border-[#FDE68A] rounded-2xl">
-                  <div className="flex items-center gap-2 text-[#92400E] font-black mb-1.5 text-xs uppercase tracking-wider">
-                    <Award size={16} />
-                    <span>SYARAT TUGAS AKHIR (SKRIPSI)</span>
-                  </div>
-                  <p className="text-[#78350F] font-bold text-sm leading-snug">{current.finalProjectSpawn}</p>
-                </div>
+                ))}
               </div>
 
               <div className="mt-6 pt-4 border-t-2 border-dashed border-[#D4C3A3] flex items-center justify-between">

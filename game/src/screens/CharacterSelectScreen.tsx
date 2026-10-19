@@ -193,10 +193,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       {isSelected && (
                         <div className="absolute top-0 inset-x-3 h-0.5 bg-cyan-400 shadow-[0_0_8px_#38bdf8]" />
                       )}
-                      <h4 className="font-black text-lg truncate leading-tight text-[var(--color-ink)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+                      <h4 className="font-black text-xl truncate leading-tight text-[var(--color-ink)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                         {c.name}
                       </h4>
-                      <p className="text-xs font-bold text-[var(--color-ink-muted)] truncate mt-0.5">
+                      <p className="text-sm font-bold text-[var(--color-ink-muted)] truncate mt-0.5">
                         {c.major}
                       </p>
                     </div>
@@ -264,7 +264,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <h3 className="text-4xl font-black text-white tracking-tight leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
                       {current.name}
                     </h3>
-                    <p className="text-sm text-white/85 font-semibold truncate max-w-[340px] mt-0.5">
+                    <p className="text-base text-white/90 font-semibold truncate max-w-[340px] mt-0.5">
                       {current.faculty} — {current.major}
                     </p>
                   </motion.div>
@@ -275,8 +275,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-white/10">
                 <div className="space-y-2">
                   {/* Energi */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-18 flex items-center gap-1 text-[var(--color-energy)]">
+                  <div className="flex items-center gap-2 text-sm font-black">
+                    <span className="w-20 flex items-center gap-1 text-[var(--color-energy)]">
                       <span>⚡</span>
                       <span>ENERGI</span>
                     </span>
@@ -295,7 +295,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-sm"
+                        className="w-8 text-right text-white font-black text-base"
                       >
                         {current.initialEnergy}/10
                       </motion.span>
@@ -303,8 +303,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </div>
 
                   {/* Joy */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-18 flex items-center gap-1 text-[var(--color-joy)]">
+                  <div className="flex items-center gap-2 text-sm font-black">
+                    <span className="w-20 flex items-center gap-1 text-[var(--color-joy)]">
                       <span>✨</span>
                       <span>JOY</span>
                     </span>
@@ -323,7 +323,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-sm"
+                        className="w-8 text-right text-white font-black text-base"
                       >
                         {current.initialJoy}/10
                       </motion.span>
@@ -331,8 +331,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </div>
 
                   {/* Stres */}
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <span className="w-18 flex items-center gap-1 text-[var(--color-stress)]">
+                  <div className="flex items-center gap-2 text-sm font-black">
+                    <span className="w-20 flex items-center gap-1 text-[var(--color-stress)]">
                       <span>🔥</span>
                       <span>STRES</span>
                     </span>
@@ -351,7 +351,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="w-8 text-right text-white font-black text-sm"
+                        className="w-8 text-right text-white font-black text-base"
                       >
                         {current.initialStress}/10
                       </motion.span>
@@ -365,9 +365,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     soundManager.playSfx('click');
                     setShowTraitModal(true);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-white font-bold transition-colors cursor-pointer mt-2 group w-fit"
+                  className="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-white font-bold transition-colors cursor-pointer mt-2 group w-fit"
                 >
-                  <Sparkles size={15} className="text-cyan-400 group-hover:text-cyan-200 animate-pulse" />
+                  <Sparkles size={16} className="text-cyan-400 group-hover:text-cyan-200 animate-pulse" />
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={`${current.id}-trait`}
@@ -389,10 +389,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleConfirm}
-                className="relative shrink-0 min-w-[260px] h-full glass-primary sheen flex items-center justify-center gap-3 px-8 font-black text-white text-base tracking-wider cursor-pointer border-l border-white/20 hover:brightness-110 active:brightness-95 transition-all"
+                className="relative shrink-0 min-w-[260px] h-full glass-primary sheen flex items-center justify-center gap-3 px-8 font-black text-white text-lg tracking-wider cursor-pointer border-l border-white/20 hover:brightness-110 active:brightness-95 transition-all"
               >
                 <span>MASUK SEMESTER</span>
-                <Play size={20} fill="currentColor" />
+                <Play size={22} fill="currentColor" />
               </motion.button>
             </GlassPanel>
           </div>

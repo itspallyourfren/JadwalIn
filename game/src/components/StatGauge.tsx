@@ -62,24 +62,24 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   return (
     <div className="flex flex-col gap-1.5 px-2 select-none">
       {/* Label, Icon, and Numbers */}
-      <div className="flex items-center justify-between gap-3 text-xs">
+      <div className="flex items-center justify-between gap-3 text-sm">
         <span className="flex items-center gap-1.5 font-black tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={16} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
+          <Icon size={17} className={isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor} />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
           <span
-            className={`text-base font-black leading-none ${
+            className={`text-lg font-black leading-none ${
               isOverloaded ? 'text-rose-400 animate-pulse' : cfg.textColor
             }`}
           >
             {value}
           </span>
-          <span className="text-xs text-[var(--color-ink-muted)] font-extrabold">
+          <span className="text-sm text-[var(--color-ink-muted)] font-extrabold">
             /{max}
           </span>
           {isOverloaded && (
-            <span className="text-[10px] font-black text-rose-400 bg-rose-500/20 px-1 py-0.5 rounded-xs leading-none">
+            <span className="text-xs font-black text-rose-400 bg-rose-500/20 px-1.5 py-0.5 rounded-xs leading-none">
               OVER
             </span>
           )}
@@ -87,7 +87,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             <motion.span
               initial={{ opacity: 0, scale: 0.8, x: -2 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              className={`text-xs font-black px-1 py-0.2 rounded border ${
+              className={`text-sm font-black px-1.5 py-0.5 rounded border ${
                 delta > 0
                   ? type === 'stress'
                     ? 'bg-rose-500/20 text-rose-300 border-rose-400/40'

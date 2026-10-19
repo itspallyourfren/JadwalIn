@@ -62,9 +62,9 @@ export function GlassPanel({
 
   return (
     <div className={`relative ${className}`} {...rest}>
-      {/* Sibling Shadow Layer: soft blue-abyss shadow */}
+      {/* Sibling Shadow Layer: crisp blue-abyss shadow */}
       <div
-        className={`absolute inset-0 ${shadowOffset} bg-[var(--color-blue-abyss)]/20 blur-md -z-10 pointer-events-none`}
+        className={`absolute inset-0 ${shadowOffset} bg-[var(--color-blue-abyss)]/35 -z-10 pointer-events-none`}
         style={{ clipPath }}
       />
 

@@ -77,7 +77,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 />
               </div>
               <span
-                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-black flex items-center justify-center text-[10px] font-bold text-white shadow"
+                className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border border-black flex items-center justify-center text-xs font-bold text-white shadow"
                 style={{ backgroundColor: charAsset.themeColor }}
               >
                 ★
@@ -87,7 +87,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
             {/* Nama & Fakultas */}
             <div className="flex flex-col justify-center">
               <div className="flex items-center gap-2">
-                <h3 className="font-black text-base text-[var(--color-ink)] leading-none">
+                <h3 className="font-black text-lg text-[var(--color-ink)] leading-none">
                   {charAsset.name}
                 </h3>
                 <button
@@ -101,7 +101,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   <Info size={16} />
                 </button>
               </div>
-              <p className="text-xs text-sky-200 font-black tracking-wide mt-1.5 leading-none">
+              <p className="text-sm text-sky-200 font-black tracking-wide mt-1.5 leading-none">
                 {charData?.major ?? 'Mahasiswa'} · <span className="text-amber-300">Chapter {chapter}</span>
               </p>
             </div>
@@ -170,11 +170,11 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                     soundManager.playSfx('click');
                     onOpenSidebar();
                   }}
-                  className="h-[108px] rounded-none border border-dashed border-sky-400/40 bg-[#061638]/70 hover:bg-[#061638]/95 hover:border-amber-400/70 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer group select-none"
+                  className="h-[128px] rounded-none border border-dashed border-sky-400/40 bg-[#061638]/70 hover:bg-[#061638]/95 hover:border-amber-400/70 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer group select-none"
                   title="Klik untuk memilih tugas yang ingin disematkan"
                 >
-                  <Pin size={20} className="text-sky-300 group-hover:text-amber-400 transition-colors" />
-                  <span className="text-xs font-black tracking-wider text-sky-200 group-hover:text-white uppercase">
+                  <Pin size={22} className="text-sky-300 group-hover:text-amber-400 transition-colors" />
+                  <span className="text-sm font-black tracking-wider text-sky-200 group-hover:text-white uppercase">
                     + PIN TUGAS [{slotIndex + 1}]
                   </span>
                   <span className="text-xs font-bold text-sky-300/80">PILIH DARI DOSSIER [TAB]</span>
@@ -211,7 +211,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                   soundManager.playSfx('card');
                   onSelectTaskId(task.id);
                 }}
-                className={`h-[108px] rounded-none p-3 flex flex-col justify-between transition-all duration-200 select-none ${
+                className={`h-[128px] rounded-none p-3.5 flex flex-col justify-between transition-all duration-200 select-none ${
                   isTutorialMode ? 'cursor-default' : 'cursor-pointer'
                 } relative overflow-hidden group ${
                   isSelected
@@ -232,7 +232,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                 <div className="flex items-center justify-between gap-1 leading-none">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className={`text-xs font-black uppercase tracking-wider ${
+                      className={`text-sm font-black uppercase tracking-wider ${
                         task.scale === 'Tugas Akhir' ? 'text-amber-400' : isReady ? 'text-emerald-300' : 'text-sky-300'
                       }`}
                     >
@@ -261,7 +261,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                         className="px-2.5 py-1 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-black text-xs uppercase tracking-wider rounded-none shadow flex items-center gap-1 cursor-pointer animate-pulse transition-transform hover:scale-105 active:scale-95 shrink-0"
                         title={isClutch ? '85% Clutch: Kumpulkan Skripsi sekarang' : 'Kumpulkan tugas ini sekarang'}
                       >
-                        <Sparkles size={12} />
+                        <Sparkles size={13} />
                         <span>KUMPULKAN</span>
                       </button>
                     )}
@@ -275,7 +275,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                         className="p-1 text-slate-400/80 hover:text-rose-300 hover:bg-rose-500/30 rounded-none cursor-pointer transition-colors"
                         title="Lepas sematan tugas ini dari HUD meja belajar"
                       >
-                        <X size={14} className="stroke-[2.5]" />
+                        <X size={15} className="stroke-[2.5]" />
                       </button>
                     )}
                     {(() => {
@@ -295,7 +295,7 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
                         );
                       }
                       return (
-                        <span className="text-xs font-extrabold text-sky-200/90 shrink-0">
+                        <span className="text-sm font-extrabold text-sky-200/90 shrink-0">
                           ⏱ {rem} babak
                         </span>
                       );
@@ -305,18 +305,18 @@ export const GameplayTopBar: React.FC<GameplayTopBarProps> = ({
 
                 {/* Mid: Task Name */}
                 <h4
-                  className="font-black text-sm text-white truncate leading-tight mt-0.5"
+                  className="font-black text-base text-white truncate leading-snug my-1"
                   title={task.name}
                 >
                   {task.name}
                 </h4>
 
                 {/* Dual Objectives (Atas-Bawah): 1. Pemahaman Matkul, 2. Progres Tugas */}
-                <div className="space-y-1.5 mt-0.5">
+                <div className="space-y-1.5">
                   {/* Row 1 (Atas): Pemahaman Matkul */}
                   <div className="space-y-0.5">
                     <div className="flex justify-between items-center text-xs font-bold leading-none">
-                      <span className="text-sky-200/90 truncate max-w-[150px]">
+                      <span className="text-sky-200/90 truncate max-w-[220px]">
                         Paham {task.course}:
                       </span>
                       <span className={isUnderstandingMet ? 'text-emerald-300 font-black' : 'text-sky-300 font-extrabold'}>

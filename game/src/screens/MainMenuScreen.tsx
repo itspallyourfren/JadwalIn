@@ -152,12 +152,12 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
           {/* Index & Badge */}
           <div className="flex items-center gap-2 mb-1.5">
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 text-xs font-black tracking-widest rounded border backdrop-blur-sm ${t.indexBadge}`}
+              className={`inline-flex items-center px-2.5 py-0.5 text-sm font-black tracking-widest rounded border ${t.indexBadge}`}
             >
               [{index}]
             </span>
             {isHero && (
-              <span className="text-xs font-extrabold tracking-wider px-2 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
+              <span className="text-sm font-black tracking-wider px-2.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-300/40 uppercase">
                 HERO CTA
               </span>
             )}
@@ -165,7 +165,7 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
           {/* Title */}
           <h3
-            className={`font-black tracking-wide leading-tight text-white ${isHero ? 'text-xl' : 'text-base'
+            className={`font-black tracking-wide leading-tight text-white ${isHero ? 'text-2xl' : 'text-lg'
               } drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
           >
             {title}
@@ -173,16 +173,16 @@ const PuzzleCardButton: React.FC<PuzzleCardButtonProps> = ({
 
           {/* Subtitle */}
           <p
-            className={`text-sm font-semibold tracking-normal mt-1.5 leading-snug ${t.subtitleColor}`}
+            className={`text-base font-semibold tracking-normal mt-1.5 leading-snug ${t.subtitleColor}`}
           >
             {subtitle}
           </p>
         </div>
 
         {/* Action Prompt */}
-        <div className="flex items-center gap-1.5 text-xs font-bold text-white/70 group-hover:text-white transition-colors">
-          <span className="text-xs">▶</span>
-          <span className="tracking-wider uppercase text-xs">
+        <div className="flex items-center gap-2 text-sm font-bold text-white/80 group-hover:text-white transition-colors">
+          <span>▶</span>
+          <span className="tracking-wider uppercase">
             {isHero ? 'Mulai Sekarang' : 'Akses'}
           </span>
         </div>
@@ -290,11 +290,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               }}
             >
               <motion.div
-                className="absolute inset-y-0 w-72 pointer-events-none mix-blend-screen"
+                className="absolute inset-y-0 w-80 pointer-events-none mix-blend-screen"
                 style={{
                   background:
-                    'linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.9) 48%, rgba(90, 220, 255, 0.85) 58%, transparent 85%)',
-                  filter: 'blur(3px)',
+                    'linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.85) 50%, rgba(90, 220, 255, 0.8) 60%, transparent 90%)',
                 }}
                 animate={{
                   x: ['-350px', '1450px'],

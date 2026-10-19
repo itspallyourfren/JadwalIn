@@ -80,15 +80,15 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                     }`}
                   >
                     <div className="flex flex-col gap-1 truncate mr-3">
-                      <span className="text-xs text-[var(--color-accent-amber)] font-extrabold uppercase">
+                      <span className="text-sm text-[var(--color-accent-amber)] font-black uppercase tracking-wider">
                         {task.course} · Skala {task.scale}
                       </span>
-                      <span className="text-base font-black text-[var(--color-ink)] truncate">
+                      <span className="text-lg font-black text-[var(--color-ink)] truncate">
                         {task.name}
                       </span>
-                      <span className="text-xs text-[var(--color-ink-muted)] font-bold">
+                      <span className="text-sm text-[var(--color-ink-muted)] font-bold">
                         Progres:{' '}
-                        <strong className="text-sm font-black text-[var(--color-blue-sky)]">
+                        <strong className="text-base font-black text-[var(--color-blue-sky)]">
                           {task.progress}
                         </strong>
                         /{task.targetProgress} Poin
@@ -96,7 +96,7 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                     </div>
 
                     <span
-                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase flex items-center gap-1.5 shrink-0 ${
+                      className={`px-4 py-2 rounded-xl text-sm font-black uppercase flex items-center gap-1.5 shrink-0 ${
                         isSelected
                           ? 'bg-[var(--color-accent-amber)] text-[var(--color-blue-abyss)]'
                           : 'bg-white/10 text-[var(--color-ink-muted)]'

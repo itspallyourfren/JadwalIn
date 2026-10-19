@@ -49,10 +49,10 @@ export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
         >
           <RotateCcw size={26} className="text-sky-300" />
         </motion.button>
-        <span className="text-xs font-black uppercase tracking-wider text-white mt-1.5 leading-none">
+        <span className="text-sm font-black uppercase tracking-wider text-white mt-1.5 leading-none">
           Reroll
         </span>
-        <span className="text-xs font-black text-sky-300 leading-none mt-1">
+        <span className="text-sm font-black text-sky-300 leading-none mt-1">
           {rerollsLeft}/2 Kuota
         </span>
       </div>
@@ -73,10 +73,10 @@ export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
           {/* Specular Sheen Top Line */}
           <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
 
-          <span className="text-xs uppercase tracking-widest font-black text-amber-950/80 leading-tight">
+          <span className="text-sm uppercase tracking-widest font-black text-amber-950/90 leading-tight">
             {selectedCard || isRestSelected ? 'AKSI TERPILIH' : 'AKSI DEFAULT'}
           </span>
-          <span className="text-base font-black text-slate-950 truncate max-w-[280px] leading-tight mt-0.5">
+          <span className="text-lg font-black text-slate-950 truncate max-w-[280px] leading-tight mt-0.5">
             {selectedCard
               ? selectedCard.name.toUpperCase()
               : isRestSelected
@@ -101,7 +101,7 @@ export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 onClick={onCancelSelection}
-                className="flex items-center gap-1.5 text-xs font-black text-rose-300 hover:text-rose-100 cursor-pointer transition-all px-3 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 select-none shadow-sm"
+                className="flex items-center gap-1.5 text-sm font-black text-rose-300 hover:text-rose-100 cursor-pointer transition-all px-3 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 select-none shadow-sm"
                 title="Batalkan pilihan aksi ini (ESC)"
               >
                 <RotateCcw size={14} className="stroke-[3]" />
@@ -134,7 +134,7 @@ export const GameplayBottomControls: React.FC<GameplayBottomControlsProps> = ({
           />
         </motion.button>
         <span
-          className={`text-xs font-black uppercase tracking-wider mt-1.5 leading-none ${
+          className={`text-sm font-black uppercase tracking-wider mt-1.5 leading-none ${
             isRestDisabled ? 'text-slate-500' : isRestSelected ? 'text-amber-300' : 'text-white'
           }`}
         >

@@ -97,14 +97,14 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3 text-sm pt-3 border-t border-white/10">
                 <div>
-                  <span className="text-xs text-white/70 block font-bold">Progres Pengerjaan</span>
-                  <span className="font-extrabold text-white text-base">
+                  <span className="text-sm text-white/70 block font-bold">Progres Pengerjaan</span>
+                  <span className="font-extrabold text-white text-lg">
                     {task.progress} / {task.targetProgress} ({percent}%)
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-white/70 block font-bold">Pemahaman Matkul Saat Ini</span>
-                  <span className="font-extrabold text-sky-300 text-base">
+                  <span className="text-sm text-white/70 block font-bold">Pemahaman Matkul Saat Ini</span>
+                  <span className="font-extrabold text-sky-300 text-lg">
                     {currentUnderstanding} Poin
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                     <li>Nilai tugas ini otomatis menjadi <strong className="text-rose-400">E (0.0)</strong>.</li>
                     <li>Kamu tidak dapat mengerjakan atau memperbaiki tugas ini lagi.</li>
                   </ul>
-                  <p className="text-xs text-white/70 pt-1 italic">
+                  <p className="text-sm text-white/70 pt-1 italic">
                     Gunakan opsi ini hanya jika kamu terpaksa melepas tugas untuk mengurangi beban mental.
                   </p>
                 </div>

@@ -296,13 +296,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         />
       )}
 
-      {/* 0.2 Cumulative Crimson Tension Vignette (Makin tebal saat stres, beban & deadline gabung) */}
+      {/* 0.2 Cumulative Crimson Tension Vignette (GPU compositor radial gradient) */}
       {tension.vignetteOpacity > 0 && (
         <div
-          className="absolute inset-0 pointer-events-none z-10 animate-pulse transition-all duration-500 ease-out"
+          className="absolute inset-0 pointer-events-none z-10 animate-pulse transition-opacity duration-500 ease-out"
           style={{
             animationDuration: `${Math.max(0.7, tension.heartbeatIntervalMs / 1000)}s`,
-            boxShadow: `inset 0 0 ${tension.vignetteSpread}px rgba(244, 63, 94, ${tension.vignetteOpacity}), inset 0 0 ${Math.round(tension.vignetteSpread * 0.4)}px rgba(225, 29, 72, ${Math.min(1, tension.vignetteOpacity * 0.9)})`,
+            background: `radial-gradient(circle at center, transparent 60%, rgba(225, 29, 72, ${Math.min(0.65, tension.vignetteOpacity * 0.85)}) 100%)`,
           }}
         />
       )}

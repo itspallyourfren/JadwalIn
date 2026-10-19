@@ -101,11 +101,11 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       }`}
     >
       <div className="flex items-center justify-between mb-2">
-        <span className="font-black text-white text-base truncate max-w-[380px]">
+        <span className="font-black text-white text-lg truncate max-w-[440px]">
           {task.name}
         </span>
         <span
-          className={`text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-none ${
+          className={`text-sm font-black uppercase tracking-wider px-3 py-1 rounded-none ${
             isCompleted
               ? 'text-emerald-300 bg-emerald-500/20 border border-emerald-400/40'
               : isDropped
@@ -125,12 +125,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </span>
       </div>
 
-      <div className="flex justify-between text-sm text-sky-200/90 font-bold mb-2.5">
+      <div className="flex justify-between text-base text-sky-200/90 font-bold mb-2.5">
         <span>
           {task.course} · Skala {task.scale}
         </span>
         <span className="flex items-center gap-1.5 text-amber-300 font-black">
-          <Clock size={15} />
+          <Clock size={16} />
           <span>Sisa {remainingBabak} babak</span>
         </span>
       </div>
@@ -139,7 +139,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       <div className="space-y-2.5 my-3">
         {/* Row 1 (Atas): Pemahaman Matkul */}
         <div className="space-y-1">
-          <div className="flex justify-between items-center text-xs font-bold">
+          <div className="flex justify-between items-center text-sm font-bold">
             <span className="text-sky-200/90 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-sky-400 inline-block" />
               <span>Target Pemahaman ({task.course}):</span>
@@ -148,7 +148,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               {effectiveUnderstanding}/{task.targetUnderstanding} pt ({undPct}%) {isUndMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2 bg-black/60 rounded-none overflow-hidden border border-white/10">
+          <div className="w-full h-2.5 bg-black/60 rounded-none overflow-hidden border border-white/10">
             <div
               className={`h-full transition-all duration-300 ${
                 isUndMet ? 'bg-emerald-400' : 'bg-sky-400'
@@ -160,7 +160,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
         {/* Row 2 (Bawah): Progres Pengerjaan Tugas */}
         <div className="space-y-1">
-          <div className="flex justify-between items-center text-xs font-bold">
+          <div className="flex justify-between items-center text-sm font-bold">
             <span className="text-amber-200/90 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
               <span>Progres Pengerjaan:</span>
@@ -169,7 +169,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               {effectiveProgress}/{task.targetProgress} ({progPct}%) {isProgMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2 bg-black/60 rounded-none overflow-hidden border border-white/10">
+          <div className="w-full h-2.5 bg-black/60 rounded-none overflow-hidden border border-white/10">
             <div
               className={`h-full transition-all duration-300 ${
                 isProgMet
@@ -192,7 +192,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               e.stopPropagation();
               onTogglePin();
             }}
-            className={`px-3 py-1.5 text-xs font-black flex items-center gap-2 cursor-pointer transition-all border rounded-none ${
+            className={`px-3 py-1.5 text-sm font-black flex items-center gap-2 cursor-pointer transition-all border rounded-none ${
               isPinned
                 ? 'border-amber-400/70 bg-gradient-to-r from-amber-500/25 to-yellow-500/20 text-amber-300 hover:bg-rose-500/25 hover:border-rose-400 hover:text-rose-200 group'
                 : 'border-sky-400/40 bg-sky-500/10 text-sky-200 hover:bg-sky-500/25 hover:border-sky-300 hover:text-white'
@@ -201,20 +201,20 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           >
             {isPinned ? (
               <>
-                <Pin size={14} className="fill-current text-amber-400 group-hover:hidden" />
-                <X size={14} className="hidden group-hover:inline text-rose-300" />
+                <Pin size={15} className="fill-current text-amber-400 group-hover:hidden" />
+                <X size={15} className="hidden group-hover:inline text-rose-300" />
                 <span className="group-hover:hidden tracking-wider">TERSEMAT</span>
                 <span className="hidden group-hover:inline tracking-wider">LEPAS PIN</span>
               </>
             ) : (
               <>
-                <Pin size={14} className="text-sky-300" />
+                <Pin size={15} className="text-sky-300" />
                 <span className="tracking-wider">+ PIN KE MEJA</span>
               </>
             )}
           </button>
         ) : (
-          <div className="text-xs font-bold italic">
+          <div className="text-sm font-bold italic">
             {isCompleted ? (
               <span className="text-emerald-400">✓ Tugas telah diterima</span>
             ) : isDropped ? (
@@ -234,9 +234,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onTurnIn();
                   }}
-                  className="px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black rounded-none text-xs flex items-center gap-1.5 shadow-md cursor-pointer animate-pulse"
+                  className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black rounded-none text-sm flex items-center gap-1.5 shadow-md cursor-pointer animate-pulse"
                 >
-                  <Zap size={14} />
+                  <Zap size={15} />
                   <span>KUMPULKAN TUGAS</span>
                 </button>
               ) : canClutch && !isCelyn ? (
@@ -245,9 +245,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onClutch();
                   }}
-                  className="px-3.5 py-1.5 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-yellow)] text-[var(--color-blue-abyss)] font-black rounded-none text-xs flex items-center gap-1.5 shadow-md cursor-pointer"
+                  className="px-4 py-2 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-yellow)] text-[var(--color-blue-abyss)] font-black rounded-none text-sm flex items-center gap-1.5 shadow-md cursor-pointer"
                 >
-                  <Zap size={14} />
+                  <Zap size={15} />
                   <span>85% CLUTCH KUMPUL</span>
                 </button>
               ) : (
@@ -266,7 +266,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             </>
           )}
           {canClutch && isCelyn && (
-            <span className="text-xs text-[var(--color-stress)] font-bold italic">
+            <span className="text-sm text-[var(--color-stress)] font-bold italic">
               [Trait Celyn: Tolak 85%]
             </span>
           )}

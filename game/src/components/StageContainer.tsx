@@ -137,7 +137,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           transformOrigin: 'center center',
           willChange: 'transform',
         }}
-        className="relative overflow-hidden bg-[var(--color-blue-abyss)] shadow-[0_0_80px_rgba(6,22,56,0.95)] select-none shrink-0 transform-gpu transition-transform duration-75 ease-out"
+        className="relative overflow-hidden bg-[var(--color-blue-abyss)] shadow-[0_0_50px_rgba(6,22,56,0.9)] select-none shrink-0 transform-gpu"
       >
         {children}
       </div>

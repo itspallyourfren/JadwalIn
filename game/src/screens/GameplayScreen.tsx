@@ -389,7 +389,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       </div>
 
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
-      <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-auto">
+      <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">
         <AnimatePresence mode="wait">
           {inspectedCard && (
             <CardInspectorPanel

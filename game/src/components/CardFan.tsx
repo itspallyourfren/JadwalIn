@@ -57,8 +57,11 @@ export const CardFan: React.FC<CardFanProps> = ({
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
+  const activeHoveredRef = useRef<TechniqueId | null>(activeHoveredId);
+  activeHoveredRef.current = activeHoveredId;
 
   const updateHover = (id: TechniqueId | null) => {
+    activeHoveredRef.current = id;
     setInternalHoveredId(id);
     onHoverCard?.(id);
   };
@@ -180,7 +183,9 @@ export const CardFan: React.FC<CardFanProps> = ({
                 if (!isPlayed) updateHover(cardId);
               }}
               onMouseLeave={() => {
-                updateHover(null);
+                if (activeHoveredRef.current === cardId) {
+                  updateHover(null);
+                }
               }}
               className={`transform-gpu ${
                 isPlayed

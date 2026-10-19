@@ -11,14 +11,24 @@ import { MainMenuScreen } from './screens/MainMenuScreen'
 import { useGameStore } from './store/useGameStore'
 
 const screenTransitionVariants: Variants = {
-  initial: { opacity: 0 },
+  initial: { opacity: 0, x: 28, scale: 0.985 },
   animate: {
     opacity: 1,
-    transition: { duration: 0.18, ease: 'easeOut' },
+    x: 0,
+    scale: 1,
+    transition: {
+      duration: 0.28,
+      ease: [0.16, 1, 0.3, 1],
+    },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.12, ease: 'easeIn' },
+    x: -20,
+    scale: 0.985,
+    transition: {
+      duration: 0.18,
+      ease: [0.7, 0, 0.84, 0],
+    },
   },
 }
 
@@ -187,8 +197,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <CharacterSelectScreen
                 onSelectCharacter={handleSelectCharacter}
@@ -204,8 +214,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
@@ -222,8 +232,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -236,8 +246,8 @@ export function App() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-full h-full relative overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
             >
               <GameplayScreen
                 onQuit={handleReturnToMainMenu}

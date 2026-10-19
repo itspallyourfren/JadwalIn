@@ -173,6 +173,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               return (
                 <motion.button
                   key={`empty-slot-${slotIndex}`}
+                  id={`tutorial-empty-pin-slot-${slotIndex}`}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => {

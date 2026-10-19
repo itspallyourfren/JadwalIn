@@ -15,9 +15,9 @@ export interface InteractiveTutorialStepDef {
 }
 
 /**
- * 22-Step Comprehensive Interactive Tutorial Walkthrough (Launched from Main Menu)
+ * 25-Step Comprehensive Interactive Tutorial Walkthrough (Launched from Main Menu)
  * Membedah seluruh fitur UI, membuka pop-up Karakter/Kuliah/Dossier secara nyata,
- * menjelaskan cara & kapan pakai (How & When), rumus perhitungan, serta standar kelulusan.
+ * menjelaskan rumus perhitungan, dan mengenalkan setiap side button secara individual.
  */
 export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   {
@@ -34,7 +34,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'CHAR_MODAL',
     title: '2. Pop-up Karakter: Trait & Jadwal Skripsi',
     description:
-      'Di pop-up ini kamu wajib mencermati 3 info kunci: (1) Trait Positif (keunggulan pasif karaktermu), (2) Trait Negatif (pantangan khusus, misal karakter perfeksionis dilarang kumpul Skripsi darurat 85%), dan (3) Kemunculan Skripsi (hari turunnya Tugas Akhir agar kamu siap mencicil pemahaman lebih awal).',
+      'Di pop-up ini kamu wajib mencermati 3 info kunci: (1) Trait Positif (keunggulan pasif karaktermu), (2) Trait Negatif (pantangan khusus), dan (3) Kemunculan Skripsi (hari turunnya Tugas Akhir agar kamu siap mencicil pemahaman lebih awal).',
     side: 'right',
     align: 'center',
   },
@@ -43,7 +43,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '3. Baki Kondisi Aktif (Buff & Debuff)',
     description:
-      'Tempat munculnya ikon efek status aktif seperti The Zone, Time Blocking, maupun penalti seperti Sleep Debt atau High Stress. Arahkan kursor ke ikonnya untuk membaca dampak angka dan sisa durasinya.',
+      'Lihat ikon "The Zone" di baki ini! Arahkan kursor ke ikon tersebut untuk melihat rincian efeknya (+4 Progres pengerjaan tugas dan hemat 1 Energi). Status penalti seperti Sleep Debt juga muncul di sini.',
     side: 'bottom',
     align: 'start',
   },
@@ -52,7 +52,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '4. Stat Dasar 1/3: Energi (0–10)',
     description:
-      'Bahan bakar utama untuk memainkan Kartu Teknik belajar dan menghadiri kuliah (-3). Energi otomatis pulih +3 setiap pagi (atau pulih penuh 10 jika malamnya menggunakan kartu Tidur), atau dapat diisi kapan saja lewat tombol Istirahat Cepat (+3 Energi).',
+      'Bahan bakar utama untuk memainkan Kartu Teknik belajar dan menghadiri kuliah (-3). Energi otomatis pulih +3 setiap pagi (atau pulih penuh 10 jika malamnya memakai kartu Tidur), atau dapat diisi kapan saja lewat tombol Istirahat Cepat (+3 Energi).',
     side: 'bottom',
     align: 'center',
   },
@@ -210,11 +210,38 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     align: 'center',
   },
   {
-    element: '#tutorial-edge-dock',
+    element: '#tutorial-dock-dossier',
     modalView: 'NONE',
-    title: '22. 5 Tombol Side Dock Kanan & Shortcut',
+    title: '22. Tombol Side Dock: DOSSIER [TAB]',
     description:
-      'Panel kontrol cepat di sisi kanan: (1) DOSSIER [TAB] untuk transkrip nilai & pin tugas, (2) DECK [D] untuk cek sisa kartu di Draw/Discard/Exhaust & katalog teknik nyata, (3) LOG [L] untuk riwayat aksi babak, (4) BANTUAN [H] untuk pengingat cepat fungsi tombol layar, dan (5) JEDA [ESC] untuk pengaturan audio/menu.',
+      'Membuka transkrip nilai akademik lengkap, memeriksa poin pemahaman seluruh mata kuliah, serta menyematkan (Pin) atau melepas tugas di meja belajar.',
+    side: 'left',
+    align: 'center',
+  },
+  {
+    element: '#tutorial-dock-deck',
+    modalView: 'NONE',
+    title: '23. Tombol Side Dock: DECK [D]',
+    description:
+      'Membuka Deck Tracker untuk memantau kartu yang tersisa di Draw Pile, Discard Pile, kartu Exhaust (terbakar), serta Katalog Referensi Teknik Belajar dunia nyata.',
+    side: 'left',
+    align: 'center',
+  },
+  {
+    element: '#tutorial-dock-log',
+    modalView: 'NONE',
+    title: '24. Tombol Side Dock: LOG [L]',
+    description:
+      'Membuka buku catatan riwayat aksi babak demi babak, termasuk hasil latihan, dampak istirahat, dan event kampus yang telah dilalui.',
+    side: 'left',
+    align: 'center',
+  },
+  {
+    element: '#tutorial-dock-help',
+    modalView: 'NONE',
+    title: '25. Tombol Side Dock: BANTUAN [H] & JEDA [ESC]',
+    description:
+      'Tombol BANTUAN [H] dapat ditekan kapan saja di tengah game jika kamu lupa fungsi tombol di layar. Tombol JEDA [ESC] untuk membuka pengaturan suara & ambience atau jeda bermain.',
     side: 'left',
     align: 'center',
   },

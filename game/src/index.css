@@ -283,6 +283,16 @@ body {
   display: none !important;
 }
 
+/* Prevent accidental click-through on game desk elements during driver.js walkthrough */
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-hand-cards,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-quick-actions,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-active-tasks,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-edge-dock,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-pin-slots,
+body.driver-active:not(.driver-interactive-sandbox) #tutorial-dossier-launcher {
+  pointer-events: none !important;
+}
+
 /* Notebook Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

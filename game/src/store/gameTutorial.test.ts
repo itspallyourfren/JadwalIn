@@ -50,6 +50,9 @@ describe('gameTutorial sandbox unit tests', () => {
     expect(run.pinnedTaskIds).toEqual(['TSK-0101', 'TSK-0102'])
     expect(run.selectedTaskId).toBe('TSK-0101')
     expect(run.activeTasks.find((t) => t.id === 'TSK-0101')?.targetProgress).toBe(4)
+    expect(run.activeTasks.find((t) => t.id === 'TSK-0103')).toBeDefined()
+    expect(run.activeConditions).toEqual([{ key: 'theZone', name: 'The Zone', durationTurns: 2 }])
+    expect(run.rerollsLeft).toBe(2)
   })
 
   it('safely backups and restores active run via startTutorialState and finishTutorialState', () => {
@@ -134,5 +137,33 @@ describe('gameTutorial sandbox unit tests', () => {
     store.startTutorialRun()
     expect(useGameStore.getState().isTutorialMode).toBe(true)
     expect(useGameStore.getState().currentRun?.characterId).toBe('CHR-01')
+  })
+
+  it('supports interactive practice actions: pin task TSK-0103, reroll hand, and quick rest', () => {
+    const store = useGameStore.getState()
+    store.startTutorialRun()
+
+    // 1. Practice Pin Task TSK-0103
+    expect(useGameStore.getState().currentRun?.pinnedTaskIds).toEqual(['TSK-0101', 'TSK-0102'])
+    const pinSuccess = store.pinTask('TSK-0103')
+    expect(pinSuccess).toBe(true)
+    expect(useGameStore.getState().currentRun?.pinnedTaskIds).toContain('TSK-0103')
+
+    // 2. Practice Reroll
+    expect(useGameStore.getState().currentRun?.rerollsLeft).toBe(2)
+    store.rerollHandAction()
+    expect(useGameStore.getState().currentRun?.rerollsLeft).toBe(1)
+    expect(useGameStore.getState().currentRun?.hand).toHaveLength(3)
+
+    // 3. Practice Quick Rest
+    expect(useGameStore.getState().currentRun?.lastRestResult).toBeNull()
+    store.executeQuickRest()
+    const runAfterRest = useGameStore.getState().currentRun!
+    expect(runAfterRest.lastRestResult).toBeDefined()
+    expect(runAfterRest.lastRestResult?.name).toBeDefined()
+
+    // Clear rest outcome
+    store.clearLastRestResult()
+    expect(useGameStore.getState().currentRun?.lastRestResult).toBeNull()
   })
 })

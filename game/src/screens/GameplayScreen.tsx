@@ -221,13 +221,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, [isTutorialMode]);
 
   const handleReroll = useCallback(() => {
-    if (!isTutorialMode && (stateRef.current.run?.rerollsLeft ?? 0) > 0) {
+    if ((stateRef.current.run?.rerollsLeft ?? 0) > 0) {
       soundManager.playSfx('card');
       setSelectedCardId(null);
       setHoveredCardId(null);
       rerollHand();
     }
-  }, [isTutorialMode, rerollHand]);
+  }, [rerollHand]);
 
   const handleCancelSelection = useCallback(() => {
     soundManager.playSfx('click');
@@ -483,6 +483,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           cycle={run.cycle}
           activeTasks={run.activeTasks}
           selectedCardId={selectedCardId}
+          isRestSelected={isRestSelected}
+          isSidebarOpen={isSidebarOpen}
           isTurnInModalOpen={!!turnInTaskTarget}
           onSetSidebarOpen={setSidebarOpen}
           onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}

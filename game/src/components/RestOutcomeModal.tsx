@@ -58,7 +58,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
           onClick={onClose}
           title="Klik di mana saja untuk menutup"
         >
-          <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col gap-3.5 relative select-none">
+          <div id="tutorial-rest-outcome-card" className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col gap-3.5 relative select-none">
             {/* Top Bar: Icon, Title, and Close Button */}
             <div className="flex items-center justify-between gap-4 relative z-10">
               <div className="flex items-center gap-3.5">

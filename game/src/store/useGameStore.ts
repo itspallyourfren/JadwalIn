@@ -111,7 +111,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
-        const { isScheduled } = checkLectureScheduled(run.characterId, run.cycle, run.phase)
+        if (get().isTutorialMode && !hand.includes('TEK_01') && hand.length > 0) {
+          hand = ['TEK_01', ...hand.slice(1)]
+        }
+
+        const { isScheduled } = get().isTutorialMode
+          ? { isScheduled: false }
+          : checkLectureScheduled(run.characterId, run.cycle, run.phase)
         set({
           currentRun: {
             ...run,
@@ -195,7 +201,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         )
         const arrivalTask = isNightCrossed && nextCycle <= 13 ? getNextEligibleArrivalTask(updatedTasks, run.characterId, nextCycle) : null
         const eventRng = createRng(run.seed + nextCycle * 31 + PHASES.indexOf(targetPhase) * 7)
-        const rolledEvent = !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
+        const rolledEvent = !get().isTutorialMode && !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
 
         if (isNightCrossed) {
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(run, updatedTasks, tookSleepRest, targetPhase)

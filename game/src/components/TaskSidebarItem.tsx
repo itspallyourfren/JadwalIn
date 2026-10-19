@@ -188,6 +188,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       <div className="mt-2.5 pt-2 border-t border-[var(--color-coffee-roast)]/20 flex items-center justify-between shrink-0">
         {onTogglePin && (canPin || canUnpin) ? (
           <button
+            id={`task-pin-button-${task.id}`}
             onClick={(e) => {
               e.stopPropagation();
               onTogglePin();

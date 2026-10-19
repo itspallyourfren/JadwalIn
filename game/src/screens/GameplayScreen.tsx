@@ -24,7 +24,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   onQuit,
   onStartNewRun,
 }) => {
-  const run = useGameStore((s) => s.currentRun);
+  const currentRun = useGameStore((s) => s.currentRun);
+  const lastRunRef = useRef(currentRun);
+  if (currentRun) {
+    lastRunRef.current = currentRun;
+  }
+  const run = currentRun ?? lastRunRef.current;
   const isTutorialMode = useGameStore((s) => s.isTutorialMode);
   const executePlayCard = useGameStore((s) => s.executePlayCard);
   const executeQuickRest = useGameStore((s) => s.executeQuickRest);
@@ -148,19 +153,17 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isTutorialMode]);
 
-  if (!run) return null;
-
-  const targetTask = selectedTaskId
+  const targetTask = selectedTaskId && run
     ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE')
     : undefined;
 
-  const chapter = getChapter(run.cycle);
+  const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard =
     (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const validHoveredCardId =
-    hoveredCardId && run.hand.includes(hoveredCardId) ? hoveredCardId : null;
+    hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
   const validSelectedCardId =
-    selectedCardId && run.hand.includes(selectedCardId) ? selectedCardId : null;
+    selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
   const inspectedCardId =
     validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode ? 'TEK_01' : null);
   const inspectedCard =
@@ -286,6 +289,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setHoveredCardId(null);
     }
   }, [advancePhase, executePlayCard, executeQuickRest]);
+
+  if (!run) return null;
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-6 bg-[var(--color-blue-abyss)] overflow-hidden select-none">

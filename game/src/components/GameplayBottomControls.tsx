@@ -11,6 +11,8 @@ export interface GameplayBottomControlsProps {
   selectedCardId: string | null;
   isRestSelected: boolean;
   isTimeBlocking: boolean;
+  hasPlayableCard?: boolean;
+  isRestDisabled?: boolean;
   onReroll: () => void;
   onExecute: () => void;
   onCancelSelection: () => void;
@@ -24,12 +26,22 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   selectedCardId,
   isRestSelected,
   isTimeBlocking,
+  hasPlayableCard = true,
+  isRestDisabled: isRestDisabledProp,
   onReroll,
   onExecute,
   onCancelSelection,
   onToggleRest,
 }) => {
-  const isRestDisabled = isTutorialMode;
+  const isRestDisabled = isRestDisabledProp ?? isTutorialMode;
+  const canRest = !isRestDisabled;
+  const hasSelectedAction = Boolean(selectedCard || isRestSelected);
+  const hasAnyActionAvailable = hasPlayableCard || canRest;
+
+  // Execution is allowed if player selected an action, OR emergency skip if no actions are available
+  const isActionPickPending = !hasSelectedAction && hasAnyActionAvailable;
+  const isEmergencySkip = !hasSelectedAction && !hasAnyActionAvailable;
+  const canExecute = hasSelectedAction || isEmergencySkip;
 
   return (
     <div className="w-full flex items-center justify-center gap-12 mt-2 select-none relative z-20">
@@ -60,43 +72,87 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
       {/* 2. EXECUTE (Center Hero) */}
       <div id="tutorial-execute-button" className="flex flex-col items-center">
         <motion.button
-          whileHover={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.03 } : {}}
-          whileTap={!(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
-          onClick={onExecute}
-          disabled={isTutorialMode && selectedCardId !== 'TEK_01'}
-          className={`w-96 h-18 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-2 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black flex flex-col justify-center px-7 transition-all select-none relative overflow-hidden ${
-            isTutorialMode && selectedCardId !== 'TEK_01'
-              ? 'opacity-40 grayscale cursor-not-allowed'
-              : 'hover:from-amber-400 hover:to-orange-400 cursor-pointer'
+          whileHover={canExecute && !(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 1.03 } : {}}
+          whileTap={canExecute && !(isTutorialMode && selectedCardId !== 'TEK_01') ? { scale: 0.97 } : {}}
+          onClick={canExecute ? onExecute : undefined}
+          disabled={!canExecute || (isTutorialMode && selectedCardId !== 'TEK_01')}
+          className={`w-96 h-18 rounded-2xl border-2 flex flex-col justify-center px-7 transition-all select-none relative overflow-hidden ${
+            hasSelectedAction
+              ? isTutorialMode && selectedCardId !== 'TEK_01'
+                ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-amber-200/80 opacity-40 grayscale cursor-not-allowed text-slate-950 font-black'
+                : 'bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 border-amber-200/80 shadow-[0_8px_30px_rgba(255,166,43,0.4)] text-slate-950 font-black hover:from-amber-400 hover:to-orange-400 cursor-pointer'
+              : isEmergencySkip
+              ? 'bg-gradient-to-r from-slate-900 via-amber-950/40 to-slate-900 border-amber-500/70 hover:border-amber-400 text-amber-200 font-black cursor-pointer shadow-lg'
+              : 'bg-slate-900/85 border-slate-700/60 opacity-50 cursor-not-allowed text-slate-500 font-black shadow-none'
           }`}
+          title={
+            hasSelectedAction
+              ? 'Klik untuk mengeksekusi aksi terpilih'
+              : isEmergencySkip
+              ? 'Tidak ada kartu yang dapat dimainkan dan istirahat tidak tersedia. Klik untuk melewati babak ini.'
+              : 'Pilih salah satu kartu di tangan atau tombol istirahat terlebih dahulu'
+          }
         >
           {/* Specular Sheen Top Line */}
-          <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
+          {hasSelectedAction && (
+            <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-white/80 to-transparent pointer-events-none" />
+          )}
 
-          <span className="text-sm uppercase tracking-widest font-black text-amber-950/90 leading-tight">
-            {selectedCard || isRestSelected ? 'AKSI TERPILIH' : 'AKSI DEFAULT'}
+          <span
+            className={`text-xs uppercase tracking-widest font-black leading-tight ${
+              hasSelectedAction
+                ? 'text-amber-950/90'
+                : isEmergencySkip
+                ? 'text-amber-400/90'
+                : 'text-slate-500'
+            }`}
+          >
+            {hasSelectedAction
+              ? 'AKSI TERPILIH'
+              : isEmergencySkip
+              ? 'TIDAK ADA AKSI TERSEDIA'
+              : 'PILIH AKSI DULU'}
           </span>
-          <span className="text-lg font-black text-slate-950 truncate max-w-[280px] leading-tight mt-0.5">
+          <span
+            className={`font-black truncate max-w-[280px] leading-tight mt-0.5 ${
+              hasSelectedAction
+                ? 'text-slate-950 text-lg'
+                : isEmergencySkip
+                ? 'text-amber-200 text-lg'
+                : 'text-slate-400 text-base'
+            }`}
+          >
             {selectedCard
               ? selectedCard.name.toUpperCase()
               : isRestSelected
               ? 'ISTIRAHAT CEPAT'
-              : 'LEWATI BABAK INI'}
+              : isEmergencySkip
+              ? 'LEWATI BABAK INI'
+              : 'PILIH KARTU / ISTIRAHAT'}
           </span>
-          <div className="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/20 border border-amber-950/20 flex items-center justify-center text-slate-950">
-            {selectedCard || isRestSelected ? (
+          <div
+            className={`absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border flex items-center justify-center ${
+              hasSelectedAction
+                ? 'bg-slate-950/20 border-amber-950/20 text-slate-950'
+                : isEmergencySkip
+                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                : 'bg-slate-800/50 border-slate-700/50 text-slate-600'
+            }`}
+          >
+            {hasSelectedAction ? (
               <Check size={22} className="stroke-[3]" />
             ) : (
-              <Play size={20} fill="currentColor" />
+              <Play size={20} fill="currentColor" className={isActionPickPending ? 'opacity-30' : ''} />
             )}
           </div>
         </motion.button>
 
-        {/* Secondary cancel shortcut below execute button when action is selected */}
+        {/* Secondary cancel shortcut or hint below execute button */}
         <div className="h-[26px] flex items-center justify-center mt-1">
-          <AnimatePresence>
-            {!isTutorialMode && (selectedCard || isRestSelected) && (
+          <AnimatePresence mode="wait">
+            {!isTutorialMode && (selectedCard || isRestSelected) ? (
               <motion.button
+                key="cancel-btn"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
@@ -107,6 +163,26 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 <RotateCcw size={14} className="stroke-[3]" />
                 <span>Batal Pilih (Esc)</span>
               </motion.button>
+            ) : isEmergencySkip ? (
+              <motion.span
+                key="emergency-text"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="text-xs font-bold text-amber-300/80 select-none"
+              >
+                Energi habis / kartu tidak dapat dimainkan
+              </motion.span>
+            ) : (
+              <motion.span
+                key="dimmed-hint"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="text-xs font-bold text-slate-400/60 select-none"
+              >
+                Pilih kartu di tangan atau istirahat
+              </motion.span>
             )}
           </AnimatePresence>
         </div>

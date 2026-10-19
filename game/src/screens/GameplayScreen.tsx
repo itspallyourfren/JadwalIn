@@ -18,6 +18,7 @@ import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
 import type { TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
+import { isTechniquePlayable } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void }> = ({
@@ -62,13 +63,22 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const selectedTaskId = run?.selectedTaskId ?? null;
   const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
   const minActiveTaskRemaining = run
-    ? run.activeTasks
-      .filter((t) => t.status === 'ACTIVE')
-      .reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
+    ? run.activeTasks.filter((t) => t.status === 'ACTIVE').reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
     : Infinity;
   const tension = run
     ? calcTensionMetrics(run.stats.stress, mentalBurden, minActiveTaskRemaining)
     : { tensionIndex: 0, dimOpacity: 0, vignetteSpread: 60, vignetteOpacity: 0, heartbeatIntervalMs: 1150 };
+
+  const hasTa = Boolean(run?.activeTasks?.some((t) => t.scale === 'Tugas Akhir'));
+  const hasPlayableCard = useMemo(() => {
+    if (!run?.hand) return false;
+    const allTek = teknikJson as TechniqueData[];
+    const allowed = isTutorialMode ? 'TEK_01' : null;
+    return run.hand.some((id) => {
+      const c = allTek.find((t) => t.id === id);
+      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed) : false;
+    });
+  }, [run?.hand, run?.stats.energy, run?.phase, hasTa, isTutorialMode]);
 
   useEffect(() => {
     setSelectedCardId(null);
@@ -153,21 +163,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isTutorialMode]);
 
-  const targetTask = selectedTaskId && run
-    ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE')
-    : undefined;
-
+  const targetTask = selectedTaskId && run ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE') : undefined;
   const chapter = run ? getChapter(run.cycle) : 1;
-  const selectedCard =
-    (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
-  const validHoveredCardId =
-    hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
-  const validSelectedCardId =
-    selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
-  const inspectedCardId =
-    validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode ? 'TEK_01' : null);
-  const inspectedCard =
-    (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
+  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
+  const validHoveredCardId = hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
+  const validSelectedCardId = selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
+  const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode ? 'TEK_01' : null);
+  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');
@@ -283,12 +285,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setIsRestSelected(false);
       setHoveredCardId(null);
     } else {
+      if (hasPlayableCard || !isTutorialMode) return;
       soundManager.playSfx('click');
       advancePhase();
       setSelectedCardId(null);
       setHoveredCardId(null);
     }
-  }, [advancePhase, executePlayCard, executeQuickRest]);
+  }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
 
   if (!run) return null;
 
@@ -381,6 +384,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             selectedCardId={selectedCardId}
             isRestSelected={isRestSelected}
             isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
+            hasPlayableCard={hasPlayableCard}
             onReroll={handleReroll}
             onExecute={handleExecute}
             onCancelSelection={handleCancelSelection}
@@ -463,14 +467,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isOpen={!!turnInTaskTarget}
         isCelyn={run.characterId === 'CHR-03'}
         isTutorialMode={isTutorialMode}
-        onClose={() => {
-          if (isTutorialMode) return;
-          setTurnInTaskTarget(null);
-        }}
-        onConfirm={(id) => {
-          turnInTask(id);
-          setTurnInTaskTarget(null);
-        }}
+        onClose={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
+        onConfirm={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}
       />
 
       {/* 8. Interactive Tutorial Guide & 1-Cycle Sandbox Controller */}

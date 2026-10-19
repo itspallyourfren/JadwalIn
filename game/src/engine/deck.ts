@@ -113,6 +113,26 @@ export const isCardEligibleForPhase = (cardId: TechniqueId, phase?: Phase): bool
   return card.timeRequirement === 'Bebas' || card.timeRequirement === phase
 }
 
+export const getTechniqueRequiredEnergy = (card: TechniqueData, phase?: Phase): number => {
+  if (card.id === 'TEK_17') return 4
+  if (card.id === 'TEK_33') return phase === 'Pagi' ? 2 : 0
+  return card.energy < 0 ? Math.abs(card.energy) : 0
+}
+
+export const isTechniquePlayable = (
+  card: TechniqueData,
+  currentEnergy: number,
+  phase: Phase,
+  hasActiveFinalProject: boolean = false,
+  allowedCardId?: string | null
+): boolean => {
+  const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
+  const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
+  const isTaMatch = card.id !== 'TEK_24' || hasActiveFinalProject
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
+  return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch && isTaMatch
+}
+
 export const drawCards = (
   drawPile: TechniqueId[],
   discardPile: TechniqueId[],

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
+import { isTechniquePlayable } from '../engine/deck';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 
@@ -93,26 +94,13 @@ export const CardFan: React.FC<CardFanProps> = ({
 
         const isPlayed = cardId === selectedCardId;
         const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
-        const isTimeMatch =
-          !currentPhase ||
-          card.timeRequirement === 'Bebas' ||
-          card.timeRequirement === currentPhase;
-        const isTaMatch = card.id !== 'TEK_24' || !!hasActiveFinalProject;
-        const reqEnergy =
-          card.id === 'TEK_17'
-            ? 4
-            : card.id === 'TEK_33'
-            ? currentPhase === 'Pagi'
-              ? 2
-              : 0
-            : card.energy < 0
-            ? Math.abs(card.energy)
-            : 0;
-        const isPlayable =
-          isCardAllowed &&
-          currentEnergy >= reqEnergy &&
-          isTimeMatch &&
-          isTaMatch;
+        const isPlayable = isTechniquePlayable(
+          card,
+          currentEnergy,
+          currentPhase ?? 'Pagi',
+          !!hasActiveFinalProject,
+          allowedCardId
+        );
         const handIndex = handCards.indexOf(cardId);
         const isHovered = cardId === hoveredId;
 

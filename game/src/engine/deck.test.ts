@@ -6,6 +6,7 @@ import {
   generateDraftOptions,
   generateStarterDeck,
   getTechniqueRarityWeights,
+  isTechniquePlayable,
   rerollHand,
   resolveCardPlayed,
   shufflePile,
@@ -149,5 +150,26 @@ describe('deck engine', () => {
 
     const resMalam = drawHand(drawPile, [], 2, rng, 'Malam')
     expect(resMalam.hand).toContain('TEK_07')
+  })
+
+  it('isTechniquePlayable evaluates energy, phase, task requirements, and allowedCardId', () => {
+    // TEK_01: energy -2, Bebas
+    const tek01 = { id: 'TEK_01' as TechniqueId, name: 'Feynman', timeRequirement: 'Bebas' as const, energy: -2, rarity: 'Tinggi' as const, understanding: 4, progress: 12, joy: 0, stress: 1, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek01, 2, 'Pagi')).toBe(true)
+    expect(isTechniquePlayable(tek01, 1, 'Pagi')).toBe(false)
+
+    // TEK_07: energy -3, Malam
+    const tek07 = { id: 'TEK_07' as TechniqueId, name: 'Ulysses', timeRequirement: 'Malam' as const, energy: -3, rarity: 'Rendah' as const, understanding: 6, progress: 14, joy: -1, stress: 2, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek07, 3, 'Malam')).toBe(true)
+    expect(isTechniquePlayable(tek07, 3, 'Siang')).toBe(false)
+
+    // TEK_24: Sprint Skripsi (requires active TA)
+    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'Sprint', timeRequirement: 'Bebas' as const, energy: -4, rarity: 'Sangat Rendah' as const, understanding: 10, progress: 25, joy: -2, stress: 3, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek24, 4, 'Sore', false)).toBe(false)
+    expect(isTechniquePlayable(tek24, 4, 'Sore', true)).toBe(true)
+
+    // allowedCardId (Tutorial constraint)
+    expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_01')).toBe(true)
+    expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_02')).toBe(false)
   })
 })

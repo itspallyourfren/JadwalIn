@@ -63,8 +63,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
   const minActiveTaskRemaining = run
     ? run.activeTasks
-        .filter((t) => t.status === 'ACTIVE')
-        .reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
+      .filter((t) => t.status === 'ACTIVE')
+      .reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
     : Infinity;
   const tension = run
     ? calcTensionMetrics(run.stats.stress, mentalBurden, minActiveTaskRemaining)
@@ -249,9 +249,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return undefined;
   }, [selectedCard, isRestSelected, run?.stats.energy]);
 
-  const triggerFloatingNotification = (newItems: Omit<FloatingItem, 'id'>[]) => {
-    const timestamp = Date.now();
-    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `fx-${timestamp}-${idx}` }));
+  const triggerFloatingNotification = (newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
+    const batchId = `b-${Date.now()}`;
+    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
   };
 
@@ -317,7 +317,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       )}
 
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
-      <div id="tutorial-cycle-phase" className="absolute top-[40%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
+      <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
           HARI {run.cycle}/16
         </span>
@@ -428,6 +428,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* Floating Action Numbers & Status FX */}
       <FloatingNumbersFx
         items={floatingItems}
+        onCompleteBatch={(batchId) => setFloatingItems((prev) => prev.filter((it) => it.batchId !== batchId))}
         onCompleteItem={(id) => setFloatingItems((prev) => prev.filter((it) => it.id !== id))}
       />
 

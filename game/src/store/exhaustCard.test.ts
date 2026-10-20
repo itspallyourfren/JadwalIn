@@ -102,7 +102,7 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
       },
     })
 
-    useGameStore.getState().executePlayCard('TEK_24', null)
+    useGameStore.getState().executePlayCard('TEK_24', undefined)
     const updated = useGameStore.getState().currentRun!
 
     // 20 + 39 = 59 < 85% -> ACTIVE, not submitted

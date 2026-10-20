@@ -89,9 +89,23 @@ export interface CharacterRunSummary {
   totalRuns: number
   victories: number
   defeats: number
+  minGpa: number
+  maxGpa: number
   avgGpa: number
   avgScore: number
   avgTasksCompleted: number
+  endings: Record<string, number>
+}
+
+export interface PersonaRunSummary {
+  persona: PersonaType
+  totalRuns: number
+  victories: number
+  defeats: number
+  winRate: number
+  minGpa: number
+  maxGpa: number
+  avgGpa: number
   endings: Record<string, number>
 }
 
@@ -102,6 +116,7 @@ export interface ComprehensiveReport {
   overallAvgGpa: number
   overallAvgScore: number
   characters: Record<CharacterId, CharacterRunSummary>
+  personas: Record<PersonaType, PersonaRunSummary>
   telemetry: TraitTelemetry
   allTraitsExercised: boolean
 }
@@ -371,17 +386,36 @@ export async function run500Simulations(): Promise<ComprehensiveReport> {
     runs: number
     victories: number
     defeats: number
-    totalGpa: number
+    gpas: number[]
     totalScore: number
     totalTasksCompleted: number
     endings: Record<string, number>
   }> = {
-    'CHR-01': { name: 'Raden', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
-    'CHR-02': { name: 'Nirmala', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
-    'CHR-03': { name: 'Celyn', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
-    'CHR-04': { name: 'Fabian', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
-    'CHR-05': { name: 'Divan', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
-    'CHR-06': { name: 'Sheva', runs: 0, victories: 0, defeats: 0, totalGpa: 0, totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-01': { name: 'Raden', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-02': { name: 'Nirmala', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-03': { name: 'Celyn', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-04': { name: 'Fabian', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-05': { name: 'Divan', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+    'CHR-06': { name: 'Sheva', runs: 0, victories: 0, defeats: 0, gpas: [], totalScore: 0, totalTasksCompleted: 0, endings: {} },
+  }
+
+  const personaStats: Record<PersonaType, {
+    runs: number
+    victories: number
+    defeats: number
+    gpas: number[]
+    endings: Record<string, number>
+  }> = {
+    'Tryhard Academic': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Stressed Overachiever': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Balanced Bohemian': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Minimalist Pass': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Clutch Submitter': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Average Joe': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Burnout Victim': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Apathetic Quitter': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Chronic Absentee': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
+    'Thesis Procrastinator': { runs: 0, victories: 0, defeats: 0, gpas: [], endings: {} },
   }
 
   let totalVictories = 0
@@ -395,24 +429,30 @@ export async function run500Simulations(): Promise<ComprehensiveReport> {
 
     const finalRun = await runSingleSim(i + 1, charId, seed, persona, telemetry)
     const stats = charStats[charId]
+    const pStats = personaStats[persona]
     stats.runs++
+    pStats.runs++
 
     const isVictory = finalRun?.gameState === 'STATE_RUN_COMPLETE'
     const ending = finalRun?.finalEndingId ?? 'UNKNOWN'
     stats.endings[ending] = (stats.endings[ending] ?? 0) + 1
+    pStats.endings[ending] = (pStats.endings[ending] ?? 0) + 1
 
     if (isVictory) {
       stats.victories++
+      pStats.victories++
       totalVictories++
     } else {
       stats.defeats++
+      pStats.defeats++
     }
 
     const gpa = finalRun?.finalGpa ?? 0
     const score = finalRun?.finalScore ?? 0
     const completedTasks = finalRun?.activeTasks.filter((t) => t.status === 'COMPLETED').length ?? 0
 
-    stats.totalGpa += gpa
+    stats.gpas.push(gpa)
+    pStats.gpas.push(gpa)
     stats.totalScore += score
     stats.totalTasksCompleted += completedTasks
     totalCumulativeGpa += gpa
@@ -426,15 +466,39 @@ export async function run500Simulations(): Promise<ComprehensiveReport> {
   const charactersSummary: Record<CharacterId, CharacterRunSummary> = {} as any
   for (const cid of CHARACTERS) {
     const s = charStats[cid]
+    const minGpa = s.gpas.length > 0 ? Math.min(...s.gpas) : 0
+    const maxGpa = s.gpas.length > 0 ? Math.max(...s.gpas) : 0
+    const sumGpa = s.gpas.reduce((a, b) => a + b, 0)
     charactersSummary[cid] = {
       characterId: cid,
       name: s.name,
       totalRuns: s.runs,
       victories: s.victories,
       defeats: s.defeats,
-      avgGpa: parseFloat((s.totalGpa / s.runs).toFixed(2)),
+      minGpa,
+      maxGpa,
+      avgGpa: parseFloat((sumGpa / s.runs).toFixed(2)),
       avgScore: Math.round(s.totalScore / s.runs),
       avgTasksCompleted: parseFloat((s.totalTasksCompleted / s.runs).toFixed(1)),
+      endings: s.endings,
+    }
+  }
+
+  const personasSummary: Record<PersonaType, PersonaRunSummary> = {} as any
+  for (const p of ALL_PERSONAS) {
+    const s = personaStats[p]
+    const minGpa = s.gpas.length > 0 ? Math.min(...s.gpas) : 0
+    const maxGpa = s.gpas.length > 0 ? Math.max(...s.gpas) : 0
+    const sumGpa = s.gpas.reduce((a, b) => a + b, 0)
+    personasSummary[p] = {
+      persona: p,
+      totalRuns: s.runs,
+      victories: s.victories,
+      defeats: s.defeats,
+      winRate: parseFloat(((s.victories / s.runs) * 100).toFixed(1)),
+      minGpa,
+      maxGpa,
+      avgGpa: parseFloat((sumGpa / s.runs).toFixed(2)),
       endings: s.endings,
     }
   }
@@ -473,6 +537,7 @@ export async function run500Simulations(): Promise<ComprehensiveReport> {
     overallAvgGpa: parseFloat((totalCumulativeGpa / TOTAL_RUNS).toFixed(2)),
     overallAvgScore: Math.round(totalCumulativeScore / TOTAL_RUNS),
     characters: charactersSummary,
+    personas: personasSummary,
     telemetry,
     allTraitsExercised,
   }
@@ -491,13 +556,28 @@ async function main() {
   console.log(`Overall Avg GPA: ${report.overallAvgGpa}`)
   console.log(`Overall Avg Score: ${report.overallAvgScore}`)
   console.log(`All Character Traits Exercised: ${report.allTraitsExercised ? 'YES (100% COVERAGE)' : 'PARTIAL'}`)
-  console.log('\n--- Telemetry Breakdown per Character Trait ---')
-  console.log(JSON.stringify(report.telemetry, null, 2))
-  console.log('\n--- Character Performance Summary ---')
+
+  console.log('\n--- Persona Performance & Ending Breakdown ---')
+  for (const p of ALL_PERSONAS) {
+    const s = report.personas[p]
+    const endingsStr = Object.entries(s.endings)
+      .map(([k, v]) => `${k}:${v}`)
+      .join(', ')
+    console.log(
+      `[${p.padEnd(22)}] ${s.totalRuns} runs | Win: ${s.winRate.toFixed(1).padStart(5)}% | IPK Range: [${s.minGpa.toFixed(2)} - ${s.maxGpa.toFixed(2)}] | Avg IPK: ${s.avgGpa.toFixed(2)} | Endings: { ${endingsStr} }`
+    )
+  }
+
+  console.log('\n--- Character Performance & Ending Breakdown ---')
   for (const cid of CHARACTERS) {
     const c = report.characters[cid]
     const winRate = ((c.victories / c.totalRuns) * 100).toFixed(1)
-    console.log(`[${c.characterId}] ${c.name}: ${c.totalRuns} runs | Win Rate: ${winRate}% | Avg GPA: ${c.avgGpa} | Avg Tasks: ${c.avgTasksCompleted}`)
+    const endingsStr = Object.entries(c.endings)
+      .map(([k, v]) => `${k}:${v}`)
+      .join(', ')
+    console.log(
+      `[${c.characterId}] ${c.name.padEnd(8)}: ${c.totalRuns} runs | Win: ${winRate.padStart(5)}% | IPK Range: [${c.minGpa.toFixed(2)} - ${c.maxGpa.toFixed(2)}] | Avg IPK: ${c.avgGpa.toFixed(2)} | Tasks: ${c.avgTasksCompleted} | Endings: { ${endingsStr} }`
+    )
   }
 
   // Save report to docs/SIMULATION_500_TRAITS_REPORT.json

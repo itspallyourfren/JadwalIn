@@ -100,11 +100,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
-        // Exhaust SKS (TEK_24): 25% chance in Cycle 14-16 for TA emergency (only if TA active & unfinished)
+        // Exhaust SKS (TEK_24): 10% chance in Cycle 16 Malam for TA emergency (only if TA active & unfinished, disabled for Celyn)
+        const isNotCelyn = run.characterId !== 'CHR-03'
         const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
         const isTaActiveAndUnfinished = taTask && taTask.status === 'ACTIVE' && taTask.progress < taTask.targetProgress
-        if (run.cycle >= 14 && run.cycle <= 16 && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
-          if (rng() < 0.25) {
+        if (run.cycle === 16 && run.phase === 'Malam' && isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
+          if (rng() < 0.10) {
             const bumpedCard = hand[hand.length - 1]
             drawPile = [bumpedCard, ...drawPile]
             hand = [...hand.slice(0, hand.length - 1), 'TEK_24']
@@ -174,9 +175,31 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run || run.rerollsLeft <= 0) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase)
-        const cleanHand = run.hand.filter((id) => id !== 'TEK_24')
-        const { hand, drawPile, discardPile } = rerollHand(cleanHand, run.drawPile, run.discardPile, handSize, rng, run.phase)
-        set({ currentRun: { ...run, hand, drawPile, discardPile, rerollsLeft: run.rerollsLeft - 1 } })
+        const hasExhaust = run.hand.includes('TEK_24')
+        if (hasExhaust) {
+          const otherCards = run.hand.filter((id) => id !== 'TEK_24')
+          const neededCount = Math.max(0, handSize - 1)
+          const { hand: newOther, drawPile, discardPile } = rerollHand(
+            otherCards,
+            run.drawPile,
+            run.discardPile,
+            neededCount,
+            rng,
+            run.phase
+          )
+          set({
+            currentRun: {
+              ...run,
+              hand: [...newOther, 'TEK_24'],
+              drawPile,
+              discardPile,
+              rerollsLeft: run.rerollsLeft - 1,
+            },
+          })
+        } else {
+          const { hand, drawPile, discardPile } = rerollHand(run.hand, run.drawPile, run.discardPile, handSize, rng, run.phase)
+          set({ currentRun: { ...run, hand, drawPile, discardPile, rerollsLeft: run.rerollsLeft - 1 } })
+        }
       },
 
       resolveCampusEvent: (choice, eventTitle) => {

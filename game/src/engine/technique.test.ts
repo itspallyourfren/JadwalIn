@@ -227,7 +227,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.newConditions.some((c) => c.key === 'buff_side_hustle')).toBe(true)
   })
 
-  it('calculates TEK_24 Exhaust SKS targeting Tugas Akhir with base 30 progress', () => {
+  it('calculates TEK_24 Exhaust SKS targeting Tugas Akhir with flat 39 progress', () => {
     const taTask: TaskRunState = {
       id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
       scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 20,
@@ -240,7 +240,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     })
     const res = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0101', rng)
     expect(res.course).toBe('Tugas Akhir Skripsi')
-    expect(res.progressGain).toBeGreaterThanOrEqual(30)
+    expect(res.progressGain).toBe(39)
   })
 
   it('calculates TEK_21 Mind Mapping +33% progress multiplier', () => {

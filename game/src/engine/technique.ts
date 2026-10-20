@@ -44,7 +44,7 @@ export const calculateTechniqueEffect = (
   if (!tek) throw new Error(`Unknown technique: ${techniqueId}`)
 
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  const targetTask = techniqueId === 'TEK_24'
+  const targetTask = techniqueId === 'TEK_24' && taTask
     ? taTask
     : run.activeTasks.find((t) => t.id === targetTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
   const course = targetTask?.course ?? 'Umum'
@@ -70,14 +70,14 @@ export const calculateTechniqueEffect = (
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
   const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
-  let progressGain = Math.round(tek.progress * mult)
-  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir') {
+  let progressGain = techniqueId === 'TEK_24' ? 39 : Math.round(tek.progress * mult)
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && techniqueId !== 'TEK_24') {
     progressGain = Math.round(progressGain * 0.95)
   }
   let extraUnderstanding = tek.understanding
 
   // The Zone: Universal +4 flat progres pengerjaan
-  if (hasBuff('theZone')) {
+  if (hasBuff('theZone') && techniqueId !== 'TEK_24') {
     progressGain += 4
   }
 
@@ -120,7 +120,7 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_premortem')) nextStress = 9
 
   // Eisenhower flat progress bonus for actions that generate progress
-  if (hasBuff('buff_eisenhower') && progressGain > 0) {
+  if (hasBuff('buff_eisenhower') && progressGain > 0 && techniqueId !== 'TEK_24') {
     progressGain += 4
   }
 

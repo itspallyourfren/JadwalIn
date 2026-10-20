@@ -34,7 +34,10 @@ export const applyTechniqueToRun = (
 
   const rng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 3)
   const res = calculateTechniqueEffect(run, techniqueId, targetTaskId, rng)
-  const targetTask = run.activeTasks.find((t) => t.id === targetTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
+  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
+  const targetTask = techniqueId === 'TEK_24' && taTask
+    ? taTask
+    : run.activeTasks.find((t) => t.id === targetTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
 
   const bonusMap = res.otherTasksBonus
     ? new Map(res.otherTasksBonus.map((b) => [b.taskId, b.progressDelta]))
@@ -52,10 +55,21 @@ export const applyTechniqueToRun = (
         const newProg = res.targetCompletedInstant
           ? Math.max(t.targetProgress, t.progress + res.progressGain)
           : t.progress + res.progressGain
-        const touchedDelay =
-          t.progress === 0 && newProg > 0
-            ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
-            : t.firstTouchedDelayBabak
+        const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
+        if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir') {
+          const isClutchValid = run.characterId !== 'CHR-03' && (newProg / t.targetProgress >= 0.85)
+          if (isClutchValid || newProg >= t.targetProgress) {
+            return {
+              ...t,
+              progress: newProg,
+              status: 'COMPLETED' as const,
+              submittedProgress: newProg,
+              submittedUnderstanding: run.courseUnderstanding[t.course] ?? 0,
+              isSubmittedInvalid: false,
+              firstTouchedDelayBabak: touchedDelay,
+            }
+          }
+        }
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
       let extra = 0
@@ -63,10 +77,7 @@ export const applyTechniqueToRun = (
       if (bonusMap?.has(t.id) && t.status === 'ACTIVE') extra += bonusMap.get(t.id)!
       if (extra > 0) {
         const newProg = t.progress + extra
-        const touchedDelay =
-          t.progress === 0 && newProg > 0
-            ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
-            : t.firstTouchedDelayBabak
+        const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
       return t
@@ -135,21 +146,24 @@ export const applyTechniqueToRun = (
 
   const undStr = res.extraUnderstanding >= 0 ? `+${res.extraUnderstanding}` : `${res.extraUnderstanding}`
   const engStr = res.energyCost > 0 ? `+${res.energyCost}` : `${res.energyCost}`
-  const desc = res.chunkedTasks
+  let desc = res.chunkedTasks
     ? `Memecah ${targetTask?.name} menjadi 3 sub-tugas [Chunk-1..3]`
     : `Target: ${targetTask?.name ?? 'Tugas'} (+${res.progressGain} Progres, ${undStr} Paham, ${engStr}⚡)`
+  if (techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir') {
+    const nextProg = targetTask.progress + res.progressGain
+    const isClutchValid = run.characterId !== 'CHR-03' && (nextProg / targetTask.targetProgress >= 0.85)
+    if (nextProg >= targetTask.targetProgress) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT LENGKAP 100%!⚡)`
+    else if (isClutchValid) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT via The 85% Rule (Clutch)!⚡)`
+    else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
+  }
 
   const deltaProgress = []
   if (targetTask && res.progressGain !== 0) {
     const updatedTarget = updatedTasks.find((t) => t.id === targetTask.id)
     if (updatedTarget) {
       deltaProgress.push({
-        taskName: targetTask.name,
-        delta: res.progressGain,
-        prevProgress: targetTask.progress,
-        newProgress: updatedTarget.progress,
-        targetProgress: targetTask.targetProgress,
-        remainingBabak: targetTask.remainingBabak,
+        taskName: targetTask.name, delta: res.progressGain, prevProgress: targetTask.progress,
+        newProgress: updatedTarget.progress, targetProgress: targetTask.targetProgress, remainingBabak: targetTask.remainingBabak,
       })
     }
   }
@@ -159,12 +173,8 @@ export const applyTechniqueToRun = (
       const upd = updatedTasks.find((t) => t.id === taskId)
       if (orig && upd && gain !== 0) {
         deltaProgress.push({
-          taskName: orig.name,
-          delta: gain,
-          prevProgress: orig.progress,
-          newProgress: upd.progress,
-          targetProgress: orig.targetProgress,
-          remainingBabak: orig.remainingBabak,
+          taskName: orig.name, delta: gain, prevProgress: orig.progress,
+          newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak,
         })
       }
     })
@@ -241,13 +251,8 @@ export const applyTechniqueToRun = (
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-    cycle: run.cycle,
-    phase: run.phase,
-    type: 'CARD' as const,
-    techniqueId,
-    title: `Mainkan: ${tek.name}`,
-    description: desc,
-    decisionTimeMs,
+    cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId,
+    title: `Mainkan: ${tek.name}`, description: desc, decisionTimeMs,
     deltaStats: {
       energy: clampStat(run.stats.energy + res.energyCost) - run.stats.energy,
       joy: res.nextJoy - run.stats.joy,
@@ -257,6 +262,11 @@ export const applyTechniqueToRun = (
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
+
+  const isClutchSubmittedNow = techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir' &&
+    run.characterId !== 'CHR-03' &&
+    ((targetTask.progress + res.progressGain) / targetTask.targetProgress >= 0.85) &&
+    ((targetTask.progress + res.progressGain) < targetTask.targetProgress)
 
   return {
     nextRun: {
@@ -270,6 +280,7 @@ export const applyTechniqueToRun = (
       hand: run.hand.filter((id) => id !== techniqueId),
       discardPile,
       exhaustPile,
+      isClutchSubmitted: run.isClutchSubmitted || isClutchSubmittedNow,
       lastRestResult: null,
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
       fabianJokiUsed: run.fabianJokiUsed || fabianJokiTriggered,
@@ -388,18 +399,12 @@ export const applyRestToRun = (
   if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_03') specialEffects.push('Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy')
 
   const deltaUnderstanding = restUndAmount > 0 ? [{
-    course: restUndCourse,
-    delta: restUndAmount,
-    prevUnderstanding: prevUnd,
+    course: restUndCourse, delta: restUndAmount, prevUnderstanding: prevUnd,
     newUnderstanding: nextUnderstanding[restUndCourse] ?? prevUnd + restUndAmount,
   }] : []
 
   const restResult = {
-    id: roll.rest.id,
-    name: roll.rest.name,
-    energy: deltaEnergy,
-    joy: deltaJoy,
-    stress: deltaStress,
+    id: roll.rest.id, name: roll.rest.name, energy: deltaEnergy, joy: deltaJoy, stress: deltaStress,
     description: roll.bonusNote ? `${roll.rest.description} (${roll.bonusNote})` : roll.rest.description,
     understandingBonus: restUndAmount > 0 ? { course: restUndCourse, amount: restUndAmount } : undefined,
     conditionAdded: studiedAtSiang ? 'Calm Noon (+6 Progres Malam)' : roll.rest.id === 'IST_02' && run.phase === 'Malam' ? 'Tidur Nyenyak (1.5x pemulihan)' : roll.rest.id === 'IST_08' ? 'Membaca Novel (+10% Paham)' : undefined,
@@ -409,13 +414,10 @@ export const applyRestToRun = (
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-    cycle: run.cycle,
-    phase: run.phase,
-    type: 'REST' as const,
+    cycle: run.cycle, phase: run.phase, type: 'REST' as const,
     title: `Istirahat: ${roll.rest.name}`,
     description: roll.bonusNote ? `${roll.rest.description} — ${roll.bonusNote}` : roll.rest.description,
-    decisionTimeMs,
-    deltaStats: { energy: deltaEnergy, joy: deltaJoy, stress: deltaStress },
+    decisionTimeMs, deltaStats: { energy: deltaEnergy, joy: deltaJoy, stress: deltaStress },
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }

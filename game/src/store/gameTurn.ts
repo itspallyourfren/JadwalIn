@@ -80,6 +80,39 @@ export const applyTechniqueToRun = (
     nextUnderstanding[res.splashCourse.course] = Math.min(UNDERSTANDING_CAP, oldSplash + res.splashCourse.amount)
   }
 
+  let fabianJokiTriggered = false
+  if (res.fabianSideHustleResult) {
+    const fRes = res.fabianSideHustleResult
+    if (fRes.type === 'UNDERSTANDING') {
+      const cur = nextUnderstanding[fRes.course] ?? 0
+      nextUnderstanding[fRes.course] = Math.min(UNDERSTANDING_CAP, cur + fRes.amount)
+    } else if (fRes.type === 'PROGRESS') {
+      updatedTasks = updatedTasks.map((t) => {
+        if (t.id === fRes.taskId) {
+          return { ...t, progress: t.progress + fRes.amount }
+        }
+        return t
+      })
+    } else if (fRes.type === 'JOKI') {
+      fabianJokiTriggered = true
+      nextUnderstanding[fRes.course] = Math.max(nextUnderstanding[fRes.course] ?? 0, 100)
+      updatedTasks = updatedTasks.map((t) => {
+        if (t.id === fRes.taskId) {
+          return {
+            ...t,
+            progress: t.targetProgress,
+            status: 'COMPLETED' as const,
+            submittedProgress: t.targetProgress,
+            submittedUnderstanding: 100,
+            finalGrade: 'A-' as const,
+            isSubmittedInvalid: false,
+          }
+        }
+        return t
+      })
+    }
+  }
+
   const { discardPile, exhaustPile } = resolveCardPlayed(techniqueId, run.discardPile, run.exhaustPile)
   let combinedConditions = [...(run.activeConditions ?? [])]
   for (const nc of res.newConditions) {
@@ -162,44 +195,35 @@ export const applyTechniqueToRun = (
   if (res.skipNextPhase) specialEffects.push('Begadang / Kelelahan: Melewati 1 babak berikutnya')
   if (res.consumeIvyLee) specialEffects.push('Diskon Ivy Lee: Biaya energi dipotong 50%')
   if (res.consumeInterleaving) specialEffects.push('Interleaving: Konsumsi buff rotasi mata kuliah')
-  for (const nc of res.newConditions) {
-    specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_woop') && tek.stress > 1) {
-    specialEffects.push('WOOP: Kenaikan stres diredam menjadi +1')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_flow_state') && tek.stress > 0) {
-    specialEffects.push('Flow State: Kenaikan stres dibatalkan')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_eisenhower')) {
-    specialEffects.push('Eisenhower: Bonus flat +4 progres')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_mind_mapping')) {
-    specialEffects.push('Mind Mapping: Pengganda progres +33% aktif')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_time_blocking')) {
-    specialEffects.push('Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_premortem')) {
-    specialEffects.push('Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) {
-    specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) {
-    specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
-  }
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') {
-    specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.5x (+50%)')
-  }
-  if (run.characterId === 'CHR-01' && run.phase === 'Malam') {
-    specialEffects.push('Sinergi Malam Raden: Pengurangan biaya energi -1⚡')
-  }
+  for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
+  if (run.activeConditions?.some((c) => c.key === 'buff_woop') && tek.stress > 1) specialEffects.push('WOOP: Kenaikan stres diredam menjadi +1')
+  if (run.activeConditions?.some((c) => c.key === 'buff_flow_state') && tek.stress > 0) specialEffects.push('Flow State: Kenaikan stres dibatalkan')
+  if (run.activeConditions?.some((c) => c.key === 'buff_eisenhower')) specialEffects.push('Eisenhower: Bonus flat +4 progres')
+  if (run.activeConditions?.some((c) => c.key === 'buff_mind_mapping')) specialEffects.push('Mind Mapping: Pengganda progres +33% aktif')
+  if (run.activeConditions?.some((c) => c.key === 'buff_time_blocking')) specialEffects.push('Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif')
+  if (run.activeConditions?.some((c) => c.key === 'buff_premortem')) specialEffects.push('Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9')
+  if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
+  if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.75x (+75%)')
+  if (run.activeConditions?.some((c) => c.key === 'in_a_mood')) specialEffects.push('In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman')
+  if (run.characterId === 'CHR-02' && run.phase === 'Siang') specialEffects.push('Kelesuan Siang Nirmala: Pemahaman materi siang -10%')
+  if (run.characterId === 'CHR-01' && run.phase === 'Malam') specialEffects.push('Kelelahan Malam Raden: Konsumsi energi kartu bertambah +1⚡')
+  if (run.characterId === 'CHR-03' && tek.progress > 10) specialEffects.push('Perfeksionis Celyn: Beban kartu progres besar memicu +1 Stres')
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir') specialEffects.push('Keraguan Skripsi Celyn: Kecepatan pengerjaan Tugas Akhir berkurang -5%')
+  if (run.characterId === 'CHR-05' && tek.understanding === 0) specialEffects.push('Reflective Learner Divan: Penalti -15% progres pada teknik tanpa pemahaman')
   if (run.activeConditions?.some((c) => c.key === 'theZone')) {
     specialEffects.push('The Zone: Bonus +4 progres, pengurangan biaya energi -1⚡')
-    if (run.characterId === 'CHR-06') {
-      specialEffects.push('Deep Architect Sheva: Sinergi The Zone +20% Progres & diskon ekstra -1⚡')
-    }
+    if (run.characterId === 'CHR-06') specialEffects.push('Deep Architect Sheva: Sinergi The Zone +30% Progres & diskon energi total -2⚡')
+  }
+  if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') specialEffects.push('Deep Architect Sheva: Efisiensi tugas kecil bertambah +10% Progres')
+  if (res.fabianSideHustleResult) {
+    const f = res.fabianSideHustleResult
+    if (f.type === 'ENERGY') specialEffects.push('Pragmatic Hustler: Side Hustle menghasilkan bonus +3 Energi⚡!')
+    else if (f.type === 'JOY') specialEffects.push('Pragmatic Hustler: Side Hustle menghasilkan bonus +3 Joy!')
+    else if (f.type === 'STRESS') specialEffects.push('Pragmatic Hustler: Side Hustle meredakan -3 Stres!')
+    else if (f.type === 'UNDERSTANDING') specialEffects.push(`Pragmatic Hustler: Side Hustle memberi +6 Pemahaman pada matkul ${f.course}!`)
+    else if (f.type === 'PROGRESS') specialEffects.push(`Pragmatic Hustler: Side Hustle menyumbang +10 Progres ke tugas ${f.taskName}!`)
+    else if (f.type === 'JOKI') specialEffects.push(`🎰 JACKPOT JOKI FABIAN: Tugas ${f.taskName} diselesaikan joki seketika (100% Progres, Jaminan Nilai A-)!`)
   }
   if (run.activeConditions?.some((c) => c.key === 'adrenalineRush') && run.phase === 'Malam') {
     specialEffects.push('Adrenaline Rush: Kecepatan pengerjaan tugas 2x lipat di babak Malam')
@@ -248,6 +272,7 @@ export const applyTechniqueToRun = (
       exhaustPile,
       lastRestResult: null,
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
+      fabianJokiUsed: run.fabianJokiUsed || fabianJokiTriggered,
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     },
     skipNextPhase: !!res.skipNextPhase,
@@ -308,13 +333,14 @@ export const applyRestToRun = (
   let restUndAmount = 0
   let restUndCourse = ''
   let prevUnd = 0
-  if (roll.rest.understanding > 0 && activeCourses.length > 0) {
+  const isRadenNongkrong = run.characterId === 'CHR-01' && (roll.rest.id === 'IST_06' || roll.rest.id === 'IST_07')
+  if ((roll.rest.understanding > 0 || isRadenNongkrong) && activeCourses.length > 0) {
     const targetCourse = activeCourses[Math.floor(rng() * activeCourses.length)]
     const curUnd = nextUnderstanding[targetCourse] ?? 0
     const bonus = roll.rest.id === 'IST_04' && curUnd < 40 ? 5 : 0
     let restUnd = roll.rest.understanding + bonus
-    if (run.characterId === 'CHR-05') restUnd = Math.round(restUnd * 1.25)
-    if (run.characterId === 'CHR-01' && (roll.rest.id === 'IST_05' || roll.rest.id === 'IST_06' || run.phase === 'Sore')) restUnd += 5
+    if (run.characterId === 'CHR-05' && restUnd > 0) restUnd = Math.round(restUnd * 2.5)
+    if (isRadenNongkrong) restUnd += 7
     nextUnderstanding[targetCourse] = Math.min(UNDERSTANDING_CAP, curUnd + restUnd)
     restUndAmount = restUnd
     restUndCourse = targetCourse
@@ -355,19 +381,11 @@ export const applyRestToRun = (
   if (roll.rest.id === 'IST_08') specialEffects.push('+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)')
   if (roll.tookSleepRest) specialEffects.push('Tidur Cukup: Terhindar dari penalti Begadang saat malam')
   if (roll.skipNextPhase) specialEffects.push('Tidur Pulas: Melewati 1 babak berikutnya')
-  if (run.characterId === 'CHR-05' && restUndAmount > 0) specialEffects.push('Fokus Akademik Divan: Efisiensi rehat belajar +25% pemahaman')
-  if (run.characterId === 'CHR-01' && (roll.rest.id === 'IST_05' || roll.rest.id === 'IST_06' || run.phase === 'Sore')) {
-    specialEffects.push('Rehat Santai Raden: Bonus +5 Pemahaman & +2 Joy sosial')
-  }
-  if (run.characterId === 'CHR-02' && run.phase === 'Pagi') {
-    specialEffects.push('Kelelahan Pagi Nirmala: Pemulihan energi pagi -50%')
-  }
-  if (run.characterId === 'CHR-04') {
-    specialEffects.push('Pragmatic Hustler Fabian: Penalti -2 Pemulihan energi istirahat spontan')
-  }
-  if (run.characterId === 'CHR-06' && (roll.rest.id === 'IST_05' || roll.rest.id === 'IST_06')) {
-    specialEffects.push('Social Battery Low Sheva: Pemulihan energi -50% saat rehat sosial')
-  }
+  if (run.characterId === 'CHR-05') specialEffects.push('Fokus Akademik Divan: Istirahat memberi +2 Energi dan +150% efisiensi pemahaman')
+  if (isRadenNongkrong) specialEffects.push('Rehat Nongkrong Raden: Bonus +7 Pemahaman & +2 Joy sosial')
+  if (run.characterId === 'CHR-02' && run.phase === 'Pagi') specialEffects.push('Kelelahan Pagi Nirmala: Pemulihan energi pagi -50%')
+  if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_06') specialEffects.push('Deep Architect Sheva: Nongkrong menguras -1 Energi bukannya memulihkan')
+  if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_03') specialEffects.push('Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy')
 
   const deltaUnderstanding = restUndAmount > 0 ? [{
     course: restUndCourse,
@@ -384,13 +402,7 @@ export const applyRestToRun = (
     stress: deltaStress,
     description: roll.bonusNote ? `${roll.rest.description} (${roll.bonusNote})` : roll.rest.description,
     understandingBonus: restUndAmount > 0 ? { course: restUndCourse, amount: restUndAmount } : undefined,
-    conditionAdded: studiedAtSiang
-      ? 'Calm Noon (+6 Progres Malam)'
-      : roll.rest.id === 'IST_02' && run.phase === 'Malam'
-      ? 'Tidur Nyenyak (1.5x pemulihan)'
-      : roll.rest.id === 'IST_08'
-      ? 'Membaca Novel (+10% Paham)'
-      : undefined,
+    conditionAdded: studiedAtSiang ? 'Calm Noon (+6 Progres Malam)' : roll.rest.id === 'IST_02' && run.phase === 'Malam' ? 'Tidur Nyenyak (1.5x pemulihan)' : roll.rest.id === 'IST_08' ? 'Membaca Novel (+10% Paham)' : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
@@ -411,6 +423,7 @@ export const applyRestToRun = (
   return {
     nextRun: {
       ...run,
+      fabianRestsThisCycle: run.characterId === 'CHR-04' ? (run.fabianRestsThisCycle ?? 0) + 1 : run.fabianRestsThisCycle,
       stats: { energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress },
       courseUnderstanding: nextUnderstanding,
       activeConditions: restConditions,

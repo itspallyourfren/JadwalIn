@@ -63,21 +63,23 @@ export const rollRandomRest = (
   }
 
   // Character Traits during Rest
-  if (characterId === 'CHR-01' && (chosen.id === 'IST_05' || chosen.id === 'IST_06' || phase === 'Sore')) {
+  if (characterId === 'CHR-01' && (chosen.id === 'IST_06' || chosen.id === 'IST_07')) {
     deltaJoy = Math.min(10, deltaJoy + 2)
-    bonusNote = `${bonusNote} [Raden]: +2 Joy istirahat sosial/sore.`.trim()
+    bonusNote = `${bonusNote} [Raden]: +2 Joy nongkrong.`.trim()
   } else if (characterId === 'CHR-02' && phase === 'Pagi') {
-    deltaEnergy = Math.max(1, Math.round(deltaEnergy * 0.5))
+    deltaEnergy = Math.floor(deltaEnergy * 0.5)
     bonusNote = `${bonusNote} [Nirmala]: Pemulihan energi pagi -50%.`.trim()
-  } else if (characterId === 'CHR-04') {
-    deltaEnergy = Math.max(1, deltaEnergy - 2)
-    bonusNote = `${bonusNote} [Fabian]: Penalti -2 Energi istirahat.`.trim()
   } else if (characterId === 'CHR-05') {
-    deltaJoy = Math.min(10, deltaJoy + 1)
-    bonusNote = `${bonusNote} [Divan]: +1 Joy reflektif.`.trim()
-  } else if (characterId === 'CHR-06' && (chosen.id === 'IST_05' || chosen.id === 'IST_06')) {
-    deltaEnergy = Math.max(1, Math.round(deltaEnergy * 0.5))
-    bonusNote = `${bonusNote} [Sheva]: Social battery low -50% energi.`.trim()
+    deltaEnergy += 2
+    bonusNote = `${bonusNote} [Divan]: +2 Energi istirahat reflektif.`.trim()
+  } else if (characterId === 'CHR-06') {
+    if (chosen.id === 'IST_06') {
+      deltaEnergy = -1
+      bonusNote = `${bonusNote} [Sheva]: Nongkrong menguras -1 Energi.`.trim()
+    } else if (chosen.id === 'IST_03') {
+      deltaJoy = 3
+      bonusNote = `${bonusNote} [Sheva]: Tidur lelap kebablasan memberi +3 Joy.`.trim()
+    }
   }
 
   // Emergency Stress Floor: Jika Stres pemain berada di ambang tinggi (>= 8), istirahat menjamin peredaman stres min -2

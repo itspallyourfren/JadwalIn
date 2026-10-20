@@ -115,6 +115,20 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           hand = ['TEK_01', ...hand.slice(1)]
         }
 
+        let activeConditions = [...(run.activeConditions ?? [])]
+        let nirmalaCycleTriggered = run.nirmalaInAMoodCycleTriggered
+        if (
+          run.characterId === 'CHR-02' &&
+          nirmalaCycleTriggered !== run.cycle &&
+          rng() < 0.15
+        ) {
+          nirmalaCycleTriggered = run.cycle
+          activeConditions = [
+            ...activeConditions.filter((c) => c.key !== 'in_a_mood'),
+            { key: 'in_a_mood', name: 'In A Mood (+15% Progres & Pemahaman)', durationTurns: 1 },
+          ]
+        }
+
         const { isScheduled } = get().isTutorialMode
           ? { isScheduled: false }
           : checkLectureScheduled(run.characterId, run.cycle, run.phase)
@@ -124,6 +138,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             hand,
             drawPile,
             discardPile,
+            activeConditions,
+            nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
             decisionStartedAt: Date.now(),
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',

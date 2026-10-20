@@ -168,6 +168,9 @@ export type ActiveRunState = {
   isClutchSubmitted?: boolean
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
+  nirmalaInAMoodCycleTriggered?: number
+  fabianRestsThisCycle?: number
+  fabianJokiUsed?: boolean
   decisionStartedAt?: number
 }
 

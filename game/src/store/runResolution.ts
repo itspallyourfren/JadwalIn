@@ -29,6 +29,14 @@ export const computeRunResolution = (
   const eligibleTasks = run.activeTasks.filter((t) => t.status !== 'QUEUED')
   const gradedTasks = eligibleTasks.map((t) => {
     if (t.status === 'COMPLETED') {
+      if (t.finalGrade) {
+        return t
+      }
+      const prog = t.submittedProgress ?? t.progress
+      const isCelynOvercap = run.characterId === 'CHR-03' && (prog >= 120 || (t.targetProgress > 0 && prog / t.targetProgress >= 1.2))
+      if (isCelynOvercap) {
+        return { ...t, finalGrade: 'A' as const }
+      }
       const und = Math.max(t.submittedUnderstanding ?? 0, run.courseUnderstanding[t.course] ?? 0)
       const isClutch = !!run.isClutchSubmitted && t.scale === 'Tugas Akhir'
       const passiveTarget = passiveCourses.includes(t.course) ? t.targetUnderstanding : undefined

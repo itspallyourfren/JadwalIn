@@ -44,6 +44,9 @@ export const advanceNightTransition = (
     const rawDelta = nextStats.stress - run.stats.stress
     nextStats.stress = clampStat(run.stats.stress + Math.floor(rawDelta * 0.5))
   }
+  if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
+    nextStats.energy = clampStat(nextStats.energy - 2)
+  }
   if (hasAdrenaline) {
     const adrenalineStress = run.characterId === 'CHR-04' ? 2 : 4
     nextStats.stress = clampStat(nextStats.stress + adrenalineStress)
@@ -88,6 +91,9 @@ export const advanceNightTransition = (
       : 'Penalti Begadang: Kurang tidur menghambat pemulihan energi penuh (-2 Joy, pemulihan energi dibatasi)',
     burdenEffectText,
   ]
+  if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
+    specialEffects.push('Pragmatic Hustler Fabian: Tidak ada istirahat di cycle sebelumnya, penalti -2 Energi di pagi hari!')
+  }
   if (hasAdrenaline) {
     specialEffects.push(
       run.characterId === 'CHR-04'
@@ -126,6 +132,7 @@ export const advanceNightTransition = (
       burnoutStreak: morningBurnoutStreak,
       apathyStreak: morningApathyStreak,
       thinningUsed: isNewChapter ? false : run.thinningUsed,
+      fabianRestsThisCycle: 0,
       lastRestResult: run.lastRestResult,
       actionHistory: [nightLogEntry, ...(run.actionHistory ?? [])],
     },

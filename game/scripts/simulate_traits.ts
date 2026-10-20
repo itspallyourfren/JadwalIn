@@ -115,16 +115,15 @@ export function runTraitSimulations(): TraitSimulationReport {
       details.push('Starter deck has 8 cards with exclusive TEK_23 verified')
     }
 
-    // Rest penalty: -2 energy
-    // Test with fixed RNG picking IST_01
-    const restRes = rollRandomRest('Siang', () => 0.01, 'CHR-04')
-    const neutralRest = rollRandomRest('Siang', () => 0.01, 'CHR-03')
+    // TEK_23 Side Hustle passive roll
+    const runFabian = createMockRun({ characterId: 'CHR-04' })
+    const resSideHustle = calculateTechniqueEffect(runFabian, 'TEK_23', runFabian.selectedTaskId, () => 0.1)
     assertions++
-    if (restRes.deltaEnergy !== Math.max(1, neutralRest.deltaEnergy - 2)) {
+    if (!resSideHustle.fabianSideHustleResult) {
       passed = false
-      details.push(`Rest energy penalty not applied: got ${restRes.deltaEnergy} vs neutral ${neutralRest.deltaEnergy}`)
+      details.push('Fabian Side Hustle passive roll did not return result')
     } else {
-      details.push('Rest -2 Energy penalty verified')
+      details.push(`Fabian Side Hustle roll verified (${resSideHustle.fabianSideHustleResult.type})`)
     }
 
     // -50% deadline stress in night transition
@@ -133,6 +132,7 @@ export function runTraitSimulations(): TraitSimulationReport {
       phase: 'Malam',
       stats: { energy: 5, joy: 5, stress: 2 },
       activeConditions: [{ key: 'adrenalineRush', name: 'Adrenaline Rush', durationTurns: 1 }],
+      fabianRestsThisCycle: 1,
     })
     const nightRunNeutral = createMockRun({
       characterId: 'CHR-01',
@@ -143,7 +143,6 @@ export function runTraitSimulations(): TraitSimulationReport {
     const resFabian = advanceNightTransition(nightRunFabian, nightRunFabian.activeTasks, false)
     const resNeutral = advanceNightTransition(nightRunNeutral, nightRunNeutral.activeTasks, false)
     assertions++
-    // In adrenalineRush, neutral adds +4 stress, Fabian adds +2 stress (50% reduction)
     if (resFabian.nextRun.stats.stress >= resNeutral.nextRun.stats.stress) {
       passed = false
       details.push('Fabian -50% deadline stress penalty reduction not applied in night transition')
@@ -176,24 +175,39 @@ export function runTraitSimulations(): TraitSimulationReport {
       details.push('Pagi hand size = 2 verified')
     }
 
-    // Night surge: 1.5x progress & understanding in Malam
+    // Night surge: 1.75x progress & understanding in Malam
     const runMalamNirmala = createMockRun({ characterId: 'CHR-02', phase: 'Malam' })
     const runMalamNeutral = createMockRun({ characterId: 'CHR-03', phase: 'Malam' })
-    const resNirmala = calculateTechniqueEffect(runMalamNirmala, 'TEK_01', runMalamNirmala.selectedTaskId, createRng(1))
-    const resNeutral = calculateTechniqueEffect(runMalamNeutral, 'TEK_01', runMalamNeutral.selectedTaskId, createRng(1))
+    const resNirmala = calculateTechniqueEffect(runMalamNirmala, 'TEK_15', runMalamNirmala.selectedTaskId, createRng(1))
+    const resNeutral = calculateTechniqueEffect(runMalamNeutral, 'TEK_15', runMalamNeutral.selectedTaskId, createRng(1))
     assertions++
     if (resNirmala.progressGain <= resNeutral.progressGain || resNirmala.extraUnderstanding <= resNeutral.extraUnderstanding) {
       passed = false
-      details.push('Nirmala 1.5x Night Surge for progress/understanding failed')
+      details.push('Nirmala 1.75x Night Surge for progress/understanding failed')
     } else {
-      details.push('Nirmala 1.5x Night Surge on Malam verified')
+      details.push('Nirmala 1.75x Night Surge on Malam verified')
     }
 
-    // Pagi rest -50% energy recovery
+    // In A Mood buff (+15% progress & understanding)
+    const runMood = createMockRun({
+      characterId: 'CHR-02',
+      phase: 'Sore',
+      activeConditions: [{ key: 'in_a_mood', name: 'In A Mood', durationTurns: 1 }],
+    })
+    const resMood = calculateTechniqueEffect(runMood, 'TEK_15', runMood.selectedTaskId, createRng(1))
+    assertions++
+    if (resMood.extraUnderstanding <= 10) {
+      passed = false
+      details.push('Nirmala In A Mood +15% understanding failed')
+    } else {
+      details.push('Nirmala In A Mood buff verified')
+    }
+
+    // Pagi rest -50% energy recovery (Math.floor)
     const restNirmalaPagi = rollRandomRest('Pagi', () => 0.01, 'CHR-02')
     const restNeutralPagi = rollRandomRest('Pagi', () => 0.01, 'CHR-03')
     assertions++
-    if (restNirmalaPagi.deltaEnergy !== Math.max(1, Math.round(restNeutralPagi.deltaEnergy * 0.5))) {
+    if (restNirmalaPagi.deltaEnergy !== Math.floor(restNeutralPagi.deltaEnergy * 0.5)) {
       passed = false
       details.push('Nirmala -50% energy recovery on Pagi rest failed')
     } else {
@@ -215,20 +229,7 @@ export function runTraitSimulations(): TraitSimulationReport {
     let passed = true
     let assertions = 0
 
-    // +10% base understanding
-    const runSheva = createMockRun({ characterId: 'CHR-06' })
-    const runNeutral = createMockRun({ characterId: 'CHR-03' })
-    const resSheva = calculateTechniqueEffect(runSheva, 'TEK_01', runSheva.selectedTaskId, createRng(1))
-    const resNeutral = calculateTechniqueEffect(runNeutral, 'TEK_01', runNeutral.selectedTaskId, createRng(1))
-    assertions++
-    if (resSheva.extraUnderstanding < resNeutral.extraUnderstanding) {
-      passed = false
-      details.push('Sheva +10% base understanding failed')
-    } else {
-      details.push('Sheva +10% base understanding verified')
-    }
-
-    // The Zone synergy: +20% progress bonus & extra -1 energy discount (energyCost +1)
+    // The Zone synergy: +30% progress bonus & extra -2 energy discount
     const runShevaZone = createMockRun({
       characterId: 'CHR-06',
       activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 2 }],
@@ -240,27 +241,45 @@ export function runTraitSimulations(): TraitSimulationReport {
     const resShevaZone = calculateTechniqueEffect(runShevaZone, 'TEK_01', runShevaZone.selectedTaskId, createRng(1))
     const resNeutralZone = calculateTechniqueEffect(runNeutralZone, 'TEK_01', runNeutralZone.selectedTaskId, createRng(1))
     assertions++
-    if (resShevaZone.progressGain <= resNeutralZone.progressGain || resShevaZone.energyCost !== resNeutralZone.energyCost + 1) {
+    if (resShevaZone.progressGain <= resNeutralZone.progressGain || resShevaZone.energyCost !== 0) {
       passed = false
-      details.push('Sheva The Zone +20% progress & -1 energy cost synergy failed')
+      details.push('Sheva The Zone +30% progress & -2 energy discount failed')
     } else {
-      details.push('Sheva The Zone +20% progress & extra -1 energy cost verified')
+      details.push('Sheva The Zone +30% progress & -2 energy discount verified')
     }
 
-    // Social battery low: -50% energy on IST_05 or IST_06
-    // Force roll IST_05
-    const restShevaSocial = rollRandomRest('Siang', () => 0.85, 'CHR-06')
-    const restNeutralSocial = rollRandomRest('Siang', () => 0.85, 'CHR-03')
+    // Scale 'Kecil' task +10% progress bonus
+    const taskKecil = createMockTask({ scale: 'Kecil' })
+    const runShevaKecil = createMockRun({ characterId: 'CHR-06', activeTasks: [taskKecil], selectedTaskId: taskKecil.id })
+    const runNeutralKecil = createMockRun({ characterId: 'CHR-03', activeTasks: [taskKecil], selectedTaskId: taskKecil.id })
+    const resShevaKecil = calculateTechniqueEffect(runShevaKecil, 'TEK_01', taskKecil.id, createRng(1))
+    const resNeutralKecil = calculateTechniqueEffect(runNeutralKecil, 'TEK_01', taskKecil.id, createRng(1))
     assertions++
-    if (restShevaSocial.rest.id === 'IST_05' || restShevaSocial.rest.id === 'IST_06') {
-      if (restShevaSocial.deltaEnergy !== Math.max(1, Math.round(restNeutralSocial.deltaEnergy * 0.5))) {
-        passed = false
-        details.push('Sheva social battery low -50% energy failed')
-      } else {
-        details.push('Sheva social battery low -50% energy verified')
-      }
+    if (resShevaKecil.progressGain <= resNeutralKecil.progressGain) {
+      passed = false
+      details.push('Sheva scale Kecil task +10% progress bonus failed')
     } else {
-      details.push('Sheva social battery test passed with fallback')
+      details.push('Sheva scale Kecil +10% progress bonus verified')
+    }
+
+    // Nongkrong IST_06 gives -1 energy
+    const restShevaNongkrong = rollRandomRest('Malam', () => 0.75, 'CHR-06')
+    assertions++
+    if (restShevaNongkrong.deltaEnergy !== -1) {
+      passed = false
+      details.push('Sheva nongkrong gives -1 energy failed')
+    } else {
+      details.push('Sheva nongkrong gives -1 energy verified')
+    }
+
+    // Tidur kebablasan IST_03 gives +3 joy
+    const restShevaKebablasan = rollRandomRest('Pagi', () => 0.35, 'CHR-06')
+    assertions++
+    if (restShevaKebablasan.deltaJoy !== 3) {
+      passed = false
+      details.push('Sheva tidur kebablasan +3 joy failed')
+    } else {
+      details.push('Sheva tidur kebablasan +3 joy verified')
     }
 
     results.push({
@@ -291,15 +310,14 @@ export function runTraitSimulations(): TraitSimulationReport {
       details.push('Raden +1 energy cost in Malam verified')
     }
 
-    // Sore rest bonus: +2 Joy
-    const restRadenSore = rollRandomRest('Sore', () => 0.01, 'CHR-01')
-    const restNeutralSore = rollRandomRest('Sore', () => 0.01, 'CHR-03')
+    // Nongkrong IST_06 gives +2 Joy
+    const restRadenNongkrong = rollRandomRest('Malam', () => 0.75, 'CHR-01')
     assertions++
-    if (restRadenSore.deltaJoy !== restNeutralSore.deltaJoy + 2) {
+    if (restRadenNongkrong.deltaJoy !== 8) { // 6 base + 2 Raden = 8
       passed = false
-      details.push('Raden +2 Joy on Sore rest failed')
+      details.push('Raden +2 Joy on Nongkrong rest failed')
     } else {
-      details.push('Raden +2 Joy on Sore rest verified')
+      details.push('Raden +2 Joy on Nongkrong rest verified')
     }
 
     results.push({
@@ -317,18 +335,32 @@ export function runTraitSimulations(): TraitSimulationReport {
     let passed = true
     let assertions = 0
 
-    // Low progress penalty: progress < 10 adds +1 Stress
-    // TEK_01 has progress 9 (< 10)
+    // High progress penalty: progress > 10 adds +1 Stress
+    // TEK_02 Task Chunking base progress 12 > 10
     const runCelyn = createMockRun({ characterId: 'CHR-03', stats: { energy: 8, joy: 6, stress: 3 } })
     const runNeutral = createMockRun({ characterId: 'CHR-05', stats: { energy: 8, joy: 6, stress: 3 } })
-    const resCelyn = calculateTechniqueEffect(runCelyn, 'TEK_01', runCelyn.selectedTaskId, createRng(1))
-    const resNeutral = calculateTechniqueEffect(runNeutral, 'TEK_01', runNeutral.selectedTaskId, createRng(1))
+    const resCelyn = calculateTechniqueEffect(runCelyn, 'TEK_02', runCelyn.selectedTaskId, createRng(1))
+    const resNeutral = calculateTechniqueEffect(runNeutral, 'TEK_02', runNeutral.selectedTaskId, createRng(1))
     assertions++
     if (resCelyn.nextStress !== resNeutral.nextStress + 1) {
       passed = false
-      details.push(`Celyn +1 stress on low progress card failed: got ${resCelyn.nextStress} vs ${resNeutral.nextStress}`)
+      details.push(`Celyn +1 stress on high progress (>10) card failed: got ${resCelyn.nextStress} vs ${resNeutral.nextStress}`)
     } else {
-      details.push('Celyn +1 stress on low progress (<10) card verified')
+      details.push('Celyn +1 stress on high progress (>10) card verified')
+    }
+
+    // TA progress -5%
+    const taskTA = createMockTask({ scale: 'Tugas Akhir', progress: 50, targetProgress: 100 })
+    const runCelynTA = createMockRun({ characterId: 'CHR-03', activeTasks: [taskTA], selectedTaskId: taskTA.id })
+    const runNeutralTA = createMockRun({ characterId: 'CHR-01', activeTasks: [taskTA], selectedTaskId: taskTA.id })
+    const resCelynTA = calculateTechniqueEffect(runCelynTA, 'TEK_01', taskTA.id, createRng(1))
+    const resNeutralTA = calculateTechniqueEffect(runNeutralTA, 'TEK_01', taskTA.id, createRng(1))
+    assertions++
+    if (resCelynTA.progressGain >= resNeutralTA.progressGain) {
+      passed = false
+      details.push('Celyn TA progress -5% failed')
+    } else {
+      details.push('Celyn TA progress -5% reduction verified')
     }
 
     // Prohibition of 85% Rule on regular tasks (TEK_06) & clutch submit on TA
@@ -339,10 +371,6 @@ export function runTraitSimulations(): TraitSimulationReport {
     const resNeutralCard = calculateTechniqueEffect(runNeutralRegular, 'TEK_06', taskRegular.id, createRng(1))
     assertions++
 
-    // Clutch submit on TA
-    const taskTA = createMockTask({ scale: 'Tugas Akhir', progress: 90, targetProgress: 100 })
-    const runCelynTA = createMockRun({ characterId: 'CHR-03', activeTasks: [taskTA] })
-    const runNeutralTA = createMockRun({ characterId: 'CHR-01', activeTasks: [taskTA] })
     const afterCelynClutch = applySubmitClutch(runCelynTA)
     const afterNeutralClutch = applySubmitClutch(runNeutralTA)
     assertions++
@@ -373,8 +401,7 @@ export function runTraitSimulations(): TraitSimulationReport {
     let passed = true
     let assertions = 0
 
-    // -10% progress on card with 0 understanding
-    // TEK_02 has understanding: 0
+    // -15% progress on card with 0 understanding
     const runDivan = createMockRun({ characterId: 'CHR-05' })
     const runNeutral = createMockRun({ characterId: 'CHR-01' })
     const resDivan = calculateTechniqueEffect(runDivan, 'TEK_02', runDivan.selectedTaskId, createRng(1))
@@ -382,20 +409,20 @@ export function runTraitSimulations(): TraitSimulationReport {
     assertions++
     if (resDivan.progressGain >= resNeutral.progressGain) {
       passed = false
-      details.push(`Divan -10% progress penalty on 0-understanding card failed: got ${resDivan.progressGain} vs ${resNeutral.progressGain}`)
+      details.push(`Divan -15% progress penalty failed: got ${resDivan.progressGain} vs ${resNeutral.progressGain}`)
     } else {
-      details.push('Divan -10% progress penalty on 0-understanding card verified')
+      details.push('Divan -15% progress penalty on 0-understanding card verified')
     }
 
-    // Rest bonus: +1 Joy on any rest
-    const restDivan = rollRandomRest('Siang', () => 0.01, 'CHR-05')
-    const restNeutral = rollRandomRest('Siang', () => 0.01, 'CHR-03')
+    // Rest bonus: +2 Energy on rest
+    const restDivan = rollRandomRest('Pagi', () => 0.01, 'CHR-05')
+    const restNeutral = rollRandomRest('Pagi', () => 0.01, 'CHR-03')
     assertions++
-    if (restDivan.deltaJoy !== restNeutral.deltaJoy + 1) {
+    if (restDivan.deltaEnergy !== restNeutral.deltaEnergy + 2) {
       passed = false
-      details.push('Divan +1 Joy on rest failed')
+      details.push('Divan +2 Energy on rest failed')
     } else {
-      details.push('Divan +1 Joy on rest verified')
+      details.push('Divan +2 Energy on rest verified')
     }
 
     results.push({

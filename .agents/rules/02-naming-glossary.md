@@ -49,11 +49,12 @@ Mata kuliah tidak punya ID di sheet → `CourseName = string` (nama verbatim, mi
 | Event Kampus | `campusEvent` | |
 | IPK | `gpa` | **diturunkan** |
 | Nilai huruf | `grade` | |
+| Nilai Akhir Mata Kuliah | `courseGrades` | `Record<CourseName, Grade>` |
 | Tier_Rank | `tierRank` | |
 | Kemungkinan Muncul | `rarity` | |
 | Syarat Jam / Waktu | `timeRequirement` | |
 | Efek Khusus | `specialEffect` | |
-| Deck / Draw / Discard / Hand | `deck` / `drawPile` / `discardPile` / `hand` | array of `TechniqueId` |
+| Deck / Draw / Discard / Hand | `deck` / `drawPile` / `discardPile` | array of `TechniqueId` |
 | Reroll | `rerollsLeft` | |
 | Thinning | `thinningUsed` | per chapter |
 | The 85% Rule (mekanik submit TA) | `clutchSubmit` | ≠ kartu `TEK_06` yang bernama sama |
@@ -68,7 +69,7 @@ type TimeRequirement = Phase | 'Bebas'
 type Rarity = 'Sangat Rendah' | 'Rendah' | 'Sedang' | 'Tinggi'
 type TaskScale = 'Kecil' | 'Sedang' | 'Besar' | 'Tugas Akhir'
 type TaskStatus = 'ACTIVE' | 'COMPLETED' | 'DROPPED'
-type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E' | 'L'
+type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E'
 type TierRank = 'S' | 'A' | 'B' | 'C' | 'F'
 type EndingCategory = 'Victory' | 'Defeat'
 type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
@@ -111,7 +112,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `createRng`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `createRng`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 

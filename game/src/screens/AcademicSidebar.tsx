@@ -39,7 +39,6 @@ const GRADE_COLOR_MAP: Record<string, string> = {
   'C-': 'bg-amber-100 text-amber-800 border-amber-300',
   D: 'bg-rose-100 text-rose-800 border-rose-300',
   E: 'bg-rose-200 text-rose-900 border-rose-400',
-  L: 'bg-purple-100 text-purple-800 border-purple-300',
 };
 
 export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
@@ -91,21 +90,25 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
       const tasksForCourse = currentRun.activeTasks.filter(
         (t) => t.course === courseName && t.status !== 'QUEUED'
       );
-      return {
-        name: courseName,
-        sks,
-        understanding: val,
-        projectedGrade: getProjectedGrade(
+      const grade =
+        currentRun.courseGrades?.[courseName] ??
+        getProjectedGrade(
           val,
           isPassive,
           tasksForCourse.length,
           tasksForCourse[0]?.targetUnderstanding
-        ),
+        );
+      return {
+        name: courseName,
+        sks,
+        understanding: val,
+        projectedGrade: grade,
+        isPassive,
         taskCount: tasksForCourse.length,
         completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
       };
     });
-  }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks]);
+  }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
 
   if (!currentRun) return null;
   const mentalBurden = calcMentalBurden(currentRun.activeTasks);
@@ -234,8 +237,8 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                                 {course.sks} SKS
                               </span>
                               <span className="text-xs text-[var(--color-ink-muted)] font-bold">
-                                {course.projectedGrade === 'L'
-                                  ? 'Ekuivalensi Mandiri'
+                                {course.isPassive && course.taskCount === 0
+                                  ? 'Studi Mandiri'
                                   : course.taskCount > 0
                                     ? `${course.completedCount}/${course.taskCount} tugas`
                                     : 'Belum ada tugas'}
@@ -253,11 +256,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         <div className="space-y-1">
                           <div className="flex justify-between text-xs font-black leading-none">
                             <span className="text-[var(--color-ink-muted)]">
-                              {course.projectedGrade === 'L' ? 'Status' : 'Poin'}
+                              {course.isPassive && course.taskCount === 0 ? 'Evaluasi' : 'Poin'}
                             </span>
-                            <span className={course.projectedGrade === 'L' ? 'text-purple-800 font-black' : isOvercap ? 'text-amber-700 font-black' : 'text-emerald-700 font-black'}>
-                              {course.projectedGrade === 'L'
-                                ? 'Bebas SKS (Non-GPA)'
+                            <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : 'text-emerald-700 font-black'}>
+                              {course.isPassive && course.taskCount === 0
+                                ? 'Interpolasi SKS'
                                 : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
                             </span>
                           </div>

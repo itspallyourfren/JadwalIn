@@ -75,6 +75,9 @@ export const createInitialRunState = (
     finalScore: 0,
     isClutchSubmitted: false,
     lastRestResult: null,
+    nirmalaInAMoodCycleTriggered: undefined,
+    fabianRestsThisCycle: 0,
+    fabianJokiUsed: false,
     decisionStartedAt: Date.now(),
   }
 }

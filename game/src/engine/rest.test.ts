@@ -42,15 +42,32 @@ describe('rest engine', () => {
     expect(res.bonusNote).toContain('Membaca Novel Ringan')
   })
 
-  it('applies character rest traits for Raden and Nirmala', () => {
-    const mockRng = () => 0.01 // picks IST_01
-    const resRaden = rollRandomRest('Sore', mockRng, 'CHR-01')
-    expect(resRaden.deltaJoy).toBe(4) // 2 base + 2 Raden trait = 4
+  it('applies character rest traits for Raden, Nirmala, Divan, and Sheva', () => {
+    // IST_06 Nongkrong (base energy 5, joy 6, stress -5)
+    // Find index for IST_06: RARITY_WEIGHTS: IST_01(35), IST_02(20), IST_03(10), IST_04(20), IST_05(35), IST_06(20)
+    // Total weight = 35+20+10+20+35+20+10+20 = 170. IST_06 starts at 120 / 170 ~ 0.71
+    const mockRngNongkrong = () => 0.75
+    const resRaden = rollRandomRest('Malam', mockRngNongkrong, 'CHR-01')
+    expect(resRaden.deltaJoy).toBe(8) // 6 base + 2 Raden trait = 8
     expect(resRaden.bonusNote).toContain('[Raden]')
 
-    const resNirmala = rollRandomRest('Pagi', mockRng, 'CHR-02')
-    expect(resNirmala.deltaEnergy).toBe(3) // 5 base * 0.5 rounded = 3
+    const mockRngNap = () => 0.01 // picks IST_01 (base energy 5)
+    const resNirmala = rollRandomRest('Pagi', mockRngNap, 'CHR-02')
+    expect(resNirmala.deltaEnergy).toBe(2) // 5 base * 0.5 floor = 2
     expect(resNirmala.bonusNote).toContain('[Nirmala]')
+
+    const resDivan = rollRandomRest('Pagi', mockRngNap, 'CHR-05')
+    expect(resDivan.deltaEnergy).toBe(7) // 5 base + 2 Divan trait = 7
+    expect(resDivan.bonusNote).toContain('[Divan]')
+
+    const resShevaNongkrong = rollRandomRest('Malam', mockRngNongkrong, 'CHR-06')
+    expect(resShevaNongkrong.deltaEnergy).toBe(-1) // Sheva nongkrong drains -1 energy
+    expect(resShevaNongkrong.bonusNote).toContain('[Sheva]')
+
+    const mockRngKebablasan = () => 0.35 // picks IST_03 (base joy -3)
+    const resShevaKebablasan = rollRandomRest('Pagi', mockRngKebablasan, 'CHR-06')
+    expect(resShevaKebablasan.deltaJoy).toBe(3) // Sheva kebablasan gives +3 joy
+    expect(resShevaKebablasan.bonusNote).toContain('[Sheva]')
   })
 
   it('enforces emergency stress floor when currentStress >= 8', () => {

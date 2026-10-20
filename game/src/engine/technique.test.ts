@@ -227,7 +227,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.newConditions.some((c) => c.key === 'buff_side_hustle')).toBe(true)
   })
 
-  it('calculates TEK_24 Exhaust SKS targeting Tugas Akhir with base 30 progress', () => {
+  it('calculates TEK_24 Exhaust SKS targeting Tugas Akhir with flat 39 progress', () => {
     const taTask: TaskRunState = {
       id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
       scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 20,
@@ -240,7 +240,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     })
     const res = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0101', rng)
     expect(res.course).toBe('Tugas Akhir Skripsi')
-    expect(res.progressGain).toBeGreaterThanOrEqual(30)
+    expect(res.progressGain).toBe(39)
   })
 
   it('calculates TEK_21 Mind Mapping +33% progress multiplier', () => {
@@ -408,12 +408,41 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect([res.progressGain, res.energyCost]).toEqual([15, -2])
 
     const resSheva = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-06', activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 2 }] }), 'TEK_01', 'TSK-0101', rng)
-    expect([resSheva.progressGain, resSheva.energyCost]).toEqual([17, -1])
+    expect([resSheva.progressGain, resSheva.energyCost]).toEqual([18, 0])
   })
 
-  it('applies Nirmala (CHR-02) 1.5x Night Surge multiplier at Malam', () => {
+  it('applies Nirmala (CHR-02) 1.75x Night Surge multiplier at Malam', () => {
     const res = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-02', phase: 'Malam' }), 'TEK_15', 'TSK-0101', rng)
-    expect([res.extraUnderstanding, res.progressGain]).toEqual([15, 7])
+    expect([res.extraUnderstanding, res.progressGain]).toEqual([18, 8])
+  })
+
+  it('applies Nirmala (CHR-02) In A Mood buff (+15% progress & understanding)', () => {
+    const res = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-02', phase: 'Pagi', activeConditions: [{ key: 'in_a_mood', name: 'In A Mood', durationTurns: 1 }] }), 'TEK_15', 'TSK-0101', rng)
+    expect([res.extraUnderstanding, res.progressGain]).toEqual([12, 5])
+  })
+
+  it('applies Celyn (CHR-03) stress penalty on card with base progress > 10 and TA progress reduction', () => {
+    // TEK_02 Task Chunking base progress 12 > 10
+    const resHigh = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-03', stats: { energy: 7, joy: 5, stress: 2 } }), 'TEK_02', 'TSK-0101', rng)
+    expect(resHigh.nextStress).toBe(5) // base stress 2 + TEK_02 stress 2 + Celyn penalty 1 = 5
+
+    // TEK_01 Pomodoro base progress 9 <= 10 (no penalty)
+    const resLow = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-03', stats: { energy: 7, joy: 5, stress: 2 } }), 'TEK_01', 'TSK-0101', rng)
+    expect(resLow.nextStress).toBe(3) // base stress 2 + TEK_01 stress 1 = 3
+  })
+
+  it('applies Divan (CHR-05) -15% progress penalty on cards with 0 understanding', () => {
+    // TEK_02 Task Chunking has understanding: 0
+    const resDivan = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-05' }), 'TEK_02', 'TSK-0101', rng)
+    // base mult 1.2 - 0.15 = 1.05 -> 12 * 1.05 = 12.6 -> 13
+    expect(resDivan.progressGain).toBe(13)
+  })
+
+  it('applies Fabian (CHR-04) Side Hustle random rolls', () => {
+    const mockRun = createMockRun({ characterId: 'CHR-04' })
+    const resFabian = calculateTechniqueEffect(mockRun, 'TEK_23', 'TSK-0101', () => 0.1) // subRoll 0 -> +3 Energy
+    expect(resFabian.fabianSideHustleResult?.type).toBe('ENERGY')
+    expect(resFabian.energyCost).toBe(1) // -2 base + 3 = +1
   })
 
   it('applies Adrenaline Rush doubling progress in Malam phase', () => {

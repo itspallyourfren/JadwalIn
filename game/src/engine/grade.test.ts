@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { TaskRunState } from '../data/types'
-import { calcFinalScore, calcGpa, calcPartialGrade, getProjectedGrade, rollGrade } from './grade'
+import {
+  calcFinalScore,
+  calcGpa,
+  calcPartialGrade,
+  evaluateCourseGradesAndGpa,
+  getProjectedGrade,
+  pointsToGrade,
+  rollGrade,
+} from './grade'
 import { createRng } from './rng'
 
 describe('grade engine', () => {
@@ -141,56 +149,91 @@ describe('grade engine', () => {
     expect(gpa).toBe(2.25)
   })
 
-  describe('passive course mitigation & neutral grade L', () => {
-    it('excludes passive courses with 0 tasks from totalSks divisor in calcGpa', () => {
+  describe('interpolated gpa & task average evaluation', () => {
+    it('sets course grade equal to single task grade when course has exactly 1 task', () => {
       const tasks: Partial<TaskRunState>[] = [
-        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' }, // 4 SKS * 4.0 = 16.0
-        { course: 'Tipografi Aplikatif', status: 'COMPLETED', finalGrade: 'A-' }, // 3 SKS * 3.7 = 11.1
+        { course: 'Algoritma', status: 'COMPLETED', finalGrade: 'B+' },
+      ]
+      const sksMap = { 'Algoritma': 3 }
+      const res = evaluateCourseGradesAndGpa(tasks as TaskRunState[], sksMap)
+      expect(res.courseGrades['Algoritma']).toBe('B+')
+      expect(res.gpa).toBe(3.3)
+    })
+
+    it('averages task grades when course has multiple tasks', () => {
+      const tasks: Partial<TaskRunState>[] = [
+        { course: 'Algoritma', status: 'COMPLETED', finalGrade: 'A' }, // 4.0
+        { course: 'Algoritma', status: 'COMPLETED', finalGrade: 'B' }, // 3.0
+      ]
+      // Average: 3.5 -> pointsToGrade(3.5) = 'A-' (3.7) or according to point threshold
+      const sksMap = { 'Algoritma': 4 }
+      const res = evaluateCourseGradesAndGpa(tasks as TaskRunState[], sksMap)
+      expect(res.courseGrades['Algoritma']).toBe('A-')
+    })
+
+    it('interpolates empty passive courses within min and max grade range of other courses', () => {
+      const tasks: Partial<TaskRunState>[] = [
+        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' }, // 4 SKS, A
+        { course: 'Tipografi Aplikatif', status: 'COMPLETED', finalGrade: 'B-' }, // 3 SKS, B-
       ]
       const sksMap = {
         'Desain Identitas Visual': 4,
         'Tipografi Aplikatif': 3,
-        'Sejarah Seni Rupa Modern': 4, // Passive course with 0 tasks
-        'Fotografi Komersial': 3, // Passive course with 0 tasks
+        'Sejarah Seni Rupa Modern': 4, // Empty passive course
       }
-      const passiveCourses = ['Sejarah Seni Rupa Modern', 'Fotografi Komersial']
-      // Without mitigation, 7 SKS of 0.0 would pull GPA down to 27.1 / 14 = 1.94 (Game Over!)
-      // With mitigation, only active/tasked SKS (4 + 3 = 7) count: 27.1 / 7 = 3.87
-      const gpa = calcGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses)
-      expect(gpa).toBe(3.87)
+      const passiveCourses = ['Sejarah Seni Rupa Modern']
+      const rng = createRng(123)
+      const res = evaluateCourseGradesAndGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses, rng)
+      // Candidates are: ['A', 'A-', 'B+', 'B', 'B-']
+      const emptyGrade = res.courseGrades['Sejarah Seni Rupa Modern']
+      expect(['A', 'A-', 'B+', 'B', 'B-']).toContain(emptyGrade)
+      expect(res.gpa).toBeGreaterThanOrEqual(2.7)
+      expect(res.gpa).toBeLessThanOrEqual(4.0)
     })
 
-    it('includes passive course in calcGpa if it has an expired/dropped task (accountability)', () => {
+    it('guarantees 100% A for empty passive courses when all other evaluated courses are A', () => {
       const tasks: Partial<TaskRunState>[] = [
-        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' }, // 4 SKS * 4.0 = 16.0
-        { course: 'Fotografi Komersial', status: 'EXPIRED', progress: 30, targetProgress: 100, finalGrade: 'D' }, // 3 SKS * 1.0 = 3.0
+        { course: 'Desain Identitas Visual', status: 'COMPLETED', finalGrade: 'A' },
+        { course: 'Tipografi Aplikatif', status: 'COMPLETED', finalGrade: 'A' },
       ]
       const sksMap = {
         'Desain Identitas Visual': 4,
+        'Tipografi Aplikatif': 3,
+        'Sejarah Seni Rupa Modern': 4,
         'Fotografi Komersial': 3,
-        'Sejarah Seni Rupa Modern': 4, // Passive with 0 tasks -> excluded ('L')
       }
-      const passiveCourses = ['Fotografi Komersial', 'Sejarah Seni Rupa Modern']
-      // Total SKS: 4 + 3 = 7. Weighted: 16.0 + 3.0 = 19.0 -> 19.0 / 7 = 2.71
-      const gpa = calcGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses)
-      expect(gpa).toBe(2.71)
+      const passiveCourses = ['Sejarah Seni Rupa Modern', 'Fotografi Komersial']
+      const rng = createRng(999)
+      const res = evaluateCourseGradesAndGpa(tasks as TaskRunState[], sksMap, {}, passiveCourses, rng)
+      expect(res.courseGrades['Sejarah Seni Rupa Modern']).toBe('A')
+      expect(res.courseGrades['Fotografi Komersial']).toBe('A')
+      expect(res.gpa).toBe(4.0)
     })
 
     it('scales understanding proportionally in rollGrade when passiveTargetUnderstanding is provided', () => {
       const rng = createRng(42)
-      // Passive task has targetUnderstanding = 40, player achieved 40 understanding.
-      // Scaled understanding = (40 / 40) * 100 = 100 -> falls in 91-120 tier (A or A-)
       for (let i = 0; i < 10; i++) {
         const grade = rollGrade(40, false, 5, 2, rng, 40)
         expect(['A', 'A-']).toContain(grade)
       }
     })
 
-    it('getProjectedGrade returns L for passive course with 0 tasks, and scales when tasks > 0', () => {
-      expect(getProjectedGrade(0, true, 0)).toBe('L')
+    it('getProjectedGrade provides estimation during active gameplay', () => {
+      expect(getProjectedGrade(0, true, 0)).toBe('A-')
       expect(getProjectedGrade(0, false, 0)).toBe('E')
-      // Passive course with 1 task (targetUnderstanding = 35) and understanding = 35 -> scaled to 100 -> A
-      expect(getProjectedGrade(35, true, 1, 35)).toBe('A')
+      expect(getProjectedGrade(85, false, 1)).toBe('A-')
+    })
+
+    it('pointsToGrade maps points correctly across hierarchy boundaries', () => {
+      expect(pointsToGrade(4.0)).toBe('A')
+      expect(pointsToGrade(3.85)).toBe('A')
+      expect(pointsToGrade(3.7)).toBe('A-')
+      expect(pointsToGrade(3.3)).toBe('B+')
+      expect(pointsToGrade(3.0)).toBe('B')
+      expect(pointsToGrade(2.7)).toBe('B-')
+      expect(pointsToGrade(2.0)).toBe('C')
+      expect(pointsToGrade(1.0)).toBe('D')
+      expect(pointsToGrade(0.0)).toBe('E')
     })
   })
 })

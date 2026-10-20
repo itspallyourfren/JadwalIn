@@ -69,6 +69,13 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
+  in_a_mood: {
+    title: 'In A Mood',
+    desc: 'Suasana hati pas (Nirmala): Bonus +15% Progres dan +15% Pemahaman pada babak ini.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
+  },
 };
 
 export const ConditionTray: React.FC<ConditionTrayProps> = ({
@@ -118,7 +125,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       turns: 0,
       meta: {
         title: 'Night Surge (Nirmala)',
-        desc: 'Pasif: Progres pengerjaan kartu meningkat 1.5x lipat saat babak Malam.',
+        desc: 'Pasif: Progres pengerjaan kartu & pemahaman meningkat 1.75x lipat saat babak Malam.',
         type: 'BUFF' as const,
         icon: Moon,
         colorClass: 'text-blue-900 border-blue-400 bg-blue-100',

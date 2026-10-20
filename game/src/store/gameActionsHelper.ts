@@ -268,12 +268,14 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const tasks = run.activeTasks.map((t) => {
     if (t.id !== taskId) return t
     if (isReady) {
+      const isCelynOvercap = run.characterId === 'CHR-03' && (t.progress >= 120 || (t.targetProgress > 0 && t.progress / t.targetProgress >= 1.2))
       return {
         ...t,
         status: 'COMPLETED' as const,
         submittedProgress: t.progress,
         submittedUnderstanding: curUnd,
         isSubmittedInvalid: false,
+        finalGrade: isCelynOvercap ? ('A' as const) : t.finalGrade,
       }
     } else {
       return {

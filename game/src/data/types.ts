@@ -4,7 +4,7 @@ export type TimeRequirement = Phase | 'Bebas'
 export type Rarity = 'Sangat Rendah' | 'Rendah' | 'Sedang' | 'Tinggi'
 export type TaskScale = 'Kecil' | 'Sedang' | 'Besar' | 'Tugas Akhir'
 export type TaskStatus = 'ACTIVE' | 'COMPLETED' | 'DROPPED' | 'EXPIRED' | 'QUEUED'
-export type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E' | 'L'
+export type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E'
 export type TierRank = 'S' | 'A' | 'B' | 'C' | 'F'
 export type EndingCategory = 'Victory' | 'Defeat'
 export type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
@@ -165,9 +165,13 @@ export type ActiveRunState = {
   finalEndingId: EndingId | null
   finalGpa: number
   finalScore: number
+  courseGrades?: Record<CourseName, Grade>
   isClutchSubmitted?: boolean
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
+  nirmalaInAMoodCycleTriggered?: number
+  fabianRestsThisCycle?: number
+  fabianJokiUsed?: boolean
   decisionStartedAt?: number
 }
 

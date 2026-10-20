@@ -3,13 +3,11 @@ import './mock_storage'
 import * as fs from 'fs'
 import * as path from 'path'
 import { useGameStore } from '../src/store/useGameStore'
-import { checkLectureScheduled } from '../src/store/gameTurn'
 import { generateDraftOptions } from '../src/engine/deck'
 import { createRng } from '../src/engine/rng'
 import { getChapter } from '../src/engine/formula'
-import characterData from '../src/data/karakter.json'
 import eventData from '../src/data/event_kampus.json'
-import type { CampusEventData, CharacterId, EndingId, TechniqueId } from '../src/data/types'
+import type { CampusEventData, CharacterId } from '../src/data/types'
 
 export type PersonaType =
   | 'Tryhard Academic'
@@ -109,7 +107,7 @@ export interface ComprehensiveReport {
 }
 
 async function runSingleSim(
-  runIndex: number,
+  _runIndex: number,
   charId: CharacterId,
   seed: number,
   persona: PersonaType,
@@ -255,7 +253,7 @@ async function runSingleSim(
     const exhaustCard = run.hand.find((id) => id === 'TEK_24')
 
     if (run.characterId === 'CHR-04' && sideHustleCard && run.stats.energy >= 2) {
-      store.executePlayCard('TEK_23', run.selectedTaskId)
+      store.executePlayCard('TEK_23', run.selectedTaskId ?? undefined)
       telemetry.fabianSideHustlePlayed++
       played = true
     } else if (exhaustCard && run.phase === 'Malam' && run.stats.energy >= 9 && taTask && taTask.status === 'ACTIVE') {
@@ -264,7 +262,7 @@ async function runSingleSim(
       played = true
     } else if (playableCards.length > 0 && run.stats.energy >= 3 && run.stats.stress < 9) {
       const pickedCard = playableCards[0]
-      store.executePlayCard(pickedCard, run.selectedTaskId)
+      store.executePlayCard(pickedCard, run.selectedTaskId ?? undefined)
       played = true
     }
 

@@ -20,7 +20,6 @@ const GRADE_COLOR_MAP: Record<string, string> = {
   'C-': 'bg-[#FEF3C7] text-[#B45309] border-[#FCD34D]',
   D: 'bg-[#FEE2E2] text-[#B91C1C] border-[#FCA5A5]',
   E: 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]',
-  L: 'bg-[#EDE9FE] text-[#6D28D9] border-[#C4B5FD]',
 };
 
 export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = ({ currentRun }) => {
@@ -49,19 +48,21 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
       );
       const completedTasks = tasksForCourse.filter((t) => t.status === 'COMPLETED');
 
-      let grade: Grade = getProjectedGrade(
+      let grade: Grade = currentRun.courseGrades?.[courseName] ?? getProjectedGrade(
         val,
         isPassive,
         tasksForCourse.length,
         tasksForCourse[0]?.targetUnderstanding
       );
-      if (completedTasks.length > 0 && completedTasks[0].finalGrade) {
-        grade = completedTasks[0].finalGrade;
-      } else if (tasksForCourse.length > 0) {
-        const topTask = tasksForCourse[0];
-        grade =
-          topTask.finalGrade ??
-          calcPartialGrade(topTask.progress, topTask.targetProgress, val, topTask.targetUnderstanding);
+      if (!currentRun.courseGrades?.[courseName]) {
+        if (completedTasks.length > 0 && completedTasks[0].finalGrade) {
+          grade = completedTasks[0].finalGrade;
+        } else if (tasksForCourse.length > 0) {
+          const topTask = tasksForCourse[0];
+          grade =
+            topTask.finalGrade ??
+            calcPartialGrade(topTask.progress, topTask.targetProgress, val, topTask.targetUnderstanding);
+        }
       }
 
       return {
@@ -69,11 +70,12 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         sks,
         understanding: val,
         grade,
+        isPassive,
         taskCount: tasksForCourse.length,
         completedCount: completedTasks.length,
       };
     });
-  }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks]);
+  }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks, currentRun.courseGrades]);
 
   // Tasks Analysis
   const relevantTasks = useMemo(
@@ -163,11 +165,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                   </h5>
                   <div className="flex items-center gap-2 mt-1 text-xs text-[#6F5643] font-semibold">
                     <span className="px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-[11px] font-bold text-[#3D2614]">
-                      {c.grade === 'L' ? `${c.sks} SKS (Bebas / Non-GPA)` : `${c.sks} SKS`}
+                      {`${c.sks} SKS`}
                     </span>
                     <span>•</span>
                     <span>
-                      {c.grade === 'L' ? 'Ekuivalensi Mandiri' : `Pemahaman: ${c.understanding}/120`}
+                      {c.isPassive && c.taskCount === 0 ? 'Studi Mandiri (Interpolasi SKS)' : `Pemahaman: ${c.understanding}/120`}
                     </span>
                   </div>
                 </div>
@@ -188,7 +190,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
         {/* Footer Note */}
         <div className="pt-2.5 text-[11px] text-[#8C6D53] italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
-          *Penilaian menggabungkan pemahaman materi &amp; tugas. Predikat &apos;L&apos; (Lulus Bebas SKS) diberikan pada matkul literasi mandiri tanpa penugasan dan tidak membebani pembagi IPK.
+          *Penilaian mengacu pada rata-rata hasil tugas per mata kuliah dan interpolasi rentang performa akademik untuk mata kuliah studi mandiri.
         </div>
       </div>
 

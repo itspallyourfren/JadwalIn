@@ -1,13 +1,21 @@
 import jadwalJson from '../data/jadwal_kuliah.json'
-import type { ActiveRunState, EndingId, RunSummary, TaskRunState } from '../data/types'
+import type { ActiveRunState, EndingId, Grade, RunSummary, TaskRunState } from '../data/types'
 import { resolveEnding } from '../engine/ending'
-import { calcFinalScore, calcGpa, calcPartialGrade, rollGrade } from '../engine/grade'
+import { calcFinalScore, evaluateCourseGradesAndGpa, calcPartialGrade, rollGrade } from '../engine/grade'
 import { evaluateMaps15 } from '../engine/mapsReflection'
 import { createRng } from '../engine/rng'
 
 export const computeRunResolution = (
   run: ActiveRunState
-): { endingId: EndingId; gpa: number; finalScore: number; summary: RunSummary; isVictory: boolean; gradedTasks: TaskRunState[] } => {
+): {
+  endingId: EndingId
+  gpa: number
+  finalScore: number
+  summary: RunSummary
+  isVictory: boolean
+  gradedTasks: TaskRunState[]
+  courseGrades: Record<string, Grade>
+} => {
   const sksMap: Record<string, number> = {}
   const passiveCourses: string[] = []
   for (const j of jadwalJson as Array<{
@@ -50,7 +58,13 @@ export const computeRunResolution = (
   })
 
 
-  const gpa = calcGpa(gradedTasks, sksMap, run.courseUnderstanding, passiveCourses)
+  const { gpa, courseGrades } = evaluateCourseGradesAndGpa(
+    gradedTasks,
+    sksMap,
+    run.courseUnderstanding,
+    passiveCourses,
+    rng
+  )
   const endingId: EndingId = run.finalEndingId ?? resolveEnding(run, gpa)
   const isVictory = !['END_07', 'END_08', 'END_09', 'END_10'].includes(endingId)
 
@@ -78,5 +92,5 @@ export const computeRunResolution = (
     maps15,
   }
 
-  return { endingId, gpa, finalScore, summary, isVictory, gradedTasks }
+  return { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades }
 }

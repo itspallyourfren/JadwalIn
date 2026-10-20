@@ -369,7 +369,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       resolveFinalRun: () => {
         const run = get().currentRun
         if (!run) return
-        const { endingId, gpa, finalScore, summary, isVictory, gradedTasks } = computeRunResolution(run)
+        const { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades } = computeRunResolution(run)
         const stateTree = get()
         set({
           currentRun: {
@@ -378,6 +378,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             finalEndingId: endingId,
             finalGpa: gpa,
             finalScore,
+            courseGrades,
             gameState: isVictory ? 'STATE_RUN_COMPLETE' : 'STATE_GAME_OVER',
           },
           archive: {

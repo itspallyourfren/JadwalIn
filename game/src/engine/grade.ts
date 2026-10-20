@@ -120,6 +120,19 @@ export const rollGrade = (
   return grade
 }
 
+export const pointsToGrade = (pts: number): Grade => {
+  if (pts >= 3.85) return 'A'
+  if (pts >= 3.5) return 'A-'
+  if (pts >= 3.15) return 'B+'
+  if (pts >= 2.85) return 'B'
+  if (pts >= 2.5) return 'B-'
+  if (pts >= 2.15) return 'C+'
+  if (pts >= 1.85) return 'C'
+  if (pts >= 1.35) return 'C-'
+  if (pts >= 0.85) return 'D'
+  return 'E'
+}
+
 export const getProjectedGrade = (
   understanding: number,
   isPassive = false,
@@ -127,7 +140,7 @@ export const getProjectedGrade = (
   passiveTargetUnderstanding?: number
 ): Grade => {
   if (isPassive && taskCount === 0) {
-    return 'L'
+    return 'A-'
   }
   const effectiveUnd =
     isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
@@ -183,12 +196,18 @@ export const calcPartialGrade = (
 }
 
 
-export const calcGpa = (
+export type CourseEvaluationResult = {
+  gpa: number
+  courseGrades: Record<CourseName, Grade>
+}
+
+export const evaluateCourseGradesAndGpa = (
   tasks: TaskRunState[],
   courseSks: Record<CourseName, number>,
   courseUnderstanding?: Record<CourseName, number>,
-  passiveCourses?: CourseName[]
-): number => {
+  passiveCourses?: CourseName[],
+  rng?: () => number
+): CourseEvaluationResult => {
   const passiveSet = new Set(passiveCourses ?? [])
   // Group tasks by course to prevent SKS duplication from chunked tasks
   const courseTasksMap: Record<CourseName, TaskRunState[]> = {}
@@ -201,8 +220,8 @@ export const calcGpa = (
     new Set([...Object.keys(courseTasksMap), ...Object.keys(courseSks)])
   )
 
-  let totalWeighted = 0
-  let totalSks = 0
+  const evaluatedCourses: { course: CourseName; grade: Grade; pts: number; sks: number }[] = []
+  const needsInterpolation: { course: CourseName; sks: number }[] = []
 
   for (const course of allCourses) {
     const sks = courseSks[course] ?? 2
@@ -214,15 +233,43 @@ export const calcGpa = (
     const understanding = courseUnderstanding?.[course] ?? 0
     const isPassive = passiveSet.has(course)
 
-    // Matkul pasif (Story-Through) yang tidak memiliki tugas di run ini mendapat predikat 'L' (Non-GPA)
-    if (isPassive && courseTasks.length === 0) {
-      continue
-    }
-
-    let coursePts = 0
-
-    if (courseTasks.length > 0) {
-      // Hitung poin untuk setiap tugas di mata kuliah ini (termasuk toleransi tugas tidak tuntas / parsial)
+    if (courseTasks.length === 1) {
+      // 1 Tugas: matkul mengadopsi nilai predikat tugas satu-satunya tersebut
+      const t = courseTasks[0]
+      let pts = 0
+      let grade: Grade
+      if (t.finalGrade && t.status === 'COMPLETED') {
+        grade = t.finalGrade
+        pts = GRADE_POINT_MAP[grade] ?? 0.0
+      } else if (t.status === 'COMPLETED') {
+        grade = 'B'
+        pts = 3.0
+      } else {
+        const taskGrade = t.finalGrade ?? calcPartialGrade(
+          t.progress ?? 0,
+          t.targetProgress ?? 100,
+          understanding,
+          t.targetUnderstanding ?? 40
+        )
+        const taskPts = GRADE_POINT_MAP[taskGrade] ?? 0.0
+        if (!isPassive && understanding > 0) {
+          const baseUndPts =
+            understanding >= 80 ? 3.0 :
+            understanding >= 60 ? 2.7 :
+            understanding >= 40 ? 2.3 :
+            understanding >= 20 ? 2.0 :
+            understanding >= 10 ? 1.0 : 0.0
+          const lecturePts = Math.max(0.0, baseUndPts - 0.3)
+          pts = Math.max(taskPts, lecturePts)
+          grade = pointsToGrade(pts)
+        } else {
+          pts = taskPts
+          grade = taskGrade
+        }
+      }
+      evaluatedCourses.push({ course, grade, pts, sks })
+    } else if (courseTasks.length > 1) {
+      // > 1 Tugas: nilai matkul dihitung dari rata-rata predikat/poin tugas-tugasnya
       const taskPointsList = courseTasks.map((t) => {
         if (t.finalGrade) {
           return GRADE_POINT_MAP[t.finalGrade] ?? 0.0
@@ -240,6 +287,7 @@ export const calcGpa = (
       })
 
       const taskAvg = taskPointsList.reduce((acc, p) => acc + p, 0) / taskPointsList.length
+      let coursePts = 0
 
       if (completedTasks.length > 0) {
         const refTargetUnd = completedTasks[0].targetUnderstanding
@@ -247,44 +295,94 @@ export const calcGpa = (
           isPassive && refTargetUnd && refTargetUnd > 0
             ? Math.min(120, Math.round((Math.max(0, understanding) / refTargetUnd) * 100))
             : understanding
-        // Ada tugas tuntas: tambahkan bonus pemahaman jika materi dikuasai
         const undBonus = effectiveUnd >= 80 ? 0.2 : effectiveUnd >= 50 ? 0.1 : 0.0
-        // Penalti ringan per tugas yang gugur/expired jika ada tugas lain yang selesai
         coursePts = Math.max(0.0, Math.min(4.0, taskAvg + undBonus - failedCount * 0.15))
       } else {
-        // Tidak ada tugas COMPLETED: nilai dihitung dari progres parsial tugas (max C)
-        // atau pemahaman kuliah dasar (dikurangi penalti) jika mahasiswa rajin masuk kuliah
         const baseUndPts =
-          understanding >= 80 ? 3.0 : // B
-          understanding >= 60 ? 2.7 : // B-
-          understanding >= 40 ? 2.3 : // C+
-          understanding >= 20 ? 2.0 : // C
-          understanding >= 10 ? 1.0 : // D
-          0.0 // E
+          understanding >= 80 ? 3.0 :
+          understanding >= 60 ? 2.7 :
+          understanding >= 40 ? 2.3 :
+          understanding >= 20 ? 2.0 :
+          understanding >= 10 ? 1.0 : 0.0
         const lecturePts = Math.max(0.0, baseUndPts - courseTasks.length * 0.3)
         coursePts = Math.max(taskAvg, lecturePts)
       }
-    } else {
-      // Mata kuliah tanpa penugasan aktif: dinilai dari kehadiran dan pemahaman kuliah
-      if (understanding > 0) {
-        coursePts =
-          understanding >= 80 ? 3.3 : // B+
-          understanding >= 65 ? 3.0 : // B
-          understanding >= 50 ? 2.7 : // B-
-          understanding >= 35 ? 2.0 : // C
-          understanding >= 20 ? 1.0 : // D
-          0.0 // E
-      } else {
-        coursePts = 0.0
-      }
-    }
 
-    totalWeighted += coursePts * sks
-    totalSks += sks
+      const grade = pointsToGrade(coursePts)
+      evaluatedCourses.push({ course, grade, pts: coursePts, sks })
+    } else if (!isPassive && understanding > 0) {
+      // Mata kuliah aktif tanpa penugasan di jadwal, tapi dihadiri kuliahnya
+      const coursePts =
+        understanding >= 80 ? 3.3 :
+        understanding >= 65 ? 3.0 :
+        understanding >= 50 ? 2.7 :
+        understanding >= 35 ? 2.0 :
+        understanding >= 20 ? 1.0 : 0.0
+      const grade = pointsToGrade(coursePts)
+      evaluatedCourses.push({ course, grade, pts: coursePts, sks })
+    } else if (!isPassive && understanding === 0) {
+      // Mata kuliah aktif tapi bolos total / pemahaman 0
+      evaluatedCourses.push({ course, grade: 'E', pts: 0.0, sks })
+    } else {
+      // isPassive && courseTasks.length === 0 -> Mata kuliah pasif / story-through tanpa sesi kuliah & tugas
+      needsInterpolation.push({ course, sks })
+    }
   }
 
-  if (totalSks === 0) return 0
-  return Math.round((totalWeighted / totalSks) * 100) / 100
+  // Tahap Interpolasi Mata Kuliah Kosong
+  const courseGrades: Record<CourseName, Grade> = {}
+  let totalWeighted = 0
+  let totalSks = 0
+
+  for (const c of evaluatedCourses) {
+    courseGrades[c.course] = c.grade
+    totalWeighted += c.pts * c.sks
+    totalSks += c.sks
+  }
+
+  if (needsInterpolation.length > 0) {
+    if (evaluatedCourses.length > 0) {
+      const indices = evaluatedCourses
+        .map((c) => GRADE_HIERARCHY.indexOf(c.grade))
+        .filter((i) => i !== -1)
+      const minIdx = Math.min(...indices) // Nilai terbaik (misal index 0 untuk A)
+      const maxIdx = Math.max(...indices) // Nilai terburuk (misal index 4 untuk B-)
+      const candidates = GRADE_HIERARCHY.slice(minIdx, maxIdx + 1)
+
+      for (const emptyCourse of needsInterpolation) {
+        let pickedGrade: Grade
+        if (candidates.length <= 1) {
+          pickedGrade = candidates[0]
+        } else {
+          const roll = rng ? rng() : Math.random()
+          const pickIdx = Math.min(candidates.length - 1, Math.floor(roll * candidates.length))
+          pickedGrade = candidates[pickIdx]
+        }
+        const pts = GRADE_POINT_MAP[pickedGrade] ?? 0.0
+        courseGrades[emptyCourse.course] = pickedGrade
+        totalWeighted += pts * emptyCourse.sks
+        totalSks += emptyCourse.sks
+      }
+    } else {
+      for (const emptyCourse of needsInterpolation) {
+        courseGrades[emptyCourse.course] = 'E'
+        totalSks += emptyCourse.sks
+      }
+    }
+  }
+
+  const gpa = totalSks > 0 ? Math.round((totalWeighted / totalSks) * 100) / 100 : 0
+  return { gpa, courseGrades }
+}
+
+export const calcGpa = (
+  tasks: TaskRunState[],
+  courseSks: Record<CourseName, number>,
+  courseUnderstanding?: Record<CourseName, number>,
+  passiveCourses?: CourseName[],
+  rng?: () => number
+): number => {
+  return evaluateCourseGradesAndGpa(tasks, courseSks, courseUnderstanding, passiveCourses, rng).gpa
 }
 
 

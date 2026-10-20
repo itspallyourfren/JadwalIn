@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Panduan Lengkap Jadwal-In! — Master Guide A to Z</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-desk: #2C1E14;
+      --paper-cream: #FAF6EE;
+      --paper-warm: #F4ECE1;
+      --coffee-dark: #2C1E14;
+      --coffee-umber: #3D2614;
+      --coffee-roast: #5C3D24;
+      --ink-muted: #6D5039;
+      --ink-faint: #A38262;
+      --line-solid: #D4C3A3;
+      --accent-gold: #D9822B;
+      --accent-green: #2D7D46;
+      --accent-blue: #1F5E89;
+      --accent-red: #A62626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-desk);
+      color: var(--coffee-dark);
+      padding: 40px 20px;
+      line-height: 1.65;
+      display: flex;
+      justify-content: center;
+    }
+
+    .doc-container {
+      max-width: 900px;
+      width: 100%;
+      background: var(--paper-cream);
+      border: 2px solid var(--line-solid);
+      border-radius: 12px;
+      padding: 60px 70px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .h1-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--coffee-dark);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .h2-subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .h3-section {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line-solid);
+    }
+
+    .h4-subsection {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--coffee-roast);
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    .academic-p {
+      font-size: 14.5px;
+      color: #3D2614;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .divider {
+      border: none;
+      height: 2px;
+      background: var(--line-solid);
+      margin: 35px 0;
+    }
+
+    .academic-list {
+      margin-left: 20px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #3D2614;
+    }
+
+    .academic-list li {
+      margin-bottom: 6px;
+    }
+
+    .academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 24px 0;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line-solid);
+    }
+
+    .academic-table th {
+      background: #EFE7DA;
+      color: var(--coffee-dark);
+      font-weight: 800;
+      padding: 10px 14px;
+      text-align: left;
+      border: 1px solid var(--line-solid);
+    }
+
+    .academic-table td {
+      padding: 9px 14px;
+      border: 1px solid var(--line-solid);
+      color: #3D2614;
+      vertical-align: top;
+    }
+
+    .academic-table tr:nth-child(even) td {
+      background: #FAF6EE;
+    }
+
+    .inline-code {
+      background: #EBE1D3;
+      color: var(--coffee-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    pre {
+      background: #23180F;
+      color: #FAF6EE;
+      padding: 18px 22px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin: 20px 0;
+      border: 1px solid #3D2614;
+    }
+
+    .ss-callout {
+      background: #EFE7DA;
+      border: 2px dashed #A68A70;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: #5C442E;
+    }
+
+    .print-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: var(--coffee-dark);
+      color: #FAF6EE;
+      border: 1px solid var(--coffee-roast);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-print:hover {
+      background: var(--accent-gold);
+      color: #2C1E14;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .doc-container { border: none; box-shadow: none; padding: 20px; }
+      .print-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-container">
+    <div class="print-bar">
+      <button class="btn-print" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
+    </div>
+    <h1 class="h1-title">PANDUAN LENGKAP & BUKU PETUNJUK UTAMA GAME JADWAL-IN!</h1>
+<h2 class="h2-subtitle"><em>Buku Manual Resmi Mahasiswa, Panduan Mekanik Akademik, Tutorial Interaktif, dan Bedah Strategi A to Z</em></h2>
+<p class="academic-p"><strong>Versi Permainan:</strong> 2.1.0 (Master Database & Training Framework Aligned)  </p>
+<p class="academic-p"><strong>Pengembang:</strong> Tim Jadwal-In!  </p>
+<p class="academic-p"><strong>Genre:</strong> Roguelike Deckbuilding · Simulasi Kehidupan Akademik · RPG Mahasiswa · Multi-Ending  </p>
+<p class="academic-p"><strong>Platform Desain:</strong> Web Browser (Vite + React + TypeScript + Tailwind CSS + Framer Motion + Zustand)  </p>
+<p class="academic-p"><strong>Rasio Tampilan:</strong> Fixed 16:9 (1920 × 1080) — Modern Anime Student Desk UI</p>
+<hr class="divider">
+<h2 class="h2-subtitle">DAFTAR ISI</h2>
+<p class="academic-p">1. <strong>BAB 1: PENGENALAN DAN KONSEP DASAR GAME</strong></p>
+<ul class="academic-list">
+<li>1.1 Latar Belakang & Premis Cerita</li>
+<li>1.2 Tujuan Utama Permainan (Objective & Win Condition)</li>
+<li>1.3 Filosofi Visual: School Utility & Student Notebook</li>
+<li>1.4 Integrasi Psikologi: Kerangka Regulasi Diri MAPS-15</li>
+</ul>
+<p class="academic-p">2. <strong>BAB 2: STRUKTUR WAKTU, KALENDER, DAN DINAMIKA SIKLUS</strong></p>
+<ul class="academic-list">
+<li>2.1 Struktur Semester: 16 Cycle (Hari) & 4 Chapter</li>
+<li>2.2 Anatomi 4 Babak Waktu (Pagi, Siang, Sore, Malam)</li>
+<li>2.3 Mekanisme Transisi Pergantian Hari (Night-to-Morning)</li>
+<li>2.4 Pergeseran Dinamika Stres Berdasarkan 3 Zona Beban Mental</li>
+</ul>
+<p class="academic-p">3. <strong>BAB 3: ENSIKLOPEDIA 6 KARAKTER MAHASISWA & TRAIT KHUSUS</strong></p>
+<ul class="academic-list">
+<li>3.1 Raden (CHR-01) — <em>Social Butterfly</em> (Humas / ENFJ)</li>
+<li>3.2 Nirmala (CHR-02) — <em>Nocturnal Muse</em> (Sastra / INFP)</li>
+<li>3.3 Celyn (CHR-03) — <em>Perfectionist Touch</em> (DKV / ISFP)</li>
+<li>3.4 Fabian (CHR-04) — <em>Pragmatic Hustler</em> (Manajemen / ENTJ)</li>
+<li>3.5 Divan (CHR-05) — <em>Reflective Learner</em> (Pendidikan Bahasa Inggris / ESFJ)</li>
+<li>3.6 Sheva (CHR-06) — <em>Deep Architect</em> (Ilmu Komputasi / INTJ)</li>
+<li>3.7 Tabel Komparasi Statistik Awal Karakter</li>
+</ul>
+<p class="academic-p">4. <strong>BAB 4: SISTEM VITALS, STRES, DAN BEBAN MENTAL</strong></p>
+<ul class="academic-list">
+<li>4.1 Tiga Pilar Vital: Energi, Joy, dan Stres (Skala 0–10)</li>
+<li>4.2 Ambang Batas Kritis & Mekanik Khusus Vitals (Confidence Boost & High Stress)</li>
+<li>4.3 Beban Mental (Mental Burden) Kumulatif & Ambang Batas Toleransi</li>
+<li>4.4 Beban Inisiasi (Unstarted Task Drag): Hukuman Menunda Memulai</li>
+</ul>
+<p class="academic-p">5. <strong>BAB 5: SISTEM DECKBUILDING DAN MEKANIKA KARTU TEKNIK</strong></p>
+<ul class="academic-list">
+<li>5.1 Siklus Kartu: Draw Pile, Tangan (Hand), Discard Pile, dan Exhaust Pile</li>
+<li>5.2 Kuota Reroll Harian & Reshuffle Otomatis</li>
+<li>5.3 Transisi Chapter: Card Drafting (Pemilihan Kartu Baru)</li>
+<li>5.4 Transisi Chapter: Deck Thinning (Pemangkasan Kartu)</li>
+<li>5.5 Anatomi Kartu: Biaya, Efek Progres, Pemahaman, Syarat Waktu, dan Efek Prioritas</li>
+<li>5.6 Katalog Kartu Istirahat Cepat (Quick Rest) & Resiko Negatifnya</li>
+</ul>
+<p class="academic-p">6. <strong>BAB 6: SISTEM TUGAS KULIAH, MATKUL, DAN EVALUASI IPK</strong></p>
+<ul class="academic-list">
+<li>6.1 Skala Tugas (Kecil, Sedang, Besar, Tugas Akhir) & Lifespan Babak</li>
+<li>6.2 Shared Course Pool (Akumulasi Pemahaman per Mata Kuliah)</li>
+<li>6.3 Formula Progres Pengerjaan Tugas & Multiplier Pemahaman</li>
+<li>6.4 Penyerahan Tugas: Normal Submit vs The 85% Rule (Clutch Submit)</li>
+<li>6.5 Konversi Nilai Huruf (A s.d. E) dan Perhitungan IPK Akhir Berbobot SKS</li>
+</ul>
+<p class="academic-p">7. <strong>BAB 7: PERKULIAHAN, PRESENSI, DAN EVENT KAMPUS</strong></p>
+<ul class="academic-list">
+<li>7.1 Menghadiri Kuliah vs Risiko Bolos (Attendance Trap)</li>
+<li>7.2 Event Kampus Dinamis & Mekanisme Pilihan Buta (Blind Choice)</li>
+<li>7.3 Perisai Regulasi Diri: WOOP Framework, Premortem, dan Flow State</li>
+</ul>
+<p class="academic-p">8. <strong>BAB 8: PANDUAN SELURUH LAYAR ANTARMUKA (END-TO-END SCREEN GUIDE)</strong></p>
+<ul class="academic-list">
+<li>8.1 Layar Menu Utama (PG-01: Main Menu Screen)</li>
+<li>8.2 Layar Pemilihan Karakter (PG-02: Character Select Screen)</li>
+<li>8.3 Layar Utama Permainan (PG-03: Gameplay Screen & Stage Layout)</li>
+<li>8.4 Sidebar Akademik & Transkrip KHS (PG-04: Academic Sidebar Drawer)</li>
+<li>8.5 Modal Drafting Kartu (PG-05: Card Draft Modal)</li>
+<li>8.6 Modal Pemangkasan Kartu (PG-06: Deck Thinning Modal)</li>
+<li>8.7 Modal Kejadian Kampus (PG-07: Campus Event Modal)</li>
+<li>8.8 Banner Perkuliahan (PG-08: Lecture Banner)</li>
+<li>8.9 Pengaturan Audio & Ambience (PG-09: Audio Settings Modal)</li>
+<li>8.10 Menu Jeda Permainan (PG-10: Pause Menu)</li>
+<li>8.11 Layar Hasil Akhir Semester (PG-11: Ending Screen)</li>
+</ul>
+<p class="academic-p">9. <strong>BAB 9: TUTORIAL INTERAKTIF LANGKAH DEMI LANGKAH</strong></p>
+<ul class="academic-list">
+<li>9.1 Tur Antarmuka Terpandu (8 Langkah Sorotan Utama)</li>
+<li>9.2 Simulasi Siklus Hari Pertama (Guided Demo Cycle 1: Pagi hingga Malam)</li>
+<li>9.3 Transisi dari Tutorial ke Permainan Sesungguhnya</li>
+</ul>
+<p class="academic-p">10. <strong>BAB 10: BEDAH LENGKAP 10 ENDING (HIERARKI, PERSYARATAN, DAN EPILOG)</strong></p>
+<ul class="academic-list">
+<li>10.1 Hierarki Evaluasi Status Akhir</li>
+<li>10.2 Enam Ending Kemenangan (Victory: END_01 s.d. END_06)</li>
+<li>10.3 Empat Ending Kekalahan (Defeat: END_07 s.d. END_10)</li>
+</ul>
+<p class="academic-p">11. <strong>BAB 11: FITUR PENDUKUNG (SIDE FEATURES & QUALITY OF LIFE)</strong></p>
+<ul class="academic-list">
+<li>11.1 Audio Engine Prosedural Web Audio & 4 Preset Ambience Belajar</li>
+<li>11.2 Fitur Focus Ducking</li>
+<li>11.3 Action Log (Buku Catatan Log Kronologis)</li>
+<li>11.4 Deck Viewer (Pelacak Tumpukan Kartu Lengkap)</li>
+<li>11.5 Galeri Ending & Arsip Riwayat Semester (Archive Gallery)</li>
+<li>11.6 Tombol Pintasan (Hotkeys & Keyboard Navigation)</li>
+</ul>
+<p class="academic-p">12. <strong>BAB 12: PANDUAN STRATEGI & ANALISIS REGULASI DIRI MAHASISWA</strong></p>
+<ul class="academic-list">
+<li>12.1 Strategi Berdasarkan Chapter (Early, Mid, Late, Finale)</li>
+<li>12.2 Manajemen Kartu Teknik Berdasarkan 4 Arketipe Prokrastinasi</li>
+<li>12.3 Rangkuman Golden Rules Mahasiswa Berprestasi</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 1: PENGENALAN DAN KONSEP DASAR GAME</h1>
+<h3 class="h3-section">1.1 Latar Belakang & Premis Cerita</h3>
+<p class="academic-p"><strong>Jadwal-In!</strong> adalah game simulasi RPG kehidupan mahasiswa berbasis <em>deckbuilding</em> strategi yang menempatkan pemain dalam posisi seorang mahasiswa yang harus menjalani satu semester penuh penuh tantangan akademik, tugas menumpuk, dinamika pertemanan, dan proyek Tugas Akhir (skripsi/karya akhir).</p>
+<p class="academic-p">Sebagai mahasiswa, pemain tidak hanya dituntut untuk mengejar Indeks Prestasi Kumulatif (IPK) yang tinggi, melainkan juga harus mempertahankan keseimbangan mental: mengelola stamina belajar (Energi), menjaga kebahagiaan batin (Joy), meredam kecemasan (Stres), serta mengontrol tumpukan tugas aktif agar tidak memicu kelebihan Beban Mental (<em>Mental Burden</em>).</p>
+<h3 class="h3-section">1.2 Tujuan Utama Permainan (Objective & Win Condition)</h3>
+<p class="academic-p">Pemain dianggap memenangkan permainan (<em>Victory</em>) jika berhasil:</p>
+<p class="academic-p">1. Menyelesaikan dan menyerahkan <strong>Tugas Akhir</strong> sebelum batas waktu semester berakhir (minimal mencapai progres 85% via <em>The 85% Rule</em> atau 100% tuntas).</p>
+<p class="academic-p">2. Mempertahankan <strong>IPK akhir minimal 2.00</strong>.</p>
+<p class="academic-p">3. Menghindari kondisi kegagalan fatal: tidak mengalami <em>Burnout Total</em> (Stres mencapai 10 selama 3 babak berturut-turut), tidak mengalami <em>Apathy Drop-Out</em> (Joy menyentuh 0 selama 4–5 babak berturut-turut), dan tidak terkena <em>Attendance Trap</em> (bolos kuliah 2 kali atau lebih).</p>
+<h3 class="h3-section">1.3 Filosofi Visual: School Utility & Student Notebook</h3>
+<p class="academic-p">Visual antarmuka Jadwal-In! dirancang secara khusus untuk memancarkan atmosfer ruang belajar mahasiswa di kamar kos atau perpustakaan kampus. Mengusung konsep <strong>Simplistic School Utility & Student Notebook</strong>, seluruh antarmuka menghindari tampilan dashboard korporat modern atau efek neon futuristik. </p>
+<ul class="academic-list">
+<li><strong>Bahan Kertas Lembaran Padat (Flat Paper Sheet):</strong> Seluruh kartu, memo, panel, dan binder menggunakan warna kertas gading hangat (<code class="inline-code">#FAF6EE</code>, <code class="inline-code">#F5EFE6</code>) dengan border tegas bernuansa kulit buku (<code class="inline-code">#D4C3A3</code>) dan aksen kopi/kayu (<code class="inline-code">#3D2614</code>).</li>
+<li><strong>Tinta Akademik Terukur:</strong> Bar pengukur stat disajikan seperti cairan tinta pena kalkir (Energi cokelat madu, Joy merah marun hangat, Stres ungu tua, Pemahaman biru laut).</li>
+<li><strong>Tipografi Tunggal:</strong> Seluruh judul, teks narasi, dan angka menggunakan font terstruktur <strong>Plus Jakarta Sans</strong> demi keterbacaan tinggi.</li>
+<li><strong>Rasio Tetap 16:9:</strong> Game dikunci dalam rasio tetap layar lebar 1920 × 1080 (letterbox), menciptakan pengalaman bermain seperti membuka papan meja belajar interaktif tanpa gangguan halaman web bergulir (<em>no page scrolling</em>).</li>
+</ul>
+<h3 class="h3-section">1.4 Integrasi Psikologi: Kerangka Regulasi Diri MAPS-15</h3>
+<p class="academic-p">Jadwal-In! dirancang berlandaskan riset ilmiah psikologi pendidikan mengenai <strong>Self-Regulated Learning (SRL)</strong> dan prokrastinasi akademik. Permainan ini mengadaptasi instrumen <strong>Multidimensional Academic Procrastination Scale (MAPS-15)</strong> yang mengukur tiga dimensi utama:</p>
+<p class="academic-p">1. <strong>Core Procrastination (LO 1 — Inisiasi Tugas):</strong> Kemampuan memulai pengerjaan tugas tanpa menunda-nunda sejak tugas tersebut diberikan.</p>
+<p class="academic-p">2. <strong>Poor Time Management (LO 2 — Manajemen Waktu & Prioritas):</strong> Kemampuan mengalokasikan jam belajar, memecah tugas besar menjadi bagian terukur, serta menghindari sistem kebut semalam (<em>deadliner</em>).</p>
+<p class="academic-p">3. <strong>Work Disconnection (LO 3 — Ketekunan Fokus & Anti-Distraksi):</strong> Daya tahan menghadapi godaan distraksi sosial, mengendalikan stres saat muncul kejutan kampus, serta konsistensi menuntaskan tugas yang telah dimulai.</p>
+<p class="academic-p">Seluruh perilaku bermain direkam secara diam-diam (<em>Covert/Stealth Assessment</em>) oleh mesin game dan disajikan sebagai laporan evaluasi refleksi diri di akhir permainan (<em>Cermin Perilaku Mahasiswa</em>).</p>
+<hr class="divider">
+<h1 class="h1-title">BAB 2: STRUKTUR WAKTU, KALENDER, DAN DINAMIKA SIKLUS</h1>
+<h3 class="h3-section">2.1 Struktur Semester: 16 Cycle (Hari) & 4 Chapter</h3>
+<p class="academic-p">Satu semester akademik dalam Jadwal-In! berlangsung selama <strong>16 Cycle (Hari)</strong>. Struktur 16 hari ini dikelompokkan ke dalam <strong>4 Chapter Akademik</strong>:</p>
+<table class="academic-table"><thead><tr>
+<th>Chapter</th>
+<th>Rentang Hari (Cycle)</th>
+<th>Nama Fase Semester</th>
+<th>Fokus Utama & Tantangan</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Chapter 1</strong></td>
+<td>Cycle 1 s.d. 4</td>
+<td>Orientasi & Pondasi</td>
+<td>Pembagian tugas awal skala Kecil/Sedang, kuliah perdana, membangun tumpukan pemahaman matkul.</td>
+</tr>
+<tr>
+<td><strong>Chapter 2</strong></td>
+<td>Cycle 5 s.d. 8</td>
+<td>Midterm / Ujian Tengah Semester</td>
+<td>Beban tugas mulai bertambah, tugas skala Besar bermunculan, transisi drafting kartu baru pertama.</td>
+</tr>
+<tr>
+<td><strong>Chapter 3</strong></td>
+<td>Cycle 9 s.d. 12</td>
+<td>Peak / Masa Kritis Semester</td>
+<td>Munculnya Tugas Akhir (skripsi/karya), jadwal kuliah padat, akumulasi stres mulai mengancam.</td>
+</tr>
+<tr>
+<td><strong>Chapter 4</strong></td>
+<td>Cycle 13 s.d. 16</td>
+<td>Finale / Ujian Akhir & Deadline Skripsi</td>
+<td>Klimaks pengerjaan Tugas Akhir, penyerahan tugas final, evaluasi KHS, penentuan Ending kelulusan.</td>
+</tr>
+</tbody></table>
+<h3 class="h3-section">2.2 Anatomi 4 Babak Waktu (Pagi, Siang, Sore, Malam)</h3>
+<p class="academic-p">Setiap 1 Cycle terbagi secara teratur menjadi <strong>4 Babak Waktu</strong>:</p>
+<p class="academic-p">1. <strong>Babak Pagi (07.00 – 11.00):</strong> Waktu awal beraktivitas. Pikiran masih segar, sangat ideal untuk mengeksekusi kartu teknik inisiasi atau menghadiri kuliah pagi.</p>
+<p class="academic-p">2. <strong>Babak Siang (11.00 – 15.00):</strong> Jam puncak kampus. Sering terdapat jadwal kuliah utama atau ujian kecil. Konsumsi energi mulai terasa berat.</p>
+<p class="academic-p">3. <strong>Babak Sore (15.00 – 18.00):</strong> Waktu transisi. Sangat efektif untuk istirahat sejenak (<em>Power Nap</em>) guna memicu buff <em>Calm Noon</em>, atau mengerjakan tugas kelompok.</p>
+<p class="academic-p">4. <strong>Babak Malam (18.00 – 22.00 / Larut Malam):</strong> Babak penutup hari. Pemain dihadapkan pada pilihan: memanfaatkan kartu malam (<em>Night Surge</em>), mengebut tugas darurat, atau memilih istirahat tidur berkualitas (<em>Tidur Nyenyak</em>).</p>
+<p class="academic-p">Dengan demikian, 1 kali tamat permainan terdiri dari <strong>16 Cycle × 4 Babak = 64 Babak Keputusan</strong>.</p>
+<h3 class="h3-section">2.3 Mekanisme Transisi Pergantian Hari (Night-to-Morning)</h3>
+<p class="academic-p">Saat babak Malam selesai dan pemain melangkah ke babak Pagi hari berikutnya, mesin permainan mengeksekusi kalkulasi transisi malam:</p>
+<ul class="academic-list">
+<li><strong>Regenerasi Stamina:</strong> Karakter mendapatkan pemulihan dasar <strong>+3 Energi</strong>. Namun, jika di babak Malam pemain mengambil aksi tidur (<em>Tidur Nyenyak</em> atau <em>Power Nap</em>), Energi otomatis terisi penuh hingga <strong>10/10</strong>.</li>
+<li><strong>Pengurangan Joy Pasif:</strong> Nilai Joy secara alami berkurang <strong>-1 poin</strong> sebagai representasi kelelahan rutinitas harian.</li>
+<li><strong>Pembersihan Kuota Reroll:</strong> Kuota kocok ulang kartu tangan direset kembali menjadi <strong>2 kali</strong>.</li>
+</ul>
+<h3 class="h3-section">2.4 Pergeseran Dinamika Stres Berdasarkan 3 Zona Beban Mental</h3>
+<p class="academic-p">Stres malam hari tidak bersifat acak, melainkan ditentukan secara presisi oleh jumlah akumulasi Beban Mental (<em>Mental Burden</em>) dari seluruh tugas yang sedang aktif di tangan pemain:</p>
+<ul class="academic-list">
+<li><strong>Zona 1: Terkendali (Beban Mental ≤ 5):</strong>  </li>
+</ul>
+<p class="academic-p">  Pemain mengelola tugas dengan rapi. Karakter merasa tenang sebelum tidur, menghasilkan <strong>Stres Berkurang -1 poin</strong>.</p>
+<ul class="academic-list">
+<li><strong>Zona 2: Waspada (Beban Mental 6 s.d. 7):</strong>  </li>
+</ul>
+<p class="academic-p">  Tugas mulai menumpuk namun masih berada di batas toleransi wajar. Stres berada dalam kondisi <strong>Netral (Perubahan Stres = 0)</strong>.</p>
+<ul class="academic-list">
+<li><strong>Zona 3: Overload / Kelebihan Beban (Beban Mental ≥ 8):</strong>  </li>
+</ul>
+<p class="academic-p">  Pemain menimbun terlalu banyak tugas aktif tanpa diselesaikan. Karakter merasa tertekan bahkan saat tidur, menghasilkan <strong>Stres Bertambah +1 poin secara pasif</strong>.</p>
+<hr class="divider">
+<h1 class="h1-title">BAB 3: ENSIKLOPEDIA 6 KARAKTER MAHASISWA & TRAIT KHUSUS</h1>
+<p class="academic-p">Pemain dapat memilih salah satu dari 6 karakter mahasiswa dengan latar belakang program studi, tipe kepribadian, gaya belajar, dan trait psikologis yang sangat berbeda:</p>
+<h3 class="h3-section">3.1 Raden (CHR-01) — <em>Social Butterfly</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Ilmu Komunikasi / Hubungan Masyarakat (Humas)</li>
+<li><strong>MBTI / Total Beban SKS:</strong> ENFJ / 20 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 9 | Joy: 6 | Stres: 0</li>
+<li><strong>Nama Trait:</strong> <em>Social Butterfly</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Transisi Midterm ke Peak (Cycle 8–9) [Tipe C: Penyeimbang]</li>
+<li><strong>Trait Positif:</strong> Aksi istirahat berupa "Nongkrong" atau "Nongkrong Kemaleman" memberikan bonus <strong>+2 Joy</strong> tambahan dan <strong>+7 Poin Pemahaman</strong> acak ke salah satu mata kuliah.</li>
+<li><strong>Trait Negatif:</strong> Konsumsi Energi bertambah <strong>+1 ekstra</strong> saat memainkan kartu teknik apapun di babak Malam (cepat lelah jika belajar larut malam sendirian).</li>
+<li><strong>Gaya Bermain:</strong> Sangat cocok bagi pemain yang gemar menjaga kestabilan moral dan bersosialisasi; hindari belajar larut malam dan selesaikan tugas di babak pagi atau siang.</li>
+</ul>
+<h3 class="h3-section">3.2 Nirmala (CHR-02) — <em>Nocturnal Muse</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Ilmu Budaya / Sastra Indonesia</li>
+<li><strong>MBTI / Total Beban SKS:</strong> INFP / 21 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 7 | Joy: 5 | Stres: 1</li>
+<li><strong>Nama Trait:</strong> <em>Nocturnal Muse</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Chapter 3: Peak (Cycle 9–12) [Tipe B: Deadline Fighter]</li>
+<li><strong>Trait Positif:</strong> Babak Malam melipatgandakan Pemahaman dan Progres tugas sebesar <strong>1.75x (<em>Night Surge</em>)</strong>. Memiliki peluang 15% memicu buff unik <em>"In A Mood"</em> (+15% Progres & Pemahaman ekstra sepanjang hari).</li>
+<li><strong>Trait Negatif:</strong> Pada babak Pagi, kartu di tangan berkurang 1 (hanya memiliki 2 kartu tangan) dan pemulihan energi dari istirahat pagi dipotong 50%. Efektivitas pemahaman di babak Siang berkurang 10%.</li>
+<li><strong>Gaya Bermain:</strong> Karakter spesialis malam hari (<em>night owl</em>). Simpan energi dan kartu besar untuk diledakkan di babak Malam; jangan memaksakan tugas berat di babak Pagi.</li>
+</ul>
+<h3 class="h3-section">3.3 Celyn (CHR-03) — <em>Perfectionist Touch</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Seni Rupa dan Desain / Desain Komunikasi Visual (DKV)</li>
+<li><strong>MBTI / Total Beban SKS:</strong> ISFP / 22 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 9 | Joy: 5 | Stres: 3</li>
+<li><strong>Nama Trait:</strong> <em>Perfectionist Touch</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Chapter 2: Midterm (Cycle 5–8) [Tipe A: Perencana Cepat]</li>
+<li><strong>Trait Positif:</strong> Batas progres pengerjaan tugas dapat melampaui 100% hingga <strong>120% (<em>Over-Cap Mastery</em>)</strong>. Setiap tugas yang berhasil dikumpulkan pada progres 120% dijamin mendapatkan <strong>Nilai A Mutlak</strong>.</li>
+<li><strong>Trait Negatif:</strong> Stres bertambah <strong>+1 poin</strong> setiap kali memainkan kartu teknik dengan progres dasar tinggi (11 poin ke atas). Efisiensi progres pengerjaan Tugas Akhir berkurang 5%.</li>
+<li><strong>Gaya Bermain:</strong> Karakter pencetak nilai sempurna (<em>Grade Hunter</em>), namun sangat rentan terhadap lonjakan stres akibat perfeksionismenya. Wajib diimbangi dengan kartu penurun stres teratur.</li>
+</ul>
+<h3 class="h3-section">3.4 Fabian (CHR-04) — <em>Pragmatic Hustler</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Ekonomi dan Bisnis / Manajemen Keuangan</li>
+<li><strong>MBTI / Total Beban SKS:</strong> ENTJ / 24 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 10 | Joy: 4 | Stres: 1</li>
+<li><strong>Nama Trait:</strong> <em>Pragmatic Hustler</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Chapter 2: Midterm (Cycle 5–8) [Tipe A: Perencana Cepat]</li>
+<li><strong>Trait Positif:</strong> Memulai permainan dengan kapasitas deck 8 kartu (memiliki kartu starter eksklusif <em>"Side Hustle"</em>). Tiap memainkan <em>Side Hustle</em>, memicu roll acak (peluang 0.5% joki tugas instan nilai A-, atau mendapatkan +3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres).</li>
+<li><strong>Trait Negatif:</strong> Tubuh tidak bisa dibohongi: jika pemain tidak melakukan aksi istirahat sama sekali dalam 1 cycle penuh (4 babak nugas terus), Energi berkurang <strong>-2 poin</strong> di pagi hari berikutnya.</li>
+<li><strong>Gaya Bermain:</strong> Karakter dengan tempo permainan cepat, serba bisa, dan berorientasi hasil; pastikan menyisihkan 1 babak istirahat harian agar stamina tidak anjlok.</li>
+</ul>
+<h3 class="h3-section">3.5 Divan (CHR-05) — <em>Reflective Learner</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Keguruan dan Ilmu Pendidikan / Pendidikan Bahasa Inggris</li>
+<li><strong>MBTI / Total Beban SKS:</strong> ESFJ / 21 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 8 | Joy: 7 | Stres: 0</li>
+<li><strong>Nama Trait:</strong> <em>Reflective Learner</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Transisi Midterm ke Peak (Cycle 8–9) [Tipe C: Penyeimbang]</li>
+<li><strong>Trait Positif:</strong> Poin Pemahaman dari seluruh aksi istirahat berwawasan (<em>Podcast</em>, <em>Membaca Novel</em>) meningkat <strong>+150% (2.5x lipat)</strong>. Seluruh aksi istirahat jenis apapun memberikan bonus ekstra <strong>+2 Energi</strong>.</li>
+<li><strong>Trait Negatif:</strong> Kartu teknik belajar yang hanya memberikan progres tugas murni tanpa poin pemahaman mengalami penalti efisiensi progres sebesar <strong>-15%</strong>.</li>
+<li><strong>Gaya Bermain:</strong> Gaya bermain seimbang antara relaksasi dan konseptualisasi materi. Sangat kuat dalam mengumpulkan pemahaman mata kuliah lewat waktu luang.</li>
+</ul>
+<h3 class="h3-section">3.6 Sheva (CHR-06) — <em>Deep Architect</em></h3>
+<ul class="academic-list">
+<li><strong>Fakultas / Program Studi:</strong> Fakultas Matematika dan Ilmu Pengetahuan Alam / Ilmu Komputasi (Informatika)</li>
+<li><strong>MBTI / Total Beban SKS:</strong> INTJ / 23 SKS</li>
+<li><strong>Statistik Awal:</strong> Energi: 8 | Joy: 5 | Stres: 2</li>
+<li><strong>Nama Trait:</strong> <em>Deep Architect</em></li>
+<li><strong>Jadwal Muncul Tugas Akhir:</strong> Chapter 3: Peak (Cycle 9–12) [Tipe B: Deadline Fighter]</li>
+<li><strong>Trait Positif:</strong> Saat kondisi buff <em>"The Zone"</em> menyala, efisiensi pengerjaan tugas melonjak drastis <strong>+30%</strong> dan diskon konsumsi Energi bertambah menjadi <strong>-2⚡ per aksi</strong>. Mengerjakan tugas skala Kecil mendapat bonus progres +10%.</li>
+<li><strong>Trait Negatif:</strong> Benci basa-basi sosial: aksi istirahat "Nongkrong" justru mengurangi -1 Energi (bukan memulihkan). Namun menikmati istirahat pasif ("Tidur Kebablasan" memberi +3 Joy).</li>
+<li><strong>Gaya Bermain:</strong> Karakter tipe penyendiri dengan fokus analitis mendalam (<em>hyperfocus</em>). Rancang kondisi agar selalu memicu <em>The Zone</em> (Joy ≥ 8, Stres ≤ 3) untuk melipatgandakan produktivitas.</li>
+</ul>
+<h3 class="h3-section">3.7 Tabel Komparasi Statistik Awal Karakter</h3>
+<table class="academic-table"><thead><tr>
+<th>ID</th>
+<th>Nama Karakter</th>
+<th>Jurusan</th>
+<th>SKS</th>
+<th>Energi Awal</th>
+<th>Joy Awal</th>
+<th>Stres Awal</th>
+<th>Fokus Keunggulan</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>CHR-01</strong></td>
+<td>Raden</td>
+<td>Humas (FIKOM)</td>
+<td>20</td>
+<td>9 / 10</td>
+<td>6 / 10</td>
+<td>0 / 10</td>
+<td>Pemulihan Joy & Pemahaman dari Nongkrong</td>
+</tr>
+<tr>
+<td><strong>CHR-02</strong></td>
+<td>Nirmala</td>
+<td>Sastra (FIB)</td>
+<td>21</td>
+<td>7 / 10</td>
+<td>5 / 10</td>
+<td>1 / 10</td>
+<td>Pengganda Progres & Pemahaman 1.75x di Malam</td>
+</tr>
+<tr>
+<td><strong>CHR-03</strong></td>
+<td>Celyn</td>
+<td>DKV (FSRD)</td>
+<td>22</td>
+<td>9 / 10</td>
+<td>5 / 10</td>
+<td>3 / 10</td>
+<td>Batas Progres 120% Jaminan Nilai A</td>
+</tr>
+<tr>
+<td><strong>CHR-04</strong></td>
+<td>Fabian</td>
+<td>Manajemen (FEB)</td>
+<td>24</td>
+<td>10 / 10</td>
+<td>4 / 10</td>
+<td>1 / 10</td>
+<td>Kartu Side Hustle & Starter Deck 8 Kartu</td>
+</tr>
+<tr>
+<td><strong>CHR-05</strong></td>
+<td>Divan</td>
+<td>PBI (FKIP)</td>
+<td>21</td>
+<td>8 / 10</td>
+<td>7 / 10</td>
+<td>0 / 10</td>
+<td>Pemahaman Istirahat 2.5x & Bonus +2⚡</td>
+</tr>
+<tr>
+<td><strong>CHR-06</strong></td>
+<td>Sheva</td>
+<td>Informatika (FMIPA)</td>
+<td>23</td>
+<td>8 / 10</td>
+<td>5 / 10</td>
+<td>2 / 10</td>
+<td>Efisiensi Ekstrem Saat The Zone Aktif</td>
+</tr>
+</tbody></table>
+<hr class="divider">
+<h1 class="h1-title">BAB 4: SISTEM VITALS, STRES, DAN BEBAN MENTAL</h1>
+<h3 class="h3-section">4.1 Tiga Pilar Vital: Energi, Joy, dan Stres (Skala 0–10)</h3>
+<p class="academic-p">Setiap keputusan aksi yang diambil pemain akan langsung berinteraksi dengan tiga indikator vital utama karakter:</p>
+<p class="academic-p">1. <strong>Energi (0 s.d. 10):</strong> Representasi stamina fisik dan konsentrasi. Setiap kartu teknik membutuhkan 2 hingga 5 poin Energi. Jika Energi tidak mencukupi, kartu tersebut tidak dapat dimainkan.</p>
+<p class="academic-p">2. <strong>Joy (0 s.d. 10):</strong> Representasi suasana hati (<em>mood</em>), motivasi intrinsik, dan kebahagiaan. Mempertahankan Joy tinggi memberikan perlindungan moral dan bonus performa.</p>
+<p class="academic-p">3. <strong>Stres (0 s.d. 10):</strong> Representasi tekanan mental, kecemasan deadline, dan kepenatan. Stres tinggi merusak kejernihan berpikir dan menurunkan produktivitas belajar.</p>
+<h3 class="h3-section">4.2 Ambang Batas Kritis & Mekanik Khusus Vitals</h3>
+<ul class="academic-list">
+<li><strong>Confidence Boost (Pemberat Kepercayaan Diri):</strong>  </li>
+</ul>
+<p class="academic-p">  Jika nilai <strong>Joy berada di angka 8 ke atas (Joy ≥ 8)</strong> saat tugas dievaluasi, pemain mendapatkan hak istimewa <em>Confidence Boost</em>. Dalam penentuan nilai huruf (<em>rollGrade</em>), sistem akan mengocok ulang (<em>reroll</em>) jika hasil nilai yang keluar berada di tier terendah.</p>
+<ul class="academic-list">
+<li><strong>High Stress Penalty (Penalti Stres Tinggi):</strong>  </li>
+</ul>
+<p class="academic-p">  Jika nilai <strong>Stres mencapai angka 8 atau 9 (Stres ≥ 8)</strong>, karakter mengalami kepanikan kognitif. Seluruh progres tugas yang dihasilkan kartu dipotong menjadi <strong>0.75x (-25% efisiensi)</strong> dan pemain dilarang mendapatkan bonus pemahaman di atas 100%.</p>
+<ul class="academic-list">
+<li><strong>Ambang Batas Kematian Mental (Game Over Triggers):</strong></li>
+<li><strong>Burnout Kronis (END_07):</strong> Jika nilai Stres menyentuh angka maksimal <strong>10/10 selama 3 babak berturut-turut</strong>, karakter ambruk secara medis dan permainan berakhir seketika (<em>Total Burnout</em>).</li>
+<li><strong>Apathy Drop-Out (END_08):</strong> Jika nilai Joy menyentuh angka minimal <strong>0/10 selama 4 hingga 5 babak berturut-turut</strong>, karakter kehilangan seluruh motivasi hidup dan memutuskan berhenti kuliah (<em>Apathy Drop-Out</em>).</li>
+</ul>
+<h3 class="h3-section">4.3 Beban Mental (Mental Burden) Kumulatif & Ambang Batas Toleransi</h3>
+<p class="academic-p">Beban Mental adalah representasi psikologis dari banyaknya tanggung jawab yang sedang dipikul di memori kerja karakter. Setiap tugas aktif menyumbang poin beban sesuai skala kesulitannya:</p>
+<ul class="academic-list">
+<li>Tugas Skala <strong>Kecil:</strong> menyumbang <strong>1 poin</strong> beban.</li>
+<li>Tugas Skala <strong>Sedang:</strong> menyumbang <strong>2 poin</strong> beban.</li>
+<li>Tugas Skala <strong>Besar:</strong> menyumbang <strong>3 poin</strong> beban.</li>
+<li>Tugas <strong>Tugas Akhir:</strong> menyumbang <strong>4 poin</strong> beban.</li>
+</ul>
+<p class="academic-p"><strong>Ambang Batas Toleransi = 6 Poin.</strong>  </p>
+<p class="academic-p">Jika total beban mental berada di atas 6 poin, karakter memasuki status debuff <em>Beban Mental Berlebih</em>, yang menyebabkan penalti stres malam hari dan penurunan efisiensi belajar sebesar -15% per kelebihan poin beban.</p>
+<h3 class="h3-section">4.4 Beban Inisiasi (Unstarted Task Drag): Hukuman Menunda Memulai</h3>
+<p class="academic-p">Untuk menyimulasikan dampak nyata penundaan akademik (<em>procrastination drag</em>), mesin permainan menerapkan aturan <strong>Beban Inisiasi</strong>:</p>
+<ul class="academic-list">
+<li>Setiap tugas aktif yang masih berada pada progres <strong>0%</strong> memiliki penghitung waktu diam (<em>unstartedBabakCount</em>).</li>
+<li>Jika sebuah tugas dibiarkan menganggur pada progres <strong>0% selama 4 babak berturut-turut (1 hari penuh)</strong> sejak pertama kali muncul, tugas tersebut dianggap membebani pikiran bawah sadar dan <strong>menambah +1 Beban Mental ekstra</strong>.</li>
+<li>Beban ekstra ini hanya akan hilang jika pemain menyentuh tugas tersebut minimal satu kali hingga progresnya bertambah (<strong>progres > 0%</strong>).</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 5: SISTEM DECKBUILDING DAN MEKANIKA KARTU TEKNIK</h1>
+<h3 class="h3-section">5.1 Siklus Kartu: Draw Pile, Hand, Discard, dan Exhaust</h3>
+<p class="academic-p">Mekanika inti permainan mengadopsi struktur <em>deckbuilding</em> roguelike:</p>
+<ul class="academic-list">
+<li>Pemain memulai dengan <strong>Starter Deck berisi 7 kartu teknik</strong> (8 kartu untuk Fabian).</li>
+<li>Di setiap awal babak, sistem menarik <strong>3 kartu</strong> ke tangan (<em>Hand</em>) dari <em>Draw Pile</em>.</li>
+<li>Kartu yang telah dieksekusi akan masuk ke <em>Discard Pile</em>.</li>
+<li>Jika <em>Draw Pile</em> kosong saat penarikan kartu dibutuhkan, seluruh kartu di <em>Discard Pile</em> akan dikocok ulang secara deterministik menggunakan <em>seeded RNG Mulberry32</em>.</li>
+<li>Kartu dengan label efek sekali pakai (<em>exhaust</em>) akan dipindahkan ke <em>Exhaust Pile</em> dan tidak dapat ditarik kembali hingga akhir run.</li>
+</ul>
+<h3 class="h3-section">5.2 Kuota Reroll Harian & Reshuffle Otomatis</h3>
+<p class="academic-p">Jika 3 kartu di tangan pemain tidak sesuai dengan kebutuhan babak tersebut, pemain dapat menekan tombol <strong>Reroll Hand</strong>.</p>
+<ul class="academic-list">
+<li>Setiap pemain dibekali <strong>2 kali kuota Reroll per Cycle</strong>.</li>
+<li>Melakukan Reroll akan mengembalikan 3 kartu tangan ke tumpukan dan menarik 3 kartu pengganti baru.</li>
+<li>Kuota reroll yang tidak terpakai tidak dapat diakumulasikan ke hari berikutnya (akan direset menjadi 2 setiap pagi).</li>
+</ul>
+<h3 class="h3-section">5.3 Transisi Chapter: Card Drafting (Pemilihan Kartu Baru)</h3>
+<p class="academic-p">Pada setiap akhir Chapter (setelah Cycle 4, Cycle 8, dan Cycle 12), pemain memasuki fase <strong>Card Drafting (PG-05)</strong>:</p>
+<ul class="academic-list">
+<li>Sistem menampilkan <strong>3 pilihan kartu teknik baru</strong> yang diambil secara acak dari database kartu berdasarkan tingkat kelangkaan (<em>Rarity</em>).</li>
+<li>Pemain memilih 1 kartu untuk dimasukkan secara permanen ke dalam deck guna memperkuat strategi belajar di babak-babak berikutnya.</li>
+</ul>
+<h3 class="h3-section">5.4 Transisi Chapter: Deck Thinning (Pemangkasan Kartu)</h3>
+<p class="academic-p">Bersamaan dengan fase drafting di akhir Chapter, pemain juga mendapatkan akses ke <strong>Deck Thinning Modal (PG-06)</strong>:</p>
+<ul class="academic-list">
+<li>Pemain dapat memilih <strong>1 kartu yang dianggap membebani atau kurang efektif</strong> untuk dihapus secara permanen dari deck.</li>
+<li>Membuang kartu berbiaya tinggi atau berefek samping buruk akan meningkatkan probabilitas keluarnya kartu-kartu andalan di tangan.</li>
+<li>Kuota pemangkasan kartu dibatasi maksimal <strong>1 kartu per transisi Chapter</strong>.</li>
+</ul>
+<h3 class="h3-section">5.5 Anatomi Kartu Teknik Belajar</h3>
+<p class="academic-p">Setiap kartu teknik belajar memuat atribut-atribut kunci berikut:</p>
+<p class="academic-p">1. <strong>Nama & Identitas Kartu (ID: TEK_01 s.d. TEK_40):</strong> Berakar dari teknik manajemen waktu dan produktivitas nyata di dunia akademis.</p>
+<p class="academic-p">2. <strong>Biaya Energi (⚡):</strong> Jumlah energi yang dikurangi dari stat karakter saat kartu dimainkan (-2⚡ hingga -5⚡).</p>
+<p class="academic-p">3. <strong>Progres Pengerjaan Poin (Hammer):</strong> Poin progres dasar yang ditambahkan ke tugas target.</p>
+<p class="academic-p">4. <strong>Poin Pemahaman (Buku):</strong> Poin wawasan materi yang disalurkan ke mata kuliah tugas tersebut.</p>
+<p class="academic-p">5. <strong>Dampak Stres & Joy:</strong> Nilai penambahan/pengurangan emosi karakter.</p>
+<p class="academic-p">6. <strong>Syarat Waktu (Time Requirement):</strong> Jam berlakunya kartu (<code class="inline-code">Pagi</code>, <code class="inline-code">Siang</code>, <code class="inline-code">Sore</code>, <code class="inline-code">Malam</code>, atau <code class="inline-code">Bebas</code>). Kartu tidak dapat dimainkan jika babak saat ini tidak memenuhi syarat waktu.</p>
+<p class="academic-p">7. <strong>Efek Khusus & Efek Prioritas:</strong> Atribut unik, seperti penguncian nilai stat (<em>Priority Effect</em>), penggandaan progres saat kondisi tertentu, atau pemecahan tugas (<em>Task Chunking</em>).</p>
+<h4 class="h4-subsection">Contoh Kartu Teknik Unggulan:</h4>
+<ul class="academic-list">
+<li><strong>TEK_01 (Pomodoro Technique):</strong> Syarat: Bebas | Biaya: -3⚡ | Progres: +9 | Pemahaman: +4 | Joy: +1 | Stres: +1. Efek: Menambah +14% Pemahaman saat ini.</li>
+<li><strong>TEK_02 (Task Chunking):</strong> Syarat: Bebas | Biaya: -4⚡ | Progres: +12 | Pemahaman: +0 | Joy: -1 | Stres: +2. Efek: Memecah target tugas besar menjadi 3 sub-tugas kecil yang mudah diselesaikan.</li>
+<li><strong>TEK_03 (Temptation Bundling):</strong> Syarat: Bebas | Biaya: -3⚡ | Progres: +8 | Pemahaman: +3 | Joy: 0 | Stres: 0. Efek: <em>Priority Effect</em> — langsung mengunci nilai Stres dan Joy karakter tepat di angka 5 (kebal terhadap penalti stat lain di babak tersebut).</li>
+<li><strong>TEK_08 (The 10-Minute Rule):</strong> Syarat: Bebas | Biaya: -2⚡ | Progres: +7 | Pemahaman: +2 | Joy: +2 | Stres: -1. Efek: Diskon -1 Energi jika dimainkan pada tugas yang masih 0% progres (kartu inisiasi unggulan).</li>
+<li><strong>TEK_09 (Eat That Frog!):</strong> Syarat: Pagi | Biaya: -4⚡ | Progres: +14 | Pemahaman: +3 | Joy: +1 | Stres: +2. Efek: Hanya bisa dimainkan di babak Pagi; memberikan lonjakan progres besar pada tugas berbeban mental tertinggi.</li>
+<li><strong>TEK_13 (WOOP Framework):</strong> Syarat: Bebas | Biaya: -2⚡ | Progres: +6 | Pemahaman: +5 | Joy: +2 | Stres: -2. Efek: Mengaktifkan perisai niat implementasi (<em>If-Then Planning</em>) yang menahan lonjakan stres dari kejadian kampus tak terduga maksimal menjadi +1.</li>
+</ul>
+<h3 class="h3-section">5.6 Katalog Kartu Istirahat Cepat (Quick Rest)</h3>
+<p class="academic-p">Jika pemain kehabisan energi atau tidak ingin memainkan kartu teknik belajar, pemain dapat memilih opsi <strong>Istirahat Cepat</strong> yang ditarik dari database istirahat (<code class="inline-code">IST_01</code> s.d. <code class="inline-code">IST_08</code>):</p>
+<ul class="academic-list">
+<li><strong>IST_01 (Power Nap):</strong> Rarity Tinggi | +5 Energi, +2 Joy, -3 Stres. Bonus: Jika babak Siang, bonus ekstra +4 Energi dan -2 Stres.</li>
+<li><strong>IST_02 (Tidur Nyenyak):</strong> Rarity Sedang | +10 Energi (Penuh), +4 Joy, -6 Stres. Jika dimainkan di babak Malam, efek pemulihannya berlipat ganda 1.5x.</li>
+<li><strong>IST_03 (Tidur Kebablasan):</strong> Rarity Rendah | +8 Energi, -3 Joy, +5 Stres. Resiko bangun panik: babak berikutnya otomatis terlewatkan (<em>skip</em>).</li>
+<li><strong>IST_04 (Podcast Berwawasan):</strong> Rarity Sedang | +3 Energi, +3 Joy, -3 Stres, +6 Pemahaman ke 1 matkul acak.</li>
+<li><strong>IST_05 (Doomscrolling Medsos):</strong> Rarity Tinggi | -2 Energi, +1 Joy, +4 Stres. Jebakan penundaan: efektivitas belajar selama 2 babak ke depan berkurang 20%.</li>
+<li><strong>IST_06 (Nongkrong Bareng Teman):</strong> Rarity Sedang | +5 Energi, +6 Joy, -5 Stres. Jika Joy < 5, nilai Joy langsung diangkat ke tepat angka 8.</li>
+<li><strong>IST_07 (Nongkrong Kemaleman):</strong> Rarity Rendah | -5 Energi, +9 Joy, -2 Stres. Hanya bisa di babak Malam; konsumsi energi di babak berikutnya menjadi 2x lipat.</li>
+<li><strong>IST_08 (Membaca Novel Ringan):</strong> Rarity Sedang | +4 Energi, +5 Joy, -4 Stres, +4 Pemahaman matkul acak.</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 6: SISTEM TUGAS KULIAH, MATKUL, DAN EVALUASI IPK</h1>
+<h3 class="h3-section">6.1 Skala Tugas & Masa Aktif (Lifespan Babak)</h3>
+<p class="academic-p">Tugas-tugas kuliah terikat secara spesifik pada program studi karakter yang dipilih. Tugas diklasifikasikan ke dalam 4 skala:</p>
+<table class="academic-table"><thead><tr>
+<th>Skala Tugas</th>
+<th>Poin Beban Mental</th>
+<th>Target Progres Dasar</th>
+<th>Masa Aktif (<em>Lifespan</em>)</th>
+<th>Karakteristik Tugas</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Kecil</strong></td>
+<td>1 Poin</td>
+<td>30 Poin</td>
+<td>20 Babak (5 Hari)</td>
+<td>Tugas kuis mingguan, rangkuman jurnal, lembar kerja praktikum.</td>
+</tr>
+<tr>
+<td><strong>Sedang</strong></td>
+<td>2 Poin</td>
+<td>50 Poin</td>
+<td>28 Babak (7 Hari)</td>
+<td>Esai analitis, laporan survei lapangan, presentasi kelompok.</td>
+</tr>
+<tr>
+<td><strong>Besar</strong></td>
+<td>3 Poin</td>
+<td>75 Poin</td>
+<td>40 Babak (10 Hari)</td>
+<td>Makalah komprehensif, desain portofolio, proposal penelitian.</td>
+</tr>
+<tr>
+<td><strong>Tugas Akhir (TA)</strong></td>
+<td>4 Poin</td>
+<td>100 Poin</td>
+<td>64 Babak (Hingga Cycle 16)</td>
+<td>Skripsi / Proyek Akhir Kelulusan Mahasiswa.</td>
+</tr>
+</tbody></table>
+<p class="academic-p">Jika sisa babak (<em>remainingBabak</em>) sebuah tugas menyentuh angka 0 sebelum tugas tersebut diserahkan, tugas akan berstatus <strong>EXPIRED (Gugur)</strong>, yang mengakibatkan nilai mata kuliah tersebut anjlok drastis ke huruf <strong>E (0.0)</strong>.</p>
+<h3 class="h3-section">6.2 Shared Course Pool (Akumulasi Pemahaman per Mata Kuliah)</h3>
+<p class="academic-p">Dalam Jadwal-In!, poin pemahaman materi tidak dihitung per lembar tugas, melainkan dikumpulkan ke dalam wadah bersama per mata kuliah (<strong>Shared Course Pool</strong>):</p>
+<ul class="academic-list">
+<li>Skala pemahaman bergerak dari <strong>0 hingga 120 poin</strong>.</li>
+<li>Pemahaman materi diperoleh dari: menghadiri jadwal kuliah rutin, memainkan kartu teknik yang memuat atribut pemahaman, atau aksi istirahat edukatif.</li>
+<li>Semakin tinggi pemahaman mata kuliah, semakin tinggi persentase keberhasilan meraih nilai A saat tugas dikumpulkan.</li>
+<li><strong>Over-Cap Mastery (101 s.d. 120 Poin):</strong> Jika pemahaman melampaui 100 poin, pemain mendapatkan status <em>Over-Cap Mastery</em> yang memberikan jaminan 100% meraih predikat unggul (A/A-).</li>
+</ul>
+<h3 class="h3-section">6.3 Formula Progres Pengerjaan Tugas & Multiplier Pemahaman</h3>
+<p class="academic-p">Saat pemain mengeksekusi kartu teknik belajar, poin progres yang masuk ke tugas target dipengaruhi oleh rumus:</p>
+<p class="academic-p">$$\text{Progres Masuk} = \text{Progres Dasar Kartu} \times \text{Multiplier Pemahaman} \times \text{Multiplier Stres}$$</p>
+<p class="academic-p">1. <strong>Multiplier Pemahaman:</strong></p>
+<ul class="academic-list">
+<li>Pemahaman 0 s.d. 30: Multiplier bernilai <strong>1.0x</strong>.</li>
+<li>Pemahaman 31 s.d. 70: Multiplier meningkat proporsional hingga <strong>1.35x</strong>.</li>
+<li>Pemahaman 71 s.d. 100: Multiplier meningkat hingga <strong>1.70x</strong>.</li>
+<li>Pemahaman 101 s.d. 120: Multiplier mencapai performa puncak <strong>2.0x</strong>.</li>
+</ul>
+<p class="academic-p">2. <strong>Multiplier Stres:</strong></p>
+<ul class="academic-list">
+<li>Stres 0 s.d. 7: Normal (<strong>1.0x</strong>).</li>
+<li>Stres 8 s.d. 9 (High Stress): Terkena penalti (<strong>0.75x</strong>).</li>
+<li>Mengalami debuff Burnout: Efisiensi anjlok (<strong>0.50x</strong>).</li>
+</ul>
+<h3 class="h3-section">6.4 Penyerahan Tugas: Normal Submit vs The 85% Rule (Clutch Submit)</h3>
+<p class="academic-p">Saat progres tugas telah memenuhi syarat, tombol <strong>"Kumpulkan!"</strong> akan menyala:</p>
+<p class="academic-p">1. <strong>Normal Submit (Progres 100%):</strong>  </p>
+<p class="academic-p">   Tugas diserahkan dalam kondisi paripurna. Nilai huruf diundi murni berdasarkan akumulasi poin pemahaman mata kuliah terkait di <em>Shared Course Pool</em>.</p>
+<p class="academic-p">2. <strong>The 85% Rule / Clutch Submit (Khusus Tugas Akhir):</strong>  </p>
+<p class="academic-p">   Pada Chapter 4 (Cycle 13 s.d. 16), jika deadline sudah sangat sempit dan progres Tugas Akhir telah mencapai minimal <strong>85%</strong>, sistem membuka opsi darurat <em>The 85% Rule</em>. Pemain dapat langsung mengumpulkan Tugas Akhir seketika demi menyelamatkan kelulusan, dengan kompromi nilai hasil evaluasi diturunkan <strong>1 tier lebih rendah</strong> (misal hasil undian A turun menjadi B+, atau B turun menjadi C+).</p>
+<h3 class="h3-section">6.5 Konversi Nilai Huruf dan Perhitungan IPK Akhir Berbobot SKS</h3>
+<p class="academic-p">Setiap mata kuliah memiliki bobot SKS (2 hingga 4 SKS). Nilai huruf dikonversi menjadi bobot angka baku perguruan tinggi:</p>
+<table class="academic-table"><thead><tr>
+<th>Nilai Huruf</th>
+<th>Bobot Angka (Grade Point)</th>
+<th>Predikat Akademik</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>4.00</td>
+<td>Sangat Istimewa (Cum Laude Qualifier)</td>
+</tr>
+<tr>
+<td><strong>A-</strong></td>
+<td>3.70</td>
+<td>Istimewa</td>
+</tr>
+<tr>
+<td><strong>B+</strong></td>
+<td>3.30</td>
+<td>Sangat Baik</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>3.00</td>
+<td>Baik</td>
+</tr>
+<tr>
+<td><strong>B-</strong></td>
+<td>2.70</td>
+<td>Cukup Baik</td>
+</tr>
+<tr>
+<td><strong>C+</strong></td>
+<td>2.30</td>
+<td>Cukup</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>2.00</td>
+<td>Batas Minimal Kelulusan Standar</td>
+</tr>
+<tr>
+<td><strong>C-</strong></td>
+<td>1.70</td>
+<td>Kurang (Tidak Memenuhi Syarat Lulus Matkul Wajib)</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>1.00</td>
+<td>Sangat Kurang</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>0.00</td>
+<td>Gagal Mutlak / Gugur (0 SKS Diakui)</td>
+</tr>
+</tbody></table>
+<p class="academic-p">Perhitungan Indeks Prestasi Kumulatif (IPK) dihitung secara formal:</p>
+<p class="academic-p">$$\text{IPK Akhir} = \frac{\sum (\text{Bobot Angka Matkul} \times \text{SKS Matkul})}{\sum \text{Total SKS Semester}}$$</p>
+<hr class="divider">
+<h1 class="h1-title">BAB 7: PERKULIAHAN, PRESENSI, DAN EVENT KAMPUS</h1>
+<h3 class="h3-section">7.1 Menghadiri Kuliah vs Risiko Bolos (Attendance Trap)</h3>
+<p class="academic-p">Di beberapa babak tertentu (ditandai dengan munculnya <em>Lecture Banner</em> kuning keemasan di atas layar), jadwal perkuliahan tatap muka sedang berlangsung:</p>
+<ul class="academic-list">
+<li><strong>Menghadiri Kuliah:</strong> Mengonsumsi 2 Energi, tetapi memberikan <strong>+10 hingga +15 Poin Pemahaman</strong> seketika ke mata kuliah tersebut.</li>
+<li><strong>Memutuskan Bolos Kuliah:</strong> Pemain dapat mengabaikan kuliah untuk memakai babak tersebut mengebut tugas lain atau beristirahat.</li>
+<li><strong>Toleransi Bolos Sangat Ketat:</strong> Kampus hanya memberikan toleransi bolos maksimal <strong>1 KALI</strong>. Begitu pemain bolos untuk kedua kalinya (<strong>Bolos ≥ 2 kali</strong>), dosen wali akan mencoret presensi mahasiswa dan permainan langsung berakhir seketika dengan kekalahan <strong>END_09 (Terjegal Presensi)</strong>.</li>
+</ul>
+<h3 class="h3-section">7.2 Event Kampus Dinamis & Mekanisme Pilihan Buta (Blind Choice)</h3>
+<p class="academic-p">Secara berkala di awal babak Siang atau Sore, sistem akan memicu kejadian kampus tak terduga (<em>Campus Event Modal - PG-07</em>).</p>
+<ul class="academic-list">
+<li>Menghadirkan dilema nyata mahasiswa: ajakan nongkrong kawan lama, wifi kosan mati mendadak, tawaran kepanitiaan BEM, laptop mendadak lambat, atau godaan promo belanja tanggal kembar.</li>
+<li><strong>Sistem Pilihan Buta (<em>Covert Blind Choice</em>):</strong> Angka pasti stat (+/- Energi, Joy, Stres) sengaja disembunyikan. Pilihan hanya menampilkan arahan nilai kualitatif (misal: <code class="inline-code">⚡ Stamina</code>, <code class="inline-code">📚 Akademik</code>, <code class="inline-code">😊 Mood</code>). Hal ini bertujuan agar keputusan pemain murni mencerminkan sikap dan prioritas regulasi diri mereka.</li>
+</ul>
+<h3 class="h3-section">7.3 Perisai Regulasi Diri: WOOP Framework, Premortem, dan Flow State</h3>
+<p class="academic-p">Untuk menghadapi dampak negatif event kampus, pemain dapat memanfaatkan efek kartu teknik mental:</p>
+<ul class="academic-list">
+<li><strong>WOOP Framework (TEK_13):</strong> Memasang niat implementasi mental (<em>Wish, Outcome, Obstacle, Plan</em>). Jika event tak terduga memberikan penalti stres berat (+3 atau +4), perisai WOOP akan menahan lonjakan stres tersebut hingga maksimal hanya bertambah <strong>+1 poin</strong>.</li>
+<li><strong>Premortem Analysis (TEK_14):</strong> Menyiapkan mitigasi kegagalan sebelum memulai hari, membatalkan penalti kehilangan energi dari event tak terduga.</li>
+<li><strong>Flow State (TEK_29):</strong> Melindungi karakter dari distraksi sosial; ajakan teman tidak akan mengurangi fokus belajar.</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 8: PANDUAN SELURUH LAYAR ANTARMUKA (END-TO-END SCREEN GUIDE)</h1>
+<p class="academic-p"><em>(Catatan Presenter: Di setiap sub-bab berikut telah disediakan placeholder catatan tangkapan layar <code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> ...</div></code>. Anda dapat mengganti teks catatan ini langsung dengan screenshot tampilan game yang sebenarnya).</em></p>
+<h3 class="h3-section">8.1 Layar Menu Utama (PG-01: Main Menu Screen)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Tampilan Halaman Depan Main Menu PG-01 dengan Meja Belajar Mahasiswa dan Tombol Pilihan Menu</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Titik masuk utama saat aplikasi dibuka pertama kali.</li>
+<li><strong>Elemen Antarmuka:</strong></li>
+</ul>
+<p class="academic-p">  1. <strong>Judul Game "Jadwal-In!":</strong> Tipografi hangat Plus Jakarta Sans dengan nuansa stempel binder akademik.</p>
+<p class="academic-p">  2. <strong>Tombol "Mulai Semester Baru":</strong> Tombol utama warna aksen kayu tua (<code class="inline-code">#3D2614</code>) untuk menuju ke pemilihan karakter.</p>
+<p class="academic-p">  3. <strong>Tombol "Lanjut Semester":</strong> Hanya aktif jika terdapat data permainan tersimpan (<em>persisted run</em>) di memori lokal.</p>
+<p class="academic-p">  4. <strong>Tombol "Cara Bermain / Panduan":</strong> Membuka pilihan membaca panduan teks cepat atau meluncurkan Mode Tutorial Interaktif.</p>
+<p class="academic-p">  5. <strong>Tombol "Galeri Ending & Arsip":</strong> Membuka rekam jejak kelulusan dan daftar ending yang berhasil dikoleksi.</p>
+<p class="academic-p">  6. <strong>Tombol "Pengaturan Audio":</strong> Membuka pengaturan volume dan preset suara latar.</p>
+<h3 class="h3-section">8.2 Layar Pemilihan Karakter (PG-02: Character Select Screen)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Layar Pemilihan Karakter PG-02 yang menampilkan 6 Kartu Profil Mahasiswa, Trait, dan Rincian SKS</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Tempat pemain memilih identitas mahasiswa yang akan dimainkan.</li>
+<li><strong>Elemen Antarmuka:</strong></li>
+</ul>
+<p class="academic-p">  1. <strong>Katalog 6 Mahasiswa:</strong> Kartu profil Raden, Nirmala, Celyn, Fabian, Divan, dan Sheva.</p>
+<p class="academic-p">  2. <strong>Panel Lembar Biodata (Dossier Mahasiswa):</strong> Menampilkan rincian MBTI, program studi, total beban SKS (20 s.d. 24 SKS), serta distribusi stat awal (Energi, Joy, Stres).</p>
+<p class="academic-p">  3. <strong>Kotak Trait Khusus:</strong> Penjelasan mendalam mengenai kekuatan unik (<em>positive trait</em>) dan kelemahan karakter (<em>negative trait</em>).</p>
+<p class="academic-p">  4. <strong>Daftar Mata Kuliah Semester:</strong> Tabel rincian matkul yang wajib ditempuh beserta bobot SKS masing-masing.</p>
+<p class="academic-p">  5. <strong>Tombol "Pilih Karakter & Masuk Semester":</strong> Mengonfirmasi pilihan dan menginisialisasi mesin permainan.</p>
+<h3 class="h3-section">8.3 Layar Utama Permainan (PG-03: Gameplay Screen & Stage Layout)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Panggung Utama Permainan PG-03 dengan Tata Letak 16:9, HUD Atas, Kartu Tangan di Bawah, dan Tray Tugas di Tengah</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Panggung utama tempat 90% aktivitas dan keputusan permainan berlangsung.</li>
+<li><strong>Tata Letak & Z-Order (Komposisi Berlapis):</strong></li>
+</ul>
+<p class="academic-p">  1. <strong>Latar Belakang Meja Belajar (<code class="inline-code">CrystalBackdrop</code>):</strong> Ilustrasi hangat meja belajar mahasiswa dengan buku, cangkir kopi, dan laptop.</p>
+<p class="academic-p">  2. <strong>HUD Bilah Atas (<code class="inline-code">GameplayTopBar</code>):</strong></p>
+<ul class="academic-list">
+<li>Indikator Kalender: Menampilkan Cycle saat ini (1–16) dan badge Babak waktu (<code class="inline-code">Pagi</code>, <code class="inline-code">Siang</code>, <code class="inline-code">Sore</code>, <code class="inline-code">Malam</code>).</li>
+<li>Tiga Gauge Vitals: Bar terisi cairan untuk Energi (emas), Joy (merah marun), dan Stres (ungu gelap).</li>
+<li>Indikator Beban Mental: Gauge bertingkat (maksimal 6) yang menunjukkan total akumulasi beban tugas aktif.</li>
+<li>Tombol Bantuan <code class="inline-code">[?]</code> dan Tombol Jeda <code class="inline-code">[Esc]</code>.</li>
+</ul>
+<p class="academic-p">  3. <strong>Area Tengah Layar:</strong></p>
+<ul class="academic-list">
+<li><strong>Daftar Tugas Aktif (<code class="inline-code">TaskSidebarItem</code>):</strong> Menampilkan kartu-kartu tugas yang sedang berjalan lengkap dengan bar progres, indikator deadline, dan tombol penyerahan (<em>Turn In</em>).</li>
+<li><strong>Baki Kondisi Aktif (<code class="inline-code">ConditionTray</code>):</strong> Badge buff dan debuff yang sedang mempengaruhi karakter (mis. <em>The Zone</em>, <em>High Stress</em>, <em>Task Freeze</em>).</li>
+</ul>
+<p class="academic-p">  4. <strong>Area Bawah Layar (<code class="inline-code">GameplayBottomControls</code> & <code class="inline-code">CardFan</code>):</strong></p>
+<ul class="academic-list">
+<li><strong>Kipas Kartu Tangan (Card Fan):</strong> 3 kartu teknik yang ditarik untuk babak tersebut.</li>
+<li><strong>Panel Inspektur Kartu (<code class="inline-code">CardInspectorPanel</code>):</strong> Rincian penjelasan kartu yang sedang dipilih/disorot kursor.</li>
+<li><strong>Tombol Aksi Cepat:</strong> Tombol "Istirahat Cepat" dan tombol "Reroll Kartu" (menampilkan sisa kuota reroll).</li>
+<li><strong>Tombol Eksekusi "Kerjakan!":</strong> Tombol emas besar untuk menjalankan kartu yang dipilih ke tugas sasaran.</li>
+</ul>
+<p class="academic-p">  5. <strong>Dock Samping Kanan (<code class="inline-code">CrystalEdgeDock</code>):</strong></p>
+<ul class="academic-list">
+<li>Tab cepat untuk membuka <strong>Action Log</strong>, <strong>Deck Tracker</strong>, dan shortcut tombol <strong>[Tab]</strong> untuk membuka <strong>Transkrip Akademik</strong>.</li>
+</ul>
+<h3 class="h3-section">8.4 Sidebar Akademik & Transkrip KHS (PG-04: Academic Sidebar Drawer)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Sliding Drawer PG-04 Menampilkan Buku Transkrip Nilai Akademik, Nilai Sementara, dan Capaian SKS</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Buku nilai digital mahasiswa yang dapat dibuka kapan saja dengan menekan tombol <code class="inline-code">[Tab]</code> pada keyboard atau mengklik tab dock kanan.</li>
+<li><strong>Elemen Antarmuka:</strong></li>
+</ul>
+<p class="academic-p">  1. <strong>Ringkasan IPK Sementara:</strong> Estimasi capaian indeks prestasi kumulatif berdasarkan tugas yang telah selesai.</p>
+<p class="academic-p">  2. <strong>Tabel Mata Kuliah:</strong> Rincian seluruh matkul semester ini, bobot SKS, tingkat pemahaman materi yang sudah terkumpul (0–120 pt), dan nilai huruf sementara.</p>
+<p class="academic-p">  3. <strong>Status Kelulusan Tugas Akhir:</strong> Bar pelacak progres skripsi/Tugas Akhir menuju ambang minimal 85% atau 100%.</p>
+<h3 class="h3-section">8.5 Modal Drafting Kartu (PG-05: Card Draft Modal)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Tampilan Modal Card Drafting PG-05 dengan 3 Pilihan Kartu Teknik Baru saat Transisi Chapter</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Muncul pada akhir Chapter 1, 2, dan 3 untuk menambahkan variasi strategi ke dalam deck pemain.</li>
+<li><strong>Elemen Antarmuka:</strong> 3 kartu teknik baru berukuran besar. Pemain dapat membaca detail efek, kebutuhan energi, dan bonusnya sebelum mengklik salah satu kartu untuk ditambahkan ke deck.</li>
+</ul>
+<h3 class="h3-section">8.6 Modal Pemangkasan Kartu (PG-06: Deck Thinning Modal)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Tampilan Modal Deck Thinning PG-06 untuk Memilih 1 Kartu yang Ingin Dihapus Permanen</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Muncul setelah fase drafting kartu di pergantian chapter.</li>
+<li><strong>Elemen Antarmuka:</strong> Menampilkan seluruh kartu yang saat ini ada di dalam deck pemain. Pemain dapat memilih 1 kartu yang dinilai membebani atau tidak cocok dengan strategi karakter untuk dibuang secara permanen.</li>
+</ul>
+<h3 class="h3-section">8.7 Modal Kejadian Kampus (PG-07: Campus Event Modal)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Pop-up Event Kampus PG-07 dengan Narasi Kejadian Dinamis dan Tombol Pilihan Buta Kualitatif</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Menampilkan dinamika sosial dan peristiwa tak terduga di lingkungan universitas.</li>
+<li><strong>Elemen Antarmuka:</strong> Narasi cerita ilustratif, 2 hingga 3 pilihan sikap mahasiswa dengan indikator arah konsekuensi kualitatif (<code class="inline-code">Stamina</code>, <code class="inline-code">Mood</code>, <code class="inline-code">Akademik</code>), serta tombol konfirmasi pilihan.</li>
+</ul>
+<h3 class="h3-section">8.8 Banner Perkuliahan (PG-08: Lecture Banner)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Spanduk Emas Banner Perkuliahan PG-08 yang Muncul Memberitahukan Jadwal Kuliah</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Spanduk animasi elegan yang muncul di bagian atas layar saat babak tersebut memiliki jadwal kelas tatap muka, memberikan opsi menghadiri kelas atau mengambil risiko bolos kuliah.</li>
+</ul>
+<h3 class="h3-section">8.9 Pengaturan Audio & Ambience (PG-09: Audio Settings Modal)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Modal Audio Settings PG-09 dengan Slider Volume dan 4 Pilihan Preset Suara Ambience</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Mengatur pengalaman audio imersif selama belajar.</li>
+<li><strong>Elemen Antarmuka:</strong> Slider volume Master, BGM, dan SFX; tombol Mute; toggle <em>Focus Ducking</em>; serta tombol pilihan 4 Preset Ambience Belajar.</li>
+</ul>
+<h3 class="h3-section">8.10 Menu Jeda Permainan (PG-10: Pause Menu)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Tampilan Menu Jeda PG-10 Berlatar Scrim Hangat Solid dengan Pilihan Menu</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Diakses melalui tombol <code class="inline-code">[Esc]</code> untuk menghentikan sementara jalannya simulasi.</li>
+<li><strong>Elemen Antarmuka:</strong> Tombol Lanjut Belajar, Panduan Bantuan Cepat, Restart Semester, dan Simpan & Keluar ke Menu Utama.</li>
+</ul>
+<h3 class="h3-section">8.11 Layar Hasil Akhir Semester (PG-11: Ending Screen)</h3>
+<p class="academic-p"><code class="inline-code"><div class="ss-callout">📸 <strong>TANGKAPAN LAYAR:</strong> Layar Ending PG-11 Menampilkan Piagam Kelulusan/Surat DO, Transkrip KHS Final, dan Cermin MAPS-15</div></code></p>
+<ul class="academic-list">
+<li><strong>Fungsi:</strong> Klimaks akhir permainan yang menampilkan evaluasi komprehensif perjalanan 16 hari mahasiswa.</li>
+<li><strong>Elemen Antarmuka:</strong></li>
+</ul>
+<p class="academic-p">  1. <strong>Kartu Gelar Ending:</strong> Menampilkan nomor ending (<code class="inline-code">END_01</code> s.d. <code class="inline-code">END_10</code>), judul epilog puitis, tier kelulusan (S/A/B/C/F), dan kutipan refleksi diri.</p>
+<p class="academic-p">  2. <strong>Transkrip KHS Final:</strong> Tabel resmi nilai huruf akhir per mata kuliah, total SKS yang lulus, dan angka mutlak IPK akhir.</p>
+<p class="academic-p">  3. <strong>Tab Cermin Perilaku MAPS-15:</strong> Skor evaluasi 3 dimensi regulasi diri (Inisiasi Tugas, Manajemen Waktu, Ketekunan Fokus) lengkap dengan bukti perilaku bermain konkret.</p>
+<p class="academic-p">  4. <strong>Kode Telemetri Mahasiswa:</strong> Kode unik ringkas yang dapat disalin untuk pelaporan evaluasi pelatihan atau riset psikologi.</p>
+<p class="academic-p">  5. <strong>Tombol Navigasi:</strong> Tombol "Mulai Semester Baru" dan "Kembali ke Menu Utama".</p>
+<hr class="divider">
+<h1 class="h1-title">BAB 9: TUTORIAL INTERAKTIF LANGKAH DEMI LANGKAH</h1>
+<p class="academic-p">Jadwal-In! dilengkapi dengan modul <strong>Mode Tutorial Interaktif</strong> terintegrasi yang memanfaatkan <em>sandbox state engine</em> dan pustaka <em>Driver.js</em> dengan tema khusus lembaran kertas akademik.</p>
+<h3 class="h3-section">9.1 Tur Antarmuka Terpandu (8 Langkah Sorotan Utama)</h3>
+<p class="academic-p">Saat pemain memilih "Tutorial Interaktif" dari menu utama, sistem akan mengunci layar ke kondisi simulasi terpandu menggunakan karakter Raden di Cycle 1 Pagi:</p>
+<p class="academic-p">1. <strong>Langkah 1: Sorotan Bar Vitals (<code class="inline-code">#tutorial-vitals</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Indikator Vital Mahasiswa"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Mengarahkan perhatian pemain ke 3 bar stat utama (Energi, Joy, Stres) dan Beban Mental. Pemain diajarkan aturan emas: jangan biarkan Stres menyentuh 10 dan jangan biarkan Joy menyentuh 0.</p>
+<p class="academic-p">2. <strong>Langkah 2: Sorotan Kalender & Babak (<code class="inline-code">#tutorial-cycle-phase</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Kalender Semester & Waktu"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Menjelaskan struktur 16 Hari (Cycle) dan pembagian 4 babak harian (Pagi, Siang, Sore, Malam).</p>
+<p class="academic-p">3. <strong>Langkah 3: Sorotan Daftar Tugas Aktif (<code class="inline-code">#tutorial-active-tasks</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Daftar Tugas Perkuliahan"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Menunjukkan tugas yang sedang berjalan (contoh: Rangkuman Jurnal). Pemain diajarkan cara mengklik kartu tugas untuk menjadikannya sasaran belajar.</p>
+<p class="academic-p">4. <strong>Langkah 4: Sorotan Tangan Kartu Teknik (<code class="inline-code">#tutorial-hand-cards</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Kartu Teknik Belajar"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Mengenalkan 3 kartu teknik di tangan yang ditarik dari deck pemain di awal babak.</p>
+<p class="academic-p">5. <strong>Langkah 5: Sorotan Panel Inspektur Kartu (<code class="inline-code">#tutorial-card-inspector</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Detail Efek & Biaya Kartu"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Menunjukkan bagaimana membaca konsumsi energi, penambahan progres, poin pemahaman, serta syarat waktu pada kartu yang dipilih.</p>
+<p class="academic-p">6. <strong>Langkah 6: Sorotan Aksi Cepat & Reroll (<code class="inline-code">#tutorial-quick-actions</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Istirahat Cepat & Kocok Ulang"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Menjelaskan fungsi tombol "Istirahat Cepat" saat kehabisan energi dan tombol "Reroll" jika kartu tangan tidak sesuai rencana.</p>
+<p class="academic-p">7. <strong>Langkah 7: Sorotan Tombol Eksekusi (<code class="inline-code">#tutorial-execute-button</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Tombol 'Kerjakan!'"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Menunjukkan tombol emas untuk mengeksekusi kartu ke tugas yang dipilih dan memajukan waktu ke babak berikutnya.</p>
+<p class="academic-p">8. <strong>Langkah 8: Sorotan Edge Dock & Shortcut [Tab] (<code class="inline-code">#tutorial-edge-dock</code>)</strong>  </p>
+<p class="academic-p">   <em>Judul:</em> "Terminal Samping & Transkrip [Tab]"  </p>
+<p class="academic-p">   <em>Penjelasan:</em> Mengajarkan pemain cara membuka pelacak kartu (<em>Deck Tracker</em>), riwayat aksi (<em>Action Log</em>), dan tombol keyboard <code class="inline-code">[Tab]</code> untuk membuka Transkrip Nilai Akademik.</p>
+<h3 class="h3-section">9.2 Simulasi Siklus Hari Pertama (Guided Demo Cycle 1: Pagi hingga Malam)</h3>
+<p class="academic-p">Setelah tur 8 langkah selesai, sistem mengaktifkan petunjuk misi interaktif (<em>Quest Helper</em>) di layar yang memandu pemain memainkan 1 siklus penuh hari pertama:</p>
+<ul class="academic-list">
+<li><strong>Babak Pagi:</strong> "Tugas Pertama: Klik kartu <em>Pomodoro Technique</em> di tangan, klik tugas <em>Rangkuman Jurnal</em> di daftar tugas, lalu tekan tombol 'Kerjakan!'."</li>
+<li><strong>Babak Siang:</strong> "Manajemen Energi: Perhatikan penurunan energimu. Manfaatkan tombol <em>Istirahat Cepat</em> untuk mengambil <em>Power Nap</em> memulihkan stamina, atau mainkan kartu penyeimbang stres."</li>
+<li><strong>Babak Sore:</strong> "Penuntasan Tugas: Mainkan kartu teknik belajar sekali lagi pada <em>Rangkuman Jurnal</em> hingga bar progres mencapai 100%, lalu klik tombol 'Kumpulkan!' untuk menyerahkan tugas."</li>
+<li><strong>Babak Malam:</strong> "Evaluasi Harian: Babak malam menutup hari pertamamu. Ambil aksi istirahat malam (<em>Tidur Nyenyak</em>) untuk menyongsong transisi hari kedua dengan energi penuh 10/10."</li>
+</ul>
+<h3 class="h3-section">9.3 Transisi dari Tutorial ke Permainan Sesungguhnya</h3>
+<p class="academic-p">Begitu siklus malam selesai, muncul modal <strong>Tutorial Completion Modal</strong>:</p>
+<ul class="academic-list">
+<li>Memberikan ucapan selamat atas keberhasilan memahami dasar-dasar regulasi akademik.</li>
+<li>Dua opsi navigasi: <strong>"Mulai Semester Baru"</strong> (langsung menuju layar pemilihan 6 karakter) atau <strong>"Kembali ke Menu Utama"</strong>.</li>
+<li>Data permainan asli pemain yang tersimpan di memori lokal tetap aman 100% karena mode tutorial beroperasi di dalam ruang terisolasi (<em>sandbox</em>).</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 10: BEDAH LENGKAP 10 ENDING (HIERARKI, PERSYARATAN, DAN EPILOG)</h1>
+<p class="academic-p">Permainan memiliki <strong>10 varian Ending</strong> yang dievaluasi secara sekuensial hierarkis oleh mesin game (<code class="inline-code">ending.ts</code>) saat semester berakhir:</p>
+<pre><code class="language-">
+                  [SEMESTER BERAKHIR (Cycle 16 Selesai)]
+                                   │
+                ┌──────────────────┴──────────────────┐
+                ▼                                     ▼
+        [KONDISI DEFEAT?]                     [KONDISI VICTORY?]
+   (Stres 10x3? Joy 0x4? Bolos ≥2? TA &lt;85%?)  (TA ≥85% &amp; IPK ≥2.00)
+                │                                     │
+   ┌────────────┼────────────┐           ┌────────────┼────────────┐
+   ▼            ▼            ▼           ▼            ▼            ▼
+END_07        END_08       END_09      END_01       END_02       END_03
+Total        Apathy      Attendance   Golden        Hollow      Balanced
+Burnout     Drop-Out        Trap     Graduate      Achiever      Journey
+ (F)          (F)           (F)        (S)           (A)           (A)
+                             │                        │
+                           END_10                   END_04 / 05 / 06
+                         Unfinished                 Pragmatic / Clutch /
+                          Semester                    Barely Made It
+                            (F)                          (B / B / C)
+</code></pre>
+<h3 class="h3-section">10.1 Enam Ending Kemenangan (Victory)</h3>
+<h4 class="h4-subsection">1. END_01: Mahakarya Paripurna (The Golden Graduate) — Tier S</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Tugas Akhir Tuntas (100%) | IPK Akhir ≥ 3.51 (Cum Laude) | Joy Akhir ≥ 7 | Stres Akhir ≤ 4.</li>
+<li><strong>Epilog:</strong> Di hari wisuda, namamu dipanggil dengan predikat Cum Laude diiringi riuh tepuk tangan auditorium. Kamu melangkah ke panggung tidak hanya dengan transkrip nilai berkilau, tetapi juga senyum lepas, tubuh bugar, dan sahabat-sahabat yang bangga di tribun.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Kamu membuktikan bahwa mengejar prestasi tertinggi tidak harus mengorbankan kewarasan jiwa."</em></li>
+</ul>
+<h4 class="h4-subsection">2. END_02: Kemenangan yang Hampa (The Hollow Achiever) — Tier A</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Tugas Akhir Tuntas (100%) | IPK Akhir ≥ 3.51 | Mengalami krisis batin: Joy Akhir ≤ 3 ATAU Stres Akhir ≥ 8.</li>
+<li><strong>Epilog:</strong> Piagam kehormatan ada di genggamanmu, tetapi tatapan matamu kosong menatap lantai auditorium. Tubuhmu gemetar menahan sisa kelelahan berbulan-bulan, kepalamu masih berdenyut memikirkan tugas, dan kamu menyadari kamu telah lama lupa bagaimana rasanya tertawa tulus.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Kamu menaklukkan puncak akademik, namun membayar harganya dengan separuh jiwamu."</em></li>
+</ul>
+<h4 class="h4-subsection">3. END_03: Harmoni Kehidupan (The Balanced Journey) — Tier A</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Tugas Akhir Tuntas (100%) | IPK Akhir 3.00 s.d. 3.50 | Joy Akhir ≥ 6 | Stres Akhir ≤ 7.</li>
+<li><strong>Epilog:</strong> Nilaimu sangat memuaskan, meski bukan yang tertinggi di angkatan. Malam setelah sidang, kamu merayakannya dengan makan mi instan bersama teman-teman kostan hingga larut, mengenang betapa serunya kalian saling menguatkan di tengah terpaan tugas.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Bukan tentang menjadi yang paling sempurna, melainkan tentang bertahan dengan hati yang utuh."</em></li>
+</ul>
+<h4 class="h4-subsection">4. END_04: Pragmatis Bertahan (The Pragmatic Survivor) — Tier B</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Tugas Akhir Tuntas (100%) | IPK Akhir 2.76 s.d. 2.99 | Joy Akhir 4 s.d. 6 | Stres Akhir ≤ 7.</li>
+<li><strong>Epilog:</strong> Ijazah tetaplah ijazah. Kamu tidak pernah mengejar pujian dosen atau ambisi yang muluk-muluk; bagimu, yang terpenting adalah menuntaskan tanggung jawab tepat waktu tanpa membuat hidupmu sengsara. Langkah kakimu santai keluar dari gerbang kampus.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Dunia nyata tidak hanya menanyakan angka di kertas, tapi ketangguhanmu berdiri setelah badai."</em></li>
+</ul>
+<h4 class="h4-subsection">5. END_05: Penyelamat Detik Terakhir (The 85% Clutch) — Tier B</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Menyerahkan Tugas Akhir melalui <em>The 85% Rule</em> (Progres TA ≥ 85% di Chapter 4) | IPK Akhir ≥ 2.00 | Joy & Stres Bebas.</li>
+<li><strong>Epilog:</strong> Jam dinding menunjukkan pukul 23.59 saat tombol submit kamu tekan dengan napas terengah-engah. Tugas Akhirmu jauh dari kata sempurna dan ada bab yang belum sempat dirapikan, namun keputusanmu untuk berkompromi justru menyelamatkan masa depanmu.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Perfeksionisme membunuh waktu, tetapi keberanian mengambil jalan pintas menyelamatkan hidupmu."</em></li>
+</ul>
+<h4 class="h4-subsection">6. END_06: Lulus Tertatih (Barely Made It) — Tier C</h4>
+<ul class="academic-list">
+<li><strong>Syarat Mutlak:</strong> Tugas Akhir Tuntas (100%) | IPK Akhir 2.00 s.d. 2.75 | Joy Akhir < 4 atau Stres Akhir ≤ 9.</li>
+<li><strong>Epilog:</strong> Nilai kelulusanmu berada tepat di batas bibir jurang regulasi kampus. Kamu tahu perjalanan semester ini penuh luka, penyesalan, dan malam-malam tanpa tidur, tetapi satu hal yang pasti: kamu tidak menyerah sampai baris terakhir tertulis.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Lulus bersyarat tetaplah sebuah kelulusan. Mulailah lembaran baru dengan ritme yang lebih bijak."</em></li>
+</ul>
+<hr class="divider">
+<h3 class="h3-section">10.2 Empat Ending Kekalahan (Defeat)</h3>
+<h4 class="h4-subsection">7. END_07: Tumbang di Garis Tempur (The Total Burnout) — Tier F</h4>
+<ul class="academic-list">
+<li><strong>Pemicu Utama:</strong> Nilai Stres mencapai angka maksimal <strong>10/10 selama 3 babak berturut-turut</strong>.</li>
+<li><strong>Epilog:</strong> Di suatu malam di kamar kost yang temaram, tanganmu berhenti mengetik. Dada terasa sesak, pandangan mengabur, dan alarm tubuhmu mematikan paksa seluruh fungsi kesadaranmu. Kamu harus dibawa ke klinik dan dokter menyarankan istirahat medis total tanpa kompromi.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Tubuh dan pikiran memiliki batas toleransi mutlak. Saat kamu menolak berhenti, tubuhmu yang akan memaksamu."</em></li>
+</ul>
+<h4 class="h4-subsection">8. END_08: Jiwa yang Membeku (The Apathy Drop-Out) — Tier F</h4>
+<ul class="academic-list">
+<li><strong>Pemicu Utama:</strong> Nilai Joy berada di angka minimal <strong>0/10 selama 4 hingga 5 babak berturut-turut</strong>.</li>
+<li><strong>Epilog:</strong> Layar laptop menyala menampilkan dokumen tugas yang masih kosong, tetapi kamu hanya menatapnya tanpa emosi. Rasa cemas telah berganti dengan kekosongan total (mati rasa). Kamu menutup laptop, menarik selimut, dan membiarkan batas waktu semester terlewat begitu saja.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Kehilangan motivasi dan kebahagiaan jauh lebih berbahaya bagi seorang pembelajar daripada nilai ujian yang buruk."</em></li>
+</ul>
+<h4 class="h4-subsection">9. END_09: Terjegal Presensi (The Attendance Trap) — Tier F</h4>
+<ul class="academic-list">
+<li><strong>Pemicu Utama:</strong> Mengambil keputusan bolos kuliah tatap muka sebanyak <strong>2 kali atau lebih (Bolos ≥ 2)</strong>.</li>
+<li><strong>Epilog:</strong> Kamu membuka portal akademik kampus dan mendapati namamu telah dicoret dari daftar ujian mata kuliah utama dengan huruf 'E' merah tebal. Alasanmu mengejar tugas mungkin logis bagimu, namun birokrasi kampus tidak pernah memiliki toleransi untuk ketidakhadiran berulang.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Kehadiran fisik adalah bentuk komitmen paling mendasar yang tidak bisa digantikan oleh kecerdasan semata."</em></li>
+</ul>
+<h4 class="h4-subsection">10. END_10: Karya yang Menggantung (The Unfinished Semester) — Tier F</h4>
+<ul class="academic-list">
+<li><strong>Pemicu Utama:</strong> Semester resmi berakhir (Cycle 16 Malam selesai), namun progres pengerjaan Tugas Akhir masih berada <strong>di bawah 85% (TA < 85%)</strong>.</li>
+<li><strong>Epilog:</strong> Semester resmi ditutup hari ini, sementara Tugas Akhirmu masih teronggok dalam bentuk draft setengah jadi. Dosen pembimbing menggelengkan kepala saat kamu meminta perpanjangan waktu. Kamu harus mengulang semester depan bersama adik tingkat.</li>
+<li><strong>Refleksi Psikologis:</strong> <em>"Menunda bukan berarti menyelesaikan; waktu di kalender kampus tidak akan pernah menunggu kesiapanmu."</em></li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 11: FITUR PENDUKUNG (SIDE FEATURES & QUALITY OF LIFE)</h1>
+<h3 class="h3-section">11.1 Audio Engine Web Audio & 4 Preset Ambience Belajar</h3>
+<p class="academic-p">Jadwal-In! menggunakan mesin audio prosedural berbasis <em>Web Audio API</em> sintetis tanpa ketergantungan file eksternal yang berat. Pemain dapat memilih <strong>4 Preset Ambience Belajar</strong> di menu pengaturan audio (<code class="inline-code">AudioSettingsModal</code>):</p>
+<p class="academic-p">1. <strong>Lo-Fi Cozy Study (Default):</strong> Paduan akor piano elektrik hangat bertempo santai dengan tekstur derau vinyl lembut, menciptakan suasana kamar kos yang tenang.</p>
+<p class="academic-p">2. <strong>Kafe Kampus Ramai:</strong> Paduan suara denting cangkir kopi, gumam obrolan lembut di kejauhan, dan ritme musik akustik santai khas kedai kopi dekat fakultas.</p>
+<p class="academic-p">3. <strong>Hujan & Perpustakaan:</strong> Suara rintik hujan lembut di balik jendela kaca berpadu dengan gesekan lembaran kertas buku perpustakaan.</p>
+<p class="academic-p">4. <strong>Hening Malam Kamar Kos:</strong> Nada drone ambient statis rendah bernuansa malam larut dengan detak jam dinding mekanik yang lambat.</p>
+<h3 class="h3-section">11.2 Fitur Focus Ducking</h3>
+<p class="academic-p">Sistem dilengkapi dengan fitur cerdas <strong>Focus Ducking</strong>. Saat pemain sedang membuka panel inspektur kartu untuk membaca rincian teknik atau sedang mempertimbangkan pilihan event kampus, volume latar musik (<em>BGM Ambience</em>) akan otomatis mengecil sebesar 35% agar pemain dapat berkonsentrasi membaca tanpa kebisingan.</p>
+<h3 class="h3-section">11.3 Action Log (Buku Catatan Log Kronologis)</h3>
+<p class="academic-p">Terletak pada dock samping kanan layar, modal ini mencatat seluruh rekam jejak keputusan secara kronologis per babak:</p>
+<ul class="academic-list">
+<li>Kartu teknik apa yang dimainkan dan berapa poin progres/pemahaman yang dihasilkan.</li>
+<li>Kapan aksi istirahat diambil dan perubahan stat yang terjadi.</li>
+<li>Pilihan event kampus apa yang diambil beserta dampaknya.</li>
+<li>Notifikasi munculnya tugas baru atau perubahan kondisi mental karakter.</li>
+</ul>
+<h3 class="h3-section">11.4 Deck Viewer (Pelacak Tumpukan Kartu Lengkap)</h3>
+<p class="academic-p">Pemain dapat membuka <strong>Deck Viewer Modal</strong> kapan saja untuk memeriksa status seluruh kartu yang dimilikinya:</p>
+<ul class="academic-list">
+<li><strong>Tumpukan Tarik (Draw Pile):</strong> Kartu-kartu yang masih mengantre untuk ditarik di babak-babak selanjutnya.</li>
+<li><strong>Tumpukan Buang (Discard Pile):</strong> Kartu-kartu yang sudah dimainkan dan akan dikocok kembali saat tumpukan tarik habis.</li>
+<li><strong>Tumpukan Hangus (Exhaust Pile):</strong> Kartu-kartu sekali pakai yang telah keluar dari putaran permainan semester ini.</li>
+</ul>
+<h3 class="h3-section">11.5 Galeri Ending & Arsip Riwayat Semester (Archive Gallery)</h3>
+<p class="academic-p">Diakses melalui Menu Utama atau Layar Ending:</p>
+<ul class="academic-list">
+<li><strong>Galeri 10 Ending:</strong> Kartu koleksi visual untuk 10 ending. Ending yang belum pernah diraih pemain akan terkunci dengan siluet gembok misterius.</li>
+<li><strong>Arsip Run Selesai:</strong> Rekap riwayat semester yang pernah diselesaikan pemain di masa lalu, memuat tanggal main, karakter yang digunakan, perolehan IPK akhir, skor akhir, dan profil evaluasi MAPS-15.</li>
+<li><strong>Tombol Reset Arsip (Fasilitator):</strong> Fitur khusus fasilitator pelatihan untuk membersihkan data sesi saat berganti kelompok peserta pelatihan.</li>
+</ul>
+<h3 class="h3-section">11.6 Tombol Pintasan Keyboard (Hotkeys & Accessibility)</h3>
+<p class="academic-p">Untuk mempercepat navigasi dan kenyamanan bermain layaknya software produktivitas:</p>
+<ul class="academic-list">
+<li><strong>Tombol <code class="inline-code">[Tab]</code>:</strong> Membuka atau menutup <em>Academic Sidebar & Transkrip KHS</em> secara instan.</li>
+<li><strong>Tombol <code class="inline-code">[Esc]</code>:</strong> Membuka atau menutup <em>Pause Menu</em> (Menu Jeda).</li>
+<li><strong>Tombol <code class="inline-code">[Space]</code> / <code class="inline-code">[Enter]</code>:</strong> Menjalankan tombol aksi utama (<em>Kerjakan!</em>) saat kartu dan tugas telah dipilih.</li>
+</ul>
+<hr class="divider">
+<h1 class="h1-title">BAB 12: PANDUAN STRATEGI & ANALISIS REGULASI DIRI MAHASISWA</h1>
+<h3 class="h3-section">12.1 Strategi Berdasarkan Chapter</h3>
+<h4 class="h4-subsection">1. Chapter 1: Orientasi (Cycle 1 s.d. 4) — <em>Pondasi Pemahaman & Anti-Drag</em></h4>
+<ul class="academic-list">
+<li><strong>Hindari Unstarted Task Drag:</strong> Jangan biarkan tugas baru berdiam diri di progres 0% lebih dari 3 babak. Begitu tugas muncul, segera sentuh minimal satu kali menggunakan kartu berbiaya ringan (<em>Pomodoro</em> atau <em>The 10-Minute Rule</em>) agar tidak memicu penalti Beban Inisiasi.</li>
+<li><strong>Hadiri Kuliah Tatap Muka:</strong> Di chapter awal, menghadiri kuliah adalah sumber poin pemahaman termurah. Bangun <em>Shared Course Pool</em> hingga mencapai minimal 30–40 poin di setiap mata kuliah.</li>
+</ul>
+<h4 class="h4-subsection">2. Chapter 2: Midterm (Cycle 5 s.d. 8) — <em>Manajemen Beban & Draft Pertama</em></h4>
+<ul class="academic-list">
+<li><strong>Kendalikan Beban Mental:</strong> Di chapter ini, tugas skala Sedang dan Besar mulai berdatangan. Jaga agar total beban tugas aktif tidak melampaui angka 6. Segera kumpulkan tugas-tugas kecil yang sudah selesai untuk mengosongkan ruang beban mental.</li>
+<li><strong>Pilih Kartu Perencanaan saat Drafting:</strong> Di akhir Cycle 4, prioritaskan memilih kartu yang memiliki efek pemecah beban atau mitigasi stres (misal: <em>Task Chunking</em>, <em>WOOP Framework</em>, atau <em>Matriks Eisenhower</em>).</li>
+</ul>
+<h4 class="h4-subsection">3. Chapter 3: Peak (Cycle 9 s.d. 12) — <em>Pemicuan The Zone & Cicil Skripsi</em></h4>
+<ul class="academic-list">
+<li><strong>Nyalakan The Zone:</strong> Upayakan menjaga Joy ≥ 8 dan Stres ≤ 3 di sore hari. Saat <em>The Zone</em> aktif di malam hari, kamu akan mendapatkan bonus progres +4 dan diskon energi -1⚡ per kartu.</li>
+<li><strong>Mulai Cicil Tugas Akhir:</strong> Tugas Akhir memiliki target 100 poin progres. Mulailah mencicil minimal 10–15 poin per hari agar tidak menumpuk di chapter akhir.</li>
+</ul>
+<h4 class="h4-subsection">4. Chapter 4: Finale (Cycle 13 s.d. 16) — <em>Kalkulasi Kelulusan & Clutch Submit</em></h4>
+<ul class="academic-list">
+<li><strong>Evaluasi Ambang 85%:</strong> Jika di Cycle 15 progres Tugas Akhirmu baru mencapai 85% dan sisa energimu menipis, jangan memaksakan mengejar 100% jika itu berisiko memicu <em>Burnout</em> (Stres 10). Gunakan <em>The 85% Rule (Clutch Submit)</em> untuk mengunci kelulusan.</li>
+<li><strong>Amankan Mata Kuliah Bernilai Rendah:</strong> Periksa KHS via tombol <code class="inline-code">[Tab]</code>. Jika ada mata kuliah yang nilai sementaranya masih C- atau D, segera mainkan kartu pemahaman di mata kuliah tersebut untuk mendongkrak IPK di atas 2.00.</li>
+</ul>
+<hr class="divider">
+<h3 class="h3-section">12.2 Manajemen Kartu Teknik Berdasarkan 4 Arketipe Prokrastinasi</h3>
+<p class="academic-p">Berdasarkan data riset psikologi MAPS-15, mahasiswa cenderung tergolong ke dalam 4 arketipe prokrastinasi. Berikut rekomendasi kartu penawarnya di dalam game:</p>
+<p class="academic-p">1. <strong>Arketipe "The Hesitant" (Ragu Memulai / Overthinking):</strong>  </p>
+<ul class="academic-list">
+<li><em>Ciri:</em> Selalu menunda menyentuh tugas baru karena merasa materi terlalu sulit atau takut salah.  </li>
+<li><em>Kartu Kunci:</em> <strong>TEK_08 (The 10-Minute Rule)</strong>, <strong>TEK_31 (5-Second Rule)</strong>, dan <strong>TEK_09 (Eat That Frog!)</strong>.  </li>
+<li><em>Taktik:</em> Paksa diri memulai tugas di babak Pagi dengan komitmen durasi singkat tanpa memikirkan hasil akhir sempurna.</li>
+</ul>
+<p class="academic-p">2. <strong>Arketipe "The Deadliner" (Pencari Sensasi Deadline):</strong>  </p>
+<ul class="academic-list">
+<li><em>Ciri:</em> Baru mulai bekerja saat sisa babak tinggal 1 hari, mengandalkan begadang dan lonjakan adrenalin malam.  </li>
+<li><em>Kartu Kunci:</em> <strong>TEK_02 (Task Chunking)</strong>, <strong>TEK_12 (Time Blocking)</strong>, dan <strong>TEK_28 (Ivy Lee Method)</strong>.  </li>
+<li><em>Taktik:</em> Pecah target tugas besar menjadi 3 bagian kecil sejak hari pertama tugas diterima.</li>
+</ul>
+<p class="academic-p">3. <strong>Arketipe "The Swapper" (Suka Mengalihkan Tugas):</strong>  </p>
+<ul class="academic-list">
+<li><em>Ciri:</em> Sibuk mengerjakan hal-hal remeh (membersihkan meja, membaca novel, merapikan file) untuk menghindari tugas utama yang berbobot besar.  </li>
+<li><em>Kartu Kunci:</em> <strong>TEK_25 (Matriks Eisenhower)</strong>, <strong>TEK_10 (Prinsip Pareto 80/20)</strong>, dan <strong>TEK_11 (The 1-3-5 Rule)</strong>.  </li>
+<li><em>Taktik:</em> Kunci prioritas harian pada tugas berbobot SKS tertinggi sebelum menyentuh tugas lainnya.</li>
+</ul>
+<p class="academic-p">4. <strong>Arketipe "The Strategic" (Regulator Diri Unggul):</strong>  </p>
+<ul class="academic-list">
+<li><em>Ciri:</em> Mampu menyeimbangkan istirahat, belajar, dan mengontrol stres secara konsisten.  </li>
+<li><em>Kartu Kunci:</em> <strong>TEK_13 (WOOP Framework)</strong>, <strong>TEK_01 (Pomodoro Technique)</strong>, dan <strong>TEK_29 (Flow State Sprint)</strong>.  </li>
+<li><em>Taktik:</em> Pertahankan ritme <em>The Zone</em> dan bidik pencapaian <em>Ending 01 (Mahakarya Paripurna - Cum Laude)</em>.</li>
+</ul>
+<hr class="divider">
+<h3 class="h3-section">12.3 Rangkuman Golden Rules Mahasiswa Berprestasi</h3>
+<p class="academic-p">1. <strong>Aturan Presensi:</strong> Jangan pernah bolos kuliah lebih dari 1 kali.</p>
+<p class="academic-p">2. <strong>Aturan Beban Mental:</strong> Jaga total beban mental aktif selalu di bawah 6 poin agar tidur malammu mengurangi stres.</p>
+<p class="academic-p">3. <strong>Aturan Tidur Malam:</strong> Ambil aksi istirahat tidur di babak Malam untuk mendapatkan reset Energi penuh 10/10 di pagi hari.</p>
+<p class="academic-p">4. <strong>Aturan Skripsi (TA):</strong> Selesai lebih baik daripada sempurna (<em>Done is better than perfect</em>). Manfaatkan <em>The 85% Rule</em> jika waktu sudah mendesak.</p>
+<p class="academic-p">5. <strong>Aturan Keseimbangan Jiwa:</strong> IPK 4.00 tidak ada artinya jika berakhir di ranjang rumah sakit akibat <em>Burnout</em>. Jaga Joy tetap menyala!</p>
+<hr class="divider">
+<p class="academic-p"><em>Panduan ini disusun secara komprehensif sebagai buku pegangan resmi pemain, instruktur pelatihan, dan referensi akademik simulasi Jadwal-In!.</em></p>
+  </div>
+</body>
+</html>

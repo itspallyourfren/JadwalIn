@@ -303,15 +303,23 @@ Bersamaan dengan fase drafting di akhir Chapter, pemain juga mendapatkan akses k
 - Membuang kartu berbiaya tinggi atau berefek samping buruk akan meningkatkan probabilitas keluarnya kartu-kartu andalan di tangan.
 - Kuota pemangkasan kartu dibatasi maksimal **1 kartu per transisi Chapter**.
 
-### 5.5 Anatomi Kartu Teknik Belajar
-Setiap kartu teknik belajar memuat atribut-atribut kunci berikut:
-1. **Nama & Identitas Kartu (ID: TEK_01 s.d. TEK_40):** Berakar dari teknik manajemen waktu dan produktivitas nyata di dunia akademis.
-2. **Biaya Energi (⚡):** Jumlah energi yang dikurangi dari stat karakter saat kartu dimainkan (-2⚡ hingga -5⚡).
-3. **Progres Pengerjaan Poin (Hammer):** Poin progres dasar yang ditambahkan ke tugas target.
-4. **Poin Pemahaman (Buku):** Poin wawasan materi yang disalurkan ke mata kuliah tugas tersebut.
-5. **Dampak Stres & Joy:** Nilai penambahan/pengurangan emosi karakter.
-6. **Syarat Waktu (Time Requirement):** Jam berlakunya kartu (`Pagi`, `Siang`, `Sore`, `Malam`, atau `Bebas`). Kartu tidak dapat dimainkan jika babak saat ini tidak memenuhi syarat waktu.
-7. **Efek Khusus & Efek Prioritas:** Atribut unik, seperti penguncian nilai stat (*Priority Effect*), penggandaan progres saat kondisi tertentu, atau pemecahan tugas (*Task Chunking*).
+### 5.5 Anatomi Visual Kartu Teknik Belajar (5 Angka Warna & Panel Inspektor)
+Pada tampilan fisik kartu di dalam game (`public/assets/cards/`), terdapat **5 angka berwarna** tanpa label teks langsung agar ilustrasi kartu tetap bersih. Berikut adalah panduan posisi dan warna tanda angka pada kartu fisik (contoh: *Pomodoro Technique*):
+
+1. **Lingkaran Kiri-Tengah di Garis Penggaris (Angka BIRU, mis. `-3`):**  
+   Menunjukkan **Biaya Energi (`⚡`)** yang dikurangi saat kartu dimainkan (-2 s.d. -5 Energi). Jika Energi karakter kurang dari angka ini, kartu akan meredup dan terkunci.
+2. **Lencana Gerigi Tengah di Garis Penggaris (Angka KUNING, mis. `+1`):**  
+   Menunjukkan dampak perubahan **Joy / Mood (`☺`)** saat kartu dieksekusi.
+3. **Lingkaran Kanan-Tengah di Garis Penggaris (Angka MERAH, mis. `+1`):**  
+   Menunjukkan dampak perubahan **Stres (`!`)** saat kartu dieksekusi.
+4. **Kertas Bergaris Tengah (Judul & Kotak Deskripsi):**  
+   Menampilkan nama kartu teknik serta teks **Efek Khusus** atau **Priority Effect** (misal: *"Menambah +14% Pemahaman saat ini"*).
+5. **Pita Roset Kiri-Bawah (Angka UNGU / PINK, mis. `+4`):**  
+   Menunjukkan tambahan **Poin Pemahaman (`📘`)** yang langsung disalurkan ke mata kuliah dari tugas yang sedang dikerjakan.
+6. **Pita Roset Kanan-Bawah (Angka HIJAU, mis. `+9`):**  
+   Menunjukkan tambahan **Progres Pengerjaan (`⚒`)** yang langsung menambah bar penyelesaian tugas target di meja belajar.
+7. **Panel Inspektor Kartu (Muncul saat Hover / Klik Kartu):**  
+   Menampilkan informasi pelengkap: tingkat kelangkaan (*Rarity*), **Syarat Jam / Waktu** (`Bebas`, `Pagi`, `Siang`, `Sore`, atau `Malam`), serta penanda kartu **Sekali Pakai (Exhaust)**.
 
 #### Contoh Kartu Teknik Unggulan:
 - **TEK_01 (Pomodoro Technique):** Syarat: Bebas | Biaya: -3⚡ | Progres: +9 | Pemahaman: +4 | Joy: +1 | Stres: +1. Efek: Menambah +14% Pemahaman saat ini.

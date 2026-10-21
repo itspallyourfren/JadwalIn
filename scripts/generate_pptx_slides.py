@@ -1,5 +1,4 @@
 # scripts/generate_pptx_slides.py
-import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -9,580 +8,725 @@ from pptx.enum.shapes import MSO_SHAPE
 PPTX_OUT_LOCAL = "d:/JadwalIn/docs/PANDUAN_PRESENTASI_JADWALIN.pptx"
 PPTX_OUT_DEST = "D:/Documents/JadwalIn Additional/PANDUAN_PRESENTASI_JADWALIN.pptx"
 
-# Palette
-C_DARK_BG = RGBColor(0x2C, 0x1E, 0x14)
-C_LIGHT_BG = RGBColor(0xFA, 0xF6, 0xEE)
-C_CARD_BG = RGBColor(0xFF, 0xFF, 0xFF)
-C_CARD_WARM = RGBColor(0xF4, 0xEC, 0xE1)
-C_SS_BG = RGBColor(0xEF, 0xE7, 0xDA)
-C_SS_BORDER = RGBColor(0xA6, 0x8A, 0x70)
-C_TEXT_DARK = RGBColor(0x2C, 0x1E, 0x14)
-C_TEXT_MUTED = RGBColor(0x6D, 0x50, 0x39)
-C_TEXT_LIGHT = RGBColor(0xFA, 0xF6, 0xEE)
-C_GOLD = RGBColor(0xD9, 0x82, 0x2B)
-C_LINE = RGBColor(0xD4, 0xC3, 0xA3)
+# School Notebook & Stationery Pastel Palette (Warm Cream, Pastel Brown/Tan, Red & Yellow Accents)
+C_PAPER_CREAM = RGBColor(0xFA, 0xF6, 0xEE)
+C_PAPER_WARM = RGBColor(0xF3, 0xEA, 0xDF)
+C_CARD_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+C_BINDER_BROWN = RGBColor(0x5C, 0x3D, 0x24)
+C_INK_DARK = RGBColor(0x3D, 0x26, 0x14)
+C_INK_MUTED = RGBColor(0x6D, 0x50, 0x39)
+C_BORDER_TAN = RGBColor(0xD4, 0xC3, 0xA3)
+
+# Tolerated Pastel Red & Yellow Accents + Card Stat Colors
+C_ACCENT_RED = RGBColor(0xB9, 0x1C, 0x1C)
+C_PASTEL_RED = RGBColor(0xFE, 0xE2, 0xE2)
+C_ACCENT_YELLOW = RGBColor(0xD9, 0x77, 0x06)
+C_PASTEL_YELLOW = RGBColor(0xFE, 0xF3, 0xC7)
+C_STAT_BLUE = RGBColor(0x1D, 0x4E, 0xD8)
+C_STAT_GREEN = RGBColor(0x15, 0x80, 0x3D)
+C_STAT_PURPLE = RGBColor(0x7E, 0x22, 0xCE)
+
+slides_data = [
+    # 1. Cover
+    {
+        "layout": "cover",
+        "kicker": "BUKU CATATAN PANDUAN PESERTA · SIMULASI RPG MAHASISWA",
+        "title": "Selamat Datang di Jadwal-In!",
+        "subtitle": "Simulasi Perjuangan Satu Semester Mahasiswa dari Balik Meja Belajar",
+        "body": "Rasakan serunya mengatur jadwal kuliah, mencicil tugas & skripsi, memilih kartu teknik belajar, serta menjaga kewarasan mental selama 16 Hari penuh!",
+        "asset_note": "[TEMPAT ASET: Masukkan Logo Jadwal-In! & Ilustrasi Meja Belajar di Sini]",
+        "notes": "Slide 1: Sambut peserta dan perkenalkan Jadwal-In! sebagai game simulasi kehidupan kuliah."
+    },
+    # 2. Cerita & Background Game
+    {
+        "layout": "two_col_asset",
+        "badge": "PENGENALAN GAME",
+        "title": "Cerita & Dunia Game: 16 Hari di Meja Belajar",
+        "subtitle": "Bagaimana rasanya menjalani satu semester penuh sebagai mahasiswa?",
+        "points": [
+            "• Peranmu: Kamu berperan sebagai seorang mahasiswa yang baru memulai semester baru dengan berbagai target mata kuliah.",
+            "• Durasi 1 Semester = 16 Hari (Cycle): Terbagi menjadi 4 Chapter (Awal Semester, Tengah Semester/UTS, Minggu Kritis, hingga Minggu Ujian Akhir/UAS).",
+            "• Panggung Meja Belajar: Seluruh aktivitasmu berlangsung dari meja belajar kosan — mulai dari membuka berkas tugas, memilih teknik belajar, berangkat kuliah, hingga memilih cara beristirahat."
+        ],
+        "asset_title": "📸 TEMPAT ASET / SCREENSHOT",
+        "asset_desc": "[Masukkan Background Kamar Kos / Meja Belajar Mahasiswa]",
+        "notes": "Slide 2: Jelaskan latar belakang cerita game tanpa membahas teori psikologi prokrastinasi."
+    },
+    # 3. Tujuan Utama Game
+    {
+        "layout": "two_col_cards",
+        "badge": "MISI UTAMA MAHASISWA",
+        "title": "Tujuan Utama: Apa yang Harus Kamu Capai?",
+        "subtitle": "Empat misi utama agar kamu berhasil lulus wisuda di akhir semester",
+        "left_title": "🎯 Target Kelulusan (Menang)",
+        "left_bg": C_PASTEL_YELLOW,
+        "left_body": "1. Bertahan Hidup 16 Hari:\n   Jalani semester dari Hari ke-1 hingga Hari ke-16 Malam selesai.\n\n2. Tuntaskan Tugas & Skripsi (Tugas Akhir):\n   Selesaikan tugas kuliahmu dan pastikan Tugas Akhir (Skripsi) terkumpul sebelum semester berakhir.\n\n3. Raih IPK Minimal 2.00:\n   Kumpulkan poin pemahaman mata kuliah agar mendapat Nilai Huruf terbaik (A s.d. C).",
+        "right_title": "⚠️ Bahaya Drop Out (Jangan Sampai Kalah!)",
+        "right_bg": C_PASTEL_RED,
+        "right_body": "1. Jangan Burnout Total:\n   Jangan biarkan Stres mentok di angka 10 selama 3 babak berturut-turut.\n\n2. Jangan Kehilangan Semangat (Apatis):\n   Jangan biarkan Joy menyentuh angka 0 selama 4 babak berturut-turut.\n\n3. Jangan Bolos Kuliah >= 2 Kali:\n   Jatah bolos kuliah maksimal hanya 1x se-semester!",
+        "notes": "Slide 3: Tekankan 3 syarat lulus dan 3 larangan utama agar peserta tahu tujuan bermain."
+    },
+    # 4. Karakter 1: Raden
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 1 / 6",
+        "name": "Raden — Sang Social Butterfly",
+        "meta": "Fakultas Ilmu Komunikasi (Humas) · MBTI: ENFJ · Beban: 20 SKS",
+        "stats": "⚡ Energi Awal: 9/10   |   ★ Joy Awal: 6/10   |   ⚠ Stres Awal: 0/10   |   Skripsi: Hari 8–9",
+        "story": "Mahasiswa humas yang supel, aktif di kampus, dan mudah bergaul. Raden paling bersemangat dan mudah menyerap wawasan baru saat berkumpul dan ngobrol santai bareng teman-temannya.",
+        "plus": "(+) Kelebihan (Social Butterfly): Aksi istirahat 'Nongkrong' atau 'Nongkrong Kemaleman' memberikan bonus ekstra +2 Joy dan +7 Poin Pemahaman mata kuliah acak.",
+        "minus": "(-) Kelemahan: Cepat lelah jika belajar sendirian di larut malam — memainkan kartu teknik apa pun di babak Malam memakan ekstra +1 Energi.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Raden (CHR-01) di Sini]",
+        "notes": "Slide 4: Perkenalkan Raden, cocok untuk peserta yang suka main aman dengan Joy tinggi lewat nongkrong."
+    },
+    # 5. Karakter 2: Nirmala
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 2 / 6",
+        "name": "Nirmala — Sang Nocturnal Muse",
+        "meta": "Fakultas Ilmu Budaya (Sastra Indonesia) · MBTI: INFP · Beban: 21 SKS",
+        "stats": "⚡ Energi Awal: 7/10   |   ★ Joy Awal: 5/10   |   ⚠ Stres Awal: 1/10   |   Skripsi: Hari 9–12",
+        "story": "Mahasiswa sastra yang puitis dan kontemplatif. Nirmala baru menemukan fokus dan inspirasi terbaiknya saat suasana malam sudah hening, namun selalu mengantuk di pagi hari.",
+        "plus": "(+) Kelebihan (Nocturnal Muse): Belajar di babak Malam melipatgandakan Pemahaman & Progres Tugas sebesar 1.75x! Punya peluang 15% memicu buff 'In A Mood' (+15% output).",
+        "minus": "(-) Kelemahan: Lesu di pagi & siang — di babak Pagi kartu tangan berkurang 1 (sisa 2 kartu) & pemulihan istirahat pagi dipotong 50%. Pemahaman babak Siang -10%.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Nirmala (CHR-02) di Sini]",
+        "notes": "Slide 5: Perkenalkan Nirmala, spesialis kebut malam hari (Night Owl)."
+    },
+    # 6. Karakter 3: Celyn
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 3 / 6",
+        "name": "Celyn — Sang Perfectionist Touch",
+        "meta": "Fakultas Seni Rupa & Desain (DKV) · MBTI: ISFP · Beban: 22 SKS",
+        "stats": "⚡ Energi Awal: 9/10   |   ★ Joy Awal: 5/10   |   ⚠ Stres Awal: 3/10   |   Skripsi: Hari 5–8",
+        "story": "Desainer visual perfeksionis yang menuntut estetika sempurna di setiap karyanya. Ia rela bekerja ekstra demi nilai terbaik, tapi mudah tertekan oleh ekspektasinya sendiri.",
+        "plus": "(+) Kelebihan (Perfectionist Touch): Progres tugas bisa dikerjakan melampaui 100% hingga 120% (Overcap). Tugas yang mencapai 120% dijamin mendapat Nilai A mutlak!",
+        "minus": "(-) Kelemahan: Mudah stres saat mengebut — Stres bertambah +1 tiap memainkan kartu berprogres dasar di atas 10, dan progres pengerjaan Skripsi berkurang 5%.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Celyn (CHR-03) di Sini]",
+        "notes": "Slide 6: Perkenalkan Celyn, karakter pengincar nilai A mutlak lewat mekanik overcap 120%."
+    },
+    # 7. Karakter 4: Fabian
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 4 / 6",
+        "name": "Fabian — Sang Pragmatic Hustler",
+        "meta": "Fakultas Ekonomi & Bisnis (Manajemen Keuangan) · MBTI: ENTJ · Beban: 24 SKS",
+        "stats": "⚡ Energi Awal: 10/10  |   ★ Joy Awal: 4/10   |   ⚠ Stres Awal: 1/10   |   Skripsi: Hari 5–8",
+        "story": "Mahasiswa manajemen yang ambisius dan penuh perhitungan. Selain mengambil beban SKS tertinggi (24 SKS), ia juga menjalankan proyek sampingan yang menguntungkan.",
+        "plus": "(+) Kelebihan (Pragmatic Hustler): Memulai dengan 8 kartu deck termasuk kartu eksklusif 'Side Hustle' (memberi bonus stat merata atau peluang 0.5% Joki Tugas langsung A-!).",
+        "minus": "(-) Kelemahan: Tubuh bisa tumbang — jika dalam 1 hari penuh (4 babak) tidak melakukan istirahat sama sekali, Energi di pagi hari berikutnya berkurang -2 poin.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Fabian (CHR-04) di Sini]",
+        "notes": "Slide 7: Perkenalkan Fabian, mahasiswa 24 SKS dengan kartu eksklusif Side Hustle."
+    },
+    # 8. Karakter 5: Divan
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 5 / 6",
+        "name": "Divan — Sang Reflective Learner",
+        "meta": "FKIP (Pendidikan Bahasa Inggris) · MBTI: ESFJ · Beban: 21 SKS",
+        "stats": "⚡ Energi Awal: 8/10   |   ★ Joy Awal: 7/10   |   ⚠ Stres Awal: 0/10   |   Skripsi: Hari 8–9",
+        "story": "Calon pendidik yang tenang dan reflektif. Divan sangat cepat menyerap ilmu baru lewat kegiatan santai yang berwawasan, namun kurang efektif jika dipaksa mengebut tugas tanpa konsep.",
+        "plus": "(+) Kelebihan (Reflective Learner): Poin Pemahaman dari aksi istirahat berwawasan (Podcast / Baca Novel) naik 2.5x lipat (+150%), dan semua aksi istirahat memberi bonus +2 Energi.",
+        "minus": "(-) Kelemahan: Kurang cocok kebut buta — kartu teknik yang hanya memberi progres pengerjaan tanpa poin pemahaman mengalami pengurangan progres -15%.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Divan (CHR-05) di Sini]",
+        "notes": "Slide 8: Perkenalkan Divan, karakter seimbang yang sangat kuat saat istirahat sambil belajar."
+    },
+    # 9. Karakter 6: Sheva
+    {
+        "layout": "character",
+        "badge": "PROFIL KARAKTER 6 / 6",
+        "name": "Sheva — Sang Deep Architect",
+        "meta": "FMIPA (Ilmu Komputasi / Informatika) · MBTI: INTJ · Beban: 23 SKS",
+        "stats": "⚡ Energi Awal: 8/10   |   ★ Joy Awal: 5/10   |   ⚠ Stres Awal: 2/10   |   Skripsi: Hari 9–12",
+        "story": "Mahasiswa informatika bertipe arsitek analitis. Ia tidak suka basa-basi nongkrong, namun begitu memasuki kondisi fokus mendalam (The Zone), produktivitasnya tak tertandingi.",
+        "plus": "(+) Kelebihan (Deep Architect): Saat buff 'The Zone' aktif, efisiensi progres tugas melonjak +30% dan diskon biaya energi -2⚡! Semua progres tugas skala Kecil juga naik +10%.",
+        "minus": "(-) Kelemahan: Introvert sejati — aksi istirahat 'Nongkrong' justru mengurangi -1 Energi, namun 'Tidur Kebablasan' malah memberinya +3 Joy.",
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Karakter Sheva (CHR-06) di Sini]",
+        "notes": "Slide 9: Perkenalkan Sheva, karakter analitis yang mengandalkan kombo buff The Zone."
+    },
+    # 10. Bedah Kartu 1: Simbol & Warna 5 Angka di Kartu Fisik
+    {
+        "layout": "card_anatomy",
+        "badge": "BEDAH KARTU TEKNIK (1 / 2)",
+        "title": "Cara Membaca Simbol & Angka di Kartu Teknik",
+        "subtitle": "Setiap kartu teknik belajar memiliki 5 angka berwarna dan kotak catatan efek di tengahnya",
+        "items": [
+            ("1. Lingkaran Kiri Tengah (Angka BIRU)", "Menunjukkan biaya atau perubahan ENERGI (contoh: -3 berarti membutuhkan 3 Energi).", C_STAT_BLUE),
+            ("2. Lencana Tengah Penggaris (Angka KUNING)", "Menunjukkan perubahan JOY / Mood saat kartu dimainkan (contoh: +1 berarti menambah 1 Joy).", C_ACCENT_YELLOW),
+            ("3. Lingkaran Kanan Tengah (Angka MERAH)", "Menunjukkan perubahan STRES (contoh: +1 berarti menambah 1 Stres, angka minus mengurangi Stres).", C_ACCENT_RED),
+            ("4. Kertas Bergaris di Tengah Kartu", "Menampilkan Nama Teknik Belajar serta deskripsi Efek Khusus / kombo dari kartu tersebut.", C_INK_DARK),
+            ("5. Pita Roset Kiri Bawah (Angka PINK/UNGU)", "Jumlah tambahan POIN PEMAHAMAN ke mata kuliah tugas yang dipilih (contoh: +4 pt).", C_STAT_PURPLE),
+            ("6. Pita Roset Kanan Bawah (Angka HIJAU)", "Jumlah tambahan PROGRES PENGERJAAN dasar ke tugas yang dipilih (contoh: +9 pt).", C_STAT_GREEN)
+        ],
+        "asset_desc": "[TEMPAT ASET: Masukkan Gambar Kartu Teknik Fisik (misal: Pomodoro TEK_01) di Sini]",
+        "notes": "Slide 10: Sangat penting! Tunjukkan posisi ke-5 angka warna di gambar kartu agar peserta langsung paham."
+    },
+    # 11. Bedah Kartu 2: Panel Inspektur & Istirahat Cepat
+    {
+        "layout": "two_col_asset",
+        "badge": "BEDAH KARTU TEKNIK (2 / 2)",
+        "title": "Panel Inspektur Kartu & Aksi Istirahat Cepat",
+        "subtitle": "Memeriksa syarat waktu kartu dan memilih cara rehat saat energi menipis",
+        "points": [
+            "• Panel Inspektur Kartu (Muncul Saat Kartu Diklik):\n  Menampilkan informasi lengkap kartu: Tingkat Kelangkaan (Rarity), Syarat Babak Waktu (Bebas / khusus Pagi, Siang, Sore, atau Malam), dan status Exhaust (sekali pakai).",
+            "• Tombol Rehat Cepat (Istirahat):\n  Jika energi habis atau stres tinggi, klik tombol Istirahat untuk memilih kegiatan rehat:",
+            "• Istirahat Positif: Power Nap (+5⚡, -3 Stres, kuat di Siang), Tidur Nyenyak (+10⚡ penuh, kuat di Malam), Nongkrong (+6 Joy), Podcast (+6 Pemahaman acak).",
+            "• Awas Istirahat Berisiko: Doomscrolling (-2⚡, +4 Stres, fokus turun 20%) & Tidur Kebablasan (terlewat 1 babak berikutnya!)."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Panel Inspektur Kartu & Pilihan Modal Istirahat Cepat]",
+        "notes": "Slide 11: Jelaskan syarat jam kartu (tidak semua kartu bisa dipakai di sembarang waktu) dan opsi istirahat."
+    },
+    # 12. Tutorial 1: Menu Utama & Pilih Karakter
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (1 / 11)",
+        "title": "Memulai Permainan & Memilih Karakter",
+        "subtitle": "Langkah pertama saat membuka Jadwal-In! di browser",
+        "points": [
+            "• 1. Layar Menu Utama:\n  Klik tombol 'Mulai Semester Baru' untuk memulai permainan baru, atau 'Cara Bermain' jika ingin mengintip rangkuman panduan di dalam game.",
+            "• 2. Memilih Karakter Mahasiswa:\n  Klik salah satu dari 6 foto karakter untuk membaca berkas profilnya, melihat daftar mata kuliah semester, total SKS, serta kelebihan/kelemahan karakter.",
+            "• 3. Masuk ke Semester:\n  Setelah menentukan karakter pilihanmu, tekan tombol 'Mulai Kuliah' untuk masuk ke Hari ke-1 Babak Pagi!"
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Layar Menu Utama (PG-01) & Pemilihan Karakter (PG-02)]",
+        "notes": "Slide 12: Pandu peserta cara memulai game dari halaman awal hingga memilih karakter."
+    },
+    # 13. Tutorial 2: Mengenal Meja Belajar (Layout Gameplay)
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (2 / 11)",
+        "title": "Mengenal Meja Belajar (Layar Utama Game)",
+        "subtitle": "Empat bagian utama di layar permainan yang perlu kamu perhatikan",
+        "points": [
+            "• 1. Bilah Atas (HUD Atas): Menampilkan Avatar Karakter, Buff/Debuff aktif, Kalender Hari & Babak Waktu, serta 4 Bar Kondisi (Energi, Joy, Stres, dan Beban Mental).",
+            "• 2. Area Tengah (Meja Belajar): Menampilkan maksimal 3 Kartu Tugas yang sedang kamu sematkan (Pin) di meja untuk dikerjakan.",
+            "• 3. Area Bawah (Kartu & Tombol Aksi): Menampilkan 3 Kartu Teknik di tanganmu, tombol Reroll, tombol Rehat Cepat, dan tombol 'Kerjakan!'.",
+            "• 4. Side Dock Kanan: 5 tombol cepat untuk membuka Dossier [TAB], Deck [D], Log [L], Bantuan [H], dan Jeda [ESC]."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Full Layar Gameplay (PG-03) Meja Belajar 16:9]",
+        "notes": "Slide 13: Tunjukkan letak HUD atas, tugas di tengah, kartu di bawah, dan dock di kanan."
+    },
+    # 14. Tutorial 3: Siklus 4 Babak & Pergantian Hari
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (3 / 11)",
+        "title": "Siklus 4 Babak Waktu & Pergantian Hari",
+        "subtitle": "Bagaimana waktu berjalan setiap hari dan rahasia memulihkan Energi penuh",
+        "points": [
+            "• 4 Babak per Hari: Setiap hari terdiri dari babak Pagi ➔ Siang ➔ Sore ➔ Malam. Setiap kamu mengeksekusi 1 kartu atau istirahat, waktu bergeser 1 babak.",
+            "• Transisi Ganti Hari (Malam ke Pagi): Saat babak Malam selesai, hari berganti ke Pagi berikutnya dan Energi pulih otomatis +3 poin (Joy turun -1).",
+            "• Rahasia Tidur Malam: Jika di babak Malam kamu memilih istirahat tidur ('Tidur Nyenyak' atau 'Power Nap'), Energimu keesokan paginya langsung pulih PENUH 10/10!",
+            "• Kuota Reroll Harian: Kamu punya jatah 2x Reroll per hari untuk mengocok ulang 3 kartu di tanganmu."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Indikator Kalender Hari & Babak Pagi/Siang/Sore/Malam]",
+        "notes": "Slide 14: Tekankan tips tidur di babak Malam supaya peserta tidak kehabisan energi di hari berikutnya."
+    },
+    # 15. Tutorial 4: Mengelola 3 Stat Vital & Beban Mental
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (4 / 11)",
+        "title": "Mengelola 3 Stat Vital & Beban Mental",
+        "subtitle": "Jaga semangatmu agar mendapat bonus nilai dan hindari kelebihan beban tugas!",
+        "points": [
+            "• ⚡ Energi (0–10): Bahan bakar bermain kartu & kuliah. Pulihkan dengan Rehat/Tidur.",
+            "• ★ Joy (0–10): Jika Joy > 7, kamu mendapat Confidence Boost (otomatis mengulang undian jika dapat nilai buruk!). Jangan biarkan Joy = 0 selama 4 babak (DO Apatis).",
+            "• ⚠ Stres (0–10): Jika Stres >= 8, kecepatan progres tugas turun ke 0.75x. Jangan biarkan Stres = 10 selama 3 babak (DO Burnout). Tips: Jika Joy >= 8 & Stres <= 3, kamu masuk mode 'The Zone' (+4 progres & hemat 1⚡)!",
+            "• 🧠 Beban Mental (Maksimal Aman: 6): Dihitung dari total tugas yang masih aktif (Kecil=1, Sedang=2, Besar=3, Skripsi=4). Segera selesaikan tugas agar beban tidak lewat dari 6!"
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Bar Energi, Joy, Stres, dan Beban Mental]",
+        "notes": "Slide 15: Jelaskan bonus The Zone / Confidence Boost dan bahaya Beban Mental di atas 6."
+    },
+    # 16. Tutorial 5: Dossier Akademik [TAB] & Pin 3 Tugas
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (5 / 11)",
+        "title": "Dossier Akademik [TAB] & Pin 3 Tugas ke Meja",
+        "subtitle": "Cara memilih dan menyematkan tugas prioritas ke atas meja belajarmu",
+        "points": [
+            "• Membuka Dossier Akademik: Klik tombol DOSSIER di kanan layar atau tekan tombol [TAB] di keyboard kapan saja.",
+            "• Isi Buku Dossier: Menampilkan daftar seluruh mata kuliah, bobot SKS, tabungan Poin Pemahaman per matkul, estimasi IPK, dan daftar seluruh tugas yang masuk.",
+            "• Sistem 3 Slot Pin Meja: Meja belajarmu menampung maksimal 3 tugas sekaligus. Klik tombol '+ Pin ke Meja' di dalam Dossier untuk menaruh tugas ke meja agar bisa dikerjakan!",
+            "• Tips Prioritas: Pasang tugas yang sisa waktu babaknya paling mendesak atau yang mata kuliahnya sudah punya pemahaman tinggi."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Dossier Akademik (PG-04) & Tombol + Pin ke Meja]",
+        "notes": "Slide 16: Jelaskan bahwa tugas baru harus di-Pin ke meja (maks 3 slot) supaya bisa dikerjakan."
+    },
+    # 17. Tutorial 6: Eksekusi Kartu & Poin Pemahaman Matkul
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (6 / 11)",
+        "title": "Cara Mengerjakan Tugas & Fungsi Pemahaman",
+        "subtitle": "3 langkah memainkan kartu dan bagaimana Poin Pemahaman menentukan Nilai Hurufmu",
+        "points": [
+            "• 3 Langkah Mengeksekusi Kartu:\n  (1) Klik Kartu Teknik di tangan ➔ (2) Klik Tugas sasaran di meja ➔ (3) Klik tombol 'Kerjakan!'.",
+            "• Fungsi Ganda Poin Pemahaman Matkul (0–120 pt):\n  1. Mempercepat Progres Tugas: Semakin tinggi pemahaman suatu matkul, progres tugas matkul itu naik makin cepat (hingga 2.0x lipat saat pemahaman 100 pt!).\n  2. Menentukan Nilai Huruf (A s.d. E): Saat tugas selesai dan dikumpulkan, Nilai Huruf diundi berdasarkan tinggi rendahnya pemahaman matkul tersebut (91–120 pt = peluang besar Nilai A!)."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Pemilihan Kartu + Target Tugas + Tombol Kerjakan!]",
+        "notes": "Slide 17: Tekankan bahwa menabung Poin Pemahaman dulu akan membuat pengerjaan tugas jauh lebih cepat dan nilainya bagus."
+    },
+    # 18. Tutorial 7: Mengumpulkan Tugas & The 85% Clutch Rule
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (7 / 11)",
+        "title": "Mengumpulkan Tugas & Aturan 85% Clutch Skripsi",
+        "subtitle": "Jangan biarkan tugas kedaluwarsa, dan gunakan opsi penyelamat di akhir semester!",
+        "points": [
+            "• Awas Batas Waktu (Lifespan Babak): Setiap tugas memiliki sisa babak aktif. Jika sisa babak habis sebelum tugas dikumpulkan, tugas menjadi Kedaluwarsa (Expired) dan mendapat nilai buruk!",
+            "• Kumpulkan Tugas Reguler (100%): Saat progres tugas mencapai 100%, segera klik tombol 'Kumpulkan' untuk mengunci Nilai Huruf dan mengurangi Beban Mentalmu.",
+            "• Aturan Darurat 'The 85% Clutch Rule' (Khusus Skripsi / Tugas Akhir): Di akhir semester (Chapter 4), jika waktu hampir habis dan progres Skripsimu sudah mencapai minimal 85%, kamu bisa menekan tombol '85% Clutch Kumpul' untuk lulus darurat (nilai Skripsi turun 1 tingkat)!"
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Pop-up Kumpulkan Tugas 100% & Tombol 85% Clutch]",
+        "notes": "Slide 18: Jelaskan mekanik penyelamat 85% Clutch khusus untuk Tugas Akhir (Skripsi)."
+    },
+    # 19. Tutorial 8: Jadwal Kuliah Wajib vs Risiko Bolos
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (8 / 11)",
+        "title": "Jadwal Kuliah Wajib: Masuk Kelas vs Bolos",
+        "subtitle": "Sumber pemahaman terbesar sekaligus jebakan Drop Out paling mematikan!",
+        "points": [
+            "• Pengumuman Jadwal Kuliah: Muncul otomatis di babak dan hari tertentu sesuai jadwal kuliah karaktermu.",
+            "• Pilihan 1 — Masuk Kuliah (Sangat Disarankan): Membayar -3 Energi, -2 Joy, dan +1 Stres, tetapi kamu langsung mendapatkan +15 Poin Pemahaman pada mata kuliah tersebut!",
+            "• Pilihan 2 — Bolos Kuliah: Kamu mendapat +2 Joy dan bebas memakai babak itu untuk tidur atau mengebut tugas.",
+            "• ⚠️ PERINGATAN KERAS PRESENSI: Toleransi bolos kuliah hanya MAKSIMAL 1 KALI se-semester! Jika kamu bolos untuk ke-2 kalinya, kamu langsung terkena DROP OUT (DO Presensi)!"
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Banner Jadwal Kuliah Wajib (PG-08)]",
+        "notes": "Slide 19: Ingatkan peserta baik-baik bahwa bolos kuliah ke-2 kali langsung membuat Game Over."
+    },
+    # 20. Tutorial 9: Kejadian Kampus (Campus Event)
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (9 / 11)",
+        "title": "Menghadapi Kejadian Kampus (Campus Event)",
+        "subtitle": "Berbagai kejutan kehidupan mahasiswa yang menguji pengambilan keputusanmu",
+        "points": [
+            "• Kejutan Harian Kampus: Di sela-sela babak, akan muncul pop-up peristiwa tak terduga (seperti ajakan nongkrong teman, wifi kosan mati, acara kepanitiaan, atau laptop error).",
+            "• Membaca Petunjuk Pilihan: Setiap opsi keputusan menampilkan petunjuk ikon aspek yang terpengaruh (apakah berdampak pada Stamina/Energi, Mood/Joy, atau Akademik).",
+            "• Sesuaikan dengan Kondisimu: Pilih tindakan dengan bijak sesuai sisa energi dan kondisi stresmu saat itu!",
+            "• Tameng Kartu Khusus: Kartu seperti WOOP Framework, Premortem Analysis, dan Flow State bisa melindungi statmu dari dampak buruk event."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Modal Kejadian Kampus / Campus Event (PG-07)]",
+        "notes": "Slide 20: Jelaskan cara merespons pop-up event kampus yang muncul secara acak."
+    },
+    # 21. Tutorial 10: Drafting Kartu, Thinning & Side Dock
+    {
+        "layout": "two_col_asset",
+        "badge": "TUTORIAL BERMAIN (10 / 11)",
+        "title": "Upgrade Deck (Draft & Thinning) & Fitur Bantuan",
+        "subtitle": "Cara memperkuat koleksi kartu teknikmu seiring berjalannya semester",
+        "points": [
+            "• Drafting Kartu Baru (Setiap Hari Genap H-2, 4, 6...): Kamu berhak memilih 1 kartu teknik baru dari 3 pilihan yang ditawarkan untuk dimasukkan ke dalam deckmu.",
+            "• Deck Thinning / Buang Kartu (Setiap Akhir Chapter H-4, 8, 12): Kamu boleh membuang 1 kartu yang paling jarang dipakai agar kartu-kartu terbaikmu lebih sering muncul di tangan!",
+            "• 5 Pintasan Side Dock Kanan:\n  - DOSSIER [TAB]: Transkrip nilai & Pin tugas\n  - DECK [D]: Cek sisa kartu di tumpukan tarik & buang\n  - LOG [L]: Catatan riwayat aksi  |  BANTUAN [H] & JEDA [ESC]: Petunjuk & atur musik."
+        ],
+        "asset_title": "📸 TEMPAT SCREENSHOT",
+        "asset_desc": "[Masukkan Screenshot Modal Card Draft (PG-05), Thinning (PG-06) & Side Dock]",
+        "notes": "Slide 21: Jelaskan cara meracik deck lewat Drafting tiap 2 hari dan Thinning tiap akhir chapter."
+    },
+    # 22. Penutup: Syarat Lulus Wisuda vs 4 Kondisi DO
+    {
+        "layout": "two_col_cards",
+        "badge": "TUTORIAL BERMAIN (11 / 11) · PENUTUP",
+        "title": "Ringkasan Akhir: Lulus Wisuda vs Drop Out!",
+        "subtitle": "Tentukan kisah akhir semestermu dan raih predikat kelulusan terbaik!",
+        "left_title": "🎓 Syarat Mutlak Lulus & 10 Variasi Ending",
+        "left_bg": C_PASTEL_YELLOW,
+        "left_body": "• 3 Syarat Lulus Semester:\n  1. Bertahan sampai Hari ke-16 Malam berakhir.\n  2. Tugas Akhir (Skripsi) sudah dikumpulkan (100% tuntas atau minimal >= 85% Clutch).\n  3. IPK Akhir minimal mencapai 2.00.\n\n• 10 Variasi Ending Mahasiswa (Rank S s.d. F):\n  Nasib akhir kelulusanmu berbeda-beda tergantung setinggi apa IPK-mu dan sebagus apa kamu menjaga kebahagiaan (Joy) serta ketenangan pikiran (Stres)!",
+        "right_title": "🚫 4 Penyebab Gagal Kuliah (Game Over)",
+        "right_bg": C_PASTEL_RED,
+        "right_body": "1. Tumbang Burnout:\n   Stres mencapai 10 selama 3 babak berturut-turut.\n\n2. Drop Out Apatis:\n   Joy menyentuh 0 selama 4 babak berturut-turut.\n\n3. Terjegal Presensi:\n   Bolos kuliah wajib sebanyak 2 kali.\n\n4. Skripsi Menggantung:\n   Hari ke-16 habis tapi Skripsi masih di bawah 85%.",
+        "notes": "Slide 22: Slide penutup sebelum peserta mulai bermain. Beri semangat untuk meraih Ending terbaik!"
+    }
+]
+
+
+def add_notebook_header(slide, badge_text, title_text, subtitle_text):
+    # Top binder strip
+    strip = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(0.14))
+    strip.fill.solid()
+    strip.fill.fore_color.rgb = C_BINDER_BROWN
+    strip.line.fill.background()
+
+    # Sticky note badge
+    badge = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(0.32), Inches(3.2), Inches(0.32))
+    badge.fill.solid()
+    badge.fill.fore_color.rgb = C_PASTEL_YELLOW
+    badge.line.color.rgb = C_ACCENT_YELLOW
+    badge.line.width = Pt(1)
+    tf_b = badge.text_frame
+    p_b = tf_b.paragraphs[0]
+    p_b.alignment = PP_ALIGN.CENTER
+    r_b = p_b.add_run()
+    r_b.text = badge_text
+    r_b.font.name = "Arial"
+    r_b.font.size = Pt(9.5)
+    r_b.font.bold = True
+    r_b.font.color.rgb = C_INK_DARK
+
+    # Title
+    tx_t = slide.shapes.add_textbox(Inches(0.7), Inches(0.68), Inches(11.9), Inches(0.55))
+    tf_t = tx_t.text_frame
+    p_t = tf_t.paragraphs[0]
+    r_t = p_t.add_run()
+    r_t.text = title_text
+    r_t.font.name = "Arial"
+    r_t.font.size = Pt(22)
+    r_t.font.bold = True
+    r_t.font.color.rgb = C_INK_DARK
+
+    # Subtitle
+    tx_s = slide.shapes.add_textbox(Inches(0.7), Inches(1.18), Inches(11.9), Inches(0.38))
+    tf_s = tx_s.text_frame
+    p_s = tf_s.paragraphs[0]
+    r_s = p_s.add_run()
+    r_s.text = subtitle_text
+    r_s.font.name = "Arial"
+    r_s.font.size = Pt(12)
+    r_s.font.color.rgb = C_INK_MUTED
+
+    # Notebook rule line
+    line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.7), Inches(1.58), Inches(11.933), Inches(0.03))
+    line.fill.solid()
+    line.fill.fore_color.rgb = C_BORDER_TAN
+    line.line.fill.background()
+
 
 def create_presentation():
     prs = Presentation()
-    # 16:9 Widescreen: 13.333 x 7.5 inches
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank_layout = prs.slide_layouts[6]
 
-    # Import slides definitions from node script or define data
-    # We will build all 25 slides systematically!
-
-    slides_data = [
-        # Slide 1: Cover
-        {
-            "theme": "dark",
-            "kicker": "BUKU PETUNJUK UTAMA MAHASISWA — END TO END (A TO Z)",
-            "title": "JADWAL-IN!",
-            "subtitle": "Panduan Lengkap Permainan RPG Simulasi Mahasiswa & Roguelike Deckbuilding Akademik",
-            "body": "Pedoman Komprehensif Seluruh Aspek Permainan:\nDari Membuka Game, Memilih Karakter, Mengelola Kartu Teknik & Beban Mental,\nMenghadapi Kejadian Kampus, hingga Lulus Kuliah & Evaluasi MAPS-15.",
-            "author": "Tim Pengembang Jadwal-In! · FIP UPI Psikologi 2026",
-            "notes": "Slide 1: Pembuka presentasi. Jelaskan bahwa dokumen dan slide ini adalah panduan komprehensif dari membuka game hingga wisuda/evaluasi akhir."
-        },
-        # Slide 2: Konsep Dasar
-        {
-            "theme": "light_2col",
-            "title": "Konsep Dasar & Premis Permainan",
-            "subtitle": "Simulasi Dinamika Kehidupan Mahasiswa dalam Menghadapi Deadline dan Kesehatan Mental",
-            "col1_title": "Apa Itu Jadwal-In!?",
-            "col1_body": "• Genre: Roguelike Deckbuilding + RPG Simulasi Akademik.\n• Premis: Pemain menjalani 1 semester penuh (16 Hari / 64 Babak Keputusan).\n• Inti Permainan: Memainkan kartu teknik belajar, kuliah, mengelola energi, meredam stres, dan menuntaskan skripsi (Tugas Akhir).\n• Gaya Visual: School Utility & Student Notebook (kertas memo padat, binder, tinta akademik, tanpa efek neon/glassmorphism).",
-            "col2_title": "Tujuan & Kondisi Kemenangan",
-            "col2_body": "• Syarat Kemenangan (Victory):\n  1. Menyelesaikan Tugas Akhir (Skripsi) minimal 85% atau 100%.\n  2. Mempertahankan IPK akhir minimal 2.00.\n• Kondisi Kegagalan Fatal (Defeat):\n  1. Burnout Total: Stres 10 selama 3 babak berturut-turut.\n  2. Apathy Drop-Out: Joy 0 selama 4-5 babak berturut-turut.\n  3. Terjegal Presensi: Bolos kuliah tatap muka >= 2 kali.\n  4. Skripsi Menggantung: Semester usai namun progres TA < 85%.",
-            "notes": "Slide 2: Konsep dasar dan tujuan game. Tekankan pentingnya keseimbangan antara IPK tinggi dan kesehatan mental."
-        },
-        # Slide 3: Struktur Waktu
-        {
-            "theme": "light_2col",
-            "title": "Struktur Waktu: 16 Cycle & 4 Chapter",
-            "subtitle": "Kalender Semester Terbagi Secara Berimbang ke Dalam 64 Babak Keputusan",
-            "col1_title": "Pembagian 4 Chapter Akademik",
-            "col1_body": "• Chapter 1: Orientasi (Cycle 1 s.d. 4)\n  Pondasi pemahaman matkul & tugas skala kecil/sedang.\n• Chapter 2: Midterm / UTS (Cycle 5 s.d. 8)\n  Ujian tengah semester, beban tugas meningkat, drafting kartu perdana.\n• Chapter 3: Peak / Masa Kritis (Cycle 9 s.d. 12)\n  Tugas Akhir (skripsi) mulai muncul di meja belajar.\n• Chapter 4: Finale / UAS & Deadline (Cycle 13 s.d. 16)\n  Klimaks pengerjaan skripsi, kalkulasi submit darurat, dan evaluasi KHS.",
-            "col2_title": "4 Babak Waktu per Hari (Cycle)",
-            "col2_body": "1. Pagi (07.00 - 11.00):\n   Stamina segar, ideal untuk kartu inisiasi cepat & kuliah pagi.\n2. Siang (11.00 - 15.00):\n   Jam kuliah utama kampus, energi mulai terkuras.\n3. Sore (15.00 - 18.00):\n   Waktu transisi, tugas kelompok, atau Power Nap.\n4. Malam (18.00 - 22.00 / Larut):\n   Pilihan: lembur tugas, Night Surge, atau Tidur Nyenyak.",
-            "notes": "Slide 3: Struktur waktu. Jelaskan bagaimana setiap hari memiliki 4 babak dan 1 semester diselesaikan dalam 16 hari."
-        },
-        # Slide 4: Transisi Malam
-        {
-            "theme": "light_2col",
-            "title": "Transisi Pergantian Hari & Beban Mental",
-            "subtitle": "Pengaruh Pengelolaan Tugas Aktif Terhadap Pemulihan Fisik dan Tekanan Stres Malam",
-            "col1_title": "Mekanisme Transisi Malam ke Pagi",
-            "col1_body": "• Pemulihan Energi: +3 Energi masuk di pagi hari berikutnya secara alami.\n• Bonus Tidur Malam: Jika di babak Malam mengambil aksi tidur (Tidur Nyenyak/Nap), Energi pulih PENUH ke 10/10!\n• Pengurangan Joy Pasif: Nilai Joy secara alami berkurang -1 poin akibat kejenuhan rutinitas harian.\n• Reset Kuota Reroll: Kuota kocok ulang kartu tangan kembali menjadi 2x per hari.",
-            "col2_title": "3 Zona Dinamika Stres Malam Hari",
-            "col2_body": "• Zona 1: Terkendali (Beban Mental <= 5)\n  Tugas dikelola rapi -> Stres Berkurang -1 poin saat tidur malam.\n• Zona 2: Waspada (Beban Mental 6 s.d. 7)\n  Batas ambang toleransi -> Stres Netral (Perubahan Stres = 0).\n• Zona 3: Overload / Kelebihan Beban (Beban Mental >= 8)\n  Terlalu banyak tugas menumpuk -> Stres Pasif Bertambah +1 poin!\n*Tips Emas: Segera selesaikan dan kumpulkan tugas kecil untuk menurunkan beban mental!",
-            "notes": "Slide 4: Transisi harian. Jelaskan aturan 3 Zona Beban Mental yang menjadi inti strategi bertahan hidup mahasiswa."
-        },
-        # Slide 5: Vitals
-        {
-            "theme": "light_3col",
-            "title": "Sistem Vitals: Energi, Joy, & Stres",
-            "subtitle": "Tiga Indikator Utama yang Mengatur Batasan Aksi dan Ambang Kritis Mahasiswa (Skala 0-10)",
-            "col1_title": "⚡ Energi (0 - 10)",
-            "col1_body": "• Bahan bakar untuk beraksi.\n• Kartu teknik butuh 2-5⚡.\n• Jika energi habis, kartu tidak dapat dimainkan.\n• Pulihkan lewat aksi istirahat atau tidur malam.",
-            "col2_title": "😊 Joy (0 - 10)",
-            "col2_body": "• Kebahagiaan & motivasi intrinsik.\n• Confidence Boost (Joy >= 8): Mengocok ulang hasil undian nilai terendah!\n• Ambang Bahaya: Joy = 0 selama 4-5 babak memicu kekalahan Apathy Drop-Out.",
-            "col3_title": "🔥 Stres (0 - 10)",
-            "col3_body": "• Tekanan mental & kecemasan.\n• High Stress (Stres >= 8): Efisiensi pengerjaan tugas turun menjadi 0.75x.\n• Ambang Bahaya: Stres = 10 selama 3 babak memicu kekalahan Total Burnout.",
-            "notes": "Slide 5: Vitals utama. Tekankan bahwa mengabaikan Joy atau membiarkan Stres 10 akan langsung berakibat fatal."
-        },
-        # Slide 6: Karakter Part 1
-        {
-            "theme": "light_3col",
-            "title": "Karakter Mahasiswa (1): Raden, Nirmala, Celyn",
-            "subtitle": "Profil, Jurusan, Kepribadian MBTI, dan Trait Psikologis Unik",
-            "col1_title": "Raden (CHR-01)",
-            "col1_body": "• Humas (FIKOM) · ENFJ · 20 SKS\n• Awal: 9⚡ · 6 Joy · 0 Stres\n• Trait: Social Butterfly\n• (+) Nongkrong memberi bonus +2 Joy & +7 Pemahaman acak.\n• (-) Konsumsi energi +1⚡ lebih boros saat belajar di babak Malam.",
-            "col2_title": "Nirmala (CHR-02)",
-            "col2_body": "• Sastra (FIB) · INFP · 21 SKS\n• Awal: 7⚡ · 5 Joy · 1 Stres\n• Trait: Nocturnal Muse\n• (+) Babak Malam melipatgandakan progres & pemahaman 1.75x!\n• (-) Babak Pagi kartu sisa 2 dan pemulihan istirahat dipotong 50%.",
-            "col3_title": "Celyn (CHR-03)",
-            "col3_body": "• DKV (FSRD) · ISFP · 22 SKS\n• Awal: 9⚡ · 5 Joy · 3 Stres\n• Trait: Perfectionist Touch\n• (+) Progres tugas bisa tembus 120% (Jaminan Nilai A Mutlak).\n• (-) Stres +1 tiap main kartu progres besar; efisiensi Tugas Akhir -5%.",
-            "notes": "Slide 6: Karakter bagian 1. Jelaskan Raden (sosial), Nirmala (malam), dan Celyn (perfeksionis)."
-        },
-        # Slide 7: Karakter Part 2
-        {
-            "theme": "light_3col",
-            "title": "Karakter Mahasiswa (2): Fabian, Divan, Sheva",
-            "subtitle": "Profil, Jurusan, Kepribadian MBTI, dan Trait Psikologis Unik",
-            "col1_title": "Fabian (CHR-04)",
-            "col1_body": "• Manajemen (FEB) · ENTJ · 24 SKS\n• Awal: 10⚡ · 4 Joy · 1 Stres\n• Trait: Pragmatic Hustler\n• (+) Starter deck 8 kartu (Side Hustle: kans joki tugas A- & bonus stat).\n• (-) Jika 1 hari penuh tidak istirahat sama sekali, pagi -2 Energi.",
-            "col2_title": "Divan (CHR-05)",
-            "col2_body": "• Pend. B. Inggris · ESFJ · 21 SKS\n• Awal: 8⚡ · 7 Joy · 0 Stres\n• Trait: Reflective Learner\n• (+) Pemahaman dari istirahat naik 2.5x dan semua istirahat +2⚡.\n• (-) Kartu progres murni tanpa pemahaman dipotong -15% efisiensi.",
-            "col3_title": "Sheva (CHR-06)",
-            "col3_body": "• Informatika · INTJ · 23 SKS\n• Awal: 8⚡ · 5 Joy · 2 Stres\n• Trait: Deep Architect\n• (+) Saat The Zone aktif: efisiensi +30% & diskon konsumsi -2⚡.\n• (-) Nongkrong mengurangi -1⚡; tugas kecil +10% progres pengerjaan.",
-            "notes": "Slide 7: Karakter bagian 2. Jelaskan Fabian (hustler), Divan (reflektif), dan Sheva (arsitek analitis)."
-        },
-        # Slide 8: Main Menu PG-01
-        {
-            "theme": "light_with_ss",
-            "title": "Layar Menu Utama (PG-01: Main Menu)",
-            "subtitle": "Titik Masuk Utama Pemain ke Dalam Pengalaman Belajar Jadwal-In!",
-            "explanation": "• Mulai Semester Baru: Memulai run dari pemilihan 6 karakter.\n• Lanjut Semester: Melanjutkan run aktif yang tersimpan otomatis di browser.\n• Cara Bermain: Pilihan panduan teks cepat atau masuk Mode Tutorial Driver.js.\n• Galeri Ending & Arsip: Memeriksa 10 koleksi kartu ending dan catatan semester lalu.\n• Pengaturan Audio: Mengatur volume suara dan memilih 4 varian preset musik ambience.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Layar Menu Utama (PG-01) di Sini]",
-            "ss_sub": "Tangkapan layar halaman depan game menampilkan meja belajar kayu, buku catatan, dan 5 tombol menu utama.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 8: Menu utama. Beri tahu audiens bahwa screenshot PG-01 dapat dipasang di kotak kanan."
-        },
-        # Slide 9: Character Select PG-02
-        {
-            "theme": "light_with_ss",
-            "title": "Layar Pemilihan Karakter (PG-02)",
-            "subtitle": "Menentukan Gaya Bermain, Beban SKS, dan Strategi Menghadapi Semester",
-            "explanation": "• Katalog 6 Mahasiswa: Klik salah satu kartu karakter untuk melihat lembar berkas akademiknya.\n• Lembar Bio Dossier: Menampilkan MBTI, jurusan, beban total SKS (20-24 SKS), dan stat awal.\n• Analisis Trait: Membaca kekuatan unik dan kelemahan karakter secara mendalam.\n• Jadwal Skripsi: Mengetahui timing munculnya Tugas Akhir (Midterm atau Peak).\n• Konfirmasi: Klik tombol emas 'Pilih Karakter & Masuk Semester' untuk memulai hari pertama.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Layar Pemilihan Karakter (PG-02) di Sini]",
-            "ss_sub": "Tangkapan layar layar pemilihan 6 karakter, lembar bio dossier mahasiswa, dan rincian daftar mata kuliah.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 9: Layar pemilihan karakter. Jelaskan perbedaan beban SKS dan pengaruh trait terhadap gaya bermain."
-        },
-        # Slide 10: Gameplay PG-03
-        {
-            "theme": "light_with_ss",
-            "title": "Panggung Utama Permainan (PG-03: Gameplay)",
-            "subtitle": "Tata Letak Panggung Tetap 16:9 Meja Belajar Mahasiswa Tanpa Scroll Halaman",
-            "explanation": "• HUD Bilah Atas: Kalender (Cycle & Babak), Bar Vitals (⚡, Joy, Stres), dan Gauge Beban Mental (maks 6).\n• Area Tengah: Tray Kondisi aktif (The Zone/High Stress) dan Daftar Tugas Aktif dengan status progres.\n• Area Bawah: Kipas 3 kartu tangan, Inspektur Kartu, tombol Istirahat Cepat, Reroll, dan tombol 'Kerjakan!'.\n• Dock Samping Kanan: Tab cepat Action Log, Deck Tracker, dan tombol shortcut [Tab] Transkrip KHS.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Panggung Gameplay (PG-03) di Sini]",
-            "ss_sub": "Tangkapan layar antarmuka gameplay utuh: HUD atas, tugas di tengah, kartu di bawah, dan dock kanan.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 10: Gameplay utama. Jelaskan anatomi tata letak panggung 16:9 yang menyerupai meja belajar nyata."
-        },
-        # Slide 11: Kartu Teknik
-        {
-            "theme": "light_2col",
-            "title": "Mekanika Kartu Teknik & Siklus Deck",
-            "subtitle": "Bagaimana Kartu Ditarik, Dikelola, dan Dimainkan untuk Menyelesaikan Tugas",
-            "col1_title": "Siklus Penarikan Kartu (Deck Cycle)",
-            "col1_body": "• Starter Deck: Memulai dengan 7 kartu teknik dasar (8 kartu untuk Fabian).\n• Draw Hand: Menarik 3 kartu secara otomatis di awal setiap babak.\n• Reroll Kuota: 2x kesempatan mengocok ulang 3 kartu tangan per Cycle.\n• Reshuffle Otomatis: Saat Draw Pile kosong, kartu di Discard Pile otomatis dikocok kembali secara deterministik.",
-            "col2_title": "Anatomi & Atribut Kartu Teknik",
-            "col2_body": "• Biaya Energi (⚡): Mengurangi stamina karakter (-2⚡ hingga -5⚡).\n• Progres Pengerjaan: Poin yang disalurkan ke tugas target.\n• Poin Pemahaman: Wawasan materi yang masuk ke Shared Course Pool.\n• Syarat Waktu: Jam berlakunya kartu (Pagi, Siang, Sore, Malam, atau Bebas).\n• Efek Prioritas: Mengunci stat karakter dan kebal terhadap penalti lain pada babak tersebut (mis. Temptation Bundling).",
-            "notes": "Slide 11: Sistem kartu teknik. Tekankan pentingnya memperhatikan syarat waktu dan biaya energi pada kartu."
-        },
-        # Slide 12: Quick Rest
-        {
-            "theme": "light_with_ss",
-            "title": "Aksi Istirahat Cepat (Quick Rest Modal)",
-            "subtitle": "Solusi Pemulihan Stamina Saat Kehabisan Energi atau Mengalami Kejenuhan Mental",
-            "explanation": "• Pilihan Istirahat Positif:\n  - Power Nap: +5⚡, +2 Joy, -3 Stres (Sangat kuat di babak Siang).\n  - Tidur Nyenyak: +10⚡ (Penuh), +4 Joy, -6 Stres (Efek 1.5x di babak Malam).\n  - Nongkrong: +5⚡, +6 Joy, -5 Stres (Set Joy = 8 jika Joy < 5).\n  - Podcast: +3⚡, +3 Joy, -3 Stres, +6 Pemahaman matkul acak.\n• Jebakan Istirahat Negatif:\n  - Doomscrolling: -2⚡, +4 Stres, efektivitas belajar turun 20%.\n  - Nongkrong Kemaleman: -5⚡, konsumsi energi babak berikutnya 2x lipat!",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Modal Istirahat Cepat di Sini]",
-            "ss_sub": "Tangkapan layar modal istirahat cepat yang menampilkan kartu Power Nap, Nongkrong, dan Tidur Nyenyak.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 12: Istirahat cepat. Ingatkan pemain agar tidak terjebak doomscrolling saat stres."
-        },
-        # Slide 13: Sistem Tugas
-        {
-            "theme": "light_2col",
-            "title": "Sistem Tugas & Shared Course Pool",
-            "subtitle": "Hubungan Antara Pengerjaan Tugas dan Pengumpulan Poin Pemahaman per Mata Kuliah",
-            "col1_title": "4 Skala Tugas & Masa Aktif (Lifespan)",
-            "col1_body": "• Skala Kecil: Target 30 pt · Beban 1 · Batas 20 Babak (5 Hari).\n• Skala Sedang: Target 50 pt · Beban 2 · Batas 28 Babak (7 Hari).\n• Skala Besar: Target 75 pt · Beban 3 · Batas 40 Babak (10 Hari).\n• Tugas Akhir: Target 100 pt · Beban 4 · Berlaku hingga akhir semester.\n*Peringatan: Tugas yang melewati batas waktu akan GUGUR (EXPIRED) dan bernilai E!",
-            "col2_title": "Shared Course Pool & Multiplier",
-            "col2_body": "• Wadah Pemahaman Bersama (0 - 120 pt):\n  Poin pemahaman dikumpulkan per mata kuliah, bukan per lembar tugas.\n• Multiplier Kecepatan Pengerjaan:\n  - Pemahaman 0-30 pt: 1.0x kecepatan standar.\n  - Pemahaman 31-70 pt: 1.35x lebih cepat.\n  - Pemahaman 71-100 pt: 1.70x lebih cepat.\n  - Pemahaman 101-120 pt: 2.0x (Puncak Produktivitas)!",
-            "notes": "Slide 13: Sistem tugas dan pemahaman. Jelaskan konsep Shared Course Pool di mana rajin kuliah mempercepat nugas."
-        },
-        # Slide 14: The 85% Rule
-        {
-            "theme": "light_with_ss",
-            "title": "Penyerahan Tugas: Normal vs The 85% Rule",
-            "subtitle": "Strategi Mengumpulkan Tugas Tuntas 100% atau Mengambil Opsi Kompromi Cepat",
-            "explanation": "• Normal Submit (Progres 100%):\n  - Tugas diserahkan dalam kondisi paripurna.\n  - Nilai huruf diundi murni dari pemahaman mata kuliah di Shared Course Pool.\n  - Membuka peluang predikat nilai A dan A-.\n• The 85% Rule / Clutch Submit (Khusus Tugas Akhir):\n  - Aktif di Chapter 4 (Cycle 13-16) jika progres skripsi minimal 85%.\n  - Opsi penyelamat kelulusan saat waktu semester sudah sangat kritis.\n  - Penalti: Nilai akhir skripsi diturunkan 1 tier (misal A menjadi B+).\n  - Prinsip Mahasiswa: 'Done is better than perfect!'",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Pop-up Penyerahan Tugas di Sini]",
-            "ss_sub": "Tangkapan layar pop-up konfirmasi pengumpulan tugas lengkap dengan tombol Submit 100% dan The 85% Rule.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 14: Penyerahan tugas. Tekankan bahwa The 85% Rule adalah penyelamat kelulusan yang sah."
-        },
-        # Slide 15: Lecture Banner
-        {
-            "theme": "light_with_ss",
-            "title": "Perkuliahan & Presensi (PG-08: Lecture Banner)",
-            "subtitle": "Menghadiri Kuliah untuk Poin Pemahaman Tinggi vs Bahaya Drop Out Presensi",
-            "explanation": "• Spanduk Perkuliahan (Lecture Banner):\n  - Muncul di babak tertentu memberitahukan kelas tatap muka.\n  - Menghadiri kelas butuh 2⚡ dan memberi +10 s.d. +15 poin pemahaman seketika!\n• Menimbang Keputusan Bolos:\n  - Pemain bisa bolos untuk memakai babak tersebut tidur atau mengejar deadline tugas lain.\n• Toleransi Presensi Sangat Ketat:\n  - Toleransi bolos kampus hanya MAKSIMAL 1 KALI.\n  - Bolos kedua kalinya (>= 2x bolos) langsung memicu Drop Out Presensi (END_09)!",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Spanduk Perkuliahan di Sini]",
-            "ss_sub": "Tangkapan layar banner perkuliahan emas di atas layar yang menampilkan info kelas dan tombol hadir/bolos.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 15: Kuliah dan presensi. Ingatkan aturan mutlak: jangan pernah bolos kuliah lebih dari 1 kali."
-        },
-        # Slide 16: Campus Event
-        {
-            "theme": "light_with_ss",
-            "title": "Event Kampus Dinamis & Perisai Mental (PG-07)",
-            "subtitle": "Ujian Regulasi Diri Melalui Pilihan Buta Kualitatif dan Mitigasi Distraksi",
-            "explanation": "• Dilema Nyata Mahasiswa: Ajakan nongkrong kawan lama, wifi mati, tawaran panitia BEM, godaan belanja, laptop error.\n• Sistem Pilihan Buta (Covert Blind Choice): Angka pasti stat disembunyikan; hanya memuat indikator kualitatif (⚡, Mood, Akademik) agar pemain memilih sesuai regulasi dirinya.\n• Perisai Regulasi Diri:\n  - WOOP Framework (TEK_13): Menahan lonjakan stres event maksimal menjadi +1.\n  - Premortem Analysis (TEK_14): Mencegah kehilangan stamina akibat insiden tak terduga.\n  - Flow State (TEK_29): Kebal terhadap distraksi sosial.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Modal Kejadian Kampus di Sini]",
-            "ss_sub": "Tangkapan layar modal event kampus dengan narasi cerita, badge ikon kualitatif, dan 2-3 tombol pilihan.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 16: Event kampus. Jelaskan bahwa event ini melatih ketegasan mahasiswa dalam mengelola prioritas."
-        },
-        # Slide 17: Draft & Thinning
-        {
-            "theme": "light_with_ss",
-            "title": "Transisi Chapter: Card Draft & Thinning",
-            "subtitle": "Memperkuat dan Merampingkan Deck di Akhir Chapter 1, Chapter 2, dan Chapter 3",
-            "explanation": "• Card Drafting (PG-05):\n  - Sistem menyajikan 3 kartu teknik baru secara acak.\n  - Pemain memilih 1 kartu untuk memperkuat strategi belajar ke depan.\n  - Prioritaskan kartu yang menutup kelemahan karakter (misal kartu penurun stres atau inisiasi).\n• Deck Thinning (PG-06):\n  - Pemain dapat memilih 1 kartu yang membebani untuk dihapus permanen dari deck.\n  - Membuang kartu berbiaya tinggi membuat kartu-kartu unggulan lebih sering ditarik ke tangan.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Modal Card Drafting di Sini]",
-            "ss_sub": "Tangkapan layar modal draft kartu menampilkan 3 kartu teknik besar beserta tombol pilih kartu.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 17: Transisi chapter. Jelaskan manfaat merampingkan deck (deck thinning) untuk efisiensi penarikan kartu."
-        },
-        # Slide 18: Sidebar KHS
-        {
-            "theme": "light_with_ss",
-            "title": "Sidebar Akademik & Transkrip KHS (PG-04)",
-            "subtitle": "Akses Cepat Meninjau Nilai Sementara, SKS, dan Progres Skripsi Kapan Saja via [Tab]",
-            "explanation": "• Navigasi Praktis: Tekan tombol [Tab] pada keyboard kapan saja untuk membuka/menutup laci transkrip.\n• Informasi yang Ditampilkan:\n  - Indeks Prestasi Kumulatif (IPK) sementara.\n  - Rincian seluruh mata kuliah semester ini beserta bobot SKS.\n  - Poin pemahaman materi yang telah terkumpul (0-120 pt) per mata kuliah.\n  - Estimasi nilai huruf sementara (A s.d. E).\n  - Bar pelacak progres penyelesaian Tugas Akhir (skripsi).",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Drawer Sidebar Akademik di Sini]",
-            "ss_sub": "Tangkapan layar drawer transkrip nilai akademik dari sisi kanan layar lengkap dengan tabel KHS.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 18: Sidebar KHS. Ajarkan pemain untuk rutin mengecek nilai via shortcut [Tab]."
-        },
-        # Slide 19: Tutorial 8 Langkah
-        {
-            "theme": "light_with_ss",
-            "title": "Tutorial Interaktif: Tur UI 8 Langkah",
-            "subtitle": "Sorotan Terpandu Menggunakan Driver.js Bertema Lembaran Kertas Mahasiswa",
-            "explanation": "• 8 Langkah Pengenalan Antarmuka:\n  1. Vitals Bar (#tutorial-vitals): Bar Energi, Joy, Stres, dan Beban Mental.\n  2. Kalender Semester (#tutorial-cycle-phase): Hari 1-16 dan 4 Babak Waktu.\n  3. Tugas Aktif (#tutorial-active-tasks): Memilih tugas sasaran belajar.\n  4. Tangan Kartu (#tutorial-hand-cards): 3 kartu teknik yang ditarik.\n  5. Inspektur Kartu (#tutorial-card-inspector): Rincian biaya & efek kartu.\n  6. Aksi Cepat (#tutorial-quick-actions): Tombol Istirahat Cepat & Reroll.\n  7. Tombol Eksekusi (#tutorial-execute-button): Tombol 'Kerjakan!'.\n  8. Edge Dock (#tutorial-edge-dock): Deck tracker, log aksi, dan KHS [Tab].",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Popover Tur Tutorial Driver.js di Sini]",
-            "ss_sub": "Tangkapan layar salah satu langkah popover tutorial Driver.js dengan bingkai sorotan dan tombol Lanjut.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 19: Tur tutorial. Jelaskan 8 langkah orientasi awal bagi pemain baru."
-        },
-        # Slide 20: Tutorial Guided Demo
-        {
-            "theme": "light_2col",
-            "title": "Tutorial Interaktif: Praktik Siklus 1 Hari",
-            "subtitle": "Simulasi Terpandu Memainkan Cycle 1 Penuh (Pagi hingga Malam) Sebelum Game Asli",
-            "col1_title": "Misi Praktik 4 Babak Terpandu",
-            "col1_body": "• Pagi: Klik kartu Pomodoro, pilih tugas Rangkuman Jurnal, klik 'Kerjakan!'.\n• Siang: Perhatikan energi yang berkurang; ambil Istirahat Cepat (Power Nap) untuk mengisi ulang stamina.\n• Sore: Mainkan kartu belajar sekali lagi hingga tugas mencapai 100%, lalu klik 'Kumpulkan!'.\n• Malam: Akhiri hari dengan istirahat malam (Tidur Nyenyak) untuk menyambut hari ke-2.",
-            "col2_title": "Sandbox Aman & Penyelesaian",
-            "col2_body": "• Data Asli Aman 100%:\n  Mode tutorial berjalan di memori sandbox terpisah tanpa mengubah save game aktif pemain di localStorage.\n• Tutorial Completion Modal:\n  Menampilkan ucapan selamat dan menyediakan dua opsi navigasi:\n  1. 'Mulai Semester Baru' (langsung ke seleksi karakter).\n  2. 'Kembali ke Menu Utama'.",
-            "notes": "Slide 20: Guided demo cycle 1. Tekankan bahwa mode tutorial memberi pengalaman nyata tanpa risiko."
-        },
-        # Slide 21: 6 Victory Endings
-        {
-            "theme": "light_3col",
-            "title": "Evaluasi Akhir: 6 Ending Kemenangan",
-            "subtitle": "Predikat Kelulusan Mahasiswa Berdasarkan Capaian IPK Akhir dan Keseimbangan Batin",
-            "col1_title": "END_01: Golden Graduate",
-            "col1_body": "• Tier S (Cum Laude)\n• Tugas Akhir Tuntas (100%)\n• IPK >= 3.51 · Joy >= 7 · Stres <= 4\n• Lulus sempurna dengan tubuh bugar dan jiwa bahagia!",
-            "col2_title": "END_02: Hollow Achiever",
-            "col2_body": "• Tier A (Kemenangan Hampa)\n• Tugas Akhir Tuntas (100%) · IPK >= 3.51\n• Krisis batin: Joy <= 3 ATAU Stres >= 8\n• IPK tinggi dibayar dengan separuh jiwa yang hancur.",
-            "col3_title": "END_03: Balanced Journey",
-            "col3_body": "• Tier A (Harmoni Kehidupan)\n• Tugas Akhir Tuntas (100%)\n• IPK 3.00 - 3.50 · Joy >= 6 · Stres <= 7\n• Nilai sangat baik dengan persahabatan & hati yang utuh.\n\n*Ending Lainnya:\nEND_04 (Pragmatic Survivor): IPK 2.76-2.99\nEND_05 (85% Clutch): Lulus darurat skripsi\nEND_06 (Barely Made It): IPK 2.00-2.75",
-            "notes": "Slide 21: Ending kemenangan bagian atas (END_01, END_02, END_03)."
-        },
-        # Slide 22: 4 Defeat Endings
-        {
-            "theme": "light_2col",
-            "title": "Evaluasi Akhir: 4 Ending Kekalahan (Defeat)",
-            "subtitle": "Empat Skenario Kegagalan Fatal yang Wajib Dihindari Sepanjang Semester",
-            "col1_title": "END_07: The Total Burnout (Tier F)",
-            "col1_body": "• Pemicu: Nilai Stres mencapai angka 10 selama 3 babak berturut-turut.\n• Dampak: Karakter tumbang di kamar kos akibat kelelahan ekstrem dan dipaksa istirahat total oleh dokter.",
-            "col2_title": "END_08: The Apathy Drop-Out (Tier F)",
-            "col2_body": "• Pemicu: Nilai Joy berada di angka 0 selama 4 hingga 5 babak berturut-turut.\n• Dampak: Kehilangan motivasi belajar total (mati rasa). Menutup laptop dan membiarkan batas waktu pendaftaran semester terlewat.",
-            "notes": "Slide 22: Ending kekalahan (Burnout, Apathy, Attendance Trap, Unfinished Semester)."
-        },
-        # Slide 23: Layar Ending PG-11
-        {
-            "theme": "light_with_ss",
-            "title": "Layar Ending & Cermin MAPS-15 (PG-11)",
-            "subtitle": "Klimaks Evaluasi Akhir: Piagam Kelulusan, Transkrip KHS, dan Refleksi Regulasi Diri",
-            "explanation": "• Komponen Evaluasi di Layar Hasil Akhir:\n  1. Piagam Gelar Kelulusan: Menampilkan kartu ending, tier kelulusan (S/A/B/C/F), dan kutipan refleksi diri.\n  2. Transkrip KHS Final: Tabel resmi nilai akhir mata kuliah dan angka mutlak IPK kelulusan.\n  3. Cermin Perilaku MAPS-15: Mengukur 3 dimensi (Inisiasi Tugas, Manajemen Waktu, Ketekunan Fokus) lengkap dengan bukti perilaku bermain konkret.\n  4. Kode Telemetri: Kode ringkas terenkripsi untuk disalin ke Google Form evaluasi pelatihan.",
-            "ss_title": "📸 TEMPAT TANGKAPAN LAYAR",
-            "ss_desc": "[CATATAN SCREENSHOT: Masukkan Screenshot Layar Ending (PG-11) di Sini]",
-            "ss_sub": "Tangkapan layar layar ending lengkap dengan piagam kelulusan, transkrip KHS, dan tab cermin MAPS-15.\n(Tip: Hapus kotak teks ini dan tempelkan gambar screenshot in-game)",
-            "notes": "Slide 23: Layar ending PG-11. Tekankan nilai edukatif dari Cermin Perilaku MAPS-15."
-        },
-        # Slide 24: Side Features
-        {
-            "theme": "light_3col",
-            "title": "Fitur Pendukung & Quality of Life (QoL)",
-            "subtitle": "Berbagai Fasilitas Tambahan untuk Kenyamanan dan Kedalaman Pengalaman Bermain",
-            "col1_title": "Web Audio & Preset",
-            "col1_body": "• Audio sintetis prosedural tanpa beban aset berat.\n• 4 Preset Ambience:\n  1. Lo-Fi Cozy Study\n  2. Kafe Kampus Ramai\n  3. Hujan & Perpustakaan\n  4. Hening Malam Kos\n• Fitur Focus Ducking otomatis.",
-            "col2_title": "Dock & Log Pelacak",
-            "col2_body": "• Action Log: Buku harian yang mencatat setiap aksi kartu, istirahat, dan event secara kronologis.\n• Deck Tracker: Memeriksa isi Draw Pile, Discard Pile, dan Exhaust Pile secara langsung.",
-            "col3_title": "Shortcut & Galeri",
-            "col3_body": "• Tombol [Tab]: Akses instan ke Sidebar Transkrip KHS.\n• Tombol [Esc]: Pause Menu.\n• Galeri Ending: Koleksi kartu 10 ending yang pernah diraih.\n• Arsip Run: Rekap riwayat semester lampau.",
-            "notes": "Slide 24: Side features. Jelaskan fitur-fitur QoL seperti preset musik ambience dan shortcut keyboard."
-        },
-        # Slide 25: Closing Rules
-        {
-            "theme": "dark",
-            "kicker": "STRATEGI EMAS KELULUSAN CUM LAUDE",
-            "title": "5 Golden Rules Mahasiswa Berprestasi",
-            "subtitle": "Rangkuman Kunci Menaklukkan Satu Semester Penuh di Jadwal-In!",
-            "body": "1. Presensi Mutlak: Jangan pernah bolos kuliah tatap muka lebih dari 1 kali!\n2. Kendalikan Beban: Jaga Beban Mental selalu <= 6 agar tidur malam mengurangi stres.\n3. Tidur Berkualitas: Ambil istirahat malam agar Energi terisi penuh 10/10 setiap pagi.\n4. Kompromi Skripsi: Done is better than perfect! Pakai The 85% Rule jika waktu kritis.\n5. Rawat Jiwa: IPK 4.00 tidak ada artinya jika berakhir di ranjang rumah sakit akibat Burnout!",
-            "author": "Selamat Belajar & Raih Mahakarya Paripurnamu di Jadwal-In!",
-            "notes": "Slide 25: Rangkuman 5 aturan emas. Tutup presentasi dan buka sesi tanya jawab."
-        }
-    ]
-
-    for s_data in slides_data:
+    for s in slides_data:
         slide = prs.slides.add_slide(blank_layout)
 
-        # Set speaker notes
-        if "notes" in s_data:
-            notes_slide = slide.notes_slide
-            text_frame = notes_slide.notes_text_frame
-            text_frame.text = s_data["notes"]
+        if "notes" in s:
+            slide.notes_slide.notes_text_frame.text = s["notes"]
 
-        if s_data["theme"] == "dark":
-            # Dark Background
-            bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(7.5))
-            bg.fill.solid()
-            bg.fill.fore_color.rgb = C_DARK_BG
-            bg.line.fill.background()
+        # Warm cream notebook background for all slides
+        bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(7.5))
+        bg.fill.solid()
+        bg.fill.fore_color.rgb = C_PAPER_CREAM
+        bg.line.fill.background()
 
-            # Kicker
-            if "kicker" in s_data:
-                tx_k = slide.shapes.add_textbox(Inches(1.0), Inches(0.8), Inches(11.333), Inches(0.5))
-                tf_k = tx_k.text_frame
-                p_k = tf_k.paragraphs[0]
-                p_k.alignment = PP_ALIGN.CENTER
-                r_k = p_k.add_run()
-                r_k.text = s_data["kicker"]
-                r_k.font.name = "Arial"
-                r_k.font.size = Pt(12)
-                r_k.font.bold = True
-                r_k.font.color.rgb = C_GOLD
+        layout = s["layout"]
 
-            # Title
-            tx_t = slide.shapes.add_textbox(Inches(1.0), Inches(1.3), Inches(11.333), Inches(1.2))
-            tf_t = tx_t.text_frame
-            p_t = tf_t.paragraphs[0]
-            p_t.alignment = PP_ALIGN.CENTER
-            r_t = p_t.add_run()
-            r_t.text = s_data["title"]
-            r_t.font.name = "Arial"
-            r_t.font.size = Pt(36)
-            r_t.font.bold = True
-            r_t.font.color.rgb = C_TEXT_LIGHT
+        if layout == "cover":
+            # Binder border card
+            card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(0.7), Inches(11.533), Inches(6.1))
+            card.fill.solid()
+            card.fill.fore_color.rgb = C_CARD_WHITE
+            card.line.color.rgb = C_BINDER_BROWN
+            card.line.width = Pt(2.5)
 
-            # Subtitle
-            tx_s = slide.shapes.add_textbox(Inches(1.5), Inches(2.4), Inches(10.333), Inches(0.8))
-            tf_s = tx_s.text_frame
-            p_s = tf_s.paragraphs[0]
-            p_s.alignment = PP_ALIGN.CENTER
-            r_s = p_s.add_run()
-            r_s.text = s_data["subtitle"]
-            r_s.font.name = "Arial"
-            r_s.font.size = Pt(16)
-            r_s.font.color.rgb = C_LINE
+            # Top sticky tabs (Yellow & Red)
+            tab1 = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.8), Inches(0.45), Inches(1.2), Inches(0.3))
+            tab1.fill.solid()
+            tab1.fill.fore_color.rgb = C_PASTEL_YELLOW
+            tab1.line.color.rgb = C_ACCENT_YELLOW
 
-            # Divider line
-            line_shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.666), Inches(3.3), Inches(2.0), Inches(0.04))
-            line_shape.fill.solid()
-            line_shape.fill.fore_color.rgb = C_GOLD
-            line_shape.line.fill.background()
+            tab2 = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(3.2), Inches(0.45), Inches(1.2), Inches(0.3))
+            tab2.fill.solid()
+            tab2.fill.fore_color.rgb = C_PASTEL_RED
+            tab2.line.color.rgb = C_ACCENT_RED
 
-            # Body text box
-            if "body" in s_data:
-                tx_b = slide.shapes.add_textbox(Inches(2.0), Inches(3.6), Inches(9.333), Inches(2.5))
-                tf_b = tx_b.text_frame
-                tf_b.word_wrap = True
-                p_b = tf_b.paragraphs[0]
-                p_b.alignment = PP_ALIGN.CENTER
-                r_b = p_b.add_run()
-                r_b.text = s_data["body"]
-                r_b.font.name = "Arial"
-                r_b.font.size = Pt(14)
-                r_b.font.color.rgb = C_TEXT_LIGHT
+            tx = slide.shapes.add_textbox(Inches(1.4), Inches(1.1), Inches(10.5), Inches(3.6))
+            tf = tx.text_frame
+            tf.word_wrap = True
 
-            # Author
-            if "author" in s_data:
-                tx_a = slide.shapes.add_textbox(Inches(1.0), Inches(6.5), Inches(11.333), Inches(0.5))
-                tf_a = tx_a.text_frame
-                p_a = tf_a.paragraphs[0]
-                p_a.alignment = PP_ALIGN.CENTER
-                r_a = p_a.add_run()
-                r_a.text = s_data["author"]
-                r_a.font.name = "Arial"
-                r_a.font.size = Pt(12)
-                r_a.font.color.rgb = RGBColor(0xA3, 0x82, 0x62)
+            p0 = tf.paragraphs[0]
+            p0.alignment = PP_ALIGN.CENTER
+            r0 = p0.add_run()
+            r0.text = s["kicker"] + "\n\n"
+            r0.font.name = "Arial"
+            r0.font.size = Pt(11)
+            r0.font.bold = True
+            r0.font.color.rgb = C_ACCENT_RED
 
-        else:
-            # Light Background
-            bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(7.5))
-            bg.fill.solid()
-            bg.fill.fore_color.rgb = C_LIGHT_BG
-            bg.line.fill.background()
+            p1 = tf.add_paragraph()
+            p1.alignment = PP_ALIGN.CENTER
+            r1 = p1.add_run()
+            r1.text = s["title"] + "\n"
+            r1.font.name = "Arial"
+            r1.font.size = Pt(34)
+            r1.font.bold = True
+            r1.font.color.rgb = C_INK_DARK
 
-            # Header Title
-            tx_t = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.733), Inches(0.6))
-            tf_t = tx_t.text_frame
-            p_t = tf_t.paragraphs[0]
-            r_t = p_t.add_run()
-            r_t.text = s_data["title"]
-            r_t.font.name = "Arial"
-            r_t.font.size = Pt(22)
-            r_t.font.bold = True
-            r_t.font.color.rgb = C_TEXT_DARK
+            p2 = tf.add_paragraph()
+            p2.alignment = PP_ALIGN.CENTER
+            r2 = p2.add_run()
+            r2.text = s["subtitle"] + "\n\n"
+            r2.font.name = "Arial"
+            r2.font.size = Pt(15)
+            r2.font.bold = True
+            r2.font.color.rgb = C_ACCENT_YELLOW
 
-            # Header Subtitle
-            tx_s = slide.shapes.add_textbox(Inches(0.8), Inches(0.95), Inches(11.733), Inches(0.4))
-            tf_s = tx_s.text_frame
-            p_s = tf_s.paragraphs[0]
-            r_s = p_s.add_run()
-            r_s.text = s_data["subtitle"]
-            r_s.font.name = "Arial"
-            r_s.font.size = Pt(12.5)
-            r_s.font.color.rgb = C_TEXT_MUTED
+            p3 = tf.add_paragraph()
+            p3.alignment = PP_ALIGN.CENTER
+            r3 = p3.add_run()
+            r3.text = s["body"]
+            r3.font.name = "Arial"
+            r3.font.size = Pt(13)
+            r3.font.color.rgb = C_INK_MUTED
 
-            # Divider line
-            line_shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.4), Inches(11.733), Inches(0.02))
-            line_shape.fill.solid()
-            line_shape.fill.fore_color.rgb = C_LINE
-            line_shape.line.fill.background()
+            # Asset placeholder box at bottom of cover
+            abox = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(2.5), Inches(4.9), Inches(8.333), Inches(1.4))
+            abox.fill.solid()
+            abox.fill.fore_color.rgb = C_PAPER_WARM
+            abox.line.color.rgb = C_ACCENT_YELLOW
+            abox.line.width = Pt(1.5)
+            atf = abox.text_frame
+            atf.word_wrap = True
+            ap = atf.paragraphs[0]
+            ap.alignment = PP_ALIGN.CENTER
+            ar = ap.add_run()
+            ar.text = "📸 " + s["asset_note"]
+            ar.font.name = "Arial"
+            ar.font.size = Pt(12)
+            ar.font.bold = True
+            ar.font.color.rgb = C_INK_DARK
 
-            if s_data["theme"] == "light_2col":
-                col_w = Inches(5.666)
-                col_h = Inches(5.3)
-                col_y = Inches(1.65)
+        elif layout == "two_col_asset":
+            add_notebook_header(slide, s["badge"], s["title"], s["subtitle"])
 
-                # Col 1
-                c1_bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), col_y, col_w, col_h)
-                c1_bg.fill.solid()
-                c1_bg.fill.fore_color.rgb = C_CARD_BG
-                c1_bg.line.color.rgb = C_LINE
+            # Left Notebook Sheet
+            l_card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(1.8), Inches(6.2), Inches(5.2))
+            l_card.fill.solid()
+            l_card.fill.fore_color.rgb = C_CARD_WHITE
+            l_card.line.color.rgb = C_BORDER_TAN
+            l_card.line.width = Pt(1.5)
 
-                c1_tx = slide.shapes.add_textbox(Inches(1.0), col_y + Inches(0.2), col_w - Inches(0.4), col_h - Inches(0.4))
-                c1_tf = c1_tx.text_frame
-                c1_tf.word_wrap = True
-                p1 = c1_tf.paragraphs[0]
-                r1 = p1.add_run()
-                r1.text = s_data["col1_title"] + "\n\n"
-                r1.font.name = "Arial"
-                r1.font.size = Pt(14)
-                r1.font.bold = True
-                r1.font.color.rgb = C_TEXT_DARK
-                r2 = p1.add_run()
-                r2.text = s_data["col1_body"]
-                r2.font.name = "Arial"
-                r2.font.size = Pt(11.5)
-                r2.font.color.rgb = C_TEXT_MUTED
+            l_tx = slide.shapes.add_textbox(Inches(0.95), Inches(2.0), Inches(5.7), Inches(4.8))
+            l_tf = l_tx.text_frame
+            l_tf.word_wrap = True
+            for idx, pt_text in enumerate(s["points"]):
+                p = l_tf.paragraphs[0] if idx == 0 else l_tf.add_paragraph()
+                r = p.add_run()
+                r.text = pt_text + ("\n\n" if idx < len(s["points"]) - 1 else "")
+                r.font.name = "Arial"
+                r.font.size = Pt(12)
+                r.font.color.rgb = C_INK_DARK
 
-                # Col 2
-                c2_bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.866), col_y, col_w, col_h)
-                c2_bg.fill.solid()
-                c2_bg.fill.fore_color.rgb = C_CARD_WARM
-                c2_bg.line.color.rgb = C_LINE
+            # Right Asset / Screenshot Frame
+            r_card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(7.15), Inches(1.8), Inches(5.48), Inches(5.2))
+            r_card.fill.solid()
+            r_card.fill.fore_color.rgb = C_PAPER_WARM
+            r_card.line.color.rgb = C_ACCENT_YELLOW
+            r_card.line.width = Pt(2)
 
-                c2_tx = slide.shapes.add_textbox(Inches(7.066), col_y + Inches(0.2), col_w - Inches(0.4), col_h - Inches(0.4))
-                c2_tf = c2_tx.text_frame
-                c2_tf.word_wrap = True
-                p2 = c2_tf.paragraphs[0]
-                r3 = p2.add_run()
-                r3.text = s_data["col2_title"] + "\n\n"
-                r3.font.name = "Arial"
-                r3.font.size = Pt(14)
-                r3.font.bold = True
-                r3.font.color.rgb = C_TEXT_DARK
-                r4 = p2.add_run()
-                r4.text = s_data["col2_body"]
-                r4.font.name = "Arial"
-                r4.font.size = Pt(11.5)
-                r4.font.color.rgb = C_TEXT_MUTED
+            r_tx = slide.shapes.add_textbox(Inches(7.4), Inches(3.3), Inches(5.0), Inches(2.4))
+            r_tf = r_tx.text_frame
+            r_tf.word_wrap = True
+            p1 = r_tf.paragraphs[0]
+            p1.alignment = PP_ALIGN.CENTER
+            r1 = p1.add_run()
+            r1.text = s["asset_title"] + "\n\n"
+            r1.font.name = "Arial"
+            r1.font.size = Pt(14)
+            r1.font.bold = True
+            r1.font.color.rgb = C_ACCENT_RED
 
-            elif s_data["theme"] == "light_3col":
-                col_w = Inches(3.644)
-                col_h = Inches(5.3)
-                col_y = Inches(1.65)
+            p2 = r_tf.add_paragraph()
+            p2.alignment = PP_ALIGN.CENTER
+            r2 = p2.add_run()
+            r2.text = s["asset_desc"] + "\n\n(Ganti kotak ini dengan gambar/screenshot in-game)"
+            r2.font.name = "Arial"
+            r2.font.size = Pt(11.5)
+            r2.font.bold = True
+            r2.font.color.rgb = C_INK_DARK
 
-                for c_idx in range(3):
-                    c_x = Inches(0.8) + c_idx * Inches(4.044)
-                    c_bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, c_x, col_y, col_w, col_h)
-                    c_bg.fill.solid()
-                    c_bg.fill.fore_color.rgb = C_CARD_BG
-                    c_bg.line.color.rgb = C_LINE
+        elif layout == "two_col_cards":
+            add_notebook_header(slide, s["badge"], s["title"], s["subtitle"])
 
-                    title_key = f"col{c_idx+1}_title"
-                    body_key = f"col{c_idx+1}_body"
+            # Left Card
+            l_card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(1.8), Inches(5.8), Inches(5.2))
+            l_card.fill.solid()
+            l_card.fill.fore_color.rgb = s["left_bg"]
+            l_card.line.color.rgb = C_ACCENT_YELLOW
+            l_card.line.width = Pt(1.5)
 
-                    c_tx = slide.shapes.add_textbox(c_x + Inches(0.2), col_y + Inches(0.2), col_w - Inches(0.4), col_h - Inches(0.4))
-                    c_tf = c_tx.text_frame
-                    c_tf.word_wrap = True
-                    p = c_tf.paragraphs[0]
-                    r_t = p.add_run()
-                    r_t.text = s_data.get(title_key, "") + "\n\n"
-                    r_t.font.name = "Arial"
-                    r_t.font.size = Pt(13)
-                    r_t.font.bold = True
-                    r_t.font.color.rgb = C_TEXT_DARK
-                    r_b = p.add_run()
-                    r_b.text = s_data.get(body_key, "")
-                    r_b.font.name = "Arial"
-                    r_b.font.size = Pt(10.5)
-                    r_b.font.color.rgb = C_TEXT_MUTED
+            l_tx = slide.shapes.add_textbox(Inches(0.95), Inches(2.0), Inches(5.3), Inches(4.8))
+            l_tf = l_tx.text_frame
+            l_tf.word_wrap = True
+            p_lt = l_tf.paragraphs[0]
+            r_lt = p_lt.add_run()
+            r_lt.text = s["left_title"] + "\n\n"
+            r_lt.font.name = "Arial"
+            r_lt.font.size = Pt(15)
+            r_lt.font.bold = True
+            r_lt.font.color.rgb = C_INK_DARK
 
-            elif s_data["theme"] == "light_with_ss":
-                left_w = Inches(5.5)
-                right_w = Inches(5.833)
-                col_y = Inches(1.65)
-                col_h = Inches(5.3)
+            p_lb = l_tf.add_paragraph()
+            r_lb = p_lb.add_run()
+            r_lb.text = s["left_body"]
+            r_lb.font.name = "Arial"
+            r_lb.font.size = Pt(12)
+            r_lb.font.color.rgb = C_INK_DARK
 
-                # Left Text Card
-                l_bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), col_y, left_w, col_h)
-                l_bg.fill.solid()
-                l_bg.fill.fore_color.rgb = C_CARD_BG
-                l_bg.line.color.rgb = C_LINE
+            # Right Card
+            r_card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.8), Inches(1.8), Inches(5.8), Inches(5.2))
+            r_card.fill.solid()
+            r_card.fill.fore_color.rgb = s["right_bg"]
+            r_card.line.color.rgb = C_ACCENT_RED
+            r_card.line.width = Pt(1.5)
 
-                l_tx = slide.shapes.add_textbox(Inches(1.0), col_y + Inches(0.2), left_w - Inches(0.4), col_h - Inches(0.4))
-                l_tf = l_tx.text_frame
-                l_tf.word_wrap = True
-                p_l = l_tf.paragraphs[0]
-                r_l1 = p_l.add_run()
-                r_l1.text = "Poin Kunci & Panduan Layar\n\n"
-                r_l1.font.name = "Arial"
-                r_l1.font.size = Pt(14)
-                r_l1.font.bold = True
-                r_l1.font.color.rgb = C_TEXT_DARK
-                r_l2 = p_l.add_run()
-                r_l2.text = s_data.get("explanation", "")
-                r_l2.font.name = "Arial"
-                r_l2.font.size = Pt(11)
-                r_l2.font.color.rgb = C_TEXT_MUTED
+            r_tx = slide.shapes.add_textbox(Inches(7.05), Inches(2.0), Inches(5.3), Inches(4.8))
+            r_tf = r_tx.text_frame
+            r_tf.word_wrap = True
+            p_rt = r_tf.paragraphs[0]
+            r_rt = p_rt.add_run()
+            r_rt.text = s["right_title"] + "\n\n"
+            r_rt.font.name = "Arial"
+            r_rt.font.size = Pt(15)
+            r_rt.font.bold = True
+            r_rt.font.color.rgb = C_ACCENT_RED
 
-                # Right Screenshot Placeholder Box
-                r_bg = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.7), col_y, right_w, col_h)
-                r_bg.fill.solid()
-                r_bg.fill.fore_color.rgb = C_SS_BG
-                r_bg.line.color.rgb = C_SS_BORDER
-                r_bg.line.width = Pt(2)
+            p_rb = r_tf.add_paragraph()
+            r_rb = p_rb.add_run()
+            r_rb.text = s["right_body"]
+            r_rb.font.name = "Arial"
+            r_rb.font.size = Pt(12)
+            r_rb.font.color.rgb = C_INK_DARK
 
-                r_tx = slide.shapes.add_textbox(Inches(6.9), col_y + Inches(0.8), right_w - Inches(0.4), col_h - Inches(1.6))
-                r_tf = r_tx.text_frame
-                r_tf.word_wrap = True
-                p_r1 = r_tf.paragraphs[0]
-                p_r1.alignment = PP_ALIGN.CENTER
-                r_r1 = p_r1.add_run()
-                r_r1.text = s_data.get("ss_title", "") + "\n\n"
-                r_r1.font.name = "Arial"
-                r_r1.font.size = Pt(14)
-                r_r1.font.bold = True
-                r_r1.font.color.rgb = C_GOLD
+        elif layout == "character":
+            add_notebook_header(slide, s["badge"], s["name"], s["meta"])
 
-                p_r2 = r_tf.add_paragraph()
-                p_r2.alignment = PP_ALIGN.CENTER
-                r_r2 = p_r2.add_run()
-                r_r2.text = s_data.get("ss_desc", "") + "\n\n"
-                r_r2.font.name = "Arial"
-                r_r2.font.size = Pt(11.5)
-                r_r2.font.bold = True
-                r_r2.font.color.rgb = C_TEXT_DARK
+            # Left Character Portrait Box
+            p_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(1.8), Inches(4.1), Inches(5.2))
+            p_box.fill.solid()
+            p_box.fill.fore_color.rgb = C_PAPER_WARM
+            p_box.line.color.rgb = C_ACCENT_YELLOW
+            p_box.line.width = Pt(2)
 
-                p_r3 = r_tf.add_paragraph()
-                p_r3.alignment = PP_ALIGN.CENTER
-                r_r3 = p_r3.add_run()
-                r_r3.text = s_data.get("ss_sub", "")
-                r_r3.font.name = "Arial"
-                r_r3.font.size = Pt(10.5)
-                r_r3.font.italic = True
-                r_r3.font.color.rgb = C_TEXT_MUTED
+            p_tx = slide.shapes.add_textbox(Inches(0.9), Inches(3.4), Inches(3.7), Inches(2.0))
+            p_tf = p_tx.text_frame
+            p_tf.word_wrap = True
+            pp = p_tf.paragraphs[0]
+            pp.alignment = PP_ALIGN.CENTER
+            pr = pp.add_run()
+            pr.text = "👤 FOTO / SPLASH KARAKTER\n\n" + s["asset_desc"]
+            pr.font.name = "Arial"
+            pr.font.size = Pt(12)
+            pr.font.bold = True
+            pr.font.color.rgb = C_INK_DARK
+
+            # Right Dossier Sheet
+            d_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(5.05), Inches(1.8), Inches(7.58), Inches(5.2))
+            d_box.fill.solid()
+            d_box.fill.fore_color.rgb = C_CARD_WHITE
+            d_box.line.color.rgb = C_BORDER_TAN
+            d_box.line.width = Pt(1.5)
+
+            # Stats bar inside dossier
+            s_bar = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(5.3), Inches(2.0), Inches(7.08), Inches(0.55))
+            s_bar.fill.solid()
+            s_bar.fill.fore_color.rgb = C_PASTEL_YELLOW
+            s_bar.line.color.rgb = C_ACCENT_YELLOW
+            stf = s_bar.text_frame
+            sp = stf.paragraphs[0]
+            sp.alignment = PP_ALIGN.CENTER
+            sr = sp.add_run()
+            sr.text = s["stats"]
+            sr.font.name = "Arial"
+            sr.font.size = Pt(10.5)
+            sr.font.bold = True
+            sr.font.color.rgb = C_INK_DARK
+
+            # Story & Traits
+            b_tx = slide.shapes.add_textbox(Inches(5.3), Inches(2.7), Inches(7.08), Inches(4.1))
+            b_tf = b_tx.text_frame
+            b_tf.word_wrap = True
+
+            p_st = b_tf.paragraphs[0]
+            r_st_lbl = p_st.add_run()
+            r_st_lbl.text = "📖 Latar Belakang Mahasiswa:\n"
+            r_st_lbl.font.name = "Arial"
+            r_st_lbl.font.size = Pt(12)
+            r_st_lbl.font.bold = True
+            r_st_lbl.font.color.rgb = C_BINDER_BROWN
+
+            r_st = p_st.add_run()
+            r_st.text = s["story"] + "\n\n"
+            r_st.font.name = "Arial"
+            r_st.font.size = Pt(11.5)
+            r_st.font.color.rgb = C_INK_DARK
+
+            p_pl = b_tf.add_paragraph()
+            r_pl = p_pl.add_run()
+            r_pl.text = s["plus"] + "\n\n"
+            r_pl.font.name = "Arial"
+            r_pl.font.size = Pt(11.5)
+            r_pl.font.bold = True
+            r_pl.font.color.rgb = C_STAT_GREEN
+
+            p_mn = b_tf.add_paragraph()
+            r_mn = p_mn.add_run()
+            r_mn.text = s["minus"]
+            r_mn.font.name = "Arial"
+            r_mn.font.size = Pt(11.5)
+            r_mn.font.bold = True
+            r_mn.font.color.rgb = C_ACCENT_RED
+
+        elif layout == "card_anatomy":
+            add_notebook_header(slide, s["badge"], s["title"], s["subtitle"])
+
+            # Left: Physical Card Image Placeholder
+            c_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.7), Inches(1.8), Inches(4.2), Inches(5.2))
+            c_box.fill.solid()
+            c_box.fill.fore_color.rgb = C_PAPER_WARM
+            c_box.line.color.rgb = C_ACCENT_YELLOW
+            c_box.line.width = Pt(2)
+
+            c_tx = slide.shapes.add_textbox(Inches(0.9), Inches(3.2), Inches(3.8), Inches(2.4))
+            c_tf = c_tx.text_frame
+            c_tf.word_wrap = True
+            cp = c_tf.paragraphs[0]
+            cp.alignment = PP_ALIGN.CENTER
+            cr = cp.add_run()
+            cr.text = "🃏 GAMBAR KARTU FISIK\n\n" + s["asset_desc"]
+            cr.font.name = "Arial"
+            cr.font.size = Pt(12)
+            cr.font.bold = True
+            cr.font.color.rgb = C_INK_DARK
+
+            # Right: 6 Legend Boxes explaining each symbol/color on the card
+            r_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(5.15), Inches(1.8), Inches(7.48), Inches(5.2))
+            r_box.fill.solid()
+            r_box.fill.fore_color.rgb = C_CARD_WHITE
+            r_box.line.color.rgb = C_BORDER_TAN
+            r_box.line.width = Pt(1.5)
+
+            r_tx = slide.shapes.add_textbox(Inches(5.4), Inches(1.95), Inches(7.0), Inches(4.9))
+            r_tf = r_tx.text_frame
+            r_tf.word_wrap = True
+
+            for idx, (head_txt, desc_txt, col_rgb) in enumerate(s["items"]):
+                p = r_tf.paragraphs[0] if idx == 0 else r_tf.add_paragraph()
+                r_h = p.add_run()
+                r_h.text = head_txt + "\n"
+                r_h.font.name = "Arial"
+                r_h.font.size = Pt(11.5)
+                r_h.font.bold = True
+                r_h.font.color.rgb = col_rgb
+
+                r_d = p.add_run()
+                r_d.text = desc_txt + ("\n\n" if idx < len(s["items"]) - 1 else "")
+                r_d.font.name = "Arial"
+                r_d.font.size = Pt(10.5)
+                r_d.font.color.rgb = C_INK_DARK
 
     prs.save(PPTX_OUT_LOCAL)
     prs.save(PPTX_OUT_DEST)
-    print(f"PPTX successfully created at:\n  - {PPTX_OUT_LOCAL}\n  - {PPTX_OUT_DEST}")
+    print(f"Updated 22-Slide Participant PPTX saved to:\n  - {PPTX_OUT_LOCAL}\n  - {PPTX_OUT_DEST}")
 
 if __name__ == "__main__":
     create_presentation()

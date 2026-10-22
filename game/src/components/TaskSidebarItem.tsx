@@ -90,38 +90,36 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   return (
     <div
       onClick={isAvailable ? onSelect : undefined}
-      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${
-        !isAvailable
-          ? 'opacity-70 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
-          : isSelected
+      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${!isAvailable
+        ? 'opacity-70 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
+        : isSelected
           ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)] shadow-xs cursor-pointer'
           : isProgMet || (canClutch && !isCelyn)
-          ? 'bg-emerald-50 border-2 border-emerald-600 cursor-pointer'
-          : 'bg-[var(--color-paper-white)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] cursor-pointer'
-      }`}
+            ? 'bg-emerald-50 border-2 border-emerald-600 cursor-pointer'
+            : 'bg-[var(--color-paper-white)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] cursor-pointer'
+        }`}
     >
       <div className="flex items-center justify-between mb-1.5">
         <span className="font-black text-[var(--color-ink)] text-base truncate max-w-[440px]">
           {task.name}
         </span>
         <span
-          className={`text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded ${
-            isCompleted
-              ? 'text-emerald-800 bg-emerald-100 border border-emerald-300'
-              : isDropped
+          className={`text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded ${isCompleted
+            ? 'text-emerald-800 bg-emerald-100 border border-emerald-300'
+            : isDropped
               ? 'text-rose-800 bg-rose-100 border border-rose-300'
               : task.status === 'ACTIVE'
-              ? (isProgMet ? 'text-emerald-800 bg-emerald-100 border border-emerald-300' : 'text-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30')
-              : 'text-[var(--color-ink-muted)] bg-[var(--color-paper-card)]'
-          }`}
+                ? (isProgMet ? 'text-emerald-800 bg-emerald-100 border border-emerald-300' : 'text-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30')
+                : 'text-[var(--color-ink-muted)] bg-[var(--color-paper-card)]'
+            }`}
         >
           {isCompleted
             ? '✓ DITERIMA'
             : isDropped
-            ? '✕ DITOLAK (INVALID)'
-            : isProgMet
-            ? 'SIAP KUMPUL'
-            : task.status}
+              ? '✕ DITOLAK (INVALID)'
+              : isProgMet
+                ? 'SIAP KUMPUL'
+                : task.status}
         </span>
       </div>
 
@@ -150,9 +148,8 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           </div>
           <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
-              className={`h-full transition-all duration-200 ${
-                isUndMet ? 'bg-emerald-600' : 'bg-blue-600'
-              }`}
+              className={`h-full transition-all duration-200 ${isUndMet ? 'bg-emerald-600' : 'bg-blue-600'
+                }`}
               style={{ width: `${undPct}%` }}
             />
           </div>
@@ -171,13 +168,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           </div>
           <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
-              className={`h-full transition-all duration-200 ${
-                isProgMet
-                  ? 'bg-emerald-600'
-                  : isTA
+              className={`h-full transition-all duration-200 ${isProgMet
+                ? 'bg-emerald-600'
+                : isTA
                   ? 'bg-[var(--color-accent-amber)]'
                   : 'bg-[var(--color-leather-cedar)]'
-              }`}
+                }`}
               style={{ width: `${Math.min(100, progPct)}%` }}
             />
           </div>
@@ -193,11 +189,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               e.stopPropagation();
               onTogglePin();
             }}
-            className={`px-2.5 py-1 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${
-              isPinned
-                ? 'border-[var(--color-accent-amber)] bg-amber-50 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
-                : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
-            }`}
+            className={`px-2.5 py-1 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isPinned
+              ? 'border-[var(--color-accent-amber)] bg-amber-50 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+              : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
+              }`}
             title={isPinned ? 'Klik untuk melepas sematan tugas ini dari HUD meja belajar' : 'Sematkan tugas ini ke HUD meja belajar'}
           >
             {isPinned ? (

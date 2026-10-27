@@ -171,7 +171,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
-    run?.pendingTaskArrival || run?.lastRestResult
+    run?.pendingTaskArrival
   );
   useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;

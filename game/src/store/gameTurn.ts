@@ -1,7 +1,7 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
 import { HAND_SIZE, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
-import type { ActiveRunState, CharacterId, ConditionState, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
+import type { ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
 import { resolveCardPlayed } from '../engine/deck'
 import { clampStat } from '../engine/formula'
@@ -133,6 +133,8 @@ export const applyTechniqueToRun = (
   }
   if (res.consumeIvyLee) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_ivy_lee')
   if (res.consumeInterleaving) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_interleaving')
+  if (res.nextJoy < 9) combinedConditions = combinedConditions.filter((c) => c.key !== 'theZone')
+  else if (!combinedConditions.some((c) => c.key === 'theZone')) combinedConditions.push({ key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 })
 
   // Handle pinned task replacement when task chunking occurs
   let nextPinnedIds = run.pinnedTaskIds ?? []
@@ -160,43 +162,21 @@ export const applyTechniqueToRun = (
   const deltaProgress = []
   if (targetTask && res.progressGain !== 0) {
     const updatedTarget = updatedTasks.find((t) => t.id === targetTask.id)
-    if (updatedTarget) {
-      deltaProgress.push({
-        taskName: targetTask.name, delta: res.progressGain, prevProgress: targetTask.progress,
-        newProgress: updatedTarget.progress, targetProgress: targetTask.targetProgress, remainingBabak: targetTask.remainingBabak,
-      })
-    }
+    if (updatedTarget) deltaProgress.push({ taskName: targetTask.name, delta: res.progressGain, prevProgress: targetTask.progress, newProgress: updatedTarget.progress, targetProgress: targetTask.targetProgress, remainingBabak: targetTask.remainingBabak })
   }
   if (bonusMap) {
     bonusMap.forEach((gain, taskId) => {
       const orig = run.activeTasks.find((t) => t.id === taskId)
       const upd = updatedTasks.find((t) => t.id === taskId)
-      if (orig && upd && gain !== 0) {
-        deltaProgress.push({
-          taskName: orig.name, delta: gain, prevProgress: orig.progress,
-          newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak,
-        })
-      }
+      if (orig && upd && gain !== 0) deltaProgress.push({ taskName: orig.name, delta: gain, prevProgress: orig.progress, newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak })
     })
   }
 
   const deltaUnderstanding = []
-  if (res.extraUnderstanding !== 0) {
-    deltaUnderstanding.push({
-      course: res.course,
-      delta: res.extraUnderstanding,
-      prevUnderstanding: curUnd,
-      newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding),
-    })
-  }
+  if (res.extraUnderstanding !== 0) deltaUnderstanding.push({ course: res.course, delta: res.extraUnderstanding, prevUnderstanding: curUnd, newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding) })
   if (res.splashCourse && res.splashCourse.amount > 0) {
     const oldSplash = run.courseUnderstanding[res.splashCourse.course] ?? 0
-    deltaUnderstanding.push({
-      course: res.splashCourse.course,
-      delta: res.splashCourse.amount,
-      prevUnderstanding: oldSplash,
-      newUnderstanding: nextUnderstanding[res.splashCourse.course] ?? oldSplash + res.splashCourse.amount,
-    })
+    deltaUnderstanding.push({ course: res.splashCourse.course, delta: res.splashCourse.amount, prevUnderstanding: oldSplash, newUnderstanding: nextUnderstanding[res.splashCourse.course] ?? oldSplash + res.splashCourse.amount })
   }
 
   const specialEffects: string[] = []
@@ -206,16 +186,21 @@ export const applyTechniqueToRun = (
   if (res.consumeIvyLee) specialEffects.push('Diskon Ivy Lee: Biaya energi dipotong 50%')
   if (res.consumeInterleaving) specialEffects.push('Interleaving: Konsumsi buff rotasi mata kuliah')
   for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
-  if (run.activeConditions?.some((c) => c.key === 'buff_woop') && tek.stress > 1) specialEffects.push('WOOP: Kenaikan stres diredam menjadi +1')
-  if (run.activeConditions?.some((c) => c.key === 'buff_flow_state') && tek.stress > 0) specialEffects.push('Flow State: Kenaikan stres dibatalkan')
-  if (run.activeConditions?.some((c) => c.key === 'buff_eisenhower')) specialEffects.push('Eisenhower: Bonus flat +4 progres')
-  if (run.activeConditions?.some((c) => c.key === 'buff_mind_mapping')) specialEffects.push('Mind Mapping: Pengganda progres +33% aktif')
-  if (run.activeConditions?.some((c) => c.key === 'buff_time_blocking')) specialEffects.push('Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif')
-  if (run.activeConditions?.some((c) => c.key === 'buff_premortem')) specialEffects.push('Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9')
+  const condFlags: [string, string][] = [
+    ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'],
+    ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
+    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'],
+    ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
+    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'],
+    ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
+    ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'],
+  ]
+  for (const [k, msg] of condFlags) {
+    if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
+  }
   if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
   if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.75x (+75%)')
-  if (run.activeConditions?.some((c) => c.key === 'in_a_mood')) specialEffects.push('In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman')
   if (run.characterId === 'CHR-02' && run.phase === 'Siang') specialEffects.push('Kelesuan Siang Nirmala: Pemahaman materi siang -10%')
   if (run.characterId === 'CHR-01' && run.phase === 'Malam') specialEffects.push('Kelelahan Malam Raden: Konsumsi energi kartu bertambah +1⚡')
   if (run.characterId === 'CHR-03' && tek.progress > 10) specialEffects.push('Perfeksionis Celyn: Beban kartu progres besar memicu +1 Stres')
@@ -235,29 +220,17 @@ export const applyTechniqueToRun = (
     else if (f.type === 'PROGRESS') specialEffects.push(`Pragmatic Hustler: Side Hustle menyumbang +10 Progres ke tugas ${f.taskName}!`)
     else if (f.type === 'JOKI') specialEffects.push(`🎰 JACKPOT JOKI FABIAN: Tugas ${f.taskName} diselesaikan joki seketika (100% Progres, Jaminan Nilai A-)!`)
   }
-  if (run.activeConditions?.some((c) => c.key === 'adrenalineRush') && run.phase === 'Malam') {
-    specialEffects.push('Adrenaline Rush: Kecepatan pengerjaan tugas 2x lipat di babak Malam')
-  }
-  if (run.activeConditions?.some((c) => c.key === 'calmNoon' || c.key === 'buff_calm_noon') && run.phase === 'Malam') {
-    specialEffects.push('Calm Noon: Bonus +6 progres ke 2 tugas acak di babak Malam')
-  }
-  if (targetTask) {
-    const checkTarget = updatedTasks.find((t) => t.id === targetTask.id)
-    if (checkTarget && checkTarget.status === 'COMPLETED') {
-      specialEffects.push(`🎉 Tugas Rampung: ${targetTask.name} mencapai target 100%!`)
-    }
+  if (run.activeConditions?.some((c) => c.key === 'adrenalineRush') && run.phase === 'Malam') specialEffects.push('Adrenaline Rush: Kecepatan pengerjaan tugas 2x lipat di babak Malam')
+  if (run.activeConditions?.some((c) => c.key === 'calmNoon' || c.key === 'buff_calm_noon') && run.phase === 'Malam') specialEffects.push('Calm Noon: Bonus +6 progres ke 2 tugas acak di babak Malam')
+  if (targetTask && updatedTasks.find((t) => t.id === targetTask.id)?.status === 'COMPLETED') {
+    specialEffects.push(`🎉 Tugas Rampung: ${targetTask.name} mencapai target 100%!`)
   }
 
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
-    id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-    cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId,
+    id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`, cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId,
     title: `Mainkan: ${tek.name}`, description: desc, decisionTimeMs,
-    deltaStats: {
-      energy: clampStat(run.stats.energy + res.energyCost) - run.stats.energy,
-      joy: res.nextJoy - run.stats.joy,
-      stress: finalStress - run.stats.stress,
-    },
+    deltaStats: { energy: clampStat(run.stats.energy + res.energyCost) - run.stats.energy, joy: res.nextJoy - run.stats.joy, stress: finalStress - run.stats.stress },
     deltaProgress: deltaProgress.length > 0 ? deltaProgress : undefined,
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
@@ -327,6 +300,9 @@ export const applyRestToRun = (
     deltaJoy = Math.max(2, roll.deltaJoy + 2)
   }
 
+  const isTaskFreeze = run.activeConditions?.some((c) => c.key === 'taskFreeze')
+  if (isTaskFreeze && deltaJoy > 0) deltaJoy = Math.max(1, Math.floor(deltaJoy * 0.5))
+
   const evtRest = applyEventRestModifiers(run.activeConditions, { deltaJoy, deltaStress })
   deltaJoy = evtRest.deltaJoy
   deltaStress = evtRest.deltaStress
@@ -337,7 +313,9 @@ export const applyRestToRun = (
     if (deltaStress < 0) deltaStress = Math.round(deltaStress * 0.5)
   }
 
-  const nextJoy = roll.rest.id === 'IST_06' && run.stats.joy < 5 && !isTimeBlocking ? 8 : clampStat(run.stats.joy + deltaJoy)
+  const nextJoy = roll.rest.id === 'IST_06' && run.stats.joy < 5 && !isTimeBlocking
+    ? (isTaskFreeze ? Math.min(8, run.stats.joy + Math.max(1, Math.floor((8 - run.stats.joy) * 0.5))) : 8)
+    : clampStat(run.stats.joy + deltaJoy)
 
   const activeCourses = Array.from(new Set(run.activeTasks.map((t) => t.course)))
   const nextUnderstanding = { ...run.courseUnderstanding }
@@ -378,12 +356,17 @@ export const applyRestToRun = (
     if (idx >= 0) restConditions[idx] = novelCond
     else restConditions.push(novelCond)
   }
+  if (nextJoy < 9) restConditions = restConditions.filter((c) => c.key !== 'theZone')
+  else if (!restConditions.some((c) => c.key === 'theZone')) restConditions.push({ key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 })
+  const urgentTasksCount = run.activeTasks.filter((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4).length
+  if (nextJoy >= 3 && urgentTasksCount <= 3) restConditions = restConditions.filter((c) => c.key !== 'taskFreeze')
 
   const finalRestStress = restConditions.some((c) => c.key === 'buff_premortem')
     ? 9
     : clampStat(run.stats.stress + deltaStress)
 
   const specialEffects: string[] = []
+  if (isTaskFreeze) specialEffects.push('Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)')
   if (isTimeBlocking) specialEffects.push('Time Blocking: Efisiensi pemulihan istirahat -50%')
   if (studiedAtSiang) specialEffects.push('Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.')
   if (is135) specialEffects.push('Metode 1-3-5: Pemulihan energi & stres digandakan 2x (Buff dikonsumsi)')
@@ -398,11 +381,7 @@ export const applyRestToRun = (
   if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_06') specialEffects.push('Deep Architect Sheva: Nongkrong menguras -1 Energi bukannya memulihkan')
   if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_03') specialEffects.push('Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy')
 
-  const deltaUnderstanding = restUndAmount > 0 ? [{
-    course: restUndCourse, delta: restUndAmount, prevUnderstanding: prevUnd,
-    newUnderstanding: nextUnderstanding[restUndCourse] ?? prevUnd + restUndAmount,
-  }] : []
-
+  const deltaUnderstanding = restUndAmount > 0 ? [{ course: restUndCourse, delta: restUndAmount, prevUnderstanding: prevUnd, newUnderstanding: nextUnderstanding[restUndCourse] ?? prevUnd + restUndAmount }] : []
   const restResult = {
     id: roll.rest.id, name: roll.rest.name, energy: deltaEnergy, joy: deltaJoy, stress: deltaStress,
     description: roll.bonusNote ? `${roll.rest.description} (${roll.bonusNote})` : roll.rest.description,
@@ -410,13 +389,10 @@ export const applyRestToRun = (
     conditionAdded: studiedAtSiang ? 'Calm Noon (+6 Progres Malam)' : roll.rest.id === 'IST_02' && run.phase === 'Malam' ? 'Tidur Nyenyak (1.5x pemulihan)' : roll.rest.id === 'IST_08' ? 'Membaca Novel (+10% Paham)' : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
-
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
-    id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-    cycle: run.cycle, phase: run.phase, type: 'REST' as const,
-    title: `Istirahat: ${roll.rest.name}`,
-    description: roll.bonusNote ? `${roll.rest.description} — ${roll.bonusNote}` : roll.rest.description,
+    id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`, cycle: run.cycle, phase: run.phase, type: 'REST' as const,
+    title: `Istirahat: ${roll.rest.name}`, description: roll.bonusNote ? `${roll.rest.description} — ${roll.bonusNote}` : roll.rest.description,
     decisionTimeMs, deltaStats: { energy: deltaEnergy, joy: deltaJoy, stress: deltaStress },
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
@@ -470,27 +446,53 @@ export const evaluatePhaseConditions = (
   stats: PlayerStats,
   phase: Phase,
   tasks: TaskRunState[],
-  conditions: ConditionState[]
+  conditions: ConditionState[],
+  courseUnderstanding?: Record<CourseName, number>
 ): ConditionState[] => {
   let result = [...conditions]
 
-  // The Zone: Joy >= 8 & Stress <= 3 -> duration 2
-  if (stats.joy >= 8 && stats.stress <= 3) {
+  // The Zone: Joy >= 9 -> aktif; Joy < 9 -> nonaktif
+  if (stats.joy >= 9) {
     const idx = result.findIndex((c) => c.key === 'theZone')
-    const cond = { key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: 2 }
-    if (idx >= 0) result[idx] = cond
-    else result.push(cond)
+    const cond = { key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 }
+    if (idx >= 0) result[idx] = cond; else result.push(cond)
+  } else {
+    result = result.filter((c) => c.key !== 'theZone')
   }
 
   // Adrenaline Rush: Malam & active task <= 4 babak remaining -> duration 1
-  if (phase === 'Malam') {
-    const hasUrgentTask = tasks.some((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4)
-    if (hasUrgentTask) {
-      const idx = result.findIndex((c) => c.key === 'adrenalineRush')
-      const cond = { key: 'adrenalineRush', name: 'Adrenaline Rush (2x Progres Malam)', durationTurns: 1 }
-      if (idx >= 0) result[idx] = cond
-      else result.push(cond)
-    }
+  if (phase === 'Malam' && tasks.some((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4)) {
+    const idx = result.findIndex((c) => c.key === 'adrenalineRush')
+    const cond = { key: 'adrenalineRush', name: 'Adrenaline Rush (2x Progres Malam)', durationTurns: 1 }
+    if (idx >= 0) result[idx] = cond; else result.push(cond)
+  }
+
+  // Task Freeze: Joy <= 0 OR > 3 active tasks deadline <= 4 babak. Bertahan sampai Joy >= 3.
+  const hasTaskFreeze = result.some((c) => c.key === 'taskFreeze')
+  const urgentCount = tasks.filter((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4).length
+  if (hasTaskFreeze) {
+    if (stats.joy >= 3 && urgentCount <= 3) result = result.filter((c) => c.key !== 'taskFreeze')
+  } else if (stats.joy <= 0 || urgentCount > 3) {
+    result.push({ key: 'taskFreeze', name: 'Task Freeze (Pemulihan Joy Rest 50%)', durationTurns: -1 })
+  }
+
+  // Chronic Burnout: Peringatan jika stres mencapai 10
+  if (stats.stress >= 10) {
+    const idx = result.findIndex((c) => c.key === 'chronicBurnout')
+    const cond = { key: 'chronicBurnout', name: 'Burnout Kronis (Stres 10: DO jika 3 babak)', durationTurns: 1 }
+    if (idx >= 0) result[idx] = cond; else result.push(cond)
+  } else {
+    result = result.filter((c) => c.key !== 'chronicBurnout')
+  }
+
+  // Over-Cap Mastery: Course understanding >= 101%
+  if (courseUnderstanding && Object.values(courseUnderstanding).some((v) => v >= 101)) {
+    const isMax = Object.values(courseUnderstanding).some((v) => v >= 120)
+    const idx = result.findIndex((c) => c.key === 'overCapMastery')
+    const cond = { key: 'overCapMastery', name: isMax ? 'Mastery Sempurna (Fix Nilai A)' : 'Over-Cap Mastery (Range A-/A)', durationTurns: -1 }
+    if (idx >= 0) result[idx] = cond; else result.push(cond)
+  } else {
+    result = result.filter((c) => c.key !== 'overCapMastery')
   }
 
   return result

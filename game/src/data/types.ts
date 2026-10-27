@@ -156,6 +156,7 @@ export type ActiveRunState = {
   absenceCount: number
   burnoutStreak: number
   apathyStreak: number
+  sleepDebtNights?: number
   activeConditions: ConditionState[]
   selectedTaskId: TaskId | null
   lectureActive: boolean

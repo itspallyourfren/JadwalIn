@@ -14,7 +14,8 @@ export const advanceNightTransition = (
   run: ActiveRunState,
   updatedTasks: TaskRunState[],
   tookSleepRest: boolean = false,
-  targetPhase: Phase = 'Pagi'
+  targetPhase: Phase = 'Pagi',
+  isSleepDebtTriggered: boolean = false
 ): NightAdvanceResult => {
   const hasPremortem = run.activeConditions?.some((c) => c.key === 'buff_premortem')
   const malamBurnoutStreak = (run.stats.stress >= 10 && !hasPremortem) ? run.burnoutStreak + 1 : 0
@@ -57,6 +58,7 @@ export const advanceNightTransition = (
   }
   const morningBurnoutStreak = (nextStats.stress >= 10 && !hasPremortem) ? malamBurnoutStreak : 0
   const morningApathyStreak = nextStats.joy === 0 ? malamApathyStreak : 0
+  const nextSleepDebtNights = tookSleepRest || isSleepDebtTriggered ? 0 : (run.sleepDebtNights ?? 0) + 1
   const nextCycle = run.cycle + 1
 
   if (nextCycle > 16) {
@@ -101,6 +103,9 @@ export const advanceNightTransition = (
         : 'Penalti Adrenaline Rush: Begadang ekstrem semalam memicu +4 Stres dan Energi drop ke 1'
     )
   }
+  if (isSleepDebtTriggered) {
+    specialEffects.push('Sleep Debt: Begadang 3 malam berturut-turut! Karakter terlambat bangun dan melewatkan babak Pagi.')
+  }
 
   const nightLogEntry: ActionLogEntry = {
     id: `night-${nextCycle}-${Date.now()}`,
@@ -131,6 +136,7 @@ export const advanceNightTransition = (
       rerollsLeft: 2,
       burnoutStreak: morningBurnoutStreak,
       apathyStreak: morningApathyStreak,
+      sleepDebtNights: nextSleepDebtNights,
       thinningUsed: isNewChapter ? false : run.thinningUsed,
       fabianRestsThisCycle: 0,
       lastRestResult: run.lastRestResult,

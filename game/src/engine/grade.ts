@@ -55,11 +55,28 @@ const GRADE_TABLE: GradeWeightEntry[] = [
   },
   {
     min: 91,
-    max: 120,
+    max: 100,
     lowest: 'A-',
     weights: [
       { grade: 'A-', weight: 0.20 },
       { grade: 'A', weight: 0.80 },
+    ],
+  },
+  {
+    min: 101,
+    max: 119,
+    lowest: 'A-',
+    weights: [
+      { grade: 'A-', weight: 0.25 },
+      { grade: 'A', weight: 0.75 },
+    ],
+  },
+  {
+    min: 120,
+    max: 120,
+    lowest: 'A',
+    weights: [
+      { grade: 'A', weight: 1.0 },
     ],
   },
 ]
@@ -96,7 +113,18 @@ export const rollGrade = (
     passiveTargetUnderstanding && passiveTargetUnderstanding > 0
       ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
       : understanding
-  const u = Math.max(0, Math.min(120, effectiveUnd))
+  let u = Math.max(0, Math.min(120, effectiveUnd))
+
+  // Stres >= 8 mengunci bonus pemahaman over-cap (maksimal 100%)
+  if (stress >= 8 && u > 100) {
+    u = 100
+  }
+
+  // Over-Cap Mastery: Jika mencapai 120% (dan bukan clutch submit darurat), fix nilai A
+  if (u >= 120 && !isClutch) {
+    return 'A'
+  }
+
   const entry =
     GRADE_TABLE.find((e) => u >= e.min && u <= e.max) ?? GRADE_TABLE[0]
 
@@ -147,6 +175,7 @@ export const getProjectedGrade = (
       ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
       : understanding
   const u = Math.max(0, Math.min(120, effectiveUnd))
+  if (u >= 120) return 'A'
   const entry = GRADE_TABLE.find((e) => u >= e.min && u <= e.max) ?? GRADE_TABLE[0]
   let bestGrade = entry.weights[0].grade
   let maxWeight = -1

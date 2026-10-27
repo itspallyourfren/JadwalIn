@@ -29,7 +29,7 @@ interface ConditionMeta {
 const CONDITION_META: Record<string, ConditionMeta> = {
   theZone: {
     title: 'The Zone',
-    desc: 'Fokus tinggi: +4 Progres & konsumsi Energi berkurang 1 pt per aksi.',
+    desc: 'Joy >= 9: +4 Progres & -1 Biaya Energi per aksi (Nonaktif jika Joy < 9).',
     type: 'BUFF',
     icon: Zap,
     colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
@@ -50,24 +50,31 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   chronicBurnout: {
     title: 'Burnout Kronis',
-    desc: 'Beban mental ekstrem: Batas maksimal Energi terkunci di 5 poin.',
+    desc: 'Stres mencapai 10! Bertahan 3 babak berturut-turut akan memicu Game Over (Drop Out).',
     type: 'DEBUFF',
     icon: Flame,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   sleepDebt: {
     title: 'Sleep Debt',
-    desc: 'Kurang tidur: Energi pagi terpotong -2 poin.',
+    desc: 'Kebablasan bangun akibat begadang 3 malam: Babak Pagi terlewati/skip.',
     type: 'DEBUFF',
     icon: Moon,
     colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
   },
   taskFreeze: {
     title: 'Task Freeze',
-    desc: 'Stres tinggi: Tidak dapat memainkan teknik dengan biaya Energi > 5.',
+    desc: 'Joy <= 0 atau >3 tugas mepet deadline: Pemulihan Joy dari istirahat dipotong 50% (min +1).',
     type: 'DEBUFF',
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
+  overCapMastery: {
+    title: 'Over-Cap Mastery',
+    desc: 'Pemahaman matkul 101%-120%: Menjamin evaluasi grade A- / A (Fix A mutlak pada 120%).',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   in_a_mood: {
     title: 'In A Mood',

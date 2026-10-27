@@ -10,7 +10,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 6,Pilih Karakter,PG02-BTN-CONFIRM-SUB,Subtitle Tombol CTA,Di bawah teks MASUK SEMESTER,Mulai Perjalanan · 16 Cycle,Mulai Perjalanan · 16 Cycle,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 7,Pilih Karakter,PG02-BTN-BACK,Tombol Kembali,Pojok kiri atas header,KEMBALI KE MENU,KEMBALI KE MENU,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 ▶ 6 Berkas Dossier Mahasiswa (Karakter Lengkap),,,,,,,,
-8,Profil Karakter,CHR-01-NAME,Nama Karakter (CHR-01),Kartu KTM & Berkas Dossier,Raden,Budi Santoso,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+8,Profil Karakter,CHR-01-NAME,Nama Karakter (CHR-01),Kartu KTM & Berkas Dossier,Raden,Raden,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 9,Profil Karakter,CHR-01-MBTI,Tipe MBTI (CHR-01),Badge kepribadian,ENFJ,ENFJ,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 10,Profil Karakter,CHR-01-FACULTY,Fakultas (CHR-01),Identitas fakultas,Fakultas Ilmu Komunikasi,Fakultas Ilmu Komunikasi,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 11,Profil Karakter,CHR-01-MAJOR,Jurusan (CHR-01),Identitas program studi,Hubungan Masyarakat,Hubungan Masyarakat,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
@@ -21,7 +21,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 16,Profil Karakter,CHR-01-TRAIT-NEG,Trait Negatif (CHR-01),Hambatan / pantangan karakter,Konsumsi ENERGI bertambah PLUS 1 saat memainkan kartu Teknik apapun di babak Malam.,Perfeksionis Kaku: Mudah tertekan dan stresnya melonjak jika hasil tugas tidak sesuai standar tingginya.,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
 17,Profil Karakter,CHR-01-TA-SPAWN,Jadwal Skripsi (CHR-01),Waktu turunnya Tugas Akhir,Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang],Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 18,Profil Karakter,CHR-01-VITALS,Vitalitas Awal (CHR-01),Stat awal semester,"Energi: 9/10, Joy: 6/10, Stres: 0/10","Energi: 9/10, Joy: 6/10, Stres: 0/10",Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
-19,Profil Karakter,CHR-02-NAME,Nama Karakter (CHR-02),Kartu KTM & Berkas Dossier,Nirmala,Citra Dewi,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+19,Profil Karakter,CHR-02-NAME,Nama Karakter (CHR-02),Kartu KTM & Berkas Dossier,Nirmala,Nirmala,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 20,Profil Karakter,CHR-02-MBTI,Tipe MBTI (CHR-02),Badge kepribadian,INFP,INFP,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 21,Profil Karakter,CHR-02-FACULTY,Fakultas (CHR-02),Identitas fakultas,Fakultas Ilmu Budaya,Fakultas Ilmu Budaya,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 22,Profil Karakter,CHR-02-MAJOR,Jurusan (CHR-02),Identitas program studi,Sastra Indonesia,Sastra Indonesia,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
@@ -32,7 +32,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 27,Profil Karakter,CHR-02-TRAIT-NEG,Trait Negatif (CHR-02),Hambatan / pantangan karakter,Babak Pagi kartu tangan berkurang 1 (sisa 2) dan pemulihan Energi istirahat Pagi berkurang 50%. Poin Pemahaman di babak Siang berkurang 10%.,Mudah Cemas: Suasana hatinya gampang goyah jika ada tugas baru mendadak yang mampir ke meja.,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
 28,Profil Karakter,CHR-02-TA-SPAWN,Jadwal Skripsi (CHR-02),Waktu turunnya Tugas Akhir,Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter],Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 29,Profil Karakter,CHR-02-VITALS,Vitalitas Awal (CHR-02),Stat awal semester,"Energi: 7/10, Joy: 5/10, Stres: 1/10","Energi: 7/10, Joy: 5/10, Stres: 1/10",Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
-30,Profil Karakter,CHR-03-NAME,Nama Karakter (CHR-03),Kartu KTM & Berkas Dossier,Celyn,Doni Pratama,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+30,Profil Karakter,CHR-03-NAME,Nama Karakter (CHR-03),Kartu KTM & Berkas Dossier,Celyn,Celyn,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 31,Profil Karakter,CHR-03-MBTI,Tipe MBTI (CHR-03),Badge kepribadian,ISFP,ISFP,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 32,Profil Karakter,CHR-03-FACULTY,Fakultas (CHR-03),Identitas fakultas,Fakultas Seni Rupa dan Desain,Fakultas Seni Rupa dan Desain,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 33,Profil Karakter,CHR-03-MAJOR,Jurusan (CHR-03),Identitas program studi,Desain Komunikasi Visual,Desain Komunikasi Visual,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
@@ -43,7 +43,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 38,Profil Karakter,CHR-03-TRAIT-NEG,Trait Negatif (CHR-03),Hambatan / pantangan karakter,STRES bertambah PLUS 1 tiap main kartu Teknik dengan progres dasar di atas 10 (11 ke atas). Progres pengerjaan Tugas Akhir berkurang 5%.,Suka Menunda: Sering mengabaikan tugas di awal waktu dan baru panik saat deadline sudah di depan mata.,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
 39,Profil Karakter,CHR-03-TA-SPAWN,Jadwal Skripsi (CHR-03),Waktu turunnya Tugas Akhir,Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana],Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 40,Profil Karakter,CHR-03-VITALS,Vitalitas Awal (CHR-03),Stat awal semester,"Energi: 9/10, Joy: 5/10, Stres: 3/10","Energi: 9/10, Joy: 5/10, Stres: 3/10",Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
-41,Profil Karakter,CHR-04-NAME,Nama Karakter (CHR-04),Kartu KTM & Berkas Dossier,Fabian,Elsa,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+41,Profil Karakter,CHR-04-NAME,Nama Karakter (CHR-04),Kartu KTM & Berkas Dossier,Fabian,Fabian,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 42,Profil Karakter,CHR-04-MBTI,Tipe MBTI (CHR-04),Badge kepribadian,ENTJ,ENTJ,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 43,Profil Karakter,CHR-04-FACULTY,Fakultas (CHR-04),Identitas fakultas,Fakultas Ekonomi dan Bisnis,Fakultas Ekonomi dan Bisnis,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 44,Profil Karakter,CHR-04-MAJOR,Jurusan (CHR-04),Identitas program studi,Manajemen Keuangan,Manajemen Keuangan,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
@@ -54,7 +54,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 49,Profil Karakter,CHR-04-TRAIT-NEG,Trait Negatif (CHR-04),Hambatan / pantangan karakter,"Jika tidak melakukan aksi istirahat sama sekali dalam 1 cycle penuh (4 babak), ENERGI berkurang 2 di pagi hari cycle berikutnya.",Kurang Tidur Kronis: Rentan mengalami kelelahan karena harus membagi tenaga antara revisi klien dan tugas kuliah.,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
 50,Profil Karakter,CHR-04-TA-SPAWN,Jadwal Skripsi (CHR-04),Waktu turunnya Tugas Akhir,Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana],Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 51,Profil Karakter,CHR-04-VITALS,Vitalitas Awal (CHR-04),Stat awal semester,"Energi: 10/10, Joy: 4/10, Stres: 1/10","Energi: 10/10, Joy: 4/10, Stres: 1/10",Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
-52,Profil Karakter,CHR-05-NAME,Nama Karakter (CHR-05),Kartu KTM & Berkas Dossier,Divan,Fikri Ramadhan,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+52,Profil Karakter,CHR-05-NAME,Nama Karakter (CHR-05),Kartu KTM & Berkas Dossier,Divan,Divan,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 53,Profil Karakter,CHR-05-MBTI,Tipe MBTI (CHR-05),Badge kepribadian,ESFJ,ESFJ,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 54,Profil Karakter,CHR-05-FACULTY,Fakultas (CHR-05),Identitas fakultas,Fakultas Keguruan dan Ilmu Pendidikan,Fakultas Keguruan dan Ilmu Pendidikan,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 55,Profil Karakter,CHR-05-MAJOR,Jurusan (CHR-05),Identitas program studi,Pendidikan Bahasa Inggris,Pendidikan Bahasa Inggris,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
@@ -65,7 +65,7 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 60,Profil Karakter,CHR-05-TRAIT-NEG,Trait Negatif (CHR-05),Hambatan / pantangan karakter,Kartu Teknik dengan progres pengerjaan tanpa poin pemahaman mendapatkan pengurangan progres pengerjaan sebesar 15%.,Alergi Hafalan: Cepat jenuh dan semangat belajarnya mudah turun saat menghadapi materi teori teks panjang.,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
 61,Profil Karakter,CHR-05-TA-SPAWN,Jadwal Skripsi (CHR-05),Waktu turunnya Tugas Akhir,Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang],Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 62,Profil Karakter,CHR-05-VITALS,Vitalitas Awal (CHR-05),Stat awal semester,"Energi: 8/10, Joy: 7/10, Stres: 0/10","Energi: 8/10, Joy: 7/10, Stres: 0/10",Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
-63,Profil Karakter,CHR-06-NAME,Nama Karakter (CHR-06),Kartu KTM & Berkas Dossier,Sheva,Gita Paramitha,Approved (Tetap Nama Karakter Asli),Nama karakter tetap memakai nama asli resmi
+63,Profil Karakter,CHR-06-NAME,Nama Karakter (CHR-06),Kartu KTM & Berkas Dossier,Sheva,Sheva,Approved (Tetap Nama Lama),Nama karakter tetap memakai nama asli resmi
 64,Profil Karakter,CHR-06-MBTI,Tipe MBTI (CHR-06),Badge kepribadian,INTJ,INTJ,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 65,Profil Karakter,CHR-06-FACULTY,Fakultas (CHR-06),Identitas fakultas,Fakultas Matematika dan Ilmu Pengetahuan Alam,Fakultas Matematika dan Ilmu Pengetahuan Alam,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
 66,Profil Karakter,CHR-06-MAJOR,Jurusan (CHR-06),Identitas program studi,Ilmu Komputasi / Informatika,Ilmu Komputasi / Informatika,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif

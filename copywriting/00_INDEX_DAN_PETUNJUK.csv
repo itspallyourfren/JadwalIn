@@ -7,14 +7,14 @@ No,Kode Tab Sheet,Nama Modul & Deskripsi,Jumlah Entri,Cakupan Materi Copywriting
 4,04_TEKNIK_DUNIA_NYATA,Grimoire Sains & Riset Nyata,165,"Teori ilmiah cara kerja otak, panduan eksekusi mahasiswa, referensi literatur & buku"
 5,05_TUGAS_MAHASISWA,Tugas Karakter & Standar Skala,256,"Daftar seluruh tugas TSK 6 karakter, target progres, target paham, batas waktu, skala tugas"
 6,06_JADWAL_KULIAH,Jadwal Kuliah & Dialog Kelas (PG-08),57,"Pop-up kuliah wajib hadir vs bolos, peringatan DO (END_09), banner kuliah pasif, jadwal"
-7,07_ISTIRAHAT_REHAT,Aksi Istirahat & 10 Event Rehat,36,"6 aksi rehat cepat, efek vitalitas, 10 event santai acak mahasiswa, notifikasi rehat"
+7,07_ISTIRAHAT_REHAT,Aksi Istirahat & 10 Event Rehat,36,"6 aksi istirahat sejenak, efek vitalitas, 10 event santai acak mahasiswa, notifikasi rehat"
 8,08_EVENT_KAMPUS,12 Dilema Event Kampus & Pilihan,98,"12 skenario event visual novel, narasi dilema, opsi pilihan A & B, konsekuensi stat"
 9,09_KONDISI_BUFF_DEBUFF,"Status Buff, Debuff & Kondisi",46,"The Zone, Adrenaline Rush, Calm Noon, Sleep Debt, Task Freeze, Beban Overload, High Stress"
-10,10_HUD_MEJA_BELAJAR,HUD Meja Belajar & Kontrol (PG-03),35,"Watermark babak/cycle, 4 bar vitalitas, 3 kartu pin meja, card inspector, reroll, eksekusi, dock"
-11,11_DOSSIER_AKADEMIK,Dossier Akademik Mahasiswa (PG-04),23,"KRS matkul, proyeksi nilai A–E, beban mental chip, filter skala tugas, pin/unpin, clutch"
+10,10_HUD_MEJA_BELAJAR,HUD Meja Belajar & Kontrol (PG-03),35,"Watermark babak/cycle, 4 bar vitalitas, 3 kartu pin meja, card inspector, cari ide lain, eksekusi, dock"
+11,11_DOSSIER_AKADEMIK,Laci Tugas & Lembar Akademik Mahasiswa (PG-04),23,"KRS matkul, proyeksi nilai A–E, beban mental chip, filter skala tugas, pin/unpin, clutch"
 12,12_TUTORIAL_LENGKAP,"Panduan Lengkap, Tur & Praktik",50,"Pilihan panduan, 25 langkah tur UI Driver.js, 7 tahap simulasi praktik, 4 kunci sukses lulus"
 13,13_ENDING_RAPOR_MAPS15,"10 Ending, Rapor KHS & MAPS-15",72,"10 ending epilog & refleksi, KHS resmi, 3 dimensi MAPS-15, 4 arketipe prokrastinasi, telemetri"
-14,14_SISTEM_MODAL_LOG,"Menu Jeda, Audio, Notifikasi & Log",38,"Pause menu, audio settings modal, konfirmasi turn-in, popup siap kumpul, arrival, log template"
+14,14_SISTEM_MODAL_LOG,"Menu Jeda, Audio, Notifikasi & Log",38,"Pause menu, audio settings modal, konfirmasi kumpulkan tugas, popup siap kumpul, arrival, log template"
 15,15_GLOSARIUM_MEKANIK,Glosarium & Konstitusi Game,15,"Definisi konstitusi waktu, vitalitas, confidence boost, 85% clutch, formula kelulusan"
 TOTAL KESELURUHAN ITEM COPYWRITING:,,,1169,Seluruh elemen copywriting telah terinventarisasi 100% tanpa ada yang tertinggal.
 PETUNJUK REVISI COPYWRITING OLEH PENGEMBANG / PENULIS:,,,,

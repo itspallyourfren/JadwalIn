@@ -76,14 +76,14 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
             <div className="flex items-center justify-center gap-2 mb-1.5">
               <Sparkles size={20} className="text-[var(--color-leather-cedar)]" />
               <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
-                EVALUASI SIKLUS GENAP · DRAFT KARTU
+                EVALUASI HARI GENAP · PILIH IDE BELAJAR BARU
               </span>
             </div>
             <h2 className="text-3xl font-black text-[var(--color-ink)]">
-              PILIH 1 TEKNIK BELAJAR BARU
+              PILIH 1 IDE / METODE BELAJAR BARU
             </h2>
             <p className="text-sm text-[var(--color-ink-muted)] mt-1 font-medium">
-              Perkuat rotasi deck teknikmu untuk menghadapi babak-babak mendatang.
+              Tambah pilihan caramu belajar untuk mempermudah pengerjaan tugas.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                     onClick={() => handlePickCard(card.id)}
                     className="w-56 h-11 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-xs tracking-wider flex items-center justify-center cursor-pointer transition-colors flat-sheen"
                   >
-                    AMBIL KARTU
+                    SIMPAN KE CATATAN
                   </motion.button>
                 </div>
               );
@@ -127,7 +127,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
               onClick={handleSkip}
               className="px-8 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 text-xs font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
             >
-              LEWATI DRAFT (SKIP)
+              LEWATI PILIHAN (NANTI SAJA)
             </motion.button>
           </div>
         </div>

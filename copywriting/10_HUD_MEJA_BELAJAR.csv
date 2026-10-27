@@ -1,0 +1,39 @@
+"JADWAL-IN! — MASTER COPYWRITING IN-GAME [HUD INTI MEJA BELAJAR, PINNED TASKS & KONTROL (PG-03)]",,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Seluruh Copywriting Antarmuka Meja Belajar HUD (PG-03),,,,,,,,
+1,HUD Meja Belajar,HUD-WATERMARK-DAY,Watermark Hari,Latar belakang tengah layar,HARI {cycle}/16,HARI KE-{cycle} DARI 16 HARI SEMESTER,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+2,HUD Meja Belajar,HUD-WATERMARK-PHASE,Watermark Babak,Latar belakang tengah layar,{phase.toUpperCase()} (PAGI / SIANG / SORE / MALAM),WAKTU BELAJAR: {phase},Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+3,HUD Meja Belajar,HUD-WATERMARK-CH,Watermark Chapter,Latar belakang tengah layar,CHAPTER {chapter},BABAK SEMESTER: BABAK {chapter},Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+4,HUD Meja Belajar,HUD-STAT-ENERGY,Gauge Bar Energi,Pojok kanan atas HUD,Energi: {val}/10 pt (Stamina memainkan kartu & masuk kuliah),Tenaga Fisik: {val}/10 (Bahan bakar utama untuk nugas dan beraktivitas),Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+5,HUD Meja Belajar,HUD-STAT-JOY,Gauge Bar Joy,Pojok kanan atas HUD,"Joy: {val}/10 pt (Motivasi & Semangat Belajar; >7 Confidence Boost, 0 DO)",Semangat Belajar: {val}/10 (Kondisi suasana hati; jaga agar tidak drop ke 0),Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+6,HUD Meja Belajar,HUD-STAT-STRESS,Gauge Bar Stres,Pojok kanan atas HUD,"Stres: {val}/10 pt (Tekanan mental; >=8 penalti 0.85x, 10 Burnout DO)","Tingkat Stres: {val}/10 (Sedang memacu fokus, terlalu tinggi bikin buntu)",Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+7,HUD Meja Belajar,HUD-STAT-BURDEN,Gauge Bar Beban,Pojok kanan atas HUD,Beban: {val}/6 pt (Akumulasi tugas aktif; >6 membengkakkan energi),Beban Pikiran Meja: {val}/6 (Batas aman maksimal 6 beban tugas),Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+8,HUD Meja Belajar,HUD-PIN-EMPTY,Slot Pin Kosong,Meja belajar slot 1-3 yang belum diisi,+ TARUH DI MEJA (Buka Laci [Tab]),+ TARUH DI MEJA (Buka Laci [Tab]),Approved (Disetujui),Teks asli sudah natural & komunikatif
+9,HUD Meja Belajar,HUD-PIN-ACTIVE-BADGE,Badge Tugas Aktif,Label strip emas di atas kartu pin,TARGET AKTIF,TARGET AKTIF,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+10,HUD Meja Belajar,HUD-PIN-CLUTCH-BADGE,Badge Siap Clutch,Label tugas skripsi >= 85%,SIAP KUMPUL (85%),SIAP KUMPUL (85%),Approved (Disetujui),Teks asli sudah natural & komunikatif
+11,HUD Meja Belajar,HUD-PIN-DONE-BADGE,Badge Siap Kumpul,Label tugas progres 100%,SELESAI,SELESAI,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+12,HUD Meja Belajar,HUD-PIN-BTN-TURNIN,Tombol Kumpul Cepat,Tombol hijau di kartu meja,KUMPULKAN,KUMPULKAN,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+13,HUD Meja Belajar,HUD-PIN-REMAINING,Countdown Batas Babak,Pojok kanan kartu tugas meja,⏱ {rem} babak tersisa,⏱ {rem} babak tersisa,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+14,HUD Meja Belajar,HUD-PIN-BAR-UNDERSTANDING,Bar Pemahaman Matkul,Bar atas kartu meja,Paham {course}: {val}/{req} pt ({percent}%),Paham {course}: {val}/{req} pt ({percent}%),Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+15,HUD Meja Belajar,HUD-PIN-BAR-PROGRESS,Bar Progres Pengerjaan,Bar bawah kartu meja,Progres Tugas: {val}/{target} ({percent}%),Progres Tugas: {val}/{target} ({percent}%),Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+16,HUD Meja Belajar,HUD-DOSSIER-LAUNCHER,Tombol Cepat Dossier,Kanan slot pin meja belajar,LACI TUGAS,LACI TUGAS,Approved (Disetujui),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+17,HUD Meja Belajar,HUD-INSPECTOR-HEADER,Header Detail Kartu,Pojok kanan bawah saat kartu dipilih,{card.id} · {card.rarity.toUpperCase()} · Babak {card.timeRequirement},Lembar Kartu Ide Belajar,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+18,HUD Meja Belajar,HUD-INSPECTOR-LOCK,Status Kunci Kartu,Label status di kotak detail,TERKUNCI DI MEJA (Siap Dieksekusi),TERKUNCI DI MEJA (Siap Dieksekusi),Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+19,HUD Meja Belajar,HUD-INSPECTOR-FORMULA,Petunjuk Rumus Progres,Tooltip di kotak detail kartu,Kemajuan = Hasil Kartu × Penguasaan Materi × Kondisi Pikiran,Kemajuan = Hasil Kartu × Penguasaan Materi × Kondisi Pikiran,Approved (Disetujui),Teks asli sudah natural & komunikatif
+20,HUD Meja Belajar,HUD-REROLL-TITLE,Tombol Reroll Tangan,Tombol bulat kiri bawah meja,Cari Ide Lain [R],Cari Ide Lain [R],Approved (Disetujui),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+21,HUD Meja Belajar,HUD-REROLL-QUOTA,Kuota Reroll Harian,Di bawah tombol reroll,{rerollsLeft}/2 Kuota Harian,{rerollsLeft}/2 Kuota Harian,Approved (Disetujui),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+22,HUD Meja Belajar,HUD-EXEC-PENDING-TITLE,Tombol Eksekusi (Belum Pilih),Status tombol tengah sebelum memilih,PILIH AKSI DULU,PILIH AKSI DULU,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+23,HUD Meja Belajar,HUD-EXEC-PENDING-SUB,Subtitle Eksekusi Belum Pilih,Di tombol tengah,PILIH KARTU / ISTIRAHAT,PILIH KARTU / ISTIRAHAT,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+24,HUD Meja Belajar,HUD-EXEC-SELECTED-TITLE,Tombol Eksekusi (Terpilih),Status tombol tengah setelah memilih,AKSI TERPILIH,AKSI TERPILIH,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+25,HUD Meja Belajar,HUD-EXEC-SELECTED-SUB,Subtitle Eksekusi Terpilih,Menampilkan nama kartu/rehat,{selectedCard.name.toUpperCase()} / ISTIRAHAT SEJENAK,{selectedCard.name.toUpperCase()} / ISTIRAHAT SEJENAK,Approved (Disetujui),Teks asli sudah natural & komunikatif
+26,HUD Meja Belajar,HUD-EXEC-EMERGENCY-TITLE,Tombol Eksekusi (Darurat),Status jika energi 0 & rehat habis,TIDAK ADA AKSI TERSEDIA,TIDAK ADA AKSI TERSEDIA,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+27,HUD Meja Belajar,HUD-EXEC-EMERGENCY-SUB,Subtitle Eksekusi Darurat,Opsi skip darurat,LEWATI BABAK INI,LEWATI BABAK INI,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+28,HUD Meja Belajar,HUD-BTN-REST-TITLE,Tombol Rehat Cepat,Tombol bulat kanan bawah meja,Istirahat Sejenak,Istirahat Sejenak,Approved (Disetujui),Teks asli sudah natural & komunikatif
+29,HUD Meja Belajar,HUD-BTN-CANCEL,Tombol Batal Pilih,Di bawah tombol eksekusi,Batal Pilih (Esc),Batal Pilih (Esc),Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+30,HUD Meja Belajar,HUD-DOCK-DOSSIER,Side Dock: Dossier,Tombol panel dock kanan,LACI TUGAS [TAB],LACI TUGAS [TAB],Approved (Disetujui),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+31,HUD Meja Belajar,HUD-DOCK-DECK,Side Dock: Deck,Tombol panel dock kanan,DECK [D],DECK [D],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+32,HUD Meja Belajar,HUD-DOCK-LOG,Side Dock: Log,Tombol panel dock kanan,LOG [L],LOG [L],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+33,HUD Meja Belajar,HUD-DOCK-HELP,Side Dock: Bantuan,Tombol panel dock kanan,BANTUAN [H],BANTUAN [H],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+34,HUD Meja Belajar,HUD-DOCK-PAUSE,Side Dock: Jeda,Tombol panel dock kanan,JEDA [ESC],JEDA [ESC],Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+35,HUD Meja Belajar,HUD-ALERT-SKS,Banner Peringatan SKS,Banner merah darurat di atas meja,🚨 KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS),🚨 KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS),Review (Siap Diperiksa),Teks asli sudah natural & komunikatif

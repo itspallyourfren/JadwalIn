@@ -231,78 +231,78 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       case 'PRACTICE_PIN_TASK':
         return isSidebarOpen
           ? {
-              element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Sematkan Tugas ke Meja',
-              description: 'Klik tombol [+ PIN KE MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
-              side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik [+ PIN KE MEJA] pada tugas TSK-0103 di Dossier.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
+              element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Taruh Tugas ke Meja',
+              description: 'Klik tombol [+ TARUH DI MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
+              side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · TARUH TUGAS', bannerTitle: 'Taruh Tugas ke Slot Meja',
+              instruction: 'Klik [+ TARUH DI MEJA] pada tugas TSK-0103 di Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
             }
           : {
               element: document.querySelector('#tutorial-empty-pin-slot-2') ? '#tutorial-empty-pin-slot-2' : '#tutorial-pin-slots',
-              title: 'Praktik 1/7: Sematkan Tugas Baru',
-              description: 'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ PIN TUGAS] atau buka DOSSIER [TAB] untuk memilih tugas.',
-              side: 'bottom', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik slot kosong [+ PIN TUGAS [3]] atau buka Dossier.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus.',
+              title: 'Praktik 1/7: Taruh Tugas Baru',
+              description: 'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ AMBIL TUGAS] atau buka LACI TUGAS [TAB] untuk memilih tugas.',
+              side: 'bottom', align: 'center', badge: 'PRAKTIK 1/7 · TARUH TUGAS', bannerTitle: 'Taruh Tugas ke Slot Meja',
+              instruction: 'Klik slot kosong [+ AMBIL TUGAS [3]] atau buka Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
             }
       case 'PRACTICE_ACTIVATE_TASK':
         return {
           element: document.querySelector('#tutorial-task-card-TSK-0101') ? '#tutorial-task-card-TSK-0101' : '#tutorial-pin-slots',
           title: 'Praktik 2/7: Aktifkan Tugas sebagai Target',
-          description: 'TANDA TUGAS AKTIF: (1) Border emas tebal, (2) Strip emas di atas kartu, dan (3) Badge [TARGET AKTIF]! Klik kartu Review Jurnal (TSK-0101) di meja untuk memastikannya terpilih sebagai target belajar.',
+          description: 'Klik kartu tugas Review Jurnal (TSK-0101) di meja belajar untuk menjadikannya sasaran aksi belajarmu (ditandai garis tepi emas menyala dan badge [TARGET AKTIF]).',
           side: 'bottom', align: 'start', badge: 'PRAKTIK 2/7 · TARGET TUGAS', bannerTitle: 'Tanda & Cara Aktifkan Tugas',
           instruction: 'Klik kartu tugas Review Jurnal (TSK-0101) di meja belajar.', tip: 'Tugas yang aktif ditandai strip & border emas serta badge TARGET AKTIF.',
         }
       case 'PRACTICE_REROLL':
         return {
-          element: '#tutorial-reroll', title: 'Praktik 3/7: Reroll Kartu Tangan',
-          description: 'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x Reroll per cycle! Klik tombol Reroll [R] sekarang.',
-          side: 'top', align: 'center', badge: 'PRAKTIK 3/7 · REROLL KARTU', bannerTitle: 'Kocok Ulang Kartu Tangan',
-          instruction: 'Klik tombol Reroll [R] di bawah tangan kartu.', tip: 'Kuota 2x Reroll di-reset kembali setiap awal Pagi.',
+          element: '#tutorial-reroll', title: 'Praktik 3/7: Cari Ide Lain [R]',
+          description: 'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x sehari untuk mencari ide lain! Klik tombol Cari Ide Lain [R] sekarang.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 3/7 · CARI IDE LAIN', bannerTitle: 'Kocok Ulang Kartu di Tangan',
+          instruction: 'Klik tombol Cari Ide Lain [R] di bawah tangan kartu.', tip: 'Kuota 2x Cari Ide Lain diisi ulang otomatis setiap awal waktu Pagi.',
         }
       case 'PRACTICE_REST':
         return {
-          element: '#tutorial-rest-button', title: 'Praktik 4/7: Pilih Rehat Cepat',
-          description: 'Aksi instan tanpa kartu: memulihkan +3 Energi dan -2 Stres. Klik tombol Rehat Cepat di sebelah tombol eksekusi!',
-          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Pemulihan Energi & Stres Instan',
-          instruction: 'Pilih tombol Rehat Cepat di sebelah tombol eksekusi.', tip: 'Rehat memulihkan +3 Energi dan membuang -2 Stres.',
+          element: '#tutorial-rest-button', title: 'Praktik 4/7: Pilih Istirahat Sejenak',
+          description: 'Aksi jeda santai tanpa kartu: memulihkan +3 Energi dan meredakan -2 Stres. Klik tombol Istirahat Sejenak di sebelah tombol eksekusi!',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · ISTIRAHAT SEJENAK', bannerTitle: 'Pemulihan Energi & Meredakan Stres',
+          instruction: 'Pilih tombol Istirahat Sejenak di sebelah tombol eksekusi.', tip: 'Istirahat sejenak memulihkan +3 Energi dan membuang -2 Stres.',
         }
       case 'PRACTICE_EXECUTE_REST':
         return {
-          element: '#tutorial-execute-button', title: 'Praktik 4/7: Eksekusi Rehat Mahasiswa',
-          description: 'Tombol tengah kini berubah menjadi REHAT MAHASISWA! Klik untuk mengeksekusi rehat dan melihat pop-up hasil istirahatmu.',
-          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Jalankan Rehat Mahasiswa',
-          instruction: 'Tekan tombol REHAT MAHASISWA di tengah meja.', tip: 'Rehat menuntaskan babak dan menghasilkan catatan rehat santai.',
+          element: '#tutorial-execute-button', title: 'Praktik 4/7: Jalankan Istirahat Sejenak',
+          description: 'Tombol tengah kini berubah menjadi ISTIRAHAT SEJENAK! Klik untuk menikmati istirahat dan melihat catatan santai karaktermu.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · ISTIRAHAT SEJENAK', bannerTitle: 'Jalankan Istirahat Sejenak',
+          instruction: 'Tekan tombol ISTIRAHAT SEJENAK di tengah meja.', tip: 'Istirahat yang cukup adalah kunci agar kamu tidak tumbang (burnout) di tengah jalan.',
         }
       case 'PRACTICE_REST_OUTCOME':
         return {
-          element: '#tutorial-rest-outcome-card', title: 'Praktik 5/7: Pop-up Hasil Rehat Mahasiswa',
-          description: 'Inilah pop-up hasil rehat! Setiap rehat memulihkan vitalitas sekaligus memicu event istirahat ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
-          side: 'bottom', align: 'center', badge: 'PRAKTIK 5/7 · HASIL REHAT', bannerTitle: 'Notifikasi Hasil Rehat',
-          instruction: 'Klik pop-up hasil rehat atau tekan [ESC] untuk menutup.', tip: 'Informasi hasil rehat mencatat stat vitalitas yang diperoleh.',
+          element: '#tutorial-rest-outcome-card', title: 'Praktik 5/7: Catatan Hasil Istirahat',
+          description: 'Inilah pop-up hasil istirahatmu! Setiap istirahat memulihkan Energi sekaligus memicu cerita santai ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
+          side: 'bottom', align: 'center', badge: 'PRAKTIK 5/7 · HASIL ISTIRAHAT', bannerTitle: 'Catatan Hasil Istirahat',
+          instruction: 'Klik pop-up hasil istirahat atau tekan [ESC] untuk menutup.', tip: 'Energimu kini sudah terisi kembali untuk sesi nugas berikutnya.',
         }
       case 'SELECT_POMODORO':
         return {
           element: '#tutorial-card-TEK_01', title: 'Praktik 6/7: Pilih Kartu Pomodoro',
-          description: 'Sekarang saatnya mengerjakan tugas! Klik kartu Pomodoro Technique (TEK_01) di tanganmu (-1 Energi, +3 Progres Dasar) untuk menguncinya di meja belajar.',
+          description: 'Saatnya nugas! Klik kartu Pomodoro Technique di tanganmu untuk menguncinya di meja belajar sebagai rencana aksi giliran ini.',
           side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · PILIH KARTU', bannerTitle: 'Tugas Pertama: Fokus Pomodoro',
-          instruction: 'Pilih kartu Teknik Pomodoro (TEK_01) di tangan bawah.', tip: 'Rumus Progres = Progres Dasar × (1 + Pemahaman/100) × Pengali Stres.',
+          instruction: 'Pilih kartu Pomodoro Technique di tangan bawah.', tip: 'Makin tinggi tabungan pemahaman materimu, makin cepat persentase tugasmu merayap naik!',
         }
       case 'EXECUTE_POMODORO':
         return {
-          element: '#tutorial-execute-button', title: 'Praktik 6/7: Eksekusi Kartu (AKSI TERPILIH)',
-          description: 'Klik tombol eksekusi yang kini menyala untuk menerapkan Pomodoro ke tugas Review Jurnal Media Massa dan menuntaskan progresnya hingga 100%!',
-          side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · EKSEKUSI TEKNIK', bannerTitle: 'Jalankan Teknik Belajar',
-          instruction: 'Tekan tombol Eksekusi di tengah untuk menerapkan Pomodoro.', tip: 'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100%.',
+          element: '#tutorial-execute-button', title: 'Praktik 6/7: Jalankan Rencana Belajar',
+          description: 'Klik tombol jalankan rencana yang kini menyala untuk menerapkan Pomodoro ke tugas Review Jurnal dan menuntaskan progresnya hingga 100%!',
+          side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · JALANKAN RENCANA', bannerTitle: 'Jalankan Rencana Belajar',
+          instruction: 'Tekan tombol JALANKAN RENCANA di tengah meja.', tip: 'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100% tuntas siap kumpul.',
         }
       case 'CLICK_TURN_IN':
         return {
           element: '#tutorial-turnin-button', title: 'Praktik 7/7: Kumpulkan Tugas 100%!',
-          description: 'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang" pada pop-up notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
+          description: 'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang!" pada notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
           side: 'left', align: 'start',
         }
       case 'CONFIRM_TURN_IN':
         return {
-          element: '#tutorial-confirm-turnin', title: 'Praktik 7/7: Kunci Pemahaman & Nilai',
-          description: 'Saat dikumpulkan, poin pemahaman mata kuliah saat ini akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban mental tugas ini langsung terangkat dari pundakmu. Klik "Kumpulkan Tugas"!',
+          element: '#tutorial-confirm-turnin', title: 'Praktik 7/7: Kunci Nilai & Pemahaman',
+          description: 'Saat dikumpulkan, poin pemahaman mata kuliah akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban pikiran tugas ini langsung terangkat dari mejamu. Klik "Kumpulkan Sekarang!"!',
           side: 'top', align: 'center',
         }
       default:

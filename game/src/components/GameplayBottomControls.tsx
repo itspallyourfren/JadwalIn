@@ -62,7 +62,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
           <RotateCcw size={26} className="text-[var(--color-coffee-roast)]" />
         </motion.button>
         <span className="text-sm font-black uppercase tracking-wider text-[var(--color-paper-cream)] mt-1.5 leading-none">
-          Reroll
+          Cari Ide
         </span>
         <span className="text-xs font-black text-[var(--color-peanut-light)] leading-none mt-1">
           {rerollsLeft}/2 Kuota
@@ -118,7 +118,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
             {selectedCard
               ? selectedCard.name.toUpperCase()
               : isRestSelected
-              ? 'ISTIRAHAT CEPAT'
+              ? 'ISTIRAHAT SEJENAK'
               : isEmergencySkip
               ? 'LEWATI BABAK INI'
               : 'PILIH KARTU / ISTIRAHAT'}

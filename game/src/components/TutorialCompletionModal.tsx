@@ -48,20 +48,20 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
 
         {/* 4 Clean Large-Text Summary Cards */}
         <div className="my-6 grid grid-cols-2 gap-5">
-          {/* Box 1: Rumus Progres */}
+          {/* Box 1: Efektivitas Belajar */}
           <div className="p-5 rounded-2xl bg-[#F4EBE1] border-2 border-[#D4C3A3] flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 text-[#3D2614] mb-3">
                 <Calculator size={22} className="text-[#B45309]" />
-                <h3 className="text-lg font-black uppercase">1. Rumus Progres Tugas</h3>
+                <h3 className="text-lg font-black uppercase">1. Rahasia Kecepatan Nugas</h3>
               </div>
               <div className="p-3 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] text-base font-black text-[#3D2614] text-center mb-3">
-                Progres Kartu × Pemahaman × Pengali Stres
+                Makin Paham Materi = Tugas Cepat Beres!
               </div>
               <div className="space-y-1.5 text-sm font-bold text-[#5C3D24]">
-                <p>• <strong>Paham Matkul</strong>: Melipatgandakan progres s/d <strong>2.0x</strong>.</p>
-                <p>• <strong>Jaga Stres &lt; 8</strong>: Agar progres tidak kena penalti (turun ke 0.85x).</p>
-                <p>• <strong>Jaga Joy &gt; 7</strong>: Bonus undi ulang jika nilai ujian terendah.</p>
+                <p>• <strong>Paham Materi</strong>: Mempercepat pengerjaan tugas s/d <strong>2.0x lipat</strong>.</p>
+                <p>• <strong>Jaga Stres &lt; 8</strong>: Agar fokus tidak terganggu zona merah.</p>
+                <p>• <strong>Jaga Semangat &gt; 7</strong>: Memicu rasa percaya diri saat ujian akhir.</p>
               </div>
             </div>
           </div>
@@ -105,7 +105,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
               </div>
               <div className="space-y-1.5 text-sm font-bold text-[#5C3D24]">
                 <p>• <strong>Tier S</strong>: Skripsi 100%, IPK ≥ 3.51, Joy ≥ 7, Stres ≤ 4.</p>
-                <p>• <strong>The 85% Clutch</strong>: Boleh kumpul Skripsi darurat di progres 85%.</p>
+                <p>• <strong>Aturan 85% (Kumpul Nekat)</strong>: Boleh kumpul Skripsi darurat jika progres mencapai minimal 85%.</p>
               </div>
             </div>
           </div>

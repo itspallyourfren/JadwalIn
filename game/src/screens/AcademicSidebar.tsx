@@ -181,7 +181,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">
-                      DOSSIER AKADEMIK MAHASISWA
+                      LACI TUGAS &amp; LEMBAR AKADEMIK
                     </h3>
                     <span className="text-xs text-[var(--color-leather-cedar)] font-black tracking-wider">
                       {charInfo?.name ?? 'Mahasiswa'} · {charInfo?.faculty ?? 'Akademik'} ({charInfo?.major ?? 'Semester 1'})
@@ -370,7 +370,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
               {/* 5. Bottom Footer Bar */}
               <div className="pt-2 border-t border-[var(--color-coffee-roast)]/20 text-center text-[11px] text-[var(--color-ink-muted)] font-bold shrink-0 mt-2">
-                Klik kartu tugas untuk target babak · Gunakan [PIN KE MEJA] untuk pasang ke HUD meja belajar
+                Klik kartu tugas untuk target babak · Gunakan [+ TARUH DI MEJA] untuk pasang ke meja belajar
               </div>
             </div>
           </motion.div>

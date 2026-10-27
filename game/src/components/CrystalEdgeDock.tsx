@@ -22,11 +22,11 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   id,
 }) => {
   const dockItems = [
-    { id: 'tutorial-dock-dossier', label: 'DOSSIER', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]' },
-    { id: 'tutorial-dock-deck', label: 'DECK', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]' },
-    { id: 'tutorial-dock-log', label: 'LOG', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]' },
-    { id: 'tutorial-dock-help', label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]' },
-    { id: 'tutorial-dock-pause', label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]' },
+    { id: 'tutorial-dock-dossier', label: 'LACI', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]', tooltip: 'Laci Tugas (Shortcut: TAB)' },
+    { id: 'tutorial-dock-deck', label: 'KARTU', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]', tooltip: 'Rencana Belajar (Shortcut: D)' },
+    { id: 'tutorial-dock-log', label: 'CATATAN', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]', tooltip: 'Catatan Perkuliahan (Shortcut: L)' },
+    { id: 'tutorial-dock-help', label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]', tooltip: 'Bantuan Tombol (Shortcut: H)' },
+    { id: 'tutorial-dock-pause', label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]', tooltip: 'Menu Jeda (Shortcut: ESC)' },
   ];
 
   return (
@@ -49,7 +49,7 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
                 item.action();
               }}
               className="flat-sheen w-16 h-16 bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[#3D2614] transition-colors cursor-pointer relative shadow-sm"
-              title={`${item.label} (Shortcut: ${item.key})`}
+              title={item.tooltip}
             >
               <Icon size={20} className={item.accent} />
               <span className="text-[10px] font-black tracking-wider leading-none mt-0.5">{item.label}</span>

@@ -185,9 +185,9 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 >
                   <Pin size={22} className="text-[var(--color-coffee-roast)] group-hover:text-[var(--color-accent-amber)] transition-colors" />
                   <span className="text-sm font-black tracking-wider text-[var(--color-ink)] uppercase">
-                    + PIN TUGAS [{slotIndex + 1}]
+                    + AMBIL TUGAS [{slotIndex + 1}]
                   </span>
-                  <span className="text-xs font-bold text-[var(--color-ink-muted)]">PILIH DARI DOSSIER [TAB]</span>
+                  <span className="text-xs font-bold text-[var(--color-ink-muted)]">PILIH DARI LACI TUGAS [TAB]</span>
                 </motion.button>
               );
             }
@@ -381,11 +381,11 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             onOpenSidebar();
           }}
           className="shrink-0 w-28 h-[128px] rounded-xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] flex flex-col items-center justify-center gap-1.5 transition-colors cursor-pointer select-none group flat-sheen"
-          title="Buka Academic Dossier Lengkap (Shortcut: TAB)"
+          title="Buka Laci Tugas & Lembar Akademik (Shortcut: TAB)"
         >
           <ListChecks size={24} className="text-[var(--color-coffee-roast)] group-hover:text-[var(--color-accent-amber)] transition-colors" />
           <span className="text-xs font-black tracking-wider text-[var(--color-ink)] leading-tight">
-            DOSSIER
+            LACI TUGAS
           </span>
         </motion.button>
       </div>

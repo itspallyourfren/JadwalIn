@@ -94,7 +94,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                       TUGAS SIAP DIKUMPULKAN
                     </span>
                     <span className="text-xs text-[#5C3D24] font-extrabold">
-                      {isClutch ? '★ 85% Clutch' : '✓ Target Selesai'}
+                      {isClutch ? '★ Aturan 85% (Kumpul Nekat)' : '✓ Target Selesai'}
                     </span>
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-wide mt-0.5 leading-snug">
@@ -143,7 +143,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
             {/* Actions Bar */}
             <div className="flex items-center justify-between gap-3 pt-1 relative z-10">
               <span className="text-xs text-[#5C3D24] font-medium leading-relaxed">
-                Bisa dikumpulkan sekarang atau nanti lewat Dossier/Pinned.
+                Bisa dikumpulkan sekarang atau nanti lewat Laci Tugas / Meja Belajar.
               </span>
 
               <div className="flex items-center gap-2.5 shrink-0">
@@ -152,7 +152,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                     onClick={onClose}
                     className="px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-[#5C3D24] hover:text-[#3D2614] bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] transition-colors cursor-pointer relative overflow-hidden flat-sheen"
                   >
-                    Nanti Saja
+                    Nanti Dulu
                   </button>
                 )}
                 <button
@@ -164,7 +164,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                   className="px-5 py-2 rounded-xl bg-[#2D5A27] hover:bg-[#23471F] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer relative overflow-hidden flat-sheen"
                 >
                   <Sparkles size={15} />
-                  <span>Kumpulkan Sekarang</span>
+                  <span>Kumpulkan Sekarang!</span>
                 </button>
               </div>
             </div>

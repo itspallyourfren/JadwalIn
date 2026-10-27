@@ -79,6 +79,13 @@ export const CardFan: React.FC<CardFanProps> = ({
     }
   }, [hand, activeHoveredId]);
 
+  useEffect(() => {
+    if (hoveredCardId === null && internalHoveredId !== null) {
+      setInternalHoveredId(null);
+      activeHoveredRef.current = null;
+    }
+  }, [hoveredCardId, internalHoveredId]);
+
   const handCards = hand.filter((id) => id !== selectedCardId);
   const hoveredIndex = activeHoveredId ? handCards.indexOf(activeHoveredId as TechniqueId) : -1;
 
@@ -182,7 +189,15 @@ export const CardFan: React.FC<CardFanProps> = ({
               onMouseEnter={() => {
                 if (!isPlayed) updateHover(cardId);
               }}
+              onPointerEnter={() => {
+                if (!isPlayed) updateHover(cardId);
+              }}
               onMouseLeave={() => {
+                if (activeHoveredRef.current === cardId) {
+                  updateHover(null);
+                }
+              }}
+              onPointerLeave={() => {
                 if (activeHoveredRef.current === cardId) {
                   updateHover(null);
                 }

@@ -1,0 +1,34 @@
+JADWAL-IN! — MASTER COPYWRITING IN-GAME [MAIN MENU & NAVIGASI LAYAR UTAMA],,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Layar Utama Main Menu (PG-01),,,,,,,,
+1,Main Menu,MM-LOGO,Logo & Identitas Judul,Tengah atas layar utama,Jadwal-In!,JADWAL-IN!,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+2,Main Menu,MM-SUBTITLE,Tagline / Banner Semester,Pita bawah menu utama,"64 Babak, 16 Hari, 1 Semester!",Simulasi Roguelike Manajemen Waktu & Perjuangan Mahasiswa,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+3,Main Menu,MM-BTN-01-TITLE,Tombol Utama (Run Baru),Tombol kartu binder terbesar [01],MULAI SEMESTER BARU,Mulai Semester Baru,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+4,Main Menu,MM-BTN-01-SUB,Subtitle Tombol Run Baru,Di bawah judul tombol [01],Pilih Mahasiswa & Tempur di Meja Belajar,Buka Meja Belajar & Tata Jadwal Kuliahmu,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+5,Main Menu,MM-BTN-01-BADGE,Badge Header Tombol [01],Badge kiri atas kartu [01],[01] UTAMA · Semester Baru,[01] KULIAH BARU,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+6,Main Menu,MM-BTN-01-STAMP,Stempel Fisik Tombol [01],Stempel cap miring kartu [01],KRS TERDAFTAR,GAS KULIAH!,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+7,Main Menu,MM-BTN-01-CTA,Teks Tombol Aksi Run Baru,Pill aksi kanan kartu [01],Mulai Sekarang,Mulai Sekarang,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+8,Main Menu,MM-BTN-RESUME-TITLE,Tombol Utama (Lanjut),Tombol kartu binder saat ada run aktif,LANJUTKAN RUN AKTIF,LANJUTKAN RUN AKTIF,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+9,Main Menu,MM-BTN-RESUME-SUB,Subtitle Tombol Lanjut,Menampilkan posisi cycle & phase aktif,Semester Hari Ke-{cycle} · Babak {phase.toUpperCase()},Semester Hari Ke-{cycle} · Babak {phase.toUpperCase()},Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+10,Main Menu,MM-BTN-RESUME-STAMP,Stempel Fisik Tombol Lanjut,Stempel cap miring kartu [01],SESI AKTIF,SESI AKTIF,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+11,Main Menu,MM-BTN-RESUME-CTA,Teks Tombol Aksi Lanjut,Pill aksi kanan kartu [01],Lanjutkan,Lanjutkan,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+12,Main Menu,MM-BTN-02-TITLE,Tombol Menu [02] Arsip,Grid menu baris 2 kiri,ARSIP PERMAINAN,Buku Saku & Panduan Belajar,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+13,Main Menu,MM-BTN-02-SUB,Subtitle Menu [02],Di bawah judul [02],Riwayat & Transkrip KHS,Pelajari Cara Mengatur Tenaga & Menaklukkan Tugas,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+14,Main Menu,MM-BTN-02-BADGE,Badge Header Menu [02],Badge sudut kartu [02],[02] HISTORI,[02] BUKU SAKU,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+15,Main Menu,MM-BTN-02-STAMP,Stempel Menu [02],Stempel cap kartu [02],ARSIP,PANDUAN,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+16,Main Menu,MM-BTN-03-TITLE,Tombol Menu [03] Grimoire,Grid menu baris 2 kanan,GALERI KARTU,Galeri Kenangan & Catatan Akhir,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+17,Main Menu,MM-BTN-03-SUB,Subtitle Menu [03],Di bawah judul [03],35 Teknik & Riset Nyata,Lihat Rekam Jejak Prestasi & Evaluasi Skripsimu,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+18,Main Menu,MM-BTN-03-BADGE,Badge Header Menu [03],Badge sudut kartu [03],[03] GRIMOIRE,[03] GALERI AKHIR,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+19,Main Menu,MM-BTN-03-STAMP,Stempel Menu [03],Stempel cap kartu [03],35 KARTU,PRESTASI,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+20,Main Menu,MM-BTN-04-TITLE,Tombol Menu [04] Panduan,Grid menu baris 3 kiri,CARA BERMAIN,Pengaturan Suasana Meja,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+21,Main Menu,MM-BTN-04-SUB,Subtitle Menu [04],Di bawah judul [04],Pedoman & Simulasi Praktik,Atur Volume Musik Latar Lo-Fi & Suara Efek,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+22,Main Menu,MM-BTN-04-BADGE,Badge Header Menu [04],Badge sudut kartu [04],[04] PANDUAN,[04] SUASANA,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+23,Main Menu,MM-BTN-04-TAPE,Washi Tape Menu [04],Aksesoris pita washi kartu [04],HANDBOOK,HANDBOOK,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+24,Main Menu,MM-BTN-04-STAMP,Stempel Menu [04],Stempel cap kartu [04],PANDUAN,AUDIO,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+25,Main Menu,MM-BTN-05-TITLE,Tombol Menu [05] Sistem,Grid menu baris 3 kanan,PENGATURAN,Tutup Meja Belajar,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+26,Main Menu,MM-BTN-05-SUB,Subtitle Menu [05],Di bawah judul [05],Audio & Suasana Belajar,Istirahat Sejenak & Keluar dari Game,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+27,Main Menu,MM-BTN-05-BADGE,Badge Header Menu [05],Badge sudut kartu [05],[05] SISTEM,[05] KELUAR,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+28,Main Menu,MM-BTN-05-TAPE,Washi Tape Menu [05],Aksesoris pita washi kartu [05],AMBIENCE,AMBIENCE,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif
+29,Main Menu,MM-BTN-05-STAMP,Stempel Menu [05],Stempel cap kartu [05],AUDIO,SELESAI,Review (Siap Diperiksa),Bahasa mahasiswa komunikatif & ramah non-gamer
+30,Main Menu,MM-ENDING-BADGE,Pojok Bawah Kanan Ending,Tombol ensiklopedia ending,Ending Terbuka: {unlockedCount} / 10,Ending Terbuka: {unlockedCount} / 10,Review (Siap Diperiksa),Teks asli sudah natural & komunikatif

@@ -65,14 +65,14 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
 
         {/* 2 Kolom Pilihan Aksi Bersih */}
         <div className="grid grid-cols-2 gap-4">
-          {/* Kartu Kiri: HADIRI PERKULIAHAN */}
+          {/* Kartu Kiri: MASUK KELAS */}
           <div id="tutorial-lecture-attend" className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-blue-900 flex items-center gap-1.5 uppercase tracking-wide">
-                <Check size={16} /> Hadiri Perkuliahan
+                <Check size={16} /> Masuk Kelas & Simak Materi
               </span>
               <p className="text-sm font-bold text-blue-950 leading-snug">
-                +15 Poin Pemahaman materi kuliah bersangkutan.
+                +15 Poin Pemahaman pada mata kuliah ini.
               </p>
               <p className="text-xs font-semibold text-blue-800/80">
                 Biaya: -3 Energi, -2 Joy, +1 Stres.
@@ -88,7 +88,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
               }}
               className="w-full h-12 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] font-black text-xs text-[var(--color-paper-cream)] tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
             >
-              <span>HADIRI KELAS</span>
+              <span>MASUK KELAS</span>
               <Check size={16} className="stroke-[3]" />
             </motion.button>
           </div>
@@ -97,15 +97,15 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div id="tutorial-lecture-skip" className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-rose-900 flex items-center gap-1.5 uppercase tracking-wide">
-                <AlertCircle size={16} /> Bolos Kuliah
+                <AlertCircle size={16} /> Titip Absen / Bolos Kuliah
               </span>
               <p className="text-sm font-bold text-rose-950 leading-snug">
                 {absenceCount >= 1
                   ? 'PERINGATAN KRITIS: Bolos sekarang langsung DO (Game Over)!'
-                  : 'Toleransi bolos tersisa 1x. Tidak dapat pemahaman.'}
+                  : 'Toleransi bolos tersisa 1x. Tidak dapat poin pemahaman.'}
               </p>
               <p className="text-xs font-semibold text-rose-800/80">
-                Dapat +2 Joy instan santai di kos.
+                Dapat +2 Joy instan istirahat di kos.
               </p>
             </div>
 
@@ -118,7 +118,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
               }}
               className="w-full h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-xs text-rose-800 tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
             >
-              <span>BOLOS KULIAH</span>
+              <span>TITIP ABSEN / BOLOS</span>
               <X size={16} />
             </motion.button>
           </div>

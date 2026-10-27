@@ -193,19 +193,19 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               ? 'border-[var(--color-accent-amber)] bg-amber-50 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
               : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
               }`}
-            title={isPinned ? 'Klik untuk melepas sematan tugas ini dari HUD meja belajar' : 'Sematkan tugas ini ke HUD meja belajar'}
+            title={isPinned ? 'Klik untuk mengembalikan tugas ini ke laci' : 'Sematkan tugas ini ke meja belajar'}
           >
             {isPinned ? (
               <>
                 <Pin size={13} className="fill-current text-amber-800 group-hover:hidden" />
                 <X size={13} className="hidden group-hover:inline text-rose-700" />
                 <span className="group-hover:hidden tracking-wider">TERSEMAT</span>
-                <span className="hidden group-hover:inline tracking-wider">LEPAS PIN</span>
+                <span className="hidden group-hover:inline tracking-wider">KEMBALIKAN KE LACI</span>
               </>
             ) : (
               <>
                 <Pin size={13} className="text-[var(--color-coffee-roast)]" />
-                <span className="tracking-wider">+ PIN KE MEJA</span>
+                <span className="tracking-wider">+ TARUH DI MEJA</span>
               </>
             )}
           </button>
@@ -233,7 +233,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
                 >
                   <Zap size={14} />
-                  <span>KUMPULKAN TUGAS</span>
+                  <span>KUMPULKAN SEKARANG</span>
                 </button>
               ) : canClutch && !isCelyn ? (
                 <button
@@ -244,7 +244,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   className="px-3.5 py-1.5 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
                 >
                   <Zap size={14} />
-                  <span>85% CLUTCH KUMPUL</span>
+                  <span>ATURAN 85% (KUMPUL NEKAT)</span>
                 </button>
               ) : (
                 <button

@@ -171,7 +171,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
-    run?.pendingTaskArrival || run?.lastRestResult
+    run?.pendingTaskArrival
   );
   useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
@@ -404,10 +404,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
       <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {inspectedCard && (
             <CardInspectorPanel
-              key={inspectedCard.id}
+              key="active-inspected-card"
               card={inspectedCard}
               isLocked={selectedCardId === inspectedCard.id}
             />

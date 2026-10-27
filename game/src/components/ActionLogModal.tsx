@@ -41,7 +41,7 @@ const TYPE_CONFIG: Record<
     icon: Layers,
   },
   REST: {
-    label: 'REHAT',
+    label: 'ISTIRAHAT',
     text: 'text-[var(--color-understanding)]',
     bg: 'bg-[var(--color-understanding)]/15',
     border: 'border-[var(--color-understanding)]/30',
@@ -154,7 +154,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 [
                   { id: 'ALL', label: `Semua (${cycleHistory.length})` },
                   { id: 'CARD', label: `Kartu (${cycleHistory.filter((i) => i.type === 'CARD').length})` },
-                  { id: 'REST', label: `Rehat (${cycleHistory.filter((i) => i.type === 'REST').length})` },
+                  { id: 'REST', label: `Istirahat (${cycleHistory.filter((i) => i.type === 'REST').length})` },
                   { id: 'LECTURE', label: `Kuliah (${cycleHistory.filter((i) => i.type === 'LECTURE').length})` },
                   { id: 'TASK', label: `Tugas (${cycleHistory.filter((i) => i.type === 'TASK' || i.type === 'TURN_IN').length})` },
                   { id: 'EVENT', label: `Event (${cycleHistory.filter((i) => i.type === 'EVENT').length})` },

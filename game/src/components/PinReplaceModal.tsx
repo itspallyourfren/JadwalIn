@@ -65,10 +65,10 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-black tracking-widest text-[var(--color-burden)] uppercase">
-                  SLOT PIN MEJA NUGAS PENUH (3/3)
+                  MEJA BELAJAR PENUH (3/3 TUGAS)
                 </span>
                 <h3 className="text-2xl font-black text-[var(--color-coffee-roast)] leading-tight">
-                  Pilih Slot yang Ingin Digantikan
+                  Pilih Slot Meja yang Ingin Digantikan
                 </h3>
               </div>
             </div>
@@ -84,7 +84,7 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
           <div className="p-4 rounded-xl bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/25 flex items-center justify-between">
             <div>
               <span className="text-xs font-black text-[var(--color-burden)] tracking-wider uppercase block">
-                TUGAS BARU YANG AKAN DISEMATKAN:
+                TUGAS DARI LACI YANG AKAN DITARUH:
               </span>
               <h4 className="text-base font-black text-[var(--color-coffee-roast)] mt-0.5">{newTask.name}</h4>
               <p className="text-xs text-[var(--color-coffee-umber)] font-bold mt-0.5">
@@ -151,7 +151,7 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
               onClick={onCancel}
               className="px-5 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/25 text-xs font-black text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] transition-colors cursor-pointer"
             >
-              Batal (Tetapkan Pin Saat Ini)
+              Batal (Biarkan Tugas di Meja Saat Ini)
             </button>
           </div>
         </GlassPanel>

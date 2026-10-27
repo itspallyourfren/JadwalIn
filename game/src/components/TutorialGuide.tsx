@@ -231,17 +231,17 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       case 'PRACTICE_PIN_TASK':
         return isSidebarOpen
           ? {
-              element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Sematkan Tugas ke Meja',
-              description: 'Klik tombol [+ PIN KE MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
-              side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik [+ PIN KE MEJA] pada tugas TSK-0103 di Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
+              element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Taruh Tugas ke Meja',
+              description: 'Klik tombol [+ TARUH DI MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
+              side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · TARUH TUGAS', bannerTitle: 'Taruh Tugas ke Slot Meja',
+              instruction: 'Klik [+ TARUH DI MEJA] pada tugas TSK-0103 di Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
             }
           : {
               element: document.querySelector('#tutorial-empty-pin-slot-2') ? '#tutorial-empty-pin-slot-2' : '#tutorial-pin-slots',
-              title: 'Praktik 1/7: Sematkan Tugas Baru',
-              description: 'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ PIN TUGAS] atau buka LACI TUGAS [TAB] untuk memilih tugas.',
-              side: 'bottom', align: 'center', badge: 'PRAKTIK 1/7 · PIN TUGAS', bannerTitle: 'Sematkan Tugas ke Slot Meja',
-              instruction: 'Klik slot kosong [+ PIN TUGAS [3]] atau buka Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
+              title: 'Praktik 1/7: Taruh Tugas Baru',
+              description: 'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ AMBIL TUGAS] atau buka LACI TUGAS [TAB] untuk memilih tugas.',
+              side: 'bottom', align: 'center', badge: 'PRAKTIK 1/7 · TARUH TUGAS', bannerTitle: 'Taruh Tugas ke Slot Meja',
+              instruction: 'Klik slot kosong [+ AMBIL TUGAS [3]] atau buka Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
             }
       case 'PRACTICE_ACTIVATE_TASK':
         return {
@@ -253,31 +253,31 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         }
       case 'PRACTICE_REROLL':
         return {
-          element: '#tutorial-reroll', title: 'Praktik 3/7: Cari Ide Lain (Reroll)',
-          description: 'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x sehari untuk mengocok ulang kartu! Klik tombol Cari Ide Lain [R] sekarang.',
+          element: '#tutorial-reroll', title: 'Praktik 3/7: Cari Ide Lain [R]',
+          description: 'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x sehari untuk mencari ide lain! Klik tombol Cari Ide Lain [R] sekarang.',
           side: 'top', align: 'center', badge: 'PRAKTIK 3/7 · CARI IDE LAIN', bannerTitle: 'Kocok Ulang Kartu di Tangan',
           instruction: 'Klik tombol Cari Ide Lain [R] di bawah tangan kartu.', tip: 'Kuota 2x Cari Ide Lain diisi ulang otomatis setiap awal waktu Pagi.',
         }
       case 'PRACTICE_REST':
         return {
           element: '#tutorial-rest-button', title: 'Praktik 4/7: Pilih Istirahat Sejenak',
-          description: 'Aksi jeda santai tanpa kartu: memulihkan +3 Tenaga Fisik dan meredakan -2 Beban Stres. Klik tombol Istirahat Sejenak di sebelah tombol eksekusi!',
-          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Pemulihan Tenaga & Meredakan Stres',
-          instruction: 'Pilih tombol Istirahat Sejenak di sebelah tombol eksekusi.', tip: 'Rehat sejenak memulihkan +3 Tenaga Fisik dan membuang -2 Beban Stres.',
+          description: 'Aksi jeda santai tanpa kartu: memulihkan +3 Energi dan meredakan -2 Stres. Klik tombol Istirahat Sejenak di sebelah tombol eksekusi!',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · ISTIRAHAT SEJENAK', bannerTitle: 'Pemulihan Energi & Meredakan Stres',
+          instruction: 'Pilih tombol Istirahat Sejenak di sebelah tombol eksekusi.', tip: 'Istirahat sejenak memulihkan +3 Energi dan membuang -2 Stres.',
         }
       case 'PRACTICE_EXECUTE_REST':
         return {
-          element: '#tutorial-execute-button', title: 'Praktik 4/7: Jalankan Rehat Mahasiswa',
-          description: 'Tombol tengah kini berubah menjadi MULAI REHAT MAHASISWA! Klik untuk menikmati istirahat dan melihat catatan santai karaktermu.',
-          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · REHAT MAHASISWA', bannerTitle: 'Jalankan Rehat Mahasiswa',
-          instruction: 'Tekan tombol MULAI REHAT MAHASISWA di tengah meja.', tip: 'Istirahat yang cukup adalah kunci agar kamu tidak tumbang (burnout) di tengah jalan.',
+          element: '#tutorial-execute-button', title: 'Praktik 4/7: Jalankan Istirahat Sejenak',
+          description: 'Tombol tengah kini berubah menjadi ISTIRAHAT SEJENAK! Klik untuk menikmati istirahat dan melihat catatan santai karaktermu.',
+          side: 'top', align: 'center', badge: 'PRAKTIK 4/7 · ISTIRAHAT SEJENAK', bannerTitle: 'Jalankan Istirahat Sejenak',
+          instruction: 'Tekan tombol ISTIRAHAT SEJENAK di tengah meja.', tip: 'Istirahat yang cukup adalah kunci agar kamu tidak tumbang (burnout) di tengah jalan.',
         }
       case 'PRACTICE_REST_OUTCOME':
         return {
-          element: '#tutorial-rest-outcome-card', title: 'Praktik 5/7: Catatan Hasil Rehat Santai',
-          description: 'Inilah pop-up hasil rehatmu! Setiap istirahat memulihkan tenaga fisik sekaligus memicu cerita rehat ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
-          side: 'bottom', align: 'center', badge: 'PRAKTIK 5/7 · HASIL REHAT', bannerTitle: 'Catatan Hasil Rehat',
-          instruction: 'Klik pop-up hasil rehat atau tekan [ESC] untuk menutup.', tip: 'Tenaga fisikmu kini sudah terisi kembali untuk sesi nugas berikutnya.',
+          element: '#tutorial-rest-outcome-card', title: 'Praktik 5/7: Catatan Hasil Istirahat',
+          description: 'Inilah pop-up hasil istirahatmu! Setiap istirahat memulihkan Energi sekaligus memicu cerita santai ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
+          side: 'bottom', align: 'center', badge: 'PRAKTIK 5/7 · HASIL ISTIRAHAT', bannerTitle: 'Catatan Hasil Istirahat',
+          instruction: 'Klik pop-up hasil istirahat atau tekan [ESC] untuk menutup.', tip: 'Energimu kini sudah terisi kembali untuk sesi nugas berikutnya.',
         }
       case 'SELECT_POMODORO':
         return {

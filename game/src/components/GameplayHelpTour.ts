@@ -115,7 +115,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '11. Tombol Laci Tugas & Slot Meja Kosong',
     description:
-      'Meja belajarmu menampung maksimal 3 tugas sematan. Untuk mengisi slot kosong (+ PIN TUGAS) atau melihat seluruh daftar mata kuliah dan tugasmu, klik tombol LACI TUGAS di sebelah kanan ini (Shortcut: [TAB]).',
+      'Meja belajarmu menampung maksimal 3 tugas sematan. Untuk mengisi slot kosong (+ AMBIL TUGAS) atau melihat seluruh daftar mata kuliah dan tugasmu, klik tombol LACI TUGAS di sebelah kanan ini (Shortcut: [TAB]).',
     side: 'left',
     align: 'center',
   },
@@ -131,9 +131,9 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   {
     element: '#tutorial-dossier-tasks',
     modalView: 'DOSSIER',
-    title: '13. Isi Laci Tugas (2/2): Sematkan Tugas & Kumpul',
+    title: '13. Isi Laci Tugas (2/2): Taruh Tugas & Kumpul',
     description:
-      'Klik [+ PIN KE MEJA] untuk menaruh tugas ke meja belajarmu, atau [LEPAS PIN] untuk mengembalikannya ke laci. Khusus Skripsi, tersedia fitur Aturan 85% saat progres mencapai minimal 85% untuk kumpul nekat jika energimu sudah tiris.',
+      'Klik [+ TARUH DI MEJA] untuk menaruh tugas ke meja belajarmu, atau [KEMBALIKAN KE LACI] untuk mengembalikannya ke laci. Khusus Skripsi, tersedia fitur Aturan 85% (Kumpul Nekat) saat progres mencapai minimal 85% jika energimu sudah tiris.',
     side: 'left',
     align: 'center',
   },
@@ -158,9 +158,9 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   {
     element: '#tutorial-inspector-vitals',
     modalView: 'NONE',
-    title: '16. Lembar Rincian Kartu (2/4): Biaya Tenaga & Dampak',
+    title: '16. Lembar Rincian Kartu (2/4): Biaya Vitalitas & Dampak',
     description:
-      'Menunjukkan perubahan instan pada Tenaga Fisik, Semangat Belajar, dan Beban Stres saat kartu dijalankan. Angka ini juga langsung menampilkan pratinjau naik/turun pada bar vitalitas di sudut kanan atas mejamu.',
+      'Menunjukkan perubahan instan pada Energi, Joy, dan Stres saat kartu dijalankan. Angka ini juga langsung menampilkan pratinjau naik/turun pada bar vitalitas di sudut kanan atas mejamu.',
     side: 'left',
     align: 'center',
   },
@@ -178,14 +178,14 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '18. Lembar Rincian Kartu (4/4): Efek Khusus & Aksi',
     description:
-      'Menjelaskan dampak istimewa kartu, seperti bonus belajar kelompok, pemulihan rehat ganda, atau kartu darurat SKS sekali pakai. Bagian bawah memastikan kartu sudah siap kamu jalankan di meja.',
+      'Menjelaskan dampak istimewa kartu, seperti bonus belajar kelompok, pemulihan istirahat ganda, atau kartu darurat SKS sekali pakai. Bagian bawah memastikan kartu sudah siap kamu jalankan di meja.',
     side: 'left',
     align: 'end',
   },
   {
     element: '#tutorial-reroll',
     modalView: 'NONE',
-    title: '19. Tombol Cari Ide Lain (Kuota 2x Sehari)',
+    title: '19. Tombol Cari Ide Lain [R] (Kuota 2x Sehari)',
     description:
       'Mengocok ulang ke-3 kartu di tanganmu dengan pilihan kartu baru dari rencana belajarmu. Gunakan saat kartu yang muncul kurang sesuai dengan kebutuhan energimu. Kuota diisi ulang 2 kali setiap waktu Pagi.',
     side: 'top',
@@ -316,9 +316,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-pin-slots',
       popover: {
-        title: '3 Slot Tugas Meja Belajar (Pinned)',
+        title: '3 Slot Tugas di Meja Belajar',
         description:
-          'Klik kartu tugas untuk menjadikannya target kartu teknik. Bar atas = Pemahaman Matkul (penentu nilai A–E & pengali progres), Bar bawah = Progres (0–100%). Klik [X] untuk lepas pin.',
+          'Klik kartu tugas untuk menjadikannya target kartu teknik. Bar atas = Pemahaman Matkul (penentu nilai A–E & pengali progres), Bar bawah = Progres (0–100%). Klik [X] untuk kembalikan ke laci.',
         side: 'bottom',
         align: 'start',
       },
@@ -326,9 +326,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-dossier-launcher',
       popover: {
-        title: 'Tombol Cepat Dossier',
+        title: 'Tombol Cepat Laci Tugas',
         description:
-          'Membuka Dossier Akademik untuk mengecek nilai mata kuliah dan menyematkan (Pin) tugas ke meja belajar.',
+          'Membuka Laci Tugas untuk mengecek nilai mata kuliah dan menaruh tugas ke meja belajar.',
         side: 'left',
         align: 'center',
       },
@@ -346,9 +346,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-reroll',
       popover: {
-        title: 'Tombol Reroll (2x per Hari)',
+        title: 'Tombol Cari Ide Lain [R] (2x per Hari)',
         description:
-          'Klik untuk mengocok ulang 3 kartu di tanganmu dengan kartu lain dari Draw Pile.',
+          'Klik untuk mencari 3 ide belajar baru dari tumpukan catatan belajarmu.',
         side: 'top',
         align: 'center',
       },
@@ -366,7 +366,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-rest-button',
       popover: {
-        title: 'Tombol Istirahat Cepat',
+        title: 'Tombol Istirahat Sejenak',
         description:
           'Pilih aksi istirahat tanpa kartu untuk memulihkan +3 Energi dan mengurangi -2 Stres.',
         side: 'top',
@@ -376,9 +376,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-dock-dossier',
       popover: {
-        title: 'Tombol DOSSIER [Shortcut: TAB]',
+        title: 'Tombol LACI TUGAS [Shortcut: TAB]',
         description:
-          'Membuka transkrip mata kuliah, proyeksi nilai huruf, serta daftar lengkap tugas untuk Pin/Unpin dan Kumpul Tugas.',
+          'Membuka transkrip mata kuliah, proyeksi nilai huruf, serta daftar lengkap tugas untuk ditaruh di meja atau dikumpulkan.',
         side: 'left',
         align: 'center',
       },
@@ -386,9 +386,9 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-dock-deck',
       popover: {
-        title: 'Tombol DECK [Shortcut: D]',
+        title: 'Tombol KARTU [Shortcut: D]',
         description:
-          'Melihat sisa kartu di Draw Pile, Discard Pile, Exhaust Pile, serta Katalog Teknik Belajar dunia nyata.',
+          'Melihat sisa kartu di Tumpukan Ide, Sudah Dipakai, Tersingkir, serta Katalog Teknik Belajar dunia nyata.',
         side: 'left',
         align: 'center',
       },

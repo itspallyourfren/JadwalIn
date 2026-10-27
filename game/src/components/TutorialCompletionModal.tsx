@@ -105,7 +105,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
               </div>
               <div className="space-y-1.5 text-sm font-bold text-[#5C3D24]">
                 <p>• <strong>Tier S</strong>: Skripsi 100%, IPK ≥ 3.51, Joy ≥ 7, Stres ≤ 4.</p>
-                <p>• <strong>The 85% Clutch</strong>: Boleh kumpul Skripsi darurat di progres 85%.</p>
+                <p>• <strong>Aturan 85% (Kumpul Nekat)</strong>: Boleh kumpul Skripsi darurat jika progres mencapai minimal 85%.</p>
               </div>
             </div>
           </div>

@@ -143,10 +143,10 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
                   TUTORIAL INTERAKTIF LENGKAP
                 </h4>
                 <p className="text-xs font-bold text-[#8C6D52] mt-1">
-                  Tur Langsung 22 Elemen &amp; Pop-up + Simulasi Praktik
+                  Tur Meja Belajar &amp; Praktik Langkah demi Langkah
                 </p>
                 <p className="text-sm text-[#5C3D24] font-medium leading-relaxed mt-2.5">
-                  Tur interaktif menyeluruh yang langsung menunjuk setiap elemen UI, membuka pop-up Karakter, Dossier &amp; Pin Tugas, Simulasi Kuliah, membedah Kotak Detail Kartu, hingga rumus &amp; standar lulus.
+                  Tur interaktif menyeluruh yang langsung memandu elemen meja belajar, membuka profil Mahasiswa, Laci Tugas, Jadwal Kuliah, membedah Lembar Rincian Kartu, hingga kunci kelulusan semester.
                 </p>
               </div>
 
@@ -154,15 +154,15 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               <div className="mt-4 space-y-2 text-xs text-[#5C3D24] font-semibold bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Bedah 3 Stat + Beban, Pop-up Karakter &amp; Anatomi Kotak Detail Kartu</span>
+                  <span>Bedah Tenaga, Semangat, Stres, Beban Meja &amp; Rincian Kartu</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Simulasi Langsung Pop-up Kuliah, Dossier (Cara &amp; Kapan Pin), &amp; 5 Side Button</span>
+                  <span>Simulasi Masuk Kelas Kuliah, Laci Tugas (Cara Sematkan Tugas) &amp; Menu Samping</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[#8C6D53] font-bold">•</span>
-                  <span>Praktik Kartu Pomodoro, Turn-In Tugas &amp; Ringkasan Rumus / Cara Menang</span>
+                  <span>Praktik Eksekusi Pomodoro, Kumpulkan Tugas &amp; 4 Kunci Lulus Cumlaude</span>
                 </div>
               </div>
             </div>

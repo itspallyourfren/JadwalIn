@@ -52,7 +52,7 @@ END_04  :                                1 (0.8%)
 - **END_05 (Kelulusan Clutch):** Tercapai dengan progres TA ≥ 85% clutch submit (non-Celyn).
 - **END_06 (Lulus Tertatih):** Fallback kelulusan TA tuntas dengan IPK ≥ 2.00.
 - **END_07 (Total Burnout):** Dipicu saat Stres ≥ 10 selama 3 babak berturut-turut.
-- **END_08 (Apathy Drop-Out):** Dipicu saat Joy == 0 selama 5 babak berturut-turut.
+- **END_08 (Apathy Drop-Out):** Dipicu saat Joy == 0 selama 4 babak berturut-turut.
 - **END_09 (Drop Out Presensi):** Dipicu saat bolos kuliah wajib ≥ 2 kali.
 - **END_10 (Gagal Sidang Skripsi):** Dipicu saat TA tidak tuntas / tidak memenuhi syarat clutch atau IPK < 1.95.
 

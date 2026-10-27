@@ -316,7 +316,7 @@
 <p class="academic-p">Pemain dianggap memenangkan permainan (<em>Victory</em>) jika berhasil:</p>
 <p class="academic-p">1. Menyelesaikan dan menyerahkan <strong>Tugas Akhir</strong> sebelum batas waktu semester berakhir (minimal mencapai progres 85% via <em>The 85% Rule</em> atau 100% tuntas).</p>
 <p class="academic-p">2. Mempertahankan <strong>IPK akhir minimal 2.00</strong>.</p>
-<p class="academic-p">3. Menghindari kondisi kegagalan fatal: tidak mengalami <em>Burnout Total</em> (Stres mencapai 10 selama 3 babak berturut-turut), tidak mengalami <em>Apathy Drop-Out</em> (Joy menyentuh 0 selama 4–5 babak berturut-turut), dan tidak terkena <em>Attendance Trap</em> (bolos kuliah 2 kali atau lebih).</p>
+<p class="academic-p">3. Menghindari kondisi kegagalan fatal: tidak mengalami <em>Burnout Total</em> (Stres mencapai 10 selama 3 babak berturut-turut), tidak mengalami <em>Apathy Drop-Out</em> (Joy menyentuh 0 selama 4 babak berturut-turut), dan tidak terkena <em>Attendance Trap</em> (bolos kuliah 2 kali atau lebih).</p>
 <h3 class="h3-section">1.3 Filosofi Visual: School Utility & Student Notebook</h3>
 <p class="academic-p">Visual antarmuka Jadwal-In! dirancang secara khusus untuk memancarkan atmosfer ruang belajar mahasiswa di kamar kos atau perpustakaan kampus. Mengusung konsep <strong>Simplistic School Utility & Student Notebook</strong>, seluruh antarmuka menghindari tampilan dashboard korporat modern atau efek neon futuristik. </p>
 <ul class="academic-list">
@@ -550,13 +550,13 @@
 <ul class="academic-list">
 <li><strong>High Stress Penalty (Penalti Stres Tinggi):</strong>  </li>
 </ul>
-<p class="academic-p">  Jika nilai <strong>Stres mencapai angka 8 atau 9 (Stres ≥ 8)</strong>, karakter mengalami kepanikan kognitif. Seluruh progres tugas yang dihasilkan kartu dipotong menjadi <strong>0.75x (-25% efisiensi)</strong> dan pemain dilarang mendapatkan bonus pemahaman di atas 100%.</p>
+<p class="academic-p">  Jika nilai <strong>Stres mencapai angka 8 atau 9 (Stres ≥ 8)</strong>, karakter mengalami kepanikan kognitif. Seluruh progres tugas yang dihasilkan kartu dipotong menjadi <strong>0.85x (-15% efisiensi)</strong>. Pada <strong>Stres = 10</strong>, efisiensi anjlok menjadi <strong>0.65x (-35% efisiensi, atau 0.70x untuk Celyn)</strong>.</p>
 <ul class="academic-list">
 <li><strong>Ambang Batas Kematian Mental (Game Over Triggers):</strong></li>
 <li><strong>Burnout Kronis (END_07):</strong> Jika nilai Stres menyentuh angka maksimal <strong>10/10 selama 3 babak berturut-turut</strong>, karakter ambruk secara medis dan permainan berakhir seketika (<em>Total Burnout</em>).</li>
-<li><strong>Apathy Drop-Out (END_08):</strong> Jika nilai Joy menyentuh angka minimal <strong>0/10 selama 4 hingga 5 babak berturut-turut</strong>, karakter kehilangan seluruh motivasi hidup dan memutuskan berhenti kuliah (<em>Apathy Drop-Out</em>).</li>
+<li><strong>Apathy Drop-Out (END_08):</strong> Jika nilai Joy menyentuh angka minimal <strong>0/10 selama 4 babak berturut-turut</strong>, karakter kehilangan seluruh motivasi hidup dan memutuskan berhenti kuliah (<em>Apathy Drop-Out</em>).</li>
 </ul>
-<h3 class="h3-section">4.3 Beban Mental (Mental Burden) Kumulatif & Ambang Batas Toleransi</h3>
+<h3 class="h3-section">4.3 Beban Mental (Mental Burden) Kumulatif & Regulasi 3 Zona</h3>
 <p class="academic-p">Beban Mental adalah representasi psikologis dari banyaknya tanggung jawab yang sedang dipikul di memori kerja karakter. Setiap tugas aktif menyumbang poin beban sesuai skala kesulitannya:</p>
 <ul class="academic-list">
 <li>Tugas Skala <strong>Kecil:</strong> menyumbang <strong>1 poin</strong> beban.</li>
@@ -564,8 +564,12 @@
 <li>Tugas Skala <strong>Besar:</strong> menyumbang <strong>3 poin</strong> beban.</li>
 <li>Tugas <strong>Tugas Akhir:</strong> menyumbang <strong>4 poin</strong> beban.</li>
 </ul>
-<p class="academic-p"><strong>Ambang Batas Toleransi = 6 Poin.</strong>  </p>
-<p class="academic-p">Jika total beban mental berada di atas 6 poin, karakter memasuki status debuff <em>Beban Mental Berlebih</em>, yang menyebabkan penalti stres malam hari dan penurunan efisiensi belajar sebesar -15% per kelebihan poin beban.</p>
+<p class="academic-p"><strong>Regulasi Transisi Harian 3 Zona:</strong>  </p>
+<ul class="academic-list">
+<li><strong>Zona Terkendali (Beban ≤ 5):</strong> Karakter merasa tenang; Stres berkurang <strong>-1 poin</strong> otomatis di pagi hari.</li>
+<li><strong>Zona Waspada (Beban 6–7):</strong> Karakter sibuk namun adaptif; Stres bertahan <strong>stabil / netral (0 delta)</strong> di pagi hari.</li>
+<li><strong>Zona Overload (Beban ≥ 8):</strong> Karakter kewalahan memikul terlalu banyak tugas; memicu penalti <strong>+1 Stres pasif</strong> setiap pagi hari. Mitigasi via penuntasan tugas atau <em>Drop</em> tugas reguler.</li>
+</ul>
 <h3 class="h3-section">4.4 Beban Inisiasi (Unstarted Task Drag): Hukuman Menunda Memulai</h3>
 <p class="academic-p">Untuk menyimulasikan dampak nyata penundaan akademik (<em>procrastination drag</em>), mesin permainan menerapkan aturan <strong>Beban Inisiasi</strong>:</p>
 <ul class="academic-list">
@@ -696,8 +700,8 @@
 <p class="academic-p">2. <strong>Multiplier Stres:</strong></p>
 <ul class="academic-list">
 <li>Stres 0 s.d. 7: Normal (<strong>1.0x</strong>).</li>
-<li>Stres 8 s.d. 9 (High Stress): Terkena penalti (<strong>0.75x</strong>).</li>
-<li>Mengalami debuff Burnout: Efisiensi anjlok (<strong>0.50x</strong>).</li>
+<li>Stres 8 s.d. 9 (High Stress): Terkena penalti fokus (<strong>0.85x</strong>).</li>
+<li>Stres 10 (Burnout): Efisiensi anjlok (<strong>0.65x</strong>, atau <strong>0.70x</strong> untuk Celyn CHR-03).</li>
 </ul>
 <h3 class="h3-section">6.4 Penyerahan Tugas: Normal Submit vs The 85% Rule (Clutch Submit)</h3>
 <p class="academic-p">Saat progres tugas telah memenuhi syarat, tombol <strong>"Kumpulkan!"</strong> akan menyala:</p>
@@ -770,8 +774,8 @@
 <h3 class="h3-section">7.1 Menghadiri Kuliah vs Risiko Bolos (Attendance Trap)</h3>
 <p class="academic-p">Di beberapa babak tertentu (ditandai dengan munculnya <em>Lecture Banner</em> kuning keemasan di atas layar), jadwal perkuliahan tatap muka sedang berlangsung:</p>
 <ul class="academic-list">
-<li><strong>Menghadiri Kuliah:</strong> Mengonsumsi 2 Energi, tetapi memberikan <strong>+10 hingga +15 Poin Pemahaman</strong> seketika ke mata kuliah tersebut.</li>
-<li><strong>Memutuskan Bolos Kuliah:</strong> Pemain dapat mengabaikan kuliah untuk memakai babak tersebut mengebut tugas lain atau beristirahat.</li>
+<li><strong>Menghadiri Kuliah:</strong> Mengonsumsi 3 Energi dan +1 Stres (0 Joy), tetapi memberikan <strong>+20 Poin Pemahaman (+25 untuk Celyn CHR-03)</strong> seketika ke mata kuliah terjadwal.</li>
+<li><strong>Memutuskan Bolos Kuliah:</strong> Pilihan netral tanpa perubahan stat (0 Energi, 0 Joy, 0 Stres). Kuota toleransi bolos berkurang 1x.</li>
 <li><strong>Toleransi Bolos Sangat Ketat:</strong> Kampus hanya memberikan toleransi bolos maksimal <strong>1 KALI</strong>. Begitu pemain bolos untuk kedua kalinya (<strong>Bolos ≥ 2 kali</strong>), dosen wali akan mencoret presensi mahasiswa dan permainan langsung berakhir seketika dengan kekalahan <strong>END_09 (Terjegal Presensi)</strong>.</li>
 </ul>
 <h3 class="h3-section">7.2 Event Kampus Dinamis & Mekanisme Pilihan Buta (Blind Choice)</h3>
@@ -1012,7 +1016,7 @@ Burnout     Drop-Out        Trap     Graduate      Achiever      Journey
 </ul>
 <h4 class="h4-subsection">8. END_08: Jiwa yang Membeku (The Apathy Drop-Out) — Tier F</h4>
 <ul class="academic-list">
-<li><strong>Pemicu Utama:</strong> Nilai Joy berada di angka minimal <strong>0/10 selama 4 hingga 5 babak berturut-turut</strong>.</li>
+<li><strong>Pemicu Utama:</strong> Nilai Joy berada di angka minimal <strong>0/10 selama 4 babak berturut-turut</strong>.</li>
 <li><strong>Epilog:</strong> Layar laptop menyala menampilkan dokumen tugas yang masih kosong, tetapi kamu hanya menatapnya tanpa emosi. Rasa cemas telah berganti dengan kekosongan total (mati rasa). Kamu menutup laptop, menarik selimut, dan membiarkan batas waktu semester terlewat begitu saja.</li>
 <li><strong>Refleksi Psikologis:</strong> <em>"Kehilangan motivasi dan kebahagiaan jauh lebih berbahaya bagi seorang pembelajar daripada nilai ujian yang buruk."</em></li>
 </ul>

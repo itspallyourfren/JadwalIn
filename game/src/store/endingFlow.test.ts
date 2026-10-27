@@ -127,5 +127,35 @@ describe('Ending & Return to Main Menu Flow', () => {
     expect(resolved.finalGpa).toBeGreaterThanOrEqual(3.51)
     expect(resolved.finalEndingId).toBe('END_01')
   })
+
+  it('quitToMainMenu preserves mid-game active run and abandonCurrentRun resets it', () => {
+    useGameStore.getState().initRun('CHR-01', 5555)
+    expect(useGameStore.getState().currentRun).not.toBeNull()
+    const cycle = useGameStore.getState().currentRun!.cycle
+
+    // Player presses Escape -> Keluar ke Menu Utama during mid-game
+    useGameStore.getState().quitToMainMenu()
+
+    // Active run must NOT be deleted
+    expect(useGameStore.getState().currentRun).not.toBeNull()
+    expect(useGameStore.getState().currentRun!.cycle).toBe(cycle)
+
+    // Player explicitly resets via abandonCurrentRun
+    useGameStore.getState().abandonCurrentRun()
+    expect(useGameStore.getState().currentRun).toBeNull()
+  })
+
+  it('strictly prevents dropping Tugas Akhir when not ready and preserves non-droppable rule', () => {
+    useGameStore.getState().initRun('CHR-01', 4444)
+    const run = useGameStore.getState().currentRun!
+    const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
+    expect(taTask).toBeDefined()
+
+    // Attempting to drop TA while progress < targetProgress (and < 85%) must be rejected
+    useGameStore.getState().dropTask(taTask.id)
+    const afterDrop = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === taTask.id)!
+    expect(afterDrop.status).not.toBe('DROPPED')
+    expect(afterDrop.status).toBe(taTask.status)
+  })
 })
 

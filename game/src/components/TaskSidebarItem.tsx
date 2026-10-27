@@ -246,6 +246,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   <Zap size={14} />
                   <span>ATURAN 85% (KUMPUL NEKAT)</span>
                 </button>
+              ) : task.scale === 'Tugas Akhir' ? (
+                <span className="text-[11px] text-[var(--color-ink-muted)] font-bold italic px-2 py-1 bg-[var(--color-paper-card)] rounded-lg border border-[var(--color-coffee-roast)]/20">
+                  Tugas Akhir Wajib Tuntas
+                </span>
               ) : (
                 <button
                   onClick={(e) => {

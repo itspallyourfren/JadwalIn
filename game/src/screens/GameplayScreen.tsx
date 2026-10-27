@@ -119,7 +119,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         if (s.isSidebarOpen) { setSidebarOpen(false); return; }
         if (s.isDeckOpen) { setDeckOpen(false); return; }
         if (s.isLogOpen) { setLogOpen(false); return; }
-        if (s.isTargetModalOpen) { setTargetModalOpen(false); return; }
+        if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
         if (s.turnInTaskTarget !== null) { setTurnInTaskTarget(null); return; }
         setPauseOpen((v) => !v);
       }
@@ -184,7 +184,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const handleCardPlayInitiate = useCallback((id: TechniqueId) => {
     let sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
-    if (!sTaskId && run) {
+    const isTaskActive = sTaskId && run?.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE');
+    if (!isTaskActive && run) {
       const activePinned = (run.pinnedTaskIds ?? [])
         .map((pId) => run.activeTasks.find((t) => t.id === pId && t.status === 'ACTIVE'))
         .filter((t): t is TaskRunState => Boolean(t))
@@ -192,6 +193,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (activePinned.length > 0) {
         sTaskId = activePinned[0].id;
         setSelectedTaskIdStore(sTaskId);
+      } else {
+        sTaskId = null;
       }
     }
     if (!sTaskId) {
@@ -457,7 +460,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isLogOpen={isLogOpen}
         onCloseLog={() => setLogOpen(false)}
         isTargetModalOpen={isTargetModalOpen}
-        onCloseTargetModal={() => setTargetModalOpen(false)}
+        onCloseTargetModal={() => { setTargetModalOpen(false); setPendingCardIdToPlay(null); }}
         onAcceptArrivalTask={acceptArrivalTask}
         onTurnInTask={(task) => setTurnInTaskTarget(task)}
         isTutorialMode={isTutorialMode}

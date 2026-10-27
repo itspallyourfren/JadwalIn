@@ -192,7 +192,7 @@
   {
     "op": "add-textbox",
     "slide": "SLIDE_1",
-    "text": "• Kemenangan (Victory):\n  1. Menyelesaikan Tugas Akhir (Skripsi) minimal 85% atau 100%.\n  2. Meraih IPK akhir minimal 2.00.\n• Menghindari Kekalahan Fatal:\n  1. Tidak Burnout (Stres 10 selama 3 babak).\n  2. Tidak Drop-out apatis (Joy 0 selama 4-5 babak).\n  3. Tidak terkena DO presensi (Bolos kuliah ≥ 2 kali).",
+    "text": "• Kemenangan (Victory):\n  1. Menyelesaikan Tugas Akhir (Skripsi) minimal 85% atau 100%.\n  2. Meraih IPK akhir minimal 2.00.\n• Menghindari Kekalahan Fatal:\n  1. Tidak Burnout (Stres 10 selama 3 babak).\n  2. Tidak Drop-out apatis (Joy 0 selama 4 babak).\n  3. Tidak terkena DO presensi (Bolos kuliah ≥ 2 kali).",
     "x": 382,
     "y": 125,
     "width": 291,
@@ -570,7 +570,7 @@
   {
     "op": "add-textbox",
     "slide": "SLIDE_4",
-    "text": "• Kebahagiaan & motivasi.\n• Joy ≥ 8: Membuka Confidence Boost (reroll grade terendah).\n• Joy = 0 (4-5 babak): Game Over (Apathy Drop-Out).",
+    "text": "• Kebahagiaan & motivasi.\n• Joy ≥ 8: Membuka Confidence Boost (reroll grade terendah).\n• Joy = 0 (4 babak): Game Over (Apathy Drop-Out).",
     "x": 267,
     "y": 123,
     "width": 185,
@@ -608,7 +608,7 @@
   {
     "op": "add-textbox",
     "slide": "SLIDE_4",
-    "text": "• Tekanan & kecemasan.\n• Stres ≥ 8: High Stress (efisiensi nugas turun jadi 0.75x).\n• Stres = 10 (3 babak): Game Over (Total Burnout).",
+    "text": "• Tekanan & kecemasan.\n• Stres ≥ 8: High Stress (efisiensi nugas turun jadi 0.85x).\n• Stres = 10 (3 babak): Game Over (Total Burnout).",
     "x": 489,
     "y": 123,
     "width": 185,
@@ -2884,7 +2884,7 @@
   {
     "op": "add-textbox",
     "slide": "SLIDE_21",
-    "text": "• Pemicu: Nilai Joy berada di angka 0 selama 4 hingga 5 babak berturut-turut.\n• Dampak: Kehilangan motivasi belajar total (mati rasa) dan membiarkan semester terlewat begitu saja.",
+    "text": "• Pemicu: Nilai Joy berada di angka 0 selama 4 babak berturut-turut.\n• Dampak: Kehilangan motivasi belajar total (mati rasa) dan membiarkan semester terlewat begitu saja.",
     "x": 382,
     "y": 125,
     "width": 291,

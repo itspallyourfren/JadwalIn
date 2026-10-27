@@ -264,6 +264,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const isTA = target.scale === 'Tugas Akhir'
   const isClutchValid = isTA && run.characterId !== 'CHR-03' && target.progress >= 85
   const isReady = target.progress >= target.targetProgress || isClutchValid
+  if (isTA && !isReady) return run
 
   const curUnd = run.courseUnderstanding[target.course] ?? 0
   const tasks = run.activeTasks.map((t) => {
@@ -301,7 +302,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
       : 'Status: DITOLAK / INVALID (Tugas dikumpulkan sebelum rampung)',
   ]
   if (isClutchValid && target.progress < target.targetProgress) {
-    specialEffects.push('The 85% Rule (Clutch Submit): Tugas TA diterima walau belum 100%!')
+    specialEffects.push('Aturan 85% (Kumpul Darurat): Tugas TA diterima walau belum 100%!')
   }
 
   const logEntry = {
@@ -345,6 +346,8 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 }
 
 export const applyDropTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
+  const target = run.activeTasks.find((t) => t.id === taskId)
+  if (!target || target.scale === 'Tugas Akhir') return run
   return applyTurnInTask(run, taskId)
 }
 

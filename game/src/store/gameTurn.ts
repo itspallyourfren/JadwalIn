@@ -155,7 +155,7 @@ export const applyTechniqueToRun = (
     const nextProg = targetTask.progress + res.progressGain
     const isClutchValid = run.characterId !== 'CHR-03' && (nextProg / targetTask.targetProgress >= 0.85)
     if (nextProg >= targetTask.targetProgress) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT LENGKAP 100%!⚡)`
-    else if (isClutchValid) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT via The 85% Rule (Clutch)!⚡)`
+    else if (isClutchValid) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT via Kumpul Darurat (85%)!⚡)`
     else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
   }
 

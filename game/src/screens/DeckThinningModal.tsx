@@ -51,7 +51,10 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
         nextHand.splice(handIdx, 1);
         nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
         const rng = createRng(nextRngState);
-        const replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
+        let replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
+        if (replacement.drawn.length === 0 && (nextDraw.length > 0 || nextDiscard.length > 0)) {
+          replacement = drawCards(nextDraw, nextDiscard, 1, rng, undefined);
+        }
         if (replacement.drawn.length > 0) {
           nextHand.push(...replacement.drawn);
           nextDraw = replacement.drawPile;

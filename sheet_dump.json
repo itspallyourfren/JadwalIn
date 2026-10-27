@@ -1298,11 +1298,11 @@
     [
       null,
       "Mitigasi Stres & Burnout pada Efisiensi Progres",
-      "Debuff Stres: Stres >= 8 (Pinalti Fokus) | Stres == 10 (Burnout)",
-      "IF(Stres >= 8, Multiplier_Progres = 0.75x, IF(Stres >= 10, Multiplier_Progres = 0.50x, 1.0x))",
-      "Kartu base +10 progres: saat stres normal = +10; saat stres 8 = +7.5; saat stres 10 = +5.0 progres. Memperlambat laju pencapaian target persentase tugas.",
+      "Debuff Stres: Stres >= 8 (Penalti Fokus 0.85x) | Stres == 10 (Burnout 0.65x / 0.70x CHR-03)",
+      "IF(Stres >= 10, Multiplier_Progres = IF(Karakter=='CHR-03', 0.70x, 0.65x), IF(Stres >= 8, Multiplier_Progres = 0.85x, 1.0x))",
+      "Kartu base +10 progres: saat stres normal = +10; saat stres 8 = +8.5; saat stres 10 = +6.5 progres (+7.0 Celyn). Menjaga pemain tetap bisa membuat kemajuan darurat tanpa lumpuh total.",
       "Status 'The Zone' menghapus penalti stres dan memberi bonus +20% progres. Kartu 'Temptation Bundling' memulihkan efisiensi dengan menormalkan stres ke 5.",
-      "Menautkan performa pengerjaan tugas dengan kondisi mental karakter, mencegah pemain mengabaikan stat Joy/Stres demi mengejar progres semata."
+      "Menautkan performa pengerjaan tugas dengan kondisi mental karakter, merefleksikan Yerkes-Dodson Law secara proporsional."
     ],
     [
       null,
@@ -1367,9 +1367,9 @@
       "Mekanik Beban Mental (Mental Burden)",
       "Seluruh Tugas Aktif Non-Tuntas",
       "Setiap tugas aktif menyumbang Beban Mental sesuai skala (Kecil = 1, Sedang = 2, Besar = 3, TA = 4).",
-      "Menggantikan Hard Cap Batas Slot 3",
-      "Terpicu jika Total Beban Mental melebihi ambang batas toleransi karakter (Ambang Standar: > 6 Beban Kumulatif).",
-      "Penalti: +1 Stres pasif per cycle & penurunan efisiensi progres (-15% per poin kelebihan beban); mitigasi via Drop Tugas atau istirahat."
+      "Regulasi Beban Mental 3 Zona",
+      "Formula Stres Pasif: Beban <= 5 menurunkan -1 Stres (rileks); Beban 6–7 netral 0 Stres (waspada); Beban >= 8 menambah +1 Stres (overload).",
+      "Ambang netral 6–7 memberi fleksibilitas bagi pemain memegang kombinasi tugas tanpa penalti stres instan; mitigasi via Drop Tugas atau istirahat."
     ],
     [
       null,
@@ -1441,19 +1441,19 @@
     [
       null,
       "Efisiensi Poin Pemahaman Kuliah",
-      "RNG Acak: 5 - 25 Poin Pemahaman",
-      "Menghadiri sesi kuliah Playable memberikan Poin Pemahaman acak antara 5 hingga 25 poin untuk mata kuliah yang bersangkutan.",
-      "Stat tetap: Energi -3, Joy -2, Stres +1",
+      "Poin Pemahaman Terjadwal: +20 (+25 CHR-03)",
+      "Menghadiri sesi kuliah Tatap Muka memberikan +20 Poin Pemahaman (+25 untuk Celyn CHR-03) untuk mata kuliah terjadwal.",
+      "Stat tetap: Energi -3, Stres +1, Joy 0 (tanpa pemotongan Joy). Diskon 50% Energi jika memiliki buff Ivy Lee.",
       "Poin langsung masuk ke Shared Course Pool matkul, memperbesar multiplier efisiensi pengerjaan seluruh tugas terkait.",
-      "Balancing terukur (5-25 poin) agar tidak overpower dibanding kartu belajar mandiri, namun tetap memberi reward nyata."
+      "Balancing kanonik (+20/+25 poin tanpa penalti Joy) memberikan reward nyata dan terukur pada mata kuliah terjadwal."
     ],
     [
       null,
       "Opsi Bolos Kuliah (Skip Class)",
       "Pilihan Bebas Sukarela Pemain",
       "Pemain bebas memilih bolos saat sesi kuliah tiba. Jika bolos, alur babak berjalan normal: 3 kartu tangan muncul dan pemain bebas memainkan kartu/istirahat.",
-      "Tanpa efek khusus: tidak ada +1 stres bawaan; stat hanya terpengaruh kartu yang dimainkan",
-      "Mengurangi sisa kuota toleransi bolos; tidak mendapatkan penambahan Poin Pemahaman dari kuliah.",
+      "Stat netral: 0 Energi, 0 Joy, 0 Stres (tanpa biaya stat bawaan)",
+      "Mengurangi sisa kuota toleransi bolos (maksimal 1x toleransi); tidak mendapatkan penambahan Poin Pemahaman dari kuliah.",
       "Memberikan kedaulatan taktis bagi pemain untuk mengejar deadline tugas mendesak atau memulihkan energi."
     ],
     [
@@ -1899,10 +1899,10 @@
       null,
       "3. Ambang Bahaya Stres",
       "Akumulasi Stres Mental",
-      "Rentang 0 s.d. 10 Poin; penalti fokus aktif pada Stres >= 8; batas fatal berada pada angka 10.",
-      "Multiplier_Progres = IF(Stres>=10, 0.50x, IF(Stres>=8, 0.75x, 1.0x)). Stres >= 10 (3 babak) = Burnout.",
+      "Rentang 0 s.d. 10 Poin; penalti fokus aktif pada Stres >= 8 (0.85x); penalti burnout pada Stres >= 10 (0.65x / 0.70x CHR-03); batas fatal berada pada angka 10 (3 babak).",
+      "Multiplier_Progres = IF(Stres>=10, 0.65x (0.70x CHR-03), IF(Stres>=8, 0.85x, 1.0x)). Stres >= 10 (3 babak) = Burnout (END_07).",
       "Diturunkan via tidur pulas, relaksasi, atau kartu pengunci stres (Temptation Bundling mengunci stres di 5).",
-      "Stres tinggi memicu adrenalin sesaat namun memangkas efisiensi belajar dan mengancam kelangsungan run.",
+      "Stres tinggi merefleksikan Yerkes-Dodson Law di mana stres berlebih mengikis efisiensi belajar dan mengancam kelangsungan semester.",
       "Penalti efisiensi stres dapat dinegasikan sepenuhnya jika karakter berhasil memicu kondisi 'The Zone'."
     ],
     [
@@ -1940,8 +1940,8 @@
       "7. Beban Mental Simultan",
       "Akumulasi Tugas Aktif Non-Tuntas",
       "Tanpa batas slot kaku; setiap tugas aktif menyumbang beban (Kecil=1, Sedang=2, Besar=3, TA=4).",
-      "Penalti: Jika Total Beban > 6, memicu +1 Stres pasif per cycle & penurunan efisiensi progres -15% per poin beban.",
-      "Pemain dapat membatalkan (Drop) tugas reguler secara sukarela pada fase istirahat untuk memangkas beban.",
+      "Regulasi 3 Zona: Jika Total Beban >= 8, memicu +1 Stres pasif per cycle; jika Beban <= 5, Stres berkurang -1; jika Beban 6-7, Stres stabil/netral.",
+      "Pemain dapat membatalkan (Drop) tugas reguler secara sukarela untuk memangkas beban mental semester.",
       "Mendorong pemain menuntaskan tugas berjalan sebelum membuka tugas baru agar terhindar dari penalti kumulatif.",
       "Tugas Akhir (TA) bersifat mutlak (Non-Droppable) dan tidak dapat dibatalkan dalam kondisi apa pun."
     ],

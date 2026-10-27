@@ -23,18 +23,18 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   {
     element: '#tutorial-char-crest',
     modalView: 'NONE',
-    title: '1. Profil Mahasiswa & Tombol Info (i)',
+    title: '1. Identitas Mahasiswa & Profil Akademik',
     description:
-      'Menampilkan mahasiswa yang kamu perankan beserta jurusan dan babak aktif. Klik foto profil atau ikon (i) kapan saja untuk membuka pop-up berkas kepribadian mahasiswa secara lengkap.',
+      '<strong>Profil & Identitas Perkuliahan</strong><br>• Menampilkan nama, jurusan, semester, dan babak aktifmu.<br>• Klik foto profil atau ikon (i) untuk membuka rincian berkas kepribadian.<br><em>💡 Kenali kelebihan karaktermu agar strategi belajarmu optimal.</em>',
     side: 'bottom',
     align: 'start',
   },
   {
     element: '#tutorial-char-modal-card',
     modalView: 'CHAR_MODAL',
-    title: '2. Pop-up Mahasiswa: Kelebihan & Waktu Skripsi',
+    title: '2. Rincian Karakter & Waktu Skripsi',
     description:
-      'Di pop-up ini kamu wajib mencermati 3 info kunci: (1) Sifat Positif (kelebihan belajarmu), (2) Sifat Negatif (tantangan belajarmu), dan (3) Jadwal Skripsi (hari mulainya Tugas Akhir agar kamu siap mencicil materi lebih awal).',
+      '<strong>Sifat Karakter & Target Skripsi</strong><br>• Menjelaskan sifat positif (kelebihan) dan sifat negatif (pantangan).<br>• Menunjukkan jadwal dimulainya Tugas Akhir (Skripsi) agar siap lebih awal.<br><em>💡 Siapkan tabungan pemahamanmu sebelum tugas Skripsi resmi turun!</em>',
     side: 'right',
     align: 'center',
   },
@@ -43,61 +43,61 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '3. Kondisi Pikiran & Suasana Hati',
     description:
-      'Lihat ikon "The Zone" di baki ini! Arahkan kursor ke ikon tersebut untuk melihat rincian efeknya (percepatan pengerjaan tugas dan hemat tenaga). Status kelelahan seperti Kurang Tidur juga akan muncul di sini.',
+      '<strong>Baki Kondisi Positif & Beban Pikiran</strong><br>• Menampilkan status emosional atau fisik sementara yang sedang kamu alami.<br>• Berisi dorongan fokus (seperti The Zone) maupun gangguan mental.<br><em>💡 Arahkan kursor ke lambang kondisi untuk membaca efek dan durasinya.</em>',
     side: 'bottom',
     align: 'start',
   },
   {
     element: '#tutorial-stat-energy',
     modalView: 'NONE',
-    title: '4. Tenaga Fisik (Energi: Skala 0–10)',
+    title: '4. Energi (Skala 0–10)',
     description:
-      'Bahan bakar utama tubuhmu untuk beraktivitas dan belajar. Terkuras saat nugas dan bertambah saat istirahat sejenak atau tidur malam. Jika tenaga habis (0), kamu wajib istirahat sejenak terlebih dahulu.',
+      '<strong>Bahan Bakar Utama Belajar</strong><br>• Terkuras saat kamu nugas dan menghadiri kelas kuliah tatap muka.<br>• Bertambah saat kamu istirahat sejenak (+3) atau tidur malam (penuh 10).<br><em>💡 Jika Energi habis (0), kamu wajib istirahat sejenak sebelum bisa nugas.</em>',
     side: 'bottom',
     align: 'center',
   },
   {
     element: '#tutorial-stat-joy',
     modalView: 'NONE',
-    title: '5. Semangat Belajar (Joy: Skala 0–10)',
+    title: '5. Joy (Skala 0–10)',
     description:
-      'Mengukur kesenangan batin dan suasana hatimu. Menjaga semangat tetap tinggi membantu daya serap materi dan memicu rasa percaya diri saat ujian. Jangan biarkan semangatmu drop ke 0 selama 4 babak berturut-turut agar tidak kehilangan arah (Apatis)!',
+      '<strong>Semangat & Motivasi Kuliah</strong><br>• Mengukur kesenangan batin, suasana hati, dan motivasi belajarmu.<br>• Joy tinggi (>7) memicu rasa percaya diri saat ujian dan mempercepat pemahaman.<br><em>💡 Jangan biarkan Joy drop ke 0 selama 4 babak beruntun agar tidak DO (Apatis)!</em>',
     side: 'bottom',
     align: 'center',
   },
   {
     element: '#tutorial-stat-stress',
     modalView: 'NONE',
-    title: '6. Tingkat Stres (Skala 0–10)',
+    title: '6. Stres (Skala 0–10)',
     description:
-      'Tekanan beban pikiran. Stres sedang (angka 4–6) justru memacu fokus belajar. Namun jika menembus angka 8 (Zona Merah), pengerjaan tugasmu melambat, dan jika dibiarkan di angka 10 selama 3 babak berturut-turut, kamu akan tumbang total (Burnout)!',
+      '<strong>Tekanan Beban Pikiran</strong><br>• Stres sedang (angka 4–6) justru memacu fokus dan adrenalin belajarmu.<br>• Jika menembus ≥8 (Zona Merah), pengerjaan tugasmu akan melambat.<br><em>💡 Jika Stres mencapai angka 10 selama 3 babak beruntun, kamu akan DO (Burnout)!</em>',
     side: 'bottom',
     align: 'center',
   },
   {
     element: '#tutorial-stat-burden',
     modalView: 'NONE',
-    title: '7. Beban Pikiran Meja (Batas Aman: Maks 6)',
+    title: '7. Beban Mental (Batas Aman: Maks 6)',
     description:
-      'Akumulasi bobot tugas yang aktif di meja belajarmu (Kecil = 1, Sedang = 2, Besar = 3, Skripsi = 4). Batas aman mejamu adalah maksimal 6 beban. Melebihi angka 6 membuat biaya energimu boros!',
+      '<strong>Akumulasi Beban Tugas Meja</strong><br>• Total bobot dari seluruh tugas yang sedang kamu pajang di meja belajar.<br>• Tugas Kecil bernilai 1 beban, Sedang 2, Besar 3, dan Skripsi 4.<br><em>💡 Melebihi 6 beban membuat biaya energi boros! Simpan tugas lain di Laci.</em>',
     side: 'bottom',
     align: 'end',
   },
   {
     element: '#tutorial-cycle-phase',
     modalView: 'NONE',
-    title: '8. Kalender 16 Hari Perkuliahan & 4 Babak',
+    title: '8. Kalender 16 Hari & 4 Waktu Belajar',
     description:
-      'Satu semester berjalan selama 16 Hari yang terbagi ke dalam 4 Babak. Tiap hari memiliki 4 waktu belajar: Pagi, Siang, Sore, dan Malam. Di tiap akhir babak (tiap 4 hari), kamu bisa memilih metode belajar baru dan merapikan catatan lamamu.',
+      '<strong>Jadwal Semester 16 Hari</strong><br>• Semester berjalan 16 Hari yang terbagi ke dalam 4 Babak (Chapter).<br>• Tiap hari memiliki 4 waktu belajar: Pagi, Siang, Sore, dan Malam.<br><em>💡 Di tiap akhir babak (tiap 4 hari), kamu bisa memilih ide baru & merapikan catatan.</em>',
     side: 'bottom',
     align: 'center',
   },
   {
     element: '#tutorial-lecture-card',
     modalView: 'LECTURE_PREVIEW',
-    title: '9. Kuliah Tatap Muka: Hadir vs Bolos',
+    title: '9. Kuliah Wajib: Masuk Kelas vs Titip Absen',
     description:
-      'Pada jam kuliah, dosen pengampu akan membuka kelas! Masuk kelas menambah pemahaman materi untuk ujian, sedangkan bolos menghemat tenaga saat genting. PENTING: Toleransi bolos maksimal hanya 1 kali; bolos ke-2 kali langsung berakibat Drop Out (DO)!',
+      '<strong>Pertemuan Kelas Tatap Muka</strong><br>• Masuk kelas memberi +15 Poin Pemahaman materi perkuliahan.<br>• Titip absen menghemat energimu, tapi toleransi bolos maksimal hanya 1 kali.<br><em>💡 Awas: Bolos ke-2 kali langsung berakibat DROP OUT (DO / Game Over)!</em>',
     side: 'top',
     align: 'center',
   },
@@ -106,16 +106,16 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '10. Meja Belajar (Maksimal 3 Slot Tugas)',
     description:
-      'Klik salah satu kartu tugas di meja untuk menjadikannya TARGET AKTIF (ditandai garis tepi emas menyala). Semua kartu ide belajar yang kamu mainkan akan diarahkan ke tugas ini. Bar atas = Pemahaman Materi, Bar bawah = Kemajuan Progres (0–100%).',
+      '<strong>Slot Tugas yang Sedang Dikerjakan</strong><br>• Klik salah satu tugas di meja untuk menjadikannya TARGET AKTIF (border emas).<br>• Seluruh kartu ide belajar yang kamu mainkan akan diarahkan ke tugas target ini.<br><em>💡 Bar atas = Poin Pemahaman materi, Bar bawah = Kemajuan Tugas (0–100%).</em>',
     side: 'bottom',
     align: 'start',
   },
   {
     element: '#tutorial-dossier-launcher',
     modalView: 'NONE',
-    title: '11. Tombol Laci Tugas & Slot Meja Kosong',
+    title: '11. Tombol Laci Tugas [TAB] & Slot Kosong',
     description:
-      'Meja belajarmu menampung maksimal 3 tugas sematan. Untuk mengisi slot kosong (+ AMBIL TUGAS) atau melihat seluruh daftar mata kuliah dan tugasmu, klik tombol LACI TUGAS di sebelah kanan ini (Shortcut: [TAB]).',
+      '<strong>Buka Laci Tugas Kapan Saja</strong><br>• Klik slot kosong [+ AMBIL TUGAS] atau tekan [TAB] untuk membuka Laci Tugas.<br>• Di dalam laci, kamu bisa memeriksa daftar tugas baru, nilai matkul, dan IPK.<br><em>💡 Periksa laci tugas secara berkala agar tidak ada deadline dosen yang terlewat.</em>',
     side: 'left',
     align: 'center',
   },
@@ -124,7 +124,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'DOSSIER',
     title: '12. Isi Laci Tugas (1/2): Standar Nilai & IPK',
     description:
-      'Menampilkan seluruh mata kuliah, beban SKS, dan perkiraan nilai huruf berdasarkan tabungan pemahaman materimu. Semakin tinggi pemahamanmu, semakin besar peluangmu mengantongi Nilai A. Syarat lulus semester: rata-rata IPK minimal 2.00!',
+      '<strong>Transkrip Mata Kuliah & Proyeksi Nilai</strong><br>• Menampilkan seluruh mata kuliah, beban SKS, dan perkiraan nilai hurufmu.<br>• Makin tinggi pemahamanmu (hingga 100+ pt), makin besar peluang mengantongi Nilai A.<br><em>💡 Syarat Kelulusan: Rata-rata IPK akhir semester wajib minimal 2.00!</em>',
     side: 'left',
     align: 'start',
   },
@@ -133,7 +133,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'DOSSIER',
     title: '13. Isi Laci Tugas (2/2): Taruh Tugas & Kumpul',
     description:
-      'Klik [+ TARUH DI MEJA] untuk menaruh tugas ke meja belajarmu, atau [KEMBALIKAN KE LACI] untuk mengembalikannya ke laci. Khusus Skripsi, tersedia fitur Aturan 85% (Kumpul Nekat) saat progres mencapai minimal 85% jika energimu sudah tiris.',
+      '<strong>Kelola Tugas & Pengumpulan</strong><br>• Klik [+ TARUH DI MEJA] untuk memajang tugas, atau [KEMBALIKAN KE LACI].<br>• Tugas yang mencapai 100% siap dikumpulkan lewat tombol hijau.<br><em>💡 Skripsi memiliki Aturan 85% (Kumpul Nekat) saat progres minimal 85%.</em>',
     side: 'left',
     align: 'center',
   },
@@ -142,7 +142,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '14. Kartu Ide Belajar (3 Pilihan per Babak)',
     description:
-      'Setiap waktu belajar, kamu menarik 3 kartu ide belajar dari rencana belajarmu. Kartu yang redup menandakan energimu belum cukup. Klik atau arahkan kursor ke kartu untuk membaca manfaat dan cara kerjanya.',
+      '<strong>Pilihan Metode Belajar Aktif</strong><br>• Di setiap waktu belajar, kamu menarik 3 kartu ide belajar dari catatanmu.<br>• Kartu yang redup menandakan energimu belum cukup untuk menjalankannya.<br><em>💡 Klik atau arahkan kursor ke kartu untuk membaca manfaatnya di kotak detail.</em>',
     side: 'top',
     align: 'center',
   },
@@ -151,34 +151,34 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '15. Lembar Rincian Kartu (1/4): Identitas & Waktu',
     description:
-      'Menunjukkan nama metode belajar dan syarat waktu pakainya. Kartu berlabel "Bebas" dapat dimainkan kapan saja, sedangkan label "Pagi/Siang/Sore/Malam" hanya bisa dipakai pada waktu belajar tersebut.',
+      '<strong>Nama Metode & Syarat Waktu</strong><br>• Menunjukkan nama teknik belajar dan syarat waktu penggunaannya.<br>• Label "Bebas" bisa dipakai kapan saja; label waktu hanya pada babak tersebut.<br><em>💡 Simpan teknik khusus malam seperti Ulysses Pact untuk babak malam!</em>',
     side: 'left',
     align: 'start',
   },
   {
     element: '#tutorial-inspector-vitals',
     modalView: 'NONE',
-    title: '16. Lembar Rincian Kartu (2/4): Biaya Vitalitas & Dampak',
+    title: '16. Lembar Rincian Kartu (2/4): Biaya Vitalitas',
     description:
-      'Menunjukkan perubahan instan pada Energi, Joy, dan Stres saat kartu dijalankan. Angka ini juga langsung menampilkan pratinjau naik/turun pada bar vitalitas di sudut kanan atas mejamu.',
+      '<strong>Biaya & Dampak Stat Langsung</strong><br>• Menunjukkan perubahan instan pada Energi, Joy, dan Stres saat kartu dimainkan.<br>• Bar vitalitas di kanan atas mejamu akan langsung menampilkan pratinjaunya.<br><em>💡 Pastikan Energimu tidak sampai 0 setelah kartu dijalankan.</em>',
     side: 'left',
     align: 'center',
   },
   {
     element: '#tutorial-inspector-output',
     modalView: 'NONE',
-    title: '17. Lembar Rincian Kartu (3/4): Pemahaman & Progres',
+    title: '17. Lembar Rincian Kartu (3/4): Pemahaman & Kemajuan',
     description:
-      'PEMAHAMAN (+pt) menambah tabungan ilmumu pada mata kuliah tugas terpilih. PROGRES (+pt) mengisi bar pengerjaan tugas. Makin tinggi pemahaman materimu, makin cepat persentase tugasmu merayap naik menuju 100%!',
+      '<strong>Poin Pemahaman vs Kemajuan Tugas</strong><br>• PEMAHAMAN (+pt) menambah tabungan ilmumu pada mata kuliah tugas terpilih.<br>• PROGRES (+pt) mengisi persentase pengerjaan tugas menuju 100%.<br><em>💡 Makin paham materimu, makin cepat persentase kemajuan tugasmu naik!</em>',
     side: 'left',
     align: 'center',
   },
   {
     element: '#tutorial-inspector-footer',
     modalView: 'NONE',
-    title: '18. Lembar Rincian Kartu (4/4): Efek Khusus & Aksi',
+    title: '18. Lembar Rincian Kartu (4/4): Efek Khusus & Cerita',
     description:
-      'Menjelaskan dampak istimewa kartu, seperti bonus belajar kelompok, pemulihan istirahat ganda, atau kartu darurat SKS sekali pakai. Bagian bawah memastikan kartu sudah siap kamu jalankan di meja.',
+      '<strong>Mekanik Spesial & Narasi Mahasiswa</strong><br>• Menjelaskan efek istimewa seperti bonus pemahaman, kombo beruntun, atau darurat.<br>• Bagian bawah memastikan kartu sudah terkunci siap kamu jalankan di meja.<br><em>💡 Baca cerita mahasiswa di bawah kartu untuk memahami aksi nyatanya.</em>',
     side: 'left',
     align: 'end',
   },
@@ -187,25 +187,25 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '19. Tombol Cari Ide Lain [R] (Kuota 2x Sehari)',
     description:
-      'Mengocok ulang ke-3 kartu di tanganmu dengan pilihan kartu baru dari rencana belajarmu. Gunakan saat kartu yang muncul kurang sesuai dengan kebutuhan energimu. Kuota diisi ulang 2 kali setiap waktu Pagi.',
+      '<strong>Kocok Ulang Pilihan Kartu Tangan</strong><br>• Mengocok ulang 3 kartu di tanganmu dengan pilihan kartu baru dari catatanmu.<br>• Kuota 2x diisi ulang otomatis setiap awal waktu Pagi.<br><em>💡 Gunakan saat kartu yang muncul di tangan kurang cocok dengan kebutuhanmu.</em>',
     side: 'top',
     align: 'center',
   },
   {
     element: '#tutorial-rest-button',
     modalView: 'NONE',
-    title: '20. Tombol Istirahat Sejenak (Quick Rest)',
+    title: '20. Tombol Istirahat Sejenak',
     description:
-      'Aksi jeda santai untuk memulihkan +3 Tenaga Fisik dan meredakan -2 Beban Stres (sekaligus memicu catatan rehat santai). Pilihan terbaik saat energimu tiris atau pikiranmu mulai jenuh menatap tugas.',
+      '<strong>Rehat Pulihkan Energi & Meredakan Stres</strong><br>• Aksi jeda santai tanpa kartu: memulihkan +3 Energi dan meredakan -2 Stres.<br>• Membuka catatan cerita istirahat ringan khas mahasiswa yang menghibur.<br><em>💡 Istirahat sejenak adalah investasi tenaga agar kamu tidak kelelahan.</em>',
     side: 'top',
     align: 'center',
   },
   {
     element: '#tutorial-execute-button',
     modalView: 'NONE',
-    title: '21. Tombol Jalankan Rencana Belajar',
+    title: '21. Tombol Jalankan Rencana Belajar [Spasi]',
     description:
-      'Tombol untuk mengeksekusi pilihan belajarmu. Dilengkapi pengaman: tombol tetap redup jika kamu belum memilih kartu atau istirahat, dan baru menyala terang setelah rencanamu siap dijalankan.',
+      '<strong>Eksekusi Rencana Giliran Ini</strong><br>• Mengeksekusi kartu atau aksi istirahat yang sudah kamu pilih di meja.<br>• Tombol tetap redup jika kamu belum menentukan pilihan aksi (proteksi anti-skip).<br><em>💡 Kamu juga bisa menekan tombol [Spasi] pada keyboard untuk eksekusi cepat.</em>',
     side: 'top',
     align: 'center',
   },
@@ -214,25 +214,25 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '22. Tombol Laci Tugas [TAB]',
     description:
-      'Membuka lembar akademik lengkap untuk memeriksa pemahaman seluruh mata kuliah, perkiraan nilai huruf, serta menyematkan tugas baru ke meja belajar.',
+      '<strong>Laci Tugas & Lembar Akademik</strong><br>• Membuka Laci Tugas untuk melihat seluruh mata kuliah dan daftar tugas lengkap.<br>• Tempat utama untuk menaruh tugas baru ke meja atau mengumpulkan tugas 100%.<br><em>💡 Shortcut: Tekan [TAB] kapan saja di keyboard untuk membuka atau menutup Laci.</em>',
     side: 'left',
     align: 'center',
   },
   {
     element: '#tutorial-dock-deck',
     modalView: 'NONE',
-    title: '23. Tombol Rencana Belajar [D]',
+    title: '23. Tombol Catatan Teknik Belajar [D]',
     description:
-      'Membuka daftar kartu ide belajar yang kamu miliki, melihat tumpukan ide yang tersisa, kartu yang sudah selesai, serta katalog teknik belajar dunia nyata.',
+      '<strong>Daftar Seluruh Catatan Belajar</strong><br>• Membuka seluruh catatan teknik belajar yang sudah kamu miliki di semester ini.<br>• Menampilkan tumpukan ide tersisa, kartu terpakai, dan katalog 35 teknik.<br><em>💡 Shortcut: Tekan [D] untuk memeriksa rotasi kartumu sebelum merencanakan giliran.</em>',
     side: 'left',
     align: 'center',
   },
   {
     element: '#tutorial-dock-log',
     modalView: 'NONE',
-    title: '24. Tombol Catatan Perkuliahan [L]',
+    title: '24. Tombol Jurnal / Catatan Aksi [L]',
     description:
-      'Membuka buku harian riwayat aksi babak demi babak, termasuk hasil latihan tugas, dampak rehat santai, dan peristiwa kampus yang telah kamu lalui.',
+      '<strong>Buku Harian Riwayat Perkuliahan</strong><br>• Mencatat seluruh riwayat aksimu babak demi babak sepanjang semester.<br>• Berisi hasil belajar, dampak istirahat santai, dan peristiwa kampus yang terjadi.<br><em>💡 Shortcut: Tekan [L] untuk mengevaluasi kembali keputusan-keputusanmu.</em>',
     side: 'left',
     align: 'center',
   },
@@ -241,7 +241,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '25. Tombol Bantuan [H] & Jeda [ESC]',
     description:
-      'Tombol BANTUAN [H] dapat ditekan kapan saja di tengah game jika kamu lupa fungsi tombol di layar. Tombol JEDA [ESC] digunakan untuk mengatur volume suara atau jeda sejenak dari layar.',
+      '<strong>Petunjuk Kontrol & Pengaturan Permainan</strong><br>• BANTUAN [H]: Memutar ulang petunjuk fungsi tombol-tombol di layar kapan saja.<br>• JEDA [ESC]: Membuka menu jeda untuk mengatur volume audio atau istirahat.<br><em>💡 Selamat berkuliah! Kelola energimu dengan bijak dan raih kelulusan terbaik!</em>',
     side: 'left',
     align: 'center',
   },
@@ -266,7 +266,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-condition-tray',
       popover: {
-        title: 'Baki Kondisi (Buff & Debuff)',
+        title: 'Baki Kondisi Positif & Beban Pikiran',
         description:
           'Menampilkan ikon kondisi aktif pada karaktermu. Arahkan kursor ke ikon untuk melihat detail efek dan durasinya.',
         side: 'bottom',
@@ -278,7 +278,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
       popover: {
         title: 'Bar Energi (0–10)',
         description:
-          'Stamina untuk memakai kartu teknik. Pulih +3 tiap pagi (atau 10 jika tidur) dan +3 lewat tombol Istirahat Cepat.',
+          'Stamina untuk memakai kartu teknik. Pulih +3 tiap pagi (atau 10 jika tidur) dan +3 lewat tombol Istirahat Sejenak.',
         side: 'bottom',
         align: 'center',
       },
@@ -396,7 +396,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
     {
       element: '#tutorial-dock-log',
       popover: {
-        title: 'Tombol LOG [Shortcut: L]',
+        title: 'Tombol CATATAN [Shortcut: L]',
         description:
           'Membuka catatan riwayat aksi dan perubahan stat dari babak ke babak.',
         side: 'left',

@@ -296,13 +296,13 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       case 'CLICK_TURN_IN':
         return {
           element: '#tutorial-turnin-button', title: 'Praktik 7/7: Kumpulkan Tugas 100%!',
-          description: 'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Tugas" pada notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
+          description: 'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang!" pada notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
           side: 'left', align: 'start',
         }
       case 'CONFIRM_TURN_IN':
         return {
           element: '#tutorial-confirm-turnin', title: 'Praktik 7/7: Kunci Nilai & Pemahaman',
-          description: 'Saat dikumpulkan, poin pemahaman mata kuliah akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban pikiran tugas ini langsung terangkat dari mejamu. Klik "Kumpulkan Tugas"!',
+          description: 'Saat dikumpulkan, poin pemahaman mata kuliah akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban pikiran tugas ini langsung terangkat dari mejamu. Klik "Kumpulkan Sekarang!"!',
           side: 'top', align: 'center',
         }
       default:

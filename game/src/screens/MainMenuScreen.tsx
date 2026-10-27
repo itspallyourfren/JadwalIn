@@ -377,6 +377,25 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
+      {/* Pojok Bawah Kiri: Akses Langsung Lab Prototipe */}
+      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto">
+        <a
+          href="/?preview=prototype"
+          onClick={(e) => {
+            e.preventDefault();
+            soundManager.playSfx('click');
+            const url = new URL(window.location.href);
+            url.searchParams.set('preview', 'prototype');
+            window.location.href = url.toString();
+          }}
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs font-black text-[#5C3D28] cursor-pointer shadow-xs transition-all active:scale-95 flat-sheen"
+          title="Buka Laboratorium Uji Coba Prototipe Fitur Baru"
+        >
+          <span>🧪</span>
+          <span>LAB PROTOTIPE FITUR BARU</span>
+        </a>
+      </div>
+
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}
       <div className="absolute right-12 bottom-6 z-30 pointer-events-auto group">
         <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />

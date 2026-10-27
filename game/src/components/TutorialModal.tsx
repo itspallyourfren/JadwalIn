@@ -138,7 +138,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                           • <strong>Titip Absen / Bolos:</strong> Dapat <strong>+2 Joy</strong> santai di kos, <strong>TAPI toleransi bolos maks. 1x</strong> per semester!
                         </li>
                         <li>
-                          • <strong>Awas:</strong> Bolos ke-2 kali langsung <strong>DROP OUT (DO / END_09)</strong>!
+                          • <strong>Awas:</strong> Bolos ke-2 kali bakal langsung <strong>dikeluarkan dari kampus (Drop Out)</strong>!
                         </li>
                       </ul>
                     </div>
@@ -196,7 +196,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                         <span className="px-2 py-0.5 rounded text-xs font-black bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]">Semangat Belajar</span>
                       </div>
                       <p className="text-sm md:text-base text-[#5C3D24] font-medium leading-relaxed">
-                        <strong>Joy &gt; 7:</strong> Bonus Semangat Diri (kocok ulang otomatis jika dapat nilai huruf rendah). <strong>Joy = 0 selama 4 babak:</strong> Langsung DO (Apathy / END_08)!
+                        <strong>Joy &gt; 7:</strong> Bonus Semangat Diri (kocok ulang otomatis jika dapat nilai huruf rendah). <strong>Joy = 0 selama 4 babak:</strong> Kamu bakal putus asa dan menyerah kuliah!
                       </p>
                     </div>
 
@@ -207,7 +207,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                         <span className="px-2 py-0.5 rounded text-xs font-black bg-[#E0E7FF] text-[#3730A3] border border-[#C7D2FE]">Beban Pikiran</span>
                       </div>
                       <p className="text-sm md:text-base text-[#5C3D24] font-medium leading-relaxed">
-                        <strong>Stres ≥ 8:</strong> Kecepatan nugas mulai melambat. <strong>Stres = 10:</strong> Kecepatan anjlok drastis, dan jika bertahan 3 babak langsung DO (Burnout / END_07)!
+                        <strong>Stres ≥ 8:</strong> Kecepatan nugas mulai melambat. <strong>Stres = 10:</strong> Pikiran penat maksimal, dan jika bertahan 3 babak tubuhmu bakal tumbang karena kelelahan!
                       </p>
                     </div>
                   </div>

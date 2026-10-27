@@ -55,8 +55,8 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   chronicBurnout: {
-    title: 'Burnout Kronis',
-    desc: 'Stres mencapai 10! Bertahan 3 babak berturut-turut akan memicu Game Over (Drop Out).',
+    title: 'Kelelahan Akut',
+    desc: 'Pikiran dan energimu terkuras habis akibat stres berlebih. Jika dibiarkan sampai 3 babak, tubuhmu bakal tumbang karena kelelahan.',
     type: 'DEBUFF',
     icon: Flame,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
@@ -123,11 +123,11 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   if (stress >= 10) {
     items.push({
       key: 'hazard_burnout',
-      name: 'Risiko Burnout',
+      name: 'Pikiran Tertekan',
       turns: 0,
       meta: {
-        title: `Risiko Burnout [Babak ${burnoutStreak + 1}/3]`,
-        desc: `Stres berada di angka 10 selama ${burnoutStreak + 1} babak berturut-turut! Mencapai 3 babak akan langsung memicu GAME OVER: Kolaps Fisik (END_07).`,
+        title: `Pikiran Tertekan [Babak ${burnoutStreak + 1}/3]`,
+        desc: `Kepala terasa mau pecah karena stres maksimal selama ${burnoutStreak + 1} babak berturut-turut. Jika dibiarkan sampai 3 babak, tubuhmu bakal tumbang dan terpaksa cuti kuliah. Segera ambil waktu istirahat atau kurangi beban stres!`,
         type: 'DEBUFF' as const,
         icon: AlertTriangle,
         colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',
@@ -138,11 +138,11 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   if (joy === 0) {
     items.push({
       key: 'hazard_apathy',
-      name: 'Bahaya Apatis',
+      name: 'Hilang Semangat',
       turns: 0,
       meta: {
-        title: `Bahaya Apatis [Babak ${apathyStreak + 1}/4]`,
-        desc: `Joy berada di angka 0 selama ${apathyStreak + 1} babak berturut-turut! Mencapai 4 babak akan langsung memicu GAME OVER: Drop Out Rektorat (END_08).`,
+        title: `Hilang Semangat [Babak ${apathyStreak + 1}/4]`,
+        desc: `Kamu merasa hampa dan kehilangan motivasi selama ${apathyStreak + 1} babak berturut-turut. Jika dibiarkan sampai 4 babak, kamu bakal menyerah dan putus kuliah. Luangkan waktu untuk bersantai atau lakukan hal yang kamu sukai!`,
         type: 'DEBUFF' as const,
         icon: AlertOctagon,
         colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',

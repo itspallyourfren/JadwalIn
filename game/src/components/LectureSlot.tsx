@@ -103,7 +103,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
               </span>
               <p className="text-sm font-bold text-rose-950 leading-snug">
                 {absenceCount >= 1
-                  ? 'PERINGATAN KRITIS: Bolos sekarang langsung DO (Game Over)!'
+                  ? 'PERINGATAN: Jatah bolosmu sudah habis! Bolos lagi bakal langsung dikeluarkan dari kampus.'
                   : 'Toleransi bolos tersisa 1x. Tidak dapat poin pemahaman.'}
               </p>
               <p className="text-xs font-semibold text-rose-800/80">

@@ -43,7 +43,7 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
     modalView: 'NONE',
     title: '3. Jaga Energi, Joy, & Stresmu',
     description:
-      '<strong>Pantau Kondisi Vitalitas Mahasiswa</strong><br>• <strong>Energi:</strong> Bahan bakar nugas (jangan sampai 0⚡).<br>• <strong>Joy:</strong> Semangat kuliah (awas 0 selama 4 babak = Drop Out).<br>• <strong>Stres:</strong> Tekanan mental (awas 10 selama 3 babak = Burnout).',
+      '<strong>Pantau Kondisi Vitalitas Mahasiswa</strong><br>• <strong>Energi:</strong> Bahan bakar nugas (jangan sampai 0⚡).<br>• <strong>Joy:</strong> Semangat belajar (jangan biarkan 0 selama 4 babak berturut-turut).<br>• <strong>Stres:</strong> Beban pikiran (jangan biarkan 10 selama 3 babak berturut-turut).',
     side: 'bottom',
     align: 'center',
   },
@@ -99,7 +99,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
       popover: {
         title: 'Bar Joy (0–10)',
         description:
-          'Motivasi kuliah. Joy > 7 memberi bonus undi ulang nilai terendah; awas Joy = 0 selama 4 babak beruntun = Game Over (Apatis)!',
+          'Semangat belajar. Jaga jangan sampai 0 selama 4 babak berturut-turut agar tidak menyerah kuliah!',
         side: 'bottom',
         align: 'center',
       },
@@ -109,7 +109,7 @@ export const startGameplayHelpTour = (onClose?: () => void): Driver => {
       popover: {
         title: 'Bar Stres (0–10)',
         description:
-          'Tekanan mental. Stres ≥ 8 memotong progres kartu jadi 0.85x; awas Stres = 10 selama 3 babak beruntun = Game Over (Burnout)!',
+          'Beban pikiran. Stres tinggi memperlambat nugas. Jaga jangan sampai 10 selama 3 babak berturut-turut agar tubuh tidak tumbang karena kelelahan!',
         side: 'bottom',
         align: 'center',
       },

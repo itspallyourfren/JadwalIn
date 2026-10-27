@@ -89,6 +89,7 @@ export function App() {
 
   const [isInitialLoading, setIsInitialLoading] = useState(() => {
     try {
+      if (typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))) return false
       if (typeof window !== 'undefined' && window.location.search.includes('preloader=1')) return true
       return !sessionStorage.getItem('jadwalin_initial_loaded')
     } catch {

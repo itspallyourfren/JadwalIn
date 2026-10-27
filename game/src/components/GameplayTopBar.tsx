@@ -159,7 +159,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 value={run.stats.joy}
                 type="joy"
                 delta={previewDeltas?.joy}
-                dangerBadge={run.stats.joy === 0 ? `⚠️ BAHAYA APATIS: [Babak ${Math.min(run.apathyStreak + 1, 4)}/4]` : undefined}
+                dangerBadge={run.stats.joy === 0 ? `⚠️ HILANG SEMANGAT: [Babak ${Math.min(run.apathyStreak + 1, 4)}/4]` : undefined}
               />
             </div>
             <div id="tutorial-stat-stress" className="w-36">
@@ -168,7 +168,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 value={run.stats.stress}
                 type="stress"
                 delta={previewDeltas?.stress}
-                dangerBadge={run.stats.stress >= 10 ? `🔥 RISIKO BURNOUT: [Babak ${Math.min(run.burnoutStreak + 1, 3)}/3]` : undefined}
+                dangerBadge={run.stats.stress >= 10 ? `🔥 HAMPIR TUMBANG: [Babak ${Math.min(run.burnoutStreak + 1, 3)}/3]` : undefined}
               />
             </div>
             <div id="tutorial-stat-burden" className="w-36">

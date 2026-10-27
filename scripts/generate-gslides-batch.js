@@ -48,7 +48,7 @@ const slides = [
       },
       {
         title: 'Tujuan & Kondisi Kemenangan',
-        body: '• Kemenangan (Victory):\n  1. Menyelesaikan Tugas Akhir (Skripsi) minimal 85% atau 100%.\n  2. Meraih IPK akhir minimal 2.00.\n• Menghindari Kekalahan Fatal:\n  1. Tidak Burnout (Stres 10 selama 3 babak).\n  2. Tidak Drop-out apatis (Joy 0 selama 4-5 babak).\n  3. Tidak terkena DO presensi (Bolos kuliah ≥ 2 kali).',
+        body: '• Kemenangan (Victory):\n  1. Menyelesaikan Tugas Akhir (Skripsi) minimal 85% atau 100%.\n  2. Meraih IPK akhir minimal 2.00.\n• Menghindari Kekalahan Fatal:\n  1. Tidak Burnout (Stres 10 selama 3 babak).\n  2. Tidak Drop-out apatis (Joy 0 selama 4 babak).\n  3. Tidak terkena DO presensi (Bolos kuliah ≥ 2 kali).',
         color: PALETTE.cardAltBg
       }
     ],
@@ -108,12 +108,12 @@ const slides = [
       },
       {
         title: '😊 Joy (0 - 10)',
-        body: '• Kebahagiaan & motivasi.\n• Joy ≥ 8: Membuka Confidence Boost (reroll grade terendah).\n• Joy = 0 (4-5 babak): Game Over (Apathy Drop-Out).',
+        body: '• Kebahagiaan & motivasi.\n• Joy ≥ 8: Membuka Confidence Boost (reroll grade terendah).\n• Joy = 0 (4 babak): Game Over (Apathy Drop-Out).',
         color: '#FDF0ED'
       },
       {
         title: '🔥 Stres (0 - 10)',
-        body: '• Tekanan & kecemasan.\n• Stres ≥ 8: High Stress (efisiensi nugas turun jadi 0.75x).\n• Stres = 10 (3 babak): Game Over (Total Burnout).',
+        body: '• Tekanan & kecemasan.\n• Stres ≥ 8: High Stress (efisiensi nugas turun jadi 0.85x).\n• Stres = 10 (3 babak): Game Over (Total Burnout).',
         color: '#F4EFF7'
       }
     ],
@@ -398,7 +398,7 @@ const slides = [
       },
       {
         title: 'END_08: The Apathy Drop-Out (Tier F)',
-        body: '• Pemicu: Nilai Joy berada di angka 0 selama 4 hingga 5 babak berturut-turut.\n• Dampak: Kehilangan motivasi belajar total (mati rasa) dan membiarkan semester terlewat begitu saja.',
+        body: '• Pemicu: Nilai Joy berada di angka 0 selama 4 babak berturut-turut.\n• Dampak: Kehilangan motivasi belajar total (mati rasa) dan membiarkan semester terlewat begitu saja.',
         color: '#F3E5F5'
       },
       {

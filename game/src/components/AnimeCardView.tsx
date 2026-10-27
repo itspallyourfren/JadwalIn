@@ -9,6 +9,7 @@ interface AnimeCardViewProps {
   isPlayed: boolean;
   isHovered: boolean;
   width?: number;
+  disabledReason?: string | null;
 }
 
 const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
@@ -17,6 +18,7 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
   isPlayed,
   isHovered,
   width = 246,
+  disabledReason,
 }) => {
   const cardSrc = getCardAsset(card.id);
 
@@ -47,9 +49,10 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
       {!isPlayable && !isPlayed && (
         <div className="absolute inset-0 bg-[var(--color-blue-abyss)]/85 flex flex-col items-center justify-center p-3 text-center pointer-events-none">
           <span className="text-xs font-black text-[var(--color-stress)] leading-tight px-3 py-1 bg-black/80 border border-white/10 rounded shadow-md">
-            {card.timeRequirement !== 'Bebas'
-              ? `Babak ${card.timeRequirement}`
-              : 'Energi Tidak Cukup'}
+            {disabledReason ??
+              (card.timeRequirement !== 'Bebas'
+                ? `Wajib Babak ${card.timeRequirement}`
+                : 'Energi Tidak Cukup')}
           </span>
         </div>
       )}

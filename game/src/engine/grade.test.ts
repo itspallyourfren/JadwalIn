@@ -18,11 +18,16 @@ describe('grade engine', () => {
     expect(grade).toBe('E')
   })
 
-  it('rollGrade returns A or A- for mastery understanding (101-120)', () => {
+  it('rollGrade returns A or A- for mastery understanding (101-119), and strictly A for 120%', () => {
     const rng = createRng(42)
     for (let i = 0; i < 20; i++) {
       const grade = rollGrade(110, false, 5, 2, rng)
       expect(['A', 'A-']).toContain(grade)
+    }
+    // 120% understanding: fix nilai A
+    for (let i = 0; i < 20; i++) {
+      const grade120 = rollGrade(120, false, 5, 2, rng)
+      expect(grade120).toBe('A')
     }
   })
 

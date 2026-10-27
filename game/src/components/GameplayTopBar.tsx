@@ -131,7 +131,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
           <GlassPanel
             shape="cutBL"
             tone="glass-strong"
-            className="h-18"
+            className="min-h-18 h-auto"
             innerClassName="px-5 py-2 flex items-center gap-3.5"
           >
             <div id="tutorial-stat-energy" className="w-36">
@@ -148,6 +148,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 value={run.stats.joy}
                 type="joy"
                 delta={previewDeltas?.joy}
+                dangerBadge={run.stats.joy === 0 ? `⚠️ BAHAYA APATIS: [Babak ${Math.min(run.apathyStreak + 1, 4)}/4]` : undefined}
               />
             </div>
             <div id="tutorial-stat-stress" className="w-36">
@@ -156,6 +157,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 value={run.stats.stress}
                 type="stress"
                 delta={previewDeltas?.stress}
+                dangerBadge={run.stats.stress >= 10 ? `🔥 RISIKO BURNOUT: [Babak ${Math.min(run.burnoutStreak + 1, 3)}/3]` : undefined}
               />
             </div>
             <div id="tutorial-stat-burden" className="w-36">
@@ -187,7 +189,9 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   <span className="text-sm font-black tracking-wider text-[var(--color-ink)] uppercase">
                     + AMBIL TUGAS [{slotIndex + 1}]
                   </span>
-                  <span className="text-xs font-bold text-[var(--color-ink-muted)]">PILIH DARI LACI TUGAS [TAB]</span>
+                  <span className="text-xs font-bold text-[var(--color-ink-muted)]">
+                    PILIH DARI LACI TUGAS <span className="keyboard-shortcut-badge">[TAB]</span>
+                  </span>
                 </motion.button>
               );
             }
@@ -254,7 +258,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                     )}
                     {isReady && !isSelected && (
                       <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase">
-                        {isClutch ? 'CLUTCH' : 'SELESAI'}
+                        {isClutch ? 'KUMPUL DARURAT (85%)' : 'SELESAI'}
                       </span>
                     )}
                   </div>
@@ -268,7 +272,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                           onTurnInClick?.(task);
                         }}
                         className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded flex items-center gap-1 cursor-pointer transition-colors shrink-0"
-                        title={isClutch ? '85% Clutch: Kumpulkan Skripsi sekarang' : 'Kumpulkan tugas ini sekarang'}
+                        title={isClutch ? '85% Kumpul Darurat: Kumpulkan Skripsi sekarang' : 'Kumpulkan tugas ini sekarang'}
                       >
                         <Sparkles size={13} />
                         <span>KUMPULKAN</span>
@@ -281,7 +285,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                           soundManager.playSfx('click');
                           useGameStore.getState().unpinTask(task.id);
                         }}
-                        className="p-1 text-[var(--color-ink-muted)] hover:text-rose-600 hover:bg-rose-50 rounded cursor-pointer transition-colors"
+                        className="w-11 h-11 -m-2 flex items-center justify-center text-[var(--color-ink-muted)] hover:text-rose-600 hover:bg-rose-50/50 rounded cursor-pointer transition-colors"
                         title="Lepas sematan tugas ini dari HUD meja belajar"
                       >
                         <X size={15} className="stroke-[2.5]" />

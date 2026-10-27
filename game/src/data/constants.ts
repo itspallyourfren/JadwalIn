@@ -41,7 +41,7 @@ export const HIGH_STRESS_THRESHOLD = 8
 export const CLUTCH_SUBMIT_THRESHOLD = 85
 export const ABSENCE_TOLERANCE = 1
 export const BURNOUT_STREAK = 3
-export const APATHY_STREAK = 5
+export const APATHY_STREAK = 4
 
 export const GRADE_POINT_MAP: Record<Grade, number> = {
   A: 4.0,

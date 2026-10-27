@@ -94,7 +94,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               className="relative overflow-hidden w-full h-12 bg-[var(--color-stress)]/15 border border-[var(--color-stress)]/40 hover:bg-[var(--color-stress)]/25 text-[var(--color-stress)] text-xs font-black rounded-xl flex items-center justify-center gap-2 tracking-wider cursor-pointer transition-colors flat-sheen"
             >
               <AlertOctagon size={18} />
-              <span>MENYERAH & AKHIRI RUN (DO)</span>
+              <span>MENYERAH & KELUAR KULIAH (DO)</span>
             </button>
 
             {/* KELUAR KE MENU UTAMA */}

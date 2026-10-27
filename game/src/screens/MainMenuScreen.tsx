@@ -8,6 +8,7 @@ import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
 import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
 import { DeckViewerModal } from '../components/DeckViewerModal';
 import { EndingGalleryModal } from '../components/EndingGalleryModal';
+import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
 
@@ -18,86 +19,34 @@ interface MainMenuScreenProps {
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
-const Paperclip: React.FC<{ className?: string; color?: string }> = ({
-  className = '',
-  color = '#8C6D53',
-}) => (
-  <svg
-    viewBox="0 0 20 42"
-    fill="none"
-    className={`w-3.5 h-8 select-none pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] ${className}`}
-  >
-    <path
-      d="M10 3 C5 3 3 6 3 12 L3 32 C3 37 6 40 10.5 40 C15 40 17.5 37 17.5 32 L17.5 10 C17.5 7 15.5 5 12 5 C8.5 5 7 7 7 10 L7 28 C7 30 8 31 10 31 C12 31 13 30 13 28 L13 11"
-      stroke={color}
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className = '', color = '#8C6D53' }) => (
+  <svg viewBox="0 0 20 42" fill="none" className={`w-3.5 h-8 select-none pointer-events-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] ${className}`}>
+    <path d="M10 3 C5 3 3 6 3 12 L3 32 C3 37 6 40 10.5 40 C15 40 17.5 37 17.5 32 L17.5 10 C17.5 7 15.5 5 12 5 C8.5 5 7 7 7 10 L7 28 C7 30 8 31 10 31 C12 31 13 30 13 28 L13 11" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const BookmarkRibbon: React.FC<{ color?: string; className?: string }> = ({
-  color = '#B45309',
-  className = '',
-}) => (
-  <div
-    className={`w-4 h-6 select-none pointer-events-none shadow-xs ${className}`}
-    style={{
-      backgroundColor: color,
-      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 75%, 0% 100%)',
-    }}
-  />
+const BookmarkRibbon: React.FC<{ color?: string; className?: string }> = ({ color = '#B45309', className = '' }) => (
+  <div className={`w-4 h-6 select-none pointer-events-none shadow-xs ${className}`} style={{ backgroundColor: color, clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 75%, 0% 100%)' }} />
 );
 
-const WashiTape: React.FC<{
-  label?: string;
-  bg?: string;
-  textColor?: string;
-  borderColor?: string;
-  rotate?: string;
-  className?: string;
-}> = ({
-  label,
-  bg = 'bg-[#EADBCE]',
-  textColor = 'text-[#5C3D28]',
-  borderColor = 'border-[#CBB59D]',
-  rotate = '-rotate-2',
-  className = '',
+const WashiTape: React.FC<{ label?: string; bg?: string; textColor?: string; borderColor?: string; rotate?: string; className?: string }> = ({
+  label, bg = 'bg-[#EADBCE]', textColor = 'text-[#5C3D28]', borderColor = 'border-[#CBB59D]', rotate = '-rotate-2', className = '',
 }) => (
-  <div
-    className={`px-2.5 py-0.5 text-[8px] font-black tracking-widest uppercase border ${borderColor} select-none pointer-events-none shadow-xs flex items-center justify-center ${bg} ${textColor} ${rotate} ${className}`}
-    style={{
-      clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)',
-    }}
-  >
+  <div className={`px-2.5 py-0.5 text-[8px] font-black tracking-widest uppercase border ${borderColor} select-none pointer-events-none shadow-xs flex items-center justify-center ${bg} ${textColor} ${rotate} ${className}`} style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}>
     {label}
   </div>
 );
 
-const BinderPunchHoles: React.FC<{ count?: number; className?: string }> = ({
-  count = 3,
-  className = '',
-}) => (
-  <div
-    className={`flex flex-col justify-around py-1.5 pr-2.5 pl-1.5 border-r border-dashed border-[#D4C3A3] shrink-0 select-none pointer-events-none ${className}`}
-  >
+const BinderPunchHoles: React.FC<{ count?: number; className?: string }> = ({ count = 3, className = '' }) => (
+  <div className={`flex flex-col justify-around py-1.5 pr-2.5 pl-1.5 border-r border-dashed border-[#D4C3A3] shrink-0 select-none pointer-events-none ${className}`}>
     {Array.from({ length: count }).map((_, i) => (
-      <div
-        key={i}
-        className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/75 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]"
-      />
+      <div key={i} className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/75 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
     ))}
   </div>
 );
 
 const CornerBrass: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ position }) => {
-  const posClasses = {
-    tl: 'top-1.5 left-1.5 border-t-2 border-l-2',
-    tr: 'top-1.5 right-1.5 border-t-2 border-r-2',
-    bl: 'bottom-1.5 left-1.5 border-b-2 border-l-2',
-    br: 'bottom-1.5 right-1.5 border-b-2 border-r-2',
-  }[position];
+  const posClasses = { tl: 'top-1.5 left-1.5 border-t-2 border-l-2', tr: 'top-1.5 right-1.5 border-t-2 border-r-2', bl: 'bottom-1.5 left-1.5 border-b-2 border-l-2', br: 'bottom-1.5 right-1.5 border-b-2 border-r-2' }[position];
   return (
     <div className={`absolute w-3.5 h-3.5 border-[#D4AF37] pointer-events-none z-10 ${posClasses}`}>
       <div className="w-1 h-1 bg-[#D4AF37] rounded-full m-0.5" />
@@ -222,6 +171,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showGuideChoice, setShowGuideChoice] = useState(false);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const hasActiveRun =
     currentRun &&
@@ -303,7 +253,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     </div>
 
                     <h3 className="font-black text-2xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
-                      {hasActiveRun ? 'LANJUTKAN RUN AKTIF' : 'MULAI SEMESTER BARU'}
+                      {hasActiveRun ? 'LANJUTKAN SEMESTER' : 'MULAI SEMESTER BARU'}
                     </h3>
                     <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
                       {hasActiveRun
@@ -320,6 +270,21 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </div>
             </button>
           </div>
+
+          {hasActiveRun && (
+            <div className="flex justify-end -mt-1.5 pr-2">
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setShowResetConfirm(true);
+                }}
+                className="text-[11px] font-bold text-[#D4C3A3] hover:text-rose-400 transition-colors underline cursor-pointer select-none py-0.5"
+              >
+                Mulai Semester Baru (Reset)
+              </button>
+            </div>
+          )}
 
           {/* BARIS 2: [02] Arsip Permainan & [03] Galeri Kartu */}
           <div className="grid grid-cols-2 gap-3.5">
@@ -477,6 +442,39 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* Tutorial Manual Modal */}
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
+
+      {/* Modal Konfirmasi Reset Semester */}
+      {showResetConfirm && (
+        <ModalBackdrop zIndex="z-[120]" onClose={() => setShowResetConfirm(false)}>
+          <div className="w-[480px] max-w-[90vw] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
+            <h4 className="text-xl font-black text-[#3D2614] mb-2">Mulai Semester Baru?</h4>
+            <p className="text-xs text-[#5C3D24] mb-6">
+              Sesi permainan aktif saat ini akan dihapus dan tidak dapat dipulihkan. Apakah kamu yakin ingin mengulang dari awal?
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowResetConfirm(false)}
+                className="px-5 py-2.5 rounded-xl border border-[#D4C3A3] bg-[#EADBCE] text-[#5C3D28] text-xs font-bold hover:bg-[#D4C3A3] cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playSfx('penalty' as 'rest');
+                  setShowResetConfirm(false);
+                  useGameStore.getState().abandonCurrentRun();
+                  onStartNewRun();
+                }}
+                className="px-5 py-2.5 rounded-xl bg-[#991B1B] text-white text-xs font-black hover:bg-rose-800 cursor-pointer flat-sheen"
+              >
+                Ya, Reset & Mulai Baru
+              </button>
+            </div>
+          </div>
+        </ModalBackdrop>
+      )}
     </div>
   );
 };

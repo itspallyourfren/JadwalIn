@@ -465,9 +465,20 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.progressGain).toBe(17)
   })
 
-  it('evaluatePhaseConditions triggers The Zone when Joy >= 8 and Stress <= 3', () => {
-    const conds = evaluatePhaseConditions({ energy: 5, joy: 8, stress: 3 }, 'Pagi', createMockRun().activeTasks, [])
-    expect(conds.some((c) => c.key === 'theZone' && c.durationTurns === 2)).toBe(true)
+  it('evaluatePhaseConditions triggers The Zone when Joy >= 9 and deactivates when Joy < 9', () => {
+    const condsActive = evaluatePhaseConditions({ energy: 5, joy: 9, stress: 5 }, 'Pagi', createMockRun().activeTasks, [])
+    expect(condsActive.some((c) => c.key === 'theZone')).toBe(true)
+
+    const condsInactive = evaluatePhaseConditions({ energy: 5, joy: 8, stress: 2 }, 'Pagi', createMockRun().activeTasks, condsActive)
+    expect(condsInactive.some((c) => c.key === 'theZone')).toBe(false)
+  })
+
+  it('evaluatePhaseConditions triggers Task Freeze on low joy or many urgent tasks and clears at Joy >= 3', () => {
+    const freezeLowJoy = evaluatePhaseConditions({ energy: 5, joy: 0, stress: 5 }, 'Pagi', createMockRun().activeTasks, [])
+    expect(freezeLowJoy.some((c) => c.key === 'taskFreeze')).toBe(true)
+
+    const recovered = evaluatePhaseConditions({ energy: 5, joy: 3, stress: 5 }, 'Pagi', createMockRun().activeTasks, freezeLowJoy)
+    expect(recovered.some((c) => c.key === 'taskFreeze')).toBe(false)
   })
 
   it('evaluatePhaseConditions triggers Adrenaline Rush in Malam when task <= 4 babak remaining', () => {

@@ -167,7 +167,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                       </div>
                       <div className="p-3.5 bg-[#F5EFE6] rounded-xl border border-[#CBB59D]">
                         <strong className="block text-sm font-black text-[#6B21A8] mb-1">4. STATUS &amp; EFEK</strong>
-                        Efek khusus, status kombo, atau Exhaust (kartu sekali pakai per semester).
+                        Efek khusus, status kombo, atau Catatan Sekali Pakai (hanya bisa dipakai 1x per semester).
                       </div>
                     </div>
                   </div>

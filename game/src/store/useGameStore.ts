@@ -44,7 +44,7 @@ export type GameActions = {
   rerollHandAction: () => void
   handleLectureAction: (attended: boolean) => void
   resolveCampusEvent: (choice: CampusEventChoice, eventTitle: string) => void
-  advancePhase: (tookSleepRest?: boolean, skipPhase?: boolean) => void
+  advancePhase: (tookSleepRest?: boolean, skipPhase?: boolean, didRest?: boolean) => void
   submitClutchFinalProject: () => void
   turnInTask: (taskId: TaskId) => void
   dropTask: (taskId: TaskId) => void
@@ -58,6 +58,7 @@ export type GameActions = {
   popModal: () => void
   resolveFinalRun: () => void
   quitToMainMenu: () => void
+  abandonCurrentRun: () => void
   clearArchive: () => void
   startTutorialRun: () => void
   finishTutorialRun: () => void
@@ -130,8 +131,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           ]
         }
 
-        const { isScheduled } = get().isTutorialMode
-          ? { isScheduled: false }
+        const { isScheduled, course } = get().isTutorialMode
+          ? { isScheduled: false, course: undefined }
           : checkLectureScheduled(run.characterId, run.cycle, run.phase)
         set({
           currentRun: {
@@ -142,6 +143,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             activeConditions,
             nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
+            scheduledLectureCourse: isScheduled ? (course ?? null) : null,
             decisionStartedAt: Date.now(),
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
           },
@@ -161,7 +163,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run) return
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
         set({ currentRun: nextRun })
-        get().advancePhase(tookSleepRest, skipNextPhase)
+        get().advancePhase(tookSleepRest, skipNextPhase, true)
       },
 
       clearLastRestResult: () => {
@@ -220,11 +222,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
       },
 
-      advancePhase: (tookSleepRest = false, skipPhase = false) => {
+      advancePhase: (tookSleepRest = false, skipPhase = false, didRest = false) => {
         const run = get().currentRun
         if (!run) return
+        const willTriggerSleepDebt = run.phase === 'Malam' && !tookSleepRest && !didRest && ((run.sleepDebtNights ?? 0) + 1 >= 3)
+        const effectiveSkipPhase = skipPhase || willTriggerSleepDebt
         const curPhaseIdx = PHASES.indexOf(run.phase)
-        const step = skipPhase ? 2 : 1
+        const step = effectiveSkipPhase ? 2 : 1
         const targetIdx = curPhaseIdx + step
         const isNightCrossed = targetIdx >= PHASES.length
         const targetPhase = PHASES[targetIdx % PHASES.length] as Phase
@@ -232,18 +236,31 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const nextCycle = run.cycle + cycleAdvance
         const semBabak = calcSemesterRemainingBabak(nextCycle, targetPhase)
         const updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
-        const updatedConditions = evaluatePhaseConditions(
+        let updatedConditions = evaluatePhaseConditions(
           run.stats,
           targetPhase,
           updatedTasks,
-          decrementConditionsCountdown(run.activeConditions, step)
+          decrementConditionsCountdown(run.activeConditions, step),
+          run.courseUnderstanding
         )
+        if (willTriggerSleepDebt) {
+          const sleepDebtCond = { key: 'sleepDebt', name: 'Sleep Debt (Terlambat Bangun: Skip Pagi)', durationTurns: 1 }
+          const idx = updatedConditions.findIndex((c) => c.key === 'sleepDebt')
+          if (idx >= 0) updatedConditions[idx] = sleepDebtCond
+          else updatedConditions.push(sleepDebtCond)
+        }
         const arrivalTask = isNightCrossed && nextCycle <= 13 ? getNextEligibleArrivalTask(updatedTasks, run.characterId, nextCycle) : null
         const eventRng = createRng(run.seed + nextCycle * 31 + PHASES.indexOf(targetPhase) * 7)
         const rolledEvent = !get().isTutorialMode && !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
 
         if (isNightCrossed) {
-          const { nextRun, isGameOver, isClimax } = advanceNightTransition(run, updatedTasks, tookSleepRest, targetPhase)
+          const { nextRun, isGameOver, isClimax } = advanceNightTransition(
+            run,
+            updatedTasks,
+            tookSleepRest || didRest,
+            targetPhase,
+            willTriggerSleepDebt
+          )
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected } = sanitizePinsAndSelected(
             nextRun.activeTasks,
             nextRun.pinnedTaskIds ?? run.pinnedTaskIds,
@@ -412,9 +429,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       },
 
       quitToMainMenu: () => {
-        if (get().isTutorialMode) set(finishTutorialState(get()))
-        else set({ currentRun: null })
+        if (get().isTutorialMode) {
+          set(finishTutorialState(get()))
+        } else {
+          const run = get().currentRun
+          if (run && (run.gameState === 'STATE_RUN_COMPLETE' || run.gameState === 'STATE_GAME_OVER')) {
+            set({ currentRun: null })
+          }
+        }
       },
+
+      abandonCurrentRun: () => set({ currentRun: null }),
 
       clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] } }),
       startTutorialRun: () => set(startTutorialState(get())),

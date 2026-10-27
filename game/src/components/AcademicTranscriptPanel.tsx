@@ -329,7 +329,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                   <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
                     <span className="text-[#6F5643] font-bold">Status Tugas Akhir:</span>
                     <strong className={hasCompletedTA ? 'text-[#2D6A4F] font-black' : hasClutchTA ? 'text-[#B45309] font-black' : 'text-[#B91C1C] font-black'}>
-                      {hasCompletedTA ? 'Tuntas 100%' : hasClutchTA ? '85% Clutch' : taTask ? `${taTask.progress}/${taTask.targetProgress}` : 'Non-Skripsi'}
+                      {hasCompletedTA ? 'Tuntas 100%' : hasClutchTA ? '85% Kumpul Darurat' : taTask ? `${taTask.progress}/${taTask.targetProgress}` : 'Non-Skripsi'}
                     </strong>
                   </div>
                 </div>

@@ -48,6 +48,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isLogOpen, setLogOpen] = useState(false);
   const [isTargetModalOpen, setTargetModalOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
+  const [pendingCardIdToPlay, setPendingCardIdToPlay] = useState<TechniqueId | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
@@ -104,48 +105,27 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isTutorialMode) return;
-      if (e.key === 'Tab' || e.key === 'm' || e.key === 'M') {
-        e.preventDefault();
-        setSidebarOpen((v) => !v);
-      }
+      if (e.key === 'Tab' || e.key === 'm' || e.key === 'M') { e.preventDefault(); setSidebarOpen((v) => !v); }
       if (e.key === 'Escape') {
         e.preventDefault();
         const s = stateRef.current;
-        if (s.run?.lastRestResult) {
-          useGameStore.getState().clearLastRestResult();
-          return;
-        }
+        if (s.run?.lastRestResult) { useGameStore.getState().clearLastRestResult(); return; }
         if (s.selectedCardId !== null || s.isRestSelected) {
           soundManager.playSfx('click');
-          setSelectedCardId(null);
-          setHoveredCardId(null);
-          setIsRestSelected(false);
+          setSelectedCardId(null); setHoveredCardId(null); setIsRestSelected(false);
           return;
         }
-        if (hoveredCardId !== null) {
-          setHoveredCardId(null);
-          return;
-        }
+        if (hoveredCardId !== null) { setHoveredCardId(null); return; }
         if (s.isSidebarOpen) { setSidebarOpen(false); return; }
         if (s.isDeckOpen) { setDeckOpen(false); return; }
         if (s.isLogOpen) { setLogOpen(false); return; }
-        if (s.isTargetModalOpen) { setTargetModalOpen(false); return; }
+        if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
         if (s.turnInTaskTarget !== null) { setTurnInTaskTarget(null); return; }
         setPauseOpen((v) => !v);
       }
-      if (e.key === 'd' || e.key === 'D') {
-        e.preventDefault();
-        setDeckInitialTab('ALL');
-        setDeckOpen((v) => !v);
-      }
-      if (e.key === 'l' || e.key === 'L') {
-        e.preventDefault();
-        setLogOpen((v) => !v);
-      }
-      if (e.key === 'h' || e.key === 'H') {
-        e.preventDefault();
-        startGameplayHelpTour();
-      }
+      if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDeckInitialTab('ALL'); setDeckOpen((v) => !v); }
+      if (e.key === 'l' || e.key === 'L') { e.preventDefault(); setLogOpen((v) => !v); }
+      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); startGameplayHelpTour(); }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -183,7 +163,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     soundManager.playSfx('click');
     setSelectedTaskIdStore(id);
     setTargetModalOpen(false);
-  }, [setSelectedTaskIdStore]);
+    if (pendingCardIdToPlay) {
+      setSelectedCardId(pendingCardIdToPlay);
+      setPendingCardIdToPlay(null);
+    }
+  }, [setSelectedTaskIdStore, pendingCardIdToPlay]);
 
   const handleOpenSidebar = useCallback(() => { setHoveredCardId(null); setSidebarOpen(true); }, []);
   const handleOpenPause = useCallback(() => { setHoveredCardId(null); setPauseOpen(true); }, []);
@@ -195,15 +179,26 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
     const r = stateRef.current.run;
-    if (!r) return;
-    if ([4, 8, 12].includes(r.cycle) && !r.thinningUsed) {
-      setTimeout(() => setThinningOpen(true), 200);
-    }
+    if (r && [4, 8, 12].includes(r.cycle) && !r.thinningUsed) setTimeout(() => setThinningOpen(true), 200);
   }, []);
 
   const handleCardPlayInitiate = useCallback((id: TechniqueId) => {
-    const sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
+    let sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
+    const isTaskActive = sTaskId && run?.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE');
+    if (!isTaskActive && run) {
+      const activePinned = (run.pinnedTaskIds ?? [])
+        .map((pId) => run.activeTasks.find((t) => t.id === pId && t.status === 'ACTIVE'))
+        .filter((t): t is TaskRunState => Boolean(t))
+        .sort((a, b) => getTaskEffectiveRemainingBabak(a, run.cycle, run.phase) - getTaskEffectiveRemainingBabak(b, run.cycle, run.phase));
+      if (activePinned.length > 0) {
+        sTaskId = activePinned[0].id;
+        setSelectedTaskIdStore(sTaskId);
+      } else {
+        sTaskId = null;
+      }
+    }
     if (!sTaskId) {
+      setPendingCardIdToPlay(id);
       setTargetModalOpen(true);
       return;
     }
@@ -211,7 +206,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setSelectedCardId(id);
     setHoveredCardId(null);
     setIsRestSelected(false);
-  }, []);
+  }, [run, setSelectedTaskIdStore]);
 
   const handleCancelCard = useCallback(() => {
     if (isTutorialMode) return;
@@ -430,7 +425,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 6. Lecture Pop-up if Active */}
       {run.lectureActive && (
         <div id="tutorial-lecture">
-          <LectureSlot onAttend={() => handleLecture(true)} onSkip={() => handleLecture(false)} absenceCount={run.absenceCount} />
+          <LectureSlot
+            onAttend={() => handleLecture(true)}
+            onSkip={() => handleLecture(false)}
+            absenceCount={run.absenceCount}
+            courseName={run.scheduledLectureCourse}
+          />
         </div>
       )}
 
@@ -460,7 +460,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isLogOpen={isLogOpen}
         onCloseLog={() => setLogOpen(false)}
         isTargetModalOpen={isTargetModalOpen}
-        onCloseTargetModal={() => setTargetModalOpen(false)}
+        onCloseTargetModal={() => { setTargetModalOpen(false); setPendingCardIdToPlay(null); }}
         onAcceptArrivalTask={acceptArrivalTask}
         onTurnInTask={(task) => setTurnInTaskTarget(task)}
         isTutorialMode={isTutorialMode}

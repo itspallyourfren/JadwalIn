@@ -452,16 +452,16 @@ describe('useGameStore state machine', () => {
     }
   })
 
-  it('advancePhase triggers END_08 when joy == 0 for 5 consecutive babak', () => {
+  it('advancePhase triggers END_08 when joy == 0 for 4 consecutive babak', () => {
     useGameStore.getState().initRun('CHR-01', 7777)
-    // 5 consecutive babak with joy == 0 triggers END_08
-    for (let i = 1; i <= 5; i++) {
+    // 4 consecutive babak with joy == 0 triggers END_08
+    for (let i = 1; i <= 4; i++) {
       useGameStore.setState((s) => ({
         currentRun: s.currentRun ? { ...s.currentRun, stats: { ...s.currentRun.stats, joy: 0 } } : null,
       }))
       useGameStore.getState().advancePhase()
       const cur = useGameStore.getState().currentRun!
-      if (i < 5) expect(cur.apathyStreak).toBe(i)
+      if (i < 4) expect(cur.apathyStreak).toBe(i)
       else {
         expect(cur.gameState).toBe('STATE_GAME_OVER')
         expect(cur.finalEndingId).toBe('END_08')

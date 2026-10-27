@@ -182,8 +182,8 @@ Semua fungsi di bawah murni (zero side-effects, zero React/DOM, seeded PRNG):
 | `formula.ts` | `clampStat` | `(val: number, min?: number, max?: number) => number` | Menjaga stat tetap di rentang 0 s.d. 10. |
 | `formula.ts` | `getChapter` | `(cycle: number) => number` | Mengembalikan Chapter 1 s.d. 4 berdasarkan cycle. |
 | `formula.ts` | `calcMentalBurden` | `(tasks: TaskRunState[]) => number` | Menghitung akumulasi beban tugas aktif (Kecil=1, Sedang=2, Besar=3, TA=4). |
-| `formula.ts` | `calcProgressMultiplier` | `(understanding: number, stress: number) => number` | Menghitung multiplier progres dari pemahaman (s/d 2.0x) dan penalti stres (0.50x / 0.75x). |
-| `formula.ts` | `calcDailyTransition` | `(stats: PlayerStats, burden: number, tookSleepRest: boolean) => PlayerStats` | Pemulihan harian: Energi +3 (atau 10 jika tidur malam), Joy -1, Stres -1 (atau +1 jika beban > 6). |
+| `formula.ts` | `calcProgressMultiplier` | `(understanding: number, stress: number) => number` | Menghitung multiplier progres dari pemahaman (s/d 2.0x) dan penalti stres berjenjang (0.85x pada Stres ≥ 8; 0.65x / 0.70x CHR-03 pada Stres ≥ 10). |
+| `formula.ts` | `calcDailyTransition` | `(stats: PlayerStats, burden: number, tookSleepRest: boolean) => PlayerStats` | Pemulihan harian: Energi +3 (atau 10 jika tidur malam), Joy stabil (0 delta), Stres 3 Zona (Beban ≤ 5: -1, 6–7: 0, ≥ 8: +1). |
 | `deck.ts` | `drawHand` | `(drawPile: TechniqueId[], discardPile: TechniqueId[], count: number, rng: () => number) => { hand: TechniqueId[], drawPile: TechniqueId[], discardPile: TechniqueId[] }` | Mengambil 3 kartu dengan reshuffle otomatis saat draw pile habis. |
 | `deck.ts` | `rerollHand` | `(hand: TechniqueId[], drawPile: TechniqueId[], discardPile: TechniqueId[], rng: () => number) => { hand: TechniqueId[], drawPile: TechniqueId[], discardPile: TechniqueId[] }` | Mengocok ulang 3 kartu tangan. |
 | `grade.ts` | `rollGrade` | `(understanding: number, isClutch: boolean, joy: number, stress: number, rng: () => number) => Grade` | Weighted roll grade dari tabel sheet Skala_Tugas, Confidence Boost (Joy > 7 reroll lowest), penalti stres (25% downgrade), dan penalti -1 tier jika clutch submit. |
@@ -220,7 +220,7 @@ export type SettingsStoreState = {
 Semua fungsi di `src/engine/` diuji dengan file tes di sebelahnya:
 
 1. `rng.test.ts`: Verifikasi sekuens angka deterministik untuk seed yang sama.
-2. `formula.test.ts`: Verifikasi clamp batas stat, multiplier pemahaman + penalti stres, kalkulasi transisi harian malam-ke-pagi (+3 atau 10, joy -1, stres +/- 1).
+2. `formula.test.ts`: Verifikasi clamp batas stat, multiplier pemahaman + penalti stres berjenjang (0.85x / 0.65x), kalkulasi transisi harian malam-ke-pagi (+3 atau 10, joy stabil, stres 3 zona beban mental).
 3. `deck.test.ts`: Verifikasi draw 3 kartu, auto-reshuffle ketika draw pile kosong, konsumsi reroll kuota.
 4. `grade.test.ts`: Verifikasi distribusi bobot grade, Confidence Boost reroll, penalti The 85% Rule, kalkulasi IPK, dan kalkulasi skor akhir run.
 5. `ending.test.ts`: Verifikasi hierarki top-down 10 varian ending (END_01 s.d. END_10) sesuai kriteria defeat, clutch, dan IPK.

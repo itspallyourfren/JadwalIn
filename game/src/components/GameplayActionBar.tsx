@@ -43,7 +43,7 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)]'
           }`}
         >
-          <span>☕ ISTIRAHAT</span>
+          <span>☕ ISTIRAHAT SEJENAK</span>
           {isRestSelected && <span className="font-black">✓</span>}
         </button>
 
@@ -56,15 +56,15 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
               : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/20 text-[var(--color-ink-subtle)] cursor-not-allowed opacity-60'
           }`}
         >
-          🎲 REROLL ({rerollsLeft}/2)
+          🎲 CARI IDE LAIN ({rerollsLeft}/2)
         </button>
 
         <button
           onClick={onOpenDeck}
           className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
-          title="Buka Grimoire & Status Dek (D)"
+          title="Buka Rencana Belajar (D)"
         >
-          <span>🃏 DECK (D)</span>
+          <span>🃏 RENCANA (D)</span>
           {drawCount !== undefined && discardCount !== undefined && (
             <span className="text-[11px] text-[var(--color-ink-muted)] font-bold">
               [{drawCount}/{discardCount}]
@@ -76,14 +76,14 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
           onClick={onOpenLog}
           className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
         >
-          📜 LOG (L)
+          📜 CATATAN (L)
         </button>
 
         <button
           onClick={onOpenSidebar}
           className="h-11 px-4 rounded-xl bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-1.5 border-[var(--color-coffee-roast)]/40 text-[var(--color-ink)] transition-colors cursor-pointer font-extrabold text-xs flex items-center justify-center gap-1.5 flat-sheen"
         >
-          📋 DOSSIER (TAB)
+          📋 LACI TUGAS (TAB)
         </button>
       </div>
 

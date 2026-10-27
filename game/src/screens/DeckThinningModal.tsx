@@ -79,10 +79,10 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div>
               <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
-                TRANSISI CHAPTER · DECK THINNING
+                TRANSISI CHAPTER · RAPIKAN CATATAN BELAJAR
               </span>
               <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-1">
-                BUANG 1 KARTU DARI DECK (MAKSIMAL 1X PER CHAPTER)
+                HAPUS 1 METODE LAMA DARI CATATAN BELAJAR (1X PER CHAPTER)
               </h2>
             </div>
             <button
@@ -130,7 +130,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                     className="relative overflow-hidden mt-3 py-2 bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer flat-sheen"
                   >
                     <Trash2 size={14} />
-                    <span>BUANG PERMANEN</span>
+                    <span>HAPUS METODE INI</span>
                   </button>
                 </div>
               );
@@ -140,7 +140,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
           {/* Footer */}
           <div className="pt-3 border-t border-[var(--color-coffee-umber)]/20 flex justify-between items-center text-sm text-[var(--color-coffee-umber)]">
             <span className="font-bold">
-              Total Kartu di Deck:{' '}
+              Total Kartu Tersimpan:{' '}
               <strong className="text-[var(--color-coffee-roast)] font-black">{currentRun.deck.length}</strong>
             </span>
             <button

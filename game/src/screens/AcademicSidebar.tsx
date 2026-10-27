@@ -181,7 +181,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   </div>
                   <div>
                     <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">
-                      DOSSIER AKADEMIK MAHASISWA
+                      LACI TUGAS &amp; LEMBAR AKADEMIK
                     </h3>
                     <span className="text-xs text-[var(--color-leather-cedar)] font-black tracking-wider">
                       {charInfo?.name ?? 'Mahasiswa'} · {charInfo?.faculty ?? 'Akademik'} ({charInfo?.major ?? 'Semester 1'})

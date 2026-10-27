@@ -106,14 +106,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               <Layers size={26} className="text-[#5C3D28]" />
               <div>
                 <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase">
-                  GRIMOIRE TEKNIK BELAJAR
+                  CATATAN TEKNIK BELAJAR
                 </span>
                 <h2 className="text-2xl font-black text-[#3D2614] mt-0.5">
                   {activeTab === 'REAL_WORLD'
                     ? 'Ensiklopedia 33 Teknik Belajar (Teori & Sains Nyata)'
                     : activeTab === 'CATALOG'
                     ? 'Katalog 35 Teknik Belajar (Efek Gameplay)'
-                    : `Koleksi Kartu Run (${deck.length} Kartu Aktif)`}
+                    : `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`}
                 </h2>
               </div>
             </div>
@@ -128,11 +128,11 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           {/* Tab Selector */}
           <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 overflow-x-auto">
             {[
-              { id: 'ALL' as TabType, label: `Semua Dek (${deck.length})` },
-              { id: 'DRAW' as TabType, label: `Draw Pile (${drawPile.length})` },
-              { id: 'HAND' as TabType, label: `Tangan (${hand.length})` },
-              { id: 'DISCARD' as TabType, label: `Discard (${discardPile.length})` },
-              { id: 'EXHAUST' as TabType, label: `Exhaust (${exhaustPile.length})` },
+              { id: 'ALL' as TabType, label: `Semua Catatan (${deck.length})` },
+              { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
+              { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
+              { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
+              { id: 'EXHAUST' as TabType, label: `Tersingkir (${exhaustPile.length})` },
               { id: 'CATALOG' as TabType, label: 'Katalog 35 Teknik (Game)' },
             ].map((tab) => (
               <button
@@ -244,7 +244,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 max-h-[64vh]">
                 {currentCards.length === 0 ? (
                   <div className="col-span-4 p-12 text-center text-sm text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
-                    Tidak ada kartu di kategori ini.
+                    Belum ada kartu di bagian ini.
                   </div>
                 ) : (
                   currentCards.map((cardId, index) => {

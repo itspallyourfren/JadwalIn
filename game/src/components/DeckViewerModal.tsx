@@ -320,7 +320,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                           <Sparkles size={14} />
                           <span>Efek Khusus</span>
                         </div>
-                        <p className="text-xs text-[#3D2614] leading-relaxed font-semibold">
+                        <p className="text-xs text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
                           {activeDetailCard.specialEffect}
                         </p>
                       </div>

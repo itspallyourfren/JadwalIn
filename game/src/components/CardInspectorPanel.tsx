@@ -123,7 +123,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
                 <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
                   EFEK KHUSUS
                 </span>
-                <span className="text-[var(--color-ink)] font-semibold">{card.specialEffect}</span>
+                <span className="text-[var(--color-ink)] font-semibold whitespace-pre-line">{card.specialEffect}</span>
               </div>
             </div>
           )}

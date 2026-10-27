@@ -116,6 +116,7 @@ export const CardFan: React.FC<CardFanProps> = ({
         if (!card) return null;
 
         const isPlayed = cardId === selectedCardId;
+        const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,

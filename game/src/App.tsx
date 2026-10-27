@@ -8,7 +8,6 @@ import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
 import { EndingScreen } from './screens/EndingScreen'
 import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
-import { PrototypeShowcaseScreen } from './prototypes/PrototypeShowcaseScreen'
 import { useGameStore } from './store/useGameStore'
 
 const screenTransitionVariants: Variants = {
@@ -164,9 +163,6 @@ export function App() {
     if (isTutorialMode && currentRun) return 'gameplay'
     if (isMainMenu) return 'main_menu'
     if (isCharSelect) return 'char_select'
-    if (typeof window !== 'undefined' && (window.location.search.includes('preview=prototype') || window.location.search.includes('preview=lab') || window.location.search.includes('preview=planner') || window.location.search.includes('preview=hazard'))) {
-      return 'prototype'
-    }
     if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
     if (!currentRun) return 'main_menu'
     if (
@@ -240,20 +236,6 @@ export function App() {
               style={{ willChange: 'transform, opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
-            </motion.div>
-          )}
-
-          {screenKey === 'prototype' && (
-            <motion.div
-              key="prototype"
-              variants={screenTransitionVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <PrototypeShowcaseScreen onBack={handleReturnToMainMenu} />
             </motion.div>
           )}
 

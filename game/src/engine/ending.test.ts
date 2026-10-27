@@ -63,8 +63,8 @@ describe('ending engine', () => {
     expect(resolveEnding(s, 3.8)).toBe('END_07')
   })
 
-  it('resolves END_08 on 5 apathy streak', () => {
-    const s = mockState({ apathyStreak: 5 })
+  it('resolves END_08 on 4 apathy streak', () => {
+    const s = mockState({ apathyStreak: 4 })
     expect(resolveEnding(s, 3.8)).toBe('END_08')
   })
 

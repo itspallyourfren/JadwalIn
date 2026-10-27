@@ -11,6 +11,7 @@ interface StatGaugeProps {
   max?: number;
   type: StatType;
   delta?: number;
+  dangerBadge?: string;
 }
 
 const STAT_CONFIG = {
@@ -50,6 +51,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   max = 10,
   type,
   delta,
+  dangerBadge,
 }) => {
   const cfg = STAT_CONFIG[type];
   const clamped = Math.max(0, Math.min(max, value));
@@ -130,6 +132,17 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           );
         })}
       </div>
+
+      {/* Critical Danger Countdown Badge (Apathy or Burnout streak indicator) */}
+      {dangerBadge && (
+        <motion.div
+          animate={{ scale: [1, 1.02, 1], opacity: [0.85, 1, 0.85] }}
+          transition={{ repeat: Infinity, duration: 1.2 }}
+          className="text-[10px] font-black leading-tight px-1 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 text-center tracking-tight truncate shadow-xs mt-0.5"
+        >
+          {dangerBadge}
+        </motion.div>
+      )}
     </div>
   );
 };

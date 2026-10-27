@@ -154,7 +154,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 title="Batalkan pilihan aksi ini (ESC)"
               >
                 <RotateCcw size={13} className="stroke-[3]" />
-                <span>Batal Pilih (Esc)</span>
+                <span>Batal Pilih <span className="keyboard-shortcut-badge">(Esc)</span></span>
               </motion.button>
             ) : isEmergencySkip ? (
               <motion.span
@@ -170,11 +170,11 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               <motion.span
                 key="dimmed-hint"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-xs font-bold text-[var(--color-paper-card)]/80 select-none"
+                animate={{ opacity: [0.7, 1, 0.7] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                className="text-xs font-bold text-[var(--color-paper-card)]/90 select-none animate-pulse"
               >
-                Pilih kartu di tangan atau istirahat
+                Sentuh kartu belajar di bawah, atau tombol Kopi untuk istirahat
               </motion.span>
             )}
           </AnimatePresence>

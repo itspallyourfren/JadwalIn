@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
-import { isTechniquePlayable } from '../engine/deck';
+import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 
@@ -116,7 +116,6 @@ export const CardFan: React.FC<CardFanProps> = ({
         if (!card) return null;
 
         const isPlayed = cardId === selectedCardId;
-        const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,
@@ -124,6 +123,15 @@ export const CardFan: React.FC<CardFanProps> = ({
           !!hasActiveFinalProject,
           allowedCardId
         );
+        const disabledReason = !isPlayable
+          ? getTechniqueDisabledReason(
+              card,
+              currentEnergy,
+              currentPhase ?? 'Pagi',
+              !!hasActiveFinalProject,
+              allowedCardId
+            )
+          : null;
         const handIndex = handCards.indexOf(cardId);
         const isHovered = cardId === activeHoveredId;
 
@@ -216,6 +224,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                 isPlayed={isPlayed}
                 isHovered={isHovered}
                 width={cardWidth}
+                disabledReason={disabledReason}
               />
             </motion.div>
 
@@ -250,7 +259,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                     <span className="text-xs uppercase tracking-wider font-black text-[#B91C1C]">
                       Batal Pilih Kartu
                     </span>
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
+                    <span className="keyboard-shortcut-badge text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
                       ESC
                     </span>
                   </div>

@@ -127,8 +127,8 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   };
 
   const getStatusColor = (label: string) => {
-    if (label === 'Regulasi Optimal') return 'text-[#2D6A4F] border-[#81C784] bg-[#E8F5E9]';
-    if (label === 'Cukup Terkendali') return 'text-[#B45309] border-[#FCD34D] bg-[#FEF3C7]';
+    if (label === 'Manajemen Diri Paripurna' || label === 'Regulasi Optimal') return 'text-[#2D6A4F] border-[#81C784] bg-[#E8F5E9]';
+    if (label === 'Stabil & Adaptif' || label === 'Cukup Terkendali') return 'text-[#B45309] border-[#FCD34D] bg-[#FEF3C7]';
     return 'text-[#B91C1C] border-[#FCA5A5] bg-[#FEE2E2]';
   };
 

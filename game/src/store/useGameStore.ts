@@ -58,6 +58,7 @@ export type GameActions = {
   popModal: () => void
   resolveFinalRun: () => void
   quitToMainMenu: () => void
+  abandonCurrentRun: () => void
   clearArchive: () => void
   startTutorialRun: () => void
   finishTutorialRun: () => void
@@ -130,8 +131,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           ]
         }
 
-        const { isScheduled } = get().isTutorialMode
-          ? { isScheduled: false }
+        const { isScheduled, course } = get().isTutorialMode
+          ? { isScheduled: false, course: undefined }
           : checkLectureScheduled(run.characterId, run.cycle, run.phase)
         set({
           currentRun: {
@@ -142,6 +143,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             activeConditions,
             nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
+            scheduledLectureCourse: isScheduled ? (course ?? null) : null,
             decisionStartedAt: Date.now(),
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
           },
@@ -427,9 +429,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       },
 
       quitToMainMenu: () => {
-        if (get().isTutorialMode) set(finishTutorialState(get()))
-        else set({ currentRun: null })
+        if (get().isTutorialMode) {
+          set(finishTutorialState(get()))
+        } else {
+          const run = get().currentRun
+          if (run && (run.gameState === 'STATE_RUN_COMPLETE' || run.gameState === 'STATE_GAME_OVER')) {
+            set({ currentRun: null })
+          }
+        }
       },
+
+      abandonCurrentRun: () => set({ currentRun: null }),
 
       clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] } }),
       startTutorialRun: () => set(startTutorialState(get())),

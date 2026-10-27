@@ -119,11 +119,11 @@ describe('evaluateMaps15 & Telemetry', () => {
     const result = evaluateMaps15(run)
 
     expect(result.initiation.score).toBeGreaterThanOrEqual(75)
-    expect(result.initiation.label).toBe('Regulasi Optimal')
+    expect(result.initiation.label).toBe('Manajemen Diri Paripurna')
     expect(result.timeManagement.score).toBeGreaterThanOrEqual(75)
-    expect(result.timeManagement.label).toBe('Regulasi Optimal')
+    expect(result.timeManagement.label).toBe('Manajemen Diri Paripurna')
     expect(result.focusPersistence.score).toBeGreaterThanOrEqual(75)
-    expect(result.focusPersistence.label).toBe('Regulasi Optimal')
+    expect(result.focusPersistence.label).toBe('Manajemen Diri Paripurna')
     expect(result.overallSelfRegulation).toBeGreaterThanOrEqual(75)
     expect(result.archetype.id).toBe('ARCH_STRATEGIC')
     expect(result.archetype.shortCode).toBe('STRATEGIC')
@@ -226,11 +226,11 @@ describe('evaluateMaps15 & Telemetry', () => {
 
     const result = evaluateMaps15(run)
     expect(result.initiation.score).toBeLessThan(50)
-    expect(result.initiation.label).toBe('Perlu Perhatian')
+    expect(result.initiation.label).toBe('Ruang Pengembangan Diri')
     expect(result.initiation.secondaryFact).toContain('2 tugas yang mengendap')
 
     expect(result.timeManagement.score).toBeLessThan(50)
-    expect(result.timeManagement.label).toBe('Perlu Perhatian')
+    expect(result.timeManagement.label).toBe('Ruang Pengembangan Diri')
     expect(result.timeManagement.secondaryFact).toContain('2 malam')
 
     expect(result.focusPersistence.secondaryFact).toContain('1 dilema kampus')
@@ -288,7 +288,7 @@ describe('evaluateMaps15 & Telemetry', () => {
     expect(evalData.latency.impulsiveRate).toBe(25)
     expect(evalData.latency.hesitationCount).toBe(1)
     expect(evalData.latency.hesitationRate).toBe(25)
-    expect(evalData.latency.tempoLabel).toBe('Overthinking / Ragu')
+    expect(evalData.latency.tempoLabel).toBe('Perencana Analitis & Teliti')
     expect(evalData.actionCounts).toEqual({ card: 2, rest: 1, lecture: 1 })
     expect(evalData.categoryCounts).toEqual({ init: 1, plan: 1, shield: 0 })
   })

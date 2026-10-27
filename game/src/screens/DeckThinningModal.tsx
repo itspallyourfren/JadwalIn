@@ -9,6 +9,8 @@ import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
+import { drawCards } from '../engine/deck';
+import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
 
 type DeckThinningModalProps = {
@@ -33,21 +35,34 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
       const idx = nextDeck.indexOf(cardId);
       if (idx !== -1) nextDeck.splice(idx, 1);
 
-      const nextDraw = [...s.currentRun.drawPile];
+      let nextDraw = [...s.currentRun.drawPile];
       const drawIdx = nextDraw.indexOf(cardId);
       if (drawIdx !== -1) nextDraw.splice(drawIdx, 1);
 
-      const nextDiscard = [...s.currentRun.discardPile];
+      let nextDiscard = [...s.currentRun.discardPile];
       const discardIdx = nextDiscard.indexOf(cardId);
       if (discardIdx !== -1) nextDiscard.splice(discardIdx, 1);
 
       const nextHand = [...s.currentRun.hand];
       const handIdx = nextHand.indexOf(cardId);
-      if (handIdx !== -1) nextHand.splice(handIdx, 1);
+      let nextRngState = s.currentRun.rngState;
+
+      if (handIdx !== -1) {
+        nextHand.splice(handIdx, 1);
+        nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
+        const rng = createRng(nextRngState);
+        const replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
+        if (replacement.drawn.length > 0) {
+          nextHand.push(...replacement.drawn);
+          nextDraw = replacement.drawPile;
+          nextDiscard = replacement.discardPile;
+        }
+      }
 
       return {
         currentRun: {
           ...s.currentRun,
+          rngState: nextRngState,
           deck: nextDeck,
           drawPile: nextDraw,
           discardPile: nextDiscard,

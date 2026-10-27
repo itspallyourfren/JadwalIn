@@ -9,12 +9,14 @@ interface LectureSlotProps {
   onAttend: () => void;
   onSkip: () => void;
   absenceCount: number;
+  courseName?: string | null;
 }
 
 export const LectureSlot: React.FC<LectureSlotProps> = ({
   onAttend,
   onSkip,
   absenceCount,
+  courseName,
 }) => {
   return (
     <ModalBackdrop zIndex="z-[110]">
@@ -39,7 +41,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div className="absolute top-4 left-5 right-5 flex items-center justify-between">
             <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-cream)] border border-[var(--color-coffee-roast)] text-[var(--color-ink)] font-black text-xs flex items-center gap-2">
               <GraduationCap size={16} className="text-[var(--color-coffee-roast)]" />
-              JADWAL KULIAH WAJIB
+              {courseName ? `KULIAH: ${courseName.toUpperCase()}` : 'JADWAL KULIAH WAJIB'}
             </span>
             <span
               className={`px-3.5 py-1.5 rounded-lg text-xs font-black border ${
@@ -55,7 +57,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           {/* Classroom Title Info */}
           <div className="absolute bottom-4 left-5 right-5">
             <h3 className="text-2xl font-black text-white tracking-tight">
-              Sesi Perkuliahan Tatap Muka
+              {courseName ? `Kuliah Tatap Muka: ${courseName}` : 'Sesi Perkuliahan Tatap Muka'}
             </h3>
             <p className="text-sm text-[var(--color-peanut-light)] mt-1 font-medium">
               Dosen pengampu sedang membagikan materi esensial di kelas tatap muka.
@@ -72,10 +74,10 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 <Check size={16} /> Masuk Kelas & Simak Materi
               </span>
               <p className="text-sm font-bold text-blue-950 leading-snug">
-                +15 Poin Pemahaman pada mata kuliah ini.
+                +20 Poin Pemahaman pada mata kuliah ini (+25 untuk Celyn).
               </p>
               <p className="text-xs font-semibold text-blue-800/80">
-                Biaya: -3 Energi, -2 Joy, +1 Stres.
+                Biaya: -3 Energi, +1 Stres.
               </p>
             </div>
 
@@ -105,7 +107,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                   : 'Toleransi bolos tersisa 1x. Tidak dapat poin pemahaman.'}
               </p>
               <p className="text-xs font-semibold text-rose-800/80">
-                Dapat +2 Joy instan istirahat di kos.
+                Melewati sesi kuliah tanpa perubahan stat. Kuota bolos berkurang.
               </p>
             </div>
 

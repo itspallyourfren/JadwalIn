@@ -160,6 +160,7 @@ export type ActiveRunState = {
   activeConditions: ConditionState[]
   selectedTaskId: TaskId | null
   lectureActive: boolean
+  scheduledLectureCourse?: CourseName | null
   pendingEventId: EventId | null
   pendingTaskArrival?: TaskRunState | null
   actionHistory: ActionLogEntry[]
@@ -178,7 +179,7 @@ export type ActiveRunState = {
 
 export type Maps15DimensionScore = {
   score: number // 0 - 100 (semakin tinggi = regulasi diri semakin baik)
-  label: 'Perlu Perhatian' | 'Cukup Terkendali' | 'Regulasi Optimal'
+  label: 'Ruang Pengembangan Diri' | 'Stabil & Adaptif' | 'Manajemen Diri Paripurna'
   primaryFact: string
   secondaryFact: string
 }
@@ -191,7 +192,7 @@ export type DecisionLatencyMetrics = {
   hesitationRate: number
   hesitationCount: number
   deliberationScore: number
-  tempoLabel: 'Impulsif-Reaktif' | 'Deliberatif-Seimbang' | 'Overthinking / Ragu'
+  tempoLabel: 'Pengambil Keputusan Spontan & Tanggap' | 'Deliberatif-Seimbang' | 'Perencana Analitis & Teliti'
 }
 
 export type ProcrastinationArchetype = {

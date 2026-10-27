@@ -325,7 +325,7 @@
     ],
     [
       "TEK_24",
-      "Exhaust SKS",
+      "Sistem Kebut Semalam (SKS)",
       "Malam",
       "Sangat Rendah",
       "0",
@@ -1970,7 +1970,7 @@
       "10. Regulasi Transisi Harian (Pergantian Cycle)",
       "Pemulihan Stat Otomatis Malam ke Pagi",
       "Terpicu setiap akhir Babak Malam saat kalender berganti ke Cycle berikutnya.",
-      "- Pemulihan Energi: Energi pulih otomatis sebesar +3 (cap maksimal 10). Jika pemain mengambil aksi istirahat tidur di babak malam, energi pulih penuh ke 10.\n- Pasif Joy: Joy berkurang -1 secara alami (akumulasi rutinitas harian).\n- Pasif Stres: Jika Beban Mental <= 6, Stres berkurang -1. Jika Beban Mental > 6, Stres bertambah +1.\n- Reset Kuota: Kuota reroll kartu direset kembali menjadi 2x."
+      "- Pemulihan Energi: Energi pulih otomatis sebesar +3 (cap maksimal 10). Jika pemain mengambil aksi istirahat tidur di babak malam, energi pulih penuh ke 10.\n- Pasif Joy: Joy tetap stabil (tidak mengalami penalti pasif otomatis, mempertahankan hasil regulasi emosi pemain).\n- Pasif Stres: Jika Beban Mental <= 5, Stres berkurang -1 (rileks). Jika Beban Mental 6–7, Stres stabil/netral (waspada). Jika Beban Mental >= 8, Stres bertambah +1 (overload).\n- Reset Kuota: Kuota reroll kartu direset kembali menjadi 2x."
     ],
     [
       null,

@@ -253,10 +253,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     onTurnIn();
                   }}
                   className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 rounded-lg text-xs flex items-center gap-1 cursor-pointer font-bold flat-sheen"
-                  title="Kumpulkan tugas sebelum selesai (Tugas akan berstatus Ditolak / Nilai E)"
+                  title="Batalkan pengerjaan tugas ini (Tugas akan berstatus Ditolak / Nilai E)"
                 >
                   <X size={13} />
-                  <span>Kumpulkan (Dini)</span>
+                  <span>Batalkan Tugas (Drop)</span>
                 </button>
               )}
             </>

@@ -132,7 +132,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
               { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
               { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
-              { id: 'EXHAUST' as TabType, label: `Tersingkir (${exhaustPile.length})` },
+              { id: 'EXHAUST' as TabType, label: `Catatan Sekali Pakai (${exhaustPile.length})` },
               { id: 'CATALOG' as TabType, label: 'Katalog 35 Teknik (Game)' },
             ].map((tab) => (
               <button

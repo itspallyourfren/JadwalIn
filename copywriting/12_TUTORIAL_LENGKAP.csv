@@ -52,13 +52,13 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 • Tekanan psikologis akibat tumpukan tugas dan deadline yang mendekat.
 • Stres sedang (4–6) memacu adrenalin pengerjaan tugas, namun stres tinggi (>8) bikin pikiran buntu.
 💡 *Tips Mahasiswa: Jika stres menyentuh angka 10 selama 3 babak berturut-turut, kamu akan tumbang (Burnout)!*",Approved (Sudah Diupdate ke Game),"Format 3 Bagian: Bold Aksi, Bullet Langkah, Italic Tips Mahasiswa"
-15,25-Langkah Tur UI,TOUR-STEP-07,7. Beban Mental (Batas Aman: Maks 6),#tutorial-stat-burden,"🎯 **Beban Pikiran Meja (Batas Aman: Maksimal 6)**
-• Akumulasi beban dari seluruh tugas yang sedang kamu pajang di meja belajar.
+15,25-Langkah Tur UI,TOUR-STEP-07,7. Beban Mental (Batas Aman: Maks 6),#tutorial-stat-burden,"🎯 **Beban Mental Tugas Aktif (Batas Aman: Maksimal 6)**
+• Akumulasi beban dari seluruh tugas aktif semester ini (baik di meja maupun di laci).
 • Tugas Kecil bernilai +1 beban, Sedang +2, Besar +3, dan Skripsi +4.
-💡 *Tips Mahasiswa: Simpan tugas yang belum mendesak di dalam Laci Tugas agar meja belajarmu tidak melebihi 6 beban.*","🎯 **Beban Pikiran Meja (Batas Aman: Maksimal 6)**
-• Akumulasi beban dari seluruh tugas yang sedang kamu pajang di meja belajar.
+💡 *Tips Mahasiswa: Segera selesaikan atau kumpulkan tugas agar total Beban Mental tidak melebihi batas aman 6.*","🎯 **Beban Mental Tugas Aktif (Batas Aman: Maksimal 6)**
+• Akumulasi beban dari seluruh tugas aktif semester ini (baik di meja maupun di laci).
 • Tugas Kecil bernilai +1 beban, Sedang +2, Besar +3, dan Skripsi +4.
-💡 *Tips Mahasiswa: Simpan tugas yang belum mendesak di dalam Laci Tugas agar meja belajarmu tidak melebihi 6 beban.*",Approved (Sudah Diupdate ke Game),"Format 3 Bagian: Bold Aksi, Bullet Langkah, Italic Tips Mahasiswa"
+💡 *Tips Mahasiswa: Segera selesaikan atau kumpulkan tugas agar total Beban Mental tidak melebihi batas aman 6.*",Approved (Sudah Diupdate ke Game),"Format 3 Bagian: Bold Aksi, Bullet Langkah, Italic Tips Mahasiswa"
 16,25-Langkah Tur UI,TOUR-STEP-08,"8. Kalender 16 Hari, 4 Babak & Siklus Deck",#tutorial-cycle-phase,"🎯 **Kalender 16 Hari Perkuliahan & 4 Babak**
 • Menunjukkan hari perkuliahan saat ini dari total 16 hari dalam satu semester.
 • Setiap hari terbagi ke dalam 4 waktu belajar: Pagi, Siang, Sore, dan Malam.

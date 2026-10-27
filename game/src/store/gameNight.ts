@@ -2,7 +2,6 @@
 import { APATHY_STREAK, BURNOUT_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
 import { calcDailyTransition, calcMentalBurden, clampStat, getChapter } from '../engine/formula'
-import { updateTaskSpawns } from '../engine/taskSpawn'
 
 export type NightAdvanceResult = {
   nextRun: ActiveRunState
@@ -69,15 +68,13 @@ export const advanceNightTransition = (
     }
   }
 
-  // Update tasks for new cycle/chapter
-  const spawnedTasks = updateTaskSpawns(updatedTasks, run.characterId, nextCycle)
   const isNewChapter = getChapter(nextCycle) !== getChapter(run.cycle)
 
-  const activeIds = new Set(spawnedTasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
+  const activeIds = new Set(updatedTasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
   const cleanedPins = (run.pinnedTaskIds ?? []).filter((id) => activeIds.has(id))
   let cleanedSelectedId = run.selectedTaskId
   if (cleanedSelectedId && !activeIds.has(cleanedSelectedId)) {
-    cleanedSelectedId = cleanedPins[0] ?? spawnedTasks.find((t) => t.status === 'ACTIVE')?.id ?? null
+    cleanedSelectedId = cleanedPins[0] ?? updatedTasks.find((t) => t.status === 'ACTIVE')?.id ?? null
   }
 
   const burdenEffectText =
@@ -130,7 +127,7 @@ export const advanceNightTransition = (
       cycle: nextCycle,
       phase: targetPhase,
       stats: nextStats,
-      activeTasks: spawnedTasks,
+      activeTasks: updatedTasks,
       pinnedTaskIds: cleanedPins,
       selectedTaskId: cleanedSelectedId,
       rerollsLeft: 2,

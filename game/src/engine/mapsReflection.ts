@@ -13,10 +13,10 @@ const INITIATION_TECHNIQUES = new Set(['TEK_31', 'TEK_08', 'TEK_09', 'TEK_04', '
 const PLANNING_TECHNIQUES = new Set(['TEK_02', 'TEK_10', 'TEK_11', 'TEK_12', 'TEK_25', 'TEK_28', 'TEK_30'])
 const SHIELD_TECHNIQUES = new Set(['TEK_01', 'TEK_05', 'TEK_07', 'TEK_13', 'TEK_14', 'TEK_29', 'TEK_35'])
 
-const getDimensionLabel = (score: number): 'Perlu Perhatian' | 'Cukup Terkendali' | 'Regulasi Optimal' => {
-  if (score >= 75) return 'Regulasi Optimal'
-  if (score >= 50) return 'Cukup Terkendali'
-  return 'Perlu Perhatian'
+const getDimensionLabel = (score: number): 'Ruang Pengembangan Diri' | 'Stabil & Adaptif' | 'Manajemen Diri Paripurna' => {
+  if (score >= 75) return 'Manajemen Diri Paripurna'
+  if (score >= 50) return 'Stabil & Adaptif'
+  return 'Ruang Pengembangan Diri'
 }
 
 const calcLatencyMetrics = (run: ActiveRunState): DecisionLatencyMetrics => {
@@ -74,9 +74,9 @@ const calcLatencyMetrics = (run: ActiveRunState): DecisionLatencyMetrics => {
 
   let tempoLabel: DecisionLatencyMetrics['tempoLabel'] = 'Deliberatif-Seimbang'
   if (impulsiveRate >= 35) {
-    tempoLabel = 'Impulsif-Reaktif'
+    tempoLabel = 'Pengambil Keputusan Spontan & Tanggap'
   } else if (hesitationRate >= 25) {
-    tempoLabel = 'Overthinking / Ragu'
+    tempoLabel = 'Perencana Analitis & Teliti'
   }
 
   return {
@@ -123,7 +123,7 @@ const resolveArchetype = (
     return {
       id: 'ARCH_HESITANT',
       shortCode: 'HESITANT',
-      title: 'Penunda Inisiasi (The Hesitant Starter)',
+      title: 'Tipe Inkubator (Butuh Pemicu Awal)',
       subtitle: 'Fokus Refleksi: Inisiasi Tugas',
       psychologicalRoot: 'Kecemasan Memulai & Keengganan Langkah Pertama',
       strengthFact: 'Saat tugas sudah berhasil disentuh melewati langkah pertama, kamu mampu mengejar ketertinggalan progres.',
@@ -137,7 +137,7 @@ const resolveArchetype = (
     return {
       id: 'ARCH_DEADLINER',
       shortCode: 'DEADLINER',
-      title: 'Pejuang Tenggat Panik (The Panic Deadliner)',
+      title: 'Tipe Deadliner (Fokus Tinggi di Ujung)',
       subtitle: 'Fokus Refleksi: Manajemen Waktu',
       psychologicalRoot: 'Bias Perencanaan & Tergoda Menunda ke Detik Terakhir',
       strengthFact: 'Memiliki daya dobrak tinggi di saat genting (Adrenaline Rush) untuk menyelamatkan tugas di detik akhir.',

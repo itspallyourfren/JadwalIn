@@ -245,11 +245,12 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
       `Tenggat Waktu: ${actualRemaining} Babak`,
     ],
   }
+  const followUpArrival = run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
   return {
     ...run,
     activeTasks: tasks,
     selectedTaskId: run.selectedTaskId ?? arrival.id,
-    pendingTaskArrival: null,
+    pendingTaskArrival: followUpArrival,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
   }

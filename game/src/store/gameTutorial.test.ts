@@ -9,32 +9,13 @@ describe('gameTutorial sandbox unit tests', () => {
     useGameStore.setState({ currentRun: null, backupRun: null, isTutorialMode: false })
   })
 
-  it('defines 25 comprehensive interactive tutorial steps covering stats, pop-ups, card inspector, dossier, and dock', () => {
-    expect(INTERACTIVE_TUTORIAL_STEPS).toHaveLength(25)
+  it('defines 4 core interactive tutorial steps covering pin slots, cards, vitals, and rest', () => {
+    expect(INTERACTIVE_TUTORIAL_STEPS).toHaveLength(4)
     const elements = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.element)
-    expect(elements).toContain('#tutorial-char-crest')
-    expect(elements).toContain('#tutorial-char-modal-card')
-    expect(elements).toContain('#tutorial-condition-tray')
-    expect(elements).toContain('#tutorial-stat-energy')
-    expect(elements).toContain('#tutorial-stat-joy')
-    expect(elements).toContain('#tutorial-stat-stress')
-    expect(elements).toContain('#tutorial-stat-burden')
-    expect(elements).toContain('#tutorial-lecture-card')
-    expect(elements).toContain('#tutorial-dossier-courses')
-    expect(elements).toContain('#tutorial-dossier-tasks')
-    expect(elements).toContain('#tutorial-inspector-header')
-    expect(elements).toContain('#tutorial-inspector-vitals')
-    expect(elements).toContain('#tutorial-inspector-output')
-    expect(elements).toContain('#tutorial-inspector-footer')
-    expect(elements).toContain('#tutorial-reroll')
+    expect(elements).toContain('#tutorial-pin-slots')
+    expect(elements).toContain('#tutorial-hand-cards')
+    expect(elements).toContain('#tutorial-vitals')
     expect(elements).toContain('#tutorial-rest-button')
-    expect(elements).toContain('#tutorial-execute-button')
-    expect(elements).toContain('#tutorial-dock-dossier')
-
-    const modalViews = INTERACTIVE_TUTORIAL_STEPS.map((s) => s.modalView)
-    expect(modalViews).toContain('CHAR_MODAL')
-    expect(modalViews).toContain('LECTURE_PREVIEW')
-    expect(modalViews).toContain('DOSSIER')
   })
 
   it('creates deterministic tutorial initial state correctly', () => {

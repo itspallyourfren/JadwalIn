@@ -133,6 +133,29 @@ export const isTechniquePlayable = (
   return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch && isTaMatch
 }
 
+export const getTechniqueDisabledReason = (
+  card: TechniqueData,
+  currentEnergy: number,
+  phase: Phase,
+  hasActiveFinalProject: boolean = false,
+  allowedCardId?: string | null
+): string | null => {
+  if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
+    return 'Terkunci Tutorial'
+  }
+  if (card.timeRequirement !== 'Bebas' && card.timeRequirement !== phase) {
+    return `Wajib Babak ${card.timeRequirement}`
+  }
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
+  if (currentEnergy < reqEnergy) {
+    return `Energi Kurang (${currentEnergy}/${reqEnergy})`
+  }
+  if (card.id === 'TEK_24' && !hasActiveFinalProject) {
+    return 'Khusus Skripsi'
+  }
+  return null
+}
+
 export const drawCards = (
   drawPile: TechniqueId[],
   discardPile: TechniqueId[],

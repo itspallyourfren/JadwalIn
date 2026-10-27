@@ -11,7 +11,6 @@ import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
-import { HazardAlertBanner } from '../components/HazardAlertBanner';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
@@ -52,7 +51,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
-  const [blunderCrisisType, setBlunderCrisisType] = useState<'BURNOUT' | 'APATHY' | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
 
   const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
@@ -258,7 +256,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
   };
 
-  const executeConfirmedAction = useCallback(() => {
+  const handleExecute = useCallback(() => {
     const s = stateRef.current;
     if (s.selectedCardId) {
       const card = (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId);
@@ -291,24 +289,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setHoveredCardId(null);
     }
   }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
-
-  const handleExecute = useCallback(() => {
-    const s = stateRef.current;
-    const r = s.run;
-    if (r) {
-      const isApathyCrit = r.stats.joy === 0 && r.apathyStreak >= 3;
-      const isBurnoutCrit = r.stats.stress >= 10 && r.burnoutStreak >= 2;
-      if (isApathyCrit || isBurnoutCrit) {
-        const card = s.selectedCardId ? (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId) : null;
-        const isRescued = (isApathyCrit && card && card.joy > 0) || (isBurnoutCrit && ((card && card.stress < 0) || s.isRestSelected));
-        if (!isRescued) {
-          setBlunderCrisisType(isBurnoutCrit ? 'BURNOUT' : 'APATHY');
-          return;
-        }
-      }
-    }
-    executeConfirmedAction();
-  }, [executeConfirmedAction]);
 
   if (!run) return null;
 
@@ -360,14 +340,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
         onClick={() => { if (hoveredCardId) setHoveredCardId(null); }}
       >
-        {/* Top Emergency Hazard Alert Banner */}
-        <HazardAlertBanner
-          stress={run.stats.stress}
-          burnoutStreak={run.burnoutStreak}
-          joy={run.stats.joy}
-          apathyStreak={run.apathyStreak}
-          hasSksCard={run.hand.includes('TEK_24')}
-        />
+        {/* Top Emergency SKS Alert Banner if active */}
+        <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
+          {run.hand.includes('TEK_24') && (
+            <div className="px-6 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/50 shadow-lg flex items-center gap-2.5 text-xs font-black text-rose-300 select-none">
+              <span>🚨</span>
+              <span>KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS)</span>
+            </div>
+          )}
+        </div>
 
         {/* 3 Playing Cards Fan */}
         <div id="tutorial-hand-cards" className="w-full flex justify-center items-end relative">
@@ -381,8 +362,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             hasActiveFinalProject={run.activeTasks.some(
               (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
             )}
-            isApathyHazard={run.stats.joy === 0}
-            isBurnoutHazard={run.stats.stress >= 10}
             onPlayCard={handleCardPlayInitiate}
             onCancelCard={handleCancelCard}
             onHoverCard={setHoveredCardId}
@@ -399,7 +378,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             isRestSelected={isRestSelected}
             isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
             hasPlayableCard={hasPlayableCard}
-            isBurnoutHazard={run.stats.stress >= 10}
             onReroll={handleReroll}
             onExecute={handleExecute}
             onCancelSelection={handleCancelSelection}
@@ -463,12 +441,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         onAcceptArrivalTask={acceptArrivalTask}
         onTurnInTask={(task) => setTurnInTaskTarget(task)}
         isTutorialMode={isTutorialMode}
-        blunderCrisisType={blunderCrisisType}
-        onCancelBlunder={() => setBlunderCrisisType(null)}
-        onConfirmBlunder={() => {
-          setBlunderCrisisType(null);
-          executeConfirmedAction();
-        }}
         turnInTaskTarget={turnInTaskTarget}
         onCloseTurnIn={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
         onConfirmTurnIn={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}

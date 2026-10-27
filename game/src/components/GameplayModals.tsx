@@ -14,7 +14,6 @@ import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
 import { TurnInModal } from './TurnInModal'
-import { HazardBlunderModal } from './HazardBlunderModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -39,9 +38,6 @@ type GameplayModalsProps = {
   onAcceptArrivalTask: () => void
   onTurnInTask?: (task: TaskRunState) => void
   isTutorialMode?: boolean
-  blunderCrisisType?: 'BURNOUT' | 'APATHY' | null
-  onCancelBlunder?: () => void
-  onConfirmBlunder?: () => void
   turnInTaskTarget?: TaskRunState | null
   onCloseTurnIn?: () => void
   onConfirmTurnIn?: (id: TaskId) => void
@@ -69,9 +65,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   onAcceptArrivalTask,
   onTurnInTask,
   isTutorialMode = false,
-  blunderCrisisType = null,
-  onCancelBlunder,
-  onConfirmBlunder,
   turnInTaskTarget = null,
   onCloseTurnIn,
   onConfirmTurnIn,
@@ -161,12 +154,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
           );
           onTurnInTask?.(task);
         }}
-      />
-      <HazardBlunderModal
-        isOpen={Boolean(blunderCrisisType)}
-        crisisType={blunderCrisisType ?? 'BURNOUT'}
-        onCancel={onCancelBlunder ?? (() => {})}
-        onConfirm={onConfirmBlunder ?? (() => {})}
       />
       <TurnInModal
         task={turnInTaskTarget}

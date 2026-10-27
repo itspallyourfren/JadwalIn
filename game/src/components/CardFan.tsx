@@ -14,8 +14,6 @@ export type CardFanProps = {
   currentPhase?: Phase;
   hasActiveFinalProject?: boolean;
   allowedCardId?: TechniqueId | null;
-  isApathyHazard?: boolean;
-  isBurnoutHazard?: boolean;
   onPlayCard: (id: TechniqueId) => void;
   onCancelCard: () => void;
   onHoverCard?: (id: TechniqueId | null) => void;
@@ -49,8 +47,6 @@ export const CardFan: React.FC<CardFanProps> = ({
   currentPhase,
   hasActiveFinalProject,
   allowedCardId,
-  isApathyHazard = false,
-  isBurnoutHazard = false,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -137,7 +133,6 @@ export const CardFan: React.FC<CardFanProps> = ({
               allowedCardId
             )
           : null;
-        const isRescue = (isApathyHazard && card.joy > 0) || (isBurnoutHazard && card.stress < 0);
         const handIndex = handCards.indexOf(cardId);
         const isHovered = cardId === activeHoveredId;
 
@@ -231,7 +226,6 @@ export const CardFan: React.FC<CardFanProps> = ({
                 isHovered={isHovered}
                 width={cardWidth}
                 disabledReason={disabledReason}
-                isRescue={isRescue}
               />
             </motion.div>
 

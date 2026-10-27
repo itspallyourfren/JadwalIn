@@ -128,6 +128,10 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 conditions={run.activeConditions}
                 characterId={run.characterId}
                 mentalBurden={mentalBurden}
+                stress={run.stats.stress}
+                burnoutStreak={run.burnoutStreak}
+                joy={run.stats.joy}
+                apathyStreak={run.apathyStreak}
               />
             </div>
           </GlassPanel>

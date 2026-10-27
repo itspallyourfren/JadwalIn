@@ -8,6 +8,8 @@ import {
   Snowflake,
   Brain,
   Sparkles,
+  AlertTriangle,
+  AlertOctagon,
   type LucideIcon,
 } from 'lucide-react';
 import type { ConditionState } from '../data/types';
@@ -16,6 +18,10 @@ interface ConditionTrayProps {
   conditions: ConditionState[];
   characterId: string;
   mentalBurden: number;
+  stress?: number;
+  burnoutStreak?: number;
+  joy?: number;
+  apathyStreak?: number;
 }
 
 interface ConditionMeta {
@@ -89,6 +95,10 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   conditions,
   characterId,
   mentalBurden,
+  stress = 0,
+  burnoutStreak = 0,
+  joy = 10,
+  apathyStreak = 0,
 }) => {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
@@ -109,6 +119,36 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       };
     }),
   ];
+
+  if (stress >= 10) {
+    items.push({
+      key: 'hazard_burnout',
+      name: 'Risiko Burnout',
+      turns: 0,
+      meta: {
+        title: `Risiko Burnout [Babak ${burnoutStreak + 1}/3]`,
+        desc: `Stres berada di angka 10 selama ${burnoutStreak + 1} babak berturut-turut! Mencapai 3 babak akan langsung memicu GAME OVER: Kolaps Fisik (END_07).`,
+        type: 'DEBUFF' as const,
+        icon: AlertTriangle,
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',
+      },
+    });
+  }
+
+  if (joy === 0) {
+    items.push({
+      key: 'hazard_apathy',
+      name: 'Bahaya Apatis',
+      turns: 0,
+      meta: {
+        title: `Bahaya Apatis [Babak ${apathyStreak + 1}/4]`,
+        desc: `Joy berada di angka 0 selama ${apathyStreak + 1} babak berturut-turut! Mencapai 4 babak akan langsung memicu GAME OVER: Drop Out Rektorat (END_08).`,
+        type: 'DEBUFF' as const,
+        icon: AlertOctagon,
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',
+      },
+    });
+  }
 
   if (mentalBurden >= 4) {
     items.push({

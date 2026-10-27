@@ -1,0 +1,41 @@
+JADWAL-IN! — MASTER COPYWRITING IN-GAME [AKSI ISTIRAHAT CEPAT & PERISTIWA REHAT],,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Aktivitas Istirahat Mahasiswa (IST Master),,,,,,,,
+1.0,Aksi Istirahat,IST_01-NAME,Nama Istirahat (IST_01),Kartu pilihan istirahat cepat,Power Nap,,Draft,Rarity: Tinggi
+2.0,Aksi Istirahat,IST_01-EFFECT,Efek Vitalitas (IST_01),Dampak pemulihan stat,"Energi: 5, Joy: 2, Stres: -3, Pemahaman: 0",,Draft,Pemulihan vitalitas
+3.0,Aksi Istirahat,IST_01-DESC,Deskripsi Istirahat (IST_01),Narasi aksi rehat mahasiswa,Tidur kilat 20 menit untuk memulihkan kesegaran pikiran.,,Draft,Flavor aktivitas rehat
+4.0,Aksi Istirahat,IST_02-NAME,Nama Istirahat (IST_02),Kartu pilihan istirahat cepat,Tidur Nyenyak,,Draft,Rarity: Sedang
+5.0,Aksi Istirahat,IST_02-EFFECT,Efek Vitalitas (IST_02),Dampak pemulihan stat,"Energi: 10, Joy: 4, Stres: -6, Pemahaman: 0",,Draft,Pemulihan vitalitas
+6.0,Aksi Istirahat,IST_02-DESC,Deskripsi Istirahat (IST_02),Narasi aksi rehat mahasiswa,Tidur lelap berkualitas untuk regenerasi tubuh dan mental.,,Draft,Flavor aktivitas rehat
+7.0,Aksi Istirahat,IST_03-NAME,Nama Istirahat (IST_03),Kartu pilihan istirahat cepat,Tidur Kebablasan,,Draft,Rarity: Rendah
+8.0,Aksi Istirahat,IST_03-EFFECT,Efek Vitalitas (IST_03),Dampak pemulihan stat,"Energi: 8, Joy: -3, Stres: 5, Pemahaman: 0",,Draft,Pemulihan vitalitas
+9.0,Aksi Istirahat,IST_03-DESC,Deskripsi Istirahat (IST_03),Narasi aksi rehat mahasiswa,Alarm mati dan terbangun terlambat melewati jadwal.,,Draft,Flavor aktivitas rehat
+10.0,Aksi Istirahat,IST_04-NAME,Nama Istirahat (IST_04),Kartu pilihan istirahat cepat,Podcast,,Draft,Rarity: Sedang
+11.0,Aksi Istirahat,IST_04-EFFECT,Efek Vitalitas (IST_04),Dampak pemulihan stat,"Energi: 3, Joy: 3, Stres: -3, Pemahaman: 6",,Draft,Pemulihan vitalitas
+12.0,Aksi Istirahat,IST_04-DESC,Deskripsi Istirahat (IST_04),Narasi aksi rehat mahasiswa,Mendengarkan bincang wawasan sambil bersantai.,,Draft,Flavor aktivitas rehat
+13.0,Aksi Istirahat,IST_05-NAME,Nama Istirahat (IST_05),Kartu pilihan istirahat cepat,Doomscrolling,,Draft,Rarity: Tinggi
+14.0,Aksi Istirahat,IST_05-EFFECT,Efek Vitalitas (IST_05),Dampak pemulihan stat,"Energi: -2, Joy: 1, Stres: 4, Pemahaman: 0",,Draft,Pemulihan vitalitas
+15.0,Aksi Istirahat,IST_05-DESC,Deskripsi Istirahat (IST_05),Narasi aksi rehat mahasiswa,Tenggelam dalam linimasa medsos tanpa tujuan.,,Draft,Flavor aktivitas rehat
+16.0,Aksi Istirahat,IST_06-NAME,Nama Istirahat (IST_06),Kartu pilihan istirahat cepat,Nongkrong,,Draft,Rarity: Sedang
+17.0,Aksi Istirahat,IST_06-EFFECT,Efek Vitalitas (IST_06),Dampak pemulihan stat,"Energi: 5, Joy: 6, Stres: -5, Pemahaman: 0",,Draft,Pemulihan vitalitas
+18.0,Aksi Istirahat,IST_06-DESC,Deskripsi Istirahat (IST_06),Narasi aksi rehat mahasiswa,Kumpul santai bareng teman mengembalikan semangat.,,Draft,Flavor aktivitas rehat
+19.0,Aksi Istirahat,IST_07-NAME,Nama Istirahat (IST_07),Kartu pilihan istirahat cepat,Nongkrong Kemaleman,,Draft,Rarity: Rendah
+20.0,Aksi Istirahat,IST_07-EFFECT,Efek Vitalitas (IST_07),Dampak pemulihan stat,"Energi: -5, Joy: 9, Stres: -2, Pemahaman: 0",,Draft,Pemulihan vitalitas
+21.0,Aksi Istirahat,IST_07-DESC,Deskripsi Istirahat (IST_07),Narasi aksi rehat mahasiswa,Keasyikan ngobrol hingga larut malam memotong waktu tidur.,,Draft,Flavor aktivitas rehat
+22.0,Aksi Istirahat,IST_08-NAME,Nama Istirahat (IST_08),Kartu pilihan istirahat cepat,Membaca Novel Ringan,,Draft,Rarity: Sedang
+23.0,Aksi Istirahat,IST_08-EFFECT,Efek Vitalitas (IST_08),Dampak pemulihan stat,"Energi: 4, Joy: 5, Stres: -4, Pemahaman: 4",,Draft,Pemulihan vitalitas
+24.0,Aksi Istirahat,IST_08-DESC,Deskripsi Istirahat (IST_08),Narasi aksi rehat mahasiswa,Membaca fiksi menghibur untuk menyegarkan imajinasi.,,Draft,Flavor aktivitas rehat
+▶ 10 Varian Acak & Notifikasi Pop-up Hasil Rehat (RestOutcomeModal),,,,,,,,
+25.0,Event Rehat Acak,REST-EVT-01,Kopi Susu Gula Aren,Pemicu event rehat ringan,Secangkir kopi dingin mengembalikan fokus belajarmu. (+1 Joy tambahan),,Draft,Varian rehat
+26.0,Event Rehat Acak,REST-EVT-02,Obrolan Santai di Selasar,Pemicu event rehat ringan,Bertemu kawan seangkatan dan berbagi keluh kesah tugas kuliah. (-1 Stres tambahan),,Draft,Varian rehat
+27.0,Event Rehat Acak,REST-EVT-03,Kucing Kampus Mendekat,Pemicu event rehat ringan,Kucing oranye kampus tidur di pangkuanmu saat istirahat di bangku taman. (+2 Joy),,Draft,Varian rehat
+28.0,Event Rehat Acak,REST-EVT-04,Playlist Lo-Fi Favorit,Pemicu event rehat ringan,"Lagu bernuansa lembut mengalir tenang lewat earphone. (-1 Stres, +1 Energi)",,Draft,Varian rehat
+29.0,Event Rehat Acak,REST-EVT-05,Camilan Gorengan Hangat,Pemicu event rehat ringan,Bala-bala renyah dari kantin mengganjal perut yang keroncongan. (+1 Energi),,Draft,Varian rehat
+30.0,Event Rehat Acak,REST-EVT-06,Hembusan Angin Sore,Pemicu event rehat ringan,Udara sejuk di balkon gedung kuliah menyegarkan pikiran yang suntuk. (-1 Stres),,Draft,Varian rehat
+31.0,Event Rehat Acak,REST-EVT-07,Stretching Ringan 5 Menit,Pemicu event rehat ringan,Merenggangkan punggung dan leher yang kaku karena seharian menatap laptop. (+1 Energi),,Draft,Varian rehat
+32.0,Event Rehat Acak,REST-EVT-08,Meme Kocak Grup Angkatan,Pemicu event rehat ringan,Melihat lelucon dosen di grup obrolan membuatmu tertawa lepas. (+1 Joy),,Draft,Varian rehat
+33.0,Event Rehat Acak,REST-EVT-09,Tegukan Air Mineral Dingin,Pemicu event rehat ringan,"Dahaga terbasuh tuntas, rasa kantuk sedikit terhalau. (+1 Energi)",,Draft,Varian rehat
+34.0,Event Rehat Acak,REST-EVT-10,Dukungan Singkat Kawan,Pemicu event rehat ringan,"Pesan singkat masuk: 'Semangat nugasnya, pasti kelar!' (+1 Joy, -1 Stres)",,Draft,Varian rehat
+35.0,Modal Hasil Rehat,REST-OUTCOME-TITLE,Header Pop-up Rehat,Bagian atas kartu notifikasi rehat,HASIL REHAT MAHASISWA,,Draft,Notifikasi hasil istirahat
+36.0,Modal Hasil Rehat,REST-OUTCOME-HINT,Petunjuk Tutup Pop-up,Di bawah kartu notifikasi rehat,Klik di mana saja untuk menutup atau tekan [ESC],,Draft,Instruksi interaksi

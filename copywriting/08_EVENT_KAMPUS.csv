@@ -1,0 +1,102 @@
+JADWAL-IN! — MASTER COPYWRITING IN-GAME [12 DILEMA EVENT KAMPUS & KONSEKUENSI PILIHAN],,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ 12 Skenario Dilema Event Kampus & Dampak Pilihan (EVT_01 s/d EVT_12),,,,,,,,
+1.0,Event Header,EVT-MODAL-HEADER,Header Dialog Dilema,Bagian atas pop-up event kampus,EVENT KAMPUS · DILEMA MAHASISWA,,Draft,Judul pop-up visual novel
+2.0,Event Header,EVT-MODAL-INSTRUCTION,Instruksi Pilihan,Di atas dua kartu pilihan,Tentukan keputusanmu untuk menghadapi situasi ini:,,Draft,Instruksi keputusan
+3.0,Event Kampus,EVT_01-TITLE,Judul Event (EVT_01),Header kartu dilema kampus,Jurus Kilat Prompt AI vs Riset Mandiri,,Draft,"Peluang: None, Target: None"
+4.0,Event Kampus,EVT_01-STORY,Narasi Skenario (EVT_01),Kotak narasi visual novel,"Pertaruhan antara kecepatan pengerjaan instan tanpa penguasaan materi yang memicu penalti POIN PEMAHAMAN jangka panjang, versus pengorbanan ENERGI demi membangun fondasi teori yang kokoh.",,Draft,Situasi dilema mahasiswa
+5.0,Event Kampus,EVT_01-CH-A-TITLE,Pilihan [A] (EVT_01),Judul tombol pilihan A,Gas Prompt AI! (Beres Cepat),,Draft,Keputusan opsi A
+6.0,Event Kampus,EVT_01-CH-A-EFFECT,Dampak Pilihan [A] (EVT_01),Stat & dampak pengerjaan opsi A,"Energi: -1, Joy: 0, Stres: 1, Paham: -5, Progres: 12",,Draft,Konsekuensi mekanik opsi A
+7.0,Event Kampus,EVT_01-CH-A-LOG,Narasi Hasil [A] (EVT_01),Catatan hasil di buku log aksi,Gas Prompt AI! (Beres Cepat),,Draft,Refleksi hasil pilihan A
+8.0,Event Kampus,EVT_01-CH-B-TITLE,Pilihan [B] (EVT_01),Judul tombol pilihan B,Ketik Manual dari Nol! (Riset Tulen),,Draft,Keputusan opsi B
+9.0,Event Kampus,EVT_01-CH-B-EFFECT,Dampak Pilihan [B] (EVT_01),Stat & dampak pengerjaan opsi B,"Energi: -3, Joy: -1, Stres: 2, Paham: 9, Progres: 2",,Draft,Konsekuensi mekanik opsi B
+10.0,Event Kampus,EVT_01-CH-B-LOG,Narasi Hasil [B] (EVT_01),Catatan hasil di buku log aksi,Ketik Manual dari Nol! (Riset Tulen),,Draft,Refleksi hasil pilihan B
+11.0,Event Kampus,EVT_02-TITLE,Judul Event (EVT_02),Header kartu dilema kampus,Dilema 23.00: Turu Nyenyak vs Kebut Semalam,,Draft,"Peluang: None, Target: None"
+12.0,Event Kampus,EVT_02-STORY,Narasi Skenario (EVT_02),Kotak narasi visual novel,"Pilihan genting antara memaksakan PROGRES PENGERJAAN Tugas Besar di larut malam dengan taruhan lonjakan STRES dan kurasan ENERGI, atau memulihkan stamina lewat tidur demi stabilitas fisik dan JOY.",,Draft,Situasi dilema mahasiswa
+13.0,Event Kampus,EVT_02-CH-A-TITLE,Pilihan [A] (EVT_02),Judul tombol pilihan A,Bantai Sampe Subuh! (Mode Kopi Hitam),,Draft,Keputusan opsi A
+14.0,Event Kampus,EVT_02-CH-A-EFFECT,Dampak Pilihan [A] (EVT_02),Stat & dampak pengerjaan opsi A,"Energi: -3, Joy: -2, Stres: 4, Paham: 2, Progres: 12",,Draft,Konsekuensi mekanik opsi A
+15.0,Event Kampus,EVT_02-CH-A-LOG,Narasi Hasil [A] (EVT_02),Catatan hasil di buku log aksi,Bantai Sampe Subuh! (Mode Kopi Hitam),,Draft,Refleksi hasil pilihan A
+16.0,Event Kampus,EVT_02-CH-B-TITLE,Pilihan [B] (EVT_02),Judul tombol pilihan B,"Tarik Selimut, Turu Ae! (Recharge Total)",,Draft,Keputusan opsi B
+17.0,Event Kampus,EVT_02-CH-B-EFFECT,Dampak Pilihan [B] (EVT_02),Stat & dampak pengerjaan opsi B,"Energi: 4, Joy: 1, Stres: -2, Paham: 0, Progres: 0",,Draft,Konsekuensi mekanik opsi B
+18.0,Event Kampus,EVT_02-CH-B-LOG,Narasi Hasil [B] (EVT_02),Catatan hasil di buku log aksi,"Tarik Selimut, Turu Ae! (Recharge Total)",,Draft,Refleksi hasil pilihan B
+19.0,Event Kampus,EVT_03-TITLE,Judul Event (EVT_03),Header kartu dilema kampus,Side Quest Dosen: Katrol Nilai Ambis,,Draft,"Peluang: None, Target: None"
+20.0,Event Kampus,EVT_03-STORY,Narasi Skenario (EVT_03),Kotak narasi visual novel,"Mengambil tugas tambahan untuk mendongkrak POIN PEMAHAMAN dengan konsekuensi penambahan STRES, versus menolak demi mempertahankan konsentrasi penuh pada proyek utama.",,Draft,Situasi dilema mahasiswa
+21.0,Event Kampus,EVT_03-CH-A-TITLE,Pilihan [A] (EVT_03),Judul tombol pilihan A,Sikat Tugas Ekstra! (Ambis Nilai A),,Draft,Keputusan opsi A
+22.0,Event Kampus,EVT_03-CH-A-EFFECT,Dampak Pilihan [A] (EVT_03),Stat & dampak pengerjaan opsi A,"Energi: -2, Joy: -2, Stres: 3, Paham: 5, Progres: 0",,Draft,Konsekuensi mekanik opsi A
+23.0,Event Kampus,EVT_03-CH-A-LOG,Narasi Hasil [A] (EVT_03),Catatan hasil di buku log aksi,Sikat Tugas Ekstra! (Ambis Nilai A),,Draft,Refleksi hasil pilihan A
+24.0,Event Kampus,EVT_03-CH-B-TITLE,Pilihan [B] (EVT_03),Judul tombol pilihan B,"Skip Dulu, Fokus Proyek Utama!",,Draft,Keputusan opsi B
+25.0,Event Kampus,EVT_03-CH-B-EFFECT,Dampak Pilihan [B] (EVT_03),Stat & dampak pengerjaan opsi B,"Energi: 0, Joy: 1, Stres: -1, Paham: 0, Progres: 0",,Draft,Konsekuensi mekanik opsi B
+26.0,Event Kampus,EVT_03-CH-B-LOG,Narasi Hasil [B] (EVT_03),Catatan hasil di buku log aksi,"Skip Dulu, Fokus Proyek Utama!",,Draft,Refleksi hasil pilihan B
+27.0,Event Kampus,EVT_04-TITLE,Judul Event (EVT_04),Header kartu dilema kampus,Perang Referensi: War Perpus vs Jebol Dompet,,Draft,"Peluang: None, Target: None"
+28.0,Event Kampus,EVT_04-STORY,Narasi Skenario (EVT_04),Kotak narasi visual novel,"Mengorbankan anggaran makan dan ENERGI demi kepemilikan buku referensi esensial ber-BUFF POIN PEMAHAMAN tinggi, versus berhemat dengan sabar menunggu giliran tanpa penalti sumber daya.",,Draft,Situasi dilema mahasiswa
+29.0,Event Kampus,EVT_04-CH-A-TITLE,Pilihan [A] (EVT_04),Judul tombol pilihan A,Beli Buku Ori! (Dompet Menangis),,Draft,Keputusan opsi A
+30.0,Event Kampus,EVT_04-CH-A-EFFECT,Dampak Pilihan [A] (EVT_04),Stat & dampak pengerjaan opsi A,"Energi: -4, Joy: -1, Stres: 1, Paham: 6, Progres: 0",,Draft,Konsekuensi mekanik opsi A
+31.0,Event Kampus,EVT_04-CH-A-LOG,Narasi Hasil [A] (EVT_04),Catatan hasil di buku log aksi,Beli Buku Ori! (Dompet Menangis),,Draft,Refleksi hasil pilihan A
+32.0,Event Kampus,EVT_04-CH-B-TITLE,Pilihan [B] (EVT_04),Judul tombol pilihan B,Masuk Waiting List Perpus Aja!,,Draft,Keputusan opsi B
+33.0,Event Kampus,EVT_04-CH-B-EFFECT,Dampak Pilihan [B] (EVT_04),Stat & dampak pengerjaan opsi B,"Energi: 0, Joy: 0, Stres: 0, Paham: 3, Progres: 2",,Draft,Konsekuensi mekanik opsi B
+34.0,Event Kampus,EVT_04-CH-B-LOG,Narasi Hasil [B] (EVT_04),Catatan hasil di buku log aksi,Masuk Waiting List Perpus Aja!,,Draft,Refleksi hasil pilihan B
+35.0,Event Kampus,EVT_05-TITLE,Judul Event (EVT_05),Header kartu dilema kampus,Dilema Nugas: Kafe Hits Hore vs Pertapaan Kos,,Draft,"Peluang: None, Target: None"
+36.0,Event Kampus,EVT_05-STORY,Narasi Skenario (EVT_05),Kotak narasi visual novel,"Menukar fokus akademis demi suntikan JOY sosial di kafe dengan risiko boros ENERGI, versus kesunyian indekos yang memaksimalkan POIN PEMAHAMAN lewat mode konsentrasi penuh meski memicu kejenuhan.",,Draft,Situasi dilema mahasiswa
+37.0,Event Kampus,EVT_05-CH-A-TITLE,Pilihan [A] (EVT_05),Judul tombol pilihan A,Otw Kafe Bareng! (Nugas Sambil Nongkrong),,Draft,Keputusan opsi A
+38.0,Event Kampus,EVT_05-CH-A-EFFECT,Dampak Pilihan [A] (EVT_05),Stat & dampak pengerjaan opsi A,"Energi: -2, Joy: 3, Stres: 1, Paham: 0, Progres: 6",,Draft,Konsekuensi mekanik opsi A
+39.0,Event Kampus,EVT_05-CH-A-LOG,Narasi Hasil [A] (EVT_05),Catatan hasil di buku log aksi,Otw Kafe Bareng! (Nugas Sambil Nongkrong),,Draft,Refleksi hasil pilihan A
+40.0,Event Kampus,EVT_05-CH-B-TITLE,Pilihan [B] (EVT_05),Judul tombol pilihan B,Bertapa di Kamar Kos! (Deep Work Mode),,Draft,Keputusan opsi B
+41.0,Event Kampus,EVT_05-CH-B-EFFECT,Dampak Pilihan [B] (EVT_05),Stat & dampak pengerjaan opsi B,"Energi: -2, Joy: -2, Stres: -1, Paham: 5, Progres: 4",,Draft,Konsekuensi mekanik opsi B
+42.0,Event Kampus,EVT_05-CH-B-LOG,Narasi Hasil [B] (EVT_05),Catatan hasil di buku log aksi,Bertapa di Kamar Kos! (Deep Work Mode),,Draft,Refleksi hasil pilihan B
+43.0,Event Kampus,EVT_06-TITLE,Judul Event (EVT_06),Header kartu dilema kampus,Drama Kelompok: Beban Free-Rider Menghilang,,Draft,"Peluang: None, Target: None"
+44.0,Event Kampus,EVT_06-STORY,Narasi Skenario (EVT_06),Kotak narasi visual novel,"Menguji batas toleransi stamina: menggendong tim menjamin lonjakan PROGRES PENGERJAAN Tugas Besar dengan risiko STRES ekstrem, atau melapor ke dosen demi keadilan meski diwarnai ketegangan sosial.",,Draft,Situasi dilema mahasiswa
+45.0,Event Kampus,EVT_06-CH-A-TITLE,Pilihan [A] (EVT_06),Judul tombol pilihan A,Gendong Sendiri Sampe Tuntas! (Solo Carry),,Draft,Keputusan opsi A
+46.0,Event Kampus,EVT_06-CH-A-EFFECT,Dampak Pilihan [A] (EVT_06),Stat & dampak pengerjaan opsi A,"Energi: -5, Joy: -2, Stres: 4, Paham: 6, Progres: 18",,Draft,Konsekuensi mekanik opsi A
+47.0,Event Kampus,EVT_06-CH-A-LOG,Narasi Hasil [A] (EVT_06),Catatan hasil di buku log aksi,Gendong Sendiri Sampe Tuntas! (Solo Carry),,Draft,Refleksi hasil pilihan A
+48.0,Event Kampus,EVT_06-CH-B-TITLE,Pilihan [B] (EVT_06),Judul tombol pilihan B,Adukan ke Dosen & Kerjakan Bagian Sendiri!,,Draft,Keputusan opsi B
+49.0,Event Kampus,EVT_06-CH-B-EFFECT,Dampak Pilihan [B] (EVT_06),Stat & dampak pengerjaan opsi B,"Energi: -2, Joy: -2, Stres: 2, Paham: 0, Progres: 5",,Draft,Konsekuensi mekanik opsi B
+50.0,Event Kampus,EVT_06-CH-B-LOG,Narasi Hasil [B] (EVT_06),Catatan hasil di buku log aksi,Adukan ke Dosen & Kerjakan Bagian Sendiri!,,Draft,Refleksi hasil pilihan B
+51.0,Event Kampus,EVT_07-TITLE,Judul Event (EVT_07),Header kartu dilema kampus,Ajakan Ngopi Santai Saat Deadline Mengintai,,Draft,"Peluang: None, Target: None"
+52.0,Event Kampus,EVT_07-STORY,Narasi Skenario (EVT_07),Kotak narasi visual novel,"Memilih pemulihan kesehatan mental dan JOY pertemanan dengan risiko penalti akademik esok hari, versus pengorbanan rasa kebersamaan demi ketuntasan tugas kuis tepat waktu.",,Draft,Situasi dilema mahasiswa
+53.0,Event Kampus,EVT_07-CH-A-TITLE,Pilihan [A] (EVT_07),Judul tombol pilihan A,Gas Nongkrong Dulu! (Solidaritas Sirkel),,Draft,Keputusan opsi A
+54.0,Event Kampus,EVT_07-CH-A-EFFECT,Dampak Pilihan [A] (EVT_07),Stat & dampak pengerjaan opsi A,"Energi: -2, Joy: 4, Stres: -3, Paham: -2, Progres: -4",,Draft,Konsekuensi mekanik opsi A
+55.0,Event Kampus,EVT_07-CH-A-LOG,Narasi Hasil [A] (EVT_07),Catatan hasil di buku log aksi,Gas Nongkrong Dulu! (Solidaritas Sirkel),,Draft,Refleksi hasil pilihan A
+56.0,Event Kampus,EVT_07-CH-B-TITLE,Pilihan [B] (EVT_07),Judul tombol pilihan B,Bertahan di Kamar! (Tahan Godaan Tongkrongan),,Draft,Keputusan opsi B
+57.0,Event Kampus,EVT_07-CH-B-EFFECT,Dampak Pilihan [B] (EVT_07),Stat & dampak pengerjaan opsi B,"Energi: -3, Joy: -2, Stres: 3, Paham: 6, Progres: 10",,Draft,Konsekuensi mekanik opsi B
+58.0,Event Kampus,EVT_07-CH-B-LOG,Narasi Hasil [B] (EVT_07),Catatan hasil di buku log aksi,Bertahan di Kamar! (Tahan Godaan Tongkrongan),,Draft,Refleksi hasil pilihan B
+59.0,Event Kampus,EVT_08-TITLE,Judul Event (EVT_08),Header kartu dilema kampus,Tragedi Layar Biru: BSOD Menjelang Dateline!,,Draft,"Peluang: None, Target: None"
+60.0,Event Kampus,EVT_08-STORY,Narasi Skenario (EVT_08),Kotak narasi visual novel,"Bongkar laptop sendiri menguras ENERGI dan memicu lonjakan STRES demi BUFF keahlian teknis mandiri, versus menyerahkan ke tempat servis yang mengorbankan mobilitas dan waktu kerja.",,Draft,Situasi dilema mahasiswa
+61.0,Event Kampus,EVT_08-CH-A-TITLE,Pilihan [A] (EVT_08),Judul tombol pilihan A,Oprek Mandiri Sampe Nyala! (Jiwa Teknisi),,Draft,Keputusan opsi A
+62.0,Event Kampus,EVT_08-CH-A-EFFECT,Dampak Pilihan [A] (EVT_08),Stat & dampak pengerjaan opsi A,"Energi: -5, Joy: -3, Stres: 5, Paham: -2, Progres: -4",,Draft,Konsekuensi mekanik opsi A
+63.0,Event Kampus,EVT_08-CH-A-LOG,Narasi Hasil [A] (EVT_08),Catatan hasil di buku log aksi,Oprek Mandiri Sampe Nyala! (Jiwa Teknisi),,Draft,Refleksi hasil pilihan A
+64.0,Event Kampus,EVT_08-CH-B-TITLE,Pilihan [B] (EVT_08),Judul tombol pilihan B,Lempar ke Tukang Servis & Melipir ke Lab!,,Draft,Keputusan opsi B
+65.0,Event Kampus,EVT_08-CH-B-EFFECT,Dampak Pilihan [B] (EVT_08),Stat & dampak pengerjaan opsi B,"Energi: -6, Joy: 0, Stres: 3, Paham: 0, Progres: 0",,Draft,Konsekuensi mekanik opsi B
+66.0,Event Kampus,EVT_08-CH-B-LOG,Narasi Hasil [B] (EVT_08),Catatan hasil di buku log aksi,Lempar ke Tukang Servis & Melipir ke Lab!,,Draft,Refleksi hasil pilihan B
+67.0,Event Kampus,EVT_09-TITLE,Judul Event (EVT_09),Header kartu dilema kampus,Tumbang Karena Pola Hidup: Alarm Darurat Lambung!,,Draft,"Peluang: None, Target: None"
+68.0,Event Kampus,EVT_09-STORY,Narasi Skenario (EVT_09),Kotak narasi visual novel,"Pertukaran mendasar antara rehat demi pemulihan ENERGI fisik total dengan penalti waktu kerja, versus memaksakan diri bekerja dalam kondisi sakit dengan konsekuensi lonjakan STRES tajam.",,Draft,Situasi dilema mahasiswa
+69.0,Event Kampus,EVT_09-CH-A-TITLE,Pilihan [A] (EVT_09),Judul tombol pilihan A,Bedrest Total & Minum Obat! (Patuhi Dokter),,Draft,Keputusan opsi A
+70.0,Event Kampus,EVT_09-CH-A-EFFECT,Dampak Pilihan [A] (EVT_09),Stat & dampak pengerjaan opsi A,"Energi: 5, Joy: -1, Stres: -4, Paham: -2, Progres: -4",,Draft,Konsekuensi mekanik opsi A
+71.0,Event Kampus,EVT_09-CH-A-LOG,Narasi Hasil [A] (EVT_09),Catatan hasil di buku log aksi,Bedrest Total & Minum Obat! (Patuhi Dokter),,Draft,Refleksi hasil pilihan A
+72.0,Event Kampus,EVT_09-CH-B-TITLE,Pilihan [B] (EVT_09),Judul tombol pilihan B,"Telan Obat Warung, Gas Kuliah! (Nekat Abis)",,Draft,Keputusan opsi B
+73.0,Event Kampus,EVT_09-CH-B-EFFECT,Dampak Pilihan [B] (EVT_09),Stat & dampak pengerjaan opsi B,"Energi: -3, Joy: -3, Stres: 5, Paham: 3, Progres: 6",,Draft,Konsekuensi mekanik opsi B
+74.0,Event Kampus,EVT_09-CH-B-LOG,Narasi Hasil [B] (EVT_09),Catatan hasil di buku log aksi,"Telan Obat Warung, Gas Kuliah! (Nekat Abis)",,Draft,Refleksi hasil pilihan B
+75.0,Event Kampus,EVT_10-TITLE,Judul Event (EVT_10),Header kartu dilema kampus,Bentrok Prioritas: Cuan Lembur vs Solidaritas Kelompok,,Draft,"Peluang: None, Target: None"
+76.0,Event Kampus,EVT_10-STORY,Narasi Skenario (EVT_10),Kotak narasi visual novel,"Mengutamakan cuan lembur barista demi tambahan JOY dan keuangan dengan penalti progres proyek, melawan komitmen kelompok yang mempercepat PROGRES PENGERJAAN Tugas Besar dan sinergi jangka panjang.",,Draft,Situasi dilema mahasiswa
+77.0,Event Kampus,EVT_10-CH-A-TITLE,Pilihan [A] (EVT_10),Judul tombol pilihan A,Ambil Cuan Lembur! (Rezeki Mahasiswa),,Draft,Keputusan opsi A
+78.0,Event Kampus,EVT_10-CH-A-EFFECT,Dampak Pilihan [A] (EVT_10),Stat & dampak pengerjaan opsi A,"Energi: -3, Joy: 3, Stres: 2, Paham: -3, Progres: -5",,Draft,Konsekuensi mekanik opsi A
+79.0,Event Kampus,EVT_10-CH-A-LOG,Narasi Hasil [A] (EVT_10),Catatan hasil di buku log aksi,Ambil Cuan Lembur! (Rezeki Mahasiswa),,Draft,Refleksi hasil pilihan A
+80.0,Event Kampus,EVT_10-CH-B-TITLE,Pilihan [B] (EVT_10),Judul tombol pilihan B,Hadir Rapat Kelompok! (Jaga Sinergi Tim),,Draft,Keputusan opsi B
+81.0,Event Kampus,EVT_10-CH-B-EFFECT,Dampak Pilihan [B] (EVT_10),Stat & dampak pengerjaan opsi B,"Energi: -3, Joy: -2, Stres: 2, Paham: 6, Progres: 12",,Draft,Konsekuensi mekanik opsi B
+82.0,Event Kampus,EVT_10-CH-B-LOG,Narasi Hasil [B] (EVT_10),Catatan hasil di buku log aksi,Hadir Rapat Kelompok! (Jaga Sinergi Tim),,Draft,Refleksi hasil pilihan B
+83.0,Event Kampus,EVT_11-TITLE,Judul Event (EVT_11),Header kartu dilema kampus,Responden Ghosting: Krisis Sampel Skripsi Macet,,Draft,"Peluang: None, Target: None"
+84.0,Event Kampus,EVT_11-STORY,Narasi Skenario (EVT_11),Kotak narasi visual novel,"Mempercepat PROGRES PENGERJAAN pengumpulan data melalui insentif saldo digital berisiko data bias dan minus POIN PEMAHAMAN, versus riset lapangan langsung yang menyedot ENERGI namun menjamin data valid.",,Draft,Situasi dilema mahasiswa
+85.0,Event Kampus,EVT_11-CH-A-TITLE,Pilihan [A] (EVT_11),Judul tombol pilihan A,Bikin Giveaway E-Wallet! (Pancingan Cepat),,Draft,Keputusan opsi A
+86.0,Event Kampus,EVT_11-CH-A-EFFECT,Dampak Pilihan [A] (EVT_11),Stat & dampak pengerjaan opsi A,"Energi: -1, Joy: -2, Stres: -1, Paham: -4, Progres: 12",,Draft,Konsekuensi mekanik opsi A
+87.0,Event Kampus,EVT_11-CH-A-LOG,Narasi Hasil [A] (EVT_11),Catatan hasil di buku log aksi,Bikin Giveaway E-Wallet! (Pancingan Cepat),,Draft,Refleksi hasil pilihan A
+88.0,Event Kampus,EVT_11-CH-B-TITLE,Pilihan [B] (EVT_11),Judul tombol pilihan B,Turun ke Lapangan! (Wawancara Empat Mata),,Draft,Keputusan opsi B
+89.0,Event Kampus,EVT_11-CH-B-EFFECT,Dampak Pilihan [B] (EVT_11),Stat & dampak pengerjaan opsi B,"Energi: -5, Joy: -1, Stres: 3, Paham: 8, Progres: 6",,Draft,Konsekuensi mekanik opsi B
+90.0,Event Kampus,EVT_11-CH-B-LOG,Narasi Hasil [B] (EVT_11),Catatan hasil di buku log aksi,Turun ke Lapangan! (Wawancara Empat Mata),,Draft,Refleksi hasil pilihan B
+91.0,Event Kampus,EVT_12-TITLE,Judul Event (EVT_12),Header kartu dilema kampus,Dilema Ambisi: Magang Idaman MSIB vs Jalur Cepat Sarjana,,Draft,"Peluang: None, Target: None"
+92.0,Event Kampus,EVT_12-STORY,Narasi Skenario (EVT_12),Kotak narasi visual novel,"Akselerasi portofolio karir melalui magang korporat dengan beban ganda waktu dan STRES, melawan dedikasi penuh pada tugas akhir demi garansi kelulusan tepat waktu berpredikat cumlaude.",,Draft,Situasi dilema mahasiswa
+93.0,Event Kampus,EVT_12-CH-A-TITLE,Pilihan [A] (EVT_12),Judul tombol pilihan A,Sikat Magang Idaman! (Mode Multitasking),,Draft,Keputusan opsi A
+94.0,Event Kampus,EVT_12-CH-A-EFFECT,Dampak Pilihan [A] (EVT_12),Stat & dampak pengerjaan opsi A,"Energi: -4, Joy: 3, Stres: 4, Paham: 8, Progres: -6",,Draft,Konsekuensi mekanik opsi A
+95.0,Event Kampus,EVT_12-CH-A-LOG,Narasi Hasil [A] (EVT_12),Catatan hasil di buku log aksi,Sikat Magang Idaman! (Mode Multitasking),,Draft,Refleksi hasil pilihan A
+96.0,Event Kampus,EVT_12-CH-B-TITLE,Pilihan [B] (EVT_12),Judul tombol pilihan B,"Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!",,Draft,Keputusan opsi B
+97.0,Event Kampus,EVT_12-CH-B-EFFECT,Dampak Pilihan [B] (EVT_12),Stat & dampak pengerjaan opsi B,"Energi: 2, Joy: -2, Stres: -2, Paham: 6, Progres: 12",,Draft,Konsekuensi mekanik opsi B
+98.0,Event Kampus,EVT_12-CH-B-LOG,Narasi Hasil [B] (EVT_12),Catatan hasil di buku log aksi,"Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!",,Draft,Refleksi hasil pilihan B

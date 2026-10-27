@@ -1,0 +1,27 @@
+"JADWAL-IN! — MASTER COPYWRITING IN-GAME [DOSSIER AKADEMIK, NILAI MATKUL & MANAJEMEN PIN (PG-04)]",,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Dossier Akademik & Panel Tugas Mahasiswa (PG-04),,,,,,,,
+1.0,Dossier Akademik,DOS-TITLE,Header Dossier,Bagian atas sliding drawer,DOSSIER AKADEMIK MAHASISWA,,Draft,Judul panel PG-04
+2.0,Dossier Akademik,DOS-CHAR-LABEL,Sub-identitas Mahasiswa,Di bawah header dossier,{charInfo.name} · {charInfo.faculty} ({charInfo.major}),,Draft,Profil pemilik dossier
+3.0,Dossier Akademik,DOS-COURSES-HEADER,Header Mata Kuliah,Bagian atas ringkasan matkul,MATA KULIAH ({count}) · PROGRES PEMAHAMAN,,Draft,Daftar mata kuliah semester
+4.0,Dossier Akademik,DOS-COURSES-SUB,Label Target Nilai,Pojok kanan header matkul,Target Nilai Akhir,,Draft,Standar nilai
+5.0,Dossier Akademik,DOS-COURSE-STUDI-MANDIRI,Label Matkul Mandiri,Matkul tanpa tugas aktif,Studi Mandiri (Interpolasi SKS),,Draft,Mekanik interpolasi SKS
+6.0,Dossier Akademik,DOS-TASKS-HEADER,Header Daftar Tugas,Pemisah bagian bawah dossier,DAFTAR TUGAS ({activeCount} Aktif),,Draft,Daftar seluruh tugas
+7.0,Dossier Akademik,DOS-BURDEN-CHIP,Chip Beban Mental,Indikator beban di kanan header tugas,Beban: {val}/6 pt {overloadText},,Draft,Beban kognitif aktif
+8.0,Dossier Akademik,DOS-FILTER-ALL,Filter Skala: Semua,Pilihan filter tugas,Semua Skala,,Draft,Filter tampilan
+9.0,Dossier Akademik,DOS-FILTER-KECIL,Filter Skala: Kecil,Pilihan filter tugas,Kecil,,Draft,Filter tampilan
+10.0,Dossier Akademik,DOS-FILTER-SEDANG,Filter Skala: Sedang,Pilihan filter tugas,Sedang,,Draft,Filter tampilan
+11.0,Dossier Akademik,DOS-FILTER-BESAR,Filter Skala: Besar,Pilihan filter tugas,Besar,,Draft,Filter tampilan
+12.0,Dossier Akademik,DOS-FILTER-TA,Filter Skala: Tugas Akhir,Pilihan filter tugas,Tugas Akhir,,Draft,Filter tampilan
+13.0,Dossier Akademik,DOS-TASK-EMPTY-TITLE,Pesan Belum Ada Tugas,Tampilan saat belum ada tugas turun,Belum Ada Tugas Diterima,,Draft,Placeholder daftar
+14.0,Dossier Akademik,DOS-TASK-EMPTY-DESC,Keterangan Tugas Kosong,Penjelasan tugas kosong,Tugas diberikan secara acak oleh dosen pengampu di awal cycle perkuliahan atau setelah tugas sebelumnya selesai dikumpulkan.,,Draft,Alur kedatangan tugas
+15.0,Dossier Akademik,DOS-TASK-BTN-PIN,Tombol Sematkan Tugas,Aksi memasang tugas ke meja,#ERROR!,,Draft,Sematkan ke 3 slot meja
+16.0,Dossier Akademik,DOS-TASK-BTN-UNPIN,Tombol Copot Sematan,Aksi melepas tugas dari meja,LEPAS PIN,,Draft,Copot dari slot meja
+17.0,Dossier Akademik,DOS-TASK-BTN-TURNIN,Tombol Kumpulkan Tugas,Aksi menyerahkan tugas 100%,KUMPULKAN TUGAS,,Draft,Submit tugas tuntas
+18.0,Dossier Akademik,DOS-TASK-BTN-CLUTCH,Tombol 85% Clutch,Aksi darurat skripsi >= 85%,85% CLUTCH KUMPUL,,Draft,Submit darurat skripsi
+19.0,Dossier Akademik,DOS-FOOTER-NOTE,Catatan Kaki Dossier,Bagian paling bawah panel,Klik kartu tugas untuk target babak · Gunakan [PIN KE MEJA] untuk pasang ke HUD meja belajar,,Draft,Instruksi bantuan
+20.0,Modal Pin Penuh,PIN-SWAP-HEADER,Header Slot Penuh,Muncul saat pin ke-4 dilakukan,SLOT PIN MEJA NUGAS PENUH (3/3),,Draft,Batas maksimal 3 tugas
+21.0,Modal Pin Penuh,PIN-SWAP-SUB,Instruksi Ganti Slot,Di bawah header slot penuh,Pilih Slot yang Ingin Digantikan,,Draft,Pemilihan slot tukar
+22.0,Modal Target Selector,TARGET-SEL-HEADER,Header Pemilih Target,Muncul jika kartu dimainkan tanpa target,TARGET MEJA NUGAS · Pilih Tugas Fokus Pengerjaan,,Draft,Panduan memilih target
+23.0,Modal Target Selector,TARGET-SEL-DESC,Deskripsi Pemilih Target,Di bawah header target selector,Tentukan tugas aktif yang menjadi sasaran efek kartu teknik belajar pada babak ini.,,Draft,Instruksi target kartu

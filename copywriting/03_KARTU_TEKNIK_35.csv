@@ -1,0 +1,179 @@
+JADWAL-IN! — MASTER COPYWRITING IN-GAME [35 KARTU TEKNIK BELAJAR & FORMULA IN-GAME],,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Daftar 35 Kartu Teknik Belajar Lengkap (Data Sheet Master),,,,,,,,
+1.0,Kartu Teknik,TEK_01-NAME,Nama Kartu (TEK_01),Judul kartu teknik,Pomodoro Technique,,Draft,"Rarity: Tinggi, Waktu: Bebas"
+2.0,Kartu Teknik,TEK_01-VITALS,Biaya & Stat (TEK_01),Badge stat biaya vitalitas,"Energi: -3, Joy: 1, Stres: 1",,Draft,Stat cost & impact
+3.0,Kartu Teknik,TEK_01-OUTPUT,Output Poin (TEK_01),Poin pemahaman & progres dasar,"Pemahaman: +4 pt, Progres: +9 pt",,Draft,Dasar formula progres
+4.0,Kartu Teknik,TEK_01-SPECIAL,Efek Khusus (TEK_01),Kotak detail efek khusus in-game,#ERROR!,,Draft,Mekanik kombo/buff khusus
+5.0,Kartu Teknik,TEK_01-DESC,Keterangan / Mekanik (TEK_01),Deskripsi lengkap kartu di katalog,Belajar dan istirahat berinterval teratur.,,Draft,Penjelasan teknis pengerjaan
+6.0,Kartu Teknik,TEK_02-NAME,Nama Kartu (TEK_02),Judul kartu teknik,Task Chunking,,Draft,"Rarity: Tinggi, Waktu: Bebas"
+7.0,Kartu Teknik,TEK_02-VITALS,Biaya & Stat (TEK_02),Badge stat biaya vitalitas,"Energi: -4, Joy: -1, Stres: 2",,Draft,Stat cost & impact
+8.0,Kartu Teknik,TEK_02-OUTPUT,Output Poin (TEK_02),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +12 pt",,Draft,Dasar formula progres
+9.0,Kartu Teknik,TEK_02-SPECIAL,Efek Khusus (TEK_02),Kotak detail efek khusus in-game,Pecah target tugas menjadi 3 sub-tugas masing-masing 1/3 progres.,,Draft,Mekanik kombo/buff khusus
+10.0,Kartu Teknik,TEK_02-DESC,Keterangan / Mekanik (TEK_02),Deskripsi lengkap kartu di katalog,Memecah tugas besar menjadi bagian-bagian kecil.,,Draft,Penjelasan teknis pengerjaan
+11.0,Kartu Teknik,TEK_03-NAME,Nama Kartu (TEK_03),Judul kartu teknik,Temptation Bundling,,Draft,"Rarity: Sedang, Waktu: Bebas"
+12.0,Kartu Teknik,TEK_03-VITALS,Biaya & Stat (TEK_03),Badge stat biaya vitalitas,"Energi: -3, Joy: 0, Stres: 0",,Draft,Stat cost & impact
+13.0,Kartu Teknik,TEK_03-OUTPUT,Output Poin (TEK_03),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +8 pt",,Draft,Dasar formula progres
+14.0,Kartu Teknik,TEK_03-SPECIAL,Efek Khusus (TEK_03),Kotak detail efek khusus in-game,Kunci Stres dan Joy langsung tepat di angka 5 (Efek Prioritas).,,Draft,Mekanik kombo/buff khusus
+15.0,Kartu Teknik,TEK_03-DESC,Keterangan / Mekanik (TEK_03),Deskripsi lengkap kartu di katalog,Menyeimbangkan tugas penting dengan aktivitas favorit.,,Draft,Penjelasan teknis pengerjaan
+16.0,Kartu Teknik,TEK_04-NAME,Nama Kartu (TEK_04),Judul kartu teknik,The Zeigarnik Effect,,Draft,"Rarity: Sedang, Waktu: Bebas"
+17.0,Kartu Teknik,TEK_04-VITALS,Biaya & Stat (TEK_04),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 3",,Draft,Stat cost & impact
+18.0,Kartu Teknik,TEK_04-OUTPUT,Output Poin (TEK_04),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +10 pt",,Draft,Dasar formula progres
+19.0,Kartu Teknik,TEK_04-SPECIAL,Efek Khusus (TEK_04),Kotak detail efek khusus in-game,Jika Pemahaman < 30 pt: langsung +16 Pemahaman instan.,,Draft,Mekanik kombo/buff khusus
+20.0,Kartu Teknik,TEK_04-DESC,Keterangan / Mekanik (TEK_04),Deskripsi lengkap kartu di katalog,Memulai langkah awal memicu dorongan menuntaskan tugas.,,Draft,Penjelasan teknis pengerjaan
+21.0,Kartu Teknik,TEK_05-NAME,Nama Kartu (TEK_05),Judul kartu teknik,Seinfeld Strategy,,Draft,"Rarity: Rendah, Waktu: Bebas"
+22.0,Kartu Teknik,TEK_05-VITALS,Biaya & Stat (TEK_05),Badge stat biaya vitalitas,"Energi: -3, Joy: -1, Stres: 2",,Draft,Stat cost & impact
+23.0,Kartu Teknik,TEK_05-OUTPUT,Output Poin (TEK_05),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +7 pt",,Draft,Dasar formula progres
+24.0,Kartu Teknik,TEK_05-SPECIAL,Efek Khusus (TEK_05),Kotak detail efek khusus in-game,Main beruntun: +0 / +7 / +14 Progres (+7 tiap pemakaian beruntun). Peluang muncul +100%.,,Draft,Mekanik kombo/buff khusus
+25.0,Kartu Teknik,TEK_05-DESC,Keterangan / Mekanik (TEK_05),Deskripsi lengkap kartu di katalog,Membangun rantai kebiasaan tanpa putus setiap hari.,,Draft,Penjelasan teknis pengerjaan
+26.0,Kartu Teknik,TEK_06-NAME,Nama Kartu (TEK_06),Judul kartu teknik,The 85% Rule,,Draft,"Rarity: Sedang, Waktu: Bebas"
+27.0,Kartu Teknik,TEK_06-VITALS,Biaya & Stat (TEK_06),Badge stat biaya vitalitas,"Energi: -4, Joy: 0, Stres: 2",,Draft,Stat cost & impact
+28.0,Kartu Teknik,TEK_06-OUTPUT,Output Poin (TEK_06),Poin pemahaman & progres dasar,"Pemahaman: +4 pt, Progres: +14 pt",,Draft,Dasar formula progres
+29.0,Kartu Teknik,TEK_06-SPECIAL,Efek Khusus (TEK_06),Kotak detail efek khusus in-game,Jika Progres >= 85%: tuntaskan tugas langsung jadi 100% (Kecuali TA).,,Draft,Mekanik kombo/buff khusus
+30.0,Kartu Teknik,TEK_06-DESC,Keterangan / Mekanik (TEK_06),Deskripsi lengkap kartu di katalog,Selesaikan tugas tanpa terjebak perfeksionisme berlebih.,,Draft,Penjelasan teknis pengerjaan
+31.0,Kartu Teknik,TEK_07-NAME,Nama Kartu (TEK_07),Judul kartu teknik,Ulysses Pact,,Draft,"Rarity: Sedang, Waktu: Malam"
+32.0,Kartu Teknik,TEK_07-VITALS,Biaya & Stat (TEK_07),Badge stat biaya vitalitas,"Energi: -6, Joy: -4, Stres: 5",,Draft,Stat cost & impact
+33.0,Kartu Teknik,TEK_07-OUTPUT,Output Poin (TEK_07),Poin pemahaman & progres dasar,"Pemahaman: +2 pt, Progres: +14 pt",,Draft,Dasar formula progres
+34.0,Kartu Teknik,TEK_07-SPECIAL,Efek Khusus (TEK_07),Kotak detail efek khusus in-game,Progres tugas babak ini dilipatgandakan 2x lipat.,,Draft,Mekanik kombo/buff khusus
+35.0,Kartu Teknik,TEK_07-DESC,Keterangan / Mekanik (TEK_07),Deskripsi lengkap kartu di katalog,Kunci komitmen kuat untuk fokus maksimal tanpa kompromi.,,Draft,Penjelasan teknis pengerjaan
+36.0,Kartu Teknik,TEK_08-NAME,Nama Kartu (TEK_08),Judul kartu teknik,The 10-Minute Rule,,Draft,"Rarity: Rendah, Waktu: Bebas"
+37.0,Kartu Teknik,TEK_08-VITALS,Biaya & Stat (TEK_08),Badge stat biaya vitalitas,"Energi: -2, Joy: 1, Stres: 1",,Draft,Stat cost & impact
+38.0,Kartu Teknik,TEK_08-OUTPUT,Output Poin (TEK_08),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +8 pt",,Draft,Dasar formula progres
+39.0,Kartu Teknik,TEK_08-SPECIAL,Efek Khusus (TEK_08),Kotak detail efek khusus in-game,Jika Joy > 5: 50% peluang +15% Progres 1 tugas acak ATAU +10% Pemahaman 1 matkul acak.,,Draft,Mekanik kombo/buff khusus
+40.0,Kartu Teknik,TEK_08-DESC,Keterangan / Mekanik (TEK_08),Deskripsi lengkap kartu di katalog,Fokus 10 menit pertama untuk mengatasi keengganan memulai.,,Draft,Penjelasan teknis pengerjaan
+41.0,Kartu Teknik,TEK_09-NAME,Nama Kartu (TEK_09),Judul kartu teknik,Eat That Frog!,,Draft,"Rarity: Sedang, Waktu: Pagi"
+42.0,Kartu Teknik,TEK_09-VITALS,Biaya & Stat (TEK_09),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 3",,Draft,Stat cost & impact
+43.0,Kartu Teknik,TEK_09-OUTPUT,Output Poin (TEK_09),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +12 pt",,Draft,Dasar formula progres
+44.0,Kartu Teknik,TEK_09-SPECIAL,Efek Khusus (TEK_09),Kotak detail efek khusus in-game,"Bonus dinamis: Progres <25% (+12 Progres, -2 Stres); 25-59% (+6 Progres); >=60% (+2 Progres).",,Draft,Mekanik kombo/buff khusus
+45.0,Kartu Teknik,TEK_09-DESC,Keterangan / Mekanik (TEK_09),Deskripsi lengkap kartu di katalog,Tuntaskan tugas tersulit dan terberat di pagi hari.,,Draft,Penjelasan teknis pengerjaan
+46.0,Kartu Teknik,TEK_10-NAME,Nama Kartu (TEK_10),Judul kartu teknik,Prinsip Pareto (80/20),,Draft,"Rarity: Rendah, Waktu: Bebas"
+47.0,Kartu Teknik,TEK_10-VITALS,Biaya & Stat (TEK_10),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 2",,Draft,Stat cost & impact
+48.0,Kartu Teknik,TEK_10-OUTPUT,Output Poin (TEK_10),Poin pemahaman & progres dasar,"Pemahaman: +5 pt, Progres: +13 pt",,Draft,Dasar formula progres
+49.0,Kartu Teknik,TEK_10-SPECIAL,Efek Khusus (TEK_10),Kotak detail efek khusus in-game,Jika Pemahaman < 80 pt: +50% Pemahaman saat ini (maks. +12 pt).,,Draft,Mekanik kombo/buff khusus
+50.0,Kartu Teknik,TEK_10-DESC,Keterangan / Mekanik (TEK_10),Deskripsi lengkap kartu di katalog,Fokus pada 20% materi penting penghasil 80% hasil.,,Draft,Penjelasan teknis pengerjaan
+51.0,Kartu Teknik,TEK_11-NAME,Nama Kartu (TEK_11),Judul kartu teknik,The 1-3-5 Rule,,Draft,"Rarity: Sedang, Waktu: Pagi"
+52.0,Kartu Teknik,TEK_11-VITALS,Biaya & Stat (TEK_11),Badge stat biaya vitalitas,"Energi: -3, Joy: 1, Stres: 1",,Draft,Stat cost & impact
+53.0,Kartu Teknik,TEK_11-OUTPUT,Output Poin (TEK_11),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +11 pt",,Draft,Dasar formula progres
+54.0,Kartu Teknik,TEK_11-SPECIAL,Efek Khusus (TEK_11),Kotak detail efek khusus in-game,#ERROR!,,Draft,Mekanik kombo/buff khusus
+55.0,Kartu Teknik,TEK_11-DESC,Keterangan / Mekanik (TEK_11),Deskripsi lengkap kartu di katalog,"Susun target harian: 1 tugas besar, 3 sedang, 5 kecil.",,Draft,Penjelasan teknis pengerjaan
+56.0,Kartu Teknik,TEK_12-NAME,Nama Kartu (TEK_12),Judul kartu teknik,Time Blocking,,Draft,"Rarity: Sangat Rendah, Waktu: Pagi"
+57.0,Kartu Teknik,TEK_12-VITALS,Biaya & Stat (TEK_12),Badge stat biaya vitalitas,"Energi: -4, Joy: -1, Stres: 2",,Draft,Stat cost & impact
+58.0,Kartu Teknik,TEK_12-OUTPUT,Output Poin (TEK_12),Poin pemahaman & progres dasar,"Pemahaman: +5 pt, Progres: +10 pt",,Draft,Dasar formula progres
+59.0,Kartu Teknik,TEK_12-SPECIAL,Efek Khusus (TEK_12),Kotak detail efek khusus in-game,"2 babak ke depan: +35% Progres, diskon -1 Energi nugas, pemulihan Istirahat -50%.",,Draft,Mekanik kombo/buff khusus
+60.0,Kartu Teknik,TEK_12-DESC,Keterangan / Mekanik (TEK_12),Deskripsi lengkap kartu di katalog,Kunci blok waktu khusus tanpa gangguan untuk fokus tugas.,,Draft,Penjelasan teknis pengerjaan
+61.0,Kartu Teknik,TEK_13-NAME,Nama Kartu (TEK_13),Judul kartu teknik,WOOP Framework,,Draft,"Rarity: Rendah, Waktu: Bebas"
+62.0,Kartu Teknik,TEK_13-VITALS,Biaya & Stat (TEK_13),Badge stat biaya vitalitas,"Energi: -3, Joy: -1, Stres: 1",,Draft,Stat cost & impact
+63.0,Kartu Teknik,TEK_13-OUTPUT,Output Poin (TEK_13),Poin pemahaman & progres dasar,"Pemahaman: +4 pt, Progres: +7 pt",,Draft,Dasar formula progres
+64.0,Kartu Teknik,TEK_13-SPECIAL,Efek Khusus (TEK_13),Kotak detail efek khusus in-game,4 babak ke depan: Peningkatan Stres dibatasi maks. +1 per babak.,,Draft,Mekanik kombo/buff khusus
+65.0,Kartu Teknik,TEK_13-DESC,Keterangan / Mekanik (TEK_13),Deskripsi lengkap kartu di katalog,"Petakan Wish, Outcome, Obstacle, dan Plan secara matang.",,Draft,Penjelasan teknis pengerjaan
+66.0,Kartu Teknik,TEK_14-NAME,Nama Kartu (TEK_14),Judul kartu teknik,Premortem Analysis,,Draft,"Rarity: Rendah, Waktu: Bebas"
+67.0,Kartu Teknik,TEK_14-VITALS,Biaya & Stat (TEK_14),Badge stat biaya vitalitas,"Energi: -4, Joy: -3, Stres: 2",,Draft,Stat cost & impact
+68.0,Kartu Teknik,TEK_14-OUTPUT,Output Poin (TEK_14),Poin pemahaman & progres dasar,"Pemahaman: +4 pt, Progres: +9 pt",,Draft,Dasar formula progres
+69.0,Kartu Teknik,TEK_14-SPECIAL,Efek Khusus (TEK_14),Kotak detail efek khusus in-game,3 babak ke depan: Kunci Stres di angka 9 (kebal burnout). Semua Progres & Pemahaman x1.5.,,Draft,Mekanik kombo/buff khusus
+70.0,Kartu Teknik,TEK_14-DESC,Keterangan / Mekanik (TEK_14),Deskripsi lengkap kartu di katalog,Simulasikan skenario kegagalan terburuk sejak awal.,,Draft,Penjelasan teknis pengerjaan
+71.0,Kartu Teknik,TEK_15-NAME,Nama Kartu (TEK_15),Judul kartu teknik,Metode Feynman,,Draft,"Rarity: Sedang, Waktu: Bebas"
+72.0,Kartu Teknik,TEK_15-VITALS,Biaya & Stat (TEK_15),Badge stat biaya vitalitas,"Energi: -6, Joy: -2, Stres: 3",,Draft,Stat cost & impact
+73.0,Kartu Teknik,TEK_15-OUTPUT,Output Poin (TEK_15),Poin pemahaman & progres dasar,"Pemahaman: +10 pt, Progres: +4 pt",,Draft,Dasar formula progres
+74.0,Kartu Teknik,TEK_15-SPECIAL,Efek Khusus (TEK_15),Kotak detail efek khusus in-game,3 babak ke depan: Seluruh perolehan Pemahaman +20%.,,Draft,Mekanik kombo/buff khusus
+75.0,Kartu Teknik,TEK_15-DESC,Keterangan / Mekanik (TEK_15),Deskripsi lengkap kartu di katalog,Jelaskan konsep rumit dengan bahasa sederhana dan lugas.,,Draft,Penjelasan teknis pengerjaan
+76.0,Kartu Teknik,TEK_16-NAME,Nama Kartu (TEK_16),Judul kartu teknik,Active Recall & Flashcard,,Draft,"Rarity: Tinggi, Waktu: Bebas"
+77.0,Kartu Teknik,TEK_16-VITALS,Biaya & Stat (TEK_16),Badge stat biaya vitalitas,"Energi: -3, Joy: 0, Stres: 1",,Draft,Stat cost & impact
+78.0,Kartu Teknik,TEK_16-OUTPUT,Output Poin (TEK_16),Poin pemahaman & progres dasar,"Pemahaman: +6 pt, Progres: +7 pt",,Draft,Dasar formula progres
+79.0,Kartu Teknik,TEK_16-SPECIAL,Efek Khusus (TEK_16),Kotak detail efek khusus in-game,#ERROR!,,Draft,Mekanik kombo/buff khusus
+80.0,Kartu Teknik,TEK_16-DESC,Keterangan / Mekanik (TEK_16),Deskripsi lengkap kartu di katalog,Uji ingatan mandiri dengan kartu tanya-jawab tanpa catatan.,,Draft,Penjelasan teknis pengerjaan
+81.0,Kartu Teknik,TEK_17-NAME,Nama Kartu (TEK_17),Judul kartu teknik,SQ3R Method,,Draft,"Rarity: Rendah, Waktu: Malam"
+82.0,Kartu Teknik,TEK_17-VITALS,Biaya & Stat (TEK_17),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 3",,Draft,Stat cost & impact
+83.0,Kartu Teknik,TEK_17-OUTPUT,Output Poin (TEK_17),Poin pemahaman & progres dasar,"Pemahaman: +8 pt, Progres: +18 pt",,Draft,Dasar formula progres
+84.0,Kartu Teknik,TEK_17-SPECIAL,Efek Khusus (TEK_17),Kotak detail efek khusus in-game,Hanya babak Malam (min. 4 Energi). Lonjakan progres & pemahaman tanpa skip Pagi.,,Draft,Mekanik kombo/buff khusus
+85.0,Kartu Teknik,TEK_17-DESC,Keterangan / Mekanik (TEK_17),Deskripsi lengkap kartu di katalog,"Kaji materi mendalam: Survey, Question, Read, Recite, Review.",,Draft,Penjelasan teknis pengerjaan
+86.0,Kartu Teknik,TEK_18-NAME,Nama Kartu (TEK_18),Judul kartu teknik,The Blurting Method,,Draft,"Rarity: Rendah, Waktu: Bebas"
+87.0,Kartu Teknik,TEK_18-VITALS,Biaya & Stat (TEK_18),Badge stat biaya vitalitas,"Energi: -5, Joy: -3, Stres: 3",,Draft,Stat cost & impact
+88.0,Kartu Teknik,TEK_18-OUTPUT,Output Poin (TEK_18),Poin pemahaman & progres dasar,"Pemahaman: +6 pt, Progres: +7 pt",,Draft,Dasar formula progres
+89.0,Kartu Teknik,TEK_18-SPECIAL,Efek Khusus (TEK_18),Kotak detail efek khusus in-game,2 babak ke depan: Tiap +1 Pemahaman otomatis beri +2 Progres ke seluruh tugas aktif.,,Draft,Mekanik kombo/buff khusus
+90.0,Kartu Teknik,TEK_18-DESC,Keterangan / Mekanik (TEK_18),Deskripsi lengkap kartu di katalog,Tuliskan seluruh ingatan materi secepat mungkin di kertas.,,Draft,Penjelasan teknis pengerjaan
+91.0,Kartu Teknik,TEK_19-NAME,Nama Kartu (TEK_19),Judul kartu teknik,Interleaving Method,,Draft,"Rarity: Sedang, Waktu: Bebas"
+92.0,Kartu Teknik,TEK_19-VITALS,Biaya & Stat (TEK_19),Badge stat biaya vitalitas,"Energi: -3, Joy: -1, Stres: 1",,Draft,Stat cost & impact
+93.0,Kartu Teknik,TEK_19-OUTPUT,Output Poin (TEK_19),Poin pemahaman & progres dasar,"Pemahaman: +6 pt, Progres: +8 pt",,Draft,Dasar formula progres
+94.0,Kartu Teknik,TEK_19-SPECIAL,Efek Khusus (TEK_19),Kotak detail efek khusus in-game,"4 babak ke depan: Tiap berganti matkul, dapat +50% Pemahaman dan +4 Progres.",,Draft,Mekanik kombo/buff khusus
+95.0,Kartu Teknik,TEK_19-DESC,Keterangan / Mekanik (TEK_19),Deskripsi lengkap kartu di katalog,Pelajari materi berbeda secara bersilangan agar otak segar.,,Draft,Penjelasan teknis pengerjaan
+96.0,Kartu Teknik,TEK_20-NAME,Nama Kartu (TEK_20),Judul kartu teknik,Leitner System,,Draft,"Rarity: Sedang, Waktu: Bebas"
+97.0,Kartu Teknik,TEK_20-VITALS,Biaya & Stat (TEK_20),Badge stat biaya vitalitas,"Energi: -3, Joy: -2, Stres: 2",,Draft,Stat cost & impact
+98.0,Kartu Teknik,TEK_20-OUTPUT,Output Poin (TEK_20),Poin pemahaman & progres dasar,"Pemahaman: +8 pt, Progres: +5 pt",,Draft,Dasar formula progres
+99.0,Kartu Teknik,TEK_20-SPECIAL,Efek Khusus (TEK_20),Kotak detail efek khusus in-game,3 babak ke depan: Seluruh perolehan Pemahaman +15%.,,Draft,Mekanik kombo/buff khusus
+100.0,Kartu Teknik,TEK_20-DESC,Keterangan / Mekanik (TEK_20),Deskripsi lengkap kartu di katalog,Ulangi materi kartu belajar berdasarkan kotak frekuensi penguasaan.,,Draft,Penjelasan teknis pengerjaan
+101.0,Kartu Teknik,TEK_21-NAME,Nama Kartu (TEK_21),Judul kartu teknik,Mind Mapping,,Draft,"Rarity: Sedang, Waktu: Bebas"
+102.0,Kartu Teknik,TEK_21-VITALS,Biaya & Stat (TEK_21),Badge stat biaya vitalitas,"Energi: -5, Joy: 0, Stres: 2",,Draft,Stat cost & impact
+103.0,Kartu Teknik,TEK_21-OUTPUT,Output Poin (TEK_21),Poin pemahaman & progres dasar,"Pemahaman: +5 pt, Progres: +12 pt",,Draft,Dasar formula progres
+104.0,Kartu Teknik,TEK_21-SPECIAL,Efek Khusus (TEK_21),Kotak detail efek khusus in-game,3 babak ke depan: Seluruh perolehan Progres tugas +33%.,,Draft,Mekanik kombo/buff khusus
+105.0,Kartu Teknik,TEK_21-DESC,Keterangan / Mekanik (TEK_21),Deskripsi lengkap kartu di katalog,Hubungkan cabang gagasan dan relasi konsep secara visual.,,Draft,Penjelasan teknis pengerjaan
+106.0,Kartu Teknik,TEK_22-NAME,Nama Kartu (TEK_22),Judul kartu teknik,Dual Coding,,Draft,"Rarity: Sedang, Waktu: Bebas"
+107.0,Kartu Teknik,TEK_22-VITALS,Biaya & Stat (TEK_22),Badge stat biaya vitalitas,"Energi: -4, Joy: 0, Stres: 1",,Draft,Stat cost & impact
+108.0,Kartu Teknik,TEK_22-OUTPUT,Output Poin (TEK_22),Poin pemahaman & progres dasar,"Pemahaman: +6 pt, Progres: +7 pt",,Draft,Dasar formula progres
+109.0,Kartu Teknik,TEK_22-SPECIAL,Efek Khusus (TEK_22),Kotak detail efek khusus in-game,Salin 30% Pemahaman baru ke 1 matkul lain secara acak.,,Draft,Mekanik kombo/buff khusus
+110.0,Kartu Teknik,TEK_22-DESC,Keterangan / Mekanik (TEK_22),Deskripsi lengkap kartu di katalog,Padukan narasi teks dan representasi visual bersamaan.,,Draft,Penjelasan teknis pengerjaan
+111.0,Kartu Teknik,TEK_23-NAME,Nama Kartu (TEK_23),Judul kartu teknik,Side Hustle (Kartu Eksklusif Fabian),,Draft,"Rarity: Sangat Rendah, Waktu: Bebas"
+112.0,Kartu Teknik,TEK_23-VITALS,Biaya & Stat (TEK_23),Badge stat biaya vitalitas,"Energi: -2, Joy: 4, Stres: 0",,Draft,Stat cost & impact
+113.0,Kartu Teknik,TEK_23-OUTPUT,Output Poin (TEK_23),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +10 pt",,Draft,Dasar formula progres
+114.0,Kartu Teknik,TEK_23-SPECIAL,Efek Khusus (TEK_23),Kotak detail efek khusus in-game,"Starter Fabian (CHR-04): 3 babak ke depan Beban Mental -1, dan +4 Joy instan.",,Draft,Mekanik kombo/buff khusus
+115.0,Kartu Teknik,TEK_23-DESC,Keterangan / Mekanik (TEK_23),Deskripsi lengkap kartu di katalog,Kerjakan proyek sampingan produktif di sela kuliah.,,Draft,Penjelasan teknis pengerjaan
+116.0,Kartu Teknik,TEK_24-NAME,Nama Kartu (TEK_24),Judul kartu teknik,Exhaust SKS,,Draft,"Rarity: Sangat Rendah, Waktu: Malam"
+117.0,Kartu Teknik,TEK_24-VITALS,Biaya & Stat (TEK_24),Badge stat biaya vitalitas,"Energi: -9, Joy: -6, Stres: 6",,Draft,Stat cost & impact
+118.0,Kartu Teknik,TEK_24-OUTPUT,Output Poin (TEK_24),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +39 pt",,Draft,Dasar formula progres
+119.0,Kartu Teknik,TEK_24-SPECIAL,Efek Khusus (TEK_24),Kotak detail efek khusus in-game,Sekali pakai per semester (Exhaust). Sistem Kebut Semalam darurat mendekati deadline.,,Draft,Mekanik kombo/buff khusus
+120.0,Kartu Teknik,TEK_24-DESC,Keterangan / Mekanik (TEK_24),Deskripsi lengkap kartu di katalog,Pengerahan seluruh sisa tenaga di saat genting.,,Draft,Penjelasan teknis pengerjaan
+121.0,Kartu Teknik,TEK_25-NAME,Nama Kartu (TEK_25),Judul kartu teknik,Matriks Eisenhower,,Draft,"Rarity: Sedang, Waktu: Pagi"
+122.0,Kartu Teknik,TEK_25-VITALS,Biaya & Stat (TEK_25),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 2",,Draft,Stat cost & impact
+123.0,Kartu Teknik,TEK_25-OUTPUT,Output Poin (TEK_25),Poin pemahaman & progres dasar,"Pemahaman: +2 pt, Progres: +13 pt",,Draft,Dasar formula progres
+124.0,Kartu Teknik,TEK_25-SPECIAL,Efek Khusus (TEK_25),Kotak detail efek khusus in-game,3 babak ke depan: Setiap aksi nugas dapat bonus flat +4 Progres.,,Draft,Mekanik kombo/buff khusus
+125.0,Kartu Teknik,TEK_25-DESC,Keterangan / Mekanik (TEK_25),Deskripsi lengkap kartu di katalog,Pilah tugas berdasarkan kuadran urgensi dan kepentingan.,,Draft,Penjelasan teknis pengerjaan
+126.0,Kartu Teknik,TEK_26-NAME,Nama Kartu (TEK_26),Judul kartu teknik,Structured Procrastination,,Draft,"Rarity: Sedang, Waktu: Bebas"
+127.0,Kartu Teknik,TEK_26-VITALS,Biaya & Stat (TEK_26),Badge stat biaya vitalitas,"Energi: -3, Joy: 1, Stres: 1",,Draft,Stat cost & impact
+128.0,Kartu Teknik,TEK_26-OUTPUT,Output Poin (TEK_26),Poin pemahaman & progres dasar,"Pemahaman: +2 pt, Progres: +12 pt",,Draft,Dasar formula progres
+129.0,Kartu Teknik,TEK_26-SPECIAL,Efek Khusus (TEK_26),Kotak detail efek khusus in-game,#ERROR!,,Draft,Mekanik kombo/buff khusus
+130.0,Kartu Teknik,TEK_26-DESC,Keterangan / Mekanik (TEK_26),Deskripsi lengkap kartu di katalog,Alihkan penundaan ke tugas produktif lain yang lebih ringan.,,Draft,Penjelasan teknis pengerjaan
+131.0,Kartu Teknik,TEK_27-NAME,Nama Kartu (TEK_27),Judul kartu teknik,Action Method Sprint,,Draft,"Rarity: Tinggi, Waktu: Bebas"
+132.0,Kartu Teknik,TEK_27-VITALS,Biaya & Stat (TEK_27),Badge stat biaya vitalitas,"Energi: -5, Joy: -2, Stres: 2",,Draft,Stat cost & impact
+133.0,Kartu Teknik,TEK_27-OUTPUT,Output Poin (TEK_27),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +11 pt",,Draft,Dasar formula progres
+134.0,Kartu Teknik,TEK_27-SPECIAL,Efek Khusus (TEK_27),Kotak detail efek khusus in-game,Jika Energi > 7: Bonus +8 Progres (total 19 pt). Tanpa Pemahaman.,,Draft,Mekanik kombo/buff khusus
+135.0,Kartu Teknik,TEK_27-DESC,Keterangan / Mekanik (TEK_27),Deskripsi lengkap kartu di katalog,Ubah konsep belajar menjadi aksi nyata secara cepat.,,Draft,Penjelasan teknis pengerjaan
+136.0,Kartu Teknik,TEK_28-NAME,Nama Kartu (TEK_28),Judul kartu teknik,Ivy Lee Method,,Draft,"Rarity: Sedang, Waktu: Malam"
+137.0,Kartu Teknik,TEK_28-VITALS,Biaya & Stat (TEK_28),Badge stat biaya vitalitas,"Energi: 0, Joy: 1, Stres: -1",,Draft,Stat cost & impact
+138.0,Kartu Teknik,TEK_28-OUTPUT,Output Poin (TEK_28),Poin pemahaman & progres dasar,"Pemahaman: +2 pt, Progres: +9 pt",,Draft,Dasar formula progres
+139.0,Kartu Teknik,TEK_28-SPECIAL,Efek Khusus (TEK_28),Kotak detail efek khusus in-game,Diskon 50% Energi (dibulatkan ke atas) pada babak Pagi hari berikutnya.,,Draft,Mekanik kombo/buff khusus
+140.0,Kartu Teknik,TEK_28-DESC,Keterangan / Mekanik (TEK_28),Deskripsi lengkap kartu di katalog,Tentukan 6 prioritas terpenting malam sebelum esok hari.,,Draft,Penjelasan teknis pengerjaan
+141.0,Kartu Teknik,TEK_29-NAME,Nama Kartu (TEK_29),Judul kartu teknik,Flow State Sprint,,Draft,"Rarity: Rendah, Waktu: Bebas"
+142.0,Kartu Teknik,TEK_29-VITALS,Biaya & Stat (TEK_29),Badge stat biaya vitalitas,"Energi: -5, Joy: -1, Stres: 2",,Draft,Stat cost & impact
+143.0,Kartu Teknik,TEK_29-OUTPUT,Output Poin (TEK_29),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +12 pt",,Draft,Dasar formula progres
+144.0,Kartu Teknik,TEK_29-SPECIAL,Efek Khusus (TEK_29),Kotak detail efek khusus in-game,Jika Stres < 6: +6 Progres dan kunci Stres tidak bisa naik (+0 Stres) selama 1 babak.,,Draft,Mekanik kombo/buff khusus
+145.0,Kartu Teknik,TEK_29-DESC,Keterangan / Mekanik (TEK_29),Deskripsi lengkap kartu di katalog,Masuki zona konsentrasi mendalam tanpa distraksi.,,Draft,Penjelasan teknis pengerjaan
+146.0,Kartu Teknik,TEK_30-NAME,Nama Kartu (TEK_30),Judul kartu teknik,Kanban Focus,,Draft,"Rarity: Rendah, Waktu: Bebas"
+147.0,Kartu Teknik,TEK_30-VITALS,Biaya & Stat (TEK_30),Badge stat biaya vitalitas,"Energi: -5, Joy: -3, Stres: 3",,Draft,Stat cost & impact
+148.0,Kartu Teknik,TEK_30-OUTPUT,Output Poin (TEK_30),Poin pemahaman & progres dasar,"Pemahaman: +2 pt, Progres: +13 pt",,Draft,Dasar formula progres
+149.0,Kartu Teknik,TEK_30-SPECIAL,Efek Khusus (TEK_30),Kotak detail efek khusus in-game,Tambah Progres ke seluruh tugas aktif sebesar jumlah total tugas aktif saat ini.,,Draft,Mekanik kombo/buff khusus
+150.0,Kartu Teknik,TEK_30-DESC,Keterangan / Mekanik (TEK_30),Deskripsi lengkap kartu di katalog,Petakan alur kerja tugas di papan kanban visual.,,Draft,Penjelasan teknis pengerjaan
+151.0,Kartu Teknik,TEK_31-NAME,Nama Kartu (TEK_31),Judul kartu teknik,5-Second Rule,,Draft,"Rarity: Sedang, Waktu: Bebas"
+152.0,Kartu Teknik,TEK_31-VITALS,Biaya & Stat (TEK_31),Badge stat biaya vitalitas,"Energi: -3, Joy: 1, Stres: 3",,Draft,Stat cost & impact
+153.0,Kartu Teknik,TEK_31-OUTPUT,Output Poin (TEK_31),Poin pemahaman & progres dasar,"Pemahaman: +1 pt, Progres: +10 pt",,Draft,Dasar formula progres
+154.0,Kartu Teknik,TEK_31-SPECIAL,Efek Khusus (TEK_31),Kotak detail efek khusus in-game,Jika progres tugas < 10%: Progres 2x lipat (+20 pt) dan pulihkan 1 Energi.,,Draft,Mekanik kombo/buff khusus
+155.0,Kartu Teknik,TEK_31-DESC,Keterangan / Mekanik (TEK_31),Deskripsi lengkap kartu di katalog,Hitung mundur 5 detik untuk mengalahkan ragu dan segera mulai.,,Draft,Penjelasan teknis pengerjaan
+156.0,Kartu Teknik,TEK_32-NAME,Nama Kartu (TEK_32),Judul kartu teknik,Rubber Duck Debugging,,Draft,"Rarity: Sedang, Waktu: Bebas"
+157.0,Kartu Teknik,TEK_32-VITALS,Biaya & Stat (TEK_32),Badge stat biaya vitalitas,"Energi: -4, Joy: 1, Stres: 1",,Draft,Stat cost & impact
+158.0,Kartu Teknik,TEK_32-OUTPUT,Output Poin (TEK_32),Poin pemahaman & progres dasar,"Pemahaman: +8 pt, Progres: +8 pt",,Draft,Dasar formula progres
+159.0,Kartu Teknik,TEK_32-SPECIAL,Efek Khusus (TEK_32),Kotak detail efek khusus in-game,"Jika babak lalu belajar: 2x Pemahaman, +2 Energi, -3 Stres, +2 Joy.",,Draft,Mekanik kombo/buff khusus
+160.0,Kartu Teknik,TEK_32-DESC,Keterangan / Mekanik (TEK_32),Deskripsi lengkap kartu di katalog,Jelaskan alur masalah ke bebek karet untuk temukan solusi.,,Draft,Penjelasan teknis pengerjaan
+161.0,Kartu Teknik,TEK_33-NAME,Nama Kartu (TEK_33),Judul kartu teknik,Biological Prime Time,,Draft,"Rarity: Sedang, Waktu: Bebas"
+162.0,Kartu Teknik,TEK_33-VITALS,Biaya & Stat (TEK_33),Badge stat biaya vitalitas,"Energi: 0, Joy: 0, Stres: 0",,Draft,Stat cost & impact
+163.0,Kartu Teknik,TEK_33-OUTPUT,Output Poin (TEK_33),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +0 pt",,Draft,Dasar formula progres
+164.0,Kartu Teknik,TEK_33-SPECIAL,Efek Khusus (TEK_33),Kotak detail efek khusus in-game,"Tukar stat: Pagi (-2E → +3J, +6U), Siang (+2S → +4E, +4P), Sore (-4U → +3E, -3S), Malam (-2J → +4E, -2S).",,Draft,Mekanik kombo/buff khusus
+165.0,Kartu Teknik,TEK_33-DESC,Keterangan / Mekanik (TEK_33),Deskripsi lengkap kartu di katalog,Manfaatkan ritme biologis tubuh untuk efisiensi puncak.,,Draft,Penjelasan teknis pengerjaan
+166.0,Kartu Teknik,TEK_34-NAME,Nama Kartu (TEK_34),Judul kartu teknik,Hukum Parkinson,,Draft,"Rarity: Sedang, Waktu: Bebas"
+167.0,Kartu Teknik,TEK_34-VITALS,Biaya & Stat (TEK_34),Badge stat biaya vitalitas,"Energi: -6, Joy: -3, Stres: 3",,Draft,Stat cost & impact
+168.0,Kartu Teknik,TEK_34-OUTPUT,Output Poin (TEK_34),Poin pemahaman & progres dasar,"Pemahaman: +0 pt, Progres: +14 pt",,Draft,Dasar formula progres
+169.0,Kartu Teknik,TEK_34-SPECIAL,Efek Khusus (TEK_34),Kotak detail efek khusus in-game,"Jika sisa tenggat <= 1 Hari: +10 Progres, namun +2 Stres (total +5 Stres).",,Draft,Mekanik kombo/buff khusus
+170.0,Kartu Teknik,TEK_34-DESC,Keterangan / Mekanik (TEK_34),Deskripsi lengkap kartu di katalog,Manfaatkan desakan tenggat ketat untuk memacu kecepatan.,,Draft,Penjelasan teknis pengerjaan
+171.0,Kartu Teknik,TEK_35-NAME,Nama Kartu (TEK_35),Judul kartu teknik,Habit Stacking,,Draft,"Rarity: Sedang, Waktu: Bebas"
+172.0,Kartu Teknik,TEK_35-VITALS,Biaya & Stat (TEK_35),Badge stat biaya vitalitas,"Energi: -3, Joy: -1, Stres: 2",,Draft,Stat cost & impact
+173.0,Kartu Teknik,TEK_35-OUTPUT,Output Poin (TEK_35),Poin pemahaman & progres dasar,"Pemahaman: +3 pt, Progres: +7 pt",,Draft,Dasar formula progres
+174.0,Kartu Teknik,TEK_35-SPECIAL,Efek Khusus (TEK_35),Kotak detail efek khusus in-game,"Permanen: Tiap kartu ini dimainkan, tambah +4 Progres ke kartu ini pada run ini.",,Draft,Mekanik kombo/buff khusus
+175.0,Kartu Teknik,TEK_35-DESC,Keterangan / Mekanik (TEK_35),Deskripsi lengkap kartu di katalog,Tumpuk kebiasaan baru di atas rutinitas harian yang sudah mapan.,,Draft,Penjelasan teknis pengerjaan

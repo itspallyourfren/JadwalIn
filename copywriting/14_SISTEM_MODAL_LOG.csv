@@ -1,0 +1,42 @@
+"JADWAL-IN! — MASTER COPYWRITING IN-GAME [MENU JEDA, PENGATURAN AUDIO, ARSIP PERMAINAN & LOG AKSI]",,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+"▶ Menu Jeda, Audio, Modal Sistem, Notifikasi & Format Log Aksi",,,,,,,,
+1.0,Menu Jeda,PAUSE-TITLE,Judul Menu Jeda,Layar jeda saat tekan ESC,PERMAINAN DIJEDA · MENU JEDA,,Draft,Judul pause
+2.0,Menu Jeda,PAUSE-DESC,Keterangan Jeda,Di bawah judul menu jeda,Tekan ESC atau pilih opsi di bawah untuk melanjutkan.,,Draft,Panduan keyboard
+3.0,Menu Jeda,PAUSE-BTN-RESUME,Tombol Lanjutkan,Opsi pertama menu jeda,LANJUTKAN PERMAINAN,,Draft,Kembali ke game
+4.0,Menu Jeda,PAUSE-BTN-AUDIO,Tombol Pengaturan Suara,Opsi kedua menu jeda,PENGATURAN SUARA,,Draft,Buka audio modal
+5.0,Menu Jeda,PAUSE-BTN-TUTORIAL,Tombol Panduan Mekanik,Opsi ketiga menu jeda,PANDUAN MEKANIK,,Draft,Buka manual modal
+6.0,Menu Jeda,PAUSE-BTN-SURRENDER,Tombol Menyerah,Opsi keempat menu jeda,MENYERAH & AKHIRI RUN (DO),,Draft,Pemicu Game Over paksa
+7.0,Menu Jeda,PAUSE-BTN-QUIT,Tombol Keluar Menu,Opsi kelima menu jeda,KELUAR KE MENU UTAMA,,Draft,Simpan & keluar
+8.0,Pengaturan Suara,AUDIO-TITLE,Header Pengaturan,Modal audio & suasana,PENGATURAN SUARA & SUASANA,,Draft,Judul PG-09
+9.0,Pengaturan Suara,AUDIO-VOL-MASTER,Volume Master,Slider volume keseluruhan,VOLUME MASTER: {val}%,,Draft,Master audio
+10.0,Pengaturan Suara,AUDIO-VOL-BGM,Volume Musik Latar,Slider BGM,MUSIK LATAR (BGM): {val}%,,Draft,Musik latar
+11.0,Pengaturan Suara,AUDIO-VOL-SFX,Volume Efek Suara,Slider SFX,EFEK SUARA (SFX): {val}%,,Draft,Efek kartu & tombol
+12.0,Pengaturan Suara,AUDIO-PRESET-LABEL,Preset Suasana Belajar,Pilihan suasana audio latar,SUASANA BELAJAR (AMBIENCE),,Draft,Pilihan atmosfer kos/kampus
+13.0,Pengaturan Suara,AUDIO-PRESET-1,Preset 1: Lo-Fi,Pilihan preset ambience,Lo-Fi Cozy Study,,Draft,Belajar tenang
+14.0,Pengaturan Suara,AUDIO-PRESET-2,Preset 2: Kafe,Pilihan preset ambience,Kafe Kampus Ramai,,Draft,Suasana kafe
+15.0,Pengaturan Suara,AUDIO-PRESET-3,Preset 3: Hujan,Pilihan preset ambience,Hujan & Perpustakaan,,Draft,Suasana hujan rintik
+16.0,Pengaturan Suara,AUDIO-PRESET-4,Preset 4: Malam,Pilihan preset ambience,Hening Malam Kamar Kos,,Draft,Suasana malam kosan
+17.0,Pengaturan Suara,AUDIO-DUCKING-LABEL,Focus Ducking,Fitur peredam audio saat fokus,FOCUS DUCKING: Redam BGM otomatis saat fokus berpikir mengeksekusi kartu teknik,,Draft,Fitur adaptif audio
+18.0,Modal Kumpul Tugas,TURNIN-TITLE-READY,Header Kumpul Tuntas,Muncul saat konfirmasi tugas selesai,Konfirmasi Pengumpulan Tugas,,Draft,Submit tugas 100%
+19.0,Modal Kumpul Tugas,TURNIN-TITLE-CLUTCH,Header Kumpul Clutch,Muncul saat konfirmasi skripsi 85%,Konfirmasi 85% Clutch Pengumpulan Skripsi,,Draft,Submit darurat TA
+20.0,Modal Kumpul Tugas,TURNIN-TITLE-INVALID,Header Kumpul Dini / Belum,Muncul jika dipaksa kumpul belum beres,Peringatan: Kumpulkan Belum Selesai?,,Draft,Peringatan gugur
+21.0,Modal Kumpul Tugas,TURNIN-BTN-CONFIRM,Tombol Serahkan Tugas,Tombol konfirmasi di modal,KUMPULKAN SEKARANG,,Draft,Eksekusi submit
+22.0,Notifikasi Tugas Siap,READY-POPUP-TITLE,Notifikasi Tugas Siap,Popup mengambang pojok kanan atas,TUGAS SIAP DIKUMPULKAN · {isClutch ? '★ 85% Clutch' : '✓ Target Selesai'},,Draft,Popup otomatis
+23.0,Notifikasi Tugas Siap,READY-POPUP-BTN,Tombol Kumpul Instan,Tombol di popup,KUMPULKAN SEKARANG ({secondsLeft}s),,Draft,CTA cepat
+24.0,Notifikasi Tugas Masuk,ARRIVAL-TITLE,Header Tugas Diberikan Dosen,Muncul saat ada tugas baru tiba,TUGAS BARU DIBERIKAN DOSEN · SKALA {task.scale},,Draft,Pemberitahuan tugas
+25.0,Arrival Notification,ARRIVAL-DESC,Keterangan Tugas Masuk,Di bawah spesifikasi tugas,Tugas baru otomatis dimasukkan ke dalam daftar tugas aktif semestermu.,,Draft,Info alur
+26.0,Arrival Notification,ARRIVAL-BTN,Tombol Terima Tugas,Tombol tutup notifikasi,TERIMA PENUGASAN DOSEN,,Draft,CTA terima
+27.0,Draft Kartu Siklus,DRAFT-TITLE,Header Draft Kartu,"Muncul tiap hari genap (H-2, 4, 6...)",EVALUASI SIKLUS GENAP · DRAFT KARTU · PILIH 1 TEKNIK BELAJAR BARU,,Draft,Drafting kartu
+28.0,Draft Kartu Siklus,DRAFT-DESC,Keterangan Draft Kartu,Di bawah judul draft,Perkuat rotasi deck teknikmu untuk menghadapi babak-babak mendatang.,,Draft,Penguatan deck
+29.0,Draft Kartu Siklus,DRAFT-SKIP-BTN,Tombol Lewati Draft,Tombol bawah opsi kartu,LEWATI (TIDAK MENGAMBIL KARTU),,Draft,Opsi skip kartu
+30.0,Deck Thinning Modal,THINNING-TITLE,Header Thinning Kartu,"Muncul akhir chapter (H-4, 8, 12)",TRANSISI CHAPTER · DECK THINNING · BUANG 1 KARTU DARI DECK (MAKSIMAL 1X PER CHAPTER),,Draft,Bakar kartu
+31.0,Deck Thinning Modal,THINNING-DESC,Keterangan Thinning,Di bawah judul thinning,Pilih 1 kartu terlemah yang ingin kamu buang permanen dari deck agar rotasi kartu teknikmu semakin tajam.,,Draft,Optimalisasi deck
+32.0,Deck Thinning Modal,THINNING-SKIP-BTN,Tombol Lewati Thinning,Tombol bawah pilihan,SIMPAN SELURUH KARTU (LEWATI THINNING),,Draft,Opsi skip thinning
+33.0,Buku Log Aksi,LOG-CARD-TEMPLATE,Log Mainkan Kartu,Catatan riwayat aksi kartu,"Mainkan: {tek.name} · Menerapkan {tek.name} pada tugas {taskName} (+{prog} Progres, +{und} Paham)",,Draft,Audit trail kartu
+34.0,Buku Log Aksi,LOG-REST-TEMPLATE,Log Istirahat,Catatan riwayat aksi istirahat,"Istirahat: {rest.name} · {rest.description} (+{energy} Energi, {joy} Joy, {stress} Stres)",,Draft,Audit trail rehat
+35.0,Buku Log Aksi,LOG-LECTURE-ATTEND,Log Hadir Kuliah,Catatan riwayat hadir kelas,"Hadir Kuliah: {course} · Hadir perkuliahan tatap muka (+15 Paham, -3 Energi, -2 Joy, +1 Stres)",,Draft,Audit trail kuliah
+36.0,Buku Log Aksi,LOG-LECTURE-SKIP,Log Bolos Kuliah,Catatan riwayat bolos kelas,"Bolos Kuliah: {course} · Membolos sesi kuliah ({absenceCount}/1 batas toleransi, +2 Joy)",,Draft,Audit trail bolos
+37.0,Buku Log Aksi,LOG-NIGHT-TEMPLATE,Log Ganti Hari (Malam),Catatan transisi malam ke pagi,Transisi Hari: Hari {cycle} ➔ Hari {nextCycle} · Pemulihan stamina tidur malam & evaluasi beban harian.,,Draft,Audit trail malam
+38.0,Buku Log Aksi,LOG-EVENT-TEMPLATE,Log Event Kampus,Catatan dilema kampus,Event Kampus: {eventTitle} · Pilihan: '{choiceText}',,Draft,Audit trail event

@@ -1,0 +1,34 @@
+JADWAL-IN! — MASTER COPYWRITING IN-GAME [MAIN MENU & NAVIGASI LAYAR UTAMA],,,,,,,,
+Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
+No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
+▶ Layar Utama Main Menu (PG-01),,,,,,,,
+1.0,Main Menu,MM-LOGO,Logo & Identitas Judul,Tengah atas layar utama,Jadwal-In!,,Draft,Identitas nama game
+2.0,Main Menu,MM-SUBTITLE,Tagline / Banner Semester,Pita bawah menu utama,"64 Babak, 16 Hari, 1 Semester!",,Draft,Pacing & scope game
+3.0,Main Menu,MM-BTN-01-TITLE,Tombol Utama (Run Baru),Tombol kartu binder terbesar [01],MULAI SEMESTER BARU,,Draft,Kondisi belum ada run aktif
+4.0,Main Menu,MM-BTN-01-SUB,Subtitle Tombol Run Baru,Di bawah judul tombol [01],Pilih Mahasiswa & Tempur di Meja Belajar,,Draft,Instruksi aksi
+5.0,Main Menu,MM-BTN-01-BADGE,Badge Header Tombol [01],Badge kiri atas kartu [01],[01] UTAMA · Semester Baru,,Draft,Penomoran binder
+6.0,Main Menu,MM-BTN-01-STAMP,Stempel Fisik Tombol [01],Stempel cap miring kartu [01],KRS TERDAFTAR,,Draft,Flavor administrasi kampus
+7.0,Main Menu,MM-BTN-01-CTA,Teks Tombol Aksi Run Baru,Pill aksi kanan kartu [01],Mulai Sekarang,,Draft,CTA
+8.0,Main Menu,MM-BTN-RESUME-TITLE,Tombol Utama (Lanjut),Tombol kartu binder saat ada run aktif,LANJUTKAN RUN AKTIF,,Draft,Kondisi ada run aktif
+9.0,Main Menu,MM-BTN-RESUME-SUB,Subtitle Tombol Lanjut,Menampilkan posisi cycle & phase aktif,Semester Hari Ke-{cycle} · Babak {phase.toUpperCase()},,Draft,Info progres tersimpan
+10.0,Main Menu,MM-BTN-RESUME-STAMP,Stempel Fisik Tombol Lanjut,Stempel cap miring kartu [01],SESI AKTIF,,Draft,Flavor administrasi kampus
+11.0,Main Menu,MM-BTN-RESUME-CTA,Teks Tombol Aksi Lanjut,Pill aksi kanan kartu [01],Lanjutkan,,Draft,CTA
+12.0,Main Menu,MM-BTN-02-TITLE,Tombol Menu [02] Arsip,Grid menu baris 2 kiri,ARSIP PERMAINAN,,Draft,Histori kelulusan
+13.0,Main Menu,MM-BTN-02-SUB,Subtitle Menu [02],Di bawah judul [02],Riwayat & Transkrip KHS,,Draft,KHS & evaluasi diri
+14.0,Main Menu,MM-BTN-02-BADGE,Badge Header Menu [02],Badge sudut kartu [02],[02] HISTORI,,Draft,Kategori arsip
+15.0,Main Menu,MM-BTN-02-STAMP,Stempel Menu [02],Stempel cap kartu [02],ARSIP,,Draft,Flavor kantor akademik
+16.0,Main Menu,MM-BTN-03-TITLE,Tombol Menu [03] Grimoire,Grid menu baris 2 kanan,GALERI KARTU,,Draft,Grimoire 35 teknik
+17.0,Main Menu,MM-BTN-03-SUB,Subtitle Menu [03],Di bawah judul [03],35 Teknik & Riset Nyata,,Draft,Katalog referensi sains
+18.0,Main Menu,MM-BTN-03-BADGE,Badge Header Menu [03],Badge sudut kartu [03],[03] GRIMOIRE,,Draft,Koleksi kartu
+19.0,Main Menu,MM-BTN-03-STAMP,Stempel Menu [03],Stempel cap kartu [03],35 KARTU,,Draft,Flavor koleksi
+20.0,Main Menu,MM-BTN-04-TITLE,Tombol Menu [04] Panduan,Grid menu baris 3 kiri,CARA BERMAIN,,Draft,Handbook & tutorial
+21.0,Main Menu,MM-BTN-04-SUB,Subtitle Menu [04],Di bawah judul [04],Pedoman & Simulasi Praktik,,Draft,Format panduan ganda
+22.0,Main Menu,MM-BTN-04-BADGE,Badge Header Menu [04],Badge sudut kartu [04],[04] PANDUAN,,Draft,Buku panduan
+23.0,Main Menu,MM-BTN-04-TAPE,Washi Tape Menu [04],Aksesoris pita washi kartu [04],HANDBOOK,,Draft,Stationery notebook
+24.0,Main Menu,MM-BTN-04-STAMP,Stempel Menu [04],Stempel cap kartu [04],PANDUAN,,Draft,Buku petunjuk
+25.0,Main Menu,MM-BTN-05-TITLE,Tombol Menu [05] Sistem,Grid menu baris 3 kanan,PENGATURAN,,Draft,Audio & ambience
+26.0,Main Menu,MM-BTN-05-SUB,Subtitle Menu [05],Di bawah judul [05],Audio & Suasana Belajar,,Draft,Preset ambience
+27.0,Main Menu,MM-BTN-05-BADGE,Badge Header Menu [05],Badge sudut kartu [05],[05] SISTEM,,Draft,Konfigurasi
+28.0,Main Menu,MM-BTN-05-TAPE,Washi Tape Menu [05],Aksesoris pita washi kartu [05],AMBIENCE,,Draft,Stationery notebook
+29.0,Main Menu,MM-BTN-05-STAMP,Stempel Menu [05],Stempel cap kartu [05],AUDIO,,Draft,Pengaturan suara
+30.0,Main Menu,MM-ENDING-BADGE,Pojok Bawah Kanan Ending,Tombol ensiklopedia ending,Ending Terbuka: {unlockedCount} / 10,,Draft,Capaian ending mahasiswa

@@ -13,6 +13,7 @@ export interface GameplayBottomControlsProps {
   isTimeBlocking: boolean;
   hasPlayableCard?: boolean;
   isRestDisabled?: boolean;
+  isBurnoutHazard?: boolean;
   onReroll: () => void;
   onExecute: () => void;
   onCancelSelection: () => void;
@@ -28,6 +29,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   isTimeBlocking,
   hasPlayableCard = true,
   isRestDisabled: isRestDisabledProp,
+  isBurnoutHazard = false,
   onReroll,
   onExecute,
   onCancelSelection,
@@ -188,14 +190,16 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
           whileTap={!isRestDisabled ? { scale: 0.94 } : {}}
           disabled={isRestDisabled}
           onClick={onToggleRest}
-          className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none border-2 flat-sheen ${
+          className={`w-18 h-18 rounded-full flex items-center justify-center transition-all select-none border-2 flat-sheen relative ${
             isRestDisabled
               ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'
               : isRestSelected
               ? 'bg-[var(--color-peanut-tan)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] cursor-pointer'
+              : isBurnoutHazard
+              ? 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-emerald-600 ring-2 ring-emerald-500/50 text-[var(--color-ink)] cursor-pointer'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title={isTimeBlocking ? 'Time Blocking aktif: istirahat di siang hari berhadiah pemahaman' : 'Ambil istirahat cepat'}
+          title={isTimeBlocking ? 'Time Blocking aktif: istirahat di siang hari berhadiah pemahaman' : 'Ambil istirahat cepat (-2 Stres)'}
         >
           <Coffee
             size={26}
@@ -209,7 +213,13 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
         >
           Istirahat
         </span>
-        <div className="h-[14px]" />
+        {isBurnoutHazard && !isRestDisabled ? (
+          <span className="text-[10px] font-black text-emerald-400 uppercase tracking-tight mt-0.5">
+            ✨ -2 Stres
+          </span>
+        ) : (
+          <div className="h-[14px]" />
+        )}
       </div>
     </div>
   );

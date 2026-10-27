@@ -10,6 +10,7 @@ interface AnimeCardViewProps {
   isHovered: boolean;
   width?: number;
   disabledReason?: string | null;
+  isRescue?: boolean;
 }
 
 const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
@@ -19,6 +20,7 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
   isHovered,
   width = 246,
   disabledReason,
+  isRescue = false,
 }) => {
   const cardSrc = getCardAsset(card.id);
 
@@ -60,6 +62,14 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
       {/* Selected Indicator Outline Overlay */}
       {isPlayed && (
         <div className="absolute inset-0 border-2 border-[var(--color-accent-amber)] rounded-xl pointer-events-none" />
+      )}
+
+      {/* Rescue Action Indicator Badge (Tier 2/3 Danger) */}
+      {isRescue && isPlayable && !isPlayed && (
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 px-2.5 py-0.5 rounded-full bg-[#2D6A4F] border border-emerald-300 text-white font-black text-[10px] tracking-wider uppercase shadow-md flex items-center gap-1">
+          <span>✨</span>
+          <span>PENYELAMAT</span>
+        </div>
       )}
     </div>
   );

@@ -62,6 +62,8 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
     return run.activeTasks.find((t) => t.id === id) ?? null;
   });
 
+  const isCriticalDanger = (run.stats.stress >= 10 && run.burnoutStreak >= 2) || (run.stats.joy === 0 && run.apathyStreak >= 3);
+
   return (
     <div className="relative z-30 w-full mb-2 flex flex-col gap-2 pointer-events-none">
       {/* 1. Floating Asymmetric RPG HUD: Left Character Crest & Right Vitality Cluster */}
@@ -90,6 +92,11 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 >
                   ★
                 </span>
+                {isCriticalDanger && (
+                  <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 border border-white text-white font-black text-xs flex items-center justify-center animate-bounce z-10 shadow-sm">
+                    !
+                  </span>
+                )}
               </div>
 
               {/* Nama & Fakultas */}

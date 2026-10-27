@@ -141,10 +141,10 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <span className="font-extrabold text-[#5C3D28] text-xs bg-[#EADBCE] px-2.5 py-0.5 rounded-lg border border-[#CBB59D]">
-                          {charInfo ? `${charInfo.name} (${r.characterId})` : r.characterId}
+                          {charInfo ? charInfo.name : 'Mahasiswa'}
                         </span>
                         <span className="font-black text-[#3D2614] text-sm">
-                          {endingInfo ? `${r.endingId}: ${endingInfo.title}` : r.endingId}
+                          {endingInfo ? `Ending ${parseInt(r.endingId.replace('END_', ''), 10)}: ${endingInfo.title}` : 'Capaian Semester'}
                         </span>
                         {endingInfo && (
                           <span

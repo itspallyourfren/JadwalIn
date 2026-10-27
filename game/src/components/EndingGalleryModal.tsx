@@ -132,7 +132,7 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-[#8C6D52]">
-                          {ending.id}
+                          Ending {parseInt(ending.id.replace('END_', ''), 10)}
                         </span>
                         <span
                           className={`text-[10px] font-black uppercase px-1.5 py-0.2 rounded border ${
@@ -171,7 +171,7 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-xs font-black text-[#5C3D24] px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D]">
-                      {selectedEnding.id}
+                      Ending {parseInt(selectedEnding.id.replace('END_', ''), 10)}
                     </span>
                     <span
                       className={`text-xs font-black uppercase px-2.5 py-0.5 rounded-md border ${
@@ -184,7 +184,7 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
                     </span>
                   </div>
                   <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
-                    {isSelectedUnlocked ? selectedEnding.title : 'ENDING TERKUNCI'}
+                    {isSelectedUnlocked ? selectedEnding.title : 'CAPAIAN TERKUNCI'}
                   </h3>
                 </div>
 

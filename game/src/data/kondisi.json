@@ -27,7 +27,7 @@
     "name": "Burnout Kronis",
     "type": "Debuff",
     "description": "Terpicu jika Stres mencapai angka 10 selama babak berjalan.",
-    "effect": "Jika Stres bertahan di angka 10 selama 3 babak berturut-turut, karakter mengalami Total Burnout dan langsung memicu Game Over (Drop Out - END_07)."
+    "effect": "Jika Stres bertahan di angka 10 selama 3 babak berturut-turut, kamu akan mengalami Tumbang Total (Burnout) dan terpaksa berhenti kuliah (Drop Out)."
   },
   {
     "name": "Sleep Debt",

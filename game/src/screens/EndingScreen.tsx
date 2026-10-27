@@ -126,8 +126,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               </div>
 
               <div className="flex items-center gap-2.5 text-xs font-bold text-[#6F5643]">
-                <span>DOKUMEN KELULUSAN:</span>
-                <span className="text-[#3D2614] font-mono font-black">{ending.id}</span>
+                <span>HASIL EVALUASI:</span>
+                <span className="text-[#3D2614] font-black">{isVictory ? 'LULUS SEMESTER' : 'SEMESTER GUGUR'}</span>
               </div>
             </div>
 
@@ -398,7 +398,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <span>
                   {activeTab === 'REFLECTION'
                     ? 'KEMBALI KE KHS & NILAI TUGAS'
-                    : 'LIHAT CERITA ENDING LAGI'}
+                    : 'LIHAT KILAS BALIK CERITA LAGI'}
                 </span>
               </motion.button>
 

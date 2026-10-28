@@ -11,6 +11,7 @@ import {
   FileX,
   User,
   CheckCircle2,
+  X,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
@@ -74,9 +75,22 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
-          className="w-full"
-          innerClassName="p-8 flex flex-col items-center gap-5"
+          className="w-full relative"
+          innerClassName="p-8 flex flex-col items-center gap-5 relative"
         >
+          {/* Tombol Tutup / Lanjutkan (X Button) */}
+          <button
+            onClick={() => {
+              soundManager.playSfx('click');
+              onResume();
+            }}
+            title="Tutup Menu Jeda (ESC)"
+            aria-label="Tutup Menu Jeda"
+            className="absolute top-6 right-6 w-9 h-9 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] text-[var(--color-coffee-roast)] flex items-center justify-center cursor-pointer transition-all active:scale-[0.95] flat-sheen group"
+          >
+            <X size={18} className="group-hover:rotate-90 transition-transform duration-200" />
+          </button>
+
           {/* Header Judul */}
           <div className="flex flex-col items-center text-center gap-1">
             <span className="text-[11px] font-black text-[var(--color-burden)] tracking-widest uppercase">

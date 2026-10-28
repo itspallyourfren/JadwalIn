@@ -81,13 +81,10 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
 
           {/* 2. Informasi Mata Kuliah & Judul Tugas */}
           <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col gap-1.5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase tracking-wider text-[#8B5235]">
-                Mata Kuliah: {task.course}
-              </span>
-              <TaskScaleBadge scale={task.scale} />
-            </div>
-            <h2 className="text-2xl font-black text-[#241711] leading-tight mt-1">
+            <span className="text-xs font-black uppercase tracking-wider text-[#8B5235]">
+              Mata Kuliah: {task.course}
+            </span>
+            <h2 className="text-2xl font-black text-[#241711] leading-tight mt-0.5">
               {task.name}
             </h2>
             <p className="text-xs font-bold text-[#5C3D24] leading-relaxed mt-1">

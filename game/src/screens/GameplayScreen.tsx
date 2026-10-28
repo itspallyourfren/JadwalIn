@@ -37,6 +37,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleLecture = useGameStore((s) => s.handleLectureAction);
   const advancePhase = useGameStore((s) => s.advancePhase);
   const acceptArrivalTask = useGameStore((s) => s.acceptArrivalTask);
+  const pinTask = useGameStore((s) => s.pinTask);
   const setSelectedTaskIdStore = useGameStore((s) => s.setSelectedTaskId);
   const turnInTask = useGameStore((s) => s.turnInTask);
 
@@ -292,6 +293,36 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }, 450);
   }, [run, handleLecture]);
 
+  // Task arrival destination & feedback handler
+  const handleAcceptArrivalTask = useCallback((pinToDesk = false) => {
+    if (!run?.pendingTaskArrival) return;
+    const taskName = run.pendingTaskArrival.name;
+    const taskId = run.pendingTaskArrival.id;
+
+    // 1. Terima tugas ke list aktif
+    acceptArrivalTask();
+
+    // 2. Jika pilih pasang di meja & slot meja tersedia
+    if (pinToDesk) {
+      const pinned = pinTask(taskId);
+      if (pinned) {
+        soundManager.playSfx('card');
+        setSelectedTaskIdStore(taskId);
+        setInterludeMessage(`📌 Tugas '${taskName}' langsung dipasang di Meja Belajar!`);
+      } else {
+        soundManager.playSfx('click');
+        setInterludeMessage(`📁 Meja penuh! Tugas '${taskName}' tersimpan di Laci Tugas.`);
+      }
+    } else {
+      soundManager.playSfx('click');
+      setInterludeMessage(`📁 Tugas '${taskName}' berhasil disimpan di Laci Tugas [TAB]!`);
+    }
+
+    setTimeout(() => {
+      setInterludeMessage(null);
+    }, 3000);
+  }, [run, acceptArrivalTask, pinTask, setSelectedTaskIdStore]);
+
   const handleExecute = useCallback(() => {
     const s = stateRef.current;
     if (s.selectedCardId) {
@@ -509,7 +540,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         onCloseLog={() => setLogOpen(false)}
         isTargetModalOpen={isTargetModalOpen}
         onCloseTargetModal={() => { setTargetModalOpen(false); setPendingCardIdToPlay(null); }}
-        onAcceptArrivalTask={acceptArrivalTask}
+        onAcceptArrivalTask={handleAcceptArrivalTask}
+        canPinToDesk={Boolean(run && (run.pinnedTaskIds ?? []).filter((id) => run.activeTasks.some((t) => t.id === id && t.status === 'ACTIVE')).length < 3)}
         onTurnInTask={(task) => setTurnInTaskTarget(task)}
         isTutorialMode={isTutorialMode}
         turnInTaskTarget={turnInTaskTarget}

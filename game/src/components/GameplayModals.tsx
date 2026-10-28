@@ -14,7 +14,6 @@ import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
 import { TurnInModal } from './TurnInModal'
-import { GameplayHelpModal } from './GameplayHelpModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -25,8 +24,6 @@ type GameplayModalsProps = {
   isPauseOpen: boolean
   onResumePause: () => void
   onQuit: () => void
-  isHelpOpen: boolean
-  onCloseHelp: () => void
   isDraftOpen: boolean
   onCloseDraft: () => void
   isThinningOpen: boolean
@@ -36,9 +33,11 @@ type GameplayModalsProps = {
   onCloseDeck: () => void
   isLogOpen: boolean
   onCloseLog: () => void
+  onTargetModalOpen?: boolean
   isTargetModalOpen: boolean
   onCloseTargetModal: () => void
-  onAcceptArrivalTask: () => void
+  onAcceptArrivalTask: (pinToDesk?: boolean) => void
+  canPinToDesk?: boolean
   onTurnInTask?: (task: TaskRunState) => void
   isTutorialMode?: boolean
   turnInTaskTarget?: TaskRunState | null
@@ -54,8 +53,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isPauseOpen,
   onResumePause,
   onQuit,
-  isHelpOpen,
-  onCloseHelp,
   isDraftOpen,
   onCloseDraft,
   isThinningOpen,
@@ -68,6 +65,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isTargetModalOpen,
   onCloseTargetModal,
   onAcceptArrivalTask,
+  canPinToDesk = true,
   onTurnInTask,
   isTutorialMode = false,
   turnInTaskTarget = null,
@@ -95,6 +93,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       <TaskArrivalModal
         task={run.pendingTaskArrival ?? null}
         onAccept={onAcceptArrivalTask}
+        canPinToDesk={canPinToDesk}
       />
       <TaskTargetSelectorModal
         isOpen={isTargetModalOpen}
@@ -120,7 +119,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         actionHistory={run.actionHistory ?? []}
       />
       <PauseMenu isOpen={isPauseOpen} onResume={onResumePause} onQuit={onQuit} />
-      <GameplayHelpModal isOpen={isHelpOpen} onClose={onCloseHelp} />
       <CardDraftModal isOpen={isDraftOpen} onClose={onCloseDraft} />
       <DeckThinningModal isOpen={isThinningOpen} onClose={onCloseThinning} />
       <PinReplaceModal

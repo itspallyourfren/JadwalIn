@@ -6,7 +6,9 @@ import {
   Volume2,
   BookOpen,
   AlertOctagon,
-  LogOut,
+  Save,
+  Trash2,
+  FileX,
   User,
   CheckCircle2,
 } from 'lucide-react';
@@ -29,9 +31,10 @@ interface PauseMenuProps {
 export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }) => {
   const [showSettings, setShowSettings] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
-  const [isConfirmingSurrender, setIsConfirmingSurrender] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<'none' | 'discard' | 'surrender'>('none');
 
   const resolveFinalRun = useGameStore((s) => s.resolveFinalRun);
+  const abandonCurrentRun = useGameStore((s) => s.abandonCurrentRun);
   const currentRun = useGameStore((s) => s.currentRun);
   const characterId = currentRun?.characterId;
   const cycle = currentRun?.cycle ?? 1;
@@ -42,6 +45,17 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   const chapter = getChapter(cycle);
   const character = charactersData.find((c) => c.id === characterId);
   const characterName = character ? character.name : 'Mahasiswa';
+
+  const handleSaveAndQuit = () => {
+    soundManager.playSfx('click');
+    onQuit();
+  };
+
+  const handleDiscardAndQuit = () => {
+    soundManager.playSfx('click');
+    abandonCurrentRun();
+    onQuit();
+  };
 
   const handleSurrender = () => {
     soundManager.playSfx('penalty' as 'rest');
@@ -168,47 +182,103 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
             </button>
           </div>
 
-          {/* Bottom Split Footer: Keluar ke Menu & Menyerah Guard */}
-          <div className="flex items-center justify-between gap-3 w-full pt-2 border-t border-[var(--color-coffee-umber)]/20">
-            {/* Keluar ke Menu Utama */}
-            <button
-              onClick={() => {
-                soundManager.playSfx('click');
-                onQuit();
-              }}
-              className="relative overflow-hidden h-10 px-4 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-roast)] text-xs font-bold rounded-xl flex items-center gap-2 cursor-pointer transition-colors flat-sheen active:scale-[0.98]"
-            >
-              <LogOut size={15} />
-              <span>Keluar ke Menu Utama</span>
-            </button>
-
-            {/* Menyerah (Cuti Kuliah) - Protected against accidental clicks */}
-            {!isConfirmingSurrender ? (
-              <button
-                onClick={() => {
-                  soundManager.playSfx('click');
-                  setIsConfirmingSurrender(true);
-                }}
-                className="relative overflow-hidden h-10 px-3.5 border border-red-300/80 hover:bg-red-50 text-red-800 text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen active:scale-[0.98]"
-              >
-                <AlertOctagon size={15} className="text-red-700" />
-                <span>Menyerah (Cuti Kuliah)</span>
-              </button>
+          {/* Area Aksi Keluar: Simpan & Keluar atau Keluar Tanpa Simpan */}
+          <div className="w-full pt-1 border-t border-[var(--color-coffee-umber)]/20">
+            {confirmAction === 'discard' ? (
+              <div className="w-full p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-col gap-2.5 text-left">
+                <div className="flex items-center gap-2 text-xs font-black text-amber-900">
+                  <FileX size={16} className="text-amber-700 shrink-0" />
+                  <span>Yakin keluar tanpa menyimpan?</span>
+                </div>
+                <p className="text-[11px] text-amber-800 leading-snug">
+                  Catatan semester ini akan dibuang dan kamu harus memulai semester dari awal lagi saat kembali.
+                </p>
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    onClick={() => setConfirmAction('none')}
+                    className="px-3 py-1.5 text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    onClick={handleDiscardAndQuit}
+                    className="px-3.5 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-black rounded-lg cursor-pointer flat-sheen active:scale-[0.98]"
+                  >
+                    Ya, Buang & Keluar
+                  </button>
+                </div>
+              </div>
+            ) : confirmAction === 'surrender' ? (
+              <div className="w-full p-4 bg-red-50 border border-red-300 rounded-xl flex flex-col gap-2.5 text-left">
+                <div className="flex items-center gap-2 text-xs font-black text-red-900">
+                  <AlertOctagon size={16} className="text-red-700 shrink-0" />
+                  <span>Yakin menyerah kuliah (Cuti/DO)?</span>
+                </div>
+                <p className="text-[11px] text-red-800 leading-snug">
+                  Semester akan langsung dihentikan dan dicatat sebagai riwayat Cuti/Drop Out di Galeri Capaian.
+                </p>
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    onClick={() => setConfirmAction('none')}
+                    className="px-3 py-1.5 text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    onClick={handleSurrender}
+                    className="px-3.5 py-1.5 bg-red-700 hover:bg-red-800 text-white text-xs font-black rounded-lg cursor-pointer flat-sheen active:scale-[0.98]"
+                  >
+                    Ya, Ajukan Cuti (DO)
+                  </button>
+                </div>
+              </div>
             ) : (
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-col gap-2.5 w-full">
+                {/* Tombol Utama: Simpan & Keluar ke Menu */}
                 <button
-                  onClick={handleSurrender}
-                  className="relative overflow-hidden h-10 px-3.5 bg-red-700 hover:bg-red-800 text-white text-xs font-black rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen active:scale-[0.98]"
+                  onClick={handleSaveAndQuit}
+                  className="relative overflow-hidden w-full py-2.5 px-4 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/35 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-roast)] rounded-xl flex items-center justify-between cursor-pointer transition-colors flat-sheen active:scale-[0.99]"
                 >
-                  <AlertOctagon size={15} />
-                  <span>YAKIN CUTI/DO? (KLIK LAGI)</span>
+                  <div className="flex items-center gap-2.5">
+                    <Save size={16} className="text-[var(--color-coffee-umber)]" />
+                    <div className="flex flex-col text-left">
+                      <span className="text-xs font-black tracking-wide uppercase">
+                        SIMPAN & KELUAR KE MENU
+                      </span>
+                      <span className="text-[11px] text-[var(--color-ink-muted)]">
+                        Catatan semester tersimpan aman, bisa dilanjutkan kapan saja
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-black text-[var(--color-coffee-umber)]">
+                    SIMPAN ↗
+                  </span>
                 </button>
-                <button
-                  onClick={() => setIsConfirmingSurrender(false)}
-                  className="h-10 px-2.5 text-xs text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] font-bold cursor-pointer"
-                >
-                  Batal
-                </button>
+
+                {/* Baris Opsi Sekunder: Keluar Tanpa Simpan & Menyerah Cuti/DO */}
+                <div className="flex items-center justify-between w-full px-1 text-[11px]">
+                  <button
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setConfirmAction('discard');
+                    }}
+                    className="flex items-center gap-1.5 text-[var(--color-ink-muted)] hover:text-amber-800 transition-colors cursor-pointer py-1 font-bold"
+                  >
+                    <Trash2 size={13} />
+                    <span>Keluar Tanpa Menyimpan</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setConfirmAction('surrender');
+                    }}
+                    className="flex items-center gap-1.5 text-[var(--color-stress)] hover:text-red-800 transition-colors cursor-pointer py-1 font-bold"
+                  >
+                    <AlertOctagon size={13} />
+                    <span>Menyerah (Cuti Kuliah)</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>

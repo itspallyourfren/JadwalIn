@@ -14,6 +14,7 @@ import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
 import { TurnInModal } from './TurnInModal'
+import { GameplayHelpModal } from './GameplayHelpModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -24,6 +25,8 @@ type GameplayModalsProps = {
   isPauseOpen: boolean
   onResumePause: () => void
   onQuit: () => void
+  isHelpOpen: boolean
+  onCloseHelp: () => void
   isDraftOpen: boolean
   onCloseDraft: () => void
   isThinningOpen: boolean
@@ -51,6 +54,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isPauseOpen,
   onResumePause,
   onQuit,
+  isHelpOpen,
+  onCloseHelp,
   isDraftOpen,
   onCloseDraft,
   isThinningOpen,
@@ -115,6 +120,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         actionHistory={run.actionHistory ?? []}
       />
       <PauseMenu isOpen={isPauseOpen} onResume={onResumePause} onQuit={onQuit} />
+      <GameplayHelpModal isOpen={isHelpOpen} onClose={onCloseHelp} />
       <CardDraftModal isOpen={isDraftOpen} onClose={onCloseDraft} />
       <DeckThinningModal isOpen={isThinningOpen} onClose={onCloseThinning} />
       <PinReplaceModal

@@ -16,6 +16,7 @@ interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
   onStartInteractiveTutorial?: () => void;
+  onOpenPrototype?: () => void;
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)

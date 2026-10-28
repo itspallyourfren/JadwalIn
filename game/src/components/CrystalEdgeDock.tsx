@@ -1,13 +1,13 @@
 // src/components/CrystalEdgeDock.tsx - Vertical Sharp Crystal Dock for Secondary Controls
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ScrollText, Pause, BookOpen, HelpCircle } from 'lucide-react';
+import { Layers, ScrollText, Pause, HelpCircle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 
 export interface CrystalEdgeDockProps {
   onOpenDeck: () => void;
   onOpenLog: () => void;
-  onOpenDossier: () => void;
+  onOpenDossier?: () => void;
   onOpenPause: () => void;
   onOpenHelp?: () => void;
   id?: string;
@@ -16,13 +16,12 @@ export interface CrystalEdgeDockProps {
 const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   onOpenDeck,
   onOpenLog,
-  onOpenDossier,
+  onOpenDossier: _onOpenDossier,
   onOpenPause,
   onOpenHelp,
   id,
 }) => {
   const dockItems = [
-    { id: 'tutorial-dock-dossier', label: 'LACI', key: 'TAB', icon: BookOpen, action: onOpenDossier, accent: 'text-[#5C3D28]', tooltip: 'Laci Tugas (Shortcut: TAB)' },
     { id: 'tutorial-dock-deck', label: 'KARTU', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]', tooltip: 'Rencana Belajar (Shortcut: D)' },
     { id: 'tutorial-dock-log', label: 'CATATAN', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]', tooltip: 'Catatan Perkuliahan (Shortcut: L)' },
     { id: 'tutorial-dock-help', label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]', tooltip: 'Bantuan Tombol (Shortcut: H)' },

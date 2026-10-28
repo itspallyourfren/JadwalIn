@@ -7,10 +7,10 @@ import { CardInspectorPanel } from '../components/CardInspectorPanel';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
 import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
-import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
+import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
@@ -40,6 +40,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [isPauseOpen, setPauseOpen] = useState(false);
+  const [isHelpOpen, setHelpOpen] = useState(false);
   const [isDraftOpen, setDraftOpen] = useState(false);
   const [isThinningOpen, setThinningOpen] = useState(false);
   const [isDeckOpen, setDeckOpen] = useState(false);
@@ -53,9 +54,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
 
-  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
+  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isHelpOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
-    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
+    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isHelpOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
@@ -120,6 +121,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         }
         if (hoveredCardId !== null) { setHoveredCardId(null); return; }
         if (s.isSidebarOpen) return setSidebarOpen(false);
+        if (s.isHelpOpen) return setHelpOpen(false);
         if (s.isDeckOpen) return setDeckOpen(false);
         if (s.isLogOpen) return setLogOpen(false);
         if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
@@ -128,7 +130,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       }
       if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDeckInitialTab('ALL'); setDeckOpen((v) => !v); }
       if (e.key === 'l' || e.key === 'L') { e.preventDefault(); setLogOpen((v) => !v); }
-      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); startGameplayHelpTour(); }
+      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); setHelpOpen((v) => !v); }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -151,7 +153,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
-    isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
+    isSidebarOpen || isPauseOpen || isHelpOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
     run?.pendingTaskArrival
@@ -177,7 +179,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleTurnInClick = useCallback((task: TaskRunState) => { setHoveredCardId(null); setTurnInTaskTarget(task); }, []);
   const handleOpenDeck = useCallback(() => { setHoveredCardId(null); setDeckInitialTab('ALL'); setDeckOpen(true); }, []);
   const handleOpenLog = useCallback(() => { setHoveredCardId(null); setLogOpen(true); }, []);
-  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(); }, []);
+  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); setHelpOpen(true); }, []);
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
@@ -328,11 +330,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         <span className="text-3xl font-black text-white/30 tracking-[0.35em]">CHAPTER {chapter}</span>
       </div>
 
-      {/* 2. TopBar & 3 Pinned Tasks Sub-Header */}
+      {/* 2. TopBar & Left Academic Docket */}
       <GameplayTopBar
         run={run} targetTask={targetTask} chapter={chapter} mentalBurden={mentalBurden}
         isTutorialMode={isTutorialMode} previewDeltas={previewDeltas} onSelectTaskId={handleSelectTask}
         onOpenSidebar={handleOpenSidebar} onOpenPause={handleOpenPause} onTurnInClick={handleTurnInClick}
+      />
+
+      <PinnedTasksDocket
+        run={run}
+        isTutorialMode={isTutorialMode}
+        onSelectTaskId={handleSelectTask}
+        onOpenSidebar={handleOpenSidebar}
+        onTurnInClick={handleTurnInClick}
       />
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
@@ -427,6 +437,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isPauseOpen={isPauseOpen}
         onResumePause={() => setPauseOpen(false)}
         onQuit={onQuit}
+        isHelpOpen={isHelpOpen}
+        onCloseHelp={() => setHelpOpen(false)}
         isDraftOpen={isDraftOpen}
         onCloseDraft={handleCloseDraft}
         isThinningOpen={isThinningOpen}

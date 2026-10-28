@@ -8,6 +8,9 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { modalVariants } from './motion';
 import { MENTAL_BURDEN_BY_SCALE } from '../data/constants';
 import type { TaskRunState } from '../data/types';
+import { calcTaskDeadlineInfo } from '../engine/formula';
+import { useGameStore } from '../store/useGameStore';
+import { TaskScaleBadge, getTaskScaleBadge } from './TaskScaleBadge';
 
 interface TaskArrivalModalProps {
   task: TaskRunState | null;
@@ -26,9 +29,14 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
     }
   }, [task?.id]);
 
+  const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
+  const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
+
   if (!task) return null;
 
   const burden = MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1;
+  const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
+  const scaleBadge = getTaskScaleBadge(task.scale);
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={() => onAccept(false)}>
@@ -48,8 +56,8 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
           {/* 1. Header Pengumuman Tugas */}
           <div className="flex items-center justify-between border-b-2 border-[#4A3325]/15 pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#6B21A8]/10 text-[#6B21A8] border border-[#6B21A8]/25 flex items-center justify-center shrink-0">
-                <ClipboardList size={20} />
+              <div className="w-10 h-10 rounded-xl bg-[#6B21A8]/10 text-[#6B21A8] border border-[#6B21A8]/25 flex items-center justify-center shrink-0">
+                <ClipboardList size={22} />
               </div>
               <div>
                 <span className="text-xs font-black text-[#6B21A8] tracking-widest uppercase block">
@@ -61,9 +69,13 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EADBCE] border border-[#CBB59D] text-xs font-black text-[#241711] shadow-xs">
-              <Brain size={15} className="text-[#6B21A8]" />
-              <span>Skala {task.scale} (+{burden} Beban Pikiran)</span>
+            {/* Stacked 2-Line Badge: Skala Tugas (Atas) & Beban Pikiran (Bawah) */}
+            <div className="flex flex-col items-end gap-1 shrink-0">
+              <TaskScaleBadge scale={task.scale} />
+              <span className="flex items-center gap-1 text-[11px] font-bold text-[#6B21A8] bg-[#F3E8FF] border border-[#D8B4FE] px-2 py-0.5 rounded shadow-2xs">
+                <Brain size={13} className="text-[#6B21A8]" />
+                <span>+{burden} Beban Pikiran</span>
+              </span>
             </div>
           </div>
 
@@ -73,9 +85,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <span className="text-xs font-black uppercase tracking-wider text-[#8B5235]">
                 Mata Kuliah: {task.course}
               </span>
-              <span className="text-[11px] font-black text-[#5C3D24] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
-                SKALA {task.scale.toUpperCase()}
-              </span>
+              <TaskScaleBadge scale={task.scale} />
             </div>
             <h2 className="text-2xl font-black text-[#241711] leading-tight mt-1">
               {task.name}
@@ -109,15 +119,17 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <span className="text-[11px] text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
             </div>
 
-            {/* Batas Waktu */}
+            {/* Batas Waktu dengan Hari & Babak */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
               <span className="text-xs text-[#B45309] uppercase font-black flex items-center gap-1.5">
                 <Clock size={14} className="text-[#B45309]" /> Batas Waktu
               </span>
-              <span className="text-2xl font-black text-[#B45309]">
-                {task.remainingBabak ?? task.lifespanBabak} <span className="text-sm font-bold text-[#B45309]">Babak</span>
+              <span className="text-lg font-black text-[#B45309] leading-tight">
+                {deadlineInfo.label}
               </span>
-              <span className="text-[11px] text-[#5C3D24] font-bold">Sebelum kedaluwarsa</span>
+              <span className="text-[11px] text-[#5C3D24] font-bold">
+                Tenggat: Sisa {deadlineInfo.effectiveRemainingBabak} Babak
+              </span>
             </div>
           </div>
 

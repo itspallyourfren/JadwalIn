@@ -1,8 +1,9 @@
 import React from 'react';
 import { Clock, Zap, X, Pin } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
-import { calcProgressPercent, getTaskEffectiveRemainingBabak } from '../engine/formula';
+import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
+import { TaskScaleBadge } from './TaskScaleBadge';
 
 interface TaskSidebarItemProps {
   task: TaskRunState;
@@ -35,6 +36,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
   const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
   const remainingBabak = getTaskEffectiveRemainingBabak(task, cycle, phase);
+  const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
 
   // Use frozen snapshots if already turned in
   const effectiveProgress = task.submittedProgress ?? task.progress;
@@ -123,13 +125,14 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </span>
       </div>
 
-      <div className="flex justify-between text-xs text-[var(--color-ink-muted)] font-bold mb-2">
-        <span>
-          {task.course} · Skala {task.scale}
-        </span>
-        <span className="flex items-center gap-1 text-[var(--color-leather-cedar)] font-black">
-          <Clock size={14} />
-          <span>Sisa {remainingBabak} babak</span>
+      <div className="flex items-center justify-between text-xs font-bold mb-2">
+        <div className="flex items-center gap-2">
+          <span className="text-[#5C3D24] font-black">{task.course}</span>
+          <TaskScaleBadge scale={task.scale} />
+        </div>
+        <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs">
+          <Clock size={12} />
+          <span>{deadlineInfo.label} · {remainingBabak} babak</span>
         </span>
       </div>
 

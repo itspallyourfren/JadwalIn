@@ -28,6 +28,48 @@ export const getTaskEffectiveRemainingBabak = (
   return Math.min(task.remainingBabak, semBabak)
 }
 
+export type TaskDeadlineInfo = {
+  deadlineCycle: number
+  deadlinePhase: Phase
+  effectiveRemainingBabak: number
+  label: string
+  shortLabel: string
+}
+
+export const calcTaskDeadlineInfo = (
+  task: Pick<TaskRunState, 'scale' | 'remainingBabak'>,
+  cycle: number,
+  phase: Phase
+): TaskDeadlineInfo => {
+  const effectiveRemaining = getTaskEffectiveRemainingBabak(task, cycle, phase)
+
+  if (task.scale === 'Tugas Akhir') {
+    return {
+      deadlineCycle: TOTAL_CYCLES,
+      deadlinePhase: 'Malam',
+      effectiveRemainingBabak: effectiveRemaining,
+      label: `Hari ${TOTAL_CYCLES} (Malam)`,
+      shortLabel: `H${TOTAL_CYCLES} Malam`,
+    }
+  }
+
+  const phaseIdx = Math.max(0, PHASES.indexOf(phase))
+  const curBabak = (cycle - 1) * 4 + phaseIdx
+  const remaining = Math.max(1, effectiveRemaining)
+  const targetBabak = Math.min(TOTAL_CYCLES * 4 - 1, curBabak + remaining - 1)
+
+  const targetCycle = Math.floor(targetBabak / 4) + 1
+  const targetPhase = PHASES[targetBabak % 4]
+
+  return {
+    deadlineCycle: targetCycle,
+    deadlinePhase: targetPhase,
+    effectiveRemainingBabak: effectiveRemaining,
+    label: `Hari ${targetCycle} (${targetPhase})`,
+    shortLabel: `H${targetCycle} ${targetPhase}`,
+  }
+}
+
 export const clampStat = (
   val: number,
   min: number = STAT_MIN,

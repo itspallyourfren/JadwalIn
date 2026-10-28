@@ -9,6 +9,7 @@ import {
   clampStat,
   getChapter,
   getTaskEffectiveRemainingBabak,
+  calcTaskDeadlineInfo,
   calcTensionMetrics,
 } from './formula'
 
@@ -118,5 +119,34 @@ describe('formula engine', () => {
     expect(extreme.vignetteOpacity).toBeGreaterThanOrEqual(0.8)
     expect(extreme.vignetteSpread).toBeGreaterThan(160)
     expect(extreme.heartbeatIntervalMs).toBeLessThanOrEqual(800)
+  })
+
+  it('calcTaskDeadlineInfo correctly calculates target cycle, phase, and formatted label', () => {
+    // 4 babak starting Day 1 Pagi -> ends Day 1 Malam
+    const t1 = calcTaskDeadlineInfo({ scale: 'Kecil', remainingBabak: 4 }, 1, 'Pagi')
+    expect(t1.deadlineCycle).toBe(1)
+    expect(t1.deadlinePhase).toBe('Malam')
+    expect(t1.label).toBe('Hari 1 (Malam)')
+    expect(t1.shortLabel).toBe('H1 Malam')
+
+    // 5 babak starting Day 1 Pagi -> ends Day 2 Pagi
+    const t2 = calcTaskDeadlineInfo({ scale: 'Sedang', remainingBabak: 5 }, 1, 'Pagi')
+    expect(t2.deadlineCycle).toBe(2)
+    expect(t2.deadlinePhase).toBe('Pagi')
+    expect(t2.label).toBe('Hari 2 (Pagi)')
+    expect(t2.shortLabel).toBe('H2 Pagi')
+
+    // 2 babak starting Day 2 Sore -> ends Day 2 Malam
+    const t3 = calcTaskDeadlineInfo({ scale: 'Besar', remainingBabak: 2 }, 2, 'Sore')
+    expect(t3.deadlineCycle).toBe(2)
+    expect(t3.deadlinePhase).toBe('Malam')
+    expect(t3.label).toBe('Hari 2 (Malam)')
+
+    // Tugas Akhir always ends Day 16 Malam
+    const ta = calcTaskDeadlineInfo({ scale: 'Tugas Akhir', remainingBabak: 99 }, 3, 'Siang')
+    expect(ta.deadlineCycle).toBe(16)
+    expect(ta.deadlinePhase).toBe('Malam')
+    expect(ta.label).toBe('Hari 16 (Malam)')
+    expect(ta.shortLabel).toBe('H16 Malam')
   })
 })

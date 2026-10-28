@@ -230,6 +230,16 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
     (currentLine && currentLine.Nama_Pembicara !== 'Narator' && currentLine.Nama_Pembicara !== charData.name);
   const isNarrator = currentLine?.Nama_Pembicara === 'Narator' || currentLine?.Posisi_Sprite === 'None';
 
+  // Find NPC/Interlocutor name in the current scene
+  const interlocutorName = useMemo(() => {
+    const rightLine = currentSceneLines.find(
+      (line) =>
+        line.Posisi_Sprite === 'Kanan' ||
+        (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
+    );
+    return rightLine?.Nama_Pembicara ?? 'Lawan Bicara';
+  }, [currentSceneLines, charData.name]);
+
   // Check if current scene has an interlocutor/NPC
   const hasNpcInScene = useMemo(() => {
     return currentSceneLines.some(
@@ -240,12 +250,12 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   }, [currentSceneLines, charData.name]);
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden select-none bg-[#2A1810]">
+    <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
       {/* 1. Latar Belakang Kristal / Suasana Asli */}
       <CrystalBackdrop src={sceneBackground} />
 
       {/* 2. Top Bar: Header Konteks & Quick Controls */}
-      <div className="relative z-30 flex items-center justify-between p-4 px-6 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] shadow-sm">
+      <div className="relative z-40 flex items-center justify-between p-3.5 px-6 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] shadow-sm">
         <div className="flex items-center gap-3">
           <button
             onClick={() => {
@@ -308,7 +318,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       </div>
 
       {/* 3. Panel Switcher Filter Prototype (Memudahkan Pengujian Tanpa Merusak Game) */}
-      <div className="relative z-30 mx-6 mt-3 p-3 rounded-xl bg-[#FAF6EE]/95 border-2 border-[#D4C3A3] shadow-md flex flex-col gap-2.5 text-xs">
+      <div className="relative z-40 mx-6 mt-2.5 p-2.5 rounded-xl bg-[#FAF6EE]/95 border-2 border-[#D4C3A3] shadow-md flex flex-col gap-2 text-xs">
         {/* Baris 1: Karakter, Momen, dan Pilihan Adegan */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -402,7 +412,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         </div>
 
         {/* Baris 2: Pengujian Ekspresi Karakter (5 Emosi) */}
-        <div className="flex items-center justify-between pt-2 border-t border-[#D4C3A3]/60 text-xs">
+        <div className="flex items-center justify-between pt-1.5 border-t border-[#D4C3A3]/60 text-xs">
           <div className="flex items-center gap-2">
             <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">
               Uji Ekspresi:
@@ -438,60 +448,93 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         </div>
       </div>
 
-      {/* 4. Stage Utama 16:9 Visual Novel (Sprite Kiri & Kanan) */}
-      <div className="relative z-10 flex-1 flex items-end justify-between px-16 pb-3 pointer-events-none">
+      {/* 4. Stage Karakter 16:9 Menancap ke Dasar Layar (Z-10) */}
+      <div className="absolute inset-0 pointer-events-none z-10 flex items-end justify-between px-16 pb-0 overflow-hidden">
         {/* Karakter Sisi Kiri (Protagonis / Pemain) */}
-        <div className="relative w-[440px] h-[530px] flex items-end justify-start">
+        <div className="relative w-[520px] h-[670px] flex items-end justify-center">
           {!isNarrator && (
-            <motion.div
-              key={`sprite-left-${selectedCharId}-${effectiveExpression}`}
-              initial={{ opacity: 0, x: -25 }}
-              animate={{
-                opacity: isSpeakerLeft ? 1 : 0.65,
-                scale: isSpeakerLeft ? 1 : 0.96,
-                x: 0,
-                y: isSpeakerLeft ? 0 : 14,
-              }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="relative h-full flex items-end"
-            >
-              <img
-                src={characterExpressionSrc}
-                alt={`${charData.name} - ${effectiveExpression}`}
-                className="h-full w-auto object-contain drop-shadow-[0_12px_24px_rgba(26,15,10,0.65)] origin-bottom"
-              />
-              <div className="absolute top-6 left-2 px-2.5 py-0.5 rounded-md bg-[#FAF6EE]/95 border border-[#8C6D53] shadow-sm pointer-events-auto">
+            <div className="relative w-full h-full flex items-end justify-center">
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={`sprite-left-${selectedCharId}-${effectiveExpression}`}
+                  src={characterExpressionSrc}
+                  alt={`${charData.name} - ${effectiveExpression}`}
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: isSpeakerLeft ? 1 : 0.58,
+                    scale: isSpeakerLeft ? 1.03 : 0.97,
+                    filter: isSpeakerLeft
+                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 16px 32px rgba(26,15,10,0.65))'
+                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 8px 16px rgba(26,15,10,0.4))',
+                    y: isSpeakerLeft ? 0 : 14,
+                  }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    opacity: { duration: 0.28, ease: 'easeInOut' },
+                    scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                    filter: { duration: 0.35, ease: 'easeOut' },
+                    y: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className="absolute bottom-0 h-full w-auto object-contain origin-bottom"
+                  style={{
+                    maskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
+                    WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
+                  }}
+                />
+              </AnimatePresence>
+
+              {/* Badge Emosi Karakter */}
+              <motion.div
+                animate={{
+                  opacity: isSpeakerLeft ? 1 : 0.6,
+                  y: isSpeakerLeft ? 0 : 6,
+                }}
+                className="absolute top-12 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
+              >
                 <span className="text-[10px] font-black text-[#5C3D28] uppercase tracking-wider">
                   {charData.name} · {effectiveExpression}
                 </span>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           )}
         </div>
 
         {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) */}
-        <div className="relative w-[440px] h-[530px] flex items-end justify-end">
+        <div className="relative w-[520px] h-[670px] flex items-end justify-center">
           {!isNarrator && hasNpcInScene && (
             <motion.div
-              key={`sprite-right-npc-${currentLine?.Nama_Pembicara ?? 'npc'}`}
-              initial={{ opacity: 0, x: 25 }}
+              key={`sprite-right-npc-${interlocutorName}`}
+              initial={{ opacity: 0, x: 30 }}
               animate={{
                 opacity: isSpeakerRight ? 1 : 0.55,
-                scale: isSpeakerRight ? 1 : 0.94,
+                scale: isSpeakerRight ? 1.03 : 0.96,
+                filter: isSpeakerRight
+                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 16px 32px rgba(26,15,10,0.65))'
+                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 8px 16px rgba(26,15,10,0.35))',
                 x: 0,
                 y: isSpeakerRight ? 0 : 14,
               }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="relative h-full flex flex-col items-center justify-end"
+              exit={{ opacity: 0, x: 30 }}
+              transition={{
+                duration: 0.35,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden"
             >
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-full w-auto object-contain drop-shadow-[0_12px_24px_rgba(26,15,10,0.65)] origin-bottom scale-x-[-1]"
+                className="h-[135%] w-auto object-cover object-top origin-bottom drop-shadow-[0_16px_32px_rgba(26,15,10,0.65)] scale-x-[-1]"
+                style={{
+                  maskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
+                  WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
+                }}
               />
-              <div className="absolute top-6 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border border-[#8C6D53] shadow-sm pointer-events-auto text-right">
+
+              {/* Badge Pembicara Lawan Bicara */}
+              <div className="absolute top-12 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto text-right">
                 <span className="text-[10px] font-black text-[#3D2614] uppercase tracking-wider block">
-                  {currentLine?.Nama_Pembicara ?? 'Lawan Bicara'}
+                  {interlocutorName}
                 </span>
                 <span className="text-[9px] font-bold text-[#8C6D53]">
                   (Representasi Visual: Anna)
@@ -502,11 +545,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         </div>
       </div>
 
-      {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah */}
-      <div className="relative z-30 px-10 pb-6 w-full max-w-6xl mx-auto">
+      {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30 Overlay di Depan Karakter) */}
+      <div className="absolute bottom-9 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-6">
         <div
           onClick={handleNextDialogue}
-          className="relative w-full rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-xl cursor-pointer hover:border-[#3D2614] transition-all select-none"
+          className="relative w-full rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl cursor-pointer hover:border-[#3D2614] transition-all select-none"
         >
           {/* Badge Nama Pembicara (Stamp Pill) */}
           <div className="absolute -top-4.5 left-7 flex items-center gap-2">

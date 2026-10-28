@@ -43,101 +43,109 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
           shape="cutBoth"
           tone="glass-strong"
           className="w-full"
-          innerClassName="p-8 flex flex-col gap-5 text-[var(--color-coffee-roast)]"
+          innerClassName="p-8 flex flex-col gap-5 text-[#241711]"
         >
           {/* 1. Header Pengumuman Tugas */}
-          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[var(--color-burden)]/10 text-[var(--color-burden)] flex items-center justify-center">
-                <ClipboardList size={18} />
+          <div className="flex items-center justify-between border-b-2 border-[#4A3325]/15 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#6B21A8]/10 text-[#6B21A8] border border-[#6B21A8]/25 flex items-center justify-center shrink-0">
+                <ClipboardList size={20} />
               </div>
               <div>
-                <span className="text-[10px] font-black text-[var(--color-burden)] tracking-widest uppercase block">
+                <span className="text-xs font-black text-[#6B21A8] tracking-widest uppercase block">
                   PEMBERITAHUAN TUGAS BARU
                 </span>
-                <span className="text-xs font-bold text-[var(--color-coffee-umber)]">
+                <span className="text-xs font-bold text-[#5C3D24]">
                   Dosen Pengampu telah membagikan tugas perkuliahan
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/25 text-xs font-black text-[var(--color-coffee-roast)]">
-              <Brain size={14} className="text-[var(--color-burden)]" />
-              <span>Skala {task.scale} (+{burden} Beban)</span>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EADBCE] border border-[#CBB59D] text-xs font-black text-[#241711] shadow-xs">
+              <Brain size={15} className="text-[#6B21A8]" />
+              <span>Skala {task.scale} (+{burden} Beban Pikiran)</span>
             </div>
           </div>
 
           {/* 2. Informasi Mata Kuliah & Judul Tugas */}
-          <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-5 flex flex-col gap-1.5 relative overflow-hidden">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-umber)]">
-              Mata Kuliah: {task.course}
-            </span>
-            <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] leading-snug">
+          <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col gap-1.5 shadow-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-black uppercase tracking-wider text-[#8B5235]">
+                Mata Kuliah: {task.course}
+              </span>
+              <span className="text-[11px] font-black text-[#5C3D24] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
+                SKALA {task.scale.toUpperCase()}
+              </span>
+            </div>
+            <h2 className="text-2xl font-black text-[#241711] leading-tight mt-1">
               {task.name}
             </h2>
-            <p className="text-xs text-[var(--color-ink-muted)] mt-1">
-              Tugas ini perlu kamu selesaikan dengan belajar dan memainkan kartu teknik sebelum batas waktu babak berakhir.
+            <p className="text-xs font-bold text-[#5C3D24] leading-relaxed mt-1">
+              Selesaikan tugas ini dengan belajar dan memainkan kartu teknik sebelum batas waktu babak berakhir.
             </p>
           </div>
 
           {/* 3. Grid 3 Indikator Target Tugas */}
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="p-3.5 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 flex flex-col items-center gap-1">
-              <span className="text-[10px] text-[var(--color-ink-muted)] uppercase font-black flex items-center gap-1">
-                <Target size={12} className="text-[var(--color-coffee-roast)]" /> Target Progres
+          <div className="grid grid-cols-3 gap-3.5 text-center">
+            {/* Target Progres */}
+            <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
+              <span className="text-xs text-[#5C3D24] uppercase font-black flex items-center gap-1.5">
+                <Target size={14} className="text-[#241711]" /> Target Progres
               </span>
-              <span className="text-lg font-black text-[var(--color-coffee-roast)]">
-                {task.targetProgress} pt
+              <span className="text-2xl font-black text-[#241711]">
+                {task.targetProgress} <span className="text-sm font-bold text-[#5C3D24]">pt</span>
               </span>
-              <span className="text-[10px] text-[var(--color-ink-subtle)] font-semibold">Progres pengerjaan</span>
+              <span className="text-[11px] text-[#5C3D24] font-bold">Progres pengerjaan</span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 flex flex-col items-center gap-1">
-              <span className="text-[10px] text-[var(--color-ink-muted)] uppercase font-black flex items-center gap-1">
-                <Brain size={12} className="text-[var(--color-understanding)]" /> Syarat Paham
+            {/* Syarat Paham */}
+            <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
+              <span className="text-xs text-[#15803D] uppercase font-black flex items-center gap-1.5">
+                <Brain size={14} className="text-[#15803D]" /> Syarat Paham
               </span>
-              <span className="text-lg font-black text-[var(--color-understanding)]">
-                {task.targetUnderstanding} pt
+              <span className="text-2xl font-black text-[#15803D]">
+                {task.targetUnderstanding} <span className="text-sm font-bold text-[#15803D]">pt</span>
               </span>
-              <span className="text-[10px] text-[var(--color-ink-subtle)] font-semibold">Kunci nilai huruf</span>
+              <span className="text-[11px] text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 flex flex-col items-center gap-1">
-              <span className="text-[10px] text-[var(--color-ink-muted)] uppercase font-black flex items-center gap-1">
-                <Clock size={12} className="text-[var(--color-accent-amber)]" /> Batas Waktu
+            {/* Batas Waktu */}
+            <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
+              <span className="text-xs text-[#B45309] uppercase font-black flex items-center gap-1.5">
+                <Clock size={14} className="text-[#B45309]" /> Batas Waktu
               </span>
-              <span className="text-lg font-black text-[var(--color-accent-amber)]">
-                {task.remainingBabak ?? task.lifespanBabak} Babak
+              <span className="text-2xl font-black text-[#B45309]">
+                {task.remainingBabak ?? task.lifespanBabak} <span className="text-sm font-bold text-[#B45309]">Babak</span>
               </span>
-              <span className="text-[10px] text-[var(--color-ink-subtle)] font-semibold">Sebelum kedaluwarsa</span>
+              <span className="text-[11px] text-[#5C3D24] font-bold">Sebelum kedaluwarsa</span>
             </div>
           </div>
 
           {/* 4. Pilihan Aksi: Taruh di Meja vs Simpan di Laci */}
-          <div className="flex flex-col gap-2.5 pt-2 border-t border-[var(--color-coffee-umber)]/20">
+          <div className="flex flex-col gap-2.5 pt-2 border-t-2 border-[#4A3325]/15">
             {canPinToDesk ? (
-              <div className="grid grid-cols-2 gap-3 w-full">
+              <div className="grid grid-cols-2 gap-3.5 w-full">
                 {/* Opsi 1: Pasang Langsung di Meja */}
                 <button
                   onClick={() => onAccept(true)}
-                  className="relative overflow-hidden py-3 px-4 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-all shadow-md active:scale-[0.98] flat-sheen"
+                  className="relative overflow-hidden py-3.5 px-4 bg-[#4A3325] hover:bg-[#362217] text-white rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-all shadow-md active:scale-[0.98] flat-sheen"
                 >
-                  <Pin size={16} className="shrink-0" />
+                  <Pin size={17} className="shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">TARUH DI MEJA BELAJAR</span>
-                    <span className="text-[10px] text-white/80 font-normal">Langsung siap dikerjakan</span>
+                    <span className="text-[11px] text-white/90 font-bold">Langsung siap dikerjakan</span>
                   </div>
                 </button>
 
                 {/* Opsi 2: Simpan di Laci Tugas */}
                 <button
                   onClick={() => onAccept(false)}
-                  className="relative overflow-hidden py-3 px-4 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-roast)] rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-colors active:scale-[0.98] flat-sheen"
+                  className="relative overflow-hidden py-3.5 px-4 bg-[#FAF6EE] border-2 border-[#4A3325]/40 hover:border-[#4A3325] hover:bg-[#F5EDE0] text-[#241711] rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-colors active:scale-[0.98] flat-sheen"
                 >
-                  <FolderOpen size={16} className="text-[var(--color-coffee-umber)] shrink-0" />
+                  <FolderOpen size={17} className="text-[#4A3325] shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">SIMPAN DI LACI TUGAS</span>
-                    <span className="text-[10px] text-[var(--color-ink-muted)] font-normal">Pasang nanti via [TAB]</span>
+                    <span className="text-[11px] text-[#5C3D24] font-bold">Pasang nanti via [TAB]</span>
                   </div>
                 </button>
               </div>
@@ -145,18 +153,18 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <div className="flex flex-col gap-2 w-full">
                 <button
                   onClick={() => onAccept(false)}
-                  className="relative overflow-hidden w-full py-3.5 px-5 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white rounded-xl flex items-center justify-between cursor-pointer transition-all shadow-md active:scale-[0.99] flat-sheen"
+                  className="relative overflow-hidden w-full py-4 px-5 bg-[#4A3325] hover:bg-[#362217] text-white rounded-xl flex items-center justify-between cursor-pointer transition-all shadow-md active:scale-[0.99] flat-sheen"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <FolderOpen size={18} className="shrink-0" />
+                  <div className="flex items-center gap-3">
+                    <FolderOpen size={20} className="shrink-0" />
                     <div className="flex flex-col text-left">
                       <span className="text-xs font-black tracking-wider uppercase">SIMPAN KE LACI TUGAS [TAB]</span>
-                      <span className="text-[10px] text-white/80 font-normal">
-                        Meja belajarmu saat ini penuh (3/3). Tugas disimpan aman di laci.
+                      <span className="text-[11px] text-white/90 font-bold">
+                        Slot meja belajar penuh (3/3). Tugas disimpan aman di laci.
                       </span>
                     </div>
                   </div>
-                  <span className="text-[10px] font-black bg-white/20 px-2 py-0.5 rounded">TERIMA ↗</span>
+                  <span className="text-[11px] font-black bg-white/20 px-2.5 py-1 rounded">TERIMA ↗</span>
                 </button>
               </div>
             )}

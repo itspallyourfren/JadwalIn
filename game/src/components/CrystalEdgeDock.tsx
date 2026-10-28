@@ -1,7 +1,7 @@
 // src/components/CrystalEdgeDock.tsx - Vertical Sharp Crystal Dock for Secondary Controls
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, ScrollText, Pause, HelpCircle } from 'lucide-react';
+import { Layers, ScrollText, Pause, BookOpen, HelpCircle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 
 export interface CrystalEdgeDockProps {

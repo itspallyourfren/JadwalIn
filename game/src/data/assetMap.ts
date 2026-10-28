@@ -129,3 +129,39 @@ export function getEndingAsset(endingId: string) {
     badgeIcon: endingId.startsWith('END_0') && Number(endingNum) <= 6 ? '🎓' : '⚠️',
   }
 }
+
+export function getCharacterExpressionAsset(charId: CharacterId, expression?: string): string {
+  const normExpr = (expression || 'Biasa').toLowerCase();
+  const exprMap: Record<string, string> = {
+    biasa: 'biasa',
+    normal: 'biasa',
+    senang: 'senang',
+    senyum: 'senang',
+    panik: 'panik',
+    lelah: 'lelah',
+    fokus: 'fokus',
+  };
+  const cleanExpr = exprMap[normExpr] ?? 'biasa';
+
+  if (charId === 'CHR-06') {
+    return CHARACTER_ASSETS['CHR-06'].splash;
+  }
+
+  const charCodeMap: Record<string, string> = {
+    'CHR-01': 'chr_01_raden',
+    'CHR-02': 'chr_02_nirmala',
+    'CHR-03': 'chr_03_celyn',
+    'CHR-04': 'chr_04_fabian',
+    'CHR-05': 'chr_05_divan',
+  };
+
+  const code = charCodeMap[charId];
+  if (code) {
+    return `/assets/char/expressions/${code}_${cleanExpr}.webp`;
+  }
+  return CHARACTER_ASSETS[charId]?.splash ?? '/assets/char/mascot_anna.webp';
+}
+
+export function getNpcAsset(): string {
+  return '/assets/char/mascot_anna.webp';
+}

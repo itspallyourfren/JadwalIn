@@ -86,20 +86,15 @@ export function GlassPanel({
     <div className={`relative ${className}`} {...rest}>
       {/* Flat Paper Sheet Body */}
       <div
-        className={`absolute inset-0 ${getToneClass()} pointer-events-none transition-colors duration-150`}
+        className={`absolute inset-0 ${getToneClass()} pointer-events-none transition-colors duration-150 z-0`}
         style={{ clipPath }}
       />
-
-      {/* Content Layer (allows tooltips/popovers without clipping) */}
-      <div className={`relative w-full h-full z-10 ${innerClassName}`}>
-        {children}
-      </div>
 
       {/* Clean Flat Solid Edge Line */}
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible"
+        className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible"
       >
         <polygon
           points={points}
@@ -109,6 +104,11 @@ export function GlassPanel({
           vectorEffect="non-scaling-stroke"
         />
       </svg>
+
+      {/* Content Layer (elevated above border line so popovers/tooltips never get cut through) */}
+      <div className={`relative w-full h-full z-20 ${innerClassName}`}>
+        {children}
+      </div>
     </div>
   );
 }

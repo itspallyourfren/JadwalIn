@@ -1,7 +1,7 @@
-// src/screens/CardDraftModal.tsx - PG-05 Card Drafting Modal with GlassPanel
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+// src/screens/CardDraftModal.tsx - PG-05 Card Drafting Modal with Split-View Detail & Confirmation
+import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
@@ -19,6 +19,7 @@ type CardDraftModalProps = {
 
 export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
+  const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
 
   const draftOptions = useMemo<TechniqueData[]>(() => {
     if (!currentRun) return [];
@@ -27,10 +28,22 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     return generateDraftOptions(currentRun.deck, rng, undefined, chapter);
   }, [currentRun?.seed, currentRun?.cycle, currentRun?.deck]);
 
+  const selectedCard = useMemo(
+    () => draftOptions.find((c) => c.id === selectedCardId) ?? null,
+    [draftOptions, selectedCardId]
+  );
+
   if (!isOpen || !currentRun) return null;
 
-  const handlePickCard = (cardId: TechniqueId) => {
+  const handleSelectCard = (cardId: TechniqueId) => {
+    soundManager.playSfx('card');
+    setSelectedCardId(cardId);
+  };
+
+  const handleConfirmPick = () => {
+    if (!selectedCardId) return;
     soundManager.playSfx('success');
+    const cardId = selectedCardId;
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
       return {
@@ -43,6 +56,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         },
       };
     });
+    setSelectedCardId(null);
     onClose();
   };
 
@@ -58,6 +72,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         },
       };
     });
+    setSelectedCardId(null);
     onClose();
   };
 
@@ -68,67 +83,220 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1180px] max-w-[95vw] select-none"
+        className="w-[1240px] max-w-[96vw] select-none"
       >
-        <div className="w-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 flex flex-col items-center gap-6 shadow-xl">
+        <div className="w-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 flex flex-col gap-5 shadow-2xl">
           {/* Header */}
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-1.5">
-              <Sparkles size={20} className="text-[var(--color-leather-cedar)]" />
-              <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
-                EVALUASI HARI GENAP · PILIH IDE BELAJAR BARU
-              </span>
+          <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Sparkles size={18} className="text-[var(--color-accent-amber)]" />
+                <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
+                  EVALUASI HARI GENAP · PILIH IDE BELAJAR BARU
+                </span>
+              </div>
+              <h2 className="text-2xl font-black text-[var(--color-ink)]">
+                PILIH 1 IDE / METODE BELAJAR BARU
+              </h2>
             </div>
-            <h2 className="text-3xl font-black text-[var(--color-ink)]">
-              PILIH 1 IDE / METODE BELAJAR BARU
-            </h2>
-            <p className="text-sm text-[var(--color-ink-muted)] mt-1 font-medium">
-              Tambah pilihan caramu belajar untuk mempermudah pengerjaan tugas.
+            <p className="text-xs text-[var(--color-ink-muted)] font-bold max-w-sm text-right">
+              Pilih satu kartu di kiri untuk memeriksa detailnya, lalu tekan tombol konfirmasi.
             </p>
           </div>
 
-          {/* 3 Card Options */}
-          <div className="flex gap-8 items-center justify-center my-2">
-            {draftOptions.map((card) => {
-              const cardImg = getCardAsset(card.id);
+          {/* Split-View: Kiri (3 Kartu Opsi) + Kanan (Panel Detail & Konfirmasi) */}
+          <div className="grid grid-cols-12 gap-6 items-stretch min-h-[460px]">
+            {/* Kolom Kiri: 3 Kartu Drafting (7 Kolom) */}
+            <div className="col-span-7 flex flex-col justify-between gap-3">
+              <div className="grid grid-cols-3 gap-3.5 h-full items-stretch">
+                {draftOptions.map((card) => {
+                  const cardImg = getCardAsset(card.id);
+                  const isSelected = selectedCardId === card.id;
 
-              return (
-                <div key={card.id} className="flex flex-col items-center gap-3">
+                  return (
+                    <motion.div
+                      key={card.id}
+                      whileHover={{ scale: 1.02, y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => handleSelectCard(card.id)}
+                      className={`rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all border-2 select-none relative overflow-hidden flat-sheen ${
+                        isSelected
+                          ? 'bg-[var(--color-paper-white)] border-[var(--color-accent-amber)] shadow-lg ring-2 ring-[var(--color-accent-amber)]/30'
+                          : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)]'
+                      }`}
+                    >
+                      {isSelected && (
+                        <div className="absolute top-0 inset-x-0 h-1.5 bg-[var(--color-accent-amber)]" />
+                      )}
+
+                      <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 border border-[var(--color-coffee-roast)]/20 bg-white">
+                        <img
+                          src={cardImg}
+                          alt={card.name}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      <div className="text-center mt-1">
+                        <span className="text-[10px] font-black uppercase text-[var(--color-leather-cedar)] tracking-wider">
+                          {card.rarity}
+                        </span>
+                        <h4 className="font-black text-sm text-[var(--color-ink)] truncate leading-tight">
+                          {card.name}
+                        </h4>
+                      </div>
+
+                      <div className="mt-2 pt-2 border-t border-[var(--color-coffee-roast)]/15 flex items-center justify-center">
+                        <span
+                          className={`text-xs font-black uppercase tracking-wider py-1 px-3 rounded-lg w-full text-center transition-colors ${
+                            isSelected
+                              ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)]'
+                              : 'bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
+                          }`}
+                        >
+                          {isSelected ? '✓ Terpilih' : 'Klik Detail'}
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Tombol Lewati di Bawah Kolom Kiri */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleSkip}
+                  className="px-5 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
+                >
+                  Lewati Pilihan (Nanti Saja)
+                </button>
+              </div>
+            </div>
+
+            {/* Kolom Kanan: Panel Detail Kartu & Tombol Konfirmasi (5 Kolom) */}
+            <div className="col-span-5 rounded-2xl bg-[var(--color-paper-white)] border-2 border-[var(--color-coffee-roast)]/30 p-5 flex flex-col justify-between shadow-xs">
+              <AnimatePresence mode="wait">
+                {selectedCard ? (
                   <motion.div
-                    whileHover={{ scale: 1.04, y: -4 }}
-                    className="w-64 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/40 hover:border-[var(--color-coffee-roast)] cursor-pointer transition-all bg-[var(--color-paper-white)]"
-                    onClick={() => handlePickCard(card.id)}
+                    key={selectedCard.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.15 }}
+                    className="flex flex-col justify-between h-full"
                   >
-                    <img
-                      src={cardImg}
-                      alt={card.name}
-                      className="w-full h-full object-contain"
-                    />
+                    <div>
+                      {/* Header Kartu */}
+                      <div className="flex items-start justify-between gap-2 pb-3 border-b border-[var(--color-coffee-roast)]/20">
+                        <div>
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-leather-cedar)] mb-0.5">
+                            <span>{selectedCard.id}</span>
+                            <span>·</span>
+                            <span className="px-1.5 py-0.2 bg-purple-100 text-purple-900 border border-purple-300 rounded font-black text-[10px] uppercase">
+                              {selectedCard.rarity}
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">
+                            {selectedCard.name}
+                          </h3>
+                        </div>
+                        <div className="flex items-center gap-1 text-xs font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 px-2.5 py-1 rounded-lg shrink-0">
+                          <Clock size={13} className="text-[var(--color-leather-cedar)]" />
+                          <span>{selectedCard.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${selectedCard.timeRequirement}`}</span>
+                        </div>
+                      </div>
+
+                      {/* Stat Grid: Energi, Joy, Stres */}
+                      <div className="grid grid-cols-3 gap-2 py-3 border-b border-[var(--color-coffee-roast)]/20 text-center">
+                        <div className="bg-blue-50/80 border border-blue-200 rounded-lg p-1.5">
+                          <span className="block text-[10px] font-black text-blue-900 leading-none mb-1">ENERGI</span>
+                          <span className="text-base font-black text-blue-700">
+                            {selectedCard.energy > 0 ? `+${selectedCard.energy}` : selectedCard.energy}
+                          </span>
+                        </div>
+                        <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-1.5">
+                          <span className="block text-[10px] font-black text-amber-900 leading-none mb-1">JOY</span>
+                          <span className="text-base font-black text-amber-700">
+                            {selectedCard.joy > 0 ? `+${selectedCard.joy}` : selectedCard.joy}
+                          </span>
+                        </div>
+                        <div className="bg-rose-50/80 border border-rose-200 rounded-lg p-1.5">
+                          <span className="block text-[10px] font-black text-rose-900 leading-none mb-1">STRES</span>
+                          <span className="text-base font-black text-rose-700">
+                            {selectedCard.stress > 0 ? `+${selectedCard.stress}` : selectedCard.stress}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Output Grid: Pemahaman & Progres */}
+                      <div className="grid grid-cols-2 gap-2 py-3 border-b border-[var(--color-coffee-roast)]/20">
+                        <div className="bg-emerald-50/80 border border-emerald-200 rounded-lg px-3 py-1.5 flex justify-between items-center">
+                          <span className="text-xs font-bold text-emerald-900">Pemahaman</span>
+                          <span className="text-sm font-black text-emerald-700">+{selectedCard.understanding} pt</span>
+                        </div>
+                        <div className="bg-amber-50/80 border border-amber-200 rounded-lg px-3 py-1.5 flex justify-between items-center">
+                          <span className="text-xs font-bold text-amber-900">Progres</span>
+                          <span className="text-sm font-black text-amber-700">+{selectedCard.progress} pt</span>
+                        </div>
+                      </div>
+
+                      {/* Deskripsi & Efek Khusus */}
+                      <div className="py-3 space-y-2 max-h-[160px] overflow-y-auto pr-1">
+                        <p className="text-xs text-[var(--color-ink)] leading-relaxed font-medium">
+                          {selectedCard.description}
+                        </p>
+                        {selectedCard.specialEffect && (
+                          <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-lg p-2.5 text-xs flex items-start gap-2">
+                            <Sparkles size={14} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
+                            <div>
+                              <span className="font-black text-[10px] text-[var(--color-coffee-roast)] uppercase block mb-0.5">
+                                EFEK KHUSUS
+                              </span>
+                              <span className="text-[var(--color-ink)] font-semibold leading-snug block">
+                                {selectedCard.specialEffect}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Tombol Konfirmasi Final (Step 2) */}
+                    <div className="pt-3 border-t border-[var(--color-coffee-roast)]/20">
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={handleConfirmPick}
+                        className="w-full py-3 px-4 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md flat-sheen"
+                      >
+                        <CheckCircle2 size={18} className="text-[var(--color-accent-amber)]" />
+                        <span>SIMPAN {selectedCard.name.toUpperCase()}</span>
+                        <ArrowRight size={16} />
+                      </motion.button>
+                    </div>
                   </motion.div>
-
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handlePickCard(card.id)}
-                    className="w-56 h-11 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-xs tracking-wider flex items-center justify-center cursor-pointer transition-colors flat-sheen"
+                ) : (
+                  <motion.div
+                    key="empty-state"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex flex-col items-center justify-center h-full text-center p-6 text-[var(--color-ink-muted)]"
                   >
-                    SIMPAN KE CATATAN
-                  </motion.button>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Skip Button */}
-          <div className="pt-3 border-t border-[var(--color-coffee-roast)]/20 w-full flex justify-center">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleSkip}
-              className="px-8 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 text-xs font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
-            >
-              LEWATI PILIHAN (NANTI SAJA)
-            </motion.button>
+                    <div className="w-14 h-14 rounded-2xl bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 flex items-center justify-center mb-3 text-[var(--color-coffee-roast)]">
+                      <Sparkles size={24} />
+                    </div>
+                    <h4 className="font-black text-base text-[var(--color-ink)] mb-1">
+                      Pilih Kartu di Sebelah Kiri
+                    </h4>
+                    <p className="text-xs leading-relaxed max-w-xs font-medium">
+                      Sentuh atau klik salah satu dari 3 ide belajar untuk membaca rincian efeknya sebelum disimpan ke catatan.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </motion.div>

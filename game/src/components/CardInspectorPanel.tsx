@@ -128,21 +128,6 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             </div>
           )}
         </div>
-
-        {/* Status Footer Stamp */}
-        <div className="pt-1.5">
-          <div
-            className={`w-full py-2.5 px-4 rounded-xl text-center text-sm font-black uppercase tracking-wider transition-colors flat-sheen ${
-              isLocked
-                ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)] border border-[var(--color-coffee-umber)]'
-                : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/50 text-[var(--color-ink)]'
-            }`}
-          >
-            {isLocked
-              ? 'TERKUNCI DI MEJA · SIAP DIEKSEKUSI ▶'
-              : 'PRATINJAU KARTU · KLIK UNTUK MEMILIH'}
-          </div>
-        </div>
       </div>
     </motion.div>
   );

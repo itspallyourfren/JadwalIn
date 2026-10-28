@@ -1,7 +1,7 @@
 // src/components/GameplayTopBar.tsx - Floating Asymmetric RPG HUD & 3 Pinned Quick-Dock
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Info, X, Sparkles } from 'lucide-react';
+import { Info, ListChecks, X, Sparkles, Pin } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ConditionTray } from './ConditionTray';
 import { GlassPanel } from './GlassPanel';
@@ -10,6 +10,8 @@ import { StatGauge } from './StatGauge';
 import { getCharacterAsset } from '../data/assetMap';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, TaskId, TaskRunState } from '../data/types';
+import { getTaskEffectiveRemainingBabak } from '../engine/formula';
+import { useGameStore } from '../store/useGameStore';
 
 export interface GameplayTopBarProps {
   run: ActiveRunState;
@@ -29,12 +31,12 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   targetTask: _targetTask,
   chapter,
   mentalBurden,
-  isTutorialMode: _isTutorialMode = false,
+  isTutorialMode = false,
   previewDeltas,
-  onSelectTaskId: _onSelectTaskId,
-  onOpenSidebar: _onOpenSidebar,
+  onSelectTaskId,
+  onOpenSidebar,
   onOpenPause: _onOpenPause,
-  onTurnInClick: _onTurnInClick,
+  onTurnInClick,
 }) => {
   const [showCharModal, setShowCharModal] = useState(false);
   const charAsset = getCharacterAsset(run.characterId);
@@ -56,7 +58,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
       {/* 1. Floating Asymmetric RPG HUD: Left Character Crest & Right Vitality Cluster */}
       <div className="flex items-center justify-between w-full">
         {/* Kluster Kiri: Character Crest */}
-        <div id="tutorial-profile-cluster" className="pointer-events-auto">
+        <div className="pointer-events-auto">
           <GlassPanel
             shape="cutTR"
             tone="glass-strong"

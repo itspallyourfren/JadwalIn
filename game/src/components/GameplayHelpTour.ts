@@ -60,176 +60,50 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
 
 /**
  * On-Demand In-Game Button Help Tour (`BANTUAN [H]`)
- * Fokus mengenalkan fungsi tombol-tombol & indikator di layar saat pemain lupa tombol buat apa.
+ * Dipadatkan menjadi 4 Kluster Esensial Meja Belajar (Berdasarkan Hukum Hick & Miller):
+ * 1. Vitalitas & Beban Pikiran (Atas)
+ * 2. Papan Tugas Kuliah (Kiri)
+ * 3. Kartu Belajar & Tombol Aksi (Bawah)
+ * 4. Dokumen & Kontrol Samping (Kanan)
  */
 export const startGameplayHelpTour = (onClose?: () => void): Driver => {
   const steps: DriveStep[] = [
     {
-      element: '#tutorial-char-crest',
+      element: '#tutorial-vitals',
       popover: {
-        title: 'Profil & Tombol Info Karakter',
+        title: '1. Vitalitas & Beban Pikiran',
         description:
-          'Klik foto karakter atau ikon (i) untuk membuka pop-up Trait Positif, Trait Negatif, dan jadwal munculnya Skripsi.',
+          '<strong>Pantau 4 Indikator Utama Mahasiswa:</strong><br>• <strong>Energi (0–10):</strong> Stamina nugas. Pulih lewat tidur malam atau tombol Kopi.<br>• <strong>Joy (0–10):</strong> Semangat kuliah. Jangan biarkan 0 selama 4 babak berturut-turut agar tidak menyerah kuliah!<br>• <strong>Stres (0–10):</strong> Beban pikiran. Jangan biarkan 10 selama 3 babak berturut-turut agar tubuh tidak tumbang!<br>• <strong>Beban Mental (Maks Aman: 6):</strong> Akumulasi tugas aktif. Jika &gt;6, pemakaian kartu boros energi.',
         side: 'bottom',
+        align: 'center',
+      },
+    },
+    {
+      element: '#tutorial-active-tasks',
+      popover: {
+        title: '2. Papan Tugas Kuliah (Sasaran Nugas)',
+        description:
+          '<strong>Pilih Tugas yang Ingin Dikerjakan:</strong><br>• Klik salah satu tugas di papan ini untuk menjadikannya sasaran aksi belajarmu.<br>• <strong>Bar Hijau (Atas):</strong> Poin Pemahaman Matkul (penentu nilai akhir A–E &amp; pengali efisiensi).<br>• <strong>Bar Biru (Bawah):</strong> Progres Pengerjaan tugas (0–100%). Kumpulkan jika sudah selesai!<br>• Klik <strong>+ AMBIL TUGAS</strong> untuk menambah tugas dari Laci [Tab].',
+        side: 'right',
         align: 'start',
-      },
-    },
-    {
-      element: '#tutorial-condition-tray',
-      popover: {
-        title: 'Baki Kondisi Positif & Beban Pikiran',
-        description:
-          'Menampilkan ikon kondisi aktif pada karaktermu. Arahkan kursor ke ikon untuk melihat detail efek dan durasinya.',
-        side: 'bottom',
-        align: 'start',
-      },
-    },
-    {
-      element: '#tutorial-stat-energy',
-      popover: {
-        title: 'Bar Energi (0–10)',
-        description:
-          'Stamina untuk memakai kartu teknik. Pulih +3 tiap pagi (atau 10 jika tidur) dan +3 lewat tombol Istirahat Sejenak.',
-        side: 'bottom',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-stat-joy',
-      popover: {
-        title: 'Bar Joy (0–10)',
-        description:
-          'Semangat belajar. Jaga jangan sampai 0 selama 4 babak berturut-turut agar tidak menyerah kuliah!',
-        side: 'bottom',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-stat-stress',
-      popover: {
-        title: 'Bar Stres (0–10)',
-        description:
-          'Beban pikiran. Stres tinggi memperlambat nugas. Jaga jangan sampai 10 selama 3 babak berturut-turut agar tubuh tidak tumbang karena kelelahan!',
-        side: 'bottom',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-stat-burden',
-      popover: {
-        title: 'Bar Beban Mental (Maks Aman: 6)',
-        description:
-          'Akumulasi beban seluruh tugas aktif semester ini. Jika melebihi 6, kartu akan boros energi. Segera selesaikan atau batalkan tugas di Laci agar beban pikiran berkurang!',
-        side: 'bottom',
-        align: 'end',
-      },
-    },
-    {
-      element: '#tutorial-pin-slots',
-      popover: {
-        title: '3 Slot Tugas di Meja Belajar',
-        description:
-          'Klik kartu tugas untuk menjadikannya target kartu teknik. Bar atas = Pemahaman Matkul (penentu nilai A–E & pengali progres), Bar bawah = Progres (0–100%). Klik [X] untuk kembalikan ke laci.',
-        side: 'bottom',
-        align: 'start',
-      },
-    },
-    {
-      element: '#tutorial-dossier-launcher',
-      popover: {
-        title: 'Tombol Cepat Laci Tugas',
-        description:
-          'Membuka Laci Tugas untuk mengecek nilai mata kuliah dan menaruh tugas ke meja belajar.',
-        side: 'left',
-        align: 'center',
       },
     },
     {
       element: '#tutorial-hand-cards',
       popover: {
-        title: 'Tangan Kartu Teknik Belajar',
+        title: '3. Kartu Belajar & Tombol Aksi',
         description:
-          'Klik salah satu dari 3 kartu untuk memilihnya. Lihat rincian biaya energi, syarat babak, dan output poinnya di Kotak Detail kanan.',
+          '<strong>Tentukan Aksimu di Setiap Babak:</strong><br>• <strong>3 Kartu Belajar:</strong> Sentuh kartu untuk melihat efeknya dan mengarahkannya ke tugas target.<br>• <strong>Cari Ide Lain [R]:</strong> Acak ulang 3 kartu jika kurang cocok (kuota 2x per hari).<br>• <strong>Tombol Kopi [Istirahat]:</strong> Pulihkan +3 Energi &amp; redakan -2 Stres tanpa kartu.<br>• <strong>Tombol Tengah [Jalankan Aksi]:</strong> Tekan untuk mengeksekusi pilihanmu dan memajukan waktu.',
         side: 'top',
         align: 'center',
       },
     },
     {
-      element: '#tutorial-reroll',
+      element: '#tutorial-edge-dock',
       popover: {
-        title: 'Tombol Cari Ide Lain [R] (2x per Hari)',
+        title: '4. Dokumen & Kontrol Samping',
         description:
-          'Klik untuk mencari 3 ide belajar baru dari tumpukan catatan belajarmu.',
-        side: 'top',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-execute-button',
-      popover: {
-        title: 'Tombol Eksekusi Aksi (Anti-Skip)',
-        description:
-          'Menjalankan kartu atau istirahat yang sudah kamu pilih. Terkunci otomatis saat belum ada aksi yang dipilih.',
-        side: 'top',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-rest-button',
-      popover: {
-        title: 'Tombol Istirahat Sejenak',
-        description:
-          'Pilih aksi istirahat tanpa kartu untuk memulihkan +3 Energi dan mengurangi -2 Stres.',
-        side: 'top',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-dock-dossier',
-      popover: {
-        title: 'Tombol LACI TUGAS [Shortcut: TAB]',
-        description:
-          'Membuka transkrip mata kuliah, proyeksi nilai huruf, serta daftar lengkap tugas untuk ditaruh di meja atau dikumpulkan.',
-        side: 'left',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-dock-deck',
-      popover: {
-        title: 'Tombol KARTU [Shortcut: D]',
-        description:
-          'Melihat sisa kartu di Tumpukan Ide, Sudah Dipakai, Catatan Sekali Pakai, serta Katalog Teknik Belajar dunia nyata.',
-        side: 'left',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-dock-log',
-      popover: {
-        title: 'Tombol CATATAN [Shortcut: L]',
-        description:
-          'Membuka catatan riwayat aksi dan perubahan stat dari babak ke babak.',
-        side: 'left',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-dock-help',
-      popover: {
-        title: 'Tombol BANTUAN [Shortcut: H]',
-        description:
-          'Memutar ulang tur pengingat fungsi tombol-tombol layar ini kapan saja.',
-        side: 'left',
-        align: 'center',
-      },
-    },
-    {
-      element: '#tutorial-dock-pause',
-      popover: {
-        title: 'Tombol JEDA [Shortcut: ESC]',
-        description:
-          'Membuka Menu Jeda untuk mengatur volume audio, membaca buku panduan mekanik, atau mengakhiri semester.',
+          '<strong>Akses Cepat Lembar Akademik &amp; Menu:</strong><br>• <strong>LACI [Tab]:</strong> Lembar nilai matkul, daftar tugas, &amp; ambil tugas ke meja.<br>• <strong>KARTU [D]:</strong> Tinjau isi catatan belajar &amp; ensiklopedia teknik dunia nyata.<br>• <strong>CATATAN [L]:</strong> Riwayat aktivitas belajar semester ini.<br>• <strong>BANTUAN [H]:</strong> Putar ulang panduan cepat 4 langkah ini.<br>• <strong>JEDA [Esc]:</strong> Pengaturan audio, panduan, atau keluar ke menu utama.',
         side: 'left',
         align: 'center',
       },

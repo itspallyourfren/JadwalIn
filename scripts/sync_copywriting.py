@@ -12,6 +12,9 @@ import subprocess
 import openpyxl
 import csv
 
+if sys.stdout.encoding != 'utf-8':
+    sys.stdout.reconfigure(encoding='utf-8')
+
 SPREADSHEET_ID = '198cRraKuem-Q7-Ez2s6QnAg0jLqjTjWHc_UpwtU1qzo'
 GSHEETS_CLI = r'C:\Users\itspallyourfren\.gemini\antigravity\plugin_data\gsheets\bin\gsheets-986250228.exe'
 REPO_DIR = r'd:\JadwalIn'
@@ -35,6 +38,8 @@ SHEETS = [
     '13_ENDING_RAPOR_MAPS15',
     '14_SISTEM_MODAL_LOG',
     '15_GLOSARIUM_MEKANIK',
+    '16_STORY_VISUAL_NOVEL',
+    '17_PANDUAN_PROMPT_AI_STORY',
 ]
 
 def export_xlsx_to_csvs(xlsx_file):

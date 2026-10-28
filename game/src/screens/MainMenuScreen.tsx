@@ -1,6 +1,6 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState } from 'react';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -17,6 +17,7 @@ interface MainMenuScreenProps {
   onResumeRun: () => void;
   onStartInteractiveTutorial?: () => void;
   onOpenPrototype?: () => void;
+  onOpenStoryPrototype?: () => void;
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -161,6 +162,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
   onStartInteractiveTutorial,
+  onOpenStoryPrototype,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
@@ -376,6 +378,26 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Pojok Bawah Kiri: Tombol Pratinjau Cerita Visual Novel */}
+      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click');
+            onOpenStoryPrototype?.();
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title="Buka Pratinjau Cerita Visual Novel"
+        >
+          <BookOpen size={16} className="text-[#B45309]" />
+          <span>Pratinjau Cerita VN</span>
+          <span className="text-[10px] font-black text-[#FAF6EE] bg-[#3D2614] px-1.5 py-0.5 rounded uppercase">
+            Uji Coba
+          </span>
+        </button>
       </div>
 
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}

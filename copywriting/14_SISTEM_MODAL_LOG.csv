@@ -2,41 +2,41 @@
 Dokumen inventaris seluruh copywriting in-game untuk pemain. Silakan tulis revisi pada kolom 'Usulan Revisi Copywriter' dan ubah status revisi.,,,,,,,,
 No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan Ditampilkan,Teks In-Game Asli (Saat Ini),Usulan Revisi Copywriter,Status Revisi,Catatan & Tone of Voice
 "▶ Menu Jeda, Audio, Modal Sistem, Notifikasi & Format Log Aksi",,,,,,,,
-1,Menu Jeda,PAUSE-TITLE,Judul Menu Jeda,Layar jeda saat tekan ESC,PERMAINAN DIJEDA · MENU JEDA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-2,Menu Jeda,PAUSE-DESC,Keterangan Jeda,Di bawah judul menu jeda,Tekan ESC atau pilih opsi di bawah untuk melanjutkan.,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-3,Menu Jeda,PAUSE-BTN-RESUME,Tombol Lanjutkan,Opsi pertama menu jeda,LANJUTKAN PERMAINAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-4,Menu Jeda,PAUSE-BTN-AUDIO,Tombol Pengaturan Suara,Opsi kedua menu jeda,PENGATURAN SUARA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-5,Menu Jeda,PAUSE-BTN-TUTORIAL,Tombol Panduan Mekanik,Opsi ketiga menu jeda,PANDUAN MEKANIK,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-6,Menu Jeda,PAUSE-BTN-SURRENDER,Tombol Menyerah,Opsi keempat menu jeda,MENYERAH & AKHIRI RUN (DO),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-7,Menu Jeda,PAUSE-BTN-QUIT,Tombol Keluar Menu,Opsi kelima menu jeda,KELUAR KE MENU UTAMA,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-8,Pengaturan Suara,AUDIO-TITLE,Header Pengaturan,Modal audio & suasana,PENGATURAN SUARA & SUASANA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-9,Pengaturan Suara,AUDIO-VOL-MASTER,Volume Master,Slider volume keseluruhan,VOLUME MASTER: {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-10,Pengaturan Suara,AUDIO-VOL-BGM,Volume Musik Latar,Slider BGM,MUSIK LATAR (BGM): {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-11,Pengaturan Suara,AUDIO-VOL-SFX,Volume Efek Suara,Slider SFX,EFEK SUARA (SFX): {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-12,Pengaturan Suara,AUDIO-PRESET-LABEL,Preset Suasana Belajar,Pilihan suasana audio latar,SUASANA BELAJAR (AMBIENCE),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-13,Pengaturan Suara,AUDIO-PRESET-1,Preset 1: Lo-Fi,Pilihan preset ambience,Lo-Fi Cozy Study,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-14,Pengaturan Suara,AUDIO-PRESET-2,Preset 2: Kafe,Pilihan preset ambience,Kafe Kampus Ramai,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-15,Pengaturan Suara,AUDIO-PRESET-3,Preset 3: Hujan,Pilihan preset ambience,Hujan & Perpustakaan,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-16,Pengaturan Suara,AUDIO-PRESET-4,Preset 4: Malam,Pilihan preset ambience,Hening Malam Kamar Kos,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-17,Pengaturan Suara,AUDIO-DUCKING-LABEL,Focus Ducking,Fitur peredam audio saat fokus,FOCUS DUCKING: Redam BGM otomatis saat fokus berpikir mengeksekusi kartu teknik,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-18,Modal Kumpul Tugas,TURNIN-TITLE-READY,Header Kumpul Tuntas,Muncul saat konfirmasi tugas selesai,Konfirmasi Pengumpulan Tugas,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-19,Modal Kumpul Tugas,TURNIN-TITLE-CLUTCH,Header Kumpul Clutch,Muncul saat konfirmasi skripsi 85%,Konfirmasi Aturan 85% (Kumpul Nekat Skripsi),Konfirmasi Aturan 85% (Kumpul Nekat Skripsi),Approved (Sudah Diupdate ke Game),Teks asli sudah natural & komunikatif
-20,Modal Kumpul Tugas,TURNIN-TITLE-INVALID,Header Kumpul Dini / Belum,Muncul jika dipaksa kumpul belum beres,Peringatan: Kumpulkan Belum Selesai?,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-21,Modal Kumpul Tugas,TURNIN-BTN-CONFIRM,Tombol Serahkan Tugas,Tombol konfirmasi di modal,Kumpulkan Sekarang!,Kumpulkan Sekarang!,Approved (Sudah Diupdate ke Game),Bahasa mahasiswa komunikatif & ramah non-gamer
-22,Notifikasi Tugas Siap,READY-POPUP-TITLE,Notifikasi Tugas Siap,Popup mengambang pojok kanan atas,TUGAS SIAP DIKUMPULKAN · {isClutch ? '★ 85% Clutch' : '✓ Target Selesai'},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-23,Notifikasi Tugas Siap,READY-POPUP-BTN,Tombol Kumpul Instan,Tombol di popup,KUMPULKAN SEKARANG ({secondsLeft}s),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-24,Notifikasi Tugas Masuk,ARRIVAL-TITLE,Header Tugas Diberikan Dosen,Muncul saat ada tugas baru tiba,TUGAS BARU DIBERIKAN DOSEN · SKALA {task.scale},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-25,Arrival Notification,ARRIVAL-DESC,Keterangan Tugas Masuk,Di bawah spesifikasi tugas,Tugas baru otomatis dimasukkan ke dalam daftar tugas aktif semestermu.,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-26,Arrival Notification,ARRIVAL-BTN,Tombol Terima Tugas,Tombol tutup notifikasi,TERIMA PENUGASAN DOSEN,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-27,Draft Kartu Siklus,DRAFT-TITLE,Header Draft Kartu,"Muncul tiap hari genap (H-2, 4, 6...)",EVALUASI SIKLUS GENAP · DRAFT KARTU · PILIH 1 TEKNIK BELAJAR BARU,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-28,Draft Kartu Siklus,DRAFT-DESC,Keterangan Draft Kartu,Di bawah judul draft,Perkuat rotasi deck teknikmu untuk menghadapi babak-babak mendatang.,,Tetap (Sesuai Asli),Pembersihan jargon teknis gaming ke bahasa mahasiswa
-29,Draft Kartu Siklus,DRAFT-SKIP-BTN,Tombol Lewati Draft,Tombol bawah opsi kartu,LEWATI (TIDAK MENGAMBIL KARTU),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-30,Deck Thinning Modal,THINNING-TITLE,Header Thinning Kartu,"Muncul akhir chapter (H-4, 8, 12)",TRANSISI CHAPTER · DECK THINNING · BUANG 1 KARTU DARI DECK (MAKSIMAL 1X PER CHAPTER),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-31,Deck Thinning Modal,THINNING-DESC,Keterangan Thinning,Di bawah judul thinning,Pilih 1 kartu terlemah yang ingin kamu buang permanen dari deck agar rotasi kartu teknikmu semakin tajam.,,Tetap (Sesuai Asli),Pembersihan jargon teknis gaming ke bahasa mahasiswa
-32,Deck Thinning Modal,THINNING-SKIP-BTN,Tombol Lewati Thinning,Tombol bawah pilihan,SIMPAN SELURUH KARTU (LEWATI THINNING),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-33,Buku Log Aksi,LOG-CARD-TEMPLATE,Log Mainkan Kartu,Catatan riwayat aksi kartu,"Mainkan: {tek.name} · Menerapkan {tek.name} pada tugas {taskName} (+{prog} Progres, +{und} Paham)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-34,Buku Log Aksi,LOG-REST-TEMPLATE,Log Istirahat,Catatan riwayat aksi istirahat,"Istirahat: {rest.name} · {rest.description} (+{energy} Energi, {joy} Joy, {stress} Stres)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-35,Buku Log Aksi,LOG-LECTURE-ATTEND,Log Hadir Kuliah,Catatan riwayat hadir kelas,"Hadir Kuliah: {course} · Hadir perkuliahan tatap muka (+15 Paham, -3 Energi, -2 Joy, +1 Stres)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-36,Buku Log Aksi,LOG-LECTURE-SKIP,Log Bolos Kuliah,Catatan riwayat bolos kelas,"Bolos Kuliah: {course} · Membolos sesi kuliah ({absenceCount}/1 batas toleransi, +2 Joy)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-37,Buku Log Aksi,LOG-NIGHT-TEMPLATE,Log Ganti Hari (Malam),Catatan transisi malam ke pagi,Transisi Hari: Hari {cycle} ➔ Hari {nextCycle} · Pemulihan stamina tidur malam & evaluasi beban harian.,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-38,Buku Log Aksi,LOG-EVENT-TEMPLATE,Log Event Kampus,Catatan dilema kampus,Event Kampus: {eventTitle} · Pilihan: '{choiceText}',,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+1.0,Menu Jeda,PAUSE-TITLE,Judul Menu Jeda,Layar jeda saat tekan ESC,PERMAINAN DIJEDA · MENU JEDA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+2.0,Menu Jeda,PAUSE-DESC,Keterangan Jeda,Di bawah judul menu jeda,Tekan ESC atau pilih opsi di bawah untuk melanjutkan.,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+3.0,Menu Jeda,PAUSE-BTN-RESUME,Tombol Lanjutkan,Opsi pertama menu jeda,LANJUTKAN PERMAINAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+4.0,Menu Jeda,PAUSE-BTN-AUDIO,Tombol Pengaturan Suara,Opsi kedua menu jeda,PENGATURAN SUARA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+5.0,Menu Jeda,PAUSE-BTN-TUTORIAL,Tombol Panduan Mekanik,Opsi ketiga menu jeda,PANDUAN MEKANIK,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+6.0,Menu Jeda,PAUSE-BTN-SURRENDER,Tombol Menyerah,Opsi keempat menu jeda,MENYERAH & AKHIRI RUN (DO),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+7.0,Menu Jeda,PAUSE-BTN-QUIT,Tombol Keluar Menu,Opsi kelima menu jeda,KELUAR KE MENU UTAMA,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+8.0,Pengaturan Suara,AUDIO-TITLE,Header Pengaturan,Modal audio & suasana,PENGATURAN SUARA & SUASANA,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+9.0,Pengaturan Suara,AUDIO-VOL-MASTER,Volume Master,Slider volume keseluruhan,VOLUME MASTER: {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+10.0,Pengaturan Suara,AUDIO-VOL-BGM,Volume Musik Latar,Slider BGM,MUSIK LATAR (BGM): {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+11.0,Pengaturan Suara,AUDIO-VOL-SFX,Volume Efek Suara,Slider SFX,EFEK SUARA (SFX): {val}%,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+12.0,Pengaturan Suara,AUDIO-PRESET-LABEL,Preset Suasana Belajar,Pilihan suasana audio latar,SUASANA BELAJAR (AMBIENCE),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+13.0,Pengaturan Suara,AUDIO-PRESET-1,Preset 1: Lo-Fi,Pilihan preset ambience,Lo-Fi Cozy Study,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+14.0,Pengaturan Suara,AUDIO-PRESET-2,Preset 2: Kafe,Pilihan preset ambience,Kafe Kampus Ramai,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+15.0,Pengaturan Suara,AUDIO-PRESET-3,Preset 3: Hujan,Pilihan preset ambience,Hujan & Perpustakaan,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+16.0,Pengaturan Suara,AUDIO-PRESET-4,Preset 4: Malam,Pilihan preset ambience,Hening Malam Kamar Kos,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+17.0,Pengaturan Suara,AUDIO-DUCKING-LABEL,Focus Ducking,Fitur peredam audio saat fokus,FOCUS DUCKING: Redam BGM otomatis saat fokus berpikir mengeksekusi kartu teknik,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+18.0,Modal Kumpul Tugas,TURNIN-TITLE-READY,Header Kumpul Tuntas,Muncul saat konfirmasi tugas selesai,Konfirmasi Pengumpulan Tugas,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+19.0,Modal Kumpul Tugas,TURNIN-TITLE-CLUTCH,Header Kumpul Clutch,Muncul saat konfirmasi skripsi 85%,Konfirmasi Aturan 85% (Kumpul Nekat Skripsi),Konfirmasi Aturan 85% (Kumpul Nekat Skripsi),Approved (Sudah Diupdate ke Game),Teks asli sudah natural & komunikatif
+20.0,Modal Kumpul Tugas,TURNIN-TITLE-INVALID,Header Kumpul Dini / Belum,Muncul jika dipaksa kumpul belum beres,Peringatan: Kumpulkan Belum Selesai?,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+21.0,Modal Kumpul Tugas,TURNIN-BTN-CONFIRM,Tombol Serahkan Tugas,Tombol konfirmasi di modal,Kumpulkan Sekarang!,Kumpulkan Sekarang!,Approved (Sudah Diupdate ke Game),Bahasa mahasiswa komunikatif & ramah non-gamer
+22.0,Notifikasi Tugas Siap,READY-POPUP-TITLE,Notifikasi Tugas Siap,Popup mengambang pojok kanan atas,TUGAS SIAP DIKUMPULKAN · {isClutch ? '★ 85% Clutch' : '✓ Target Selesai'},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+23.0,Notifikasi Tugas Siap,READY-POPUP-BTN,Tombol Kumpul Instan,Tombol di popup,KUMPULKAN SEKARANG ({secondsLeft}s),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+24.0,Notifikasi Tugas Masuk,ARRIVAL-TITLE,Header Tugas Diberikan Dosen,Muncul saat ada tugas baru tiba,TUGAS BARU DIBERIKAN DOSEN · SKALA {task.scale},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+25.0,Arrival Notification,ARRIVAL-DESC,Keterangan Tugas Masuk,Di bawah spesifikasi tugas,Tugas baru otomatis dimasukkan ke dalam daftar tugas aktif semestermu.,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+26.0,Arrival Notification,ARRIVAL-BTN,Tombol Terima Tugas,Tombol tutup notifikasi,TERIMA PENUGASAN DOSEN,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+27.0,Draft Kartu Siklus,DRAFT-TITLE,Header Draft Kartu,"Muncul tiap hari genap (H-2, 4, 6...)",EVALUASI SIKLUS GENAP · DRAFT KARTU · PILIH 1 TEKNIK BELAJAR BARU,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+28.0,Draft Kartu Siklus,DRAFT-DESC,Keterangan Draft Kartu,Di bawah judul draft,Perkuat rotasi deck teknikmu untuk menghadapi babak-babak mendatang.,,Tetap (Sesuai Asli),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+29.0,Draft Kartu Siklus,DRAFT-SKIP-BTN,Tombol Lewati Draft,Tombol bawah opsi kartu,LEWATI (TIDAK MENGAMBIL KARTU),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+30.0,Deck Thinning Modal,THINNING-TITLE,Header Thinning Kartu,"Muncul akhir chapter (H-4, 8, 12)",TRANSISI CHAPTER · DECK THINNING · BUANG 1 KARTU DARI DECK (MAKSIMAL 1X PER CHAPTER),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+31.0,Deck Thinning Modal,THINNING-DESC,Keterangan Thinning,Di bawah judul thinning,Pilih 1 kartu terlemah yang ingin kamu buang permanen dari deck agar rotasi kartu teknikmu semakin tajam.,,Tetap (Sesuai Asli),Pembersihan jargon teknis gaming ke bahasa mahasiswa
+32.0,Deck Thinning Modal,THINNING-SKIP-BTN,Tombol Lewati Thinning,Tombol bawah pilihan,SIMPAN SELURUH KARTU (LEWATI THINNING),,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+33.0,Buku Log Aksi,LOG-CARD-TEMPLATE,Log Mainkan Kartu,Catatan riwayat aksi kartu,"Mainkan: {tek.name} · Menerapkan {tek.name} pada tugas {taskName} (+{prog} Progres, +{und} Paham)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+34.0,Buku Log Aksi,LOG-REST-TEMPLATE,Log Istirahat,Catatan riwayat aksi istirahat,"Istirahat: {rest.name} · {rest.description} (+{energy} Energi, {joy} Joy, {stress} Stres)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+35.0,Buku Log Aksi,LOG-LECTURE-ATTEND,Log Hadir Kuliah,Catatan riwayat hadir kelas,"Hadir Kuliah: {course} · Hadir perkuliahan tatap muka (+15 Paham, -3 Energi, -2 Joy, +1 Stres)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+36.0,Buku Log Aksi,LOG-LECTURE-SKIP,Log Bolos Kuliah,Catatan riwayat bolos kelas,"Bolos Kuliah: {course} · Membolos sesi kuliah ({absenceCount}/1 batas toleransi, +2 Joy)",,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+37.0,Buku Log Aksi,LOG-NIGHT-TEMPLATE,Log Ganti Hari (Malam),Catatan transisi malam ke pagi,Transisi Hari: Hari {cycle} ➔ Hari {nextCycle} · Pemulihan stamina tidur malam & evaluasi beban harian.,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+38.0,Buku Log Aksi,LOG-EVENT-TEMPLATE,Log Event Kampus,Catatan dilema kampus,Event Kampus: {eventTitle} · Pilihan: '{choiceText}',,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif

@@ -39,6 +39,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   const hasAnyActionAvailable = hasPlayableCard || canRest;
 
   // Execution is allowed if player selected an action, OR emergency skip if no actions are available
+  const isActionPickPending = !hasSelectedAction && hasAnyActionAvailable;
   const isEmergencySkip = !hasSelectedAction && !hasAnyActionAvailable;
   const canExecute = hasSelectedAction || isEmergencySkip;
 

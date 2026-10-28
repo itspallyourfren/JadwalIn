@@ -30,9 +30,9 @@ d:\JadwalIn\
 Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
 
 ## Batas Ukuran & Prinsip YAGNI
-- File kode: **maksimal 500 baris** (termasuk import). JSON data dikecualikan.
-- **Hindari Over-Splitting:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul. Batas 500 baris adalah *hard ceiling*, bukan target yang harus dicapai.
-- Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 500 baris.
+- File kode: **maksimal 750 baris** (termasuk import). Batasan ini **hanya berlaku untuk file codingan** (TypeScript/TSX/CSS). File data non-kode (JSON), file khusus copywriting/narasi teks, dan dokumentasi dikecualikan.
+- **Hindari Over-Splitting:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul (karena kompleksitas game berkembang dan membutuhkan baris lebih). Batas 750 baris adalah *hard ceiling*, bukan target yang harus dicapai.
+- Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 750 baris.
 - Fungsi: tulis fungsi yang ramping, langsung menyelesaikan masalah (early return / guard clauses), tanpa membungkus logika standar platform.
 
 ## Lapisan & Arah Dependensi

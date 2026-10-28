@@ -350,3 +350,27 @@ export type RealWorldTechnique = {
   practicalApplication: string
   gameplayContext: string
 }
+
+export type StoryCategory =
+  | 'Prologue'
+  | 'Chapter_Transition'
+  | 'Ending_Universal'
+  | 'Ending_Epilogue'
+
+export type StorySpritePosition = 'Kiri' | 'Kanan' | 'Tengah' | 'None'
+export type StorySpriteExpression = 'Biasa' | 'Senang' | 'Panik' | 'Lelah' | 'Fokus'
+
+export type StoryDialogueLine = {
+  Story_Id: string
+  Kategori: StoryCategory
+  Character_Id: CharacterId | 'ALL'
+  Chapter: string
+  Kondisi_Pemicu: string
+  Urutan_Dialog: number
+  Nama_Pembicara: string
+  Posisi_Sprite: StorySpritePosition
+  Ekspresi_Sprite: StorySpriteExpression
+  Teks_Dialog: string
+  Catatan_Konteks: string
+}
+

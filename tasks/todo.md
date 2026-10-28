@@ -41,6 +41,8 @@
 - [x] 4.4 Buat `src/screens/AcademicSidebar.tsx` (PG-04: Drawer 300ms, Shared Pool gauge, tugas countdown bar, drop & 85% rule)
 - [x] 4.5 Buat `src/screens/CardDraftModal.tsx` (PG-05: Drafting kartu baru di cycle genap)
 - [x] 4.6 Buat `src/screens/DeckThinningModal.tsx` (PG-06: Deck management & thinning 1 kartu per chapter)
+- [x] 4.6.1 Refactor PG-06 Deck Thinning ke Album Grid Penuh (Master View 4-kolom) + Slide-Over Side Sheet Detail & 2-step confirmation
+- [x] 4.6.2 Implementasi PG-06 Deck Thinning Full Grid Album + Pop-up Detail Split Kiri-Kanan (2x Click Confirm) + Dialog Konfirmasi Lewati
 - [x] 4.7 Buat `src/screens/CampusEventModal.tsx` (PG-07: Dialog dilema kampus 10 event EVT_01..10 Opsi A vs B)
 - [x] 4.8 Buat `src/screens/LectureBanner.tsx` (PG-08: Transisi sesi kuliah pasif off-cycle)
 - [x] 4.9 Buat `src/screens/AudioSettingsModal.tsx` (PG-09: Modal pengaturan suara & preset suasana)

@@ -130,7 +130,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: `Kepala terasa mau pecah karena stres maksimal selama ${burnoutStreak + 1} babak berturut-turut. Jika dibiarkan sampai 3 babak, tubuhmu bakal tumbang dan terpaksa cuti kuliah. Segera ambil waktu istirahat atau kurangi beban stres!`,
         type: 'DEBUFF' as const,
         icon: AlertTriangle,
-        colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
       },
     });
   }
@@ -145,7 +145,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: `Kamu merasa hampa dan kehilangan motivasi selama ${apathyStreak + 1} babak berturut-turut. Jika dibiarkan sampai 4 babak, kamu bakal menyerah dan putus kuliah. Luangkan waktu untuk bersantai atau lakukan hal yang kamu sukai!`,
         type: 'DEBUFF' as const,
         icon: AlertOctagon,
-        colorClass: 'text-rose-900 border-rose-500 bg-rose-100 animate-pulse',
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
       },
     });
   }
@@ -202,11 +202,14 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
               </span>
             )}
 
-            {/* Flat Paper Popover Tooltip */}
+            {/* Flat Paper Popover Tooltip (Muncul ke Bawah Drop-down, 100% Solid & Bebas Terpotong) */}
             {hoveredKey === item.key && (
-              <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 z-50 w-80 pointer-events-none text-left select-none">
-                <div className="w-full bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2 shadow-sm">
-                  <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5">
+              <div className="absolute top-full mt-3 left-0 z-[100] w-84 pointer-events-none text-left select-none drop-shadow-xl">
+                <div className="w-full bg-[#FAF6EE] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2 shadow-xl relative">
+                  {/* Panah Indikator ke Atas */}
+                  <div className="absolute -top-1.5 left-3.5 w-3 h-3 bg-[#FAF6EE] border-t-2 border-l-2 border-[var(--color-coffee-roast)] rotate-45" />
+
+                  <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5 relative z-10">
                     <span className="font-black text-sm text-[var(--color-ink)]">
                       {item.meta.title}
                     </span>
@@ -217,10 +220,10 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
                           : 'bg-rose-100 border border-rose-300 text-rose-800'
                       }`}
                     >
-                      {item.meta.type}
+                      {item.meta.type === 'BUFF' ? 'POSITIF' : 'NEGATIF'}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--color-ink-muted)] font-medium leading-relaxed">
+                  <p className="text-xs text-[var(--color-ink)] font-semibold leading-relaxed relative z-10">
                     {item.meta.desc}
                   </p>
                 </div>

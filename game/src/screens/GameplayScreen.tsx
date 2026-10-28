@@ -1,12 +1,14 @@
 // src/screens/GameplayScreen.tsx - PG-03 Core Gameplay Focused Study Desk HUD with Crystal Glass UI
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CardFan } from '../components/CardFan';
 import { CardInspectorPanel } from '../components/CardInspectorPanel';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
 import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
+import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
@@ -40,7 +42,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [isPauseOpen, setPauseOpen] = useState(false);
-  const [isHelpOpen, setHelpOpen] = useState(false);
   const [isDraftOpen, setDraftOpen] = useState(false);
   const [isThinningOpen, setThinningOpen] = useState(false);
   const [isDeckOpen, setDeckOpen] = useState(false);
@@ -53,10 +54,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
+  const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
+  const [interludeMessage, setInterludeMessage] = useState<string | null>(null);
 
-  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isHelpOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
+  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
-    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isHelpOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
+    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
@@ -121,7 +124,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         }
         if (hoveredCardId !== null) { setHoveredCardId(null); return; }
         if (s.isSidebarOpen) return setSidebarOpen(false);
-        if (s.isHelpOpen) return setHelpOpen(false);
         if (s.isDeckOpen) return setDeckOpen(false);
         if (s.isLogOpen) return setLogOpen(false);
         if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
@@ -130,7 +132,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       }
       if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDeckInitialTab('ALL'); setDeckOpen((v) => !v); }
       if (e.key === 'l' || e.key === 'L') { e.preventDefault(); setLogOpen((v) => !v); }
-      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); setHelpOpen((v) => !v); }
+      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); startGameplayHelpTour(); }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -153,7 +155,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
-    isSidebarOpen || isPauseOpen || isHelpOpen || isDraftOpen || isThinningOpen ||
+    isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
     run?.pendingTaskArrival
@@ -179,7 +181,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleTurnInClick = useCallback((task: TaskRunState) => { setHoveredCardId(null); setTurnInTaskTarget(task); }, []);
   const handleOpenDeck = useCallback(() => { setHoveredCardId(null); setDeckInitialTab('ALL'); setDeckOpen(true); }, []);
   const handleOpenLog = useCallback(() => { setHoveredCardId(null); setLogOpen(true); }, []);
-  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); setHelpOpen(true); }, []);
+  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(); }, []);
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
@@ -257,6 +259,38 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
   };
+
+  // Lecture sequential transition handler (450ms interlude gap)
+  const handleLectureWithInterlude = useCallback((attended: boolean) => {
+    if (!run) return;
+    const currentCourse = run.scheduledLectureCourse || 'Kuliah';
+    const currentPhase = run.phase;
+
+    // 1. Trigger exit animation on modal immediately
+    setIsLectureTransitioning(true);
+
+    // 2. Trigger floating notification if attended
+    if (attended) {
+      const bonusPemahaman = run.characterId === 'CHR-03' ? 25 : 20;
+      triggerFloatingNotification([
+        { text: `+${bonusPemahaman} Pemahaman`, type: 'gain' },
+        { text: '-3 Energi', type: 'loss' },
+        { text: '+1 Stres', type: 'stress' },
+      ]);
+      setInterludeMessage(`✓ Sesi Kuliah ${currentCourse} (${currentPhase}) selesai dihadiri!`);
+    } else {
+      setInterludeMessage(`Titip absen untuk sesi ${currentCourse} (${currentPhase}).`);
+    }
+
+    // 3. Dispatch store action to record attendance & advance phase
+    handleLecture(attended);
+
+    // 4. Interlude desk pause (450ms) before allowing next sequential modal to mount
+    setTimeout(() => {
+      setIsLectureTransitioning(false);
+      setTimeout(() => setInterludeMessage(null), 2200);
+    }, 450);
+  }, [run, handleLecture]);
 
   const handleExecute = useCallback(() => {
     const s = stateRef.current;
@@ -414,12 +448,39 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         <CrystalEdgeDock id="tutorial-edge-dock" onOpenDossier={handleOpenSidebar} onOpenDeck={handleOpenDeck} onOpenLog={handleOpenLog} onOpenHelp={handleOpenHelp} onOpenPause={handleOpenPause} />
       </div>
 
-      {/* 6. Lecture Pop-up if Active */}
-      {run.lectureActive && (
-        <div id="tutorial-lecture">
-          <LectureSlot onAttend={() => handleLecture(true)} onSkip={() => handleLecture(false)} absenceCount={run.absenceCount} courseName={run.scheduledLectureCourse} />
-        </div>
-      )}
+      {/* 6. Lecture Pop-up if Active (Wrapped with AnimatePresence & Unique Session Key) */}
+      <AnimatePresence mode="wait">
+        {run.lectureActive && !isLectureTransitioning && (
+          <div
+            id="tutorial-lecture"
+            key={`lecture-slot-${run.cycle}-${run.phase}-${run.scheduledLectureCourse}`}
+          >
+            <LectureSlot
+              onAttend={() => handleLectureWithInterlude(true)}
+              onSkip={() => handleLectureWithInterlude(false)}
+              absenceCount={run.absenceCount}
+              courseName={run.scheduledLectureCourse}
+              phase={run.phase}
+            />
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Interlude Toast Banner across sequential lectures / phase advances */}
+      <AnimatePresence>
+        {interludeMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-[115] px-6 py-2.5 bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-black text-[var(--color-coffee-roast)] tracking-wide pointer-events-none"
+          >
+            <GraduationCap size={18} className="text-[var(--color-coffee-umber)]" />
+            <span>{interludeMessage}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Floating Action Numbers & Status FX */}
       <FloatingNumbersFx
@@ -437,8 +498,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         isPauseOpen={isPauseOpen}
         onResumePause={() => setPauseOpen(false)}
         onQuit={onQuit}
-        isHelpOpen={isHelpOpen}
-        onCloseHelp={() => setHelpOpen(false)}
         isDraftOpen={isDraftOpen}
         onCloseDraft={handleCloseDraft}
         isThinningOpen={isThinningOpen}

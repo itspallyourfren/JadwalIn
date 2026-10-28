@@ -10,6 +10,7 @@ interface LectureSlotProps {
   onSkip: () => void;
   absenceCount: number;
   courseName?: string | null;
+  phase?: string;
 }
 
 export const LectureSlot: React.FC<LectureSlotProps> = ({
@@ -17,7 +18,23 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
   onSkip,
   absenceCount,
   courseName,
+  phase,
 }) => {
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+
+  const handleAttendClick = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    soundManager.playSfx('success');
+    onAttend();
+  };
+
+  const handleSkipClick = () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    soundManager.playSfx('rest');
+    onSkip();
+  };
   return (
     <ModalBackdrop zIndex="z-[110]">
       <motion.div
@@ -41,7 +58,9 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div className="absolute top-4 left-5 right-5 flex items-center justify-between">
             <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-cream)] border border-[var(--color-coffee-roast)] text-[var(--color-ink)] font-black text-xs flex items-center gap-2">
               <GraduationCap size={16} className="text-[var(--color-coffee-roast)]" />
-              {courseName ? `KULIAH: ${courseName.toUpperCase()}` : 'JADWAL KULIAH WAJIB'}
+              {courseName
+                ? `KULIAH${phase ? ` BABAK ${phase.toUpperCase()}` : ''}: ${courseName.toUpperCase()}`
+                : 'JADWAL KULIAH WAJIB'}
             </span>
             <span
               className={`px-3.5 py-1.5 rounded-lg text-xs font-black border ${
@@ -57,7 +76,9 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           {/* Classroom Title Info */}
           <div className="absolute bottom-4 left-5 right-5">
             <h3 className="text-2xl font-black text-white tracking-tight">
-              {courseName ? `Kuliah Tatap Muka: ${courseName}` : 'Sesi Perkuliahan Tatap Muka'}
+              {courseName
+                ? `Kuliah Tatap Muka: ${courseName}${phase ? ` (${phase})` : ''}`
+                : 'Sesi Perkuliahan Tatap Muka'}
             </h3>
             <p className="text-sm text-[var(--color-peanut-light)] mt-1 font-medium">
               Dosen pengampu sedang membagikan materi esensial di kelas tatap muka.
@@ -82,15 +103,15 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                soundManager.playSfx('success');
-                onAttend();
-              }}
-              className="w-full h-12 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] font-black text-xs text-[var(--color-paper-cream)] tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
+              whileHover={isSubmitting ? {} : { scale: 1.02 }}
+              whileTap={isSubmitting ? {} : { scale: 0.98 }}
+              disabled={isSubmitting}
+              onClick={handleAttendClick}
+              className={`w-full h-12 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] font-black text-xs text-[var(--color-paper-cream)] tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen ${
+                isSubmitting ? 'opacity-70 cursor-wait' : ''
+              }`}
             >
-              <span>MASUK KELAS</span>
+              <span>{isSubmitting ? 'MENYIMAK MATERI...' : 'MASUK KELAS'}</span>
               <Check size={16} className="stroke-[3]" />
             </motion.button>
           </div>
@@ -112,15 +133,15 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                soundManager.playSfx('rest');
-                onSkip();
-              }}
-              className="w-full h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-xs text-rose-800 tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
+              whileHover={isSubmitting ? {} : { scale: 1.02 }}
+              whileTap={isSubmitting ? {} : { scale: 0.98 }}
+              disabled={isSubmitting}
+              onClick={handleSkipClick}
+              className={`w-full h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 font-black text-xs text-rose-800 tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen ${
+                isSubmitting ? 'opacity-70 cursor-wait' : ''
+              }`}
             >
-              <span>TITIP ABSEN / BOLOS</span>
+              <span>{isSubmitting ? 'MEMPROSES ABSEN...' : 'TITIP ABSEN / BOLOS'}</span>
               <X size={16} />
             </motion.button>
           </div>

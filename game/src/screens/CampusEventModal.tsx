@@ -1,7 +1,7 @@
 // src/screens/CampusEventModal.tsx - Anime Visual Novel Story Prompt with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareQuote, CheckCircle2, Sparkles } from 'lucide-react';
+import { MessageSquareQuote, CheckCircle2, Paperclip, Pin } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -103,30 +103,41 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             <MessageSquareQuote size={26} className="text-[var(--color-coffee-umber)]/25 absolute top-4 right-4 pointer-events-none" />
           </div>
 
-          {/* 3. Decision Choices (Two Inner-Monologue Cards) */}
-          <div className="grid grid-cols-2 gap-4 pt-1">
-            {/* OPSI A */}
+          {/* 3. Decision Choices (Two Stylized Notebook Memo Cards) */}
+          <div className="grid grid-cols-2 gap-5 pt-1">
+            {/* OPSI A - Warm Amber Coffee Tone with Tape & Clip */}
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
+              whileHover={{ scale: 1.015, y: -2 }}
+              whileTap={{ scale: 0.985 }}
               onClick={() => handleApplyChoice(event.choiceA)}
               className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4 relative overflow-hidden">
-                {/* Translucent Watermark Letter A at Bottom-Right */}
-                <span className="absolute -bottom-6 -right-2 text-[120px] font-black text-[var(--color-coffee-umber)]/[0.08] pointer-events-none select-none leading-none z-0">
+              <div className="h-full p-5 pt-6 rounded-2xl border-2 border-[var(--color-accent-amber)]/40 hover:border-[var(--color-accent-amber)] bg-[#FAF4EA] transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm">
+                {/* Visual Accessory: Top Washi Tape (Amber Tan) */}
+                <div className="absolute top-0 left-6 w-24 h-3 bg-[#E4C59E]/75 border-b border-[#CFA877]/60 rotate-[-1deg] rounded-b pointer-events-none" />
+
+                {/* Visual Accessory: Metallic Paperclip Top Right */}
+                <div className="absolute -top-1.5 right-6 z-20 text-[var(--color-accent-amber)] pointer-events-none drop-shadow-sm rotate-[12deg]">
+                  <Paperclip size={24} className="stroke-[2.5]" />
+                </div>
+
+                {/* Translucent Watermark Letter A */}
+                <span className="absolute -bottom-7 -right-2 text-[125px] font-black text-[var(--color-accent-amber)]/[0.12] pointer-events-none select-none leading-none z-0">
                   A
                 </span>
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-umber)]/15 pb-2.5">
-                    <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
-                      {event.choiceA.label || event.choiceA.text}
-                    </h3>
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-accent-amber)]/25 pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-amber)] shrink-0" />
+                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                        {event.choiceA.label || event.choiceA.text}
+                      </h3>
+                    </div>
                   </div>
 
                   {event.choiceA.thought && (
-                    <div className="p-4 rounded-xl bg-[var(--color-paper-desk)]/70 border border-[var(--color-coffee-umber)]/15">
+                    <div className="p-4 rounded-xl bg-[#F3E8D7]/80 border border-[var(--color-accent-amber)]/20 shadow-inner">
                       <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceA.thought}"
                       </p>
@@ -134,35 +145,46 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                   )}
                 </div>
 
-                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                  <span>PILIH KEPUTUSAN INI</span>
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-accent-amber)]/25 flex items-center justify-between text-xs font-black text-[var(--color-accent-amber)] group-hover:text-[var(--color-coffee-dark)]">
+                  <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
                   <CheckCircle2 size={16} />
                 </div>
               </div>
             </motion.div>
 
-            {/* OPSI B */}
+            {/* OPSI B - Slate Academic Tan Tone with Pushpin */}
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
+              whileHover={{ scale: 1.015, y: -2 }}
+              whileTap={{ scale: 0.985 }}
               onClick={() => handleApplyChoice(event.choiceB)}
               className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4 relative overflow-hidden">
-                {/* Translucent Watermark Letter B at Bottom-Right */}
-                <span className="absolute -bottom-6 -right-2 text-[120px] font-black text-[var(--color-coffee-umber)]/[0.08] pointer-events-none select-none leading-none z-0">
+              <div className="h-full p-5 pt-6 rounded-2xl border-2 border-[var(--color-coffee-roast)]/35 hover:border-[var(--color-coffee-roast)] bg-[#F5EFE7] transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm">
+                {/* Visual Accessory: Top Washi Tape (Cedar Kraft) */}
+                <div className="absolute top-0 left-6 w-24 h-3 bg-[#D9C7B5]/85 border-b border-[#B8A28E]/60 rotate-[1deg] rounded-b pointer-events-none" />
+
+                {/* Visual Accessory: Pushpin Top Right */}
+                <div className="absolute top-1.5 right-6 z-20 text-[var(--color-leather-cedar)] pointer-events-none drop-shadow-sm rotate-[-15deg]">
+                  <Pin size={20} className="fill-[var(--color-leather-cedar)]" />
+                </div>
+
+                {/* Translucent Watermark Letter B */}
+                <span className="absolute -bottom-7 -right-2 text-[125px] font-black text-[var(--color-coffee-umber)]/[0.12] pointer-events-none select-none leading-none z-0">
                   B
                 </span>
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-umber)]/15 pb-2.5">
-                    <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
-                      {event.choiceB.label || event.choiceB.text}
-                    </h3>
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-roast)]/20 pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-coffee-roast)] shrink-0" />
+                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                        {event.choiceB.label || event.choiceB.text}
+                      </h3>
+                    </div>
                   </div>
 
                   {event.choiceB.thought && (
-                    <div className="p-4 rounded-xl bg-[var(--color-paper-desk)]/70 border border-[var(--color-coffee-umber)]/15">
+                    <div className="p-4 rounded-xl bg-[#E8DDD0]/80 border border-[var(--color-coffee-roast)]/15 shadow-inner">
                       <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceB.thought}"
                       </p>
@@ -170,8 +192,8 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                   )}
                 </div>
 
-                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                  <span>PILIH KEPUTUSAN INI</span>
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-roast)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-leather-cedar)]">
+                  <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
                   <CheckCircle2 size={16} />
                 </div>
               </div>

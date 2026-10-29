@@ -159,11 +159,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               type="text"
               value={codeInput}
               onChange={(e) => handleCodeChange(e.target.value)}
-              placeholder="JI-01-1 (Opsional)"
               maxLength={12}
               className="w-32 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center"
             />
-            {parsedSession ? (
+            {parsedSession && (
               <div className="flex items-center gap-2">
                 <span
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1 ${
@@ -202,14 +201,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   <X size={13} />
                 </button>
               </div>
-            ) : codeInput.trim().length > 0 ? (
-              <span className="text-[10px] font-bold text-[#B91C1C]">
-                Format: JI-03-1 atau JI-03-2
-              </span>
-            ) : (
-              <span className="text-[10px] font-bold text-[#8C6D53]">
-                Mode Reguler
-              </span>
             )}
           </div>
         </div>

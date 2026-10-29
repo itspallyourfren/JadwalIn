@@ -2,7 +2,18 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, BURNOUT_STREAK, PHASES } from '../data/constants'
-import type { ActiveModalType, CampusEventChoice, CharacterId, GameStoreState, Phase, TaskId, TechniqueId } from '../data/types'
+import type {
+  ActiveModalType,
+  CampusEventChoice,
+  CharacterId,
+  GameStoreState,
+  Phase,
+  RunCommitmentPlan,
+  TaskId,
+  TechniqueId,
+  TrainingRunBackup,
+  TrainingSessionState,
+} from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
 import { calcSemesterRemainingBabak, calcMentalBurden, getChapter } from '../engine/formula'
 import { createRng } from '../engine/rng'
@@ -75,6 +86,9 @@ export type GameActions = {
   quitTutorialRun: () => void
   startStoryAction: (storyId: string) => void
   dismissStoryAction: () => void
+  setActiveTrainingSession: (session: TrainingSessionState | null) => void
+  saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
+  restoreRun1Backup: (backup: TrainingRunBackup) => void
 }
 
 export const useGameStore = create<GameStoreState & GameActions>()(
@@ -82,12 +96,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
     (set, get) => ({
       currentRun: null,
       archive: { unlockedEndings: [], completedRuns: [] },
+      trainingArchive: {},
+      activeTrainingSession: null,
       isTutorialMode: false,
       backupRun: null,
 
       initRun: (characterId, seed) => {
         const runSeed = seed ?? (Date.now() ^ Math.floor(Math.random() * 0x1000000))
-        const initialRun = createInitialRunState(characterId, runSeed)
+        const activeSession = get().activeTrainingSession
+        const initialRun = {
+          ...createInitialRunState(characterId, runSeed),
+          trainingSession: activeSession ?? null,
+        }
         set({ currentRun: initialRun })
         get().drawPhaseHand()
         const isFastSkip = isFastSkipEnabled()
@@ -488,6 +508,58 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run) return
         const { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades } = computeRunResolution(run)
         const stateTree = get()
+        const nextTrainingArchive = { ...(stateTree.trainingArchive ?? {}) }
+
+        if (run.trainingSession?.runNumber === 1 && summary.maps15) {
+          const grp = run.trainingSession.groupCode
+          const existingPlan = nextTrainingArchive[grp]?.plan
+          const weakest = [
+            {
+              k: 'initiation' as const,
+              s: summary.maps15.initiation.score,
+              ifC: 'Tugas baru diterima dari dosen',
+              thenA: 'Langsung kerjakan minimal 1 babak di hari yang sama',
+            },
+            {
+              k: 'timeManagement' as const,
+              s: summary.maps15.timeManagement.score,
+              ifC: 'Beban pikiran mendekati batas aman (>= 6)',
+              thenA: 'Pecah tugas dengan Task Chunking atau susun prioritas',
+            },
+            {
+              k: 'focusPersistence' as const,
+              s: summary.maps15.focusPersistence.score,
+              ifC: 'Muncul ajakan nongkrong atau dilema kampus mendadak',
+              thenA: 'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan',
+            },
+          ].sort((a, b) => a.s - b.s)[0]
+
+          const defaultPlan: RunCommitmentPlan = existingPlan ?? {
+            focusDimension: weakest.k,
+            ifCondition: weakest.ifC,
+            thenAction: weakest.thenA,
+            committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
+          }
+
+          summary.commitmentPlan = defaultPlan
+          nextTrainingArchive[grp] = {
+            groupCode: grp,
+            characterId: run.characterId,
+            endingId,
+            finalGpa: gpa,
+            finalScore,
+            finalStress: run.stats.stress,
+            completedTasksCount: summary.completedTasksCount,
+            initiationScore: summary.maps15.initiation.score,
+            timeScore: summary.maps15.timeManagement.score,
+            focusScore: summary.maps15.focusPersistence.score,
+            overallScore: summary.maps15.overallSelfRegulation,
+            archetypeShortCode: summary.maps15.archetype.shortCode,
+            indicators: summary.maps15.indicators,
+            plan: defaultPlan,
+          }
+        }
+
         set({
           currentRun: {
             ...run,
@@ -501,6 +573,59 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           archive: {
             unlockedEndings: Array.from(new Set([...stateTree.archive.unlockedEndings, endingId])),
             completedRuns: [summary, ...stateTree.archive.completedRuns],
+          },
+          trainingArchive: nextTrainingArchive,
+        })
+      },
+
+      setActiveTrainingSession: (session) => set({ activeTrainingSession: session }),
+
+      saveRunCommitmentPlan: (groupCode, plan) => {
+        const stateTree = get()
+        const cleanGroup = groupCode.trim().toUpperCase() || '01'
+        const existingBackup = stateTree.trainingArchive?.[cleanGroup]
+        const nextTrainingArchive = { ...(stateTree.trainingArchive ?? {}) }
+        if (existingBackup) {
+          nextTrainingArchive[cleanGroup] = { ...existingBackup, groupCode: cleanGroup, plan }
+        } else {
+          const latest = stateTree.archive.completedRuns[0]
+          if (latest?.maps15) {
+            nextTrainingArchive[cleanGroup] = {
+              groupCode: cleanGroup,
+              characterId: latest.characterId,
+              endingId: latest.endingId,
+              finalGpa: latest.finalGpa,
+              finalScore: latest.finalScore,
+              finalStress: latest.finalStress ?? 5,
+              completedTasksCount: latest.completedTasksCount,
+              initiationScore: latest.maps15.initiation.score,
+              timeScore: latest.maps15.timeManagement.score,
+              focusScore: latest.maps15.focusPersistence.score,
+              overallScore: latest.maps15.overallSelfRegulation,
+              archetypeShortCode: latest.maps15.archetype.shortCode,
+              indicators: latest.maps15.indicators,
+              plan,
+            }
+          }
+        }
+        const nextCompletedRuns = stateTree.archive.completedRuns.map((r, idx) =>
+          idx === 0 ? { ...r, commitmentPlan: plan } : r
+        )
+        set({
+          trainingArchive: nextTrainingArchive,
+          archive: {
+            ...stateTree.archive,
+            completedRuns: nextCompletedRuns,
+          },
+        })
+      },
+
+      restoreRun1Backup: (backup) => {
+        const stateTree = get()
+        set({
+          trainingArchive: {
+            ...(stateTree.trainingArchive ?? {}),
+            [backup.groupCode]: backup,
           },
         })
       },
@@ -534,25 +659,47 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (get().isTutorialMode) {
           set(finishTutorialState(get()))
         } else {
-          const run = get().currentRun
+          const stateTree = get()
+          const run = stateTree.currentRun
           if (run && (run.gameState === 'STATE_RUN_COMPLETE' || run.gameState === 'STATE_GAME_OVER')) {
-            set({ currentRun: null })
+            const activeSess = stateTree.activeTrainingSession
+            const nextSession =
+              activeSess && activeSess.runNumber === 1
+                ? {
+                    code: `JI-${activeSess.groupCode}-2`,
+                    groupCode: activeSess.groupCode,
+                    runNumber: 2 as const,
+                  }
+                : activeSess
+            set({ currentRun: null, activeTrainingSession: nextSession })
           }
         }
       },
 
       abandonCurrentRun: () => set({ currentRun: null }),
 
-      clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] } }),
+      clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] }, trainingArchive: {} }),
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),
       quitTutorialRun: () => set(finishTutorialState(get())),
     }),
     {
       name: 'jadwalin-run',
+      version: 2,
+      migrate: (persistedState: unknown) => {
+        const s = (persistedState as Partial<GameStoreState>) ?? {}
+        return {
+          currentRun: s.currentRun ?? null,
+          archive: s.archive ?? { unlockedEndings: [], completedRuns: [] },
+          trainingArchive: s.trainingArchive ?? {},
+          activeTrainingSession: s.activeTrainingSession ?? null,
+        }
+      },
       partialize: (state) => ({
         currentRun: state.isTutorialMode ? state.backupRun : state.currentRun,
         archive: state.archive,
+        trainingArchive: state.trainingArchive,
+        activeTrainingSession: state.activeTrainingSession,
       }),
     }
   )

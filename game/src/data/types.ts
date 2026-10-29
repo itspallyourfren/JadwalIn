@@ -177,11 +177,28 @@ export type ActiveRunState = {
   fabianJokiUsed?: boolean
   decisionStartedAt?: number
   activeStoryId?: string | null
+  trainingSession?: TrainingSessionState | null
+}
+
+export type Maps15DimensionKey = 'initiation' | 'timeManagement' | 'focusPersistence'
+
+export type Maps15RegulationLabel = 'Kuat' | 'Berkembang' | 'Perlu Dilatih'
+
+export type Maps15IndicatorRatios = {
+  startPosition: number
+  lateStartRate: number
+  neverStartedRate: number
+  deadlineClustering: number
+  missedRate: number
+  overloadNightRate: number
+  switchRate: number
+  abandonRate: number
+  distractionRate: number
 }
 
 export type Maps15DimensionScore = {
   score: number // 0 - 100 (semakin tinggi = regulasi diri semakin baik)
-  label: 'Ruang Pengembangan Diri' | 'Stabil & Adaptif' | 'Manajemen Diri Paripurna'
+  label: Maps15RegulationLabel
   primaryFact: string
   secondaryFact: string
 }
@@ -213,6 +230,7 @@ export type Maps15Evaluation = {
   timeManagement: Maps15DimensionScore
   focusPersistence: Maps15DimensionScore
   overallSelfRegulation: number
+  indicators: Maps15IndicatorRatios
   latency: DecisionLatencyMetrics
   actionCounts: { card: number; rest: number; lecture: number }
   topCards: Array<{ id: TechniqueId; count: number }>
@@ -221,15 +239,49 @@ export type Maps15Evaluation = {
   archetype: ProcrastinationArchetype
 }
 
+export type TrainingSessionState = {
+  code: string
+  groupCode: string
+  runNumber: 1 | 2
+}
+
+export type RunCommitmentPlan = {
+  focusDimension: Maps15DimensionKey
+  ifCondition: string
+  thenAction: string
+  committedCardIds: TechniqueId[]
+}
+
+export type TrainingRunBackup = {
+  groupCode: string
+  characterId: CharacterId
+  endingId: EndingId
+  finalGpa: number
+  finalScore: number
+  finalStress: number
+  completedTasksCount: number
+  initiationScore: number
+  timeScore: number
+  focusScore: number
+  overallScore: number
+  archetypeShortCode: 'STRATEGIC' | 'HESITANT' | 'DEADLINER' | 'SWAPPER'
+  indicators: Maps15IndicatorRatios
+  plan?: RunCommitmentPlan
+}
+
 export type RunSummary = {
   runId: string
   characterId: CharacterId
   endingId: EndingId
   finalGpa: number
   finalScore: number
+  finalStress?: number
   completedTasksCount: number
   date: string
   maps15?: Maps15Evaluation
+  trainingGroupCode?: string
+  trainingRunNumber?: 1 | 2
+  commitmentPlan?: RunCommitmentPlan
 }
 
 export type GameStoreState = {
@@ -238,6 +290,8 @@ export type GameStoreState = {
     unlockedEndings: EndingId[]
     completedRuns: RunSummary[]
   }
+  trainingArchive: Record<string, TrainingRunBackup>
+  activeTrainingSession: TrainingSessionState | null
   isTutorialMode: boolean
   backupRun: ActiveRunState | null
 }

@@ -64,7 +64,30 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
       expect(typeof c.progress).toBe('number')
       expect(typeof c.understanding).toBe('number')
       expect(c.energy).toBeLessThanOrEqual(0)
+      expect(c.specialEffect.trim().length).toBeGreaterThan(0)
+      expect(c.description.trim().length).toBeGreaterThan(0)
     })
+  })
+
+  it('verifies that specialEffect texts strictly reflect actual engine mechanics and stat math', () => {
+    const tek17 = teknikJson.find((c) => c.id === 'TEK_17')
+    expect(tek17?.specialEffect).toContain('+18 Kemajuan Tugas')
+
+    const tek23 = teknikJson.find((c) => c.id === 'TEK_23')
+    expect(tek23?.specialEffect).toContain('Beban Mental sebesar -1 poin selama 3 babak')
+    expect(tek23?.specialEffect).toContain('0.5% Joki Tugas non-TA')
+    expect(tek23?.specialEffect).toContain('+3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres')
+
+    const tek24 = teknikJson.find((c) => c.id === 'TEK_24')
+    expect(tek24?.specialEffect).toContain('+39 Kemajuan Tugas')
+    expect(tek24?.specialEffect).toContain('Tugas Akhir')
+    expect(tek24?.specialEffect).toContain('Aturan 85% (Kumpul Nekat)')
+
+    const tek29 = teknikJson.find((c) => c.id === 'TEK_29')
+    expect(tek29?.specialEffect).toContain('total +18 poin')
+
+    const tek34 = teknikJson.find((c) => c.id === 'TEK_34')
+    expect(tek34?.specialEffect).toContain('total +24 poin!')
   })
 
   // 1. TEK_03 Temptation Bundling & Joy Shield

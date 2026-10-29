@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { INTERACTIVE_TUTORIAL_STEPS } from '../components/GameplayHelpTour'
 import { createTutorialRunState, finishTutorialState, startTutorialState } from './gameTutorial'
+import type { GameStoreState } from '../data/types'
 import { useGameStore } from './useGameStore'
 
 describe('gameTutorial sandbox unit tests', () => {
@@ -38,11 +39,13 @@ describe('gameTutorial sandbox unit tests', () => {
 
   it('safely backups and restores active run via startTutorialState and finishTutorialState', () => {
     const fakeActiveRun = { ...createTutorialRunState(), cycle: 8, seed: 999 }
-    const initialState = {
+    const initialState: GameStoreState = {
       currentRun: fakeActiveRun,
       archive: { unlockedEndings: [], completedRuns: [] },
       isTutorialMode: false,
       backupRun: null,
+      trainingArchive: {},
+      activeTrainingSession: null,
     }
 
     const started = startTutorialState(initialState)

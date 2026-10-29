@@ -157,5 +157,60 @@ describe('Ending & Return to Main Menu Flow', () => {
     expect(afterDrop.status).not.toBe('DROPPED')
     expect(afterDrop.status).toBe(taTask.status)
   })
+
+  it('stores Run 1 training baseline automatically and saves LK-01 commitment plan for Run 2 comparison', () => {
+    useGameStore.getState().setActiveTrainingSession({
+      code: 'JI-03-1',
+      groupCode: '03',
+      runNumber: 1,
+    })
+    useGameStore.getState().initRun('CHR-01', 7777)
+    expect(useGameStore.getState().currentRun?.trainingSession?.code).toBe('JI-03-1')
+
+    useGameStore.getState().resolveFinalRun()
+    const backup = useGameStore.getState().trainingArchive['03']
+    expect(backup).toBeDefined()
+    expect(backup.groupCode).toBe('03')
+    expect(backup.characterId).toBe('CHR-01')
+
+    useGameStore.getState().saveRunCommitmentPlan('03', {
+      focusDimension: 'initiation',
+      ifCondition: 'Tugas baru diterima dari dosen',
+      thenAction: 'Langsung kerjakan minimal 1 babak di hari yang sama',
+      committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
+    })
+
+    const updatedBackup = useGameStore.getState().trainingArchive['03']
+    expect(updatedBackup.plan?.committedCardIds).toEqual(['TEK_31', 'TEK_02', 'TEK_01'])
+
+    // Returning to main menu after Run 1 automatically advances session to Run 2 (JI-03-2)
+    useGameStore.getState().quitToMainMenu()
+    expect(useGameStore.getState().activeTrainingSession).toEqual({
+      code: 'JI-03-2',
+      groupCode: '03',
+      runNumber: 2,
+    })
+  })
+
+  it('upserts trainingArchive when saveRunCommitmentPlan is called even if Run 1 was played without activation code', () => {
+    useGameStore.getState().setActiveTrainingSession(null)
+    useGameStore.getState().initRun('CHR-02', 8888)
+    useGameStore.getState().resolveFinalRun()
+
+    // Group enters groupCode '07' on Page 3 of Ending Screen
+    useGameStore.getState().saveRunCommitmentPlan('07', {
+      focusDimension: 'timeManagement',
+      ifCondition: 'Beban pikiran mendekati batas aman (>= 6)',
+      thenAction: 'Pecah tugas dengan Task Chunking atau susun prioritas',
+      committedCardIds: ['TEK_02', 'TEK_25', 'TEK_12'],
+    })
+
+    const saved = useGameStore.getState().trainingArchive['07']
+    expect(saved).toBeDefined()
+    expect(saved.groupCode).toBe('07')
+    expect(saved.characterId).toBe('CHR-02')
+    expect(saved.plan?.focusDimension).toBe('timeManagement')
+    expect(saved.plan?.committedCardIds).toEqual(['TEK_02', 'TEK_25', 'TEK_12'])
+  })
 })
 

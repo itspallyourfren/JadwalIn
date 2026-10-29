@@ -87,9 +87,12 @@ export const computeRunResolution = (
     endingId,
     finalGpa: gpa,
     finalScore,
+    finalStress: run.stats.stress,
     completedTasksCount: gradedTasks.filter((t) => t.status === 'COMPLETED').length,
     date: new Date().toLocaleDateString('id-ID'),
     maps15,
+    trainingGroupCode: run.trainingSession?.groupCode,
+    trainingRunNumber: run.trainingSession?.runNumber,
   }
 
   return { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades }

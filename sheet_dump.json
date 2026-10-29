@@ -242,7 +242,7 @@
       "Minus 5",
       "Minus 2",
       "Plus 3",
-      "Bedah materi mendalam di malam hari (Hanya Malam): Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +12 Kemajuan Tugas.",
+      "Bedah materi mendalam di malam hari (Hanya Malam): Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +18 Kemajuan Tugas.",
       "Duduk tenang di malam hari membaca daftar isi (Survey), membuat daftar pertanyaan (Question), membaca teliti (Read), mengulang isi (Recite), dan meninjau ulang (Review)."
     ],
     [
@@ -320,7 +320,7 @@
       "Minus 2",
       "Plus 3",
       "0",
-      "Proyek sampingan produktif (Eksklusif Fabian): Memberikan +4 Joy instan, serta menurunkan Beban Mental sebesar -1 poin selama 3 babak ke depan.",
+      "Proyek sampingan produktif (Eksklusif Fabian): Menurunkan Beban Mental sebesar -1 poin selama 3 babak ke depan, serta memicu roll bonus cuan (0.5% Joki Tugas non-TA langsung nilai A-, atau salah satu dari: +3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres).",
       "Mengalihkan penat kuliah sejenak dengan mengerjakan orderan desain freelance atau proyek klien yang menghasilkan uang jajan tambahan."
     ],
     [
@@ -333,7 +333,7 @@
       "Minus 9",
       "Minus 6",
       "Plus 6",
-      "Sistem Kebut Semalam (Sekali Pakai per Semester / Exhaust): Mengerahkan seluruh sisa tenaga di saat darurat untuk menghasilkan lonjakan raksasa: +10 Pemahaman & +22 Kemajuan Tugas.",
+      "Sistem Kebut Semalam (Sekali Pakai per Semester / Exhaust): Mengerahkan seluruh sisa tenaga di babak Malam darurat khusus Tugas Akhir. Memberikan lonjakan raksasa +39 Kemajuan Tugas ke Tugas Akhir, serta memicu Aturan 85% (Kumpul Nekat) jika progres mencapai ≥ 85%.",
       "Menenggak minuman berenergi dan memasang playlist tempo tinggi untuk menyelesaikan tumpukan tugas dalam semalam suntuk sebelum matahari terbit."
     ],
     [
@@ -398,7 +398,7 @@
       "Minus 5",
       "Minus 2",
       "Plus 2",
-      "Tenggelam dalam konsentrasi (Aktif jika Stres < 6):\n• Menghasilkan bonus +6 Kemajuan Tugas (total +15 poin).\n• Mengunci Stres agar tidak bisa bertambah sama sekali (+0 Stres) selama 1 babak ke depan.",
+      "Tenggelam dalam konsentrasi (Aktif jika Stres < 6):\n• Menghasilkan bonus +6 Kemajuan Tugas (total +18 poin).\n• Mengunci Stres agar tidak bisa bertambah sama sekali (+0 Stres) selama 1 babak ke depan.",
       "Memasang headset peredam bising dan larut sepenuhnya dalam pekerjaan sampai kamu lupa waktu dan tidak merasakan beban pikiran."
     ],
     [
@@ -463,7 +463,7 @@
       "Minus 6",
       "Minus 4",
       "Plus 4",
-      "Kekuatan magis mepet deadline: Jika sisa tenggat tugas tinggal 1 Hari atau kurang (≤ 4 Babak):\n• Mendapatkan bonus lonjakan +10 Kemajuan Tugas (total +20 poin!).\n• Namun menambah +2 Stres tambahan akibat panik deadline.",
+      "Kekuatan magis mepet deadline: Jika sisa tenggat tugas tinggal 1 Hari atau kurang (≤ 4 Babak):\n• Mendapatkan bonus lonjakan +10 Kemajuan Tugas (total +24 poin!).\n• Namun menambah +2 Stres tambahan akibat panik deadline.",
       "Mengetik laporan dengan kecepatan penuh saat jam di dinding terus berdetik mendekati batas akhir pengumpulan di portal kampus."
     ],
     [

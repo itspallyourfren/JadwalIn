@@ -1,11 +1,14 @@
-// src/engine/mapsReflection.ts - Pure Engine MAPS-15 Self-Regulation & Decision Latency Evaluator
+// src/engine/mapsReflection.ts - Pure Engine MAPS-15 Self-Regulation (9 Normalized Ratios) & Decision Latency Evaluator
 import type {
   ActiveRunState,
   DecisionLatencyMetrics,
   Maps15DimensionScore,
   Maps15Evaluation,
+  Maps15IndicatorRatios,
+  Maps15RegulationLabel,
   ProcrastinationArchetype,
   TechniqueId,
+  TrainingRunBackup,
 } from '../data/types'
 import { clampStat, getChapter } from './formula'
 
@@ -13,10 +16,12 @@ const INITIATION_TECHNIQUES = new Set(['TEK_31', 'TEK_08', 'TEK_09', 'TEK_04', '
 const PLANNING_TECHNIQUES = new Set(['TEK_02', 'TEK_10', 'TEK_11', 'TEK_12', 'TEK_25', 'TEK_28', 'TEK_30'])
 const SHIELD_TECHNIQUES = new Set(['TEK_01', 'TEK_05', 'TEK_07', 'TEK_13', 'TEK_14', 'TEK_29', 'TEK_35'])
 
-const getDimensionLabel = (score: number): 'Ruang Pengembangan Diri' | 'Stabil & Adaptif' | 'Manajemen Diri Paripurna' => {
-  if (score >= 75) return 'Manajemen Diri Paripurna'
-  if (score >= 50) return 'Stabil & Adaptif'
-  return 'Ruang Pengembangan Diri'
+const clampRatio = (val: number): number => Math.max(0, Math.min(1, Number.isFinite(val) ? val : 0))
+
+const getDimensionLabel = (score: number): Maps15RegulationLabel => {
+  if (score >= 67) return 'Kuat'
+  if (score >= 34) return 'Berkembang'
+  return 'Perlu Dilatih'
 }
 
 const calcLatencyMetrics = (run: ActiveRunState): DecisionLatencyMetrics => {
@@ -98,17 +103,17 @@ const resolveArchetype = (
   overall: number
 ): ProcrastinationArchetype => {
   const minScore = Math.min(initiationScore, timeScore, focusScore)
-  if (overall >= 75 && minScore >= 65) {
+  if (minScore >= 67 || (overall >= 70 && minScore >= 55)) {
     return {
       id: 'ARCH_STRATEGIC',
       shortCode: 'STRATEGIC',
-      title: 'Arsitek Akademik Strategis (Self-Regulated)',
-      subtitle: 'Regulasi Diri Optimal · Tempo Terencana',
+      title: 'Strategic Student (Mahasiswa Strategis & Teregulasi)',
+      subtitle: 'Regulasi Mandiri Baik · Tempo Terencana',
       psychologicalRoot: 'Efikasi Diri Tinggi & Pengendalian Metakognitif Mandiri',
-      strengthFact: 'Mampu menjaga ritme inisiasi dini, mengendalikan beban kognitif di bawah ambang batas, dan tahan terhadap distraksi.',
-      blindSpotFact: 'Waspadai perfeksionisme berlebih saat menghadapi Tugas Akhir berskala besar.',
+      strengthFact: 'Mampu memulai tugas tepat waktu, mengatur beban secara berimbang, dan fokus menyelesaikan tugas hingga tuntas.',
+      blindSpotFact: 'Tetap waspadai perfeksionisme berlebih saat menghadapi Tugas Akhir berskala besar.',
       discussionPrompt:
-        'Refleksi diri: Strategi pembagian kartu dan pengaturan energi apa yang paling krusial membuat ritme belajarmu tetap seimbang semester ini?',
+        'Strategi pembagian waktu dan pilihan teknik belajar apa yang paling krusial membuat ritme kerjamu tetap seimbang semester ini?',
     }
   }
 
@@ -123,13 +128,13 @@ const resolveArchetype = (
     return {
       id: 'ARCH_HESITANT',
       shortCode: 'HESITANT',
-      title: 'Tipe Inkubator (Butuh Pemicu Awal)',
-      subtitle: 'Fokus Refleksi: Inisiasi Tugas',
-      psychologicalRoot: 'Kecemasan Memulai & Keengganan Langkah Pertama',
+      title: 'Hesitant Procrastinator (Ragu & Sulit Memulai)',
+      subtitle: 'Fokus Latihan: Inisiasi Tugas',
+      psychologicalRoot: 'Kecemasan Memulai & Keengganan Langkah Pertama (Task Aversion)',
       strengthFact: 'Saat tugas sudah berhasil disentuh melewati langkah pertama, kamu mampu mengejar ketertinggalan progres.',
-      blindSpotFact: 'Sering membiarkan tugas baru mengendap di 0% terlalu lama hingga memicu penalti Beban Inisiasi.',
+      blindSpotFact: 'Sering membiarkan tugas baru mengendap di 0% terlalu lama hingga memicu tambahan beban pikiran.',
       discussionPrompt:
-        'Refleksi diri: Mengapa banyak tugas baru yang dibiarkan 0% di awal? Buka [Katalog 35 Teknik] di Menu Utama dan temukan kartu yang memberi keuntungan khusus saat progres tugas masih di bawah 10%–20%!',
+        'Mengapa tugas baru kerap dibiarkan 0% di awal? Pilih kartu teknik pemicu langkah pertama (seperti 5-Second Rule atau The 10-Minute Rule) di rencana berikutnya!',
     }
   }
 
@@ -137,116 +142,163 @@ const resolveArchetype = (
     return {
       id: 'ARCH_DEADLINER',
       shortCode: 'DEADLINER',
-      title: 'Tipe Deadliner (Fokus Tinggi di Ujung)',
-      subtitle: 'Fokus Refleksi: Manajemen Waktu',
-      psychologicalRoot: 'Bias Perencanaan & Tergoda Menunda ke Detik Terakhir',
-      strengthFact: 'Memiliki daya dobrak tinggi di saat genting (Adrenaline Rush) untuk menyelamatkan tugas di detik akhir.',
-      blindSpotFact: 'Menumpuk terlalu banyak tugas aktif secara bersamaan hingga memicu Overload malam dan mengandalkan aksi mepet tenggat.',
+      title: 'Deadliner (Fokus Tinggi di Detik Terakhir)',
+      subtitle: 'Fokus Latihan: Manajemen Waktu & Beban',
+      psychologicalRoot: 'Bias Perencanaan (Planning Fallacy) & Mengandalkan Pacuan Adrenalin',
+      strengthFact: 'Memiliki daya dobrak tinggi di saat genting untuk menyelamatkan tugas mendekati tenggat.',
+      blindSpotFact: 'Menumpuk pengerjaan di seperempat waktu terakhir dan membiarkan beban tugas malam hari melampaui batas aman.',
       discussionPrompt:
-        'Refleksi diri: Bagaimana pola beban mentalmu saat mendekati batas tenggat waktu? Temukan teknik di katalog yang membantu memecah tugas atau menyusun prioritas sebelum malam tiba!',
+        'Bagaimana cara mencegah penumpukan tugas di malam hari? Gunakan teknik pemecah tugas (Task Chunking) atau matriks prioritas lebih dini!',
     }
   }
 
   return {
     id: 'ARCH_SWAPPER',
     shortCode: 'SWAPPER',
-    title: 'Pelompat Fokus Impulsif (The Distracted Swapper)',
-    subtitle: 'Fokus Refleksi: Konsistensi Fokus',
-    psychologicalRoot: 'Residu Perhatian & Mudah Tergoda Pengalihan Fokus',
+    title: 'Task Swapper (Mudah Teralihkan / Ganti Fokus)',
+    subtitle: 'Fokus Latihan: Ketahanan Fokus',
+    psychologicalRoot: 'Residu Perhatian (Attention Residue) & Rentan Distraksi Lingkungan',
     strengthFact: 'Responsif terhadap dinamika semester dan cepat beradaptasi mencoba berbagai variasi kartu teknik.',
-    blindSpotFact: 'Terlalu sering berpindah-pindah target tugas sebelum tuntas dan mudah tergoda memilih opsi jalan pintas yang merugikan.',
+    blindSpotFact: 'Sering berpindah-pindah target tugas sebelum tuntas dan mudah tergoda memilih opsi jalan pintas yang merugikan.',
     discussionPrompt:
-      'Refleksi diri: Apa yang paling sering memecah konsentrasimu di tengah jalan? Cari tahu teknik komitmen dan perisai fokus di katalog untuk menahan godaan distraksi kampus!',
+      'Apa yang paling sering memecah konsentrasimu di tengah jalan? Pasang kartu komitmen dan perisai fokus untuk menahan godaan distraksi kampus!',
   }
 }
 
 export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
   const eligibleTasks = (run.activeTasks ?? []).filter((t) => t.status !== 'QUEUED')
   const history = run.actionHistory ?? []
+  const totalTasks = eligibleTasks.length
 
-  // --- DIMENSI 1: Inisiasi Tugas (Core Procrastination) ---
-  let totalDelay = 0
-  let dragCount = 0
+  // ============================================================================
+  // DIMENSI 1: Core Procrastination (Inisiasi Tugas) — 3 Rasio Perilaku Murni
+  // ============================================================================
+  let sumStartPosition = 0
+  let lateStartCount = 0
+  let neverStartedCount = 0
+  let totalDelayBabak = 0
+  let dragTaskCount = 0
 
   for (const t of eligibleTasks) {
-    const delay =
+    const lifespan = Math.max(1, t.lifespanBabak || 16)
+    const isNeverStarted = t.progress <= 0 && t.firstTouchedDelayBabak === undefined
+    const rawDelay =
       t.firstTouchedDelayBabak !== undefined
         ? t.firstTouchedDelayBabak
+        : isNeverStarted
+        ? (t.unstartedBabakCount && t.unstartedBabakCount > 0 ? t.unstartedBabakCount : lifespan)
         : t.unstartedBabakCount ?? 0
 
-    totalDelay += delay
-    if ((t.unstartedBabakCount ?? 0) >= 4) {
-      dragCount += 1
+    totalDelayBabak += rawDelay
+    if ((t.unstartedBabakCount ?? (isNeverStarted ? lifespan : 0)) >= 4) {
+      dragTaskCount += 1
+    }
+
+    const posRatio = isNeverStarted ? 1 : clampRatio(rawDelay / lifespan)
+    sumStartPosition += posRatio
+
+    if (isNeverStarted) {
+      neverStartedCount += 1
+      lateStartCount += 1
+    } else if (posRatio >= 0.75 || rawDelay >= Math.max(4, Math.ceil(lifespan * 0.75))) {
+      lateStartCount += 1
     }
   }
 
-  const avgDelay = eligibleTasks.length > 0 ? totalDelay / eligibleTasks.length : 0
-  const initCardCount = history.filter(
-    (e) => e.type === 'CARD' && e.techniqueId && INITIATION_TECHNIQUES.has(e.techniqueId)
-  ).length
+  const startPosition = totalTasks > 0 ? clampRatio(sumStartPosition / totalTasks) : 0
+  const lateStartRate = totalTasks > 0 ? clampRatio(lateStartCount / totalTasks) : 0
+  const neverStartedRate = totalTasks > 0 ? clampRatio(neverStartedCount / totalTasks) : 0
+  const avgDelayBabak = totalTasks > 0 ? totalDelayBabak / totalTasks : 0
 
-  const initPenalty = Math.round(avgDelay * 8) + dragCount * 10
-  const initBonus = Math.min(20, initCardCount * 5)
-  const initiationScore = clampStat(100 - initPenalty + initBonus, 0, 100)
+  const d1MeanRatio = (startPosition + lateStartRate + neverStartedRate) / 3
+  const initiationScore = clampStat(Math.round(100 * (1 - d1MeanRatio)), 0, 100)
 
   const initiation: Maps15DimensionScore = {
     score: initiationScore,
     label: getDimensionLabel(initiationScore),
-    primaryFact: `Rata-rata tugas baru mulai dikerjakan setelah didiamkan ${avgDelay.toFixed(1)} babak sejak diterima.`,
-    secondaryFact: `Terdapat ${dragCount} tugas yang mengendap di 0% lebih dari 1 hari penuh (memicu Beban Inisiasi).`,
+    primaryFact: `Rata-rata tugas baru mulai disentuh setelah didiamkan ${avgDelayBabak.toFixed(1)} babak (${Math.round(startPosition * 100)}% umur tenggat).`,
+    secondaryFact:
+      dragTaskCount > 0 || neverStartedCount > 0
+        ? `Terdapat ${dragTaskCount} tugas yang mengendap di 0% lebih dari 1 hari penuh (${neverStartedCount} tugas tidak pernah disentuh).`
+        : 'Seluruh tugas berhasil diinisiasi lebih awal tanpa mengendap lama di 0%.',
   }
 
-  // --- DIMENSI 2: Manajemen Waktu & Beban (Poor Time Management) ---
+  // ============================================================================
+  // DIMENSI 2: Poor Time Management (Manajemen Waktu & Beban) — 3 Rasio Murni
+  // ============================================================================
+  const taskLifespanMap = new Map<string, number>()
+  for (const t of eligibleTasks) {
+    taskLifespanMap.set(t.name, Math.max(1, t.lifespanBabak || 16))
+  }
+
+  let totalProgressVolume = 0
+  let criticalProgressVolume = 0
   let progressActionCount = 0
   let deadlinerActionCount = 0
 
   for (const e of history) {
-    if (e.type === 'CARD') {
-      const hasProgress = e.deltaProgress && e.deltaProgress.length > 0
-      if (hasProgress) {
-        progressActionCount += 1
-        const isCritical =
-          e.deltaProgress?.some((p) => p.remainingBabak !== undefined && p.remainingBabak <= 4) ||
-          e.techniqueId === 'TEK_24'
+    if (e.type === 'CARD' && e.deltaProgress && e.deltaProgress.length > 0) {
+      progressActionCount += 1
+      let actionIsCritical = e.techniqueId === 'TEK_24'
 
-        if (isCritical) {
-          deadlinerActionCount += 1
+      for (const p of e.deltaProgress) {
+        const gain = Math.max(0, p.delta)
+        if (gain <= 0) continue
+        totalProgressVolume += gain
+        const taskLife = taskLifespanMap.get(p.taskName) ?? 16
+        const critThreshold = Math.max(4, Math.ceil(taskLife * 0.25))
+        const isCritWindow =
+          (p.remainingBabak !== undefined && p.remainingBabak <= critThreshold) ||
+          e.techniqueId === 'TEK_24'
+        if (isCritWindow) {
+          criticalProgressVolume += gain
+          actionIsCritical = true
         }
+      }
+
+      if (actionIsCritical) {
+        deadlinerActionCount += 1
       }
     }
   }
 
-  const deadlinerRatio = progressActionCount > 0 ? deadlinerActionCount / progressActionCount : 0
+  const deadlineClustering =
+    totalProgressVolume > 0
+      ? clampRatio(criticalProgressVolume / totalProgressVolume)
+      : progressActionCount > 0
+      ? clampRatio(deadlinerActionCount / progressActionCount)
+      : 0
 
-  const expiredOrInvalidCount = eligibleTasks.filter(
+  const missedCount = eligibleTasks.filter(
     (t) => t.status === 'EXPIRED' || t.status === 'DROPPED' || t.isSubmittedInvalid || t.status === 'ACTIVE'
   ).length
+  const missedRate = totalTasks > 0 ? clampRatio(missedCount / totalTasks) : 0
 
-  const overloadNights = history.filter(
+  const nightEntries = history.filter((e) => e.type === 'NIGHT')
+  const overloadNights = nightEntries.filter(
     (e) =>
-      e.type === 'NIGHT' &&
-      (e.description.includes('Overload') ||
-        e.description.includes('Beban Mental >= 8') ||
-        e.specialEffects?.some((s) => s.includes('Overload') || s.includes('>= 8')))
+      e.description.includes('Overload') ||
+      e.description.includes('Beban Mental >= 8') ||
+      e.specialEffects?.some((s) => s.includes('Overload') || s.includes('>= 8'))
   ).length
+  const totalObservedNights = Math.max(nightEntries.length, Math.max(1, (run.cycle ?? 1) - 1), overloadNights > 0 ? 4 : 1)
+  const overloadNightRate = clampRatio(overloadNights / totalObservedNights)
 
-  const planCardCount = history.filter(
-    (e) => e.type === 'CARD' && e.techniqueId && PLANNING_TECHNIQUES.has(e.techniqueId)
-  ).length
-
-  const timePenalty = expiredOrInvalidCount * 18 + overloadNights * 6 + Math.round(deadlinerRatio * 35)
-  const timeBonus = Math.min(20, planCardCount * 4)
-  const timeScore = clampStat(100 - timePenalty + timeBonus, 0, 100)
+  const d2MeanRatio = (deadlineClustering + missedRate + overloadNightRate) / 3
+  const timeScore = clampStat(Math.round(100 * (1 - d2MeanRatio)), 0, 100)
 
   const timeManagement: Maps15DimensionScore = {
     score: timeScore,
     label: getDimensionLabel(timeScore),
-    primaryFact: `${Math.round(deadlinerRatio * 100)}% aksi pengerjaan dilakukan saat tenggat sudah kritis (≤ 4 babak), dengan ${expiredOrInvalidCount} tugas gagal/terlambat kumpul.`,
+    primaryFact: `${Math.round(deadlineClustering * 100)}% porsi pengerjaan ditumpuk saat tenggat sudah kritis (≤ 25% sisa waktu), dengan ${missedCount} tugas gagal/terlambat kumpul.`,
     secondaryFact: `Mengalami ${overloadNights} malam dengan tumpukan Beban Mental berlebih (Overload ≥ 8).`,
   }
 
-  // --- DIMENSI 3: Ketahanan Fokus (Work Disconnection) ---
+  // ============================================================================
+  // DIMENSI 3: Work Disconnection (Ketahanan Fokus) — 3 Rasio Perilaku Murni
+  // ============================================================================
   let taskSwitchCount = 0
+  let progressTransitionOpportunities = 0
   let lastTargetTaskName: string | null = null
   let lastTargetCompleted = false
 
@@ -264,8 +316,11 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
       const currentTargetName = primaryTarget.taskName
       const isInterleaving = e.specialEffects?.some((s) => s.includes('Interleaving'))
 
-      if (lastTargetTaskName && lastTargetTaskName !== currentTargetName && !lastTargetCompleted && !isInterleaving) {
-        taskSwitchCount += 1
+      if (lastTargetTaskName && !lastTargetCompleted && !isInterleaving) {
+        progressTransitionOpportunities += 1
+        if (lastTargetTaskName !== currentTargetName) {
+          taskSwitchCount += 1
+        }
       }
 
       lastTargetTaskName = currentTargetName
@@ -273,29 +328,56 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
     }
   }
 
-  const distractionChosenCount = history.filter((e) => {
-    if (e.type !== 'EVENT') return false
+  const switchDenom = Math.max(4, progressTransitionOpportunities)
+  const switchRate = clampRatio(taskSwitchCount / switchDenom)
+
+  const startedTasks = eligibleTasks.filter((t) => t.progress > 0 || t.firstTouchedDelayBabak !== undefined)
+  const abandonedStartedCount = startedTasks.filter((t) => t.status !== 'COMPLETED').length
+  const abandonRate = startedTasks.length > 0 ? clampRatio(abandonedStartedCount / startedTasks.length) : 0
+
+  const eventEntries = history.filter((e) => e.type === 'EVENT')
+  const distractionChosenCount = eventEntries.filter((e) => {
+    const desc = `${e.title} ${e.description}`
+    if (desc.includes('Bedrest Total') || desc.includes('Oprek Mandiri')) {
+      return false
+    }
     const progressPenalty = e.deltaProgress?.some((p) => p.delta < 0)
     const understandingPenalty = e.deltaUnderstanding?.some((u) => u.delta < 0)
-    return progressPenalty || understandingPenalty
+    const isKnownTemptationChoice =
+      desc.includes('Gas Prompt AI') ||
+      desc.includes('Otw Kafe Bareng') ||
+      desc.includes('Gas Nongkrong Dulu') ||
+      desc.includes('Ambil Cuan Lembur') ||
+      desc.includes('Bikin Giveaway E-Wallet') ||
+      desc.includes('Sikat Magang Idaman')
+    return Boolean(progressPenalty || understandingPenalty || isKnownTemptationChoice)
   }).length
+  const eventDenom = Math.max(2, eventEntries.length)
+  const distractionRate = clampRatio(distractionChosenCount / eventDenom)
 
-  const shieldedCount = history.filter(
-    (e) => e.type === 'CARD' && e.techniqueId && SHIELD_TECHNIQUES.has(e.techniqueId)
-  ).length
-
-  const focusPenalty = taskSwitchCount * 6 + distractionChosenCount * 12
-  const focusBonus = Math.min(24, shieldedCount * 4)
-  const focusScore = clampStat(100 - focusPenalty + focusBonus, 0, 100)
+  const d3MeanRatio = (switchRate + abandonRate + distractionRate) / 3
+  const focusScore = clampStat(Math.round(100 * (1 - d3MeanRatio)), 0, 100)
 
   const focusPersistence: Maps15DimensionScore = {
     score: focusScore,
     label: getDimensionLabel(focusScore),
-    primaryFact: `Berpindah-pindah fokus tugas yang belum rampung sebanyak ${taskSwitchCount} kali selama semester.`,
+    primaryFact: `Berpindah-pindah fokus tugas yang belum rampung sebanyak ${taskSwitchCount} kali (${abandonedStartedCount} tugas dicicil lalu terbengkalai).`,
     secondaryFact: `Tergoda mengambil jalan pintas/distraksi pada ${distractionChosenCount} dilema kampus.`,
   }
 
   const overallSelfRegulation = Math.round((initiationScore + timeScore + focusScore) / 3)
+
+  const indicators: Maps15IndicatorRatios = {
+    startPosition: Number(startPosition.toFixed(2)),
+    lateStartRate: Number(lateStartRate.toFixed(2)),
+    neverStartedRate: Number(neverStartedRate.toFixed(2)),
+    deadlineClustering: Number(deadlineClustering.toFixed(2)),
+    missedRate: Number(missedRate.toFixed(2)),
+    overloadNightRate: Number(overloadNightRate.toFixed(2)),
+    switchRate: Number(switchRate.toFixed(2)),
+    abandonRate: Number(abandonRate.toFixed(2)),
+    distractionRate: Number(distractionRate.toFixed(2)),
+  }
 
   // --- TELEMETRI TAMBAHAN: Latensi, Rasio Aksi, Top Kartu, & Arketipe ---
   const latency = calcLatencyMetrics(run)
@@ -305,6 +387,16 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
     rest: history.filter((e) => e.type === 'REST').length,
     lecture: history.filter((e) => e.type === 'LECTURE').length,
   }
+
+  const initCardCount = history.filter(
+    (e) => e.type === 'CARD' && e.techniqueId && INITIATION_TECHNIQUES.has(e.techniqueId)
+  ).length
+  const planCardCount = history.filter(
+    (e) => e.type === 'CARD' && e.techniqueId && PLANNING_TECHNIQUES.has(e.techniqueId)
+  ).length
+  const shieldedCount = history.filter(
+    (e) => e.type === 'CARD' && e.techniqueId && SHIELD_TECHNIQUES.has(e.techniqueId)
+  ).length
 
   const cardCountsMap: Record<string, number> = {}
   for (const e of history) {
@@ -330,6 +422,7 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
     timeManagement,
     focusPersistence,
     overallSelfRegulation,
+    indicators,
     latency,
     actionCounts,
     topCards,
@@ -343,10 +436,14 @@ export const generateTelemetryCode = (
   run: ActiveRunState,
   evalData: Maps15Evaluation,
   groupCode: string = '01',
-  runNumber: number = 1
+  runNumber: number = 1,
+  run1Baseline?: TrainingRunBackup
 ): string => {
+  const effectiveGroup = run.trainingSession?.groupCode || groupCode
+  const effectiveRunNum = run.trainingSession?.runNumber || runNumber
+
   const cleanGroup =
-    groupCode
+    effectiveGroup
       .trim()
       .replace(/^KEL[-_:\s]*/i, '')
       .replace(/[^a-zA-Z0-9_-]/g, '')
@@ -363,11 +460,14 @@ export const generateTelemetryCode = (
       ? evalData.topCards.map((c) => `${c.id}:${c.count}`).join(',')
       : 'NONE'
   const tagsStr = `INIT:${evalData.categoryCounts.init},PLAN:${evalData.categoryCounts.plan},SHLD:${evalData.categoryCounts.shield}`
+  const endStr = run.finalEndingId ?? 'END_06'
+  const strStr = clampStat(Math.round(run.stats?.stress ?? 0), 0, 10)
+  const tskStr = (run.activeTasks ?? []).filter((t) => t.status === 'COMPLETED').length
 
-  return [
+  const parts = [
     'JADWALIN-V2',
     `KEL:${cleanGroup}`,
-    `R:${runNumber}`,
+    `R:${effectiveRunNum}`,
     `CHR:${run.characterId}`,
     `GPA:${gpaStr}`,
     `SCR:${scoreStr}`,
@@ -379,5 +479,16 @@ export const generateTelemetryCode = (
     `TAGS:${tagsStr}`,
     `SWTCH:${evalData.taskSwitchCount}`,
     `ARCH:${evalData.archetype.shortCode}`,
-  ].join('|')
+    `END:${endStr}`,
+    `STR:${strStr}`,
+    `TSK:${tskStr}`,
+  ]
+
+  if (effectiveRunNum === 2 && run1Baseline) {
+    parts.push(
+      `R1:${run1Baseline.finalGpa.toFixed(2)},${run1Baseline.archetypeShortCode},${run1Baseline.endingId},${run1Baseline.finalStress},${run1Baseline.overallScore}`
+    )
+  }
+
+  return parts.join('|')
 }

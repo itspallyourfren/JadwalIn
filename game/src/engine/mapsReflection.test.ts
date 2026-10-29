@@ -118,13 +118,16 @@ describe('evaluateMaps15 & Telemetry', () => {
     const run = createMockRun()
     const result = evaluateMaps15(run)
 
-    expect(result.initiation.score).toBeGreaterThanOrEqual(75)
-    expect(result.initiation.label).toBe('Manajemen Diri Paripurna')
-    expect(result.timeManagement.score).toBeGreaterThanOrEqual(75)
-    expect(result.timeManagement.label).toBe('Manajemen Diri Paripurna')
-    expect(result.focusPersistence.score).toBeGreaterThanOrEqual(75)
-    expect(result.focusPersistence.label).toBe('Manajemen Diri Paripurna')
-    expect(result.overallSelfRegulation).toBeGreaterThanOrEqual(75)
+    expect(result.initiation.score).toBeGreaterThanOrEqual(67)
+    expect(result.initiation.label).toBe('Kuat')
+    expect(result.timeManagement.score).toBeGreaterThanOrEqual(67)
+    expect(result.timeManagement.label).toBe('Kuat')
+    expect(result.focusPersistence.score).toBeGreaterThanOrEqual(67)
+    expect(result.focusPersistence.label).toBe('Kuat')
+    expect(result.overallSelfRegulation).toBeGreaterThanOrEqual(67)
+    expect(result.indicators.lateStartRate).toBe(0)
+    expect(result.indicators.neverStartedRate).toBe(0)
+    expect(result.indicators.missedRate).toBe(0)
     expect(result.archetype.id).toBe('ARCH_STRATEGIC')
     expect(result.archetype.shortCode).toBe('STRATEGIC')
   })
@@ -225,12 +228,13 @@ describe('evaluateMaps15 & Telemetry', () => {
     })
 
     const result = evaluateMaps15(run)
-    expect(result.initiation.score).toBeLessThan(50)
-    expect(result.initiation.label).toBe('Ruang Pengembangan Diri')
+    expect(result.initiation.score).toBeLessThan(34)
+    expect(result.initiation.label).toBe('Perlu Dilatih')
     expect(result.initiation.secondaryFact).toContain('2 tugas yang mengendap')
+    expect(result.indicators.neverStartedRate).toBe(1)
 
-    expect(result.timeManagement.score).toBeLessThan(50)
-    expect(result.timeManagement.label).toBe('Ruang Pengembangan Diri')
+    expect(result.timeManagement.score).toBeLessThan(34)
+    expect(result.timeManagement.label).toBe('Perlu Dilatih')
     expect(result.timeManagement.secondaryFact).toContain('2 malam')
 
     expect(result.focusPersistence.secondaryFact).toContain('1 dilema kampus')
@@ -454,7 +458,65 @@ describe('evaluateMaps15 & Telemetry', () => {
     })
     const swapperEval = evaluateMaps15(swapperRun)
     expect(swapperEval.taskSwitchCount).toBe(3)
-    expect(swapperEval.focusPersistence.score).toBe(58)
+    expect(swapperEval.indicators.switchRate).toBe(0.75)
+    expect(swapperEval.indicators.distractionRate).toBe(1)
+    expect(swapperEval.focusPersistence.score).toBe(42)
     expect(swapperEval.archetype.id).toBe('ARCH_SWAPPER')
+  })
+
+  it('embeds END, STR, TSK, and Run 1 baseline summary (R1:...) in Run 2 telemetry code', () => {
+    const run = createMockRun({
+      finalEndingId: 'END_02',
+      finalGpa: 3.65,
+      finalScore: 3100,
+      stats: { energy: 6, joy: 7, stress: 2 },
+    })
+    const evalData = evaluateMaps15(run)
+    const code = generateTelemetryCode(run, evalData, '03', 2, {
+      groupCode: '03',
+      characterId: 'CHR-01',
+      endingId: 'END_06',
+      finalGpa: 2.75,
+      finalScore: 2100,
+      finalStress: 8,
+      completedTasksCount: 3,
+      initiationScore: 45,
+      timeScore: 52,
+      focusScore: 60,
+      overallScore: 52,
+      archetypeShortCode: 'HESITANT',
+      indicators: evalData.indicators,
+    })
+
+    expect(code).toContain('|END:END_02|STR:2|TSK:2|')
+    expect(code).toContain('|R1:2.75,HESITANT,END_06,8,52')
+  })
+
+  it('does not count Bedrest Total medical emergency as distraction, but counts Otw Kafe Bareng temptation', () => {
+    const run = createMockRun({
+      actionHistory: [
+        {
+          id: 'ev-med',
+          cycle: 5,
+          phase: 'Pagi',
+          type: 'EVENT',
+          title: 'Event: Tumbang Karena Pola Hidup',
+          description: 'Pilihan: "Bedrest Total & Minum Obat! (Patuhi Dokter)"',
+          deltaProgress: [{ taskName: 'Makalah Teori Belajar', delta: -4, prevProgress: 20, newProgress: 16, targetProgress: 50 }],
+        },
+        {
+          id: 'ev-cafe',
+          cycle: 6,
+          phase: 'Siang',
+          type: 'EVENT',
+          title: 'Event: Dilema Nugas',
+          description: 'Pilihan: "Otw Kafe Bareng! (Nugas Sambil Nongkrong)"',
+          deltaProgress: [{ taskName: 'Makalah Teori Belajar', delta: 6, prevProgress: 16, newProgress: 22, targetProgress: 50 }],
+        },
+      ],
+    })
+    const evalData = evaluateMaps15(run)
+    expect(evalData.indicators.distractionRate).toBe(0.5)
+    expect(evalData.focusPersistence.secondaryFact).toContain('1 dilema kampus')
   })
 })

@@ -1,7 +1,7 @@
 // src/screens/CampusEventModal.tsx - Anime Visual Novel Story Prompt with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareQuote, Sun, AlertTriangle, BookOpen, CheckCircle2 } from 'lucide-react';
+import { MessageSquareQuote, CheckCircle2, Sparkles } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -31,67 +31,6 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
     onClose();
   };
 
-  const renderDeltaBadges = (choice: CampusEventChoice) => {
-    const indicators: React.ReactNode[] = [];
-
-    if (choice.progress > 0 || choice.understanding > 0) {
-      indicators.push(
-        <span
-          key="academic"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30 flex items-center gap-1"
-        >
-          <BookOpen size={12} />
-          <span>Fokus Akademik</span>
-        </span>
-      );
-    }
-
-    if (choice.joy > 0 || choice.energy > 0) {
-      indicators.push(
-        <span
-          key="recovery"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-joy)]/15 text-[var(--color-coffee-roast)] border-[var(--color-joy)]/40 flex items-center gap-1"
-        >
-          <Sun size={12} />
-          <span>Pemulihan</span>
-        </span>
-      );
-    }
-
-    if (choice.stress > 2 || choice.energy <= -4) {
-      indicators.push(
-        <span
-          key="drain"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30 flex items-center gap-1"
-        >
-          <AlertTriangle size={12} />
-          <span>Beban Berat</span>
-        </span>
-      );
-    }
-
-    if (choice.targetScope && choice.targetScope !== 'Tidak Ada') {
-      indicators.push(
-        <span
-          key="scope"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-energy)]/15 text-[var(--color-energy)] border-[var(--color-energy)]/30 flex items-center gap-1"
-        >
-          <span>🎯 {choice.targetScope}</span>
-        </span>
-      );
-    }
-
-    return (
-      <div className="flex flex-wrap gap-1.5 mt-2">
-        {indicators.length > 0 ? (
-          indicators
-        ) : (
-          <span className="text-[11px] text-[var(--color-coffee-umber)] font-bold italic">Keputusan Spontan</span>
-        )}
-      </div>
-    );
-  };
-
   return (
     <ModalBackdrop zIndex="z-[120]">
       <motion.div
@@ -112,7 +51,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 text-xs font-black tracking-widest text-[var(--color-coffee-roast)] uppercase">
-                  DILEMA KAMPUS · {event.id}
+                  DILEMA KAMPUS
                 </span>
                 <span className="text-[var(--color-coffee-umber)]/50 text-xs">·</span>
                 <span className="text-xs text-[var(--color-coffee-umber)] font-extrabold">
@@ -131,7 +70,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             </div>
           </div>
 
-          {/* 2. Visual Novel Dialogue Area */}
+          {/* 2. Visual Novel Dialogue Area (Narrative) */}
           <div className="flex items-center gap-5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-5 relative">
             {/* Character Avatar Portrait */}
             <div className="relative shrink-0">
@@ -164,7 +103,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             <MessageSquareQuote size={26} className="text-[var(--color-coffee-umber)]/25 absolute top-4 right-4 pointer-events-none" />
           </div>
 
-          {/* 3. Decision Choices (Two Flat Cards) */}
+          {/* 3. Decision Choices (Two Inner-Monologue Cards) */}
           <div className="grid grid-cols-2 gap-4 pt-1">
             {/* OPSI A */}
             <motion.div
@@ -179,21 +118,29 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                     <span className="px-2.5 py-1 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] font-black text-xs uppercase tracking-wider">
                       OPSI A
                     </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
+                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold flex items-center gap-1">
+                      <Sparkles size={12} />
                       Pilihan Tindakan
                     </span>
                   </div>
                   <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
                     {event.choiceA.label || event.choiceA.text}
                   </h4>
+                  {event.choiceA.thought && (
+                    <div className="mt-3 p-3 rounded-xl bg-[var(--color-paper-desk)]/60 border border-[var(--color-coffee-umber)]/15">
+                      <span className="text-[11px] font-black text-[var(--color-coffee-umber)] uppercase tracking-wider block mb-1">
+                        Pikiran {charAsset.name}:
+                      </span>
+                      <p className="text-xs text-[var(--color-coffee-roast)] italic font-medium leading-relaxed">
+                        "{event.choiceA.thought}"
+                      </p>
+                    </div>
+                  )}
                 </div>
 
-                <div>
-                  {renderDeltaBadges(event.choiceA)}
-                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                    <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
-                  </div>
+                <div className="relative overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
+                  <span>PILIH KEPUTUSAN INI</span>
+                  <CheckCircle2 size={16} />
                 </div>
               </div>
             </motion.div>
@@ -211,21 +158,29 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                     <span className="px-2.5 py-1 rounded bg-[var(--color-energy)] text-white font-black text-xs uppercase tracking-wider">
                       OPSI B
                     </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
+                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold flex items-center gap-1">
+                      <Sparkles size={12} />
                       Pilihan Tindakan
                     </span>
                   </div>
                   <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
                     {event.choiceB.label || event.choiceB.text}
                   </h4>
+                  {event.choiceB.thought && (
+                    <div className="mt-3 p-3 rounded-xl bg-[var(--color-paper-desk)]/60 border border-[var(--color-coffee-umber)]/15">
+                      <span className="text-[11px] font-black text-[var(--color-coffee-umber)] uppercase tracking-wider block mb-1">
+                        Pikiran {charAsset.name}:
+                      </span>
+                      <p className="text-xs text-[var(--color-coffee-roast)] italic font-medium leading-relaxed">
+                        "{event.choiceB.thought}"
+                      </p>
+                    </div>
+                  )}
                 </div>
 
-                <div>
-                  {renderDeltaBadges(event.choiceB)}
-                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                    <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
-                  </div>
+                <div className="relative overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
+                  <span>PILIH KEPUTUSAN INI</span>
+                  <CheckCircle2 size={16} />
                 </div>
               </div>
             </motion.div>

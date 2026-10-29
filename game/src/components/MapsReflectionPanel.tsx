@@ -36,12 +36,23 @@ type MapsReflectionPanelProps = {
   completedRuns: RunSummary[];
 };
 
+const ARCHETYPE_NAMES: Record<string, string> = {
+  STRATEGIC: 'Strategic Student',
+  HESITANT: 'Hesitant Procrastinator',
+  DEADLINER: 'Deadliner',
+  SWAPPER: 'Task Swapper',
+};
+
 export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ currentRun, completedRuns }) => {
   const allTeknik = teknikJson as TechniqueData[];
   const trainingArchive = useGameStore((s) => s.trainingArchive);
 
   const session = currentRun.trainingSession;
   const [groupCode, setGroupCode] = useState<string>(session?.groupCode ?? '01');
+  const [manualRunNumber, setManualRunNumber] = useState<1 | 2>(() => {
+    if (session?.runNumber) return session.runNumber;
+    return completedRuns.length >= 2 ? 2 : 1;
+  });
   const [activePage, setActivePage] = useState<1 | 2 | 3>(1);
   const [showFacilitatorBox, setShowFacilitatorBox] = useState(false);
   const [isLogOpen, setIsLogOpen] = useState(false);
@@ -49,10 +60,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   const evaluation: Maps15Evaluation = useMemo(() => evaluateMaps15(currentRun), [currentRun]);
 
   const effectiveGroupCode = session?.groupCode ?? groupCode;
-  const runNumber: 1 | 2 = useMemo(() => {
-    if (session?.runNumber) return session.runNumber;
-    return completedRuns.length >= 2 ? 2 : 1;
-  }, [session?.runNumber, completedRuns.length]);
+  const runNumber: 1 | 2 = session?.runNumber ?? manualRunNumber;
 
   const run1Baseline: TrainingRunBackup | undefined = useMemo(() => {
     if (trainingArchive?.[effectiveGroupCode]) {
@@ -74,13 +82,13 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           focusScore: prev.maps15.focusPersistence.score,
           overallScore: prev.maps15.overallSelfRegulation,
           archetypeShortCode: prev.maps15.archetype.shortCode,
-          indicators: prev.maps15.indicators,
+          indicators: prev.maps15.indicators ?? evaluation.indicators,
           plan: prev.commitmentPlan,
         };
       }
     }
     return undefined;
-  }, [trainingArchive, effectiveGroupCode, runNumber, completedRuns]);
+  }, [trainingArchive, effectiveGroupCode, runNumber, completedRuns, evaluation.indicators]);
 
   const existingPlan = run1Baseline?.plan ?? completedRuns[0]?.commitmentPlan;
 
@@ -97,8 +105,8 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   }, [evaluation.topCards, allTeknik]);
 
   const telemetryCode = useMemo(
-    () => generateTelemetryCode(currentRun, evaluation, effectiveGroupCode, runNumber),
-    [currentRun, evaluation, effectiveGroupCode, runNumber]
+    () => generateTelemetryCode(currentRun, evaluation, effectiveGroupCode, runNumber, run1Baseline),
+    [currentRun, evaluation, effectiveGroupCode, runNumber, run1Baseline]
   );
 
   const renderDeltaBadge = (currentScore: number, prevScore?: number) => {
@@ -207,10 +215,30 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
           </div>
 
           <div className="flex items-center gap-2">
-            {session && (
+            {session ? (
               <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[10px] font-black tracking-wider uppercase">
                 SESI {session.code} (KEL. {session.groupCode} &middot; RUN #{session.runNumber})
               </span>
+            ) : (
+              <div className="flex items-center gap-1 bg-[#F5EFE6] p-1 rounded-xl border border-[#D4C3A3]">
+                {([1, 2] as const).map((rNum) => (
+                  <button
+                    key={rNum}
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setManualRunNumber(rNum);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase cursor-pointer transition-colors ${
+                      runNumber === rNum
+                        ? 'bg-[#3D2614] text-[#FAF6EE]'
+                        : 'text-[#6F5643] hover:text-[#3D2614]'
+                    }`}
+                  >
+                    MODE RUN #{rNum}
+                  </button>
+                ))}
+              </div>
             )}
             <button
               type="button"
@@ -326,7 +354,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                       </span>
                     </div>
                     <span className="text-[11px] font-black text-[#3D2614] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#D4C3A3]">
-                      {archetype.shortCode}
+                      {ARCHETYPE_NAMES[archetype.shortCode] ?? archetype.shortCode}
                     </span>
                   </div>
 
@@ -341,7 +369,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                     <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between text-xs font-black">
                       <span className="text-[#6F5643]">Perubahan Arketipe:</span>
                       <span className="text-[#3D2614]">
-                        Run 1: {run1Baseline.archetypeShortCode} &rarr; Run 2: {archetype.shortCode}
+                        Run 1: {ARCHETYPE_NAMES[run1Baseline.archetypeShortCode] ?? run1Baseline.archetypeShortCode} &rarr; Run 2: {ARCHETYPE_NAMES[archetype.shortCode] ?? archetype.shortCode}
                       </span>
                     </div>
                   )}

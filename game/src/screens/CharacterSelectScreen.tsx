@@ -616,7 +616,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     setRestoreError('');
                   }}
                   rows={3}
-                  placeholder="JI-R1|K:03|C:CHR-01|..."
+                  placeholder="JI-R1|K:03|G:3.12|..."
                   className="w-full p-3 rounded-xl bg-[#F5EFE6] border-2 border-[#CBB59D] text-xs font-bold text-[#3D2614] outline-none focus:border-[#3D2614] resize-none select-text"
                 />
                 {restoreError && (

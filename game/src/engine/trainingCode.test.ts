@@ -130,14 +130,17 @@ describe('trainingCode engine', () => {
     expect(decodeRun1BackupCode(tampered)).toBeNull()
   })
 
-  it('accepts JADWALIN-V2 telemetry string as a fallback when pasted into Run 1 restore', () => {
+  it('accepts JADWALIN-V2 telemetry string (including END, STR, TSK and surrounding quotes) as a fallback when pasted into Run 1 restore', () => {
     const fallbackTelemetry =
-      'JADWALIN-V2|KEL:05|R:1|CHR:CHR-04|GPA:3.12|SCR:2890|MAPS:48,60,72,60|LAT:4.5s,I10%,H5%|CH_LAT:4.0,5.0,4.5,4.5|RATIO:10C/4R/2L|TOP:TEK_01:4|TAGS:INIT:2,PLAN:3,SHLD:2|SWTCH:2|ARCH:HESITANT'
+      '  "JADWALIN-V2|KEL:05|R:1|CHR:CHR-04|GPA:3.12|SCR:2890|MAPS:48,60,72,60|LAT:4.5s,I10%,H5%|CH_LAT:4.0,5.0,4.5,4.5|RATIO:10C/4R/2L|TOP:TEK_01:4|TAGS:INIT:2,PLAN:3,SHLD:2|SWTCH:2|ARCH:HESITANT|END:END_03|STR:8|TSK:4"  '
     const decoded = decodeRun1BackupCode(fallbackTelemetry)
     expect(decoded).not.toBeNull()
     expect(decoded?.groupCode).toBe('05')
     expect(decoded?.characterId).toBe('CHR-04')
+    expect(decoded?.endingId).toBe('END_03')
     expect(decoded?.finalGpa).toBeCloseTo(3.12, 2)
+    expect(decoded?.finalStress).toBe(8)
+    expect(decoded?.completedTasksCount).toBe(4)
     expect(decoded?.initiationScore).toBe(48)
     expect(decoded?.timeScore).toBe(60)
     expect(decoded?.focusScore).toBe(72)

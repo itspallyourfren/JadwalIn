@@ -12,7 +12,7 @@ import type {
   TechniqueId,
   TrainingRunBackup,
 } from '../data/types';
-import { encodeRun1BackupCode } from '../engine/trainingCode';
+import { decodeRun1BackupCode, encodeRun1BackupCode } from '../engine/trainingCode';
 import { useGameStore } from '../store/useGameStore';
 
 const IF_OPTIONS: Record<Maps15DimensionKey, string[]> = {
@@ -91,6 +91,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
 }) => {
   const allTeknik = teknikJson as TechniqueData[];
   const saveRunCommitmentPlan = useGameStore((s) => s.saveRunCommitmentPlan);
+  const restoreRun1Backup = useGameStore((s) => s.restoreRun1Backup);
   const session = currentRun.trainingSession;
 
   const weakestDimension: Maps15DimensionKey = useMemo(() => {
@@ -111,6 +112,8 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
   );
   const [copiedTelemetry, setCopiedTelemetry] = useState(false);
   const [copiedRun1Backup, setCopiedRun1Backup] = useState(false);
+  const [inlineRestoreCode, setInlineRestoreCode] = useState('');
+  const [inlineRestoreErr, setInlineRestoreErr] = useState('');
 
   useEffect(() => {
     if (runNumber === 1) {
@@ -467,8 +470,40 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-xs text-[#92400E] font-bold">
-              Run #2 dimainkan tanpa data baseline Run #1 di perangkat ini. Skor evaluasi Run #2 tetap tercatat lengkap pada kode telemetri di sebelah kanan.
+            <div className="p-4 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-xs text-[#92400E] font-bold space-y-2.5">
+              <p>
+                Run #2 dimainkan tanpa data baseline Run #1 di perangkat ini. Punya{' '}
+                <strong>Kode Hasil Run 1</strong> (`JI-R1|...`)? Tempel di bawah ini untuk memunculkan perbandingan otomatis:
+              </p>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={inlineRestoreCode}
+                  onChange={(e) => {
+                    setInlineRestoreCode(e.target.value);
+                    setInlineRestoreErr('');
+                  }}
+                  placeholder="JI-R1|K:03|G:3.12|..."
+                  className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#CBB59D] text-xs font-bold text-[#3D2614] outline-none focus:border-[#3D2614]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const decoded = decodeRun1BackupCode(inlineRestoreCode);
+                    if (!decoded) {
+                      setInlineRestoreErr('Kode Run 1 tidak valid.');
+                      return;
+                    }
+                    soundManager.playSfx('success');
+                    restoreRun1Backup({ ...decoded, groupCode: effectiveGroupCode });
+                    setInlineRestoreCode('');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black tracking-wider cursor-pointer shrink-0"
+                >
+                  Pulihkan Run 1
+                </button>
+              </div>
+              {inlineRestoreErr && <p className="text-[#B91C1C] font-black">{inlineRestoreErr}</p>}
             </div>
           )}
         </div>

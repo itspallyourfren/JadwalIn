@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Jadwal-In! — Form Pra/Pasca Pelatihan + Rekap & Analisis Otomatis
  *
  * CARA PAKAI (1x, ±1 menit):
@@ -303,7 +303,7 @@ function pasangAnalisis() {
   const pasLast = huruf(1 + specPasca().filter(x => x.key).length);
 
   bangunKunci(reset('Kunci'));
-  bangunGame(reset('Game'));
+  bangunGame(reset('Game'), SC);
   bangunSkor(reset('Skor'), PC, SC, praLast, pasLast);
   bangunRingkasan(reset('Analisis'), SC);
   ss.setActiveSheet(ss.getSheetByName('Analisis'));
@@ -325,24 +325,38 @@ function bangunKunci(sh) {
   sh.setFrozenRows(1);
 }
 
-function bangunGame(sh) {
+function bangunGame(sh, SC) {
+  const kolKode = huruf(SC.kode);
+  const kolGame = huruf(SC.kodeGame);
   const head = ['Kelompok', 'IPK Run 1', 'IPK Run 2', 'Arketipe Run 1', 'Arketipe Run 2',
     'Lulus Run 1 (Ya/Tidak)', 'Lulus Run 2 (Ya/Tidak)', 'Burnout Run 1 (Ya/Tidak)', 'Burnout Run 2 (Ya/Tidak)',
-    'Δ IPK', 'Kode Hasil Run 1 (arsip)', 'Kode Hasil Run 2 (arsip)'];
+    'Δ IPK', 'Kode Hasil Run 1 (opsional)', 'Kode Hasil Run 2 (otomatis dari Pasca)'];
   const rows = [head];
   for (let g = 1; g <= 12; g++) {
     const r = g + 1;
-    rows.push([(g < 10 ? '0' : '') + g, '', '', '', '', '', '', '', '',
-      `=IF(AND(ISNUMBER(B${r}),ISNUMBER(C${r})),C${r}-B${r},"")`, '', '']);
+    const grp = (g < 10 ? '0' : '') + g;
+    const endR1 = `IF(K${r}<>"",REGEXEXTRACT(K${r},"(?:E|END):(END_[0-9]+)"),REGEXEXTRACT(L${r},"R1:[0-9.]+,[A-Z]+,(END_[0-9]+)"))`;
+    const endR2 = `REGEXEXTRACT(L${r},"END:(END_[0-9]+)")`;
+    rows.push([
+      grp,
+      `=IFERROR(VALUE(IF(K${r}<>"",REGEXEXTRACT(K${r},"(?:G|GPA):([0-9.]+)"),REGEXEXTRACT(L${r},"R1:([0-9.]+)"))),"")`,
+      `=IFERROR(VALUE(REGEXEXTRACT(L${r},"GPA:([0-9.]+)")),"")`,
+      `=IFERROR(SWITCH(IF(K${r}<>"",REGEXEXTRACT(K${r},"(?:A|ARCH):([A-Z]+)"),REGEXEXTRACT(L${r},"R1:[0-9.]+,([A-Z]+)")),"STRATEGIC","Strategic Student","HESITANT","Hesitant Procrastinator","DEADLINER","Deadliner","SWAPPER","Task Swapper"),"")`,
+      `=IFERROR(SWITCH(REGEXEXTRACT(L${r},"ARCH:([A-Z]+)"),"STRATEGIC","Strategic Student","HESITANT","Hesitant Procrastinator","DEADLINER","Deadliner","SWAPPER","Task Swapper"),"")`,
+      `=IFERROR(IF(REGEXMATCH(${endR1},"END_0[1-6]"),"Ya","Tidak"),"")`,
+      `=IFERROR(IF(REGEXMATCH(${endR2},"END_0[1-6]"),"Ya","Tidak"),"")`,
+      `=IFERROR(IF(${endR1}="END_07","Ya","Tidak"),"")`,
+      `=IFERROR(IF(${endR2}="END_07","Ya","Tidak"),"")`,
+      `=IF(AND(ISNUMBER(B${r}),ISNUMBER(C${r})),C${r}-B${r},"")`,
+      '',
+      `=IFERROR(INDEX(FILTER(Pasca!$${kolGame}$2:$${kolGame}$${MAX_BARIS},LEFT(UPPER(TRIM(Pasca!$${kolKode}$2:$${kolKode}$${MAX_BARIS})),2)=A${r},LEN(TRIM(Pasca!$${kolGame}$2:$${kolGame}$${MAX_BARIS}))>5),1),"")`,
+    ]);
   }
   sh.getRange(1, 1, rows.length, head.length).setValues(rows);
   sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setWrap(true);
   sh.getRange('A2:A13').setNumberFormat('@');
   sh.getRange('A2:A13').setValues(rows.slice(1).map(r => [r[0]]));
-  const arket = SpreadsheetApp.newDataValidation().requireValueInList(ARKETIPE, true).setAllowInvalid(false).build();
-  const yaTidak = SpreadsheetApp.newDataValidation().requireValueInList(['Ya', 'Tidak'], true).setAllowInvalid(false).build();
-  sh.getRange('D2:E13').setDataValidation(arket);
-  sh.getRange('F2:I13').setDataValidation(yaTidak);
+  sh.getRange('B2:C13').setNumberFormat('0.00');
   sh.getRange('J2:J13').setNumberFormat('0.00');
   sh.setFrozenRows(1);
 }

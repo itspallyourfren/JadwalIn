@@ -21,7 +21,7 @@ Kode Peserta divalidasi regex `^(0[1-9]|1[0-2])-[A-F]$`.
 | Pra / Pasca | Jawaban mentah (jangan diedit) |
 | Kunci | Kunci rubrik LK-02 + daftar teknik relevan. **Boleh diedit.** |
 | Skor | 1 baris per peserta (spill dari Kode), skor MAPS per dimensi, selisih, rubrik, status data |
-| Game | Diisi per kelompok (IPK, arketipe, lulus, burnout Run 1/2) |
+| Game | Otomatis menarik & mengurai `Kode Hasil Game` (`JADWALIN-V2\|...`) dari Form Pasca (IPK, arketipe, lulus, burnout Run 1 & Run 2) |
 | Analisis | Uji t, Cohen's d, KPI Level 1–4 |
 
 ## Rumus inti
@@ -37,5 +37,5 @@ Kode Peserta divalidasi regex `^(0[1-9]|1[0-2])-[A-F]$`.
 ## Harus kamu cek
 1. **Arah butir MAPS-15**: butir 6 ("ingin mendapatkan nilai yang baik") tercatat *favorable*, secara makna janggal. Cocokkan butir 6 dan daftar `REVERSE` dengan Tabel 3 jurnal sebelum dipakai.
 2. **Kunci rubrik** (poin per opsi dan teknik relevan) adalah usulan saya. Ubah di tab Kunci, lalu validasi dengan dosen/pembimbing.
-3. **Tab Game diisi manual** (atau tempel dari kode game) sampai format kode hasil game final. Setelah game dibuat, kita tambah parser kode ke kolom otomatis.
+3. **Tab Game otomatis terisi** dari kolom `Kode Hasil Game` di Form Pasca (`JADWALIN-V2|...|R1:...`), atau fasilitator dapat menempelkan kode `JI-R1|...` / `JADWALIN-V2|...` langsung ke kolom K/L.
 4. Dokumen proposal masih memuat blueprint 5 label & jadwal lama. Samakan dengan versi ini (3 dimensi, jadwal Pra 00–10, Pasca 75–90).

@@ -105,7 +105,7 @@ export const encodeRun1BackupCode = (backup: TrainingRunBackup): string => {
  * Also tolerates full telemetry strings (`JADWALIN-V2|...`) if a participant pastes the telemetry code instead.
  */
 export const decodeRun1BackupCode = (rawCode: string): TrainingRunBackup | null => {
-  const trimmed = rawCode.trim()
+  const trimmed = rawCode.trim().replace(/^["'`\s]+|["'`\s]+$/g, '')
   if (!trimmed) return null
 
   if (trimmed.startsWith('JI-R1|')) {

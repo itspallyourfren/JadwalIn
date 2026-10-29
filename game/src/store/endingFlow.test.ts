@@ -182,6 +182,35 @@ describe('Ending & Return to Main Menu Flow', () => {
 
     const updatedBackup = useGameStore.getState().trainingArchive['03']
     expect(updatedBackup.plan?.committedCardIds).toEqual(['TEK_31', 'TEK_02', 'TEK_01'])
+
+    // Returning to main menu after Run 1 automatically advances session to Run 2 (JI-03-2)
+    useGameStore.getState().quitToMainMenu()
+    expect(useGameStore.getState().activeTrainingSession).toEqual({
+      code: 'JI-03-2',
+      groupCode: '03',
+      runNumber: 2,
+    })
+  })
+
+  it('upserts trainingArchive when saveRunCommitmentPlan is called even if Run 1 was played without activation code', () => {
+    useGameStore.getState().setActiveTrainingSession(null)
+    useGameStore.getState().initRun('CHR-02', 8888)
+    useGameStore.getState().resolveFinalRun()
+
+    // Group enters groupCode '07' on Page 3 of Ending Screen
+    useGameStore.getState().saveRunCommitmentPlan('07', {
+      focusDimension: 'timeManagement',
+      ifCondition: 'Beban pikiran mendekati batas aman (>= 6)',
+      thenAction: 'Pecah tugas dengan Task Chunking atau susun prioritas',
+      committedCardIds: ['TEK_02', 'TEK_25', 'TEK_12'],
+    })
+
+    const saved = useGameStore.getState().trainingArchive['07']
+    expect(saved).toBeDefined()
+    expect(saved.groupCode).toBe('07')
+    expect(saved.characterId).toBe('CHR-02')
+    expect(saved.plan?.focusDimension).toBe('timeManagement')
+    expect(saved.plan?.committedCardIds).toEqual(['TEK_02', 'TEK_25', 'TEK_12'])
   })
 })
 

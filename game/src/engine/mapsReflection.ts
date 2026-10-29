@@ -8,6 +8,7 @@ import type {
   Maps15RegulationLabel,
   ProcrastinationArchetype,
   TechniqueId,
+  TrainingRunBackup,
 } from '../data/types'
 import { clampStat, getChapter } from './formula'
 
@@ -185,11 +186,11 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
       t.firstTouchedDelayBabak !== undefined
         ? t.firstTouchedDelayBabak
         : isNeverStarted
-        ? lifespan
+        ? (t.unstartedBabakCount && t.unstartedBabakCount > 0 ? t.unstartedBabakCount : lifespan)
         : t.unstartedBabakCount ?? 0
 
-    totalDelayBabak += t.firstTouchedDelayBabak !== undefined ? t.firstTouchedDelayBabak : (t.unstartedBabakCount ?? 0)
-    if ((t.unstartedBabakCount ?? 0) >= 4) {
+    totalDelayBabak += rawDelay
+    if ((t.unstartedBabakCount ?? (isNeverStarted ? lifespan : 0)) >= 4) {
       dragTaskCount += 1
     }
 
@@ -336,9 +337,20 @@ export const evaluateMaps15 = (run: ActiveRunState): Maps15Evaluation => {
 
   const eventEntries = history.filter((e) => e.type === 'EVENT')
   const distractionChosenCount = eventEntries.filter((e) => {
+    const desc = `${e.title} ${e.description}`
+    if (desc.includes('Bedrest Total') || desc.includes('Oprek Mandiri')) {
+      return false
+    }
     const progressPenalty = e.deltaProgress?.some((p) => p.delta < 0)
     const understandingPenalty = e.deltaUnderstanding?.some((u) => u.delta < 0)
-    return progressPenalty || understandingPenalty
+    const isKnownTemptationChoice =
+      desc.includes('Gas Prompt AI') ||
+      desc.includes('Otw Kafe Bareng') ||
+      desc.includes('Gas Nongkrong Dulu') ||
+      desc.includes('Ambil Cuan Lembur') ||
+      desc.includes('Bikin Giveaway E-Wallet') ||
+      desc.includes('Sikat Magang Idaman')
+    return Boolean(progressPenalty || understandingPenalty || isKnownTemptationChoice)
   }).length
   const eventDenom = Math.max(2, eventEntries.length)
   const distractionRate = clampRatio(distractionChosenCount / eventDenom)
@@ -424,7 +436,8 @@ export const generateTelemetryCode = (
   run: ActiveRunState,
   evalData: Maps15Evaluation,
   groupCode: string = '01',
-  runNumber: number = 1
+  runNumber: number = 1,
+  run1Baseline?: TrainingRunBackup
 ): string => {
   const effectiveGroup = run.trainingSession?.groupCode || groupCode
   const effectiveRunNum = run.trainingSession?.runNumber || runNumber
@@ -447,8 +460,11 @@ export const generateTelemetryCode = (
       ? evalData.topCards.map((c) => `${c.id}:${c.count}`).join(',')
       : 'NONE'
   const tagsStr = `INIT:${evalData.categoryCounts.init},PLAN:${evalData.categoryCounts.plan},SHLD:${evalData.categoryCounts.shield}`
+  const endStr = run.finalEndingId ?? 'END_06'
+  const strStr = clampStat(Math.round(run.stats?.stress ?? 0), 0, 10)
+  const tskStr = (run.activeTasks ?? []).filter((t) => t.status === 'COMPLETED').length
 
-  return [
+  const parts = [
     'JADWALIN-V2',
     `KEL:${cleanGroup}`,
     `R:${effectiveRunNum}`,
@@ -463,5 +479,16 @@ export const generateTelemetryCode = (
     `TAGS:${tagsStr}`,
     `SWTCH:${evalData.taskSwitchCount}`,
     `ARCH:${evalData.archetype.shortCode}`,
-  ].join('|')
+    `END:${endStr}`,
+    `STR:${strStr}`,
+    `TSK:${tskStr}`,
+  ]
+
+  if (effectiveRunNum === 2 && run1Baseline) {
+    parts.push(
+      `R1:${run1Baseline.finalGpa.toFixed(2)},${run1Baseline.archetypeShortCode},${run1Baseline.endingId},${run1Baseline.finalStress},${run1Baseline.overallScore}`
+    )
+  }
+
+  return parts.join('|')
 }

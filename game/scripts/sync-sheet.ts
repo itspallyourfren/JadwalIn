@@ -38,7 +38,7 @@ const teknik = raw.Teknik.slice(2).map((r: string[]) => ({
   description: r[10] || '',
 }))
 
-// 2. Istirahat (IST_01 .. IST_10)
+// 2. Istirahat (IST_01 .. IST_12)
 const istirahat = raw.Istirahat.slice(2).map((r: string[]) => ({
   id: r[0],
   name: r[1],

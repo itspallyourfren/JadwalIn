@@ -630,6 +630,50 @@
       "Minus 4",
       "POIN PEMAHAMAN dialokasikan secara acak ke 1 materi belajar. Meningkatkan perolehan POIN PEMAHAMAN sebesar 10% untuk aksi belajar babak berikutnya.",
       "Oh gitu"
+    ],
+    [
+      "IST_09",
+      "Rebahan & Overthinking",
+      "Sedang",
+      0,
+      "Minus 1",
+      "Minus 2",
+      "Plus 3",
+      "Cenderung muncul di babak Siang (Kemungkinan Muncul: Tinggi). Jika ada tugas aktif, Stres bertambah +1 ekstra.",
+      "Berniat rehat sejenak di kasur, tapi malah kepikiran tenggat tugas dan skripsi."
+    ],
+    [
+      "IST_10",
+      "Binge Watch Maraton",
+      "Sedang",
+      0,
+      "Minus 3",
+      "Plus 3",
+      "Plus 3",
+      "Cenderung muncul di babak Malam (Kemungkinan Muncul: Tinggi). Konsumsi Energi aksi belajar babak berikutnya bertambah +1.",
+      "Menonton 3–4 episode serial berturut-turut hingga lupa waktu."
+    ],
+    [
+      "IST_11",
+      "Makan Berat & Food Coma",
+      "Sedang",
+      0,
+      "Minus 2",
+      "Plus 2",
+      "Plus 1",
+      "Kantuk berat kekenyangan: Efisiensi progres belajar babak berikutnya turun 15%.",
+      "Makan terlalu kenyang hingga mata terasa berat dan sulit berkonsentrasi."
+    ],
+    [
+      "IST_12",
+      "Bersih-bersih Kamar Impulsif",
+      "Sedang",
+      0,
+      "Minus 3",
+      "Plus 1",
+      "Plus 2",
+      "Prokrastinasi produktif: Energi terkuras merapikan kamar daripada menyentuh tugas kuliah.",
+      "Tiba-tiba merasa kamar kotor dan merapikan rak buku demi menghindari tugas."
     ]
   ],
   "Kondisi": [

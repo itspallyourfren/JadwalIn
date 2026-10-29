@@ -86,5 +86,49 @@
     "stress": -4,
     "specialEffect": "+4 Pemahaman ke 1 matkul acak. Aksi belajar babak berikutnya +10% Pemahaman.",
     "description": "Membaca fiksi menghibur untuk menyegarkan imajinasi."
+  },
+  {
+    "id": "IST_09",
+    "name": "Rebahan & Overthinking",
+    "rarity": "Sedang",
+    "understanding": 0,
+    "energy": -1,
+    "joy": -2,
+    "stress": 3,
+    "specialEffect": "Cenderung muncul di babak Siang (Kemungkinan Muncul: Tinggi). Jika ada tugas aktif, Stres bertambah +1 ekstra.",
+    "description": "Berniat rehat sejenak di kasur, tapi malah kepikiran tenggat tugas dan skripsi."
+  },
+  {
+    "id": "IST_10",
+    "name": "Binge Watch Maraton",
+    "rarity": "Sedang",
+    "understanding": 0,
+    "energy": -3,
+    "joy": 3,
+    "stress": 3,
+    "specialEffect": "Cenderung muncul di babak Malam (Kemungkinan Muncul: Tinggi). Konsumsi Energi aksi belajar babak berikutnya bertambah +1.",
+    "description": "Menonton 3–4 episode serial berturut-turut hingga lupa waktu."
+  },
+  {
+    "id": "IST_11",
+    "name": "Makan Berat & Food Coma",
+    "rarity": "Sedang",
+    "understanding": 0,
+    "energy": -2,
+    "joy": 2,
+    "stress": 1,
+    "specialEffect": "Kantuk berat kekenyangan: Efisiensi progres belajar babak berikutnya turun 15%.",
+    "description": "Makan terlalu kenyang hingga mata terasa berat dan sulit berkonsentrasi."
+  },
+  {
+    "id": "IST_12",
+    "name": "Bersih-bersih Kamar Impulsif",
+    "rarity": "Sedang",
+    "understanding": 0,
+    "energy": -3,
+    "joy": 1,
+    "stress": 2,
+    "specialEffect": "Prokrastinasi produktif: Energi terkuras merapikan kamar daripada menyentuh tugas kuliah.",
+    "description": "Tiba-tiba merasa kamar kotor dan merapikan rak buku demi menghindari tugas."
   }
 ]

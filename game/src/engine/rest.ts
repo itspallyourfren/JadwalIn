@@ -18,6 +18,12 @@ const RARITY_WEIGHTS: Record<string, number> = {
   Rendah: 10,
 }
 
+export const getRestWeight = (rest: RestData, phase: Phase): number => {
+  if (rest.id === 'IST_09' && phase === 'Siang') return RARITY_WEIGHTS.Tinggi
+  if (rest.id === 'IST_10' && phase === 'Malam') return RARITY_WEIGHTS.Tinggi
+  return RARITY_WEIGHTS[rest.rarity] ?? 10
+}
+
 export const rollRandomRest = (
   phase: Phase,
   rng: () => number,
@@ -26,13 +32,13 @@ export const rollRandomRest = (
 ): RestResolution => {
   const allRests = istirahatJson as RestData[]
   const rests = allRests.filter((r) => r.id !== 'IST_07' || phase === 'Malam')
-  const totalWeight = rests.reduce((sum, r) => sum + (RARITY_WEIGHTS[r.rarity] ?? 10), 0)
+  const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase), 0)
   const roll = rng() * totalWeight
   let cumulative = 0
   let chosen = rests[0]
 
   for (const r of rests) {
-    cumulative += RARITY_WEIGHTS[r.rarity] ?? 10
+    cumulative += getRestWeight(r, phase)
     if (roll <= cumulative) {
       chosen = r
       break
@@ -60,6 +66,14 @@ export const rollRandomRest = (
     bonusNote = 'Tidur Kebablasan: Karakter terlambat & melewati 1 babak!'
   } else if (chosen.id === 'IST_08') {
     bonusNote = 'Membaca Novel Ringan: +4 Paham Materi Acak & +10% Pemahaman babak berikutnya!'
+  } else if (chosen.id === 'IST_09') {
+    bonusNote = 'Rebahan & Overthinking: Rasa bersalah memicu stres berlebih jika ada tugas aktif!'
+  } else if (chosen.id === 'IST_10') {
+    bonusNote = 'Binge Watch Maraton: Keasyikan nonton menguras energi & aksi belajar berikutnya +1⚡!'
+  } else if (chosen.id === 'IST_11') {
+    bonusNote = 'Makan Berat & Food Coma: Kekenyangan menurunkan efisiensi progres belajar berikutnya -15%!'
+  } else if (chosen.id === 'IST_12') {
+    bonusNote = 'Bersih-bersih Kamar Impulsif: Salah fokus menguras energi untuk hal di luar tugas kuliah!'
   }
 
   // Character Traits during Rest

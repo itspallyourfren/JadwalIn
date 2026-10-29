@@ -125,10 +125,10 @@ const CampusFallingLeaves: React.FC = () => (
 );
 
 // Tipe Pose Aset Anna & Efek Visual Manga Otentik (Tanpa Emoji)
-type AnnaPose = 'menyapa' | 'semangat' | 'kaget' | 'menjelaskan' | 'berpikir';
+type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'menjelaskan' | 'berpikir';
 type MangaFx = 'sparkle' | 'exclamation' | 'sweatdrop' | 'note' | 'question';
 
-const ANNA_SPRITES: Record<AnnaPose, string> = {
+const ANNA_SPRITES: Partial<Record<AnnaPose, string>> = {
   menyapa: '/assets/char/mascot_anna_menyapa.webp',
   semangat: '/assets/char/mascot_anna_semangat.webp',
   kaget: '/assets/char/mascot_anna_kaget.webp',
@@ -153,14 +153,14 @@ interface MascotDialogue {
 }
 
 const ANNA_DIALOGUES: MascotDialogue[] = [
-  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'menyapa', fx: 'sparkle' },
-  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'menyapa', fx: 'sparkle' },
+  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'default', fx: 'sparkle' },
+  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'default', fx: 'sparkle' },
   { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', pose: 'semangat', fx: 'sparkle' },
-  { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'menyapa', fx: 'note' },
-  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa', fx: 'sparkle' },
+  { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default', fx: 'note' },
+  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'default', fx: 'sparkle' },
   { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat', fx: 'note' },
-  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', pose: 'menjelaskan', fx: 'note' },
-  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', pose: 'semangat', fx: 'sparkle' },
+  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', pose: 'default', fx: 'note' },
+  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', pose: 'default', fx: 'sparkle' },
   { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir', fx: 'sparkle' },
   { id: 'colek-gemas', text: 'Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget', fx: 'question' },
 ];
@@ -202,13 +202,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {
+    // Preload variasi sprite Anna ke cache browser
+    Object.values(ANNA_SPRITES).forEach((src) => {
+      if (src) { const img = new Image(); img.src = src; }
+    });
+
     const hour = new Date().getHours();
     let initialGreeting: { text: string; pose: AnnaPose; fx: MangaFx } | null = null;
 
     if (hasActiveRun) {
       initialGreeting = {
         text: `Catatan semestermu di Hari ke-${currentRun.cycle} masih menunggumu di meja belajar lho!`,
-        pose: 'menjelaskan',
+        pose: 'default',
         fx: 'note',
       };
     } else if (hour >= 22 || hour < 5) {
@@ -220,7 +225,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     } else if (hour >= 5 && hour < 11) {
       initialGreeting = {
         text: 'Selamat pagi! Udah sarapan belum? Yuk kita cek jadwal kuliah hari ini bareng-bareng!',
-        pose: 'menyapa',
+        pose: 'default',
         fx: 'sparkle',
       };
     }
@@ -318,7 +323,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
     : ANNA_DIALOGUES[dialogueIndex];
 
-  const mascotImageSrc = ANNA_SPRITES[currentDialogue.pose] || ANNA_SPRITES.menyapa;
+  const activeOverlaySprite = currentDialogue.pose !== 'default' ? ANNA_SPRITES[currentDialogue.pose] : null;
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
@@ -341,14 +346,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             y: { type: 'spring', stiffness: 400, damping: 20 },
             scale: { type: 'spring', stiffness: 400, damping: 20 },
           }}
-          className="h-full flex items-end mascot-floating"
+          className="relative h-full flex items-end mascot-floating"
         >
+          {/* Base Sprite HD Asli (Permanen agar 100% tajam & anti-blink) */}
           <img
-            key={mascotImageSrc}
-            src={mascotImageSrc}
+            src="/assets/char/mascot_anna.webp"
             alt="Duta Kampus Anna"
             className="h-full object-contain filter brightness-105"
           />
+
+          {/* Overlay Crossfade Ekspresi Halus */}
+          <AnimatePresence>
+            {activeOverlaySprite && (
+              <motion.img
+                key={activeOverlaySprite}
+                src={activeOverlaySprite}
+                alt="Ekspresi Anna"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: 'easeInOut' }}
+                className="absolute inset-0 h-full w-full object-contain filter brightness-105"
+              />
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
 

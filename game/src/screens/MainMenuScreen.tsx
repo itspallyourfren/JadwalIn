@@ -1,5 +1,5 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen, MessageCircle } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
@@ -245,11 +245,34 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [isHopping, setIsHopping] = useState(false);
   const [emoticonPop, setEmoticonPop] = useState<string | null>(null);
   const [popKey, setPopKey] = useState(0);
+  const [isDialogueVisible, setIsDialogueVisible] = useState(false);
+  const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const currentDialogue = ANNA_DIALOGUES[dialogueIndex];
 
   // Resolver Aset Ekspresi: Siap beralih otomatis jika file variasi ekspresi ditambahkan di masa depan
   const mascotImageSrc = '/assets/char/mascot_anna.webp';
+
+  // Sapaan otomatis saat masuk menu + sapaan mandiri berkala jika pemain idle
+  useEffect(() => {
+    const welcomeTimer = setTimeout(() => {
+      setIsDialogueVisible(true);
+      hideTimerRef.current = setTimeout(() => setIsDialogueVisible(false), 5500);
+    }, 1200);
+
+    const idleInterval = setInterval(() => {
+      setDialogueIndex((prev) => (prev + 1) % ANNA_DIALOGUES.length);
+      setIsDialogueVisible(true);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = setTimeout(() => setIsDialogueVisible(false), 5500);
+    }, 24000);
+
+    return () => {
+      clearTimeout(welcomeTimer);
+      clearInterval(idleInterval);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, []);
 
   const handleMascotClick = () => {
     soundManager.playSfx('click');
@@ -259,6 +282,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     setEmoticonPop(ANNA_DIALOGUES[nextIdx].emotion);
     setPopKey((k) => k + 1);
     setDialogueIndex(nextIdx);
+
+    // Tampilkan balon dialog & set auto-hide timer 5.5 detik
+    setIsDialogueVisible(true);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = setTimeout(() => {
+      setIsDialogueVisible(false);
+    }, 5500);
   };
 
   const hasActiveRun =
@@ -274,25 +304,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 1: Ambient Daun Gugur Kampus */}
       <CampusFallingLeaves />
 
-      {/* LAYER 2: Foreground Mascot Anna (Interactive Duta Kampus) */}
-      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-auto flex items-end select-none">
+      {/* LAYER 2: Foreground Mascot Anna (Visual Murni, Tanpa Hover Button Distortion) */}
+      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end select-none">
         <motion.div
-          onClick={handleMascotClick}
           animate={{
             y: isHopping ? -18 : 0,
             scale: isHopping ? 1.015 : 1,
           }}
           transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-          className="h-full flex items-end cursor-pointer group mascot-floating"
-          title="Klik Anna untuk menyapa & berganti bahasa!"
+          className="h-full flex items-end mascot-floating"
         >
           <img
             src={mascotImageSrc}
             alt="Duta Kampus Anna"
-            className="h-full object-contain filter brightness-105 transition-transform group-hover:scale-[1.01]"
+            className="h-full object-contain filter brightness-105"
           />
         </motion.div>
       </div>
+
+      {/* Hitbox Karakter Anna Presisi (Hanya Area Tubuh & Wajah Karakter, Bukan Kotak Penuh) */}
+      <div
+        onClick={handleMascotClick}
+        className="absolute left-[70px] top-[90px] w-[390px] h-[950px] z-25 cursor-pointer pointer-events-auto select-none rounded-[195px_195px_0_0]"
+        title="Sapa Anna sang Duta Kampus"
+      />
 
       {/* Emoticon Pop Melayang di Atas Kepala Anna saat Diklik */}
       <AnimatePresence>
@@ -303,7 +338,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             animate={{ opacity: [0, 1, 1, 0], y: -50, scale: [0.6, 1.25, 1.1, 0.8] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.1, ease: 'easeOut' }}
-            className="absolute top-[200px] left-[270px] z-30 text-4xl select-none pointer-events-none filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.3)]"
+            className="absolute top-[160px] left-[260px] z-30 text-4xl select-none pointer-events-none filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.3)]"
           >
             {emoticonPop}
           </motion.div>
@@ -311,53 +346,57 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </AnimatePresence>
 
       {/* ========================================================================= */}
-      {/* KOORDINAT KOTAK DIALOG ANNA:                                              */}
-      {/* Ubah `left-[440px]` (geser kanan/kiri) atau `top-[230px]` (geser atas/bawah) */}
+      {/* KOORDINAT KOTAK DIALOG ANNA (Terletak di samping kanan Anna, tidak menutup wajah) */}
+      {/* Ubah `left-[520px]` (geser kanan/kiri) atau `top-[140px]` (geser atas/bawah) */}
       {/* ========================================================================= */}
-      <div className="absolute left-[440px] top-[230px] z-30 pointer-events-auto w-[360px] select-none">
-        <motion.div
-          key={currentDialogue.id}
-          initial={{ opacity: 0, y: 8, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          onClick={handleMascotClick}
-          className="relative group cursor-pointer"
-        >
-          {/* Stacked Paper Shadow Layer */}
-          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
+      <AnimatePresence>
+        {isDialogueVisible && (
+          <motion.div
+            key={currentDialogue.id}
+            initial={{ opacity: 0, y: 10, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.94 }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+            className="absolute left-[520px] top-[140px] z-30 pointer-events-none w-[360px] select-none"
+          >
+            <div className="relative">
+              {/* Stacked Paper Shadow Layer */}
+              <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
 
-          {/* Washi Tape Tag Bahasa di Sudut Atas */}
-          <div className="absolute -top-3 left-4 px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[9px] font-black text-[#5C3D28] tracking-wider uppercase flex items-center gap-1 shadow-xs z-10">
-            <span>{currentDialogue.langTag}</span>
-          </div>
+              {/* Washi Tape Tag Bahasa di Sudut Atas */}
+              <div className="absolute -top-3 left-4 px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[9px] font-black text-[#5C3D28] tracking-wider uppercase flex items-center gap-1 shadow-xs z-10">
+                <span>{currentDialogue.langTag}</span>
+              </div>
 
-          {/* Ekor Balon Komik (Speech Bubble Pointer) Menunjuk ke Arah Anna */}
-          <div className="absolute top-9 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
+              {/* Ekor Balon Komik Menunjuk ke Arah Pundak Anna di Kiri */}
+              <div className="absolute top-9 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
 
-          {/* Isi Kotak Dialog Kertas Memo */}
-          <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] group-hover:border-[#5C3D28] p-4 pt-4.5 shadow-md transition-all duration-150 flat-sheen">
-            <p className="font-black text-sm text-[#3D2614] leading-snug">
-              "{currentDialogue.text}"
-            </p>
-            {currentDialogue.subtext && (
-              <p className="text-xs font-semibold text-[#7A583A] mt-1.5 leading-relaxed">
-                {currentDialogue.subtext}
-              </p>
-            )}
+              {/* Isi Kotak Dialog Kertas Memo (Visual Murni, Bukan Tombol) */}
+              <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4 pt-4.5 shadow-md">
+                <p className="font-black text-sm text-[#3D2614] leading-snug">
+                  "{currentDialogue.text}"
+                </p>
+                {currentDialogue.subtext && (
+                  <p className="text-xs font-semibold text-[#7A583A] mt-1.5 leading-relaxed">
+                    {currentDialogue.subtext}
+                  </p>
+                )}
 
-            {/* Footer Interaksi Balon */}
-            <div className="mt-2.5 pt-1.5 border-t border-dashed border-[#D4C3A3] flex items-center justify-between text-[10px] font-bold text-[#8C6D53]">
-              <span className="flex items-center gap-1 group-hover:text-[#B45309] transition-colors">
-                <MessageCircle size={11} />
-                <span>Klik untuk sapaan lain</span>
-              </span>
-              <span className="font-black text-[#A38262]">
-                {dialogueIndex + 1}/{ANNA_DIALOGUES.length} ✨
-              </span>
+                {/* Footer Informasi Duta Kampus */}
+                <div className="mt-2.5 pt-1.5 border-t border-dashed border-[#D4C3A3] flex items-center justify-between text-[10px] font-bold text-[#8C6D53]">
+                  <span className="flex items-center gap-1">
+                    <MessageCircle size={11} className="text-[#B45309]" />
+                    <span>Duta Kampus Universitas</span>
+                  </span>
+                  <span className="font-black text-[#A38262]">
+                    {dialogueIndex + 1}/{ANNA_DIALOGUES.length} ✨
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">

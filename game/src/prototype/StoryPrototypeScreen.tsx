@@ -6,6 +6,7 @@ import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { soundManager } from '../components/AudioPlayer';
 import {
   getCharacterAsset,
+  getEndingAsset,
   getCharacterExpressionAsset,
   getNpcAsset,
   NPC_ASSETS,
@@ -29,10 +30,8 @@ const SPRITE_TRANSITION = {
 };
 
 const CATEGORY_LABELS: Record<StoryCategory, string> = {
-  Prologue: 'Prolog Awal',
-  Chapter_Transition: 'Transisi Bulan',
-  Ending_Universal: 'Ending Umum',
-  Ending_Epilogue: 'Epilog Karakter',
+  Prologue: 'Prolog Awal', Chapter_Transition: 'Transisi Bulan',
+  Ending_Universal: 'Ending Umum', Ending_Epilogue: 'Epilog Karakter',
 };
 
 const NPC_LABELS: Record<NpcAssetKey, string> = {
@@ -222,8 +221,8 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
 
   // Dynamic Background resolver
   const sceneBackground = useMemo(() => {
-    if (selectedCategory === 'Ending_Universal') {
-      return '/assets/bg/bg_college_time.webp';
+    if (selectedCategory === 'Ending_Universal' && currentLine?.Kondisi_Pemicu) {
+      return getEndingAsset(currentLine.Kondisi_Pemicu).image;
     }
     if (selectedCategory === 'Ending_Epilogue') {
       return charAsset.bg;

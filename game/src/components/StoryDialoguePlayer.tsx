@@ -6,6 +6,7 @@ import { CrystalBackdrop } from './CrystalBackdrop'
 import { soundManager } from './AudioPlayer'
 import {
   getCharacterAsset,
+  getEndingAsset,
   getCharacterExpressionAsset,
   getNpcAsset,
 } from '../data/assetMap'
@@ -206,8 +207,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
   // Dynamic Background
   const sceneBackground = useMemo(() => {
-    if (currentLine?.Kategori === 'Ending_Universal') {
-      return '/assets/bg/bg_college_time.webp'
+    if (currentLine?.Kategori === 'Ending_Universal' && currentLine?.Kondisi_Pemicu) {
+      return getEndingAsset(currentLine.Kondisi_Pemicu).image
     }
     if (currentLine?.Kategori === 'Ending_Epilogue') {
       return charAsset.bg

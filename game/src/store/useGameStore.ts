@@ -168,7 +168,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             lectureActive: isScheduled,
             scheduledLectureCourse: isScheduled ? (course ?? null) : null,
             decisionStartedAt: Date.now(),
-            gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
+            gameState:
+              run.gameState === 'STATE_CHAPTER_TRANSITION' || run.gameState === 'STATE_SEMESTER_INIT'
+                ? run.gameState
+                : run.pendingEventId
+                ? 'STATE_CAMPUS_EVENT'
+                : 'STATE_ACTION_SELECT',
           },
         })
       },

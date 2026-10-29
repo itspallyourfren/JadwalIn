@@ -203,15 +203,19 @@ export function App() {
     ) {
       return 'ending'
     }
-    if (currentRun.gameState === 'STATE_SEMESTER_INIT' && currentRun.activeStoryId) {
-      return 'prologue_story'
+    if (
+      (currentRun.gameState === 'STATE_SEMESTER_INIT' ||
+        currentRun.gameState === 'STATE_CHAPTER_TRANSITION') &&
+      currentRun.activeStoryId
+    ) {
+      return 'story_scene'
     }
     return 'gameplay'
   }
 
   const screenKey = getScreenKey()
   const audioScreen: 'menu' | 'game' | 'ending' =
-    screenKey === 'gameplay' || screenKey === 'prologue_story'
+    screenKey === 'gameplay' || screenKey === 'story_scene'
       ? 'game'
       : screenKey === 'ending'
       ? 'ending'
@@ -267,9 +271,9 @@ export function App() {
             </motion.div>
           )}
 
-          {screenKey === 'prologue_story' && currentRun?.activeStoryId && (
+          {screenKey === 'story_scene' && currentRun?.activeStoryId && (
             <motion.div
-              key="prologue_story"
+              key={`story_${currentRun.gameState}_${currentRun.activeStoryId}`}
               variants={screenTransitionVariants}
               initial="initial"
               animate="animate"

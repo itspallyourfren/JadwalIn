@@ -148,14 +148,14 @@ interface MascotDialogue {
 }
 
 const ANNA_DIALOGUES: MascotDialogue[] = [
-  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'default', fx: 'sparkle' },
-  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'default', fx: 'sparkle' },
+  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'menyapa', fx: 'sparkle' },
+  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'menyapa', fx: 'sparkle' },
   { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', pose: 'semangat', fx: 'sparkle' },
   { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default', fx: 'note' },
-  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'default', fx: 'sparkle' },
+  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa', fx: 'sparkle' },
   { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat', fx: 'note' },
-  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', pose: 'default', fx: 'note' },
-  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', pose: 'default', fx: 'sparkle' },
+  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', pose: 'menjelaskan', fx: 'note' },
+  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', pose: 'semangat', fx: 'sparkle' },
   { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir', fx: 'sparkle' },
   { id: 'colek-gemas', text: 'Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget', fx: 'question' },
 ];
@@ -190,10 +190,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const clickCountRef = useRef(0);
   const lastClickTimeRef = useRef(0);
-
-  // Cross-Dissolve Sprite States (Morph VN Halus Anti-Blink & Anti-Ghosting)
-  const [activeSprite, setActiveSprite] = useState<string>(ANNA_SPRITES.default);
-  const [prevSprite, setPrevSprite] = useState<string | null>(null);
 
   const hasActiveRun =
     currentRun &&
@@ -341,20 +337,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
     : ANNA_DIALOGUES[dialogueIndex];
 
-  // Efek Morph Cross-Dissolve Halus:
-  // Sprite lama tetap 100% solid di layer bawah selama transisi (sehingga 0 blink/flash),
-  // lalu di-unmount tepat setelah sprite baru mencapai 100% opacity (sehingga 0 bagian tubuh bertumpuk).
-  useEffect(() => {
-    const nextSrc = ANNA_SPRITES[currentDialogue.pose] || ANNA_SPRITES.default;
-    if (nextSrc !== activeSprite) {
-      setPrevSprite(activeSprite);
-      setActiveSprite(nextSrc);
-      const timer = setTimeout(() => {
-        setPrevSprite(null);
-      }, 260);
-      return () => clearTimeout(timer);
-    }
-  }, [currentDialogue.pose, activeSprite]);
+  // Saat ada dialog, tampilkan pose ekspresi sesuai dialog. Saat idle/dialog hilang, kembali ke pose normal.
+  const activePose: AnnaPose = isDialogueVisible
+    ? (currentDialogue?.pose || 'default')
+    : 'default';
+
+  const mascotImageSrc = ANNA_SPRITES[activePose] || ANNA_SPRITES.default;
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
@@ -379,23 +367,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           }}
           className="relative h-full flex items-end mascot-floating"
         >
-          {/* Sprite Sebelumnya (100% solid di layer bawah saat morph, lalu unmount) */}
-          {prevSprite && (
-            <img
-              src={prevSprite}
-              alt="Anna Previous Pose"
-              className="absolute inset-0 h-full w-full object-contain pointer-events-none select-none"
-            />
-          )}
-
-          {/* Sprite Aktif Baru (Dissolve morph masuk di atas sprite lama) */}
-          <motion.img
-            key={activeSprite}
-            src={activeSprite}
+          {/* Single Image Element tanpa key: Browser buffer-swap instan tanpa blink, tanpa dobel/nimpa */}
+          <img
+            src={mascotImageSrc}
             alt="Duta Kampus Anna"
-            initial={prevSprite ? { opacity: 0 } : false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.24, ease: 'easeInOut' }}
             className="h-full object-contain pointer-events-none select-none"
           />
         </motion.div>

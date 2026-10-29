@@ -199,27 +199,25 @@ const CampusFallingLeaves: React.FC = () => {
   );
 };
 
-// Data Dialog Multilingual Anna (Duta Kampus yang Sopan & Ramah)
+// Data Dialog Multilingual Anna (Sapaan Mahasiswa Sopan & Bersahabat)
 interface MascotDialogue {
   id: string;
-  langTag: string;
   text: string;
-  subtext?: string;
+  translation?: string;
   emotion: string;
-  expression: 'biasa' | 'senang' | 'kaget' | 'fokus' | 'malu';
 }
 
 const ANNA_DIALOGUES: MascotDialogue[] = [
-  { id: 'salam-id-1', langTag: '🇮🇩 DUTA KAMPUS', text: 'Halo! Selamat datang di kampus! Aku Anna, duta kampus yang siap nemenin semestermu.', subtext: 'Yuk atur strategi belajarmu hari ini agar bebas prokrastinasi!', emotion: '✨', expression: 'senang' },
-  { id: 'salam-su', langTag: '🍃 BASA SUNDA', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', subtext: 'Tong hilap reureuh sakedap supados henteu stres.', emotion: '🌸', expression: 'senang' },
-  { id: 'salam-en', langTag: '🇬🇧 ENGLISH', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', subtext: "Let's organize your study desk and achieve your best GPA!", emotion: '⭐', expression: 'fokus' },
-  { id: 'salam-jv', langTag: '🍵 BASA JAWA', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', subtext: 'Ampun kesupen ngaso supados tetep fit lan boten kesel.', emotion: '☕', expression: 'senang' },
-  { id: 'salam-ja', langTag: '🇯🇵 NIHONGO', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', subtext: 'Ganbatte kudasai! Cicil tugasnya pelan-pelan.', emotion: '🎀', expression: 'senang' },
-  { id: 'salam-ko', langTag: '🇰🇷 HANGUK-EO', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', subtext: 'Hwaiting! Aku dukung penuh semester hebatmu!', emotion: '💡', expression: 'fokus' },
-  { id: 'salam-fr', langTag: '🇫🇷 FRANÇAIS', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", subtext: 'Prends soin de toi! Jaga kesehatan mentalmu.', emotion: '🥐', expression: 'senang' },
-  { id: 'salam-es', langTag: '🇪🇸 ESPAÑOL', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', subtext: '¡Mucho éxito en tus estudios universitarios!', emotion: '☀️', expression: 'senang' },
-  { id: 'tips-chunking', langTag: '📚 TIPS BELAJAR', text: 'Sebagai duta kampus, rahasiaku sederhana: potong tugas besar jadi bagian kecil biar nggak bikin stres!', subtext: 'Metode Task Chunking terbukti efektif mengatasi prokrastinasi.', emotion: '💡', expression: 'fokus' },
-  { id: 'colek-gemas', langTag: '💖 SAPAAN HANGAT', text: 'Eh? Ada yang bisa aku bantu? Mau mulai semester baru bareng aku sekarang? Yuk klik Mulai!', subtext: 'Pilih karakter mahasiswa favoritmu di meja belajar.', emotion: '❓', expression: 'kaget' },
+  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', emotion: '✨' },
+  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', emotion: '🌸' },
+  { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', emotion: '⭐' },
+  { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', emotion: '☕' },
+  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', emotion: '🎀' },
+  { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', emotion: '💡' },
+  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', emotion: '🥐' },
+  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', emotion: '☀️' },
+  { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', emotion: '💡' },
+  { id: 'colek-gemas', text: 'Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', emotion: '❓' },
 ];
 
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
@@ -322,11 +320,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </motion.div>
       </div>
 
-      {/* Hitbox Karakter Anna Presisi (Hanya Area Tubuh & Wajah Karakter, Bukan Kotak Penuh) */}
+      {/* Area Klik Karakter Anna (Menjangkau seluruh tubuh Anna di sisi kiri) */}
       <div
         onClick={handleMascotClick}
-        className="absolute left-[70px] top-[90px] w-[390px] h-[950px] z-25 cursor-pointer pointer-events-auto select-none rounded-[195px_195px_0_0]"
-        title="Sapa Anna sang Duta Kampus"
+        className="absolute left-0 top-[70px] w-[530px] bottom-[85px] z-25 cursor-pointer pointer-events-auto select-none"
+        title="Klik Anna untuk berinteraksi"
       />
 
       {/* Emoticon Pop Melayang di Atas Kepala Anna saat Diklik */}
@@ -346,52 +344,36 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </AnimatePresence>
 
       {/* ========================================================================= */}
-      {/* KOORDINAT KOTAK DIALOG ANNA (Terletak di samping kanan Anna, tidak menutup wajah) */}
-      {/* Ubah `left-[520px]` (geser kanan/kiri) atau `top-[140px]` (geser atas/bawah) */}
+      {/* KOORDINAT KOTAK DIALOG ANNA:                                              */}
+      {/* Digeser ke kanan `left-[600px]` agar bersih di samping kanan Anna         */}
       {/* ========================================================================= */}
       <AnimatePresence>
         {isDialogueVisible && (
           <motion.div
             key={currentDialogue.id}
-            initial={{ opacity: 0, y: 10, scale: 0.94 }}
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.94 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="absolute left-[520px] top-[140px] z-30 pointer-events-none w-[360px] select-none"
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="absolute left-[600px] top-[180px] z-30 pointer-events-none w-[360px] select-none"
           >
             <div className="relative">
               {/* Stacked Paper Shadow Layer */}
               <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
 
-              {/* Washi Tape Tag Bahasa di Sudut Atas */}
-              <div className="absolute -top-3 left-4 px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[9px] font-black text-[#5C3D28] tracking-wider uppercase flex items-center gap-1 shadow-xs z-10">
-                <span>{currentDialogue.langTag}</span>
-              </div>
+              {/* Ekor Balon Komik Menunjuk ke Arah Anna di Kiri */}
+              <div className="absolute top-7 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
 
-              {/* Ekor Balon Komik Menunjuk ke Arah Pundak Anna di Kiri */}
-              <div className="absolute top-9 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
-
-              {/* Isi Kotak Dialog Kertas Memo (Visual Murni, Bukan Tombol) */}
-              <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4 pt-4.5 shadow-md">
+              {/* Isi Kotak Dialog Kertas Memo (Visual Murni Teks Anna Saja) */}
+              <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4.5 px-5 shadow-md">
                 <p className="font-black text-sm text-[#3D2614] leading-snug">
                   "{currentDialogue.text}"
                 </p>
-                {currentDialogue.subtext && (
-                  <p className="text-xs font-semibold text-[#7A583A] mt-1.5 leading-relaxed">
-                    {currentDialogue.subtext}
+                {currentDialogue.translation && (
+                  <p className="text-xs font-semibold text-[#7A583A] mt-2 italic leading-relaxed pt-2 border-t border-dashed border-[#D4C3A3]">
+                    {currentDialogue.translation}
                   </p>
                 )}
-
-                {/* Footer Informasi Duta Kampus */}
-                <div className="mt-2.5 pt-1.5 border-t border-dashed border-[#D4C3A3] flex items-center justify-between text-[10px] font-bold text-[#8C6D53]">
-                  <span className="flex items-center gap-1">
-                    <MessageCircle size={11} className="text-[#B45309]" />
-                    <span>Duta Kampus Universitas</span>
-                  </span>
-                  <span className="font-black text-[#A38262]">
-                    {dialogueIndex + 1}/{ANNA_DIALOGUES.length} ✨
-                  </span>
-                </div>
               </div>
             </div>
           </motion.div>

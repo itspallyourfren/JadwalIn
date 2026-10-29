@@ -6,9 +6,12 @@ node_modules/
 .wrangler/
 .mf/
 
-# Game build output
+# Game build output & cache
 game/dist/
 dist/
+coverage/
+.vitest/
+*.tsbuildinfo
 
 # IDE & Editor files
 .vscode/
@@ -21,12 +24,15 @@ dist/
 Thumbs.db
 ehthumbs.db
 
-# Logs
+# Logs & temp
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.tmp
+*.bak
+*~
 
 # Local environment & caches
 .env.local
@@ -34,3 +40,4 @@ pnpm-debug.log*
 *.local
 .gemini/
 .tmp/
+

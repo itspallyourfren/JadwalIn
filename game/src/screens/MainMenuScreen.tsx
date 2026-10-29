@@ -119,7 +119,20 @@ const CampusFallingLeaves: React.FC = () => (
 );
 
 // Tipe Pose Aset Anna & Efek Visual Manga Otentik (Tanpa Emoji)
-type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'menjelaskan' | 'berpikir';
+type AnnaPose =
+  | 'default'
+  | 'menyapa'
+  | 'semangat'
+  | 'kaget'
+  | 'kaget_lucu'
+  | 'menjelaskan'
+  | 'berpikir'
+  | 'marah'
+  | 'malu'
+  | 'ketawa'
+  | 'percaya_diri'
+  | 'ngantuk';
+
 type MangaFx = 'sparkle' | 'exclamation' | 'sweatdrop' | 'note' | 'question';
 
 const ANNA_SPRITES: Record<AnnaPose, string> = {
@@ -127,8 +140,14 @@ const ANNA_SPRITES: Record<AnnaPose, string> = {
   menyapa: '/assets/char/mascot_anna_menyapa.webp',
   semangat: '/assets/char/mascot_anna_semangat.webp',
   kaget: '/assets/char/mascot_anna_kaget.webp',
+  kaget_lucu: '/assets/char/mascot_anna_kaget_lucu.webp',
   menjelaskan: '/assets/char/mascot_anna_menjelaskan.webp',
   berpikir: '/assets/char/mascot_anna_berpikir.webp',
+  marah: '/assets/char/mascot_anna_marah.webp',
+  malu: '/assets/char/mascot_anna_malu.webp',
+  ketawa: '/assets/char/mascot_anna_ketawa.webp',
+  percaya_diri: '/assets/char/mascot_anna_percaya_diri.webp',
+  ngantuk: '/assets/char/mascot_anna_ngantuk.webp',
 };
 
 const MangaFxMark: React.FC<{ type: MangaFx }> = ({ type }) => {
@@ -149,25 +168,30 @@ interface MascotDialogue {
 
 const ANNA_DIALOGUES: MascotDialogue[] = [
   { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'menyapa', fx: 'sparkle' },
+  { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir', fx: 'sparkle' },
+  { id: 'tips-pede', text: 'Tenang aja! Kunci IPK tinggi itu konsisten cicil pemahaman materi tiap babak kuliah.', pose: 'percaya_diri', fx: 'sparkle' },
+  { id: 'relate-mahasiswa', text: 'Hehehe, tahu nggak? Ngerjain tugas H-1 jam itu bukan rajin, tapi uji nyali adrenalin!', pose: 'ketawa', fx: 'note' },
+  { id: 'tips-prokrastinasi', text: 'Hmph! Menunda tugas itu kayak numpuk bunga utang! Nanti pas deadline baru kelabakan!', pose: 'marah', fx: 'exclamation' },
+  { id: 'apresiasi-pemain', text: 'A-ano... makasih ya udah rajin mampir. Jangan lupa jaga kesehatan selama ujian nanti...', pose: 'malu', fx: 'sparkle' },
+  { id: 'tips-istirahat', text: 'Hoaaam... kalau mata udah sepet, mending rehat sejenak 15 menit daripada maksain baca jurnal.', pose: 'ngantuk', fx: 'sweatdrop' },
+  { id: 'kaget-semangat', text: 'Lho, beneran mau mulai sekarang?! Wah, semangat belajarmu hari ini nular banget ke aku!', pose: 'kaget_lucu', fx: 'sparkle' },
+  { id: 'ingatkan-jadwal', text: 'Di semester ini ada 16 hari kuliah. Setiap hari dibagi 4 waktu: Pagi, Siang, Sore, dan Malam.', pose: 'menjelaskan', fx: 'note' },
   { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'menyapa', fx: 'sparkle' },
   { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', pose: 'semangat', fx: 'sparkle' },
   { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default', fx: 'note' },
   { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa', fx: 'sparkle' },
   { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat', fx: 'note' },
-  { id: 'salam-fr', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", translation: 'Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.', pose: 'menjelaskan', fx: 'note' },
-  { id: 'salam-es', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', translation: 'Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!', pose: 'semangat', fx: 'sparkle' },
-  { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir', fx: 'sparkle' },
-  { id: 'colek-gemas', text: 'Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget', fx: 'question' },
+  { id: 'colek-gemas', text: 'Eh?! Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget', fx: 'question' },
 ];
 
 const ANNA_ANNOYED_LINES: { text: string; pose: AnnaPose; fx: MangaFx }[] = [
-  { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget', fx: 'sweatdrop' },
-  { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'kaget', fx: 'exclamation' },
-  { text: 'Waaa! Nanti jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget', fx: 'sweatdrop' },
-  { text: 'Hey, stop it! Aku beneran geli tahu! Berhenti colek-colek!', pose: 'kaget', fx: 'exclamation' },
-  { text: 'Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget_lucu', fx: 'sweatdrop' },
+  { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'malu', fx: 'exclamation' },
+  { text: 'Waaa! Nanti catatan jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'Hey, stop it! Aku beneran keganggu tahu! Berhenti colek-colek!', pose: 'marah', fx: 'exclamation' },
+  { text: 'Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!', pose: 'marah', fx: 'sweatdrop' },
   { text: 'Heeey! Tanganku sampai tremor nih gara-gara kamu usilin terus!', pose: 'kaget', fx: 'exclamation' },
-  { text: 'Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!', pose: 'marah', fx: 'sweatdrop' },
 ];
 
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
@@ -235,19 +259,19 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     if (hasActiveRun) {
       initialGreeting = {
         text: `Catatan semestermu di Hari ke-${currentRun.cycle} masih menunggumu di meja belajar lho!`,
-        pose: 'default',
+        pose: 'percaya_diri',
         fx: 'note',
       };
     } else if (hour >= 22 || hour < 5) {
       initialGreeting = {
-        text: 'Udah larut malam nih... Jangan forsir belajarmu ya, istirahat cukup biar nggak kena Sleep Debt!',
-        pose: 'berpikir',
+        text: 'Hoaaam... Udah larut malam nih. Jangan forsir belajarmu ya, istirahat cukup biar nggak kena Sleep Debt!',
+        pose: 'ngantuk',
         fx: 'sweatdrop',
       };
     } else if (hour >= 5 && hour < 11) {
       initialGreeting = {
         text: 'Selamat pagi! Udah sarapan belum? Yuk kita cek jadwal kuliah hari ini bareng-bareng!',
-        pose: 'default',
+        pose: 'semangat',
         fx: 'sparkle',
       };
     }
@@ -305,7 +329,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       setIsFlustered(true);
       setTimeout(() => setIsFlustered(false), 500);
 
-      const annoyedIdx = Math.min(clickCountRef.current - 3, ANNA_ANNOYED_LINES.length - 1);
+      const annoyedIdx = clickCountRef.current < 6
+        ? clickCountRef.current - 3
+        : 3 + ((clickCountRef.current - 6) % (ANNA_ANNOYED_LINES.length - 3));
       const picked = ANNA_ANNOYED_LINES[annoyedIdx];
       setCustomDialogue({ text: picked.text, pose: picked.pose });
       setActiveMangaFx({

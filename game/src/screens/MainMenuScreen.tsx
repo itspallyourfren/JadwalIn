@@ -1,6 +1,7 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState } from 'react';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen, MessageCircle } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -158,6 +159,69 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
   );
 };
 
+// Ambient Partikel Daun Gugur di Halaman Kampus (Ringan & 60fps)
+const CampusFallingLeaves: React.FC = () => {
+  const leaves = [
+    { id: 1, left: '12%', delay: '0s', duration: '9.5s', size: 14, color: '#86efac' },
+    { id: 2, left: '26%', delay: '3.2s', duration: '11s', size: 16, color: '#fde047' },
+    { id: 3, left: '40%', delay: '1.5s', duration: '10s', size: 13, color: '#a7f3d0' },
+    { id: 4, left: '55%', delay: '5.4s', duration: '12.5s', size: 15, color: '#fdba74' },
+    { id: 5, left: '68%', delay: '2.1s', duration: '8.8s', size: 13, color: '#86efac' },
+    { id: 6, left: '82%', delay: '6.5s', duration: '13s', size: 16, color: '#fde047' },
+    { id: 7, left: '32%', delay: '7.8s', duration: '10.5s', size: 14, color: '#fdba74' },
+    { id: 8, left: '92%', delay: '4.3s', duration: '9.2s', size: 12, color: '#a7f3d0' },
+  ];
+
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
+      {leaves.map((leaf) => (
+        <div
+          key={leaf.id}
+          className="campus-leaf"
+          style={{
+            left: leaf.left,
+            animationDelay: leaf.delay,
+            animationDuration: leaf.duration,
+          }}
+        >
+          <svg
+            width={leaf.size}
+            height={leaf.size}
+            viewBox="0 0 24 24"
+            fill={leaf.color}
+            className="opacity-75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]"
+          >
+            <path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4C8 19 10 16 12 12c2 4 4 7 5.5 8.4 2.7-1.8 4.5-4.9 4.5-8.4 0-5.5-4.5-10-10-10z" />
+          </svg>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// Data Dialog Multilingual Anna (Duta Kampus yang Sopan & Ramah)
+interface MascotDialogue {
+  id: string;
+  langTag: string;
+  text: string;
+  subtext?: string;
+  emotion: string;
+  expression: 'biasa' | 'senang' | 'kaget' | 'fokus' | 'malu';
+}
+
+const ANNA_DIALOGUES: MascotDialogue[] = [
+  { id: 'salam-id-1', langTag: '🇮🇩 DUTA KAMPUS', text: 'Halo! Selamat datang di kampus! Aku Anna, duta kampus yang siap nemenin semestermu.', subtext: 'Yuk atur strategi belajarmu hari ini agar bebas prokrastinasi!', emotion: '✨', expression: 'senang' },
+  { id: 'salam-su', langTag: '🍃 BASA SUNDA', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', subtext: 'Tong hilap reureuh sakedap supados henteu stres.', emotion: '🌸', expression: 'senang' },
+  { id: 'salam-en', langTag: '🇬🇧 ENGLISH', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', subtext: "Let's organize your study desk and achieve your best GPA!", emotion: '⭐', expression: 'fokus' },
+  { id: 'salam-jv', langTag: '🍵 BASA JAWA', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', subtext: 'Ampun kesupen ngaso supados tetep fit lan boten kesel.', emotion: '☕', expression: 'senang' },
+  { id: 'salam-ja', langTag: '🇯🇵 NIHONGO', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', subtext: 'Ganbatte kudasai! Cicil tugasnya pelan-pelan.', emotion: '🎀', expression: 'senang' },
+  { id: 'salam-ko', langTag: '🇰🇷 HANGUK-EO', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', subtext: 'Hwaiting! Aku dukung penuh semester hebatmu!', emotion: '💡', expression: 'fokus' },
+  { id: 'salam-fr', langTag: '🇫🇷 FRANÇAIS', text: "Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.", subtext: 'Prends soin de toi! Jaga kesehatan mentalmu.', emotion: '🥐', expression: 'senang' },
+  { id: 'salam-es', langTag: '🇪🇸 ESPAÑOL', text: '¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!', subtext: '¡Mucho éxito en tus estudios universitarios!', emotion: '☀️', expression: 'senang' },
+  { id: 'tips-chunking', langTag: '📚 TIPS BELAJAR', text: 'Sebagai duta kampus, rahasiaku sederhana: potong tugas besar jadi bagian kecil biar nggak bikin stres!', subtext: 'Metode Task Chunking terbukti efektif mengatasi prokrastinasi.', emotion: '💡', expression: 'fokus' },
+  { id: 'colek-gemas', langTag: '💖 SAPAAN HANGAT', text: 'Eh? Ada yang bisa aku bantu? Mau mulai semester baru bareng aku sekarang? Yuk klik Mulai!', subtext: 'Pilih karakter mahasiswa favoritmu di meja belajar.', emotion: '❓', expression: 'kaget' },
+];
+
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
@@ -176,6 +240,27 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
+  // State Interaktivitas Maskot Anna
+  const [dialogueIndex, setDialogueIndex] = useState(0);
+  const [isHopping, setIsHopping] = useState(false);
+  const [emoticonPop, setEmoticonPop] = useState<string | null>(null);
+  const [popKey, setPopKey] = useState(0);
+
+  const currentDialogue = ANNA_DIALOGUES[dialogueIndex];
+
+  // Resolver Aset Ekspresi: Siap beralih otomatis jika file variasi ekspresi ditambahkan di masa depan
+  const mascotImageSrc = '/assets/char/mascot_anna.webp';
+
+  const handleMascotClick = () => {
+    soundManager.playSfx('click');
+    const nextIdx = (dialogueIndex + 1) % ANNA_DIALOGUES.length;
+    setIsHopping(true);
+    setTimeout(() => setIsHopping(false), 380);
+    setEmoticonPop(ANNA_DIALOGUES[nextIdx].emotion);
+    setPopKey((k) => k + 1);
+    setDialogueIndex(nextIdx);
+  };
+
   const hasActiveRun =
     currentRun &&
     currentRun.gameState !== 'STATE_RUN_COMPLETE' &&
@@ -186,13 +271,92 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 0: Backdrop */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
-      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
-        <img
-          src="/assets/char/mascot_anna.webp"
-          alt="Mascot Anna"
-          className="h-full object-contain filter brightness-105"
-        />
+      {/* LAYER 1: Ambient Daun Gugur Kampus */}
+      <CampusFallingLeaves />
+
+      {/* LAYER 2: Foreground Mascot Anna (Interactive Duta Kampus) */}
+      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-auto flex items-end select-none">
+        <motion.div
+          onClick={handleMascotClick}
+          animate={{
+            y: isHopping ? -18 : 0,
+            scale: isHopping ? 1.015 : 1,
+          }}
+          transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+          className="h-full flex items-end cursor-pointer group mascot-floating"
+          title="Klik Anna untuk menyapa & berganti bahasa!"
+        >
+          <img
+            src={mascotImageSrc}
+            alt="Duta Kampus Anna"
+            className="h-full object-contain filter brightness-105 transition-transform group-hover:scale-[1.01]"
+          />
+        </motion.div>
+      </div>
+
+      {/* Emoticon Pop Melayang di Atas Kepala Anna saat Diklik */}
+      <AnimatePresence>
+        {emoticonPop && (
+          <motion.div
+            key={`emoticon-pop-${popKey}`}
+            initial={{ opacity: 0, y: 0, scale: 0.6 }}
+            animate={{ opacity: [0, 1, 1, 0], y: -50, scale: [0.6, 1.25, 1.1, 0.8] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: 'easeOut' }}
+            className="absolute top-[200px] left-[270px] z-30 text-4xl select-none pointer-events-none filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.3)]"
+          >
+            {emoticonPop}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ========================================================================= */}
+      {/* KOORDINAT KOTAK DIALOG ANNA:                                              */}
+      {/* Ubah `left-[440px]` (geser kanan/kiri) atau `top-[230px]` (geser atas/bawah) */}
+      {/* ========================================================================= */}
+      <div className="absolute left-[440px] top-[230px] z-30 pointer-events-auto w-[360px] select-none">
+        <motion.div
+          key={currentDialogue.id}
+          initial={{ opacity: 0, y: 8, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          onClick={handleMascotClick}
+          className="relative group cursor-pointer"
+        >
+          {/* Stacked Paper Shadow Layer */}
+          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
+
+          {/* Washi Tape Tag Bahasa di Sudut Atas */}
+          <div className="absolute -top-3 left-4 px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[9px] font-black text-[#5C3D28] tracking-wider uppercase flex items-center gap-1 shadow-xs z-10">
+            <span>{currentDialogue.langTag}</span>
+          </div>
+
+          {/* Ekor Balon Komik (Speech Bubble Pointer) Menunjuk ke Arah Anna */}
+          <div className="absolute top-9 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
+
+          {/* Isi Kotak Dialog Kertas Memo */}
+          <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] group-hover:border-[#5C3D28] p-4 pt-4.5 shadow-md transition-all duration-150 flat-sheen">
+            <p className="font-black text-sm text-[#3D2614] leading-snug">
+              "{currentDialogue.text}"
+            </p>
+            {currentDialogue.subtext && (
+              <p className="text-xs font-semibold text-[#7A583A] mt-1.5 leading-relaxed">
+                {currentDialogue.subtext}
+              </p>
+            )}
+
+            {/* Footer Interaksi Balon */}
+            <div className="mt-2.5 pt-1.5 border-t border-dashed border-[#D4C3A3] flex items-center justify-between text-[10px] font-bold text-[#8C6D53]">
+              <span className="flex items-center gap-1 group-hover:text-[#B45309] transition-colors">
+                <MessageCircle size={11} />
+                <span>Klik untuk sapaan lain</span>
+              </span>
+              <span className="font-black text-[#A38262]">
+                {dialogueIndex + 1}/{ANNA_DIALOGUES.length} ✨
+              </span>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}

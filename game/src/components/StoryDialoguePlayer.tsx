@@ -187,21 +187,44 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     setTimeout(() => setFeedbackToast(null), 2800)
   }
 
-  // Interlocutor detection
+  // Interlocutor detection (tracks active or latest right-side speaker in multi-NPC scenes)
   const interlocutorName = useMemo(() => {
-    const rightLine = sceneLines.find(
-      (line) => line.Posisi_Sprite === 'Kanan' || (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
-    )
-    return rightLine?.Nama_Pembicara ?? 'Lawan Bicara'
-  }, [sceneLines, charData.name])
+    const isRightLine = (line: StoryDialogueLine) =>
+      line.Posisi_Sprite === 'Kanan' ||
+      (line.Nama_Pembicara !== 'Narator' &&
+        line.Nama_Pembicara !== 'Narasi Penutup' &&
+        line.Nama_Pembicara !== charData.name)
+
+    if (currentLine && isRightLine(currentLine)) {
+      return currentLine.Nama_Pembicara
+    }
+    for (let i = dialogueIndex - 1; i >= 0; i--) {
+      if (sceneLines[i] && isRightLine(sceneLines[i])) {
+        return sceneLines[i].Nama_Pembicara
+      }
+    }
+    const firstRightLine = sceneLines.find(isRightLine)
+    return firstRightLine?.Nama_Pembicara ?? 'Lawan Bicara'
+  }, [currentLine, dialogueIndex, sceneLines, charData.name])
+
+  const sceneContextText = useMemo(() => {
+    return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
+  }, [sceneLines])
 
   const hasNpcInScene = useMemo(() => {
     return sceneLines.some(
-      (line) => line.Posisi_Sprite === 'Kanan' || (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
+      (line) =>
+        line.Posisi_Sprite === 'Kanan' ||
+        (line.Nama_Pembicara !== 'Narator' &&
+          line.Nama_Pembicara !== 'Narasi Penutup' &&
+          line.Nama_Pembicara !== charData.name)
     )
   }, [sceneLines, charData.name])
 
-  const isNarrator = currentLine?.Nama_Pembicara === 'Narator' || currentLine?.Posisi_Sprite === 'None'
+  const isNarrator =
+    currentLine?.Nama_Pembicara === 'Narator' ||
+    currentLine?.Nama_Pembicara === 'Narasi Penutup' ||
+    currentLine?.Posisi_Sprite === 'None'
   const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name
   const isSpeakerRight = currentLine?.Posisi_Sprite === 'Kanan' || (currentLine && !isNarrator && !isSpeakerLeft)
 
@@ -219,7 +242,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }, [currentLine, charAsset.bg])
 
   const characterExpressionSrc = getCharacterExpressionAsset(characterId, lastProtagonistExpression)
-  const npcAssetSrc = getNpcAsset(interlocutorName)
+  const npcAssetSrc = getNpcAsset(interlocutorName, sceneContextText)
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">

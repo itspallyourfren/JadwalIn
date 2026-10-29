@@ -1,5 +1,6 @@
 // src/engine/story.test.ts - Unit tests for Visual Novel Story Resolver
 import { describe, expect, it } from 'vitest'
+import { getNpcAsset, NPC_ASSETS } from '../data/assetMap'
 import type { CharacterId } from '../data/types'
 import {
   determineMentalCondition,
@@ -114,6 +115,60 @@ describe('Story Engine Tests', () => {
         const lines = getStorySceneLines(storyId)
         expect(lines.length).toBeGreaterThan(0)
       }
+    })
+  })
+
+  describe('getNpcAsset speaker and context mapping', () => {
+    it('maps Ibu, Ibu Raden, Mama, and female parent to mother silhouette (ibu)', () => {
+      expect(getNpcAsset('Ibu')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Ibu Raden')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Mama')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Bunda')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Orang Tua', 'Terima kasih atas doa ibu.')).toBe(NPC_ASSETS.ibu)
+    })
+
+    it('maps Ayah, Ayah Raden, Bapak, and male parent to father silhouette (ayah)', () => {
+      expect(getNpcAsset('Ayah')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Ayah Raden')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Bapak')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Papa')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Orang Tua')).toBe(NPC_ASSETS.ayah)
+    })
+
+    it('maps academic & older authority figures (Dekan, Rektor, Kaprodi, Staf, Manajer, Kurator, Komisi, Konselor) to older silhouettes', () => {
+      expect(getNpcAsset('Dekan Fakultas')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Rektor Universitas')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Wakil Dekan Akademik')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Kepala Program Studi')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Staf Akademik')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Staf Administrasi')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Komisi Disiplin Kampus')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Konselor Kampus')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Dosen Wali')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Manajer Kantor')).toBe(NPC_ASSETS.dosenPria)
+      expect(getNpcAsset('Kurator Pameran')).toBe(NPC_ASSETS.dosenPria)
+    })
+
+    it('maps Dosen Pembimbing and Kepala Sekolah to dosenWanita when dialogue context addresses them as Ibu/Bu', () => {
+      expect(getNpcAsset('Dosen Pembimbing', 'Terima kasih banyak, Bu. Bimbingan Ibu sangat membantu.')).toBe(
+        NPC_ASSETS.dosenWanita
+      )
+      expect(getNpcAsset('Kepala Sekolah', 'Terima kasih banyak, Ibu. Saya siap mengajar.')).toBe(
+        NPC_ASSETS.dosenWanita
+      )
+      expect(getNpcAsset('Dosen Pembimbing', 'Terima kasih, Pak. Akan saya revisi.')).toBe(
+        NPC_ASSETS.dosenPria
+      )
+    })
+
+    it('maps student peers accurately by gender', () => {
+      expect(getNpcAsset('Sarah (Teman)')).toBe(NPC_ASSETS.mahasiswi)
+      expect(getNpcAsset('Maya (Teman)')).toBe(NPC_ASSETS.mahasiswi)
+      expect(getNpcAsset('Dimas (Teman)')).toBe(NPC_ASSETS.mahasiswa)
+      expect(getNpcAsset('Rian (Teman)')).toBe(NPC_ASSETS.mahasiswa)
+      expect(getNpcAsset('Budi (Teman)')).toBe(NPC_ASSETS.mahasiswa)
+      expect(getNpcAsset('Teman Lab')).toBe(NPC_ASSETS.mahasiswa)
+      expect(getNpcAsset('Rekan Kerja')).toBe(NPC_ASSETS.mahasiswa)
     })
   })
 })

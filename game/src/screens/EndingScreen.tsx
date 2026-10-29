@@ -15,11 +15,13 @@ import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { getCharacterAsset } from '../data/assetMap';
+import { createRng } from '../engine/rng';
 import { resolveEndingEpilogueStoryId, resolveEndingUniversalStoryId } from '../engine/story';
 import endingJson from '../data/ending.json';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
 
 type EndingScreenProps = {
   onReturnToMainMenu: () => void;
@@ -69,15 +71,19 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const endingId = displayRun.finalEndingId ?? 'END_01';
   const charId = displayRun.characterId ?? 'CHR-01';
   const univStoryId = resolveEndingUniversalStoryId(endingId);
-  const epiStoryId = resolveEndingEpilogueStoryId(charId, endingId);
+  const epiStoryId = React.useMemo(
+    () => resolveEndingEpilogueStoryId(charId, endingId, createRng((displayRun.seed ?? 9999) + 777)),
+    [charId, endingId, displayRun.seed]
+  );
 
   // Four-Stage Reveal State: STORY_UNIV -> STORY_EPI -> CLIMAX -> REPORT
   const [stage, setStage] = useState<'STORY_UNIV' | 'STORY_EPI' | 'CLIMAX' | 'REPORT'>(() => {
     try {
       if (
-        typeof window !== 'undefined' &&
-        (window.location.search.includes('preview=ending') ||
-          localStorage.getItem('jadwalin-skip-story-pref') === 'true')
+        useSettingsStore.getState().isStoryEnabled === false ||
+        (typeof window !== 'undefined' &&
+          (window.location.search.includes('preview=ending') ||
+            localStorage.getItem('jadwalin-skip-story-pref') === 'true'))
       ) {
         return 'CLIMAX';
       }

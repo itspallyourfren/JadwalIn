@@ -157,21 +157,41 @@ export function resolveEndingUniversalStoryId(endingId: EndingId | string): stri
 /**
  * Resolves the character's personal epilogue narrative scene for the given ending.
  */
-export function resolveEndingEpilogueStoryId(charId: CharacterId, endingId: EndingId | string): string {
+export function resolveEndingEpilogueStoryId(
+  charId: CharacterId,
+  endingId: EndingId | string,
+  rng: () => number = Math.random
+): string {
   const normEnding = endingId.toUpperCase()
-  const matching = allLines.find(
-    (l) =>
-      l.Kategori === 'Ending_Epilogue' &&
-      l.Character_Id === charId &&
-      l.Kondisi_Pemicu === normEnding
+  const matchingScenes = Array.from(
+    new Set(
+      allLines
+        .filter(
+          (l) =>
+            l.Kategori === 'Ending_Epilogue' &&
+            l.Character_Id === charId &&
+            l.Kondisi_Pemicu === normEnding
+        )
+        .map((l) => l.Story_Id)
+    )
   )
-  if (matching) return matching.Story_Id
+  if (matchingScenes.length > 0) {
+    const idx = Math.floor(rng() * matchingScenes.length)
+    return matchingScenes[idx] ?? matchingScenes[0]
+  }
 
   // Fallback to any epilogue for this character
-  const charEpilogues = allLines.filter(
-    (l) => l.Kategori === 'Ending_Epilogue' && l.Character_Id === charId
+  const charEpilogues = Array.from(
+    new Set(
+      allLines
+        .filter((l) => l.Kategori === 'Ending_Epilogue' && l.Character_Id === charId)
+        .map((l) => l.Story_Id)
+    )
   )
-  if (charEpilogues.length > 0) return charEpilogues[0].Story_Id
+  if (charEpilogues.length > 0) {
+    const idx = Math.floor(rng() * charEpilogues.length)
+    return charEpilogues[idx] ?? charEpilogues[0]
+  }
 
   return resolveEndingUniversalStoryId(endingId)
 }

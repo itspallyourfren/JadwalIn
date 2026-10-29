@@ -495,13 +495,13 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         </div>
       </div>
 
-      {/* 4. Stage Karakter 16:9 Menancap ke Dasar Layar (Z-10) */}
+      {/* 4. Stage Karakter 16:9 (Z-10, Berdiri di Balik Meja Belajar) */}
       <div className={`absolute inset-0 pointer-events-none z-10 flex items-end pb-0 overflow-hidden ${
-        isCenterStage ? 'justify-center' : 'justify-between px-14'
+        isCenterStage ? 'justify-center' : 'justify-between px-16'
       }`}>
-        {/* Karakter Protagonis (Diperbesar h-[820px] & Center saat Monolog/Transisi) */}
-        <div className={`relative h-[820px] flex items-end justify-center transition-all duration-300 ${
-          isCenterStage ? 'w-[660px]' : 'w-[580px]'
+        {/* Karakter Protagonis (Dasar Ditenggelamkan -bottom-14 agar Garis Potongan Pinggang Tertutup Total oleh Meja) */}
+        <div className={`relative h-[860px] flex items-end justify-center transition-all duration-300 ${
+          isCenterStage ? 'w-[700px]' : 'w-[620px]'
         }`}>
           {!isNarrator && (
             <div className="relative w-full h-full flex items-end justify-center">
@@ -515,8 +515,8 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     opacity: isSpeakerLeft ? 1 : 0.58,
                     scale: isSpeakerLeft ? 1.03 : 0.97,
                     filter: isSpeakerLeft
-                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 18px 36px rgba(26,15,10,0.65))'
-                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 8px 18px rgba(26,15,10,0.4))',
+                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 20px 40px rgba(20,10,5,0.75))'
+                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 10px 20px rgba(20,10,5,0.45))',
                     y: isSpeakerLeft ? 0 : 16,
                   }}
                   exit={{ opacity: 0 }}
@@ -526,11 +526,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     filter: { duration: 0.35, ease: 'easeOut' },
                     y: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                   }}
-                  className="absolute bottom-0 h-full w-auto object-contain origin-bottom"
-                  style={{
-                    maskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
-                    WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
-                  }}
+                  className="absolute -bottom-14 h-full w-auto object-contain origin-bottom"
                 />
               </AnimatePresence>
 
@@ -552,7 +548,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
 
         {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
         {!isCenterStage && !isNarrator && hasNpcInScene && (
-          <div className="relative w-[580px] h-[820px] flex items-end justify-center">
+          <div className="relative w-[620px] h-[860px] flex items-end justify-center">
             <motion.div
               key={`sprite-right-npc-${interlocutorName}`}
               initial={{ opacity: 0, x: 30 }}
@@ -560,8 +556,8 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 opacity: isSpeakerRight ? 1 : 0.55,
                 scale: isSpeakerRight ? 1.03 : 0.96,
                 filter: isSpeakerRight
-                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 18px 36px rgba(26,15,10,0.65))'
-                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 8px 18px rgba(26,15,10,0.35))',
+                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 20px 40px rgba(20,10,5,0.75))'
+                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 10px 20px rgba(20,10,5,0.4))',
                 x: 0,
                 y: isSpeakerRight ? 0 : 16,
               }}
@@ -572,14 +568,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               }}
               className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden"
             >
+              {/* Anna di-zoom setengah badan dan ditenggelamkan agar kakinya tertutup meja */}
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-[140%] w-auto object-cover object-top origin-bottom drop-shadow-[0_18px_36px_rgba(26,15,10,0.65)] scale-x-[-1]"
-                style={{
-                  maskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
-                  WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
-                }}
+                className="h-[150%] -bottom-16 relative w-auto object-cover object-top origin-top drop-shadow-[0_20px_40px_rgba(20,10,5,0.75)] scale-x-[-1]"
               />
 
               {/* Badge Pembicara Lawan Bicara */}
@@ -596,8 +589,18 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         )}
       </div>
 
-      {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30 Overlay di Depan Karakter) */}
-      <div className="absolute bottom-9 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-6">
+      {/* 5. Permukaan Meja Belajar Akademik (Z-20, Full-Width Wooden Desk Surface Menutup Garis Pinggang) */}
+      <div className="absolute inset-x-0 bottom-0 h-[215px] z-20 pointer-events-none bg-[#24140D] border-t-4 border-[#5C3D28] shadow-[0_-14px_32px_rgba(15,8,4,0.75)] flex flex-col justify-between">
+        {/* Detail List & Bezel Kayu Meja */}
+        <div className="w-full flex flex-col">
+          <div className="h-2 w-full bg-[#3D2614] border-b border-[#180C07]" />
+          <div className="h-1 w-full bg-[#5C3D28]/40" />
+        </div>
+        <div className="h-2 w-full bg-[#180C07]" />
+      </div>
+
+      {/* 6. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, Terletak di Atas Meja Belajar) */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-4">
         <div
           onClick={handleNextDialogue}
           className="relative w-full rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl cursor-pointer hover:border-[#3D2614] transition-all select-none"

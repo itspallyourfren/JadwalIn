@@ -128,7 +128,8 @@ const CampusFallingLeaves: React.FC = () => (
 type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'menjelaskan' | 'berpikir';
 type MangaFx = 'sparkle' | 'exclamation' | 'sweatdrop' | 'note' | 'question';
 
-const ANNA_SPRITES: Partial<Record<AnnaPose, string>> = {
+const ANNA_SPRITES: Record<AnnaPose, string> = {
+  default: '/assets/char/mascot_anna.webp',
   menyapa: '/assets/char/mascot_anna_menyapa.webp',
   semangat: '/assets/char/mascot_anna_semangat.webp',
   kaget: '/assets/char/mascot_anna_kaget.webp',
@@ -323,7 +324,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
     : ANNA_DIALOGUES[dialogueIndex];
 
-  const activeOverlaySprite = currentDialogue.pose !== 'default' ? ANNA_SPRITES[currentDialogue.pose] : null;
+  const activeSpriteSrc = ANNA_SPRITES[currentDialogue.pose] || ANNA_SPRITES.default;
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
@@ -348,27 +349,17 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           }}
           className="relative h-full flex items-end mascot-floating"
         >
-          {/* Base Sprite HD Asli (Permanen agar 100% tajam & anti-blink) */}
-          <img
-            src="/assets/char/mascot_anna.webp"
-            alt="Duta Kampus Anna"
-            className="h-full object-contain filter brightness-105"
-          />
-
-          {/* Overlay Crossfade Ekspresi Halus */}
-          <AnimatePresence>
-            {activeOverlaySprite && (
-              <motion.img
-                key={activeOverlaySprite}
-                src={activeOverlaySprite}
-                alt="Ekspresi Anna"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: 'easeInOut' }}
-                className="absolute inset-0 h-full w-full object-contain filter brightness-105"
-              />
-            )}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.img
+              key={activeSpriteSrc}
+              src={activeSpriteSrc}
+              alt="Duta Kampus Anna"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="h-full object-contain pointer-events-none select-none"
+            />
           </AnimatePresence>
         </motion.div>
       </div>

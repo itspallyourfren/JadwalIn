@@ -565,11 +565,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
 
       {/* 3. Stage Karakter 16:9 (Z-10, Berdiri di Balik Meja Belajar) */}
       <div className={`absolute inset-0 pointer-events-none z-10 flex items-end pb-0 overflow-hidden ${
-        isCenterStage ? 'justify-center' : 'justify-between px-16'
+        isCenterStage ? 'justify-center' : 'justify-between px-14'
       }`}>
-        {/* Karakter Protagonis (Diperbesar h-[900px] & Dinaikkan -bottom-6 agar Dada & Tangan Terlihat Utuh) */}
-        <div className={`relative h-[900px] flex items-end justify-center transition-all duration-300 ${
-          isCenterStage ? 'w-[720px]' : 'w-[640px]'
+        {/* Karakter Protagonis (Diperbesar h-[1020px] & Dinaikkan agar Mengisi Whitespace Atas Secara Proporsional) */}
+        <div className={`relative h-[1020px] flex items-end justify-center transition-all duration-500 ${
+          isCenterStage ? 'w-[780px]' : 'w-[680px]'
         }`}>
           {!isNarrator && (
             <div className="relative w-full h-full flex items-end justify-center">
@@ -580,17 +580,19 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                   alt={`${charData.name} - ${effectiveExpression}`}
                   initial={{ opacity: 0 }}
                   animate={{
-                    opacity: isSpeakerLeft ? 1 : 0.52,
-                    scale: isSpeakerLeft ? 1.02 : 0.98,
-                    y: isSpeakerLeft ? 0 : 12,
+                    opacity: 1,
+                    filter: isSpeakerLeft ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerLeft ? 1.025 : 0.975,
+                    y: isSpeakerLeft ? 0 : 14,
                   }}
                   exit={{ opacity: 0 }}
                   transition={{
-                    opacity: { duration: 0.2 },
-                    scale: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
-                    y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                    opacity: { duration: 0.28, ease: 'easeInOut' },
+                    filter: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                    y: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
                   }}
-                  className="absolute -bottom-6 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] will-change-transform"
+                  className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] will-change-transform"
                 />
               </AnimatePresence>
 
@@ -598,9 +600,10 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               {showDebugControls && (
                 <motion.div
                   animate={{
-                    opacity: isSpeakerLeft ? 1 : 0.6,
+                    opacity: isSpeakerLeft ? 1 : 0.7,
                     y: isSpeakerLeft ? 0 : 6,
                   }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
                   className="absolute top-10 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
                 >
                   <span className="text-[10px] font-black text-[#5C3D28] uppercase tracking-wider">
@@ -614,20 +617,22 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
 
         {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
         {!isCenterStage && !isNarrator && hasNpcInScene && (
-          <div className="relative w-[640px] h-[900px] flex items-end justify-center">
+          <div className="relative w-[680px] h-[1020px] flex items-end justify-center">
             <motion.div
               key={`sprite-right-npc-${interlocutorName}`}
               initial={{ opacity: 0, x: 20 }}
               animate={{
-                opacity: isSpeakerRight ? 1 : 0.52,
-                scale: isSpeakerRight ? 1.02 : 0.98,
-                y: isSpeakerRight ? 0 : 12,
+                opacity: 1,
+                filter: isSpeakerRight ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
+                scale: isSpeakerRight ? 1.025 : 0.975,
+                y: isSpeakerRight ? 0 : 14,
               }}
               exit={{ opacity: 0, x: 20 }}
               transition={{
-                opacity: { duration: 0.2 },
-                scale: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
-                y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                opacity: { duration: 0.28, ease: 'easeInOut' },
+                filter: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
               }}
               className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden will-change-transform"
             >
@@ -635,7 +640,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-[155%] -bottom-8 relative w-auto object-cover object-top origin-top drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1]"
+                className="h-[155%] bottom-0 relative w-auto object-cover object-top origin-top drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1]"
               />
 
               {/* Badge Pembicara Lawan Bicara */}

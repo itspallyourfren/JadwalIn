@@ -35,10 +35,11 @@ import {
 } from './gameTurn'
 import { computeRunResolution } from './runResolution'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
+import { useSettingsStore } from './useSettingsStore'
 
 const isFastSkipEnabled = (): boolean => {
   try {
-    return typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage.getItem('jadwalin-skip-story-pref') === 'true'
+    return useSettingsStore.getState().isStoryEnabled === false
   } catch {
     return false
   }

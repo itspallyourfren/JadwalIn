@@ -28,12 +28,14 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     isMuted,
     ambiencePreset,
     isFocusDucking,
+    isStoryEnabled,
     setMasterVolume,
     setBgmVolume,
     setSfxVolume,
     toggleMute,
     setAmbiencePreset,
     toggleFocusDucking,
+    toggleStoryEnabled,
     resetToDefaults,
   } = useSettingsStore();
 
@@ -162,6 +164,34 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Opsi Cerita & Dialog Visual Novel */}
+          <div className="p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 flex items-center justify-between shadow-xs">
+            <div>
+              <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
+                CERITA & DIALOG VISUAL NOVEL
+              </span>
+              <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] block mt-0.5">
+                {isStoryEnabled
+                  ? 'Aktif: Prolog awal, transisi babak, dan epilog cerita akan selalu ditayangkan.'
+                  : 'Dilewati: Langsung masuk ke meja belajar tanpa jeda adegan cerita.'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
+                toggleStoryEnabled();
+              }}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 ${
+                isStoryEnabled
+                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                  : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
+              }`}
+            >
+              {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+            </button>
           </div>
 
           {/* Toggles & Reset */}

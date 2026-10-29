@@ -11,6 +11,7 @@ import {
   getNpcAsset,
 } from '../data/assetMap'
 import { getStorySceneLines } from '../engine/story'
+import { useSettingsStore } from '../store/useSettingsStore'
 import karakterJson from '../data/karakter.json'
 import type { CharacterId, StoryDialogueLine, StorySpriteExpression } from '../data/types'
 
@@ -40,13 +41,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [displayedText, setDisplayedText] = useState<string>('')
   const [isTyping, setIsTyping] = useState<boolean>(false)
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(false)
-  const [isFastSkipChecked, setIsFastSkipChecked] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('jadwalin-skip-story-pref') === 'true'
-    } catch {
-      return false
-    }
-  })
+  const isStoryEnabled = useSettingsStore((s) => s.isStoryEnabled)
+  const setStoryEnabled = useSettingsStore((s) => s.setStoryEnabled)
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null)
 
   const charAsset = getCharacterAsset(characterId)
@@ -163,17 +159,12 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handleNextDialogue, handleSkip])
 
-  // Toggle fast skip preference in localStorage
-  const handleToggleFastSkip = (checked: boolean) => {
-    setIsFastSkipChecked(checked)
-    try {
-      localStorage.setItem('jadwalin-skip-story-pref', String(checked))
-    } catch {
-      // ignore
-    }
+  // Toggle fast skip preference via Settings Store
+  const handleToggleFastSkip = (skipChecked: boolean) => {
+    setStoryEnabled(!skipChecked)
     soundManager.playSfx('click')
     setFeedbackToast(
-      checked
+      skipChecked
         ? 'Opsi Aktif: Ke depannya game akan langsung masuk babak tanpa jeda cerita.'
         : 'Opsi Nonaktif: Cerita akan selalu ditayangkan setiap perpindahan babak.'
     )
@@ -222,7 +213,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/90 border border-[#D4C3A3] text-[11px] font-bold text-[#5C3D28] cursor-pointer hover:bg-[#FAF6EE] shadow-sm">
             <input
               type="checkbox"
-              checked={isFastSkipChecked}
+              checked={!isStoryEnabled}
               onChange={(e) => handleToggleFastSkip(e.target.checked)}
               className="w-3.5 h-3.5 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
             />

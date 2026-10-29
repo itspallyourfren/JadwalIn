@@ -262,8 +262,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 
   const decisionTimeMs = calcDecisionTimeMs(run)
   const isTA = target.scale === 'Tugas Akhir'
-  const isClutchValid = isTA && run.characterId !== 'CHR-03' && target.progress >= 85
-  const isReady = target.progress >= target.targetProgress || isClutchValid
+  // Tugas Akhir HANYA bisa dikumpulkan manual jika 100% tuntas.
+  // Mekanik 85% HANYA bisa terjadi via kartu SKS/Exhaust saat dimainkan.
+  const isReady = target.progress >= target.targetProgress
   if (isTA && !isReady) return run
 
   const curUnd = run.courseUnderstanding[target.course] ?? 0
@@ -301,9 +302,6 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
       ? 'Status: DITERIMA / RAMPUNG (Tersimpan untuk evaluasi IPK semester)'
       : 'Status: DITOLAK / INVALID (Tugas dikumpulkan sebelum rampung)',
   ]
-  if (isClutchValid && target.progress < target.targetProgress) {
-    specialEffects.push('Aturan 85% (Kumpul Darurat): Tugas TA diterima walau belum 100%!')
-  }
 
   const logEntry = {
     id: `act-${Date.now()}`,
@@ -338,7 +336,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     activeTasks: tasks,
     pinnedTaskIds: nextPinned,
     selectedTaskId: nextSelectedId,
-    isClutchSubmitted: run.isClutchSubmitted || (isClutchValid && target.progress < target.targetProgress),
+    isClutchSubmitted: run.isClutchSubmitted,
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],

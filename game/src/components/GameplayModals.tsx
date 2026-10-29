@@ -78,9 +78,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   const readyTaskToNotify = run.activeTasks.find((t) => {
     if (t.status !== 'ACTIVE') return false
     if (dismissedReadyTaskIds.includes(t.id)) return false
-    const isTA = t.scale === 'Tugas Akhir'
-    const isClutch = isTA && !isCelyn && t.progress >= 85
-    return t.progress >= t.targetProgress || isClutch
+    return t.progress >= t.targetProgress
   }) ?? null
   return (
     <>

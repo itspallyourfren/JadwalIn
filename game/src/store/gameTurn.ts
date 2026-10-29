@@ -426,8 +426,7 @@ export const decrementTasksCountdown = (
     }
     const unstarted = t.progress === 0 ? (t.unstartedBabakCount ?? 0) + step : (t.unstartedBabakCount ?? 0)
     if (remaining <= 0) {
-      const isClutchValid = t.scale === 'Tugas Akhir' && t.progress >= 85
-      if (t.progress >= t.targetProgress || isClutchValid) {
+      if (t.progress >= t.targetProgress) {
         return { ...t, remainingBabak: 0, status: 'COMPLETED' as const, submittedProgress: t.progress, unstartedBabakCount: unstarted }
       }
       return { ...t, remainingBabak: 0, status: 'EXPIRED' as const, unstartedBabakCount: unstarted }

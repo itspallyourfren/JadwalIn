@@ -91,7 +91,31 @@ describe('ending engine', () => {
     expect(resolveEnding(s, 3.0)).toBe('END_10')
   })
 
-  it('resolves END_05 on clutch submit (85% rule)', () => {
+  it('resolves END_10 when cycle 16 ends, TA progress >= 85%, but not submitted via SKS card', () => {
+    const s = mockState({
+      isClutchSubmitted: false,
+      activeTasks: [
+        {
+          id: 'TSK-0101',
+          characterId: 'CHR-01',
+          course: 'Skripsi',
+          name: 'Tugas Akhir',
+          scale: 'Tugas Akhir',
+          targetUnderstanding: 50,
+          targetProgress: 100,
+          progress: 90, // >= 85%, but never played SKS!
+          lifespanBabak: 64,
+          remainingBabak: 0,
+          status: 'ACTIVE',
+          spawnRange: { minCycle: 8, maxCycle: 12 },
+          probability: 'Pool TA (Pasti)',
+        },
+      ],
+    })
+    expect(resolveEnding(s, 3.0)).toBe('END_10')
+  })
+
+  it('resolves END_05 on clutch submit (85% rule via SKS card)', () => {
     const s = mockState({ isClutchSubmitted: true })
     expect(resolveEnding(s, 3.2)).toBe('END_05')
   })

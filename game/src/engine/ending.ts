@@ -3,7 +3,6 @@ import {
   ABSENCE_TOLERANCE,
   APATHY_STREAK,
   BURNOUT_STREAK,
-  CLUTCH_SUBMIT_THRESHOLD,
 } from '../data/constants'
 import type { ActiveRunState, EndingId } from '../data/types'
 
@@ -29,12 +28,12 @@ export const resolveEnding = (
 
   // Cari status Tugas Akhir
   const finalProject = state.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  const finalProjectProgress = finalProject ? finalProject.progress : 0
   const isFinalProjectDone = finalProject?.status === 'COMPLETED'
   const isCelyn = state.characterId === 'CHR-03'
 
   // TA tidak tuntas & tidak memenuhi syarat clutch submit (atau Celyn yang dilarang clutch submit)
-  const canClutch = !isCelyn && (state.isClutchSubmitted || (!isFinalProjectDone && finalProjectProgress >= CLUTCH_SUBMIT_THRESHOLD))
+  // Mekanik 85% HANYA aktif jika dieksekusi via kartu SKS/Exhaust (isClutchSubmitted)
+  const canClutch = !isCelyn && !!state.isClutchSubmitted
   if (!isFinalProjectDone && !canClutch) {
     return 'END_10'
   }
@@ -45,8 +44,8 @@ export const resolveEnding = (
     return 'END_10'
   }
 
-  // 2. KELULUSAN CLUTCH (Prioritas 2 - Celyn dilarang clutch submit)
-  if (canClutch && (state.isClutchSubmitted || !isFinalProjectDone)) {
+  // 2. KELULUSAN CLUTCH (Prioritas 2 - Hanya via kartu SKS/Exhaust)
+  if (canClutch) {
     return 'END_05'
   }
 

@@ -7,13 +7,9 @@ import {
   Pause,
   SkipForward,
   RotateCcw,
-  Sparkles,
-  User,
-  Layers,
-  Heart,
-  Flame,
   CheckCircle2,
-  AlertCircle,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { soundManager } from '../components/AudioPlayer';
@@ -36,6 +32,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   const [selectedCondition, setSelectedCondition] = useState<string>('Awal');
   const [selectedStoryId, setSelectedStoryId] = useState<string>('');
   const [manualExpression, setManualExpression] = useState<StorySpriteExpression | 'AUTO'>('AUTO');
+  const [showDebugControls, setShowDebugControls] = useState<boolean>(true);
 
   // --- Dialogue Playback State ---
   const [dialogueIndex, setDialogueIndex] = useState<number>(0);
@@ -191,6 +188,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       } else if (e.code === 'Escape') {
         e.preventDefault();
         handleSkipScene();
+      } else if (e.code === 'KeyH') {
+        e.preventDefault();
+        setShowDebugControls((prev) => !prev);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -301,207 +301,275 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       {/* 1. Latar Belakang Kristal / Suasana Asli */}
       <CrystalBackdrop src={sceneBackground} />
 
-      {/* 2. Top Bar: Header Konteks & Quick Controls */}
-      <div className="relative z-40 flex items-center justify-between p-3.5 px-6 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] shadow-sm">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => {
-              soundManager.playSfx('click');
-              onBackToMainMenu();
-            }}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] font-black text-xs uppercase tracking-wider transition-transform active:scale-95 shadow-sm cursor-pointer"
+      {/* 2. Top Bar & Panel Switcher Filter Prototype (Bisa di-Hide untuk Mode Final) */}
+      <AnimatePresence>
+        {showDebugControls && (
+          <motion.div
+            initial={{ opacity: 0, y: -25 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -25 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="relative z-40 w-full flex flex-col"
           >
-            <ArrowLeft size={14} />
-            <span>Menu Utama</span>
-          </button>
+            {/* Top Bar: Header Konteks & Quick Controls */}
+            <div className="flex items-center justify-between p-3 px-6 border-b-2 border-[#D4C3A3] bg-[#FAF6EE] shadow-sm">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    onBackToMainMenu();
+                  }}
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] font-black text-xs uppercase tracking-wider transition-transform active:scale-95 shadow-sm cursor-pointer"
+                >
+                  <ArrowLeft size={14} />
+                  <span>Menu Utama</span>
+                </button>
 
-          <div className="h-6 w-0.5 bg-[#D4C3A3]" />
+                <div className="h-6 w-0.5 bg-[#D4C3A3]" />
 
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider">
-              PRATINJAU VISUAL NOVEL
-            </span>
-            <span className="text-xs font-black text-[#5C3D28]">
-              {selectedCategory.toUpperCase()} · {charData.name} ({charData.faculty})
-            </span>
-          </div>
-        </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider">
+                    PRATINJAU VISUAL NOVEL
+                  </span>
+                  <span className="text-xs font-black text-[#5C3D28]">
+                    {selectedCategory.toUpperCase()} · {charData.name} ({charData.faculty})
+                  </span>
+                </div>
+              </div>
 
-        {/* Right Controls: Auto, Skip, Full Skip Checkbox */}
-        <div className="flex items-center gap-4">
-          <label className="flex items-center gap-2 text-xs font-bold text-[#5C3D28] cursor-pointer hover:text-[#3D2614]">
-            <input
-              type="checkbox"
-              checked={isFastSkipChecked}
-              onChange={(e) => handleToggleFullSkip(e.target.checked)}
-              className="w-4 h-4 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
-            />
-            <span>Lewati Cerita Otomatis</span>
-          </label>
+              {/* Right Controls: Hide UI, Auto, Skip, Full Skip Checkbox */}
+              <div className="flex items-center gap-3.5">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#5C3D28] cursor-pointer hover:text-[#3D2614]">
+                  <input
+                    type="checkbox"
+                    checked={isFastSkipChecked}
+                    onChange={(e) => handleToggleFullSkip(e.target.checked)}
+                    className="w-4 h-4 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
+                  />
+                  <span>Lewati Otomatis</span>
+                </label>
 
+                <button
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setIsAutoPlay(!isAutoPlay);
+                  }}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-colors cursor-pointer ${
+                    isAutoPlay
+                      ? 'bg-[#B45309] text-[#FAF6EE] border-[#D4AF37]'
+                      : 'bg-[#FAF6EE] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#F5EFE6]'
+                  }`}
+                >
+                  {isAutoPlay ? <Pause size={13} /> : <Play size={13} />}
+                  <span>Auto</span>
+                </button>
+
+                <button
+                  onClick={handleSkipScene}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D28] border-2 border-[#D4C3A3] font-black text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer shadow-xs"
+                >
+                  <SkipForward size={13} />
+                  <span>Lewati [Esc]</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setShowDebugControls(false);
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] font-black text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer shadow-sm"
+                  title="Sembunyikan panel kontrol untuk melihat hasil final murni (Shortcut: H)"
+                >
+                  <EyeOff size={13} />
+                  <span>Mode Final [H]</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Panel Switcher Filter Prototype */}
+            <div className="mx-6 mt-2 p-2.5 rounded-xl bg-[#FAF6EE]/95 border-2 border-[#D4C3A3] shadow-md flex flex-col gap-2 text-xs">
+              {/* Baris 1: Karakter, Momen, dan Pilihan Adegan */}
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Karakter:</span>
+                  <div className="flex gap-1.5">
+                    {ALL_CHAR_IDS.map((cid) => {
+                      const char = karakterJson.find((c) => c.id === cid);
+                      const isSel = selectedCharId === cid;
+                      return (
+                        <button
+                          key={cid}
+                          onClick={() => {
+                            soundManager.playSfx('click');
+                            setSelectedCharId(cid);
+                          }}
+                          className={`px-2.5 py-1 rounded-md font-black text-[11px] transition-all cursor-pointer ${
+                            isSel
+                              ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
+                              : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
+                          }`}
+                        >
+                          {char?.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="h-5 w-px bg-[#D4C3A3]" />
+
+                {/* Kategori Switcher */}
+                <div className="flex items-center gap-2">
+                  <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Momen:</span>
+                  {(['Prologue', 'Chapter_Transition', 'Ending_Universal', 'Ending_Epilogue'] as StoryCategory[]).map(
+                    (cat) => {
+                      const isSel = selectedCategory === cat;
+                      const labels: Record<StoryCategory, string> = {
+                        Prologue: 'Prolog Awal',
+                        Chapter_Transition: 'Transisi Bulan',
+                        Ending_Universal: 'Ending Umum',
+                        Ending_Epilogue: 'Epilog Karakter',
+                      };
+                      return (
+                        <button
+                          key={cat}
+                          onClick={() => {
+                            soundManager.playSfx('click');
+                            setSelectedCategory(cat);
+                          }}
+                          className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer uppercase ${
+                            isSel
+                              ? 'bg-[#8C6D53] text-[#FAF6EE]'
+                              : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
+                          }`}
+                        >
+                          {labels[cat]}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+
+                <div className="h-5 w-px bg-[#D4C3A3]" />
+
+                {/* Scene Selector Dropdown */}
+                <div className="flex items-center gap-2">
+                  <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Pilih Adegan:</span>
+                  <select
+                    value={selectedStoryId}
+                    onChange={(e) => {
+                      soundManager.playSfx('click');
+                      setSelectedStoryId(e.target.value);
+                    }}
+                    className="px-2 py-1 rounded bg-[#F5EFE6] border border-[#D4C3A3] text-[#3D2614] font-black text-[11px] outline-none cursor-pointer"
+                  >
+                    {availableStoryIds.map((sid) => (
+                      <option key={sid} value={sid}>
+                        {sid}
+                      </option>
+                    ))}
+                  </select>
+
+                  <button
+                    onClick={handleRestartScene}
+                    title="Putar Ulang Adegan"
+                    className="p-1 rounded bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#5C3D28] border border-[#D4C3A3] cursor-pointer"
+                  >
+                    <RotateCcw size={13} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Baris 2: Pengujian Ekspresi Karakter (5 Emosi) */}
+              <div className="flex items-center justify-between pt-1.5 border-t border-[#D4C3A3]/60 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">
+                    Uji Ekspresi:
+                  </span>
+                  <div className="flex gap-1.5">
+                    {(['AUTO', 'Biasa', 'Senang', 'Panik', 'Lelah', 'Fokus'] as const).map((expr) => {
+                      const isSel = manualExpression === expr;
+                      return (
+                        <button
+                          key={expr}
+                          onClick={() => {
+                            soundManager.playSfx('click');
+                            setManualExpression(expr);
+                          }}
+                          className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer ${
+                            isSel
+                              ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
+                              : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
+                          }`}
+                        >
+                          {expr === 'AUTO' ? `Auto (${currentLine?.Ekspresi_Sprite || 'Biasa'})` : expr}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="text-[10px] text-[#8C6D53] font-bold">
+                  {selectedCharId === 'CHR-06'
+                    ? 'ℹ️ Sheva: Menunggu visual ekspresi (sementara memakai splash)'
+                    : `Aktif: ${effectiveExpression} · WebP Terkompresi`}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Minimalist Bar Saat Mode Final (Controls Di-Hide) */}
+      {!showDebugControls && (
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto"
+        >
           <button
             onClick={() => {
               soundManager.playSfx('click');
               setIsAutoPlay(!isAutoPlay);
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border shadow-md cursor-pointer transition-all active:scale-95 ${
               isAutoPlay
                 ? 'bg-[#B45309] text-[#FAF6EE] border-[#D4AF37]'
-                : 'bg-[#FAF6EE] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#F5EFE6]'
+                : 'bg-[#FAF6EE]/95 text-[#5C3D28] border-[#D4C3A3] hover:bg-[#FAF6EE]'
             }`}
           >
-            {isAutoPlay ? <Pause size={13} /> : <Play size={13} />}
-            <span>Auto</span>
+            {isAutoPlay ? 'Auto ON' : 'Auto'}
           </button>
 
           <button
             onClick={handleSkipScene}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D28] border-2 border-[#D4C3A3] font-black text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer shadow-xs"
+            className="px-3 py-1.5 rounded-lg bg-[#FAF6EE]/95 hover:bg-[#FAF6EE] text-[#5C3D28] border-2 border-[#D4C3A3] font-black text-xs uppercase tracking-wider shadow-md cursor-pointer transition-all active:scale-95"
           >
-            <SkipForward size={13} />
-            <span>Lewati [Esc]</span>
+            Lewati [Esc]
           </button>
-        </div>
-      </div>
 
-      {/* 3. Panel Switcher Filter Prototype (Memudahkan Pengujian Tanpa Merusak Game) */}
-      <div className="relative z-40 mx-6 mt-2.5 p-2.5 rounded-xl bg-[#FAF6EE]/95 border-2 border-[#D4C3A3] shadow-md flex flex-col gap-2 text-xs">
-        {/* Baris 1: Karakter, Momen, dan Pilihan Adegan */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Karakter:</span>
-            <div className="flex gap-1.5">
-              {ALL_CHAR_IDS.map((cid) => {
-                const char = karakterJson.find((c) => c.id === cid);
-                const isSel = selectedCharId === cid;
-                return (
-                  <button
-                    key={cid}
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setSelectedCharId(cid);
-                    }}
-                    className={`px-2.5 py-1 rounded-md font-black text-[11px] transition-all cursor-pointer ${
-                      isSel
-                        ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
-                        : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
-                    }`}
-                  >
-                    {char?.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <button
+            onClick={() => {
+              soundManager.playSfx('click');
+              setShowDebugControls(true);
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] font-black text-xs uppercase tracking-wider shadow-md cursor-pointer transition-all active:scale-95"
+            title="Tampilkan kembali kontrol prototype (Shortcut: H)"
+          >
+            <Eye size={13} />
+            <span>Kontrol [H]</span>
+          </button>
+        </motion.div>
+      )}
 
-          <div className="h-5 w-px bg-[#D4C3A3]" />
-
-          {/* Kategori Switcher */}
-          <div className="flex items-center gap-2">
-            <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Momen:</span>
-            {(['Prologue', 'Chapter_Transition', 'Ending_Universal', 'Ending_Epilogue'] as StoryCategory[]).map(
-              (cat) => {
-                const isSel = selectedCategory === cat;
-                const labels: Record<StoryCategory, string> = {
-                  Prologue: 'Prolog Awal',
-                  Chapter_Transition: 'Transisi Bulan',
-                  Ending_Universal: 'Ending Umum',
-                  Ending_Epilogue: 'Epilog Karakter',
-                };
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setSelectedCategory(cat);
-                    }}
-                    className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer uppercase ${
-                      isSel
-                        ? 'bg-[#8C6D53] text-[#FAF6EE]'
-                        : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
-                    }`}
-                  >
-                    {labels[cat]}
-                  </button>
-                );
-              }
-            )}
-          </div>
-
-          <div className="h-5 w-px bg-[#D4C3A3]" />
-
-          {/* Scene Selector Dropdown */}
-          <div className="flex items-center gap-2">
-            <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Pilih Adegan:</span>
-            <select
-              value={selectedStoryId}
-              onChange={(e) => {
-                soundManager.playSfx('click');
-                setSelectedStoryId(e.target.value);
-              }}
-              className="px-2 py-1 rounded bg-[#F5EFE6] border border-[#D4C3A3] text-[#3D2614] font-black text-[11px] outline-none cursor-pointer"
-            >
-              {availableStoryIds.map((sid) => (
-                <option key={sid} value={sid}>
-                  {sid}
-                </option>
-              ))}
-            </select>
-
-            <button
-              onClick={handleRestartScene}
-              title="Putar Ulang Adegan"
-              className="p-1 rounded bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#5C3D28] border border-[#D4C3A3] cursor-pointer"
-            >
-              <RotateCcw size={13} />
-            </button>
-          </div>
-        </div>
-
-        {/* Baris 2: Pengujian Ekspresi Karakter (5 Emosi) */}
-        <div className="flex items-center justify-between pt-1.5 border-t border-[#D4C3A3]/60 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">
-              Uji Ekspresi:
-            </span>
-            <div className="flex gap-1.5">
-              {(['AUTO', 'Biasa', 'Senang', 'Panik', 'Lelah', 'Fokus'] as const).map((expr) => {
-                const isSel = manualExpression === expr;
-                return (
-                  <button
-                    key={expr}
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setManualExpression(expr);
-                    }}
-                    className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer ${
-                      isSel
-                        ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
-                        : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
-                    }`}
-                  >
-                    {expr === 'AUTO' ? `Auto (${currentLine?.Ekspresi_Sprite || 'Biasa'})` : expr}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="text-[10px] text-[#8C6D53] font-bold">
-            {selectedCharId === 'CHR-06'
-              ? 'ℹ️ Sheva: Menunggu visual ekspresi (sementara memakai splash)'
-              : `Aktif: ${effectiveExpression} · WebP Terkompresi`}
-          </div>
-        </div>
-      </div>
-
-      {/* 4. Stage Karakter 16:9 (Z-10, Berdiri di Balik Meja Belajar) */}
+      {/* 3. Stage Karakter 16:9 (Z-10, Berdiri di Balik Meja Belajar) */}
       <div className={`absolute inset-0 pointer-events-none z-10 flex items-end pb-0 overflow-hidden ${
         isCenterStage ? 'justify-center' : 'justify-between px-16'
       }`}>
-        {/* Karakter Protagonis (Dasar Ditenggelamkan -bottom-14 agar Garis Potongan Pinggang Tertutup Total oleh Meja) */}
-        <div className={`relative h-[860px] flex items-end justify-center transition-all duration-300 ${
-          isCenterStage ? 'w-[700px]' : 'w-[620px]'
+        {/* Karakter Protagonis (Diperbesar h-[900px] & Dinaikkan -bottom-6 agar Dada & Tangan Terlihat Utuh) */}
+        <div className={`relative h-[900px] flex items-end justify-center transition-all duration-300 ${
+          isCenterStage ? 'w-[720px]' : 'w-[640px]'
         }`}>
           {!isNarrator && (
             <div className="relative w-full h-full flex items-end justify-center">
@@ -526,29 +594,31 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     filter: { duration: 0.35, ease: 'easeOut' },
                     y: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
                   }}
-                  className="absolute -bottom-14 h-full w-auto object-contain origin-bottom"
+                  className="absolute -bottom-6 h-full w-auto object-contain origin-bottom"
                 />
               </AnimatePresence>
 
               {/* Badge Emosi Karakter */}
-              <motion.div
-                animate={{
-                  opacity: isSpeakerLeft ? 1 : 0.6,
-                  y: isSpeakerLeft ? 0 : 6,
-                }}
-                className="absolute top-10 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
-              >
-                <span className="text-[10px] font-black text-[#5C3D28] uppercase tracking-wider">
-                  {charData.name} · {effectiveExpression}
-                </span>
-              </motion.div>
+              {showDebugControls && (
+                <motion.div
+                  animate={{
+                    opacity: isSpeakerLeft ? 1 : 0.6,
+                    y: isSpeakerLeft ? 0 : 6,
+                  }}
+                  className="absolute top-10 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
+                >
+                  <span className="text-[10px] font-black text-[#5C3D28] uppercase tracking-wider">
+                    {charData.name} · {effectiveExpression}
+                  </span>
+                </motion.div>
+              )}
             </div>
           )}
         </div>
 
         {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
         {!isCenterStage && !isNarrator && hasNpcInScene && (
-          <div className="relative w-[620px] h-[860px] flex items-end justify-center">
+          <div className="relative w-[640px] h-[900px] flex items-end justify-center">
             <motion.div
               key={`sprite-right-npc-${interlocutorName}`}
               initial={{ opacity: 0, x: 30 }}
@@ -568,29 +638,31 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               }}
               className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden"
             >
-              {/* Anna di-zoom setengah badan dan ditenggelamkan agar kakinya tertutup meja */}
+              {/* Anna di-zoom setengah badan dan diposisikan proporsional */}
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-[150%] -bottom-16 relative w-auto object-cover object-top origin-top drop-shadow-[0_20px_40px_rgba(20,10,5,0.75)] scale-x-[-1]"
+                className="h-[155%] -bottom-8 relative w-auto object-cover object-top origin-top drop-shadow-[0_20px_40px_rgba(20,10,5,0.75)] scale-x-[-1]"
               />
 
               {/* Badge Pembicara Lawan Bicara */}
-              <div className="absolute top-10 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto text-right">
-                <span className="text-[10px] font-black text-[#3D2614] uppercase tracking-wider block">
-                  {interlocutorName}
-                </span>
-                <span className="text-[9px] font-bold text-[#8C6D53]">
-                  (Representasi Visual: Anna)
-                </span>
-              </div>
+              {showDebugControls && (
+                <div className="absolute top-10 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto text-right">
+                  <span className="text-[10px] font-black text-[#3D2614] uppercase tracking-wider block">
+                    {interlocutorName}
+                  </span>
+                  <span className="text-[9px] font-bold text-[#8C6D53]">
+                    (Representasi Visual: Anna)
+                  </span>
+                </div>
+              )}
             </motion.div>
           </div>
         )}
       </div>
 
-      {/* 5. Permukaan Meja Belajar Akademik (Z-20, Full-Width Wooden Desk Surface Menutup Garis Pinggang) */}
-      <div className="absolute inset-x-0 bottom-0 h-[215px] z-20 pointer-events-none bg-[#24140D] border-t-4 border-[#5C3D28] shadow-[0_-14px_32px_rgba(15,8,4,0.75)] flex flex-col justify-between">
+      {/* 4. Permukaan Meja Belajar Akademik (Z-20, Full-Width Wooden Desk Surface Menutup Garis Pinggang) */}
+      <div className="absolute inset-x-0 bottom-0 h-[180px] z-20 pointer-events-none bg-[#24140D] border-t-4 border-[#5C3D28] shadow-[0_-14px_32px_rgba(15,8,4,0.75)] flex flex-col justify-between">
         {/* Detail List & Bezel Kayu Meja */}
         <div className="w-full flex flex-col">
           <div className="h-2 w-full bg-[#3D2614] border-b border-[#180C07]" />
@@ -599,7 +671,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         <div className="h-2 w-full bg-[#180C07]" />
       </div>
 
-      {/* 6. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, Terletak di Atas Meja Belajar) */}
+      {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, Terletak di Atas Meja Belajar) */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-4">
         <div
           onClick={handleNextDialogue}

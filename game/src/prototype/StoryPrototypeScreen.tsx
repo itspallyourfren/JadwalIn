@@ -28,7 +28,7 @@ const CATEGORY_LABELS: Record<StoryCategory, string> = {
 };
 
 const NPC_LABELS: Record<NpcAssetKey, string> = {
-  mahasiswa: 'Mahasiswa', mahasiswi: 'Mahasiswi', dosenPria: 'Dosen Pria', dosenWanita: 'Dosen Wanita',
+  mahasiswa: 'Mahasiswa', mahasiswi: 'Mahasiswi', dosenPria: 'Dosen Pria', dosenWanita: 'Dosen Wanita', ayah: 'Ayah', ibu: 'Ibu',
 };
 
 export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBackToMainMenu }) => {
@@ -311,7 +311,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
     if (manualNpc !== 'AUTO') return { npcAssetSrc: NPC_ASSETS[manualNpc], detectedNpcLabel: NPC_LABELS[manualNpc] };
     const asset = getNpcAsset(interlocutorName, sceneContextText);
     let label = 'Mahasiswa';
-    if (asset === NPC_ASSETS.dosenWanita) label = 'Dosen Wanita';
+    if (asset === NPC_ASSETS.ibu) label = 'Ibu';
+    else if (asset === NPC_ASSETS.ayah) label = 'Ayah';
+    else if (asset === NPC_ASSETS.dosenWanita) label = 'Dosen Wanita';
     else if (asset === NPC_ASSETS.dosenPria) label = 'Dosen Pria';
     else if (asset === NPC_ASSETS.mahasiswi) label = 'Mahasiswi';
     return { npcAssetSrc: asset, detectedNpcLabel: label };

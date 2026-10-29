@@ -119,16 +119,20 @@ describe('Story Engine Tests', () => {
   })
 
   describe('getNpcAsset speaker and context mapping', () => {
-    it('maps Ibu andIbu Raden to older female silhouette (dosenWanita), not student mahasiswi', () => {
-      expect(getNpcAsset('Ibu')).toBe(NPC_ASSETS.dosenWanita)
-      expect(getNpcAsset('Ibu Raden')).toBe(NPC_ASSETS.dosenWanita)
-      expect(getNpcAsset('Mama')).toBe(NPC_ASSETS.dosenWanita)
+    it('maps Ibu, Ibu Raden, Mama, and female parent to mother silhouette (ibu)', () => {
+      expect(getNpcAsset('Ibu')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Ibu Raden')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Mama')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Bunda')).toBe(NPC_ASSETS.ibu)
+      expect(getNpcAsset('Orang Tua', 'Terima kasih atas doa ibu.')).toBe(NPC_ASSETS.ibu)
     })
 
-    it('maps Ayah and Ayah Raden to older male silhouette (dosenPria)', () => {
-      expect(getNpcAsset('Ayah')).toBe(NPC_ASSETS.dosenPria)
-      expect(getNpcAsset('Ayah Raden')).toBe(NPC_ASSETS.dosenPria)
-      expect(getNpcAsset('Bapak')).toBe(NPC_ASSETS.dosenPria)
+    it('maps Ayah, Ayah Raden, Bapak, and male parent to father silhouette (ayah)', () => {
+      expect(getNpcAsset('Ayah')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Ayah Raden')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Bapak')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Papa')).toBe(NPC_ASSETS.ayah)
+      expect(getNpcAsset('Orang Tua')).toBe(NPC_ASSETS.ayah)
     })
 
     it('maps academic & older authority figures (Dekan, Rektor, Kaprodi, Staf, Manajer, Kurator, Komisi, Konselor) to older silhouettes', () => {

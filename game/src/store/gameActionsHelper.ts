@@ -352,8 +352,36 @@ export const applyDropTask = (run: ActiveRunState, taskId: TaskId): ActiveRunSta
 export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
   if (run.characterId === 'CHR-03') return run
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  if (!taTask) return run
-  return applyTurnInTask(run, taTask.id)
+  if (!taTask || taTask.progress < 85) return run
+  const curUnd = run.courseUnderstanding[taTask.course] ?? 0
+  const tasks = run.activeTasks.map((t) => {
+    if (t.id !== taTask.id) return t
+    return {
+      ...t,
+      status: 'COMPLETED' as const,
+      submittedProgress: t.progress,
+      submittedUnderstanding: curUnd,
+    }
+  })
+  const decisionTimeMs = calcDecisionTimeMs(run)
+  const logEntry = {
+    id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    cycle: run.cycle,
+    phase: run.phase,
+    type: 'TURN_IN' as const,
+    title: 'Kumpul Nekat TA (Aturan 85%)',
+    description: `Mengumpulkan Tugas Akhir sebelum 100% tuntas (${taTask.progress}% progres)`,
+    decisionTimeMs,
+  }
+  return {
+    ...run,
+    activeTasks: tasks,
+    isClutchSubmitted: true,
+    pinnedTaskIds: (run.pinnedTaskIds ?? []).filter((id) => id !== taTask.id),
+    selectedTaskId: run.selectedTaskId === taTask.id ? null : run.selectedTaskId,
+    decisionStartedAt: Date.now(),
+    actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+  }
 }
 
 export const applyCampusEventChoice = (

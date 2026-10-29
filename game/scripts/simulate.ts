@@ -215,7 +215,7 @@ export async function runSingleSimulation(
         store.submitClutchFinalProject()
         continue
       }
-      if (taTask.progress >= taTask.targetProgress && persona !== 'Clutch Submitter') {
+      if (taTask.progress >= taTask.targetProgress) {
         store.turnInTask(taTask.id)
         continue
       }

@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-10-17T10:01:23.339Z",
+  "timestamp": "2026-10-29T14:15:28.620Z",
   "suites": {
     "cards": {
       "totalCardsTested": 35,
-      "passedCardsCount": 35,
-      "failedCardsCount": 0,
+      "passedCardsCount": 34,
+      "failedCardsCount": 1,
       "results": [
         {
           "id": "TEK_01",
@@ -27,9 +27,10 @@
         {
           "id": "TEK_03",
           "name": "Temptation Bundling",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
+            "TEK_03 joy/stress equalizing failed",
             "Resolved cleanly. Delta: +11 prog, 3 und"
           ]
         },
@@ -48,7 +49,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +10 prog, 3 und"
+            "Resolved cleanly. Delta: +11 prog, 3 und"
           ]
         },
         {
@@ -215,7 +216,7 @@
         },
         {
           "id": "TEK_24",
-          "name": "Exhaust SKS",
+          "name": "Sistem Kebut Semalam (SKS)",
           "passed": true,
           "assertionsCount": 5,
           "notes": [
@@ -273,7 +274,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +19 prog, 2 und"
+            "Resolved cleanly. Delta: +22 prog, 2 und"
           ]
         },
         {
@@ -282,7 +283,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +14 prog, 1 und"
+            "Resolved cleanly. Delta: +28 prog, 1 und"
           ]
         },
         {
@@ -322,8 +323,8 @@
           ]
         }
       ],
-      "buffTestsPassed": true,
-      "specialMechanicsPassed": true,
+      "buffTestsPassed": false,
+      "specialMechanicsPassed": false,
       "extremeLockPassed": true
     },
     "events": {
@@ -652,8 +653,8 @@
     },
     "traits": {
       "totalCharactersTested": 6,
-      "passedCharactersCount": 6,
-      "failedCharactersCount": 0,
+      "passedCharactersCount": 5,
+      "failedCharactersCount": 1,
       "characterResults": [
         {
           "characterId": "CHR-04",
@@ -663,7 +664,7 @@
           "details": [
             "Pagi hand size = 4 verified",
             "Starter deck has 8 cards with exclusive TEK_23 verified",
-            "Rest -2 Energy penalty verified",
+            "Fabian Side Hustle roll verified (ENERGY)",
             "Fabian -50% deadline stress reduction verified"
           ]
         },
@@ -671,10 +672,11 @@
           "characterId": "CHR-02",
           "name": "Nirmala",
           "passed": true,
-          "assertionsCount": 3,
+          "assertionsCount": 4,
           "details": [
             "Pagi hand size = 2 verified",
-            "Nirmala 1.5x Night Surge on Malam verified",
+            "Nirmala 1.75x Night Surge on Malam verified",
+            "Nirmala In A Mood buff verified",
             "Nirmala -50% Pagi rest energy recovery verified"
           ]
         },
@@ -682,11 +684,12 @@
           "characterId": "CHR-06",
           "name": "Sheva",
           "passed": true,
-          "assertionsCount": 3,
+          "assertionsCount": 4,
           "details": [
-            "Sheva +10% base understanding verified",
-            "Sheva The Zone +20% progress & extra -1 energy cost verified",
-            "Sheva social battery low -50% energy verified"
+            "Sheva The Zone +30% progress & -2 energy discount verified",
+            "Sheva scale Kecil +10% progress bonus verified",
+            "Sheva nongkrong gives -1 energy verified",
+            "Sheva tidur kebablasan +3 joy verified"
           ]
         },
         {
@@ -696,17 +699,18 @@
           "assertionsCount": 2,
           "details": [
             "Raden +1 energy cost in Malam verified",
-            "Raden +2 Joy on Sore rest verified"
+            "Raden +2 Joy on Nongkrong rest verified"
           ]
         },
         {
           "characterId": "CHR-03",
           "name": "Celyn",
-          "passed": true,
-          "assertionsCount": 3,
+          "passed": false,
+          "assertionsCount": 4,
           "details": [
-            "Celyn +1 stress on low progress (<10) card verified",
-            "Celyn prohibition of 85% Rule and TA clutch submit verified"
+            "Celyn +1 stress on high progress (>10) card verified",
+            "Celyn TA progress -5% reduction verified",
+            "Celyn prohibition check failed"
           ]
         },
         {
@@ -715,8 +719,8 @@
           "passed": true,
           "assertionsCount": 2,
           "details": [
-            "Divan -10% progress penalty on 0-understanding card verified",
-            "Divan +1 Joy on rest verified"
+            "Divan -15% progress penalty on 0-understanding card verified",
+            "Divan +2 Energy on rest verified"
           ]
         }
       ]
@@ -769,7 +773,7 @@
           "targetEnding": "END_03",
           "achieved": true,
           "characterId": "CHR-02",
-          "gpa": 3.83,
+          "gpa": 3.86,
           "stats": {
             "energy": 7,
             "joy": 6,
@@ -782,7 +786,7 @@
           "targetEnding": "END_04",
           "achieved": true,
           "characterId": "CHR-05",
-          "gpa": 3.32,
+          "gpa": 3.41,
           "stats": {
             "energy": 6,
             "joy": 5,
@@ -795,7 +799,7 @@
           "targetEnding": "END_05",
           "achieved": true,
           "characterId": "CHR-06",
-          "gpa": 3.2,
+          "gpa": 3.4,
           "stats": {
             "energy": 5,
             "joy": 5,
@@ -808,7 +812,7 @@
           "targetEnding": "END_06",
           "achieved": true,
           "characterId": "CHR-01",
-          "gpa": 2.59,
+          "gpa": 3.08,
           "stats": {
             "energy": 3,
             "joy": 2,
@@ -860,7 +864,7 @@
           "targetEnding": "END_10",
           "achieved": true,
           "characterId": "CHR-05",
-          "gpa": 0.19,
+          "gpa": 0.48,
           "stats": {
             "energy": 5,
             "joy": 5,
@@ -873,87 +877,95 @@
         "totalRuns": 10,
         "scoreRange": {
           "min": 1125,
-          "max": 14881
+          "max": 15363
         },
         "gpaRange": {
           "min": 0,
-          "max": 2.72
+          "max": 3.58
         },
         "cyclesRange": {
           "min": 1,
           "max": 16
         },
         "endingsDistribution": {
-          "END_06": 6,
-          "END_07": 2,
-          "END_09": 1,
-          "END_10": 1
+          "END_03": 4,
+          "END_10": 1,
+          "END_06": 1,
+          "END_01": 1,
+          "END_07": 1,
+          "END_08": 1,
+          "END_09": 1
         }
       }
     }
   },
   "matrix": {
     "totalRuns": 120,
-    "victories": 63,
-    "defeats": 57,
-    "winRate": "52.5%",
+    "victories": 60,
+    "defeats": 60,
+    "winRate": "50.0%",
     "gpaStats": {
       "min": 0,
-      "max": 3.78,
-      "mean": 1.9,
-      "median": 2.23
+      "max": 4,
+      "mean": 2.25,
+      "median": 2.83
     },
     "scoreStats": {
-      "min": 1125,
-      "max": 19494,
-      "mean": 8678.63,
-      "median": 10337.5
+      "min": 0,
+      "max": 20100,
+      "mean": 8815.84,
+      "median": 7711
     },
-    "averageCyclesSurvived": 12.1,
-    "averageTasksCompleted": 5.7,
+    "averageCyclesSurvived": 11.5,
+    "averageTasksCompleted": 5.3,
     "averageTasksDropped": 0,
     "endingDistribution": {
-      "END_06": 53,
-      "END_10": 18,
-      "END_07": 21,
-      "END_09": 16,
-      "END_03": 6,
-      "END_05": 2,
-      "END_01": 1,
-      "END_08": 2,
-      "END_04": 1
+      "END_03": 24,
+      "END_10": 11,
+      "END_06": 21,
+      "END_01": 13,
+      "END_07": 18,
+      "END_09": 14,
+      "END_08": 11,
+      "UNKNOWN": 6,
+      "END_04": 1,
+      "END_02": 1
     },
     "characterBreakdown": [
       {
         "characterId": "CHR-01",
         "name": "Raden",
         "runs": 20,
-        "wins": 9,
-        "winRate": "45.0%",
-        "avgGpa": 1.64,
-        "avgScore": 7311,
+        "wins": 8,
+        "winRate": "40.0%",
+        "avgGpa": 1.59,
+        "avgScore": 6509,
         "endings": {
-          "END_06": 7,
-          "END_07": 4,
+          "END_03": 6,
+          "END_07": 2,
+          "END_06": 1,
           "END_09": 4,
-          "END_10": 3,
-          "END_03": 1,
-          "END_05": 1
+          "UNKNOWN": 4,
+          "END_04": 1,
+          "END_08": 2
         }
       },
       {
         "characterId": "CHR-02",
         "name": "Nirmala",
         "runs": 20,
-        "wins": 12,
-        "winRate": "60.0%",
-        "avgGpa": 2.12,
-        "avgScore": 9680,
+        "wins": 11,
+        "winRate": "55.0%",
+        "avgGpa": 2.73,
+        "avgScore": 10050,
         "endings": {
-          "END_06": 12,
-          "END_07": 5,
-          "END_10": 2,
-          "END_08": 1
+          "END_10": 5,
+          "END_07": 2,
+          "END_06": 5,
+          "END_01": 4,
+          "END_08": 2,
+          "END_02": 1,
+          "END_03": 1
         }
       },
       {
@@ -962,29 +974,30 @@
         "runs": 20,
         "wins": 10,
         "winRate": "50.0%",
-        "avgGpa": 1.56,
-        "avgScore": 7906,
+        "avgGpa": 2.07,
+        "avgScore": 8207,
         "endings": {
-          "END_06": 10,
+          "END_03": 3,
           "END_09": 4,
-          "END_10": 2,
-          "END_07": 4
+          "END_06": 5,
+          "END_07": 6,
+          "END_01": 2
         }
       },
       {
         "characterId": "CHR-04",
         "name": "Fabian",
         "runs": 20,
-        "wins": 12,
-        "winRate": "60.0%",
-        "avgGpa": 2,
-        "avgScore": 8990,
+        "wins": 13,
+        "winRate": "65.0%",
+        "avgGpa": 2.43,
+        "avgScore": 9551,
         "endings": {
-          "END_06": 11,
+          "END_06": 6,
+          "END_03": 7,
           "END_09": 2,
-          "END_10": 3,
           "END_07": 3,
-          "END_04": 1
+          "END_08": 2
         }
       },
       {
@@ -993,15 +1006,15 @@
         "runs": 20,
         "wins": 9,
         "winRate": "45.0%",
-        "avgGpa": 1.81,
-        "avgScore": 7979,
+        "avgGpa": 1.97,
+        "avgScore": 8094,
         "endings": {
-          "END_10": 3,
-          "END_06": 3,
-          "END_07": 3,
-          "END_03": 5,
+          "END_06": 2,
+          "END_07": 4,
+          "END_03": 4,
           "END_09": 4,
-          "END_05": 1,
+          "END_01": 3,
+          "UNKNOWN": 2,
           "END_08": 1
         }
       },
@@ -1009,16 +1022,17 @@
         "characterId": "CHR-06",
         "name": "Sheva",
         "runs": 20,
-        "wins": 11,
-        "winRate": "55.0%",
-        "avgGpa": 2.29,
-        "avgScore": 10206,
+        "wins": 9,
+        "winRate": "45.0%",
+        "avgGpa": 2.67,
+        "avgScore": 10483,
         "endings": {
-          "END_06": 10,
-          "END_07": 2,
-          "END_10": 5,
-          "END_09": 2,
-          "END_01": 1
+          "END_01": 4,
+          "END_10": 6,
+          "END_08": 4,
+          "END_03": 3,
+          "END_07": 1,
+          "END_06": 2
         }
       }
     ],
@@ -1026,164 +1040,152 @@
       {
         "id": "TEK_32",
         "name": "Rubber Duck Debugging",
-        "count": 352,
-        "percentage": "13.3%"
-      },
-      {
-        "id": "TEK_01",
-        "name": "Pomodoro Technique",
-        "count": 291,
-        "percentage": "11.0%"
-      },
-      {
-        "id": "TEK_26",
-        "name": "Structured Procrastination",
-        "count": 256,
-        "percentage": "9.7%"
-      },
-      {
-        "id": "TEK_06",
-        "name": "The 85% Rule",
-        "count": 228,
-        "percentage": "8.6%"
-      },
-      {
-        "id": "TEK_22",
-        "name": "Dual Coding",
-        "count": 143,
-        "percentage": "5.4%"
-      },
-      {
-        "id": "TEK_21",
-        "name": "Mind Mapping",
-        "count": 136,
-        "percentage": "5.2%"
-      },
-      {
-        "id": "TEK_16",
-        "name": "Active Recall & Flashcard",
-        "count": 132,
-        "percentage": "5.0%"
-      },
-      {
-        "id": "TEK_27",
-        "name": "Action Method Sprint",
-        "count": 120,
-        "percentage": "4.5%"
-      },
-      {
-        "id": "TEK_11",
-        "name": "The 1-3-5 Rule",
-        "count": 110,
-        "percentage": "4.2%"
-      },
-      {
-        "id": "TEK_34",
-        "name": "Hukum Parkinson",
-        "count": 110,
-        "percentage": "4.2%"
-      },
-      {
-        "id": "TEK_19",
-        "name": "Interleaving Method",
-        "count": 77,
-        "percentage": "2.9%"
-      },
-      {
-        "id": "TEK_15",
-        "name": "Metode Feynman",
-        "count": 73,
-        "percentage": "2.8%"
-      },
-      {
-        "id": "TEK_31",
-        "name": "5-Second Rule",
-        "count": 71,
-        "percentage": "2.7%"
-      },
-      {
-        "id": "TEK_20",
-        "name": "Leitner System",
-        "count": 66,
-        "percentage": "2.5%"
+        "count": 329,
+        "percentage": "12.8%"
       },
       {
         "id": "TEK_03",
         "name": "Temptation Bundling",
-        "count": 52,
-        "percentage": "2.0%"
+        "count": 314,
+        "percentage": "12.2%"
       },
       {
-        "id": "TEK_10",
-        "name": "Prinsip Pareto (80/20)",
-        "count": 51,
-        "percentage": "1.9%"
+        "id": "TEK_26",
+        "name": "Structured Procrastination",
+        "count": 294,
+        "percentage": "11.4%"
+      },
+      {
+        "id": "TEK_06",
+        "name": "The 85% Rule",
+        "count": 219,
+        "percentage": "8.5%"
+      },
+      {
+        "id": "TEK_01",
+        "name": "Pomodoro Technique",
+        "count": 166,
+        "percentage": "6.4%"
+      },
+      {
+        "id": "TEK_22",
+        "name": "Dual Coding",
+        "count": 131,
+        "percentage": "5.1%"
+      },
+      {
+        "id": "TEK_21",
+        "name": "Mind Mapping",
+        "count": 127,
+        "percentage": "4.9%"
+      },
+      {
+        "id": "TEK_27",
+        "name": "Action Method Sprint",
+        "count": 110,
+        "percentage": "4.3%"
+      },
+      {
+        "id": "TEK_15",
+        "name": "Metode Feynman",
+        "count": 85,
+        "percentage": "3.3%"
+      },
+      {
+        "id": "TEK_20",
+        "name": "Leitner System",
+        "count": 82,
+        "percentage": "3.2%"
       },
       {
         "id": "TEK_08",
         "name": "The 10-Minute Rule",
-        "count": 50,
-        "percentage": "1.9%"
+        "count": 73,
+        "percentage": "2.8%"
+      },
+      {
+        "id": "TEK_10",
+        "name": "Prinsip Pareto (80/20)",
+        "count": 73,
+        "percentage": "2.8%"
+      },
+      {
+        "id": "TEK_19",
+        "name": "Interleaving Method",
+        "count": 71,
+        "percentage": "2.8%"
+      },
+      {
+        "id": "TEK_11",
+        "name": "The 1-3-5 Rule",
+        "count": 70,
+        "percentage": "2.7%"
+      },
+      {
+        "id": "TEK_34",
+        "name": "Hukum Parkinson",
+        "count": 70,
+        "percentage": "2.7%"
+      },
+      {
+        "id": "TEK_16",
+        "name": "Active Recall & Flashcard",
+        "count": 62,
+        "percentage": "2.4%"
       },
       {
         "id": "TEK_29",
         "name": "Flow State Sprint",
-        "count": 48,
-        "percentage": "1.8%"
-      },
-      {
-        "id": "TEK_23",
-        "name": "Side Hustle (Kartu Eksklusif Fabian)",
-        "count": 34,
-        "percentage": "1.3%"
+        "count": 37,
+        "percentage": "1.4%"
       },
       {
         "id": "TEK_33",
         "name": "Biological Prime Time",
-        "count": 29,
-        "percentage": "1.1%"
+        "count": 36,
+        "percentage": "1.4%"
       },
       {
-        "id": "TEK_09",
-        "name": "Eat That Frog!",
-        "count": 27,
-        "percentage": "1.0%"
+        "id": "TEK_28",
+        "name": "Ivy Lee Method",
+        "count": 32,
+        "percentage": "1.2%"
       },
       {
         "id": "TEK_25",
         "name": "Matriks Eisenhower",
-        "count": 27,
-        "percentage": "1.0%"
-      },
-      {
-        "id": "TEK_17",
-        "name": "SQ3R Method",
-        "count": 25,
-        "percentage": "0.9%"
+        "count": 29,
+        "percentage": "1.1%"
       },
       {
         "id": "TEK_13",
         "name": "WOOP Framework",
+        "count": 22,
+        "percentage": "0.9%"
+      },
+      {
+        "id": "TEK_09",
+        "name": "Eat That Frog!",
+        "count": 21,
+        "percentage": "0.8%"
+      },
+      {
+        "id": "TEK_23",
+        "name": "Side Hustle (Kartu Eksklusif Fabian)",
         "count": 20,
         "percentage": "0.8%"
       },
       {
-        "id": "TEK_35",
-        "name": "Habit Stacking",
-        "count": 18,
-        "percentage": "0.7%"
+        "id": "TEK_30",
+        "name": "Kanban Focus",
+        "count": 14,
+        "percentage": "0.5%"
       },
       {
-        "id": "TEK_02",
-        "name": "Task Chunking",
-        "count": 16,
-        "percentage": "0.6%"
-      },
-      {
-        "id": "TEK_12",
-        "name": "Time Blocking",
-        "count": 16,
-        "percentage": "0.6%"
+        "id": "TEK_17",
+        "name": "SQ3R Method",
+        "count": 13,
+        "percentage": "0.5%"
       },
       {
         "id": "TEK_18",
@@ -1192,26 +1194,32 @@
         "percentage": "0.5%"
       },
       {
-        "id": "TEK_05",
-        "name": "Seinfeld Strategy",
+        "id": "TEK_04",
+        "name": "The Zeigarnik Effect",
         "count": 12,
         "percentage": "0.5%"
       },
       {
-        "id": "TEK_28",
-        "name": "Ivy Lee Method",
-        "count": 9,
+        "id": "TEK_02",
+        "name": "Task Chunking",
+        "count": 10,
+        "percentage": "0.4%"
+      },
+      {
+        "id": "TEK_31",
+        "name": "5-Second Rule",
+        "count": 10,
+        "percentage": "0.4%"
+      },
+      {
+        "id": "TEK_35",
+        "name": "Habit Stacking",
+        "count": 8,
         "percentage": "0.3%"
       },
       {
-        "id": "TEK_30",
-        "name": "Kanban Focus",
-        "count": 9,
-        "percentage": "0.3%"
-      },
-      {
-        "id": "TEK_04",
-        "name": "The Zeigarnik Effect",
+        "id": "TEK_05",
+        "name": "Seinfeld Strategy",
         "count": 7,
         "percentage": "0.3%"
       },
@@ -1224,12 +1232,18 @@
       {
         "id": "TEK_07",
         "name": "Ulysses Pact",
-        "count": 5,
+        "count": 6,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_12",
+        "name": "Time Blocking",
+        "count": 6,
         "percentage": "0.2%"
       },
       {
         "id": "TEK_24",
-        "name": "Exhaust SKS",
+        "name": "Sistem Kebut Semalam (SKS)",
         "count": 0,
         "percentage": "0.0%"
       }

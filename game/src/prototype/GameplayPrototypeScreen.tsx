@@ -211,7 +211,7 @@ export const GameplayPrototypeScreen: React.FC<GameplayPrototypeScreenProps> = (
               <div className="relative">
                 <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs">
                   <img
-                    src="/assets/char/raden/avatar.webp"
+                    src="/assets/char/avatars/avatar_chr_01_raden.webp"
                     alt="Raden"
                     className="w-full h-full object-cover"
                     onError={(e) => {

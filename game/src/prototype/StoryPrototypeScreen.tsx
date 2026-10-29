@@ -1,5 +1,5 @@
 // src/prototype/StoryPrototypeScreen.tsx - Standalone Visual Novel Storytelling Prototype
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -86,15 +86,33 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   // Current active dialogue line
   const currentLine: StoryDialogueLine | undefined = currentSceneLines[dialogueIndex];
 
+  // Ref to hold running typewriter timer so we can cancel it cleanly on click
+  const typewriterTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const clearTypewriter = useCallback(() => {
+    if (typewriterTimerRef.current) {
+      clearInterval(typewriterTimerRef.current);
+      typewriterTimerRef.current = null;
+    }
+  }, []);
+
+  // Unmount cleanup
+  useEffect(() => {
+    return () => clearTypewriter();
+  }, [clearTypewriter]);
+
   // Reset dialogue index when scene changes
   useEffect(() => {
+    clearTypewriter();
     setDialogueIndex(0);
     setDisplayedText('');
     setIsTyping(false);
-  }, [selectedStoryId]);
+  }, [selectedStoryId, clearTypewriter]);
 
   // Typewriter effect
   useEffect(() => {
+    clearTypewriter();
+
     if (!currentLine) {
       setDisplayedText('');
       setIsTyping(false);
@@ -106,17 +124,17 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
     setIsTyping(true);
 
     let charIndex = 0;
-    const interval = setInterval(() => {
+    typewriterTimerRef.current = setInterval(() => {
       charIndex += 1;
       setDisplayedText(fullText.slice(0, charIndex));
       if (charIndex >= fullText.length) {
-        clearInterval(interval);
+        clearTypewriter();
         setIsTyping(false);
       }
     }, 18);
 
-    return () => clearInterval(interval);
-  }, [currentLine]);
+    return () => clearTypewriter();
+  }, [currentLine, clearTypewriter]);
 
   // Auto-Play Timer
   useEffect(() => {
@@ -129,10 +147,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
     return () => clearTimeout(timer);
   }, [isAutoPlay, isTyping, dialogueIndex, currentSceneLines.length]);
 
-  // Advance dialogue handler
+  // Advance dialogue handler with instant glitch-free reveal
   const handleNextDialogue = useCallback(() => {
     if (isTyping && currentLine) {
-      // Instant reveal
+      // Instant reveal: cleanly clear running interval so it never rewrites back!
+      clearTypewriter();
       setDisplayedText(currentLine.Teks_Dialog);
       setIsTyping(false);
       soundManager.playSfx('click');
@@ -148,7 +167,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       setSkipNotification('Adegan Selesai! (Beralih ke Gameplay / Fase Berikutnya)');
       setTimeout(() => setSkipNotification(null), 2500);
     }
-  }, [isTyping, currentLine, dialogueIndex, currentSceneLines.length]);
+  }, [isTyping, currentLine, dialogueIndex, currentSceneLines.length, clearTypewriter]);
 
   // Restart current scene
   const handleRestartScene = () => {
@@ -213,16 +232,6 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
     return charAsset.bg;
   }, [selectedCategory, currentLine, charAsset.bg]);
 
-  // Expression resolution (auto from dialogue or manual override)
-  const effectiveExpression: StorySpriteExpression = useMemo(() => {
-    if (manualExpression !== 'AUTO') return manualExpression;
-    const expr = currentLine?.Ekspresi_Sprite as StorySpriteExpression | undefined;
-    return expr && ['Biasa', 'Senang', 'Panik', 'Lelah', 'Fokus'].includes(expr) ? expr : 'Biasa';
-  }, [manualExpression, currentLine]);
-
-  const characterExpressionSrc = getCharacterExpressionAsset(selectedCharId, effectiveExpression);
-  const npcAssetSrc = getNpcAsset();
-
   // Active speaker detection
   const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name;
   const isSpeakerRight =
@@ -248,6 +257,44 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
         (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
     );
   }, [currentSceneLines, charData.name]);
+
+  // Center stage when category is Chapter_Transition or there is no interlocutor in the scene
+  const isCenterStage = selectedCategory === 'Chapter_Transition' || !hasNpcInScene;
+
+  // State to retain protagonist's last active expression when listening/dimmed
+  const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa');
+
+  // Update lastProtagonistExpression ONLY when protagonist is actively speaking
+  useEffect(() => {
+    if (!currentLine) return;
+    const isProtagonistSpeaking =
+      currentLine.Posisi_Sprite === 'Kiri' || currentLine.Nama_Pembicara === charData.name;
+
+    if (isProtagonistSpeaking) {
+      const expr = currentLine.Ekspresi_Sprite as StorySpriteExpression | undefined;
+      if (expr && ['Biasa', 'Senang', 'Panik', 'Lelah', 'Fokus'].includes(expr)) {
+        setLastProtagonistExpression(expr);
+      }
+    }
+  }, [currentLine, charData.name]);
+
+  // Reset to scene's first protagonist expression when changing story or character
+  useEffect(() => {
+    const firstProtagonistLine = currentSceneLines.find(
+      (l) => l.Posisi_Sprite === 'Kiri' || l.Nama_Pembicara === charData.name
+    );
+    const initialExpr = (firstProtagonistLine?.Ekspresi_Sprite as StorySpriteExpression) || 'Biasa';
+    setLastProtagonistExpression(initialExpr);
+  }, [selectedStoryId, selectedCharId, currentSceneLines, charData.name]);
+
+  // Expression resolution (auto retains last spoken expression when listening/dimmed)
+  const effectiveExpression: StorySpriteExpression = useMemo(() => {
+    if (manualExpression !== 'AUTO') return manualExpression;
+    return lastProtagonistExpression;
+  }, [manualExpression, lastProtagonistExpression]);
+
+  const characterExpressionSrc = getCharacterExpressionAsset(selectedCharId, effectiveExpression);
+  const npcAssetSrc = getNpcAsset();
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
@@ -449,14 +496,18 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       </div>
 
       {/* 4. Stage Karakter 16:9 Menancap ke Dasar Layar (Z-10) */}
-      <div className="absolute inset-0 pointer-events-none z-10 flex items-end justify-between px-16 pb-0 overflow-hidden">
-        {/* Karakter Sisi Kiri (Protagonis / Pemain) */}
-        <div className="relative w-[520px] h-[670px] flex items-end justify-center">
+      <div className={`absolute inset-0 pointer-events-none z-10 flex items-end pb-0 overflow-hidden ${
+        isCenterStage ? 'justify-center' : 'justify-between px-14'
+      }`}>
+        {/* Karakter Protagonis (Diperbesar h-[820px] & Center saat Monolog/Transisi) */}
+        <div className={`relative h-[820px] flex items-end justify-center transition-all duration-300 ${
+          isCenterStage ? 'w-[660px]' : 'w-[580px]'
+        }`}>
           {!isNarrator && (
             <div className="relative w-full h-full flex items-end justify-center">
               <AnimatePresence mode="sync">
                 <motion.img
-                  key={`sprite-left-${selectedCharId}-${effectiveExpression}`}
+                  key={`sprite-protagonist-${selectedCharId}-${effectiveExpression}`}
                   src={characterExpressionSrc}
                   alt={`${charData.name} - ${effectiveExpression}`}
                   initial={{ opacity: 0 }}
@@ -464,9 +515,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     opacity: isSpeakerLeft ? 1 : 0.58,
                     scale: isSpeakerLeft ? 1.03 : 0.97,
                     filter: isSpeakerLeft
-                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 16px 32px rgba(26,15,10,0.65))'
-                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 8px 16px rgba(26,15,10,0.4))',
-                    y: isSpeakerLeft ? 0 : 14,
+                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 18px 36px rgba(26,15,10,0.65))'
+                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 8px 18px rgba(26,15,10,0.4))',
+                    y: isSpeakerLeft ? 0 : 16,
                   }}
                   exit={{ opacity: 0 }}
                   transition={{
@@ -489,7 +540,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                   opacity: isSpeakerLeft ? 1 : 0.6,
                   y: isSpeakerLeft ? 0 : 6,
                 }}
-                className="absolute top-12 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
+                className="absolute top-10 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
               >
                 <span className="text-[10px] font-black text-[#5C3D28] uppercase tracking-wider">
                   {charData.name} · {effectiveExpression}
@@ -499,9 +550,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
           )}
         </div>
 
-        {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) */}
-        <div className="relative w-[520px] h-[670px] flex items-end justify-center">
-          {!isNarrator && hasNpcInScene && (
+        {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
+        {!isCenterStage && !isNarrator && hasNpcInScene && (
+          <div className="relative w-[580px] h-[820px] flex items-end justify-center">
             <motion.div
               key={`sprite-right-npc-${interlocutorName}`}
               initial={{ opacity: 0, x: 30 }}
@@ -509,10 +560,10 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 opacity: isSpeakerRight ? 1 : 0.55,
                 scale: isSpeakerRight ? 1.03 : 0.96,
                 filter: isSpeakerRight
-                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 16px 32px rgba(26,15,10,0.65))'
-                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 8px 16px rgba(26,15,10,0.35))',
+                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 18px 36px rgba(26,15,10,0.65))'
+                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 8px 18px rgba(26,15,10,0.35))',
                 x: 0,
-                y: isSpeakerRight ? 0 : 14,
+                y: isSpeakerRight ? 0 : 16,
               }}
               exit={{ opacity: 0, x: 30 }}
               transition={{
@@ -524,7 +575,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-[135%] w-auto object-cover object-top origin-bottom drop-shadow-[0_16px_32px_rgba(26,15,10,0.65)] scale-x-[-1]"
+                className="h-[140%] w-auto object-cover object-top origin-bottom drop-shadow-[0_18px_36px_rgba(26,15,10,0.65)] scale-x-[-1]"
                 style={{
                   maskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
                   WebkitMaskImage: 'linear-gradient(to top, transparent 0%, black 50px)',
@@ -532,7 +583,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               />
 
               {/* Badge Pembicara Lawan Bicara */}
-              <div className="absolute top-12 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto text-right">
+              <div className="absolute top-10 right-2 px-3 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto text-right">
                 <span className="text-[10px] font-black text-[#3D2614] uppercase tracking-wider block">
                   {interlocutorName}
                 </span>
@@ -541,8 +592,8 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 </span>
               </div>
             </motion.div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30 Overlay di Depan Karakter) */}

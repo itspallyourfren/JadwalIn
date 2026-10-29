@@ -510,9 +510,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 </div>
 
                 <div className="text-[10px] text-[#8C6D53] font-bold">
-                  {selectedCharId === 'CHR-06'
-                    ? 'ℹ️ Sheva: Menunggu visual ekspresi (sementara memakai splash)'
-                    : `Aktif: ${effectiveExpression} · WebP Terkompresi`}
+                  Aktif: {effectiveExpression} · WebP Terkompresi
                 </div>
               </div>
             </div>

@@ -143,16 +143,13 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
   };
   const cleanExpr = exprMap[normExpr] ?? 'biasa';
 
-  if (charId === 'CHR-06') {
-    return CHARACTER_ASSETS['CHR-06'].splash;
-  }
-
   const charCodeMap: Record<string, string> = {
     'CHR-01': 'chr_01_raden',
     'CHR-02': 'chr_02_nirmala',
     'CHR-03': 'chr_03_celyn',
     'CHR-04': 'chr_04_fabian',
     'CHR-05': 'chr_05_divan',
+    'CHR-06': 'chr_06_sheva',
   };
 
   const code = charCodeMap[charId];

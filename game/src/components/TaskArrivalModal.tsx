@@ -10,7 +10,7 @@ import { MENTAL_BURDEN_BY_SCALE } from '../data/constants';
 import type { TaskRunState } from '../data/types';
 import { calcTaskDeadlineInfo } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
-import { TaskScaleBadge, getTaskScaleBadge } from './TaskScaleBadge';
+import { TaskScaleBadge } from './TaskScaleBadge';
 
 interface TaskArrivalModalProps {
   task: TaskRunState | null;
@@ -36,7 +36,6 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
 
   const burden = MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1;
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
-  const scaleBadge = getTaskScaleBadge(task.scale);
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={() => onAccept(false)}>

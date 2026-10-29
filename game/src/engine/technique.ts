@@ -106,13 +106,20 @@ export const calculateTechniqueEffect = (
   if (run.characterId === 'CHR-06' && hasBuff('theZone') && energyCost < 0) energyCost += 2
   if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1
   let consumeIvyLee = false
-  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee') && energyCost < 0) {
-    energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
+    if (energyCost < 0) {
+      energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+    }
+    progressGain += 6
     consumeIvyLee = true
   }
 
   // Stats calculation
-  let nextJoy = clampStat(run.stats.joy + tek.joy)
+  let joyDelta = tek.joy
+  if (hasBuff('buff_temptation_bundling') && joyDelta < 0) {
+    joyDelta = 0
+  }
+  let nextJoy = clampStat(run.stats.joy + joyDelta)
   let nextStress = clampStat(run.stats.stress + tek.stress)
   if (run.characterId === 'CHR-03' && tek.progress > 10) nextStress = clampStat(nextStress + 1)
   if (hasBuff('buff_woop') && tek.stress > 1) nextStress = clampStat(run.stats.stress + 1)
@@ -189,18 +196,27 @@ export const calculateTechniqueEffect = (
         }))
       }
       break
-    case 'TEK_03': // Temptation Bundling: priority locks Joy to 5 & Stress to 5
-      nextJoy = 5
-      nextStress = 5
+    case 'TEK_03': // Temptation Bundling: Joy Loss Immunity for 2 turns
+      newConditions.push({
+        key: 'buff_temptation_bundling',
+        name: 'Temptation Bundling (Kebal Pengurangan Joy)',
+        durationTurns: 2,
+      })
       break
     case 'TEK_04': // The Zeigarnik Effect: +16 if curUnderstanding < 30
       if (curUnderstanding < 30) extraUnderstanding += 16
       break
-    case 'TEK_05': { // Seinfeld Strategy: streak bonus +7 PROGRESS per streak
+    case 'TEK_05': { // Seinfeld Strategy: streak bonus +10 & +1 Joy for streak 2, +16 & +2 Joy for streak 3
       const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
       const match = streakCond?.name.match(/x(\d+)/)
       const streak = match ? parseInt(match[1], 10) + 1 : 1
-      progressGain += (streak - 1) * 7
+      if (streak === 2) {
+        progressGain += 10
+        nextJoy = clampStat(nextJoy + 1)
+      } else if (streak >= 3) {
+        progressGain += 16
+        nextJoy = clampStat(nextJoy + 2)
+      }
       newConditions.push({ key: 'seinfeld_streak', name: `Seinfeld Streak x${streak}`, durationTurns: 2 })
       break
     }
@@ -268,9 +284,13 @@ export const calculateTechniqueEffect = (
     case 'TEK_12': // Time Blocking: 2 turns, +35% progress, -1 energy cost, -50% rest recovery
       newConditions.push({ key: 'buff_time_blocking', name: 'Time Blocking (+35% Progres, -1⚡, Rest -50%)', durationTurns: 2 })
       break
-    case 'TEK_13': // WOOP: max +1 stress for 4 turns
-      newConditions.push({ key: 'buff_woop', name: 'WOOP Shield (+1 Stress Cap)', durationTurns: 4 })
+    case 'TEK_13': { // WOOP: Convert up to 3 Stress into Joy 1:1, limit future stress gain to +1 for 3 turns
+      const stressToConvert = Math.min(3, run.stats.stress)
+      nextStress = clampStat(run.stats.stress - stressToConvert)
+      nextJoy = clampStat(run.stats.joy + stressToConvert)
+      newConditions.push({ key: 'buff_woop', name: 'WOOP Shield (+1 Stress Cap)', durationTurns: 3 })
       break
+    }
     case 'TEK_14': // Premortem: lock stress to 9, 3 turns
       nextStress = 9
       newConditions.push({ key: 'buff_premortem', name: 'Premortem (Lock Stress 9, 1.5x)', durationTurns: 3 })
@@ -289,17 +309,32 @@ export const calculateTechniqueEffect = (
     case 'TEK_19': // Interleaving: 4 turns alternating subject bonus (+50% Paham, +4 Progres)
       newConditions.push({ key: 'buff_interleaving', name: 'Interleaving (+50% Paham, +4 Progres)', durationTurns: 4 })
       break
-    case 'TEK_20': // Leitner: +15% understanding for 3 turns
-      newConditions.push({ key: 'buff_leitner', name: 'Leitner (+15% Paham)', durationTurns: 3 })
+    case 'TEK_20': { // Leitner System: 3-Box Tiered Mastery
+      const leitnerCond = run.activeConditions?.find((c) => c.key === 'leitner_box_count')
+      const match = leitnerCond?.name.match(/Kotak (\d+)/)
+      const currentBox = match ? parseInt(match[1], 10) : 0
+      const nextBox = Math.min(3, currentBox + 1)
+      if (nextBox === 1) {
+        extraUnderstanding = 8
+      } else if (nextBox === 2) {
+        extraUnderstanding = 12
+        nextJoy = clampStat(nextJoy + 1)
+      } else {
+        extraUnderstanding = 16
+        nextJoy = clampStat(nextJoy + 2)
+        nextStress = clampStat(nextStress - 1)
+      }
+      newConditions.push({ key: 'leitner_box_count', name: `Leitner Kotak ${nextBox}`, durationTurns: -1 })
       break
+    }
     case 'TEK_21': // Mind Mapping: +33% progress for 3 turns
       newConditions.push({ key: 'buff_mind_mapping', name: 'Mind Mapping (+33% Progres)', durationTurns: 3 })
       break
-    case 'TEK_22': { // Dual Coding: splash 30% understanding to other course
+    case 'TEK_22': { // Dual Coding: splash 100% understanding to other course
       const otherCourses = Object.keys(run.courseUnderstanding).filter((c) => c !== course)
       if (otherCourses.length > 0) {
         const picked = otherCourses[Math.floor(rng() * otherCourses.length)]
-        splashCourse = { course: picked, amount: Math.max(1, Math.round(extraUnderstanding * 0.3)) }
+        splashCourse = { course: picked, amount: extraUnderstanding }
       }
       break
     }
@@ -352,8 +387,8 @@ export const calculateTechniqueEffect = (
       if (run.stats.energy > 7) progressGain += 8
       extraUnderstanding = 0
       break
-    case 'TEK_28': // Ivy Lee Method: -50% energy consumption on next morning
-      newConditions.push({ key: 'buff_ivy_lee', name: 'Ivy Lee Method (-50% Energi Pagi)', durationTurns: 2 })
+    case 'TEK_28': // Ivy Lee Method: -50% energy consumption and +6 progress to active task on next morning
+      newConditions.push({ key: 'buff_ivy_lee', name: 'Ivy Lee Method (-50% Energi & +6 Progres Pagi)', durationTurns: 2 })
       break
     case 'TEK_29': // Flow State Sprint: if stress < 6 -> +6 progress & lock stress for next turn
       if (run.stats.stress < 6) {
@@ -361,14 +396,15 @@ export const calculateTechniqueEffect = (
         newConditions.push({ key: 'buff_flow_state', name: 'Flow State (Stres Terkunci)', durationTurns: 2 })
       }
       break
-    case 'TEK_30': { // Kanban Focus: +N progress to all active tasks where N = count of active tasks
+    case 'TEK_30': { // Kanban Focus: +N*4 progress to target and all active tasks where N = count of active tasks
       const activeCount = run.activeTasks.filter((t) => t.status === 'ACTIVE').length
-      progressGain += activeCount
-      splashProgress = activeCount
+      const bonus = activeCount * 4
+      progressGain += bonus
+      splashProgress = bonus
       break
     }
-    case 'TEK_31': { // 5-Second Rule: if progress < 10% -> 2x progress & free energy cost
-      if (targetProgress > 0 && curProgress / targetProgress < 0.10) {
+    case 'TEK_31': { // 5-Second Rule: if progress < 25% -> 2x progress & free energy cost
+      if (targetProgress > 0 && curProgress / targetProgress < 0.25) {
         progressGain *= 2
         energyCost = 0
       }
@@ -394,29 +430,32 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_33': // Biological Prime Time: 4-Phase Trade-off Regen
+    case 'TEK_33': // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
+      energyCost = 0
       if (run.phase === 'Pagi') {
-        energyCost = -2
-        nextJoy = clampStat(run.stats.joy + 3)
+        // Morning Clarity: +2 Joy, +6 Pemahaman
+        nextJoy = clampStat(run.stats.joy + 2)
         nextStress = run.stats.stress
         extraUnderstanding = 6
         progressGain = 0
       } else if (run.phase === 'Siang') {
-        energyCost = 4
+        // Midday Execution: +6 Progres, +2 Pemahaman
         nextJoy = run.stats.joy
-        nextStress = clampStat(run.stats.stress + (hasBuff('buff_woop') ? 1 : 2))
-        extraUnderstanding = 0
-        progressGain = 4
+        nextStress = run.stats.stress
+        extraUnderstanding = 2
+        progressGain = 6
       } else if (run.phase === 'Sore') {
-        energyCost = 3
+        // Afternoon Unwind: +2 Energi, -2 Stres
+        energyCost = 2
         nextJoy = run.stats.joy
-        nextStress = clampStat(run.stats.stress - 3)
-        extraUnderstanding = -4
+        nextStress = clampStat(run.stats.stress - 2)
+        extraUnderstanding = 0
         progressGain = 0
       } else if (run.phase === 'Malam') {
-        energyCost = 4
-        nextJoy = clampStat(run.stats.joy - 2)
-        nextStress = clampStat(run.stats.stress - 2)
+        // Night Recovery: +2 Energi, +2 Joy, -1 Stres
+        energyCost = 2
+        nextJoy = clampStat(run.stats.joy + 2)
+        nextStress = clampStat(run.stats.stress - 1)
         extraUnderstanding = 0
         progressGain = 0
       }
@@ -454,10 +493,6 @@ export const calculateTechniqueEffect = (
   // Enforce Priority Effect Locks & Finisher Guarantee
   if (targetCompletedInstant) {
     progressGain = Math.max(progressGain, targetProgress - curProgress)
-  }
-  if (techniqueId === 'TEK_03') {
-    nextJoy = 5
-    nextStress = 5
   }
   if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress
   if (hasBuff('buff_premortem') || techniqueId === 'TEK_14') nextStress = 9

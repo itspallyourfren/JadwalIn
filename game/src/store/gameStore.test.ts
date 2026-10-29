@@ -367,7 +367,7 @@ describe('useGameStore state machine', () => {
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
     expect(updatedTask.progress).toBeGreaterThanOrEqual(100)
-    expect(run.stats.stress).toBe(7)
+    expect(run.stats.stress).toBe(8)
   })
 
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {

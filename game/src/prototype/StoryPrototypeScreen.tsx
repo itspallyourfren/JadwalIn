@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { soundManager } from '../components/AudioPlayer';
-import { CHARACTER_ASSETS, getCharacterAsset, getEndingAsset, getCharacterExpressionAsset, getNpcAsset } from '../data/assetMap';
+import { getCharacterAsset, getEndingAsset, getCharacterExpressionAsset, getNpcAsset } from '../data/assetMap';
 import storyDialogueData from '../data/storyDialogue.json';
 import karakterJson from '../data/karakter.json';
 import type { CharacterId, StoryDialogueLine, StoryCategory, StorySpriteExpression } from '../data/types';
@@ -28,8 +28,6 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   // --- Prototype Controls State ---
   const [selectedCharId, setSelectedCharId] = useState<CharacterId>('CHR-01');
   const [selectedCategory, setSelectedCategory] = useState<StoryCategory>('Prologue');
-  const [selectedChapter, setSelectedChapter] = useState<string>('1');
-  const [selectedCondition, setSelectedCondition] = useState<string>('Awal');
   const [selectedStoryId, setSelectedStoryId] = useState<string>('');
   const [manualExpression, setManualExpression] = useState<StorySpriteExpression | 'AUTO'>('AUTO');
   const [showDebugControls, setShowDebugControls] = useState<boolean>(true);
@@ -160,7 +158,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
       setDialogueIndex((prev) => prev + 1);
     } else {
       // Reached end of current scene
-      soundManager.playSfx('cardPlay');
+      soundManager.playSfx('card');
       setSkipNotification('Adegan Selesai! (Beralih ke Gameplay / Fase Berikutnya)');
       setTimeout(() => setSkipNotification(null), 2500);
     }

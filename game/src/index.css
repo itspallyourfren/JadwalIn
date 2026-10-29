@@ -40,11 +40,13 @@
   --color-glass-edge:        #4a3325;
   --color-glass-edge-soft:   #c99865;
 
-  /* Academic Highlighter & Ink (Stats) */
-  --color-energy:            #1d4ed8;   /* Biru Tinta Pulpen Klasik */
-  --color-joy:               #d97706;   /* Kuning Mustard / Madu */
-  --color-stress:            #b91c1c;   /* Merah Terracotta / Bata Kering */
-  --color-understanding:     #15803d;   /* Hijau Sage / Daun Tua */
+  /* Academic Highlighter & Ink (Stats In-Game Kanonik) */
+  --color-energy:            #5170FF;   /* 🔵 Biru (Sama dengan kartu) */
+  --color-joy:               #F0E714;   /* 🟡 Kuning (Sama dengan kartu) */
+  --color-stress:            #FF3600;   /* 🔴 Merah (Sama dengan kartu) */
+  --color-understanding:     #FF976A;   /* 🟠 Oranye Salmón (saat belum 100%) */
+  --color-progress:          #FF73FE;   /* 🟣 Pink Magenta (saat belum 100%) */
+  --color-stat-complete:     #16A34A;   /* 🟢 Hijau Tuntas (saat 100%) */
   --color-burden:            #6b21a8;   /* Ungu Plum Kayu Gelap */
 
   /* Frame & Stamp Rarity */

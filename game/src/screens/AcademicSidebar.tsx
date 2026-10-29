@@ -258,7 +258,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             <span className="text-[var(--color-ink-muted)]">
                               {course.isPassive && course.taskCount === 0 ? 'Evaluasi' : 'Poin'}
                             </span>
-                            <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : 'text-emerald-700 font-black'}>
+                            <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
                               {course.isPassive && course.taskCount === 0
                                 ? 'Interpolasi SKS'
                                 : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
@@ -266,7 +266,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                           </div>
                           <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
                             <div
-                              className="h-full bg-emerald-600 transition-all duration-300"
+                              className={`h-full transition-all duration-300 ${visualPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
                               style={{ width: `${visualPercent}%` }}
                             />
                           </div>

@@ -73,21 +73,21 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
       {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
       <div id="tutorial-inspector-vitals" className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
-        <div className="bg-blue-50/80 border border-blue-300 rounded-xl p-2.5 text-center">
-          <span className="block text-xs font-black text-blue-900 mb-0.5">ENERGI</span>
-          <span className="text-xl font-black text-blue-700">
+        <div className="bg-[#5170FF]/10 border border-[#5170FF]/40 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-[#5170FF] mb-0.5">ENERGI</span>
+          <span className="text-xl font-black text-[#5170FF]">
             {card.energy > 0 ? `+${card.energy}` : card.energy}
           </span>
         </div>
-        <div className="bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 text-center">
-          <span className="block text-xs font-black text-amber-900 mb-0.5">JOY</span>
-          <span className="text-xl font-black text-amber-700">
+        <div className="bg-[#F0E714]/15 border border-[#F0E714]/50 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-[#854D0E] mb-0.5">JOY</span>
+          <span className="text-xl font-black text-[#854D0E]">
             {card.joy > 0 ? `+${card.joy}` : card.joy}
           </span>
         </div>
-        <div className="bg-rose-50/80 border border-rose-300 rounded-xl p-2.5 text-center">
-          <span className="block text-xs font-black text-rose-900 mb-0.5">STRES</span>
-          <span className="text-xl font-black text-rose-700">
+        <div className="bg-[#FF3600]/10 border border-[#FF3600]/40 rounded-xl p-2.5 text-center">
+          <span className="block text-xs font-black text-[#FF3600] mb-0.5">STRES</span>
+          <span className="text-xl font-black text-[#FF3600]">
             {card.stress > 0 ? `+${card.stress}` : card.stress}
           </span>
         </div>
@@ -95,15 +95,15 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
       {/* Output Points Row: Pemahaman & Progres */}
       <div id="tutorial-inspector-output" className="grid grid-cols-2 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
-        <div className="bg-emerald-50/80 border border-emerald-300 rounded-xl px-4 py-2.5 flex items-center justify-between">
-          <span className="text-sm font-bold text-emerald-900">Pemahaman</span>
-          <span className="text-lg font-black text-emerald-700">
+        <div className="bg-[#FF976A]/10 border border-[#FF976A]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
+          <span className="text-sm font-bold text-[#9A3412]">Pemahaman</span>
+          <span className="text-lg font-black text-[#EA580C]">
             +{card.understanding} pt
           </span>
         </div>
-        <div className="bg-amber-50/80 border border-amber-300 rounded-xl px-4 py-2.5 flex items-center justify-between">
-          <span className="text-sm font-bold text-amber-900">Progres</span>
-          <span className="text-lg font-black text-amber-700">
+        <div className="bg-[#FF73FE]/10 border border-[#FF73FE]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
+          <span className="text-sm font-bold text-[#86198F]">Progres</span>
+          <span className="text-lg font-black text-[#C026D3]">
             +{card.progress} pt
           </span>
         </div>

@@ -26,27 +26,27 @@ interface RenderBatch {
 function getBadgeConfig(item: FloatingItem) {
   const text = item.text;
 
-  // 1. Progres Tugas
+  // 1. Progres Tugas (🟣 Pink Magenta: #FF73FE)
   if (text.includes('Progres') || item.type === 'progress') {
     return {
-      bg: 'bg-[#FEF3C7]',
-      border: 'border-[#D97706]',
-      text: 'text-[#B45309]',
-      icon: <Sparkles size={14} className="text-[#D97706] shrink-0" />,
+      bg: 'bg-[#FF73FE]/15',
+      border: 'border-[#FF73FE]',
+      text: 'text-[#C026D3]',
+      icon: <Sparkles size={14} className="text-[#C026D3] shrink-0" />,
     };
   }
 
-  // 2. Pemahaman Matkul
+  // 2. Pemahaman Matkul (🟠 Oranye Salmón: #FF976A)
   if (text.includes('Pemahaman')) {
     return {
-      bg: 'bg-[#E8F5E9]',
-      border: 'border-[#2D6A4F]',
-      text: 'text-[#1B4332]',
-      icon: <BookOpen size={14} className="text-[#2D6A4F] shrink-0" />,
+      bg: 'bg-[#FF976A]/15',
+      border: 'border-[#FF976A]',
+      text: 'text-[#C2410C]',
+      icon: <BookOpen size={14} className="text-[#C2410C] shrink-0" />,
     };
   }
 
-  // 3. Stres (Positif = Bahaya, Negatif = Lega)
+  // 3. Stres (🔴 Merah: #FF3600, Negatif = Lega Hijau)
   if (text.includes('Stres') || item.type === 'stress') {
     const isRelief = text.startsWith('-');
     if (isRelief) {
@@ -58,22 +58,22 @@ function getBadgeConfig(item: FloatingItem) {
       };
     }
     return {
-      bg: 'bg-[#FEE2E2]',
-      border: 'border-[#B91C1C]',
-      text: 'text-[#7F1D1D]',
-      icon: <Flame size={14} className="text-[#B91C1C] shrink-0" />,
+      bg: 'bg-[#FF3600]/15',
+      border: 'border-[#FF3600]',
+      text: 'text-[#FF3600]',
+      icon: <Flame size={14} className="text-[#FF3600] shrink-0" />,
     };
   }
 
-  // 4. Energi
+  // 4. Energi (🔵 Biru: #5170FF)
   if (text.includes('Energi')) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     if (isGain) {
       return {
-        bg: 'bg-[#EFF6FF]',
-        border: 'border-[#1D4ED8]',
-        text: 'text-[#1E3A8A]',
-        icon: <Zap size={14} className="text-[#1D4ED8] shrink-0" />,
+        bg: 'bg-[#5170FF]/15',
+        border: 'border-[#5170FF]',
+        text: 'text-[#5170FF]',
+        icon: <Zap size={14} className="text-[#5170FF] shrink-0" />,
       };
     }
     return {
@@ -84,14 +84,14 @@ function getBadgeConfig(item: FloatingItem) {
     };
   }
 
-  // 5. Joy
+  // 5. Joy (🟡 Kuning: #F0E714)
   if (text.includes('Joy')) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     return {
-      bg: isGain ? 'bg-[#FEF3C7]' : 'bg-[#F5EFE6]',
-      border: isGain ? 'border-[#D97706]' : 'border-[#8C6D53]',
-      text: isGain ? 'text-[#B45309]' : 'text-[#6F5643]',
-      icon: <Smile size={14} className={isGain ? 'text-[#D97706] shrink-0' : 'text-[#8C6D53] shrink-0'} />,
+      bg: isGain ? 'bg-[#F0E714]/25' : 'bg-[#F5EFE6]',
+      border: isGain ? 'border-[#F0E714]' : 'border-[#8C6D53]',
+      text: isGain ? 'text-[#854D0E]' : 'text-[#6F5643]',
+      icon: <Smile size={14} className={isGain ? 'text-[#854D0E] shrink-0' : 'text-[#8C6D53] shrink-0'} />,
     };
   }
 

@@ -27,7 +27,7 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - **Lapisan Latar Berwarna Wajib**: Setiap screen wajib memiliki `CrystalBackdrop` (art latar kampus/kos asli + scrim hangat warna kopi transparan solid) agar teks terbaca jelas dan kontras tanpa memerlukan efek blur kaca.
 - **Satu Font Tunggal**: Seluruh tipografi antarmuka (judul, angka, label, body) HANYA menggunakan **Plus Jakarta Sans**. Dilarang font display kedua atau font-mono.
 - **Micro-Interactions (Clean Flat Sheet Button)**: Tombol interaktif menggunakan warna solid kontras tinggi dengan feedback scale halus, dan efek kilas cahaya flat putih ber-opacity rendah (`.flat-sheen`) saat hover tanpa glow/bayangan offset.
-- **Tinta Akademik Terukur**: Gauge linear untuk Energi (`#92400E` di atas `#FEF3C7`), Joy (`#991B1B` di atas `#FEE2E2`), Stres (`#3730A3` di atas `#E0E7FF`), Pemahaman (`#075985` di atas `#E0F2FE`), dan Beban Mental (`#6B21A8` di atas `#F3E8FF`).
+- **Tinta Akademik Terukur**: Identitas visual stat in-game wajib presisi seragam dengan cetakan angka pada ilustrasi kartu fisik: Energi (`#5170FF` Biru), Joy (`#F0E714` Kuning), Stres (`#FF3600` Merah), Pemahaman (`#FF976A` Oranye Salmón saat < 100%, hijau `#16A34A` saat 100%), Progres (`#FF73FE` Pink Magenta saat < 100%, hijau `#16A34A` saat 100%), dan Beban Mental (`#6B21A8` Ungu).
 - **Kartu Teknik Fisik Berilustrasi Utuh**: Menggunakan langsung gambar kartu asli dari `public/assets/cards/` tanpa frame HTML buatan, hover lift + tilt responsif, redup jika tidak dapat dimainkan.
 - **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
 
@@ -36,7 +36,7 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - Warna Kertas & Memo: `--color-paper-cream`, `--color-paper-warm`, `--color-paper-desk`, `--color-paper-line`.
 - Warna Kopi & Bumi: `--color-coffee-dark`, `--color-coffee-roast`, `--color-coffee-umber`, `--color-leather-cedar`, `--color-peanut-tan`.
 - Warna Teks: `--color-ink` (`#3D2614`), `--color-ink-muted` (`#7A583A`), `--color-ink-faint` (`#A38262`).
-- Warna Stat: `--color-energy`, `--color-joy`, `--color-stress`, `--color-understanding`, `--color-burden`.
+- Warna Stat: `--color-energy` (`#5170FF`), `--color-joy` (`#F0E714`), `--color-stress` (`#FF3600`), `--color-understanding` (`#FF976A`), `--color-progress` (`#FF73FE`), `--color-stat-complete` (`#16A34A`), `--color-burden` (`#6B21A8`).
 - Rarity: `--color-rarity-sangat-rendah` … `--color-rarity-tinggi`.
 
 ## Motion (Framer Motion)

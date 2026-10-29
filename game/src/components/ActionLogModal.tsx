@@ -316,7 +316,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {/* Section 2: Progress Fluctuations */}
                     {item.deltaProgress && item.deltaProgress.length > 0 && (
                       <div className="flex flex-col gap-1.5 pt-1.5 border-t border-[var(--color-coffee-umber)]/15">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-burden)]">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
                           Fluktuasi Progres Pengerjaan Tugas:
                         </span>
                         {item.deltaProgress.map((p, idx) => {
@@ -330,11 +330,11 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 text-[var(--color-coffee-roast)] font-bold truncate">
-                                  <Target size={12} className="text-[var(--color-burden)] shrink-0" />
+                                  <Target size={12} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF73FE] shrink-0"} />
                                   <span className="truncate">{p.taskName}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                  <span className="font-black text-[var(--color-coffee-roast)]">
+                                  <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF73FE]'}`}>
                                     {p.delta > 0 ? `▲ +${p.delta}%` : p.delta < 0 ? `▼ ${p.delta}%` : '0%'}
                                   </span>
                                   <span className="text-[11px] text-[var(--color-coffee-umber)]">
@@ -346,13 +346,13 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               {/* Flat Progress Bar */}
                               <div className="w-full h-1.5 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
                                 <div
-                                  className="h-full bg-[var(--color-coffee-roast)] transition-all duration-300"
+                                  className={`h-full transition-all duration-300 ${isComplete ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`}
                                   style={{ width: `${newPct}%` }}
                                 />
                               </div>
 
                               {isComplete && (
-                                <div className="flex items-center gap-1 text-[11px] font-black text-[var(--color-understanding)]">
+                                <div className="flex items-center gap-1 text-[11px] font-black text-emerald-700">
                                   <CheckCircle2 size={12} />
                                   <span>Target Tercapai (100%) · Siap Dikumpulkan!</span>
                                 </div>
@@ -366,11 +366,12 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {/* Section 3: Understanding Fluctuations */}
                     {item.deltaUnderstanding && item.deltaUnderstanding.length > 0 && (
                       <div className="flex flex-col gap-1.5 pt-1.5 border-t border-[var(--color-coffee-umber)]/15">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-understanding)]">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
                           Fluktuasi Poin Pemahaman Mata Kuliah:
                         </span>
                         {item.deltaUnderstanding.map((u, idx) => {
                           const pct = Math.min(100, (u.newUnderstanding / 120) * 100);
+                          const isComplete = u.newUnderstanding >= 120;
                           const tier = getUnderstandingTier(u.newUnderstanding);
 
                           return (
@@ -380,11 +381,11 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 text-[var(--color-coffee-roast)] font-bold truncate">
-                                  <BookOpen size={12} className="text-[var(--color-understanding)] shrink-0" />
+                                  <BookOpen size={12} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF976A] shrink-0"} />
                                   <span className="truncate">{u.course}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                  <span className="font-black text-[var(--color-understanding)]">
+                                  <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF976A]'}`}>
                                     {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} Paham
                                   </span>
                                   <span className="text-[11px] text-[var(--color-coffee-umber)]">
@@ -399,7 +400,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               {/* Flat Mastery Bar */}
                               <div className="w-full h-1.5 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
                                 <div
-                                  className="h-full bg-[var(--color-understanding)] transition-all duration-300"
+                                  className={`h-full transition-all duration-300 ${isComplete ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>

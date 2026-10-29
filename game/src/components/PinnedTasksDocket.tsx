@@ -212,17 +212,18 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {/* 1. Pemahaman Matkul */}
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)] truncate max-w-[170px]">
-                      Paham {task.course}
+                    <span className="text-[var(--color-ink-muted)] truncate max-w-[170px] flex items-center gap-1">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
+                      <span>Paham {task.course}</span>
                     </span>
-                    <span className={isUnderstandingMet ? 'text-emerald-700 font-black flex items-center gap-0.5' : 'text-[var(--color-ink)] font-extrabold'}>
+                    <span className={isUnderstandingMet ? 'text-emerald-700 font-black flex items-center gap-0.5' : 'text-[#C2410C] font-black'}>
                       {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%) {isUnderstandingMet && <CheckCircle2 size={11} className="text-emerald-600 inline" />}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
-                        isUnderstandingMet ? 'bg-emerald-600' : 'bg-blue-600'
+                        isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                       }`}
                       style={{ width: `${understandingPercent}%` }}
                     />
@@ -232,10 +233,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {/* 2. Progres Tugas */}
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)]">
-                      Progres Pengerjaan
+                    <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
+                      <span>Progres Pengerjaan</span>
                     </span>
-                    <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : isTA ? 'text-[var(--color-accent-orange)] font-black' : 'text-[var(--color-ink)] font-extrabold'}>
+                    <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}>
                       {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
@@ -244,9 +246,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       className={`h-full transition-all rounded-full ${
                         progressPercent >= 100
                           ? 'bg-emerald-600'
-                          : isTA
-                          ? 'bg-[var(--color-accent-amber)]'
-                          : 'bg-[#B45309]'
+                          : 'bg-[#FF73FE]'
                       }`}
                       style={{ width: `${Math.min(100, progressPercent)}%` }}
                     />

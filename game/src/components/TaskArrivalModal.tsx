@@ -93,24 +93,24 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
 
           {/* 3. Grid 3 Indikator Target Tugas */}
           <div className="grid grid-cols-3 gap-3.5 text-center">
-            {/* Target Progres */}
+            {/* Target Progres (🟣 Pink Magenta: #FF73FE) */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
-              <span className="text-xs text-[#5C3D24] uppercase font-black flex items-center gap-1.5">
-                <Target size={14} className="text-[#241711]" /> Target Progres
+              <span className="text-xs text-[#C026D3] uppercase font-black flex items-center gap-1.5">
+                <Target size={14} className="text-[#C026D3]" /> Target Progres
               </span>
-              <span className="text-2xl font-black text-[#241711]">
-                {task.targetProgress} <span className="text-sm font-bold text-[#5C3D24]">pt</span>
+              <span className="text-2xl font-black text-[#C026D3]">
+                {task.targetProgress} <span className="text-sm font-bold text-[#C026D3]">pt</span>
               </span>
               <span className="text-[11px] text-[#5C3D24] font-bold">Progres pengerjaan</span>
             </div>
 
-            {/* Syarat Paham */}
+            {/* Syarat Paham (🟠 Oranye Salmón: #FF976A) */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
-              <span className="text-xs text-[#15803D] uppercase font-black flex items-center gap-1.5">
-                <Brain size={14} className="text-[#15803D]" /> Syarat Paham
+              <span className="text-xs text-[#C2410C] uppercase font-black flex items-center gap-1.5">
+                <Brain size={14} className="text-[#C2410C]" /> Syarat Paham
               </span>
-              <span className="text-2xl font-black text-[#15803D]">
-                {task.targetUnderstanding} <span className="text-sm font-bold text-[#15803D]">pt</span>
+              <span className="text-2xl font-black text-[#C2410C]">
+                {task.targetUnderstanding} <span className="text-sm font-bold text-[#C2410C]">pt</span>
               </span>
               <span className="text-[11px] text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
             </div>

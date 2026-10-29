@@ -10,6 +10,7 @@ import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
 import { GameplayPrototypeScreen } from './prototype/GameplayPrototypeScreen'
 import { StoryPrototypeScreen } from './prototype/StoryPrototypeScreen'
+import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { useGameStore } from './store/useGameStore'
 
 const screenTransitionVariants: Variants = {
@@ -202,11 +203,19 @@ export function App() {
     ) {
       return 'ending'
     }
+    if (currentRun.gameState === 'STATE_SEMESTER_INIT' && currentRun.activeStoryId) {
+      return 'prologue_story'
+    }
     return 'gameplay'
   }
 
   const screenKey = getScreenKey()
-  const audioScreen: 'menu' | 'game' | 'ending' = screenKey === 'gameplay' ? 'game' : screenKey === 'ending' ? 'ending' : 'menu'
+  const audioScreen: 'menu' | 'game' | 'ending' =
+    screenKey === 'gameplay' || screenKey === 'prologue_story'
+      ? 'game'
+      : screenKey === 'ending'
+      ? 'ending'
+      : 'menu'
 
   return (
     <StageContainer>
@@ -254,6 +263,24 @@ export function App() {
                 onStartInteractiveTutorial={handleStartInteractiveTutorial}
                 onOpenPrototype={() => setIsPrototype(true)}
                 onOpenStoryPrototype={() => setIsStoryPrototype(true)}
+              />
+            </motion.div>
+          )}
+
+          {screenKey === 'prologue_story' && currentRun?.activeStoryId && (
+            <motion.div
+              key="prologue_story"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <StoryDialoguePlayer
+                storyId={currentRun.activeStoryId}
+                characterId={currentRun.characterId}
+                onComplete={() => useGameStore.getState().dismissStoryAction()}
               />
             </motion.div>
           )}

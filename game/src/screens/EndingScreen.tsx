@@ -13,7 +13,9 @@ import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
+import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { getCharacterAsset, getEndingAsset } from '../data/assetMap';
+import { resolveEndingEpilogueStoryId, resolveEndingUniversalStoryId } from '../engine/story';
 import endingJson from '../data/ending.json';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
@@ -57,10 +59,6 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
 
-  // Two-Stage Reveal State
-  const [stage, setStage] = useState<'CLIMAX' | 'REPORT'>('CLIMAX');
-  const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'REFLECTION'>('TRANSCRIPT');
-
   const lastRunRef = React.useRef(currentRun);
   if (currentRun) {
     lastRunRef.current = currentRun;
@@ -69,6 +67,26 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const displayRun = currentRun ?? (isPreview ? MOCK_PREVIEW_RUN : lastRunRef.current ?? MOCK_PREVIEW_RUN);
 
   const endingId = displayRun.finalEndingId ?? 'END_01';
+  const charId = displayRun.characterId ?? 'CHR-01';
+  const univStoryId = resolveEndingUniversalStoryId(endingId);
+  const epiStoryId = resolveEndingEpilogueStoryId(charId, endingId);
+
+  // Four-Stage Reveal State: STORY_UNIV -> STORY_EPI -> CLIMAX -> REPORT
+  const [stage, setStage] = useState<'STORY_UNIV' | 'STORY_EPI' | 'CLIMAX' | 'REPORT'>(() => {
+    try {
+      if (
+        typeof window !== 'undefined' &&
+        (window.location.search.includes('preview=ending') ||
+          localStorage.getItem('jadwalin-skip-story-pref') === 'true')
+      ) {
+        return 'CLIMAX';
+      }
+    } catch {
+      // ignore
+    }
+    return 'STORY_UNIV';
+  });
+  const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'REFLECTION'>('TRANSCRIPT');
   const ending =
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
   const charAsset = getCharacterAsset(displayRun.characterId);
@@ -95,6 +113,46 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
       <CrystalBackdrop src={charAsset.bg} />
 
       <AnimatePresence mode="wait">
+        {/* ========================================================================= */}
+        {/* TAHAP 0a: NARASI VISUAL NOVEL ENDING UNIVERSAL                             */}
+        {/* ========================================================================= */}
+        {stage === 'STORY_UNIV' && (
+          <motion.div
+            key="stage_story_univ"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="w-full h-full absolute inset-0 z-30"
+          >
+            <StoryDialoguePlayer
+              storyId={univStoryId}
+              characterId={charId}
+              onComplete={() => setStage('STORY_EPI')}
+              onSkipScene={() => setStage('CLIMAX')}
+            />
+          </motion.div>
+        )}
+
+        {/* ========================================================================= */}
+        {/* TAHAP 0b: NARASI VISUAL NOVEL EPILOG PERSONAL KARAKTER                    */}
+        {/* ========================================================================= */}
+        {stage === 'STORY_EPI' && (
+          <motion.div
+            key="stage_story_epi"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="w-full h-full absolute inset-0 z-30"
+          >
+            <StoryDialoguePlayer
+              storyId={epiStoryId}
+              characterId={charId}
+              onComplete={() => setStage('CLIMAX')}
+              onSkipScene={() => setStage('CLIMAX')}
+            />
+          </motion.div>
+        )}
+
         {/* ========================================================================= */}
         {/* TAHAP 1: SINEMATIK ENDING & EPILOG CERITA (STAGE_CLIMAX)                  */}
         {/* ========================================================================= */}
@@ -250,8 +308,19 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     </div>
                   </div>
 
-                  {/* Primary CTA Button to Stage 2 */}
-                  <div className="pt-4 border-t-2 border-[#EADBCE] flex justify-end">
+                  {/* Primary CTA Button to Stage 2 & Replay VN Scene */}
+                  <div className="pt-4 border-t-2 border-[#EADBCE] flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playSfx('click');
+                        setStage('STORY_UNIV');
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#5C3D28] border border-[#D4C3A3] text-xs font-black uppercase tracking-wider transition-all cursor-pointer"
+                    >
+                      Tonton Cerita Ending
+                    </button>
+
                     <motion.button
                       type="button"
                       whileHover={{ scale: 1.02 }}

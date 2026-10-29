@@ -175,6 +175,7 @@ export type ActiveRunState = {
   fabianRestsThisCycle?: number
   fabianJokiUsed?: boolean
   decisionStartedAt?: number
+  activeStoryId?: string | null
 }
 
 export type Maps15DimensionScore = {

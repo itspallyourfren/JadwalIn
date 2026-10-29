@@ -14,6 +14,7 @@ import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
+import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
@@ -563,6 +564,17 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}
           onQuit={onQuit}
         />
+      )}
+
+      {/* 9. Chapter Transition Visual Novel Story Layer */}
+      {run.gameState === 'STATE_CHAPTER_TRANSITION' && run.activeStoryId && (
+        <div className="absolute inset-0 z-50 overflow-hidden">
+          <StoryDialoguePlayer
+            storyId={run.activeStoryId}
+            characterId={run.characterId}
+            onComplete={() => useGameStore.getState().dismissStoryAction()}
+          />
+        </div>
       )}
     </div>
   );

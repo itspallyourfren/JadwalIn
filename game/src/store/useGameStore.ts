@@ -4,8 +4,9 @@ import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, BURNOUT_STREAK, PHASES } from '../data/constants'
 import type { ActiveModalType, CampusEventChoice, CharacterId, GameStoreState, Phase, TaskId, TechniqueId } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
-import { calcSemesterRemainingBabak } from '../engine/formula'
+import { calcSemesterRemainingBabak, calcMentalBurden, getChapter } from '../engine/formula'
 import { createRng } from '../engine/rng'
+import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 import {
   applyAcceptArrivalTask,
@@ -35,6 +36,14 @@ import {
 import { computeRunResolution } from './runResolution'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
 
+const isFastSkipEnabled = (): boolean => {
+  try {
+    return typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage.getItem('jadwalin-skip-story-pref') === 'true'
+  } catch {
+    return false
+  }
+}
+
 export type GameActions = {
   initRun: (characterId: CharacterId, seed?: number) => void
   drawPhaseHand: () => void
@@ -63,6 +72,8 @@ export type GameActions = {
   startTutorialRun: () => void
   finishTutorialRun: () => void
   quitTutorialRun: () => void
+  startStoryAction: (storyId: string) => void
+  dismissStoryAction: () => void
 }
 
 export const useGameStore = create<GameStoreState & GameActions>()(
@@ -74,8 +85,19 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       backupRun: null,
 
       initRun: (characterId, seed) => {
-        set({ currentRun: createInitialRunState(characterId, seed) })
+        const initialRun = createInitialRunState(characterId, seed)
+        set({ currentRun: initialRun })
         get().drawPhaseHand()
+        const isFastSkip = isFastSkipEnabled()
+        if (!isFastSkip) {
+          const rng = createRng(initialRun.seed)
+          const prolStoryId = resolvePrologueStoryId(characterId, rng)
+          set((s) => ({
+            currentRun: s.currentRun
+              ? { ...s.currentRun, gameState: 'STATE_SEMESTER_INIT', activeStoryId: prolStoryId }
+              : null,
+          }))
+        }
       },
 
       drawPhaseHand: () => {
@@ -266,6 +288,24 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             nextRun.pinnedTaskIds ?? run.pinnedTaskIds,
             nextRun.selectedTaskId ?? run.selectedTaskId
           )
+          const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
+          const isFastSkip = isFastSkipEnabled()
+          let chapterStoryId: string | null = null
+          let nextGameState = nextRun.gameState
+
+          if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkip) {
+            const rng = createRng(run.seed + nextRun.cycle * 71)
+            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions)
+            chapterStoryId = resolveChapterTransitionStoryId(
+              run.characterId,
+              getChapter(run.cycle),
+              nextRun.stats,
+              burden,
+              rng
+            )
+            nextGameState = 'STATE_CHAPTER_TRANSITION'
+          }
+
           set({
             currentRun: {
               ...nextRun,
@@ -275,6 +315,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               activeConditions: updatedConditions,
               pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
               pendingEventId: rolledEvent ?? nextRun.pendingEventId,
+              gameState: nextGameState,
+              activeStoryId: chapterStoryId,
             },
           })
           if (isGameOver || isClimax) {
@@ -424,6 +466,31 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           archive: {
             unlockedEndings: Array.from(new Set([...stateTree.archive.unlockedEndings, endingId])),
             completedRuns: [summary, ...stateTree.archive.completedRuns],
+          },
+        })
+      },
+
+      startStoryAction: (storyId: string) => {
+        const run = get().currentRun
+        if (!run) return
+        set({
+          currentRun: {
+            ...run,
+            activeStoryId: storyId,
+            gameState: 'STATE_CHAPTER_TRANSITION',
+          },
+        })
+      },
+
+      dismissStoryAction: () => {
+        const run = get().currentRun
+        if (!run) return
+        set({
+          currentRun: {
+            ...run,
+            activeStoryId: null,
+            gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
+            decisionStartedAt: Date.now(),
           },
         })
       },

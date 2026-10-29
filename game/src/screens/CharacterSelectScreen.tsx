@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw, CornerDownLeft } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
@@ -46,7 +46,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const restoreRun1Backup = useGameStore((s) => s.restoreRun1Backup);
 
   const [codeInput, setCodeInput] = useState(activeTrainingSession?.code ?? '');
-  const [codeFeedback, setCodeFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [showRestoreModal, setShowRestoreModal] = useState(false);
   const [restoreInput, setRestoreInput] = useState('');
   const [restoreError, setRestoreError] = useState('');
@@ -62,40 +61,16 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
   const handleCodeChange = (val: string) => {
     setCodeInput(val);
-    setCodeFeedback(null);
     const parsed = parseTrainingActivationCode(val);
-    setActiveTrainingSession(parsed);
-  };
-
-  const handleApplyCode = () => {
-    const trimmed = codeInput.trim();
-    if (!trimmed) {
-      handleClearSession();
-      return;
-    }
-    const parsed = parseTrainingActivationCode(trimmed);
-    if (parsed) {
+    if (parsed && (!activeTrainingSession || activeTrainingSession.code !== parsed.code)) {
       soundManager.playSfx('success');
-      setActiveTrainingSession(parsed);
-      setCodeFeedback({
-        type: 'success',
-        message: `Sesi Kel. ${parsed.groupCode} Run #${parsed.runNumber} Aktif!`,
-      });
-      setTimeout(() => setCodeFeedback(null), 3000);
-    } else {
-      soundManager.playSfx('click');
-      setCodeFeedback({
-        type: 'error',
-        message: 'Format belum cocok. Gunakan contoh: JI-03-1 atau JI-03-01',
-      });
-      setTimeout(() => setCodeFeedback(null), 4000);
     }
+    setActiveTrainingSession(parsed);
   };
 
   const handleClearSession = () => {
     soundManager.playSfx('click');
     setCodeInput('');
-    setCodeFeedback(null);
     setActiveTrainingSession(null);
   };
 
@@ -173,41 +148,21 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         {/* Unobtrusive Facilitator Session Code Box (JI-KEL-RUN) */}
         <div className="relative">
           <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
-          <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
+          <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
             <div className="flex items-center gap-1.5 text-[#5C3D28]">
               <KeyRound size={15} />
               <span className="text-[11px] font-black tracking-wider uppercase">
                 KODE SESI PELATIHAN:
               </span>
             </div>
-
-            <div className="flex items-center gap-1.5">
-              <input
-                type="text"
-                value={codeInput}
-                onChange={(e) => handleCodeChange(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleApplyCode();
-                  }
-                }}
-                placeholder="JI-01-1 (Opsional)"
-                maxLength={14}
-                className="w-36 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center"
-              />
-
-              <button
-                type="button"
-                onClick={handleApplyCode}
-                className="px-2.5 py-1 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider cursor-pointer flex items-center gap-1 transition-colors flat-sheen"
-                title="Terapkan Kode Sesi (Tekan Enter)"
-              >
-                <span>TERAPKAN</span>
-                <CornerDownLeft size={11} />
-              </button>
-            </div>
-
+            <input
+              type="text"
+              value={codeInput}
+              onChange={(e) => handleCodeChange(e.target.value)}
+              placeholder="JI-01-1 (Opsional)"
+              maxLength={12}
+              className="w-32 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center"
+            />
             {parsedSession ? (
               <div className="flex items-center gap-2">
                 <span
@@ -247,13 +202,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   <X size={13} />
                 </button>
               </div>
-            ) : codeFeedback?.type === 'error' ? (
-              <span className="text-[10px] font-bold text-[#B91C1C]">
-                {codeFeedback.message}
-              </span>
             ) : codeInput.trim().length > 0 ? (
               <span className="text-[10px] font-bold text-[#B91C1C]">
-                Tekan Enter atau klik Terapkan (Contoh: JI-03-1 / JI-03-01)
+                Format: JI-03-1 atau JI-03-2
               </span>
             ) : (
               <span className="text-[10px] font-bold text-[#8C6D53]">

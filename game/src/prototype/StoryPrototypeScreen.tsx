@@ -580,21 +580,17 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                   alt={`${charData.name} - ${effectiveExpression}`}
                   initial={{ opacity: 0 }}
                   animate={{
-                    opacity: isSpeakerLeft ? 1 : 0.58,
-                    scale: isSpeakerLeft ? 1.03 : 0.97,
-                    filter: isSpeakerLeft
-                      ? 'brightness(1.04) contrast(1.02) drop-shadow(0 20px 40px rgba(20,10,5,0.75))'
-                      : 'brightness(0.68) saturate(0.82) drop-shadow(0 10px 20px rgba(20,10,5,0.45))',
-                    y: isSpeakerLeft ? 0 : 16,
+                    opacity: isSpeakerLeft ? 1 : 0.52,
+                    scale: isSpeakerLeft ? 1.02 : 0.98,
+                    y: isSpeakerLeft ? 0 : 12,
                   }}
                   exit={{ opacity: 0 }}
                   transition={{
-                    opacity: { duration: 0.28, ease: 'easeInOut' },
-                    scale: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                    filter: { duration: 0.35, ease: 'easeOut' },
-                    y: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                    opacity: { duration: 0.2 },
+                    scale: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                    y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
                   }}
-                  className="absolute -bottom-6 h-full w-auto object-contain origin-bottom"
+                  className="absolute -bottom-6 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] will-change-transform"
                 />
               </AnimatePresence>
 
@@ -621,28 +617,25 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
           <div className="relative w-[640px] h-[900px] flex items-end justify-center">
             <motion.div
               key={`sprite-right-npc-${interlocutorName}`}
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 20 }}
               animate={{
-                opacity: isSpeakerRight ? 1 : 0.55,
-                scale: isSpeakerRight ? 1.03 : 0.96,
-                filter: isSpeakerRight
-                  ? 'brightness(1.04) contrast(1.02) drop-shadow(0 20px 40px rgba(20,10,5,0.75))'
-                  : 'brightness(0.65) saturate(0.8) drop-shadow(0 10px 20px rgba(20,10,5,0.4))',
-                x: 0,
-                y: isSpeakerRight ? 0 : 16,
+                opacity: isSpeakerRight ? 1 : 0.52,
+                scale: isSpeakerRight ? 1.02 : 0.98,
+                y: isSpeakerRight ? 0 : 12,
               }}
-              exit={{ opacity: 0, x: 30 }}
+              exit={{ opacity: 0, x: 20 }}
               transition={{
-                duration: 0.35,
-                ease: [0.16, 1, 0.3, 1],
+                opacity: { duration: 0.2 },
+                scale: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
               }}
-              className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden"
+              className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden will-change-transform"
             >
               {/* Anna di-zoom setengah badan dan diposisikan proporsional */}
               <img
                 src={npcAssetSrc}
                 alt="Lawan Bicara / NPC"
-                className="h-[155%] -bottom-8 relative w-auto object-cover object-top origin-top drop-shadow-[0_20px_40px_rgba(20,10,5,0.75)] scale-x-[-1]"
+                className="h-[155%] -bottom-8 relative w-auto object-cover object-top origin-top drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1]"
               />
 
               {/* Badge Pembicara Lawan Bicara */}

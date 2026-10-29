@@ -405,7 +405,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* ========================================================================= */}
       {/* KOORDINAT KOTAK DIALOG ANNA:                                              */}
-      {/* Digeser ke kanan `left-[600px]` agar bersih di samping kanan Anna         */}
+      {/* Digeser ke kanan `left-[690px]` agar luas & lega di samping kanan Anna    */}
       {/* ========================================================================= */}
       <AnimatePresence>
         {isDialogueVisible && (
@@ -415,7 +415,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute left-[600px] top-[180px] z-30 pointer-events-none w-[360px] select-none"
+            className="absolute left-[690px] top-[180px] z-30 pointer-events-none w-[360px] select-none"
           >
             <div className="relative">
               {/* Stacked Paper Shadow Layer */}
@@ -424,10 +424,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               {/* Ekor Balon Komik Menunjuk ke Arah Anna di Kiri */}
               <div className="absolute top-7 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
 
-              {/* Isi Kotak Dialog Kertas Memo (Visual Murni Teks Anna Saja) */}
+              {/* Isi Kotak Dialog Kertas Memo (Visual Murni Teks Anna Saja Tanpa Kutip) */}
               <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4.5 px-5 shadow-md">
                 <p className="font-black text-sm text-[#3D2614] leading-snug">
-                  "{currentDialogue.text}"
+                  {currentDialogue.text}
                 </p>
                 {currentDialogue.translation && (
                   <p className="text-xs font-semibold text-[#7A583A] mt-2 italic leading-relaxed pt-2 border-t border-dashed border-[#D4C3A3]">

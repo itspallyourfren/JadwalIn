@@ -1,5 +1,5 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
@@ -71,9 +71,7 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
     <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
     {accessory === 'paperclip' && <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />}
     {accessory === 'ribbon' && <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />}
-    {accessory === 'tape' && tapeLabel && (
-      <div className="absolute -top-2.5 right-6 z-20"><WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} /></div>
-    )}
+    {accessory === 'tape' && tapeLabel && <div className="absolute -top-2.5 right-6 z-20"><WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} /></div>}
     <button
       type="button"
       onClick={() => { soundManager.playSfx('click'); onClick(); }}
@@ -102,21 +100,17 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
 
 // Ambient Partikel Daun Gugur di Halaman Kampus (Ringan & 60fps)
 const LEAF_ITEMS = [
-  { id: 1, left: '12%', delay: '0s', duration: '9.5s', size: 14, color: '#86efac' },
-  { id: 2, left: '26%', delay: '3.2s', duration: '11s', size: 16, color: '#fde047' },
-  { id: 3, left: '40%', delay: '1.5s', duration: '10s', size: 13, color: '#a7f3d0' },
-  { id: 4, left: '55%', delay: '5.4s', duration: '12.5s', size: 15, color: '#fdba74' },
-  { id: 5, left: '68%', delay: '2.1s', duration: '8.8s', size: 13, color: '#86efac' },
-  { id: 6, left: '82%', delay: '6.5s', duration: '13s', size: 16, color: '#fde047' },
-  { id: 7, left: '32%', delay: '7.8s', duration: '10.5s', size: 14, color: '#fdba74' },
-  { id: 8, left: '92%', delay: '4.3s', duration: '9.2s', size: 12, color: '#a7f3d0' },
+  { id: 1, left: '12%', delay: '0s', duration: '9.5s', size: 14, color: '#86efac' }, { id: 2, left: '26%', delay: '3.2s', duration: '11s', size: 16, color: '#fde047' },
+  { id: 3, left: '40%', delay: '1.5s', duration: '10s', size: 13, color: '#a7f3d0' }, { id: 4, left: '55%', delay: '5.4s', duration: '12.5s', size: 15, color: '#fdba74' },
+  { id: 5, left: '68%', delay: '2.1s', duration: '8.8s', size: 13, color: '#86efac' }, { id: 6, left: '82%', delay: '6.5s', duration: '13s', size: 16, color: '#fde047' },
+  { id: 7, left: '32%', delay: '7.8s', duration: '10.5s', size: 14, color: '#fdba74' }, { id: 8, left: '92%', delay: '4.3s', duration: '9.2s', size: 12, color: '#a7f3d0' },
 ];
 
 const CampusFallingLeaves: React.FC = () => (
   <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
-    {LEAF_ITEMS.map((leaf) => (
-      <div key={leaf.id} className="campus-leaf" style={{ left: leaf.left, animationDelay: leaf.delay, animationDuration: leaf.duration }}>
-        <svg width={leaf.size} height={leaf.size} viewBox="0 0 24 24" fill={leaf.color} className="opacity-75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
+    {LEAF_ITEMS.map((l) => (
+      <div key={l.id} className="campus-leaf" style={{ left: l.left, animationDelay: l.delay, animationDuration: l.duration }}>
+        <svg width={l.size} height={l.size} viewBox="0 0 24 24" fill={l.color} className="opacity-75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
           <path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4C8 19 10 16 12 12c2 4 4 7 5.5 8.4 2.7-1.8 4.5-4.9 4.5-8.4 0-5.5-4.5-10-10-10z" />
         </svg>
       </div>
@@ -193,13 +187,33 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [customDialogue, setCustomDialogue] = useState<{ text: string; translation?: string; pose: AnnaPose } | null>(null);
 
   const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const clickCountRef = useRef(0);
   const lastClickTimeRef = useRef(0);
+
+  // Cross-Dissolve Sprite States (Morph VN Halus Anti-Blink & Anti-Ghosting)
+  const [activeSprite, setActiveSprite] = useState<string>(ANNA_SPRITES.default);
+  const [prevSprite, setPrevSprite] = useState<string | null>(null);
 
   const hasActiveRun =
     currentRun &&
     currentRun.gameState !== 'STATE_RUN_COMPLETE' &&
     currentRun.gameState !== 'STATE_GAME_OVER';
+
+  const scheduleNextIdleDialogue = useCallback(() => {
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    // Dialog mandiri hanya muncul setelah jeda hening 24 detik saat pemain tidak berinteraksi
+    idleTimerRef.current = setTimeout(() => {
+      setCustomDialogue(null);
+      setDialogueIndex((prev) => (prev + 1) % ANNA_DIALOGUES.length);
+      setIsDialogueVisible(true);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        scheduleNextIdleDialogue();
+      }, 5500);
+    }, 24000);
+  }, []);
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {
@@ -243,27 +257,31 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
     const welcomeTimer = setTimeout(() => {
       setIsDialogueVisible(true);
-      hideTimerRef.current = setTimeout(() => setIsDialogueVisible(false), 5500);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        scheduleNextIdleDialogue();
+      }, 5500);
     }, 1200);
-
-    const idleInterval = setInterval(() => {
-      setCustomDialogue(null);
-      setDialogueIndex((prev) => (prev + 1) % ANNA_DIALOGUES.length);
-      setIsDialogueVisible(true);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = setTimeout(() => setIsDialogueVisible(false), 5500);
-    }, 24000);
 
     return () => {
       clearTimeout(welcomeTimer);
-      clearInterval(idleInterval);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
-  }, [hasActiveRun, currentRun?.cycle]);
+  }, [hasActiveRun, currentRun?.cycle, scheduleNextIdleDialogue]);
 
   // Click Handler dengan Reaksi Berjenjang / Spam Click Easter Egg (Ide 3)
   const handleMascotClick = () => {
+    // 1. Kunci posisi: batalkan auto-idle agar Anna tidak bicara mandiri saat pemain berinteraksi
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+
+    // 2. Play tactile elastic bump & click audio
     soundManager.playSfx('click');
+    setIsHopping(false);
+    requestAnimationFrame(() => setIsHopping(true));
+    setTimeout(() => setIsHopping(false), 380);
+
     const now = Date.now();
     if (now - lastClickTimeRef.current < 550) {
       clickCountRef.current += 1;
@@ -293,17 +311,16 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       });
 
       setIsDialogueVisible(true);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = setTimeout(() => setIsDialogueVisible(false), 5500);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        scheduleNextIdleDialogue();
+      }, 6000);
       return;
     }
 
     // Klik normal: maju ke dialog berikutnya
     setCustomDialogue(null);
     const nextIdx = (dialogueIndex + 1) % ANNA_DIALOGUES.length;
-    setIsHopping(true);
-    setTimeout(() => setIsHopping(false), 380);
-
     const nextDialogue = ANNA_DIALOGUES[nextIdx];
     setActiveMangaFx({
       type: nextDialogue.fx,
@@ -314,17 +331,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     setDialogueIndex(nextIdx);
 
     setIsDialogueVisible(true);
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     hideTimerRef.current = setTimeout(() => {
       setIsDialogueVisible(false);
-    }, 5500);
+      scheduleNextIdleDialogue();
+    }, 6000);
   };
 
   const currentDialogue = customDialogue
     ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
     : ANNA_DIALOGUES[dialogueIndex];
 
-  const activeSpriteSrc = ANNA_SPRITES[currentDialogue.pose] || ANNA_SPRITES.default;
+  // Efek Morph Cross-Dissolve Halus:
+  // Sprite lama tetap 100% solid di layer bawah selama transisi (sehingga 0 blink/flash),
+  // lalu di-unmount tepat setelah sprite baru mencapai 100% opacity (sehingga 0 bagian tubuh bertumpuk).
+  useEffect(() => {
+    const nextSrc = ANNA_SPRITES[currentDialogue.pose] || ANNA_SPRITES.default;
+    if (nextSrc !== activeSprite) {
+      setPrevSprite(activeSprite);
+      setActiveSprite(nextSrc);
+      const timer = setTimeout(() => {
+        setPrevSprite(null);
+      }, 260);
+      return () => clearTimeout(timer);
+    }
+  }, [currentDialogue.pose, activeSprite]);
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
@@ -334,33 +364,40 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 1: Ambient Daun Gugur Kampus */}
       <CampusFallingLeaves />
 
-      {/* LAYER 2: Foreground Mascot Anna dengan Variasi Pose & Flustered Jiggle */}
+      {/* LAYER 2: Foreground Mascot Anna dengan Variasi Pose, Tactile Bump, & Flustered Jiggle */}
       <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end select-none">
         <motion.div
           animate={{
-            x: isFlustered ? [-7, 7, -5, 5, -2, 2, 0] : 0,
-            y: isHopping ? -16 : 0,
-            scale: isHopping ? 1.015 : 1,
+            x: isFlustered ? [-8, 8, -6, 6, -3, 3, 0] : 0,
+            y: isHopping ? [0, 8, -20, 3, 0] : 0,
+            scale: isHopping ? [1, 0.96, 1.035, 0.99, 1] : 1,
           }}
           transition={{
             x: { duration: 0.45, ease: 'easeInOut' },
-            y: { type: 'spring', stiffness: 400, damping: 20 },
-            scale: { type: 'spring', stiffness: 400, damping: 20 },
+            y: { duration: 0.36, ease: [0.34, 1.56, 0.64, 1] },
+            scale: { duration: 0.36, ease: [0.34, 1.56, 0.64, 1] },
           }}
           className="relative h-full flex items-end mascot-floating"
         >
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.img
-              key={activeSpriteSrc}
-              src={activeSpriteSrc}
-              alt="Duta Kampus Anna"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="h-full object-contain pointer-events-none select-none"
+          {/* Sprite Sebelumnya (100% solid di layer bawah saat morph, lalu unmount) */}
+          {prevSprite && (
+            <img
+              src={prevSprite}
+              alt="Anna Previous Pose"
+              className="absolute inset-0 h-full w-full object-contain pointer-events-none select-none"
             />
-          </AnimatePresence>
+          )}
+
+          {/* Sprite Aktif Baru (Dissolve morph masuk di atas sprite lama) */}
+          <motion.img
+            key={activeSprite}
+            src={activeSprite}
+            alt="Duta Kampus Anna"
+            initial={prevSprite ? { opacity: 0 } : false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.24, ease: 'easeInOut' }}
+            className="h-full object-contain pointer-events-none select-none"
+          />
         </motion.div>
       </div>
 
@@ -653,50 +690,27 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </button>
       </div>
 
-      {/* Modal Galeri 10 Ending Mahasiswa */}
-      <EndingGalleryModal
-        isOpen={showEndingGallery}
-        onClose={() => setShowEndingGallery(false)}
-      />
-
-      {/* Modal Arsip Permainan & Histori Sesi */}
-      <ArchiveGalleryModal
-        isOpen={showGallery}
-        onClose={() => setShowGallery(false)}
-      />
-
-      {/* Modal Katalog 35 Teknik (Ensiklopedia & Realita) */}
+      {/* Modals Galeri, Arsip, & Panduan */}
+      <EndingGalleryModal isOpen={showEndingGallery} onClose={() => setShowEndingGallery(false)} />
+      <ArchiveGalleryModal isOpen={showGallery} onClose={() => setShowGallery(false)} />
       <DeckViewerModal
         isOpen={showCatalogModal}
         onClose={() => setShowCatalogModal(false)}
-        deck={[]}
-        drawPile={[]}
-        hand={[]}
-        discardPile={[]}
-        exhaustPile={[]}
+        deck={[]} drawPile={[]} hand={[]} discardPile={[]} exhaustPile={[]}
         initialTab={catalogInitialTab}
         allowRealWorldCatalog={true}
       />
-
-      {/* Audio Settings Modal */}
       {showSettings && <AudioSettingsModal onClose={() => setShowSettings(false)} />}
-
-      {/* Guide Format Choice Modal */}
       <TutorialChoiceModal
         isOpen={showGuideChoice}
         onClose={() => setShowGuideChoice(false)}
-        onSelectQuickGuide={() => {
-          setShowGuideChoice(false);
-          setShowTutorial(true);
-        }}
+        onSelectQuickGuide={() => { setShowGuideChoice(false); setShowTutorial(true); }}
         onSelectInteractive={() => {
           setShowGuideChoice(false);
           useGameStore.getState().startTutorialRun();
           onStartInteractiveTutorial?.();
         }}
       />
-
-      {/* Tutorial Manual Modal */}
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
 
       {/* Modal Konfirmasi Reset Semester */}
@@ -724,9 +738,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   onStartNewRun();
                 }}
                 className="px-5 py-2.5 rounded-xl bg-[#991B1B] text-white text-xs font-black hover:bg-rose-800 cursor-pointer flat-sheen"
-              >
-                Ya, Reset & Mulai Baru
-              </button>
+              >Ya, Reset & Mulai Baru</button>
             </div>
           </div>
         </ModalBackdrop>

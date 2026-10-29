@@ -19,14 +19,27 @@ export function getStorySceneLines(storyId: string): StoryDialogueLine[] {
 /**
  * Evaluates the player's psychological and workload status to determine the narrative tone.
  */
-export function determineMentalCondition(stats: PlayerStats, mentalBurden: number): MentalCondition {
+export function determineMentalCondition(
+  stats: PlayerStats,
+  mentalBurden: number,
+  rng: () => number = Math.random
+): MentalCondition {
   if (stats.stress >= 8 || mentalBurden >= 6) {
     return 'Kewalahan'
   }
-  if (stats.joy >= 7 && stats.stress <= 3) {
+  const isJoyful = stats.joy >= 7 && stats.stress <= 3
+  const isEnergetic = stats.energy >= 7 && stats.stress <= 5
+
+  if (isJoyful && isEnergetic) {
+    if (stats.energy > stats.joy) return 'Produktif'
+    if (stats.joy > stats.energy) return 'Santai'
+    return rng() < 0.5 ? 'Santai' : 'Produktif'
+  }
+
+  if (isJoyful) {
     return 'Santai'
   }
-  if (stats.energy >= 7 && stats.stress <= 5) {
+  if (isEnergetic) {
     return 'Produktif'
   }
   return 'Stabil'
@@ -64,8 +77,11 @@ export function resolveChapterTransitionStoryId(
   mentalBurden: number,
   rng: () => number = Math.random
 ): string {
-  const condition = determineMentalCondition(stats, mentalBurden)
-  const targetChapterStr = `${fromChapter}.0`
+  const condition = determineMentalCondition(stats, mentalBurden, rng)
+  const isMatchingChapter = (ch: string | number) => {
+    const parsed = parseFloat(String(ch))
+    return parsed === fromChapter || String(ch) === `${fromChapter}.0` || String(ch) === String(fromChapter)
+  }
 
   // Look for exact character + chapter + condition match
   let matchingScenes = Array.from(
@@ -75,7 +91,7 @@ export function resolveChapterTransitionStoryId(
           (l) =>
             l.Kategori === 'Chapter_Transition' &&
             (l.Character_Id === charId || l.Character_Id === 'ALL') &&
-            String(l.Chapter) === targetChapterStr &&
+            isMatchingChapter(l.Chapter) &&
             l.Kondisi_Pemicu === condition
         )
         .map((l) => l.Story_Id)
@@ -91,7 +107,7 @@ export function resolveChapterTransitionStoryId(
             (l) =>
               l.Kategori === 'Chapter_Transition' &&
               (l.Character_Id === charId || l.Character_Id === 'ALL') &&
-              String(l.Chapter) === targetChapterStr &&
+              isMatchingChapter(l.Chapter) &&
               l.Kondisi_Pemicu === 'Stabil'
           )
           .map((l) => l.Story_Id)
@@ -108,7 +124,7 @@ export function resolveChapterTransitionStoryId(
             (l) =>
               l.Kategori === 'Chapter_Transition' &&
               (l.Character_Id === charId || l.Character_Id === 'ALL') &&
-              String(l.Chapter) === targetChapterStr
+              isMatchingChapter(l.Chapter)
           )
           .map((l) => l.Story_Id)
       )

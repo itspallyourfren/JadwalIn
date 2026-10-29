@@ -204,7 +204,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             top: 0,
             left: 0,
           }}
-          className="overflow-hidden bg-[#FAF6EE] shadow-2xl select-none transform-gpu"
+          className="overflow-hidden bg-[#140A06] shadow-2xl select-none transform-gpu"
         >
           {children}
         </div>

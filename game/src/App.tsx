@@ -14,23 +14,19 @@ import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { useGameStore } from './store/useGameStore'
 
 const screenTransitionVariants: Variants = {
-  initial: { opacity: 0, x: 28, scale: 0.985 },
+  initial: { opacity: 0 },
   animate: {
     opacity: 1,
-    x: 0,
-    scale: 1,
     transition: {
-      duration: 0.28,
-      ease: [0.16, 1, 0.3, 1],
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
   exit: {
     opacity: 0,
-    x: -20,
-    scale: 0.985,
     transition: {
-      duration: 0.18,
-      ease: [0.7, 0, 0.84, 0],
+      duration: 0.28,
+      ease: [0.4, 0, 0.7, 0.2],
     },
   },
 }

@@ -86,7 +86,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       backupRun: null,
 
       initRun: (characterId, seed) => {
-        const initialRun = createInitialRunState(characterId, seed)
+        const runSeed = seed ?? (Date.now() ^ Math.floor(Math.random() * 0x1000000))
+        const initialRun = createInitialRunState(characterId, runSeed)
         set({ currentRun: initialRun })
         get().drawPhaseHand()
         const isFastSkip = isFastSkipEnabled()
@@ -300,7 +301,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           let nextGameState = nextRun.gameState
 
           if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkip) {
-            const rng = createRng(run.seed + nextRun.cycle * 71)
+            const rng = createRng(
+              run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7
+            )
             const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions)
             chapterStoryId = resolveChapterTransitionStoryId(
               run.characterId,

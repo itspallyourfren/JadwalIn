@@ -1,7 +1,7 @@
 // src/screens/CampusEventModal.tsx - Anime Visual Novel Story Prompt with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquareQuote, Sun, AlertTriangle, BookOpen, CheckCircle2 } from 'lucide-react';
+import { MessageSquareQuote, CheckCircle2, Paperclip, Pin } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -19,78 +19,29 @@ export interface CampusEventModalProps {
 export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const resolveCampusEvent = useGameStore((s) => s.resolveCampusEvent);
+  const [selectedOption, setSelectedOption] = React.useState<'A' | 'B' | null>(null);
+
   if (!eventId || !currentRun) return null;
 
   const campusEvents = eventJson as unknown as CampusEventData[];
   const event = campusEvents.find((e) => e.id === eventId) ?? campusEvents[0];
   const charAsset = getCharacterAsset(currentRun.characterId);
 
-  const handleApplyChoice = (choice: CampusEventChoice) => {
-    soundManager.playSfx('success');
-    resolveCampusEvent(choice, event.title);
-    onClose();
+  const handleChoiceClick = (option: 'A' | 'B', choice: CampusEventChoice) => {
+    if (selectedOption === option) {
+      // Second click: confirm & execute action
+      soundManager.playSfx('success');
+      resolveCampusEvent(choice, event.title);
+      onClose();
+    } else {
+      // First click: select and enter hold-hover confirmation state
+      soundManager.playSfx('click');
+      setSelectedOption(option);
+    }
   };
 
-  const renderDeltaBadges = (choice: CampusEventChoice) => {
-    const indicators: React.ReactNode[] = [];
-
-    if (choice.progress > 0 || choice.understanding > 0) {
-      indicators.push(
-        <span
-          key="academic"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30 flex items-center gap-1"
-        >
-          <BookOpen size={12} />
-          <span>Fokus Akademik</span>
-        </span>
-      );
-    }
-
-    if (choice.joy > 0 || choice.energy > 0) {
-      indicators.push(
-        <span
-          key="recovery"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-joy)]/15 text-[var(--color-coffee-roast)] border-[var(--color-joy)]/40 flex items-center gap-1"
-        >
-          <Sun size={12} />
-          <span>Pemulihan</span>
-        </span>
-      );
-    }
-
-    if (choice.stress > 2 || choice.energy <= -4) {
-      indicators.push(
-        <span
-          key="drain"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30 flex items-center gap-1"
-        >
-          <AlertTriangle size={12} />
-          <span>Beban Berat</span>
-        </span>
-      );
-    }
-
-    if (choice.targetScope && choice.targetScope !== 'Tidak Ada') {
-      indicators.push(
-        <span
-          key="scope"
-          className="px-2 py-0.5 rounded text-[11px] font-black border bg-[var(--color-energy)]/15 text-[var(--color-energy)] border-[var(--color-energy)]/30 flex items-center gap-1"
-        >
-          <span>🎯 {choice.targetScope}</span>
-        </span>
-      );
-    }
-
-    return (
-      <div className="flex flex-wrap gap-1.5 mt-2">
-        {indicators.length > 0 ? (
-          indicators
-        ) : (
-          <span className="text-[11px] text-[var(--color-coffee-umber)] font-bold italic">Keputusan Spontan</span>
-        )}
-      </div>
-    );
-  };
+  const isSelectedA = selectedOption === 'A';
+  const isSelectedB = selectedOption === 'B';
 
   return (
     <ModalBackdrop zIndex="z-[120]">
@@ -112,7 +63,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 text-xs font-black tracking-widest text-[var(--color-coffee-roast)] uppercase">
-                  DILEMA KAMPUS · {event.id}
+                  DILEMA KAMPUS
                 </span>
                 <span className="text-[var(--color-coffee-umber)]/50 text-xs">·</span>
                 <span className="text-xs text-[var(--color-coffee-umber)] font-extrabold">
@@ -131,7 +82,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             </div>
           </div>
 
-          {/* 2. Visual Novel Dialogue Area */}
+          {/* 2. Visual Novel Dialogue Area (Narrative) */}
           <div className="flex items-center gap-5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-5 relative">
             {/* Character Avatar Portrait */}
             <div className="relative shrink-0">
@@ -164,68 +115,176 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
             <MessageSquareQuote size={26} className="text-[var(--color-coffee-umber)]/25 absolute top-4 right-4 pointer-events-none" />
           </div>
 
-          {/* 3. Decision Choices (Two Flat Cards) */}
-          <div className="grid grid-cols-2 gap-4 pt-1">
-            {/* OPSI A */}
+          {/* 3. Decision Choices (Two Stylized Notebook Memo Cards) */}
+          <div className="grid grid-cols-2 gap-5 pt-1">
+            {/* OPSI A - Warm Amber Coffee Tone with Tape & Clip */}
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              onClick={() => handleApplyChoice(event.choiceA)}
-              className="cursor-pointer group flex flex-col"
+              whileHover={{ scale: 1.015, y: -2 }}
+              whileTap={{ scale: 0.985 }}
+              onClick={() => handleChoiceClick('A', event.choiceA)}
+              className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-1 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] font-black text-xs uppercase tracking-wider">
-                      OPSI A
-                    </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
-                      Pilihan Tindakan
-                    </span>
-                  </div>
-                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
-                    {event.choiceA.label || event.choiceA.text}
-                  </h4>
+              <div
+                className={`h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm ${
+                  isSelectedA
+                    ? 'border-[var(--color-accent-amber)] bg-[#FFF9F0] ring-2 ring-[var(--color-accent-amber)] shadow-md -translate-y-1'
+                    : 'border-[var(--color-accent-amber)]/40 hover:border-[var(--color-accent-amber)] bg-[#FAF4EA]'
+                }`}
+              >
+                {/* Visual Accessory: Top Washi Tape (Amber Tan) */}
+                <div className="absolute top-0 left-6 w-24 h-3 bg-[#E4C59E]/75 border-b border-[#CFA877]/60 rotate-[-1deg] rounded-b pointer-events-none" />
+
+                {/* Visual Accessory: Metallic Paperclip Top Right */}
+                <div className="absolute -top-1.5 right-6 z-20 text-[var(--color-accent-amber)] pointer-events-none drop-shadow-sm rotate-[12deg]">
+                  <Paperclip size={24} className="stroke-[2.5]" />
                 </div>
 
-                <div>
-                  {renderDeltaBadges(event.choiceA)}
-                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                    <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
+                {/* Translucent Watermark Letter A */}
+                <span
+                  className={`absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 transition-opacity ${
+                    isSelectedA ? 'text-[var(--color-accent-amber)]/[0.22]' : 'text-[var(--color-accent-amber)]/[0.12]'
+                  }`}
+                >
+                  A
+                </span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-accent-amber)]/25 pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 transition-transform ${
+                          isSelectedA ? 'bg-[var(--color-accent-amber)] scale-125' : 'bg-[var(--color-accent-amber)]/70'
+                        }`}
+                      />
+                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                        {event.choiceA.label || event.choiceA.text}
+                      </h3>
+                    </div>
                   </div>
+
+                  {event.choiceA.thought && (
+                    <div
+                      className={`p-4 rounded-xl border transition-colors shadow-inner ${
+                        isSelectedA
+                          ? 'bg-[#FBEEDC] border-[var(--color-accent-amber)]/35'
+                          : 'bg-[#F3E8D7]/80 border-[var(--color-accent-amber)]/20'
+                      }`}
+                    >
+                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
+                        "{event.choiceA.thought}"
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Footer Action Bar with Confirmation State */}
+                <div
+                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-xs font-black transition-colors ${
+                    isSelectedA
+                      ? 'border-[var(--color-accent-amber)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-accent-amber)]/15 -mx-5 -mb-5 px-5 py-3'
+                      : 'border-[var(--color-accent-amber)]/25 text-[var(--color-accent-amber)] group-hover:text-[var(--color-coffee-dark)]'
+                  }`}
+                >
+                  {isSelectedA ? (
+                    <>
+                      <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
+                        <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent-amber)] animate-pulse" />
+                        KLIK SEKALI LAGI UNTUK MEMASTIKAN
+                      </span>
+                      <CheckCircle2 size={18} className="text-[var(--color-accent-amber)]" />
+                    </>
+                  ) : (
+                    <>
+                      <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
+                      <CheckCircle2 size={16} />
+                    </>
+                  )}
                 </div>
               </div>
             </motion.div>
 
-            {/* OPSI B */}
+            {/* OPSI B - Slate Academic Tan Tone with Pushpin */}
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              onClick={() => handleApplyChoice(event.choiceB)}
-              className="cursor-pointer group flex flex-col"
+              whileHover={{ scale: 1.015, y: -2 }}
+              whileTap={{ scale: 0.985 }}
+              onClick={() => handleChoiceClick('B', event.choiceB)}
+              className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-1 rounded bg-[var(--color-energy)] text-white font-black text-xs uppercase tracking-wider">
-                      OPSI B
-                    </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
-                      Pilihan Tindakan
-                    </span>
-                  </div>
-                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
-                    {event.choiceB.label || event.choiceB.text}
-                  </h4>
+              <div
+                className={`h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm ${
+                  isSelectedB
+                    ? 'border-[var(--color-coffee-roast)] bg-[#FAF5EE] ring-2 ring-[var(--color-coffee-roast)] shadow-md -translate-y-1'
+                    : 'border-[var(--color-coffee-roast)]/35 hover:border-[var(--color-coffee-roast)] bg-[#F5EFE7]'
+                }`}
+              >
+                {/* Visual Accessory: Top Washi Tape (Cedar Kraft) */}
+                <div className="absolute top-0 left-6 w-24 h-3 bg-[#D9C7B5]/85 border-b border-[#B8A28E]/60 rotate-[1deg] rounded-b pointer-events-none" />
+
+                {/* Visual Accessory: Pushpin Top Right */}
+                <div className="absolute top-1.5 right-6 z-20 text-[var(--color-leather-cedar)] pointer-events-none drop-shadow-sm rotate-[-15deg]">
+                  <Pin size={20} className="fill-[var(--color-leather-cedar)]" />
                 </div>
 
-                <div>
-                  {renderDeltaBadges(event.choiceB)}
-                  <div className="relative overflow-hidden mt-4 pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
-                    <span>PILIH OPSI INI</span>
-                    <CheckCircle2 size={16} />
+                {/* Translucent Watermark Letter B */}
+                <span
+                  className={`absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 transition-opacity ${
+                    isSelectedB ? 'text-[var(--color-coffee-umber)]/[0.22]' : 'text-[var(--color-coffee-umber)]/[0.12]'
+                  }`}
+                >
+                  B
+                </span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-roast)]/20 pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 transition-transform ${
+                          isSelectedB ? 'bg-[var(--color-coffee-roast)] scale-125' : 'bg-[var(--color-coffee-roast)]/70'
+                        }`}
+                      />
+                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                        {event.choiceB.label || event.choiceB.text}
+                      </h3>
+                    </div>
                   </div>
+
+                  {event.choiceB.thought && (
+                    <div
+                      className={`p-4 rounded-xl border transition-colors shadow-inner ${
+                        isSelectedB
+                          ? 'bg-[#EFE4D7] border-[var(--color-coffee-roast)]/30'
+                          : 'bg-[#E8DDD0]/80 border-[var(--color-coffee-roast)]/15'
+                      }`}
+                    >
+                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
+                        "{event.choiceB.thought}"
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Footer Action Bar with Confirmation State */}
+                <div
+                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-xs font-black transition-colors ${
+                    isSelectedB
+                      ? 'border-[var(--color-coffee-roast)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-coffee-roast)]/15 -mx-5 -mb-5 px-5 py-3'
+                      : 'border-[var(--color-coffee-roast)]/20 text-[var(--color-coffee-roast)] group-hover:text-[var(--color-leather-cedar)]'
+                  }`}
+                >
+                  {isSelectedB ? (
+                    <>
+                      <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
+                        <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-coffee-roast)] animate-pulse" />
+                        KLIK SEKALI LAGI UNTUK MEMASTIKAN
+                      </span>
+                      <CheckCircle2 size={18} className="text-[var(--color-coffee-roast)]" />
+                    </>
+                  ) : (
+                    <>
+                      <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
+                      <CheckCircle2 size={16} />
+                    </>
+                  )}
                 </div>
               </div>
             </motion.div>

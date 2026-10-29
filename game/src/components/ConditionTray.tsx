@@ -89,6 +89,34 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     icon: Sparkles,
     colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
   },
+  debuff_doomscrolling: {
+    title: 'Doomscrolling',
+    desc: 'Terdistraksi linimasa medsos: Efektivitas pemahaman belajar berkurang 20%.',
+    type: 'DEBUFF',
+    icon: AlertTriangle,
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
+  debuff_late_hangout: {
+    title: 'Begadang Nongkrong',
+    desc: 'Kurang tidur karena nongkrong larut malam: Konsumsi energi kartu belajar menjadi 2x lipat.',
+    type: 'DEBUFF',
+    icon: Moon,
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
+  debuff_binge_watch: {
+    title: 'Lelah Maraton Serial',
+    desc: 'Mata lelah sehabis nonton maraton: Konsumsi energi kartu belajar bertambah +1.',
+    type: 'DEBUFF',
+    icon: AlertTriangle,
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
+  debuff_food_coma: {
+    title: 'Food Coma (Kekenyangan)',
+    desc: 'Kantuk berat sehabis makan banyak: Efisiensi progres belajar turun 15%.',
+    type: 'DEBUFF',
+    icon: Snowflake,
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
 };
 
 export const ConditionTray: React.FC<ConditionTrayProps> = ({

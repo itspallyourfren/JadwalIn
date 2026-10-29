@@ -352,6 +352,7 @@ export type EventTargetScope =
 
 export type CampusEventChoice = {
   label: string
+  thought?: string
   text?: string
   energy: number
   joy: number

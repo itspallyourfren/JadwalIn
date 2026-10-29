@@ -66,6 +66,7 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.35
   if (hasBuff('buff_premortem')) bonusMult += 0.5
+  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
   if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / doubles base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
@@ -97,11 +98,14 @@ export const calculateTechniqueEffect = (
     }
   }
   if (hasBuff('buff_novel_reading')) extraUnderstanding = Math.round(extraUnderstanding * 1.1)
+  if (hasBuff('debuff_doomscrolling') && extraUnderstanding > 0) extraUnderstanding = Math.round(extraUnderstanding * 0.8)
   if (hasBuff('buff_premortem')) extraUnderstanding = Math.round(extraUnderstanding * 1.5)
 
   // Energy modification
   let energyCost = tek.energy
   if (run.characterId === 'CHR-01' && run.phase === 'Malam') energyCost -= 1
+  if (hasBuff('debuff_binge_watch') && energyCost < 0) energyCost -= 1
+  if (hasBuff('debuff_late_hangout') && energyCost < 0) energyCost = energyCost * 2
   if (hasBuff('theZone') && energyCost < 0) energyCost += 1
   if (run.characterId === 'CHR-06' && hasBuff('theZone') && energyCost < 0) energyCost += 2
   if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1

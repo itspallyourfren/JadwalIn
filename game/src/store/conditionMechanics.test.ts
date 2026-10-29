@@ -4,6 +4,7 @@ import { useGameStore } from './useGameStore'
 import { applyRestToRun } from './gameTurn'
 import { rollGrade } from '../engine/grade'
 import { createRng } from '../engine/rng'
+import { calculateTechniqueEffect } from '../engine/technique'
 
 describe('Condition Mechanics & Special Rules', () => {
   beforeEach(() => {
@@ -62,7 +63,7 @@ describe('Condition Mechanics & Special Rules', () => {
   })
 
   it('Task Freeze: halves Joy recovery from rest and persists until Joy >= 3', () => {
-    useGameStore.getState().initRun('CHR-01', 1234)
+    useGameStore.getState().initRun('CHR-01', 10)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
@@ -73,6 +74,24 @@ describe('Condition Mechanics & Special Rules', () => {
     const run = useGameStore.getState().currentRun!
     const { nextRun } = applyRestToRun(run)
     expect(nextRun.stats.joy).toBeGreaterThanOrEqual(1)
+  })
+
+  it('Negative Rests (IST_09..IST_11): apply debuff_binge_watch (+1 energy cost) and debuff_food_coma (-15% progress) properly', () => {
+    useGameStore.getState().initRun('CHR-01', 42)
+    const run = useGameStore.getState().currentRun!
+    const baseRes = calculateTechniqueEffect(run, 'TEK_01', run.selectedTaskId, () => 0.5)
+    expect(baseRes.energyCost).toBe(-3)
+
+    const runWithDebuffs = {
+      ...run,
+      activeConditions: [
+        { key: 'debuff_binge_watch', name: 'Binge Watch', durationTurns: 2 },
+        { key: 'debuff_food_coma', name: 'Food Coma', durationTurns: 2 },
+      ],
+    }
+    const debuffRes = calculateTechniqueEffect(runWithDebuffs, 'TEK_01', run.selectedTaskId, () => 0.5)
+    expect(debuffRes.energyCost).toBe(-4) // -3 - 1 = -4
+    expect(debuffRes.progressGain).toBeLessThan(baseRes.progressGain)
   })
 
   it('Over-Cap Mastery: 120% understanding guarantees fix grade A', () => {

@@ -11,9 +11,9 @@
     "initialStress": 0,
     "traitName": "Social Butterfly",
     "finalProjectSpawn": "Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang]",
-    "positiveTrait": "Aksi Istirahat berupa 'Nongkrong' atau 'Nongkrong Kemaleman' memberikan bonus PLUS 2 JOY dan PLUS 7 POIN PEMAHAMAN acak.",
-    "negativeTrait": "Konsumsi ENERGI bertambah PLUS 1 saat memainkan kartu Teknik apapun di babak Malam.",
-    "description": "Mahasiswa humas yang mudah bergaul. Mendapatkan tambahan Joy dan Poin Pemahaman dari nongkrong bareng teman, namun lebih cepat lelah saat belajar di babak malam."
+    "positiveTrait": "Aksi istirahat sosial (Nongkrong/Mabar) atau babak Sore memberikan bonus PLUS 2 JOY dan PLUS 5 POIN PEMAHAMAN acak.",
+    "negativeTrait": "Konsumsi ENERGI bertambah PLUS 1 saat memainkan kartu teknik belajar soliter di babak Malam.",
+    "description": "Mahasiswa humas yang mudah bergaul. Mendapatkan tambahan Joy dan Poin Pemahaman dari interaksi pertemanan saat istirahat, namun lebih cepat lelah saat belajar mandiri di malam hari."
   },
   {
     "id": "CHR-02",
@@ -27,9 +27,9 @@
     "initialStress": 1,
     "traitName": "Nocturnal Muse",
     "finalProjectSpawn": "Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter]",
-    "positiveTrait": "Babak Malam melipatgandakan Pemahaman dan Progres tugas 1.75x (Night Surge). Memiliki peluang 15% memicu buff 'In A Mood' (+15% Pemahaman & Progres, maks 1x per cycle).",
-    "negativeTrait": "Babak Pagi kartu tangan berkurang 1 (sisa 2) dan pemulihan Energi istirahat Pagi berkurang 50%. Poin Pemahaman di babak Siang berkurang 10%.",
-    "description": "Mahasiswa sastra kontemplatif yang produktivitas puncaknya menyala di malam hari dan saat suasana hatinya pas, namun lesu dan terbatas pilihannya di babak pagi serta siang."
+    "positiveTrait": "Seluruh perolehan POIN PEMAHAMAN dan PROGRES PENGERJAAN pada babak Malam berlipat ganda 1.5x (Night Surge).",
+    "negativeTrait": "Pada babak Pagi, opsi kartu tangan (Hand) berkurang MINUS 1 dan pemulihan ENERGI saat istirahat Pagi berkurang MINUS 50%.",
+    "description": "Mahasiswa sastra kontemplatif yang produktivitas puncaknya menyala di malam hari. Mendapatkan tambahan pemahaman dan progres pengerjaan pada babak Malam, namun mengalami kelelahan dan keterbatasan pilihan aksi di babak Pagi."
   },
   {
     "id": "CHR-03",
@@ -43,9 +43,9 @@
     "initialStress": 3,
     "traitName": "Perfectionist Touch",
     "finalProjectSpawn": "Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana]",
-    "positiveTrait": "Batas maksimal Progres tugas dapat melampaui hingga 120% (overcap). Tugas yang diselesaikan mencapai 120% mendapat jaminan nilai A mutlak.",
-    "negativeTrait": "STRES bertambah PLUS 1 tiap main kartu Teknik dengan progres dasar di atas 10 (11 ke atas). Progres pengerjaan Tugas Akhir berkurang 5%.",
-    "description": "Desainer perfeksionis yang menuntut estetika sempurna. Mampu melampaui batas progres maksimal tugas hingga 120% demi jaminan nilai A, namun tertekan saat harus mengerjakan cicilan tugas besar dan lebih lambat menggarap skripsi."
+    "positiveTrait": "Batas maksimal PROGRES PENGERJAAN tugas dapat melampaui 100% hingga 120% dari seharusnya; kelebihan progres meningkatkan skor kelulusan dan memberi PLUS 1 Reroll ekstra.",
+    "negativeTrait": "STRES bertambah PLUS 1 jika memainkan kartu dengan PROGRES PENGERJAAN di bawah 10 poin, serta tidak dapat menggunakan instan-selesai 'The 85% Rule'.",
+    "description": "Desainer perfeksionis yang menuntut estetika sempurna. Mampu melampaui batas progres maksimal tugas untuk mendongkrak skor akhir, namun mudah tertekan jika hasil cicilan tugas minim dan enggan mengambil jalan pintas."
   },
   {
     "id": "CHR-04",
@@ -59,9 +59,9 @@
     "initialStress": 1,
     "traitName": "Pragmatic Hustler",
     "finalProjectSpawn": "Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana]",
-    "positiveTrait": "Memulai dengan 8 kartu deck (termasuk starter eksklusif 'Side Hustle'). Tiap memainkan Side Hustle memicu roll acak (0.5% Joki Tugas non-TA langsung nilai A-, atau +3⚡/+3 Joy/-3 Stres/+6 Pemahaman/+10 Progres).",
-    "negativeTrait": "Jika tidak melakukan aksi istirahat sama sekali dalam 1 cycle penuh (4 babak), ENERGI berkurang 2 di pagi hari cycle berikutnya.",
-    "description": "Mahasiswa manajemen ambisius dengan mentalitas hustler. Memiliki opsi kartu sampingan produktif serta peluang joki tugas, namun tubuhnya drop jika memaksakan diri bekerja terus tanpa jeda istirahat dalam 1 hari."
+    "positiveTrait": "Memperoleh PLUS 1 slot pilihan kartu playable (menjadi 4 kartu) di babak Pagi; memiliki kartu eksklusif 'Side Hustle'; akumulasi STRES deadline berkurang MINUS 50%.",
+    "negativeTrait": "Penalti MINUS 2 pemulihan ENERGI saat istirahat spontan; wajib menyisihkan minimal 1 babak istirahat terencana per 2 Cycle agar tidak terkena debuff ENERGI.",
+    "description": "Mahasiswa manajemen ambisius dengan kalkulasi efisiensi bisnis. Memiliki lebih banyak pilihan aksi serta tenang menghadapi deadline, namun pemulihan energinya rapuh jika tidak menyisihkan jadwal istirahat terencana."
   },
   {
     "id": "CHR-05",
@@ -75,9 +75,9 @@
     "initialStress": 0,
     "traitName": "Reflective Learner",
     "finalProjectSpawn": "Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang]",
-    "positiveTrait": "Poin Pemahaman dari semua aksi Istirahat berwawasan naik +150% (2.5x). Seluruh aksi Istirahat memberikan bonus tambahan PLUS 2 ENERGI.",
-    "negativeTrait": "Kartu Teknik dengan progres pengerjaan tanpa poin pemahaman mendapatkan pengurangan progres pengerjaan sebesar 15%.",
-    "description": "Calon pendidik yang memadukan istirahat dan penyerapan konsep. Sangat cepat pulih dan memahami materi lewat istirahat berkualitas, namun kurang efektif saat dipaksa mengebut tugas murni tanpa pemahaman konsep."
+    "positiveTrait": "Perolehan POIN PEMAHAMAN dari seluruh kartu aksi Istirahat mendapatkan bonus PLUS 25%; pemulihan JOY saat istirahat bertambah PLUS 1.",
+    "negativeTrait": "Kecepatan pengerjaan tugas (PROGRES PENGERJAAN dasar) pada kartu teknik murni tanpa elemen pemahaman berkurang MINUS 10%.",
+    "description": "Calon pendidik yang mengedepankan pemahaman kognitif matang. Mendapatkan tambahan pemahaman saat waktu istirahat, namun membutuhkan waktu adaptasi lebih lama saat mengebut tugas teknis tanpa fondasi konsep."
   },
   {
     "id": "CHR-06",
@@ -91,8 +91,8 @@
     "initialStress": 2,
     "traitName": "Deep Architect",
     "finalProjectSpawn": "Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter]",
-    "positiveTrait": "Saat buff 'The Zone' aktif, efisiensi Progres tugas melonjak PLUS 30% dan diskon konsumsi ENERGI bertambah MINUS 2⚡.",
-    "negativeTrait": "Istirahat 'Nongkrong' memberi -1 Energi (bukan +5). Istirahat 'Tidur Kebablasan' memberi +3 Joy (bukan -3). Semua progres tugas skala Kecil bertambah +10%.",
-    "description": "Mahasiswa informatika bertipe arsitek analitikal. Mampu mencapai puncak produktivitas saat memasuki The Zone, benci nongkrong basa-basi, namun menikmati tidur lelap dan sangat cepat melibas tugas-tugas kecil."
+    "positiveTrait": "Mendapatkan pasif PLUS 10% POIN PEMAHAMAN pada aktivitas soliter. Saat buff 'The Zone' aktif, efisiensi PROGRES PENGERJAAN melonjak PLUS 20% dan diskon MINUS 1 biaya ENERGI.",
+    "negativeTrait": "Aktivitas istirahat sosial di babak Siang/Sore menguras ENERGI 2x lebih cepat (Social Battery Low). PROGRES PENGERJAAN dasar tugas non-analitikal melambat MINUS 7.5%.",
+    "description": "Mahasiswa informatika bertipe analis mendalam. Mendapatkan tambahan pemahaman dan lonjakan progres saat fokus mandiri, namun energinya sangat cepat terkuras jika dipaksa berinteraksi di siang hari."
   }
 ]

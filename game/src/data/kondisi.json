@@ -2,7 +2,7 @@
   {
     "name": "The Zone",
     "type": "Buff",
-    "description": "Terpicu dan aktif selama stat Joy bernilai 9 atau lebih. Jika Joy turun ke bawah 9 (misal ke 8), efek The Zone langsung nonaktif.",
+    "description": "Terpicu jika stat Joy lebih dari sama dengan 8 dan Stres kurang dari sama dengan 3 di akhir babak sebelumnya. Bertahan selama 2 babak berturut-turut.",
     "effect": "Setiap kartu aksi belajar/nugas memberikan bonus PROGRES PENGERJAAN Plus 4 poin per babak. Biaya konsumsi Energi berkurang 1 poin per aksi."
   },
   {
@@ -26,8 +26,8 @@
   {
     "name": "Burnout Kronis",
     "type": "Debuff",
-    "description": "Terpicu jika Stres mencapai angka 10 selama babak berjalan.",
-    "effect": "Jika Stres bertahan di angka 10 selama 3 babak berturut-turut, kamu akan mengalami Tumbang Total (Burnout) dan terpaksa berhenti kuliah (Drop Out)."
+    "description": "Terpicu jika Stres mencapai lebih dari sama dengan 10 selama 2 babak berturut-turut. Bertahan hingga Stres turun ke bawah 6.",
+    "effect": "Batas maksimal Energi terkunci di angka 5. Peluang 40% aksi nugas gagal total (Tidak memberikan efek apa-apa) dan memicu istirahat paksa selama 1 babak."
   },
   {
     "name": "Sleep Debt",
@@ -69,6 +69,6 @@
     "name": "Mastery Sempurna (Over-Cap Mastery)",
     "type": "Buff",
     "description": "Terpicu jika Poin Pemahaman mata kuliah mencapai 101% - 120% (Shared Course Pool). Bertahan sepanjang semester.",
-    "effect": "Poin 101% - 119% memberikan jaminan opsi nilai A- (25%) dan A (75%). Poin 120% menjamin fix nilai A mutlak."
+    "effect": "Jaminan 100% meraih predikat unggul (A- 25%, A 75%) saat tugas dievaluasi, serta memperkuat skor akhir run untuk gelar Cum Laude."
   }
 ]

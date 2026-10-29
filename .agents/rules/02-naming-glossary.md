@@ -15,7 +15,7 @@ Sinonim dilarang: satu konsep = satu nama. (mis. jangan campur `understanding` /
 | Karakter | `CharacterId` | `CHR-0n` (strip) | `CHR-01` … `CHR-06` |
 | Tugas_Karakter | `TaskId` | `TSK-cctt` (strip) | `TSK-0101` |
 | Teknik (kartu) | `TechniqueId` | `TEK_nn` (underscore) | `TEK_01` |
-| Istirahat | `RestId` | `IST_nn` | `IST_01` |
+| Istirahat | `RestId` | `IST_nn` | `IST_01` … `IST_12` |
 | Aksi_Dasar | `ActionId` | `ACT_nn` | `ACT_01` Belajar, `ACT_02` Istirahat |
 | Event_Kampus | `EventId` | `EVT_nn` | `EVT_01` |
 | Ending | `EndingId` | `END_nn` | `END_01` … |

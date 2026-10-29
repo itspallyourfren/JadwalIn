@@ -194,6 +194,10 @@ export const applyTechniqueToRun = (
     ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'],
     ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
     ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'],
+    ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
+    ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'],
+    ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
+    ['debuff_food_coma', 'Food Coma: Efisiensi progres pengerjaan turun -15%'],
   ]
   for (const [k, msg] of condFlags) {
     if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
@@ -277,6 +281,10 @@ export const applyRestToRun = (
     if (deltaEnergy > 0) deltaEnergy = Math.round(deltaEnergy * 1.5)
     if (deltaStress < 0) deltaStress = Math.round(deltaStress * 1.5)
   }
+  const hasActiveTasks = run.activeTasks.some((t) => t.status === 'ACTIVE')
+  if (roll.rest.id === 'IST_09' && hasActiveTasks) {
+    deltaStress += 1
+  }
   if (run.stats.stress >= 8 && deltaStress > -2) {
     deltaStress = -2
   }
@@ -356,6 +364,30 @@ export const applyRestToRun = (
     if (idx >= 0) restConditions[idx] = novelCond
     else restConditions.push(novelCond)
   }
+  if (roll.rest.id === 'IST_05') {
+    const idx = restConditions.findIndex((c) => c.key === 'debuff_doomscrolling')
+    const cond = { key: 'debuff_doomscrolling', name: 'Doomscrolling (-20% Paham)', durationTurns: 3 }
+    if (idx >= 0) restConditions[idx] = cond
+    else restConditions.push(cond)
+  }
+  if (roll.rest.id === 'IST_07') {
+    const idx = restConditions.findIndex((c) => c.key === 'debuff_late_hangout')
+    const cond = { key: 'debuff_late_hangout', name: 'Nongkrong Kemaleman (Biaya Energi 2x)', durationTurns: 2 }
+    if (idx >= 0) restConditions[idx] = cond
+    else restConditions.push(cond)
+  }
+  if (roll.rest.id === 'IST_10') {
+    const idx = restConditions.findIndex((c) => c.key === 'debuff_binge_watch')
+    const cond = { key: 'debuff_binge_watch', name: 'Binge Watch (Biaya Energi +1)', durationTurns: 2 }
+    if (idx >= 0) restConditions[idx] = cond
+    else restConditions.push(cond)
+  }
+  if (roll.rest.id === 'IST_11') {
+    const idx = restConditions.findIndex((c) => c.key === 'debuff_food_coma')
+    const cond = { key: 'debuff_food_coma', name: 'Food Coma (-15% Progres)', durationTurns: 2 }
+    if (idx >= 0) restConditions[idx] = cond
+    else restConditions.push(cond)
+  }
   if (nextJoy < 9) restConditions = restConditions.filter((c) => c.key !== 'theZone')
   else if (!restConditions.some((c) => c.key === 'theZone')) restConditions.push({ key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 })
   const urgentTasksCount = run.activeTasks.filter((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4).length
@@ -373,6 +405,12 @@ export const applyRestToRun = (
   if (isDeepSleep) specialEffects.push('Tidur Nyenyak: Efek pemulihan dikalikan 1.5x lipat')
   if (roll.rest.id === 'IST_02' && run.phase === 'Malam') specialEffects.push('+ Kondisi: Tidur Nyenyak (Pemulihan 1.5x selama 5 babak)')
   if (roll.rest.id === 'IST_08') specialEffects.push('+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)')
+  if (roll.rest.id === 'IST_05') specialEffects.push('Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak')
+  if (roll.rest.id === 'IST_07') specialEffects.push('Nongkrong Kemaleman: Konsumsi energi aksi belajar babak berikutnya jadi 2x lipat')
+  if (roll.rest.id === 'IST_09' && hasActiveTasks) specialEffects.push('Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra')
+  if (roll.rest.id === 'IST_10') specialEffects.push('Binge Watch Maraton: Konsumsi energi aksi belajar babak berikutnya bertambah +1⚡')
+  if (roll.rest.id === 'IST_11') specialEffects.push('Food Coma: Kantuk berat menurunkan efisiensi progres belajar babak berikutnya -15%')
+  if (roll.rest.id === 'IST_12') specialEffects.push('Prokrastinasi Produktif: Energi habis terkuras untuk beres-beres kamar')
   if (roll.tookSleepRest) specialEffects.push('Tidur Cukup: Terhindar dari penalti Begadang saat malam')
   if (roll.skipNextPhase) specialEffects.push('Tidur Pulas: Melewati 1 babak berikutnya')
   if (run.characterId === 'CHR-05') specialEffects.push('Fokus Akademik Divan: Istirahat memberi +2 Energi dan +150% efisiensi pemahaman')

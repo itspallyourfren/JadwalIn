@@ -75,6 +75,7 @@ type EndingCategory = 'Victory' | 'Defeat'
 type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
 type AmbiencePreset = 'Lo-Fi Cozy Study' | 'Kafe Kampus Ramai' | 'Hujan & Perpustakaan' | 'Hening Malam Kamar Kos'
 type ProcrastinationArchetypeId = 'ARCH_STRATEGIC' | 'ARCH_HESITANT' | 'ARCH_DEADLINER' | 'ARCH_SWAPPER'
+type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'kaget_lucu' | 'menjelaskan' | 'berpikir' | 'marah' | 'marah_serius' | 'malu' | 'ketawa' | 'percaya_diri' | 'ngantuk'
 ```
 
 Tipe Evaluasi & Telemetri (`src/data/types.ts`):

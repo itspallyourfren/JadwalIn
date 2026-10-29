@@ -117,11 +117,6 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
   const [inlineRestoreCode, setInlineRestoreCode] = useState('');
   const [inlineRestoreErr, setInlineRestoreErr] = useState('');
 
-  const activeCommitmentCard = useMemo(() => {
-    const targetId = hoveredCommitmentCardId ?? committedCards[0] ?? CURATED_COMMITMENT_CARDS[0].id;
-    return allTeknik.find((t) => t.id === targetId);
-  }, [hoveredCommitmentCardId, committedCards, allTeknik]);
-
   useEffect(() => {
     if (runNumber === 1) {
       saveRunCommitmentPlan(effectiveGroupCode, {
@@ -361,53 +356,104 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
               })}
             </div>
 
-            {/* Detail Kartu yang di-hover / aktif */}
-            {activeCommitmentCard && (
-              <div className="p-3.5 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl flex items-center gap-3.5">
-                <div className="w-16 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs">
-                  <img
-                    src={getCardAsset(activeCommitmentCard.id)}
-                    alt={activeCommitmentCard.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="flex-1 min-w-0 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <h5 className="font-black text-sm text-[#3D2614] truncate">
-                      {activeCommitmentCard.name}
-                    </h5>
-                    <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
-                      {CURATED_COMMITMENT_CARDS.find((c) => c.id === activeCommitmentCard.id)?.tag ?? 'Teknik'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#2B180D] font-bold line-clamp-2 leading-snug">
-                    {activeCommitmentCard.specialEffect || activeCommitmentCard.description}
-                  </p>
-                  <div className="flex items-center gap-2.5 text-[10px] font-black text-[#6F5643]">
-                    <span>⚡ Energi: {activeCommitmentCard.energy}</span>
-                    <span>💥 Stres: {activeCommitmentCard.stress > 0 ? `+${activeCommitmentCard.stress}` : activeCommitmentCard.stress}</span>
-                    <span>📈 Progres: +{activeCommitmentCard.progress}</span>
-                  </div>
-                </div>
+            {/* 3 Kartu Komitmen Terpilih (Detail Strategi Terbuka) */}
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase text-[#5C3D28] tracking-wider">
+                  3 KARTU KOMITMEN STRATEGI TERPILIH ({committedCards.length}/3):
+                </span>
+                <span className="text-[11px] font-bold text-[#8C6D53]">
+                  {committedCards.length === 3 ? '✓ Kuota 3 kartu lengkap' : `Pilih ${3 - committedCards.length} kartu lagi`}
+                </span>
               </div>
-            )}
 
-            {/* Chips 3 Kartu Terpilih */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase text-[#5C3D28] shrink-0">
-                Pilihan ({committedCards.length}/3):
-              </span>
-              <div className="flex items-center gap-1.5 flex-1 flex-wrap">
-                {committedCards.map((cid) => {
-                  const card = allTeknik.find((t) => t.id === cid);
+              <div className="space-y-2">
+                {[0, 1, 2].map((idx) => {
+                  const cid = committedCards[idx];
+                  const isHoverSlot =
+                    !cid &&
+                    hoveredCommitmentCardId &&
+                    !committedCards.includes(hoveredCommitmentCardId) &&
+                    idx === committedCards.length;
+                  const displayId = cid || (isHoverSlot ? hoveredCommitmentCardId : null);
+                  const card = displayId ? allTeknik.find((t) => t.id === displayId) : null;
+                  const tag = displayId
+                    ? CURATED_COMMITMENT_CARDS.find((c) => c.id === displayId)?.tag ?? 'Teknik'
+                    : '';
+
+                  if (card && displayId) {
+                    const isPreview = !cid;
+                    return (
+                      <div
+                        key={displayId + idx}
+                        className={`p-2.5 rounded-xl border-2 flex items-center gap-3 transition-all ${
+                          isPreview
+                            ? 'bg-[#FEF3C7]/60 border-dashed border-[#B45309]'
+                            : 'bg-[#F5EFE6] border-[#D4C3A3] shadow-2xs'
+                        }`}
+                      >
+                        <div className="w-14 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs">
+                          <img
+                            src={getCardAsset(card.id)}
+                            alt={card.name}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0 space-y-0.5">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black">
+                                #{idx + 1}
+                              </span>
+                              <h5 className="font-black text-sm text-[#3D2614] truncate">
+                                {card.name}
+                              </h5>
+                              <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
+                                {tag}
+                              </span>
+                            </div>
+                            {isPreview ? (
+                              <span className="text-[10px] font-black text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
+                                Klik untuk Memilih
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleCommitCard(card.id)}
+                                className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] bg-[#FEE2E2] hover:bg-[#FCA5A5] px-2 py-0.5 rounded border border-[#FCA5A5] cursor-pointer transition-colors"
+                              >
+                                ✕ Batal
+                              </button>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#2B180D] font-bold line-clamp-2 leading-snug">
+                            {card.specialEffect || card.description}
+                          </p>
+                          <div className="flex items-center gap-2.5 text-[10px] font-black text-[#6F5643]">
+                            <span>⚡ Energi: {card.energy}</span>
+                            <span>💥 Stres: {card.stress > 0 ? `+${card.stress}` : card.stress}</span>
+                            <span>📈 Progres: +{card.progress}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
                   return (
-                    <span
-                      key={cid}
-                      className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#B45309] text-[#78350F] text-xs font-black flex items-center gap-1"
+                    <div
+                      key={idx}
+                      className="p-3 rounded-xl border-2 border-dashed border-[#D4C3A3] bg-[#FAF6EE]/50 flex items-center justify-between text-xs text-[#8C6D53] font-bold"
                     >
-                      <Check size={11} className="text-[#B45309]" />
-                      <span>{card?.name ?? cid}</span>
-                    </span>
+                      <div className="flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-[#EADBCE] text-[#6F5643] text-[10px] font-black flex items-center justify-center">
+                          {idx + 1}
+                        </span>
+                        <span>Slot Komitmen #{idx + 1}: Belum dipilih</span>
+                      </div>
+                      <span className="text-[11px] font-bold text-[#A38262]">
+                        Klik salah satu kartu di atas
+                      </span>
+                    </div>
                   );
                 })}
               </div>

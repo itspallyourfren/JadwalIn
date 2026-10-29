@@ -115,7 +115,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 isSelected
                   ? 'bg-[var(--color-paper-white)] border-[#B45309] shadow-md ring-2 ring-[#B45309]/25 translate-x-1'
                   : isReady
-                  ? 'bg-emerald-50 border-emerald-600 shadow-xs'
+                  ? isClutch
+                    ? 'bg-amber-50 border-amber-600 shadow-xs'
+                    : 'bg-emerald-50 border-emerald-600 shadow-xs'
                   : isTA
                   ? 'bg-[var(--color-paper-warm)] border-[var(--color-accent-amber)]/60 shadow-xs'
                   : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
@@ -126,13 +128,15 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 <div
                   className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
                     isReady
-                      ? 'bg-emerald-100 border-emerald-600 text-emerald-800'
+                      ? isClutch
+                        ? 'bg-amber-100 border-amber-600 text-amber-800'
+                        : 'bg-emerald-100 border-emerald-600 text-emerald-800'
                       : 'bg-[#FEF3C7] border-[#B45309] text-[#92400E]'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                      isReady ? 'bg-emerald-600' : 'bg-[#B45309]'
+                      isReady ? (isClutch ? 'bg-amber-600' : 'bg-emerald-600') : 'bg-[#B45309]'
                     }`}
                   />
                   <span>
@@ -145,32 +149,43 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
               )}
 
-              {/* Top Row: Scale Tag di Kiri, Status Selesai / Kumpul / Deadline & Unpin di Kanan */}
+              {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
+              {isReady && (
+                <motion.button
+                  whileHover={{ x: 4, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    soundManager.playCue('open');
+                    onTurnInClick?.(task);
+                  }}
+                  className={`absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen ${
+                    isClutch
+                      ? 'bg-amber-600 hover:bg-amber-500 text-white border-amber-400 shadow-amber-950/20'
+                      : 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20'
+                  }`}
+                  title={isClutch ? 'Aturan 85%: Kumpul Darurat Sekarang' : 'Target Tercapai! Kumpulkan Tugas Sekarang'}
+                >
+                  <Sparkles size={13} className="shrink-0 text-white" />
+                  <div className="flex flex-col items-start leading-none gap-0.5">
+                    <span className="text-[8px] font-bold tracking-wider uppercase opacity-85">
+                      {isClutch ? 'DARURAT 85%' : 'TARGET 100%'}
+                    </span>
+                    <span className="text-[10px] font-black tracking-wider uppercase flex items-center gap-1">
+                      <span>KUMPUL</span>
+                      <span className="text-[11px] leading-none">➔</span>
+                    </span>
+                  </div>
+                </motion.button>
+              )}
+
+              {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan (Lega & Tidak Terpotong) */}
               <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
-                  {isReady && !isSelected && (
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-black">
-                      {isClutch ? 'DARURAT 85%' : 'SELESAI'}
-                    </span>
-                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {isReady && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        soundManager.playCue('open');
-                        onTurnInClick?.(task);
-                      }}
-                      className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] uppercase rounded flex items-center gap-0.5 cursor-pointer transition-colors shrink-0"
-                      title={isClutch ? '85% Kumpul Darurat' : 'Kumpulkan tugas sekarang'}
-                    >
-                      <Sparkles size={11} />
-                      <span>KUMPUL</span>
-                    </button>
-                  )}
                   <span
                     title={`Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`}
                     className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-black shrink-0 ${

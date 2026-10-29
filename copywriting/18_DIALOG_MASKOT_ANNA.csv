@@ -1,0 +1,21 @@
+No,ID Elemen,Kategori Pemicu,Teks Dialog In-Game,Terjemahan (Bahasa Indonesia),Ekspresi Pose,Efek Manga (Fx),Catatan / Deskripsi Interaksi
+1,MM-ANNA-ID-1,Rotasi Santai / Klik,"Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.",,menyapa,sparkle,Sapaan pembuka utama ramah khas Duta Kampus
+2,MM-ANNA-SU,Rotasi Santai / Klik,"Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!","Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!",menyapa,sparkle,Sapaan hangat bahasa Sunda
+3,MM-ANNA-EN,Rotasi Santai / Klik,Welcome to campus! Ready to conquer this semester together? You can do this!,Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!,semangat,sparkle,Sapaan bahasa Inggris penyemangat
+4,MM-ANNA-JV,Rotasi Santai / Klik,Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.,Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.,default,note,Sapaan santun bahasa Jawa
+5,MM-ANNA-JA,Rotasi Santai / Klik,Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!,Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!,menyapa,sparkle,Sapaan ramah bahasa Jepang
+6,MM-ANNA-KO,Rotasi Santai / Klik,"Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!","Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!",semangat,note,Sapaan suportif bahasa Korea
+7,MM-ANNA-FR,Rotasi Santai / Klik,Bonjour! Bienvenue à l'université! Semoga harimu menyenangkan dan sangat produktif ya.,Halo! Selamat datang di universitas! Semoga harimu menyenangkan dan produktif.,menjelaskan,note,Sapaan elegan bahasa Prancis
+8,MM-ANNA-ES,Rotasi Santai / Klik,¡Hola! ¿Cómo estás? Selamat belajar dan raih mimpi terbaikmu di kampus ini!,Halo! Apa kabar? Selamat belajar dan raih mimpimu di kampus ini!,semangat,sparkle,Sapaan ceria bahasa Spanyol
+9,MM-ANNA-TIPS-1,Rotasi Santai / Klik,"Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!",,berpikir,sparkle,Tips psikologi Task Chunking
+10,MM-ANNA-COLEK,Rotasi Santai / Klik,Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!,,kaget,question,Ajakan interaktif memulai semester
+11,MM-ANNA-TIME-PAGI,Konteks Jam Pagi (05-11),Selamat pagi! Udah sarapan belum? Yuk kita cek jadwal kuliah hari ini bareng-bareng!,,default,sparkle,Pemicu otomatis jam 05:00 - 11:00
+12,MM-ANNA-TIME-MALAM,Konteks Jam Malam (22-05),"Udah larut malam nih... Jangan forsir belajarmu ya, istirahat cukup biar nggak kena Sleep Debt!",,berpikir,sweatdrop,Pemicu otomatis jam 22:00 - 05:00
+13,MM-ANNA-SAVE-ACTIVE,Konteks Save Aktif,Catatan semestermu di Hari ke-{cycle} masih menunggumu di meja belajar lho!,,default,note,Pemicu otomatis ada run aktif
+14,MM-ANNA-SPAM-1,Spam Klik Beruntun (3x),"A-aduh, geli tahu! Jangan dicolek terus-terusan dong!",,kaget,sweatdrop,Awal salah tingkah dicolek cepat
+15,MM-ANNA-SPAM-2,Spam Klik Beruntun (4x),"E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!",,kaget,exclamation,Protes tersipu
+16,MM-ANNA-SPAM-3,Spam Klik Beruntun (5x),Waaa! Nanti jadwal kuliah yang kubawa bisa berceceran!,,kaget,sweatdrop,Panik lucu
+17,MM-ANNA-SPAM-STOP-1,Spam Klik Lanjutan (6x+),"Hey, stop it! Aku beneran geli tahu! Berhenti colek-colek!",,kaget,exclamation,Menyuruh berhenti secara tegas lucu
+18,MM-ANNA-SPAM-STOP-2,Spam Klik Lanjutan (7x+),"Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!",,kaget,sweatdrop,Mengingatkan pemain untuk kembali fokus
+19,MM-ANNA-SPAM-STOP-3,Spam Klik Lanjutan (8x+),Heeey! Tanganku sampai tremor nih gara-gara kamu usilin terus!,,kaget,exclamation,Keluhan gemas terus dicolek
+20,MM-ANNA-SPAM-STOP-4,Spam Klik Lanjutan (9x+),Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!,,kaget,sweatdrop,Mogok bicara sebelum pemain diam

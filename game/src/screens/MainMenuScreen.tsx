@@ -160,6 +160,16 @@ const ANNA_DIALOGUES: MascotDialogue[] = [
   { id: 'colek-gemas', text: 'Eh? Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget', fx: 'question' },
 ];
 
+const ANNA_ANNOYED_LINES: { text: string; pose: AnnaPose; fx: MangaFx }[] = [
+  { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'kaget', fx: 'exclamation' },
+  { text: 'Waaa! Nanti jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'Hey, stop it! Aku beneran geli tahu! Berhenti colek-colek!', pose: 'kaget', fx: 'exclamation' },
+  { text: 'Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!', pose: 'kaget', fx: 'sweatdrop' },
+  { text: 'Heeey! Tanganku sampai tremor nih gara-gara kamu usilin terus!', pose: 'kaget', fx: 'exclamation' },
+  { text: 'Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!', pose: 'kaget', fx: 'sweatdrop' },
+];
+
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
@@ -190,6 +200,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const clickCountRef = useRef(0);
   const lastClickTimeRef = useRef(0);
+  const isAnnoyedRef = useRef(false);
 
   const hasActiveRun =
     currentRun &&
@@ -266,7 +277,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     };
   }, [hasActiveRun, currentRun?.cycle, scheduleNextIdleDialogue]);
 
-  // Click Handler dengan Reaksi Berjenjang / Spam Click Easter Egg (Ide 3)
+  // Click Handler dengan Reaksi Berjenjang / Spam Click Easter Egg & Annoyed Loop
   const handleMascotClick = () => {
     // 1. Kunci posisi: batalkan auto-idle agar Anna tidak bicara mandiri saat pemain berinteraksi
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
@@ -279,25 +290,23 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     setTimeout(() => setIsHopping(false), 380);
 
     const now = Date.now();
-    if (now - lastClickTimeRef.current < 550) {
+    const isRapid = now - lastClickTimeRef.current < 900;
+    lastClickTimeRef.current = now;
+
+    if (isRapid || isAnnoyedRef.current) {
       clickCountRef.current += 1;
     } else {
       clickCountRef.current = 1;
     }
-    lastClickTimeRef.current = now;
 
-    // Spam click 3x berturut-turut: Anna salah tingkah / flustered!
+    // Spam click >= 3x: Anna salah tingkah / kesal / suruh berhenti (Hey stop!)
     if (clickCountRef.current >= 3) {
-      clickCountRef.current = 0;
+      isAnnoyedRef.current = true;
       setIsFlustered(true);
-      setTimeout(() => setIsFlustered(false), 700);
+      setTimeout(() => setIsFlustered(false), 500);
 
-      const flusteredLines = [
-        { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget' as AnnaPose, fx: 'sweatdrop' as MangaFx },
-        { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'kaget' as AnnaPose, fx: 'exclamation' as MangaFx },
-        { text: 'Waaa! Nanti jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget' as AnnaPose, fx: 'sweatdrop' as MangaFx },
-      ];
-      const picked = flusteredLines[Math.floor(Math.random() * flusteredLines.length)];
+      const annoyedIdx = Math.min(clickCountRef.current - 3, ANNA_ANNOYED_LINES.length - 1);
+      const picked = ANNA_ANNOYED_LINES[annoyedIdx];
       setCustomDialogue({ text: picked.text, pose: picked.pose });
       setActiveMangaFx({
         type: picked.fx,
@@ -309,8 +318,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       setIsDialogueVisible(true);
       hideTimerRef.current = setTimeout(() => {
         setIsDialogueVisible(false);
+        isAnnoyedRef.current = false;
+        clickCountRef.current = 0;
         scheduleNextIdleDialogue();
-      }, 6000);
+      }, 5500);
       return;
     }
 

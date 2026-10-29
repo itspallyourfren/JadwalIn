@@ -157,5 +157,31 @@ describe('Ending & Return to Main Menu Flow', () => {
     expect(afterDrop.status).not.toBe('DROPPED')
     expect(afterDrop.status).toBe(taTask.status)
   })
+
+  it('stores Run 1 training baseline automatically and saves LK-01 commitment plan for Run 2 comparison', () => {
+    useGameStore.getState().setActiveTrainingSession({
+      code: 'JI-03-1',
+      groupCode: '03',
+      runNumber: 1,
+    })
+    useGameStore.getState().initRun('CHR-01', 7777)
+    expect(useGameStore.getState().currentRun?.trainingSession?.code).toBe('JI-03-1')
+
+    useGameStore.getState().resolveFinalRun()
+    const backup = useGameStore.getState().trainingArchive['03']
+    expect(backup).toBeDefined()
+    expect(backup.groupCode).toBe('03')
+    expect(backup.characterId).toBe('CHR-01')
+
+    useGameStore.getState().saveRunCommitmentPlan('03', {
+      focusDimension: 'initiation',
+      ifCondition: 'Tugas baru diterima dari dosen',
+      thenAction: 'Langsung kerjakan minimal 1 babak di hari yang sama',
+      committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
+    })
+
+    const updatedBackup = useGameStore.getState().trainingArchive['03']
+    expect(updatedBackup.plan?.committedCardIds).toEqual(['TEK_31', 'TEK_02', 'TEK_01'])
+  })
 })
 

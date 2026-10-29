@@ -1,4 +1,4 @@
-// src/components/MapsReflectionPanel.tsx - Cermin Regulasi Diri MAPS-15 & Telemetry Panel
+// src/components/MapsReflectionPanel.tsx - 3-Page Student Notebook MAPS-15 Reflection, LK-01 & LK-02 Panel
 import React, { useMemo, useState } from 'react';
 import {
   Compass,
@@ -9,17 +9,27 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-  Copy,
-  Check,
   ScrollText,
   Timer,
+  FileText,
+  Eye,
+  Target,
 } from 'lucide-react';
 import { ActionLogModal } from './ActionLogModal';
 import { soundManager } from './AudioPlayer';
+import { MapsCommitmentPage3 } from './MapsCommitmentPage3';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
-import type { ActiveRunState, Maps15Evaluation, RunSummary, TechniqueData, TechniqueId } from '../data/types';
+import type {
+  ActiveRunState,
+  Maps15Evaluation,
+  RunSummary,
+  TechniqueData,
+  TechniqueId,
+  TrainingRunBackup,
+} from '../data/types';
 import { evaluateMaps15, generateTelemetryCode } from '../engine/mapsReflection';
+import { useGameStore } from '../store/useGameStore';
 
 type MapsReflectionPanelProps = {
   currentRun: ActiveRunState;
@@ -28,21 +38,51 @@ type MapsReflectionPanelProps = {
 
 export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ currentRun, completedRuns }) => {
   const allTeknik = teknikJson as TechniqueData[];
-  const [groupCode, setGroupCode] = useState<string>('01');
-  const [copiedCode, setCopiedCode] = useState(false);
+  const trainingArchive = useGameStore((s) => s.trainingArchive);
+
+  const session = currentRun.trainingSession;
+  const [groupCode, setGroupCode] = useState<string>(session?.groupCode ?? '01');
+  const [activePage, setActivePage] = useState<1 | 2 | 3>(1);
+  const [showFacilitatorBox, setShowFacilitatorBox] = useState(false);
   const [isLogOpen, setIsLogOpen] = useState(false);
 
-  const evaluation: Maps15Evaluation = useMemo(() => {
-    return evaluateMaps15(currentRun);
-  }, [currentRun]);
+  const evaluation: Maps15Evaluation = useMemo(() => evaluateMaps15(currentRun), [currentRun]);
 
-  // Run saat ini berada di indeks [0], sehingga Run sebelumnya berada di indeks [1]
-  const previousRun = useMemo(() => {
-    return completedRuns.length >= 2 ? completedRuns[1] : undefined;
-  }, [completedRuns]);
+  const effectiveGroupCode = session?.groupCode ?? groupCode;
+  const runNumber: 1 | 2 = useMemo(() => {
+    if (session?.runNumber) return session.runNumber;
+    return completedRuns.length >= 2 ? 2 : 1;
+  }, [session?.runNumber, completedRuns.length]);
 
-  const prevEvaluation = previousRun?.maps15;
-  const runNumber = Math.max(1, completedRuns.length);
+  const run1Baseline: TrainingRunBackup | undefined = useMemo(() => {
+    if (trainingArchive?.[effectiveGroupCode]) {
+      return trainingArchive[effectiveGroupCode];
+    }
+    if (runNumber === 2 && completedRuns.length >= 2) {
+      const prev = completedRuns[1];
+      if (prev?.maps15) {
+        return {
+          groupCode: effectiveGroupCode,
+          characterId: prev.characterId,
+          endingId: prev.endingId,
+          finalGpa: prev.finalGpa,
+          finalScore: prev.finalScore,
+          finalStress: prev.finalStress ?? 5,
+          completedTasksCount: prev.completedTasksCount,
+          initiationScore: prev.maps15.initiation.score,
+          timeScore: prev.maps15.timeManagement.score,
+          focusScore: prev.maps15.focusPersistence.score,
+          overallScore: prev.maps15.overallSelfRegulation,
+          archetypeShortCode: prev.maps15.archetype.shortCode,
+          indicators: prev.maps15.indicators,
+          plan: prev.commitmentPlan,
+        };
+      }
+    }
+    return undefined;
+  }, [trainingArchive, effectiveGroupCode, runNumber, completedRuns]);
+
+  const existingPlan = run1Baseline?.plan ?? completedRuns[0]?.commitmentPlan;
 
   const topPlayedCards = useMemo(() => {
     return evaluation.topCards.map(({ id, count }) => {
@@ -56,48 +96,16 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     });
   }, [evaluation.topCards, allTeknik]);
 
-  const telemetryCode = useMemo(() => {
-    return generateTelemetryCode(currentRun, evaluation, groupCode, runNumber);
-  }, [currentRun, evaluation, groupCode, runNumber]);
-
-  const handleCopyCode = () => {
-    soundManager.playSfx('click');
-    const setSuccess = () => {
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 2500);
-    };
-
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(telemetryCode).then(setSuccess).catch(() => {
-        fallbackCopy();
-      });
-      return;
-    }
-    fallbackCopy();
-
-    function fallbackCopy() {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = telemetryCode;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        setSuccess();
-      } catch {
-        // Silent catch
-      }
-    }
-  };
+  const telemetryCode = useMemo(
+    () => generateTelemetryCode(currentRun, evaluation, effectiveGroupCode, runNumber),
+    [currentRun, evaluation, effectiveGroupCode, runNumber]
+  );
 
   const renderDeltaBadge = (currentScore: number, prevScore?: number) => {
-    if (prevScore === undefined) {
+    if (runNumber === 1 || prevScore === undefined) {
       return (
         <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider uppercase bg-[#FEF3C7] text-[#B45309] border border-[#FCD34D]">
-          SESI PERDANA
+          BASELINE RUN #1
         </span>
       );
     }
@@ -106,7 +114,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
       return (
         <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#E8F5E9] text-[#2D6A4F] border border-[#81C784]">
           <TrendingUp size={12} />
-          <span>+{diff} pt vs Run Lalu</span>
+          <span>+{diff} pt vs Run 1</span>
         </span>
       );
     }
@@ -114,314 +122,421 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
       return (
         <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
           <TrendingDown size={12} />
-          <span>{diff} pt vs Run Lalu</span>
+          <span>{diff} pt vs Run 1</span>
         </span>
       );
     }
     return (
       <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#EADBCE] text-[#6F5643] border border-[#D4C3A3]">
         <Minus size={12} />
-        <span>Tetap</span>
+        <span>Tetap vs Run 1</span>
       </span>
     );
   };
 
   const getStatusColor = (label: string) => {
-    if (label === 'Manajemen Diri Paripurna' || label === 'Regulasi Optimal') return 'text-[#2D6A4F] border-[#81C784] bg-[#E8F5E9]';
-    if (label === 'Stabil & Adaptif' || label === 'Cukup Terkendali') return 'text-[#B45309] border-[#FCD34D] bg-[#FEF3C7]';
+    if (label === 'Kuat') return 'text-[#2D6A4F] border-[#81C784] bg-[#E8F5E9]';
+    if (label === 'Berkembang') return 'text-[#B45309] border-[#FCD34D] bg-[#FEF3C7]';
     return 'text-[#B91C1C] border-[#FCA5A5] bg-[#FEE2E2]';
   };
 
   const dimensions = [
     {
-      title: '1. Inisiasi Tugas (Anti-Penundaan)',
+      key: 'initiation' as const,
+      title: '1. Inisiasi Tugas (Mulai Tepat Waktu)',
       icon: <Compass size={18} className="text-[#5C3D28] shrink-0" />,
-      sub: 'Strategi Inisiasi & Memulai Tugas',
+      sub: 'Kecepatan menyentuh tugas baru & bebas tugas mengendap 0%',
       data: evaluation.initiation,
-      prevScore: prevEvaluation?.initiation.score,
+      prevScore: runNumber === 2 ? run1Baseline?.initiationScore : undefined,
     },
     {
-      title: '2. Manajemen Waktu & Beban',
+      key: 'timeManagement' as const,
+      title: '2. Manajemen Waktu & Beban Pikiran',
       icon: <Clock size={18} className="text-[#B45309] shrink-0" />,
-      sub: 'Alokasi Waktu & Pengendalian Beban',
+      sub: 'Distribusi cicilan tugas & bebas tumpukan beban malam hari',
       data: evaluation.timeManagement,
-      prevScore: prevEvaluation?.timeManagement.score,
+      prevScore: runNumber === 2 ? run1Baseline?.timeScore : undefined,
     },
     {
-      title: '3. Ketahanan Fokus & Perisai Distraksi',
+      key: 'focusPersistence' as const,
+      title: '3. Ketahanan Fokus & Tuntas Kerja',
       icon: <ShieldCheck size={18} className="text-[#2D6A4F] shrink-0" />,
-      sub: 'Konsistensi Fokus & Perisai Distraksi',
+      sub: 'Ketekunan menyelesaikan satu tugas & tahan distraksi kampus',
       data: evaluation.focusPersistence,
-      prevScore: prevEvaluation?.focusPersistence.score,
+      prevScore: runNumber === 2 ? run1Baseline?.focusScore : undefined,
     },
   ];
 
-  const { latency, actionCounts, archetype, taskSwitchCount } = evaluation;
+  const { latency, actionCounts, archetype, taskSwitchCount, indicators } = evaluation;
 
   return (
     <>
-      <div className="relative z-10 grid grid-cols-2 gap-7 my-2.5 flex-1 min-h-0 items-stretch">
-        {/* KOLOM KIRI: 3 Dimensi Regulasi Diri & Kecepatan Kognitif */}
-        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-          <div className="space-y-3">
-            {/* Header: Bersih */}
-            <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
-              <div>
-                <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
-                  CERMIN REGULASI DIRI · EVALUASI PERILAKU
-                </h4>
-                <p className="text-xs text-[#6F5643] font-bold mt-0.5">
-                  Refleksi Gaya Belajar & Pola Kebiasaan Mahasiswa
-                </p>
-              </div>
-              <div className="text-right flex items-center gap-2.5">
-                {renderDeltaBadge(evaluation.overallSelfRegulation, prevEvaluation?.overallSelfRegulation)}
-                <div className="bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1 text-right">
-                  <span className="text-[9px] text-[#8C6D53] block font-black uppercase tracking-wider">
-                    INDEKS REGULASI
-                  </span>
-                  <span className="text-xl font-black text-[#2D6A4F] leading-none">
-                    {evaluation.overallSelfRegulation}{' '}
-                    <span className="text-xs text-[#8C6D53] font-bold">/ 100</span>
-                  </span>
-                </div>
-              </div>
-            </div>
+      <div className="relative z-10 flex flex-col gap-3 my-2 flex-1 min-h-0">
+        {/* Top Notebook Page Tabs (Halaman 1 / 2 / 3) */}
+        <div className="flex items-center justify-between bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl px-4 py-2 shrink-0 shadow-xs">
+          <div className="flex items-center gap-2">
+            {[
+              { page: 1 as const, label: 'HALAMAN 1: RAPOR REGULASI & ARKETIPE', icon: <FileText size={14} /> },
+              { page: 2 as const, label: 'HALAMAN 2: CERMIN KEBIASAAN & STRATEGI', icon: <Eye size={14} /> },
+              {
+                page: 3 as const,
+                label:
+                  runNumber === 2
+                    ? 'HALAMAN 3: EVALUASI KOMITMEN RUN 1 VS RUN 2 (LK-02)'
+                    : 'HALAMAN 3: RENCANA SEMESTER BERIKUTNYA (LK-01)',
+                icon: <Target size={14} />,
+              },
+            ].map((t) => (
+              <button
+                key={t.page}
+                type="button"
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setActivePage(t.page);
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-black tracking-wider flex items-center gap-2 transition-colors cursor-pointer border ${
+                  activePage === t.page
+                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
+                    : 'bg-[#F5EFE6] text-[#6F5643] border-[#D4C3A3] hover:text-[#3D2614] hover:bg-[#EADBCE]'
+                }`}
+              >
+                {t.icon}
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </div>
 
-            {/* 3 Kartu Dimensi MAPS-15 */}
-            <div className="space-y-2.5">
-              {dimensions.map((dim, idx) => (
-                <div
-                  key={idx}
-                  className="p-3 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex flex-col gap-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      {dim.icon}
-                      <div>
-                        <h5 className="font-black text-sm text-[#3D2614] leading-none">
-                          {dim.title}
-                        </h5>
-                        <span className="text-xs text-[#6F5643] font-bold mt-0.5 block">
-                          {dim.sub}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`px-2 py-0.5 rounded text-xs font-black border ${getStatusColor(
-                          dim.data.label
-                        )}`}
-                      >
-                        {dim.data.label}
-                      </span>
-                      {renderDeltaBadge(dim.data.score, dim.prevScore)}
-                      <span className="text-lg font-black text-[#3D2614] min-w-[28px] text-right">
-                        {dim.data.score}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="w-full h-2 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3]">
-                    <div
-                      className="h-full rounded-full transition-all duration-500 bg-[#3D2614]"
-                      style={{ width: `${Math.min(100, Math.max(0, dim.data.score))}%` }}
-                    />
-                  </div>
-
-                  <div className="space-y-1 text-xs text-[#4A321F] bg-[#F5EFE6] p-2.5 rounded-xl border border-[#D4C3A3] font-medium">
-                    <p className="leading-relaxed">
-                      <strong className="text-[#8C6D53] mr-1">•</strong>
-                      {dim.data.primaryFact}
-                    </p>
-                    <p className="leading-relaxed">
-                      <strong className="text-[#8C6D53] mr-1">•</strong>
-                      {dim.data.secondaryFact}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Panel Telemetri Latensi Keputusan & Rasio Aksi */}
-            <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-black uppercase tracking-wider text-[#5C3D28] flex items-center gap-1.5">
-                  <Timer size={14} />
-                  <span>TELEMETRI KECEPATAN KEPUTUSAN & RASIO AKSI</span>
-                </span>
-                <span className="text-[10px] font-black px-2.5 py-0.5 rounded bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3]">
-                  {latency.tempoLabel}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                <div className="bg-[#FAF6EE] p-2 rounded-xl border border-[#D4C3A3]">
-                  <span className="text-[#8C6D53] block font-bold text-[10px]">RATA-RATA</span>
-                  <span className="text-sm font-black text-[#3D2614]">{latency.avgDecisionSeconds.toFixed(1)} dtk</span>
-                </div>
-                <div className="bg-[#FAF6EE] p-2 rounded-xl border border-[#D4C3A3]">
-                  <span className="text-[#8C6D53] block font-bold text-[10px]">IMPULSIF (&lt;2.5s)</span>
-                  <span className="text-sm font-black text-[#B45309]">{latency.impulsiveRate}% ({latency.impulsiveCount}x)</span>
-                </div>
-                <div className="bg-[#FAF6EE] p-2 rounded-xl border border-[#D4C3A3]">
-                  <span className="text-[#8C6D53] block font-bold text-[10px]">RAGU (&gt;15s)</span>
-                  <span className="text-sm font-black text-[#B91C1C]">{latency.hesitationRate}% ({latency.hesitationCount}x)</span>
-                </div>
-                <div className="bg-[#FAF6EE] p-2 rounded-xl border border-[#D4C3A3]">
-                  <span className="text-[#8C6D53] block font-bold text-[10px]">RASIO & PINDAH</span>
-                  <span className="text-sm font-black text-[#2D6A4F]">
-                    {actionCounts.card}C/{actionCounts.rest}R/{actionCounts.lecture}L · {taskSwitchCount}x
-                  </span>
-                </div>
-              </div>
-
-              {/* Baris Chapter */}
-              <div className="flex items-center justify-between text-xs text-[#6F5643] pt-0.5 px-2">
-                <span className="font-bold">Latensi per Chapter:</span>
-                <span className="font-black text-[#3D2614]">
-                  Ch1: {latency.chapterAvgSeconds[0].toFixed(1)}s · Ch2: {latency.chapterAvgSeconds[1].toFixed(1)}s · Ch3:{' '}
-                  {latency.chapterAvgSeconds[2].toFixed(1)}s · Ch4: {latency.chapterAvgSeconds[3].toFixed(1)}s
-                </span>
-              </div>
-            </div>
+          <div className="flex items-center gap-2">
+            {session && (
+              <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[10px] font-black tracking-wider uppercase">
+                SESI {session.code} (KEL. {session.groupCode} &middot; RUN #{session.runNumber})
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playSfx('click');
+                setIsLogOpen(true);
+              }}
+              className="px-3 py-1.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] font-black text-[11px] tracking-wider flex items-center gap-1.5 cursor-pointer"
+            >
+              <ScrollText size={13} />
+              <span>REKAMAN 64 BABAK</span>
+            </button>
           </div>
         </div>
 
-        {/* KOLOM KANAN: Arketipe Prokrastinasi, Top Kartu, Diskusi, & Kode Rapor */}
-        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-          <div className="space-y-3">
-            {/* Kartu Arketipe Dominan */}
-            <div className="p-3.5 bg-[#F5EFE6] border-2 border-[#8C6D53] rounded-xl space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#5C3D28]">
-                  <Flame size={17} />
-                  <span className="text-xs font-black tracking-widest uppercase">
-                    ARKETIPE GAYA BELAJAR: {archetype.shortCode}
-                  </span>
+        {/* ========================================================================= */}
+        {/* HALAMAN 1: RAPOR REGULASI 3 DIMENSI + ARKETIPE GAYA BELAJAR               */}
+        {/* ========================================================================= */}
+        {activePage === 1 && (
+          <div className="grid grid-cols-12 gap-6 flex-1 min-h-0 items-stretch">
+            <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
+              <div className="space-y-3">
+                <div className="border-b-2 border-[#EADBCE] pb-2.5 flex items-center justify-between">
+                  <div>
+                    <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
+                      3 METER REGULASI DIRI AKADEMIK (BASIS MAPS-15)
+                    </h4>
+                    <p className="text-xs text-[#6F5643] font-bold mt-0.5">
+                      Kategori: Kuat (&ge;67) &middot; Berkembang (34–66) &middot; Perlu Dilatih (&lt;34)
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    {renderDeltaBadge(evaluation.overallSelfRegulation, runNumber === 2 ? run1Baseline?.overallScore : undefined)}
+                    <div className="bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1 text-right">
+                      <span className="text-[9px] text-[#8C6D53] block font-black uppercase tracking-wider">
+                        SKOR REGULASI
+                      </span>
+                      <span className="text-xl font-black text-[#2D6A4F] leading-none">
+                        {evaluation.overallSelfRegulation}{' '}
+                        <span className="text-xs text-[#8C6D53] font-bold">/ 100</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <span className="text-xs font-bold text-[#5C3D28] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#D4C3A3]">
-                  {archetype.subtitle}
-                </span>
-              </div>
-              <h5 className="text-base font-black text-[#3D2614] leading-tight">{archetype.title}</h5>
-              <p className="text-xs text-[#6F5643] font-bold">
-                Akar Perilaku: {archetype.psychologicalRoot}
-              </p>
-              <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs font-medium">
-                <div className="p-2.5 rounded-xl bg-[#E8F5E9] border border-[#81C784] text-[#2D6A4F]">
-                  <strong className="block text-[#1B4332] text-[10px] uppercase font-black tracking-wider mb-1">
-                    Kekuatan Utama:
-                  </strong>
-                  <p className="leading-snug text-[#2D6A4F]">{archetype.strengthFact}</p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#B91C1C]">
-                  <strong className="block text-[#7F1D1D] text-[10px] uppercase font-black tracking-wider mb-1">
-                    Titik Buta (Blind Spot):
-                  </strong>
-                  <p className="leading-snug text-[#B91C1C]">{archetype.blindSpotFact}</p>
-                </div>
-              </div>
-            </div>
 
-            {/* 3 Kartu Teknik Terbanyak Dimainkan */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-[#3D2614] uppercase tracking-wider">
-                  3 KARTU TEKNIK TERFAVORIT:
-                </span>
-                <span className="text-[10px] font-bold text-[#6F5643] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
-                  Tag: Inisiasi {evaluation.categoryCounts.init}x · Rencana {evaluation.categoryCounts.plan}x · Perisai{' '}
-                  {evaluation.categoryCounts.shield}x
-                </span>
-              </div>
-              {topPlayedCards.length === 0 ? (
-                <p className="text-xs text-[#8C6D53] italic p-3 bg-[#F5EFE6] rounded-xl border border-[#D4C3A3]">
-                  Belum ada kartu teknik yang dimainkan pada run ini.
-                </p>
-              ) : (
-                <div className="grid grid-cols-3 gap-2.5">
-                  {topPlayedCards.map((c) => (
+                <div className="space-y-3">
+                  {dimensions.map((dim) => (
                     <div
-                      key={c.id}
-                      className="p-2 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center gap-2.5 hover:border-[#8C6D53] transition-colors"
+                      key={dim.key}
+                      className="p-3.5 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2"
                     >
-                      <div className="w-10 aspect-[3/4] rounded-md overflow-hidden shrink-0 border border-[#D4C3A3]">
-                        <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          {dim.icon}
+                          <div>
+                            <h5 className="font-black text-sm text-[#3D2614] leading-none">
+                              {dim.title}
+                            </h5>
+                            <span className="text-xs text-[#6F5643] font-bold mt-1 block">
+                              {dim.sub}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`px-2.5 py-0.5 rounded text-xs font-black border ${getStatusColor(
+                              dim.data.label
+                            )}`}
+                          >
+                            {dim.data.label}
+                          </span>
+                          {renderDeltaBadge(dim.data.score, dim.prevScore)}
+                          <span className="text-xl font-black text-[#3D2614] min-w-[32px] text-right">
+                            {dim.data.score}
+                          </span>
+                        </div>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-xs font-black text-[#3D2614] truncate block">
-                          {c.name}
-                        </span>
-                        <span className="text-xs font-black text-[#B45309] block mt-0.5">
-                          {c.count}x Main
-                        </span>
+
+                      <div className="w-full h-2.5 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3]">
+                        <div
+                          className="h-full rounded-full transition-all duration-500 bg-[#3D2614]"
+                          style={{ width: `${Math.min(100, Math.max(0, dim.data.score))}%` }}
+                        />
                       </div>
                     </div>
                   ))}
                 </div>
-              )}
+              </div>
+
+              <div className="pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#6F5643] font-bold">
+                <span>Lihat rincian fakta perilaku di Halaman 2 dan susun rencana di Halaman 3.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActivePage(2);
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs cursor-pointer hover:bg-[#5C3D28]"
+                >
+                  Buka Halaman 2 &rarr;
+                </button>
+              </div>
             </div>
 
-            {/* Catatan Refleksi Mahasiswa */}
-            <div className="p-3 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
-              <div className="flex items-center gap-2 text-[#5C3D28] mb-1">
-                <Lightbulb size={15} />
-                <h5 className="font-black text-xs uppercase tracking-wider">
-                  CATATAN REFLEKSI & STRATEGI MAHASISWA
-                </h5>
+            <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
+              <div className="space-y-3">
+                <div className="p-4 bg-[#F5EFE6] border-2 border-[#8C6D53] rounded-xl space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-[#5C3D28]">
+                      <Flame size={17} />
+                      <span className="text-xs font-black tracking-widest uppercase">
+                        ARKETIPE GAYA BELAJAR
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-black text-[#3D2614] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#D4C3A3]">
+                      {archetype.shortCode}
+                    </span>
+                  </div>
+
+                  <h5 className="text-lg font-black text-[#3D2614] leading-tight">
+                    {archetype.title}
+                  </h5>
+                  <p className="text-xs text-[#6F5643] font-bold">
+                    Akar Psikologis: {archetype.psychologicalRoot}
+                  </p>
+
+                  {runNumber === 2 && run1Baseline && (
+                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between text-xs font-black">
+                      <span className="text-[#6F5643]">Perubahan Arketipe:</span>
+                      <span className="text-[#3D2614]">
+                        Run 1: {run1Baseline.archetypeShortCode} &rarr; Run 2: {archetype.shortCode}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="space-y-2 pt-1 text-xs font-medium">
+                    <div className="p-3 rounded-xl bg-[#E8F5E9] border border-[#81C784] text-[#2D6A4F]">
+                      <strong className="block text-[#1B4332] text-[10px] uppercase font-black tracking-wider mb-0.5">
+                        Kekuatan Utama Kelompok:
+                      </strong>
+                      <p className="leading-snug">{archetype.strengthFact}</p>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#B91C1C]">
+                      <strong className="block text-[#7F1D1D] text-[10px] uppercase font-black tracking-wider mb-0.5">
+                        Titik Buta yang Perlu Diwaspadai:
+                      </strong>
+                      <p className="leading-snug">{archetype.blindSpotFact}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
+                  <div className="flex items-center gap-2 text-[#5C3D28] mb-1">
+                    <Lightbulb size={15} />
+                    <h5 className="font-black text-xs uppercase tracking-wider">
+                      PERTANYAAN DISKUSI KELOMPOK
+                    </h5>
+                  </div>
+                  <p className="text-xs text-[#4A321F] leading-relaxed italic font-semibold">
+                    "{archetype.discussionPrompt}"
+                  </p>
+                </div>
               </div>
-              <p className="text-xs text-[#4A321F] leading-relaxed italic font-medium">
-                "{archetype.discussionPrompt}"
-              </p>
             </div>
           </div>
+        )}
 
-          {/* Panel Kode Rapor Tunggal & Tombol Rekaman 64 Babak */}
-          <div className="pt-3 border-t-2 border-[#EADBCE] space-y-2.5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex items-center gap-2 bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1.5 shrink-0">
-                <span className="text-[10px] font-black text-[#6F5643] uppercase">ID SESI:</span>
-                <input
-                  type="text"
-                  value={groupCode}
-                  onChange={(e) => setGroupCode(e.target.value)}
-                  maxLength={8}
-                  placeholder="01"
-                  className="w-12 bg-transparent text-xs font-black text-[#3D2614] outline-none text-center border-b border-[#8C6D53]"
-                />
+        {/* ========================================================================= */}
+        {/* HALAMAN 2: CERMIN KEBIASAAN (FAKTA PERILAKU + STRATEGI TERPAKAI)          */}
+        {/* ========================================================================= */}
+        {activePage === 2 && (
+          <div className="grid grid-cols-12 gap-6 flex-1 min-h-0 items-stretch">
+            <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
+              <div className="space-y-3">
+                <div className="border-b-2 border-[#EADBCE] pb-2">
+                  <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
+                    FAKTA PERILAKU SEMESTER &amp; TITIK BUTA
+                  </h4>
+                  <p className="text-xs text-[#6F5643] font-bold">
+                    Catatan objektif dari cara kelompokmu mengelola tugas dan waktu selama 16 hari kuliah
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  {dimensions.map((dim) => (
+                    <div
+                      key={dim.key}
+                      className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-black text-xs text-[#3D2614] flex items-center gap-2">
+                          {dim.icon}
+                          <span>{dim.title}</span>
+                        </span>
+                        <span className="text-xs font-black text-[#5C3D28]">
+                          Skor {dim.data.score}/100 ({dim.data.label})
+                        </span>
+                      </div>
+                      <div className="text-xs text-[#4A321F] bg-[#FAF6EE] p-2.5 rounded-lg border border-[#D4C3A3] space-y-1 font-medium">
+                        <p>&bull; {dim.data.primaryFact}</p>
+                        <p>&bull; {dim.data.secondaryFact}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="flex-1 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl px-3 py-1.5 overflow-hidden">
-                <p className="text-xs font-mono text-[#5C3D28] font-bold truncate select-all" title={telemetryCode}>
-                  {telemetryCode}
-                </p>
+
+              <div className="pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#6F5643] font-bold">
+                <span>Gunakan temuan ini untuk mengisi lembar komitmen di Halaman 3.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActivePage(3);
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs cursor-pointer hover:bg-[#5C3D28]"
+                >
+                  Buka Halaman 3 &rarr;
+                </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={handleCopyCode}
-                className="flat-sheen px-4 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] font-black text-xs tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer border border-[#8C6D53]"
-              >
-                {copiedCode ? <Check size={15} /> : <Copy size={15} />}
-                <span>{copiedCode ? 'KODE EVALUASI TERSALIN!' : 'SALIN KODE EVALUASI'}</span>
-              </button>
+            <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
+              <div className="space-y-3">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-black text-[#3D2614] uppercase tracking-wider">
+                      INVENTARIS STRATEGI BELAJAR TERFAVORIT:
+                    </span>
+                    <span className="text-[10px] font-bold text-[#6F5643] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
+                      Inisiasi {evaluation.categoryCounts.init}x &middot; Rencana {evaluation.categoryCounts.plan}x &middot; Perisai {evaluation.categoryCounts.shield}x
+                    </span>
+                  </div>
+                  {topPlayedCards.length === 0 ? (
+                    <p className="text-xs text-[#8C6D53] italic p-3 bg-[#F5EFE6] rounded-xl border border-[#D4C3A3]">
+                      Belum ada kartu teknik yang dimainkan pada semester ini.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {topPlayedCards.map((c) => (
+                        <div
+                          key={c.id}
+                          className="p-2 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl flex flex-col items-center text-center gap-1.5"
+                        >
+                          <div className="w-14 aspect-[3/4] rounded-md overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE]">
+                            <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
+                          </div>
+                          <span className="text-[11px] font-black text-[#3D2614] line-clamp-1">
+                            {c.name}
+                          </span>
+                          <span className="text-[10px] font-black text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
+                            Dipakai {c.count}x
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  soundManager.playSfx('click');
-                  setIsLogOpen(true);
-                }}
-                className="flat-sheen px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] text-[#3D2614] font-black text-xs tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
-              >
-                <ScrollText size={15} />
-                <span>BUKA REKAMAN 64 BABAK</span>
-              </button>
+                <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-xs">
+                  <span className="font-black text-[#5C3D28] uppercase">Proporsi Aktivitas Semester:</span>
+                  <span className="font-black text-[#3D2614]">
+                    {actionCounts.card} Kartu Belajar &middot; {actionCounts.rest} Istirahat &middot; {actionCounts.lecture} Kuliah
+                  </span>
+                </div>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setShowFacilitatorBox((v) => !v);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D28] text-[11px] font-black uppercase tracking-wider flex items-center justify-between cursor-pointer"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Timer size={13} />
+                      <span>Data Teknis Untuk Fasilitator (Latensi &amp; Indikator)</span>
+                    </span>
+                    <span>{showFacilitatorBox ? 'Sembunyikan ▲' : 'Tampilkan ▼'}</span>
+                  </button>
+
+                  {showFacilitatorBox && (
+                    <div className="mt-2 p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2 text-[11px] text-[#3D2614]">
+                      <div className="flex items-center justify-between font-bold">
+                        <span>Tempo Keputusan: {latency.tempoLabel}</span>
+                        <span>Rata-rata: {latency.avgDecisionSeconds.toFixed(1)}s</span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5 text-center font-bold">
+                        <div className="bg-[#FAF6EE] p-1.5 rounded border border-[#D4C3A3]">
+                          Impulsif: {latency.impulsiveRate}% ({latency.impulsiveCount}x)
+                        </div>
+                        <div className="bg-[#FAF6EE] p-1.5 rounded border border-[#D4C3A3]">
+                          Ragu: {latency.hesitationRate}% ({latency.hesitationCount}x)
+                        </div>
+                        <div className="bg-[#FAF6EE] p-1.5 rounded border border-[#D4C3A3]">
+                          Pindah Fokus: {taskSwitchCount}x
+                        </div>
+                      </div>
+                      <div className="text-[10px] text-[#6F5643] font-bold">
+                        9 Rasio MAPS: D1({Math.round(indicators.startPosition * 100)}%, {Math.round(indicators.lateStartRate * 100)}%, {Math.round(indicators.neverStartedRate * 100)}%) &middot; D2({Math.round(indicators.deadlineClustering * 100)}%, {Math.round(indicators.missedRate * 100)}%, {Math.round(indicators.overloadNightRate * 100)}%) &middot; D3({Math.round(indicators.switchRate * 100)}%, {Math.round(indicators.abandonRate * 100)}%, {Math.round(indicators.distractionRate * 100)}%)
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
+
+        {/* ========================================================================= */}
+        {/* HALAMAN 3: LK-01 DIGITAL (RUN 1) ATAU EVALUASI KOMPARASI LK-02 (RUN 2)    */}
+        {/* ========================================================================= */}
+        {activePage === 3 && (
+          <MapsCommitmentPage3
+            currentRun={currentRun}
+            evaluation={evaluation}
+            runNumber={runNumber}
+            effectiveGroupCode={effectiveGroupCode}
+            groupCode={groupCode}
+            onChangeGroupCode={setGroupCode}
+            run1Baseline={run1Baseline}
+            existingPlan={existingPlan}
+            telemetryCode={telemetryCode}
+          />
+        )}
       </div>
 
       <ActionLogModal

@@ -1,12 +1,13 @@
-// src/screens/CharacterSelectScreen.tsx - PG-02 Hero Character Selection with School Utility & Student Notebook UI
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
 import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
+import { decodeRun1BackupCode, parseTrainingActivationCode } from '../engine/trainingCode';
+import { useGameStore } from '../store/useGameStore';
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
 const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className = '', color = '#8C6D53' }) => (
@@ -39,10 +40,36 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 }) => {
   const characters = karakterJson as CharacterData[];
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const activeTrainingSession = useGameStore((s) => s.activeTrainingSession);
+  const trainingArchive = useGameStore((s) => s.trainingArchive);
+  const setActiveTrainingSession = useGameStore((s) => s.setActiveTrainingSession);
+  const restoreRun1Backup = useGameStore((s) => s.restoreRun1Backup);
+
+  const [codeInput, setCodeInput] = useState(activeTrainingSession?.code ?? '');
+  const [showRestoreModal, setShowRestoreModal] = useState(false);
+  const [restoreInput, setRestoreInput] = useState('');
+  const [restoreError, setRestoreError] = useState('');
 
   const current = characters[selectedIdx];
   const currentAsset = getCharacterAsset(current.id);
   const currentTheme = CHARACTER_THEMES[current.id];
+
+  const parsedSession = parseTrainingActivationCode(codeInput);
+  const hasRun1Baseline = parsedSession?.runNumber === 2
+    ? Boolean(trainingArchive?.[parsedSession.groupCode])
+    : true;
+
+  const handleCodeChange = (val: string) => {
+    setCodeInput(val);
+    const parsed = parseTrainingActivationCode(val);
+    setActiveTrainingSession(parsed);
+  };
+
+  const handleClearSession = () => {
+    soundManager.playSfx('click');
+    setCodeInput('');
+    setActiveTrainingSession(null);
+  };
 
   const handleSelect = (idx: number) => {
     soundManager.playSfx('click');
@@ -50,7 +77,26 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   };
 
   const handleConfirm = () => {
+    if (parsedSession?.runNumber === 2 && !hasRun1Baseline) {
+      soundManager.playSfx('click');
+      setRestoreError('');
+      setShowRestoreModal(true);
+      return;
+    }
     soundManager.playSfx('success');
+    onSelectCharacter(current.id);
+  };
+
+  const handleApplyRestoreCode = () => {
+    const decoded = decodeRun1BackupCode(restoreInput);
+    if (!decoded) {
+      setRestoreError('Kode hasil Run 1 tidak valid atau terpotong. Periksa kembali teks yang ditempel.');
+      return;
+    }
+    const targetGroup = parsedSession?.groupCode ?? decoded.groupCode;
+    restoreRun1Backup({ ...decoded, groupCode: targetGroup });
+    soundManager.playSfx('success');
+    setShowRestoreModal(false);
     onSelectCharacter(current.id);
   };
 
@@ -61,7 +107,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         <CrystalBackdrop src={currentAsset.bg} />
       </div>
 
-      {/* A. Top Header Plaque (High-Contrast Notebook Header) */}
+      {/* A. Top Header Plaque (High-Contrast Notebook Header + Training Session Activation Box) */}
       <div className="relative z-30 flex items-center justify-between pb-2 shrink-0">
         <div className="relative group">
           {/* Stacked Paper Backing */}
@@ -93,6 +139,75 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 Fase Persiapan Semester &middot; Tentukan Profil &amp; Ambisi Akademik
               </span>
             </div>
+          </div>
+        </div>
+
+        {/* Unobtrusive Facilitator Session Code Box (JI-KEL-RUN) */}
+        <div className="relative">
+          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
+          <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
+            <div className="flex items-center gap-1.5 text-[#5C3D28]">
+              <KeyRound size={15} />
+              <span className="text-[11px] font-black tracking-wider uppercase">
+                KODE SESI PELATIHAN:
+              </span>
+            </div>
+            <input
+              type="text"
+              value={codeInput}
+              onChange={(e) => handleCodeChange(e.target.value)}
+              placeholder="JI-01-1 (Opsional)"
+              maxLength={12}
+              className="w-32 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center"
+            />
+            {parsedSession ? (
+              <div className="flex items-center gap-2">
+                <span
+                  className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1 ${
+                    parsedSession.runNumber === 1
+                      ? 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
+                      : hasRun1Baseline
+                      ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
+                      : 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]'
+                  }`}
+                >
+                  <Check size={12} />
+                  <span>
+                    KEL. {parsedSession.groupCode} &middot; RUN #{parsedSession.runNumber}
+                    {parsedSession.runNumber === 2 && (hasRun1Baseline ? ' (Data Run 1 Siap)' : ' (Perlu Pulihkan Run 1)')}
+                  </span>
+                </span>
+                {parsedSession.runNumber === 2 && !hasRun1Baseline && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setRestoreError('');
+                      setShowRestoreModal(true);
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider cursor-pointer hover:bg-[#5C3D28]"
+                  >
+                    Pulihkan Run 1
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleClearSession}
+                  title="Matikan Mode Sesi Pelatihan"
+                  className="p-1 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#5C3D28] cursor-pointer"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            ) : codeInput.trim().length > 0 ? (
+              <span className="text-[10px] font-bold text-[#B91C1C]">
+                Format: JI-03-1 atau JI-03-2
+              </span>
+            ) : (
+              <span className="text-[10px] font-bold text-[#8C6D53]">
+                Mode Reguler
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -424,11 +539,15 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="relative shrink-0 min-w-[240px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
+                className="relative shrink-0 min-w-[260px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
                 style={{ borderLeftColor: currentTheme.primary }}
               >
                 <div className="flex items-center gap-2.5 text-base tracking-wide">
-                  <span>MASUK SEMESTER</span>
+                  <span>
+                    {parsedSession
+                      ? `MULAI RUN #${parsedSession.runNumber} (KEL. ${parsedSession.groupCode})`
+                      : 'MASUK SEMESTER'}
+                  </span>
                   <Play
                     size={18}
                     fill="currentColor"
@@ -437,13 +556,100 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   />
                 </div>
                 <span className="text-[10px] font-bold text-[#D4C3A3] tracking-widest uppercase">
-                  Mulai Perjalanan &middot; 16 Cycle
+                  {parsedSession
+                    ? `Sesi Pelatihan Aktif · 16 Cycle`
+                    : 'Mulai Perjalanan · 16 Cycle'}
                 </span>
               </button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Modal Pemulihan Baseline Run 1 (Lapis 2 + Gerbang Lunak) */}
+      <AnimatePresence>
+        {showRestoreModal && parsedSession && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0F0A]/80 p-6"
+          >
+            <motion.div
+              initial={{ scale: 0.96, y: 8 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96, y: 8 }}
+              className="w-[620px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4"
+            >
+              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">
+                    KELOMPOK {parsedSession.groupCode} &middot; PERSIAPAN RUN #2
+                  </span>
+                  <h3 className="text-lg font-black text-[#3D2614] mt-1">
+                    Data Baseline Run 1 Belum Ditemukan di Perangkat Ini
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowRestoreModal(false)}
+                  className="p-1.5 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] cursor-pointer"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
+                Jika kelompokmu sempat berganti laptop atau riwayat browser terhapus, tempelkan{' '}
+                <strong className="text-[#3D2614]">Kode Hasil Run 1</strong> (awalan <code className="bg-[#EADBCE] px-1 rounded">JI-R1|...</code>)
+                di bawah ini agar sistem dapat menampilkan perbandingan otomatis di akhir Run 2.
+              </p>
+
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-black uppercase tracking-wider text-[#3D2614]">
+                  Tempel Kode Hasil Run 1:
+                </label>
+                <textarea
+                  value={restoreInput}
+                  onChange={(e) => {
+                    setRestoreInput(e.target.value);
+                    setRestoreError('');
+                  }}
+                  rows={3}
+                  placeholder="JI-R1|K:03|C:CHR-01|..."
+                  className="w-full p-3 rounded-xl bg-[#F5EFE6] border-2 border-[#CBB59D] text-xs font-bold text-[#3D2614] outline-none focus:border-[#3D2614] resize-none select-text"
+                />
+                {restoreError && (
+                  <p className="text-xs font-bold text-[#B91C1C]">{restoreError}</p>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-[#EADBCE] gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setShowRestoreModal(false);
+                    onSelectCharacter(current.id);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors"
+                >
+                  Lanjut Run 2 Tanpa Baseline
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleApplyRestoreCode}
+                  className="flat-sheen px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] text-xs font-black tracking-wider flex items-center gap-2 cursor-pointer transition-colors"
+                >
+                  <RotateCcw size={14} />
+                  <span>PULIHKAN &amp; MULAI RUN #2</span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

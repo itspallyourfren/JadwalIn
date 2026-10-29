@@ -79,7 +79,7 @@ type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'kaget_lucu' | 'm
 ```
 
 Tipe Evaluasi & Telemetri (`src/data/types.ts`):
-`Maps15DimensionScore` · `Maps15Evaluation` · `DecisionLatencyMetrics` · `ProcrastinationArchetype`
+`Maps15DimensionScore` · `Maps15DimensionKey` · `Maps15RegulationLabel` · `Maps15IndicatorRatios` · `Maps15Evaluation` · `DecisionLatencyMetrics` · `ProcrastinationArchetype` · `TrainingSessionState` · `RunCommitmentPlan` · `TrainingRunBackup`
 
 `ConditionKey` (sheet Kondisi tidak punya ID → key kode terkunci):
 `theZone` · `adrenalineRush` · `calmNoon` · `taskFreeze` · `chronicBurnout` · `sleepDebt` · `mentalBurden` · `highStress` · `absencePanic` · `clutchSubmit` · `priorityEffect` · `overCapMastery`
@@ -113,7 +113,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `createRng`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 
@@ -134,7 +134,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 | PG-11 | `EndingScreen.tsx` |
 
 Komponen UI Reusable (`src/components/`):
-`GlassPanel` · `CrystalBackdrop` · tipe `GlassShape`
+`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · tipe `GlassShape`
 
 Konvensi: komponen `PascalCase.tsx`; engine `camelCase.ts`; store `useXxxStore.ts`; boolean diawali `is`/`has`/`can`; handler `onXxx` (props) / `handleXxx` (lokal).
 

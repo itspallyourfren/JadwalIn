@@ -109,25 +109,25 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         </div>
       </div>
 
-      {/* Description, Special Effect & Status Footer Stamp */}
-      <div id="tutorial-inspector-footer">
-        <div className="py-3 space-y-2.5">
-          <p className="text-base text-[var(--color-ink)] leading-relaxed font-medium">
-            {card.description}
-          </p>
-
-          {card.specialEffect && (
-            <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/40 rounded-xl p-3.5 text-[var(--color-ink)] text-sm font-medium leading-relaxed flex items-start gap-2.5">
-              <Sparkles size={18} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
-              <div>
-                <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
-                  EFEK KHUSUS
-                </span>
-                <span className="text-[var(--color-ink)] font-semibold whitespace-pre-line">{card.specialEffect}</span>
-              </div>
+      {/* Special Effect & Mechanics Footer (Replaced Narrative Lore) */}
+      <div id="tutorial-inspector-footer" className="py-3">
+        {card.specialEffect ? (
+          <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-xl p-3.5 text-[var(--color-ink)] text-sm leading-relaxed flex items-start gap-2.5 shadow-xs">
+            <Sparkles size={18} className="text-[#B45309] shrink-0 mt-0.5" />
+            <div className="flex-1 min-w-0">
+              <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-1">
+                EFEK KHUSUS KARTU
+              </span>
+              <p className="text-[var(--color-ink)] font-semibold whitespace-pre-line text-sm leading-relaxed">
+                {card.specialEffect}
+              </p>
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="bg-[var(--color-paper-warm)]/60 border border-[var(--color-coffee-roast)]/20 rounded-xl p-3 text-xs text-[var(--color-ink-muted)] italic">
+            Tidak ada efek khusus tambahan pada kartu ini.
+          </div>
+        )}
       </div>
     </motion.div>
   );

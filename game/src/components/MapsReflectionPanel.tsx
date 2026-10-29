@@ -54,6 +54,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     return completedRuns.length >= 2 ? 2 : 1;
   });
   const [activePage, setActivePage] = useState<1 | 2 | 3>(1);
+  const [hoveredFavCardId, setHoveredFavCardId] = useState<TechniqueId | null>(null);
   const [showFacilitatorBox, setShowFacilitatorBox] = useState(false);
   const [isLogOpen, setIsLogOpen] = useState(false);
 
@@ -103,6 +104,11 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
       };
     });
   }, [evaluation.topCards, allTeknik]);
+
+  const activeFavCard = useMemo(() => {
+    const targetId = hoveredFavCardId ?? topPlayedCards[0]?.id;
+    return allTeknik.find((t) => t.id === targetId);
+  }, [hoveredFavCardId, topPlayedCards, allTeknik]);
 
   const telemetryCode = useMemo(
     () => generateTelemetryCode(currentRun, evaluation, effectiveGroupCode, runNumber, run1Baseline),
@@ -181,18 +187,18 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     <>
       <div className="relative z-10 flex flex-col gap-3 my-2 flex-1 min-h-0">
         {/* Top Notebook Page Tabs (Halaman 1 / 2 / 3) */}
-        <div className="flex items-center justify-between bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl px-4 py-2 shrink-0 shadow-xs">
+        <div className="flex items-center justify-between bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl px-4 py-2.5 shrink-0 shadow-xs">
           <div className="flex items-center gap-2">
             {[
-              { page: 1 as const, label: 'HALAMAN 1: RAPOR REGULASI & ARKETIPE', icon: <FileText size={14} /> },
-              { page: 2 as const, label: 'HALAMAN 2: CERMIN KEBIASAAN & STRATEGI', icon: <Eye size={14} /> },
+              { page: 1 as const, label: 'HALAMAN 1: RAPOR REGULASI & ARKETIPE', icon: <FileText size={16} /> },
+              { page: 2 as const, label: 'HALAMAN 2: CERMIN KEBIASAAN & STRATEGI', icon: <Eye size={16} /> },
               {
                 page: 3 as const,
                 label:
                   runNumber === 2
-                    ? 'HALAMAN 3: EVALUASI KOMITMEN RUN 1 VS RUN 2 (LK-02)'
-                    : 'HALAMAN 3: RENCANA SEMESTER BERIKUTNYA (LK-01)',
-                icon: <Target size={14} />,
+                    ? 'HALAMAN 3: EVALUASI KOMITMEN SEMESTER'
+                    : 'HALAMAN 3: RENCANA SEMESTER BERIKUTNYA',
+                icon: <Target size={16} />,
               },
             ].map((t) => (
               <button
@@ -202,7 +208,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   soundManager.playSfx('click');
                   setActivePage(t.page);
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black tracking-wider flex items-center gap-2 transition-colors cursor-pointer border ${
+                className={`px-4 py-2.5 rounded-xl text-xs md:text-sm font-black tracking-wider flex items-center gap-2 transition-colors cursor-pointer border ${
                   activePage === t.page
                     ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
                     : 'bg-[#F5EFE6] text-[#6F5643] border-[#D4C3A3] hover:text-[#3D2614] hover:bg-[#EADBCE]'
@@ -216,7 +222,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
           <div className="flex items-center gap-2">
             {session ? (
-              <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[10px] font-black tracking-wider uppercase">
+              <span className="px-3 py-1.5 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-xs font-black tracking-wider uppercase">
                 SESI {session.code} (KEL. {session.groupCode} &middot; RUN #{session.runNumber})
               </span>
             ) : (
@@ -229,7 +235,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                       soundManager.playSfx('click');
                       setManualRunNumber(rNum);
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-black tracking-wider uppercase cursor-pointer transition-colors ${
                       runNumber === rNum
                         ? 'bg-[#3D2614] text-[#FAF6EE]'
                         : 'text-[#6F5643] hover:text-[#3D2614]'
@@ -246,9 +252,9 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 soundManager.playSfx('click');
                 setIsLogOpen(true);
               }}
-              className="px-3 py-1.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] font-black text-[11px] tracking-wider flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] font-black text-xs tracking-wider flex items-center gap-1.5 cursor-pointer"
             >
-              <ScrollText size={13} />
+              <ScrollText size={15} />
               <span>REKAMAN 64 BABAK</span>
             </button>
           </div>
@@ -260,23 +266,23 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
         {activePage === 1 && (
           <div className="grid grid-cols-12 gap-6 flex-1 min-h-0 items-stretch">
             <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-              <div className="space-y-3">
-                <div className="border-b-2 border-[#EADBCE] pb-2.5 flex items-center justify-between">
+              <div className="space-y-3.5">
+                <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
+                    <h4 className="font-black text-base tracking-wide text-[#3D2614] uppercase">
                       3 METER REGULASI DIRI AKADEMIK (BASIS MAPS-15)
                     </h4>
-                    <p className="text-xs text-[#6F5643] font-bold mt-0.5">
+                    <p className="text-xs md:text-sm text-[#5C3D28] font-bold mt-0.5">
                       Kategori: Kuat (&ge;67) &middot; Berkembang (34–66) &middot; Perlu Dilatih (&lt;34)
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5">
                     {renderDeltaBadge(evaluation.overallSelfRegulation, runNumber === 2 ? run1Baseline?.overallScore : undefined)}
-                    <div className="bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1 text-right">
-                      <span className="text-[9px] text-[#8C6D53] block font-black uppercase tracking-wider">
+                    <div className="bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1.5 text-right">
+                      <span className="text-[10px] text-[#8C6D53] block font-black uppercase tracking-wider">
                         SKOR REGULASI
                       </span>
-                      <span className="text-xl font-black text-[#2D6A4F] leading-none">
+                      <span className="text-2xl font-black text-[#2D6A4F] leading-none">
                         {evaluation.overallSelfRegulation}{' '}
                         <span className="text-xs text-[#8C6D53] font-bold">/ 100</span>
                       </span>
@@ -284,40 +290,40 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   </div>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   {dimensions.map((dim) => (
                     <div
                       key={dim.key}
-                      className="p-3.5 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2"
+                      className="p-4 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                          {dim.icon}
+                        <div className="flex items-center gap-3">
+                          {React.cloneElement(dim.icon, { size: 22 })}
                           <div>
-                            <h5 className="font-black text-sm text-[#3D2614] leading-none">
+                            <h5 className="font-black text-base text-[#3D2614] leading-none">
                               {dim.title}
                             </h5>
-                            <span className="text-xs text-[#6F5643] font-bold mt-1 block">
+                            <span className="text-xs md:text-sm text-[#5C3D28] font-bold mt-1 block">
                               {dim.sub}
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded text-xs font-black border ${getStatusColor(
+                            className={`px-3 py-1 rounded-lg text-xs font-black border ${getStatusColor(
                               dim.data.label
                             )}`}
                           >
                             {dim.data.label}
                           </span>
                           {renderDeltaBadge(dim.data.score, dim.prevScore)}
-                          <span className="text-xl font-black text-[#3D2614] min-w-[32px] text-right">
+                          <span className="text-2xl font-black text-[#3D2614] min-w-[36px] text-right">
                             {dim.data.score}
                           </span>
                         </div>
                       </div>
 
-                      <div className="w-full h-2.5 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3]">
+                      <div className="w-full h-3.5 rounded-full bg-[#EADBCE] overflow-hidden border border-[#D4C3A3]">
                         <div
                           className="h-full rounded-full transition-all duration-500 bg-[#3D2614]"
                           style={{ width: `${Math.min(100, Math.max(0, dim.data.score))}%` }}
@@ -328,7 +334,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#6F5643] font-bold">
+              <div className="pt-3 border-t border-[#EADBCE] flex items-center justify-between text-sm text-[#5C3D28] font-bold">
                 <span>Lihat rincian fakta perilaku di Halaman 2 dan susun rencana di Halaman 3.</span>
                 <button
                   type="button"
@@ -336,7 +342,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                     soundManager.playSfx('click');
                     setActivePage(2);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs cursor-pointer hover:bg-[#5C3D28]"
+                  className="px-4 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs md:text-sm cursor-pointer hover:bg-[#5C3D28] transition-colors"
                 >
                   Buka Halaman 2 &rarr;
                 </button>
@@ -344,29 +350,29 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             </div>
 
             <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-              <div className="space-y-3">
-                <div className="p-4 bg-[#F5EFE6] border-2 border-[#8C6D53] rounded-xl space-y-2.5">
+              <div className="space-y-3.5">
+                <div className="p-4 bg-[#F5EFE6] border-2 border-[#8C6D53] rounded-xl space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-[#5C3D28]">
-                      <Flame size={17} />
+                      <Flame size={19} />
                       <span className="text-xs font-black tracking-widest uppercase">
                         ARKETIPE GAYA BELAJAR
                       </span>
                     </div>
-                    <span className="text-[11px] font-black text-[#3D2614] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#D4C3A3]">
+                    <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-3 py-1 rounded-lg border border-[#D4C3A3]">
                       {ARCHETYPE_NAMES[archetype.shortCode] ?? archetype.shortCode}
                     </span>
                   </div>
 
-                  <h5 className="text-lg font-black text-[#3D2614] leading-tight">
+                  <h5 className="text-xl font-black text-[#3D2614] leading-tight">
                     {archetype.title}
                   </h5>
-                  <p className="text-xs text-[#6F5643] font-bold">
+                  <p className="text-sm text-[#5C3D28] font-bold">
                     Akar Psikologis: {archetype.psychologicalRoot}
                   </p>
 
                   {runNumber === 2 && run1Baseline && (
-                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between text-xs font-black">
+                    <div className="p-3 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between text-xs md:text-sm font-black">
                       <span className="text-[#6F5643]">Perubahan Arketipe:</span>
                       <span className="text-[#3D2614]">
                         Run 1: {ARCHETYPE_NAMES[run1Baseline.archetypeShortCode] ?? run1Baseline.archetypeShortCode} &rarr; Run 2: {ARCHETYPE_NAMES[archetype.shortCode] ?? archetype.shortCode}
@@ -374,30 +380,30 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                     </div>
                   )}
 
-                  <div className="space-y-2 pt-1 text-xs font-medium">
-                    <div className="p-3 rounded-xl bg-[#E8F5E9] border border-[#81C784] text-[#2D6A4F]">
-                      <strong className="block text-[#1B4332] text-[10px] uppercase font-black tracking-wider mb-0.5">
+                  <div className="space-y-2.5 pt-1 text-sm font-medium">
+                    <div className="p-3.5 rounded-xl bg-[#E8F5E9] border border-[#81C784] text-[#2D6A4F]">
+                      <strong className="block text-[#1B4332] text-xs uppercase font-black tracking-wider mb-1">
                         Kekuatan Utama Kelompok:
                       </strong>
-                      <p className="leading-snug">{archetype.strengthFact}</p>
+                      <p className="leading-relaxed font-bold">{archetype.strengthFact}</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#B91C1C]">
-                      <strong className="block text-[#7F1D1D] text-[10px] uppercase font-black tracking-wider mb-0.5">
+                    <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#B91C1C]">
+                      <strong className="block text-[#7F1D1D] text-xs uppercase font-black tracking-wider mb-1">
                         Titik Buta yang Perlu Diwaspadai:
                       </strong>
-                      <p className="leading-snug">{archetype.blindSpotFact}</p>
+                      <p className="leading-relaxed font-bold">{archetype.blindSpotFact}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
-                  <div className="flex items-center gap-2 text-[#5C3D28] mb-1">
-                    <Lightbulb size={15} />
+                <div className="p-4 bg-[#EFE6D8] border border-[#C5B294] rounded-xl space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#5C3D28]">
+                    <Lightbulb size={17} />
                     <h5 className="font-black text-xs uppercase tracking-wider">
                       PERTANYAAN DISKUSI KELOMPOK
                     </h5>
                   </div>
-                  <p className="text-xs text-[#4A321F] leading-relaxed italic font-semibold">
+                  <p className="text-sm text-[#2B180D] leading-relaxed italic font-bold">
                     "{archetype.discussionPrompt}"
                   </p>
                 </div>
@@ -412,41 +418,47 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
         {activePage === 2 && (
           <div className="grid grid-cols-12 gap-6 flex-1 min-h-0 items-stretch">
             <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-              <div className="space-y-3">
-                <div className="border-b-2 border-[#EADBCE] pb-2">
-                  <h4 className="font-black text-sm tracking-widest text-[#3D2614] uppercase">
+              <div className="space-y-3.5">
+                <div className="border-b-2 border-[#EADBCE] pb-2.5">
+                  <h4 className="font-black text-base tracking-wide text-[#3D2614] uppercase">
                     FAKTA PERILAKU SEMESTER &amp; TITIK BUTA
                   </h4>
-                  <p className="text-xs text-[#6F5643] font-bold">
+                  <p className="text-sm text-[#5C3D28] font-bold mt-0.5">
                     Catatan objektif dari cara kelompokmu mengelola tugas dan waktu selama 16 hari kuliah
                   </p>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {dimensions.map((dim) => (
                     <div
                       key={dim.key}
-                      className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-1.5"
+                      className="p-3.5 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-black text-xs text-[#3D2614] flex items-center gap-2">
-                          {dim.icon}
+                        <span className="font-black text-sm md:text-base text-[#3D2614] flex items-center gap-2">
+                          {React.cloneElement(dim.icon, { size: 18 })}
                           <span>{dim.title}</span>
                         </span>
-                        <span className="text-xs font-black text-[#5C3D28]">
+                        <span className="text-xs md:text-sm font-black text-[#5C3D28]">
                           Skor {dim.data.score}/100 ({dim.data.label})
                         </span>
                       </div>
-                      <div className="text-xs text-[#4A321F] bg-[#FAF6EE] p-2.5 rounded-lg border border-[#D4C3A3] space-y-1 font-medium">
-                        <p>&bull; {dim.data.primaryFact}</p>
-                        <p>&bull; {dim.data.secondaryFact}</p>
+                      <div className="text-sm text-[#2B180D] bg-[#FAF6EE] p-3 rounded-xl border border-[#D4C3A3] space-y-1.5 font-bold leading-relaxed">
+                        <p className="flex items-start gap-2">
+                          <span className="text-[#8C6D53] shrink-0 font-black">&bull;</span>
+                          <span>{dim.data.primaryFact}</span>
+                        </p>
+                        <p className="flex items-start gap-2">
+                          <span className="text-[#8C6D53] shrink-0 font-black">&bull;</span>
+                          <span>{dim.data.secondaryFact}</span>
+                        </p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#6F5643] font-bold">
+              <div className="pt-3 border-t border-[#EADBCE] flex items-center justify-between text-sm text-[#5C3D28] font-bold">
                 <span>Gunakan temuan ini untuk mengisi lembar komitmen di Halaman 3.</span>
                 <button
                   type="button"
@@ -454,7 +466,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                     soundManager.playSfx('click');
                     setActivePage(3);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs cursor-pointer hover:bg-[#5C3D28]"
+                  className="px-4 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] font-black text-xs md:text-sm cursor-pointer hover:bg-[#5C3D28] transition-colors"
                 >
                   Buka Halaman 3 &rarr;
                 </button>
@@ -462,43 +474,82 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
             </div>
 
             <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between shadow-md overflow-y-auto custom-scrollbar">
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-black text-[#3D2614] uppercase tracking-wider">
+                    <span className="text-sm font-black text-[#3D2614] uppercase tracking-wider">
                       INVENTARIS STRATEGI BELAJAR TERFAVORIT:
                     </span>
-                    <span className="text-[10px] font-bold text-[#6F5643] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
+                    <span className="text-xs font-bold text-[#6F5643] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#D4C3A3]">
                       Inisiasi {evaluation.categoryCounts.init}x &middot; Rencana {evaluation.categoryCounts.plan}x &middot; Perisai {evaluation.categoryCounts.shield}x
                     </span>
                   </div>
                   {topPlayedCards.length === 0 ? (
-                    <p className="text-xs text-[#8C6D53] italic p-3 bg-[#F5EFE6] rounded-xl border border-[#D4C3A3]">
+                    <p className="text-sm text-[#8C6D53] italic p-3.5 bg-[#F5EFE6] rounded-xl border border-[#D4C3A3]">
                       Belum ada kartu teknik yang dimainkan pada semester ini.
                     </p>
                   ) : (
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {topPlayedCards.map((c) => (
-                        <div
-                          key={c.id}
-                          className="p-2 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl flex flex-col items-center text-center gap-1.5"
-                        >
-                          <div className="w-14 aspect-[3/4] rounded-md overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE]">
-                            <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
+                    <div className="grid grid-cols-3 gap-3">
+                      {topPlayedCards.map((c) => {
+                        const isHovered = (hoveredFavCardId ?? topPlayedCards[0]?.id) === c.id;
+                        return (
+                          <div
+                            key={c.id}
+                            onMouseEnter={() => setHoveredFavCardId(c.id)}
+                            className={`p-2.5 bg-[#F5EFE6] border-2 rounded-xl flex flex-col items-center text-center gap-2 cursor-pointer transition-all ${
+                              isHovered
+                                ? 'border-[#3D2614] bg-[#FAF6EE] scale-[1.02] shadow-sm'
+                                : 'border-[#D4C3A3] hover:border-[#8C6D53]'
+                            }`}
+                          >
+                            <div className="w-20 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shadow-2xs">
+                              <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
+                            </div>
+                            <span className="text-xs font-black text-[#3D2614] line-clamp-1">
+                              {c.name}
+                            </span>
+                            <span className="text-xs font-black text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">
+                              Dipakai {c.count}x
+                            </span>
                           </div>
-                          <span className="text-[11px] font-black text-[#3D2614] line-clamp-1">
-                            {c.name}
-                          </span>
-                          <span className="text-[10px] font-black text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
-                            Dipakai {c.count}x
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
 
-                <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-xs">
+                {/* Detail Kartu Terpilih/Hover */}
+                {activeFavCard && (
+                  <div className="p-3.5 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl flex items-center gap-3.5">
+                    <div className="w-16 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs">
+                      <img
+                        src={getCardAsset(activeFavCard.id)}
+                        alt={activeFavCard.name}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <h5 className="font-black text-sm text-[#3D2614] truncate">
+                          {activeFavCard.name}
+                        </h5>
+                        <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
+                          Detail Kartu
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#2B180D] font-bold line-clamp-2 leading-snug">
+                        {activeFavCard.specialEffect || activeFavCard.description}
+                      </p>
+                      <div className="flex items-center gap-2.5 text-[10px] font-black text-[#6F5643]">
+                        <span>⚡ Energi: {activeFavCard.energy}</span>
+                        <span>💥 Stres: {activeFavCard.stress > 0 ? `+${activeFavCard.stress}` : activeFavCard.stress}</span>
+                        <span>📈 Progres: +{activeFavCard.progress}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="p-3.5 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-xs md:text-sm">
                   <span className="font-black text-[#5C3D28] uppercase">Proporsi Aktivitas Semester:</span>
                   <span className="font-black text-[#3D2614]">
                     {actionCounts.card} Kartu Belajar &middot; {actionCounts.rest} Istirahat &middot; {actionCounts.lecture} Kuliah
@@ -512,7 +563,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                       soundManager.playSfx('click');
                       setShowFacilitatorBox((v) => !v);
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D28] text-[11px] font-black uppercase tracking-wider flex items-center justify-between cursor-pointer"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D28] text-xs font-black uppercase tracking-wider flex items-center justify-between cursor-pointer"
                   >
                     <span className="flex items-center gap-1.5">
                       <Timer size={13} />

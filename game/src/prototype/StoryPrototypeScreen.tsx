@@ -5,20 +5,13 @@ import { ArrowLeft, Play, Pause, SkipForward, RotateCcw, CheckCircle2, Eye, EyeO
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { soundManager } from '../components/AudioPlayer';
 import {
-  getCharacterAsset,
-  getEndingAsset,
-  getCharacterExpressionAsset,
-  getNpcAsset,
-  NPC_ASSETS,
-  type NpcAssetKey,
+  getCharacterAsset, getEndingAsset, getCharacterExpressionAsset, getNpcAsset, NPC_ASSETS, type NpcAssetKey,
 } from '../data/assetMap';
 import storyDialogueData from '../data/storyDialogue.json';
 import karakterJson from '../data/karakter.json';
 import type { CharacterId, StoryDialogueLine, StoryCategory, StorySpriteExpression } from '../data/types';
 
-interface StoryPrototypeScreenProps {
-  onBackToMainMenu: () => void;
-}
+interface StoryPrototypeScreenProps { onBackToMainMenu: () => void; }
 
 const ALL_CHAR_IDS: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'];
 
@@ -35,10 +28,7 @@ const CATEGORY_LABELS: Record<StoryCategory, string> = {
 };
 
 const NPC_LABELS: Record<NpcAssetKey, string> = {
-  mahasiswa: 'Mahasiswa',
-  mahasiswi: 'Mahasiswi',
-  dosenPria: 'Dosen Pria',
-  dosenWanita: 'Dosen Wanita',
+  mahasiswa: 'Mahasiswa', mahasiswi: 'Mahasiswi', dosenPria: 'Dosen Pria', dosenWanita: 'Dosen Wanita',
 };
 
 export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBackToMainMenu }) => {
@@ -56,11 +46,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(false);
   const [isFastSkipChecked, setIsFastSkipChecked] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('jadwalin-skip-story-pref') === 'true';
-    } catch {
-      return false;
-    }
+    try { return localStorage.getItem('jadwalin-skip-story-pref') === 'true'; } catch { return false; }
   });
   const [skipNotification, setSkipNotification] = useState<string | null>(null);
 
@@ -240,25 +226,47 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name;
   const isSpeakerRight =
     currentLine?.Posisi_Sprite === 'Kanan' ||
-    (currentLine && currentLine.Nama_Pembicara !== 'Narator' && currentLine.Nama_Pembicara !== charData.name);
-  const isNarrator = currentLine?.Nama_Pembicara === 'Narator' || currentLine?.Posisi_Sprite === 'None';
+    (currentLine &&
+      currentLine.Nama_Pembicara !== 'Narator' &&
+      currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
+      currentLine.Nama_Pembicara !== charData.name);
+  const isNarrator =
+    currentLine?.Nama_Pembicara === 'Narator' ||
+    currentLine?.Nama_Pembicara === 'Narasi Penutup' ||
+    currentLine?.Posisi_Sprite === 'None';
 
-  // Find NPC/Interlocutor name in the current scene
+  // Find NPC/Interlocutor name in the current scene (dynamic for multi-NPC scenes)
   const interlocutorName = useMemo(() => {
-    const rightLine = currentSceneLines.find(
-      (line) =>
-        line.Posisi_Sprite === 'Kanan' ||
-        (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
-    );
+    const isRightLine = (line: StoryDialogueLine) =>
+      line.Posisi_Sprite === 'Kanan' ||
+      (line.Nama_Pembicara !== 'Narator' &&
+        line.Nama_Pembicara !== 'Narasi Penutup' &&
+        line.Nama_Pembicara !== charData.name);
+
+    if (currentLine && isRightLine(currentLine)) {
+      return currentLine.Nama_Pembicara;
+    }
+    for (let i = dialogueIndex - 1; i >= 0; i--) {
+      if (currentSceneLines[i] && isRightLine(currentSceneLines[i])) {
+        return currentSceneLines[i].Nama_Pembicara;
+      }
+    }
+    const rightLine = currentSceneLines.find(isRightLine);
     return rightLine?.Nama_Pembicara ?? 'Lawan Bicara';
-  }, [currentSceneLines, charData.name]);
+  }, [currentLine, dialogueIndex, currentSceneLines, charData.name]);
+
+  const sceneContextText = useMemo(() => {
+    return currentSceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ');
+  }, [currentSceneLines]);
 
   // Check if current scene has an interlocutor/NPC
   const hasNpcInScene = useMemo(() => {
     return currentSceneLines.some(
       (line) =>
         line.Posisi_Sprite === 'Kanan' ||
-        (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== charData.name)
+        (line.Nama_Pembicara !== 'Narator' &&
+          line.Nama_Pembicara !== 'Narasi Penutup' &&
+          line.Nama_Pembicara !== charData.name)
     );
   }, [currentSceneLines, charData.name]);
 
@@ -301,13 +309,13 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
 
   const { npcAssetSrc, detectedNpcLabel } = useMemo(() => {
     if (manualNpc !== 'AUTO') return { npcAssetSrc: NPC_ASSETS[manualNpc], detectedNpcLabel: NPC_LABELS[manualNpc] };
-    const asset = getNpcAsset(interlocutorName);
+    const asset = getNpcAsset(interlocutorName, sceneContextText);
     let label = 'Mahasiswa';
     if (asset === NPC_ASSETS.dosenWanita) label = 'Dosen Wanita';
     else if (asset === NPC_ASSETS.dosenPria) label = 'Dosen Pria';
     else if (asset === NPC_ASSETS.mahasiswi) label = 'Mahasiswi';
     return { npcAssetSrc: asset, detectedNpcLabel: label };
-  }, [manualNpc, interlocutorName]);
+  }, [manualNpc, interlocutorName, sceneContextText]);
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">

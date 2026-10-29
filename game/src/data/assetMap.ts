@@ -168,36 +168,86 @@ export const NPC_ASSETS = {
 
 export type NpcAssetKey = keyof typeof NPC_ASSETS;
 
-export function getNpcAsset(speakerName?: string): string {
-  const name = (speakerName || '').toLowerCase();
+export function getNpcAsset(speakerName?: string, contextText?: string): string {
+  const name = (speakerName || '').trim().toLowerCase();
+  const ctx = (contextText || '').toLowerCase();
+
+  // 1. Explicit older female / mother figures
   if (
+    name === 'ibu' ||
+    name === 'mama' ||
+    name === 'bunda' ||
+    name.startsWith('ibu ') ||
+    name.startsWith('bu ') ||
+    name.includes(' ibu') ||
+    name.includes('mama') ||
+    name.includes('bunda')
+  ) {
+    return NPC_ASSETS.dosenWanita;
+  }
+
+  // 2. Explicit older male / father figures
+  if (
+    name === 'ayah' ||
+    name === 'bapak' ||
+    name === 'papa' ||
+    name.startsWith('ayah ') ||
+    name.startsWith('bapak ') ||
+    name.startsWith('pak ') ||
+    name.includes(' ayah') ||
+    name.includes('bapak')
+  ) {
+    return NPC_ASSETS.dosenPria;
+  }
+
+  // 3. Academic & Older Authority / Professional Figures
+  const isAuthorityRole =
     name.includes('dosen') ||
     name.includes('pembimbing') ||
     name.includes('penguji') ||
     name.includes('prof') ||
-    name.includes('bapak') ||
-    name.includes('ayah')
-  ) {
+    name.includes('dekan') ||
+    name.includes('rektor') ||
+    name.includes('kepala') ||
+    name.includes('kaprodi') ||
+    name.includes('konselor') ||
+    name.includes('komisi') ||
+    name.includes('staf') ||
+    name.includes('manajer') ||
+    name.includes('kurator') ||
+    name.includes('orang tua');
+
+  if (isAuthorityRole) {
     if (
-      name.includes('ibu') ||
-      name.includes('bu ') ||
       name.includes('wanita') ||
       name.includes('perempuan') ||
-      name.includes('mama')
+      ctx.includes('bu.') ||
+      ctx.includes('bu,') ||
+      ctx.includes(' ibu') ||
+      ctx.includes('ibu.') ||
+      ctx.includes('ibu,')
     ) {
       return NPC_ASSETS.dosenWanita;
     }
     return NPC_ASSETS.dosenPria;
   }
+
+  // 4. Female student / peer figures
   if (
     name.includes('sarah') ||
+    name.includes('maya') ||
     name.includes('cewek') ||
     name.includes('mahasiswi') ||
     name.includes('perempuan') ||
-    name.includes('ibu') ||
-    name.includes('mama')
+    name.includes('wanita') ||
+    name.includes('siti') ||
+    name.includes('rina') ||
+    name.includes('putri') ||
+    name.includes('dina')
   ) {
     return NPC_ASSETS.mahasiswi;
   }
+
+  // 5. Default male student / peer figure (Dimas, Rian, Budi, Teman Lab, Rekan Kerja, etc.)
   return NPC_ASSETS.mahasiswa;
 }

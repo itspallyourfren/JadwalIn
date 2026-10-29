@@ -14,7 +14,7 @@ with open(CSV_PATH, "r", encoding="utf-8") as f:
         clean_row = {k.strip(): v.strip() for k, v in r.items() if k}
         # Cast Urutan_Dialog to int
         try:
-            clean_row["Urutan_Dialog"] = int(clean_row["Urutan_Dialog"])
+            clean_row["Urutan_Dialog"] = int(float(clean_row["Urutan_Dialog"]))
         except (ValueError, KeyError):
             clean_row["Urutan_Dialog"] = 1
         rows.append(clean_row)

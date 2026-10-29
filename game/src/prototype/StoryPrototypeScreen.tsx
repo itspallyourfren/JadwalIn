@@ -1,19 +1,17 @@
 // src/prototype/StoryPrototypeScreen.tsx - Standalone Visual Novel Storytelling Prototype
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowLeft,
-  Play,
-  Pause,
-  SkipForward,
-  RotateCcw,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-} from 'lucide-react';
+import { ArrowLeft, Play, Pause, SkipForward, RotateCcw, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { soundManager } from '../components/AudioPlayer';
-import { getCharacterAsset, getEndingAsset, getCharacterExpressionAsset, getNpcAsset } from '../data/assetMap';
+import {
+  getCharacterAsset,
+  getEndingAsset,
+  getCharacterExpressionAsset,
+  getNpcAsset,
+  NPC_ASSETS,
+  type NpcAssetKey,
+} from '../data/assetMap';
 import storyDialogueData from '../data/storyDialogue.json';
 import karakterJson from '../data/karakter.json';
 import type { CharacterId, StoryDialogueLine, StoryCategory, StorySpriteExpression } from '../data/types';
@@ -24,12 +22,34 @@ interface StoryPrototypeScreenProps {
 
 const ALL_CHAR_IDS: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'];
 
+const SPRITE_TRANSITION = {
+  opacity: { duration: 0.28, ease: 'easeInOut' as const },
+  filter: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+  scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+  y: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+};
+
+const CATEGORY_LABELS: Record<StoryCategory, string> = {
+  Prologue: 'Prolog Awal',
+  Chapter_Transition: 'Transisi Bulan',
+  Ending_Universal: 'Ending Umum',
+  Ending_Epilogue: 'Epilog Karakter',
+};
+
+const NPC_LABELS: Record<NpcAssetKey, string> = {
+  mahasiswa: 'Mahasiswa',
+  mahasiswi: 'Mahasiswi',
+  dosenPria: 'Dosen Pria',
+  dosenWanita: 'Dosen Wanita',
+};
+
 export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBackToMainMenu }) => {
   // --- Prototype Controls State ---
   const [selectedCharId, setSelectedCharId] = useState<CharacterId>('CHR-01');
   const [selectedCategory, setSelectedCategory] = useState<StoryCategory>('Prologue');
   const [selectedStoryId, setSelectedStoryId] = useState<string>('');
   const [manualExpression, setManualExpression] = useState<StorySpriteExpression | 'AUTO'>('AUTO');
+  const [manualNpc, setManualNpc] = useState<'AUTO' | NpcAssetKey>('AUTO');
   const [showDebugControls, setShowDebugControls] = useState<boolean>(true);
 
   // --- Dialogue Playback State ---
@@ -180,16 +200,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Space' || e.code === 'Enter') {
-        e.preventDefault();
-        handleNextDialogue();
-      } else if (e.code === 'Escape') {
-        e.preventDefault();
-        handleSkipScene();
-      } else if (e.code === 'KeyH') {
-        e.preventDefault();
-        setShowDebugControls((prev) => !prev);
-      }
+      if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); handleNextDialogue(); }
+      else if (e.code === 'Escape') { e.preventDefault(); handleSkipScene(); }
+      else if (e.code === 'KeyH') { e.preventDefault(); setShowDebugControls((prev) => !prev); }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -198,17 +211,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   // Toggle Full Skip Preference
   const handleToggleFullSkip = (checked: boolean) => {
     setIsFastSkipChecked(checked);
-    try {
-      localStorage.setItem('jadwalin-skip-story-pref', String(checked));
-    } catch {
-      // ignore
-    }
+    try { localStorage.setItem('jadwalin-skip-story-pref', String(checked)); } catch {}
     soundManager.playSfx('click');
-    setSkipNotification(
-      checked
-        ? 'Opsi Aktif: Ke depannya game akan langsung masuk babak tanpa jeda cerita.'
-        : 'Opsi Nonaktif: Cerita akan selalu ditayangkan setiap perpindahan babak.'
-    );
+    setSkipNotification(checked ? 'Opsi Aktif: Langsung masuk babak tanpa jeda cerita.' : 'Opsi Nonaktif: Cerita selalu ditayangkan.');
     setTimeout(() => setSkipNotification(null), 2800);
   };
 
@@ -292,7 +297,16 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   }, [manualExpression, lastProtagonistExpression]);
 
   const characterExpressionSrc = getCharacterExpressionAsset(selectedCharId, effectiveExpression);
-  const npcAssetSrc = getNpcAsset();
+
+  const { npcAssetSrc, detectedNpcLabel } = useMemo(() => {
+    if (manualNpc !== 'AUTO') return { npcAssetSrc: NPC_ASSETS[manualNpc], detectedNpcLabel: NPC_LABELS[manualNpc] };
+    const asset = getNpcAsset(interlocutorName);
+    let label = 'Mahasiswa';
+    if (asset === NPC_ASSETS.dosenWanita) label = 'Dosen Wanita';
+    else if (asset === NPC_ASSETS.dosenPria) label = 'Dosen Pria';
+    else if (asset === NPC_ASSETS.mahasiswi) label = 'Mahasiswi';
+    return { npcAssetSrc: asset, detectedNpcLabel: label };
+  }, [manualNpc, interlocutorName]);
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
@@ -419,33 +433,20 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 {/* Kategori Switcher */}
                 <div className="flex items-center gap-2">
                   <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Momen:</span>
-                  {(['Prologue', 'Chapter_Transition', 'Ending_Universal', 'Ending_Epilogue'] as StoryCategory[]).map(
-                    (cat) => {
-                      const isSel = selectedCategory === cat;
-                      const labels: Record<StoryCategory, string> = {
-                        Prologue: 'Prolog Awal',
-                        Chapter_Transition: 'Transisi Bulan',
-                        Ending_Universal: 'Ending Umum',
-                        Ending_Epilogue: 'Epilog Karakter',
-                      };
-                      return (
-                        <button
-                          key={cat}
-                          onClick={() => {
-                            soundManager.playSfx('click');
-                            setSelectedCategory(cat);
-                          }}
-                          className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer uppercase ${
-                            isSel
-                              ? 'bg-[#8C6D53] text-[#FAF6EE]'
-                              : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
-                          }`}
-                        >
-                          {labels[cat]}
-                        </button>
-                      );
-                    }
-                  )}
+                  {(['Prologue', 'Chapter_Transition', 'Ending_Universal', 'Ending_Epilogue'] as StoryCategory[]).map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => {
+                        soundManager.playSfx('click');
+                        setSelectedCategory(cat);
+                      }}
+                      className={`px-2 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer uppercase ${
+                        selectedCategory === cat ? 'bg-[#8C6D53] text-[#FAF6EE]' : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
+                      }`}
+                    >
+                      {CATEGORY_LABELS[cat]}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="h-5 w-px bg-[#D4C3A3]" />
@@ -478,7 +479,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 </div>
               </div>
 
-              {/* Baris 2: Pengujian Ekspresi Karakter (5 Emosi) */}
+              {/* Baris 2: Pengujian Ekspresi Karakter & Siluet NPC */}
               <div className="flex items-center justify-between pt-1.5 border-t border-[#D4C3A3]/60 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">
@@ -507,8 +508,35 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                   </div>
                 </div>
 
-                <div className="text-[10px] text-[#8C6D53] font-bold">
-                  Aktif: {effectiveExpression} · WebP Terkompresi
+                {/* Uji Siluet NPC */}
+                <div className="flex items-center gap-1.5">
+                  <span className="font-black text-[#5C3D28] uppercase text-[10px] tracking-wider">Siluet NPC:</span>
+                  <div className="flex gap-1">
+                    {(['AUTO', 'mahasiswa', 'mahasiswi', 'dosenPria', 'dosenWanita'] as const).map((key) => {
+                      const isSel = manualNpc === key;
+                      const shortLabels = {
+                        AUTO: `Auto (${detectedNpcLabel})`,
+                        mahasiswa: 'Mhs',
+                        mahasiswi: 'Mhswi',
+                        dosenPria: 'Dosen (L)',
+                        dosenWanita: 'Dosen (P)',
+                      };
+                      return (
+                        <button
+                          key={key}
+                          onClick={() => {
+                            soundManager.playSfx('click');
+                            setManualNpc(key);
+                          }}
+                          className={`px-1.5 py-0.5 rounded font-black text-[10px] transition-all cursor-pointer ${
+                            isSel ? 'bg-[#5C3D28] text-[#FAF6EE]' : 'bg-[#F5EFE6] text-[#5C3D28] hover:bg-[#EADBCE]'
+                          }`}
+                        >
+                          {shortLabels[key]}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -582,12 +610,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     y: isSpeakerLeft ? 0 : 14,
                   }}
                   exit={{ opacity: 0 }}
-                  transition={{
-                    opacity: { duration: 0.28, ease: 'easeInOut' },
-                    filter: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                    scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                    y: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                  }}
+                  transition={SPRITE_TRANSITION}
                   className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] will-change-transform"
                 />
               </AnimatePresence>
@@ -595,10 +618,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
               {/* Badge Emosi Karakter */}
               {showDebugControls && (
                 <motion.div
-                  animate={{
-                    opacity: isSpeakerLeft ? 1 : 0.7,
-                    y: isSpeakerLeft ? 0 : 6,
-                  }}
+                  animate={{ opacity: isSpeakerLeft ? 1 : 0.7, y: isSpeakerLeft ? 0 : 6 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
                   className="absolute top-10 left-2 px-2.5 py-1 rounded-md bg-[#FAF6EE]/95 border-2 border-[#8C6D53] shadow-md pointer-events-auto"
                 >
@@ -611,11 +631,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
           )}
         </div>
 
-        {/* Karakter Sisi Kanan (Teman / Dosen / NPC Anna) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
+        {/* Karakter Sisi Kanan (Teman / Dosen / Siluet NPC) - Ditampilkan Hanya Jika Ada Lawan Bicara */}
         {!isCenterStage && !isNarrator && hasNpcInScene && (
           <div className="relative w-[680px] h-[1020px] flex items-end justify-center">
             <motion.div
-              key={`sprite-right-npc-${interlocutorName}`}
+              key={`sprite-right-npc-${interlocutorName}-${npcAssetSrc}`}
               initial={{ opacity: 0, x: 20 }}
               animate={{
                 opacity: 1,
@@ -624,19 +644,13 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                 y: isSpeakerRight ? 0 : 14,
               }}
               exit={{ opacity: 0, x: 20 }}
-              transition={{
-                opacity: { duration: 0.28, ease: 'easeInOut' },
-                filter: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-              }}
+              transition={SPRITE_TRANSITION}
               className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden will-change-transform"
             >
-              {/* Anna di-zoom setengah badan dan diposisikan proporsional */}
               <img
                 src={npcAssetSrc}
-                alt="Lawan Bicara / NPC"
-                className="h-[155%] bottom-0 relative w-auto object-cover object-top origin-top drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1]"
+                alt={interlocutorName}
+                className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1] will-change-transform"
               />
 
               {/* Badge Pembicara Lawan Bicara */}
@@ -646,7 +660,7 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
                     {interlocutorName}
                   </span>
                   <span className="text-[9px] font-bold text-[#8C6D53]">
-                    (Representasi Visual: Anna)
+                    (Siluet NPC: {detectedNpcLabel})
                   </span>
                 </div>
               )}

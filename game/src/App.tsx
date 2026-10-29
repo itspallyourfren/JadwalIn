@@ -8,26 +8,25 @@ import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
 import { EndingScreen } from './screens/EndingScreen'
 import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
+import { GameplayPrototypeScreen } from './prototype/GameplayPrototypeScreen'
+import { StoryPrototypeScreen } from './prototype/StoryPrototypeScreen'
+import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { useGameStore } from './store/useGameStore'
 
 const screenTransitionVariants: Variants = {
-  initial: { opacity: 0, x: 28, scale: 0.985 },
+  initial: { opacity: 0 },
   animate: {
     opacity: 1,
-    x: 0,
-    scale: 1,
     transition: {
-      duration: 0.28,
-      ease: [0.16, 1, 0.3, 1],
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
   exit: {
     opacity: 0,
-    x: -20,
-    scale: 0.985,
     transition: {
-      duration: 0.18,
-      ease: [0.7, 0, 0.84, 0],
+      duration: 0.28,
+      ease: [0.4, 0, 0.7, 0.2],
     },
   },
 }
@@ -38,13 +37,14 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean
+  error?: Error | null
 }
 
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { hasError: false }
+  state: ErrorBoundaryState = { hasError: false, error: null }
 
-  static getDerivedStateFromError(): ErrorBoundaryState {
-    return { hasError: true }
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, error }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -57,7 +57,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     } catch {
       localStorage.removeItem('jadwalin-run')
     }
-    this.setState({ hasError: false })
+    this.setState({ hasError: false, error: null })
   }
 
   render() {
@@ -65,9 +65,16 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       return (
         <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#FAF6EE] text-[#3D2614]">
           <h2 className="text-2xl font-black mb-2 text-[#991B1B]">Terjadi Kendala Memuat Layar</h2>
-          <p className="text-xs text-[#5C3D24] mb-6 max-w-md">
+          <p className="text-xs text-[#5C3D24] mb-4 max-w-md">
             Sistem mendeteksi inkonsistensi status sementara. Klik tombol di bawah untuk memulihkan dan kembali ke Menu Utama.
           </p>
+          {this.state.error && (
+            <pre className="text-xs text-red-800 bg-red-100/90 border border-red-300 p-4 rounded-xl max-w-2xl max-h-60 overflow-auto text-left font-mono mb-6 whitespace-pre-wrap select-text">
+              {this.state.error.message}
+              {'\n\n'}
+              {this.state.error.stack}
+            </pre>
+          )}
           <button
             onClick={this.handleReset}
             className="px-6 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-sm shadow-sm cursor-pointer active:scale-95 transition-all relative overflow-hidden flat-sheen"
@@ -89,6 +96,7 @@ export function App() {
 
   const [isInitialLoading, setIsInitialLoading] = useState(() => {
     try {
+      if (typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))) return false
       if (typeof window !== 'undefined' && window.location.search.includes('preloader=1')) return true
       return !sessionStorage.getItem('jadwalin_initial_loaded')
     } catch {
@@ -97,6 +105,20 @@ export function App() {
   })
   const [isCharSelect, setIsCharSelect] = useState(false)
   const [isMainMenu, setIsMainMenu] = useState(false)
+  const [isStoryPrototype, setIsStoryPrototype] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.search.includes('preview=story')
+    } catch {
+      return false
+    }
+  })
+  const [isPrototype, setIsPrototype] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))
+    } catch {
+      return false
+    }
+  })
 
   // Idle prefetching for smoother initial card/board render
   useEffect(() => {
@@ -156,10 +178,16 @@ export function App() {
     }
     quitToMainMenu()
     setIsCharSelect(false)
+    setIsPrototype(false)
+    setIsStoryPrototype(false)
     setIsMainMenu(true)
   }
 
   const getScreenKey = () => {
+    if (isStoryPrototype) return 'story_prototype'
+    if (typeof window !== 'undefined' && window.location.search.includes('preview=story')) return 'story_prototype'
+    if (isPrototype) return 'prototype'
+    if (typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))) return 'prototype'
     if (isTutorialMode && currentRun) return 'gameplay'
     if (isMainMenu) return 'main_menu'
     if (isCharSelect) return 'char_select'
@@ -171,11 +199,23 @@ export function App() {
     ) {
       return 'ending'
     }
+    if (
+      (currentRun.gameState === 'STATE_SEMESTER_INIT' ||
+        currentRun.gameState === 'STATE_CHAPTER_TRANSITION') &&
+      currentRun.activeStoryId
+    ) {
+      return 'story_scene'
+    }
     return 'gameplay'
   }
 
   const screenKey = getScreenKey()
-  const audioScreen: 'menu' | 'game' | 'ending' = screenKey === 'gameplay' ? 'game' : screenKey === 'ending' ? 'ending' : 'menu'
+  const audioScreen: 'menu' | 'game' | 'ending' =
+    screenKey === 'gameplay' || screenKey === 'story_scene'
+      ? 'game'
+      : screenKey === 'ending'
+      ? 'ending'
+      : 'menu'
 
   return (
     <StageContainer>
@@ -221,7 +261,55 @@ export function App() {
                 onStartNewRun={handleStartNewRun}
                 onResumeRun={handleResumeRun}
                 onStartInteractiveTutorial={handleStartInteractiveTutorial}
+                onOpenPrototype={() => setIsPrototype(true)}
+                onOpenStoryPrototype={() => setIsStoryPrototype(true)}
               />
+            </motion.div>
+          )}
+
+          {screenKey === 'story_scene' && currentRun?.activeStoryId && (
+            <motion.div
+              key={`story_${currentRun.gameState}_${currentRun.activeStoryId}`}
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <StoryDialoguePlayer
+                storyId={currentRun.activeStoryId}
+                characterId={currentRun.characterId}
+                onComplete={() => useGameStore.getState().dismissStoryAction()}
+              />
+            </motion.div>
+          )}
+
+          {screenKey === 'story_prototype' && (
+            <motion.div
+              key="story_prototype"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <StoryPrototypeScreen onBackToMainMenu={handleReturnToMainMenu} />
+            </motion.div>
+          )}
+
+          {screenKey === 'prototype' && (
+            <motion.div
+              key="prototype"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <GameplayPrototypeScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
           )}
 

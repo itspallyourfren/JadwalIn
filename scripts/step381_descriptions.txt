@@ -1,0 +1,43 @@
+Ini dia racikan versi **santai dan kasual khas mahasiswa**, tetap menjelaskan esensi teknik aslinya tapi jauh lebih luwes, ramah, dan gak berasa kayak baca buku teks teori:
+
+| ID | Nama Kartu | Usulan Deskripsi Santai (Relate Mahasiswa) |
+|---|---|---|
+| **TEK_01** | Pomodoro Technique | **Belajar dan istirahat harus seimbang, jangan dipaksain.** |
+| **TEK_02** | Task Chunking | **Pecah tugas segede gajah jadi potongan kecil biar gak langsung pusing duluan.** |
+| **TEK_03** | Temptation Bundling | **Pasangin nugas yang ngebosenin bareng camilan atau kopi favorit biar lebih betah.** |
+| **TEK_04** | The Zeigarnik Effect | **Mulai aja dulu sebaris dua baris, nanti otak bakal penasaran buat nyelesaiin.** |
+| **TEK_05** | Seinfeld Strategy | **Cicil sedikit tiap hari yang penting konsisten dan jangan sampai putus rantai.** |
+| **TEK_06** | The 85% Rule | **Udah 85% rapi langsung kumpul aja, gak usah terlalu perfeksionis yang penting kelar.** |
+| **TEK_07** | Ulysses Pact | **Jauhin HP dan tutup sosmed sebelum mulai, kunci diri biar gak tergoda scrolling.** |
+| **TEK_08** | The 10-Minute Rule | **Niatin nyoba 10 menit doang. Biasanya kalau udah mulai, malah bablas fokus.** |
+| **TEK_09** | Eat That Frog! | **Sikat tugas yang paling bikin mumet di pagi hari biar sisa harimu terasa enteng.** |
+| **TEK_10** | Prinsip Pareto (80/20) | **Fokus ke materi inti yang sering keluar ujian, gak perlu ngafal semuanya.** |
+| **TEK_11** | The 1-3-5 Rule | **Pilih 1 tugas gede, 3 tugas sedang, dan 5 urusan kecil biar harimu terarah.** |
+| **TEK_12** | Time Blocking | **Kavling jam khusus buat nugas tanpa diganggu chat atau ajakan nongkrong.** |
+| **TEK_13** | WOOP Framework | **Bayangin targetmu sambil antisipasi rasa malas yang bakal datang menghadang.** |
+| **TEK_14** | Premortem Analysis | **Bayangin kemungkinan terburuk yang bikin tugasmu gagal, terus siapin jalan keluarnya.** |
+| **TEK_15** | Metode Feynman | **Coba jelasin materinya pakai bahasa sesantai mungkin sampai orang awam pun paham.** |
+| **TEK_16** | Active Recall & Flashcard | **Tutup catatan terus tes ingatan sendiri, jauh lebih nempel daripada cuma dibaca ulang.** |
+| **TEK_17** | SQ3R Method | **Bedah bacaan tebal bertahap: intip sekilas, bikin pertanyaan, baru dibaca tuntas.** |
+| **TEK_18** | The Blurting Method | **Baca sekilas, tutup buku, terus tumpahin semua yang kamu ingat ke kertas kosong.** |
+| **TEK_19** | Interleaving Method | **Gonta-ganti topik matkul pas belajar biar otak gak cepat jenuh dan tetap seger.** |
+| **TEK_20** | Leitner System | **Pilahkan materi sulit dan gampang ke kotak hafalan biar belajarnya gak ngulang dari nol.** |
+| **TEK_21** | Mind Mapping | **Coret-coret diagram warna-warni biar alur hubungan antar-bab kelihatan jelas.** |
+| **TEK_22** | Dual Coding | **Kombinasikan tulisan catatan sama gambar atau bagan biar makin nempel di kepala.** |
+| **TEK_23** | Side Hustle | **Refreshing produktif ngerjain proyek sampingan yang asyik buat balikin mood.** |
+| **TEK_24** | Sistem Kebut Semalam (SKS) | **Jalan pintas darurat pas mepet deadline, tapi siap-siap tenagamu terkuras habis.** |
+| **TEK_25** | Matriks Eisenhower | **Pilah mana yang mendesak dan penting biar kamu gak sibuk ngerjain hal yang sia-sia.** |
+| **TEK_26** | Structured Procrastination | **Kalau lagi buntu ngerjain tugas utama, cicil tugas lain dulu yang lebih santai.** |
+| **TEK_27** | Action Method Sprint | **Gak usah kebanyakan mikir rencana, ubah jadi daftar aksi konkret terus langsung gas.** |
+| **TEK_28** | Ivy Lee Method | **Tulis 6 hal terpenting sebelum tidur malam biar besok pagi langsung tahu mau ngapain.** |
+| **TEK_29** | Flow State Sprint | **Pasang headset dan larut sepenuhnya ke tugas sampai kamu lupa waktu.** |
+| **TEK_30** | Kanban Focus | **Pantau alur tugas dari 'Dikerjakan' sampai 'Selesai' di papan biar terasa puas.** |
+| **TEK_31** | 5-Second Rule | **Hitung mundur 5-4-3-2-1 terus langsung gerak sebelum otakmu nyari-nyari alasan.** |
+| **TEK_32** | Rubber Duck Debugging | **Ceritain materi atau masalahmu ke boneka meja belajar sampai ketemu solusinya.** |
+| **TEK_33** | Biological Prime Time | **Ikutin ritme alami tubuhmu: kapan waktunya mikir keras, kapan waktunya santai.** |
+| **TEK_34** | Hukum Parkinson | **Makin mepet batas pengumpulan, makin keluar kekuatan super fokus buat nyelesaiin.** |
+| **TEK_35** | Habit Stacking | **Tempelin jadwal belajar baru tepat setelah rutinitas harian yang sudah biasa kamu lakuin.** |
+
+---
+
+Gaya bahasa seperti ini apakah sudah pas di hati? Jika sudah cocok, saya bisa langsung sinkronkan ke database sheet dump dan kode JSON game!

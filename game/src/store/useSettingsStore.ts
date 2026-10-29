@@ -10,12 +10,15 @@ export type SettingsState = {
   isMuted: boolean
   ambiencePreset: AmbiencePreset
   isFocusDucking: boolean
+  isStoryEnabled: boolean
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
   setSfxVolume: (val: number) => void
   toggleMute: () => void
   setAmbiencePreset: (preset: AmbiencePreset) => void
   toggleFocusDucking: () => void
+  toggleStoryEnabled: () => void
+  setStoryEnabled: (val: boolean) => void
   resetToDefaults: () => void
 }
 
@@ -26,6 +29,7 @@ const DEFAULT_SETTINGS = {
   isMuted: false,
   ambiencePreset: 'Lo-Fi Cozy Study' as AmbiencePreset,
   isFocusDucking: true,
+  isStoryEnabled: true,
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -38,7 +42,32 @@ export const useSettingsStore = create<SettingsState>()(
       toggleMute: () => set((state) => ({ isMuted: !state.isMuted })),
       setAmbiencePreset: (preset) => set({ ambiencePreset: preset }),
       toggleFocusDucking: () => set((state) => ({ isFocusDucking: !state.isFocusDucking })),
-      resetToDefaults: () => set(DEFAULT_SETTINGS),
+      toggleStoryEnabled: () =>
+        set((state) => {
+          const next = !state.isStoryEnabled
+          try {
+            if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+              globalThis.localStorage.setItem('jadwalin-skip-story-pref', String(!next))
+            }
+          } catch {}
+          return { isStoryEnabled: next }
+        }),
+      setStoryEnabled: (val) => {
+        try {
+          if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+            globalThis.localStorage.setItem('jadwalin-skip-story-pref', String(!val))
+          }
+        } catch {}
+        set({ isStoryEnabled: val })
+      },
+      resetToDefaults: () => {
+        try {
+          if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+            globalThis.localStorage.removeItem('jadwalin-skip-story-pref')
+          }
+        } catch {}
+        set(DEFAULT_SETTINGS)
+      },
     }),
     {
       name: 'jadwalin-settings',

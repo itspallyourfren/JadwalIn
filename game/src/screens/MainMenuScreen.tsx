@@ -1,6 +1,7 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
-import React, { useState } from 'react';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, BookOpen } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -16,6 +17,8 @@ interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
   onStartInteractiveTutorial?: () => void;
+  onOpenPrototype?: () => void;
+  onOpenStoryPrototype?: () => void;
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -55,111 +58,138 @@ const CornerBrass: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ positi
 };
 
 interface MenuActionButtonProps {
-  index: string;
-  badgeText: string;
-  badgeStyle: string;
-  title: string;
-  subtitle: string;
-  icon: React.ReactNode;
-  cardBg?: string;
-  hoverBorder?: string;
-  accessory?: 'paperclip' | 'ribbon' | 'tape';
-  tapeLabel?: string;
-  tapeBg?: string;
-  tapeTextColor?: string;
-  stampText?: string;
-  stampColor?: string;
-  onClick: () => void;
+  index: string; badgeText: string; badgeStyle: string; title: string; subtitle: string; icon: React.ReactNode;
+  cardBg?: string; hoverBorder?: string; accessory?: 'paperclip' | 'ribbon' | 'tape';
+  tapeLabel?: string; tapeBg?: string; tapeTextColor?: string; stampText?: string; stampColor?: string; onClick: () => void;
 }
 
 const MenuActionButton: React.FC<MenuActionButtonProps> = ({
-  index,
-  badgeText,
-  badgeStyle,
-  title,
-  subtitle,
-  icon,
-  cardBg = 'bg-[#FAF6EE]',
-  hoverBorder = 'hover:border-[#8C6D53]',
-  accessory,
-  tapeLabel,
-  tapeBg = 'bg-[#EADBCE]',
-  tapeTextColor = 'text-[#5C3D28]',
-  stampText,
-  stampColor = 'border-[#8C6D53] text-[#8C6D53]',
-  onClick,
-}) => {
-  return (
-    <div className="relative group w-full">
-      {/* Physical Paper Stack Layer underneath (Tumpukan Lembar Kertas Catatan) */}
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
-
-      {/* Stationery Accessories pinned on top edge */}
-      {accessory === 'paperclip' && (
-        <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />
-      )}
-      {accessory === 'ribbon' && (
-        <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />
-      )}
-      {accessory === 'tape' && tapeLabel && (
-        <div className="absolute -top-2.5 right-6 z-20">
-          <WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} />
-        </div>
-      )}
-
-      <button
-        type="button"
-        onClick={() => {
-          soundManager.playSfx('click');
-          onClick();
-        }}
-        className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[102px] flex items-stretch gap-3`}
-      >
-        {/* Binder Punch Holes on Left Margin */}
-        <BinderPunchHoles count={3} />
-
-        {/* Content Area */}
-        <div className="flex-1 flex flex-col justify-between min-w-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
-                [{index}]
-              </span>
-              <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>
-                {badgeText}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {stampText && (
-                <span className={`border border-dashed px-1.5 py-0.5 rounded text-[8px] font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>
-                  {stampText}
-                </span>
-              )}
-              <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">
-                {icon}
-              </div>
-            </div>
+  index, badgeText, badgeStyle, title, subtitle, icon, cardBg = 'bg-[#FAF6EE]', hoverBorder = 'hover:border-[#8C6D53]',
+  accessory, tapeLabel, tapeBg = 'bg-[#EADBCE]', tapeTextColor = 'text-[#5C3D28]', stampText, stampColor = 'border-[#8C6D53] text-[#8C6D53]', onClick,
+}) => (
+  <div className="relative group w-full">
+    <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
+    {accessory === 'paperclip' && <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />}
+    {accessory === 'ribbon' && <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />}
+    {accessory === 'tape' && tapeLabel && <div className="absolute -top-2.5 right-6 z-20"><WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} /></div>}
+    <button
+      type="button"
+      onClick={() => { soundManager.playSfx('click'); onClick(); }}
+      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[102px] flex items-stretch gap-3`}
+    >
+      <BinderPunchHoles count={3} />
+      <div className="flex-1 flex flex-col justify-between min-w-0">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">[{index}]</span>
+            <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>{badgeText}</span>
           </div>
-
-          <div>
-            <h4 className="font-black text-lg text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
-              {title}
-            </h4>
-            <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">
-              {subtitle}
-            </p>
+          <div className="flex items-center gap-2">
+            {stampText && <span className={`border border-dashed px-1.5 py-0.5 rounded text-[8px] font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>{stampText}</span>}
+            <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">{icon}</div>
           </div>
         </div>
-      </button>
-    </div>
-  );
+        <div>
+          <h4 className="font-black text-lg text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">{title}</h4>
+          <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">{subtitle}</p>
+        </div>
+      </div>
+    </button>
+  </div>
+);
+
+// Ambient Partikel Daun Gugur di Halaman Kampus (Ringan & 60fps)
+const LEAF_ITEMS = [
+  { id: 1, left: '12%', delay: '0s', duration: '9.5s', size: 14, color: '#86efac' }, { id: 2, left: '26%', delay: '3.2s', duration: '11s', size: 16, color: '#fde047' },
+  { id: 3, left: '40%', delay: '1.5s', duration: '10s', size: 13, color: '#a7f3d0' }, { id: 4, left: '55%', delay: '5.4s', duration: '12.5s', size: 15, color: '#fdba74' },
+  { id: 5, left: '68%', delay: '2.1s', duration: '8.8s', size: 13, color: '#86efac' }, { id: 6, left: '82%', delay: '6.5s', duration: '13s', size: 16, color: '#fde047' },
+  { id: 7, left: '32%', delay: '7.8s', duration: '10.5s', size: 14, color: '#fdba74' }, { id: 8, left: '92%', delay: '4.3s', duration: '9.2s', size: 12, color: '#a7f3d0' },
+];
+
+const CampusFallingLeaves: React.FC = () => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
+    {LEAF_ITEMS.map((l) => (
+      <div key={l.id} className="campus-leaf" style={{ left: l.left, animationDelay: l.delay, animationDuration: l.duration }}>
+        <svg width={l.size} height={l.size} viewBox="0 0 24 24" fill={l.color} className="opacity-75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
+          <path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4C8 19 10 16 12 12c2 4 4 7 5.5 8.4 2.7-1.8 4.5-4.9 4.5-8.4 0-5.5-4.5-10-10-10z" />
+        </svg>
+      </div>
+    ))}
+  </div>
+);
+
+// Tipe Pose Aset Anna & Efek Visual Manga Otentik (Tanpa Emoji)
+type AnnaPose =
+  | 'default'
+  | 'menyapa'
+  | 'semangat'
+  | 'kaget'
+  | 'kaget_lucu'
+  | 'menjelaskan'
+  | 'berpikir'
+  | 'marah'
+  | 'marah_serius'
+  | 'malu'
+  | 'ketawa'
+  | 'percaya_diri'
+  | 'ngantuk';
+
+const ANNA_SPRITES: Record<AnnaPose, string> = {
+  default: '/assets/char/mascot_anna.webp',
+  menyapa: '/assets/char/mascot_anna_menyapa.webp',
+  semangat: '/assets/char/mascot_anna_semangat.webp',
+  kaget: '/assets/char/mascot_anna_kaget.webp',
+  kaget_lucu: '/assets/char/mascot_anna_kaget_lucu.webp',
+  menjelaskan: '/assets/char/mascot_anna_menjelaskan.webp',
+  berpikir: '/assets/char/mascot_anna_berpikir.webp',
+  marah: '/assets/char/mascot_anna_marah.webp',
+  marah_serius: '/assets/char/mascot_anna_marah_serius.webp',
+  malu: '/assets/char/mascot_anna_malu.webp',
+  ketawa: '/assets/char/mascot_anna_ketawa.webp',
+  percaya_diri: '/assets/char/mascot_anna_percaya_diri.webp',
+  ngantuk: '/assets/char/mascot_anna_ngantuk.webp',
 };
+
+interface MascotDialogue {
+  id: string;
+  text: string;
+  translation?: string;
+  pose: AnnaPose;
+}
+
+const ANNA_DIALOGUES: MascotDialogue[] = [
+  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'menyapa' },
+  { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir' },
+  { id: 'tips-pede', text: 'Tenang aja! Kunci IPK tinggi itu konsisten cicil pemahaman materi tiap babak kuliah.', pose: 'percaya_diri' },
+  { id: 'relate-mahasiswa', text: 'Hehehe, tahu nggak? Ngerjain tugas H-1 jam itu bukan rajin, tapi uji nyali adrenalin!', pose: 'ketawa' },
+  { id: 'tips-prokrastinasi', text: 'Hmph! Menunda tugas itu kayak numpuk bunga utang! Nanti pas deadline baru kelabakan!', pose: 'marah' },
+  { id: 'apresiasi-pemain', text: 'A-ano... makasih ya udah rajin mampir. Jangan lupa jaga kesehatan selama ujian nanti...', pose: 'malu' },
+  { id: 'tips-istirahat', text: 'Hoaaam... kalau mata udah sepet, mending rehat sejenak 15 menit daripada maksain baca jurnal.', pose: 'ngantuk' },
+  { id: 'kaget-semangat', text: 'Lho, beneran mau mulai sekarang?! Wah, semangat belajarmu hari ini nular banget ke aku!', pose: 'kaget_lucu' },
+  { id: 'ingatkan-jadwal', text: 'Di semester ini ada 16 hari kuliah. Setiap hari dibagi 4 waktu: Pagi, Siang, Sore, dan Malam.', pose: 'menjelaskan' },
+  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'menyapa' },
+  { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', pose: 'semangat' },
+  { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default' },
+  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa' },
+  { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat' },
+  { id: 'colek-gemas', text: 'Eh?! Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget' },
+];
+
+const ANNA_ANNOYED_LINES: { text: string; pose: AnnaPose }[] = [
+  { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget_lucu' },
+  { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'malu' },
+  { text: 'Waaa! Nanti catatan jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget' },
+  { text: 'Hey, stop it! Aku beneran keganggu tahu! Berhenti colek-colek!', pose: 'marah' },
+  { text: 'Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!', pose: 'marah' },
+  { text: 'Heeey! Tanganku sampai tremor nih gara-gara kamu usilin terus!', pose: 'kaget' },
+  { text: 'Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!', pose: 'marah_serius' },
+];
 
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
   onStartInteractiveTutorial,
+  onOpenStoryPrototype,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
@@ -173,24 +203,227 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
+  // State Interaktivitas Maskot Anna
+  const [dialogueIndex, setDialogueIndex] = useState(0);
+  const [isDialogueVisible, setIsDialogueVisible] = useState(false);
+  const [customDialogue, setCustomDialogue] = useState<{ text: string; translation?: string; pose: AnnaPose } | null>(null);
+  const mascotControls = useAnimationControls();
+
+  const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const clickCountRef = useRef(0);
+  const lastClickTimeRef = useRef(0);
+  const isAnnoyedRef = useRef(false);
+
   const hasActiveRun =
     currentRun &&
     currentRun.gameState !== 'STATE_RUN_COMPLETE' &&
     currentRun.gameState !== 'STATE_GAME_OVER';
+
+  const scheduleNextIdleDialogue = useCallback(() => {
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    // Dialog mandiri hanya muncul setelah jeda hening 24 detik saat pemain tidak berinteraksi
+    idleTimerRef.current = setTimeout(() => {
+      setCustomDialogue(null);
+      setDialogueIndex((prev) => (prev + 1) % ANNA_DIALOGUES.length);
+      setIsDialogueVisible(true);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        scheduleNextIdleDialogue();
+      }, 5500);
+    }, 24000);
+  }, []);
+
+  // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
+  useEffect(() => {
+    // Preload variasi sprite Anna ke cache browser
+    Object.values(ANNA_SPRITES).forEach((src) => {
+      if (src) { const img = new Image(); img.src = src; }
+    });
+
+    const hour = new Date().getHours();
+    let initialGreeting: { text: string; pose: AnnaPose } | null = null;
+
+    if (hasActiveRun) {
+      initialGreeting = {
+        text: `Catatan semestermu di Hari ke-${currentRun.cycle} masih menunggumu di meja belajar lho!`,
+        pose: 'percaya_diri',
+      };
+    } else if (hour >= 22 || hour < 5) {
+      initialGreeting = {
+        text: 'Hoaaam... Udah larut malam nih. Jangan forsir belajarmu ya, istirahat cukup biar nggak kena Sleep Debt!',
+        pose: 'ngantuk',
+      };
+    } else if (hour >= 5 && hour < 11) {
+      initialGreeting = {
+        text: 'Selamat pagi! Udah sarapan belum? Yuk kita cek jadwal kuliah hari ini bareng-bareng!',
+        pose: 'semangat',
+      };
+    }
+
+    if (initialGreeting) {
+      setCustomDialogue({ text: initialGreeting.text, pose: initialGreeting.pose });
+    }
+
+    const welcomeTimer = setTimeout(() => {
+      setIsDialogueVisible(true);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        scheduleNextIdleDialogue();
+      }, 5500);
+    }, 1200);
+
+    return () => {
+      clearTimeout(welcomeTimer);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+    };
+  }, [hasActiveRun, currentRun?.cycle, scheduleNextIdleDialogue]);
+
+  // Click Handler dengan Reaksi Berjenjang / Spam Click Easter Egg & Annoyed Loop
+  const handleMascotClick = () => {
+    // 1. Kunci posisi: batalkan auto-idle agar Anna tidak bicara mandiri saat pemain berinteraksi
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+
+    // 2. Play tactile elastic reaction audio
+    soundManager.playCue('reaction');
+
+    const now = Date.now();
+    const isRapid = now - lastClickTimeRef.current < 900;
+    lastClickTimeRef.current = now;
+
+    if (isRapid || isAnnoyedRef.current) {
+      clickCountRef.current += 1;
+    } else {
+      clickCountRef.current = 1;
+    }
+
+    // Spam click >= 3x: Anna salah tingkah / kesal / suruh berhenti (Hey stop!)
+    if (clickCountRef.current >= 3) {
+      isAnnoyedRef.current = true;
+      mascotControls.stop();
+      mascotControls.start({
+        x: [-8, 8, -6, 6, -3, 3, 0],
+        scale: [1, 0.955, 1.025, 0.99, 1],
+        y: [0, 8, -12, 2, 0],
+        transition: { duration: 0.38, ease: 'easeOut' },
+      });
+
+      const annoyedIdx = clickCountRef.current < 6
+        ? clickCountRef.current - 3
+        : 3 + ((clickCountRef.current - 6) % (ANNA_ANNOYED_LINES.length - 3));
+      const picked = ANNA_ANNOYED_LINES[annoyedIdx];
+      setCustomDialogue({ text: picked.text, pose: picked.pose });
+
+      setIsDialogueVisible(true);
+      hideTimerRef.current = setTimeout(() => {
+        setIsDialogueVisible(false);
+        isAnnoyedRef.current = false;
+        clickCountRef.current = 0;
+        scheduleNextIdleDialogue();
+      }, 5500);
+      return;
+    }
+
+    // Tactile mini bump haptic feedback on regular click
+    mascotControls.stop();
+    mascotControls.start({
+      scale: [1, 0.965, 1.018, 0.995, 1],
+      y: [0, 6, -9, 2, 0],
+      transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+    });
+
+    // Klik normal: maju ke dialog berikutnya
+    setCustomDialogue(null);
+    const nextIdx = (dialogueIndex + 1) % ANNA_DIALOGUES.length;
+    setDialogueIndex(nextIdx);
+
+    setIsDialogueVisible(true);
+    hideTimerRef.current = setTimeout(() => {
+      setIsDialogueVisible(false);
+      scheduleNextIdleDialogue();
+    }, 6000);
+  };
+
+  const currentDialogue = customDialogue
+    ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
+    : ANNA_DIALOGUES[dialogueIndex];
+
+  // Saat ada dialog, tampilkan pose ekspresi sesuai dialog. Saat idle/dialog hilang, kembali ke pose normal.
+  const activePose: AnnaPose = isDialogueVisible
+    ? (currentDialogue?.pose || 'default')
+    : 'default';
+
+  const mascotImageSrc = ANNA_SPRITES[activePose] || ANNA_SPRITES.default;
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
       {/* LAYER 0: Backdrop */}
       <CrystalBackdrop src="/assets/bg/bg_main_menu.webp" />
 
-      {/* LAYER 2: Foreground Mascot Anna with Gentle Floating Idle */}
-      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end mascot-floating">
-        <img
-          src="/assets/char/mascot_anna.webp"
-          alt="Mascot Anna"
-          className="h-full object-contain filter brightness-105"
-        />
+      {/* LAYER 1: Ambient Daun Gugur Kampus */}
+      <CampusFallingLeaves />
+
+      {/* LAYER 2: Foreground Mascot Anna dengan Variasi Pose & Tactile Mini Bump */}
+      <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end select-none">
+        <motion.div
+          animate={mascotControls}
+          className="relative h-full flex items-end mascot-floating"
+        >
+          {/* Single Image Element tanpa key: Browser buffer-swap instan tanpa blink, tanpa dobel/nimpa */}
+          <img
+            src={mascotImageSrc}
+            alt="Duta Kampus Anna"
+            className="h-full object-contain pointer-events-none select-none"
+          />
+        </motion.div>
       </div>
+
+      {/* Area Klik Karakter Anna (Menjangkau seluruh tubuh Anna di sisi kiri) */}
+      <div
+        onClick={handleMascotClick}
+        className="absolute left-0 top-[70px] w-[530px] bottom-[85px] z-25 cursor-pointer pointer-events-auto select-none"
+        title="Klik Anna untuk berinteraksi"
+      />
+
+      {/* ========================================================================= */}
+      {/* KOORDINAT KOTAK DIALOG ANNA:                                              */}
+      {/* Digeser ke kanan `left-[690px]` agar luas & lega di samping kanan Anna    */}
+      {/* ========================================================================= */}
+      <AnimatePresence>
+        {isDialogueVisible && (
+          <motion.div
+            key={currentDialogue.id}
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="absolute left-[690px] top-[180px] z-30 pointer-events-none w-[360px] select-none"
+          >
+            <div className="relative">
+              {/* Stacked Paper Shadow Layer */}
+              <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
+
+              {/* Ekor Balon Komik Menunjuk ke Arah Anna di Kiri */}
+              <div className="absolute top-7 -left-2 w-4 h-4 bg-[#FAF6EE] border-l-2 border-b-2 border-[#8C6D53] rotate-45 z-10" />
+
+              {/* Isi Kotak Dialog Kertas Memo (Visual Murni Teks Anna Saja Tanpa Kutip) */}
+              <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4.5 px-5 shadow-md">
+                <p className="font-black text-sm text-[#3D2614] leading-snug">
+                  {currentDialogue.text}
+                </p>
+                {currentDialogue.translation && (
+                  <p className="text-xs font-semibold text-[#7A583A] mt-2 italic leading-relaxed pt-2 border-t border-dashed border-[#D4C3A3]">
+                    {currentDialogue.translation}
+                  </p>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
@@ -377,6 +610,26 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
+      {/* Pojok Bawah Kiri: Tombol Pratinjau Cerita Visual Novel */}
+      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click');
+            onOpenStoryPrototype?.();
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title="Buka Pratinjau Cerita Visual Novel"
+        >
+          <BookOpen size={16} className="text-[#B45309]" />
+          <span>Pratinjau Cerita VN</span>
+          <span className="text-[10px] font-black text-[#FAF6EE] bg-[#3D2614] px-1.5 py-0.5 rounded uppercase">
+            Uji Coba
+          </span>
+        </button>
+      </div>
+
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}
       <div className="absolute right-12 bottom-6 z-30 pointer-events-auto group">
         <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
@@ -397,50 +650,27 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </button>
       </div>
 
-      {/* Modal Galeri 10 Ending Mahasiswa */}
-      <EndingGalleryModal
-        isOpen={showEndingGallery}
-        onClose={() => setShowEndingGallery(false)}
-      />
-
-      {/* Modal Arsip Permainan & Histori Sesi */}
-      <ArchiveGalleryModal
-        isOpen={showGallery}
-        onClose={() => setShowGallery(false)}
-      />
-
-      {/* Modal Katalog 35 Teknik (Ensiklopedia & Realita) */}
+      {/* Modals Galeri, Arsip, & Panduan */}
+      <EndingGalleryModal isOpen={showEndingGallery} onClose={() => setShowEndingGallery(false)} />
+      <ArchiveGalleryModal isOpen={showGallery} onClose={() => setShowGallery(false)} />
       <DeckViewerModal
         isOpen={showCatalogModal}
         onClose={() => setShowCatalogModal(false)}
-        deck={[]}
-        drawPile={[]}
-        hand={[]}
-        discardPile={[]}
-        exhaustPile={[]}
+        deck={[]} drawPile={[]} hand={[]} discardPile={[]} exhaustPile={[]}
         initialTab={catalogInitialTab}
         allowRealWorldCatalog={true}
       />
-
-      {/* Audio Settings Modal */}
       {showSettings && <AudioSettingsModal onClose={() => setShowSettings(false)} />}
-
-      {/* Guide Format Choice Modal */}
       <TutorialChoiceModal
         isOpen={showGuideChoice}
         onClose={() => setShowGuideChoice(false)}
-        onSelectQuickGuide={() => {
-          setShowGuideChoice(false);
-          setShowTutorial(true);
-        }}
+        onSelectQuickGuide={() => { setShowGuideChoice(false); setShowTutorial(true); }}
         onSelectInteractive={() => {
           setShowGuideChoice(false);
           useGameStore.getState().startTutorialRun();
           onStartInteractiveTutorial?.();
         }}
       />
-
-      {/* Tutorial Manual Modal */}
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
 
       {/* Modal Konfirmasi Reset Semester */}
@@ -454,7 +684,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <div className="flex items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => setShowResetConfirm(false)}
+                onClick={() => {
+                  soundManager.playCue('cancel');
+                  setShowResetConfirm(false);
+                }}
                 className="px-5 py-2.5 rounded-xl border border-[#D4C3A3] bg-[#EADBCE] text-[#5C3D28] text-xs font-bold hover:bg-[#D4C3A3] cursor-pointer"
               >
                 Batal
@@ -462,15 +695,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  soundManager.playSfx('penalty' as 'rest');
+                  soundManager.playCue('delete');
                   setShowResetConfirm(false);
                   useGameStore.getState().abandonCurrentRun();
                   onStartNewRun();
                 }}
                 className="px-5 py-2.5 rounded-xl bg-[#991B1B] text-white text-xs font-black hover:bg-rose-800 cursor-pointer flat-sheen"
-              >
-                Ya, Reset & Mulai Baru
-              </button>
+              >Ya, Reset & Mulai Baru</button>
             </div>
           </div>
         </ModalBackdrop>

@@ -129,3 +129,75 @@ export function getEndingAsset(endingId: string) {
     badgeIcon: endingId.startsWith('END_0') && Number(endingNum) <= 6 ? '🎓' : '⚠️',
   }
 }
+
+export function getCharacterExpressionAsset(charId: CharacterId, expression?: string): string {
+  const normExpr = (expression || 'Biasa').toLowerCase();
+  const exprMap: Record<string, string> = {
+    biasa: 'biasa',
+    normal: 'biasa',
+    senang: 'senang',
+    senyum: 'senang',
+    panik: 'panik',
+    lelah: 'lelah',
+    fokus: 'fokus',
+  };
+  const cleanExpr = exprMap[normExpr] ?? 'biasa';
+
+  const charCodeMap: Record<string, string> = {
+    'CHR-01': 'chr_01_raden',
+    'CHR-02': 'chr_02_nirmala',
+    'CHR-03': 'chr_03_celyn',
+    'CHR-04': 'chr_04_fabian',
+    'CHR-05': 'chr_05_divan',
+    'CHR-06': 'chr_06_sheva',
+  };
+
+  const code = charCodeMap[charId];
+  if (code) {
+    return `/assets/char/expressions/${code}_${cleanExpr}.webp`;
+  }
+  return CHARACTER_ASSETS[charId]?.splash ?? '/assets/char/mascot_anna.webp';
+}
+
+export const NPC_ASSETS = {
+  mahasiswa: '/assets/char/npc/npc_mahasiswa.webp',
+  mahasiswi: '/assets/char/npc/npc_mahasiswi.webp',
+  dosenPria: '/assets/char/npc/npc_dosen_pria.webp',
+  dosenWanita: '/assets/char/npc/npc_dosen_wanita.webp',
+} as const;
+
+export type NpcAssetKey = keyof typeof NPC_ASSETS;
+
+export function getNpcAsset(speakerName?: string): string {
+  const name = (speakerName || '').toLowerCase();
+  if (
+    name.includes('dosen') ||
+    name.includes('pembimbing') ||
+    name.includes('penguji') ||
+    name.includes('prof') ||
+    name.includes('bapak') ||
+    name.includes('ayah')
+  ) {
+    if (
+      name.includes('ibu') ||
+      name.includes('bu ') ||
+      name.includes('wanita') ||
+      name.includes('perempuan') ||
+      name.includes('mama')
+    ) {
+      return NPC_ASSETS.dosenWanita;
+    }
+    return NPC_ASSETS.dosenPria;
+  }
+  if (
+    name.includes('sarah') ||
+    name.includes('cewek') ||
+    name.includes('mahasiswi') ||
+    name.includes('perempuan') ||
+    name.includes('ibu') ||
+    name.includes('mama')
+  ) {
+    return NPC_ASSETS.mahasiswi;
+  }
+  return NPC_ASSETS.mahasiswa;
+}

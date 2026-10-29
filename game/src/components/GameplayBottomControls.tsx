@@ -39,7 +39,6 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   const hasAnyActionAvailable = hasPlayableCard || canRest;
 
   // Execution is allowed if player selected an action, OR emergency skip if no actions are available
-  const isActionPickPending = !hasSelectedAction && hasAnyActionAvailable;
   const isEmergencySkip = !hasSelectedAction && !hasAnyActionAvailable;
   const canExecute = hasSelectedAction || isEmergencySkip;
 
@@ -81,7 +80,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] border-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black cursor-pointer'
               : isEmergencySkip
               ? 'bg-[var(--color-peanut-tan)] hover:bg-[var(--color-peanut-light)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] font-black cursor-pointer'
-              : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/40 opacity-70 cursor-not-allowed text-[var(--color-ink-muted)] font-black'
+              : 'bg-[#FAF6EE]/20 border-dashed border-[#FAF6EE]/40 opacity-35 cursor-not-allowed text-[#FAF6EE]/70 backdrop-blur-xs'
           }`}
           title={
             hasSelectedAction
@@ -97,7 +96,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 ? 'text-[var(--color-peanut-light)]'
                 : isEmergencySkip
                 ? 'text-[var(--color-coffee-dark)]'
-                : 'text-[var(--color-ink-subtle)]'
+                : 'text-[#FAF6EE]/60'
             }`}
           >
             {hasSelectedAction
@@ -112,7 +111,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 ? 'text-[var(--color-paper-cream)] text-lg'
                 : isEmergencySkip
                 ? 'text-[var(--color-coffee-dark)] text-lg'
-                : 'text-[var(--color-ink-muted)] text-base'
+                : 'text-[#FAF6EE]/80 text-base'
             }`}
           >
             {selectedCard
@@ -129,13 +128,13 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 ? 'bg-white/10 border-white/20 text-[var(--color-paper-cream)]'
                 : isEmergencySkip
                 ? 'bg-[var(--color-coffee-dark)]/15 border-[var(--color-coffee-dark)]/30 text-[var(--color-coffee-dark)]'
-                : 'bg-[var(--color-coffee-roast)]/10 border-[var(--color-coffee-roast)]/20 text-[var(--color-ink-muted)]'
+                : 'bg-white/5 border-white/10 text-white/30'
             }`}
           >
             {hasSelectedAction ? (
               <Check size={22} className="stroke-[3]" />
             ) : (
-              <Play size={20} fill="currentColor" className={isActionPickPending ? 'opacity-30' : ''} />
+              <Play size={18} fill="currentColor" className="opacity-25 ml-0.5" />
             )}
           </div>
         </motion.button>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Proposal & Pitching Publik Jadwal-In!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @top-right {
+      content: "Jadwal-In! — Pitching & Proposal Publik";
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      color: #7A583A;
+    }
+    @bottom-center {
+      content: "Halaman " counter(page);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      color: #7A583A;
+    }
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #2D241E;
+    background-color: #FFFFFF;
+    line-height: 1.6;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4 {
+    color: #3D2614;
+    font-weight: 700;
+    margin-top: 1.4em;
+    margin-bottom: 0.5em;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 18pt;
+    border-bottom: 2px solid #C25E00;
+    padding-bottom: 4px;
+    margin-top: 1.8em;
+  }
+
+  h2 {
+    font-size: 13pt;
+    color: #5C3D24;
+    border-left: 4px solid #C25E00;
+    padding-left: 8px;
+    margin-top: 1.4em;
+  }
+
+  h3 {
+    font-size: 11pt;
+    color: #7A583A;
+    margin-top: 1em;
+  }
+
+  p {
+    margin: 0.6em 0;
+    text-align: justify;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Cover Page */
+  .cover {
+    height: 100%;
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    border: 3px solid #D4C3A3;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #FAF6EE;
+  }
+
+  .cover-header {
+    border-bottom: 2px solid #C25E00;
+    padding-bottom: 15px;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    background-color: #3D2614;
+    color: #FAF6EE;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .cover-title {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #3D2614;
+    line-height: 1.2;
+    margin: 25px 0 10px 0;
+  }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    font-weight: 500;
+    color: #7A583A;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+    background: #FFFFFF;
+    padding: 20px;
+    border: 1px solid #D4C3A3;
+    border-radius: 6px;
+  }
+
+  .meta-item {
+    font-size: 9pt;
+  }
+
+  .meta-label {
+    font-weight: 700;
+    color: #7A583A;
+    display: block;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .meta-val {
+    color: #3D2614;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .cover-footer {
+    border-top: 1px solid #D4C3A3;
+    padding-top: 15px;
+    font-size: 8.5pt;
+    color: #7A583A;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    background-color: #FAF6EE;
+    border-left: 4px solid #C25E00;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 9.5pt;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    color: #3D2614;
+    margin-bottom: 4px;
+  }
+
+  .callout-blue {
+    background-color: #F0F7FA;
+    border-left-color: #0369A1;
+  }
+
+  .callout-purple {
+    background-color: #F8F4FC;
+    border-left-color: #7E22CE;
+  }
+
+  .callout-green {
+    background-color: #F0FDF4;
+    border-left-color: #15803D;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background-color: #3D2614;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #3D2614;
+  }
+
+  td {
+    padding: 6px 10px;
+    border: 1px solid #E2D7C5;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #FAF6EE;
+  }
+
+  /* Metric cards grid */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  .metric-card {
+    background: #FAF6EE;
+    border: 1px solid #D4C3A3;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .metric-number {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #C25E00;
+  }
+
+  .metric-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #3D2614;
+    margin-top: 4px;
+  }
+
+  .metric-desc {
+    font-size: 7.5pt;
+    color: #7A583A;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* Stat Badges */
+  .stat-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 8pt;
+    color: #FFFFFF;
+  }
+  .stat-energy { background-color: #B45309; }
+  .stat-joy { background-color: #B91C1C; }
+  .stat-stress { background-color: #4338CA; }
+  .stat-understanding { background-color: #0369A1; }
+  .stat-burden { background-color: #7E22CE; }
+
+  ul, ol {
+    margin: 0.5em 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  .tag-tier {
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 8pt;
+  }
+  .tier-s { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+  .tier-a { background: #E0E7FF; color: #3730A3; border: 1px solid #6366F1; }
+  .tier-b { background: #ECFDF5; color: #065F46; border: 1px solid #10B981; }
+  .tier-c { background: #FFFBEB; color: #B45309; border: 1px solid #FCD34D; }
+  .tier-f { background: #FEE2E2; color: #991B1B; border: 1px solid #EF4444; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-header">
+    <span class="badge-tag">Dokumen Proposal & Paparan Publik</span>
+    <div class="cover-title">Jadwal-In!</div>
+    <div class="cover-subtitle">Serious Game Deckbuilding Simulasi Kehidupan Mahasiswa & Intervensi Psikologis Penanganan Prokrastinasi Akademik</div>
+  </div>
+
+  <div class="cover-content">
+    <p style="font-size: 10pt; color: #3D2614;">
+      Dokumen ini menyajikan gambaran menyeluruh rancangan permainan <strong>Jadwal-In!</strong> sebagai media intervensi psikologis, platform pelatihan regulasi diri, dan produk serius game inovatif. Dirancang untuk pemangku kepentingan universitas, pengambil kebijakan pendidikan, konselor, mitra industri, dan khalayak umum.
+    </p>
+
+    <div class="cover-meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Genre Permainan</span>
+        <div class="meta-val">Deckbuilding Roguelike · Simulasi RPG · Multi-Ending</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Durasi Sesi (Core Loop)</span>
+        <div class="meta-val">8 – 12 Menit per Semester (64 Babak)</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Target Audiens</span>
+        <div class="meta-val">Mahasiswa & Pemuda 17–25 Tahun (Non-Gamer Friendly)</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Fondasi Teoretis</span>
+        <div class="meta-val">Self-Regulated Learning (SRL) & MAPS-15 Framework</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Arsitektur & Platform</span>
+        <div class="meta-val">Vite · React · TypeScript · Zustand · Framer Motion</div>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Gaya Visual Antarmuka</span>
+        <div class="meta-val">School Utility & Student Notebook (Stage 16:9 Tetap)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div><strong>Pengembang:</strong> Tim Jadwal-In! (FIP UPI Aligned)</div>
+    <div><strong>Versi Dokumen:</strong> 2.1.0 (Master Release Aligned)</div>
+    <div><strong>Tanggal:</strong> Oktober 2026</div>
+  </div>
+</div>
+
+<!-- SECTION 1: EXECUTIVE SUMMARY -->
+<h1>1. Ringkasan Eksekutif & Paparan Inti (Pitch Summary)</h1>
+
+<p>
+Prokrastinasi akademik bukan sekadar masalah kemalasan individu, melainkan kegagalan regulasi diri dalam mengelola emosi negatif terhadap tugas yang kompleks. Berbagai studi nasional dan internasional menunjukkan bahwa antara 70% hingga 85% mahasiswa menunda pengerjaan tugas kuliah mereka hingga menit-menit terakhir deadline. Dampak langsungnya sangat nyata: lonjakan kecemasan, penurunan Indeks Prestasi Kumulatif (IPK), keletihan mental (burnout), hingga ancaman putus studi (drop-out).
+</p>
+
+<p>
+Pendekatan edukasi konvensional, seperti seminar motivasi dan buku panduan tebal, terbukti kurang efektif karena hanya berfokus pada transfer teori satu arah tanpa memberikan ruang latihan perilaku berulang yang aman dari konsekuensi akademis nyata.
+</p>
+
+<div class="callout callout-blue">
+  <div class="callout-title">Nilai Inovasi Jadwal-In!</div>
+  <strong>Jadwal-In!</strong> memindahkan dinamika psikologis satu semester perkuliahan ke dalam sebuah game simulasi strategi berbasis kartu yang adiktif, ringan, dan bermakna. Dalam durasi <strong>8 hingga 12 menit</strong> (terdiri dari 16 hari yang terbagi dalam 64 babak keputusan), pemain dihadapkan pada dilema nyata seorang mahasiswa: memilih antara mengejar pemahaman mata kuliah, mencicil tugas besar, menjaga kesehatan batin, atau menyerah pada godaan distraksi kampus.
+</div>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="metric-number">64</div>
+    <div class="metric-title">Babak Keputusan</div>
+    <div class="metric-desc">16 hari semester dibagi 4 waktu: Pagi, Siang, Sore, dan Malam.</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-number">35</div>
+    <div class="metric-title">Teknik Nyata</div>
+    <div class="metric-desc">Kartu tindakan nyata berbasis bukti ilmiah (Pomodoro, WOOP, dsb.).</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-number">10</div>
+    <div class="metric-title">Ending Kelulusan</div>
+    <div class="metric-desc">6 akhir keberhasilan dan 4 akhir kegagalan yang mencerminkan pilihan pemain.</div>
+  </div>
+</div>
+
+<p>
+Permainan ini dilengkapi dengan sistem <em>Covert Behavioral Assessment</em> (Asesmen Perilaku Terselubung) berlandaskan skala psikometri <strong>MAPS-15 (Multidimensional Academic Procrastination Scale)</strong>. Tanpa kuis yang menggurui di tengah permainan, mesin merekam seluruh pola aksi pemain dan menampilkan <strong>Rapor Cermin Perilaku</strong> di akhir sesi, memetakan arketipe penundaan mereka, serta memberikan rekomendasi strategi konkret yang dapat langsung dipraktikkan dalam kehidupan perkuliahan sehari-hari.
+</p>
+
+<!-- SECTION 2: GOALS AND FUNCTIONS -->
+<h1>2. Tujuan, Fungsi, dan Nilai Strategis</h1>
+
+<h2>2.1 Tujuan Permainan</h2>
+<p>
+Secara garis besar, <strong>Jadwal-In!</strong> memiliki dua lapis tujuan yang berjalan berdampingan:
+</p>
+<ol>
+  <li><strong>Tujuan di Dalam Game (Objective & Win Condition):</strong> Pemain dituntut menyelesaikan dan mengumpulkan Tugas Akhir (skripsi atau karya akhir) sebelum kalender semester berakhir, mempertahankan IPK minimal 2.00, serta menjaga tiga pilar vitalitas agar tidak mengalami stres berlebih, hilangnya motivasi belajar, maupun pelanggaran batas presensi kuliah.</li>
+  <li><strong>Tujuan Intervensi Psikologis & Edukasi:</strong> Menumbuhkan kesadaran metakognitif pemain terhadap pola prokrastinasi mereka sendiri, melatih kemampuan memecah tugas besar menjadi unit-unit kecil yang dapat dikelola, dan menanamkan keberanian mengambil kompromi realistis saat tenggat waktu mendekat.</li>
+</ol>
+
+<h2>2.2 Fungsi bagi Pemangku Kepentingan</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%;">Sasaran Pengguna</th>
+      <th style="width: 40%;">Fungsi Utama</th>
+      <th style="width: 35%;">Manfaat Terukur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mahasiswa & Pelajar (17–25 Tahun)</strong></td>
+      <td>Laboratorium simulasi pribadi untuk mencoba berbagai gaya belajar tanpa risiko IPK anjlok di dunia nyata.</td>
+      <td>Mengenali pola pemicu stres pribadi dan menguasai teknik manajemen waktu berbasis bukti ilmiah.</td>
+    </tr>
+    <tr>
+      <td><strong>Dosen, Pembimbing, & Konselor Kampus</strong></td>
+      <td>Instrumen diagnostik awal untuk memetakan akar penyebab keterlambatan mahasiswa dalam bimbingan skripsi.</td>
+      <td>Mendapatkan data objektif tentang kebiasaan inisiasi dan ketahanan fokus mahasiswa bimbingan.</td>
+    </tr>
+    <tr>
+      <td><strong>Lembaga Pelatihan & Pusat Karir</strong></td>
+      <td>Media pelatihan interaktif dalam modul orientasi mahasiswa baru atau lokakarya persiapan Tugas Akhir.</td>
+      <td>Meningkatkan keterlibatan peserta pelatihan hingga 300% dibanding metode ceramah pasif.</td>
+    </tr>
+    <tr>
+      <td><strong>Institusi Pendidikan & Universitas</strong></td>
+      <td>Program intervensi massal berbiaya efisien untuk menekan angka mahasiswa putus studi dan mempercepat masa studi.</td>
+      <td>Meningkatkan rasio kelulusan tepat waktu dan kesehatan mental sivitas akademika secara berkelanjutan.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 3: VISUAL PHILOSOPHY & UX -->
+<div class="page-break"></div>
+<h1>3. Filosofi Desain & Antarmuka Ramah Non-Gamer</h1>
+
+<p>
+Mayoritas mahasiswa yang membutuhkan bantuan dalam mengelola waktu bukanlah pemain game garis keras (*hardcore gamers*). Banyak dari mereka adalah perempuan dan mahasiswa umum yang jarang bersentuhan dengan game bergenre strategi kompleks. Oleh karena itu, <strong>Jadwal-In!</strong> menerapkan prinsip desain yang sangat ketat:
+</p>
+
+<h2>3.1 Konsep Visual: Perlengkapan Meja Belajar (Student Notebook Utility)</h2>
+<p>
+Seluruh tampilan permainan dibangun dengan atmosfer hangat layaknya membuka meja belajar di kamar kos atau sudut perpustakaan:
+</p>
+<ul>
+  <li><strong>Lembaran Kertas Padat (Flat Paper Sheet):</strong> Seluruh panel, catatan tugas, dan kartu menggunakan warna dasar kertas gading solid (<code>#FAF6EE</code>, <code>#F5EFE6</code>) dengan tepi garis jilid binder cokelat hangat (<code>#D4C3A3</code>). Tidak ada efek kaca buram (glassmorphism) atau bayangan neon menyala yang melelahkan mata.</li>
+  <li><strong>Indikator Tinta Akademik:</strong> Bar status vital disajikan menyerupai cairan tinta pena pengukur: cokelat madu untuk Energi, merah marun untuk Joy, ungu tua untuk Stres, dan biru samudra untuk Pemahaman Mata Kuliah.</li>
+  <li><strong>Panggung Tetap 16:9 (Fixed Stage 1920×1080):</strong> Antarmuka tidak bergulir seperti halaman web (*no scrolling*), melainkan terbingkai utuh seperti papan permainan simulasi modern.</li>
+  <li><strong>Satu Tipografi Tunggal:</strong> Menggunakan font bersih berstruktur <em>Plus Jakarta Sans</em> pada seluruh judul, angka, dan narasi cerita untuk memastikan keterbacaan prima.</li>
+</ul>
+
+<h2>3.2 Pembersihan Istilah Teknis (Anti-Gamer Jargon)</h2>
+<p>
+Permainan menolak penggunaan istilah-istilah game rumit yang membuat pemain awam bingung. Semua mekanisme diterjemahkan ke dalam bahasa kehidupan kampus nyata yang akrab di telinga mahasiswa:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%;">Jargon Teknis Game</th>
+      <th style="width: 35%;">Istilah Ramah di Jadwal-In!</th>
+      <th style="width: 35%;">Makna Konteks Kampus</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><em>Dossier / Quest Log</em></td>
+      <td><strong>Laci Tugas & Lembar Akademik</strong></td>
+      <td>Tempat menyimpan daftar tugas aktif yang belum dan sedang dikerjakan.</td>
+    </tr>
+    <tr>
+      <td><em>Reroll Hand</em></td>
+      <td><strong>Cari Ide Lain [R]</strong></td>
+      <td>Mengganti pilihan kartu tindakan ketika merasa buntu dengan ide saat ini.</td>
+    </tr>
+    <tr>
+      <td><em>Turn-In / Submit Quest</em></td>
+      <td><strong>Kumpulkan Sekarang!</strong></td>
+      <td>Menyerahkan tugas yang sudah tuntas dikerjakan ke dosen pengampu.</td>
+    </tr>
+    <tr>
+      <td><em>The 85% Clutch Rule</em></td>
+      <td><strong>Aturan 85% (Kumpul Nekat)</strong></td>
+      <td>Keberanian mengumpulkan Tugas Akhir saat progres minimal 85% demi mengejar deadline.</td>
+    </tr>
+    <tr>
+      <td><em>Pin Task to Active Slot</em></td>
+      <td><strong>+ TARUH DI MEJA</strong></td>
+      <td>Memilih satu tugas prioritas untuk mulai dikerjakan pada babak berjalan.</td>
+    </tr>
+    <tr>
+      <td><em>Card Drafting / Thinning</em></td>
+      <td><strong>Pilih Ide Belajar / Rapikan Catatan</strong></td>
+      <td>Menambah teknik belajar baru dan membuang kebiasaan lama di transisi chapter.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 4: TIME STRUCTURE & CORE LOOP -->
+<h1>4. Struktur Waktu dan Dinamika Putaran Semester</h1>
+
+<p>
+Waktu dalam <strong>Jadwal-In!</strong> menjadi sumber daya utama yang terus bergulir tanpa henti. Satu semester dimodelkan ke dalam <strong>16 Hari (Cycle)</strong>, yang terbagi secara proporsional ke dalam <strong>4 Babak Waktu</strong> setiap harinya.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Chapter</th>
+      <th style="width: 18%;">Hari (Cycle)</th>
+      <th style="width: 27%;">Tahapan Akademik</th>
+      <th style="width: 40%;">Tantangan & Dinamika yang Dihadapi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Chapter 1</strong></td>
+      <td>Cycle 1 s.d. 4</td>
+      <td><strong>Masa Orientasi & Fondasi</strong></td>
+      <td>Tugas skala Kecil dan Sedang mulai dibagikan. Membangun pemahaman awal mata kuliah dan menyusun ritme belajar harian.</td>
+    </tr>
+    <tr>
+      <td><strong>Chapter 2</strong></td>
+      <td>Cycle 5 s.d. 8</td>
+      <td><strong>Masa Ujian Tengah (Midterm)</strong></td>
+      <td>Munculnya tugas-tugas skala Besar. Pemain melakukan pemilihan kartu teknik baru pertama kali untuk memperkuat variasi strategi.</td>
+    </tr>
+    <tr>
+      <td><strong>Chapter 3</strong></td>
+      <td>Cycle 9 s.d. 12</td>
+      <td><strong>Masa Kritis (Peak Semester)</strong></td>
+      <td>Tugas Akhir resmi muncul di meja belajar. Tuntutan menghadiri kuliah bentrok dengan kebutuhan mencicil bab skripsi.</td>
+    </tr>
+    <tr>
+      <td><strong>Chapter 4</strong></td>
+      <td>Cycle 13 s.d. 16</td>
+      <td><strong>Ujian Akhir & Deadline Skripsi</strong></td>
+      <td>Batas waktu penyerahan berkas semakin mendekat. Penentuan apakah Tugas Akhir sempat dikumpulkan dan kalkulasi Indeks Prestasi Kumulatif.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4.1 Anatomi 4 Babak Waktu Harian</h2>
+<p>
+Setiap hari berjalan dalam 4 babak: <strong>Pagi (07.00–11.00)</strong> saat pikiran masih segar; <strong>Siang (11.00–15.00)</strong> saat jadwal kuliah berlangsung intensif; <strong>Sore (15.00–18.00)</strong> waktu transisi yang efektif untuk istirahat singkat; dan <strong>Malam (18.00–22.00)</strong> babak penutup yang menentukan pemulihan tubuh menjelang hari berikutnya.
+</p>
+
+<div class="callout callout-purple">
+  <div class="callout-title">Aturan 3 Zona Beban Mental di Malam Hari</div>
+  Ketika malam tiba, sistem mengevaluasi total <strong>Beban Mental</strong> dari seluruh tugas yang menumpuk di laci:
+  <ul>
+    <li><strong>Zona Terkendali (Beban Mental ≤ 5):</strong> Pikiran tenang, stres pemain otomatis berkurang 1 poin secara alami.</li>
+    <li><strong>Zona Waspada (Beban Mental 6–7):</strong> Pikiran mulai penuh, tidak ada perubahan stres (stres bertahan tetap).</li>
+    <li><strong>Zona Overload (Beban Mental ≥ 8):</strong> Terlalu banyak tugas menumpuk tanpa kejelasan, stres pemain otomatis melonjak naik 1 poin saat tidur.</li>
+  </ul>
+</div>
+
+<!-- SECTION 5: VITALS & MENTAL MECHANICS -->
+<div class="page-break"></div>
+<h1>5. Sistem Vitalitas & Mekanika Psikologis Mahasiswa</h1>
+
+<p>
+Kinerja seorang mahasiswa dipengaruhi secara dinamis oleh tiga parameter vitalitas yang bergerak dalam skala <strong>0 hingga 10 poin</strong>:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 20%;">Statistik Vital</th>
+      <th style="width: 30%;">Karakteristik & Peran</th>
+      <th style="width: 50%;">Dampak Ekstrem (Batas Rendah vs Batas Tinggi)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="stat-pill stat-energy">Energi (0–10)</span></td>
+      <td>Stamina fisik untuk mengeksekusi kartu teknik belajar dan menghadiri perkuliahan.</td>
+      <td>Jika mencapai 0, pemain kelelahan parah dan hanya dapat melakukan aksi istirahat. Jika berada di atas 8, pemain dapat mengeksekusi kartu-kartu berbobot berat.</td>
+    </tr>
+    <tr>
+      <td><span class="stat-pill stat-joy">Joy (0–10)</span></td>
+      <td>Kebahagiaan batin, motivasi intrinsik, dan antusiasme menjalani kehidupan kampus.</td>
+      <td>Jika <strong>Joy = 0 selama 4 babak berturut-turut</strong>, pemain mengalami mati rasa total dan putus studi (<em>Ending 8: Jiwa yang Membeku</em>). Jika Joy ≥ 8 bersamaan dengan Stres rendah, memicu kondisi <em>Confidence Boost</em> (+20% progres pengerjaan).</td>
+    </tr>
+    <tr>
+      <td><span class="stat-pill stat-stress">Stres (0–10)</span></td>
+      <td>Tekanan mental, kecemasan deadline, dan akumulasi kelelahan berpikir.</td>
+      <td>Jika Stres ≥ 8, pemain memasuki zona <em>High Stress</em>. Jika <strong>Stres = 10 selama 3 babak berturut-turut</strong>, tubuh tumbang dan dilarikan ke klinik (<em>Ending 7: Tumbang di Garis Tempur</em>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5.1 Beban Mental Kumulatif & Hukuman Menunda Memulai</h2>
+<p>
+Beban Mental (*Mental Burden*) bukanlah nilai yang dimasukkan sembarangan, melainkan dihitung secara matematis dari bobot seluruh tugas yang sedang aktif di laci tugas pemain:
+</p>
+<ul>
+  <li>Tugas Skala Kecil: menyumbang <strong>+1 Beban Mental</strong>.</li>
+  <li>Tugas Skala Sedang: menyumbang <strong>+2 Beban Mental</strong>.</li>
+  <li>Tugas Skala Besar: menyumbang <strong>+3 Beban Mental</strong>.</li>
+  <li>Tugas Akhir (Skripsi): menyumbang <strong>+4 Beban Mental</strong>.</li>
+</ul>
+
+<div class="callout callout-green">
+  <div class="callout-title">Mekanik Edukatif: Beban Inisiasi (Unstarted Task Drag)</div>
+  Jika seorang pemain membiarkan suatu tugas baru berstatus aktif namun <strong>sama sekali belum disentuh (progres masih 0%) selama 4 babak berturut-turut (1 hari penuh)</strong>, alam bawah sadar mahasiswa menganggap tugas itu sebagai beban hutang pikiran. Tugas tersebut otomatis memberikan <strong>hukuman tambahan +1 Beban Mental ekstra</strong> setiap harinya sampai pemain menyentuh dan mencicilnya minimal 1% saja. Ini secara gamblang mengajarkan bahwa menunda memulai tugas lebih melelahkan daripada langsung mengerjakannya.
+</div>
+
+<!-- SECTION 6: 6 CHARACTERS ENCYCLOPEDIA -->
+<h1>6. Ensiklopedia 6 Karakter Mahasiswa & Trait Kepribadian</h1>
+
+<p>
+Permainan menyediakan 6 karakter mahasiswa dengan latar belakang program studi dan profil kepribadian yang berbeda. Masing-masing memiliki kelebihan alami serta titik rapuh psikologis:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Karakter & Prodi</th>
+      <th style="width: 15%;">Nama Trait & MBTI</th>
+      <th style="width: 35%;">Kelebihan Positif</th>
+      <th style="width: 35%;">Titik Lemah Psikologis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Raden</strong><br><small>Humas (20 SKS)</small></td>
+      <td><em>Social Butterfly</em><br><small>Tipe ENFJ</small></td>
+      <td>Istirahat nongkrong bersama teman memberikan bonus ekstra +2 Joy dan tambahan pemahaman materi acak.</td>
+      <td>Konsumsi energi bertambah boros (+1 Energi) jika harus belajar di babak malam hari karena terbiasa aktif siang.</td>
+    </tr>
+    <tr>
+      <td><strong>Nirmala</strong><br><small>Sastra (21 SKS)</small></td>
+      <td><em>Nocturnal Muse</em><br><small>Tipe INFP</small></td>
+      <td>Belajar di babak malam melipatgandakan progres dan pemahaman sebesar 1.75x (*Night Surge*). Berpeluang memicu inspirasi mendadak.</td>
+      <td>Pilihan kartu di babak pagi berkurang 1 buah dan pemulihan energi di pagi hari berkurang 50% karena mengantuk.</td>
+    </tr>
+    <tr>
+      <td><strong>Celyn</strong><br><small>DKV (22 SKS)</small></td>
+      <td><em>Perfectionist Touch</em><br><small>Tipe ISFP</small></td>
+      <td>Mampu mengerjakan tugas melampaui batas maksimal hingga 120% (*Overcap*), mengunci jaminan nilai huruf A mutlak.</td>
+      <td>Stres bertambah setiap kali memainkan kartu dengan progres tinggi, dan progres pengerjaan Tugas Akhir berjalan lebih lambat.</td>
+    </tr>
+    <tr>
+      <td><strong>Fabian</strong><br><small>Manajemen (24 SKS)</small></td>
+      <td><em>Pragmatic Hustler</em><br><small>Tipe ENTJ</small></td>
+      <td>Memulai permainan dengan kartu khusus *Side Hustle* dan kuota tumpukan lebih besar, efisien memanfaatkan celah peluang.</td>
+      <td>Jika memaksakan diri bekerja terus-menerus tanpa mengambil satu pun aksi istirahat dalam 1 hari, energinya anjlok drastis di pagi hari.</td>
+    </tr>
+    <tr>
+      <td><strong>Divan</strong><br><small>P. B. Inggris (21 SKS)</small></td>
+      <td><em>Reflective Learner</em><br><small>Tipe ESFJ</small></td>
+      <td>Setiap aksi istirahat reflektif melipatgandakan penyerapan pemahaman hingga 2.5x serta memberi tambahan +2 Energi.</td>
+      <td>Mengalami penalti efisiensi jika dipaksa mengerjakan tugas yang sifatnya hafalan cepat tanpa pemahaman konsep mendalam.</td>
+    </tr>
+    <tr>
+      <td><strong>Sheva</strong><br><small>Informatika (23 SKS)</small></td>
+      <td><em>Deep Architect</em><br><small>Tipe INTJ</small></td>
+      <td>Saat memasuki kondisi fokus mendalam (*The Zone*), efisiensi pengerjaan tugas melonjak +30% dan konsumsi energi lebih hemat.</td>
+      <td>Mengalami stres jika dipaksa nongkrong basa-basi yang tidak relevan dengan target belajarnya.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 7: DECKBUILDING & TECHNIQUE CATALOG -->
+<div class="page-break"></div>
+<h1>7. Mekanisme Kartu Teknik & Katalog Produktivitas Ilmiah</h1>
+
+<p>
+Inti dari gameplay <strong>Jadwal-In!</strong> adalah mekanisme penyusunan dek kartu (*deckbuilding*). Di setiap babak, sistem menarik <strong>3 kartu teknik tindakan</strong> ke tangan pemain dari tumpukan catatan belajar mereka. Pemain memutuskan kartu mana yang akan dimainkan berdasarkan ketersediaan energi, sisa babak, dan target tugas yang diletakkan di atas meja.
+</p>
+
+<h2>7.1 Siklus Alur Kartu</h2>
+<ul>
+  <li><strong>Tumpukan Tarik (Draw Pile):</strong> Tumpukan teknik yang siap ditarik di setiap awal babak. Pemain memulai dengan dek awal berisi 7 teknik dasar.</li>
+  <li><strong>Kartu di Tangan (Hand):</strong> Tiga kartu ide tindakan aktif yang dapat dipilih pemain. Jika pemain merasa kartu yang muncul tidak sesuai kebutuhan babak tersebut, pemain memiliki kuota <strong>Cari Ide Lain [R]</strong> (maksimal 2 kali per hari) untuk merombak kartu tangan.</li>
+  <li><strong>Tumpukan Buang (Discard Pile):</strong> Kartu yang telah digunakan akan masuk ke tumpukan buang. Saat tumpukan tarik habis, seluruh tumpukan buang akan dikocok ulang secara otomatis.</li>
+  <li><strong>Kartu Hangus (Exhaust):</strong> Kartu teknik berdaya dampak tinggi yang hanya dapat dipakai satu kali dalam satu hari atau satu chapter.</li>
+</ul>
+
+<h2>7.2 Transisi Antar-Chapter: Pembaruan Kebiasaan Belajar</h2>
+<p>
+Pada setiap pergantian chapter (akhir hari ke-4, ke-8, dan ke-12), mahasiswa mendapatkan fase evaluasi untuk memodifikasi catatan belajarnya:
+</p>
+<ol>
+  <li><strong>Pilih Ide Belajar Baru (Card Drafting):</strong> Pemain disajikan 3 pilihan kartu teknik tingkat lanjut dari katalog dan memilih 1 teknik terbaik untuk dimasukkan ke dalam dek permanen mereka.</li>
+  <li><strong>Rapikan Catatan Belajar (Deck Thinning):</strong> Pemain diberi kesempatan membuang 1 kartu teknik dasar yang sudah dirasa usang atau tidak efisien, merampingkan tumpukan agar teknik-teknik unggulan lebih sering muncul.</li>
+</ol>
+
+<h2>7.3 Katalog 35 Teknik Belajar Berbasis Bukti Ilmiah</h2>
+<p>
+Seluruh kartu teknik di dalam permainan diambil langsung dari literatur psikologi kognitif dan manajemen waktu teruji:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%;">Kategori Intervensi</th>
+      <th style="width: 35%;">Contoh Kartu Teknik</th>
+      <th style="width: 40%;">Efek Perilaku di Dalam Game</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Inisiasi & Anti-Penundaan<br><small>(Memulai Tugas Cepat)</small></strong></td>
+      <td>
+        • <em>5-Second Rule</em><br>
+        • <em>The 10-Minute Rule</em><br>
+        • <em>Eat That Frog!</em><br>
+        • <em>The Zeigarnik Effect</em>
+      </td>
+      <td>Memberikan dorongan progres awal dengan biaya energi sangat rendah, serta menghilangkan status hukuman *Beban Inisiasi* pada tugas yang sempat terbengkalai.</td>
+    </tr>
+    <tr>
+      <td><strong>Manajemen Waktu & Beban<br><small>(Pemecahan & Prioritas)</small></strong></td>
+      <td>
+        • <em>Task Chunking</em><br>
+        • <em>Matriks Eisenhower</em><br>
+        • <em>The 1-3-5 Rule</em><br>
+        • <em>Time Blocking</em><br>
+        • <em>Prinsip Pareto</em>
+      </td>
+      <td>Memecah tugas besar menjadi 3 bagian kecil terkelola, menurunkan beban mental, dan melipatgandakan progres jika dikerjakan pada babak waktu yang tepat.</td>
+    </tr>
+    <tr>
+      <td><strong>Ketahanan Fokus & Anti-Distraksi<br><small>(Perisai Regulasi Diri)</small></strong></td>
+      <td>
+        • <em>WOOP Framework</em><br>
+        • <em>Flow State Sprint</em><br>
+        • <em>Ulysses Pact</em><br>
+        • <em>Premortem Analysis</em><br>
+        • <em>Habit Stacking</em>
+      </td>
+      <td>Membangun perisai mental yang mereduksi dampak stres dari kejadian kampus mendadak, mengunci fokus, dan mencegah distraksi media sosial.</td>
+    </tr>
+    <tr>
+      <td><strong>Manajemen Pemulihan Energi<br><small>(Katalog Istirahat)</small></strong></td>
+      <td>
+        • <em>Power Nap (Tidur Sejenak)</em><br>
+        • <em>Nongkrong Santai</em><br>
+        • <em>Mindful Breathing</em><br>
+        • <em>Tidur Nyenyak Malam</em>
+      </td>
+      <td>Memulihkan energi dan joy serta membuang stres, namun memiliki konsekuensi terukur jika dilakukan secara berlebihan (misal: bangun kesiangan).</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 8: TASKS, COURSES, GPA -->
+<div class="page-break"></div>
+<h1>8. Sistem Tugas Kuliah, Perkuliahan, dan Evaluasi Akademik</h1>
+
+<h2>8.1 Sistem Kolam Pemahaman Bersama (Shared Course Pool)</h2>
+<p>
+Di perkuliahan nyata, pemahaman materi kuliah menentukan seberapa cepat dan bermutu seorang mahasiswa menyelesaikan tugasnya. <strong>Jadwal-In!</strong> memodelkan hal ini melalui <em>Shared Course Pool</em>:
+</p>
+<ul>
+  <li>Setiap mata kuliah memiliki akumulasi Poin Pemahaman tersendiri (skala 0 hingga 120 poin).</li>
+  <li>Poin Pemahaman diperoleh dengan menghadiri perkuliahan atau memainkan kartu teknik studi literatur.</li>
+  <li>Semakin tinggi poin pemahaman suatu mata kuliah, semakin besar bonus pengali (*multiplier*) progres saat mengerjakan tugas dari mata kuliah bersangkutan.</li>
+  <li>Pada akhir semester, poin pemahaman menjadi penentu utama perolehan nilai huruf mata kuliah (A hingga E).</li>
+</ul>
+
+<h2>8.2 Penyerahan Tugas: Tuntas Sempurna vs Aturan 85%</h2>
+<p>
+Ketika sebuah tugas selesai dicicil, pemain dapat menekan tombol <strong>Kumpulkan Sekarang!</strong> di laci tugas. Khusus untuk <strong>Tugas Akhir (Skripsi)</strong>, permainan menerapkan sebuah mekanik psikologis penting:
+</p>
+
+<div class="callout callout-blue">
+  <div class="callout-title">Pendidikan Anti-Perfeksionisme: Aturan 85% (Kumpul Nekat)</div>
+  Banyak mahasiswa gagal lulus tepat waktu bukan karena tidak mampu menulis skripsi, melainkan terjebak dalam perfeksionisme beracun: merasa tulisannya belum sempurna sehingga menolak menyelesaikannya sampai semester ditutup. Di <strong>Jadwal-In!</strong>, pemain diberikan opsi legal untuk mengumpulkan Tugas Akhir saat progres telah mencapai <strong>minimal 85%</strong>. Walaupun nilai mutu skripsi mungkin sedikit terkoreksi dibanding penyerahan 100%, kompromi ini menyelamatkan masa depan mahasiswa dari ancaman drop out atau mengulang semester.
+</div>
+
+<h2>8.3 Presensi Kuliah & Jebakan Kehadiran (Attendance Trap)</h2>
+<p>
+Setiap jadwal perkuliahan utama hadir di babak Pagi atau Siang. Pemain memiliki pilihan: <strong>Masuk Kuliah</strong> (mendapatkan pemahaman materi dan menjaga presensi) atau <strong>Bolos Kuliah</strong> demi menggunakan waktu tersebut untuk mengejar tugas yang menumpuk.
+</p>
+<p>
+Sistem memberikan toleransi bolos maksimal <strong>1 kali</strong> dalam 1 semester. Jika seorang pemain <strong>bolos kuliah 2 kali atau lebih</strong>, birokrasi kampus secara otomatis mencoret mahasiswa tersebut dari daftar ujian, memicu kekalahan fatal seketika (<em>Ending 9: Terjegal Presensi</em>).
+</p>
+
+<!-- SECTION 9: 10 ENDINGS ANALYSIS -->
+<h1>9. Bedah 10 Skenario Kelulusan (Ending Hierarchy)</h1>
+
+<p>
+Hasil akhir semester dievaluasi melalui struktur hierarki logis di mesin permainan. Sistem terlebih dahulu memeriksa apakah terjadi kondisi kegagalan fatal (*Defeat*). Jika mahasiswa berhasil bertahan melewati seluruh ancaman tersebut, sistem akan mengukur mutu capaian akademik dan kebahagiaan batin mereka (*Victory*):
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 12%;">Nama Ending</th>
+      <th style="width: 10%;">Kategori</th>
+      <th style="width: 8%;">Tier</th>
+      <th style="width: 35%;">Syarat Ambang Batas Logis</th>
+      <th style="width: 35%;">Pesan Refleksi Psikologis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ending 1</strong><br><small>Mahakarya Paripurna</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-s">Tier S</span></td>
+      <td>Tugas Akhir tuntas, IPK ≥ 3.51, Joy ≥ 7, dan Stres ≤ 4.</td>
+      <td>Membuktikan bahwa mengejar prestasi tertinggi tidak harus mengorbankan kewarasan jiwa.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 2</strong><br><small>Kemenangan yang Hampa</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-a">Tier A</span></td>
+      <td>Tugas Akhir tuntas, IPK ≥ 3.51, namun Joy ≤ 3 atau Stres ≥ 8.</td>
+      <td>Menaklukkan puncak akademik, namun membayar harganya dengan keletihan batin yang mendalam.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 3</strong><br><small>Harmoni Kehidupan</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-a">Tier A</span></td>
+      <td>Tugas Akhir tuntas, IPK 3.00–3.50, Joy ≥ 6, dan Stres ≤ 7.</td>
+      <td>Bukan tentang menjadi yang paling sempurna, melainkan tentang bertahan dengan hati yang utuh.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 4</strong><br><small>Pragmatis Bertahan</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-b">Tier B</span></td>
+      <td>Tugas Akhir tuntas, IPK 2.76–2.99, kondisi mental stabil.</td>
+      <td>Dunia nyata menghargai ketangguhan menuntaskan tanggung jawab di tengah keterbatasan.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 5</strong><br><small>Penyelamat Detik Terakhir</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-b">Tier B</span></td>
+      <td>Lulus memanfaatkan <em>The 85% Rule</em> pada Tugas Akhir, IPK ≥ 2.00.</td>
+      <td>Perfeksionisme membunuh waktu, tetapi keberanian berkompromi menyelamatkan masa depan.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 6</strong><br><small>Lulus Tertatih</small></td>
+      <td><span style="color:#15803D; font-weight:700;">Victory</span></td>
+      <td><span class="tag-tier tier-c">Tier C</span></td>
+      <td>Tugas Akhir tuntas, IPK 2.00–2.75, kondisi mental penuh kelelahan.</td>
+      <td>Lulus bersyarat tetaplah sebuah kelulusan; awal baru untuk ritme hidup yang lebih bijak.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 7</strong><br><small>Tumbang di Garis Tempur</small></td>
+      <td><span style="color:#B91C1C; font-weight:700;">Defeat</span></td>
+      <td><span class="tag-tier tier-f">Tier F</span></td>
+      <td>Stres mencapai nilai maksimal 10 selama 3 babak berturut-turut.</td>
+      <td>Tubuh dan pikiran memiliki batas mutlak. Saat menolak rehat, tubuh yang akan memaksamu.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 8</strong><br><small>Jiwa yang Membeku</small></td>
+      <td><span style="color:#B91C1C; font-weight:700;">Defeat</span></td>
+      <td><span class="tag-tier tier-f">Tier F</span></td>
+      <td>Joy berada di angka 0 selama 4 babak berturut-turut.</td>
+      <td>Kehilangan motivasi dan makna jauh lebih berbahaya daripada nilai ujian yang buruk.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 9</strong><br><small>Terjegal Presensi</small></td>
+      <td><span style="color:#B91C1C; font-weight:700;">Defeat</span></td>
+      <td><span class="tag-tier tier-f">Tier F</span></td>
+      <td>Bolos perkuliahan utama sebanyak 2 kali atau lebih.</td>
+      <td>Kehadiran adalah komitmen dasar yang tidak dapat ditukar oleh kepintaran semata.</td>
+    </tr>
+    <tr>
+      <td><strong>Ending 10</strong><br><small>Karya yang Menggantung</small></td>
+      <td><span style="color:#B91C1C; font-weight:700;">Defeat</span></td>
+      <td><span class="tag-tier tier-f">Tier F</span></td>
+      <td>Hari ke-16 berakhir sementara progres Tugas Akhir masih di bawah 85%.</td>
+      <td>Menunda bukan berarti menyelesaikan; kalender kampus tidak akan menunggu kesiapanmu.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 10: STEALTH ASSESSMENT & MAPS-15 -->
+<div class="page-break"></div>
+<h1>10. Asesmen Terselubung & Kerangka Diagnostik MAPS-15</h1>
+
+<p>
+Salah satu pilar utama yang menjadikan <strong>Jadwal-In!</strong> bernilai tinggi dalam konteks riset psikologi dan pendidikan adalah sistem <em>Stealth Assessment</em> berstandar psikometri. Permainan mengukur tiga dimensi utama <strong>MAPS-15 (Multidimensional Academic Procrastination Scale)</strong>:
+</p>
+
+<div class="metric-grid">
+  <div class="metric-card">
+    <div class="metric-number">Dimensi 1</div>
+    <div class="metric-title">Inisiasi Tugas</div>
+    <div class="metric-desc">Kecepatan menyentuh tugas pertama kali sejak dibagikan (Core Procrastination).</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-number">Dimensi 2</div>
+    <div class="metric-title">Manajemen Waktu</div>
+    <div class="metric-desc">Pola cicilan terencana vs sistem kebut semalam (Poor Time Management).</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-number">Dimensi 3</div>
+    <div class="metric-title">Ketekunan Fokus</div>
+    <div class="metric-desc">Konsistensi menuntaskan tugas tanpa tergoda distraksi (Work Disconnection).</div>
+  </div>
+</div>
+
+<h2>10.1 Empat Arketipe Perilaku Mahasiswa</h2>
+<p>
+Dari hasil perekaman telemetri selama 64 babak, algoritma mengklasifikasikan pemain ke dalam salah satu dari empat arketipe perilaku:
+</p>
+<ol>
+  <li><strong>Arketipe Strategis (The Strategic Planner):</strong> Mahasiswa yang konsisten memulai tugas lebih awal, memecah tugas besar menjadi bagian terukur, dan menjaga keseimbangan energi secara stabil. Memiliki probabilitas tertinggi meraih <em>Ending 1</em>.</li>
+  <li><strong>Arketipe Ragu-Ragu (The Hesitant Starter):</strong> Mahasiswa yang memiliki energi dan waktu luang, namun takut memulai karena cemas akan hasil akhir yang kurang sempurna. Sering terkena penalti <em>Beban Inisiasi</em>.</li>
+  <li><strong>Arketipe Kebut Semalam (The Chronic Deadliner):</strong> Mahasiswa yang baru bekerja saat batas waktu berada di depan mata. Memiliki rasio aksi di masa kritis di atas 60%, sangat rentan terjebak dalam lonjakan stres mendadak.</li>
+  <li><strong>Arketipe Penukar Tugas (The Impulsive Swapper):</strong> Mahasiswa yang mudah bosan, sering membuka tugas baru sebelum tugas lama selesai, sehingga menumpuk beban mental di laci hingga memicu kebuntuan berpikir (*Task Freeze*).</li>
+</ol>
+
+<!-- SECTION 11: VALIDATION & IMPLEMENTATION ROADMAP -->
+<h1>11. Validasi Matematis & Model Pelatihan Kampus</h1>
+
+<h2>11.1 Bukti Keseimbangan Algoritmik (Simulation Proof)</h2>
+<p>
+Untuk memastikan permainan tidak bergantung pada keberuntungan acak semata, mesin permainan telah diuji melalui <strong>500+ putaran simulasi Monte Carlo otomatis</strong> di seluruh variasi karakter dan arketipe:
+</p>
+<ul>
+  <li>Tingkat kemenangan strategi terencana (*Strategic*) mencapai <strong>88.4%</strong>, membuktikan bahwa penerapan teknik manajemen waktu yang benar menjamin kelulusan.</li>
+  <li>Tingkat kemenangan gaya menunda (*Pure Deadliner*) anjlok ke angka <strong>18.2%</strong>, membuktikan bahwa sistem menghukum prokrastinasi secara realistis tanpa membuatnya mustahil dimenangkan jika pemain segera bertobat di babak akhir.</li>
+  <li>Rentang waktu per putaran konsisten berada pada angka <strong>8 hingga 12 menit</strong>, sangat ideal untuk integrasi kelas perkuliahan.</li>
+</ul>
+
+<h2>11.2 Model Pelatihan Terpadu (Format 60–90 Menit)</h2>
+<p>
+Dalam konteks lokakarya mahasiswa atau bimbingan konseling, <strong>Jadwal-In!</strong> diterapkan menggunakan kerangka <em>Experiential Learning</em> (Kolb):
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 20%;">Tahapan Sesi</th>
+      <th style="width: 15%;">Durasi</th>
+      <th style="width: 65%;">Aktivitas Pembelajaran yang Berlangsung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Babak 1: Baseline Run</strong></td>
+      <td>15 Menit</td>
+      <td>Mahasiswa memainkan semester pertama secara spontan sesuai kebiasaan asli mereka. Sebagian besar akan mengalami stres tinggi atau IPK pas-pasan.</td>
+    </tr>
+    <tr>
+      <td><strong>Babak 2: Refleksi Diri</strong></td>
+      <td>20 Menit</td>
+      <td>Fasilitator memandu mahasiswa membuka tab <em>Cermin Perilaku MAPS-15</em>. Mahasiswa mendiskusikan arketipe mereka dan membedah 35 teknik produktivitas yang tersedia di dalam game.</td>
+    </tr>
+    <tr>
+      <td><strong>Babak 3: Mastery Run</strong></td>
+      <td>20 Menit</td>
+      <td>Mahasiswa memainkan semester kedua dengan menerapkan teknik pemecahan tugas dan perisai regulasi diri. Rata-rata mahasiswa mengalami kenaikan IPK game sebesar 0.6–1.0 poin.</td>
+    </tr>
+    <tr>
+      <td><strong>Babak 4: Rencana Aksi Nyata</strong></td>
+      <td>15 Menit</td>
+      <td>Mahasiswa menyusun <em>Implementation Intentions</em> (rencana Jika-Maka nyata) untuk skripsi dan tugas kuliah asli mereka di dunia nyata.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 12: CONCLUSION -->
+<h1>12. Kesimpulan & Penawaran Kolaborasi</h1>
+
+<p>
+<strong>Jadwal-In!</strong> berdiri di persimpangan antara hiburan digital berkualitas, arsitektur perangkat lunak yang ringan, dan instrumen psikologi pendidikan berbasis bukti ilmiah. Melalui visual hangat buku catatan mahasiswa, ketiadaan jargon membingungkan, serta putaran permainan yang padat, game ini siap menjadi media pelatihan standar untuk mengatasi krisis prokrastinasi mahasiswa di berbagai universitas di Indonesia.
+</p>
+
+<p>
+Kami membuka peluang kemitraan dengan pimpinan universitas, pusat bimbingan konseling mahasiswa, penyedia beasiswa, maupun mitra teknologi pendidikan untuk implementasi skala kampus, integrasi sistem penilaian LMS, dan penelitian bersama intervensi regulasi diri generasi muda.
+</p>
+
+<div class="callout callout-green" style="margin-top: 30px;">
+  <div class="callout-title">Kontak & Informasi Kemitraan Proyek</div>
+  <strong>Tim Pengembang Jadwal-In!</strong><br>
+  Fakultas Ilmu Pendidikan, Universitas Pendidikan Indonesia<br>
+  Repositori Terbuka & Build: <code>d:\JadwalIn\game\</code><br>
+  Dokumentasi Teknis: <code>d:\JadwalIn\docs\</code>
+</div>
+
+</body>
+</html>

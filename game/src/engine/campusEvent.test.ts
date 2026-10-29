@@ -368,7 +368,7 @@ describe('Campus Event Engine v2.0', () => {
       expect(afterRest.actionHistory[0].deltaStats?.joy).toBe(afterRest.stats.joy - 3)
     })
 
-    it('handles TEK_33 in Sore with stacked evt_* conditions and clamps understanding at 0', () => {
+    it('handles TEK_33 in Sore with stacked evt_* conditions and applies Sore recovery', () => {
       useGameStore.getState().initRun('CHR-01', 2026)
       const task = useGameStore.getState().currentRun!.activeTasks[0]
       useGameStore.setState((s) => ({
@@ -386,11 +386,11 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().executePlayCard('TEK_33', task.id)
       const afterPlay = useGameStore.getState().currentRun!
-      // Understanding 2 - 4 clamped to 0; Sore TEK_33 gives +3 energy, -3 stress, 0 progress
-      expect(afterPlay.courseUnderstanding[task.course]).toBe(0)
-      expect(afterPlay.stats.energy).toBe(7)
-      expect(afterPlay.stats.stress).toBe(3)
-      expect(afterPlay.actionHistory[0].description).toContain('-4 Paham, +3⚡')
+      // Sore TEK_33 gives +2 energy, -2 stress, 0 cost flat, understanding preserved
+      expect(afterPlay.courseUnderstanding[task.course]).toBe(2)
+      expect(afterPlay.stats.energy).toBe(6)
+      expect(afterPlay.stats.stress).toBe(4)
+      expect(afterPlay.actionHistory[0].description).toContain('+2⚡')
     })
 
     it('preserves TEK_06 Finisher 100% completion even under evt_masa_pemulihan night study penalty', () => {

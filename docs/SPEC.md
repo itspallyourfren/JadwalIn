@@ -3,7 +3,7 @@
 **Versi:** 2.0.0 (Master Database 100% Aligned)  
 **Status:** Architecture Contract Locked  
 **Standar Arsitektur:** Pure Engine Separation + 2-Store Zustand State Machine + Fixed 16:9 Anime Stage  
-**Batas File:** Maksimal 500 baris per file kode TypeScript/TSX (Prinsip YAGNI, cegah over-splitting)  
+**Batas File:** Maksimal 750 baris per file kode TypeScript/TSX (Prinsip YAGNI, cegah over-splitting; file JSON/copywriting dikecualikan)  
 
 ---
 
@@ -28,7 +28,7 @@ prototype/src/
 ├── store/                   # Hanya 2 Zustand stores
 │   ├── useGameStore.ts      # State run aktif + archive galeri (key: jadwalin-run)
 │   └── useSettingsStore.ts  # State audio & preferensi (key: jadwalin-settings)
-├── screens/                 # 1 file per layar utama (maks < 500 baris)
+├── screens/                 # 1 file per layar utama (maks < 750 baris)
 │   ├── MainMenuScreen.tsx          # PG-01
 │   ├── CharacterSelectScreen.tsx   # PG-02
 │   ├── GameplayScreen.tsx          # PG-03
@@ -224,3 +224,22 @@ Semua fungsi di `src/engine/` diuji dengan file tes di sebelahnya:
 3. `deck.test.ts`: Verifikasi draw 3 kartu, auto-reshuffle ketika draw pile kosong, konsumsi reroll kuota.
 4. `grade.test.ts`: Verifikasi distribusi bobot grade, Confidence Boost reroll, penalti The 85% Rule, kalkulasi IPK, dan kalkulasi skor akhir run.
 5. `ending.test.ts`: Verifikasi hierarki top-down 10 varian ending (END_01 s.d. END_10) sesuai kriteria defeat, clutch, dan IPK.
+
+---
+
+## 6. Spesifikasi UI PG-06 (Deck Thinning Album Grid Penuh + Pop-up Detail 2-Click + Dialog Konfirmasi Lewati)
+
+- **Pola Tata Letak (Layout Paradigm)**:
+  - **Layar Utama (Album Grid Penuh)**: Seluruh kartu di dek pemain (7–15+ kartu) tampil dalam grid album 4 kolom yang lapang, proporsional, dan dapat di-scroll vertikal. Tidak ada side panel yang memakan tempat. Setiap kartu berproporsi tegak 3:4 asli yang lega dengan nama, rarity, dan biaya energi.
+  - **Pop-up Detail Kartu (Split Kiri-Kanan)**: Saat kartu diklik, muncul pop-up overlay fokus di tengah:
+    - *Sisi Kiri*: Gambar fisik kartu vertikal utuh berukuran besar.
+    - *Sisi Kanan*: Rincian stat lengkap (Energi, Joy, Stres, Pemahaman, Progres, Syarat Waktu, Deskripsi, Efek Khusus).
+    - *Klik Luar / Tutup*: Klik di luar pop-up atau tombol silang akan menutup pop-up detail dan kembali ke grid album awal.
+- **Mekanisme Konfirmasi 2-Click (Destructive Action)**:
+  - *Klik 1*: Tombol merah berubah teks menjadi `YAKIN HAPUS [NAMA]? (KLIK 1X LAGI)` dengan aksen merah menyala dan feedback audio.
+  - *Klik 2*: Eksekusi pembuangan kartu dari deck, drawPile, discardPile, dan hand secara permanen.
+- **Dialog Konfirmasi Lewati (Batal Rapikan Catatan)**:
+  - Saat pemain mengklik tombol silang modal utama atau tombol `Simpan & Lanjutkan Tanpa Menghapus`, muncul dialog konfirmasi memo di tengah:
+    - Judul: "Lewati Kesempatan Merapikan Catatan?"
+    - Pesan ramah non-gamer: "Kesempatan membuang 1 metode lama ini hanya datang 1x per chapter. Yakin ingin melanjutkan tanpa merapikan catatan belajar?"
+    - Tombol: `[Kembali Pilih Kartu]` (batal lewati) dan `[Lewati & Lanjutkan]` (konfirmasi lewati).

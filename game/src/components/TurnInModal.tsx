@@ -136,7 +136,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
               {!isTutorialMode && (
                 <button
                   onClick={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue('cancel');
                     onClose();
                   }}
                   className="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] transition-colors cursor-pointer"
@@ -147,8 +147,8 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
               <button
                 id="tutorial-confirm-turnin"
                 onClick={() => {
-                  if (isReady) soundManager.playSfx('success');
-                  else soundManager.playSfx('rest');
+                  if (isReady) soundManager.playCue('complete');
+                  else soundManager.playCue('warning');
                   onConfirm(task.id);
                   onClose();
                 }}

@@ -1,9 +1,8 @@
-// src/screens/DeckThinningModal.tsx - PG-06 Deck Thinning Modal with GlassPanel
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Trash2, X } from 'lucide-react';
+// src/screens/DeckThinningModal.tsx - PG-06 Deck Thinning Full Grid Album + Pop-up Detail 2-Click + Skip Confirm (Wide Landscape)
+import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Trash2, X, Clock, Sparkles, AlertTriangle, ArrowRight, RotateCcw } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
-import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
@@ -20,15 +19,41 @@ type DeckThinningModalProps = {
 
 export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
+  const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
+  const [isDeleteConfirming, setIsDeleteConfirming] = useState<boolean>(false);
+  const [isSkipConfirming, setIsSkipConfirming] = useState<boolean>(false);
+
+  const deckCards = useMemo(() => {
+    if (!currentRun?.deck) return [];
+    return currentRun.deck
+      .map((id) => (teknikJson as TechniqueData[]).find((t) => t && t.id === id))
+      .filter((c): c is TechniqueData => Boolean(c));
+  }, [currentRun?.deck]);
+
+  const selectedCard = useMemo(
+    () => (selectedCardId ? deckCards.find((c) => c.id === selectedCardId) ?? null : null),
+    [deckCards, selectedCardId]
+  );
+
   if (!isOpen || !currentRun) return null;
 
-  const deckCards: TechniqueData[] = currentRun.deck
-    .map((id) => (teknikJson as TechniqueData[]).find((t) => t.id === id)!)
-    .filter(Boolean);
+  const handleOpenCardDetail = (cardId: TechniqueId) => {
+    soundManager.playCue('select');
+    setSelectedCardId(cardId);
+    setIsDeleteConfirming(false);
+  };
 
-  const handleRemoveCard = (cardId: TechniqueId) => {
-    if (currentRun.deck.length <= 3) return;
-    soundManager.playSfx('rest');
+  const handleCloseCardDetail = () => {
+    soundManager.playCue('close');
+    setSelectedCardId(null);
+    setIsDeleteConfirming(false);
+  };
+
+  const handleConfirmRemove = () => {
+    if (!selectedCardId || currentRun.deck.length <= 3) return;
+    const cardId = selectedCardId;
+    soundManager.playCue('delete');
+
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
       const nextDeck = [...s.currentRun.deck];
@@ -75,107 +100,354 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
         },
       };
     });
+
+    setSelectedCardId(null);
+    setIsDeleteConfirming(false);
+    onClose();
+  };
+
+  const handleConfirmSkip = () => {
+    soundManager.playSfx('click');
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun
+        ? { ...s.currentRun, thinningUsed: true, decisionStartedAt: Date.now() }
+        : null,
+    }));
+    setIsSkipConfirming(false);
+    setSelectedCardId(null);
+    setIsDeleteConfirming(false);
     onClose();
   };
 
   return (
-    <ModalBackdrop zIndex="z-[120]">
-      <motion.div
-        variants={modalVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="w-[1180px] max-h-[760px] max-w-[95vw] select-none"
-      >
-        <GlassPanel
-          shape="cutBoth"
-          tone="glass-strong"
-          className="w-full h-full"
-          innerClassName="p-8 flex flex-col justify-between"
+    <>
+      {/* 1. Modal Utama: Album Grid Penuh (Master View 4-Kolom) */}
+      <ModalBackdrop zIndex="z-[100]">
+        <motion.div
+          variants={modalVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="w-[1320px] max-w-[96vw] h-[840px] max-h-[92vh] select-none"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
-            <div>
-              <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
-                TRANSISI CHAPTER · RAPIKAN CATATAN BELAJAR
-              </span>
-              <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-1">
-                HAPUS 1 METODE LAMA DARI CATATAN BELAJAR (1X PER CHAPTER)
-              </h2>
-            </div>
-            <button
-              onClick={() => {
-                soundManager.playSfx('click');
-                useGameStore.setState((s) => ({
-                  currentRun: s.currentRun ? { ...s.currentRun, thinningUsed: true, decisionStartedAt: Date.now() } : null,
-                }));
-                onClose();
-              }}
-              className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
-            >
-              <X size={20} />
-            </button>
-          </div>
-
-          {/* Deck Cards Grid */}
-          <div className="my-4 overflow-y-auto max-h-[480px] grid grid-cols-4 gap-4 pr-2">
-            {deckCards.map((card, idx) => {
-              const cardImg = getCardAsset(card.id);
-
-              return (
-                <div
-                  key={`${card.id}-${idx}`}
-                  className="p-3.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] rounded-2xl flex flex-col justify-between transition-all"
+          <div className="w-full h-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between gap-4">
+            {/* Header Utama */}
+            <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3 shrink-0">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Trash2 size={18} className="text-[var(--color-leather-cedar)]" />
+                  <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
+                    TRANSISI CHAPTER · RAPIKAN CATATAN BELAJAR
+                  </span>
+                </div>
+                <h2 className="text-2xl md:text-3xl font-black text-[var(--color-ink)]">
+                  HAPUS 1 METODE LAMA DARI CATATAN (1X PER CHAPTER)
+                </h2>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-[var(--color-ink-muted)] font-bold hidden md:inline">
+                  Sentuh kartu untuk memeriksa efeknya dan konfirmasi penghapusan.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsSkipConfirming(true)}
+                  className="p-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-roast)]/30"
+                  title="Tutup & Lewati Sesi Merapikan Catatan"
                 >
-                  <div>
-                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 border border-[var(--color-coffee-umber)]/15 bg-white">
-                      <img
-                        src={cardImg}
-                        alt={card.name}
-                        className="w-full h-full object-contain"
-                      />
+                  <X size={22} />
+                </button>
+              </div>
+            </div>
+
+            {/* Album Grid Penuh 4-Kolom (Scrollable, Proporsional 3:4) */}
+            <div className="flex-1 min-h-0 overflow-y-auto pr-2 rounded-xl border border-[var(--color-coffee-roast)]/20 bg-[var(--color-paper-card)]/40 p-4">
+              <div className="grid grid-cols-4 gap-4">
+                {deckCards.map((card, idx) => {
+                  const cardImg = getCardAsset(card.id);
+
+                  return (
+                    <motion.div
+                      key={`${card.id}-${idx}`}
+                      whileHover={{ scale: 1.03, y: -3 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => handleOpenCardDetail(card.id)}
+                      className="p-3.5 rounded-2xl flex flex-col justify-between transition-all cursor-pointer border-2 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-white)] shadow-xs relative overflow-hidden flat-sheen select-none"
+                    >
+                      <div>
+                        {/* Gambar Fisik Kartu Tegak 3:4 */}
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 border border-[var(--color-coffee-roast)]/20 bg-white">
+                          <img
+                            src={cardImg}
+                            alt={card.name}
+                            className="w-full h-full object-contain"
+                            loading="lazy"
+                          />
+                        </div>
+
+                        {/* Rarity & Biaya Energi */}
+                        <div className="flex items-center justify-between gap-1 mb-1.5">
+                          <span className="text-xs font-black uppercase text-[var(--color-leather-cedar)] tracking-wider">
+                            {card.rarity}
+                          </span>
+                          <span className="text-xs font-black text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                            ⚡ {card.energy}
+                          </span>
+                        </div>
+
+                        <h4 className="font-black text-base text-[var(--color-ink)] truncate leading-tight">
+                          {card.name}
+                        </h4>
+                      </div>
+
+                      {/* Tombol Periksa */}
+                      <div className="mt-3.5 pt-2.5 border-t border-[var(--color-coffee-roast)]/15">
+                        <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full block text-center bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors">
+                          Lihat Detail & Hapus
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Footer Modal Utama */}
+            <div className="flex items-center justify-between pt-1 border-t border-[var(--color-coffee-roast)]/20 text-sm text-[var(--color-ink-muted)] shrink-0">
+              <span className="font-bold">
+                Total Kartu Tersimpan: <span className="font-black text-base text-[var(--color-ink)]">{deckCards.length}</span> (Minimal 3 kartu di catatan)
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsSkipConfirming(true)}
+                className="px-6 py-3 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-sm font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
+              >
+                Simpan & Lanjutkan Tanpa Menghapus
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </ModalBackdrop>
+
+      {/* 2. Pop-up Detail Kartu (Wide Landscape: Gambar Kartu Lebih Besar, Tanpa Scroll Deskripsi, Stat Seimbang) */}
+      <AnimatePresence>
+        {selectedCard && (
+          <div
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/60 select-none"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) handleCloseCardDetail();
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 10 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 10 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="w-[1140px] max-w-[96vw] max-h-[92vh] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col justify-between gap-5"
+            >
+              {/* Header Pop-up Detail */}
+              <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">
+                <div className="flex items-center gap-2">
+                  <Trash2 size={18} className="text-rose-700" />
+                  <span className="text-sm font-black text-[var(--color-leather-cedar)] uppercase tracking-wider">
+                    TINJAU METODE BELAJAR SEBELUM DIHAPUS
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCloseCardDetail}
+                  className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-roast)]/30"
+                  title="Tutup Rincian Kartu"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              {/* Body Split Kiri-Kanan (Wide Format) */}
+              <div className="grid grid-cols-12 gap-8 items-stretch">
+                {/* Kolom Kiri: Kartu Fisik Utuh Jauh Lebih Besar */}
+                <div className="col-span-5 flex flex-col items-center justify-center py-1">
+                  <div className="w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/30 bg-white shadow-lg">
+                    <img
+                      src={getCardAsset(selectedCard.id)}
+                      alt={selectedCard.name}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="mt-3.5 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 py-1.5 px-4 rounded-xl">
+                    <Clock size={15} className="text-[var(--color-leather-cedar)]" />
+                    <span>Waktu: {selectedCard.timeRequirement === 'Bebas' ? 'Bebas (Kapan Saja)' : `Babak ${selectedCard.timeRequirement}`}</span>
+                  </div>
+                </div>
+
+                {/* Kolom Kanan: Rincian Stat Seimbang & Deskripsi Bebas Scroll */}
+                <div className="col-span-7 flex flex-col justify-between bg-[var(--color-paper-white)] border-2 border-[var(--color-coffee-roast)]/20 rounded-2xl p-6 shadow-xs gap-3.5">
+                  <div className="space-y-3">
+                    {/* Header Kartu */}
+                    <div>
+                      <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
+                        <span>{selectedCard.id}</span>
+                        <span>·</span>
+                        <span className="px-2 py-0.5 bg-purple-100 text-purple-900 border border-purple-300 rounded font-black text-xs uppercase">
+                          {selectedCard.rarity}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-black text-[var(--color-ink)] leading-tight">
+                        {selectedCard.name}
+                      </h3>
                     </div>
-                    <h4 className="font-black text-sm text-[var(--color-coffee-roast)] truncate">
-                      {card.name}
-                    </h4>
-                    <div className="flex justify-between text-xs text-[var(--color-coffee-umber)] font-extrabold mt-1">
-                      <span>⚡ {card.energy} Energi</span>
-                      <span className="text-[var(--color-accent-amber)] font-black">{card.rarity}</span>
+
+                    {/* Stat Grid 3 Vitalitas (Ukuran Seimbang & Proporsional) */}
+                    <div className="grid grid-cols-3 gap-2.5 py-2 border-y border-[var(--color-coffee-roast)]/20 text-center">
+                      <div className="bg-blue-50 border border-blue-200 rounded-xl py-1.5 px-2">
+                        <span className="block text-[11px] font-black text-blue-900 leading-none mb-1 tracking-wider">ENERGI</span>
+                        <span className="text-lg font-black text-blue-700">
+                          {selectedCard.energy > 0 ? `+${selectedCard.energy}` : selectedCard.energy}
+                        </span>
+                      </div>
+                      <div className="bg-amber-50 border border-amber-200 rounded-xl py-1.5 px-2">
+                        <span className="block text-[11px] font-black text-amber-900 leading-none mb-1 tracking-wider">JOY</span>
+                        <span className="text-lg font-black text-amber-700">
+                          {selectedCard.joy > 0 ? `+${selectedCard.joy}` : selectedCard.joy}
+                        </span>
+                      </div>
+                      <div className="bg-rose-50 border border-rose-200 rounded-xl py-1.5 px-2">
+                        <span className="block text-[11px] font-black text-rose-900 leading-none mb-1 tracking-wider">STRES</span>
+                        <span className="text-lg font-black text-rose-700">
+                          {selectedCard.stress > 0 ? `+${selectedCard.stress}` : selectedCard.stress}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Output Grid: Pemahaman & Progres */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-1.5 flex justify-between items-center">
+                        <span className="text-xs font-bold text-emerald-900">Pemahaman</span>
+                        <span className="text-sm font-black text-emerald-700">+{selectedCard.understanding} pt</span>
+                      </div>
+                      <div className="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-1.5 flex justify-between items-center">
+                        <span className="text-xs font-bold text-amber-900">Progres</span>
+                        <span className="text-sm font-black text-amber-700">+{selectedCard.progress} pt</span>
+                      </div>
+                    </div>
+
+                    {/* Deskripsi & Efek Khusus: Bebas Scroll (Tanpa Scrollbar) */}
+                    <div className="space-y-2.5 pt-1">
+                      <p className="text-sm font-medium text-[var(--color-ink)] leading-relaxed">
+                        {selectedCard.description}
+                      </p>
+                      {selectedCard.specialEffect && (
+                        <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-xl p-3 text-xs md:text-sm flex items-start gap-2">
+                          <Sparkles size={16} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase block mb-0.5">
+                              EFEK KHUSUS
+                            </span>
+                            <span className="text-[var(--color-ink)] font-semibold leading-relaxed block">
+                              {selectedCard.specialEffect}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Peringatan Destruktif */}
+                    <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-black flex items-center gap-2">
+                      <AlertTriangle size={15} className="text-rose-600 shrink-0" />
+                      <span>Metode yang dihapus tidak akan muncul lagi di sisa semester ini.</span>
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleRemoveCard(card.id)}
-                    className="relative overflow-hidden mt-3 py-2 bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer flat-sheen"
-                  >
-                    <Trash2 size={14} />
-                    <span>HAPUS METODE INI</span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
 
-          {/* Footer */}
-          <div className="pt-3 border-t border-[var(--color-coffee-umber)]/20 flex justify-between items-center text-sm text-[var(--color-coffee-umber)]">
-            <span className="font-bold">
-              Total Kartu Tersimpan:{' '}
-              <strong className="text-[var(--color-coffee-roast)] font-black">{currentRun.deck.length}</strong>
-            </span>
-            <button
-              onClick={() => {
-                soundManager.playSfx('click');
-                useGameStore.setState((s) => ({
-                  currentRun: s.currentRun ? { ...s.currentRun, decisionStartedAt: Date.now() } : null,
-                }));
-                onClose();
-              }}
-              className="relative overflow-hidden px-8 h-12 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white text-sm font-black rounded-xl flex items-center justify-center cursor-pointer transition-colors flat-sheen"
-            >
-              Simpan & Lanjutkan
-            </button>
+                  {/* Tombol Eksekusi Hapus (Mekanisme 2-Click Stabil Tanpa Animasi Grow/Float) */}
+                  <div className="pt-2 flex flex-col gap-2">
+                    {!isDeleteConfirming ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundManager.playSfx('click');
+                          setIsDeleteConfirming(true);
+                        }}
+                        className="w-full py-3.5 px-5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md flat-sheen transition-colors active:scale-[0.99]"
+                      >
+                        <Trash2 size={18} />
+                        <span>HAPUS METODE INI</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleConfirmRemove}
+                        className="w-full py-3.5 px-5 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md ring-2 ring-rose-400 flat-sheen transition-colors active:scale-[0.99]"
+                      >
+                        <AlertTriangle size={18} className="text-amber-300" />
+                        <span>YAKIN HAPUS {(selectedCard.name || '').toUpperCase()}? (KLIK 1X LAGI)</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleCloseCardDetail}
+                      className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center gap-1.5 py-1 cursor-pointer transition-colors"
+                    >
+                      <RotateCcw size={13} />
+                      <span>Batalkan Pilihan Kartu</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
-        </GlassPanel>
-      </motion.div>
-    </ModalBackdrop>
+        )}
+      </AnimatePresence>
+
+      {/* 3. Dialog Konfirmasi Lewati (Batal Rapikan Catatan) */}
+      <AnimatePresence>
+        {isSkipConfirming && (
+          <div
+            className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/65 select-none"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsSkipConfirming(false);
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="w-[500px] max-w-[92vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl flex flex-col items-center text-center gap-5"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 flex items-center justify-center text-[var(--color-coffee-roast)] shadow-xs">
+                <AlertTriangle size={32} className="text-[var(--color-accent-amber)]" />
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-black text-[var(--color-ink)] mb-2">
+                  Lewati Kesempatan Merapikan Catatan?
+                </h3>
+                <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed font-medium">
+                  Kesempatan membuang 1 metode lama ini hanya datang <strong>1x per chapter</strong>. Yakin ingin melanjutkan semester tanpa merapikan catatan belajar?
+                </p>
+              </div>
+
+              <div className="w-full flex flex-col gap-2.5 pt-2 border-t border-[var(--color-coffee-roast)]/20">
+                <button
+                  type="button"
+                  onClick={() => setIsSkipConfirming(false)}
+                  className="w-full py-3.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base tracking-wide cursor-pointer transition-colors flat-sheen shadow-sm"
+                >
+                  Kembali Pilih Kartu
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmSkip}
+                  className="w-full py-3 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-sm font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
+                >
+                  Lewati & Lanjutkan Semester
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };

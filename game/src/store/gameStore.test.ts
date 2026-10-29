@@ -367,7 +367,7 @@ describe('useGameStore state machine', () => {
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
     expect(updatedTask.progress).toBeGreaterThanOrEqual(100)
-    expect(run.stats.stress).toBe(7)
+    expect(run.stats.stress).toBe(8)
   })
 
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {
@@ -492,5 +492,29 @@ describe('useGameStore state machine', () => {
     expect(expiredTask.status).toBe('EXPIRED')
     expect(runAfter.pinnedTaskIds).not.toContain(task.id)
     expect(runAfter.selectedTaskId).not.toBe(task.id)
+  })
+
+  it('triggers STATE_CHAPTER_TRANSITION when crossing from cycle 4 Malam to cycle 5 Pagi', () => {
+    useGameStore.getState().initRun('CHR-01', 1234)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        gameState: 'STATE_ACTION_SELECT',
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+    expect(run.cycle).toBe(5)
+    expect(run.phase).toBe('Pagi')
+    expect(run.gameState).toBe('STATE_CHAPTER_TRANSITION')
+    expect(run.activeStoryId).toBeTruthy()
+    expect(run.activeStoryId).toContain('STR_CH1_01_')
+
+    useGameStore.getState().dismissStoryAction()
+    const runAfter = useGameStore.getState().currentRun!
+    expect(runAfter.gameState).toBe('STATE_ACTION_SELECT')
+    expect(runAfter.activeStoryId).toBeNull()
   })
 })

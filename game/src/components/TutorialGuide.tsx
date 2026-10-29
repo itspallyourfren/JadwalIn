@@ -247,9 +247,9 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         return {
           element: document.querySelector('#tutorial-task-card-TSK-0101') ? '#tutorial-task-card-TSK-0101' : '#tutorial-pin-slots',
           title: 'Praktik 2/7: Aktifkan Tugas sebagai Target',
-          description: 'Klik kartu tugas Review Jurnal (TSK-0101) di meja belajar untuk menjadikannya sasaran aksi belajarmu (ditandai garis tepi emas menyala dan badge [TARGET AKTIF]).',
+          description: 'Klik kartu tugas Review Jurnal di meja belajar untuk menjadikannya sasaran aksi belajarmu (ditandai border tembaga dan sticky note [SEDANG DIKERJAKAN]).',
           side: 'bottom', align: 'start', badge: 'PRAKTIK 2/7 · TARGET TUGAS', bannerTitle: 'Tanda & Cara Aktifkan Tugas',
-          instruction: 'Klik kartu tugas Review Jurnal (TSK-0101) di meja belajar.', tip: 'Tugas yang aktif ditandai strip & border emas serta badge TARGET AKTIF.',
+          instruction: 'Klik kartu tugas Review Jurnal di meja belajar.', tip: 'Tugas yang aktif ditandai border tembaga serta sticky note [SEDANG DIKERJAKAN].',
         }
       case 'PRACTICE_REROLL':
         return {

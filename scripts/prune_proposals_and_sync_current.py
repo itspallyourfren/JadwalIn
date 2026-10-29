@@ -52,6 +52,17 @@ SHEETS = [
 def prune_and_update():
     print("=== [1/3] Memperbarui Teks In-Game & Mengosongkan Usulan yang Tidak Jadi Diubah ===")
 
+    # 0. 00_INDEX_DAN_PETUNJUK
+    p00 = os.path.join(COPYWRITING_DIR, '00_INDEX_DAN_PETUNJUK.csv')
+    with open(p00, 'r', encoding='utf-8') as f:
+        t00 = f.read()
+    t00 = t00.replace('(END_09)', '(Sanksi Presensi)')
+    t00 = t00.replace('10 Ending,', '10 Capaian Kelulusan,')
+    t00 = t00.replace('85% clutch, formula kelulusan', 'Aturan 85%, standar kelulusan')
+    with open(p00, 'w', encoding='utf-8', newline='') as f:
+        f.write(t00)
+    print("  ✓ 00_INDEX_DAN_PETUNJUK: Dibersihkan dari kode teknis END_")
+
     # 1. 01_MAIN_MENU (Semua tetap sesuai in-game, kosongkan usulan)
     p01 = os.path.join(COPYWRITING_DIR, '01_MAIN_MENU.csv')
     rows01 = []
@@ -369,6 +380,10 @@ def prune_and_update():
         for row in csv.reader(f):
             if len(row) > 6 and row[0].isdigit():
                 elem_id = row[2]
+                row[5] = row[5].replace('(Patah Semangat / END_08)', '(Patah Semangat)')
+                row[5] = row[5].replace('(Burnout / END_07)', '(Tumbang Total / Burnout)')
+                row[5] = row[5].replace('(END_09)', '')
+                row[5] = row[5].replace('Game Over', 'Gugur Semester')
                 if elem_id in glos_changes:
                     val = glos_changes[elem_id]
                     row[5] = val

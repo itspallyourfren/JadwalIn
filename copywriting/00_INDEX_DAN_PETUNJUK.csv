@@ -1,22 +1,24 @@
 JADWAL-IN! — INVENTARIS MASTER SELURUH COPYWRITING IN-GAME,,,,
 "Workbook ini merangkum 100% copywriting teks yang ditampilkan kepada pemain di dalam game Jadwal-In! untuk kebutuhan review, revisi bahasa, dan penyelarasan tone of voice.",,,,
 No,Kode Tab Sheet,Nama Modul & Deskripsi,Jumlah Entri,Cakupan Materi Copywriting
-1,01_MAIN_MENU,Main Menu & Navigasi Utama (PG-01),30,"Logo, tagline, tombol [01]-[05], badge KRS, stempel binder, tombol ending"
-2,02_PILIH_KARAKTER,Setup Pemilihan Mahasiswa (PG-02),73,"Header setup, 6 KTM mahasiswa, biografi, trait positif/negatif, skripsi spawn, CTA"
-3,03_KARTU_TEKNIK_35,35 Kartu Teknik Belajar & Formula,175,"35 kartu TEK_01–35, nama, tipe, stat vitalitas, output pemahaman/progres, efek khusus"
-4,04_TEKNIK_DUNIA_NYATA,Grimoire Sains & Riset Nyata,165,"Teori ilmiah cara kerja otak, panduan eksekusi mahasiswa, referensi literatur & buku"
-5,05_TUGAS_MAHASISWA,Tugas Karakter & Standar Skala,256,"Daftar seluruh tugas TSK 6 karakter, target progres, target paham, batas waktu, skala tugas"
-6,06_JADWAL_KULIAH,Jadwal Kuliah & Dialog Kelas (PG-08),57,"Pop-up kuliah wajib hadir vs bolos, peringatan DO (END_09), banner kuliah pasif, jadwal"
-7,07_ISTIRAHAT_REHAT,Aksi Istirahat & 10 Event Rehat,36,"6 aksi istirahat sejenak, efek vitalitas, 10 event santai acak mahasiswa, notifikasi rehat"
-8,08_EVENT_KAMPUS,12 Dilema Event Kampus & Pilihan,98,"12 skenario event visual novel, narasi dilema, opsi pilihan A & B, konsekuensi stat"
-9,09_KONDISI_BUFF_DEBUFF,"Status Buff, Debuff & Kondisi",46,"The Zone, Adrenaline Rush, Calm Noon, Sleep Debt, Task Freeze, Beban Overload, High Stress"
-10,10_HUD_MEJA_BELAJAR,HUD Meja Belajar & Kontrol (PG-03),35,"Watermark babak/cycle, 4 bar vitalitas, 3 kartu pin meja, card inspector, cari ide lain, eksekusi, dock"
-11,11_DOSSIER_AKADEMIK,Laci Tugas & Lembar Akademik Mahasiswa (PG-04),23,"KRS matkul, proyeksi nilai A–E, beban mental chip, filter skala tugas, pin/unpin, clutch"
-12,12_TUTORIAL_LENGKAP,"Panduan Lengkap, Tur & Praktik",50,"Pilihan panduan, 25 langkah tur UI Driver.js, 7 tahap simulasi praktik, 4 kunci sukses lulus"
-13,13_ENDING_RAPOR_MAPS15,"10 Ending, Rapor KHS & MAPS-15",72,"10 ending epilog & refleksi, KHS resmi, 3 dimensi MAPS-15, 4 arketipe prokrastinasi, telemetri"
-14,14_SISTEM_MODAL_LOG,"Menu Jeda, Audio, Notifikasi & Log",38,"Pause menu, audio settings modal, konfirmasi kumpulkan tugas, popup siap kumpul, arrival, log template"
-15,15_GLOSARIUM_MEKANIK,Glosarium & Konstitusi Game,15,"Definisi konstitusi waktu, vitalitas, confidence boost, 85% clutch, formula kelulusan"
-TOTAL KESELURUHAN ITEM COPYWRITING:,,,1169,Seluruh elemen copywriting telah terinventarisasi 100% tanpa ada yang tertinggal.
+1.0,01_MAIN_MENU,Main Menu & Navigasi Utama (PG-01),30.0,"Logo, tagline, tombol [01]-[05], badge KRS, stempel binder, tombol ending"
+2.0,02_PILIH_KARAKTER,Setup Pemilihan Mahasiswa (PG-02),73.0,"Header setup, 6 KTM mahasiswa, biografi, trait positif/negatif, skripsi spawn, CTA"
+3.0,03_KARTU_TEKNIK_35,35 Kartu Teknik Belajar & Formula,175.0,"35 kartu TEK_01–35, nama, tipe, stat vitalitas, output pemahaman/progres, efek khusus"
+4.0,04_TEKNIK_DUNIA_NYATA,Grimoire Sains & Riset Nyata,165.0,"Teori ilmiah cara kerja otak, panduan eksekusi mahasiswa, referensi literatur & buku"
+5.0,05_TUGAS_MAHASISWA,Tugas Karakter & Standar Skala,256.0,"Daftar seluruh tugas TSK 6 karakter, target progres, target paham, batas waktu, skala tugas"
+6.0,06_JADWAL_KULIAH,Jadwal Kuliah & Dialog Kelas (PG-08),57.0,"Pop-up kuliah wajib hadir vs bolos, peringatan DO (Sanksi Presensi), banner kuliah pasif, jadwal"
+7.0,07_ISTIRAHAT_REHAT,Aksi Istirahat & 10 Event Rehat,36.0,"6 aksi istirahat sejenak, efek vitalitas, 10 event santai acak mahasiswa, notifikasi rehat"
+8.0,08_EVENT_KAMPUS,12 Dilema Event Kampus & Pilihan,98.0,"12 skenario event visual novel, narasi dilema, opsi pilihan A & B, konsekuensi stat"
+9.0,09_KONDISI_BUFF_DEBUFF,"Status Buff, Debuff & Kondisi",46.0,"The Zone, Adrenaline Rush, Calm Noon, Sleep Debt, Task Freeze, Beban Overload, High Stress"
+10.0,10_HUD_MEJA_BELAJAR,HUD Meja Belajar & Kontrol (PG-03),35.0,"Watermark babak/cycle, 4 bar vitalitas, 3 kartu pin meja, card inspector, cari ide lain, eksekusi, dock"
+11.0,11_DOSSIER_AKADEMIK,Laci Tugas & Lembar Akademik Mahasiswa (PG-04),23.0,"KRS matkul, proyeksi nilai A–E, beban mental chip, filter skala tugas, pin/unpin, clutch"
+12.0,12_TUTORIAL_LENGKAP,"Panduan Lengkap, Tur & Praktik",50.0,"Pilihan panduan, 25 langkah tur UI Driver.js, 7 tahap simulasi praktik, 4 kunci sukses lulus"
+13.0,13_ENDING_RAPOR_MAPS15,"10 Capaian Kelulusan, Rapor KHS & MAPS-15",72.0,"10 ending epilog & refleksi, KHS resmi, 3 dimensi MAPS-15, 4 arketipe prokrastinasi, telemetri"
+14.0,14_SISTEM_MODAL_LOG,"Menu Jeda, Audio, Notifikasi & Log",38.0,"Pause menu, audio settings modal, konfirmasi kumpulkan tugas, popup siap kumpul, arrival, log template"
+15.0,15_GLOSARIUM_MEKANIK,Glosarium & Konstitusi Game,15.0,"Definisi konstitusi waktu, vitalitas, confidence boost, Aturan 85%, standar kelulusan"
+16.0,16_STORY_VISUAL_NOVEL,Dialog Cerita Visual Novel & Cutscene,30.0,"Prolog awal karakter, transisi antar-chapter (4 kondisi), ending universal & epilog karakter"
+17.0,17_PANDUAN_PROMPT_AI_STORY,Panduan & Prompt Master AI Storytelling,9.0,"Aturan baku copywriter AI, larangan jargon gamer, profil 6 karakter, prompt generator"
+TOTAL KESELURUHAN ITEM COPYWRITING:,,,1169.0,Seluruh elemen copywriting telah terinventarisasi 100% tanpa ada yang tertinggal.
 PETUNJUK REVISI COPYWRITING OLEH PENGEMBANG / PENULIS:,,,,
 ,"1. Navigasi Antar-Sheet: Gunakan tab-tab di bawah untuk berpindah antar-modul (Main Menu, Karakter, Kartu Teknik, Event, Tutorial, Ending, dll).",,,
 ,2. Menuliskan Usulan Revisi: Tuliskan kalimat revisi pada kolom 'Usulan Revisi Copywriter' (Kolom G) di samping teks asli.,,,

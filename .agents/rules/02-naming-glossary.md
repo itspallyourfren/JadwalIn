@@ -75,6 +75,7 @@ type EndingCategory = 'Victory' | 'Defeat'
 type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
 type AmbiencePreset = 'Lo-Fi Cozy Study' | 'Kafe Kampus Ramai' | 'Hujan & Perpustakaan' | 'Hening Malam Kamar Kos'
 type ProcrastinationArchetypeId = 'ARCH_STRATEGIC' | 'ARCH_HESITANT' | 'ARCH_DEADLINER' | 'ARCH_SWAPPER'
+type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'kaget_lucu' | 'menjelaskan' | 'berpikir' | 'marah' | 'marah_serius' | 'malu' | 'ketawa' | 'percaya_diri' | 'ngantuk'
 ```
 
 Tipe Evaluasi & Telemetri (`src/data/types.ts`):
@@ -138,3 +139,26 @@ Komponen UI Reusable (`src/components/`):
 Konvensi: komponen `PascalCase.tsx`; engine `camelCase.ts`; store `useXxxStore.ts`; boolean diawali `is`/`has`/`can`; handler `onXxx` (props) / `handleXxx` (lokal).
 
 Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sfxVolume` (0.85) · `isMuted` (false) · `ambiencePreset` ('Lo-Fi Cozy Study') · `isFocusDucking` (true).
+
+## 7. Audiens Pelatihan & Kebijakan Teks Ramah Non-Gamer
+
+- **Target Audiens Utama**: Mahasiswa dan pemuda usia **17–25 tahun** dalam konteks pelatihan/intervensi psikologi penanganan prokrastinasi akademik.
+- **Profil Karakteristik**: Mayoritas **bukan gamer (non-gamer)**, dengan proporsi signifikan perempuan yang tidak terbiasa dengan mekanik roguelike/deckbuilding.
+- **Hukum Penamaan Teks Pemain (In-Game Copywriting)**:
+  1. **Larangan Simbol Kode**: Dilarang keras menampilkan kode sistem internal (seperti `END_01`–`END_10`, `CHR-01`–`CHR-06`, `TSK-0101`, dll.) di teks UI pemain.
+  2. **Larangan Kata "Ending" di Narasi**: Di dalam gameplay, dialog, epilog, kondisi, dan kartu, dilarang menyebut kata "Ending". Gunakan narasi peristiwa nyata ("Drop Out karena Burnout", "Patah Semangat", "Dikeluarkan karena Presensi", "Lulus Cum Laude").
+  3. **Penamaan di Galeri Capaian (Ending Gallery)**: Hanya di layar Galeri / Ensiklopedia kata "Ending" diizinkan sebagai arsip pencapaian, dan **wajib** menggunakan format ramah awam: **`Ending 1`**, **`Ending 2`**, s.d. **`Ending 10`** (bukan `END_01`).
+  4. **Pembersihan Jargon Teknis**:
+     - `Dossier` → `Laci Tugas` / `Laci Tugas & Lembar Akademik`
+     - `Reroll` → `Cari Ide Lain [R]`
+     - `Rehat Cepat` → `Istirahat Sejenak`
+     - `+ PIN TUGAS` / `+ PIN KE MEJA` → `+ AMBIL TUGAS` / `+ TARUH DI MEJA`
+     - `LEPAS PIN` → `Kembalikan ke Laci`
+     - `Turn-In / Kumpulkan Tugas` → `Kumpulkan Sekarang!`
+     - `The 85% Clutch Rule` → `Aturan 85% (Kumpul Nekat)`
+     - `Drafting Kartu` → `Pilih Ide Belajar Baru`
+     - `Deck Thinning` → `Rapikan Catatan Belajar`
+     - `Buff & Debuff` → `Kondisi Positif & Beban Pikiran`
+  5. **Tiga Stat Vitalitas Kanonik (Terkunci)**: `Energi`, `Joy`, dan `Stres` **TIDAK BOLEH DIGANTI**.
+  6. **Nama Karakter (Terkunci)**: `Raden`, `Nirmala`, `Celyn`, `Fabian`, `Divan`, `Sheva` **TIDAK BOLEH DIGANTI**.
+  7. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.

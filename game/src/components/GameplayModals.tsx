@@ -13,6 +13,7 @@ import { TaskTargetSelectorModal } from './TaskTargetSelectorModal'
 import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
+import { TurnInModal } from './TurnInModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -32,11 +33,16 @@ type GameplayModalsProps = {
   onCloseDeck: () => void
   isLogOpen: boolean
   onCloseLog: () => void
+  onTargetModalOpen?: boolean
   isTargetModalOpen: boolean
   onCloseTargetModal: () => void
-  onAcceptArrivalTask: () => void
+  onAcceptArrivalTask: (pinToDesk?: boolean) => void
+  canPinToDesk?: boolean
   onTurnInTask?: (task: TaskRunState) => void
   isTutorialMode?: boolean
+  turnInTaskTarget?: TaskRunState | null
+  onCloseTurnIn?: () => void
+  onConfirmTurnIn?: (id: TaskId) => void
 }
 
 export const GameplayModals: React.FC<GameplayModalsProps> = ({
@@ -59,8 +65,12 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   isTargetModalOpen,
   onCloseTargetModal,
   onAcceptArrivalTask,
+  canPinToDesk = true,
   onTurnInTask,
   isTutorialMode = false,
+  turnInTaskTarget = null,
+  onCloseTurnIn,
+  onConfirmTurnIn,
 }) => {
   const [dismissedReadyTaskIds, setDismissedReadyTaskIds] = useState<TaskId[]>([])
   const isCelyn = run.characterId === 'CHR-03'
@@ -83,6 +93,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       <TaskArrivalModal
         task={run.pendingTaskArrival ?? null}
         onAccept={onAcceptArrivalTask}
+        canPinToDesk={canPinToDesk}
       />
       <TaskTargetSelectorModal
         isOpen={isTargetModalOpen}
@@ -147,6 +158,15 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
           );
           onTurnInTask?.(task);
         }}
+      />
+      <TurnInModal
+        task={turnInTaskTarget}
+        currentUnderstanding={turnInTaskTarget ? (run.courseUnderstanding[turnInTaskTarget.course] ?? 0) : 0}
+        isOpen={!!turnInTaskTarget}
+        isCelyn={isCelyn}
+        isTutorialMode={isTutorialMode}
+        onClose={onCloseTurnIn ?? (() => {})}
+        onConfirm={onConfirmTurnIn ?? (() => {})}
       />
     </>
   )

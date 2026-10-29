@@ -1,7 +1,7 @@
 // src/screens/AudioSettingsModal.tsx - PG-09 Audio Settings Modal with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, X, RotateCcw } from 'lucide-react';
+import { X, RotateCcw, Settings } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -28,18 +28,20 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     isMuted,
     ambiencePreset,
     isFocusDucking,
+    isStoryEnabled,
     setMasterVolume,
     setBgmVolume,
     setSfxVolume,
     toggleMute,
     setAmbiencePreset,
     toggleFocusDucking,
+    toggleStoryEnabled,
     resetToDefaults,
   } = useSettingsStore();
 
   const handleSliderChange = (setter: (v: number) => void, val: number) => {
     setter(val);
-    soundManager.playSfx('click');
+    soundManager.playVolumeFeedback();
   };
 
   return (
@@ -60,14 +62,14 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
-              <Volume2 size={24} className="text-[var(--color-coffee-roast)]" />
+              <Settings size={24} className="text-[var(--color-coffee-roast)]" />
               <h3 className="font-black text-2xl text-[var(--color-coffee-roast)] tracking-wide">
-                PENGATURAN SUARA & SUASANA
+                PENGATURAN GAME & SUARA
               </h3>
             </div>
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('close');
                 onClose();
               }}
               className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
@@ -149,7 +151,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 <button
                   key={p}
                   onClick={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue('select');
                     setAmbiencePreset(p);
                   }}
                   className={`p-3.5 rounded-xl text-sm font-bold text-left border transition-all cursor-pointer relative overflow-hidden flat-sheen ${
@@ -164,6 +166,34 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             </div>
           </div>
 
+          {/* Opsi Cerita & Dialog Visual Novel */}
+          <div className="p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 flex items-center justify-between shadow-xs">
+            <div>
+              <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
+                CERITA & DIALOG VISUAL NOVEL
+              </span>
+              <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] block mt-0.5">
+                {isStoryEnabled
+                  ? 'Aktif: Prolog awal, transisi babak, dan epilog cerita akan selalu ditayangkan.'
+                  : 'Dilewati: Langsung masuk ke meja belajar tanpa jeda adegan cerita.'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
+                toggleStoryEnabled();
+              }}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 ${
+                isStoryEnabled
+                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                  : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
+              }`}
+            >
+              {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+            </button>
+          </div>
+
           {/* Toggles & Reset */}
           <div className="flex items-center justify-between pt-4 border-t border-[var(--color-coffee-umber)]/20 text-sm font-bold">
             <div className="flex gap-5">
@@ -172,7 +202,8 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   type="checkbox"
                   checked={isMuted}
                   onChange={() => {
-                    soundManager.playSfx('click');
+                    if (isMuted) soundManager.playCue('toggle-on');
+                    else soundManager.playCue('toggle-off');
                     toggleMute();
                   }}
                   className="w-4 h-4 accent-[var(--color-stress)]"
@@ -184,7 +215,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   type="checkbox"
                   checked={isFocusDucking}
                   onChange={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue(!isFocusDucking ? 'toggle-on' : 'toggle-off');
                     toggleFocusDucking();
                   }}
                   className="w-4 h-4 accent-[var(--color-energy)]"
@@ -194,7 +225,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             </div>
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('undo');
                 resetToDefaults();
               }}
               className="text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] flex items-center gap-1.5 cursor-pointer transition-colors"

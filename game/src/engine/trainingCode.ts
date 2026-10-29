@@ -13,14 +13,14 @@ import { clampStat } from './formula'
 
 /**
  * Parses and validates facilitator session code `JI-<KEL>-<RUN>`.
- * Accepts flexible group numbers 1..99 (normalized to 2-digit '01'..'99') and run 1 or 2.
- * Examples: "JI-03-1", "ji-3-2", "JI_12_1", "JI 05 2".
+ * Accepts flexible group numbers 1..99 (normalized to 2-digit '01'..'99') and run 1 or 2 (including 01, 02, R1, R2).
+ * Examples: "JI-03-1", "JI-03-01", "ji-3-2", "JI_12_R1", "JI 05 02".
  */
 export const parseTrainingActivationCode = (rawInput: string): TrainingSessionState | null => {
   const cleaned = rawInput.trim().toUpperCase()
   if (!cleaned) return null
 
-  const match = cleaned.match(/^JI[\s\-_:]*(\d{1,2})[\s\-_:]*([12])$/)
+  const match = cleaned.match(/^JI[\s\-_:]*(\d{1,2})[\s\-_:]*(?:R|RUN)?0*([12])$/)
   if (!match) return null
 
   const groupNum = parseInt(match[1], 10)

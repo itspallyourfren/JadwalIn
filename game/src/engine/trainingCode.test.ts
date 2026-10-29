@@ -14,6 +14,26 @@ describe('trainingCode engine', () => {
       groupCode: '03',
       runNumber: 1,
     })
+    expect(parseTrainingActivationCode('JI-03-01')).toEqual({
+      code: 'JI-03-1',
+      groupCode: '03',
+      runNumber: 1,
+    })
+    expect(parseTrainingActivationCode('JI-03-02')).toEqual({
+      code: 'JI-03-2',
+      groupCode: '03',
+      runNumber: 2,
+    })
+    expect(parseTrainingActivationCode('ji-03-r1')).toEqual({
+      code: 'JI-03-1',
+      groupCode: '03',
+      runNumber: 1,
+    })
+    expect(parseTrainingActivationCode('JI_03_RUN2')).toEqual({
+      code: 'JI-03-2',
+      groupCode: '03',
+      runNumber: 2,
+    })
     expect(parseTrainingActivationCode('ji-3-2')).toEqual({
       code: 'JI-03-2',
       groupCode: '03',

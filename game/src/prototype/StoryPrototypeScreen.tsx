@@ -710,21 +710,11 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
             </p>
           </div>
 
-          {/* Footer Bar Dialog: Penjelasan Konteks & Progress Balon */}
-          <div className="flex items-center justify-between pt-3 mt-2 border-t border-dashed border-[#D4C3A3] text-xs">
-            <span className="text-[#8C6D53] font-bold italic text-[11px] truncate max-w-2xl">
-              {currentLine?.Catatan_Konteks ? `💡 ${currentLine.Catatan_Konteks}` : ''}
+          {/* Footer Bar Dialog: Bersih, hanya petunjuk lanjut */}
+          <div className="flex items-center justify-end pt-2 mt-1 text-xs">
+            <span className="text-[11px] font-black text-[#8C6D53] animate-bounce">
+              Klik / Spasi untuk Lanjut ▼
             </span>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="text-[11px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded">
-                {dialogueIndex + 1} / {currentSceneLines.length || 1}
-              </span>
-
-              <span className="text-[11px] font-black text-[#8C6D53] animate-bounce">
-                Klik / Spasi untuk Lanjut ▼
-              </span>
-            </div>
           </div>
         </div>
       </div>

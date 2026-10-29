@@ -41,10 +41,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [displayedText, setDisplayedText] = useState<string>('')
   const [isTyping, setIsTyping] = useState<boolean>(false)
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(false)
-  const [isExiting, setIsExiting] = useState<boolean>(false)
   const isStoryEnabled = useSettingsStore((s) => s.isStoryEnabled)
   const setStoryEnabled = useSettingsStore((s) => s.setStoryEnabled)
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null)
+  const hasCompletedRef = useRef<boolean>(false)
 
   const charAsset = getCharacterAsset(characterId)
   const charData = karakterJson.find((c) => c.id === characterId) ?? karakterJson[0]
@@ -106,9 +106,19 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return () => clearTypewriter()
   }, [currentLine, clearTypewriter])
 
+  // Safety auto-skip jika scene tidak memiliki baris dialog
+  useEffect(() => {
+    if (!storyId || sceneLines.length === 0) {
+      if (!hasCompletedRef.current) {
+        hasCompletedRef.current = true
+        onComplete()
+      }
+    }
+  }, [storyId, sceneLines.length, onComplete])
+
   // Advance dialogue handler
   const handleNextDialogue = useCallback(() => {
-    if (isExiting) return
+    if (hasCompletedRef.current) return
     if (isTyping && currentLine) {
       clearTypewriter()
       setDisplayedText(currentLine.Teks_Dialog)
@@ -121,37 +131,34 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       soundManager.playSfx('click')
       setDialogueIndex((prev) => prev + 1)
     } else {
+      hasCompletedRef.current = true
+      clearTypewriter()
       soundManager.playSfx('card')
-      setIsExiting(true)
-      setTimeout(() => {
-        onComplete()
-      }, 260)
+      onComplete()
     }
-  }, [isExiting, isTyping, currentLine, dialogueIndex, sceneLines.length, clearTypewriter, onComplete])
+  }, [isTyping, currentLine, dialogueIndex, sceneLines.length, clearTypewriter, onComplete])
 
   // Auto-Play timer
   useEffect(() => {
-    if (!isAutoPlay || isTyping || !currentLine || isExiting) return
+    if (!isAutoPlay || isTyping || !currentLine || hasCompletedRef.current) return
     const timer = setTimeout(() => {
       handleNextDialogue()
     }, 2800)
     return () => clearTimeout(timer)
-  }, [isAutoPlay, isTyping, currentLine, isExiting, handleNextDialogue])
+  }, [isAutoPlay, isTyping, currentLine, handleNextDialogue])
 
   // Skip scene handler
   const handleSkip = useCallback(() => {
-    if (isExiting) return
+    if (hasCompletedRef.current) return
+    hasCompletedRef.current = true
     clearTypewriter()
     soundManager.playSfx('click')
-    setIsExiting(true)
-    setTimeout(() => {
-      if (onSkipScene) {
-        onSkipScene()
-      } else {
-        onComplete()
-      }
-    }, 260)
-  }, [isExiting, clearTypewriter, onSkipScene, onComplete])
+    if (onSkipScene) {
+      onSkipScene()
+    } else {
+      onComplete()
+    }
+  }, [clearTypewriter, onSkipScene, onComplete])
 
   // Keyboard navigation: Space/Enter = next, Esc = skip
   useEffect(() => {
@@ -387,14 +394,6 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* 7. Tirai Fade/Black-Out Sinematik Halus (Transisi Masuk & Keluar) */}
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: isExiting ? 1 : 0 }}
-        transition={{ duration: 0.28, ease: 'easeInOut' }}
-        className="absolute inset-0 z-50 bg-[#140A06] pointer-events-none"
-      />
     </div>
   )
 }

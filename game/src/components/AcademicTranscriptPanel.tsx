@@ -278,7 +278,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                           className={`h-full rounded-full transition-all ${
                             isCompleted
                               ? 'bg-[#2D6A4F]'
-                              : 'bg-[#B45309]'
+                              : 'bg-[#FF73FE]'
                           }`}
                           style={{ width: `${progressPct}%` }}
                         />

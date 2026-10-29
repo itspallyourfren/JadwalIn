@@ -169,6 +169,7 @@ export type ActiveRunState = {
   finalScore: number
   courseGrades?: Record<CourseName, Grade>
   isClutchSubmitted?: boolean
+  malamRerollCount?: number
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
   nirmalaInAMoodCycleTriggered?: number

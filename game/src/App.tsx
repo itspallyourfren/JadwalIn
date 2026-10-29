@@ -18,15 +18,15 @@ const screenTransitionVariants: Variants = {
   animate: {
     opacity: 1,
     transition: {
-      duration: 0.35,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.28,
+      ease: 'easeOut',
     },
   },
   exit: {
     opacity: 0,
     transition: {
-      duration: 0.28,
-      ease: [0.4, 0, 0.7, 0.2],
+      duration: 0.2,
+      ease: 'easeIn',
     },
   },
 }
@@ -229,7 +229,7 @@ export function App() {
       </AnimatePresence>
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {screenKey === 'char_select' && (
             <motion.div
               key="char_select"
@@ -238,7 +238,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <CharacterSelectScreen
                 onSelectCharacter={handleSelectCharacter}
@@ -255,7 +255,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
@@ -267,21 +267,28 @@ export function App() {
             </motion.div>
           )}
 
-          {screenKey === 'story_scene' && currentRun?.activeStoryId && (
+          {screenKey === 'story_scene' && (
             <motion.div
-              key={`story_${currentRun.gameState}_${currentRun.activeStoryId}`}
+              key={`story_${currentRun?.activeStoryId ?? 'active'}`}
               variants={screenTransitionVariants}
               initial="initial"
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
-              <StoryDialoguePlayer
-                storyId={currentRun.activeStoryId}
-                characterId={currentRun.characterId}
-                onComplete={() => useGameStore.getState().dismissStoryAction()}
-              />
+              {currentRun?.activeStoryId ? (
+                <StoryDialoguePlayer
+                  storyId={currentRun.activeStoryId}
+                  characterId={currentRun.characterId}
+                  onComplete={() => useGameStore.getState().dismissStoryAction()}
+                />
+              ) : (
+                <GameplayScreen
+                  onQuit={handleReturnToMainMenu}
+                  onStartNewRun={handleStartNewRun}
+                />
+              )}
             </motion.div>
           )}
 
@@ -293,7 +300,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <StoryPrototypeScreen onBackToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -307,7 +314,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <GameplayPrototypeScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -321,7 +328,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -335,7 +342,7 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'transform, opacity' }}
+              style={{ willChange: 'opacity' }}
             >
               <GameplayScreen
                 onQuit={handleReturnToMainMenu}

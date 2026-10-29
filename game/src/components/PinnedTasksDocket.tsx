@@ -91,8 +91,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
           const isCelyn = run.characterId === 'CHR-03';
           const isTA = task.scale === 'Tugas Akhir';
-          const isClutch = isTA && !isCelyn && task.progress >= 85 && task.progress < task.targetProgress;
-          const isReady = task.progress >= task.targetProgress || isClutch;
+          const isReady = task.progress >= task.targetProgress;
           const maxProgCap = isCelyn ? 1.2 : 1.0;
           const progressPercent = Math.min(
             100 * maxProgCap,
@@ -137,40 +136,45 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   />
                   <span>
                     {isReady
-                      ? isClutch
-                        ? 'SIAP DARURAT 85%'
-                        : 'SIAP DIKUMPULKAN'
+                      ? 'SIAP DIKUMPULKAN'
                       : 'SEDANG DIKERJAKAN'}
                   </span>
                 </div>
               )}
 
-              {/* Top Row: Scale Tag di Kiri, Status Selesai / Kumpul / Deadline & Unpin di Kanan */}
+              {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
+              {isReady && (
+                <motion.button
+                  whileHover={{ x: 4, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    soundManager.playCue('open');
+                    onTurnInClick?.(task);
+                  }}
+                  className="absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
+                  title="Target Tercapai! Kumpulkan Tugas Sekarang"
+                >
+                  <Sparkles size={13} className="shrink-0 text-white" />
+                  <div className="flex flex-col items-start leading-none gap-0.5">
+                    <span className="text-[8px] font-bold tracking-wider uppercase opacity-85">
+                      TARGET 100%
+                    </span>
+                    <span className="text-[10px] font-black tracking-wider uppercase flex items-center gap-1">
+                      <span>KUMPUL</span>
+                      <span className="text-[11px] leading-none">➔</span>
+                    </span>
+                  </div>
+                </motion.button>
+              )}
+
+              {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan (Lega & Tidak Terpotong) */}
               <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
-                  {isReady && !isSelected && (
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-black">
-                      {isClutch ? 'DARURAT 85%' : 'SELESAI'}
-                    </span>
-                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {isReady && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        soundManager.playCue('open');
-                        onTurnInClick?.(task);
-                      }}
-                      className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] uppercase rounded flex items-center gap-0.5 cursor-pointer transition-colors shrink-0"
-                      title={isClutch ? '85% Kumpul Darurat' : 'Kumpulkan tugas sekarang'}
-                    >
-                      <Sparkles size={11} />
-                      <span>KUMPUL</span>
-                    </button>
-                  )}
                   <span
                     title={`Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`}
                     className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-black shrink-0 ${
@@ -212,17 +216,18 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {/* 1. Pemahaman Matkul */}
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)] truncate max-w-[170px]">
-                      Paham {task.course}
+                    <span className="text-[var(--color-ink-muted)] truncate max-w-[170px] flex items-center gap-1">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
+                      <span>Paham {task.course}</span>
                     </span>
-                    <span className={isUnderstandingMet ? 'text-emerald-700 font-black flex items-center gap-0.5' : 'text-[var(--color-ink)] font-extrabold'}>
+                    <span className={isUnderstandingMet ? 'text-emerald-700 font-black flex items-center gap-0.5' : 'text-[#C2410C] font-black'}>
                       {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%) {isUnderstandingMet && <CheckCircle2 size={11} className="text-emerald-600 inline" />}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
-                        isUnderstandingMet ? 'bg-emerald-600' : 'bg-blue-600'
+                        isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                       }`}
                       style={{ width: `${understandingPercent}%` }}
                     />
@@ -232,10 +237,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {/* 2. Progres Tugas */}
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)]">
-                      Progres Pengerjaan
+                    <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
+                      <span>Progres Pengerjaan</span>
                     </span>
-                    <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : isTA ? 'text-[var(--color-accent-orange)] font-black' : 'text-[var(--color-ink)] font-extrabold'}>
+                    <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}>
                       {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
@@ -244,9 +250,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       className={`h-full transition-all rounded-full ${
                         progressPercent >= 100
                           ? 'bg-emerald-600'
-                          : isTA
-                          ? 'bg-[var(--color-accent-amber)]'
-                          : 'bg-[#B45309]'
+                          : 'bg-[#FF73FE]'
                       }`}
                       style={{ width: `${Math.min(100, progressPercent)}%` }}
                     />

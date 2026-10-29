@@ -14,7 +14,7 @@ interface TaskReadyPopupProps {
 
 export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
   task,
-  isCelyn = false,
+  isCelyn: _isCelyn = false,
   isTutorialMode = false,
   onClose,
   onTurnIn,
@@ -57,8 +57,6 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
 
   if (!task) return null;
 
-  const isTA = task.scale === 'Tugas Akhir';
-  const isClutch = isTA && !isCelyn && task.progress >= 85 && task.progress < task.targetProgress;
   const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
 
   return (
@@ -93,8 +91,8 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                     <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#2D5A27] bg-[#E8F5E9] px-2.5 py-0.5 rounded border border-[#C8E6C9]">
                       TUGAS SIAP DIKUMPULKAN
                     </span>
-                    <span className="text-xs text-[#5C3D24] font-extrabold">
-                      {isClutch ? '★ Aturan 85% (Kumpul Nekat)' : '✓ Target Selesai'}
+                    <span className="text-xs text-[#2D5A27] font-extrabold">
+                      ✓ Target Selesai
                     </span>
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-wide mt-0.5 leading-snug">

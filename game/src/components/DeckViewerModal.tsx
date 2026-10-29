@@ -314,21 +314,21 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                       <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
                     </div>
 
-                    {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' && (
-                      <div className="p-3 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
+                    {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' ? (
+                      <div className="p-3 bg-[#EFE6D8] border border-[#C5B294] rounded-xl shadow-xs">
                         <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
-                          <Sparkles size={14} />
-                          <span>Efek Khusus</span>
+                          <Sparkles size={14} className="text-[#B45309]" />
+                          <span>Efek Khusus Kartu</span>
                         </div>
                         <p className="text-xs text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
                           {activeDetailCard.specialEffect}
                         </p>
                       </div>
+                    ) : (
+                      <p className="text-xs text-[#6F5643] italic bg-[#FAF6EE] p-3 rounded-xl border border-[#D4C3A3]">
+                        Tidak ada efek khusus tambahan pada kartu ini.
+                      </p>
                     )}
-
-                    <p className="text-xs text-[#4A321F] leading-relaxed italic bg-[#FAF6EE] p-3 rounded-xl border border-[#D4C3A3] font-medium">
-                      "{activeDetailCard.description}"
-                    </p>
                   </div>
 
                   <div className="pt-2 text-center text-xs text-[#8C6D53] border-t-2 border-[#EADBCE] mt-3 font-semibold">

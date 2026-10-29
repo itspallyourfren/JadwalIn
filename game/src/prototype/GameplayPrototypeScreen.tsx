@@ -211,7 +211,7 @@ export const GameplayPrototypeScreen: React.FC<GameplayPrototypeScreenProps> = (
               <div className="relative">
                 <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs">
                   <img
-                    src="/assets/char/raden/avatar.webp"
+                    src="/assets/char/avatars/avatar_chr_01_raden.webp"
                     alt="Raden"
                     className="w-full h-full object-cover"
                     onError={(e) => {
@@ -666,23 +666,23 @@ export const GameplayPrototypeScreen: React.FC<GameplayPrototypeScreenProps> = (
                 </div>
               </div>
 
-              {/* Description & Special Effect */}
-              <div className="py-3 space-y-2.5">
-                <p className="text-base text-[#3D2614] leading-relaxed font-medium">
-                  {inspectedCard.description}
-                </p>
-
-                {inspectedCard.specialEffect && (
-                  <div className="bg-[#F5EFE6] border border-[#8C6D53]/40 rounded-xl p-3 text-[#3D2614] text-xs font-medium leading-relaxed flex items-start gap-2.5">
+              {/* Efek Khusus Kartu (Menggantikan Deskripsi Naratif) */}
+              <div className="py-3">
+                {inspectedCard.specialEffect ? (
+                  <div className="bg-[#F5EFE6] border border-[#8C6D53]/40 rounded-xl p-3.5 text-[#3D2614] text-xs md:text-sm font-medium leading-relaxed flex items-start gap-2.5 shadow-xs">
                     <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-black text-[11px] text-[#5C3D28] uppercase tracking-wider block mb-0.5">
-                        EFEK KHUSUS
+                    <div className="flex-1 min-w-0">
+                      <span className="font-black text-[11px] text-[#5C3D28] uppercase tracking-wider block mb-1">
+                        EFEK KHUSUS KARTU
                       </span>
-                      <span className="text-[#3D2614] font-semibold whitespace-pre-line">
+                      <p className="text-[#3D2614] font-semibold whitespace-pre-line text-sm leading-relaxed">
                         {inspectedCard.specialEffect}
-                      </span>
+                      </p>
                     </div>
+                  </div>
+                ) : (
+                  <div className="text-xs text-[#8C6D53] italic py-1">
+                    Tidak ada efek khusus tambahan pada kartu ini.
                   </div>
                 )}
               </div>

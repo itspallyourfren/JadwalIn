@@ -142,16 +142,16 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <div className="space-y-0.5">
           <div className="flex justify-between items-center text-xs font-bold leading-none">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
+              <span className={`w-2 h-2 rounded-full inline-block ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
               <span>Target Pemahaman ({task.course}):</span>
             </span>
-            <span className={isUndMet ? 'text-emerald-700 font-black' : 'text-[var(--color-ink)] font-extrabold'}>
+            <span className={isUndMet ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
               {effectiveUnderstanding}/{task.targetUnderstanding} pt ({undPct}%) {isUndMet && '✓'}
             </span>
           </div>
           <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
-              className={`h-full transition-all duration-200 ${isUndMet ? 'bg-emerald-600' : 'bg-blue-600'
+              className={`h-full transition-all duration-200 ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                 }`}
               style={{ width: `${undPct}%` }}
             />
@@ -162,10 +162,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <div className="space-y-0.5">
           <div className="flex justify-between items-center text-xs font-bold leading-none">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-accent-amber)] inline-block" />
+              <span className={`w-2 h-2 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
               <span>Progres Pengerjaan:</span>
             </span>
-            <span className={isProgMet ? 'text-emerald-700 font-black' : isTA ? 'text-[var(--color-accent-orange)] font-black' : 'text-[var(--color-ink)] font-black'}>
+            <span className={isProgMet ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}>
               {effectiveProgress}/{task.targetProgress} ({progPct}%) {isProgMet && '✓'}
             </span>
           </div>
@@ -173,9 +173,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             <div
               className={`h-full transition-all duration-200 ${isProgMet
                 ? 'bg-emerald-600'
-                : isTA
-                  ? 'bg-[var(--color-accent-amber)]'
-                  : 'bg-[var(--color-leather-cedar)]'
+                : 'bg-[#FF73FE]'
                 }`}
               style={{ width: `${Math.min(100, progPct)}%` }}
             />

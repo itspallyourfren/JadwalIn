@@ -23,9 +23,9 @@ const STAT_CONFIG = {
     icon: Zap,
   },
   joy: {
-    color: 'bg-[var(--color-joy)]',
-    textColor: 'text-[var(--color-joy)]',
-    ghostGain: 'bg-[var(--color-joy)]/40 border border-[var(--color-joy)]',
+    color: 'bg-[var(--color-joy)] border border-[#CBB59D]/50',
+    textColor: 'text-[#854D0E]',
+    ghostGain: 'bg-[var(--color-joy)]/50 border border-[var(--color-joy)]',
     ghostLoss: 'bg-rose-600/50 border border-rose-500',
     icon: Sun,
   },

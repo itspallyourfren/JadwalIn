@@ -14,7 +14,7 @@ import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
-import { getCharacterAsset, getEndingAsset } from '../data/assetMap';
+import { getCharacterAsset } from '../data/assetMap';
 import { resolveEndingEpilogueStoryId, resolveEndingUniversalStoryId } from '../engine/story';
 import endingJson from '../data/ending.json';
 import karakterJson from '../data/karakter.json';
@@ -103,9 +103,6 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
       soundManager.playCue('disconnect');
     }
   }, [isVictory]);
-
-  const endingAsset = getEndingAsset(endingId);
-  const [useEndingArt, setUseEndingArt] = useState(true);
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-8 bg-[#2A1810] overflow-hidden select-none">
@@ -196,12 +193,11 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 {/* Floor Stage Disc (Flat warm tone) */}
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[36px] rounded-[100%] border-t-2 border-[#8C6D53]/40 bg-[#3D2614]/30 pointer-events-none z-10" />
 
-                {/* Splash Art: Tampilkan Art Ending khusus jika ada, fallback ke Char Splash Art */}
+                {/* Splash Art: Selalu tampilkan Visual Karakter */}
                 <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
                   <motion.img
-                    src={useEndingArt ? endingAsset.image : charAsset.splash}
-                    onError={() => setUseEndingArt(false)}
-                    alt={ending.title}
+                    src={charAsset.splash}
+                    alt={charData?.name ?? 'Mahasiswa'}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}

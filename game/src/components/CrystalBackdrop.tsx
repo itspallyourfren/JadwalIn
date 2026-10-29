@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useState, useEffect } from 'react';
 
 export interface CrystalBackdropProps {
   src?: string;
@@ -12,15 +12,29 @@ function NotebookBackdropComponent({
   srcClassName = '',
   children,
 }: CrystalBackdropProps) {
+  const [imgSrc, setImgSrc] = useState<string | undefined>(src);
+
+  useEffect(() => {
+    setImgSrc(src);
+  }, [src]);
+
   return (
     <div className="absolute inset-0 -z-0 pointer-events-none overflow-hidden select-none bg-[var(--color-coffee-dark)]">
-      {/* Lapisan 1: Art Latar Gambar Asli */}
-      {src && (
+      {/* Lapisan 1: Art Latar Gambar Asli dengan Fallback Aman */}
+      {imgSrc && (
         <img
-          src={src}
+          src={imgSrc}
           alt=""
           className={`absolute inset-0 w-full h-full object-cover ${srcClassName}`}
           loading="eager"
+          onError={() => {
+            // Jika gambar 404/broken, fallback ke latar kampus yang valid agar tidak broken image
+            if (imgSrc !== '/assets/bg/bg_college_time.webp') {
+              setImgSrc('/assets/bg/bg_college_time.webp');
+            } else {
+              setImgSrc(undefined);
+            }
+          }}
         />
       )}
 

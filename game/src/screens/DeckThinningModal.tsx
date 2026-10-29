@@ -330,22 +330,23 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       </div>
                     </div>
 
-                    {/* Deskripsi & Efek Khusus: Bebas Scroll (Tanpa Scrollbar) */}
-                    <div className="space-y-2.5 pt-1">
-                      <p className="text-sm font-medium text-[var(--color-ink)] leading-relaxed">
-                        {selectedCard.description}
-                      </p>
-                      {selectedCard.specialEffect && (
-                        <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-xl p-3 text-xs md:text-sm flex items-start gap-2">
-                          <Sparkles size={16} className="text-[var(--color-accent-amber)] shrink-0 mt-0.5" />
-                          <div>
-                            <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase block mb-0.5">
-                              EFEK KHUSUS
+                    {/* Efek Khusus Kartu: Bebas Scroll (Tanpa Scrollbar) */}
+                    <div className="pt-1">
+                      {selectedCard.specialEffect ? (
+                        <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-xl p-3 text-xs md:text-sm flex items-start gap-2 shadow-xs">
+                          <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+                          <div className="flex-1 min-w-0">
+                            <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
+                              EFEK KHUSUS KARTU
                             </span>
-                            <span className="text-[var(--color-ink)] font-semibold leading-relaxed block">
+                            <span className="text-[var(--color-ink)] font-semibold leading-relaxed block whitespace-pre-line">
                               {selectedCard.specialEffect}
                             </span>
                           </div>
+                        </div>
+                      ) : (
+                        <div className="text-xs text-[var(--color-ink-muted)] italic py-1">
+                          Tidak ada efek khusus tambahan.
                         </div>
                       )}
                     </div>

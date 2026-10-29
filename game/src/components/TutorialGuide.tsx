@@ -232,9 +232,9 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         return isSidebarOpen
           ? {
               element: '#task-pin-button-TSK-0103', title: 'Praktik 1/7: Taruh Tugas ke Meja',
-              description: 'Klik tombol [+ TARUH DI MEJA] pada tugas TSK-0103 agar tugas ini dipasang di slot mejamu!',
+              description: 'Klik tombol [+ TARUH DI MEJA] pada tugas Riset Audiens Digital agar tugas ini dipasang di slot mejamu!',
               side: 'left', align: 'center', badge: 'PRAKTIK 1/7 · TARUH TUGAS', bannerTitle: 'Taruh Tugas ke Slot Meja',
-              instruction: 'Klik [+ TARUH DI MEJA] pada tugas TSK-0103 di Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
+              instruction: 'Klik [+ TARUH DI MEJA] pada tugas Riset Audiens Digital di Laci Tugas.', tip: 'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
             }
           : {
               element: document.querySelector('#tutorial-empty-pin-slot-2') ? '#tutorial-empty-pin-slot-2' : '#tutorial-pin-slots',

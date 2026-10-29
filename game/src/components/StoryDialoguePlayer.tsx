@@ -41,10 +41,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [displayedText, setDisplayedText] = useState<string>('')
   const [isTyping, setIsTyping] = useState<boolean>(false)
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(false)
-  const [isExiting, setIsExiting] = useState<boolean>(false)
   const isStoryEnabled = useSettingsStore((s) => s.isStoryEnabled)
   const setStoryEnabled = useSettingsStore((s) => s.setStoryEnabled)
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null)
+  const hasCompletedRef = useRef<boolean>(false)
 
   const charAsset = getCharacterAsset(characterId)
   const charData = karakterJson.find((c) => c.id === characterId) ?? karakterJson[0]
@@ -106,9 +106,19 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return () => clearTypewriter()
   }, [currentLine, clearTypewriter])
 
+  // Safety auto-skip jika scene tidak memiliki baris dialog
+  useEffect(() => {
+    if (!storyId || sceneLines.length === 0) {
+      if (!hasCompletedRef.current) {
+        hasCompletedRef.current = true
+        onComplete()
+      }
+    }
+  }, [storyId, sceneLines.length, onComplete])
+
   // Advance dialogue handler
   const handleNextDialogue = useCallback(() => {
-    if (isExiting) return
+    if (hasCompletedRef.current) return
     if (isTyping && currentLine) {
       clearTypewriter()
       setDisplayedText(currentLine.Teks_Dialog)
@@ -121,37 +131,34 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       soundManager.playSfx('click')
       setDialogueIndex((prev) => prev + 1)
     } else {
+      hasCompletedRef.current = true
+      clearTypewriter()
       soundManager.playSfx('card')
-      setIsExiting(true)
-      setTimeout(() => {
-        onComplete()
-      }, 260)
+      onComplete()
     }
-  }, [isExiting, isTyping, currentLine, dialogueIndex, sceneLines.length, clearTypewriter, onComplete])
+  }, [isTyping, currentLine, dialogueIndex, sceneLines.length, clearTypewriter, onComplete])
 
   // Auto-Play timer
   useEffect(() => {
-    if (!isAutoPlay || isTyping || !currentLine || isExiting) return
+    if (!isAutoPlay || isTyping || !currentLine || hasCompletedRef.current) return
     const timer = setTimeout(() => {
       handleNextDialogue()
     }, 2800)
     return () => clearTimeout(timer)
-  }, [isAutoPlay, isTyping, currentLine, isExiting, handleNextDialogue])
+  }, [isAutoPlay, isTyping, currentLine, handleNextDialogue])
 
   // Skip scene handler
   const handleSkip = useCallback(() => {
-    if (isExiting) return
+    if (hasCompletedRef.current) return
+    hasCompletedRef.current = true
     clearTypewriter()
     soundManager.playSfx('click')
-    setIsExiting(true)
-    setTimeout(() => {
-      if (onSkipScene) {
-        onSkipScene()
-      } else {
-        onComplete()
-      }
-    }, 260)
-  }, [isExiting, clearTypewriter, onSkipScene, onComplete])
+    if (onSkipScene) {
+      onSkipScene()
+    } else {
+      onComplete()
+    }
+  }, [clearTypewriter, onSkipScene, onComplete])
 
   // Keyboard navigation: Space/Enter = next, Esc = skip
   useEffect(() => {
@@ -202,6 +209,9 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const sceneBackground = useMemo(() => {
     if (currentLine?.Kategori === 'Ending_Universal' && currentLine?.Kondisi_Pemicu) {
       return getEndingAsset(currentLine.Kondisi_Pemicu).image
+    }
+    if (currentLine?.Kategori === 'Ending_Epilogue') {
+      return charAsset.bg
     }
     if (currentLine?.Kondisi_Pemicu === 'Kewalahan') return '/assets/bg/tabletop_game.webp'
     if (currentLine?.Kondisi_Pemicu === 'Santai') return '/assets/bg/bg_college_time.webp'
@@ -354,21 +364,11 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             </p>
           </div>
 
-          {/* Footer Bar Dialog: Catatan Konteks & Progres */}
-          <div className="flex items-center justify-between pt-3 mt-2 border-t border-dashed border-[#D4C3A3] text-xs">
-            <span className="text-[#8C6D53] font-bold italic text-[11px] truncate max-w-2xl">
-              {currentLine?.Catatan_Konteks ? `💡 ${currentLine.Catatan_Konteks}` : ''}
+          {/* Footer Bar Dialog: Bersih, hanya petunjuk lanjut */}
+          <div className="flex items-center justify-end pt-2 mt-1 text-xs">
+            <span className="text-[11px] font-black text-[#8C6D53] animate-bounce">
+              Klik / Spasi untuk Lanjut ▼
             </span>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="text-[11px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded">
-                {dialogueIndex + 1} / {sceneLines.length || 1}
-              </span>
-
-              <span className="text-[11px] font-black text-[#8C6D53] animate-bounce">
-                Klik / Spasi untuk Lanjut ▼
-              </span>
-            </div>
           </div>
         </div>
       </div>
@@ -387,14 +387,6 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* 7. Tirai Fade/Black-Out Sinematik Halus (Transisi Masuk & Keluar) */}
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: isExiting ? 1 : 0 }}
-        transition={{ duration: 0.28, ease: 'easeInOut' }}
-        className="absolute inset-0 z-50 bg-[#140A06] pointer-events-none"
-      />
     </div>
   )
 }

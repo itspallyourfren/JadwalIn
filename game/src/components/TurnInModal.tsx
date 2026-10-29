@@ -21,16 +21,14 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   task,
   currentUnderstanding = 0,
   isOpen,
-  isCelyn = false,
+  isCelyn: _isCelyn = false,
   isTutorialMode = false,
   onClose,
   onConfirm,
 }) => {
   if (!isOpen || !task) return null;
 
-  const isTA = task.scale === 'Tugas Akhir';
-  const isClutch = isTA && !isCelyn && task.progress >= 85 && task.progress < task.targetProgress;
-  const isReady = task.progress >= task.targetProgress || isClutch;
+  const isReady = task.progress >= task.targetProgress;
   const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
 
   return (
@@ -89,7 +87,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                 <span className={`text-xs font-black uppercase px-2.5 py-1 rounded border ${
                   isReady ? 'bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30' : 'bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30'
                 }`}>
-                  {isReady ? (isClutch ? 'Aturan 85% (Kumpul Nekat)' : '100% Selesai') : `${percent}% Selesai`}
+                  {isReady ? '100% Selesai' : `${percent}% Selesai`}
                 </span>
               </div>
 

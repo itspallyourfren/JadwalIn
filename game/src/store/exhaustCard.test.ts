@@ -8,12 +8,14 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     useGameStore.setState({ currentRun: null, isTutorialMode: false })
   })
 
-  it('preserves TEK_24 in hand when rerolling and only rerolls other cards', () => {
+  it('rerolls TEK_24 naturally when player chooses Cari Ide Lain [R] without pinning', () => {
     useGameStore.getState().initRun('CHR-01', 9999)
     const run = useGameStore.getState().currentRun!
     useGameStore.setState({
       currentRun: {
         ...run,
+        cycle: 10,
+        phase: 'Pagi',
         hand: ['TEK_01', 'TEK_02', 'TEK_24'],
         rerollsLeft: 2,
         drawPile: ['TEK_03', 'TEK_04', 'TEK_05'],
@@ -26,10 +28,40 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
 
     expect(updated.rerollsLeft).toBe(1)
     expect(updated.hand.length).toBe(3)
-    expect(updated.hand).toContain('TEK_24')
-    expect(updated.discardPile).toContain('TEK_01')
-    expect(updated.discardPile).toContain('TEK_02')
-    expect(updated.discardPile).not.toContain('TEK_24')
+    // In normal cycle, TEK_24 is rerolled into discard and not pinned in hand
+    expect(updated.discardPile).toContain('TEK_24')
+    expect(updated.hand).not.toContain('TEK_24')
+  })
+
+  it('increments malamRerollCount during Cycle 16 Malam rerolls', () => {
+    useGameStore.getState().initRun('CHR-01', 1234)
+    const run = useGameStore.getState().currentRun!
+    const taTask: TaskRunState = {
+      id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
+      scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 40,
+      lifespanBabak: 16, remainingBabak: 1, status: 'ACTIVE',
+      spawnRange: { minCycle: 8, maxCycle: 12 }, probability: 'Pool TA (Pasti)',
+    }
+
+    useGameStore.setState({
+      currentRun: {
+        ...run,
+        cycle: 16,
+        phase: 'Malam',
+        activeTasks: [taTask],
+        hand: ['TEK_01', 'TEK_02', 'TEK_03'],
+        rerollsLeft: 2,
+        malamRerollCount: 0,
+      },
+    })
+
+    useGameStore.getState().rerollHandAction()
+    expect(useGameStore.getState().currentRun?.malamRerollCount).toBe(1)
+    expect(useGameStore.getState().currentRun?.rerollsLeft).toBe(1)
+
+    useGameStore.getState().rerollHandAction()
+    expect(useGameStore.getState().currentRun?.malamRerollCount).toBe(2)
+    expect(useGameStore.getState().currentRun?.rerollsLeft).toBe(0)
   })
 
   it('automatically applies flat +39 progress to Tugas Akhir and completes it via Clutch Submit if >= 85%', () => {

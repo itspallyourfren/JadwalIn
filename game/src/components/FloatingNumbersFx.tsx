@@ -26,90 +26,99 @@ interface RenderBatch {
 function getBadgeConfig(item: FloatingItem) {
   const text = item.text;
 
-  // 1. Progres Tugas
+  // 1. Progres Tugas (🟣 Pink Magenta: Solid Pastel Paper + Deep Plum Ink)
   if (text.includes('Progres') || item.type === 'progress') {
     return {
-      bg: 'bg-[#FEF3C7]',
-      border: 'border-[#D97706]',
-      text: 'text-[#B45309]',
-      icon: <Sparkles size={14} className="text-[#D97706] shrink-0" />,
+      bg: 'bg-[#FDF4FF]',
+      border: 'border-[#E879F9]',
+      text: 'text-[#86198F]',
+      icon: <Sparkles size={14} className="text-[#C026D3] shrink-0" />,
     };
   }
 
-  // 2. Pemahaman Matkul
+  // 2. Pemahaman Matkul (🟠 Oranye Salmón: Solid Apricot Paper + Terracotta Ink)
   if (text.includes('Pemahaman')) {
     return {
-      bg: 'bg-[#E8F5E9]',
-      border: 'border-[#2D6A4F]',
-      text: 'text-[#1B4332]',
-      icon: <BookOpen size={14} className="text-[#2D6A4F] shrink-0" />,
+      bg: 'bg-[#FFF7ED]',
+      border: 'border-[#FB923C]',
+      text: 'text-[#9A3412]',
+      icon: <BookOpen size={14} className="text-[#EA580C] shrink-0" />,
     };
   }
 
-  // 3. Stres (Positif = Bahaya, Negatif = Lega)
+  // 3. Stres (🔴 Merah Bahaya vs 🟢 Hijau Lega: Solid Paper + High Contrast)
   if (text.includes('Stres') || item.type === 'stress') {
     const isRelief = text.startsWith('-');
     if (isRelief) {
       return {
-        bg: 'bg-[#E8F5E9]',
-        border: 'border-[#2D6A4F]',
-        text: 'text-[#1B4332]',
-        icon: <CheckCircle2 size={14} className="text-[#2D6A4F] shrink-0" />,
+        bg: 'bg-[#F0FDF4]',
+        border: 'border-[#4ADE80]',
+        text: 'text-[#166534]',
+        icon: <CheckCircle2 size={14} className="text-[#16A34A] shrink-0" />,
       };
     }
     return {
-      bg: 'bg-[#FEE2E2]',
-      border: 'border-[#B91C1C]',
-      text: 'text-[#7F1D1D]',
-      icon: <Flame size={14} className="text-[#B91C1C] shrink-0" />,
+      bg: 'bg-[#FEF2F2]',
+      border: 'border-[#F87171]',
+      text: 'text-[#991B1B]',
+      icon: <Flame size={14} className="text-[#DC2626] shrink-0" />,
     };
   }
 
-  // 4. Energi
+  // 4. Energi (🔵 Biru: Solid Sky Paper + Deep Navy Ink)
   if (text.includes('Energi')) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     if (isGain) {
       return {
         bg: 'bg-[#EFF6FF]',
-        border: 'border-[#1D4ED8]',
-        text: 'text-[#1E3A8A]',
-        icon: <Zap size={14} className="text-[#1D4ED8] shrink-0" />,
+        border: 'border-[#60A5FA]',
+        text: 'text-[#1E40AF]',
+        icon: <Zap size={14} className="text-[#2563EB] shrink-0" />,
       };
     }
     return {
-      bg: 'bg-[#F5EFE6]',
-      border: 'border-[#8C6D53]',
+      bg: 'bg-[#FAF6EE]',
+      border: 'border-[#A8A29E]',
       text: 'text-[#3D2614]',
-      icon: <Zap size={14} className="text-[#8C6D53] shrink-0" />,
+      icon: <Zap size={14} className="text-[#78716C] shrink-0" />,
     };
   }
 
-  // 5. Joy
+  // 5. Joy (🟡 Kuning Emas Harmonis: Solid Butter Cream Paper + Golden Amber Ink)
+  // Menghindari neon-kuning flat yang silau/kontras rendah sesuai prinsip ergonomis UX
   if (text.includes('Joy')) {
     const isGain = text.startsWith('+') || item.type === 'gain';
+    if (isGain) {
+      return {
+        bg: 'bg-[#FEFCE8]',
+        border: 'border-[#FACC15]',
+        text: 'text-[#854D0E]',
+        icon: <Smile size={14} className="text-[#CA8A04] shrink-0" />,
+      };
+    }
     return {
-      bg: isGain ? 'bg-[#FEF3C7]' : 'bg-[#F5EFE6]',
-      border: isGain ? 'border-[#D97706]' : 'border-[#8C6D53]',
-      text: isGain ? 'text-[#B45309]' : 'text-[#6F5643]',
-      icon: <Smile size={14} className={isGain ? 'text-[#D97706] shrink-0' : 'text-[#8C6D53] shrink-0'} />,
+      bg: 'bg-[#FAF6EE]',
+      border: 'border-[#A8A29E]',
+      text: 'text-[#3D2614]',
+      icon: <Smile size={14} className="text-[#78716C] shrink-0" />,
     };
   }
 
   // Fallback
   if (item.type === 'gain') {
     return {
-      bg: 'bg-[#E8F5E9]',
-      border: 'border-[#2D6A4F]',
-      text: 'text-[#1B4332]',
-      icon: <Sparkles size={14} className="text-[#2D6A4F] shrink-0" />,
+      bg: 'bg-[#F0FDF4]',
+      border: 'border-[#4ADE80]',
+      text: 'text-[#166534]',
+      icon: <Sparkles size={14} className="text-[#16A34A] shrink-0" />,
     };
   }
   if (item.type === 'loss') {
     return {
-      bg: 'bg-[#F5EFE6]',
-      border: 'border-[#8C6D53]',
+      bg: 'bg-[#FAF6EE]',
+      border: 'border-[#A8A29E]',
       text: 'text-[#3D2614]',
-      icon: <Zap size={14} className="text-[#8C6D53] shrink-0" />,
+      icon: <Zap size={14} className="text-[#78716C] shrink-0" />,
     };
   }
   return {
@@ -178,7 +187,7 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({
               return (
                 <div
                   key={item.id}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 shadow-sm whitespace-nowrap select-none font-black text-xs md:text-sm tracking-wide shrink-0 ${cfg.bg} ${cfg.border} ${cfg.text}`}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 shadow-[0_4px_12px_rgba(40,24,12,0.18)] whitespace-nowrap select-none font-black text-xs md:text-sm tracking-wide shrink-0 ${cfg.bg} ${cfg.border} ${cfg.text}`}
                 >
                   {cfg.icon}
                   <span>{item.text}</span>

@@ -110,35 +110,31 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               onClick={() => handleApplyChoice(event.choiceA)}
-              className="cursor-pointer group flex flex-col"
+              className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-1 rounded bg-[var(--color-accent-amber)] text-[var(--color-coffee-roast)] font-black text-xs uppercase tracking-wider">
-                      OPSI A
-                    </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold flex items-center gap-1">
-                      <Sparkles size={12} />
-                      Pilihan Tindakan
-                    </span>
+              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4 relative overflow-hidden">
+                {/* Translucent Watermark Letter A at Bottom-Right */}
+                <span className="absolute -bottom-6 -right-2 text-[120px] font-black text-[var(--color-coffee-umber)]/[0.08] pointer-events-none select-none leading-none z-0">
+                  A
+                </span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-umber)]/15 pb-2.5">
+                    <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                      {event.choiceA.label || event.choiceA.text}
+                    </h3>
                   </div>
-                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
-                    {event.choiceA.label || event.choiceA.text}
-                  </h4>
+
                   {event.choiceA.thought && (
-                    <div className="mt-3 p-3 rounded-xl bg-[var(--color-paper-desk)]/60 border border-[var(--color-coffee-umber)]/15">
-                      <span className="text-[11px] font-black text-[var(--color-coffee-umber)] uppercase tracking-wider block mb-1">
-                        Pikiran {charAsset.name}:
-                      </span>
-                      <p className="text-xs text-[var(--color-coffee-roast)] italic font-medium leading-relaxed">
+                    <div className="p-4 rounded-xl bg-[var(--color-paper-desk)]/70 border border-[var(--color-coffee-umber)]/15">
+                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceA.thought}"
                       </p>
                     </div>
                   )}
                 </div>
 
-                <div className="relative overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
                   <span>PILIH KEPUTUSAN INI</span>
                   <CheckCircle2 size={16} />
                 </div>
@@ -150,35 +146,31 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               onClick={() => handleApplyChoice(event.choiceB)}
-              className="cursor-pointer group flex flex-col"
+              className="cursor-pointer group flex flex-col relative"
             >
-              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-1 rounded bg-[var(--color-energy)] text-white font-black text-xs uppercase tracking-wider">
-                      OPSI B
-                    </span>
-                    <span className="text-xs text-[var(--color-coffee-umber)] font-bold flex items-center gap-1">
-                      <Sparkles size={12} />
-                      Pilihan Tindakan
-                    </span>
+              <div className="h-full p-5 rounded-2xl border-2 border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] transition-colors flex flex-col justify-between gap-4 relative overflow-hidden">
+                {/* Translucent Watermark Letter B at Bottom-Right */}
+                <span className="absolute -bottom-6 -right-2 text-[120px] font-black text-[var(--color-coffee-umber)]/[0.08] pointer-events-none select-none leading-none z-0">
+                  B
+                </span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-umber)]/15 pb-2.5">
+                    <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                      {event.choiceB.label || event.choiceB.text}
+                    </h3>
                   </div>
-                  <h4 className="font-black text-base text-[var(--color-coffee-roast)] mt-2 leading-snug">
-                    {event.choiceB.label || event.choiceB.text}
-                  </h4>
+
                   {event.choiceB.thought && (
-                    <div className="mt-3 p-3 rounded-xl bg-[var(--color-paper-desk)]/60 border border-[var(--color-coffee-umber)]/15">
-                      <span className="text-[11px] font-black text-[var(--color-coffee-umber)] uppercase tracking-wider block mb-1">
-                        Pikiran {charAsset.name}:
-                      </span>
-                      <p className="text-xs text-[var(--color-coffee-roast)] italic font-medium leading-relaxed">
+                    <div className="p-4 rounded-xl bg-[var(--color-paper-desk)]/70 border border-[var(--color-coffee-umber)]/15">
+                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceB.thought}"
                       </p>
                     </div>
                   )}
                 </div>
 
-                <div className="relative overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-umber)]/20 flex items-center justify-between text-xs font-black text-[var(--color-coffee-roast)] group-hover:text-[var(--color-burden)]">
                   <span>PILIH KEPUTUSAN INI</span>
                   <CheckCircle2 size={16} />
                 </div>

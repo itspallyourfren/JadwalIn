@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Play,
-  Volume2,
   BookOpen,
   AlertOctagon,
   Save,
@@ -12,6 +11,8 @@ import {
   User,
   CheckCircle2,
   X,
+  Settings,
+  BookMarked,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
@@ -21,6 +22,7 @@ import { TutorialModal } from '../components/TutorialModal';
 import charactersData from '../data/karakter.json';
 import { getChapter } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
 
 interface PauseMenuProps {
@@ -37,6 +39,8 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   const resolveFinalRun = useGameStore((s) => s.resolveFinalRun);
   const abandonCurrentRun = useGameStore((s) => s.abandonCurrentRun);
   const currentRun = useGameStore((s) => s.currentRun);
+  const isStoryEnabled = useSettingsStore((s) => s.isStoryEnabled);
+  const toggleStoryEnabled = useSettingsStore((s) => s.toggleStoryEnabled);
   const characterId = currentRun?.characterId;
   const cycle = currentRun?.cycle ?? 1;
   const phase = currentRun?.phase ?? 'Pagi';
@@ -141,9 +145,42 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
             </span>
           </button>
 
-          {/* 2-Column Grid: Pengaturan Suara & Panduan Kampus */}
+          {/* Quick Story Toggle Strip (In-Game Visual Novel Setting) */}
+          <div className="w-full p-3.5 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 flex items-center justify-between shadow-xs">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[var(--color-coffee-roast)]/10 text-[var(--color-coffee-roast)] flex items-center justify-center shrink-0">
+                <BookMarked size={17} />
+              </div>
+              <div className="flex flex-col text-left">
+                <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wide">
+                  CERITA & DIALOG NOVEL
+                </span>
+                <span className="text-[11px] text-[var(--color-ink-muted)]">
+                  {isStoryEnabled
+                    ? 'Aktif (Ditayangkan tiap transisi babak)'
+                    : 'Dilewati (Langsung lanjut meja belajar)'}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
+                toggleStoryEnabled();
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 ${
+                isStoryEnabled
+                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                  : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
+              }`}
+            >
+              {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+            </button>
+          </div>
+
+          {/* 2-Column Grid: Pengaturan Lengkap & Panduan Kampus */}
           <div className="grid grid-cols-2 gap-3.5 w-full">
-            {/* Pengaturan Suara */}
+            {/* Pengaturan Game & Suara */}
             <button
               onClick={() => {
                 soundManager.playCue('open');
@@ -153,7 +190,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
             >
               <div className="flex items-center justify-between w-full">
                 <div className="w-8 h-8 rounded-lg bg-[var(--color-coffee-roast)]/10 text-[var(--color-coffee-roast)] flex items-center justify-center">
-                  <Volume2 size={17} />
+                  <Settings size={17} />
                 </div>
                 <span className="text-[10px] font-black text-[var(--color-coffee-umber)] group-hover:text-[var(--color-coffee-roast)] transition-colors">
                   BUKA ↗
@@ -161,10 +198,10 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               </div>
               <div>
                 <h4 className="text-xs font-black text-[var(--color-coffee-roast)] tracking-wide">
-                  PENGATURAN SUARA
+                  PENGATURAN LENGKAP
                 </h4>
                 <p className="text-[11px] text-[var(--color-ink-muted)] mt-0.5 line-clamp-1">
-                  Atur volume musik & efek audio
+                  Audio, suasana & opsi game
                 </p>
               </div>
             </button>

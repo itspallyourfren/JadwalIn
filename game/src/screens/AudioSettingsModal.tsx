@@ -1,7 +1,7 @@
 // src/screens/AudioSettingsModal.tsx - PG-09 Audio Settings Modal with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, X, RotateCcw } from 'lucide-react';
+import { X, RotateCcw, Settings } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
@@ -62,9 +62,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3">
-              <Volume2 size={24} className="text-[var(--color-coffee-roast)]" />
+              <Settings size={24} className="text-[var(--color-coffee-roast)]" />
               <h3 className="font-black text-2xl text-[var(--color-coffee-roast)] tracking-wide">
-                PENGATURAN SUARA & SUASANA
+                PENGATURAN GAME & SUARA
               </h3>
             </div>
             <button

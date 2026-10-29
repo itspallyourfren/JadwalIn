@@ -214,14 +214,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const handleCancelCard = useCallback(() => {
     if (isTutorialMode) return;
-    soundManager.playSfx('click');
+    soundManager.playCue('cancel');
     setSelectedCardId(null);
     setHoveredCardId(null);
   }, [isTutorialMode]);
 
   const handleReroll = useCallback(() => {
     if ((stateRef.current.run?.rerollsLeft ?? 0) > 0) {
-      soundManager.playSfx('card');
+      soundManager.playCue('retry');
       setSelectedCardId(null);
       setHoveredCardId(null);
       rerollHand();
@@ -229,14 +229,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, [rerollHand]);
 
   const handleCancelSelection = useCallback(() => {
-    soundManager.playSfx('click');
+    soundManager.playCue('cancel');
     setSelectedCardId(null);
     setHoveredCardId(null);
     setIsRestSelected(false);
   }, []);
 
   const handleToggleRest = useCallback(() => {
-    soundManager.playSfx('click');
+    soundManager.playCue('select');
     setIsRestSelected((prev) => !prev);
     setSelectedCardId(null);
     setHoveredCardId(null);
@@ -306,15 +306,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (pinToDesk) {
       const pinned = pinTask(taskId);
       if (pinned) {
-        soundManager.playSfx('card');
+        soundManager.playCue('snap');
         setSelectedTaskIdStore(taskId);
         setInterludeMessage(`📌 Tugas '${taskName}' langsung dipasang di Meja Belajar!`);
       } else {
-        soundManager.playSfx('click');
+        soundManager.playCue('select');
         setInterludeMessage(`📁 Meja penuh! Tugas '${taskName}' tersimpan di Laci Tugas.`);
       }
     } else {
-      soundManager.playSfx('click');
+      soundManager.playCue('select');
       setInterludeMessage(`📁 Tugas '${taskName}' berhasil disimpan di Laci Tugas [TAB]!`);
     }
 
@@ -328,7 +328,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (s.selectedCardId) {
       const card = (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId);
       if (!card) return;
-      soundManager.playSfx('card');
+      soundManager.playCue('snap');
 
       const items: Omit<FloatingItem, 'id'>[] = [
         card.progress > 0 && { text: `+${card.progress} Progres`, type: 'progress' as const },
@@ -343,14 +343,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setSelectedCardId(null);
       setHoveredCardId(null);
     } else if (s.isRestSelected) {
-      soundManager.playSfx('rest');
+      soundManager.playCue('sleep');
       triggerFloatingNotification([{ text: '+3 Energi', type: 'gain' }, { text: '-2 Stres', type: 'gain' }]);
       executeQuickRest();
       setIsRestSelected(false);
       setHoveredCardId(null);
     } else {
       if (hasPlayableCard || !isTutorialMode) return;
-      soundManager.playSfx('click');
+      soundManager.playCue('select');
       advancePhase();
       setSelectedCardId(null);
       setHoveredCardId(null);

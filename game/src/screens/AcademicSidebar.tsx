@@ -190,7 +190,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                 </div>
                 <button
                   onClick={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue('close');
                     onClose();
                   }}
                   className="p-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)] cursor-pointer transition-colors"
@@ -345,7 +345,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                       isPinned={pinnedIds.includes(t.id)}
                       onSelect={() => {
                         if (t.status === 'ACTIVE') {
-                          soundManager.playSfx('click');
+                          soundManager.playCue('select');
                           onSelectTask(t.id);
                         }
                       }}
@@ -356,10 +356,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         setTurnInTarget(t);
                       }}
                       onTogglePin={() => {
-                        soundManager.playSfx('click');
                         if (pinnedIds.includes(t.id)) {
+                          soundManager.playCue('collapse');
                           unpinTask(t.id);
                         } else {
+                          soundManager.playCue('snap');
                           pinTask(t.id);
                         }
                       }}

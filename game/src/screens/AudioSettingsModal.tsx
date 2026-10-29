@@ -39,7 +39,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
 
   const handleSliderChange = (setter: (v: number) => void, val: number) => {
     setter(val);
-    soundManager.playSfx('click');
+    soundManager.playVolumeFeedback();
   };
 
   return (
@@ -67,7 +67,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             </div>
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('close');
                 onClose();
               }}
               className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
@@ -149,7 +149,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 <button
                   key={p}
                   onClick={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue('select');
                     setAmbiencePreset(p);
                   }}
                   className={`p-3.5 rounded-xl text-sm font-bold text-left border transition-all cursor-pointer relative overflow-hidden flat-sheen ${
@@ -172,7 +172,8 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   type="checkbox"
                   checked={isMuted}
                   onChange={() => {
-                    soundManager.playSfx('click');
+                    if (isMuted) soundManager.playCue('toggle-on');
+                    else soundManager.playCue('toggle-off');
                     toggleMute();
                   }}
                   className="w-4 h-4 accent-[var(--color-stress)]"
@@ -184,7 +185,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   type="checkbox"
                   checked={isFocusDucking}
                   onChange={() => {
-                    soundManager.playSfx('click');
+                    soundManager.playCue(!isFocusDucking ? 'toggle-on' : 'toggle-off');
                     toggleFocusDucking();
                   }}
                   className="w-4 h-4 accent-[var(--color-energy)]"
@@ -194,7 +195,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             </div>
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('undo');
                 resetToDefaults();
               }}
               className="text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] flex items-center gap-1.5 cursor-pointer transition-colors"

@@ -283,8 +283,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
 
-    // 2. Play tactile elastic bump & click audio
-    soundManager.playSfx('click');
+    // 2. Play tactile elastic reaction audio
+    soundManager.playCue('reaction');
     setIsHopping(false);
     requestAnimationFrame(() => setIsHopping(true));
     setTimeout(() => setIsHopping(false), 380);
@@ -710,7 +710,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <div className="flex items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => setShowResetConfirm(false)}
+                onClick={() => {
+                  soundManager.playCue('cancel');
+                  setShowResetConfirm(false);
+                }}
                 className="px-5 py-2.5 rounded-xl border border-[#D4C3A3] bg-[#EADBCE] text-[#5C3D28] text-xs font-bold hover:bg-[#D4C3A3] cursor-pointer"
               >
                 Batal
@@ -718,7 +721,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  soundManager.playSfx('penalty' as 'rest');
+                  soundManager.playCue('delete');
                   setShowResetConfirm(false);
                   useGameStore.getState().abandonCurrentRun();
                   onStartNewRun();

@@ -38,13 +38,13 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
   if (!isOpen || !currentRun) return null;
 
   const handleOpenCardDetail = (cardId: TechniqueId) => {
-    soundManager.playSfx('card');
+    soundManager.playCue('select');
     setSelectedCardId(cardId);
     setIsDeleteConfirming(false);
   };
 
   const handleCloseCardDetail = () => {
-    soundManager.playSfx('click');
+    soundManager.playCue('close');
     setSelectedCardId(null);
     setIsDeleteConfirming(false);
   };
@@ -52,7 +52,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
   const handleConfirmRemove = () => {
     if (!selectedCardId || currentRun.deck.length <= 3) return;
     const cardId = selectedCardId;
-    soundManager.playSfx('rest');
+    soundManager.playCue('delete');
 
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;

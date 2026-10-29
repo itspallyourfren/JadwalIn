@@ -80,9 +80,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
 
   React.useEffect(() => {
     if (isVictory) {
-      soundManager.playSfx('victory');
+      soundManager.playCue('achievement');
     } else {
-      soundManager.playSfx('defeat');
+      soundManager.playCue('disconnect');
     }
   }, [isVictory]);
 

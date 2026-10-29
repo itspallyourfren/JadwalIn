@@ -48,18 +48,18 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   const characterName = character ? character.name : 'Mahasiswa';
 
   const handleSaveAndQuit = () => {
-    soundManager.playSfx('click');
+    soundManager.playCue('checkpoint');
     onQuit();
   };
 
   const handleDiscardAndQuit = () => {
-    soundManager.playSfx('click');
+    soundManager.playCue('delete');
     abandonCurrentRun();
     onQuit();
   };
 
   const handleSurrender = () => {
-    soundManager.playSfx('penalty' as 'rest');
+    soundManager.playCue('warning');
     resolveFinalRun();
   };
 
@@ -81,7 +81,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
           {/* Tombol Tutup / Lanjutkan (X Button) */}
           <button
             onClick={() => {
-              soundManager.playSfx('click');
+              soundManager.playCue('close');
               onResume();
             }}
             title="Tutup Menu Jeda (ESC)"
@@ -120,7 +120,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
           {/* Hero Button: Lanjutkan Permainan (Fitts's Law Target) */}
           <button
             onClick={() => {
-              soundManager.playSfx('click');
+              soundManager.playCue('close');
               onResume();
             }}
             className="relative overflow-hidden w-full py-4 px-5 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white rounded-2xl flex items-center justify-between cursor-pointer transition-all shadow-md active:scale-[0.99] flat-sheen"
@@ -146,7 +146,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
             {/* Pengaturan Suara */}
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('open');
                 setShowSettings(true);
               }}
               className="relative overflow-hidden p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] flex flex-col text-left gap-2 cursor-pointer transition-all active:scale-[0.99] flat-sheen group"
@@ -172,7 +172,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
             {/* Panduan Mekanik */}
             <button
               onClick={() => {
-                soundManager.playSfx('click');
+                soundManager.playCue('open');
                 setShowTutorial(true);
               }}
               className="relative overflow-hidden p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-warm)] flex flex-col text-left gap-2 cursor-pointer transition-all active:scale-[0.99] flat-sheen group"

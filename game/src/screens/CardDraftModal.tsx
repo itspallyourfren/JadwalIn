@@ -36,13 +36,13 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
   if (!isOpen || !currentRun) return null;
 
   const handleSelectCard = (cardId: TechniqueId) => {
-    soundManager.playSfx('card');
+    soundManager.playCue('select');
     setSelectedCardId(cardId);
   };
 
   const handleConfirmPick = () => {
     if (!selectedCardId) return;
-    soundManager.playSfx('success');
+    soundManager.playCue('reward');
     const cardId = selectedCardId;
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
@@ -61,7 +61,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
   };
 
   const handleSkip = () => {
-    soundManager.playSfx('click');
+    soundManager.playCue('cancel');
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
       return {

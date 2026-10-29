@@ -63,7 +63,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
-                  soundManager.playSfx('click');
+                  soundManager.playCue('open');
                   onOpenSidebar();
                 }}
                 className="h-[84px] rounded-xl border-2 border-dashed border-[#8C6D53]/40 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] hover:border-[#8C6D53] flex flex-col items-center justify-center gap-1 transition-all cursor-pointer group select-none shadow-xs flat-sheen"
@@ -108,7 +108,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               whileHover={{ scale: isSelected ? 1.015 : 1.01 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => {
-                soundManager.playSfx('card');
+                soundManager.playCue('select');
                 onSelectTaskId(task.id);
               }}
               className={`rounded-xl p-3 flex flex-col justify-between transition-all duration-150 select-none cursor-pointer relative group border-2 ${
@@ -161,7 +161,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        soundManager.playSfx('click');
+                        soundManager.playCue('open');
                         onTurnInClick?.(task);
                       }}
                       className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] uppercase rounded flex items-center gap-0.5 cursor-pointer transition-colors shrink-0"
@@ -187,7 +187,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        soundManager.playSfx('click');
+                        soundManager.playCue('collapse');
                         useGameStore.getState().unpinTask(task.id);
                       }}
                       className="w-5 h-5 rounded hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
@@ -264,7 +264,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         onClick={() => {
-          soundManager.playSfx('click');
+          soundManager.playCue('open');
           onOpenSidebar();
         }}
         className="w-full py-2.5 px-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-center gap-2 text-xs font-black text-[#3D2614] shadow-xs cursor-pointer transition-all flat-sheen"

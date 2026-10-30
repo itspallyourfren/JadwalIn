@@ -101,6 +101,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   );
 
   const isVictory = displayRun.gameState === 'STATE_RUN_COMPLETE';
+  const isTrainingRun = Boolean(displayRun.trainingSession);
 
   React.useEffect(() => {
     if (isVictory) {
@@ -329,11 +330,16 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       whileTap={{ scale: 0.98 }}
                       onClick={() => {
                         soundManager.playSfx('click');
+                        setActiveTab('TRANSCRIPT');
                         setStage('REPORT');
                       }}
                       className="flat-sheen px-8 py-3.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-3 text-sm font-black tracking-wider transition-colors cursor-pointer shadow-sm"
                     >
-                      <span>BUKA RAPOR AKADEMIK & REFLEKSI</span>
+                      <span>
+                        {isTrainingRun
+                          ? 'BUKA RAPOR AKADEMIK & REFLEKSI'
+                          : 'BUKA KARTU HASIL STUDI (KHS)'}
+                      </span>
                       <ArrowRight size={18} />
                     </motion.button>
                   </div>
@@ -348,7 +354,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 Jadwal-In! Evaluasi Kelulusan Semester Mahasiswa
               </span>
               <span className="italic text-[#C5B294]">
-                Klik tombol di atas untuk memeriksa transkrip KHS dan cermin regulasi diri mahasiswa.
+                {isTrainingRun
+                  ? 'Klik tombol di atas untuk memeriksa transkrip KHS dan cermin regulasi diri mahasiswa.'
+                  : 'Klik tombol di atas untuk memeriksa transkrip Kartu Hasil Studi (KHS) semestermu.'}
               </span>
             </div>
           </motion.div>
@@ -379,7 +387,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider">
-                      {activeTab === 'TRANSCRIPT' ? 'RAPOR AKADEMIK · KHS' : 'EVALUASI DIRI · REFLEKSI'}
+                      {!isTrainingRun || activeTab === 'TRANSCRIPT'
+                        ? 'RAPOR AKADEMIK · KHS'
+                        : 'EVALUASI DIRI · REFLEKSI'}
                     </span>
                     <span className="text-[#C5B294]">|</span>
                     <span className="text-[10px] font-black text-[#5C3D28]">
@@ -392,39 +402,46 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
               </div>
 
-              {/* Tab Switcher */}
-              <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setActiveTab('TRANSCRIPT');
-                  }}
-                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
-                    activeTab === 'TRANSCRIPT'
-                      ? 'bg-[#3D2614] text-[#FAF6EE]'
-                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
-                  }`}
-                >
-                  <Award size={15} />
-                  <span>KHS & NILAI TUGAS</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setActiveTab('REFLECTION');
-                  }}
-                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
-                    activeTab === 'REFLECTION'
-                      ? 'bg-[#3D2614] text-[#FAF6EE]'
-                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
-                  }`}
-                >
-                  <Compass size={15} />
-                  <span>CERMIN REGULASI DIRI</span>
-                </button>
-              </div>
+              {/* Tab Switcher (Khusus Mode Pelatihan; Mode Reguler hanya KHS) */}
+              {isTrainingRun ? (
+                <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setActiveTab('TRANSCRIPT');
+                    }}
+                    className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                      activeTab === 'TRANSCRIPT'
+                        ? 'bg-[#3D2614] text-[#FAF6EE]'
+                        : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                    }`}
+                  >
+                    <Award size={15} />
+                    <span>KHS & NILAI TUGAS</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setActiveTab('REFLECTION');
+                    }}
+                    className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                      activeTab === 'REFLECTION'
+                        ? 'bg-[#3D2614] text-[#FAF6EE]'
+                        : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                    }`}
+                  >
+                    <Compass size={15} />
+                    <span>CERMIN REGULASI DIRI</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] text-xs font-black tracking-wider">
+                  <Award size={15} className="text-[#5C3D28]" />
+                  <span>KARTU HASIL STUDI &amp; NILAI TUGAS</span>
+                </div>
+              )}
 
               {/* Quick Summary Chips: High-Contrast IPK & Rank */}
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
@@ -443,7 +460,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             </div>
 
             {/* Main Content Area based on Tab */}
-            {activeTab === 'TRANSCRIPT' ? (
+            {!isTrainingRun || activeTab === 'TRANSCRIPT' ? (
               <AcademicTranscriptPanel currentRun={displayRun} />
             ) : (
               <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
@@ -457,7 +474,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   soundManager.playSfx('click');
-                  if (activeTab === 'REFLECTION') {
+                  if (isTrainingRun && activeTab === 'REFLECTION') {
                     setActiveTab('TRANSCRIPT');
                   } else {
                     setStage('CLIMAX');
@@ -467,7 +484,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               >
                 <ArrowLeft size={16} />
                 <span>
-                  {activeTab === 'REFLECTION'
+                  {isTrainingRun && activeTab === 'REFLECTION'
                     ? 'KEMBALI KE KHS & NILAI TUGAS'
                     : 'LIHAT KILAS BALIK CERITA LAGI'}
                 </span>
@@ -479,7 +496,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   soundManager.playSfx('click');
-                  if (activeTab === 'TRANSCRIPT') {
+                  if (isTrainingRun && activeTab === 'TRANSCRIPT') {
                     setActiveTab('REFLECTION');
                   } else {
                     onReturnToMainMenu();
@@ -488,7 +505,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 className="flat-sheen px-8 py-2.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-2.5 text-xs font-black tracking-wider transition-colors cursor-pointer shadow-sm"
               >
                 <span>
-                  {activeTab === 'TRANSCRIPT'
+                  {isTrainingRun && activeTab === 'TRANSCRIPT'
                     ? 'LANJUT KE CERMIN REGULASI DIRI'
                     : 'KEMBALI KE MENU UTAMA'}
                 </span>

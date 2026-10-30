@@ -190,6 +190,24 @@ describe('Ending & Return to Main Menu Flow', () => {
       groupCode: '03',
       runNumber: 2,
     })
+
+    // Playing Run 2 and returning to main menu clears activeTrainingSession so subsequent casual runs are clean
+    useGameStore.getState().initRun('CHR-01', 7778)
+    expect(useGameStore.getState().currentRun?.trainingSession?.runNumber).toBe(2)
+    useGameStore.getState().resolveFinalRun()
+    useGameStore.getState().quitToMainMenu()
+    expect(useGameStore.getState().activeTrainingSession).toBeNull()
+  })
+
+  it('casual run without training activation code has trainingSession null and does not set trainingGroupCode', () => {
+    useGameStore.getState().setActiveTrainingSession(null)
+    useGameStore.getState().initRun('CHR-01', 1111)
+    expect(useGameStore.getState().currentRun?.trainingSession).toBeNull()
+
+    useGameStore.getState().resolveFinalRun()
+    const summary = useGameStore.getState().archive.completedRuns[0]
+    expect(summary.trainingGroupCode).toBeUndefined()
+    expect(summary.trainingRunNumber).toBeUndefined()
   })
 
   it('upserts trainingArchive when saveRunCommitmentPlan is called even if Run 1 was played without activation code', () => {

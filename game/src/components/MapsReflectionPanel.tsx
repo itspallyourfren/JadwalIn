@@ -49,10 +49,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
 
   const session = currentRun.trainingSession;
   const [groupCode, setGroupCode] = useState<string>(session?.groupCode ?? '01');
-  const [manualRunNumber, setManualRunNumber] = useState<1 | 2>(() => {
-    if (session?.runNumber) return session.runNumber;
-    return completedRuns.length >= 2 ? 2 : 1;
-  });
+  const [manualRunNumber, setManualRunNumber] = useState<1 | 2>(() => session?.runNumber ?? 1);
   const [activePage, setActivePage] = useState<1 | 2 | 3>(1);
   const [hoveredFavCardId, setHoveredFavCardId] = useState<TechniqueId | null>(null);
   const [showFacilitatorBox, setShowFacilitatorBox] = useState(false);
@@ -67,24 +64,26 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     if (trainingArchive?.[effectiveGroupCode]) {
       return trainingArchive[effectiveGroupCode];
     }
-    if (runNumber === 2 && completedRuns.length >= 2) {
-      const prev = completedRuns[1];
-      if (prev?.maps15) {
+    if (runNumber === 2) {
+      const prevRun1 = completedRuns.find(
+        (r) => r.trainingGroupCode === effectiveGroupCode && r.trainingRunNumber === 1 && r.maps15
+      );
+      if (prevRun1?.maps15) {
         return {
           groupCode: effectiveGroupCode,
-          characterId: prev.characterId,
-          endingId: prev.endingId,
-          finalGpa: prev.finalGpa,
-          finalScore: prev.finalScore,
-          finalStress: prev.finalStress ?? 5,
-          completedTasksCount: prev.completedTasksCount,
-          initiationScore: prev.maps15.initiation.score,
-          timeScore: prev.maps15.timeManagement.score,
-          focusScore: prev.maps15.focusPersistence.score,
-          overallScore: prev.maps15.overallSelfRegulation,
-          archetypeShortCode: prev.maps15.archetype.shortCode,
-          indicators: prev.maps15.indicators ?? evaluation.indicators,
-          plan: prev.commitmentPlan,
+          characterId: prevRun1.characterId,
+          endingId: prevRun1.endingId,
+          finalGpa: prevRun1.finalGpa,
+          finalScore: prevRun1.finalScore,
+          finalStress: prevRun1.finalStress ?? 5,
+          completedTasksCount: prevRun1.completedTasksCount,
+          initiationScore: prevRun1.maps15.initiation.score,
+          timeScore: prevRun1.maps15.timeManagement.score,
+          focusScore: prevRun1.maps15.focusPersistence.score,
+          overallScore: prevRun1.maps15.overallSelfRegulation,
+          archetypeShortCode: prevRun1.maps15.archetype.shortCode,
+          indicators: prevRun1.maps15.indicators ?? evaluation.indicators,
+          plan: prevRun1.commitmentPlan,
         };
       }
     }

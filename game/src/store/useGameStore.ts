@@ -670,7 +670,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
                     groupCode: activeSess.groupCode,
                     runNumber: 2 as const,
                   }
-                : activeSess
+                : null
             set({ currentRun: null, activeTrainingSession: nextSession })
           }
         }

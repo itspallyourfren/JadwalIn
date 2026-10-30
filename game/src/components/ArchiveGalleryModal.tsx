@@ -164,7 +164,12 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                             Tugas Selesai: <strong className="text-[#3D2614]">{r.completedTasksCount}</strong>
                           </span>
                         )}
-                        {r.maps15 && (
+                        {r.trainingGroupCode && r.trainingRunNumber && (
+                          <span className="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] font-black text-[10px] uppercase">
+                            KEL. {r.trainingGroupCode} · RUN #{r.trainingRunNumber}
+                          </span>
+                        )}
+                        {r.trainingGroupCode && r.maps15 && (
                           <>
                             <span>
                               Inisiasi: <strong className="text-[#2D6A4F]">{r.maps15.initiation.score}</strong>

@@ -1,8 +1,12 @@
 // src/components/MapsCommitmentPage3.tsx - Page 3 of MAPS-15 Notebook: Commitment Plan (Run 1) & Comparison (Run 2)
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Copy, CheckCircle2, XCircle } from 'lucide-react';
+import { Check, Copy, CheckCircle2, XCircle, CloudUpload, RefreshCw } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { getCardAsset } from '../data/assetMap';
+import {
+  buildResearchPayload,
+  sendResearchDataToWebhook,
+} from '../engine/researchSync';
 import teknikJson from '../data/teknik.json';
 import type {
   ActiveRunState,
@@ -116,6 +120,24 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
   const [copiedRun1Backup, setCopiedRun1Backup] = useState(false);
   const [inlineRestoreCode, setInlineRestoreCode] = useState('');
   const [inlineRestoreErr, setInlineRestoreErr] = useState('');
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'failed'>('idle');
+
+  // Otomatis kirim data evaluasi penelitian ke Google Apps Script Webhook
+  useEffect(() => {
+    let isMounted = true;
+    const triggerSync = async () => {
+      setCloudSyncStatus('syncing');
+      const payload = buildResearchPayload(currentRun, evaluation, telemetryCode, run1Baseline);
+      const res = await sendResearchDataToWebhook(payload);
+      if (isMounted) {
+        setCloudSyncStatus(res.success ? 'success' : 'failed');
+      }
+    };
+    triggerSync();
+    return () => {
+      isMounted = false;
+    };
+  }, [currentRun, evaluation, telemetryCode, run1Baseline]);
 
   useEffect(() => {
     if (runNumber === 1) {
@@ -465,6 +487,25 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
               ✓ Data Baseline Run 1 &amp; Rencana Komitmen otomatis tersimpan di perangkat ini untuk Kelompok {effectiveGroupCode}.
             </div>
 
+            <div className="flex items-center justify-between text-xs font-black">
+              <span className="text-[#3D2614] uppercase">Sinkronisasi Lembar Riset:</span>
+              {cloudSyncStatus === 'syncing' && (
+                <span className="text-[#B45309] flex items-center gap-1">
+                  <RefreshCw size={12} className="animate-spin" /> Mengirim data...
+                </span>
+              )}
+              {cloudSyncStatus === 'success' && (
+                <span className="text-[#166534] flex items-center gap-1">
+                  <CheckCircle2 size={13} /> Data Tersimpan Otomatis di Spreadsheet
+                </span>
+              )}
+              {cloudSyncStatus === 'failed' && (
+                <span className="text-[#B91C1C] flex items-center gap-1">
+                  <CloudUpload size={13} /> Gunakan salin kode manual di bawah
+                </span>
+              )}
+            </div>
+
             <div className="flex items-center gap-2">
               {!session && (
                 <div className="flex items-center gap-1.5 bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-2 shrink-0">
@@ -675,6 +716,25 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
         </div>
 
         <div className="pt-3 border-t-2 border-[#EADBCE] space-y-2.5">
+          <div className="flex items-center justify-between text-xs font-black">
+            <span className="text-[#3D2614] uppercase">Sinkronisasi Lembar Riset:</span>
+            {cloudSyncStatus === 'syncing' && (
+              <span className="text-[#B45309] flex items-center gap-1">
+                <RefreshCw size={12} className="animate-spin" /> Mengirim data...
+              </span>
+            )}
+            {cloudSyncStatus === 'success' && (
+              <span className="text-[#166534] flex items-center gap-1">
+                <CheckCircle2 size={13} /> Data Tersimpan Otomatis di Spreadsheet
+              </span>
+            )}
+            {cloudSyncStatus === 'failed' && (
+              <span className="text-[#B91C1C] flex items-center gap-1">
+                <CloudUpload size={13} /> Gunakan salin kode manual di bawah
+              </span>
+            )}
+          </div>
+
           <span className="text-xs font-black text-[#3D2614] uppercase block">
             Tempelkan kode ini ke Google Form Pasca-Pelatihan di HP:
           </span>

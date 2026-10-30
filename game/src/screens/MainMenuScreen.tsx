@@ -302,19 +302,29 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     // Spam click >= 3x: Anna salah tingkah / kesal / suruh berhenti (Hey stop!)
     if (clickCountRef.current >= 3) {
       isAnnoyedRef.current = true;
-      mascotControls.stop();
-      mascotControls.start({
-        x: [-8, 8, -6, 6, -3, 3, 0],
-        scale: [1, 0.955, 1.025, 0.99, 1],
-        y: [0, 8, -12, 2, 0],
-        transition: { duration: 0.38, ease: 'easeOut' },
-      });
 
-      const annoyedIdx = clickCountRef.current < 6
-        ? clickCountRef.current - 3
-        : 3 + ((clickCountRef.current - 6) % (ANNA_ANNOYED_LINES.length - 3));
-      const picked = ANNA_ANNOYED_LINES[annoyedIdx];
-      setCustomDialogue({ text: picked.text, pose: picked.pose });
+      // Cek apakah sudah mencapai tahap puncak marah (klik ke-9 atau lebih)
+      const maxAnnoyedIdx = ANNA_ANNOYED_LINES.length - 1; // index 6 (baris ke-7)
+      const currentAnnoyedIdx = clickCountRef.current - 3;
+      const isLockedPeak = currentAnnoyedIdx >= maxAnnoyedIdx;
+
+      if (isLockedPeak) {
+        // Puncak Mogok Bicara: Pose & Teks terkunci di marah_serius, TIDAK BUMP lagi (tahan kaku)
+        const lockedLine = ANNA_ANNOYED_LINES[maxAnnoyedIdx];
+        setCustomDialogue({ text: lockedLine.text, pose: lockedLine.pose });
+      } else {
+        // Tahap eskalasi (klik 3 s.d. 8): Getar badan kesal & dialog bertahap
+        mascotControls.stop();
+        mascotControls.start({
+          x: [-6, 6, -4, 4, -2, 2, 0],
+          scale: [1, 0.97, 1.02, 0.99, 1],
+          y: [0, 4, -6, 2, 0],
+          transition: { duration: 0.32, ease: 'easeOut' },
+        });
+
+        const picked = ANNA_ANNOYED_LINES[currentAnnoyedIdx];
+        setCustomDialogue({ text: picked.text, pose: picked.pose });
+      }
 
       setIsDialogueVisible(true);
       hideTimerRef.current = setTimeout(() => {
@@ -326,12 +336,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       return;
     }
 
-    // Tactile mini bump haptic feedback on regular click
+    // Opsi 2: Surprise Hop (Lompat Kecil / Hiccup) halus & natural saat diklik normal
     mascotControls.stop();
     mascotControls.start({
-      scale: [1, 0.965, 1.018, 0.995, 1],
-      y: [0, 6, -9, 2, 0],
-      transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+      y: [0, -14, 2, 0],
+      scaleX: [1, 0.98, 1.015, 0.995, 1],
+      scaleY: [1, 1.03, 0.985, 1.005, 1],
+      transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
     });
 
     // Klik normal: maju ke dialog berikutnya
@@ -367,17 +378,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 2: Foreground Mascot Anna dengan Variasi Pose & Tactile Mini Bump */}
       <div className="absolute bottom-[-120%] left-[-310px] md:left-[-310px] h-[220%] z-20 pointer-events-none flex items-end select-none">
-        <motion.div
-          animate={mascotControls}
-          className="relative h-full flex items-end mascot-floating"
-        >
-          {/* Single Image Element tanpa key: Browser buffer-swap instan tanpa blink, tanpa dobel/nimpa */}
-          <img
-            src={mascotImageSrc}
-            alt="Duta Kampus Anna"
-            className="h-full object-contain pointer-events-none select-none"
-          />
-        </motion.div>
+        <div className="relative h-full flex items-end mascot-floating">
+          <motion.div
+            animate={mascotControls}
+            style={{ transformOrigin: 'bottom center' }}
+            className="relative h-full flex items-end"
+          >
+            {/* Single Image Element tanpa key: Browser buffer-swap instan tanpa blink, tanpa dobel/nimpa */}
+            <img
+              src={mascotImageSrc}
+              alt="Duta Kampus Anna"
+              className="h-full object-contain pointer-events-none select-none"
+            />
+          </motion.div>
+        </div>
       </div>
 
       {/* Area Klik Karakter Anna (Menjangkau seluruh tubuh Anna di sisi kiri) */}

@@ -10,7 +10,7 @@
     "initialJoy": 6,
     "initialStress": 0,
     "traitName": "Social Butterfly",
-    "finalProjectSpawn": "Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang]",
+    "finalProjectSpawn": "Tugas akhir skripsi humas akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
     "positiveTrait": "Aksi istirahat sosial (Nongkrong/Mabar) atau babak Sore memberikan bonus PLUS 2 JOY dan PLUS 5 POIN PEMAHAMAN acak.",
     "negativeTrait": "Konsumsi ENERGI bertambah PLUS 1 saat memainkan kartu teknik belajar soliter di babak Malam.",
     "description": "Mahasiswa humas yang mudah bergaul. Mendapatkan tambahan Joy dan Poin Pemahaman dari interaksi pertemanan saat istirahat, namun lebih cepat lelah saat belajar mandiri di malam hari."
@@ -26,7 +26,7 @@
     "initialJoy": 5,
     "initialStress": 1,
     "traitName": "Nocturnal Muse",
-    "finalProjectSpawn": "Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter]",
+    "finalProjectSpawn": "Tugas akhir skripsi sastra akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
     "positiveTrait": "Seluruh perolehan POIN PEMAHAMAN dan PROGRES PENGERJAAN pada babak Malam berlipat ganda 1.5x (Night Surge).",
     "negativeTrait": "Pada babak Pagi, opsi kartu tangan (Hand) berkurang MINUS 1 dan pemulihan ENERGI saat istirahat Pagi berkurang MINUS 50%.",
     "description": "Mahasiswa sastra kontemplatif yang produktivitas puncaknya menyala di malam hari. Mendapatkan tambahan pemahaman dan progres pengerjaan pada babak Malam, namun mengalami kelelahan dan keterbatasan pilihan aksi di babak Pagi."
@@ -42,7 +42,7 @@
     "initialJoy": 5,
     "initialStress": 3,
     "traitName": "Perfectionist Touch",
-    "finalProjectSpawn": "Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana]",
+    "finalProjectSpawn": "Tugas akhir portofolio desain akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
     "positiveTrait": "Batas maksimal PROGRES PENGERJAAN tugas dapat melampaui 100% hingga 120% dari seharusnya; kelebihan progres meningkatkan skor kelulusan dan memberi PLUS 1 Reroll ekstra.",
     "negativeTrait": "STRES bertambah PLUS 1 jika memainkan kartu dengan PROGRES PENGERJAAN di bawah 10 poin, serta tidak dapat menggunakan instan-selesai 'The 85% Rule'.",
     "description": "Desainer perfeksionis yang menuntut estetika sempurna. Mampu melampaui batas progres maksimal tugas untuk mendongkrak skor akhir, namun mudah tertekan jika hasil cicilan tugas minim dan enggan mengambil jalan pintas."
@@ -58,7 +58,7 @@
     "initialJoy": 4,
     "initialStress": 1,
     "traitName": "Pragmatic Hustler",
-    "finalProjectSpawn": "Chapter 2: Midterm (Cycle 5 - 8) [Tipe A: Perencana]",
+    "finalProjectSpawn": "Tugas akhir skripsi manajemen bisnis akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
     "positiveTrait": "Memperoleh PLUS 1 slot pilihan kartu playable (menjadi 4 kartu) di babak Pagi; memiliki kartu eksklusif 'Side Hustle'; akumulasi STRES deadline berkurang MINUS 50%.",
     "negativeTrait": "Penalti MINUS 2 pemulihan ENERGI saat istirahat spontan; wajib menyisihkan minimal 1 babak istirahat terencana per 2 Cycle agar tidak terkena debuff ENERGI.",
     "description": "Mahasiswa manajemen ambisius dengan kalkulasi efisiensi bisnis. Memiliki lebih banyak pilihan aksi serta tenang menghadapi deadline, namun pemulihan energinya rapuh jika tidak menyisihkan jadwal istirahat terencana."
@@ -74,7 +74,7 @@
     "initialJoy": 7,
     "initialStress": 0,
     "traitName": "Reflective Learner",
-    "finalProjectSpawn": "Transisi Midterm - Peak (Cycle 8 - 9) [Tipe C: Penyeimbang]",
+    "finalProjectSpawn": "Tugas akhir skripsi pendidikan bahasa akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
     "positiveTrait": "Perolehan POIN PEMAHAMAN dari seluruh kartu aksi Istirahat mendapatkan bonus PLUS 25%; pemulihan JOY saat istirahat bertambah PLUS 1.",
     "negativeTrait": "Kecepatan pengerjaan tugas (PROGRES PENGERJAAN dasar) pada kartu teknik murni tanpa elemen pemahaman berkurang MINUS 10%.",
     "description": "Calon pendidik yang mengedepankan pemahaman kognitif matang. Mendapatkan tambahan pemahaman saat waktu istirahat, namun membutuhkan waktu adaptasi lebih lama saat mengebut tugas teknis tanpa fondasi konsep."
@@ -90,7 +90,7 @@
     "initialJoy": 5,
     "initialStress": 2,
     "traitName": "Deep Architect",
-    "finalProjectSpawn": "Chapter 3: Peak (Cycle 9 - 12) [Tipe B: Deadline Fighter]",
+    "finalProjectSpawn": "Tugas akhir proyek komputasi & informatika akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
     "positiveTrait": "Mendapatkan pasif PLUS 10% POIN PEMAHAMAN pada aktivitas soliter. Saat buff 'The Zone' aktif, efisiensi PROGRES PENGERJAAN melonjak PLUS 20% dan diskon MINUS 1 biaya ENERGI.",
     "negativeTrait": "Aktivitas istirahat sosial di babak Siang/Sore menguras ENERGI 2x lebih cepat (Social Battery Low). PROGRES PENGERJAAN dasar tugas non-analitikal melambat MINUS 7.5%.",
     "description": "Mahasiswa informatika bertipe analis mendalam. Mendapatkan tambahan pemahaman dan lonjakan progres saat fokus mandiri, namun energinya sangat cepat terkuras jika dipaksa berinteraksi di siang hari."

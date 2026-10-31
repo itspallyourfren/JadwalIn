@@ -19,9 +19,12 @@ const RARITY_WEIGHTS: Record<string, number> = {
 }
 
 export const getRestWeight = (rest: RestData, phase: Phase): number => {
-  if (rest.id === 'IST_09' && phase === 'Siang') return RARITY_WEIGHTS.Tinggi
-  if (rest.id === 'IST_10' && phase === 'Malam') return RARITY_WEIGHTS.Tinggi
-  return RARITY_WEIGHTS[rest.rarity] ?? 10
+  if (rest.id === 'IST_01') return 30
+  if (rest.id === 'IST_09') return phase === 'Siang' ? 35 : 25
+  if (rest.id === 'IST_10') return phase === 'Malam' ? 35 : 25
+  if (rest.id === 'IST_07') return 20
+  if (rest.id === 'IST_03') return 20
+  return RARITY_WEIGHTS[rest.rarity] ?? 20
 }
 
 export const rollRandomRest = (
@@ -71,9 +74,9 @@ export const rollRandomRest = (
   } else if (chosen.id === 'IST_10') {
     bonusNote = 'Binge Watch Maraton: Keasyikan nonton menguras energi & aksi belajar berikutnya +1⚡!'
   } else if (chosen.id === 'IST_11') {
-    bonusNote = 'Makan Berat & Food Coma: Kekenyangan menurunkan efisiensi progres belajar berikutnya -15%!'
+    bonusNote = 'Makan Berat & Food Coma: Kenyang bertenaga (+2 Energi), tapi kantuk menurunkan efisiensi progres belajar -15%!'
   } else if (chosen.id === 'IST_12') {
-    bonusNote = 'Bersih-bersih Kamar Impulsif: Salah fokus menguras energi untuk hal di luar tugas kuliah!'
+    bonusNote = 'Bersih-bersih Kamar Impulsif: Lelah fisik beres-beres (-4 Energi), kamar rapi (+3 Joy) tapi tugas kuliah terabaikan!'
   }
 
   // Character Traits during Rest

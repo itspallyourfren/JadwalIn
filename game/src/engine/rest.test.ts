@@ -20,8 +20,8 @@ describe('rest engine', () => {
   })
 
   it('applies Malam multiplier and sleep flag for IST_02 Tidur Nyenyak', () => {
-    // Mock RNG to pick IST_02 (cumulative weight between 35 and 55 out of 265 -> 45 / 265 ~ 0.17)
-    const mockRng = () => 0.17
+    // Mock RNG to pick IST_02 (cumulative weight between 30 and 50 out of 300 -> 40 / 300 ~ 0.133)
+    const mockRng = () => 0.13
     const resMalam = rollRandomRest('Malam', mockRng)
     expect(resMalam.rest.id).toBe('IST_02')
     expect(resMalam.tookSleepRest).toBe(true)
@@ -31,8 +31,8 @@ describe('rest engine', () => {
   })
 
   it('rolls IST_08 Membaca Novel Ringan and provides bonus note', () => {
-    // IST_08 is at index 7 (weights in Malam: 35+20+10+20+35+20+10+20+20+35+20+20 = 265, IST_08 is 150..170 -> ~0.60)
-    const mockRng = () => 0.60
+    // IST_08 is at index 7 (weights in Malam: 165..185 out of 300 -> 175 / 300 ~ 0.58)
+    const mockRng = () => 0.58
     const res = rollRandomRest('Malam', mockRng)
     expect(res.rest.id).toBe('IST_08')
     expect(res.rest.understanding).toBe(4)
@@ -43,44 +43,44 @@ describe('rest engine', () => {
   })
 
   it('rolls IST_09..IST_12 negative rests at any phase with dynamic rarity weight boost (IST_09 at Siang, IST_10 at Malam)', () => {
-    expect(getRestWeight({ id: 'IST_09', rarity: 'Sedang' } as any, 'Pagi')).toBe(20)
+    expect(getRestWeight({ id: 'IST_09', rarity: 'Sedang' } as any, 'Pagi')).toBe(25)
     expect(getRestWeight({ id: 'IST_09', rarity: 'Sedang' } as any, 'Siang')).toBe(35) // Tinggi
-    expect(getRestWeight({ id: 'IST_10', rarity: 'Sedang' } as any, 'Siang')).toBe(20)
+    expect(getRestWeight({ id: 'IST_10', rarity: 'Sedang' } as any, 'Siang')).toBe(25)
     expect(getRestWeight({ id: 'IST_10', rarity: 'Sedang' } as any, 'Malam')).toBe(35) // Tinggi
 
-    // Roll IST_09 at Siang (weight range in Siang: 35+20+10+20+35+20+0(IST_07)+20 = 160 before IST_09, total = 160+35+20+20+20 = 255 -> 170/255 ~ 0.67)
-    const res09 = rollRandomRest('Siang', () => 0.67)
+    // Roll IST_09 at Siang (weight range in Siang: 165..200 out of 280 -> 180/280 ~ 0.64)
+    const res09 = rollRandomRest('Siang', () => 0.64)
     expect(res09.rest.id).toBe('IST_09')
-    expect(res09.deltaEnergy).toBe(-1)
-    expect(res09.deltaJoy).toBe(-2)
-    expect(res09.deltaStress).toBe(3)
+    expect(res09.deltaEnergy).toBe(0)
+    expect(res09.deltaJoy).toBe(-3)
+    expect(res09.deltaStress).toBe(4)
 
-    // Roll IST_10 at Pagi (160+20 = 180..200 out of 240 -> 190/240 ~ 0.79)
-    const res10 = rollRandomRest('Pagi', () => 0.79)
+    // Roll IST_10 at Pagi (190..215 out of 270 -> 200/270 ~ 0.74)
+    const res10 = rollRandomRest('Pagi', () => 0.74)
     expect(res10.rest.id).toBe('IST_10')
-    expect(res10.deltaEnergy).toBe(-3)
+    expect(res10.deltaEnergy).toBe(-2)
     expect(res10.deltaJoy).toBe(3)
     expect(res10.deltaStress).toBe(3)
 
-    // Roll IST_11 at Sore (200..220 out of 240 -> 210/240 ~ 0.875)
-    const res11 = rollRandomRest('Sore', () => 0.875)
+    // Roll IST_11 at Sore (215..250 out of 270 -> 230/270 ~ 0.85)
+    const res11 = rollRandomRest('Sore', () => 0.85)
     expect(res11.rest.id).toBe('IST_11')
-    expect(res11.deltaEnergy).toBe(-2)
+    expect(res11.deltaEnergy).toBe(2)
     expect(res11.deltaJoy).toBe(2)
     expect(res11.deltaStress).toBe(1)
 
-    // Roll IST_12 at Malam (last item -> 0.98)
+    // Roll IST_12 at Malam (280..300 out of 300 -> 0.98)
     const res12 = rollRandomRest('Malam', () => 0.98)
     expect(res12.rest.id).toBe('IST_12')
-    expect(res12.deltaEnergy).toBe(-3)
-    expect(res12.deltaJoy).toBe(1)
+    expect(res12.deltaEnergy).toBe(-4)
+    expect(res12.deltaJoy).toBe(3)
     expect(res12.deltaStress).toBe(2)
   })
 
   it('applies character rest traits for Raden, Nirmala, Divan, and Sheva', () => {
     // IST_06 Nongkrong (base energy 5, joy 6, stress -5)
-    // Total weight in Malam = 265. IST_06 is at 120..140 -> 130 / 265 ~ 0.49
-    const mockRngNongkrong = () => 0.49
+    // Total weight in Malam = 300. IST_06 is at 125..145 -> 135 / 300 = 0.45
+    const mockRngNongkrong = () => 0.45
     const resRaden = rollRandomRest('Malam', mockRngNongkrong, 'CHR-01')
     expect(resRaden.deltaJoy).toBe(8) // 6 base + 2 Raden trait = 8
     expect(resRaden.bonusNote).toContain('[Raden]')
@@ -98,16 +98,16 @@ describe('rest engine', () => {
     expect(resShevaNongkrong.deltaEnergy).toBe(-1) // Sheva nongkrong drains -1 energy
     expect(resShevaNongkrong.bonusNote).toContain('[Sheva]')
 
-    // IST_03 in Pagi is at 55..65 out of 240 -> 60 / 240 = 0.25
-    const mockRngKebablasan = () => 0.25 // picks IST_03 (base joy -3)
+    // IST_03 in Pagi is at 50..70 out of 270 -> 60 / 270 ~ 0.22
+    const mockRngKebablasan = () => 0.22 // picks IST_03 (base joy -3)
     const resShevaKebablasan = rollRandomRest('Pagi', mockRngKebablasan, 'CHR-06')
     expect(resShevaKebablasan.deltaJoy).toBe(3) // Sheva kebablasan gives +3 joy
     expect(resShevaKebablasan.bonusNote).toContain('[Sheva]')
   })
 
   it('enforces emergency stress floor when currentStress >= 8', () => {
-    // Pick IST_03 (Tidur Kebablasan, base stress +5) at Pagi (0.25)
-    const mockRng = () => 0.25
+    // Pick IST_03 (Tidur Kebablasan, base stress +5) at Pagi (0.22)
+    const mockRng = () => 0.22
     const res = rollRandomRest('Pagi', mockRng, undefined, 9)
     expect(res.deltaStress).toBe(-2)
     expect(res.bonusNote).toContain('[Darurat Stres]')

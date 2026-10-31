@@ -489,7 +489,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   <div className="p-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl">
                     <div className="flex items-center gap-1.5 text-[#92400E] font-black text-[10px] uppercase tracking-wider mb-1">
                       <Award size={13} className="shrink-0" />
-                      <span>SYARAT TUGAS AKHIR (SKRIPSI)</span>
+                      <span>SYARAT TUGAS AKHIR</span>
                     </div>
                     <p className="text-[#78350F] font-bold text-xs leading-snug">
                       {current.finalProjectSpawn}

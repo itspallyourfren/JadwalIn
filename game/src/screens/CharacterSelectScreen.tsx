@@ -4,6 +4,7 @@ import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, Rota
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
 import { decodeRun1BackupCode, parseTrainingActivationCode } from '../engine/trainingCode';
@@ -27,6 +28,12 @@ const CHARACTER_THEMES: Record<
   'CHR-04': { primary: '#D97706', badgeBg: 'bg-[#FEF3C7]', badgeText: 'text-[#92400E]', photoBg: 'bg-[#FFFBEB]' },
   'CHR-05': { primary: '#16A34A', badgeBg: 'bg-[#DCFCE7]', badgeText: 'text-[#15803D]', photoBg: 'bg-[#F0FDF4]' },
   'CHR-06': { primary: '#4F46E5', badgeBg: 'bg-[#EEF2FF]', badgeText: 'text-[#3730A3]', photoBg: 'bg-[#F8FAFC]' },
+  'CHR-07': { primary: '#C26724', badgeBg: 'bg-[#FFEDD5]', badgeText: 'text-[#9A3412]', photoBg: 'bg-[#FFF7ED]' },
+  'CHR-08': { primary: '#E11D48', badgeBg: 'bg-[#FFE4E6]', badgeText: 'text-[#9F1239]', photoBg: 'bg-[#FFF1F2]' },
+  'CHR-09': { primary: '#881337', badgeBg: 'bg-[#FEE2E2]', badgeText: 'text-[#7F1D1D]', photoBg: 'bg-[#FEF2F2]' },
+  'CHR-10': { primary: '#06B6D4', badgeBg: 'bg-[#CFFAFE]', badgeText: 'text-[#0E7490]', photoBg: 'bg-[#ECFEFF]' },
+  'CHR-11': { primary: '#2563EB', badgeBg: 'bg-[#DBEAFE]', badgeText: 'text-[#1E40AF]', photoBg: 'bg-[#EFF6FF]' },
+  'CHR-12': { primary: '#9333EA', badgeBg: 'bg-[#F3E8FF]', badgeText: 'text-[#6B21A8]', photoBg: 'bg-[#FAF5FF]' },
 };
 
 interface CharacterSelectScreenProps {
@@ -38,7 +45,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   onSelectCharacter,
   onBack,
 }) => {
-  const characters = karakterJson as CharacterData[];
+  const [rosterTab, setRosterTab] = useState<'regular' | 'expert'>('regular');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeTrainingSession = useGameStore((s) => s.activeTrainingSession);
   const trainingArchive = useGameStore((s) => s.trainingArchive);
@@ -50,11 +57,16 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [restoreInput, setRestoreInput] = useState('');
   const [restoreError, setRestoreError] = useState('');
 
-  const current = characters[selectedIdx];
+  const parsedSession = parseTrainingActivationCode(codeInput);
+  const activeRoster = (rosterTab === 'expert' && !parsedSession)
+    ? EXPERT_CHARACTERS
+    : (karakterJson as CharacterData[]);
+  const characters = activeRoster;
+
+  const current = characters[selectedIdx] ?? characters[0];
   const currentAsset = getCharacterAsset(current.id);
   const currentTheme = CHARACTER_THEMES[current.id];
 
-  const parsedSession = parseTrainingActivationCode(codeInput);
   const hasRun1Baseline = parsedSession?.runNumber === 2
     ? Boolean(trainingArchive?.[parsedSession.groupCode])
     : true;
@@ -211,14 +223,46 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
         <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1">
           <div className="flex items-center gap-2 mb-2 px-1">
-            <div className="relative">
-              <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10" />
-              <div className="flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#FAF6EE] border border-[#CBB59D]">
-                <span className="text-xs font-black tracking-wider text-[#3D2614] uppercase">
-                  Pilih Karaktermu
+            <button
+              type="button"
+              onClick={() => {
+                if (rosterTab !== 'regular') {
+                  soundManager.playSfx('click');
+                  setRosterTab('regular');
+                  setSelectedIdx(0);
+                }
+              }}
+              className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${
+                rosterTab === 'regular'
+                  ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
+                  : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'
+              }`}
+            >
+              MAHASISWA REGULER (6)
+            </button>
+
+            {!parsedSession && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (rosterTab !== 'expert') {
+                    soundManager.playSfx('click');
+                    setRosterTab('expert');
+                    setSelectedIdx(0);
+                  }
+                }}
+                className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                  rosterTab === 'expert'
+                    ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
+                    : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'
+                }`}
+              >
+                <span>KARAKTER MAHIR</span>
+                <span className="text-[8px] px-1.5 py-0.2 bg-[#FEF08A] text-[#854D0E] font-black rounded uppercase">
+                  SEGERA HADIR
                 </span>
-              </div>
-            </div>
+              </button>
+            )}
             <div className="h-0.5 flex-1 bg-[#D4C3A3]/60 rounded-full" />
           </div>
 
@@ -337,16 +381,22 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         >
                           {c.name}
                         </h4>
-                        <span
-                          className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-xs ${
-                            isSelected
-                              ? 'text-white'
-                              : `${theme.badgeBg} ${theme.badgeText}`
-                          }`}
-                          style={isSelected ? { backgroundColor: theme.primary } : undefined}
-                        >
-                          {c.totalSks} SKS
-                        </span>
+                        {c.isComingSoon ? (
+                          <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-xs bg-[#FEF08A] text-[#854D0E] border border-[#FACC15]">
+                            SEGERA HADIR
+                          </span>
+                        ) : (
+                          <span
+                            className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-xs ${
+                              isSelected
+                                ? 'text-white'
+                                : `${theme.badgeBg} ${theme.badgeText}`
+                            }`}
+                            style={isSelected ? { backgroundColor: theme.primary } : undefined}
+                          >
+                            {c.totalSks} SKS
+                          </span>
+                        )}
                       </div>
                       <p
                         className="text-[11px] font-bold truncate mt-0.5"
@@ -403,7 +453,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       {current.id}
                     </span>
                     <span className="text-[9px] font-black text-[#8C6D53] tracking-widest uppercase">
-                      BERKAS TRAIT MAHASISWA
+                      {current.isComingSoon ? 'BERKAS EXPERT · SEGERA HADIR' : 'BERKAS TRAIT MAHASISWA'}
                     </span>
                   </div>
                   <h3 className="text-lg font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">
@@ -411,6 +461,13 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <span className="truncate">{current.traitName}</span>
                   </h3>
                 </div>
+
+                {current.isComingSoon && (
+                  <div className="px-2.5 py-1 mb-2 bg-[#FEF3C7] border border-[#FDE68A] rounded-lg text-[#92400E] text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5">
+                    <Sparkles size={12} className="shrink-0 text-[#D97706]" />
+                    <span>Preview Mekanik · Segera Hadir</span>
+                  </div>
+                )}
 
                 {/* 3 Trait Dossier Sections */}
                 <div className="space-y-2.5 text-xs leading-relaxed">
@@ -530,31 +587,45 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               </div>
 
               {/* KOLOM 3: CTA MASUK SEMESTER (KANAN) */}
-              <button
-                type="button"
-                onClick={handleConfirm}
-                className="relative shrink-0 min-w-[260px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
-                style={{ borderLeftColor: currentTheme.primary }}
-              >
-                <div className="flex items-center gap-2.5 text-base tracking-wide">
-                  <span>
-                    {parsedSession
-                      ? `MULAI RUN #${parsedSession.runNumber} (KEL. ${parsedSession.groupCode})`
-                      : 'MASUK SEMESTER'}
+              {current.isComingSoon ? (
+                <div
+                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#7A583A] select-none opacity-85"
+                >
+                  <div className="flex items-center gap-2 text-base tracking-wide text-[#3D2614]">
+                    <span>SEGERA HADIR</span>
+                    <Sparkles size={16} className="text-[#B45309]" />
+                  </div>
+                  <span className="text-[10px] font-bold text-[#8C6D53] tracking-widest uppercase text-center">
+                    Riset &amp; Balancing Engine
                   </span>
-                  <Play
-                    size={18}
-                    fill="currentColor"
-                    style={{ color: currentTheme.primary }}
-                    className="group-hover/btn:translate-x-0.5 transition-transform"
-                  />
                 </div>
-                <span className="text-[10px] font-bold text-[#D4C3A3] tracking-widest uppercase">
-                  {parsedSession
-                    ? `Sesi Pelatihan Aktif · 16 Cycle`
-                    : 'Mulai Perjalanan · 16 Cycle'}
-                </span>
-              </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleConfirm}
+                  className="relative shrink-0 min-w-[260px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
+                  style={{ borderLeftColor: currentTheme.primary }}
+                >
+                  <div className="flex items-center gap-2.5 text-base tracking-wide">
+                    <span>
+                      {parsedSession
+                        ? `MULAI RUN #${parsedSession.runNumber} (KEL. ${parsedSession.groupCode})`
+                        : 'MASUK SEMESTER'}
+                    </span>
+                    <Play
+                      size={18}
+                      fill="currentColor"
+                      style={{ color: currentTheme.primary }}
+                      className="group-hover/btn:translate-x-0.5 transition-transform"
+                    />
+                  </div>
+                  <span className="text-[10px] font-bold text-[#D4C3A3] tracking-widest uppercase">
+                    {parsedSession
+                      ? `Sesi Pelatihan Aktif · 16 Cycle`
+                      : 'Mulai Perjalanan · 16 Cycle'}
+                  </span>
+                </button>
+              )}
             </div>
           </div>
         </div>

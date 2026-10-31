@@ -10,7 +10,19 @@ export type EndingCategory = 'Victory' | 'Defeat'
 export type ConditionType = 'Buff' | 'Debuff' | 'Mekanik Khusus'
 export type AmbiencePreset = 'Lo-Fi Cozy Study' | 'Kafe Kampus Ramai' | 'Hujan & Perpustakaan' | 'Hening Malam Kamar Kos'
 
-export type CharacterId = 'CHR-01' | 'CHR-02' | 'CHR-03' | 'CHR-04' | 'CHR-05' | 'CHR-06'
+export type CharacterId =
+  | 'CHR-01'
+  | 'CHR-02'
+  | 'CHR-03'
+  | 'CHR-04'
+  | 'CHR-05'
+  | 'CHR-06'
+  | 'CHR-07'
+  | 'CHR-08'
+  | 'CHR-09'
+  | 'CHR-10'
+  | 'CHR-11'
+  | 'CHR-12'
 export type TaskId = `TSK-${string}`
 export type TechniqueId = `TEK_${string}`
 export type RestId = `IST_${string}`
@@ -337,6 +349,7 @@ export type CharacterData = {
   positiveTrait: string
   negativeTrait: string
   description: string
+  isComingSoon?: boolean
 }
 
 export type EventTargetScope =

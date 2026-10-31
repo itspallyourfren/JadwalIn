@@ -107,12 +107,13 @@ const availableCharacters = isTrainingActive
 * **Mekanik Utama:** `Adaptive Mind`, `Energize` (`energyReserve`), & `Overwhelmed`
 * **Kartu Eksklusif:** `TEK_36` **Adapt** | Biaya: **0 Energi** | Narasi: *"Membumilah."*
 
-### 4.1 Mekanisme Kartu Eksklusif `Adapt` (`TEK_36`) & Aturan Draw
-1. **Selalu Di-Draw Tiap Babak (Batas 1x per Cycle):**
+### 4.1 Mekanisme Kartu Eksklusif `Adapt` (`TEK_36`) & Aturan Draw (3 Teknik + 1 Adapt = 4 Kartu)
+1. **Selalu Di-Draw Sebagai Kartu Ekstra ke-4 Tiap Babak (Batas 1x per Cycle):**
    - Bhumi memiliki kartu eksklusif `Adapt` (`TEK_36`) berbiaya **0 Energi** yang membantunya mengonversi Stres menjadi stat-stat lain agar dapat terus bermain kartu teknik tanpa perlu istirahat khusus, atau menyelamatkan diri saat terpojok.
-   - Bhumi **selalu men-draw kartu ini di setiap babak**, namun dibatasi **hanya dapat digunakan 1x dalam setiap cycle (hari)**. Begitu dimainkan, kartu `Adapt` langsung lenyap/hilang dari tangan dan tidak akan muncul lagi di sisa babak pada cycle tersebut.
+   - Selama kartu `Adapt` belum digunakan pada cycle tersebut, Bhumi **selalu men-draw kartu `Adapt` sebagai kartu ke-4 ekstra di setiap babak** (**3 kartu teknik reguler + 1 kartu `Adapt` = total 4 kartu di tangan**).
+   - Kartu `Adapt` dibatasi **hanya dapat digunakan 1x dalam setiap cycle (hari)**. Begitu dimainkan, kartu `Adapt` langsung lenyap/hilang dari tangan (menyisakan 3 kartu teknik reguler) dan tidak akan muncul lagi di sisa babak pada cycle tersebut (di sisa babak cycle itu Bhumi men-draw 3 kartu teknik reguler seperti biasa).
 2. **Tidak Melewati Babak:**
-   - Penggunaan kartu `Adapt` **tidak melewati babak**: setelah mengeksekusi kartu, pemain tetap berada di babak yang sama untuk langsung menikmati hasil dari efek kartu `Adapt`.
+   - Penggunaan kartu `Adapt` **tidak melewati babak**: setelah mengeksekusi kartu, pemain tetap berada di babak yang sama untuk langsung menikmati hasil dari efek kartu `Adapt` dan melanjutkan memilih dari 3 kartu teknik reguler di tangannya.
 3. **Syarat Penggunaan:**
    - Kartu `Adapt` **TERKUNCI** apabila Stres Bhumi saat ini = `0` (wajib memiliki minimal 1 Stres) atau selama kondisi `Overwhelmed` sedang aktif.
 4. **Tabel Probabilitas Konversi Mandiri (Per 1 Poin Stres):**

@@ -15,10 +15,7 @@ from master_dossier_data import (
 )
 
 DOCX_PATHS = [
-    r"D:\JadwalIn\docs\DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx",
-    r"D:\Documents\JadwalIn Additional\DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12_REVISI_TERKINI.docx",
-    r"D:\Documents\JadwalIn Additional\DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx",
-    r"D:\Documents\JadwalIn Additional\DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12_SINGLE_SOURCE_OF_TRUTH.docx"
+    r"D:\JadwalIn\docs\DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx"
 ]
 
 C_DARK = RGBColor(0x2C, 0x1E, 0x14)
@@ -212,10 +209,10 @@ add_para(doc, "Fakultas Psikologi — S1 Psikologi | MBTI: INFJ | Total Beban: 2
 add_para(doc, "Mahasiswa psikologi peka yang menunda tugas bukan karena malas, melainkan overthinking dan ketegangan mental eksistensial. Memiliki kemampuan menata energi psikisnya secara dinamis. Bhumi dapat beradaptasi dengan kondisi apa pun yang dihadapinya, mengatur kondisi mental dirinya sendiri, namun itu tidak sepenuhnya baik bagi dirinya.", bold_prefix="Latar Persona & Arketipe:")
 add_header(doc, "Mekanik Utama: Adaptive Mind, Energize, & Overwhelmed", level=2)
 add_para(doc,
-    "1. Kartu Eksklusif Adapt (TEK_36) & Aturan Draw:\n"
+    "1. Kartu Eksklusif Adapt (TEK_36) & Aturan Draw (3 Kartu Teknik + 1 Adapt = 4 Kartu di Tangan):\n"
     "   • Bhumi memiliki kartu eksklusif Adapt (TEK_36) berbiaya 0 Energi yang membantunya mengonversi Stres menjadi stat-stat lain, sehingga ia dapat terus memainkan kartu teknik tanpa perlu istirahat khusus atau menyelamatkan diri saat terpojok.\n"
-    "   • Bhumi SELALU men-draw kartu Adapt di setiap babak, namun dibatasi HANYA DAPAT DIGUNAKAN 1X DALAM SETIAP CYCLE (HARI). Begitu dimainkan, kartu Adapt langsung lenyap dari tangan dan tidak akan muncul lagi di sisa babak pada cycle tersebut.\n"
-    "   • Penggunaan kartu Adapt TIDAK melewati babak: setelah mengeksekusi kartu Adapt, pemain tetap berada di babak yang sama untuk langsung menikmati hasil konversinya.\n"
+    "   • Selama kartu Adapt belum digunakan pada cycle tersebut, Bhumi SELALU men-draw kartu Adapt sebagai kartu ke-4 ekstra di setiap babak (3 kartu teknik reguler + 1 kartu Adapt = total 4 kartu di tangan). Kartu Adapt dibatasi HANYA DAPAT DIGUNAKAN 1X DALAM SETIAP CYCLE (HARI). Begitu dimainkan, kartu Adapt langsung lenyap dari tangan (menyisakan 3 kartu teknik reguler) dan tidak akan muncul lagi di sisa babak pada cycle tersebut (di sisa babak cycle itu Bhumi men-draw 3 kartu teknik reguler seperti biasa).\n"
+    "   • Penggunaan kartu Adapt TIDAK melewati babak: setelah mengeksekusi kartu Adapt, pemain tetap berada di babak yang sama untuk langsung menikmati hasil konversinya dan melanjutkan memilih dari 3 kartu teknik di tangan.\n"
     "   • Syarat Penggunaan: Kartu Adapt TERKUNCI apabila Stres Bhumi saat ini = 0 (wajib memiliki minimal 1 Stres) atau ketika Bhumi sedang mengalami kondisi Overwhelmed.\n\n"
     "2. Tabel Probabilitas Konversi Mandiri (Per 1 Poin Stres):\n"
     "   Saat Adapt digunakan, seluruh poin Stres yang dimiliki Bhumi dikonversi secara acak. Perhitungan diundi per masing-masing 1 poin Stres secara independen (bukan dihitung kolektif satu paket):\n"

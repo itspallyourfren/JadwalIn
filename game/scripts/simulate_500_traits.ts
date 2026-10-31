@@ -34,7 +34,8 @@ export const ALL_PERSONAS: readonly PersonaType[] = [
   'Thesis Procrastinator',
 ] as const
 
-const CHARACTERS: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
+const CHARACTERS = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'] as const
+type SimCharId = (typeof CHARACTERS)[number]
 
 export interface TraitTelemetry {
   // Raden CHR-01
@@ -381,7 +382,7 @@ export async function run500Simulations(): Promise<ComprehensiveReport> {
     exhaustTek24Played: 0,
   }
 
-  const charStats: Record<CharacterId, {
+  const charStats: Record<SimCharId, {
     name: string
     runs: number
     victories: number

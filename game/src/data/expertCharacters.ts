@@ -46,7 +46,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     initialEnergy: 9,
     initialJoy: 6,
     initialStress: 1,
-    traitName: 'The Joker & The Court',
+    traitName: "The Devil's Court",
     finalProjectSpawn: 'Tugas akhir advokasi hukum akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.',
     positiveTrait: 'Kecerdasannya memahami dokumen hukum jauh di atas rata-rata, terlebih dengan kebiasaannya membalik lembar kartu di waktu malam, meningkatkan naluri ilmiahnya untuk selalu menjadi pemenang.',
     negativeTrait: 'Kebiasaan Rendra untuk bertaruh akan membuatnya sering kali terjebak untuk bermain kotor secara paksa. Membuat dirinya selangkah menghancurkan dirinya sendiri.',

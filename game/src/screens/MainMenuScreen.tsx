@@ -12,6 +12,7 @@ import { EndingGalleryModal } from '../components/EndingGalleryModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
+import { TeaserVideoWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -172,6 +173,7 @@ const ANNA_DIALOGUES: MascotDialogue[] = [
   { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default' },
   { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa' },
   { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat' },
+  { id: 'teaser-trailer', text: 'Psst! Ada kabar seru, 6 mahasiswa baru bakal segera datang ke kampus! Tonton cuplikannya di papan mading itu ya!', pose: 'semangat' },
   { id: 'colek-gemas', text: 'Eh?! Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget' },
 ];
 
@@ -201,6 +203,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [showTeaserModal, setShowTeaserModal] = useState(false);
 
   // State Interaktivitas Maskot Anna
   const [dialogueIndex, setDialogueIndex] = useState(0);
@@ -438,6 +441,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
+      {/* LAYER 1.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru (Kiri Atas) */}
+      <div className="absolute left-8 top-7 z-30 pointer-events-auto">
+        <TeaserVideoWidget
+          onOpenModal={() => setShowTeaserModal(true)}
+          isModalOpen={showTeaserModal}
+        />
+      </div>
+
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
         <div className="relative z-20 flex flex-col gap-3.5 w-[760px] select-none">
@@ -665,6 +676,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         }}
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
+      <TeaserVideoModal isOpen={showTeaserModal} onClose={() => setShowTeaserModal(false)} />
 
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (

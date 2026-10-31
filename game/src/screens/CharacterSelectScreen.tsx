@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw, Lock } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
@@ -45,7 +45,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   onSelectCharacter,
   onBack,
 }) => {
-  const [rosterTab, setRosterTab] = useState<'regular' | 'expert'>('regular');
+  const [rosterTab, setRosterTab] = useState<'all' | 'regular' | 'expert'>('all');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeTrainingSession = useGameStore((s) => s.activeTrainingSession);
   const trainingArchive = useGameStore((s) => s.trainingArchive);
@@ -58,10 +58,14 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [restoreError, setRestoreError] = useState('');
 
   const parsedSession = parseTrainingActivationCode(codeInput);
-  const activeRoster = (rosterTab === 'expert' && !parsedSession)
+  const regularRoster = karakterJson as CharacterData[];
+  const characters = parsedSession
+    ? regularRoster
+    : rosterTab === 'regular'
+    ? regularRoster
+    : rosterTab === 'expert'
     ? EXPERT_CHARACTERS
-    : (karakterJson as CharacterData[]);
-  const characters = activeRoster;
+    : [...regularRoster, ...EXPERT_CHARACTERS];
 
   const current = characters[selectedIdx] ?? characters[0];
   const currentAsset = getCharacterAsset(current.id);
@@ -221,53 +225,38 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       {/* Main Content: Left Column Roster + Right Column Showcase & Integrated Podium Dock */}
       <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-6 mb-2">
         {/* B. Kolom Kiri: Roster Mahasiswa (KTM / Student ID Dossier Cards with Personal Color) */}
-        <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1">
-          <div className="flex items-center gap-2 mb-2 px-1">
+        <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1 min-h-0">
+          <div className="flex items-center gap-2 mb-2 px-1 shrink-0">
             <button
               type="button"
-              onClick={() => {
-                if (rosterTab !== 'regular') {
-                  soundManager.playSfx('click');
-                  setRosterTab('regular');
-                  setSelectedIdx(0);
-                }
-              }}
-              className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${
-                rosterTab === 'regular'
-                  ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
-                  : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'
-              }`}
+              onClick={() => { if (rosterTab !== 'all') { soundManager.playSfx('click'); setRosterTab('all'); setSelectedIdx(0); } }}
+              className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${rosterTab === 'all' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
             >
-              MAHASISWA REGULER (6)
+              SEMUA ({characters.length})
             </button>
-
+            <button
+              type="button"
+              onClick={() => { if (rosterTab !== 'regular') { soundManager.playSfx('click'); setRosterTab('regular'); setSelectedIdx(0); } }}
+              className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${rosterTab === 'regular' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
+            >
+              REGULER (6)
+            </button>
             {!parsedSession && (
               <button
                 type="button"
-                onClick={() => {
-                  if (rosterTab !== 'expert') {
-                    soundManager.playSfx('click');
-                    setRosterTab('expert');
-                    setSelectedIdx(0);
-                  }
-                }}
-                className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-                  rosterTab === 'expert'
-                    ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs'
-                    : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'
-                }`}
+                onClick={() => { if (rosterTab !== 'expert') { soundManager.playSfx('click'); setRosterTab('expert'); setSelectedIdx(0); } }}
+                className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${rosterTab === 'expert' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
               >
-                <span>KARAKTER MAHIR</span>
-                <span className="text-[8px] px-1.5 py-0.2 bg-[#FEF08A] text-[#854D0E] font-black rounded uppercase">
-                  SEGERA HADIR
-                </span>
+                <span>SEGERA HADIR (6)</span>
+                <Lock size={11} className="text-[#854D0E]" />
               </button>
             )}
             <div className="h-0.5 flex-1 bg-[#D4C3A3]/60 rounded-full" />
           </div>
 
-          {/* Grid Container with padding and gap for pop-out character heads */}
-          <div className="grid grid-cols-3 gap-x-4 gap-y-7 pt-7">
+          {/* Grid Container with internal scrolling for full 12-character roster */}
+          <div className="flex-1 overflow-y-auto pr-2 pb-6 pt-7 max-h-[860px]">
+            <div className="grid grid-cols-3 gap-x-4 gap-y-7">
             {characters.map((c, i) => {
               const isSelected = i === selectedIdx;
               const asset = getCharacterAsset(c.id);
@@ -331,17 +320,22 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       </span>
                       {isSelected ? (
                         <span
-                          className="text-white px-2.5 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60"
+                          className="text-white px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60"
                           style={{ backgroundColor: theme.primary }}
                         >
-                          <span>★</span>
-                          <span>TERPILIH</span>
+                          {c.isComingSoon ? <Lock size={10} /> : <span>★</span>}
+                          <span>{c.isComingSoon ? 'TERKUNCI' : 'TERPILIH'}</span>
                         </span>
                       ) : (
                         <span
-                          className={`text-[9px] font-black px-1.5 py-0.5 rounded border border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}
+                          className={`text-[9px] font-black px-1.5 py-0.5 rounded border flex items-center gap-1 ${
+                            c.isComingSoon
+                              ? 'border-[#FACC15] bg-[#FEF08A] text-[#854D0E]'
+                              : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`
+                          }`}
                         >
-                          {c.mbti}
+                          {c.isComingSoon && <Lock size={9} />}
+                          <span>{c.mbti}</span>
                         </span>
                       )}
                     </div>
@@ -409,6 +403,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
 
@@ -588,17 +583,19 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
               {/* KOLOM 3: CTA MASUK SEMESTER (KANAN) */}
               {current.isComingSoon ? (
-                <div
-                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#7A583A] select-none opacity-85"
+                <button
+                  type="button"
+                  disabled
+                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#7A583A] cursor-not-allowed select-none opacity-85"
                 >
                   <div className="flex items-center gap-2 text-base tracking-wide text-[#3D2614]">
-                    <span>SEGERA HADIR</span>
-                    <Sparkles size={16} className="text-[#B45309]" />
+                    <Lock size={16} className="text-[#8C6D53]" />
+                    <span>TERKUNCI (SEGERA HADIR)</span>
                   </div>
                   <span className="text-[10px] font-bold text-[#8C6D53] tracking-widest uppercase text-center">
-                    Riset &amp; Balancing Engine
+                    Karakter Dalam Riset Engine
                   </span>
-                </div>
+                </button>
               ) : (
                 <button
                   type="button"

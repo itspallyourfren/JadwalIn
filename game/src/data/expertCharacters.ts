@@ -5,7 +5,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-07',
     name: 'Bhumi',
-    faculty: 'Fakultas Psikologi',
+    faculty: 'FPsi',
     major: 'S1 Psikologi',
     mbti: 'INFJ',
     totalSks: 22,
@@ -22,7 +22,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-08',
     name: 'Mahika',
-    faculty: 'Fakultas Kedokteran',
+    faculty: 'FK',
     major: 'S1 Pendidikan Dokter',
     mbti: 'ISTP',
     totalSks: 24,
@@ -39,7 +39,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-09',
     name: 'Rendra',
-    faculty: 'Fakultas Hukum',
+    faculty: 'FH',
     major: 'S1 Ilmu Hukum',
     mbti: 'ENTP',
     totalSks: 21,
@@ -56,7 +56,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-10',
     name: 'Rasheed',
-    faculty: 'Fakultas Teknik Industri',
+    faculty: 'FTI',
     major: 'S1 Robotika & Kecerdasan Buatan',
     mbti: 'INTP',
     totalSks: 24,
@@ -73,7 +73,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-11',
     name: 'Nindya',
-    faculty: 'Fakultas Teknik Sipil dan Perencanaan',
+    faculty: 'FTSP',
     major: 'S1 Arsitektur',
     mbti: 'ESTJ',
     totalSks: 23,
@@ -90,7 +90,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
   {
     id: 'CHR-12',
     name: 'Pia',
-    faculty: 'Fakultas Matematika dan Ilmu Pengetahuan Alam',
+    faculty: 'FMIPA',
     major: 'S1 Kimia Murni',
     mbti: 'ENFP',
     totalSks: 24,

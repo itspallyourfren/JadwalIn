@@ -11,9 +11,9 @@
     "initialStress": 0,
     "traitName": "Social Butterfly",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
-    "positiveTrait": "Aksi istirahat sosial (Nongkrong/Mabar) atau babak Sore memberikan bonus PLUS 2 JOY dan PLUS 5 POIN PEMAHAMAN acak.",
-    "negativeTrait": "Konsumsi ENERGI bertambah PLUS 1 saat memainkan kartu teknik belajar soliter di babak Malam.",
-    "description": "Mahasiswa humas yang mudah bergaul. Mendapatkan tambahan Joy dan Poin Pemahaman dari interaksi pertemanan saat istirahat, namun lebih cepat lelah saat belajar mandiri di malam hari."
+    "positiveTrait": "Setiap mengambil waktu istirahat sosial seperti nongkrong di kantin atau bermain game bersama teman, Raden memperoleh bonus pemulihan +2 Joy tambahan untuk menjaga suasana hatinya selalu ceria.",
+    "negativeTrait": "Energi terbuang lebih cepat saat memaksakan diri belajar di waktu larut. Semua kartu teknik belajar yang dimainkan pada babak Malam membutuhkan biaya +1 Energi lebih banyak.",
+    "description": "Mahasiswa Hubungan Masyarakat yang ramah dan supel. Raden mengisi kembali semangat belajarnya lewat obrolan santai dan interaksi pertemanan di kampus, namun staminanya cepat anjlok bila terpaksa begadang belajar sendirian di malam hari."
   },
   {
     "id": "CHR-02",
@@ -27,9 +27,9 @@
     "initialStress": 1,
     "traitName": "Nocturnal Muse",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
-    "positiveTrait": "Seluruh perolehan POIN PEMAHAMAN dan PROGRES PENGERJAAN pada babak Malam berlipat ganda 1.5x (Night Surge).",
-    "negativeTrait": "Pada babak Pagi, opsi kartu tangan (Hand) berkurang MINUS 1 dan pemulihan ENERGI saat istirahat Pagi berkurang MINUS 50%.",
-    "description": "Mahasiswa sastra kontemplatif yang produktivitas puncaknya menyala di malam hari. Mendapatkan tambahan pemahaman dan progres pengerjaan pada babak Malam, namun mengalami kelelahan dan keterbatasan pilihan aksi di babak Pagi."
+    "positiveTrait": "Produktivitas puncaknya menyala di malam hari. Seluruh perolehan progres tugas dan pemahaman materi yang dikerjakan pada babak Malam berlipat ganda sebesar 1.75x lipat (+75%).",
+    "negativeTrait": "Sering mengantuk dan lamban saat memulai hari. Pada babak Pagi, pilihan kartu di tangan berkurang 1 kartu (hanya 2 pilihan), dan pemulihan energi dari istirahat pagi terpotong sebesar 50%.",
+    "description": "Mahasiswi sastra yang tenang dan gemar merenung. Nirmala menemukan inspirasi terbaiknya saat suasana kos mulai hening di malam hari, namun harus berjuang keras melawan rasa lesu setiap kali matahari terbit di pagi hari."
   },
   {
     "id": "CHR-03",
@@ -43,9 +43,9 @@
     "initialStress": 3,
     "traitName": "Perfectionist Touch",
     "finalProjectSpawn": "Tugas akhir portofolio karya akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
-    "positiveTrait": "Batas maksimal PROGRES PENGERJAAN tugas dapat melampaui 100% hingga 120% dari seharusnya; kelebihan progres meningkatkan skor kelulusan dan memberi PLUS 1 Reroll ekstra.",
-    "negativeTrait": "STRES bertambah PLUS 1 jika memainkan kartu dengan PROGRES PENGERJAAN di bawah 10 poin, serta tidak dapat menggunakan instan-selesai 'The 85% Rule'.",
-    "description": "Desainer perfeksionis yang menuntut estetika sempurna. Mampu melampaui batas progres maksimal tugas untuk mendongkrak skor akhir, namun mudah tertekan jika hasil cicilan tugas minim dan enggan mengambil jalan pintas."
+    "positiveTrait": "Tuntutan karya visual sempurna memungkinkan Celyn mengerjakan tugas melampaui batas maksimal hingga 120%. Kelebihan progres ini mendongkrak nilai kelulusan dan memberi bonus kuota Cari Ide Lain (Reroll).",
+    "negativeTrait": "Beban perfeksionis memicu +1 Stres setiap kali memainkan kartu dengan target progres besar (di atas 10 poin) karena tekanan detail yang rumit, serta menolak keras jalan pintas Aturan 85% Kumpul Nekat (tugas wajib tuntas 100%).",
+    "description": "Mahasiswi Desain Komunikasi Visual berjiwa perfeksionis tinggi. Celyn rela memoles karyanya hingga melampaui batas demi hasil yang sempurna, namun mudah merasa tertekan oleh detail rumit dan enggan mengumpulkan tugas setengah jadi."
   },
   {
     "id": "CHR-04",
@@ -59,9 +59,9 @@
     "initialStress": 1,
     "traitName": "Pragmatic Hustler",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
-    "positiveTrait": "Memperoleh PLUS 1 slot pilihan kartu playable (menjadi 4 kartu) di babak Pagi; memiliki kartu eksklusif 'Side Hustle'; akumulasi STRES deadline berkurang MINUS 50%.",
-    "negativeTrait": "Penalti MINUS 2 pemulihan ENERGI saat istirahat spontan; wajib menyisihkan minimal 1 babak istirahat terencana per 2 Cycle agar tidak terkena debuff ENERGI.",
-    "description": "Mahasiswa manajemen ambisius dengan kalkulasi efisiensi bisnis. Memiliki lebih banyak pilihan aksi serta tenang menghadapi deadline, namun pemulihan energinya rapuh jika tidak menyisihkan jadwal istirahat terencana."
+    "positiveTrait": "Pebisnis taktis dengan perencanaan matang. Memulai babak Pagi dengan 4 pilihan kartu di tangan, dibekali kartu eksklusif 'Side Hustle' yang memberikan keuntungan tak terduga, serta memiliki ketahanan mental yang memotong stres deadline sebesar 50%.",
+    "negativeTrait": "Ritme kerja yang terlalu padat membuat fisiknya rentan ambruk. Jika melewati satu hari perkuliahan penuh tanpa mengambil istirahat sama sekali, Fabian akan terkena penalti kelelahan sebesar -2 Energi di keesokan paginya.",
+    "description": "Mahasiswa Manajemen Keuangan yang ambisius dan terbiasa mengelola banyak urusan sekaligus. Fabian sangat tenang mengantisipasi tenggat waktu tugas, namun tubuhnya membutuhkan jeda istirahat teratur agar tidak tumbang kelelahan."
   },
   {
     "id": "CHR-05",
@@ -75,9 +75,9 @@
     "initialStress": 0,
     "traitName": "Reflective Learner",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
-    "positiveTrait": "Perolehan POIN PEMAHAMAN dari seluruh kartu aksi Istirahat mendapatkan bonus PLUS 25%; pemulihan JOY saat istirahat bertambah PLUS 1.",
-    "negativeTrait": "Kecepatan pengerjaan tugas (PROGRES PENGERJAAN dasar) pada kartu teknik murni tanpa elemen pemahaman berkurang MINUS 10%.",
-    "description": "Calon pendidik yang mengedepankan pemahaman kognitif matang. Mendapatkan tambahan pemahaman saat waktu istirahat, namun membutuhkan waktu adaptasi lebih lama saat mengebut tugas teknis tanpa fondasi konsep."
+    "positiveTrait": "Mengutamakan pemahaman konsep mendalam daripada sekadar mengejar angka. Setiap mengambil istirahat, Divan mendapatkan tambahan +2 Energi ekstra serta lonjakan perolehan materi pemahaman sebesar +150% pada kegiatan rehat yang bermuatan edukatif.",
+    "negativeTrait": "Mengalami hambatan saat dipaksa mengerjakan tugas secara mekanis. Efisiensi pengerjaan tugas berkurang -15% jika memainkan kartu teknik praktis murni yang tidak menyertakan poin pemahaman materi.",
+    "description": "Calon pendidik yang hangat dan senang belajar dari hal-hal reflektif di sekitarnya. Divan mampu menyerap esensi materi perkuliahan bahkan saat sedang rehat santai, namun ia merasa canggung dan lamban jika harus mengebut tugas hafalan tanpa mengerti maknanya."
   },
   {
     "id": "CHR-06",
@@ -91,8 +91,8 @@
     "initialStress": 2,
     "traitName": "Deep Architect",
     "finalProjectSpawn": "Tugas akhir proyek komputasi akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
-    "positiveTrait": "Mendapatkan pasif PLUS 10% POIN PEMAHAMAN pada aktivitas soliter. Saat buff 'The Zone' aktif, efisiensi PROGRES PENGERJAAN melonjak PLUS 20% dan diskon MINUS 1 biaya ENERGI.",
-    "negativeTrait": "Aktivitas istirahat sosial di babak Siang/Sore menguras ENERGI 2x lebih cepat (Social Battery Low). PROGRES PENGERJAAN dasar tugas non-analitikal melambat MINUS 7.5%.",
-    "description": "Mahasiswa informatika bertipe analis mendalam. Mendapatkan tambahan pemahaman dan lonjakan progres saat fokus mandiri, namun energinya sangat cepat terkuras jika dipaksa berinteraksi di siang hari."
+    "positiveTrait": "Memiliki daya fokus mendalam yang sangat efisien. Saat berada dalam kondisi fokus puncak ('The Zone'), efisiensi pengerjaan tugas melonjak +30% dengan diskon hemat -2 Energi untuk kartu teknik, serta memperoleh bonus +10% progres pada tugas-tugas berskala kecil.",
+    "negativeTrait": "Baterai sosialnya sangat terbatas. Berada di keramaian saat istirahat nongkrong di kantin justru menguras -1 Energi alih-alih menyegarkan diri (meski tidur lelap kebablasan memberinya kepuasan batin +3 Joy).",
+    "description": "Mahasiswa Informatika bertipe analis mandiri yang senang membedah sistem rumit sendirian di depan layar. Ketika berhasil mencapai kondisi fokus penuh, Sheva dapat menuntaskan tugas dengan kecepatan luar biasa, namun keramaian kampus akan langsung menguras energinya."
   }
 ]

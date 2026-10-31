@@ -139,9 +139,9 @@ rasheed_tasks = [
     ["TSK-1021", "Debugging Kernel Driver I2C Linux Robotik [No-AI]", "Sedang", "40 Poin / 80 Progres", "Cycle 7 - 10", "Sedang"],
     ["TSK-1022", "Platform Robot Patroli Gudang Otonom [No-AI]", "Besar", "70 Poin / 120 Progres", "Cycle 8 - 11", "Kecil"],
     ["TSK-1023", "Arsitektur Agen Multi-Modal LLM Robotik [AI]", "Besar", "80 Poin / 130 Progres", "Cycle 9 - 12", "Kecil"],
-    ["TSK-1024", "Prototipe Lengan Robot AI Otonom 6-DOF", "Tugas Akhir", "100 Poin / 180 Progres", "Cycle 9 - 12", "Pool Pasti"],
-    ["TSK-1025", "Sistem Navigasi Mobil Otonom Mini SLAM Lidar", "Tugas Akhir", "110 Poin / 210 Progres", "Cycle 9 - 12", "Pool Sedang"],
-    ["TSK-1026", "Skripsi: Deep Reinforcement Learning Robotika", "Tugas Akhir", "120 Poin / 260 Progres", "Cycle 9 - 12", "Pool Kecil"]
+    ["TSK-1024", "Prototipe Lengan Robot AI Otonom 6-DOF", "Tugas Akhir", "100 Poin / 180 Progres", "Cycle 5 - 8", "Pool Pasti"],
+    ["TSK-1025", "Sistem Navigasi Mobil Otonom Mini SLAM Lidar", "Tugas Akhir", "110 Poin / 210 Progres", "Cycle 5 - 8", "Pool Sedang"],
+    ["TSK-1026", "Skripsi: Deep Reinforcement Learning Robotika", "Tugas Akhir", "120 Poin / 260 Progres", "Cycle 5 - 8", "Pool Kecil"]
 ]
 
 # CHR-11 NINDYA COURSES & TASKS (23 SKS, NO CLASSES ON CYCLE 4, 8, 12, 16; 16 TASKS)

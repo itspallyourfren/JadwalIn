@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Script to assemble the complete, authoritative Markdown specification for 6 Expert Characters (CHR-07 s.d. CHR-12).
-Fully synchronized with all grill-me architectural interview decisions.
+Script to assemble the complete, authoritative Markdown Single Source of Truth specification
+for the 6 Expert Characters (CHR-07 s.d. CHR-12).
+100% synchronized with DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx.
 """
 import sys
 sys.path.append('D:/JadwalIn/scripts')
@@ -16,12 +17,44 @@ def make_md_table(headers, rows):
 course_headers = ['Mata Kuliah', 'SKS', 'Hari & Cycle', 'Babak', 'Tipe Sesi', 'Dampak Sesi']
 task_headers = ['ID', 'Nama Tugas', 'Skala', 'Target Pemahaman / Progres', 'Rentang Cycle', 'Peluang']
 
-spec_content = f"""# SPESIFIKASI ARSITEKTUR LENGKAP: 6 KARAKTER EXPERT / HARD-MODE (CHR-07 s.d. CHR-12)
+devil_headers = ['Kategori (33.3%)', 'Scope Kemunculan', 'No', 'Rincian Efek Saat Kartu Dieksekusi (Sebelum Pengali The Court)']
+devil_rows = [
+    ["**POSITIF** (11 Efek)", "Reguler & The Court", "1", "`-3 Stres`"],
+    ["**POSITIF**", "Reguler & The Court", "2", "`+10 Pemahaman Acak` (1 mata kuliah acak)"],
+    ["**POSITIF**", "Reguler & The Court", "3", "`+5 Pemahaman Acak` (1 mata kuliah acak)"],
+    ["**POSITIF**", "Reguler & The Court", "4", "`+2 Joy`"],
+    ["**POSITIF**", "Reguler & The Court", "5", "`+3 Energi`"],
+    ["**POSITIF**", "Reguler & The Court", "6", "`+2 Energi`"],
+    ["**POSITIF**", "Khusus The Court", "7", "`+15 Pemahaman Acak` (1 mata kuliah acak)"],
+    ["**POSITIF**", "Khusus The Court", "8", "`+2 Kuota Reroll` di cycle berikutnya"],
+    ["**POSITIF**", "Khusus The Court", "9", "`-2 Beban Mental` untuk 1 Cycle"],
+    ["**POSITIF**", "Khusus The Court", "10", "`+20 Pemahaman` untuk 2 mata kuliah acak"],
+    ["**POSITIF**", "Khusus The Court", "11", "`+10 Pemahaman` untuk 4 mata kuliah acak"],
+    ["**NETRAL** (9 Efek)", "Reguler & The Court", "12", "`-10 Pemahaman acak` (1 mata kuliah acak), `+2 Energi`"],
+    ["**NETRAL**", "Reguler & The Court", "13", "`-5 Energi`, `+6 Joy`"],
+    ["**NETRAL**", "Reguler & The Court", "14", "`+5 Pemahaman acak` untuk 2 mata kuliah acak, dan `-10 Pemahaman` untuk 1 mata kuliah acak"],
+    ["**NETRAL**", "Reguler & The Court", "15", "`+2 Energi`, `+2 Joy`, `+4 Stres`"],
+    ["**NETRAL**", "Reguler & The Court", "16", "`+4 Stres`"],
+    ["**NETRAL**", "Khusus The Court", "17", "`+5 Energi`, `-5 Pemahaman acak` (1 mata kuliah acak)"],
+    ["**NETRAL**", "Khusus The Court", "18", "`+2 Stres`, `-2 Pemahaman acak` (1 mata kuliah acak), `+3 Joy`"],
+    ["**NETRAL**", "Khusus The Court", "19", "`+12 Pemahaman acak` untuk 1 mata kuliah, `-4 Pemahaman acak` untuk 3 mata kuliah"],
+    ["**NETRAL**", "Khusus The Court", "20", "`+20 Pemahaman acak` untuk 2 mata kuliah, `-20 Pemahaman acak` untuk 1 mata kuliah"],
+    ["**NEGATIF** (8 Efek)", "Reguler & The Court", "21", "`-3 Joy`"],
+    ["**NEGATIF**", "Reguler & The Court", "22", "`+4 Stres`"],
+    ["**NEGATIF**", "Reguler & The Court", "23", "`-6 Energi`"],
+    ["**NEGATIF**", "Reguler & The Court", "24", "`-8 Pemahaman` untuk 1 mata kuliah acak"],
+    ["**NEGATIF**", "Reguler & The Court", "25", "`-10 Pemahaman` untuk seluruh mata kuliah dari tugas yang ada di *pinned*/meja (aktif ataupun tidak; jika tidak ada tugas di-pin, maka tidak ada yang terkena pengurangan)"],
+    ["**NEGATIF**", "Khusus The Court", "26", "Me-reset Pemahaman dari 1 mata kuliah acak menjadi `0`"],
+    ["**NEGATIF**", "Khusus The Court", "27", "`-10 Pemahaman` untuk 4 mata kuliah acak"],
+    ["**NEGATIF**", "Khusus The Court", "28", "`-3 Pemahaman` untuk seluruh mata kuliah aktif (selain yang pasif / *Story-Through Off-Cycle*)"]
+]
+
+spec_content = f"""# SPESIFIKASI ARSITEKTUR LENGKAP (SINGLE SOURCE OF TRUTH): 6 KARAKTER EXPERT / HARD-MODE (CHR-07 s.d. CHR-12)
 
 **Game:** *Jadwal-In!* — RPG Mahasiswa Deckbuilding & Manajemen Waktu  
-**Dokumen Pendamping Master Word:** `DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx`  
-**Status:** 100% FINAL, TERKUNCI & TERUJI (Hasil Interview Keputusan Pengguna & Master Dossier)  
-**Terakhir Diperbarui:** 31 Oktober 2026  
+**Dokumen Master Word Setara:** `docs/DOKUMEN_SPESIFIKASI_6_KARAKTER_EXPERT_CHR07_CHR12.docx`  
+**Status:** 100% FINAL, SINGLE SOURCE OF TRUTH, TERKUNCI & TERVERIFIKASI  
+**Terakhir Diperbarui:** 1 November 2026  
 
 ---
 
@@ -33,34 +66,34 @@ Sesuai aturan arsitektur konstitusi proyek (`01-architecture.md` & `02-naming-gl
 // src/screens/CharacterSelectScreen.tsx
 const isTrainingActive = useGameStore((s) => s.trainingSessionState.isActive);
 
-// Filter karakter yang ditampilkan di layar pemilihan karakter
+// Filter karakter yang ditampilkan / dibuka di layar pemilihan karakter
 const availableCharacters = isTrainingActive
   ? allCharacters.filter((c) => ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'].includes(c.id))
   : allCharacters;
 ```
 
 > [!IMPORTANT]
-> Ketika `trainingSessionState.isActive === true` (pemain sedang menjalani intervensi pelatihan psikologi dengan Kode Aktivasi), seluruh karakter `CHR-07` s.d. `CHR-12` **WAJIB DIKUNCI / DISEMBUNYIKAN**. Pemain pelatihan hanya boleh memilih 6 karakter dasar (`CHR-01` s.d. `CHR-06`).
+> Ketika `trainingSessionState.isActive === true` (pemain sedang menjalani intervensi pelatihan psikologi dengan Kode Aktivasi), seluruh karakter `CHR-07` s.d. `CHR-12` **WAJIB DIKUNCI (LOCKED)**. Pemain pelatihan hanya boleh memainkan 6 karakter dasar (`CHR-01` s.d. `CHR-06`).
 
 ---
 
-## 2. Ringkasan 6 Karakter Expert
+## 2. Matriks Komparasi 6 Karakter Mahir (Overview)
 
-| ID | Nama | Fakultas & Jurusan | MBTI | Beban SKS | Vitalitas Awal (E / J / S) | Total Tugas | Kartu Eksklusif | Mekanik Inti Khusus |
-|---|---|---|---|---|---|---|---|---|
-| **CHR-07** | **Bhumi** | Fakultas Psikologi / S1 Psikologi | INFJ | 22 SKS | 8 / 5 / 3 | 21 Tugas | `TEK_36` Adapt | `Adaptive Mind` & Tabungan Energi Cadangan |
-| **CHR-08** | **Mahika** | Fakultas Kedokteran / S1 Pend. Dokter | ISTP | 24 SKS | 10 / 4 / 2 | 24 Tugas | `TEK_37` Revival | `Triage`, `Critical`, & Fase Khusus `Code Blue` |
-| **CHR-09** | **Rendra** | Fakultas Hukum / S1 Ilmu Hukum | ENTP | 21 SKS | 9 / 6 / 1 | 21 Tugas | `TEK_38` The Devil Himself | `The Joker` & Sidang Malam `The Court` |
-| **CHR-10** | **Rasheed** | Teknik / S1 Robotika & Kecerdasan Buatan | INTP | 24 SKS | 9 / 4 / 2 | 26 Tugas | *Tanpa Kartu Eksklusif* | `Dual-Task Autonomous AI` & Sudoku 6×6 |
-| **CHR-11** | **Nindya** | FTSP / S1 Arsitektur | ESTJ | 23 SKS | 8 / 5 / 3 | 16 Tugas | *Tanpa Kartu Eksklusif* | `Prestressed Resilience`, Asistensi, Studio Cycle |
-| **CHR-12** | **Pia** | FMIPA / S1 Kimia Murni | ENFP | 24 SKS | 10 / 5 / 1 | 21 Tugas | *Tanpa Kartu Eksklusif* | `Trifecta Reagen Kimia` (10 Reaksi Nyata Invoker) |
+| ID & Nama | Fakultas & Prodi | SKS | Total Tugas | Vitalitas Awal | Mekanik Inti (High-Risk High-Reward) | Status Kartu Eksklusif |
+|---|---|---|---|---|---|---|
+| **CHR-07 Bhumi** | Fak. Psikologi / S1 Psikologi | 22 SKS | 21 Tugas | E: 8 · J: 5 · S: 3 | **Adaptive Mind & Energize:** Konversi tiap 1 poin Stres mandiri via `Adapt` (1x/cycle, tidak lewat babak), simpan energi ekstra (`energyReserve`), buff *Conscious* / *Subconscious*. Risiko: *Overwhelmed* (1–5 Burden/Adapt, +0,75%/stack). | `TEK_36` **Adapt** (0 Energi) |
+| **CHR-08 Mahika** | Fak. Kedokteran / S1 Pend. Dokter | 24 SKS | 24 Tugas (Prasyarat & OSCE) | E: 10 · J: 4 · S: 2 | **Quick Learner & Triage:** Pasif *Triage* (+15%/+30%/+45%), *Veni Vidi Vici* (+3% Paham / +4% Prog permanen per tugas selesai), +50% Energi istirahat saat 0 *Critical*, larangan Aturan 85%. Risiko: 5 stack *Critical* $\\rightarrow$ *Code Blue*. | `TEK_37` **Revival** (1 Energi) |
+| **CHR-09 Rendra** | Fak. Hukum / S1 Ilmu Hukum | 21 SKS | 21 Tugas | E: 9 · J: 6 · S: 1 | **The Joker & The Court:** Deck awal 5 teknik + 1 Devil. Peluang 30% kartu di tangan tampil sebagai Devil (0 Energi, 50:50 teknik asli vs 28 efek Devil). Tiap teknik biasa +1 stack Devil (+1,5% peluang *The Court* 7 Tarot). Cap pemahaman 200. | `TEK_38` **The Devil Himself** (0 Energi) |
+| **CHR-10 Rasheed** | Fak. Teknik / S1 Robotika & AI | 24 SKS | 26 Tugas (Ekstra) | E: 9 · J: 4 · S: 2 | **Autonomous Sub-Agent:** Slot AI otonom (+8 s.d. +15 progres/babak) + *Splash Progress* +10%–15%. Degradasi model, crash diperbaiki lewat **1 papan Sudoku 6×6** berfitur 3x *Hint Debugger* (lewati 1 cycle). Imun `EVT_01` & `EVT_04`. | *Tanpa Kartu Eksklusif* (Vanilla Overhaul) |
+| **CHR-11 Nindya** | FTSP / S1 Arsitektur | 23 SKS | 16 Tugas (Dominan Besar) | E: 8 · J: 5 · S: 3 | **Studio Asistensi & Daya Dukung:** *Scale Lock* 4 tugas kecil awal, Beban Mental kritis (-1 E & +50% progres), Asistensi Dosen dinamis ($\\min(95\\%, 40\\% + 0.5 \\times \\text{{Paham}})$), Karantina Studio otomatis Cycle 4, 8, 12, 16. | *Tanpa Kartu Eksklusif* (Vanilla Overhaul) |
+| **CHR-12 Pia** | FMIPA / S1 Kimia Murni | 24 SKS | 21 Tugas | E: 10 · J: 5 · S: 1 | **Trifecta Reagen Kimia (Invoker):** Pop-up wajib di awal Chapter meracik 3 botol `[H⁺]`, `[OH⁻]`, `[Cat]` menghasilkan 1 dari 10 reaksi kimia riil bahasa Inggris (buff/debuff 4 cycle). | *Tanpa Kartu Eksklusif* (Aktivasi Tiap Chapter) |
 
 ---
 
 ## 3. Fondasi Teknis Bersama
 
-1. **Vitalitas Kanonik:** Seluruh karakter tunduk pada rentang stat 0–10 untuk Energi, Joy, dan Stres.
-2. **Kapasitas Pemahaman:** Standar 0–120 poin per mata kuliah (kecuali Rendra yang memiliki batas ekspansi hingga 200 poin).
+1. **Vitalitas Kanonik:** Seluruh karakter tunduk pada rentang stat 0–10 untuk Energi, Joy, dan Stres (dengan pengecualian spesifik: cadangan energi ekstra `energyReserve` milik Bhumi, serta *override* batas Stres > 10 milik Mahika selama fase *Code Blue*).
+2. **Kapasitas Pemahaman:** Standar 0–120 poin per mata kuliah (kecuali **Rendra** yang memiliki batas ekspansi hingga **200 poin**).
 3. **Beban Mental (Mental Burden):** Dihitung otomatis dari akumulasi skala tugas aktif di meja:
    $$\\text{{Beban Mental}} = \\sum \\text{{Bobot Skala Tugas Aktif}} \\quad (\\text{{Kecil}}=1, \\text{{Sedang}}=2, \\text{{Besar}}=3, \\text{{Tugas Akhir}}=4)$$
 4. **Acak Deterministik:** Semua generator peluang wajib menggunakan `src/engine/rng.ts` (seeded PRNG) agar save/load deterministik.
@@ -69,72 +102,103 @@ const availableCharacters = isTrainingActive
 
 ## 4. CHR-07 — Bhumi (Fakultas Psikologi / S1 Psikologi)
 
-* **Identitas:** S1 Psikologi | MBTI: INFJ | Total Beban: 22 SKS | Vitalitas Awal: Energi 8 · Joy 5 · Stres 3
-* **Persona:** Mahasiswa psikologi reflektif dengan kecerdasan emosional tinggi. Memiliki kemampuan mengelola emosi menjadi daya dorong kognitif melalui adaptasi mental.
-* **Mekanik Inti:** `Adaptive Mind` & Tabungan Energi Cadangan (`energyReserve`)
-* **Kartu Eksklusif:** `TEK_36` **Adapt** (Biaya 0 Energi, Muncul otomatis 1 lembar di tangan setiap babak).
+* **Identitas:** Fakultas Psikologi — S1 Psikologi | MBTI: INFJ | Total Beban: 22 SKS | Total Tugas: 21 Tugas | Vitalitas Awal: Energi 8 · Joy 5 · Stres 3
+* **Latar Persona & Arketipe:** Mahasiswa psikologi peka yang menunda tugas bukan karena malas, melainkan *overthinking* dan ketegangan mental eksistensial. Memiliki kemampuan menata energi psikisnya secara dinamis. Bhumi dapat beradaptasi dengan kondisi apa pun yang dihadapinya, mengatur kondisi mental dirinya sendiri, namun itu tidak sepenuhnya baik bagi dirinya.
+* **Mekanik Utama:** `Adaptive Mind`, `Energize` (`energyReserve`), & `Overwhelmed`
+* **Kartu Eksklusif:** `TEK_36` **Adapt** | Biaya: **0 Energi** | Narasi: *"Membumilah."*
 
-### 4.1 Mekanisme Kartu Adapt (`TEK_36`)
-- **Biaya:** 0 Energi. Dibatasi **maksimal dimainkan 1 kali per Cycle**.
-- **Perilaku Kartu:** Begitu dimainkan, kartu Adapt **langsung lenyap/hilang dari tangan** dan tidak akan muncul lagi di sisa babak cycle tersebut.
-- **Syarat Pemakaian:** Stres saat ini wajib $\\ge 1$.
-- **Mekanik Gacha Konversi Stres:**
-  * Mengorbankan 1 s.d. 3 Stres untuk dikonversi menjadi energi/joy atau cadangan mental.
-  * Tiga kemungkinan hasil:
-    1. *Emotional Catharsis (50%):* Konversi 1:1 Stres menjadi Energi langsung.
-    2. *Flow State (30%):* Konversi Stres menjadi Joy (+2) dan Poin Pemahaman (+10).
-    3. *Overthinking (20%):* Stres gagal dikonversi, menghasilkan +1 Beban Mental sementara.
-- **Tabungan Energi Cadangan (`energyReserve`):**
-  * Energi yang melampaui batas maksimum 10 disimpan ke dalam pool `energyReserve` (maksimal 5 poin).
-  * Energi cadangan otomatis dikonsumsi terlebih dahulu ketika energi utama habis.
-  * *Risiko Overwhelmed:* Jika Beban Mental $\\ge 6$, terdapat risiko $0.75\\% \\times \\text{{Beban Mental}}$ per babak di mana seluruh tabungan energi cadangan hangus akibat kelelahan mental mendadak.
+### 4.1 Mekanisme Kartu Eksklusif `Adapt` (`TEK_36`) & Aturan Draw
+1. **Selalu Di-Draw Tiap Babak (Batas 1x per Cycle):**
+   - Bhumi memiliki kartu eksklusif `Adapt` (`TEK_36`) berbiaya **0 Energi** yang membantunya mengonversi Stres menjadi stat-stat lain agar dapat terus bermain kartu teknik tanpa perlu istirahat khusus, atau menyelamatkan diri saat terpojok.
+   - Bhumi **selalu men-draw kartu ini di setiap babak**, namun dibatasi **hanya dapat digunakan 1x dalam setiap cycle (hari)**. Begitu dimainkan, kartu `Adapt` langsung lenyap/hilang dari tangan dan tidak akan muncul lagi di sisa babak pada cycle tersebut.
+2. **Tidak Melewati Babak:**
+   - Penggunaan kartu `Adapt` **tidak melewati babak**: setelah mengeksekusi kartu, pemain tetap berada di babak yang sama untuk langsung menikmati hasil dari efek kartu `Adapt`.
+3. **Syarat Penggunaan:**
+   - Kartu `Adapt` **TERKUNCI** apabila Stres Bhumi saat ini = `0` (wajib memiliki minimal 1 Stres) atau selama kondisi `Overwhelmed` sedang aktif.
+4. **Tabel Probabilitas Konversi Mandiri (Per 1 Poin Stres):**
+   - Saat digunakan, `Adapt` mengonversi seluruh poin Stres yang dimiliki Bhumi secara acak. Perhitungan **diundi secara mandiri per masing-masing 1 poin Stres** yang dimiliki Bhumi (bukan dihitung kolektif satu paket):
+     * **30% kesempatan:** Tetap menjadi Stres `1:1` (1 Stres $\\rightarrow$ 1 Stres).
+     * **25% kesempatan:** Diubah menjadi Energi `1:1` (1 Stres $\\rightarrow$ 1 Energi).
+     * **20% kesempatan:** Diubah menjadi Joy `1:1` (1 Stres $\\rightarrow$ 1 Joy).
+     * **10% kesempatan:** Diubah menjadi Energi `1:2` (1 Stres $\\rightarrow$ 2 Energi).
+     * **5% kesempatan:** Diubah menjadi Joy `2:1` (2 Stres $\\rightarrow$ 1 Joy; dihitung proporsional `1 Stres = 0.5 Joy` lalu dibulatkan ke bawah pada total akhir konversi).
+     * **5% kesempatan:** Memburuk menjadi Stres `1:3` (1 Stres $\\rightarrow$ 3 Stres, dipotong maksimal di angka 10).
+     * **5% kesempatan:** **JACKPOT!** Diubah menjadi Energi `1:6` (1 Stres $\\rightarrow$ 6 Energi!).
 
-### 4.2 Matriks Perkuliahan Bhumi (22 SKS)
+### 4.2 Pasif `Energize`, Buff `Conscious` / `Subconscious`, & Hukuman `Overwhelmed`
+1. **Efek Pasif `Energize` (Tabungan Energi Cadangan / `energyReserve`):**
+   - Energi yang didapatkan dari efek `Adapt` **pasti tersimpan** oleh Bhumi. Meskipun Energi regulernya sudah mencapai 10, ia tetap menyimpan energi tambahan hasil `Adapt` melewati batas maksimum 10 tanpa batas atas (*unlimited*), dan **tidak akan kedaluwarsa (*expire*)** (baru berkurang kalau dipakai).
+   - Secara sistem, energi ekstra ini disimpan di variabel cadangan terpisah (`energyReserve`, tampilan UI misal `'7 (+4)'`). Saat memainkan kartu berbiaya Energi, cadangan `energyReserve` **DIKONSUMSI LEBIH DULU** sampai habis, barulah memotong Energi reguler (0–10).
+2. **Buff Pasca-Adapt (`Conscious` & `Subconscious`):**
+   - **Conscious:** Apabila setelah menggunakan `Adapt` nilai Stres Bhumi **kurang dari 3** (bernilai 1 atau 2), ia mengaktifkan buff positif **Conscious**, sehingga perolehan **Pemahaman naik +15%**.
+   - **Subconscious:** Apabila setelah menggunakan `Adapt` nilai Stres Bhumi mencapai **0**, daripada mengaktifkan Conscious, ia mengaktifkan buff **Subconscious** yang meningkatkan **semua efek yang didapatkannya selama sisa cycle (hari) sebesar +20%**. Ini memengaruhi semua efek pada Bhumi: baik buff positif, debuff negatif, perolehan Joy, Stres, Energi, Pemahaman, maupun Progres pengerjaan (biaya kartu tetap normal).
+   - Kedua buff bertahan hingga cycle berakhir, dan Bhumi dapat mengaktifkannya lagi di cycle berikutnya apabila kembali mencapai kondisi tersebut.
+3. **Akumulasi Stack `Burden` & Kondisi Prioritas Tertinggi `Overwhelmed`:**
+   - Setiap 1x penggunaan kartu `Adapt` memberikan **1 s.d. 5 stack `Burden`** secara acak.
+   - Setiap 1 stack `Burden` meningkatkan **+0,75% kemungkinan** Bhumi untuk mengalami **Overwhelmed**. Stack `Burden` tidak memiliki batas maksimal, dievaluasi **setiap kali memasuki babak baru**, dan langsung **di-reset menjadi 0** apabila Bhumi mengalami `Overwhelmed`.
+   - Apabila Bhumi terkena **Overwhelmed**, ia mengalami efek-efek berikut selama **2 cycle ke depan (ditambah sisa babak di cycle aktif sejak efek ini terpicu)**. `Overwhelmed` adalah **efek prioritas paling tinggi** dan tidak dapat diganggu gugat oleh efek lainnya:
+     1. Bhumi **tidak bisa menggunakan kartu `Adapt`** selama `Overwhelmed` aktif.
+     2. Seluruh **cadangan energi ekstra (`energyReserve`) hangus total (reset ke 0)**.
+     3. **Stres minimum** Bhumi dikunci di angka **6** (tidak dapat turun di bawahnya).
+     4. **Energi maksimum** Bhumi dikunci di angka **4** (tidak bisa lebih dari itu).
+     5. **Joy maksimum** Bhumi dikunci di angka **1** (tidak bisa lebih dari itu).
+     6. Perolehan **Pemahaman** yang didapatkan Bhumi **dipotong -50%**.
+     7. Perolehan **Progres pengerjaan** yang didapatkan Bhumi **dipotong -50%**.
+
+### 4.3 Matriks Perkuliahan Bhumi (22 SKS)
 {make_md_table(course_headers, m.bhumi_courses)}
 
-### 4.3 Matriks 21 Tugas Bhumi
+### 4.4 Matriks 21 Tugas Bhumi
 {make_md_table(task_headers, m.bhumi_tasks)}
 
 ---
 
 ## 5. CHR-08 — Mahika (Fakultas Kedokteran / S1 Pendidikan Dokter)
 
-* **Identitas:** S1 Pendidikan Dokter | MBTI: ISTP | Total Beban: 24 SKS | Vitalitas Awal: Energi 10 · Joy 4 · Stres 2
-* **Persona:** Mahasiswi calon dokter berdaya tahan fisik luar biasa, terbiasa belajar maraton tanpa henti, namun memiliki batas biologis mutlak di mana tubuhnya mogok total jika mengalami malnutrisi istirahat.
-* **Mekanik Inti:** `Triage System`, `Critical Stacks`, & Kondisi Darurat `Code Blue`
-* **Kartu Eksklusif:** `TEK_37` **Revival** (Peluang muncul 50% saat fase Code Blue).
+* **Identitas:** Fakultas Kedokteran — S1 Pendidikan Dokter | MBTI: ISTP | Total Beban: 24 SKS | Total Tugas: 24 Tugas | Vitalitas Awal: Energi 10 · Joy 4 · Stres 2
+* **Latar Persona & Arketipe:** Mahasiswi kedokteran berdaya tahan luar biasa yang terbiasa kerja marathon, namun memiliki batas biologis mutlak di mana tubuhnya mogok total jika dipaksa tanpa henti. Menghadapi tugas-tugas berjangka panjang dengan kebutuhan target progres tinggi (24 tugas), memiliki kecerdasan tinggi dan mudah memahami pelajaran, serta jadwal kuliah aktif tatap muka lebih sedikit (3 *Playable In-Cycle* & 3 *Story-Through Off-Cycle*).
+* **Mekanik Utama:** `Quick Learner, Hard Worker` (`Triage`, `Veni Vidi Vici`, `Critical`, & `Code Blue`)
+* **Kartu Eksklusif:** `TEK_37` **Revival** | Biaya: **1 Energi** | Dampak: **-6 Stres, -1 Joy** | Peluang: **50% saat Code Blue** | Narasi: *"Takdir ada bersamaku."*
 
-### 5.1 Mekanisme Triage & Alur Prasyarat Linier
-- **Sistem Triage:** Progres pengerjaan tugas meningkat bertahap berdasarkan fase umur tugas (*lifespan*):
-  * Bagian Awal (0% - 33% umur tugas): Bonus +15% Progres.
-  * Bagian Tengah (34% - 66% umur tugas): Bonus +30% Progres.
-  * Bagian Kritis Mendekati Deadline (67% - 100% umur tugas): Bonus +45% Progres.
-- **Veni, Vidi, Vici:** Setiap kali 1 tugas berhasil diselesaikan (skala apa pun), Mahika memperoleh buff permanen yang menumpuk: **+3% Poin Pemahaman** dan **+4% Progres Pengerjaan** untuk sisa run.
-- **Alur Prasyarat Linier Antar-Tugas Spesifik (`prerequisiteTaskIds`):**
-  * Tugas medis bersifat bertingkat kaku. Pemain harus menyelesaikan tugas biomedis dasar (skala kecil) terlebih dahulu untuk membuka tugas lanjutan (skala sedang, besar, dan OSCE).
-  * Setiap tugas lanjutan mencantumkan ID tugas prasyarat yang wajib berstatus `COMPLETED` 100% sebelum tugas tersebut bisa diambil ke meja belajar.
-- **Tugas Akhir Tunggal (OSCE Kedokteran Nasional):**
-  * Mahika **TIDAK memiliki variasi skripsi di pool**.
-  * Tugas akhirnya murni 1 ujian raksasa tunggal: **`TSK-0824` Ujian Keterampilan Klinis (OSCE Nasional)** berbobot 120 Poin Pemahaman dan 260 Target Progres, dengan prasyarat `TSK-0812`, `TSK-0820`, dan `TSK-0822` tuntas.
-- **Larangan Kumpul Nekat (Strict 100% Submission):** Mahika **DILARANG KERAS** menggunakan mekanik *Aturan 85% (Kumpul Nekat)*. Seluruh tugas wajib diselesaikan 100% sempurna sebelum dikumpulkan.
+### 5.1 Pasif `Triage`, `Veni Vidi Vici`, & Alur 24 Tugas Medis
+1. **Pasif Bawaan `Triage`:**
+   - Mahika membagi durasi deadline tugas (sejak tugas muncul/spawn di Laci Tugas) menjadi **3 bagian sama rata**:
+     * **Bagian ke-1 (1/3 durasi awal):** Bonus **+15% Progres pengerjaan**.
+     * **Bagian ke-2 (1/3 durasi tengah):** Bonus **+30% Progres pengerjaan**.
+     * **Bagian ke-3 (1/3 durasi akhir / sangat mendekati deadline):** Bonus **+45% Progres pengerjaan**!
+   - *Contoh:* Jika deadline tugas adalah 28 babak, dibagi 3 menjadi sekitar 9 babak per bagian. Saat mulai mengerjakan tugas di bagian 1 (hingga tersisa 20 babak menuju deadline), Mahika mendapat bonus +15%; memasuki bagian 2 menjadi +30%; dan di bagian 3 menjadi +45%.
+2. **Pasif Bawaan `Veni, Vidi, Vici`:**
+   - Mahika mendapatkan **+3% bonus Pemahaman** dan **+4% bonus Progres pengerjaan** secara permanen untuk **setiap 1 tugas yang berhasil diselesaikan (100%)** dalam skala apa pun. Pasif ini tidak memiliki batas maksimal dan terus bertumpuk.
+3. **Alur Prasyarat Linier Antar-Tugas, OSCE Tunggal, & Larangan Aturan 85%:**
+   - Mahika memiliki kebutuhan target progres pengerjaan yang berbeda dan lebih tinggi dari karakter lainnya (total **24 tugas**).
+   - **Prasyarat Linier (`prerequisiteTaskIds`):** Tugas biomedis dasar wajib diselesaikan 100% terlebih dahulu untuk membuka tugas lanjutan/besar/OSCE yang mencantumkan syarat ID tugas tersebut.
+   - **Tugas Akhir Tunggal (OSCE Kedokteran Nasional):** Mahika tidak memiliki variasi opsi skripsi di pool; tugas akhirnya murni 1 ujian raksasa tunggal yaitu **`TSK-0824` Ujian Keterampilan Klinis (OSCE Nasional)** berbobot **120 Poin Pemahaman** dan **260 Target Progres** (syarat: `TSK-0812`, `TSK-0820`, `TSK-0822` tuntas).
+   - **Larangan Aturan 85% (Kumpul Nekat):** Mahika **DILARANG KERAS** menggunakan mekanik *Aturan 85% (Kumpul Nekat)*; seluruh tugas wajib diselesaikan **100% penuh**.
+   - **Perkuliahan Manual Lebih Sedikit:** Hanya 3 mata kuliah yang hadir aktif *Playable In-Cycle* (Anatomi, Patologi, Farmakologi; total 11 sesi). *Keterampilan Klinis & Bedah Minor* dialihkan menjadi *Story-Through Off-Cycle* stase bangsal naratif.
 
-### 5.2 Critical Stacks & Kondisi Code Blue
-- **Stack Critical:** Setiap babak di mana nilai Stres Mahika mencapai angka 10, ia memperoleh **+1 stack Critical**:
-  * Stack 0: Pemulihan istirahat normal (+50% bonus efisiensi).
-  * Stack 1–4: Efektivitas pemulihan istirahat dipotong -20% per stack.
-  * Stack 5: Istirahat tidak lagi memulihkan stat (0%), dan babak berikutnya otomatis masuk ke fase **Code Blue**.
-- **Fase Code Blue (Emergency Shutdown):**
-  * Tangan kosong (0 kartu teknik). Tidak bisa reroll (`Cari Ide Lain [R]`).
-  * Teks babak berubah menjadi **"Code Blue"**. Energi dan Joy dikunci di angka 1.
-  * Stres bertambah +1 tiap babak dan diizinkan melampaui batas 10 tanpa memicu GameOver Burnout.
-  * Jika kartu `TEK_37` Revival tidak muncul (50% gagal), pemain hanya bisa memilih aksi darurat *"Spaced Out"* (lewat babak tanpa pemulihan). Kuliah yang terlewat dihitung **BOLOS** (`absenceCount` bertambah).
-- **Kartu Revival (`TEK_37`):**
-  * Biaya 1 Energi. Efek: -6 Stres, -1 Joy, reset seluruh stack Critical, dan langsung **melompati waktu ke babak Pagi pada Cycle berikutnya**!
-- **Ambang Burnout Khusus:** Mahika memiliki ambang ketahanan stres lebih longgar: GameOver Burnout baru terjadi jika Stres $\\ge 10$ selama **5 babak berturut-turut** di luar Code Blue.
+### 5.2 Stack `Critical`, Fase Khusus `Code Blue`, & Kartu `Revival` (`TEK_37`)
+1. **Bonus Istirahat Prima & Penalti Stack `Critical`:**
+   - Apabila Mahika **tidak memiliki stack Critical (0 stack)**, ia mendapatkan **bonus +50% untuk pemulihan Energi** yang didapatkan saat melakukan aksi Istirahat.
+   - Mahika tidak kuat mengalami stres puncak: setiap babak di mana Mahika memiliki **10 Stres (stres penuh)**, ia mendapatkan **+1 stack `Critical`**.
+   - Setiap 1 stack `Critical` mengurangi efektivitas istirahat yang dilakukan Mahika sebesar **-20% berupa pengurangan regenerasi Energi dan Joy** (tidak berpengaruh ke efek pengurangan Stres dari istirahat).
+2. **Fase Khusus `Code Blue` (Saat Mencapai 5 Stack `Critical`):**
+   - Ketika stack `Critical` mencapai **5**, di babak berikutnya Mahika otomatis masuk ke fase **`Code Blue`**:
+     * Selama `Code Blue` terjadi, teks informasi babak di layar (yang biasanya menunjukkan Pagi, Siang, Sore, Malam) berubah menuliskan **"Code Blue"**.
+     * `Code Blue` **mengunci Energi dan Joy Mahika tepat di angka 1** (tidak bisa bertambah dan tidak akan berkurang).
+     * Mahika tidak akan mengeluarkan/menarik kartu apa pun (Hand Size = 0), **KECUALI 50% kemungkinan** untuk mengeluarkan kartu eksklusifnya yaitu **`Revival` (`TEK_37`)**.
+     * Mahika **tidak dapat melakukan Reroll** selama `Code Blue`.
+     * Setiap babak Mahika mengalami `Code Blue`, ia mendapat **+1 Stres tambahan**.
+     * Apabila kartu `Revival` tidak keluar, Mahika hanya dapat melakukan Istirahat. Dengan efek `Critical` yang mencapai 5 (-100% efektivitas), istirahat yang dilakukan Mahika selama `Code Blue` **100% akan memunculkan istirahat khusus `"Spaced Out"`** yang tidak memberikan efek apa-apa.
+     * Kuliah aktif (*Playable In-Cycle*) yang terlewat selama `Code Blue` atau lompatan babak `Revival` tetap dihitung **BOLOS** (`absenceCount` bertambah).
+3. **Override Burnout & Relaksasi Ambang Burnout:**
+   - Di babak reguler, ambang streak Burnout Mahika dilonggarkan dari 3 menjadi **5 babak berturut-turut dengan Stres $\\ge 10$** (agar Mahika dapat mencapai 5 stack `Critical` menuju `Code Blue`).
+   - Selama berada di dalam fase `Code Blue`, efek `Code Blue` **meng-override batas ending Burnout**: Stres akan dan dapat terus bertambah hingga **melebihi 10**, dan Mahika **tidak akan mengalami ending Burnout** selama berada di `Code Blue`.
+   - **KECUALI** setelah Mahika menggunakan kartu `Revival` (yang mengurangi -6 Stres), dan ternyata nilai Stres-nya masih berada di angka $\\ge 10$ (jika masih di atas 10, nilainya tetap dibiarkan di atas 10), maka hitungan streak Burnout kembali ke peraturan normal (**3 babak berturut-turut**) dan mulai berjalan dihitung sebagai babak ke-1 sejak Pagi pasca-Revival.
+4. **Kartu Eksklusif `Revival` (`TEK_37`):**
+   - **Biaya:** 1 Energi | **Dampak:** `-6 Stres`, `-1 Joy` | **Peluang Muncul:** 50% selama `Code Blue`.
+   - **Efek Khusus:** Mengembalikan Mahika ke kondisi normal di cycle berikutnya, menghilangkan/me-reset seluruh stack `Critical` menjadi `0`, dan keluar dari `Code Blue`. Namun menggunakan kartu ini akan **men-skip sisa babak hingga Mahika langsung loncat ke babak Pagi di cycle berikutnya** (di babak apa pun kartu ini dimainkan). Karena biaya 1 Energi memotong 1 Energi yang sedang terkunci saat `Code Blue` ($1 - 1 = 0$), maka saat tiba di babak Pagi cycle berikutnya **Energi Mahika menjadi 0**.
 
 ### 5.3 Matriks Perkuliahan Mahika (24 SKS)
-*Catatan Perubahan Jadwal:* Sesuai instruksi optimasi beban hadir manual, mata kuliah *Keterampilan Klinis & Bedah Minor* dialihkan menjadi sesi naratif *Story-Through (Off-Cycle)* di bangsal rumah sakit. Mahika hanya memiliki 3 mata kuliah hadir langsung (*Playable In-Cycle*), memberikan fleksibilitas ekstra untuk menangani bank tugasnya yang masif (24 tugas).
-
 {make_md_table(course_headers, m.mahika_courses)}
 
 ### 5.4 Matriks 24 Tugas Mahika
@@ -144,69 +208,80 @@ const availableCharacters = isTrainingActive
 
 ## 6. CHR-09 — Rendra (Fakultas Hukum / S1 Ilmu Hukum)
 
-* **Identitas:** S1 Ilmu Hukum | MBTI: ENTP | Total Beban: 21 SKS | Vitalitas Awal: Energi 9 · Joy 6 · Stres 1
-* **Persona:** Mahasiswa hukum karismatik, ahli retorika, berjiwa penjudi akademis yang suka menantang batas regulasi kampus dengan logika hukum yang tajam.
-* **Mekanik Inti:** `The Joker`, `The Devil Himself`, & Sidang Malam `The Court`
-* **Kartu Eksklusif:** `TEK_38` **The Devil Himself** (Ditarik secara misterius via mekanik The Joker).
+* **Identitas:** Fakultas Hukum — S1 Ilmu Hukum | MBTI: ENTP | Total Beban: 21 SKS | Total Tugas: 21 Tugas | Vitalitas Awal: Energi 9 · Joy 6 · Stres 1
+* **Latar Persona & Arketipe:** Mahasiswa hukum cerdas yang gemar mencari jalan pintas dan sensasi risiko tinggi. Percaya diri berlebih menunda tugas hingga detik akhir, dan memiliki ketergantungan taruhan malam. Batas Pemahaman per mata kuliah khusus Rendra dinaikkan menjadi **200 poin** agar selaras dengan syarat Tugas Akhirnya (140 / 140 / 190 Poin).
+* **Mekanik Utama:** `The Joker` & Sidang Malam `The Court`
+* **Kartu Eksklusif:** `TEK_38` **The Devil Himself** | Biaya: **0 Energi (Gratis)** | Narasi: *"The Star, The Sun, The Moon, is I, who conquer The World."*
 
-### 6.1 The Joker & Kartu Misteri
-- **Batas Pemahaman Diperluas:** Pemahaman mata kuliah Rendra dapat mencapai **200 Poin** (karakter lain dibatasi 120 poin).
-- **Kartu Misteri (The Joker):** Setiap kali babak dimulai, terdapat peluang 30% bahwa salah satu kartu di tangan disamarkan menjadi kartu tertutup bertanda tanya (`?`).
-  * Saat kartu dimainkan, terdapat probabilitas 50:50:
-    1. Kartu teknik belajar acak berkekuatan tinggi.
-    2. Kartu terkutuk **`TEK_38` The Devil Himself**.
+### 6.1 Deck Awal, Penyamaran Kartu (`The Joker`), & Akumulasi Stack `Devil`
+1. **Deck Awal Khusus & Batas Pemahaman 200 Poin:**
+   - Saat memulai permainan, Rendra hanya memiliki **5 kartu teknik reguler** dan **1 kartu eksklusifnya (`The Devil Himself` / `TEK_38`)** di dalam deck (total 6 kartu awal).
+   - Kapasitas maksimum Poin Pemahaman per mata kuliah Rendra diperluas hingga **200 Poin** (karakter lain 120 poin).
+2. **Mekanik Kartu Penyamar (`The Devil Himself` / `TEK_38`) di Babak Reguler:**
+   - Dalam babak reguler, Rendra memiliki **30% kesempatan** untuk memunculkan 1 kartu berwujud **`The Devil Himself`** di dalam tangannya.
+   - Kartu yang tampil sebagai `The Devil Himself` tersebut memiliki **kesempatan 50:50**:
+     * **50% sebenarnya adalah sebuah kartu teknik reguler** dari dalam deck milik Rendra yang disamarkan visualnya menjadi `The Devil Himself`.
+     * **50% merupakan kartu `The Devil Himself` yang sebenarnya**.
+   - Tidak ada perbedaan visual yang dapat dilihat langsung oleh pemain: keduanya tampil sebagai `The Devil Himself` dengan deskripsi penuh tanda tanya dan **Biaya 0 Energi (Gratis)** — sehingga ketika kartu teknik disamarkan menjadi Devil, biayanya ikut menjadi gratis (0 Energi) untuk meningkatkan suasana bertaruh!
+   - Apabila kartu tersebut merupakan `The Devil Himself` yang sebenarnya, **1 efek spesifiknya sudah ditentukan sejak awal kartu di-draw** (bukan baru di-roll saat kartu dieksekusi).
+3. **Akumulasi Stack `Devil` & Rumus Pemicu `The Court`:**
+   - Setiap kali Rendra memainkan **kartu teknik biasa** (dan **bukan** kartu eksklusifnya `The Devil Himself`), Rendra mendapatkan **+1 stack `Devil`** (ditampilkan di HUD).
+   - Setiap 1 stack `Devil` memberikan **+1,5% kesempatan** bagi Rendra untuk mendapatkan **`The Court`** di babak **Malam** berikutnya:
+     $$\\text{{Peluang The Court di Babak Malam}} = \\text{{Stack Devil}} \\times 1.5\\%$$
+   - **Guardrail Hari Terakhir:** `The Court` **tidak dapat terjadi** di babak Malam pada hari ke-16 (Cycle 16 / hari terakhir).
+   - **Reset & Pause Stack:** Begitu `The Court` terjadi, stack `Devil` langsung di-reset menjadi `0`. Selain itu, **saat efek buff `Carpe Diem` ataupun debuff `Judgement` sedang berlangsung, stack `Devil` tidak akan bertambah dulu**, dan baru akan kembali mulai bertambah di cycle berikutnya.
 
-### 6.2 Kartu The Devil Himself (`TEK_38`) & Sidang The Court
-- **Efek Seketika:** Biaya 0 Energi. Menambah **+1 Stack Devil**, mengacak 1 efek instan ekstrem dari 3 kategori (Positif, Netral, Negatif seimbang):
-  * Positif: Lonjakan instan +40 Progres atau +25 Pemahaman.
-  * Netral: Tukar posisi nilai Joy dan Energi saat ini.
-  * Negatif: Potongan -3 Pemahaman untuk seluruh mata kuliah aktif (*Playable In-Cycle*), atau +3 Stres mendadak.
-- **Sidang Malam "The Court":**
-  * Terjadi secara probabilistik pada babak Malam berdasarkan akumulasi Stack Devil ($P = \\text{{Stack Devil}} \\times 20\\%$).
-  * Seketika The Court terpicu, stack Devil di-reset ke 0.
-  * Babak Malam digantikan oleh sidang pengadilan nasib: Layar menampilkan 5 Kartu Tarot Keadilan (The Judge, The Advocate, The Verdict, The Appeal, The Sentence).
-  * Pemain wajib memilih **tepat 1 kartu**, yang memberikan efek pengganda nasib masif ($\\times 2$ s.d. $\\times 4$) terhadap seluruh perubahan stat pada babak tersebut.
+### 6.2 Mekanik Babak `The Court`, 7 Varian Tarot, `Carpe Diem`, & `Judgement`
+1. **Aturan Umum Babak `The Court`:**
+   - Ketika terjadi `The Court` di babak Malam, Rendra menarik **5 kartu** yang semuanya memiliki penampilan kartu **`The Devil Himself`**, dan seluruh penjelasan di pop-up deskripsi penuh tanda tanya.
+   - Selama `The Court` berlangsung:
+     * Teks informasi babak di layar berubah menyesuaikan **nama jenis `The Court` yang sedang berlangsung** (misal: *"The Fool"*, *"The High Priestess"*, *"Death"*, dll.).
+     * Rendra **tidak bisa beristirahat** dan tidak bisa Reroll.
+     * Penggunaan kartu menjadi **0 Energi (gratis)**. Pemain wajib memilih dan memainkan **tepat 1 kartu**.
+     * Pengali varian `The Court` ($\\times 2, \\times 3, \\times 4$) melipatgandakan **semua angka efek kartu** yang dimainkan (termasuk penalti buruk!).
+2. **Tujuh (7) Varian `The Court` (Peluang Kemunculan Seimbang 1/7):**
+   - **The Fool:** 4 kartu adalah `The Devil Himself` berefek **Negatif**, dan 1 kartu adalah **Teknik** yang sebenarnya. Kartu apa pun yang Rendra mainkan, efeknya dikali **3x lipat ($\\times 3$)**. Berhasil mendapatkan kartu Teknik memberikan buff **`Carpe Diem`**. Memainkan kartu The Devil memberikan debuff **`Judgement`**.
+   - **The High Priestess:** 3 kartu adalah `The Devil Himself` berefek **Negatif**, 1 kartu The Devil berefek **Positif**, dan 1 kartu adalah **Teknik** yang sebenarnya. Mendapatkan kartu Devil Negatif atau kartu Teknik efeknya dikali **2x lipat ($\\times 2$)**; mendapatkan kartu Devil Positif efeknya dikali **3x lipat ($\\times 3$)**. Mendapatkan kartu Teknik atau kartu Devil Positif mengaktifkan buff **`Carpe Diem`**; mendapatkan kartu Devil Negatif memberikan debuff **`Judgement`**.
+   - **Wheel of Fortune:** 4 kartu adalah `The Devil Himself` **Kosong** (tidak memiliki efek instan apa pun), dan 1 kartu adalah **Teknik** yang sebenarnya. Mendapatkan kartu Teknik yang benar efeknya dikali **4x lipat ($\\times 4$)** dan mengaktifkan **`Carpe Diem`**; mendapatkan kartu kosong The Devil memberikan debuff **`Judgement`**.
+   - **Justice:** 3 kartu adalah **Teknik** yang sebenarnya, dan 2 kartu adalah `The Devil Himself` berefek **Netral**. Memilih kartu mana pun akan secara acak melipatgandakan efeknya antara **1x sampai 4x lipat ($\\times 1$ s.d. $\\times 4$)**. **Tidak memberikan** buff `Carpe Diem` maupun debuff `Judgement`.
+   - **The Hanged Man:** 4 kartu adalah `The Devil Himself` berefek **Netral**, dan 1 kartu adalah **Teknik** yang sebenarnya. Efek kartu dikali **2x lipat ($\\times 2$)**. Mendapatkan kartu Teknik memberikan buff **`Carpe Diem`**. **Tidak ada** debuff `Judgement`.
+   - **The Hermit:** 3 kartu adalah `The Devil Himself` berefek **Positif**, 1 kartu adalah **Teknik** yang sebenarnya, dan 1 kartu adalah The Devil berefek **Negatif**. Semua efek kartu dikali **2x lipat ($\\times 2$)**. Mendapatkan kartu Teknik memberikan **`Carpe Diem`**. Mendapatkan kartu Devil Negatif memberikan **`Judgement`**. Mendapatkan kartu Devil Positif **tidak memberikan buff atau debuff tambahan**.
+   - **Death:** Kelima (5) kartu adalah `The Devil Himself` berefek **Negatif**. Semua efek kartu dikali **2x lipat ($\\times 2$)**, dan memilih yang mana pun **pasti memberikan debuff `Judgement`**.
+3. **Buff `Carpe Diem` (Berlangsung 1 Cycle Penuh di Hari Berikutnya):**
+   - Energi berada di angka **10 dan tidak akan berkurang** selama 1 cycle (*infinite energy*).
+   - Semua efek **peningkatan Joy menjadi $2\\times$ lipat**.
+   - Progres apa pun yang didapatkan, **2 tugas acak lain mendapatkan *splash* +30%**.
+   - Pemahaman apa pun yang didapatkan, **4 mata kuliah lain mendapatkan *splash* +50%**.
+   - **Beban Mental menjadi 0** selama 1 cycle (mengabaikan poin beban dari tugas aktif yang dimiliki).
+   - Stack `Devil` tidak bertambah selama `Carpe Diem` berlangsung.
+4. **Debuff `Judgement` (Berlangsung 1 Cycle Penuh di Hari Berikutnya):**
+   - Di babak Pagi setelah `The Court`, **Energi Rendra langsung menjadi 0**, dan semua efek **regenerasi Energi dipotong -50%**.
+   - Efek **peningkatan Joy dipotong -50%**.
+   - Efek **peningkatan Stres ditambah +100%** ($2\\times$ lipat).
+   - **Pemahaman dan Progres** apa pun yang didapatkan **dipotong -70%**.
+   - Stack `Devil` tidak bertambah selama `Judgement` berlangsung.
 
-### 6.3 Matriks Perkuliahan Rendra (21 SKS)
+### 6.3 Daftar Lengkap 28 Variasi Efek `The Devil Himself` (`TEK_38`)
+Kartu `The Devil Himself` dibagi ke dalam **3 kategori (Positif, Netral, Negatif — masing-masing 33,3%)**. Sebagian efek berlabel **Reguler & The Court** (dapat muncul di Babak Reguler maupun di `The Court`), sedangkan sebagian lain berlabel **Khusus The Court** (hanya dapat muncul saat `The Court`). Peluang masing-masing efek di dalam kategorinya adalah seimbang dan ditentukan sejak kartu di-draw:
+
+{make_md_table(devil_headers, devil_rows)}
+
+### 6.4 Matriks Perkuliahan Rendra (21 SKS)
 {make_md_table(course_headers, m.rendra_courses)}
 
-### 6.4 Matriks 21 Tugas Rendra
+### 6.5 Matriks 21 Tugas Rendra
 {make_md_table(task_headers, m.rendra_tasks)}
 
 ---
 
-## 7. Keputusan Teknis Terkunci (Hasil Interview & Grill-Me)
+## 7. CHR-10 — Rasheed (Fakultas Teknik / S1 Rekayasa Robotika & AI)
 
-Berikut adalah konsensus arsitektur final yang telah disetujui bersama pengguna:
-
-| No | Topik Arsitektur | Keputusan Final Terkunci |
-|---|---|---|
-| **K1** | **Penguncian Karakter Pelatihan** | `CHR-07` s.d. `CHR-12` **wajib dikunci** saat `trainingSessionState.isActive == true`. |
-| **K2** | **Larangan Kartu Eksklusif CHR-10, 11, 12** | Rasheed, Nindya, dan Pia **TIDAK MENGGUNAKAN KARTU EKSKLUSIF**. Mekanik mereka murni modifikasi meja penugasan, siklus waktu, dan modal chapter. |
-| **K3** | **Total Tugas Rasheed & Mahika** | Jumlah tugas maksimal Rasheed dan Mahika **wajib > 21 tugas** (Mahika = 24 Tugas, Rasheed = 26 Tugas). |
-| **K4** | **Total Tugas & Skala Nindya** | Jumlah tugas maksimal Nindya **wajib < 21 tugas** (16 Tugas), dengan rasio tugas **Besar & Tugas Akhir** mendominasi (>60%). |
-| **K5** | **Imunitas Event Kampus Rasheed** | Rasheed **KEBAL** terhadap `EVT_01` (Prompt AI) dan `EVT_04` (War Perpus) karena sistem AI lokal mandirinya. |
-| **K6** | **Mini-Game Sudoku Rasheed** | Memperbaiki Crash AI mengharuskan Rasheed menyelesaikan **1 papan Sudoku 6×6** (blok 3×2, angka 1–6) berfitur **3x Debugger Hint** dan **melewati 1 Cycle penuh (4 babak)**. |
-| **K7** | **Studio Karantina Otomatis Nindya** | Terjadi **otomatis di Cycle terakhir setiap Chapter** (Cycle 4, 8, 12, 16). Tag babak berubah menjadi **"Studio"**. Hari tersebut 100% bebas dari perkuliahan. |
-| **K8** | **Pop-up Wajib Reagen Pia** | Pia meracik reagen di **setiap awal Chapter** (Cycle 1, 5, 9, 13) via pop-up interaktif wajib. Bebas memilih formula yang sama antar-chapter. |
-| **K9** | **Nomenklatur Kimia Pia** | Wajib menggunakan nama **Bahasa Inggris reaksi kimia nyata** (contoh: *Piranha Solution*, *Ziegler-Natta Polymerization*). |
-| **K10** | **Pengurangan Kuliah Manual Mahika** | Mahika dialihkan memiliki 3 matkul *Playable In-Cycle* dan 3 matkul *Story-Through Off-Cycle* untuk meringankan hadir fisik. |
-| **K11** | **Mahika Single TA & Prasyarat Linier** | Mahika memiliki **1 Tugas Akhir Tunggal** yaitu OSCE Komprehensif Kedokteran (`TSK-0824`), dengan sistem prasyarat linier antar-tugas (`prerequisiteTaskIds`). |
-| **K12** | **Rasheed Splash Progress** | Setiap tugas kecil dasar yang selesai menyumbangkan **Splash Progress +10% s.d. +15%** ke Tugas Besar / Tugas Akhir terkait. |
-| **K13** | **Nindya Scale Lock Chapter 1** | Nindya **WAJIB menyelesaikan ke-4 tugas kecil studio dasar** di babak awal sebelum tugas Sedang, Besar, dan TA terbuka di Laci Tugas. |
-| **K14** | **Nindya Dynamic ACC Asistensi** | Peluang ACC Asistensi Dosen dihitung dinamis: $\\text{{Peluang ACC}} = \\min(95\\%, 40\\% + 0.5 \\times \\text{{Pemahaman}})$. Jika ACC, tugas diizinkan dilanjutkan hingga 100% tanpa bonus instan; jika Coret Merah, progres -20% dan Stres +2. |
-| **K15** | **Bhumi Adapt Card Vanishing** | Kartu `TEK_36` Adapt dibatasi 1x pemakaian per cycle; begitu dimainkan, kartu langsung hilang dari tangan untuk sisa babak cycle tersebut. |
-
----
-
-## 8. CHR-10 — Rasheed (Fakultas Teknik / S1 Rekayasa Robotika & AI)
-
-* **Identitas:** S1 Rekayasa Robotika & AI | MBTI: INTP | Total Beban: 24 SKS | Vitalitas Awal: Energi 9 · Joy 4 · Stres 2
-* **Persona:** Mahasiswa teknik jenius perintis sistem otonom. Rasheed merancang sebuah *sub-agent co-pilot bot* lokal yang dapat mengeksekusi tugas-tugas komputasi di latar belakang meja belajarnya.
+* **Identitas:** S1 Rekayasa Robotika & AI | MBTI: INTP | Total Beban: 24 SKS | Total Tugas: 26 Tugas | Vitalitas Awal: Energi 9 · Joy 4 · Stres 2
+* **Persona:** Mahasiswa teknik jenius perintis sistem otonom. Rasheed merancang sebuah *sub-agent co-pilot bot* lokal yang dapat mengeksekusi tugas-tugas komputasi di latar belakang meja belajarnya. Proyek Tugas Akhir robotika cerdasnya mulai muncul pada **Cycle 5 – 8**, namun membutuhkan penyelesaian modul program dasar terlebih dahulu.
 * **Mekanik Inti:** `Autonomous Sub-Agent (Co-Pilot AI) & Crash Debugging Sudoku 6×6`
 * **Status Kartu:** **TANPA KARTU EKSKLUSIF**.
 
-### 8.1 Mekanisme Dual-Task & Splash Progress Linier
+### 7.1 Mekanisme Dual-Task & Splash Progress Linier
 1. **Dua Slot Pengerjaan di Meja:**
    - **Slot 1 (Manual - Rasheed):** Dikerjakan manual oleh Rasheed menggunakan kartu teknik belajar standar.
    - **Slot 2 (Autonomous - AI Co-Pilot):** Ditugaskan ke bot AI untuk berjalan otomatis di latar belakang.
@@ -219,8 +294,8 @@ Berikut adalah konsensus arsitektur final yang telah disetujui bersama pengguna:
 4. **Imunitas Sistem Terhadap Event Tertentu:**
    - Secara kode, Rasheed **kebal terhadap `EVT_01` (Prompt AI Tugas)** dan **`EVT_04` (War Perpus)** karena ia selalu bekerja mandiri dengan kluster komputasi lokal di kosnya.
 
-### 8.2 Degradasi Model, Halusinasi, & Catastrophic Crash
-Setiap babak AI bekerja, risiko entropi bertambah:
+### 7.2 Degradasi Model, Halusinasi, & Catastrophic Crash
+Setiap babak AI bekerja, parameter `driftRisk` bertambah +5%:
 1. **Halusinasi (Prompt Drift - 15% Peluang):** AI menghasilkan keluaran ngawur. Progres tugas mundur **-10 Progres**, dan Rasheed memperoleh **+1 Stres**.
 2. **Macet / Out of Context (10% Peluang):** AI terhenti akibat kegagalan konteks token. Tidak ada progres selama 2 babak ke depan kecuali Rasheed menggunakan aksi *"Refine Prompt"* (biaya 1 Energi).
 3. **Catastrophic Crash (Kerusakan Fatal - 5% Peluang Akumulatif):**
@@ -229,22 +304,22 @@ Setiap babak AI bekerja, risiko entropi bertambah:
    - **Fitur Debugger Hint (3 Kali):** Pemain dibekali tombol *"Minta Bantuan Debugger"* maksimal 3 kali per sesi, yang langsung membocorkan 1 kotak acak dengan angka yang benar.
    - **Sanksi Waktu Ekstrem:** Memperbaiki sistem memakan waktu seharian: **MELOMPATI 1 CYCLE PENUH (4 BABAK)**. Jika ada jadwal kuliah pada cycle tersebut, Rasheed dianggap **BOLOS** (`absenceCount` bertambah).
 
-### 8.3 Matriks Perkuliahan Rasheed (24 SKS)
+### 7.3 Matriks Perkuliahan Rasheed (24 SKS)
 {make_md_table(course_headers, m.rasheed_courses)}
 
-### 8.4 Matriks 26 Tugas Rasheed
+### 7.4 Matriks 26 Tugas Rasheed
 {make_md_table(task_headers, m.rasheed_tasks)}
 
 ---
 
-## 9. CHR-11 — Nindya (Fakultas Teknik Sipil dan Perencanaan / S1 Arsitektur)
+## 8. CHR-11 — Nindya (Fakultas Teknik Sipil dan Perencanaan / S1 Arsitektur)
 
-* **Identitas:** S1 Arsitektur | MBTI: ESTJ | Total Beban: 23 SKS | Vitalitas Awal: Energi 8 · Joy 5 · Stres 3
+* **Identitas:** S1 Arsitektur | MBTI: ESTJ | Total Beban: 23 SKS | Total Tugas: 16 Tugas | Vitalitas Awal: Energi 8 · Joy 5 · Stres 3
 * **Persona:** Mahasiswi arsitektur berdaya tahan studio legendaris. Tangguh, terstruktur, terbiasa dengan asistensi dosen yang keras dan lembaran gambar kalkir A0.
 * **Mekanik Inti:** `Studio Asistensi & Prestressed Mental Resilience`
 * **Status Kartu:** **TANPA KARTU EKSKLUSIF**.
 
-### 9.1 Gerbang Wajib Selesai Tugas Kecil (Scale Lock) & Prestressed Resilience
+### 8.1 Gerbang Wajib Selesai Tugas Kecil (Scale Lock) & Prestressed Resilience
 - **Gerbang Wajib Selesai Tugas Kecil (Scale Lock Chapter 1):**
   * Nindya dibekali 4 tugas kecil studio dasar di awal (`TSK-1101` s.d. `TSK-1104`, Cycle 1–4).
   * Selama masih ada tugas kecil yang berstatus aktif, **SELURUH TUGAS SEDANG, BESAR, DAN TA DI LACI TUGAS BERSTATUS TERKUNCI (gated)**.
@@ -253,9 +328,9 @@ Setiap babak AI bekerja, risiko entropi bertambah:
 - **Daya Dukung Beban Mental:**
   * Beban Mental $\\ge 4$: Seluruh kartu teknik belajar mendapat bonus **+25% Progres Pengerjaan**.
   * Beban Mental $\\ge 6$: Biaya seluruh kartu teknik belajar mendapat diskon **-1 Energi**, dan bonus progres melonjak menjadi **+50% Progres Pengerjaan**!
-  * Risiko Kelelahan Motorik: Jika Stres $\\ge 8$ saat Beban Mental $\\ge 6$, tangan Nindya kram menggambar: kartu di tangan dibatasi hanya **2 kartu per babak** selama 2 babak.
+  * Risiko Kelelahan Motorik (*Drafting Fatigue*): Jika Stres $\\ge 8$ saat Beban Mental $\\ge 6$, tangan Nindya kram menggambar: kartu di tangan dibatasi hanya **2 kartu per babak** selama 2 babak.
 
-### 9.2 Revisi Meja Asistensi Dosen (ACC Dinamis vs Coret Merah)
+### 8.2 Revisi Meja Asistensi Dosen (ACC Dinamis vs Coret Merah)
 - Tugas arsitektur tidak bisa langsung dikumpulkan saat progres menyentuh 100%.
 - Ketika progres tugas mencapai $\\ge 70\\%$, opsi meja berubah menjadi *"Ajukan Asistensi Dosen"*:
   * **Peluang ACC Dinamis Berbasis Pemahaman:**
@@ -264,29 +339,29 @@ Setiap babak AI bekerja, risiko entropi bertambah:
   * **ACC Dosen:** Desain disetujui! Nindya tidak mendapat bonus instan, melainkan tugas **DISETUJUI UNTUK DILANJUTKAN HINGGA 100% PENUH**.
   * **Coret Merah / Revisi Mayor:** Desain ditolak dosen. Progres dipotong mundur **-20%**, dan Nindya mendapat penalti **+2 Stres**.
 
-### 9.3 Studio Karantina Otomatis (Automatic Studio Charrette)
+### 8.3 Studio Karantina Otomatis (Automatic Studio Charrette)
 - **Terjadi Otomatis:** Pada **Cycle terakhir setiap Chapter** (Cycle 4, Cycle 8, Cycle 12, dan Cycle 16), Nindya otomatis memasuki mode karantina studio sepanjang hari (Pagi s.d. Malam).
 - **Indikator UI:** Tag babak di layar berganti menjadi **"Studio"**.
 - **Jadwal Bebas Kuliah:** Seluruh Cycle 4, 8, 12, dan 16 100% bebas dari jadwal kuliah (*zero playable lectures*).
 - **Efek Studio:** Kartu belajar berbiaya 0 Energi dan memberi bonus progres +40%, namun pemain dilarang mengambil aksi istirahat seharian.
 - **Studio Hangover:** Pada Pagi di cycle berikutnya, Nindya mengalami *Studio Hangover* (Energi awal dikunci di 2, Joy berkurang -2).
 
-### 9.4 Matriks Perkuliahan Nindya (23 SKS)
+### 8.4 Matriks Perkuliahan Nindya (23 SKS)
 {make_md_table(course_headers, m.nindya_courses)}
 
-### 9.5 Matriks 16 Tugas Nindya
+### 8.5 Matriks 16 Tugas Nindya
 {make_md_table(task_headers, m.nindya_tasks)}
 
 ---
 
-## 10. CHR-12 — Pia (Fakultas MIPA / S1 Kimia Murni)
+## 9. CHR-12 — Pia (Fakultas MIPA / S1 Kimia Murni)
 
-* **Identitas:** FMIPA (Satu fakultas dengan Sheva) — S1 Kimia Murni | MBTI: ENFP | Total Beban: 24 SKS | Vitalitas Awal: Energi 10 · Joy 5 · Stres 1
+* **Identitas:** FMIPA (Satu fakultas dengan Sheva) — S1 Kimia Murni | MBTI: ENFP | Total Beban: 24 SKS | Total Tugas: 21 Tugas | Vitalitas Awal: Energi 10 · Joy 5 · Stres 1
 * **Persona:** Mahasiswi kimia murni yang ceria dan analitis. Memperlakukan manajemen waktu perkuliahannya seperti stoikiometri reaksi di tabung lab kimia.
 * **Mekanik Inti:** `Trifecta Reagen Kimia Laboratorium (10 Real Chemical Reactions — Invoker System)`
 * **Status Kartu:** **TANPA KARTU EKSKLUSIF**.
 
-### 10.1 Alur Pop-up Reagen di Awal Chapter
+### 9.1 Alur Pop-up Reagen di Awal Chapter
 - Di setiap awal Chapter (Cycle 1, 5, 9, 13), muncul **modal dialog wajib** sebelum babak Pagi dimulai.
 - Pemain meracik formulasi dari 3 botol reagen laboratorium:
   1. `[H⁺]` (Proton Asam Kuat / Kecepatan Progres & Sprint Deadline)
@@ -295,7 +370,7 @@ Setiap babak AI bekerja, risiko entropi bertambah:
 - Reaksi kimia yang terbentuk **langsung aktif selama 1 Chapter penuh (4 Cycle)**.
 - **Bebas Memilih Kombinasi Sama:** Pemain diperbolehkan memilih formula reaksi yang sama di chapter berikutnya tanpa penalti atau restriksi.
 
-### 10.2 Matriks 10 Reaksi Kimia Nyata dalam Bahasa Inggris
+### 9.2 Matriks 10 Reaksi Kimia Nyata dalam Bahasa Inggris
 
 | Formula | Nama Reaksi Kimia Nyata | Efek Positif (Buff Laboratorium) | Efek Negatif (Risiko Reaksi / Debuff) |
 |---|---|---|---|
@@ -310,11 +385,24 @@ Setiap babak AI bekerja, risiko entropi bertambah:
 | **[Cat][Cat][OH⁻]** | **Fractional Crystallization** | Setiap Pemahaman naik, otomatis menambah +10 Progres gratis ke tugas terkait. | Lab tutup malam: Tidak dapat memainkan kartu teknik pada babak Malam. |
 | **[H⁺][OH⁻][Cat]** | **Le Chatelier's Dynamic Equilibrium** | +15% Progres, +15% Pemahaman, dan +1 Cadangan Energi tiap Pagi. | Sensitif: Jika Stres menyentuh angka 8, seluruh buff padam untuk sisa Chapter. |
 
-### 10.3 Matriks Perkuliahan Pia (24 SKS)
+### 9.3 Matriks Perkuliahan Pia (24 SKS)
 {make_md_table(course_headers, m.pia_courses)}
 
-### 10.4 Matriks 21 Tugas Pia
+### 9.4 Matriks 21 Tugas Pia
 {make_md_table(task_headers, m.pia_tasks)}
+
+---
+
+## 10. Kompendium Status Kartu Eksklusif Baru (`CHR-07` s.d. `CHR-12`)
+
+| ID | Nama Kartu | Pemilik | Biaya | Base Stat / Tipe | Efek Khusus & Implementasi Sistem |
+|---|---|---|---|---|---|
+| `TEK_36` | **Adapt** | Bhumi (`CHR-07`) | `0 E` | Gacha Konversi Stres Mandiri (1x/Cycle) | Mengonversi tiap 1 poin Stres mandiri (30% tetap, 25% 1E, 20% 1J, 10% 2E, 5% 0.5J, 5% 3S, 5% Jackpot 6E). Simpan ke `energyReserve`. Tambah 1–5 Burden (+0,75%/stack *Overwhelmed*). *(Membumilah).* |
+| `TEK_37` | **Revival** | Mahika (`CHR-08`) | `1 E` | `-6 Stres`, `-1 Joy` (Pagi Cycle Berikutnya) | Muncul 50% saat *Code Blue*. Keluar dari *Code Blue*, reset *Critical* ke 0, loncat ke Pagi cycle berikutnya dengan Energi = 0 (1E terkunci dikurangi 1E biaya). *(Takdir ada bersamaku).* |
+| `TEK_38` | **The Devil Himself** | Rendra (`CHR-09`) | `0 E` | Peluang 3 Kategori (28 Efek: Reguler & The Court) | Biaya 0 Energi (teknik yang tersamar jadi Devil ikut gratis 0 E). Efek ditentukan saat draw. Tiap teknik biasa +1 stack Devil (+1,5% *The Court* 7 Tarot). *(The Star, The Sun, The Moon, is I, who conquer The World).* |
+| `-` | *Tanpa Kartu Eksklusif* | Rasheed (`CHR-10`) | `-` | Autonomous AI Co-Pilot | Memodifikasi Stage/Desk dengan Slot AI otonom (+8 s.d. +15 progres/babak). Crash diperbaiki lewat 1 papan Sudoku 6×6 berfitur 3x *Hint Debugger* (lewati 1 cycle). Imun `EVT_01` & `EVT_04`. |
+| `-` | *Tanpa Kartu Eksklusif* | Nindya (`CHR-11`) | `-` | Meja Asistensi & Karantina Studio | 16 tugas dominan Besar (*Scale Lock* 4 tugas kecil awal). Beban Mental kritis diskon -1 E & +50% progres. Asistensi dinamis $\\min(95\\%, 40\\% + 0.5 \\times \\text{{Paham}})$. Studio otomatis Cycle 4, 8, 12, 16. |
+| `-` | *Tanpa Kartu Eksklusif* | Pia (`CHR-12`) | `-` | Trifecta Reagen Kimia (Pop-up Awal Chapter) | Pop-up wajib di awal Chapter meracik `[H⁺]`, `[OH⁻]`, `[Cat]` menghasilkan 1 dari 10 reaksi kimia riil bahasa Inggris selama 4 Cycle. |
 
 ---
 
@@ -331,7 +419,7 @@ Setiap babak AI bekerja, risiko entropi bertambah:
 
 ---
 
-*Spesifikasi ini dinyatakan 100% LENGKAP, OTORITATIF, TERKUNCI, dan SIAP DIEKSEKUSI secara bertahap ke dalam basis kode Vite React Jadwal-In!.*
+*Spesifikasi ini dinyatakan 100% LENGKAP, SINGLE SOURCE OF TRUTH, TERKUNCI, dan SIAP DIEKSEKUSI ke dalam basis kode Vite React Jadwal-In!.*
 """
 
 with open('D:/JadwalIn/docs/SPEC_EXPERT_CHARACTERS_CHR07_CHR12.md', 'w', encoding='utf-8') as f:

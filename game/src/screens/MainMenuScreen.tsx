@@ -12,7 +12,7 @@ import { EndingGalleryModal } from '../components/EndingGalleryModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { TeaserVideoWidget } from '../components/TeaserVideoWidget';
+import { TeaserVideoWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -203,6 +203,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [showTeaserModal, setShowTeaserModal] = useState(false);
 
   // State Interaktivitas Maskot Anna
   const [dialogueIndex, setDialogueIndex] = useState(0);
@@ -440,9 +441,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* LAYER 2.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru */}
-      <div className="absolute left-[670px] bottom-8 z-30 pointer-events-auto">
-        <TeaserVideoWidget />
+      {/* LAYER 1.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru (Kiri Atas) */}
+      <div className="absolute left-8 top-7 z-30 pointer-events-auto">
+        <TeaserVideoWidget
+          onOpenModal={() => setShowTeaserModal(true)}
+          isModalOpen={showTeaserModal}
+        />
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -672,6 +676,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         }}
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
+      <TeaserVideoModal isOpen={showTeaserModal} onClose={() => setShowTeaserModal(false)} />
 
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (

@@ -280,6 +280,18 @@ class SoundManager {
     }
   }
 
+  pauseBgm() {
+    if (this.bgmAudio) {
+      this.bgmAudio.pause()
+    }
+  }
+
+  resumeBgm() {
+    if (this.bgmAudio && this.bgmAudio.volume > 0) {
+      this.bgmAudio.play().catch(() => {})
+    }
+  }
+
   updateAmbience(screen: 'menu' | 'game' | 'ending', preset: string, volume: number, isMuted: boolean) {
     if (screen !== 'game') {
       if (this.ambienceAudio) {

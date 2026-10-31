@@ -12,6 +12,7 @@ import { EndingGalleryModal } from '../components/EndingGalleryModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
+import { TeaserVideoWidget } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -172,6 +173,7 @@ const ANNA_DIALOGUES: MascotDialogue[] = [
   { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default' },
   { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa' },
   { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat' },
+  { id: 'teaser-trailer', text: 'Psst! Ada kabar seru, 6 mahasiswa baru bakal segera datang ke kampus! Tonton cuplikannya di papan mading itu ya!', pose: 'semangat' },
   { id: 'colek-gemas', text: 'Eh?! Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget' },
 ];
 
@@ -437,6 +439,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* LAYER 2.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru */}
+      <div className="absolute left-[670px] bottom-8 z-30 pointer-events-auto">
+        <TeaserVideoWidget />
+      </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">

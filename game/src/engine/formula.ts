@@ -1,12 +1,16 @@
 import {
+  BURNOUT_STREAK,
   CYCLES_PER_CHAPTER,
+  MAHIKA_BURNOUT_STREAK,
   MENTAL_BURDEN_BY_SCALE,
   PHASES,
   STAT_MAX,
   STAT_MIN,
   TOTAL_CYCLES,
+  UNDERSTANDING_CAP,
+  UNDERSTANDING_CAP_RENDRA,
 } from '../data/constants'
-import type { ConditionState, Phase, PlayerStats, TaskRunState } from '../data/types'
+import type { CharacterId, ConditionState, Phase, PlayerStats, TaskRunState } from '../data/types'
 
 export const calcSemesterRemainingBabak = (cycle: number, phase: Phase): number => {
   const phaseIdx = PHASES.indexOf(phase)
@@ -186,4 +190,28 @@ export const calcTensionMetrics = (
     vignetteOpacity,
     heartbeatIntervalMs,
   }
+}
+
+export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number => {
+  return characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+}
+
+export const clampCourseUnderstanding = (
+  val: number,
+  characterId?: CharacterId | string
+): number => {
+  return Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
+}
+
+export const getBurnoutStreakThreshold = (characterId?: CharacterId | string): number => {
+  return characterId === 'CHR-08' ? MAHIKA_BURNOUT_STREAK : BURNOUT_STREAK
+}
+
+export const checkBurnoutTrigger = (
+  burnoutStreak: number,
+  characterId?: CharacterId | string,
+  isCodeBlue?: boolean
+): boolean => {
+  if (isCodeBlue) return false
+  return burnoutStreak >= getBurnoutStreakThreshold(characterId)
 }

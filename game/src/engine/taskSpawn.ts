@@ -113,6 +113,8 @@ export const selectRunTaskPool = (
       status: isStarter ? 'ACTIVE' : 'QUEUED',
       spawnRange: t.spawnRange,
       probability: t.probability,
+      prerequisiteTaskIds: t.prerequisiteTaskIds,
+      isAiCompatible: t.isAiCompatible,
     }
   })
 }

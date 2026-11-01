@@ -1,7 +1,7 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, FlaskConical } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -20,6 +20,7 @@ interface MainMenuScreenProps {
   onStartInteractiveTutorial?: () => void;
   onOpenPrototype?: () => void;
   onOpenStoryPrototype?: () => void;
+  onOpenExpertTestRoom?: () => void;
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -120,34 +121,15 @@ const CampusFallingLeaves: React.FC = () => (
 );
 
 // Tipe Pose Aset Anna & Efek Visual Manga Otentik (Tanpa Emoji)
-type AnnaPose =
-  | 'default'
-  | 'menyapa'
-  | 'semangat'
-  | 'kaget'
-  | 'kaget_lucu'
-  | 'menjelaskan'
-  | 'berpikir'
-  | 'marah'
-  | 'marah_serius'
-  | 'malu'
-  | 'ketawa'
-  | 'percaya_diri'
-  | 'ngantuk';
+type AnnaPose = 'default' | 'menyapa' | 'semangat' | 'kaget' | 'kaget_lucu' | 'menjelaskan' | 'berpikir' | 'marah' | 'marah_serius' | 'malu' | 'ketawa' | 'percaya_diri' | 'ngantuk';
 
 const ANNA_SPRITES: Record<AnnaPose, string> = {
-  default: '/assets/char/mascot_anna.webp',
-  menyapa: '/assets/char/mascot_anna_menyapa.webp',
-  semangat: '/assets/char/mascot_anna_semangat.webp',
-  kaget: '/assets/char/mascot_anna_kaget.webp',
-  kaget_lucu: '/assets/char/mascot_anna_kaget_lucu.webp',
-  menjelaskan: '/assets/char/mascot_anna_menjelaskan.webp',
-  berpikir: '/assets/char/mascot_anna_berpikir.webp',
-  marah: '/assets/char/mascot_anna_marah.webp',
-  marah_serius: '/assets/char/mascot_anna_marah_serius.webp',
-  malu: '/assets/char/mascot_anna_malu.webp',
-  ketawa: '/assets/char/mascot_anna_ketawa.webp',
-  percaya_diri: '/assets/char/mascot_anna_percaya_diri.webp',
+  default: '/assets/char/mascot_anna.webp', menyapa: '/assets/char/mascot_anna_menyapa.webp',
+  semangat: '/assets/char/mascot_anna_semangat.webp', kaget: '/assets/char/mascot_anna_kaget.webp',
+  kaget_lucu: '/assets/char/mascot_anna_kaget_lucu.webp', menjelaskan: '/assets/char/mascot_anna_menjelaskan.webp',
+  berpikir: '/assets/char/mascot_anna_berpikir.webp', marah: '/assets/char/mascot_anna_marah.webp',
+  marah_serius: '/assets/char/mascot_anna_marah_serius.webp', malu: '/assets/char/mascot_anna_malu.webp',
+  ketawa: '/assets/char/mascot_anna_ketawa.webp', percaya_diri: '/assets/char/mascot_anna_percaya_diri.webp',
   ngantuk: '/assets/char/mascot_anna_ngantuk.webp',
 };
 
@@ -191,6 +173,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
   onStartInteractiveTutorial,
+  onOpenExpertTestRoom,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
@@ -617,6 +600,25 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               onClick={() => setShowSettings(true)}
             />
           </div>
+
+          {/* BARIS 4: [06] Lab Uji Coba (Ruang Riset 6 Karakter Mahir) */}
+          <MenuActionButton
+            index="06"
+            badgeText="RISET"
+            badgeStyle="bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]"
+            title="LAB UJI COBA"
+            subtitle="Uji 6 Karakter Mahir"
+            icon={<FlaskConical size={20} className="text-[#92400E]" />}
+            cardBg="bg-[#FFFBEB]"
+            hoverBorder="hover:border-[#D97706]"
+            accessory="tape"
+            tapeLabel="SANDBOX"
+            tapeBg="bg-[#FEF3C7]"
+            tapeTextColor="text-[#92400E]"
+            stampText="EXPERT LAB"
+            stampColor="border-[#D97706] text-[#D97706]"
+            onClick={() => onOpenExpertTestRoom?.()}
+          />
 
           {/* CTA Banner: 64 Babak, 16 Hari, 1 Semester! */}
           <div className="flex justify-center items-center pt-2.5">

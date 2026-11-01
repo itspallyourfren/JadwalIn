@@ -15,19 +15,28 @@ export const getTechniqueRarityWeights = (chapter: number = 1): Record<Rarity, n
 
 export const TECHNIQUE_RARITY_WEIGHTS: Record<Rarity, number> = getTechniqueRarityWeights(1)
 
+export const EXCLUSIVE_TECHNIQUE_IDS: readonly TechniqueId[] = [
+  'TEK_23',
+  'TEK_24',
+  'TEK_36',
+  'TEK_37',
+  'TEK_38',
+] as const
+
 export const generateStarterDeck = (
   characterId: CharacterId,
   rng: () => number,
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
-  const pool = allCards.filter((t) => t.id !== 'TEK_23' && t.id !== 'TEK_24')
+  const pool = allCards.filter((t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id))
 
   const chosen: TechniqueId[] = []
   const remaining = [...pool]
   const weights = getTechniqueRarityWeights(1)
+  const targetCount = characterId === 'CHR-09' ? 5 : count
 
-  while (chosen.length < count && remaining.length > 0) {
+  while (chosen.length < targetCount && remaining.length > 0) {
     const totalWeight = remaining.reduce(
       (sum, card) => sum + (weights[card.rarity] ?? 10),
       0
@@ -53,6 +62,11 @@ export const generateStarterDeck = (
     return [...chosen, 'TEK_23']
   }
 
+  // Rendra (CHR-09) gets 5 common starter cards + exclusive TEK_38 (Total 6 cards)
+  if (characterId === 'CHR-09') {
+    return [...chosen, 'TEK_38']
+  }
+
   return chosen
 }
 
@@ -64,7 +78,7 @@ export const generateDraftOptions = (
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
   const pool = allCards.filter(
-    (t) => t.id !== 'TEK_23' && t.id !== 'TEK_24' && !existingDeck.includes(t.id)
+    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && !existingDeck.includes(t.id)
   )
 
   const selected: TechniqueData[] = []

@@ -48,6 +48,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [rosterTab, setRosterTab] = useState<'all' | 'regular' | 'expert'>('all');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeTrainingSession = useGameStore((s) => s.activeTrainingSession);
+  const trainingSessionState = useGameStore((s) => s.trainingSessionState);
   const trainingArchive = useGameStore((s) => s.trainingArchive);
   const setActiveTrainingSession = useGameStore((s) => s.setActiveTrainingSession);
   const restoreRun1Backup = useGameStore((s) => s.restoreRun1Backup);
@@ -58,8 +59,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [restoreError, setRestoreError] = useState('');
 
   const parsedSession = parseTrainingActivationCode(codeInput);
-  const regularRoster = karakterJson as CharacterData[];
-  const characters = parsedSession
+  const isTrainingActive = Boolean(parsedSession || activeTrainingSession || trainingSessionState?.isActive);
+  const regularRoster = (karakterJson as CharacterData[]).slice(0, 6);
+  const characters = isTrainingActive
     ? regularRoster
     : rosterTab === 'regular'
     ? regularRoster
@@ -241,14 +243,13 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             >
               REGULER (6)
             </button>
-            {!parsedSession && (
+            {!isTrainingActive && (
               <button
                 type="button"
                 onClick={() => { if (rosterTab !== 'expert') { soundManager.playSfx('click'); setRosterTab('expert'); setSelectedIdx(0); } }}
                 className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${rosterTab === 'expert' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
               >
-                <span>SEGERA HADIR (6)</span>
-                <Lock size={11} className="text-[#854D0E]" />
+                <span>MAHIR (6)</span>
               </button>
             )}
             <div className="h-0.5 flex-1 bg-[#D4C3A3]/60 rounded-full" />

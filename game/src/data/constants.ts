@@ -59,3 +59,83 @@ export const GRADE_POINT_MAP: Record<Grade, number> = {
 export const GRADE_HIERARCHY: readonly Grade[] = [
   'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'E'
 ] as const
+
+// ============================================================================
+// EXPERT CHARACTERS BALANCING CONSTANTS & THRESHOLDS (CHR-07 .. CHR-12)
+// ============================================================================
+
+// --- CHR-07 Bhumi (Psikologi) ---
+export const BHUMI_ADAPT_BURDEN_MIN = 1
+export const BHUMI_ADAPT_BURDEN_MAX = 5
+export const BHUMI_OVERWHELMED_BURDEN_CHANCE = 0.0075 // +0.75% per burden stack
+export const BHUMI_OVERWHELMED_DURATION_CYCLES = 2
+export const BHUMI_OVERWHELMED_MIN_STRESS = 6
+export const BHUMI_OVERWHELMED_MAX_ENERGY = 4
+export const BHUMI_OVERWHELMED_MAX_JOY = 1
+export const BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER = 0.50 // -50% understanding & progress
+export const BHUMI_CONSCIOUS_STRESS_THRESHOLD = 3 // Stress < 3 (1 or 2)
+export const BHUMI_CONSCIOUS_UNDERSTANDING_BONUS = 0.15 // +15% understanding
+export const BHUMI_SUBCONSCIOUS_EFFECT_BONUS = 0.20 // +20% to all effects
+
+// --- CHR-08 Mahika (Kedokteran) ---
+export const MAHIKA_CRITICAL_MAX_STACKS = 5
+export const MAHIKA_CRITICAL_REST_PENALTY_PER_STACK = 0.20 // -20% energy/joy regen per stack
+export const MAHIKA_PRIME_REST_ENERGY_BONUS = 0.50 // +50% energy regen when criticalStacks === 0
+export const MAHIKA_CODE_BLUE_LOCKED_ENERGY = 1
+export const MAHIKA_CODE_BLUE_LOCKED_JOY = 1
+export const MAHIKA_CODE_BLUE_EXTRA_STRESS_PER_PHASE = 1
+export const MAHIKA_REVIVAL_DRAW_CHANCE = 0.50 // 50% chance to draw Revival during Code Blue
+export const MAHIKA_BURNOUT_STREAK = 5 // Relaxed from 3 to 5 in standard phases
+export const MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK = 0.03 // +3% understanding per task
+export const MAHIKA_VENI_VIDI_VICI_PROGRESS_PER_TASK = 0.04 // +4% progress per task
+export const MAHIKA_TRIAGE_1ST_BONUS = 0.15 // +15% in 1st 1/3 lifespan
+export const MAHIKA_TRIAGE_2ND_BONUS = 0.30 // +30% in 2nd 1/3 lifespan
+export const MAHIKA_TRIAGE_3RD_BONUS = 0.45 // +45% in final 1/3 lifespan
+
+// --- CHR-09 Rendra (Hukum) ---
+export const UNDERSTANDING_CAP_RENDRA = 200 // Expanded from standard 120
+export const RENDRA_DEVIL_DISGUISE_CHANCE = 0.30 // 30% card appears as Devil in hand
+export const RENDRA_DEVIL_REAL_CHANCE = 0.50 // 50:50 real Devil vs disguised technique
+export const RENDRA_COURT_CHANCE_PER_STACK = 0.015 // +1.5% chance per devil stack at Night
+export const RENDRA_COURT_HAND_SIZE = 5
+export const RENDRA_CARPE_DIEM_DURATION_CYCLES = 1
+export const RENDRA_JUDGEMENT_DURATION_CYCLES = 1
+
+// --- CHR-10 Rasheed (Robotika & AI) ---
+export const RASHEED_AI_PROGRESS_MIN = 8
+export const RASHEED_AI_PROGRESS_MAX = 15
+export const RASHEED_AI_SPLASH_MIN = 0.10 // +10% splash
+export const RASHEED_AI_SPLASH_MAX = 0.15 // +15% splash
+export const RASHEED_AI_DRIFT_RISK_PER_PHASE = 5 // +5% per phase
+export const RASHEED_AI_HALLUCINATION_CHANCE = 0.15 // 15%
+export const RASHEED_AI_HALLUCINATION_PROGRESS_LOSS = 10 // -10 progress
+export const RASHEED_AI_HALLUCINATION_STRESS_PENALTY = 1 // +1 stress
+export const RASHEED_AI_OUT_OF_CONTEXT_CHANCE = 0.10 // 10%
+export const RASHEED_AI_OUT_OF_CONTEXT_DURATION_PHASES = 2
+export const RASHEED_AI_CRASH_CHANCE = 0.05 // 5%
+export const RASHEED_SUDOKU_MAX_HINTS = 3
+
+// --- CHR-11 Nindya (Arsitektur) ---
+export const NINDYA_PRESTRESSED_BURDEN_TIER1 = 4 // Burden >= 4: +25% progress
+export const NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS = 0.25
+export const NINDYA_PRESTRESSED_BURDEN_TIER2 = 6 // Burden >= 6: -1 Energy, +50% progress
+export const NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT = 1
+export const NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS = 0.50
+export const NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD = 8
+export const NINDYA_DRAFTING_FATIGUE_HAND_SIZE = 2
+export const NINDYA_DRAFTING_FATIGUE_DURATION_PHASES = 2
+export const NINDYA_ASSISTANCE_PROGRESS_THRESHOLD = 70 // >= 70% progress to request assistance
+export const NINDYA_ASSISTANCE_BASE_ACC = 0.40 // 40% base ACC
+export const NINDYA_ASSISTANCE_MAX_ACC = 0.95 // 95% cap ACC
+export const NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR = 0.005 // 0.5 * Pemahaman
+export const NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY = 0.20 // -20% progress on Coret Merah
+export const NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY = 2 // +2 stress
+export const NINDYA_STUDIO_CYCLES: readonly number[] = [4, 8, 12, 16] as const
+export const NINDYA_STUDIO_PROGRESS_BONUS = 0.40 // +40% progress
+export const NINDYA_STUDIO_HANGOVER_ENERGY = 2
+export const NINDYA_STUDIO_HANGOVER_JOY_PENALTY = 2
+
+// --- CHR-12 Pia (Kimia Murni) ---
+export const PIA_CHAPTER_CYCLES: readonly number[] = [1, 5, 9, 13] as const
+export const PIA_REACTION_DURATION_CYCLES = 4
+

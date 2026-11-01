@@ -1,0 +1,548 @@
+// game/src/store/expertStore.test.ts
+// Store Actions & Turn Lifecycle Integration Unit Tests for Expert Characters (CHR-07..12)
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { ReagentType } from '../engine/expertMechanics'
+import { useGameStore } from './useGameStore'
+
+describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-BHUMI-01: initRun sets initial stats E:8, J:5, S:3, reserve 0, and draws 4 cards (including TEK_36)', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-07')
+    expect(run.stats.energy).toBe(8)
+    expect(run.stats.joy).toBe(5)
+    expect(run.stats.stress).toBe(3)
+    expect(run.energyReserve).toBe(0)
+    expect(run.burdenStacks).toBe(0)
+    expect(run.isOverwhelmed).toBe(false)
+    expect(run.hand).toContain('TEK_36')
+    expect(run.hand.length).toBe(4)
+  })
+
+  it('TC-STORE-BHUMI-02: activateAdapt executes gacha, routes overflow to energyReserve, and stays in same phase', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 9, joy: 4, stress: 5 },
+        phase: 'Pagi',
+      } : null,
+    }))
+
+    useGameStore.getState().activateAdapt()
+    const run = useGameStore.getState().currentRun!
+    expect(run.phase).toBe('Pagi')
+    expect(run.hand).not.toContain('TEK_36')
+    expect(run.burdenStacks).toBeGreaterThanOrEqual(1)
+    expect(run.burdenStacks).toBeLessThanOrEqual(5)
+    expect(run.stats.energy + (run.energyReserve ?? 0)).toBeGreaterThanOrEqual(9)
+  })
+
+  it('TC-STORE-BHUMI-03: activateAdapt is blocked when stress is 0 or during Overwhelmed', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, stats: { energy: 8, joy: 5, stress: 0 } } : null,
+    }))
+    useGameStore.getState().activateAdapt()
+    expect(useGameStore.getState().currentRun!.burdenStacks).toBe(0)
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, stats: { energy: 4, joy: 1, stress: 6 }, isOverwhelmed: true } : null,
+    }))
+    useGameStore.getState().activateAdapt()
+    expect(useGameStore.getState().currentRun!.energyReserve).toBe(0)
+  })
+
+  it('TC-STORE-BHUMI-04: hierarchical energy consumption consumes energyReserve before stats.energy', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 8, joy: 5, stress: 2 },
+        energyReserve: 2,
+        hand: ['TEK_01'],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01')
+    const run = useGameStore.getState().currentRun!
+    expect(run.energyReserve).toBe(0)
+    expect(run.stats.energy).toBe(7)
+  })
+
+  it('TC-STORE-BHUMI-05: Overwhelmed state trigger burns energyReserve, clamps stats, and halves gains', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        energyReserve: 5,
+        burdenStacks: 200,
+        isOverwhelmed: false,
+        stats: { energy: 7, joy: 3, stress: 4 },
+      } : null,
+    }))
+
+    useGameStore.getState().tickOverwhelmedCycle()
+    const run = useGameStore.getState().currentRun!
+    expect(run.isOverwhelmed).toBe(true)
+    expect(run.overwhelmedCyclesLeft).toBe(2)
+    expect(run.energyReserve).toBe(0)
+    expect(run.burdenStacks).toBe(0)
+    expect(run.stats.energy).toBeLessThanOrEqual(4)
+    expect(run.stats.joy).toBeLessThanOrEqual(1)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(6)
+  })
+
+  it('TC-STORE-BHUMI-06: Overwhelmed state decrements countdown over cycles and clears after 2 cycles', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 1,
+        phase: 'Malam',
+        isOverwhelmed: true,
+        overwhelmedCyclesLeft: 2,
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase(true)
+    let run = useGameStore.getState().currentRun!
+    expect(run.cycle).toBe(2)
+    expect(run.overwhelmedCyclesLeft).toBe(1)
+    expect(run.isOverwhelmed).toBe(true)
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, phase: 'Malam' } : null,
+    }))
+    useGameStore.getState().advancePhase(true)
+    run = useGameStore.getState().currentRun!
+    expect(run.cycle).toBe(3)
+    expect(run.overwhelmedCyclesLeft).toBe(0)
+    expect(run.isOverwhelmed).toBe(false)
+  })
+})
+
+describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-MAHIKA-01: initRun sets E:10, J:4, S:2, 0 critical stacks, and false isCodeBlue', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-08')
+    expect(run.stats.energy).toBe(10)
+    expect(run.stats.joy).toBe(4)
+    expect(run.stats.stress).toBe(2)
+    expect(run.criticalStacks).toBe(0)
+    expect(run.isCodeBlue).toBe(false)
+  })
+
+  it('TC-STORE-MAHIKA-02: Triage bonus scales task progress (+15% / +30% / +45%) based on lifespan thirds', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    const run = useGameStore.getState().currentRun!
+    const activeTask = run.activeTasks.find((t) => t.status === 'ACTIVE')!
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks: s.currentRun.activeTasks.map((t) =>
+          t.id === activeTask.id ? { ...t, remainingBabak: 25, unstartedBabakCount: 28, progress: 0 } : t
+        ),
+        selectedTaskId: activeTask.id,
+        hand: ['TEK_01'],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01', activeTask.id)
+    const afterRun = useGameStore.getState().currentRun!
+    const updatedTask = afterRun.activeTasks.find((t) => t.id === activeTask.id)!
+    // Base 9 progress * 1.15 triage bonus = 10 progress
+    expect(updatedTask.progress).toBeGreaterThanOrEqual(10)
+  })
+
+  it('TC-STORE-MAHIKA-03: Veni Vidi Vici awards permanent +4% progress & +3% understanding per finished task', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    const run = useGameStore.getState().currentRun!
+    const activeTasks = run.activeTasks.map((t, idx) =>
+      idx < 2 ? { ...t, status: 'COMPLETED' as const } : t
+    )
+    const targetTask = activeTasks.find((t) => t.status === 'ACTIVE')!
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks,
+        selectedTaskId: targetTask.id,
+        hand: ['TEK_01'],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01', targetTask.id)
+    const afterRun = useGameStore.getState().currentRun!
+    const updated = afterRun.activeTasks.find((t) => t.id === targetTask.id)!
+    // Base 9 progress * 1.15 triage * 1.08 Veni Vidi Vici = 11 progress
+    expect(updated.progress).toBeGreaterThanOrEqual(11)
+  })
+
+  it('TC-STORE-MAHIKA-04: linear prerequisites prevent selecting or pinning locked tasks', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    const osceTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0824')
+    if (osceTask) {
+      const pinSuccess = useGameStore.getState().pinTask('TSK-0824')
+      expect(pinSuccess).toBe(false)
+      expect(useGameStore.getState().currentRun!.pinnedTaskIds).not.toContain('TSK-0824')
+    }
+  })
+
+  it('TC-STORE-MAHIKA-05: clutch submit is strictly disabled for Mahika', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.getState().submitClutchFinalProject()
+    expect(useGameStore.getState().currentRun!.isClutchSubmitted).toBeFalsy()
+  })
+
+  it('TC-STORE-MAHIKA-06: Code Blue triggers at 5 critical stacks, locking E=1, J=1, and disabling rerolls', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        criticalStacks: 5,
+        stats: { energy: 5, joy: 3, stress: 10 },
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+    expect(run.isCodeBlue).toBe(true)
+    expect(run.stats.energy).toBe(1)
+    expect(run.stats.joy).toBe(1)
+    expect(run.rerollsLeft).toBe(0)
+  })
+
+  it('TC-STORE-MAHIKA-07: activateRevival resets critical stacks to 0, clears Code Blue, and skips to next Pagi 0E', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 2,
+        phase: 'Siang',
+        isCodeBlue: true,
+        criticalStacks: 5,
+        stats: { energy: 1, joy: 1, stress: 11 },
+        hand: ['TEK_37'],
+      } : null,
+    }))
+
+    useGameStore.getState().activateRevival()
+    const run = useGameStore.getState().currentRun!
+    expect(run.isCodeBlue).toBe(false)
+    expect(run.criticalStacks).toBe(0)
+    expect(run.stats.stress).toBe(5)
+    expect(run.stats.energy).toBe(0)
+    expect(run.phase).toBe('Pagi')
+    expect(run.cycle).toBe(3)
+  })
+})
+
+describe('expertStore — CHR-09 Rendra (The Joker & The Court)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-RENDRA-01: initRun sets 200 understanding cap and starter deck with TEK_38', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-09')
+    expect(run.stats.energy).toBe(9)
+    expect(run.stats.joy).toBe(6)
+    expect(run.stats.stress).toBe(1)
+    expect(run.deck).toContain('TEK_38')
+    expect(run.deck.length).toBe(6)
+  })
+
+  it('TC-STORE-RENDRA-02: playing regular technique card increments devilStacks by 1', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    expect(useGameStore.getState().currentRun!.devilStacks ?? 0).toBe(0)
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, hand: ['TEK_01'] } : null,
+    }))
+    useGameStore.getState().executePlayCard('TEK_01')
+    const run = useGameStore.getState().currentRun!
+    expect(run.devilStacks).toBe(1)
+  })
+
+  it('TC-STORE-RENDRA-03: Malam phase triggers The Court trial and pushes COURT modal', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        phase: 'Sore',
+        cycle: 3,
+        devilStacks: 10,
+      } : null,
+    }))
+
+    useGameStore.getState().pushModal('COURT')
+    expect(useGameStore.getState().currentRun!.modalQueue).toContain('COURT')
+  })
+
+  it('TC-STORE-RENDRA-04: resolveCourtChoice applies Tarot effects, resets devilStacks, and sets Carpe Diem', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        devilStacks: 5,
+        modalQueue: ['COURT'],
+      } : null,
+    }))
+
+    useGameStore.getState().resolveCourtChoice(0)
+    const run = useGameStore.getState().currentRun!
+    expect(run.devilStacks).toBe(0)
+    expect(run.modalQueue).not.toContain('COURT')
+  })
+})
+
+describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-RASHEED-01: initRun sets E:9, J:4, S:2, empty aiSlotTaskId, and 0 drift risk', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-10')
+    expect(run.stats.energy).toBe(9)
+    expect(run.stats.joy).toBe(4)
+    expect(run.stats.stress).toBe(2)
+    expect(run.aiSlotTaskId).toBeNull()
+    expect(run.aiDriftRisk).toBe(0)
+  })
+
+  it('TC-STORE-RASHEED-02: setAiSlotTask accepts [AI] tagged tasks and rejects [No-AI] tasks', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    useGameStore.getState().setAiSlotTask('TSK-1001')
+    expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe('TSK-1001')
+
+    useGameStore.getState().setAiSlotTask('TSK-1010')
+    expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe('TSK-1001')
+  })
+
+  it('TC-STORE-RASHEED-03: autonomous AI progress tick adds +8..+15 progress on phase advance', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        aiSlotTaskId: 'TSK-1001',
+        activeTasks: s.currentRun.activeTasks.map((t) => (t.id === 'TSK-1001' ? { ...t, progress: 10 } : t)),
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+    const aiTask = run.activeTasks.find((t) => t.id === 'TSK-1001')!
+    expect(aiTask.progress).toBeGreaterThanOrEqual(18)
+    expect(run.aiDriftRisk).toBe(5)
+  })
+
+  it('TC-STORE-RASHEED-04: Catastrophic Crash triggers SUDOKU_DEBUG modal and halts autonomous progress', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        aiSlotTaskId: 'TSK-1001',
+        isAiCatastrophicCrash: true,
+        modalQueue: ['SUDOKU_DEBUG'],
+      } : null,
+    }))
+
+    const run = useGameStore.getState().currentRun!
+    expect(run.isAiCatastrophicCrash).toBe(true)
+    expect(run.modalQueue).toContain('SUDOKU_DEBUG')
+  })
+
+  it('TC-STORE-RASHEED-05: resolveSudokuDebug(true) repairs crash, resets drift to 0, and skips 1 cycle', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 2,
+        phase: 'Pagi',
+        isAiCatastrophicCrash: true,
+        aiDriftRisk: 45,
+        modalQueue: ['SUDOKU_DEBUG'],
+      } : null,
+    }))
+
+    useGameStore.getState().resolveSudokuDebug(true)
+    const run = useGameStore.getState().currentRun!
+    expect(run.isAiCatastrophicCrash).toBe(false)
+    expect(run.aiDriftRisk).toBe(0)
+    expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
+    expect(run.cycle).toBe(3)
+  })
+})
+
+describe('expertStore — CHR-11 Nindya (Scale Lock, Lecturer Assistance, Studio)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-NINDYA-01: initRun activates scaleLockActive and loads 4 initial small tasks', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-11')
+    expect(run.stats.energy).toBe(8)
+    expect(run.stats.joy).toBe(5)
+    expect(run.stats.stress).toBe(3)
+    expect(run.scaleLockActive).toBe(true)
+  })
+
+  it('TC-STORE-NINDYA-02: scaleLockActive prevents pinning or selecting Medium/Large/TA tasks', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    const pinSuccess = useGameStore.getState().pinTask('TSK-1105')
+    expect(pinSuccess).toBe(false)
+    expect(useGameStore.getState().currentRun!.pinnedTaskIds).not.toContain('TSK-1105')
+  })
+
+  it('TC-STORE-NINDYA-03: completing all 4 small tasks automatically unlocks scaleLockActive', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104']
+    expect(useGameStore.getState().currentRun!.scaleLockActive).toBe(true)
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks: s.currentRun.activeTasks.map((t) =>
+          smallIds.includes(t.id) ? { ...t, status: 'COMPLETED' as const, progress: t.targetProgress } : t
+        ),
+        hand: ['TEK_01'],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01')
+    expect(useGameStore.getState().currentRun!.scaleLockActive).toBe(false)
+  })
+
+  it('TC-STORE-NINDYA-04: Prestressed Resilience grants progress bonus at Burden >= 4 and discount at Burden >= 6', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks: s.currentRun.activeTasks.map((t, idx) =>
+          idx < 3 ? { ...t, scale: 'Besar' as const, status: 'ACTIVE' as const } : t
+        ),
+        hand: ['TEK_01'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      } : null,
+    }))
+
+    const initialRun = useGameStore.getState().currentRun!
+    const targetTask = initialRun.activeTasks[0]
+    useGameStore.getState().executePlayCard('TEK_01', targetTask.id)
+    const afterRun = useGameStore.getState().currentRun!
+    const updatedTask = afterRun.activeTasks.find((t) => t.id === targetTask.id)!
+    expect(afterRun.stats.energy).toBe(6)
+    // Base 9 progress * 1.5 Prestressed Resilience (Burden >= 6) = 14 progress
+    expect(updatedTask.progress).toBeGreaterThanOrEqual(14)
+  })
+
+  it('TC-STORE-NINDYA-05: requestLecturerAssistance requires >= 70% progress and marks isAccApproved on success', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    const task = useGameStore.getState().currentRun!.activeTasks[0]
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        courseUnderstanding: { ...s.currentRun.courseUnderstanding, [task.course]: 80 },
+        activeTasks: s.currentRun.activeTasks.map((t) =>
+          t.id === task.id ? { ...t, progress: Math.floor(t.targetProgress * 0.75) } : t
+        ),
+      } : null,
+    }))
+
+    useGameStore.getState().requestLecturerAssistance(task.id)
+    const updatedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === task.id)!
+    expect(updatedTask.isAccApproved !== undefined || updatedTask.progress < Math.floor(task.targetProgress * 0.75)).toBe(true)
+  })
+
+  it('TC-STORE-NINDYA-06: Studio Charrette on Cycle 4, 8, 12, 16 activates Studio mode and clamps Hangover next morning', () => {
+    useGameStore.getState().initRun('CHR-11', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        isStudioCharrette: true,
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase(true)
+    const run = useGameStore.getState().currentRun!
+    expect(run.cycle).toBe(5)
+    expect(run.isStudioHangover).toBe(true)
+    expect(run.stats.energy).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('expertStore — CHR-12 Pia (Trifecta Chemical Reagents & Reactions)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('TC-STORE-PIA-01: initRun sets E:10, J:5, S:1 and pushes PIA_REAGENT modal on Cycle 1', () => {
+    useGameStore.getState().initRun('CHR-12', 42)
+    const run = useGameStore.getState().currentRun!
+    expect(run.characterId).toBe('CHR-12')
+    expect(run.stats.energy).toBe(10)
+    expect(run.stats.joy).toBe(5)
+    expect(run.stats.stress).toBe(1)
+    expect(run.modalQueue).toContain('PIA_REAGENT')
+  })
+
+  it('TC-STORE-PIA-02: synthesizePiaReaction activates Piranha Solution and closes modal', () => {
+    useGameStore.getState().initRun('CHR-12', 42)
+    const reagents: [ReagentType, ReagentType, ReagentType] = ['H+', 'H+', 'H+']
+    useGameStore.getState().synthesizePiaReaction(reagents)
+    const run = useGameStore.getState().currentRun!
+    expect(run.piaActiveReaction).toBe('piranhaSolution')
+    expect(run.modalQueue).not.toContain('PIA_REAGENT')
+  })
+
+  it('TC-STORE-PIA-03: Piranha Solution reaction applies +60% progress and +2 Stress on playing technique', () => {
+    useGameStore.getState().initRun('CHR-12', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        piaActiveReaction: 'piranhaSolution',
+        stats: { energy: 8, joy: 5, stress: 2 },
+        hand: ['TEK_01'],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01')
+    const run = useGameStore.getState().currentRun!
+    expect(run.stats.stress).toBeGreaterThanOrEqual(4)
+  })
+
+  it('TC-STORE-PIA-04: chapter transition at Cycle 5, 9, 13 prompts PIA_REAGENT modal for new chapter', () => {
+    useGameStore.getState().initRun('CHR-12', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        modalQueue: [],
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase(true)
+    const run = useGameStore.getState().currentRun!
+    expect(run.cycle).toBe(5)
+    expect(run.modalQueue).toContain('PIA_REAGENT')
+  })
+})

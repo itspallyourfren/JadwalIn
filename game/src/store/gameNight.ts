@@ -1,7 +1,7 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
 import { APATHY_STREAK, BURNOUT_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
-import { calcDailyTransition, calcMentalBurden, clampStat, getChapter } from '../engine/formula'
+import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 
 export type NightAdvanceResult = {
   nextRun: ActiveRunState
@@ -20,7 +20,7 @@ export const advanceNightTransition = (
   const malamBurnoutStreak = (run.stats.stress >= 10 && !hasPremortem) ? run.burnoutStreak + 1 : 0
   const malamApathyStreak = run.stats.joy === 0 ? run.apathyStreak + 1 : 0
 
-  if (malamBurnoutStreak >= BURNOUT_STREAK) {
+  if (checkBurnoutTrigger(malamBurnoutStreak, run.characterId, run.isCodeBlue)) {
     return {
       nextRun: { ...run, stats: run.stats, burnoutStreak: malamBurnoutStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07' },
       isGameOver: true,

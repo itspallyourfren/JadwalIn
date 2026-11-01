@@ -41,4 +41,5 @@ pnpm-debug.log*
 *.local
 .gemini/
 .tmp/
+.agents/teamwork/
 

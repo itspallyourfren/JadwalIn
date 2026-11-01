@@ -1,6 +1,7 @@
 import { ABSENCE_TOLERANCE, UNDERSTANDING_CAP } from '../data/constants'
 import type { ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
-import { calcSemesterRemainingBabak, clampStat } from '../engine/formula'
+import { calcSemesterRemainingBabak, clampStat, getCourseUnderstandingCap } from '../engine/formula'
+import { isNindyaScaleLocked } from '../engine/expertMechanics'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
 import { checkLectureScheduled } from './gameTurn'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
@@ -131,7 +132,7 @@ export const applyLectureAttendance = (
     const bonusUnd = run.characterId === 'CHR-03' ? 25 : 20
     const nextUnderstanding = {
       ...run.courseUnderstanding,
-      [targetCourse]: Math.min(UNDERSTANDING_CAP, curUnd + bonusUnd),
+      [targetCourse]: Math.min(getCourseUnderstandingCap(run.characterId), curUnd + bonusUnd),
     }
 
     const hasIvyLee = run.phase === 'Pagi' && (run.activeConditions ?? []).some((c) => c.key === 'buff_ivy_lee')
@@ -336,6 +337,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     activeTasks: tasks,
     pinnedTaskIds: nextPinned,
     selectedTaskId: nextSelectedId,
+    scaleLockActive: run.characterId === 'CHR-11' ? isNindyaScaleLocked(tasks) : run.scaleLockActive,
     isClutchSubmitted: run.isClutchSubmitted,
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,
     decisionStartedAt: Date.now(),
@@ -433,7 +435,7 @@ export const applyCampusEventChoice = (
   const nextUnderstanding = { ...run.courseUnderstanding }
   if (targetTask && choice.understanding !== 0) {
     const curUnd = nextUnderstanding[targetTask.course] ?? 0
-    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(UNDERSTANDING_CAP, curUnd + choice.understanding))
+    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(getCourseUnderstandingCap(run.characterId), curUnd + choice.understanding))
   }
 
   const newCondition = parseSpecialStatus(choice.specialStatus, run.cycle)

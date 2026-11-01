@@ -1,9 +1,10 @@
 // src/components/PinnedTasksDocket.tsx - Left Desk Vertical Academic Docket (Pinned Tasks & Dossier Launcher)
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2 } from 'lucide-react';
+import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2, Bot, Cpu, Ruler } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import type { ActiveRunState, TaskId, TaskRunState } from '../data/types';
+import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
 import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
 import { TaskScaleBadge } from './TaskScaleBadge';
@@ -23,18 +24,37 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   onOpenSidebar,
   onTurnInClick,
 }) => {
+  const isRasheed = run.characterId === 'CHR-10';
+  const isNindya = run.characterId === 'CHR-11';
+  const slotCount = isRasheed ? 2 : 3;
+
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
     const t = run.activeTasks.find((task) => task.id === id);
     return t && t.status !== 'DROPPED' && t.status !== 'EXPIRED';
   });
 
-  const pinnedTasks: (TaskRunState | null)[] = [0, 1, 2].map((slotIdx) => {
-    const id = pinnedTaskIds[slotIdx];
-    if (!id) return null;
-    return run.activeTasks.find((t) => t.id === id) ?? null;
-  });
+  // Slot tasks resolution (2 Slots for Rasheed, 3 Slots for others)
+  const slotTasks: (TaskRunState | null)[] = isRasheed
+    ? [
+        pinnedTaskIds[0] ? run.activeTasks.find((t) => t.id === pinnedTaskIds[0]) ?? null : null,
+        run.aiSlotTaskId ? run.activeTasks.find((t) => t.id === run.aiSlotTaskId) ?? null : null,
+      ]
+    : [0, 1, 2].map((slotIdx) => {
+        const id = pinnedTaskIds[slotIdx];
+        if (!id) return null;
+        return run.activeTasks.find((t) => t.id === id) ?? null;
+      });
 
-  const activePinnedCount = pinnedTasks.filter(Boolean).length;
+  const activePinnedCount = slotTasks.filter(Boolean).length;
+
+  const handleUnpinSlot = (slotIdx: number, task: TaskRunState) => {
+    soundManager.playCue('collapse');
+    if (isRasheed && slotIdx === 1) {
+      useGameStore.getState().assignRasheedDocketSlot(2, null);
+    } else {
+      useGameStore.getState().unpinTask(task.id);
+    }
+  };
 
   return (
     <div
@@ -44,17 +64,19 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       {/* Header Docket Papan Tugas */}
       <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
         <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
-          <Pin size={13} className="text-[#B45309]" />
-          <span>Papan Tugas Kuliah</span>
+          {isRasheed ? <Bot size={14} className="text-[#0369A1]" /> : <Pin size={13} className="text-[#B45309]" />}
+          <span>{isRasheed ? 'Papan Tugas & Co-Pilot AI' : 'Papan Tugas Kuliah'}</span>
         </span>
         <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
-          {activePinnedCount}/3 AKTIF
+          {activePinnedCount}/{slotCount} AKTIF
         </span>
       </div>
 
-      {/* 3 Slot Tugas Tersemat (Vertikal) */}
+      {/* Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
       <div id="tutorial-pin-slots" className="flex flex-col gap-2.5">
-        {pinnedTasks.map((task, slotIndex) => {
+        {slotTasks.map((task, slotIndex) => {
+          const isAiSlot = isRasheed && slotIndex === 1;
+
           if (!task) {
             return (
               <motion.button
@@ -63,18 +85,58 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
+                  if (isAiSlot && run.isAiCatastrophicCrash) {
+                    soundManager.playCue('warning');
+                    useGameStore.getState().openSudokuDebug();
+                    return;
+                  }
                   soundManager.playCue('open');
                   onOpenSidebar();
                 }}
-                className="h-[84px] rounded-xl border-2 border-dashed border-[#8C6D53]/40 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] hover:border-[#8C6D53] flex flex-col items-center justify-center gap-1 transition-all cursor-pointer group select-none shadow-xs flat-sheen"
-                title="Klik untuk memilih tugas yang ingin disematkan"
+                className={`rounded-xl border-2 border-dashed p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer group select-none shadow-xs flat-sheen ${
+                  isAiSlot && run.isAiCatastrophicCrash
+                    ? 'h-[92px] border-rose-500 bg-rose-50/80 hover:bg-rose-100 hover:border-rose-600'
+                    : isAiSlot
+                    ? 'h-[92px] border-[#0284C7]/50 bg-[#F0F9FF]/70 hover:bg-[#F0F9FF] hover:border-[#0284C7]'
+                    : 'h-[84px] border-[#8C6D53]/40 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] hover:border-[#8C6D53]'
+                }`}
+                title={
+                  isAiSlot && run.isAiCatastrophicCrash
+                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
+                    : isAiSlot
+                    ? 'Klik untuk menugaskan bot AI menjalankan tugas komputasi [AI]'
+                    : 'Klik untuk memilih tugas yang ingin disematkan'
+                }
               >
-                <div className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
-                  <Pin size={14} className="text-[#8C6D53] group-hover:text-[#B45309] transition-colors" />
-                  <span>+ AMBIL TUGAS [{slotIndex + 1}]</span>
+                <div
+                  className={`flex items-center gap-1.5 text-xs font-black tracking-wider uppercase ${
+                    isAiSlot ? 'text-[#0369A1]' : 'text-[#3D2614]'
+                  }`}
+                >
+                  {isAiSlot ? (
+                    <Cpu size={15} className="text-[#0284C7] group-hover:text-[#0369A1] transition-colors" />
+                  ) : (
+                    <Pin size={14} className="text-[#8C6D53] group-hover:text-[#B45309] transition-colors" />
+                  )}
+                  <span>
+                    {isAiSlot
+                      ? '+ TUGASKAN AI CO-PILOT [SLOT 2]'
+                      : isRasheed
+                      ? '+ AMBIL TUGAS MANUAL [SLOT 1]'
+                      : `+ AMBIL TUGAS [${slotIndex + 1}]`}
+                  </span>
                 </div>
                 <span className="text-[10px] font-bold text-[#7A583A]">
-                  PILIH DARI LACI TUGAS <span className="px-1 py-0.2 bg-[#EADBCE] rounded border border-[#CBB59D] font-black">[TAB]</span>
+                  {isAiSlot ? (
+                    'HANYA MENERIMA TUGAS BERLABEL [AI]'
+                  ) : (
+                    <>
+                      PILIH DARI LACI TUGAS{' '}
+                      <span className="px-1 py-0.2 bg-[#EADBCE] rounded border border-[#CBB59D] font-black">
+                        [TAB]
+                      </span>
+                    </>
+                  )}
                 </span>
               </motion.button>
             );
@@ -99,6 +161,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           );
           const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
           const deadlineInfo = calcTaskDeadlineInfo(task, run.cycle, run.phase);
+          const driftRisk = run.aiDriftRisk ?? 0;
 
           return (
             <motion.div
@@ -107,11 +170,20 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               whileHover={{ scale: isSelected ? 1.015 : 1.01 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => {
+                if (isAiSlot && run.isAiCatastrophicCrash) {
+                  soundManager.playCue('warning');
+                  useGameStore.getState().openSudokuDebug();
+                  return;
+                }
                 soundManager.playCue('select');
                 onSelectTaskId(task.id);
               }}
               className={`rounded-xl p-3 flex flex-col justify-between transition-all duration-150 select-none cursor-pointer relative group border-2 ${
-                isSelected
+                isAiSlot && run.isAiCatastrophicCrash
+                  ? 'bg-rose-50/90 border-rose-500 shadow-sm'
+                  : isAiSlot
+                  ? 'bg-[#F0F9FF] border-[#0284C7] shadow-sm'
+                  : isSelected
                   ? 'bg-[var(--color-paper-white)] border-[#B45309] shadow-md ring-2 ring-[#B45309]/25 translate-x-1'
                   : isReady
                   ? 'bg-emerald-50 border-emerald-600 shadow-xs'
@@ -120,8 +192,23 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
               }`}
             >
-              {/* Sticky Note Penanda Fokus (Menonjol di tepi atas kartu) */}
-              {isSelected && (
+              {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
+              {isAiSlot ? (
+                <div
+                  className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
+                    run.isAiCatastrophicCrash
+                      ? 'bg-rose-100 border-rose-500 text-rose-800'
+                      : 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
+                  }`}
+                >
+                  <Bot size={11} className={run.isAiCatastrophicCrash ? 'text-rose-600' : 'text-[#0284C7]'} />
+                  <span>
+                    {run.isAiCatastrophicCrash
+                      ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
+                      : 'SLOT 2 · AI CO-PILOT (+8~15 PROG/BABAK)'}
+                  </span>
+                </div>
+              ) : isSelected ? (
                 <div
                   className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
                     isReady
@@ -137,10 +224,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <span>
                     {isReady
                       ? 'SIAP DIKUMPULKAN'
+                      : isRasheed
+                      ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
                       : 'SEDANG DIKERJAKAN'}
                   </span>
                 </div>
-              )}
+              ) : null}
 
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
               {isReady && (
@@ -168,10 +257,20 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </motion.button>
               )}
 
-              {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan (Lega & Tidak Terpotong) */}
+              {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan */}
               <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
+                  {task.isAiCompatible && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] text-[9px] font-black">
+                      AI
+                    </span>
+                  )}
+                  {task.isAccApproved && (
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-800 text-[9px] font-black">
+                      ACC
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -191,11 +290,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        soundManager.playCue('collapse');
-                        useGameStore.getState().unpinTask(task.id);
+                        handleUnpinSlot(slotIndex, task);
                       }}
                       className="w-5 h-5 rounded hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
-                      title="Kembalikan ke Laci Tugas"
+                      title={isAiSlot ? 'Hentikan Penugasan AI' : 'Kembalikan ke Laci Tugas'}
                     >
                       <X size={12} className="stroke-[2.5]" />
                     </button>
@@ -211,17 +309,84 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {task.name}
               </h4>
 
+              {/* AI Co-Pilot Telemetry Status Pill (Only for Slot 2) */}
+              {isAiSlot && (
+                <div
+                  onClick={(e) => {
+                    if (run.isAiCatastrophicCrash) {
+                      e.stopPropagation();
+                      soundManager.playCue('warning');
+                      useGameStore.getState().openSudokuDebug();
+                    }
+                  }}
+                  className={`mb-2 p-1.5 rounded-lg border flex items-center justify-between text-[10px] font-bold transition-all ${
+                    run.isAiCatastrophicCrash
+                      ? 'bg-rose-100 border-rose-400 cursor-pointer hover:bg-rose-200 shadow-xs'
+                      : 'bg-[#E0F2FE] border-[#BAE6FD]'
+                  }`}
+                  title={
+                    run.isAiCatastrophicCrash
+                      ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 6×6'
+                      : undefined
+                  }
+                >
+                  <div className="flex items-center gap-1">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        run.isAiCatastrophicCrash
+                          ? 'bg-rose-600 animate-ping'
+                          : driftRisk > 50
+                          ? 'bg-amber-500 animate-pulse'
+                          : 'bg-emerald-600'
+                      }`}
+                    />
+                    <span className={run.isAiCatastrophicCrash ? 'text-rose-900 font-black' : 'text-[#0369A1] font-black'}>
+                      {run.isAiCatastrophicCrash
+                        ? 'CRASH! (SUDOKU)'
+                        : driftRisk > 50
+                        ? 'DRIFT TINGGI'
+                        : 'BOT RUNNING'}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`px-1.5 py-0.2 rounded border text-[9px] font-black ${
+                      run.isAiCatastrophicCrash
+                        ? 'bg-rose-200 text-rose-900 border-rose-400'
+                        : driftRisk < 20
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                        : driftRisk < 50
+                        ? 'bg-amber-100 text-amber-900 border-amber-300'
+                        : 'bg-rose-100 text-rose-900 border-rose-300'
+                    }`}
+                  >
+                    {run.isAiCatastrophicCrash ? 'KLIK UNTUK DEBUG' : `DRIFT: ${driftRisk}%`}
+                  </span>
+                </div>
+              )}
+
               {/* Dual Objectives: Pemahaman Matkul & Progres Tugas */}
               <div className="space-y-1.5">
                 {/* 1. Pemahaman Matkul */}
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
                     <span className="text-[var(--color-ink-muted)] truncate max-w-[170px] flex items-center gap-1">
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
+                        }`}
+                      />
                       <span>Paham {task.course}</span>
                     </span>
-                    <span className={isUnderstandingMet ? 'text-emerald-700 font-black flex items-center gap-0.5' : 'text-[#C2410C] font-black'}>
-                      {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%) {isUnderstandingMet && <CheckCircle2 size={11} className="text-emerald-600 inline" />}
+                    <span
+                      className={
+                        isUnderstandingMet
+                          ? 'text-emerald-700 font-black flex items-center gap-0.5'
+                          : 'text-[#C2410C] font-black'
+                      }
+                    >
+                      {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%)
+                      {isUnderstandingMet && <CheckCircle2 size={11} className="text-emerald-600 inline" />}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
@@ -238,25 +403,52 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 <div className="space-y-0.5">
                   <div className="flex justify-between items-center text-[11px] font-bold leading-none">
                     <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                          progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
+                        }`}
+                      />
                       <span>Progres Pengerjaan</span>
                     </span>
-                    <span className={progressPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}>
+                    <span
+                      className={progressPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}
+                    >
                       {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
-                        progressPercent >= 100
-                          ? 'bg-emerald-600'
-                          : 'bg-[#FF73FE]'
+                        progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
                       }`}
                       style={{ width: `${Math.min(100, progressPercent)}%` }}
                     />
                   </div>
                 </div>
               </div>
+
+              {/* Nindya Asistensi Dosen Action Chip */}
+              {isNindya && progressPercent >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD && !task.isAccApproved && (
+                <div className="mt-2 pt-1.5 border-t border-[#D4C3A3]/60 flex justify-end">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      soundManager.playCue('open');
+                      useGameStore.setState((s) => ({
+                        currentRun: s.currentRun ? { ...s.currentRun, selectedTaskId: task.id } : null,
+                      }));
+                      useGameStore.getState().pushModal('LECTURER_ASSISTANCE');
+                    }}
+                    className="px-2 py-1 rounded bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-[10px] font-black tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
+                    title="Ajukan lembar kalkir ke meja dosen pembimbing"
+                  >
+                    <Ruler size={11} className="text-amber-800" />
+                    <span>ASISTENSI DOSEN [70%+]</span>
+                  </motion.button>
+                </div>
+              )}
             </motion.div>
           );
         })}

@@ -17,7 +17,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Dapat beradaptasi di bawah tekanan yang tinggi. Dapat merubah stres menjadi dorongan energi atau kesenangan selama berkuliah. Dapat melewati batas maksimal energi dan secara otomatis disimpan ke dalam tabungan cadangan.',
     negativeTrait: 'Saat tekanan terlalu besar dan Bhumi semakin terdesak, Bhumi rentan mengalami kelelahan mental mendadak yang menguras habis seluruh tabungan energi cadangannya dan memaksanya beristirahat.',
     description: 'Mahasiswa psikologi reflektif dengan kecerdasan emosional tinggi. Mampu mengelola emosi dan stres menjadi daya dorong kognitif melalui adaptasi mental.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-08',
@@ -34,7 +34,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Seorang genius muda yang terbiasa dengan ritme klinis yang ketat. Sangat cepat dalam mengerjakan tugas-tugas yang terus berdatangan. Semakin banyak tugas yang diselesaikan, semakin cepat pula pengerjaan tugas berikutnya.',
     negativeTrait: 'Di balik kepintarannya, Mahika menyimpan kerentanan jiwa. Dirinya rapuh terhadap tekanan sekecil apapun, memaksanya untuk beristirahat dan mencari pertolongan segera.',
     description: 'Mahasiswi kedokteran berdaya tahan luar biasa tinggi. Mampu memulihkan stamina secara masif lewat rehat klinis, namun rentan mengalami kolaps fisik mendadak jika mengabaikan sinyal lelah.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-09',
@@ -51,7 +51,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Kecerdasannya memahami dokumen hukum jauh di atas rata-rata, terlebih dengan kebiasaannya membalik lembar kartu di waktu malam, meningkatkan naluri ilmiahnya untuk selalu menjadi pemenang.',
     negativeTrait: 'Kebiasaan Rendra untuk bertaruh akan membuatnya sering kali terjebak untuk bermain kotor secara paksa. Membuat dirinya selangkah menghancurkan dirinya sendiri.',
     description: 'Mahasiswa hukum karismatik dan ahli retorika. Mengandalkan celah taktis dan taruhan risiko tinggi di malam hari untuk membalikkan keadaan dalam sekejap.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-10',
@@ -68,7 +68,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Memanfaatkan bot asisten AI otonom untuk mencicil dua tugas di meja secara bersamaan. Menyelesaikan teka-teki logika algoritma melipatgandakan kecepatan belajar dan progres pengerjaan robotika.',
     negativeTrait: 'Memacu daya komputasi berlebihan dapat memicu korsleting sirkuit: file tugas mengalami korupsi data dan kartu teknik berenergi berat terkunci sementara waktu.',
     description: 'Mahasiswa robotika jenius yang mendelegasikan cicilan tugas ke bot asisten AI otonom miliknya. Sangat efisien, namun rentan konslet jika sistem pendinginnya overheat.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-11',
@@ -85,7 +85,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Memiliki ketahanan mental sekuat baja. Semakin padat tumpukan tugas, semakin fokus dan tajam kemampuannya, meningkatkan efisiensi energi. Berdiam diri di studio setiap beberapa waktu sekali untuk menyelesaikan tugasnya yang menumpuk.',
     negativeTrait: 'Setiap tugas besar milik Nindya perlu melalui asistensi, membuatnya berdiri di antara keberhasilan dan kegagalan.',
     description: 'Calon arsitek tangguh dengan ketahanan kompresi tinggi. Semakin berat tumpukan tugas di mejanya, semakin solid performa belajarnya, asalkan struktur mentalnya tidak retak.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-12',
@@ -102,6 +102,6 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Meracik kombinasi tiga reagen kimia (asam, basa, katalis) untuk menciptakan reaksi yang meningkatkan kemampuannya tanpa batas.',
     negativeTrait: 'Setiap reaksi menuntut imbalan yang setara.',
     description: 'Mahasiswi kimia ceria yang memandang meja belajar laksana laboratorium eksperimen. Gemar mencampur reagen reaktif untuk menciptakan reaksi belajar eksplosif.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
 ]

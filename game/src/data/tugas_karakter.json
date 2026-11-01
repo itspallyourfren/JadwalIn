@@ -2014,5 +2014,2107 @@
       "maxCycle": 12
     },
     "probability": "Pool TA (Kecil)"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0701",
+    "name": "Refleksi Wawancara Konseling Suportif",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0702",
+    "name": "Analisis Kasus Gangguan Kecemasan Umum",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0703",
+    "name": "Panduan Pertolongan Pertama Psikologis",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 4,
+    "id": "TSK-0704",
+    "name": "Penyusunan Aitem Skala Regulasi Emosi",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 4,
+    "id": "TSK-0705",
+    "name": "Uji Validitas & Reliabilitas Alpha",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 4,
+    "id": "TSK-0706",
+    "name": "Analisis Diskriminasi Aitem Karakteristik",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 4,
+    "id": "TSK-0707",
+    "name": "Eksperimen Persepsi Visual Stroop Effect",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 4,
+    "id": "TSK-0708",
+    "name": "Makalah Arsitektur Memori Kerja",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 4,
+    "id": "TSK-0709",
+    "name": "Review Jurnal Neuroplastisitas Otak",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Modifikasi Perilaku & CBT",
+    "sks": 3,
+    "id": "TSK-0710",
+    "name": "Lembar Pemantauan Pikiran Negatif",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Modifikasi Perilaku & CBT",
+    "sks": 3,
+    "id": "TSK-0711",
+    "name": "Modul Intervensi Desensitisasi Sistematis",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Modifikasi Perilaku & CBT",
+    "sks": 3,
+    "id": "TSK-0712",
+    "name": "Laporan Pembiasaan Operan Belajar",
+    "scale": "Besar",
+    "targetUnderstanding": 60,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Sosial Eksperimen",
+    "sks": 4,
+    "id": "TSK-0713",
+    "name": "Eksperimen Lapangan Konformitas",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Sosial Eksperimen",
+    "sks": 4,
+    "id": "TSK-0714",
+    "name": "Laporan Bystander Effect di Kampus",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Kode Etik Psikologi",
+    "sks": 3,
+    "id": "TSK-0715",
+    "name": "Dilema Etika Kerahasiaan Klien",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Kode Etik Psikologi",
+    "sks": 3,
+    "id": "TSK-0716",
+    "name": "Komparasi Informed Consent Riset Digital",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0717",
+    "name": "Komparasi Humanistik vs Eksistensial",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 90,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 4,
+    "id": "TSK-0718",
+    "name": "Standarisasi Norma Tes Bakat Minat",
+    "scale": "Besar",
+    "targetUnderstanding": 70,
+    "targetProgress": 95,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0719",
+    "name": "Laporan Asesmen Kasus Nyata (Standar)",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Pasti)"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 4,
+    "id": "TSK-0720",
+    "name": "Alat Ukur Skala Regulasi Akademik",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 110,
+    "targetProgress": 125,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Sedang)"
+  },
+  {
+    "characterId": "CHR-07",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-0721",
+    "name": "Skripsi: CBT Penurunan Burnout",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 120,
+    "targetProgress": 150,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Kecil)"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Anatomi & Fisiologi Lanjut",
+    "sks": 4,
+    "id": "TSK-0801",
+    "name": "Hapalan Nervus Kranialis & Kadav",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Anatomi & Fisiologi Lanjut",
+    "sks": 4,
+    "id": "TSK-0802",
+    "name": "Laporan Diseksi Sistem Jantung",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Anatomi & Fisiologi Lanjut",
+    "sks": 4,
+    "id": "TSK-0803",
+    "name": "Jalur Neuromuskular Ekstremitas",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Patologi Klinik & Parasitologi",
+    "sks": 4,
+    "id": "TSK-0804",
+    "name": "Identifikasi Sediaan Darah Tepi",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Patologi Klinik & Parasitologi",
+    "sks": 4,
+    "id": "TSK-0805",
+    "name": "Kimia Darah & Elektrolit Pasien Syok",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Patologi Klinik & Parasitologi",
+    "sks": 4,
+    "id": "TSK-0806",
+    "name": "Siklus Hidup Vektor Plasmodium",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Farmakologi Medis & Terapi Obat",
+    "sks": 4,
+    "id": "TSK-0807",
+    "name": "Kalkulasi Dosis Terapi Pediatrik",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Farmakologi Medis & Terapi Obat",
+    "sks": 4,
+    "id": "TSK-0808",
+    "name": "Mekanisme Kerja Antibiotik Beta-Laktam",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Farmakologi Medis & Terapi Obat",
+    "sks": 4,
+    "id": "TSK-0809",
+    "name": "Studi Interaksi Obat Antihipertensi",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0810",
+    "name": "Pemasangan Kateter & Jalur Infus",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0811",
+    "name": "Jahit Luka Interrupted Suture",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0812",
+    "name": "Portofolio Resusitasi Jantung Paru",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Bioetika Humaniora Kedokteran",
+    "sks": 4,
+    "id": "TSK-0813",
+    "name": "Dilema Etik Do Not Resuscitate",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Bioetika Humaniora Kedokteran",
+    "sks": 4,
+    "id": "TSK-0814",
+    "name": "Empati Dokter-Pasien di Ruang Darurat",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "sks": 4,
+    "id": "TSK-0815",
+    "name": "Penyelidikan KLB Demam Berdarah",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "sks": 4,
+    "id": "TSK-0816",
+    "name": "Skrining Sindrom Metabolik Puskesmas",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Anatomi & Fisiologi Lanjut",
+    "sks": 4,
+    "id": "TSK-0817",
+    "name": "Kasus Polineuropati Degeneratif",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Farmakologi Medis & Terapi Obat",
+    "sks": 4,
+    "id": "TSK-0818",
+    "name": "Panduan Terapi Onkologi Molekuler",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 110,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "sks": 4,
+    "id": "TSK-0819",
+    "name": "Audit Rekam Medis Infeksi Nosokomial ICU",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0820",
+    "name": "Protokol Penanganan Syok Anafilaksis",
+    "scale": "Besar",
+    "targetUnderstanding": 70,
+    "targetProgress": 105,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0821",
+    "name": "Manajemen Trauma Tumpul Abdomen",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Kecil"
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0822",
+    "name": "Portofolio Stase Bedah & Rawat Inap",
+    "scale": "Besar",
+    "targetUnderstanding": 80,
+    "targetProgress": 125,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Sedang",
+    "prerequisiteTaskIds": [
+      "TSK-0821"
+    ]
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Patologi Klinik & Parasitologi",
+    "sks": 4,
+    "id": "TSK-0823",
+    "name": "Audit Penyakit Tropis & Resistensi Multidrug",
+    "scale": "Besar",
+    "targetUnderstanding": 85,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil",
+    "prerequisiteTaskIds": [
+      "TSK-0806",
+      "TSK-0808"
+    ]
+  },
+  {
+    "characterId": "CHR-08",
+    "course": "Keterampilan Klinis & Bedah Minor",
+    "sks": 4,
+    "id": "TSK-0824",
+    "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 120,
+    "targetProgress": 260,
+    "cycleRangeText": "Cycle 9 - 16",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 16
+    },
+    "probability": "Pasti (Tunggal)",
+    "prerequisiteTaskIds": [
+      "TSK-0812",
+      "TSK-0820",
+      "TSK-0822"
+    ]
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0901",
+    "name": "Resume BAP Saksi Pidana",
+    "scale": "Kecil",
+    "targetUnderstanding": 30,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0902",
+    "name": "Surat Dakwaan Alternatif Pidana",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0903",
+    "name": "Eksepsi Kewenangan Mengadili",
+    "scale": "Kecil",
+    "targetUnderstanding": 35,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Perikatan & Kontrak Bisnis",
+    "sks": 4,
+    "id": "TSK-0904",
+    "name": "Klausul Baku Kontrak Digital",
+    "scale": "Kecil",
+    "targetUnderstanding": 35,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Perikatan & Kontrak Bisnis",
+    "sks": 4,
+    "id": "TSK-0905",
+    "name": "Audit Wanprestasi Pengadaan",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Perikatan & Kontrak Bisnis",
+    "sks": 4,
+    "id": "TSK-0906",
+    "name": "Perjanjian Kerahasiaan (NDA)",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Tata Negara & Konstitusi",
+    "sks": 4,
+    "id": "TSK-0907",
+    "name": "Anotasi Putusan MK Uji Materi",
+    "scale": "Kecil",
+    "targetUnderstanding": 40,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Tata Negara & Konstitusi",
+    "sks": 4,
+    "id": "TSK-0908",
+    "name": "Makalah Sengketa Lembaga Negara",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Tata Negara & Konstitusi",
+    "sks": 4,
+    "id": "TSK-0909",
+    "name": "Komparasi Sistem Pemilu Terbuka",
+    "scale": "Kecil",
+    "targetUnderstanding": 35,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Praktik Peradilan Semu (Moot Court)",
+    "sks": 3,
+    "id": "TSK-0910",
+    "name": "Pledoi Pembelaan Sidang Semu",
+    "scale": "Kecil",
+    "targetUnderstanding": 35,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Praktik Peradilan Semu (Moot Court)",
+    "sks": 3,
+    "id": "TSK-0911",
+    "name": "Simulasi Pemeriksaan Silang",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Praktik Peradilan Semu (Moot Court)",
+    "sks": 3,
+    "id": "TSK-0912",
+    "name": "Putusan Hakim Vonnis Lengkap",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Filsafat Hukum & Logika Yuridis",
+    "sks": 3,
+    "id": "TSK-0913",
+    "name": "Keadilan Distributif John Rawls",
+    "scale": "Kecil",
+    "targetUnderstanding": 45,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Filsafat Hukum & Logika Yuridis",
+    "sks": 3,
+    "id": "TSK-0914",
+    "name": "Kritik Positivisme Hans Kelsen",
+    "scale": "Sedang",
+    "targetUnderstanding": 55,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Kekayaan Intelektual",
+    "sks": 3,
+    "id": "TSK-0915",
+    "name": "Pendaftaran Merek Dagang UKM",
+    "scale": "Kecil",
+    "targetUnderstanding": 55,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Kekayaan Intelektual",
+    "sks": 3,
+    "id": "TSK-0916",
+    "name": "Hak Cipta Karya Seni Berbasis AI",
+    "scale": "Sedang",
+    "targetUnderstanding": 60,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0917",
+    "name": "Peninjauan Kembali Novum Baru",
+    "scale": "Besar",
+    "targetUnderstanding": 85,
+    "targetProgress": 90,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Perikatan & Kontrak Bisnis",
+    "sks": 4,
+    "id": "TSK-0918",
+    "name": "Restrukturisasi Utang & Kepailitan",
+    "scale": "Besar",
+    "targetUnderstanding": 90,
+    "targetProgress": 95,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0919",
+    "name": "Berkas Memori Banding Tipikor",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 140,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Pasti)"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Perikatan & Kontrak Bisnis",
+    "sks": 4,
+    "id": "TSK-0920",
+    "name": "Legal Opinion Akuisisi Korporasi",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 140,
+    "targetProgress": 125,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Sedang)"
+  },
+  {
+    "characterId": "CHR-09",
+    "course": "Hukum Acara Pidana & Perdata",
+    "sks": 4,
+    "id": "TSK-0921",
+    "name": "Skripsi: Regulasi Digital Assets",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 190,
+    "targetProgress": 150,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Kecil)"
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-1001",
+    "name": "Pipeline Preprocessing Dataset Citra [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-1002",
+    "name": "Fine-Tuning Model ResNet Transfer Learning [AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-1003",
+    "name": "Analisis Matriks Konfusi & F1-Score [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1004",
+    "name": "Simulasi Gerak Invers Kinematika Robot [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1005",
+    "name": "Kalibrasi Odometri Sensor Fusion Kalman Filter [AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1006",
+    "name": "Implementasi Path Planning Algoritma A* [AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 4,
+    "id": "TSK-1007",
+    "name": "Segmentasi Objek Realtime YOLOv8 [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 4,
+    "id": "TSK-1008",
+    "name": "Estimasi Kedalaman Stereo Vision [AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 4,
+    "id": "TSK-1009",
+    "name": "Optimasi Edge Inference Model Quantization [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Sistem Tertanam & IoT Cerdas",
+    "sks": 4,
+    "id": "TSK-1010",
+    "name": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Sistem Tertanam & IoT Cerdas",
+    "sks": 4,
+    "id": "TSK-1011",
+    "name": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Sistem Tertanam & IoT Cerdas",
+    "sks": 4,
+    "id": "TSK-1012",
+    "name": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 110,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Sistem Tertanam & IoT Cerdas",
+    "sks": 4,
+    "id": "TSK-1013",
+    "name": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Pemrosesan Bahasa Alami (NLP) Lanjut",
+    "sks": 4,
+    "id": "TSK-1014",
+    "name": "Tokenisasi & Embedding Transformer Model [AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Etika Komputasi & Keamanan AI",
+    "sks": 4,
+    "id": "TSK-1015",
+    "name": "Audit Bias Algoritmik Model AI [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Etika Komputasi & Keamanan AI",
+    "sks": 4,
+    "id": "TSK-1016",
+    "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1017",
+    "name": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-1018",
+    "name": "Deploy Sistem Telemetri Swarm Robotics [AI]",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 125,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-1019",
+    "name": "Eksperimen Reinforcement Learning Navigasi [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 4 - 7",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 7
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 4,
+    "id": "TSK-1020",
+    "name": "Benchmark Latensi Model AI Tertanam [AI]",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Sedang",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Sistem Tertanam & IoT Cerdas",
+    "sks": 4,
+    "id": "TSK-1021",
+    "name": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 7 - 10",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1022",
+    "name": "Platform Robot Patroli Gudang Otonom [No-AI]",
+    "scale": "Besar",
+    "targetUnderstanding": 70,
+    "targetProgress": 120,
+    "cycleRangeText": "Cycle 8 - 11",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 11
+    },
+    "probability": "Kecil",
+    "isAiCompatible": false
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Pemrosesan Bahasa Alami (NLP) Lanjut",
+    "sks": 4,
+    "id": "TSK-1023",
+    "name": "Arsitektur Agen Multi-Modal LLM Robotik [AI]",
+    "scale": "Besar",
+    "targetUnderstanding": 80,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 9 - 12",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 12
+    },
+    "probability": "Kecil",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1024",
+    "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 180,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Pasti)",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1025",
+    "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 110,
+    "targetProgress": 210,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Sedang)",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-10",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-1026",
+    "name": "Skripsi: Deep Reinforcement Learning Robotika",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 120,
+    "targetProgress": 260,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pool TA (Kecil)",
+    "isAiCompatible": true
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1101",
+    "name": "Studi Tipologi Ruang Komunal Hunian [Syarat Babak Awal]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "sks": 4,
+    "id": "TSK-1102",
+    "name": "Analisis Tapak & Mikroklimat Tropis [Syarat Babak Awal]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-1103",
+    "name": "Detail Sambungan Baja & Fasad Kaca [Syarat Babak Awal]",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Teknologi Bahan & Detail Arsitektur",
+    "sks": 4,
+    "id": "TSK-1104",
+    "name": "Kajian Pencahayaan Alami & Shading Fasad [Syarat Babak Awal]",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1105",
+    "name": "Transformasi Konsep Massa & Gubahan Bentuk",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "sks": 4,
+    "id": "TSK-1106",
+    "name": "Modelling Komputasional Energi Bangunan",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1107",
+    "name": "Rancangan Denah & Tata Ruang Fasilitas Publik",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 5 - 8",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-1108",
+    "name": "Maket Fasad & Struktur Cangkang Bentang Lebar",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 110,
+    "cycleRangeText": "Cycle 6 - 9",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Teknologi Bahan & Detail Arsitektur",
+    "sks": 4,
+    "id": "TSK-1109",
+    "name": "Detail Engineering Design (DED) Gedung 5 Lantai",
+    "scale": "Besar",
+    "targetUnderstanding": 70,
+    "targetProgress": 120,
+    "cycleRangeText": "Cycle 7 - 10",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1110",
+    "name": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 8 - 11",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-1111",
+    "name": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 7 - 10",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Teori & Kritik Arsitektur Kontemporer",
+    "sks": 4,
+    "id": "TSK-1112",
+    "name": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
+    "scale": "Besar",
+    "targetUnderstanding": 80,
+    "targetProgress": 135,
+    "cycleRangeText": "Cycle 9 - 12",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 12
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Kode Etik Arsitek & Manajemen Properti",
+    "sks": 3,
+    "id": "TSK-1113",
+    "name": "Portofolio Komprehensif Studio Sayembara Arsitektur",
+    "scale": "Besar",
+    "targetUnderstanding": 85,
+    "targetProgress": 140,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1114",
+    "name": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 220,
+    "cycleRangeText": "Cycle 9 - 16",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Pasti)"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1115",
+    "name": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 110,
+    "targetProgress": 250,
+    "cycleRangeText": "Cycle 9 - 16",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Sedang)"
+  },
+  {
+    "characterId": "CHR-11",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-1116",
+    "name": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 120,
+    "targetProgress": 290,
+    "cycleRangeText": "Cycle 9 - 16",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Kecil)"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Analitik Spektroskopi & Kromatografi",
+    "sks": 4,
+    "id": "TSK-1201",
+    "name": "Determinasi Spektrofotometri UV-Vis Logam Berat",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Anorganik & Struktur Kristal",
+    "sks": 4,
+    "id": "TSK-1202",
+    "name": "Sintesis Senyawa Kompleks Koordinasi Kobalt",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Analitik Spektroskopi & Kromatografi",
+    "sks": 4,
+    "id": "TSK-1203",
+    "name": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Fisika & Termodinamika Larutan",
+    "sks": 4,
+    "id": "TSK-1204",
+    "name": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "sks": 4,
+    "id": "TSK-1205",
+    "name": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Analitik Spektroskopi & Kromatografi",
+    "sks": 4,
+    "id": "TSK-1206",
+    "name": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Fisika & Termodinamika Larutan",
+    "sks": 4,
+    "id": "TSK-1207",
+    "name": "Analisis Kalorimetri Bom Entalpi Pembakaran",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Fisika & Termodinamika Larutan",
+    "sks": 4,
+    "id": "TSK-1208",
+    "name": "Pemodelan Komputasional Kimia Kuantum DFT",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Analitik Spektroskopi & Kromatografi",
+    "sks": 4,
+    "id": "TSK-1209",
+    "name": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Biokimia Struktur & Kinetika Enzim",
+    "sks": 4,
+    "id": "TSK-1210",
+    "name": "Analisis Kinetika Enzim Model Michaelis-Menten",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Biokimia Struktur & Kinetika Enzim",
+    "sks": 4,
+    "id": "TSK-1211",
+    "name": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "sks": 4,
+    "id": "TSK-1212",
+    "name": "Sintesis Senyawa Turunan Kalkon Ramah Lingkungan",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 90,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Anorganik & Struktur Kristal",
+    "sks": 4,
+    "id": "TSK-1213",
+    "name": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Analitik Spektroskopi & Kromatografi",
+    "sks": 4,
+    "id": "TSK-1214",
+    "name": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Metodologi Riset Kimia & Keselamatan Lab B3",
+    "sks": 4,
+    "id": "TSK-1215",
+    "name": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Anorganik & Struktur Kristal",
+    "sks": 4,
+    "id": "TSK-1216",
+    "name": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Fisika & Termodinamika Larutan",
+    "sks": 4,
+    "id": "TSK-1217",
+    "name": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 90,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Metodologi Riset Kimia & Keselamatan Lab B3",
+    "sks": 4,
+    "id": "TSK-1218",
+    "name": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "sks": 4,
+    "id": "TSK-1219",
+    "name": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Pasti)"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "sks": 4,
+    "id": "TSK-1220",
+    "name": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 110,
+    "targetProgress": 125,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Sedang)"
+  },
+  {
+    "characterId": "CHR-12",
+    "course": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "sks": 4,
+    "id": "TSK-1221",
+    "name": "Skripsi: Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 120,
+    "targetProgress": 150,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Kecil)"
   }
 ]

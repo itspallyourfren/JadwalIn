@@ -495,7 +495,15 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     </h3>
                     <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
                       {hasActiveRun
-                        ? `Semester Hari Ke-${currentRun.cycle} · Babak ${currentRun.phase.toUpperCase()}`
+                        ? `Semester Hari Ke-${currentRun.cycle} · Babak ${
+                            currentRun.characterId === 'CHR-09' && (currentRun.isTheCourt || currentRun.courtCards)
+                              ? (currentRun.courtVariant?.replace(/_/g, ' ').toUpperCase() ?? 'THE COURT')
+                              : currentRun.characterId === 'CHR-08' && currentRun.isCodeBlue
+                              ? 'CODE BLUE'
+                              : currentRun.characterId === 'CHR-11' && currentRun.isStudioCharrette
+                              ? 'STUDIO CHARRETTE'
+                              : currentRun.phase.toUpperCase()
+                          }`
                         : 'Pilih Mahasiswa & Tempur di Meja Belajar'}
                     </p>
                   </div>

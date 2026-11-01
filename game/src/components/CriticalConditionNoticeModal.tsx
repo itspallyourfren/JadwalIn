@@ -249,7 +249,15 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
                       {config.badgeText}
                     </span>
                     <span className="text-xs text-[#7A583A] font-bold">
-                      Cycle {run.cycle} · {run.phase}
+                      Cycle {run.cycle} · {
+                        run.characterId === 'CHR-09' && (run.isTheCourt || run.courtCards)
+                          ? (run.courtVariant?.replace(/_/g, ' ') ?? 'The Court')
+                          : run.characterId === 'CHR-08' && run.isCodeBlue
+                          ? 'Code Blue'
+                          : run.characterId === 'CHR-11' && run.isStudioCharrette
+                          ? 'Studio Charrette'
+                          : run.phase
+                      }
                     </span>
                   </div>
                   <h2 className="text-lg sm:text-xl font-black text-[#3D2614] tracking-wide mt-0.5 uppercase">

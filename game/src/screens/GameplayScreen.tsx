@@ -18,19 +18,20 @@ import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
-import type { TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
+import type { ActiveRunState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 
-export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void }> = ({
+export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
   onQuit,
   onStartNewRun,
+  run: propRun,
 }) => {
-  const currentRun = useGameStore((s) => s.currentRun);
-  const lastRunRef = useRef(currentRun);
-  if (currentRun) lastRunRef.current = currentRun;
-  const run = currentRun ?? lastRunRef.current;
+  const storeRun = useGameStore((s) => s.currentRun);
+  const lastRunRef = useRef(storeRun);
+  if (storeRun) lastRunRef.current = storeRun;
+  const run = propRun ?? storeRun ?? lastRunRef.current;
   const isTutorialMode = useGameStore((s) => s.isTutorialMode);
   const executePlayCard = useGameStore((s) => s.executePlayCard);
   const executeQuickRest = useGameStore((s) => s.executeQuickRest);
@@ -398,6 +399,20 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return '/assets/bg/tabletop_game.webp';
   }, [run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
 
+  const phaseWatermarkText = useMemo(() => {
+    if (!run) return '';
+    if (run.characterId === 'CHR-09' && (run.isTheCourt || run.courtCards || run.activeConditions?.some((c) => c.key === 'the_court'))) {
+      return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
+    }
+    if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) {
+      return 'CODE BLUE';
+    }
+    if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) {
+      return 'STUDIO CHARRETTE';
+    }
+    return run.phase.toUpperCase();
+  }, [run]);
+
   if (!run) return null;
 
   return (
@@ -432,7 +447,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">HARI {run.cycle}/16</span>
-        <span className="text-8xl font-black text-white/40 tracking-[0.25em] my-0.5">{run.phase.toUpperCase()}</span>
+        <span
+          className={`${
+            phaseWatermarkText.length > 10
+              ? 'text-5xl sm:text-6xl md:text-7xl tracking-[0.16em]'
+              : 'text-8xl tracking-[0.25em]'
+          } font-black text-white/40 my-0.5 text-center px-4`}
+        >
+          {phaseWatermarkText}
+        </span>
         <span className="text-3xl font-black text-white/30 tracking-[0.35em]">CHAPTER {chapter}</span>
       </div>
 

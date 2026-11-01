@@ -9,6 +9,7 @@ import { PinnedTasksDocket } from './PinnedTasksDocket'
 import { CardInspectorPanel } from './CardInspectorPanel'
 import { GameplayModals } from './GameplayModals'
 import { DeckViewerModal } from './DeckViewerModal'
+import { GameplayScreen } from '../screens/GameplayScreen'
 import teknikJson from '../data/teknik.json'
 import type { TechniqueData, TaskRunState, ActiveRunState } from '../data/types'
 
@@ -693,6 +694,72 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
         renderToString(React.createElement(GameplayModals, { run: nonCourtRun, ...dummyProps }))
       )
       expect(htmlNonCourt).not.toContain('SIDANG PERADILAN SEMU MALAM')
+    })
+  })
+
+  // =========================================================================
+  // SECTION 5: DYNAMIC PHASE WATERMARK & CRITICAL ATMOSPHERES
+  // =========================================================================
+  describe('5. Dynamic Phase Watermark & Critical Atmospheres', () => {
+    it('EMP-WATERMARK-01: CHR-09 Rendra in The Court displays Tarot variant (e.g. THE HANGED MAN) instead of MALAM', () => {
+      useGameStore.getState().initRun('CHR-09', 42)
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Malam',
+          isTheCourt: true,
+          courtVariant: 'The Hanged Man',
+        } : null,
+      }))
+
+      const run = useGameStore.getState().currentRun!
+      const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
+      expect(html).toContain('THE HANGED MAN')
+      expect(html).not.toContain('>MALAM<')
+    })
+
+    it('EMP-WATERMARK-02: CHR-08 Mahika in Code Blue displays CODE BLUE instead of normal phase', () => {
+      useGameStore.getState().initRun('CHR-08', 42)
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Siang',
+          isCodeBlue: true,
+        } : null,
+      }))
+
+      const run = useGameStore.getState().currentRun!
+      const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
+      expect(html).toContain('CODE BLUE')
+    })
+
+    it('EMP-WATERMARK-03: CHR-11 Nindya in Studio Charrette displays STUDIO CHARRETTE instead of normal phase', () => {
+      useGameStore.getState().initRun('CHR-11', 42)
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Malam',
+          isStudioCharrette: true,
+        } : null,
+      }))
+
+      const run = useGameStore.getState().currentRun!
+      const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
+      expect(html).toContain('STUDIO CHARRETTE')
+    })
+
+    it('EMP-WATERMARK-04: Standard run displays normal phase watermark', () => {
+      useGameStore.getState().initRun('CHR-01', 42)
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          phase: 'Pagi',
+        } : null,
+      }))
+
+      const run = useGameStore.getState().currentRun!
+      const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
+      expect(html).toContain('PAGI')
     })
   })
 })

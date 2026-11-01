@@ -113,7 +113,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   if (!currentRun) return null;
   const mentalBurden = calcMentalBurden(currentRun.activeTasks);
   const isCelyn = currentRun.characterId === 'CHR-03';
-  const pinnedIds = (currentRun.pinnedTaskIds ?? []).filter((id) =>
+  const pinnedIds = [
+    ...(currentRun.pinnedTaskIds ?? []),
+    ...(currentRun.characterId === 'CHR-10' && currentRun.aiSlotTaskId ? [currentRun.aiSlotTaskId] : []),
+  ].filter((id) =>
     currentRun.activeTasks.some((t) => t.id === id && t.status === 'ACTIVE')
   );
 
@@ -358,10 +361,29 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                       onTogglePin={() => {
                         if (pinnedIds.includes(t.id)) {
                           soundManager.playCue('collapse');
-                          unpinTask(t.id);
+                          if (currentRun.characterId === 'CHR-10') {
+                            if (currentRun.pinnedTaskIds?.includes(t.id)) {
+                              useGameStore.getState().assignRasheedDocketSlot(1, null);
+                            }
+                            if (currentRun.aiSlotTaskId === t.id) {
+                              useGameStore.getState().assignRasheedDocketSlot(2, null);
+                            }
+                          } else {
+                            unpinTask(t.id);
+                          }
                         } else {
                           soundManager.playCue('snap');
-                          pinTask(t.id);
+                          if (currentRun.characterId === 'CHR-10') {
+                            if (!currentRun.pinnedTaskIds || currentRun.pinnedTaskIds.length === 0) {
+                              useGameStore.getState().assignRasheedDocketSlot(1, t.id);
+                            } else if (!currentRun.aiSlotTaskId) {
+                              useGameStore.getState().assignRasheedDocketSlot(2, t.id);
+                            } else {
+                              useGameStore.getState().assignRasheedDocketSlot(1, t.id);
+                            }
+                          } else {
+                            pinTask(t.id);
+                          }
                         }
                       }}
                     />

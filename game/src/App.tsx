@@ -8,7 +8,6 @@ import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
 import { EndingScreen } from './screens/EndingScreen'
 import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
-import { ExpertTestRoomScreen } from './screens/ExpertTestRoomScreen'
 import { GameplayPrototypeScreen } from './prototype/GameplayPrototypeScreen'
 import { StoryPrototypeScreen } from './prototype/StoryPrototypeScreen'
 import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
@@ -120,13 +119,6 @@ export function App() {
       return false
     }
   })
-  const [isExpertTestRoom, setIsExpertTestRoom] = useState(() => {
-    try {
-      return typeof window !== 'undefined' && (window.location.search.includes('preview=expert') || window.location.search.includes('preview=lab'))
-    } catch {
-      return false
-    }
-  })
 
   // Idle prefetching for smoother initial card/board render
   useEffect(() => {
@@ -188,7 +180,6 @@ export function App() {
     setIsCharSelect(false)
     setIsPrototype(false)
     setIsStoryPrototype(false)
-    setIsExpertTestRoom(false)
     setIsMainMenu(true)
   }
 
@@ -197,9 +188,6 @@ export function App() {
     if (typeof window !== 'undefined' && window.location.search.includes('preview=story')) return 'story_prototype'
     if (isPrototype) return 'prototype'
     if (typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))) return 'prototype'
-    if (isExpertTestRoom) return 'expert_test_room'
-    if (typeof window !== 'undefined' && (window.location.search.includes('preview=expert') || window.location.search.includes('preview=lab'))) return 'expert_test_room'
-    if (currentRun?.gameState === 'STATE_EXPERT_TEST_ROOM') return 'expert_test_room'
     if (isTutorialMode && currentRun) return 'gameplay'
     if (isMainMenu) return 'main_menu'
     if (isCharSelect) return 'char_select'
@@ -275,43 +263,6 @@ export function App() {
                 onStartInteractiveTutorial={handleStartInteractiveTutorial}
                 onOpenPrototype={() => setIsPrototype(true)}
                 onOpenStoryPrototype={() => setIsStoryPrototype(true)}
-                onOpenExpertTestRoom={() => {
-                  setIsExpertTestRoom(true)
-                  setIsMainMenu(false)
-                }}
-              />
-            </motion.div>
-          )}
-
-          {screenKey === 'expert_test_room' && (
-            <motion.div
-              key="expert_test_room"
-              variants={screenTransitionVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
-            >
-              <ExpertTestRoomScreen
-                onBack={() => {
-                  setIsExpertTestRoom(false)
-                  setIsMainMenu(true)
-                }}
-                onPlayRun={() => {
-                  setIsExpertTestRoom(false)
-                  setIsMainMenu(false)
-                  setIsCharSelect(false)
-                  useGameStore.getState().debugSetExpertState({ gameState: 'STATE_ACTION_SELECT' })
-                }}
-                onReturnToMainMenu={handleReturnToMainMenu}
-                onLaunchGameplay={() => {
-                  setIsExpertTestRoom(false)
-                  setIsMainMenu(false)
-                  setIsCharSelect(false)
-                  // Preserve active sandbox run state without resetting via initRun
-                  useGameStore.getState().debugSetExpertState({ gameState: 'STATE_ACTION_SELECT' })
-                }}
               />
             </motion.div>
           )}

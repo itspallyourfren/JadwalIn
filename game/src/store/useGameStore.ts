@@ -1,7 +1,7 @@
 // src/store/useGameStore.ts - Ironman Run State Machine & Archive Store
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { APATHY_STREAK, BURNOUT_STREAK, PHASES } from '../data/constants'
+import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
   ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
   Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
@@ -41,7 +41,7 @@ const isFastSkipEnabled = (): boolean => {
 export type GameActions = {
   initRun: (characterId: CharacterId, seed?: number) => void
   drawPhaseHand: () => void
-  executePlayCard: (techniqueId: TechniqueId, targetTaskId?: TaskId) => void
+  executePlayCard: (techniqueId: TechniqueId, targetTaskId?: TaskId, handIndex?: number) => void
   executeQuickRest: () => void
   clearLastRestResult: () => void
   rerollHandAction: () => void
@@ -113,7 +113,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const cleanDiscard = [...run.discardPile, ...run.hand.filter((id) => id !== 'TEK_24')]
         let { hand, drawPile, discardPile } = drawHand(run.drawPile, cleanDiscard, handSize, rng, run.phase)
 
-        hand = expert.expertModifyDrawnHand(run, hand, rng)
+        const modified = expert.expertModifyDrawnHand(run, hand, rng)
+        hand = modified.hand
+        const disguise = modified.disguise
 
         // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
         if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
@@ -169,6 +171,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             discardPile,
             activeConditions,
             malamRerollCount,
+            devilDisguise: disguise,
             nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
             scheduledLectureCourse: isScheduled ? (course ?? null) : null,
@@ -183,7 +186,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         })
       },
 
-      executePlayCard: (techniqueId, targetTaskId) => {
+      executePlayCard: (techniqueId, targetTaskId, handIndex) => {
         const run = get().currentRun
         if (!run) return
         if (techniqueId === 'TEK_36') {
@@ -195,23 +198,59 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           return
         }
         if (techniqueId === 'TEK_38') {
-          if (run.modalQueue?.includes('COURT')) {
-            get().resolveCourtChoice(0)
+          if (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) {
+            get().resolveCourtChoice(handIndex ?? 0)
             return
           }
+
+          const isDisguisedSlot = run.devilDisguise && (handIndex === undefined || handIndex === null || run.devilDisguise.slotIndex === handIndex)
+          if (isDisguisedSlot && !run.devilDisguise?.isRealDevil && run.devilDisguise?.originalTechniqueId) {
+            const originalId = run.devilDisguise.originalTechniqueId
+            const nextHand = (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < run.hand.length)
+              ? [...run.hand.slice(0, handIndex), ...run.hand.slice(handIndex + 1)]
+              : (() => {
+                  const idx = run.hand.indexOf('TEK_38')
+                  return idx >= 0 ? [...run.hand.slice(0, idx), ...run.hand.slice(idx + 1)] : run.hand
+                })()
+
+            const runForPlay = {
+              ...run,
+              hand: nextHand,
+              devilDisguise: null,
+            }
+            const { nextRun, skipNextPhase } = applyTechniqueToRun(
+              runForPlay,
+              originalId,
+              targetTaskId ?? run.selectedTaskId,
+              true
+            )
+            set({ currentRun: nextRun })
+            get().advancePhase(false, skipNextPhase)
+            return
+          }
+
           const rng = createRng(run.seed + run.cycle * 71 + run.stats.stress * 13)
-          const effect = rollDevilEffect(false, rng)
+          const effect = run.devilDisguise?.devilEffect ?? rollDevilEffect(false, rng)
           let nextStats = { ...run.stats }
           if (effect?.delta) {
             if (effect.delta.energy) nextStats.energy = clampStat(nextStats.energy + effect.delta.energy)
             if (effect.delta.joy) nextStats.joy = clampStat(nextStats.joy + effect.delta.joy)
             if (effect.delta.stress) nextStats.stress = clampStat(nextStats.stress + effect.delta.stress)
           }
+
+          const nextHand = (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < run.hand.length)
+            ? [...run.hand.slice(0, handIndex), ...run.hand.slice(handIndex + 1)]
+            : (() => {
+                const idx = run.hand.indexOf('TEK_38')
+                return idx >= 0 ? [...run.hand.slice(0, idx), ...run.hand.slice(idx + 1)] : run.hand
+              })()
+
           set({
             currentRun: {
               ...run,
               stats: nextStats,
-              hand: run.hand.filter((id) => id !== 'TEK_38'),
+              hand: nextHand,
+              devilDisguise: null,
               actionHistory: [
                 {
                   id: `log_devil_${Date.now()}`,
@@ -219,7 +258,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
                   phase: run.phase,
                   type: 'CARD',
                   techniqueId: 'TEK_38',
-                  title: 'The Devil Himself (TEK_38)',
+                  title: 'The Devil Himself',
                   description: `Efek Devil: ${effect?.desc ?? 'Takdir Terbuka'}`,
                   deltaStats: {
                     energy: nextStats.energy - run.stats.energy,
@@ -276,9 +315,14 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
+        const modified = expert.expertModifyDrawnHand(run, hand, rng)
+        hand = modified.hand
+        const disguise = modified.disguise
+
         set({
           currentRun: {
             ...run, hand, drawPile, discardPile,
+            devilDisguise: disguise,
             rerollsLeft: run.rerollsLeft - 1,
             malamRerollCount: nextMalamRerollCount,
           },
@@ -460,6 +504,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               overwhelmedCyclesLeft: expTurn.overwhelmedCyclesLeft ?? run.overwhelmedCyclesLeft,
               burdenStacks: expTurn.burdenStacks ?? run.burdenStacks,
               energyReserve: expTurn.energyReserve ?? run.energyReserve,
+              isTheCourt: expTurn.isTheCourt ?? run.isTheCourt,
+              courtVariant: expTurn.courtVariant ?? run.courtVariant,
+              courtCards: expTurn.courtCards ?? run.courtCards,
               pendingTaskArrival: run.pendingTaskArrival, pendingEventId: rolledEvent ?? run.pendingEventId,
             },
           })

@@ -108,6 +108,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
     } else {
       useGameStore.getState().synthesizePiaReaction([slots[0], slots[1], slots[2]])
     }
+    onClose?.()
   }
 
   return (

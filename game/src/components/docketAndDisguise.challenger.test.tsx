@@ -443,8 +443,8 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       )
 
       // Disguised Title & Rarity
-      expect(html).toContain('The Devil Himself (The Joker)')
-      expect(html).toContain('Misterius')
+      expect(html).toContain('The Devil Himself')
+      expect(html).toContain('???')
 
       // Disguised Vitals & Outputs
       expect(html).toContain('0⚡') // Energy cost disguised to 0
@@ -452,8 +452,8 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       expect(html).toContain('??? pt') // Understanding & Progress disguised
 
       // Disguised Special Effect footer
-      expect(html).toContain('PENYAMARAN THE JOKER · TARUHAN NASIB (BIAYA 0⚡)')
-      expect(html).toContain('Efek kartu ini diselubungi tanda tanya')
+      expect(html).toContain('EFEK KHUSUS KARTU')
+      expect(html).toContain('???')
     })
 
     it('EMP-DISGUISE-02: Normal cards (TEK_01, TEK_36, TEK_37) in CardInspectorPanel display true stats without disguise', () => {
@@ -618,16 +618,23 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       expect(html4).toContain('LEMBAR LAPORAN PRAKTIKUM STOIKIOMETRI')
       expect(html4).toContain('Sintesis Reagen & Mulai Babak')
 
-      // 5. Court (Rendra CHR-09)
+      // 5. Critical Condition Notice (Rendra CHR-09 The Court)
       useGameStore.getState().initRun('CHR-09', 42)
       const runCourt: ActiveRunState = {
         ...useGameStore.getState().currentRun!,
-        modalQueue: ['COURT'],
+        modalQueue: ['CRITICAL_CONDITION_NOTICE'],
+        criticalConditionNotice: {
+          type: 'THE_COURT',
+          title: 'SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)',
+          message: 'Sidang peradilan malam dibuka di atas meja.',
+          badge: 'The Court',
+          severity: 'urgent',
+        },
       }
       const html5 = cleanHtml(
         renderToString(React.createElement(GameplayModals, { run: runCourt, ...dummyProps }))
       )
-      expect(html5).toContain('SIDANG PERADILAN MALAM · THE COURT')
+      expect(html5).toContain('SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)')
     })
 
     it('EMP-MODAL-03: Stress-test simultaneous multi-modal queuing without collision or crash', () => {
@@ -636,10 +643,16 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
         ...useGameStore.getState().currentRun!,
         modalQueue: [
           'CRITICAL_CONDITION_NOTICE',
-          'COURT',
           'SUDOKU_DEBUG',
           'LECTURER_ASSISTANCE',
         ],
+        criticalConditionNotice: {
+          type: 'THE_COURT',
+          title: 'SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)',
+          message: 'Sidang peradilan malam dibuka di atas meja.',
+          badge: 'The Court',
+          severity: 'urgent',
+        },
         devilStacks: 5,
       }
 
@@ -653,9 +666,8 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
             })
           )
         )
-        expect(html.length).toBeGreaterThan(1000)
+        expect(html.length).toBeGreaterThan(500)
         expect(html).toContain('SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)')
-        expect(html).toContain('SIDANG PERADILAN MALAM · THE COURT')
       }).not.toThrow()
     })
 

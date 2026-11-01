@@ -49,9 +49,10 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
   // Infer notice type if not explicitly supplied
   const effectiveNotice: CriticalNoticeType = useMemo(() => {
     if (noticeType) return noticeType
+    if (run.criticalConditionNotice?.type) return run.criticalConditionNotice.type
     if (run.characterId === 'CHR-07' && run.isOverwhelmed) return 'OVERWHELMED'
     if (run.characterId === 'CHR-08' && run.isCodeBlue) return 'CODE_BLUE'
-    if (run.characterId === 'CHR-09' && (run.modalQueue?.includes('COURT') || (run.devilStacks ?? 0) >= 5)) return 'THE_COURT'
+    if (run.characterId === 'CHR-09' && (run.isTheCourt || run.modalQueue?.includes('COURT') || (run.devilStacks ?? 0) >= 5)) return 'THE_COURT'
     if (run.characterId === 'CHR-10' && run.isAiCatastrophicCrash) return 'AI_CRASH'
     if (run.characterId === 'CHR-11' && run.isStudioCharrette) return 'STUDIO_CHARRETTE'
     return 'OVERWHELMED'
@@ -162,9 +163,9 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
 
       case 'THE_COURT':
         return {
-          memoTitle: 'SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)',
+          memoTitle: run.courtVariant ? `SURAT PANGGILAN: THE COURT (${run.courtVariant.toUpperCase()})` : 'SURAT PANGGILAN: MAHKAMAH MALAM (THE COURT)',
           subHeader: 'Biro Sidang Peradilan Semu & Arbitrase Spekulasi Mahasiswa',
-          badgeText: 'PENGADILAN MALAM · 7 VARIAN TAROT',
+          badgeText: run.courtVariant ? `VARIAN TAROT: ${run.courtVariant.toUpperCase()}` : 'PENGADILAN MALAM · 7 VARIAN TAROT',
           stampText: 'THE COURT',
           stampColorClass: 'text-amber-900 border-amber-900 bg-amber-50',
           borderColorClass: 'border-amber-700',

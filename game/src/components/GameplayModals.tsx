@@ -18,7 +18,6 @@ import { CriticalConditionNoticeModal } from './CriticalConditionNoticeModal'
 import { LecturerAssistanceModal } from './LecturerAssistanceModal'
 import { SudokuDebugModal } from './SudokuDebugModal'
 import { PiaReagentModal } from './PiaReagentModal'
-import { CourtModal } from './CourtModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -212,11 +211,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
               : null,
           }))
         }}
-      />
-      <CourtModal
-        isOpen={Boolean(run.characterId === 'CHR-09' && run.modalQueue?.includes('COURT'))}
-        run={run}
-        onChoice={(choiceIndex) => useGameStore.getState().resolveCourtChoice(choiceIndex)}
       />
     </>
   )

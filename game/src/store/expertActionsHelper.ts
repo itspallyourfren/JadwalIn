@@ -1,12 +1,11 @@
 // src/store/expertActionsHelper.ts - Modular Action Handlers for Expert Characters (CHR-07 .. CHR-12)
 import {
-  BHUMI_CONSCIOUS_STRESS_THRESHOLD,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
 } from '../data/constants'
 import type {
   ActionLogEntry, ActiveModalType, ActiveRunState, ConditionState, CriticalNoticeType,
-  GameActions, GameStoreState, LecturerAssistanceResult, Phase, PiaReagent, PlayerStats,
+  GameStoreState, LecturerAssistanceResult, Phase, PiaReagent, PlayerStats,
   TaskId, TaskRunState, TechniqueId,
 } from '../data/types'
 import {
@@ -16,8 +15,8 @@ import {
   checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger,
   consumeEnergyHierarchical, executeRevival, isNindyaScaleLocked,
   rollAdaptGacha, rollLecturerAssistance, rollRasheedAiDrift,
-  rollRevivalDraw, rollTarotVariant, rollTheCourtCards, rollTheJokerHandDisguise,
-  synthesizePiaReagents, validateRasheedSlotAssignment, type ReagentType,
+  rollRevivalDraw, rollTarotVariant, rollTheCourtCards, rollDevilHandDisguise,
+  synthesizePiaReagents, validateRasheedSlotAssignment, type DevilEffect, type ReagentType,
 } from '../engine/expertMechanics'
 import { clampStat, getChapter } from '../engine/formula'
 import { createRng } from '../engine/rng'
@@ -25,29 +24,26 @@ import tugasJson from '../data/tugas_karakter.json'
 
 export { rollRevivalDraw }
 
-export type ExpertStoreGet = () => GameStoreState & GameActions
+export type ExpertStoreGet = () => GameStoreState & {
+  drawPhaseHand: () => void
+  resolveFinalRun: () => void
+  [key: string]: any
+}
 export type ExpertStoreSet = (
   partial:
-    | Partial<GameStoreState & GameActions>
-    | ((state: GameStoreState & GameActions) => Partial<GameStoreState & GameActions>)
+    | Partial<GameStoreState & Record<string, any>>
+    | ((state: GameStoreState & Record<string, any>) => Partial<GameStoreState & Record<string, any>>)
 ) => void
 
 export type ExpertActions = {
-  playAdaptCard: () => void; activateAdapt: () => void
-  consumeEnergyWithReserve: (cost: number) => boolean
-  tickOverwhelmedCycle: () => void; triggerCodeBlue: () => void
-  executeRevivalAction: () => void; activateRevival: () => void
-  applyMahikaTriageBonus: (taskId: TaskId) => number
-  incrementCriticalStack: () => void; drawTheCourtCardAction: () => void
+  playAdaptCard: () => void; activateAdapt: () => void; consumeEnergyWithReserve: (cost: number) => boolean
+  tickOverwhelmedCycle: () => void; triggerCodeBlue: () => void; executeRevivalAction: () => void; activateRevival: () => void
+  applyMahikaTriageBonus: (taskId: TaskId) => number; incrementCriticalStack: () => void; drawTheCourtCardAction: () => void
   resolveCourtCardAction: (cardIndex: number) => void; resolveCourtChoice: (cardIndex: number) => void
-  applyJokerHandDisguise: () => void
-  assignRasheedDocketSlot: (slot: 1 | 2, taskId: TaskId | null) => boolean
-  setAiSlotTask: (taskId: TaskId | null) => void; tickRasheedAiTurn: () => void
-  resolveSudokuSolution: (solved: boolean) => void; resolveSudokuDebug: (solved: boolean) => void
-  openSudokuDebug: () => void
-  requestSudokuHintAction: () => { row: number; col: number; val: number } | null
-  requestLecturerAssistanceAction: (taskId: TaskId) => LecturerAssistanceResult | null
-  requestLecturerAssistance: (taskId: TaskId) => LecturerAssistanceResult | null
+  applyDevilHandDisguise: () => void; applyJokerHandDisguise: () => void; assignRasheedDocketSlot: (slot: 1 | 2, taskId: TaskId | null) => boolean
+  setAiSlotTask: (taskId: TaskId | null) => void; tickRasheedAiTurn: () => void; resolveSudokuSolution: (solved: boolean) => void
+  resolveSudokuDebug: (solved: boolean) => void; openSudokuDebug: () => void; requestSudokuHintAction: () => { row: number; col: number; val: number } | null
+  requestLecturerAssistanceAction: (taskId: TaskId) => LecturerAssistanceResult | null; requestLecturerAssistance: (taskId: TaskId) => LecturerAssistanceResult | null
   applyStudioCharrette: () => void; applyStudioHangover: () => void
   synthesizeChapterReagents: (reagents: [PiaReagent, PiaReagent, PiaReagent] | [ReagentType, ReagentType, ReagentType]) => void
   synthesizePiaReaction: (reagents: [PiaReagent, PiaReagent, PiaReagent] | [ReagentType, ReagentType, ReagentType]) => void
@@ -82,19 +78,58 @@ export const expertCanPinTask = (run: ActiveRunState, taskId: TaskId): boolean =
 
 export const expertCanClutchSubmit = (run: ActiveRunState): boolean => run.characterId !== 'CHR-08'
 
-export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () => number): TechniqueId[] => {
-  if (hand.length === 0) return [...hand]
-  const disguise = rollTheJokerHandDisguise(hand, rng)
-  if (disguise.triggered && disguise.disguisedSlot >= 0 && disguise.disguisedSlot < hand.length) {
-    const nextHand = [...hand]
-    nextHand[disguise.disguisedSlot] = 'TEK_38'
-    return nextHand
-  }
-  return [...hand]
+export type ModifiedDrawnHandResult = {
+  hand: TechniqueId[]
+  disguise: {
+    slotIndex: number
+    originalTechniqueId: TechniqueId
+    isRealDevil: boolean
+    devilEffect: DevilEffect | null
+  } | null
 }
 
-export const expertModifyDrawnHand = (run: ActiveRunState, hand: TechniqueId[], rng: () => number): TechniqueId[] => {
-  let nextHand = hand
+export const applyDevilDisguiseToHand = (
+  hand: readonly TechniqueId[],
+  rng: () => number
+): {
+  hand: TechniqueId[]
+  disguise: {
+    slotIndex: number
+    originalTechniqueId: TechniqueId
+    isRealDevil: boolean
+    devilEffect: DevilEffect | null
+  } | null
+} => {
+  if (hand.length === 0) return { hand: [...hand], disguise: null }
+  const disguise = rollDevilHandDisguise(hand, rng)
+  if (disguise.triggered && disguise.disguisedSlot >= 0 && disguise.disguisedSlot < hand.length) {
+    const nextHand = [...hand]
+    const originalTechniqueId = nextHand[disguise.disguisedSlot]
+    nextHand[disguise.disguisedSlot] = 'TEK_38'
+    return {
+      hand: nextHand,
+      disguise: {
+        slotIndex: disguise.disguisedSlot,
+        originalTechniqueId,
+        isRealDevil: disguise.isRealDevil,
+        devilEffect: disguise.devilEffect,
+      },
+    }
+  }
+  return { hand: [...hand], disguise: null }
+}
+export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () => number): TechniqueId[] => {
+  return applyDevilDisguiseToHand(hand, rng).hand
+}
+
+export const expertModifyDrawnHand = (
+  run: ActiveRunState,
+  hand: TechniqueId[],
+  rng: () => number
+): ModifiedDrawnHandResult => {
+  let nextHand = [...hand]
+  let disguise: ModifiedDrawnHandResult['disguise'] = null
+
   if (run.characterId === 'CHR-08' && run.isCodeBlue) {
     nextHand = rollRevivalDraw(rng) ? ['TEK_37'] : []
   }
@@ -105,10 +140,19 @@ export const expertModifyDrawnHand = (run: ActiveRunState, hand: TechniqueId[], 
   ) {
     nextHand = [...nextHand, 'TEK_36']
   }
-  if (run.characterId === 'CHR-09' && nextHand.length > 0) {
-    nextHand = applyJokerDisguiseToHand(nextHand, rng)
+  if (run.characterId === 'CHR-11') {
+    nextHand = nextHand.filter((id) => id !== 'TEK_02')
   }
-  return nextHand
+  if (run.characterId === 'CHR-09') {
+    if (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) {
+      nextHand = ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38']
+    } else if (nextHand.length > 0) {
+      const res = applyDevilDisguiseToHand(nextHand, rng)
+      nextHand = res.hand
+      disguise = res.disguise
+    }
+  }
+  return { hand: nextHand, disguise }
 }
 
 // --- CHR-07 Bhumi Actions ---
@@ -249,14 +293,27 @@ export const expertDrawTheCourt = (set: ExpertStoreSet, get: ExpertStoreGet): vo
   const hasBuff = (run.carpeDiemCyclesLeft ?? 0) > 0 || (run.judgementCyclesLeft ?? 0) > 0
   const rng = createRng(run.seed + run.cycle * 59 + (run.devilStacks ?? 0))
   if (!checkTheCourtTrigger(run.devilStacks ?? 0, run.cycle, run.phase, hasBuff, rng)) return
-  set({ currentRun: { ...run, devilStacks: 0, modalQueue: pushModal(run.modalQueue, 'COURT') } })
+  const variant = rollTarotVariant(rng)
+  const courtCards = rollTheCourtCards(variant, rng)
+  set({
+    currentRun: {
+      ...run,
+      devilStacks: 0,
+      isTheCourt: true,
+      courtVariant: variant,
+      courtCards,
+      hand: ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38'],
+      modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
+    },
+  })
 }
 
 export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, cardIndex: number): void => {
   const run = get().currentRun
   if (!run || run.characterId !== 'CHR-09') return
-  const rng = createRng(run.seed + run.cycle * 71)
-  const cards = rollTheCourtCards(rollTarotVariant(rng), rng)
+  const cards = run.courtCards && run.courtCards.length > 0
+    ? run.courtCards
+    : rollTheCourtCards(rollTarotVariant(createRng(run.seed + run.cycle * 71)), createRng(run.seed + run.cycle * 71))
   const card = cards[cardIndex] ?? cards[0]
   let nextStats = { ...run.stats }
   let carpeDiemCyclesLeft = run.carpeDiemCyclesLeft ?? 0
@@ -280,7 +337,14 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
 
   set({
     currentRun: {
-      ...run, devilStacks: 0, stats: nextStats, carpeDiemCyclesLeft, judgementCyclesLeft,
+      ...run,
+      devilStacks: 0,
+      isTheCourt: false,
+      courtVariant: null,
+      courtCards: null,
+      stats: nextStats,
+      carpeDiemCyclesLeft,
+      judgementCyclesLeft,
       modalQueue: popModal(run.modalQueue, 'COURT'),
     },
   })
@@ -307,9 +371,9 @@ export const expertAssignRasheedSlot = (
   if (!run || run.characterId !== 'CHR-10') return false
 
   if (slot === 1) {
-    const pins = [...(run.pinnedTaskIds ?? [])]
-    if (taskId) pins[0] = taskId
-    set({ currentRun: { ...run, pinnedTaskIds: pins, selectedTaskId: taskId } })
+    const pins = taskId ? [taskId] : []
+    const nextSelected = taskId ?? (run.selectedTaskId === run.pinnedTaskIds?.[0] ? null : run.selectedTaskId)
+    set({ currentRun: { ...run, pinnedTaskIds: pins, selectedTaskId: nextSelected } })
     return true
   }
 
@@ -381,26 +445,14 @@ export const expertResolveSudoku = (set: ExpertStoreSet, get: ExpertStoreGet, so
     })
     if (!isGameOver) get().drawPhaseHand()
   } else {
-    set({
-      currentRun: {
-        ...run,
-        isSudokuDebugOpen: false,
-        modalQueue: popModal(run.modalQueue, 'SUDOKU_DEBUG'),
-      },
-    })
+    set({ currentRun: { ...run, isSudokuDebugOpen: false, modalQueue: popModal(run.modalQueue, 'SUDOKU_DEBUG') } })
   }
 }
 
 export const expertOpenSudokuDebug = (set: ExpertStoreSet, get: ExpertStoreGet): void => {
   const run = get().currentRun
   if (!run || run.characterId !== 'CHR-10') return
-  set({
-    currentRun: {
-      ...run,
-      isSudokuDebugOpen: true,
-      modalQueue: pushModal(run.modalQueue, 'SUDOKU_DEBUG'),
-    },
-  })
+  set({ currentRun: { ...run, isSudokuDebugOpen: true, modalQueue: pushModal(run.modalQueue, 'SUDOKU_DEBUG') } })
 }
 
 export const expertRequestSudokuHint = (
@@ -455,8 +507,7 @@ export const expertApplyStudioCharrette = (set: ExpertStoreSet, get: ExpertStore
 export const expertApplyStudioHangover = (set: ExpertStoreSet, get: ExpertStoreGet): void => {
   const run = get().currentRun
   if (!run || run.characterId !== 'CHR-11') return
-  const clamped = applyStudioHangoverClamps(run.cycle, run.phase, run.stats)
-  set({ currentRun: { ...run, stats: clamped, isStudioHangover: true, isStudioCharrette: false } })
+  set({ currentRun: { ...run, stats: applyStudioHangoverClamps(run.cycle, run.phase, run.stats), isStudioHangover: true, isStudioCharrette: false } })
 }
 
 // --- CHR-12 Pia Actions ---
@@ -481,22 +532,18 @@ export const expertSynthesizeReagents = (
 }
 
 // --- Modal & Debug Controls ---
-
 export const expertOpenCriticalNotice = (set: ExpertStoreSet, get: ExpertStoreGet, _noticeType?: CriticalNoticeType): void => {
   const run = get().currentRun
   if (run) set({ currentRun: { ...run, modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE') } })
 }
-
 export const expertDismissCriticalNotice = (set: ExpertStoreSet, get: ExpertStoreGet): void => {
   const run = get().currentRun
   if (run) set({ currentRun: { ...run, modalQueue: popModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE') } })
 }
-
 export const expertDebugSetState = (set: ExpertStoreSet, get: ExpertStoreGet, patch: Partial<ActiveRunState>): void => {
   const run = get().currentRun
   if (run) set({ currentRun: { ...run, ...patch } })
 }
-
 export const expertDebugSetExpertState = expertDebugSetState
 
 // --- Lifecycle Integration Helpers for Store advancePhase ---
@@ -509,7 +556,7 @@ export const applyExpertNightTransition = (
   conditions: ConditionState[]; overwhelmed: boolean; overwhelmedCyclesLeft: number;
   isStudioCharrette: boolean; isStudioHangover: boolean; modalQueue: ActiveModalType[]; energyReserve: number
 } => {
-  let nextOverwhelmed = run.isOverwhelmed
+  let nextOverwhelmed = run.isOverwhelmed ?? false
   let nextOverwhelmedCyclesLeft = run.overwhelmedCyclesLeft ?? 0
   let updatedConditions = conditions
   if (run.characterId === 'CHR-07' && nextOverwhelmed) {
@@ -560,19 +607,10 @@ export const applyExpertPhaseAdvance = (
   rerolls: number,
   devilStacks: number
 ): {
-  tasks: TaskRunState[]
-  stats: PlayerStats
-  modalQueue: ActiveModalType[]
-  driftRisk: number
-  isCrash: boolean
-  criticalStacks: number
-  isCodeBlue: boolean
-  rerolls: number
-  devilStacks: number
-  isOverwhelmed?: boolean
-  overwhelmedCyclesLeft?: number
-  burdenStacks?: number
-  energyReserve?: number
+  tasks: TaskRunState[]; stats: PlayerStats; modalQueue: ActiveModalType[];
+  driftRisk: number; isCrash: boolean; criticalStacks: number; isCodeBlue: boolean;
+  rerolls: number; devilStacks: number; isOverwhelmed?: boolean; overwhelmedCyclesLeft?: number;
+  burdenStacks?: number; energyReserve?: number; isTheCourt?: boolean; courtVariant?: string | null; courtCards?: any[] | null
 } => {
   let currentTasks = tasks
   let currentStats = { ...stats }
@@ -619,12 +657,27 @@ export const applyExpertPhaseAdvance = (
     }
   }
 
-  if (run.characterId === 'CHR-09' && targetPhase === 'Malam' && run.cycle !== 16) {
-    const hasBuff = (run.carpeDiemCyclesLeft ?? 0) > 0 || (run.judgementCyclesLeft ?? 0) > 0
-    const cRng = createRng(run.seed + run.cycle * 59 + nextDevilStacks)
-    if (checkTheCourtTrigger(nextDevilStacks, run.cycle, 'Malam', hasBuff, cRng)) {
-      nextDevilStacks = 0
-      currentModalQueue = pushModal(currentModalQueue, 'COURT')
+  let nextIsTheCourt = run.isTheCourt ?? false
+  let nextCourtVariant = run.courtVariant ?? null
+  let nextCourtCards = run.courtCards ?? null
+
+  if (run.characterId === 'CHR-09') {
+    if (targetPhase === 'Malam' && run.cycle !== 16) {
+      const hasBuff = (run.carpeDiemCyclesLeft ?? 0) > 0 || (run.judgementCyclesLeft ?? 0) > 0
+      const cRng = createRng(run.seed + run.cycle * 59 + nextDevilStacks)
+      if (checkTheCourtTrigger(nextDevilStacks, run.cycle, 'Malam', hasBuff, cRng)) {
+        nextDevilStacks = 0
+        nextIsTheCourt = true
+        const v = rollTarotVariant(cRng)
+        nextCourtVariant = v
+        nextCourtCards = rollTheCourtCards(v, cRng)
+        currentModalQueue = pushModal(currentModalQueue, 'CRITICAL_CONDITION_NOTICE')
+      }
+    } else if (targetPhase === 'Pagi' && run.isTheCourt) {
+      currentStats.energy = 0
+      nextIsTheCourt = false
+      nextCourtVariant = null
+      nextCourtCards = null
     }
   }
 
@@ -664,39 +717,28 @@ export const applyExpertPhaseAdvance = (
     isCodeBlue: nextIsCodeBlue, rerolls: nextRerolls, devilStacks: nextDevilStacks,
     isOverwhelmed: nextIsOverwhelmed, overwhelmedCyclesLeft: nextOverwhelmedCyclesLeft,
     burdenStacks: nextBurdenStacks, energyReserve: nextEnergyReserve,
+    isTheCourt: nextIsTheCourt, courtVariant: nextCourtVariant, courtCards: nextCourtCards,
   }
 }
 
 // --- Store Actions Bundle Factory ---
 
 export const createExpertActions = (set: ExpertStoreSet, get: ExpertStoreGet): ExpertActions => ({
-  playAdaptCard: () => expertPlayAdaptCard(set, get),
-  activateAdapt: () => expertPlayAdaptCard(set, get),
+  playAdaptCard: () => expertPlayAdaptCard(set, get), activateAdapt: () => expertPlayAdaptCard(set, get),
   consumeEnergyWithReserve: (cost) => expertConsumeEnergy(set, get, cost),
-  tickOverwhelmedCycle: () => expertTickOverwhelmed(set, get),
-  triggerCodeBlue: () => expertTriggerCodeBlue(set, get),
-  executeRevivalAction: () => expertExecuteRevival(set, get),
-  activateRevival: () => expertExecuteRevival(set, get),
+  tickOverwhelmedCycle: () => expertTickOverwhelmed(set, get), triggerCodeBlue: () => expertTriggerCodeBlue(set, get),
+  executeRevivalAction: () => expertExecuteRevival(set, get), activateRevival: () => expertExecuteRevival(set, get),
   applyMahikaTriageBonus: (taskId) => expertApplyTriageBonus(get, taskId),
-  incrementCriticalStack: () => expertIncrementCritical(set, get),
-  drawTheCourtCardAction: () => expertDrawTheCourt(set, get),
-  resolveCourtCardAction: (cardIndex) => expertResolveCourt(set, get, cardIndex),
-  resolveCourtChoice: (cardIndex) => expertResolveCourt(set, get, cardIndex),
-  applyJokerHandDisguise: () => expertApplyJokerDisguise(set, get),
+  incrementCriticalStack: () => expertIncrementCritical(set, get), drawTheCourtCardAction: () => expertDrawTheCourt(set, get),
+  resolveCourtCardAction: (cardIndex) => expertResolveCourt(set, get, cardIndex), resolveCourtChoice: (cardIndex) => expertResolveCourt(set, get, cardIndex),
+  applyDevilHandDisguise: () => expertApplyJokerDisguise(set, get), applyJokerHandDisguise: () => expertApplyJokerDisguise(set, get),
   assignRasheedDocketSlot: (slot, taskId) => expertAssignRasheedSlot(set, get, slot, taskId),
-  setAiSlotTask: (taskId) => { expertAssignRasheedSlot(set, get, 2, taskId) },
-  tickRasheedAiTurn: () => expertTickAiTurn(set, get),
-  resolveSudokuSolution: (solved) => expertResolveSudoku(set, get, solved),
-  resolveSudokuDebug: (solved) => expertResolveSudoku(set, get, solved),
-  openSudokuDebug: () => expertOpenSudokuDebug(set, get),
-  requestSudokuHintAction: () => expertRequestSudokuHint(set, get),
-  requestLecturerAssistanceAction: (taskId) => expertRequestLecturerAssistance(set, get, taskId),
-  requestLecturerAssistance: (taskId) => expertRequestLecturerAssistance(set, get, taskId),
-  applyStudioCharrette: () => expertApplyStudioCharrette(set, get),
-  applyStudioHangover: () => expertApplyStudioHangover(set, get),
-  synthesizeChapterReagents: (reagents) => expertSynthesizeReagents(set, get, reagents),
-  synthesizePiaReaction: (reagents) => expertSynthesizeReagents(set, get, reagents),
-  openCriticalNotice: (noticeType) => expertOpenCriticalNotice(set, get, noticeType),
-  dismissCriticalNotice: () => expertDismissCriticalNotice(set, get),
+  setAiSlotTask: (taskId) => { expertAssignRasheedSlot(set, get, 2, taskId) }, tickRasheedAiTurn: () => expertTickAiTurn(set, get),
+  resolveSudokuSolution: (solved) => expertResolveSudoku(set, get, solved), resolveSudokuDebug: (solved) => expertResolveSudoku(set, get, solved),
+  openSudokuDebug: () => expertOpenSudokuDebug(set, get), requestSudokuHintAction: () => expertRequestSudokuHint(set, get),
+  requestLecturerAssistanceAction: (taskId) => expertRequestLecturerAssistance(set, get, taskId), requestLecturerAssistance: (taskId) => expertRequestLecturerAssistance(set, get, taskId),
+  applyStudioCharrette: () => expertApplyStudioCharrette(set, get), applyStudioHangover: () => expertApplyStudioHangover(set, get),
+  synthesizeChapterReagents: (reagents) => expertSynthesizeReagents(set, get, reagents), synthesizePiaReaction: (reagents) => expertSynthesizeReagents(set, get, reagents),
+  openCriticalNotice: (noticeType) => expertOpenCriticalNotice(set, get, noticeType), dismissCriticalNotice: () => expertDismissCriticalNotice(set, get),
   debugSetExpertState: (patch) => expertDebugSetState(set, get, patch),
 })

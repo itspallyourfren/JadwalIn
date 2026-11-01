@@ -191,7 +191,7 @@ export const executeRevival = (
 })
 
 // ============================================================================
-// CHR-09 Rendra (The Joker, Devil Himself, The Court, 200 Cap)
+// CHR-09 Rendra (Devil Himself, Disguise, The Court, 200 Cap)
 // ============================================================================
 
 export type TarotVariant = 'The Fool' | 'The High Priestess' | 'Wheel of Fortune' | 'Justice' | 'The Hanged Man' | 'The Hermit' | 'Death'
@@ -252,14 +252,16 @@ export const clampCourseUnderstanding = (val: number, characterId?: CharacterId 
   return Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
 }
 
-export const checkTheJokerDisguise = (rng: () => number): boolean => rng() < RENDRA_DEVIL_DISGUISE_CHANCE
+export const checkDevilDisguise = (rng: () => number): boolean => rng() < RENDRA_DEVIL_DISGUISE_CHANCE
+export const checkTheJokerDisguise = checkDevilDisguise
 
-export type JokerHandDisguiseResult = {
+export type DevilHandDisguiseResult = {
   triggered: boolean
   disguisedSlot: number
   isRealDevil: boolean
   devilEffect: DevilEffect | null
 }
+export type JokerHandDisguiseResult = DevilHandDisguiseResult
 
 export const rollDevilEffect = (isCourt: boolean, rng: () => number): DevilEffect => {
   const roll = rng()
@@ -268,17 +270,18 @@ export const rollDevilEffect = (isCourt: boolean, rng: () => number): DevilEffec
   return eligible[Math.floor(rng() * eligible.length)]
 }
 
-export const rollTheJokerHandDisguise = (
+export const rollDevilHandDisguise = (
   hand: readonly TechniqueId[],
   rng: () => number
-): JokerHandDisguiseResult => {
-  if (hand.length === 0 || !checkTheJokerDisguise(rng)) {
+): DevilHandDisguiseResult => {
+  if (hand.length === 0 || !checkDevilDisguise(rng)) {
     return { triggered: false, disguisedSlot: -1, isRealDevil: false, devilEffect: null }
   }
   const disguisedSlot = Math.floor(rng() * hand.length)
   const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
   return { triggered: true, disguisedSlot, isRealDevil, devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null }
 }
+export const rollTheJokerHandDisguise = rollDevilHandDisguise
 
 export const checkTheCourtTrigger = (
   devilStacks: number,

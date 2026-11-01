@@ -10,9 +10,13 @@ import {
   Sparkles,
   AlertTriangle,
   AlertOctagon,
+  Bot,
+  Scale,
+  FlaskConical,
   type LucideIcon,
 } from 'lucide-react';
-import type { ConditionState } from '../data/types';
+import type { ActiveRunState, ConditionState } from '../data/types';
+import { REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
 interface ConditionTrayProps {
   conditions: ConditionState[];
@@ -22,6 +26,7 @@ interface ConditionTrayProps {
   burnoutStreak?: number;
   joy?: number;
   apathyStreak?: number;
+  run?: ActiveRunState;
 }
 
 interface ConditionMeta {
@@ -127,6 +132,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   burnoutStreak = 0,
   joy = 10,
   apathyStreak = 0,
+  run,
 }) => {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
@@ -204,6 +210,321 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         type: 'BUFF' as const,
         icon: Moon,
         colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+      },
+    });
+  }
+
+  // --- CHR-07 Bhumi ---
+  if (characterId === 'CHR-07') {
+    const bStacks = run?.burdenStacks ?? 0;
+    const isOverwhelmed = Boolean(run?.isOverwhelmed);
+    const left = run?.overwhelmedCyclesLeft ?? 0;
+    if (isOverwhelmed) {
+      items.push({
+        key: 'bhumi_overwhelmed',
+        name: 'Overwhelmed',
+        turns: left,
+        meta: {
+          title: `Overwhelmed (${left} Hari Tersisa)`,
+          desc: 'Sistem adaptif macet total akibat kelelahan mental konversi stres. Kartu Adapt (TEK_36) tidak dapat ditarik, dan seluruh aksi membutuhkan +1⚡ Energi tambahan.',
+          type: 'DEBUFF' as const,
+          icon: Brain,
+          colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
+        },
+      });
+    } else {
+      const riskPct = stress >= 10 ? Math.min(100, Math.round(bStacks * 5)) : 0;
+      items.push({
+        key: 'bhumi_burden_stacks',
+        name: 'Beban Adaptasi',
+        turns: bStacks,
+        meta: {
+          title: `Beban Adaptasi (${bStacks} Stack)`,
+          desc: `Setiap pemakaian kartu Adapt menambah +1 stack beban. Saat Stres mencapai 10, setiap stack memberikan +5% risiko Overwhelmed (Risiko saat ini: ${riskPct}%).`,
+          type: 'DEBUFF' as const,
+          icon: Brain,
+          colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
+        },
+      });
+    }
+
+    const reserve = run?.energyReserve ?? 0;
+    if (reserve > 0) {
+      items.push({
+        key: 'bhumi_energy_reserve',
+        name: 'Cadangan Energi',
+        turns: reserve,
+        meta: {
+          title: `Cadangan Energi (${reserve}⚡)`,
+          desc: 'Energi tersimpan hasil konversi adaptif. Akan otomatis digunakan untuk menutup kekurangan energi saat memainkan kartu teknik.',
+          type: 'BUFF' as const,
+          icon: Zap,
+          colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+        },
+      });
+    }
+  }
+
+  // --- CHR-08 Mahika ---
+  if (characterId === 'CHR-08') {
+    const cStacks = run?.criticalStacks ?? 0;
+    const isCodeBlue = Boolean(run?.isCodeBlue);
+
+    if (isCodeBlue) {
+      items.push({
+        key: 'mahika_code_blue',
+        name: 'CODE BLUE',
+        turns: 0,
+        meta: {
+          title: 'Darurat Medis: CODE BLUE!',
+          desc: 'Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Hanya kartu Revival (TEK_37) yang dapat menyelamatkan semestermu.',
+          type: 'DEBUFF' as const,
+          icon: AlertOctagon,
+          colorClass: 'text-rose-900 border-rose-600 bg-rose-100',
+        },
+      });
+    } else if (cStacks > 0) {
+      items.push({
+        key: 'mahika_critical_stacks',
+        name: 'Ambang Kritis',
+        turns: cStacks,
+        meta: {
+          title: `Ambang Kritis (${cStacks}/5 Babak)`,
+          desc: `Stres berada pada titik maksimal (10) selama ${cStacks} babak berturut-turut. Jika mencapai 5 babak, kamu akan langsung memasuki fase darurat CODE BLUE!`,
+          type: 'DEBUFF' as const,
+          icon: Flame,
+          colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+        },
+      });
+    }
+
+    if (!isCodeBlue && cStacks === 0) {
+      items.push({
+        key: 'mahika_istirahat_prima',
+        name: 'Istirahat Prima',
+        turns: 0,
+        meta: {
+          title: 'Istirahat Prima (+50% Pemulihan)',
+          desc: 'Pemulihan klinis: Selama tidak berada di ambang kritis, aksi Istirahat Sejenak memulihkan 50% lebih banyak Energi dan mengikis stres lebih efektif.',
+          type: 'BUFF' as const,
+          icon: Sun,
+          colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        },
+      });
+    }
+
+    const completedCount = run?.activeTasks?.filter((t) => t.status === 'COMPLETED').length ?? 0;
+    if (completedCount > 0) {
+      const bonus = completedCount * 5;
+      items.push({
+        key: 'mahika_veni_vidi_vici',
+        name: 'Veni Vidi Vici',
+        turns: completedCount,
+        meta: {
+          title: `Veni Vidi Vici (+${bonus}% Stat)`,
+          desc: `Dedikasi dokter muda: Setiap tugas yang berhasil dikumpulkan memberikan bonus permanen +${bonus}% Poin Pemahaman dan +${bonus}% Progres pada seluruh aksi.`,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+  }
+
+  // --- CHR-09 Rendra ---
+  if (characterId === 'CHR-09') {
+    const dStacks = run?.devilStacks ?? 0;
+    const isCourt = Boolean(run?.isTheCourt);
+    const cdLeft = run?.carpeDiemCyclesLeft ?? 0;
+    const jmLeft = run?.judgementCyclesLeft ?? 0;
+
+    if (isCourt) {
+      items.push({
+        key: 'rendra_the_court',
+        name: 'The Court',
+        turns: 0,
+        meta: {
+          title: `Sidang Malam: The Court (${run?.courtVariant?.toUpperCase() ?? 'TAROT'})`,
+          desc: 'Mahkamah malam sedang bersidang di mejamu! Pilih 1 dari 5 kartu The Devil Himself untuk menentukan takdir semestermu.',
+          type: 'SPECIAL' as const,
+          icon: Scale,
+          colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
+        },
+      });
+    } else {
+      const courtChance = (dStacks * 1.5).toFixed(1);
+      items.push({
+        key: 'rendra_devil_stacks',
+        name: 'Devil Stake',
+        turns: dStacks,
+        meta: {
+          title: `Devil's Stake (${dStacks} Stack)`,
+          desc: `Akumulasi taruhan malam: Setiap kartu teknik biasa yang dimainkan menambah +1 stack (+1,5% peluang The Court saat Malam). Peluang The Court saat ini: ${courtChance}%.`,
+          type: 'SPECIAL' as const,
+          icon: Scale,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+
+    if (cdLeft > 0) {
+      items.push({
+        key: 'rendra_carpe_diem',
+        name: 'Carpe Diem',
+        turns: cdLeft,
+        meta: {
+          title: `Carpe Diem (${cdLeft} Hari)`,
+          desc: 'Kemenangan spektakuler di Mahkamah Malam! Progres dan perolehan pemahaman berlipat ganda, dan energi melimpah.',
+          type: 'BUFF' as const,
+          icon: Zap,
+          colorClass: 'text-emerald-900 border-emerald-500 bg-emerald-100',
+        },
+      });
+    }
+
+    if (jmLeft > 0) {
+      items.push({
+        key: 'rendra_judgement',
+        name: 'Judgement',
+        turns: jmLeft,
+        meta: {
+          title: `Judgement (${jmLeft} Hari)`,
+          desc: 'Hukuman Mahkamah Malam akibat kalah taruhan: Energi terkunci dan penalti stres.',
+          type: 'DEBUFF' as const,
+          icon: AlertTriangle,
+          colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+        },
+      });
+    }
+  }
+
+  // --- CHR-10 Rasheed ---
+  if (characterId === 'CHR-10') {
+    const isCrash = Boolean(run?.isAiCatastrophicCrash);
+    const driftRiskPct = Math.round((run?.aiDriftRisk ?? 0) * 100);
+    const hasAiTask = Boolean(run?.aiSlotTaskId);
+
+    items.push({
+      key: 'rasheed_ai_copilot',
+      name: 'AI Co-Pilot',
+      turns: driftRiskPct,
+      meta: {
+        title: isCrash
+          ? 'AI Co-Pilot (CATASTROPHIC CRASH)'
+          : hasAiTask
+          ? `AI Co-Pilot Aktif (${driftRiskPct}% Drift)`
+          : 'AI Co-Pilot (Standby)',
+        desc: isCrash
+          ? 'Model AI mengalami crash fatal (halusinasi ekstrim). Buka terminal Sudoku Debugging untuk memperbaiki bobot model.'
+          : hasAiTask
+          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+5 Progres/babak). Risiko halusinasi AI: ${driftRiskPct}%. Jika mencapai 100%, sistem akan crash!`
+          : 'Slot 2 kosong. Pasang tugas bertanda [AI] ke Slot Co-Pilot AI agar dikerjakan otomatis tiap babak.',
+        type: isCrash ? ('DEBUFF' as const) : ('BUFF' as const),
+        icon: Bot,
+        colorClass: isCrash
+          ? 'text-rose-900 border-rose-500 bg-rose-100'
+          : 'text-sky-900 border-sky-400 bg-sky-100',
+      },
+    });
+  }
+
+  // --- CHR-11 Nindya ---
+  if (characterId === 'CHR-11') {
+    const isScaleLocked = Boolean(run?.scaleLockActive);
+    const isStudio = Boolean(run?.isStudioCharrette);
+    const isHangover = Boolean(run?.isStudioHangover);
+
+    if (isScaleLocked) {
+      items.push({
+        key: 'nindya_scale_lock',
+        name: 'Scale Lock',
+        turns: 0,
+        meta: {
+          title: 'Scale Lock (Studio Dasar)',
+          desc: 'Bimbingan ketat dosen: Kamu wajib menyelesaikan dan mengumpulkan seluruh 4 tugas Kecil studio sebelum diizinkan menyentuh tugas skala Sedang, Besar, atau Tugas Akhir.',
+          type: 'DEBUFF' as const,
+          icon: AlertTriangle,
+          colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
+        },
+      });
+    }
+
+    const bonusPct = mentalBurden >= 6 ? 50 : mentalBurden >= 3 ? 25 : 0;
+    items.push({
+      key: 'nindya_daya_dukung',
+      name: 'Daya Dukung',
+      turns: bonusPct,
+      meta: {
+        title: `Daya Dukung Arsitektur (+${bonusPct}% Progres)`,
+        desc: `Ketahanan mahasiswa arsitektur: Semakin tinggi beban mental dari tugas di meja, semakin cepat progres pengerjaan karya (Beban ${mentalBurden}/6 -> Bonus +${bonusPct}%).`,
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    });
+
+    if (isStudio) {
+      items.push({
+        key: 'nindya_studio_charrette',
+        name: 'Studio Charrette',
+        turns: 0,
+        meta: {
+          title: 'Studio Charrette (Sprint 48 Jam)',
+          desc: 'Suasana studio arsitektur membara! Meja berubah menjadi Studio Charrette. Progres dan pemahaman berlipat ganda, namun waspada kelelahan Studio Hangover di hari berikutnya.',
+          type: 'SPECIAL' as const,
+          icon: Sparkles,
+          colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
+        },
+      });
+    }
+
+    if (isHangover) {
+      items.push({
+        key: 'nindya_studio_hangover',
+        name: 'Studio Hangover',
+        turns: 0,
+        meta: {
+          title: 'Studio Hangover (Kelelahan Sprint)',
+          desc: 'Efek samping begadang maraton di studio: Regenerasi energi berkurang dan stres meningkat.',
+          type: 'DEBUFF' as const,
+          icon: Flame,
+          colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
+        },
+      });
+    }
+  }
+
+  // --- CHR-12 Pia ---
+  if (characterId === 'CHR-12' && run?.piaActiveReaction) {
+    const reactionKey = run.piaActiveReaction;
+    const def = Object.values(REACTION_DEFINITIONS).find((r) => r.key === reactionKey || r.name === reactionKey);
+    const rName = def?.name ?? reactionKey;
+    const pos = def?.positiveEffect ?? '+ Efek Katalis Aktif';
+    const neg = def?.negativeEffect ?? '- Efek Samping Beban Aktif';
+
+    items.push({
+      key: 'pia_reaction_katalis',
+      name: 'Katalis Reagen',
+      turns: 0,
+      meta: {
+        title: `Katalis Kimia: ${rName} (Katalis)`,
+        desc: `Efek Katalis Chapter ${run?.piaActiveChapter ?? 1}: ${pos}`,
+        type: 'BUFF' as const,
+        icon: FlaskConical,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    });
+
+    items.push({
+      key: 'pia_reaction_beban',
+      name: 'Beban Toksik',
+      turns: 0,
+      meta: {
+        title: `Beban Toksik: ${rName} (Toksisitas)`,
+        desc: `Efek Samping Chapter ${run?.piaActiveChapter ?? 1}: ${neg}`,
+        type: 'DEBUFF' as const,
+        icon: AlertTriangle,
+        colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
       },
     });
   }

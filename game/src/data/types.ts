@@ -36,7 +36,7 @@ export type GameState =
   | 'STATE_PHASE_DRAW' | 'STATE_HAND_REROLL' | 'STATE_ACTION_SELECT' | 'STATE_ACTION_RESOLVE'
   | 'STATE_CAMPUS_EVENT' | 'STATE_TASK_EVAL' | 'STATE_MENTAL_CHECK' | 'STATE_PHASE_ADVANCE'
   | 'STATE_CHAPTER_TRANSITION' | 'STATE_FINALE_CLIMAX' | 'STATE_EVALUATION_IPK'
-  | 'STATE_RUN_COMPLETE' | 'STATE_GAME_OVER' | 'STATE_EXPERT_TEST_ROOM'
+  | 'STATE_RUN_COMPLETE' | 'STATE_GAME_OVER'
 
 export type PlayerStats = { energy: number; joy: number; stress: number }
 export type ConditionState = { key: string; name: string; durationTurns: number }
@@ -136,6 +136,8 @@ export type TaskRunState = {
   prerequisiteTaskIds?: TaskId[]
   isAiCompatible?: boolean
   isAccApproved?: boolean
+  parentId?: TaskId
+  spawnCycle?: number
 }
 
 export type ActiveModalType =
@@ -218,6 +220,15 @@ export type ActiveRunState = {
   carpeDiemActiveCycle?: number
   judgementCyclesLeft?: number
   judgementActiveCycle?: number
+  devilDisguise?: {
+    slotIndex: number
+    originalTechniqueId: TechniqueId
+    isRealDevil: boolean
+    devilEffect: any
+  } | null
+  isTheCourt?: boolean
+  courtVariant?: string | null
+  courtCards?: any[] | null
 
   // --- CHR-10 Rasheed (Robotika & AI) ---
   aiSlotTaskId?: TaskId | null
@@ -233,6 +244,15 @@ export type ActiveRunState = {
   // --- CHR-12 Pia (Kimia Murni) ---
   piaActiveReaction?: string | null
   piaActiveChapter?: number
+
+  // --- Critical Emergency Condition Notice ---
+  criticalConditionNotice?: {
+    type: CriticalNoticeType
+    title?: string
+    message?: string
+    badge?: string
+    severity?: string
+  } | null
 }
 
 export type Maps15DimensionKey = 'initiation' | 'timeManagement' | 'focusPersistence'

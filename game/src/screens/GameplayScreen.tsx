@@ -51,17 +51,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isLogOpen, setLogOpen] = useState(false);
   const [isTargetModalOpen, setTargetModalOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
+  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
   const [pendingCardIdToPlay, setPendingCardIdToPlay] = useState<TechniqueId | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
+  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
   const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
   const [interludeMessage, setInterludeMessage] = useState<string | null>(null);
 
-  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
+  const stateRef = useRef({ run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
-    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
+    stateRef.current = { run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
@@ -90,7 +92,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   useEffect(() => {
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, [run?.phase, run?.cycle]);
 
@@ -191,7 +195,16 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (r && [4, 8, 12].includes(r.cycle) && !r.thinningUsed) setTimeout(() => setThinningOpen(true), 200);
   }, []);
 
-  const handleCardPlayInitiate = useCallback((id: TechniqueId) => {
+  const handleCardPlayInitiate = useCallback((id: TechniqueId, handIndex?: number) => {
+    if (id === 'TEK_38') {
+      soundManager.playSfx('card');
+      setSelectedCardId(id);
+      setSelectedCardIndex(handIndex ?? null);
+      setHoveredCardId(null);
+      setHoveredCardIndex(null);
+      setIsRestSelected(false);
+      return;
+    }
     let sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
     const isTaskActive = sTaskId && run?.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE');
     if (!isTaskActive && run) {
@@ -209,7 +222,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
     soundManager.playSfx('card');
     setSelectedCardId(id);
+    setSelectedCardIndex(handIndex ?? null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, [run, setSelectedTaskIdStore]);
 
@@ -217,14 +232,18 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (isTutorialMode) return;
     soundManager.playCue('cancel');
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
   }, [isTutorialMode]);
 
   const handleReroll = useCallback(() => {
     if ((stateRef.current.run?.rerollsLeft ?? 0) > 0) {
       soundManager.playCue('retry');
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
       rerollHand();
     }
   }, [rerollHand]);
@@ -232,7 +251,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleCancelSelection = useCallback(() => {
     soundManager.playCue('cancel');
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, []);
 
@@ -340,30 +361,49 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
       if (items.length > 0) triggerFloatingNotification(items);
 
-      executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined);
+      executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     } else if (s.isRestSelected) {
       soundManager.playCue('sleep');
       triggerFloatingNotification([{ text: '+3 Energi', type: 'gain' }, { text: '-2 Stres', type: 'gain' }]);
       executeQuickRest();
       setIsRestSelected(false);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     } else {
       if (hasPlayableCard || !isTutorialMode) return;
       soundManager.playCue('select');
       advancePhase();
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     }
   }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
+
+  const tabletopSrc = useMemo(() => {
+    if (run?.characterId === 'CHR-09' && (run.isTheCourt || run.courtCards)) {
+      return '/assets/bg/tabletop_rendra_the_court.webp';
+    }
+    if (run?.characterId === 'CHR-08' && run.isCodeBlue) {
+      return '/assets/bg/tabletop_mahika_code_blue.webp';
+    }
+    if (run?.characterId === 'CHR-11' && run.isStudioCharrette) {
+      return '/assets/bg/tabletop_nindya_studio.webp';
+    }
+    return '/assets/bg/tabletop_game.webp';
+  }, [run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
 
   if (!run) return null;
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-6 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
-      {/* 0. Layer Latar: CrystalBackdrop dengan tabletop_game.webp + Blue Color Grading */}
-      <CrystalBackdrop src="/assets/bg/tabletop_game.webp" />
+      {/* 0. Layer Latar: CrystalBackdrop dengan tabletop dinamis sesuai kondisi darurat karakter */}
+      <CrystalBackdrop src={tabletopSrc} />
 
       {/* 0.1 Dynamic Background Dimming (Latar meja belajar menggelap proporsional terhadap tensi) */}
       {tension.dimOpacity > 0 && (
@@ -432,15 +472,21 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             hand={run.hand}
             selectedCardId={selectedCardId}
             hoveredCardId={hoveredCardId}
+            selectedCardIndex={selectedCardIndex}
+            hoveredCardIndex={hoveredCardIndex}
             currentEnergy={run.stats.energy}
             currentPhase={run.phase}
+            characterId={run.characterId}
             allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
             hasActiveFinalProject={run.activeTasks.some(
               (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
             )}
             onPlayCard={handleCardPlayInitiate}
             onCancelCard={handleCancelCard}
-            onHoverCard={setHoveredCardId}
+            onHoverCard={(id, index) => {
+              setHoveredCardId(id);
+              setHoveredCardIndex(index ?? null);
+            }}
           />
         </div>
 

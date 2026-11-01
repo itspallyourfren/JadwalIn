@@ -1,5 +1,5 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
-import { APATHY_STREAK, BURNOUT_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
+import { APATHY_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
 import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 

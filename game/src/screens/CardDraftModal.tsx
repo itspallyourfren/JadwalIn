@@ -25,7 +25,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     if (!currentRun) return [];
     const rng = createRng(currentRun.seed + currentRun.cycle * 999);
     const chapter = getChapter(currentRun.cycle);
-    return generateDraftOptions(currentRun.deck, rng, undefined, chapter);
+    return generateDraftOptions(currentRun.deck, rng, undefined, chapter, currentRun.characterId);
   }, [currentRun?.seed, currentRun?.cycle, currentRun?.deck]);
 
   const selectedCard = useMemo(

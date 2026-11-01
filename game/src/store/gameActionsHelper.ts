@@ -1,4 +1,4 @@
-import { ABSENCE_TOLERANCE, UNDERSTANDING_CAP } from '../data/constants'
+import { ABSENCE_TOLERANCE } from '../data/constants'
 import type { ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
 import { calcSemesterRemainingBabak, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { isNindyaScaleLocked } from '../engine/expertMechanics'

@@ -49,8 +49,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
   const handleUnpinSlot = (slotIdx: number, task: TaskRunState) => {
     soundManager.playCue('collapse');
-    if (isRasheed && slotIdx === 1) {
-      useGameStore.getState().assignRasheedDocketSlot(2, null);
+    if (isRasheed) {
+      if (slotIdx === 1) {
+        useGameStore.getState().assignRasheedDocketSlot(2, null);
+      } else {
+        useGameStore.getState().assignRasheedDocketSlot(1, null);
+      }
     } else {
       useGameStore.getState().unpinTask(task.id);
     }

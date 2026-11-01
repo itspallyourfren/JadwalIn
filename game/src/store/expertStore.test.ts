@@ -313,14 +313,15 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
     useGameStore.setState({ currentRun: null })
   })
 
-  it('TC-STORE-RASHEED-01: initRun sets E:9, J:4, S:2, empty aiSlotTaskId, and 0 drift risk', () => {
+  it('TC-STORE-RASHEED-01: initRun sets E:9, J:4, S:2, 1 manual slot + 1 AI slot, and 0 drift risk', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     const run = useGameStore.getState().currentRun!
     expect(run.characterId).toBe('CHR-10')
     expect(run.stats.energy).toBe(9)
     expect(run.stats.joy).toBe(4)
     expect(run.stats.stress).toBe(2)
-    expect(run.aiSlotTaskId).toBeNull()
+    expect(run.pinnedTaskIds).toHaveLength(1)
+    expect(run.aiSlotTaskId).toBe('TSK-1004')
     expect(run.aiDriftRisk).toBe(0)
   })
 

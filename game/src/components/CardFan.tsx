@@ -10,13 +10,16 @@ export type CardFanProps = {
   hand: TechniqueId[];
   selectedCardId: TechniqueId | null;
   hoveredCardId?: TechniqueId | null;
+  selectedCardIndex?: number | null;
+  hoveredCardIndex?: number | null;
   currentEnergy: number;
   currentPhase?: Phase;
   hasActiveFinalProject?: boolean;
   allowedCardId?: TechniqueId | null;
-  onPlayCard: (id: TechniqueId) => void;
+  characterId?: string;
+  onPlayCard: (id: TechniqueId, handIndex?: number) => void;
   onCancelCard: () => void;
-  onHoverCard?: (id: TechniqueId | null) => void;
+  onHoverCard?: (id: TechniqueId | null, handIndex?: number | null) => void;
 };
 
 type PileTransform = { rotate: number; x: number; y: number };
@@ -43,10 +46,13 @@ export const CardFan: React.FC<CardFanProps> = ({
   hand,
   selectedCardId,
   hoveredCardId,
+  selectedCardIndex,
+  hoveredCardIndex,
   currentEnergy,
   currentPhase,
   hasActiveFinalProject,
   allowedCardId,
+  characterId,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -54,24 +60,30 @@ export const CardFan: React.FC<CardFanProps> = ({
   const shouldReduceMotion = useReducedMotion();
   const pileTransforms = useRef(new Map<string, PileTransform>());
   const [internalHoveredId, setInternalHoveredId] = useState<TechniqueId | null>(null);
+  const [internalHoveredIndex, setInternalHoveredIndex] = useState<number | null>(null);
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
-  const activeHoveredRef = useRef<TechniqueId | null>(activeHoveredId);
-  activeHoveredRef.current = activeHoveredId;
+  const activeHoveredIndex = hoveredCardIndex !== undefined ? hoveredCardIndex : internalHoveredIndex;
+  const activeHoveredRef = useRef<{ id: TechniqueId | null; index: number | null }>({
+    id: activeHoveredId,
+    index: activeHoveredIndex,
+  });
+  activeHoveredRef.current = { id: activeHoveredId, index: activeHoveredIndex };
 
-  const updateHover = (id: TechniqueId | null) => {
-    activeHoveredRef.current = id;
+  const updateHover = (id: TechniqueId | null, index: number | null = null) => {
+    activeHoveredRef.current = { id, index };
     setInternalHoveredId(id);
-    onHoverCard?.(id);
+    setInternalHoveredIndex(index);
+    onHoverCard?.(id, index);
   };
 
   useEffect(() => {
-    for (const id of pileTransforms.current.keys()) {
-      if (id !== selectedCardId) pileTransforms.current.delete(id);
+    for (const key of pileTransforms.current.keys()) {
+      if (selectedCardIndex === null && key !== selectedCardId) pileTransforms.current.delete(key);
     }
     updateHover(null);
-  }, [selectedCardId]);
+  }, [selectedCardId, selectedCardIndex]);
 
   useEffect(() => {
     if (activeHoveredId && !hand.includes(activeHoveredId as TechniqueId)) {
@@ -82,12 +94,10 @@ export const CardFan: React.FC<CardFanProps> = ({
   useEffect(() => {
     if (hoveredCardId === null && internalHoveredId !== null) {
       setInternalHoveredId(null);
-      activeHoveredRef.current = null;
+      setInternalHoveredIndex(null);
+      activeHoveredRef.current = { id: null, index: null };
     }
   }, [hoveredCardId, internalHoveredId]);
-
-  const handCards = hand.filter((id) => id !== selectedCardId);
-  const hoveredIndex = activeHoveredId ? handCards.indexOf(activeHoveredId as TechniqueId) : -1;
 
   const cardTransition = shouldReduceMotion
     ? { duration: 0.16, ease: 'easeOut' as const }
@@ -111,18 +121,22 @@ export const CardFan: React.FC<CardFanProps> = ({
       onMouseLeave={() => updateHover(null)}
       onPointerLeave={() => updateHover(null)}
     >
-      {hand.map((cardId) => {
+      {hand.map((cardId, handIndex) => {
         const card = allTeknik.find((t) => t.id === cardId);
         if (!card) return null;
 
-        const isPlayed = cardId === selectedCardId;
+        const isPlayed =
+          selectedCardIndex !== undefined && selectedCardIndex !== null
+            ? handIndex === selectedCardIndex
+            : cardId === selectedCardId;
         const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,
           currentPhase ?? 'Pagi',
           !!hasActiveFinalProject,
-          allowedCardId
+          allowedCardId,
+          characterId
         );
         const disabledReason = !isPlayable
           ? getTechniqueDisabledReason(
@@ -130,26 +144,30 @@ export const CardFan: React.FC<CardFanProps> = ({
               currentEnergy,
               currentPhase ?? 'Pagi',
               !!hasActiveFinalProject,
-              allowedCardId
+              allowedCardId,
+              characterId
             )
           : null;
-        const handIndex = handCards.indexOf(cardId);
-        const isHovered = cardId === activeHoveredId;
+        const isHovered =
+          activeHoveredIndex !== null
+            ? handIndex === activeHoveredIndex
+            : cardId === activeHoveredId;
 
         let target: { rotate: number; scale: number; x: number; y: number };
         let zIndex: number;
 
         if (isPlayed) {
-          const pile = getPileTransform(cardId);
+          const pile = getPileTransform(`${cardId}_${handIndex}`);
           target = { rotate: pile.rotate, scale: 1.05, x: pile.x, y: pile.y };
           // Played card always commands highest z-index
           zIndex = 50;
         } else {
-          const fan = fanTransform(handIndex, handCards.length, fanSpacing);
+          const fan = fanTransform(handIndex, hand.length, fanSpacing);
+          const hoveredIdx = activeHoveredIndex !== null ? activeHoveredIndex : hand.indexOf(activeHoveredId as TechniqueId);
           const neighborShift =
-            hoveredIndex !== -1 && !isHovered
-              ? (Math.sign(handIndex - hoveredIndex) * 20) /
-                Math.max(1, Math.abs(handIndex - hoveredIndex))
+            hoveredIdx !== -1 && !isHovered
+              ? (Math.sign(handIndex - hoveredIdx) * 20) /
+                Math.max(1, Math.abs(handIndex - hoveredIdx))
               : 0;
 
           // When a card is placed on table, suppress extreme hover lifts on remaining hand cards
@@ -168,8 +186,8 @@ export const CardFan: React.FC<CardFanProps> = ({
 
         return (
           <motion.div
-            key={cardId}
-            id={`tutorial-card-${cardId}`}
+            key={`${cardId}_${handIndex}`}
+            id={`tutorial-card-${cardId}-${handIndex}`}
             animate={target}
             transition={cardTransition}
             style={{ bottom: isPlayed ? 12 : -30, marginLeft: -cardWidth / 2, zIndex, willChange: 'transform' }}
@@ -187,27 +205,33 @@ export const CardFan: React.FC<CardFanProps> = ({
                   info.offset.y < playThresholdY ||
                   info.velocity.y < playThresholdVelocity
                 ) {
-                  onPlayCard(cardId);
+                  onPlayCard(cardId, handIndex);
                 }
               }}
               onTap={() => {
                 updateHover(null);
                 if (isPlayed) onCancelCard();
-                else if (isPlayable) onPlayCard(cardId);
+                else if (isPlayable) onPlayCard(cardId, handIndex);
               }}
               onMouseEnter={() => {
-                if (!isPlayed) updateHover(cardId);
+                if (!isPlayed) updateHover(cardId, handIndex);
               }}
               onPointerEnter={() => {
-                if (!isPlayed) updateHover(cardId);
+                if (!isPlayed) updateHover(cardId, handIndex);
               }}
               onMouseLeave={() => {
-                if (activeHoveredRef.current === cardId) {
+                if (
+                  activeHoveredRef.current.index === handIndex ||
+                  activeHoveredRef.current.id === cardId
+                ) {
                   updateHover(null);
                 }
               }}
               onPointerLeave={() => {
-                if (activeHoveredRef.current === cardId) {
+                if (
+                  activeHoveredRef.current.index === handIndex ||
+                  activeHoveredRef.current.id === cardId
+                ) {
                   updateHover(null);
                 }
               }}

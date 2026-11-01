@@ -1,7 +1,7 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, FlaskConical } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -20,7 +20,6 @@ interface MainMenuScreenProps {
   onStartInteractiveTutorial?: () => void;
   onOpenPrototype?: () => void;
   onOpenStoryPrototype?: () => void;
-  onOpenExpertTestRoom?: () => void;
 }
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -173,7 +172,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
   onStartInteractiveTutorial,
-  onOpenExpertTestRoom,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
@@ -600,25 +598,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               onClick={() => setShowSettings(true)}
             />
           </div>
-
-          {/* BARIS 4: [06] Lab Uji Coba (Ruang Riset 6 Karakter Mahir) */}
-          <MenuActionButton
-            index="06"
-            badgeText="RISET"
-            badgeStyle="bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]"
-            title="LAB UJI COBA"
-            subtitle="Uji 6 Karakter Mahir"
-            icon={<FlaskConical size={20} className="text-[#92400E]" />}
-            cardBg="bg-[#FFFBEB]"
-            hoverBorder="hover:border-[#D97706]"
-            accessory="tape"
-            tapeLabel="SANDBOX"
-            tapeBg="bg-[#FEF3C7]"
-            tapeTextColor="text-[#92400E]"
-            stampText="EXPERT LAB"
-            stampColor="border-[#D97706] text-[#D97706]"
-            onClick={() => onOpenExpertTestRoom?.()}
-          />
 
           {/* CTA Banner: 64 Babak, 16 Hari, 1 Semester! */}
           <div className="flex justify-center items-center pt-2.5">

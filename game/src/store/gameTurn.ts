@@ -51,13 +51,17 @@ export const getHandSizeForPhase = (
 export const applyTechniqueToRun = (
   run: ActiveRunState,
   techniqueId: TechniqueId,
-  targetTaskId: TaskId | null
+  targetTaskId: TaskId | null,
+  isFreeEnergy?: boolean
 ): { nextRun: ActiveRunState; skipNextPhase: boolean } => {
   const tek = getTechniqueData(techniqueId)
   if (!tek) return { nextRun: run, skipNextPhase: false }
 
   const rng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 3)
   const res = calculateTechniqueEffect(run, techniqueId, targetTaskId, rng)
+  if (isFreeEnergy) {
+    res.energyCost = 0
+  }
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask = techniqueId === 'TEK_24' && taTask
     ? taTask
@@ -425,7 +429,17 @@ export const applyTechniqueToRun = (
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
       selectedTaskId: res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId,
-      hand: run.hand.filter((id) => id !== techniqueId),
+      hand: (() => {
+        const nextHand = [...run.hand]
+        const idx = nextHand.indexOf(techniqueId)
+        if (idx >= 0) {
+          nextHand.splice(idx, 1)
+        } else {
+          const dIdx = nextHand.indexOf('TEK_38')
+          if (dIdx >= 0) nextHand.splice(dIdx, 1)
+        }
+        return nextHand
+      })(),
       discardPile,
       exhaustPile,
       isClutchSubmitted: run.isClutchSubmitted || isClutchSubmittedNow,

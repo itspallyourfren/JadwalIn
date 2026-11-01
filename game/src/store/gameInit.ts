@@ -53,7 +53,7 @@ export const createInitialRunState = (
     activeTasks,
     pinnedTaskIds: activeTasks
       .filter((t) => t.status === 'ACTIVE')
-      .slice(0, characterId === 'CHR-10' ? 2 : 3)
+      .slice(0, characterId === 'CHR-10' ? 1 : 3)
       .map((t) => t.id),
     modalQueue: characterId === 'CHR-12' ? ['PIA_REAGENT'] : [],
     pendingPinSwapTaskId: null,
@@ -100,7 +100,9 @@ export const createInitialRunState = (
     judgementCyclesLeft: 0,
 
     // --- CHR-10 Rasheed ---
-    aiSlotTaskId: null,
+    aiSlotTaskId: characterId === 'CHR-10'
+      ? (activeTasks.find((t) => t.status === 'ACTIVE' && t.id !== activeTasks[0]?.id && (t.isAiCompatible || t.name.includes('[AI]')) )?.id ?? null)
+      : null,
     aiDriftRisk: 0,
     isAiCatastrophicCrash: false,
     isSudokuDebugOpen: false,

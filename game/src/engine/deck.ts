@@ -29,7 +29,9 @@ export const generateStarterDeck = (
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
-  const pool = allCards.filter((t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id))
+  const pool = allCards.filter(
+    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+  )
 
   const chosen: TechniqueId[] = []
   const remaining = [...pool]
@@ -74,11 +76,15 @@ export const generateDraftOptions = (
   existingDeck: TechniqueId[],
   rng: () => number,
   count: number = DRAFT_OPTION_COUNT,
-  chapter: number = 1
+  chapter: number = 1,
+  characterId?: string
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
   const pool = allCards.filter(
-    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && !existingDeck.includes(t.id)
+    (t) =>
+      !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
+      !existingDeck.includes(t.id) &&
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
   )
 
   const selected: TechniqueData[] = []
@@ -138,8 +144,10 @@ export const isTechniquePlayable = (
   currentEnergy: number,
   phase: Phase,
   hasActiveFinalProject: boolean = false,
-  allowedCardId?: string | null
+  allowedCardId?: string | null,
+  characterId?: string
 ): boolean => {
+  if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
   const isTaMatch = card.id !== 'TEK_24' || hasActiveFinalProject
@@ -152,8 +160,12 @@ export const getTechniqueDisabledReason = (
   currentEnergy: number,
   phase: Phase,
   hasActiveFinalProject: boolean = false,
-  allowedCardId?: string | null
+  allowedCardId?: string | null,
+  characterId?: string
 ): string | null => {
+  if (characterId === 'CHR-11' && card.id === 'TEK_02') {
+    return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+  }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     return 'Terkunci Tutorial'
   }

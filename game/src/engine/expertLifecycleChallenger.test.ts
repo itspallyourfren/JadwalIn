@@ -648,10 +648,10 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     const run = useGameStore.getState().currentRun!
 
     expect(run.isOverwhelmed).toBe(true)
-    expect(run.overwhelmedCyclesLeft).toBe(2)
+    expect(run.overwhelmedCyclesLeft).toBe(1)
     expect(run.burdenStacks).toBe(0)
     expect(run.energyReserve).toBe(0)
-    expect(run.stats.stress).toBeGreaterThanOrEqual(6)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(4)
     expect(run.stats.energy).toBeLessThanOrEqual(4)
     expect(run.stats.joy).toBeLessThanOrEqual(1)
     expect(run.modalQueue).toContain('CRITICAL_CONDITION_NOTICE')

@@ -120,12 +120,12 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
           narrativeText:
             'Terlalu sering memaksa konversi stres batin membuat sistem kognitifmu lumpuh. Pikiran kusut, energi cadangan menguap, dan tubuh menolak memproses tugas perkuliahan!',
           vitalityHighlights: [
-            { label: 'Stres Minimum', value: '≥ 6', colorClass: 'text-rose-700' },
+            { label: 'Stres Minimum', value: '≥ 4', colorClass: 'text-rose-700' },
             { label: 'Energi Maksimal', value: '≤ 4', colorClass: 'text-blue-700' },
             { label: 'Joy Maksimal', value: '≤ 1', colorClass: 'text-amber-700' },
           ],
           rulePoints: [
-            'Kartu eksklusif Adapt (TEK_36) TERKUNCI dan tidak dapat dimainkan selama 2 cycle penuh.',
+            'Kartu eksklusif Adapt (TEK_36) TERKUNCI dan tidak dapat dimainkan selama 1 cycle penuh.',
             'Seluruh tabungan energi cadangan (energyReserve) hangus seketika dan di-reset menjadi 0.',
             'Perolehan Poin Pemahaman dan Progres pengerjaan tugas dipotong sebesar -50%.',
           ],

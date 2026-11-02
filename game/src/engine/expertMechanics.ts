@@ -79,10 +79,10 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
         deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0,
       })
     } else if (roll < 0.95) {
-      finalStress += 3
+      finalStress += 1
       rolls.push({
-        dieIndex, roll, outcome: 'STRESS_3', label: 'Spiral Tekanan (+3🔥 Stres)',
-        deltaEnergy: 0, deltaJoy: 0, deltaStress: 3,
+        dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)',
+        deltaEnergy: 0, deltaJoy: 0, deltaStress: 1,
       })
     } else {
       energyGained += 6

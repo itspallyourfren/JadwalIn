@@ -55,7 +55,7 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
     } else if (roll < 0.90) {
       joyGainedRaw += 0.5 // 5% 2:1 Joy (0.5 per stress)
     } else if (roll < 0.95) {
-      finalStress += 3 // 5% 1:3 Stres
+      finalStress += 1 // 5% Stres Tertahan (Tetap 1:1)
     } else {
       energyGained += 6 // 5% Jackpot 1:6 Energi
     }

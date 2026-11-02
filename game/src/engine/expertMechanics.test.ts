@@ -128,7 +128,7 @@ describe('CHR-07 Bhumi Mechanics', () => {
 
   it('applyOverwhelmedStatClamps and calcOverwhelmedPenalty work accurately', () => {
     const clamped = applyOverwhelmedStatClamps({ energy: 8, joy: 5, stress: 3 })
-    expect(clamped).toEqual({ energy: 4, joy: 1, stress: 6 })
+    expect(clamped).toEqual({ energy: 4, joy: 1, stress: 4 })
 
     const penalized = calcOverwhelmedPenalty(25, 40)
     expect(penalized).toEqual({ understanding: 12, progress: 20 })

@@ -144,15 +144,15 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     useGameStore.getState().tickOverwhelmedCycle()
     const run = useGameStore.getState().currentRun!
     expect(run.isOverwhelmed).toBe(true)
-    expect(run.overwhelmedCyclesLeft).toBe(2)
+    expect(run.overwhelmedCyclesLeft).toBe(1)
     expect(run.energyReserve).toBe(0)
     expect(run.burdenStacks).toBe(0)
     expect(run.stats.energy).toBeLessThanOrEqual(4)
     expect(run.stats.joy).toBeLessThanOrEqual(1)
-    expect(run.stats.stress).toBeGreaterThanOrEqual(6)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(4)
   })
 
-  it('TC-STORE-BHUMI-06: Overwhelmed state decrements countdown over cycles and clears after 2 cycles', () => {
+  it('TC-STORE-BHUMI-06: Overwhelmed state decrements countdown over cycle and clears after 1 cycle', () => {
     useGameStore.getState().initRun('CHR-07', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -160,22 +160,13 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
         cycle: 1,
         phase: 'Malam',
         isOverwhelmed: true,
-        overwhelmedCyclesLeft: 2,
+        overwhelmedCyclesLeft: 1,
       } : null,
     }))
 
     useGameStore.getState().advancePhase(true)
-    let run = useGameStore.getState().currentRun!
+    const run = useGameStore.getState().currentRun!
     expect(run.cycle).toBe(2)
-    expect(run.overwhelmedCyclesLeft).toBe(1)
-    expect(run.isOverwhelmed).toBe(true)
-
-    useGameStore.setState((s) => ({
-      currentRun: s.currentRun ? { ...s.currentRun, phase: 'Malam' } : null,
-    }))
-    useGameStore.getState().advancePhase(true)
-    run = useGameStore.getState().currentRun!
-    expect(run.cycle).toBe(3)
     expect(run.overwhelmedCyclesLeft).toBe(0)
     expect(run.isOverwhelmed).toBe(false)
   })

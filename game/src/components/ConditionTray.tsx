@@ -240,7 +240,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         turns: left,
         meta: {
           title: `Overwhelmed (${left} Hari Tersisa)`,
-          desc: 'Sistem adaptif macet total. Kartu Adapt terkunci, Cadangan Energi hangus (0), Stres min 6, Energi max 4, Joy max 1, dan penalti -50% Pemahaman & Progres.',
+          desc: 'Sistem adaptif macet total. Kartu Adapt terkunci, Cadangan Energi hangus (0), Stres min 4, Energi max 4, Joy max 1, dan penalti -50% Pemahaman & Progres.',
           type: 'DEBUFF' as const,
           icon: Brain,
           colorClass: 'text-purple-900 border-purple-500 bg-purple-100',

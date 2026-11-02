@@ -1,6 +1,7 @@
 // src/store/expertActionsHelper.ts - Modular Action Handlers for Expert Characters (CHR-07 .. CHR-12)
 import {
   BHUMI_ADAPT_DRAW_CHANCE,
+  BHUMI_OVERWHELMED_DURATION_CYCLES,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
   RENDRA_DEVIL_REAL_CHANCE,
@@ -311,7 +312,7 @@ export const expertTickOverwhelmed = (set: ExpertStoreSet, get: ExpertStoreGet):
     if (checkOverwhelmedTrigger(burdens, rng)) {
       set({
         currentRun: {
-          ...run, isOverwhelmed: true, overwhelmedCyclesLeft: 2, burdenStacks: 0, energyReserve: 0,
+          ...run, isOverwhelmed: true, overwhelmedCyclesLeft: BHUMI_OVERWHELMED_DURATION_CYCLES, burdenStacks: 0, energyReserve: 0,
           stats: applyOverwhelmedStatClamps(run.stats),
           modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
         },
@@ -841,7 +842,7 @@ export const applyExpertPhaseAdvance = (
       const oRng = createRng(run.seed + run.cycle * 19 + nextBurdenStacks * 3 + targetPhase.length)
       if (checkOverwhelmedTrigger(nextBurdenStacks, oRng)) {
         nextIsOverwhelmed = true
-        nextOverwhelmedCyclesLeft = 2
+        nextOverwhelmedCyclesLeft = BHUMI_OVERWHELMED_DURATION_CYCLES
         nextBurdenStacks = 0
         nextEnergyReserve = 0
         currentStats = applyOverwhelmedStatClamps(currentStats)

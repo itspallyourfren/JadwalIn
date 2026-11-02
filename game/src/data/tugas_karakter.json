@@ -2786,7 +2786,7 @@
     "id": "TSK-0903",
     "name": "Eksepsi Kewenangan Mengadili",
     "scale": "Kecil",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 30,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 2 - 5",
     "spawnRange": {
@@ -2802,7 +2802,7 @@
     "id": "TSK-0904",
     "name": "Klausul Baku Kontrak Digital",
     "scale": "Kecil",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 30,
     "targetProgress": 35,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
@@ -2834,7 +2834,7 @@
     "id": "TSK-0906",
     "name": "Perjanjian Kerahasiaan (NDA)",
     "scale": "Sedang",
-    "targetUnderstanding": 45,
+    "targetUnderstanding": 40,
     "targetProgress": 55,
     "cycleRangeText": "Cycle 5 - 9",
     "spawnRange": {
@@ -2850,7 +2850,7 @@
     "id": "TSK-0907",
     "name": "Anotasi Putusan MK Uji Materi",
     "scale": "Kecil",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 30,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 2 - 6",
     "spawnRange": {
@@ -2882,7 +2882,7 @@
     "id": "TSK-0909",
     "name": "Komparasi Sistem Pemilu Terbuka",
     "scale": "Kecil",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 25,
     "targetProgress": 30,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -2898,7 +2898,7 @@
     "id": "TSK-0910",
     "name": "Pledoi Pembelaan Sidang Semu",
     "scale": "Kecil",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 30,
     "targetProgress": 35,
     "cycleRangeText": "Cycle 2 - 5",
     "spawnRange": {
@@ -2914,7 +2914,7 @@
     "id": "TSK-0911",
     "name": "Simulasi Pemeriksaan Silang",
     "scale": "Sedang",
-    "targetUnderstanding": 45,
+    "targetUnderstanding": 40,
     "targetProgress": 70,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -2930,7 +2930,7 @@
     "id": "TSK-0912",
     "name": "Putusan Hakim Vonnis Lengkap",
     "scale": "Besar",
-    "targetUnderstanding": 65,
+    "targetUnderstanding": 55,
     "targetProgress": 85,
     "cycleRangeText": "Cycle 7 - 11",
     "spawnRange": {
@@ -2946,7 +2946,7 @@
     "id": "TSK-0913",
     "name": "Keadilan Distributif John Rawls",
     "scale": "Kecil",
-    "targetUnderstanding": 45,
+    "targetUnderstanding": 30,
     "targetProgress": 35,
     "cycleRangeText": "Cycle 3 - 6",
     "spawnRange": {
@@ -2962,7 +2962,7 @@
     "id": "TSK-0914",
     "name": "Kritik Positivisme Hans Kelsen",
     "scale": "Sedang",
-    "targetUnderstanding": 55,
+    "targetUnderstanding": 40,
     "targetProgress": 55,
     "cycleRangeText": "Cycle 5 - 9",
     "spawnRange": {
@@ -2978,7 +2978,7 @@
     "id": "TSK-0915",
     "name": "Pendaftaran Merek Dagang UKM",
     "scale": "Kecil",
-    "targetUnderstanding": 55,
+    "targetUnderstanding": 35,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 1 - 5",
     "spawnRange": {
@@ -2994,7 +2994,7 @@
     "id": "TSK-0916",
     "name": "Hak Cipta Karya Seni Berbasis AI",
     "scale": "Sedang",
-    "targetUnderstanding": 60,
+    "targetUnderstanding": 45,
     "targetProgress": 60,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -3010,7 +3010,7 @@
     "id": "TSK-0917",
     "name": "Peninjauan Kembali Novum Baru",
     "scale": "Besar",
-    "targetUnderstanding": 85,
+    "targetUnderstanding": 60,
     "targetProgress": 90,
     "cycleRangeText": "Cycle 8 - 12",
     "spawnRange": {
@@ -3026,7 +3026,7 @@
     "id": "TSK-0918",
     "name": "Restrukturisasi Utang & Kepailitan",
     "scale": "Besar",
-    "targetUnderstanding": 90,
+    "targetUnderstanding": 65,
     "targetProgress": 95,
     "cycleRangeText": "Cycle 9 - 13",
     "spawnRange": {
@@ -3042,7 +3042,7 @@
     "id": "TSK-0919",
     "name": "Berkas Memori Banding Tipikor",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 140,
+    "targetUnderstanding": 100,
     "targetProgress": 100,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
@@ -3058,7 +3058,7 @@
     "id": "TSK-0920",
     "name": "Legal Opinion Akuisisi Korporasi",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 140,
+    "targetUnderstanding": 110,
     "targetProgress": 125,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
@@ -3074,7 +3074,7 @@
     "id": "TSK-0921",
     "name": "Skripsi: Regulasi Digital Assets",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 190,
+    "targetUnderstanding": 120,
     "targetProgress": 150,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {

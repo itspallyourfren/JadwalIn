@@ -61,12 +61,11 @@ describe('Tier 2 — Boundary Conditions: Stat Limits & Overflow', () => {
     expect(fullDrain.energy).toBe(0)
   })
 
-  it('TC-T2-STAT-03: Stress conversion maximum cap at 10 during 1:3 worst rolls', () => {
-    // 5 stress with roll producing worst 1:3 multiplier
-    // 5 * 3 = 15 -> must be capped at 10
-    const rngWorst = () => 0.92 // produces 1:3 Stress
+  it('TC-T2-STAT-03: Stress conversion preserves 1:1 without exploding into 1:3 worst rolls', () => {
+    // 5 stress with roll producing 1:1 retained stress (rebalanced from exploding 1:3)
+    const rngWorst = () => 0.92 // produces 1:1 Stress
     const res = rollAdaptGacha(5, rngWorst)
-    expect(res.finalStress).toBe(10)
+    expect(res.finalStress).toBe(5)
   })
 
   it('TC-T2-STAT-04: Rendra 200 Understanding cap allows progression beyond 120 up to 200', () => {

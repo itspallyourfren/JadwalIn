@@ -86,7 +86,7 @@ describe('Empirical Challenger — CHR-07 Bhumi State Transitions', () => {
     expect(run.burdenStacks).toBe(0)
     expect(run.stats.energy).toBeLessThanOrEqual(4)
     expect(run.stats.joy).toBeLessThanOrEqual(1)
-    expect(run.stats.stress).toBeGreaterThanOrEqual(6)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(4)
 
     // Trying to play Adapt card during Overwhelmed should do nothing
     useGameStore.getState().activateAdapt()

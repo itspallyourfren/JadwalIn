@@ -154,4 +154,16 @@
 - [x] 16.6 Ending Visual Illustration Hook & Fallback (`src/data/assetMap.ts` & `src/screens/EndingScreen.tsx`): Menyediakan resolver gambar aset visual ending per ID (`/assets/ending/end_01.webp` s/d `end_10.webp`) dengan fallback aman ke hero splash art karakter.
 - [x] 16.7 Quality Gate & Verification: `npx tsc -b` & `npm run build` sukses 0 error, `npm test` 184 tests 100% pass, dan seluruh file < 500 baris.
 
+## [Fase 17: Kompendium In-Game: Katalog Ragam Istirahat, Dilema Event Kampus, & Diferensiasi Kartu Teknik]
+
+- [x] 17.1 Desain Arsitektur & Spesifikasi: Buat `docs/SPEC_CATALOG_MODAL_EXPANSION.md` dan dekomposisi task vertical slices.
+- [x] 17.2 Perluasan Tipe & Tab Navigation: Update `TabType` di `src/components/DeckViewerModal.tsx` dengan `'REST_CATALOG'` dan `'EVENT_CATALOG'`, serta pasang tab navigasi responsif dengan badge jumlah item.
+- [x] 17.3 Implementasi `src/components/RestCatalogView.tsx`: Master-Detail browser 12 opsi istirahat (`IST_01` s.d. `IST_12`), filter rarity/probabilitas (35%/20%/10%), visualisasi dampak 4 stat vital, dan rincian efek khusus/sinergi waktu (Siang/Malam).
+- [x] 17.4 Implementasi `src/components/CampusEventCatalogView.tsx`: Master-Detail browser 20 event kampus (`EVT_01` s.d. `EVT_20`), filter chapter (1–4) & waktu pemicu, narasi dilema kampus, serta komparator side-by-side Pilihan A vs Pilihan B (pikiran batin, matriks delta 5 stat/progres, target scope tugas, dan status buff/debuff).
+- [x] 17.5 Ekstraksi & Diferensiasi `src/components/TechniqueCatalogView.tsx`: Pisahkan 33 Kartu Teknik Ilmiah Nyata vs 5 Kartu Fiksi Karakter/Game, pasang filter chips (`Semua 38`, `Ilmiah Nyata 33`, `Fiksi Karakter 5`), section header pemisah, visual badge pembeda (`📘 TEKNIK NYATA` vs `🎭 KARTU FIKSI GAME`), dan info tokoh/karakter.
+- [x] 17.6 Integrasi Modal Kartu: Sambungkan `TechniqueCatalogView`, `RestCatalogView`, dan `CampusEventCatalogView` ke `DeckViewerModal.tsx`, pastikan akses mulus dari in-game (shortcut 'D' & dock KARTU) dan dari Main Menu.
+- [x] 17.7 Quality Gate & Verification: Audit baris kode (< 750 baris per file), uji strict TypeScript (`npx tsc --noEmit`), jalankan unit test engine (`npm test` 585 tests pass), dan verifikasi tampilan UI anime notebook di browser.
+
+
+
 

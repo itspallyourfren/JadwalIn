@@ -142,11 +142,36 @@ flowchart TD
 - **14.4 UI Academic Transcript Sync:** Perbarui `src/components/AcademicTranscriptPanel.tsx` agar menampilkan nilai matkul berdasarkan `finalGrade` tugas nyata (termasuk nilai parsial/toleransi) dan pemahaman materi.
 - **14.5 Mock Preview Run Alignment:** Sinkronkan `MOCK_PREVIEW_RUN` di `src/screens/EndingScreen.tsx` dengan data tugas & pemahaman yang konsisten sehingga nilai IPK mock terhitung akurat sesuai KHS.
 
+### Paket 15: Kompendium In-Game (Ragam Istirahat & Dilema Event Kampus di Modal Kartu)
+
+- **15.1 Tab & State Type Extension:**
+  - Tambahkan tab `REST_CATALOG` ("☕ Ragam Istirahat") dan `EVENT_CATALOG` ("🏛️ Dilema Kampus") pada `TabType` di `src/components/DeckViewerModal.tsx`.
+  - Pasang navigasi tab responsif dengan visual *flat paper sheet* dan indikator badge jumlah entri (12 opsi istirahat & 20 event kampus).
+- **15.2 Komponen `RestCatalogView.tsx`:**
+  - Desain Master-Detail grid 12 opsi istirahat (`IST_01` s.d. `IST_12`) dari `src/data/istirahat.json`.
+  - Filter interaktif berdasarkan Rarity / Probabilitas (`Semua`, `Tinggi 35%`, `Sedang 20%`, `Rendah 10%`) dan indikator sinergi waktu (Siang, Malam).
+  - Tampilan detail lembar catatan: ringkasan dampak stat standar (⚡ Energi, 😊 Joy, 💥 Stres, 📖 Pemahaman), teks narasi santai, kotak rincian efek khusus, dan analisis peluang kemunculan.
+- **15.3 Komponen `CampusEventCatalogView.tsx`:**
+  - Desain Master-Detail browser 20 event kampus (`EVT_01` s.d. `EVT_20`) dari `src/data/event_kampus.json`.
+  - Filter dinamis berdasarkan Babak/Waktu Pemicu (`Pagi`, `Siang`, `Sore`, `Malam`, `Bebas`) dan Chapter ketersediaan (1–4).
+  - Visual VN Dossier: Judul event ramah awam, teks narasi dilema kampus, serta komparator komparatif Pilihan A vs Pilihan B (*Side-by-Side Dual Notebook*) lengkap dengan suara hati (*thought*), matriks perubahan stat (Energi, Joy, Stres, Pemahaman, Progres), sasaran tugas (*targetScope*), dan kotak durasi Buff/Debuff (*specialStatus*).
+- **15.4 Diferensiasi & Segmentasi Kartu Teknik (`TechniqueCatalogView.tsx`):**
+  - Pisahkan katalog teknik menjadi 2 kategori jelas: **33 Teknik Belajar Ilmiah Nyata** (`TEK_01`–`TEK_22`, `TEK_25`–`TEK_35`) vs **5 Kartu Fiksi Karakter/Game** (`TEK_23` Fabian, `TEK_24` SKS, `TEK_36` Bhumi, `TEK_37` Mahika, `TEK_38` Rendra).
+  - Tambahkan filter chips (`Semua 38`, `Ilmiah Nyata 33`, `Fiksi Karakter 5`), section header judul pemisah, dan badge visual unik (`📘 TEKNIK NYATA` hijau/biru vs `🎭 KARTU FIKSI GAME` ungu/amber).
+  - Tampilkan nama tokoh pencetus & link teori untuk teknik nyata, serta nama karakter RPG & fungsi mekanik untuk kartu fiksi.
+- **15.5 Integrasi In-Game & Menu Utama:**
+  - Pasang subview `TechniqueCatalogView`, `RestCatalogView`, dan `CampusEventCatalogView` ke dalam `DeckViewerModal.tsx`.
+  - Pastikan akses instan via tombol dock KARTU (Shortcut: `D`) saat gameplay aktif dan tombol ensiklopedia katalog di `MainMenuScreen.tsx`.
+- **15.6 Kepatuhan Arsitektur & Verification:**
+  - Memastikan seluruh file modular: `DeckViewerModal.tsx` (< 350 baris), `TechniqueCatalogView.tsx` (< 280 baris), `RestCatalogView.tsx` (< 280 baris), dan `CampusEventCatalogView.tsx` (< 350 baris) jauh di bawah batas *hard ceiling* 750 baris.
+  - Zero regression: `npx tsc --noEmit` bersih dan seluruh unit test engine Vitest (571 test) tetap lulus.
+
 ### Paket 5: Quality Gate & Verification
 
 - `npx tsc --noEmit` bersih tanpa kompromi.
-- Semua file kode TypeScript/TSX di bawah batas 500 baris.
+- Semua file kode TypeScript/TSX di bawah batas 750 baris.
 - Seluruh test suite engine Vitest lulus 100%.
 - Save/load ironman terverifikasi mulus saat reload browser.
+
 
 

@@ -1,13 +1,29 @@
-// src/components/DeckViewerModal.tsx - Grimoire / Deck Collection & 35 Technique Catalog Modal
+// src/components/DeckViewerModal.tsx - Academic Notebook Compendium: Deck, Techniques, Rest & Events
 import React, { useState } from 'react';
-import { Layers, X, Zap, Sparkles, BookOpen, User, ArrowUpRight } from 'lucide-react';
+import { Layers, X, Zap, Sparkles, BookOpen, Coffee, Landmark, ArrowUpRight, User } from 'lucide-react';
 import { ModalBackdrop } from './ModalBackdrop';
 import { RealWorldDetailModal } from './RealWorldDetailModal';
+import { RestCatalogView } from './RestCatalogView';
+import { CampusEventCatalogView } from './CampusEventCatalogView';
+import { TechniqueCatalogView } from './TechniqueCatalogView';
 import { getCardAsset } from '../data/assetMap';
+import eventJson from '../data/event_kampus.json';
+import istirahatJson from '../data/istirahat.json';
 import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
-import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory } from '../data/types';
+import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory, CampusEventData, RestData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
+
+export type TabType =
+  | 'ALL'
+  | 'DRAW'
+  | 'HAND'
+  | 'DISCARD'
+  | 'EXHAUST'
+  | 'CATALOG'
+  | 'REST_CATALOG'
+  | 'EVENT_CATALOG'
+  | 'REAL_WORLD';
 
 interface DeckViewerModalProps {
   isOpen: boolean;
@@ -20,8 +36,6 @@ interface DeckViewerModalProps {
   initialTab?: TabType;
   allowRealWorldCatalog?: boolean;
 }
-
-export type TabType = 'ALL' | 'DRAW' | 'HAND' | 'DISCARD' | 'EXHAUST' | 'CATALOG' | 'REAL_WORLD';
 
 export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   isOpen,
@@ -50,6 +64,8 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
   const allTeknik = teknikJson as TechniqueData[];
   const allRealWorld = teknikRealitaJson as RealWorldTechnique[];
+  const allCampusEvents = eventJson as unknown as CampusEventData[];
+  const allRests = istirahatJson as RestData[];
 
   const filteredRealWorld = selectedCategory === 'Semua'
     ? allRealWorld
@@ -81,8 +97,6 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
         return discardPile;
       case 'EXHAUST':
         return exhaustPile;
-      case 'CATALOG':
-        return allTeknik.map((t) => t.id);
       default:
         return deck;
     }
@@ -97,6 +111,38 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
     ? allRealWorld.find((t) => t.id === selectedRealWorldCardId) ?? null
     : null;
 
+  const getHeaderCategoryTag = () => {
+    switch (activeTab) {
+      case 'REST_CATALOG':
+        return 'ENSIKLOPEDIA REHAT & PEMULIHAN';
+      case 'EVENT_CATALOG':
+        return 'KOMPENDIUM DILEMA KAMPUS';
+      case 'REAL_WORLD':
+        return 'STUDI LITERATUR & SAINS PSIKOLOGI';
+      case 'CATALOG':
+        return 'ARSIP LENGKAP KARTU TEKNIK';
+      default:
+        return 'DEK BELAJAR AKTIF PEMAIN';
+    }
+  };
+
+  const getHeaderTitle = () => {
+    switch (activeTab) {
+      case 'REST_CATALOG':
+        return `Katalog Ragam Istirahat (${allRests.length} Opsi & Efek Vitalitas)`;
+      case 'EVENT_CATALOG':
+        return `Katalog Dilema Event Kampus (${allCampusEvents.length} Event & Pilihan A vs B)`;
+      case 'REAL_WORLD':
+        return `Ensiklopedia ${allRealWorld.length} Teknik Belajar (Teori & Sains Nyata)`;
+      case 'CATALOG':
+        return `Katalog ${allTeknik.length} Kartu Teknik (Metode Nyata & Fiksi Karakter)`;
+      default:
+        return `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`;
+    }
+  };
+
+  const showActiveDeckTabs = deck.length > 0;
+
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
       <div className="relative w-full w-[1280px] max-w-[96vw] max-h-[92vh] select-none">
@@ -107,18 +153,15 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               <Layers size={26} className="text-[#5C3D28]" />
               <div>
                 <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase">
-                  CATATAN TEKNIK BELAJAR
+                  {getHeaderCategoryTag()}
                 </span>
                 <h2 className="text-2xl font-black text-[#3D2614] mt-0.5">
-                  {activeTab === 'REAL_WORLD'
-                    ? 'Ensiklopedia 33 Teknik Belajar (Teori & Sains Nyata)'
-                    : activeTab === 'CATALOG'
-                    ? 'Katalog 35 Teknik Belajar (Efek Gameplay)'
-                    : `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`}
+                  {getHeaderTitle()}
                 </h2>
               </div>
             </div>
             <button
+              type="button"
               onClick={onClose}
               className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] cursor-pointer transition-colors"
             >
@@ -128,31 +171,85 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
           {/* Tab Selector */}
           <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 overflow-x-auto">
-            {[
-              { id: 'ALL' as TabType, label: `Semua Catatan (${deck.length})` },
-              { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
-              { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
-              { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
-              { id: 'EXHAUST' as TabType, label: `Catatan Sekali Pakai (${exhaustPile.length})` },
-              { id: 'CATALOG' as TabType, label: 'Katalog 35 Teknik (Game)' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  setSelectedCardId(null);
-                }}
-                className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap border ${
-                  activeTab === tab.id
-                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                    : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+            {/* Active Deck Tabs (Only shown if player has active run deck) */}
+            {showActiveDeckTabs && (
+              <>
+                {[
+                  { id: 'ALL' as TabType, label: `Semua Catatan (${deck.length})` },
+                  { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
+                  { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
+                  { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
+                  { id: 'EXHAUST' as TabType, label: `Sekali Pakai (${exhaustPile.length})` },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setSelectedCardId(null);
+                    }}
+                    className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap border ${
+                      activeTab === tab.id
+                        ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                        : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+                <span className="text-[#D4C3A3] font-bold mx-1">|</span>
+              </>
+            )}
 
-            {/* Noticeable Real-World Tab */}
+            {/* Encyclopedia & Compendium Tabs */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('CATALOG');
+                setSelectedCardId(null);
+              }}
+              className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap border ${
+                activeTab === 'CATALOG'
+                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
+              }`}
+            >
+              Katalog {allTeknik.length} Teknik
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('REST_CATALOG');
+                setSelectedCardId(null);
+              }}
+              className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 border ${
+                activeTab === 'REST_CATALOG'
+                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
+              }`}
+            >
+              <Coffee size={13} className={activeTab === 'REST_CATALOG' ? 'text-[#FAF6EE]' : 'text-[#B45309]'} />
+              <span>Ragam Istirahat ({allRests.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('EVENT_CATALOG');
+                setSelectedCardId(null);
+              }}
+              className={`flat-sheen px-3.5 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 border ${
+                activeTab === 'EVENT_CATALOG'
+                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
+              }`}
+            >
+              <Landmark size={13} className={activeTab === 'EVENT_CATALOG' ? 'text-[#FAF6EE]' : 'text-[#8C6D53]'} />
+              <span>Dilema Kampus ({allCampusEvents.length})</span>
+            </button>
+
+            {/* Real-World Tab */}
             {allowRealWorldCatalog && (
               <button
                 type="button"
@@ -160,20 +257,32 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   setActiveTab('REAL_WORLD');
                   setSelectedCardId(null);
                 }}
-                className={`flat-sheen ml-auto px-4 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 border-2 shadow-sm ${
+                className={`flat-sheen ml-auto px-4 py-1.5 rounded-xl text-xs font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 border-2 shadow-xs ${
                   activeTab === 'REAL_WORLD'
                     ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
                     : 'bg-[#EADBCE] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#FAF6EE]'
                 }`}
               >
-                <BookOpen size={15} />
-                <span>🔬 Teori Dunia Nyata (33)</span>
+                <BookOpen size={14} />
+                <span>🔬 Teori Sains Nyata (33)</span>
               </button>
             )}
           </div>
 
-          {/* Mode 1: REAL_WORLD Tab (Full-Width Gallery with Central Popup) */}
-          {activeTab === 'REAL_WORLD' ? (
+          {/* Tab Content Display */}
+          {activeTab === 'REST_CATALOG' ? (
+            <RestCatalogView />
+          ) : activeTab === 'EVENT_CATALOG' ? (
+            <CampusEventCatalogView />
+          ) : activeTab === 'CATALOG' ? (
+            <TechniqueCatalogView
+              onOpenRealWorld={(id) => {
+                setActiveTab('REAL_WORLD');
+                setSelectedRealWorldCardId(id);
+              }}
+            />
+          ) : activeTab === 'REAL_WORLD' ? (
+            /* REAL_WORLD Tab View */
             <div className="flex-1 overflow-hidden flex flex-col gap-3.5">
               {/* Category Filter Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
@@ -205,10 +314,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     <div
                       key={item.id}
                       onClick={() => setSelectedRealWorldCardId(item.id)}
-                      className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-sm hover:bg-[#F5EFE6]"
+                      className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-xs hover:bg-[#F5EFE6]"
                     >
                       <div>
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-sm bg-[#EADBCE] relative border border-[#D4C3A3]">
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3]">
                           <img
                             src={cardImg}
                             alt={item.name}
@@ -239,7 +348,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               </div>
             </div>
           ) : (
-            /* Mode 2: In-Game / Regular Deck & Game Catalog View */
+            /* Active Run Player Deck View */
             <div className="flex-1 overflow-hidden flex gap-6">
               {/* Cards Grid */}
               <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 max-h-[64vh]">
@@ -258,13 +367,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                       <div
                         key={`${cardId}-${index}`}
                         onClick={() => setSelectedCardId(card.id)}
-                        className={`border-2 rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-sm ${
+                        className={`border-2 rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-xs ${
                           isSelected
                             ? 'border-[#8C6D53] bg-[#EADBCE]'
                             : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'
                         }`}
                       >
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-sm bg-[#EADBCE] border border-[#D4C3A3]">
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-xs bg-[#EADBCE] border border-[#D4C3A3]">
                           <img
                             src={cardImg}
                             alt={card.name}
@@ -275,11 +384,11 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                         <h4 className="font-black text-[#3D2614] text-sm truncate">
                           {card.name}
                         </h4>
-                        <div className="flex justify-between text-xs font-black mt-1 items-center">
+                        <div className="flex justify-between items-center text-xs font-black mt-1">
                           <span className="flex items-center gap-1 text-[#1D4ED8]">
                             <Zap size={13} /> {card.energy} Energi
                           </span>
-                          <span className={`text-[10px] font-black uppercase px-1.5 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
+                          <span className={`text-[10px] font-black px-1.5 py-0.5 rounded border ${getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
                             {getCardTier(card.rarity)}
                           </span>
                         </div>
@@ -291,9 +400,9 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Sidebar Detail Card Info (When Selected or Default) */}
               {activeDetailCard && (
-                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[64vh] shadow-sm">
+                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[64vh] shadow-xs">
                   <div className="space-y-3">
-                    <div className="w-40 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-sm border-2 border-[#D4C3A3]">
+                    <div className="w-40 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3]">
                       <img
                         src={getCardAsset(activeDetailCard.id)}
                         alt={activeDetailCard.name}
@@ -310,11 +419,9 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-2.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3] items-center">
+                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-2.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
                       <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
-                      <span className={`px-2 py-0.5 rounded border text-[11px] font-black uppercase text-center ${getCardTierBadgeStyle(activeDetailCard.rarity)}`}>
-                        ★ {getCardTier(activeDetailCard.rarity)}
-                      </span>
+                      <span className="text-[#B45309]">★ {getCardTier(activeDetailCard.rarity)}</span>
                       <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
                       <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
                     </div>

@@ -1,6 +1,11 @@
 // src/engine/story.test.ts - Unit tests for Visual Novel Story Resolver
 import { describe, expect, it } from 'vitest'
-import { getCharacterExpressionAsset, getNpcAsset, NPC_ASSETS } from '../data/assetMap'
+import {
+  getCharacterExpressionAsset,
+  getNpcAsset,
+  getPlayableCharacterIdFromName,
+  NPC_ASSETS,
+} from '../data/assetMap'
 import type { CharacterId } from '../data/types'
 import {
   determineMentalCondition,
@@ -226,6 +231,36 @@ describe('Story Engine Tests', () => {
       expect(getNpcAsset('Budi (Teman)')).toBe(NPC_ASSETS.mahasiswa)
       expect(getNpcAsset('Teman Lab')).toBe(NPC_ASSETS.mahasiswa)
       expect(getNpcAsset('Rekan Kerja')).toBe(NPC_ASSETS.mahasiswa)
+    })
+  })
+
+  describe('getPlayableCharacterIdFromName for interlocutor expression resolution', () => {
+    it('accurately detects all 12 playable characters when appearing as conversational partners', () => {
+      expect(getPlayableCharacterIdFromName('Raden')).toBe('CHR-01')
+      expect(getPlayableCharacterIdFromName('Nirmala')).toBe('CHR-02')
+      expect(getPlayableCharacterIdFromName('Celyn')).toBe('CHR-03')
+      expect(getPlayableCharacterIdFromName('Fabian')).toBe('CHR-04')
+      expect(getPlayableCharacterIdFromName('Divan')).toBe('CHR-05')
+      expect(getPlayableCharacterIdFromName('Sheva')).toBe('CHR-06')
+      expect(getPlayableCharacterIdFromName('Bhumi')).toBe('CHR-07')
+      expect(getPlayableCharacterIdFromName('Mahika')).toBe('CHR-08')
+      expect(getPlayableCharacterIdFromName('Rendra')).toBe('CHR-09')
+      expect(getPlayableCharacterIdFromName('Rasheed')).toBe('CHR-10')
+      expect(getPlayableCharacterIdFromName('Nindya')).toBe('CHR-11')
+      expect(getPlayableCharacterIdFromName('Pia')).toBe('CHR-12')
+    })
+
+    it('returns null for parents, authority figures, and generic peer titles to prevent false matches', () => {
+      expect(getPlayableCharacterIdFromName('Ibu Raden')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Ayah Fabian')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Mama Nirmala')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Bapak Fabian')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Dosen Pembimbing')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Dekan Fakultas')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Dokter Jaga')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Teman Studio')).toBeNull()
+      expect(getPlayableCharacterIdFromName('Teman Lab')).toBeNull()
+      expect(getPlayableCharacterIdFromName(undefined)).toBeNull()
     })
   })
 })

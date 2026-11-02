@@ -223,6 +223,15 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
 
   // 6 Karakter Legacy (CHR-01 s.d. CHR-06) hanya memiliki 5 aset ekspresi: biasa, fokus, lelah, panik, senang
   const isLegacyChar = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'].includes(charId);
+  const EXPERT_SIGNATURES: Record<string, string> = {
+    'CHR-07': 'getir',
+    'CHR-08': 'code_blue',
+    'CHR-09': 'sinis',
+    'CHR-10': 'bangga',
+    'CHR-11': 'tertekan',
+    'CHR-12': 'malu',
+  };
+
   if (isLegacyChar) {
     const legacyValid = ['biasa', 'fokus', 'lelah', 'panik', 'senang'];
     if (!legacyValid.includes(cleanExpr)) {
@@ -234,6 +243,27 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
         cleanExpr = 'fokus';
       } else if (['getir', 'pasrah', 'sedih', 'terpukul', 'menangis'].includes(cleanExpr)) {
         cleanExpr = 'lelah';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+  } else {
+    // 6 Karakter Expert (CHR-07 s.d. CHR-12): 5 ekspresi standar + 1 ekspresi khas per karakter
+    const sig = EXPERT_SIGNATURES[charId];
+    const expertValid = ['biasa', 'fokus', 'lelah', 'panik', 'senang', sig].filter(Boolean);
+    if (!expertValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga', 'senyum', 'tertawa'].includes(cleanExpr)) {
+        cleanExpr = sig === 'bangga' ? 'bangga' : 'senang';
+      } else if (['cemas', 'kaget'].includes(cleanExpr)) {
+        cleanExpr = 'panik';
+      } else if (['tertekan', 'marah', 'terpukul'].includes(cleanExpr)) {
+        cleanExpr = sig === 'tertekan' ? 'tertekan' : sig === 'getir' ? 'getir' : 'panik';
+      } else if (['sinis', 'percaya_diri'].includes(cleanExpr)) {
+        cleanExpr = sig === 'sinis' ? 'sinis' : 'fokus';
+      } else if (['getir', 'pasrah', 'sedih', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = sig === 'getir' ? 'getir' : 'lelah';
+      } else if (['malu'].includes(cleanExpr)) {
+        cleanExpr = sig === 'malu' ? 'malu' : 'biasa';
       } else {
         cleanExpr = 'biasa';
       }

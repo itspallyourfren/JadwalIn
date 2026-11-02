@@ -163,13 +163,34 @@ describe('Story Engine Tests', () => {
       }
     })
 
-    it('resolves special expert expression assets (getir, tertekan, code_blue, sinis, hangat)', () => {
+    it('resolves special expert expression assets (getir, tertekan, code_blue, sinis, bangga, malu)', () => {
       expect(getCharacterExpressionAsset('CHR-07', 'getir')).toContain('chr_07_bhumi_getir.webp')
       expect(getCharacterExpressionAsset('CHR-08', 'code_blue')).toContain('chr_08_mahika_code_blue.webp')
       expect(getCharacterExpressionAsset('CHR-09', 'sinis')).toContain('chr_09_rendra_sinis.webp')
-      expect(getCharacterExpressionAsset('CHR-10', 'hangat')).toContain('chr_10_rasheed_hangat.webp')
+      expect(getCharacterExpressionAsset('CHR-10', 'bangga')).toContain('chr_10_rasheed_bangga.webp')
       expect(getCharacterExpressionAsset('CHR-11', 'tertekan')).toContain('chr_11_nindya_tertekan.webp')
       expect(getCharacterExpressionAsset('CHR-12', 'malu')).toContain('chr_12_pia_malu.webp')
+    })
+
+    it('strictly maps expert characters (CHR-07 to CHR-12) to only their 5 canonical + 1 signature expression', () => {
+      const expertSignatures: Record<CharacterId, string> = {
+        'CHR-07': 'getir',
+        'CHR-08': 'code_blue',
+        'CHR-09': 'sinis',
+        'CHR-10': 'bangga',
+        'CHR-11': 'tertekan',
+        'CHR-12': 'malu',
+      }
+
+      for (const [charId, sig] of Object.entries(expertSignatures) as [CharacterId, string][]) {
+        const canonical = ['_biasa.webp', '_fokus.webp', '_lelah.webp', '_panik.webp', '_senang.webp', `_${sig}.webp`]
+        const testExprs = ['hangat', 'bangga', 'cemas', 'marah', 'malu', 'sinis', 'code_blue', 'getir', 'tertekan']
+        for (const expr of testExprs) {
+          const asset = getCharacterExpressionAsset(charId, expr)
+          const matchesCanonical = canonical.some((suffix) => asset.endsWith(suffix))
+          expect(matchesCanonical).toBe(true)
+        }
+      }
     })
 
     it('strictly maps legacy characters (CHR-01 to CHR-06) to only their 5 canonical expressions', () => {

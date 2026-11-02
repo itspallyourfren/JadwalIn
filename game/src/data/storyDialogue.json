@@ -4792,7 +4792,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Bhumi",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Tertekan",
+    "Ekspresi_Sprite": "Getir",
     "Teks_Dialog": "Sial... Kepala gue berdenyut kencang banget. Pandangan mulai buram... Tangan gue tremor lagi.",
     "Catatan_Konteks": "Gejala somatik stres yang mulai bocor ke fisik Bhumi."
   },
@@ -4818,7 +4818,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Bhumi",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Pasrah",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Bisa... Gue pasti bisa adaptasi. Tubuh gue cuma perlu dibiasain nahan tekanan.",
     "Catatan_Konteks": "Mekanisme koping maladaptif yang semakin menumpuk beban batin."
   },
@@ -4883,7 +4883,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Bhumi",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Getir",
     "Teks_Dialog": "Karena kalau bukan gue... siapa lagi, Den?! Dari kecil nggak ada yang peduli gue sakit atau nggak! Kalau gue nggak berguna, orang tua gue bener... gue cuma anak gagal!",
     "Catatan_Konteks": "Letupan emosi pertama Bhumi, air mata yang tertahan belasan tahun akhirnya pecah."
   },
@@ -4909,7 +4909,7 @@
     "Urutan_Dialog": 7,
     "Nama_Pembicara": "Bhumi",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Getir",
     "Teks_Dialog": "...Gue capek banget, Den... Sumpah, gue capek pura-pura baik-baik aja tiap hari...",
     "Catatan_Konteks": "Momen katarsis di mana Bhumi akhirnya mengakui keterbatasan dirinya."
   },
@@ -4935,7 +4935,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Bhumi",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Makasih banyak, Den. Tapi yang paling penting... kemarin gue akhirnya berani telepon papa dan bilang kalau gue bangga sama jalan yang gue pilih sendiri.",
     "Catatan_Konteks": "Resolusi rekonsiliasi internal Bhumi terhadap trauma keluarganya."
   },
@@ -5039,7 +5039,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Malu",
+    "Ekspresi_Sprite": "Biasa",
     "Teks_Dialog": "Makasih... Raden, kan? Anak Humas. Sori kalau bikin repot. Tubuh saya emang agak rewel sejak kecil.",
     "Catatan_Konteks": "Mahika merasa canggung menerima kebaikan orang asing."
   },
@@ -5065,7 +5065,7 @@
     "Urutan_Dialog": 8,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Getir",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Penyelamat nyawa ya... Lucu juga. Badan sendiri aja rapuh begini tiap hari.",
     "Catatan_Konteks": "Refleksi batin Mahika atas ironi cita-citanya."
   },
@@ -5104,7 +5104,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Kak Nirmala... Maaf, aku... aku nggak bisa nahan tangis. Tadi di stase bangsal tiba-tiba panik pas dengar bunyi monitor pasien. Rasanya sesak banget.",
     "Catatan_Konteks": "Mahika menceritakan serangan panik somatik yang dialaminya."
   },
@@ -5130,7 +5130,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Aku udah rutin minum obat dari psikiater klinik, Kak... Tapi kadang rasanya kayak mau meledak sendiri. Aku takut relapse pas ujian OSCE nanti.",
     "Catatan_Konteks": "Ketakutan Mahika akan kekambuhan depresi klinis di tengah ujian berat."
   },
@@ -5208,7 +5208,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Pasrah",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Gelap banget... Apakah batas gue cuma sampai di sini? Semua hafalan anatomi... sia-sia? Tubuh gue emang nggak pantas jadi dokter...",
     "Catatan_Konteks": "Monolog batin di ambang keputusasaan saat energi dan joy terkunci di angka 1."
   },
@@ -5260,7 +5260,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Mahika",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Kak Nirmala... Raden... Kalau bukan karena kalian yang nemenin di masa-masa kritis kemarin, mungkin aku udah drop out dari stase.",
     "Catatan_Konteks": "Pengakuan Mahika atas arti kehadiran para sahabat."
   },
@@ -5338,7 +5338,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Percaya_Diri",
+    "Ekspresi_Sprite": "Sinis",
     "Teks_Dialog": "Hahaha! Masih idealis naif kayak dulu ya, Fab? Dunia nyata itu kotor. Hukum itu dibuat penguasa buat nginjek orang-orang polos kayak lu. Kalau lu nggak pinter nyari celah, lu yang bakal digilas.",
     "Catatan_Konteks": "Filosofi hukum sinis Rendra sebagai benteng pertahanan psikologis."
   },
@@ -5364,7 +5364,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Getir",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Munafik ya... Memang. Tapi setidaknya gue nggak bohong kalau gue ini bajingan.",
     "Catatan_Konteks": "Kejujuran pahit Rendra setelah ditinggal sendirian di meja kantin."
   },
@@ -5390,7 +5390,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Marah",
+    "Ekspresi_Sprite": "Fokus",
     "Teks_Dialog": "Halo, Pa. Rendra udah bilang berkali-kali, nggak usah telepon dekanat atau dewan juri moot court! Rendra bisa susun memori banding sendiri!",
     "Catatan_Konteks": "Penolakan keras Rendra terhadap intervensi kotor keluarganya."
   },
@@ -5403,7 +5403,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Tertekan",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Apa?! 'Jangan sok bersih'?! Semua mobil dan fasilitas ini emang uang papa, tapi otak yang gue pake di kampus ini punya gue sendiri!",
     "Catatan_Konteks": "Kemarahan Rendra mendengar cemoohan ayahnya sendiri."
   },
@@ -5416,7 +5416,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Getir",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Brengsek... Selalu kayak gini. Sampai kapanpun gue nggak bakal pernah bisa lepas dari bayang-bayang kotor bapak gue...",
     "Catatan_Konteks": "Rasa putus asa Rendra yang mendorongnya mencari pelarian lewat taruhan malam The Court."
   },
@@ -5442,7 +5442,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Semua bukti tindak pidana ada di tangan gue... Kalau memori banding ini gue bongkar secara objektif, posisi bapak gue bakal terancam. Tapi kalau gue manipulasi celahnya... gue resmi jadi penerus kebusukan dia.",
     "Catatan_Konteks": "Dilema moral eksistensial terbesar Rendra."
   },
@@ -5494,7 +5494,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "...Lu selalu bikin gue serba salah, Fab. Kenapa lu nggak biarin gue jadi bajingan seutuhnya aja sih...?",
     "Catatan_Konteks": "Runtuhnya arogansi Rendra di hadapan kejujuran sahabat lamanya."
   },
@@ -5520,7 +5520,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Percaya_Diri",
+    "Ekspresi_Sprite": "Sinis",
     "Teks_Dialog": "Gue udah balikin kunci mobil sama kartu kredit papa gue, Fab. Mulai hari ini gue resmi ngekos murah dan daftar jadi relawan bantuan hukum gratis buat rakyat kecil.",
     "Catatan_Konteks": "Penebusan dosa nyata dan pelepasan privilese beracun."
   },
@@ -5572,7 +5572,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Pintar, Rascal. Algoritma odometri sensor fusion-nya stabil. Lu nggak oleng lagi pas belok di permukaan licin.",
     "Catatan_Konteks": "Kelembutan langka Rasheed saat berbicara dengan robot pendampingnya."
   },
@@ -5624,7 +5624,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Sedih",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Makasih, Kak. Di panti dulu nggak ada yang suka nanya gue udah makan apa belum... Soalnya gue anak paling tua, harus selalu ngurus adik-adik sendiri.",
     "Catatan_Konteks": "Latar belakang anak panti asuhan yang menyimpan kerinduan kasih sayang keluarga."
   },
@@ -5663,7 +5663,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Kenapa parameter drift risk-nya naik sampai 40%? Prompt embeddings-nya mulai halusinasi... Rascal, jangan jalan dulu, sensor lu bisa nabrak dinding!",
     "Catatan_Konteks": "Mekanik in-game drift risk dan risiko halusinasi model AI."
   },
@@ -5728,7 +5728,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Gue nggak punya siapa-siapa lagi selain lu... Kenapa semuanya selalu rusak dan ninggalin gue sendirian?!",
     "Catatan_Konteks": "Keputusasaan mendalam seorang anak yatim piatu."
   },
@@ -5806,7 +5806,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Makasih banyak, Kak Divan... Kalau malam itu Kak Divan nggak ada di kamar kos gue, Rascal mungkin udah jadi rongsokan dan gue udah putus kuliah.",
     "Catatan_Konteks": "Rasa syukur Rasheed atas kehadiran sahabat sejatinya."
   },
@@ -5897,7 +5897,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Marah",
+    "Ekspresi_Sprite": "Tertekan",
     "Teks_Dialog": "Nggak ada yang enak. Bagi keluarga gue, arsitektur cuma seni gambar dekorasi main-main. Dan gue bakal buktiin kalau pandangan mereka salah besar.",
     "Catatan_Konteks": "Tekad membara Nindya mematahkan stigma keluarganya."
   },
@@ -5936,7 +5936,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Tapi Pak, saya sudah menggunakan modul baja ganda dengan pengaku bracing diagonal sesuai literatur terbaru—",
     "Catatan_Konteks": "Nindya mencoba mempertahankan argumen desainnya."
   },
@@ -5962,7 +5962,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Pasrah",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Baik, Pak... Terima kasih atas masukannya. Saya revisi total.",
     "Catatan_Konteks": "Rasa terpukul mendalam Nindya yang harus menahan egonya."
   },
@@ -6001,7 +6001,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Menangis",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Nir... Nirmala... Gambar gue dicoret merah semua sama dosen... Tadi sore mama telepon dari Jerman nanya kapan gue lulus biar bisa lanjut S2 fisika kayak kakak gue...",
     "Catatan_Konteks": "Pengakuan runtuhnya pertahanan diri Nindya."
   },
@@ -6014,7 +6014,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Terpukul",
+    "Ekspresi_Sprite": "Tertekan",
     "Teks_Dialog": "Gue benci, Nir! Mereka nggak pernah peduli sama mimpi gue! Gue capek harus selalu kelihatan hebat dan sempurna di depan semua orang!",
     "Catatan_Konteks": "Luka batin terdalam akibat ekspektasi keluarga yang mencekik."
   },
@@ -6040,7 +6040,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Sedih",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "...Makasih, Nir. Cuma lu yang bisa bikin gue ngerasa kalau pilihan gue ini ada artinya.",
     "Catatan_Konteks": "Kehangatan persahabatan yang memulihkan semangat Nindya."
   },
@@ -6079,7 +6079,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Bangga",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Iya, Nir... Dan tadi papa sama mama kirim karangan bunga besar. Papa bilang di telepon, beliau bangga melihat arsitek tangguh di keluarga kami.",
     "Catatan_Konteks": "Pengakuan yang akhirnya didapatkan dari keluarga tercinta."
   },
@@ -6092,7 +6092,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Nindya",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Mulai sekarang, gue bakal bangun ruang-ruang yang ramah buat jiwa manusia, bukan cuma sekadar angka kekuatan beton.",
     "Catatan_Konteks": "Kedewasaan visi profesional Nindya."
   },
@@ -6248,7 +6248,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Tambah tetesan asam kuat dua mililiter... terus stabilkan pakai basa penstabil... Kok warnanya malah jadi keruh pekat ya?",
     "Catatan_Konteks": "Eksperimen stoikiometri yang mulai tidak stabil."
   },
@@ -6261,7 +6261,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Kaget",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "WAAAH! Asapnya keluar banyak banget! Tolong kran gasnya ditutup!",
     "Catatan_Konteks": "Kehebohan khas Pia saat tabung reaksi meletupkan uap jingga."
   },
@@ -6274,7 +6274,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Sedih",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Huwaaa... Ceroboh banget sih aku. Untung nggak pecah labunya. Nanti kalau Sheva liat muka cemong kena jelaga gini bisa diketawain abis-abisan...",
     "Catatan_Konteks": "Kekhawatiran lucu Pia memikirkan citranya di mata Sheva."
   },
@@ -6313,7 +6313,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Kaget",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Sheva...? Kok belum balik kosan?",
     "Catatan_Konteks": "Pia terkejut melihat Sheva yang biasanya langsung pulang."
   },
@@ -6339,7 +6339,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Sedih",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Laporan praktikum aku disuruh rombak total sama dosen... Terus tadi larutan reagen aku gagal bereaksi. Kayaknya aku emang nggak sepinter kamu atau kakak-kakak aku ya, Shev...",
     "Catatan_Konteks": "Pengungkapan rasa minder dan kerentanan Pia."
   },
@@ -6365,7 +6365,7 @@
     "Urutan_Dialog": 7,
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Getir",
+    "Ekspresi_Sprite": "Lelah",
     "Teks_Dialog": "Pasti ngomongin aku yang berisik sama ceroboh ya...?",
     "Catatan_Konteks": "Tebakan pesimis Pia."
   },

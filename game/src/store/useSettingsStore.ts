@@ -3,6 +3,9 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AmbiencePreset } from '../data/types'
 
+export type TextSpeed = 'Normal' | 'Cepat' | 'Instan'
+export type AutoPlaySpeed = 'Santai' | 'Normal' | 'Cepat'
+
 export type SettingsState = {
   masterVolume: number
   bgmVolume: number
@@ -11,6 +14,8 @@ export type SettingsState = {
   ambiencePreset: AmbiencePreset
   isFocusDucking: boolean
   isStoryEnabled: boolean
+  textSpeed: TextSpeed
+  autoPlaySpeed: AutoPlaySpeed
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
   setSfxVolume: (val: number) => void
@@ -19,6 +24,8 @@ export type SettingsState = {
   toggleFocusDucking: () => void
   toggleStoryEnabled: () => void
   setStoryEnabled: (val: boolean) => void
+  setTextSpeed: (speed: TextSpeed) => void
+  setAutoPlaySpeed: (speed: AutoPlaySpeed) => void
   resetToDefaults: () => void
 }
 
@@ -30,6 +37,8 @@ const DEFAULT_SETTINGS = {
   ambiencePreset: 'Lo-Fi Cozy Study' as AmbiencePreset,
   isFocusDucking: true,
   isStoryEnabled: true,
+  textSpeed: 'Normal' as TextSpeed,
+  autoPlaySpeed: 'Normal' as AutoPlaySpeed,
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -60,6 +69,8 @@ export const useSettingsStore = create<SettingsState>()(
         } catch {}
         set({ isStoryEnabled: val })
       },
+      setTextSpeed: (speed) => set({ textSpeed: speed }),
+      setAutoPlaySpeed: (speed) => set({ autoPlaySpeed: speed }),
       resetToDefaults: () => {
         try {
           if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {

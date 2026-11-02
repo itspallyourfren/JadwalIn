@@ -158,22 +158,22 @@ export const calcMahikaRestRecovery = (
     }
   }
 
-  if (criticalStacks >= 5) {
+  if (criticalStacks >= 3) {
     return { energy: 0, joy: 0, isSpacedOut: true } // 100% Spaced Out
   }
 
-  const penaltyRatio = criticalStacks * 0.20
+  const penaltyRatio = criticalStacks * 0.33
   const energyRecovered = Math.max(0, Math.round(baseEnergy * (1 - penaltyRatio)))
   const joyRecovered = Math.max(0, Math.round(baseJoy * (1 - penaltyRatio)))
   return { energy: energyRecovered, joy: joyRecovered, isSpacedOut: false }
 }
 
 export const checkCodeBlueTrigger = (criticalStacks: number): boolean => {
-  return criticalStacks >= 5
+  return criticalStacks >= 3
 }
 
 export const rollRevivalDraw = (rng: () => number): boolean => {
-  return rng() < 0.50 // 50% kesempatan
+  return rng() < 0.33 // 33% kesempatan
 }
 
 export const executeRevival = (

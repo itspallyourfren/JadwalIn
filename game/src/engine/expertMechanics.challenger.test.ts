@@ -184,15 +184,13 @@ describe('Challenger M2.2 — 2. Mahika Triage, Code Blue & Revival', () => {
     }
   })
 
-  it('checkCodeBlueTrigger activates at exactly 5 Critical stacks, not 4', () => {
+  it('checkCodeBlueTrigger activates at exactly 3 Critical stacks, not 2', () => {
     expect(checkCodeBlueTrigger(0)).toBe(false)
     expect(checkCodeBlueTrigger(1)).toBe(false)
-    expect(checkCodeBlueTrigger(2)).toBe(false)
-    expect(checkCodeBlueTrigger(3)).toBe(false)
-    expect(checkCodeBlueTrigger(4)).toBe(false) // 4 stacks: NO trigger
+    expect(checkCodeBlueTrigger(2)).toBe(false) // 2 stacks: NO trigger
 
-    expect(checkCodeBlueTrigger(5)).toBe(true) // 5 stacks: TRIGGER!
-    expect(checkCodeBlueTrigger(6)).toBe(true)
+    expect(checkCodeBlueTrigger(3)).toBe(true) // 3 stacks: TRIGGER!
+    expect(checkCodeBlueTrigger(4)).toBe(true)
     expect(checkCodeBlueTrigger(10)).toBe(true)
   })
 

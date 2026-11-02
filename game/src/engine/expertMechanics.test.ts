@@ -180,21 +180,21 @@ describe('CHR-08 Mahika Mechanics', () => {
     const rec0 = calcMahikaRestRecovery(4, 3, 0)
     expect(rec0).toEqual({ energy: 6, joy: 3, isSpacedOut: false })
 
-    // 2 critical stacks -> -40% recovery
+    // 2 critical stacks -> -66% recovery (33% per stack)
     const rec2 = calcMahikaRestRecovery(10, 5, 2)
-    expect(rec2).toEqual({ energy: 6, joy: 3, isSpacedOut: false })
+    expect(rec2).toEqual({ energy: 3, joy: 2, isSpacedOut: false })
 
-    // 5 critical stacks -> 100% Spaced Out
-    expect(calcMahikaRestEnergy(4, 5)).toBe(0)
-    const rec5 = calcMahikaRestRecovery(4, 3, 5)
-    expect(rec5).toEqual({ energy: 0, joy: 0, isSpacedOut: true })
+    // 3 critical stacks -> 100% Spaced Out
+    expect(calcMahikaRestEnergy(4, 3)).toBe(0)
+    const rec3 = calcMahikaRestRecovery(4, 3, 3)
+    expect(rec3).toEqual({ energy: 0, joy: 0, isSpacedOut: true })
   })
 
-  it('Code Blue triggers at 5 stacks and Revival resolves properly', () => {
-    expect(checkCodeBlueTrigger(4)).toBe(false)
-    expect(checkCodeBlueTrigger(5)).toBe(true)
-    expect(rollRevivalDraw(() => 0.49)).toBe(true)
-    expect(rollRevivalDraw(() => 0.51)).toBe(false)
+  it('Code Blue triggers at 3 stacks and Revival resolves properly', () => {
+    expect(checkCodeBlueTrigger(2)).toBe(false)
+    expect(checkCodeBlueTrigger(3)).toBe(true)
+    expect(rollRevivalDraw(() => 0.30)).toBe(true)
+    expect(rollRevivalDraw(() => 0.35)).toBe(false)
 
     const rev = executeRevival(8, 2)
     expect(rev).toEqual({ newStress: 2, newJoy: 1, newEnergy: 0, criticalStacks: 0, exitCodeBlue: true })

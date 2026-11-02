@@ -100,32 +100,34 @@ describe('Tier 2 — Boundary Conditions: Critical Stacks & Code Blue Transition
       isSpacedOut: false,
     })
 
-    // 1 Critical: -20% -> energy 3.2 (3), joy 1.6 (2)
+    // 1 Critical: -33% -> energy 2.68 (3), joy 1.34 (1)
     const rec1 = calcMahikaRestRecovery(baseEnergy, baseJoy, 1)
     expect(rec1.energy).toBe(3)
+    expect(rec1.joy).toBe(1)
     expect(rec1.isSpacedOut).toBe(false)
 
-    // 4 Critical: -80% -> energy 0.8 (1), joy 0.4 (0)
+    // 2 Critical: -66% -> energy 1.36 (1), joy 0.68 (1)
+    const rec2 = calcMahikaRestRecovery(baseEnergy, baseJoy, 2)
+    expect(rec2.energy).toBe(1)
+    expect(rec2.joy).toBe(1)
+    expect(rec2.isSpacedOut).toBe(false)
+
+    // Exactly 3 Critical: 100% Spaced Out
+    const rec3 = calcMahikaRestRecovery(baseEnergy, baseJoy, 3)
+    expect(rec3.energy).toBe(0)
+    expect(rec3.joy).toBe(0)
+    expect(rec3.isSpacedOut).toBe(true)
+
+    // 4 Critical: remains 100% Spaced Out
     const rec4 = calcMahikaRestRecovery(baseEnergy, baseJoy, 4)
-    expect(rec4.energy).toBe(1)
-    expect(rec4.isSpacedOut).toBe(false)
-
-    // Exactly 5 Critical: 100% Spaced Out
-    const rec5 = calcMahikaRestRecovery(baseEnergy, baseJoy, 5)
-    expect(rec5.energy).toBe(0)
-    expect(rec5.joy).toBe(0)
-    expect(rec5.isSpacedOut).toBe(true)
-
-    // 6 Critical: remains 100% Spaced Out
-    const rec6 = calcMahikaRestRecovery(baseEnergy, baseJoy, 6)
-    expect(rec6.isSpacedOut).toBe(true)
+    expect(rec4.isSpacedOut).toBe(true)
   })
 
-  it('TC-T2-CRIT-02: Code Blue trigger boundary at exactly 5 stacks', () => {
+  it('TC-T2-CRIT-02: Code Blue trigger boundary at exactly 3 stacks', () => {
     expect(checkCodeBlueTrigger(0)).toBe(false)
-    expect(checkCodeBlueTrigger(4)).toBe(false)
-    expect(checkCodeBlueTrigger(5)).toBe(true)
-    expect(checkCodeBlueTrigger(6)).toBe(true)
+    expect(checkCodeBlueTrigger(2)).toBe(false)
+    expect(checkCodeBlueTrigger(3)).toBe(true)
+    expect(checkCodeBlueTrigger(4)).toBe(true)
   })
 })
 

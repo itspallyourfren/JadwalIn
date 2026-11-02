@@ -84,7 +84,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
         return {
           memoTitle: 'DARURAT MEDIS: FASE CODE BLUE',
           subHeader: 'Departemen Kegawatdaruratan Klinis & ICU Rumah Sakit Pendidikan',
-          badgeText: 'KONDISI KRITIS · 5 STACK PUNCH',
+          badgeText: 'KONDISI KRITIS · 3 AKUMULASI STRES PENUH',
           stampText: 'CODE BLUE',
           stampColorClass: 'text-rose-700 border-rose-700 bg-rose-50',
           borderColorClass: 'border-rose-600',
@@ -98,7 +98,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
             { label: 'Stres Naik Otomatis', value: '+1 / Babak', colorClass: 'text-rose-700' },
           ],
           rulePoints: [
-            'Jumlah kartu di tangan = 0 (Kecuali 50% peluang menarik kartu eksklusif Revival).',
+            'Jumlah kartu di tangan = 0 (Kecuali 33% peluang menarik kartu eksklusif Revival).',
             'Aksi Cari Ide Lain [R] dikunci total; istirahat 100% menghasilkan kondisi melamun (Spaced Out tanpa efek).',
             'Kebal terhadap kekalahan Burnout selama fase Code Blue berlangsung (Stres diizinkan melampaui 10).',
           ],

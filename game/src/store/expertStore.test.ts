@@ -256,7 +256,7 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
-        criticalStacks: 5,
+        criticalStacks: 3,
         stats: { energy: 5, joy: 3, stress: 10 },
       } : null,
     }))
@@ -277,7 +277,7 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
         cycle: 2,
         phase: 'Siang',
         isCodeBlue: true,
-        criticalStacks: 5,
+        criticalStacks: 3,
         stats: { energy: 1, joy: 1, stress: 11 },
         hand: ['TEK_37'],
       } : null,
@@ -294,11 +294,12 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
     expect(run.cycle).toBe(3)
   })
 
-  it('TC-STORE-MAHIKA-08: Mahika does not trigger standard Burnout at streak 5, instead enters Code Blue', () => {
+  it('TC-STORE-MAHIKA-08: Mahika does not trigger standard Burnout, enters Code Blue upon accumulating 3 critical stacks', () => {
     useGameStore.getState().initRun('CHR-08', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
+        criticalStacks: 2,
         burnoutStreak: 4,
         stats: { energy: 3, joy: 2, stress: 10 },
       } : null,
@@ -309,7 +310,7 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
     expect(run.gameState).not.toBe('STATE_GAME_OVER')
     expect(run.finalEndingId).not.toBe('END_07')
     expect(run.isCodeBlue).toBe(true)
-    expect(run.criticalStacks).toBe(5)
+    expect(run.criticalStacks).toBe(3)
     expect(run.stats.energy).toBe(1)
     expect(run.stats.joy).toBe(1)
   })
@@ -320,7 +321,7 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
       currentRun: s.currentRun ? {
         ...s.currentRun,
         isCodeBlue: true,
-        criticalStacks: 5,
+        criticalStacks: 3,
         codeBluePhasesCount: 7, // 7 phases elapsed
         stats: { energy: 1, joy: 1, stress: 10 },
       } : null,

@@ -1,5 +1,5 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
-import { APATHY_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
+import { APATHY_STREAK, MAHIKA_CRITICAL_MAX_STACKS, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
 import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 
@@ -65,12 +65,17 @@ export const advanceNightTransition = (
       nextCodeBluePhasesCount += 1
       nextStats.energy = 1
       nextStats.joy = 1
-    } else if (malamBurnoutStreak >= 5 || nextCriticalStacks >= 5) {
-      nextIsCodeBlue = true
-      nextCriticalStacks = 5
-      nextCodeBluePhasesCount = 0
-      nextStats.energy = 1
-      nextStats.joy = 1
+    } else {
+      if (run.stats.stress >= 10) {
+        nextCriticalStacks += 1
+      }
+      if (nextCriticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) {
+        nextIsCodeBlue = true
+        nextCriticalStacks = MAHIKA_CRITICAL_MAX_STACKS
+        nextCodeBluePhasesCount = 0
+        nextStats.energy = 1
+        nextStats.joy = 1
+      }
     }
   }
   const morningBurnoutStreak = (nextStats.stress >= 10 && !hasPremortem) ? malamBurnoutStreak : 0

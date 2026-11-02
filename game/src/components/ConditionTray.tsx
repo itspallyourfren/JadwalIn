@@ -292,21 +292,20 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         turns: cbPhases,
         meta: {
           title: `Darurat Medis: CODE BLUE (${cbPhases}/8 Babak Menuju Kolaps)`,
-          desc: `Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Jika bertahan selama 8 babak (2 cycle) tanpa memainkan kartu Revival (TEK_37), Mahika akan mengalami kolaps mental (Burnout Ending).`,
+          desc: `Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Peluang menarik kartu Revival (TEK_37) adalah 33%. Jika bertahan selama 8 babak (2 cycle) tanpa memainkan kartu Revival, Mahika akan mengalami kolaps mental (Drop Out karena Burnout).`,
           type: 'DEBUFF' as const,
           icon: AlertOctagon,
           colorClass: 'text-rose-900 border-rose-600 bg-rose-100',
         },
       });
-    } else if (cStacks > 0 || (run?.burnoutStreak ?? 0) > 0) {
-      const activeCritical = Math.max(cStacks, run?.burnoutStreak ?? 0);
+    } else if (cStacks > 0) {
       items.push({
         key: 'mahika_critical_stacks',
-        name: `Ambang Kritis (${activeCritical}/5)`,
-        turns: activeCritical,
+        name: `Ambang Kritis (${cStacks}/3)`,
+        turns: cStacks,
         meta: {
-          title: `Ambang Kritis (${activeCritical}/5 Babak)`,
-          desc: `Stres berada pada titik maksimal (10) selama ${activeCritical} babak berturut-turut. Jika mencapai 5 babak, kamu akan langsung memasuki fase darurat CODE BLUE!`,
+          title: `Ambang Kritis (${cStacks}/3 Akumulasi Stres Penuh)`,
+          desc: `Stres telah mencapai titik maksimal (10) sebanyak ${cStacks} kali (kumulatif). Jika mencapai 3 kali, Mahika akan langsung memasuki fase darurat CODE BLUE! Pemulihan istirahat berkurang 33% per stack.`,
           type: 'DEBUFF' as const,
           icon: Flame,
           colorClass: 'text-rose-900 border-rose-500 bg-rose-100',

@@ -333,7 +333,7 @@ export const expertTriggerCodeBlue = (set: ExpertStoreSet, get: ExpertStoreGet):
   ]
   set({
     currentRun: {
-      ...run, isCodeBlue: true, criticalStacks: 5, codeBluePhasesCount: 0, stats: { ...run.stats, energy: 1, joy: 1 },
+      ...run, isCodeBlue: true, criticalStacks: MAHIKA_CRITICAL_MAX_STACKS, codeBluePhasesCount: 0, stats: { ...run.stats, energy: 1, joy: 1 },
       hand, rerollsLeft: 0, activeConditions,
       modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
     },
@@ -860,13 +860,12 @@ export const applyExpertPhaseAdvance = (
       if (nextCodeBluePhasesCount >= 8) {
         isCodeBlueBurnoutRelapse = true
       }
-    } else if (currentStats.stress >= 10 || nextCriticalStacks >= 5 || (run.burnoutStreak + (currentStats.stress >= 10 ? 1 : 0)) >= 5) {
+    } else if (currentStats.stress >= 10 || nextCriticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) {
       const isStressMax = currentStats.stress >= 10
       if (isStressMax) nextCriticalStacks += 1
-      const isStreakMax = (run.burnoutStreak + (isStressMax ? 1 : 0)) >= 5
-      if (nextCriticalStacks >= 5 || isStreakMax) {
+      if (nextCriticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) {
         nextIsCodeBlue = true
-        nextCriticalStacks = 5
+        nextCriticalStacks = MAHIKA_CRITICAL_MAX_STACKS
         currentStats.energy = 1
         currentStats.joy = 1
         nextRerolls = 0

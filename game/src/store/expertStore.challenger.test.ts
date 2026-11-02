@@ -115,17 +115,17 @@ describe('Empirical Challenger — CHR-08 Mahika State Transitions', () => {
     expect(run.criticalStacks).toBe(1)
     expect(run.isCodeBlue).toBe(false)
 
-    // Set to 4 critical stacks and advance phase
+    // Set to 2 critical stacks and advance phase
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         stats: { energy: 6, joy: 3, stress: 10 },
-        criticalStacks: 4,
+        criticalStacks: 2,
       } : null,
     }))
     useGameStore.getState().advancePhase()
     run = useGameStore.getState().currentRun!
-    expect(run.criticalStacks).toBeGreaterThanOrEqual(5)
+    expect(run.criticalStacks).toBeGreaterThanOrEqual(3)
     expect(run.isCodeBlue).toBe(true)
     expect(run.stats.energy).toBe(1)
     expect(run.stats.joy).toBe(1)
@@ -159,7 +159,7 @@ describe('Empirical Challenger — CHR-08 Mahika State Transitions', () => {
         cycle: 4,
         phase: 'Sore',
         isCodeBlue: true,
-        criticalStacks: 5,
+        criticalStacks: 3,
         stats: { energy: 1, joy: 1, stress: 12 },
         hand: ['TEK_37'],
       } : null,

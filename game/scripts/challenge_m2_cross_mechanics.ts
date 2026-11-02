@@ -187,7 +187,7 @@ assert(canMahikaClutchSubmit() === false, 'Mahika clutch submit must be false')
 // Code Blue Trigger at exactly 5 stacks
 for (let s = -2; s <= 10; s++) {
   const isCodeBlue = checkCodeBlueTrigger(s)
-  if (s < 5) {
+  if (s < 3) {
     assert(!isCodeBlue, `Critical stack ${s} should NOT trigger Code Blue`)
   } else {
     assert(isCodeBlue, `Critical stack ${s} MUST trigger Code Blue`)

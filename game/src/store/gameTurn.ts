@@ -1,5 +1,5 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
-import { HAND_SIZE, UNDERSTANDING_CAP } from '../data/constants'
+import { HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
@@ -600,7 +600,7 @@ export const applyRestToRun = (
     [run.characterId === 'CHR-02' && run.phase === 'Pagi', 'Kelelahan Pagi Nirmala: Pemulihan energi pagi -50%'],
     [run.characterId === 'CHR-06' && roll.rest.id === 'IST_06', 'Deep Architect Sheva: Nongkrong menguras -1 Energi bukannya memulihkan'],
     [run.characterId === 'CHR-06' && roll.rest.id === 'IST_03', 'Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy'],
-    [run.characterId === 'CHR-08' && (run.criticalStacks ?? 0) >= 5, 'Spaced Out Mahika: Kelelahan biologis ekstrem membuat rehat tidak memulihkan apa pun.'],
+    [run.characterId === 'CHR-08' && (run.criticalStacks ?? 0) >= MAHIKA_CRITICAL_MAX_STACKS, 'Spaced Out Mahika: Kelelahan biologis ekstrem membuat rehat tidak memulihkan apa pun.'],
     [run.characterId === 'CHR-12' && run.piaActiveReaction === 'hydroxideFlocculation', 'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra'],
   ]
   for (const [cond, msg] of restEffects) if (cond) specialEffects.push(msg)

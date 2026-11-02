@@ -317,28 +317,28 @@ describe('Challenger M3.2 — 3. Mahika Code Blue & Revival Mechanics', () => {
     useGameStore.setState({ currentRun: null })
   })
 
-  it('verifies Mahika rest scaling: +50% at 0 critical stacks, -20%/stack penalty', () => {
+  it('verifies Mahika rest scaling: +50% at 0 critical stacks, -33%/stack penalty', () => {
     // 0 critical stacks: +50% energy
     const r0 = calcMahikaRestRecovery(4, 2, 0)
     expect(r0.energy).toBe(6) // 4 * 1.5 = 6
     expect(r0.joy).toBe(2)
 
-    // 1 stack: -20%
+    // 1 stack: -33%
     const r1 = calcMahikaRestRecovery(4, 2, 1)
-    expect(r1.energy).toBe(3) // 4 * 0.8 = 3.2 ~ 3
-    expect(r1.joy).toBe(2)
+    expect(r1.energy).toBe(3) // 4 * 0.67 = 2.68 ~ 3
+    expect(r1.joy).toBe(1) // 2 * 0.67 = 1.34 ~ 1
 
-    // 5 stacks: -100% (Spaced Out)
-    const r5 = calcMahikaRestRecovery(4, 2, 5)
-    expect(r5.energy).toBe(0)
-    expect(r5.joy).toBe(0)
+    // 3 stacks: -100% (Spaced Out)
+    const r3 = calcMahikaRestRecovery(4, 2, 3)
+    expect(r3.energy).toBe(0)
+    expect(r3.joy).toBe(0)
   })
 
-  it('verifies Code Blue triggers strictly when critical stacks reach 5', () => {
+  it('verifies Code Blue triggers strictly when critical stacks reach 3', () => {
     expect(checkCodeBlueTrigger(0)).toBe(false)
-    expect(checkCodeBlueTrigger(4)).toBe(false)
+    expect(checkCodeBlueTrigger(2)).toBe(false)
+    expect(checkCodeBlueTrigger(3)).toBe(true)
     expect(checkCodeBlueTrigger(5)).toBe(true)
-    expect(checkCodeBlueTrigger(7)).toBe(true)
   })
 
   it('simulates Code Blue phase override: E=1, J=1, Rerolls=0, HandSize=0 (except 50% Revival)', () => {
@@ -346,16 +346,16 @@ describe('Challenger M3.2 — 3. Mahika Code Blue & Revival Mechanics', () => {
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
-        criticalStacks: 4,
+        criticalStacks: 2,
         stats: { energy: 7, joy: 3, stress: 10 },
       } : null,
     }))
 
-    // Advance phase with stress >= 10, bringing critical stacks from 4 to 5
+    // Advance phase with stress >= 10, bringing critical stacks from 2 to 3
     useGameStore.getState().advancePhase()
     const run = useGameStore.getState().currentRun!
 
-    expect(run.criticalStacks).toBe(5)
+    expect(run.criticalStacks).toBe(3)
     expect(run.isCodeBlue).toBe(true)
     expect(run.stats.energy).toBe(1)
     expect(run.stats.joy).toBe(1)
@@ -363,7 +363,7 @@ describe('Challenger M3.2 — 3. Mahika Code Blue & Revival Mechanics', () => {
     expect(run.modalQueue).toContain('CRITICAL_CONDITION_NOTICE')
   })
 
-  it('statistically verifies Revival draw probability is exactly 50% during Code Blue', () => {
+  it('statistically verifies Revival draw probability is exactly 33% during Code Blue', () => {
     const rng = createRng(3333)
     let revivalDraws = 0
     const TRIALS = 10000
@@ -371,8 +371,8 @@ describe('Challenger M3.2 — 3. Mahika Code Blue & Revival Mechanics', () => {
       if (rollRevivalDraw(rng)) revivalDraws++
     }
     const rate = revivalDraws / TRIALS
-    expect(rate).toBeGreaterThan(0.485)
-    expect(rate).toBeLessThan(0.515)
+    expect(rate).toBeGreaterThan(0.315)
+    expect(rate).toBeLessThan(0.345)
   })
 
   it('verifies pure engine executeRevival clears stress -6, joy -1, energy 0, critical 0, and exits Code Blue', () => {
@@ -392,7 +392,7 @@ describe('Challenger M3.2 — 3. Mahika Code Blue & Revival Mechanics', () => {
         cycle: 3,
         phase: 'Siang',
         isCodeBlue: true,
-        criticalStacks: 5,
+        criticalStacks: 3,
         stats: { energy: 1, joy: 1, stress: 14 },
       } : null,
     }))
@@ -567,12 +567,13 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     expect(useGameStore.getState().currentRun!.pendingEventId).toBeNull()
   })
 
-  it('empirically verifies Mahika Code Blue suppresses Burnout DO and enforces 5-streak threshold', () => {
-    // 1. In standard phases, Mahika burnout threshold is 5 (streak 3 & 4 do not trigger game over)
+  it('empirically verifies Mahika Code Blue suppresses Burnout DO and enforces 3 critical stacks threshold', () => {
+    // 1. In standard phases, Mahika burnout threshold is suppressed, enters Code Blue upon accumulating 3 critical stacks
     useGameStore.getState().initRun('CHR-08', 444)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
+        criticalStacks: 1,
         burnoutStreak: 3,
         stats: { energy: 5, joy: 2, stress: 10 },
       } : null,
@@ -580,12 +581,13 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     useGameStore.getState().advancePhase()
     let run = useGameStore.getState().currentRun!
     expect(run.burnoutStreak).toBe(4)
+    expect(run.criticalStacks).toBe(2)
     expect(run.gameState).not.toBe('STATE_GAME_OVER')
 
-    // At streak 4 with stress 10, advancing triggers Code Blue (streak reaches 5) instead of direct Game Over
+    // At criticalStacks 2 with stress 10, advancing triggers Code Blue (reaches 3 stacks) instead of direct Game Over
     useGameStore.getState().advancePhase()
     run = useGameStore.getState().currentRun!
-    expect(run.burnoutStreak).toBe(5)
+    expect(run.criticalStacks).toBe(3)
     expect(run.isCodeBlue).toBe(true)
     expect(run.gameState).not.toBe('STATE_GAME_OVER')
 
@@ -595,7 +597,7 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
       currentRun: s.currentRun ? {
         ...s.currentRun,
         isCodeBlue: true,
-        criticalStacks: 5,
+        criticalStacks: 3,
         codeBluePhasesCount: 4,
         burnoutStreak: 6,
         stats: { energy: 1, joy: 1, stress: 10 },

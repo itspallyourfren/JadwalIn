@@ -143,33 +143,33 @@ describe('Tier 1 — Feature Coverage: CHR-08 Mahika (Pendidikan Dokter)', () =>
     expect(checkPrerequisitesMet(prereqs, ['TSK-0812', 'TSK-0820', 'TSK-0822', 'TSK-0801'])).toBe(true)
   })
 
-  it('TC-T1-MAHIKA-04: calcMahikaRestRecovery provides +50% at 0 Critical; penalties per stack; Spaced Out at 5', () => {
+  it('TC-T1-MAHIKA-04: calcMahikaRestRecovery provides +50% at 0 Critical; penalties per stack; Spaced Out at 3', () => {
     // 0 Critical: base 4 energy -> 6 (+50%)
     const rec0 = calcMahikaRestRecovery(4, 2, 0)
     expect(rec0.energy).toBe(6)
     expect(rec0.joy).toBe(2)
     expect(rec0.isSpacedOut).toBe(false)
 
-    // 2 Critical: -40% recovery
+    // 2 Critical: -66% recovery (33% per stack)
     const rec2 = calcMahikaRestRecovery(4, 2, 2)
-    expect(rec2.energy).toBe(2) // 4 * 0.6 = 2.4 -> 2
-    expect(rec2.joy).toBe(1) // 2 * 0.6 = 1.2 -> 1
+    expect(rec2.energy).toBe(1) // 4 * 0.34 = 1.36 -> 1
+    expect(rec2.joy).toBe(1) // 2 * 0.34 = 0.68 -> 1
     expect(rec2.isSpacedOut).toBe(false)
 
-    // 5 Critical: 100% Spaced Out
-    const rec5 = calcMahikaRestRecovery(4, 2, 5)
-    expect(rec5.energy).toBe(0)
-    expect(rec5.joy).toBe(0)
-    expect(rec5.isSpacedOut).toBe(true)
+    // 3 Critical: 100% Spaced Out
+    const rec3 = calcMahikaRestRecovery(4, 2, 3)
+    expect(rec3.energy).toBe(0)
+    expect(rec3.joy).toBe(0)
+    expect(rec3.isSpacedOut).toBe(true)
   })
 
   it('TC-T1-MAHIKA-05: checkCodeBlueTrigger and executeRevival resolution', () => {
-    expect(checkCodeBlueTrigger(4)).toBe(false)
-    expect(checkCodeBlueTrigger(5)).toBe(true)
+    expect(checkCodeBlueTrigger(2)).toBe(false)
+    expect(checkCodeBlueTrigger(3)).toBe(true)
 
-    // 50% chance to draw Revival
-    expect(rollRevivalDraw(() => 0.40)).toBe(true)
-    expect(rollRevivalDraw(() => 0.60)).toBe(false)
+    // 33% chance to draw Revival
+    expect(rollRevivalDraw(() => 0.30)).toBe(true)
+    expect(rollRevivalDraw(() => 0.35)).toBe(false)
 
     // Revival execution: -6 Stress, -1 Joy, resets Critical, exits Code Blue with 0 Energy
     const revivalRes = executeRevival(12, 3)

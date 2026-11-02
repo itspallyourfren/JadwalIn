@@ -353,6 +353,35 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (!card) return;
       soundManager.playCue('snap');
 
+      if (s.selectedCardId === 'TEK_36') {
+        executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+        const updatedRun = useGameStore.getState().currentRun;
+        const outcome = updatedRun?.adaptOutcome;
+        if (outcome) {
+          const stressDiff = outcome.finalStress - outcome.initialStress;
+          const items: Omit<FloatingItem, 'id'>[] = [
+            stressDiff < 0
+              ? { text: `${stressDiff} Stres`, type: 'gain' as const }
+              : stressDiff > 0
+              ? { text: `+${stressDiff} Stres`, type: 'stress' as const }
+              : { text: '0 Stres (Tertahan)', type: 'gain' as const },
+            outcome.energyGained > 0 && { text: `+${outcome.energyGained} Energi`, type: 'gain' as const },
+            outcome.reserveGained > 0 && { text: `+${outcome.reserveGained} Cadangan`, type: 'gain' as const },
+            outcome.joyGained > 0 && { text: `+${outcome.joyGained} Joy`, type: 'gain' as const },
+            outcome.burdenAdded > 0 && { text: `+${outcome.burdenAdded} Beban`, type: 'loss' as const },
+            outcome.subconsciousBuff && { text: '✨ Subconscious (+20%)', type: 'gain' as const },
+            outcome.consciousBuff && { text: '💡 Conscious (+15%)', type: 'gain' as const },
+          ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+
+          if (items.length > 0) triggerFloatingNotification(items);
+        }
+        setSelectedCardId(null);
+        setSelectedCardIndex(null);
+        setHoveredCardId(null);
+        setHoveredCardIndex(null);
+        return;
+      }
+
       const items: Omit<FloatingItem, 'id'>[] = [
         card.progress > 0 && { text: `+${card.progress} Progres`, type: 'progress' as const },
         card.understanding > 0 && { text: `+${card.understanding} Pemahaman`, type: 'gain' as const },

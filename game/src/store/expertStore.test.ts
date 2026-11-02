@@ -60,6 +60,14 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     expect(run.adaptOutcome).not.toBeNull()
     expect(run.adaptOutcome!.rolls.length).toBe(5)
 
+    // Test Action Log structure (multiline description and list of dice rolls in specialEffects)
+    const adaptLog = run.actionHistory?.find((l) => l.techniqueId === 'TEK_36')
+    expect(adaptLog).toBeDefined()
+    expect(adaptLog?.description).toContain('\n• Stres:')
+    expect(adaptLog?.description).toContain('\n• Energi:')
+    expect(adaptLog?.specialEffects?.length).toBeGreaterThanOrEqual(5)
+    expect(adaptLog?.specialEffects?.[0]).toMatch(/^Dadu #1:/)
+
     // Test dismissAdaptOutcome
     useGameStore.getState().dismissAdaptOutcome()
     expect(useGameStore.getState().currentRun!.adaptOutcome).toBeNull()

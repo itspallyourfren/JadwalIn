@@ -104,6 +104,36 @@ function getBadgeConfig(item: FloatingItem) {
     };
   }
 
+  // 6. Cadangan Energi (🔵 Biru Muda / Sky: Solid Paper + Cyan Ink)
+  if (text.includes('Cadangan')) {
+    return {
+      bg: 'bg-[#F0F9FF]',
+      border: 'border-[#38BDF8]',
+      text: 'text-[#0369A1]',
+      icon: <Zap size={14} className="text-[#0284C7] shrink-0" />,
+    };
+  }
+
+  // 7. Beban Mental / Adaptasi (🟣 Ungu: Solid Paper + Purple Ink)
+  if (text.includes('Beban')) {
+    return {
+      bg: 'bg-[#FAF5FF]',
+      border: 'border-[#C084FC]',
+      text: 'text-[#6B21A8]',
+      icon: <Flame size={14} className="text-[#9333EA] shrink-0" />,
+    };
+  }
+
+  // 8. Buff Spesial (🟢 Hijau Zamrud / Emerald: Solid Paper + Green Ink)
+  if (text.includes('Subconscious') || text.includes('Conscious')) {
+    return {
+      bg: 'bg-[#ECFDF5]',
+      border: 'border-[#34D399]',
+      text: 'text-[#065F46]',
+      icon: <Sparkles size={14} className="text-[#059669] shrink-0" />,
+    };
+  }
+
   // Fallback
   if (item.type === 'gain') {
     return {

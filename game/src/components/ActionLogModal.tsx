@@ -271,7 +271,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     </div>
 
                     {/* Narrative Description */}
-                    <p className="text-xs text-[var(--color-coffee-umber)] leading-relaxed font-medium">
+                    <p className="text-xs text-[var(--color-coffee-umber)] leading-relaxed font-medium whitespace-pre-line">
                       {item.description}
                     </p>
 

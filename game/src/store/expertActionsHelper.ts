@@ -199,8 +199,10 @@ export const expertPlayAdaptCard = (set: ExpertStoreSet, get: ExpertStoreGet): v
     rolls: gacha.rolls,
   }
 
+  const rollList = gacha.rolls.map((r) => `Dadu #${r.dieIndex}: ${r.label}`)
+
   const specialEffects: string[] = [
-    `Hasil Konversi: ${gacha.rolls.map((r) => `#${r.dieIndex}: ${r.label}`).join(' | ')}`,
+    ...rollList,
     reserveGained > 0 ? `+${reserveGained}⚡ dialirkan ke Cadangan Energi` : '',
     gacha.consciousBuff ? 'Kondisi Aktif: Conscious (+15% Pemahaman)' : '',
     gacha.subconsciousBuff ? 'Kondisi Aktif: Subconscious (+20% Semua Efek)' : '',
@@ -214,7 +216,7 @@ export const expertPlayAdaptCard = (set: ExpertStoreSet, get: ExpertStoreGet): v
     type: 'CARD',
     techniqueId: 'TEK_36',
     title: 'Adapt (TEK_36)',
-    description: `Konversi ${run.stats.stress} Stres: ${energy > run.stats.energy ? `+${energy - run.stats.energy}⚡ ` : ''}${reserveGained > 0 ? `(+${reserveGained} Cadangan) ` : ''}${joy > run.stats.joy ? `+${joy - run.stats.joy}😊 ` : ''}sisa ${gacha.finalStress}🔥 Stres (+${gacha.burdenAdded} Beban)`,
+    description: `Konversi ${run.stats.stress} Stres:\n• Stres: ${run.stats.stress} → ${gacha.finalStress}🔥\n• Energi: ${energy > run.stats.energy ? `+${energy - run.stats.energy}⚡` : '0⚡'}${reserveGained > 0 ? ` (+${reserveGained} Cadangan)` : ''}\n• Joy: ${joy > run.stats.joy ? `+${joy - run.stats.joy}😊` : '0😊'}\n• Beban Mental: +${gacha.burdenAdded} Stack`,
     deltaStats: {
       energy: energy - run.stats.energy,
       joy: joy - run.stats.joy,

@@ -1,10 +1,11 @@
 // src/store/expertActionsHelper.ts - Modular Action Handlers for Expert Characters (CHR-07 .. CHR-12)
 import {
+  BHUMI_ADAPT_DRAW_CHANCE,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
 } from '../data/constants'
 import type {
-  ActionLogEntry, ActiveModalType, ActiveRunState, ConditionState, CriticalNoticeType,
+  ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, ConditionState, CriticalNoticeType,
   GameStoreState, LecturerAssistanceResult, Phase, PiaReagent, PlayerStats,
   TaskId, TaskRunState, TechniqueId,
 } from '../data/types'
@@ -36,7 +37,7 @@ export type ExpertStoreSet = (
 ) => void
 
 export type ExpertActions = {
-  playAdaptCard: () => void; activateAdapt: () => void; consumeEnergyWithReserve: (cost: number) => boolean
+  playAdaptCard: () => void; activateAdapt: () => void; dismissAdaptOutcome: () => void; consumeEnergyWithReserve: (cost: number) => boolean
   tickOverwhelmedCycle: () => void; triggerCodeBlue: () => void; executeRevivalAction: () => void; activateRevival: () => void
   applyMahikaTriageBonus: (taskId: TaskId) => number; incrementCriticalStack: () => void; drawTheCourtCardAction: () => void
   resolveCourtCardAction: (cardIndex: number) => void; resolveCourtChoice: (cardIndex: number) => void
@@ -125,7 +126,8 @@ export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () =
 export const expertModifyDrawnHand = (
   run: ActiveRunState,
   hand: TechniqueId[],
-  rng: () => number
+  rng: () => number,
+  isReroll: boolean = false
 ): ModifiedDrawnHandResult => {
   let nextHand = [...hand]
   let disguise: ModifiedDrawnHandResult['disguise'] = null
@@ -134,11 +136,16 @@ export const expertModifyDrawnHand = (
     nextHand = rollRevivalDraw(rng) ? ['TEK_37'] : []
   }
   if (
-    run.characterId === 'CHR-07' && !run.isOverwhelmed &&
+    run.characterId === 'CHR-07' &&
+    !run.isOverwhelmed &&
+    !run.adaptUsedThisCycle &&
     !run.actionHistory?.some((l) => l.cycle === run.cycle && l.techniqueId === 'TEK_36') &&
-    !nextHand.includes('TEK_36')
+    !nextHand.includes('TEK_36') &&
+    !isReroll
   ) {
-    nextHand = [...nextHand, 'TEK_36']
+    if (rng() < BHUMI_ADAPT_DRAW_CHANCE) {
+      nextHand = [...nextHand, 'TEK_36']
+    }
   }
   if (run.characterId === 'CHR-11') {
     nextHand = nextHand.filter((id) => id !== 'TEK_02')
@@ -164,30 +171,77 @@ export const expertPlayAdaptCard = (set: ExpertStoreSet, get: ExpertStoreGet): v
   const rng = createRng(run.seed + run.cycle * 31 + run.stats.stress * 17)
   const gacha = rollAdaptGacha(run.stats.stress, rng)
   const { energy, reserve } = calcEnergyReserveAddition(run.stats.energy, gacha.energyGained, run.energyReserve ?? 0)
+  const reserveGained = reserve - (run.energyReserve ?? 0)
   const joy = clampStat(run.stats.joy + gacha.joyGained)
 
   let activeConditions = [...(run.activeConditions ?? [])]
   if (gacha.consciousBuff) {
-    activeConditions = [...activeConditions.filter((c) => c.key !== 'buff_conscious'), { key: 'buff_conscious', name: 'Conscious (+15% Pemahaman)', durationTurns: 4 }]
+    activeConditions = [
+      ...activeConditions.filter((c) => c.key !== 'buff_conscious'),
+      { key: 'buff_conscious', name: 'Conscious (+15% Pemahaman)', durationTurns: 4 },
+    ]
   } else if (gacha.subconsciousBuff) {
-    activeConditions = [...activeConditions.filter((c) => c.key !== 'buff_subconscious'), { key: 'buff_subconscious', name: 'Subconscious (+20% Semua Efek)', durationTurns: 4 }]
+    activeConditions = [
+      ...activeConditions.filter((c) => c.key !== 'buff_subconscious'),
+      { key: 'buff_subconscious', name: 'Subconscious (+20% Semua Efek)', durationTurns: 4 },
+    ]
   }
 
+  const adaptOutcome: AdaptOutcomeData = {
+    initialStress: run.stats.stress,
+    finalStress: gacha.finalStress,
+    energyGained: energy - run.stats.energy,
+    joyGained: joy - run.stats.joy,
+    reserveGained,
+    burdenAdded: gacha.burdenAdded,
+    consciousBuff: gacha.consciousBuff,
+    subconsciousBuff: gacha.subconsciousBuff,
+    rolls: gacha.rolls,
+  }
+
+  const specialEffects: string[] = [
+    `Hasil Konversi: ${gacha.rolls.map((r) => `#${r.dieIndex}: ${r.label}`).join(' | ')}`,
+    reserveGained > 0 ? `+${reserveGained}⚡ dialirkan ke Cadangan Energi` : '',
+    gacha.consciousBuff ? 'Kondisi Aktif: Conscious (+15% Pemahaman)' : '',
+    gacha.subconsciousBuff ? 'Kondisi Aktif: Subconscious (+20% Semua Efek)' : '',
+    `Beban Adaptasi bertambah +${gacha.burdenAdded} Stack`,
+  ].filter(Boolean)
+
   const log: ActionLogEntry = {
-    id: `log_adapt_${Date.now()}`, cycle: run.cycle, phase: run.phase, type: 'CARD', techniqueId: 'TEK_36',
+    id: `log_adapt_${Date.now()}`,
+    cycle: run.cycle,
+    phase: run.phase,
+    type: 'CARD',
+    techniqueId: 'TEK_36',
     title: 'Adapt (TEK_36)',
-    description: `Konversi ${run.stats.stress} Stres: +${gacha.energyGained} Energi, +${gacha.joyGained} Joy, sisa ${gacha.finalStress} Stres (+${gacha.burdenAdded} Burden)`,
-    deltaStats: { energy: energy - run.stats.energy, joy: joy - run.stats.joy, stress: gacha.finalStress - run.stats.stress },
+    description: `Konversi ${run.stats.stress} Stres: ${energy > run.stats.energy ? `+${energy - run.stats.energy}⚡ ` : ''}${reserveGained > 0 ? `(+${reserveGained} Cadangan) ` : ''}${joy > run.stats.joy ? `+${joy - run.stats.joy}😊 ` : ''}sisa ${gacha.finalStress}🔥 Stres (+${gacha.burdenAdded} Beban)`,
+    deltaStats: {
+      energy: energy - run.stats.energy,
+      joy: joy - run.stats.joy,
+      stress: gacha.finalStress - run.stats.stress,
+    },
+    specialEffects,
   }
 
   set({
     currentRun: {
-      ...run, stats: { energy, joy, stress: gacha.finalStress },
-      energyReserve: reserve, burdenStacks: (run.burdenStacks ?? 0) + gacha.burdenAdded,
-      activeConditions, hand: run.hand.filter((id) => id !== 'TEK_36'),
+      ...run,
+      stats: { energy, joy, stress: gacha.finalStress },
+      energyReserve: reserve,
+      burdenStacks: (run.burdenStacks ?? 0) + gacha.burdenAdded,
+      activeConditions,
+      hand: run.hand.filter((id) => id !== 'TEK_36'),
+      adaptUsedThisCycle: true,
+      adaptOutcome,
       actionHistory: [log, ...(run.actionHistory ?? [])],
     },
   })
+}
+
+export const dismissAdaptOutcome = (set: ExpertStoreSet, get: ExpertStoreGet): void => {
+  const run = get().currentRun
+  if (!run || !run.adaptOutcome) return
+  set({ currentRun: { ...run, adaptOutcome: null } })
 }
 
 export const expertConsumeEnergy = (set: ExpertStoreSet, get: ExpertStoreGet, cost: number): boolean => {
@@ -725,6 +779,7 @@ export const applyExpertPhaseAdvance = (
 
 export const createExpertActions = (set: ExpertStoreSet, get: ExpertStoreGet): ExpertActions => ({
   playAdaptCard: () => expertPlayAdaptCard(set, get), activateAdapt: () => expertPlayAdaptCard(set, get),
+  dismissAdaptOutcome: () => dismissAdaptOutcome(set, get),
   consumeEnergyWithReserve: (cost) => expertConsumeEnergy(set, get, cost),
   tickOverwhelmedCycle: () => expertTickOverwhelmed(set, get), triggerCodeBlue: () => expertTriggerCodeBlue(set, get),
   executeRevivalAction: () => expertExecuteRevival(set, get), activateRevival: () => expertExecuteRevival(set, get),

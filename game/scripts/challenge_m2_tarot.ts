@@ -3,20 +3,8 @@ import {
   rollTheCourtCards,
   rollDevilEffect,
   TarotVariant,
-  CourtCard,
   CourtCardType,
-  DevilEffect,
 } from '../src/engine/expertMechanics'
-
-interface TrialResult {
-  variant: TarotVariant
-  trial: number
-  cardTypes: Record<CourtCardType, number>
-  outcomes: Record<string, number>
-  multipliers: Record<number, number>
-  isValid: boolean
-  failureReason?: string
-}
 
 interface VariantSummary {
   variant: TarotVariant

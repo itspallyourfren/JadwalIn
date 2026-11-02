@@ -6,7 +6,6 @@ import {
   calcTriageProgressBonus,
   canMahikaClutchSubmit,
   checkCodeBlueTrigger,
-  checkDraftingFatigue,
   checkLeChatelierExtinction,
   executeRevival,
   isDraftingFatigued,
@@ -20,7 +19,6 @@ import {
 } from '../src/engine/expertMechanics'
 import {
   EXCLUSIVE_TECHNIQUE_IDS,
-  generateDraftOptions,
   generateStarterDeck,
 } from '../src/engine/deck'
 import {

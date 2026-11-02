@@ -88,7 +88,6 @@ files.forEach((f) => {
     ) {
       return
     }
-    const lower = trimmed.toLowerCase()
     for (const term of jargonTerms) {
       // Look for whole word or term in player text
       const wordRegex = new RegExp(`\\b${term}\\b`, 'i')

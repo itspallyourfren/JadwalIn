@@ -122,6 +122,20 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
+  buff_conscious: {
+    title: 'Conscious',
+    desc: 'Adaptasi fokus terarah (Stres < 3): Perolehan Pemahaman materi belajar naik +15% hingga akhir hari.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  buff_subconscious: {
+    title: 'Subconscious',
+    desc: 'Katarsis mental total (Stres = 0): Seluruh efek (stat, buff, debuff, pemahaman, dan progres) meningkat +20% hingga akhir hari.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
 };
 
 export const ConditionTray: React.FC<ConditionTrayProps> = ({
@@ -226,21 +240,21 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         turns: left,
         meta: {
           title: `Overwhelmed (${left} Hari Tersisa)`,
-          desc: 'Sistem adaptif macet total akibat kelelahan mental konversi stres. Kartu Adapt (TEK_36) tidak dapat ditarik, dan seluruh aksi membutuhkan +1⚡ Energi tambahan.',
+          desc: 'Sistem adaptif macet total. Kartu Adapt terkunci, Cadangan Energi hangus (0), Stres min 6, Energi max 4, Joy max 1, dan penalti -50% Pemahaman & Progres.',
           type: 'DEBUFF' as const,
           icon: Brain,
           colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
         },
       });
     } else {
-      const riskPct = stress >= 10 ? Math.min(100, Math.round(bStacks * 5)) : 0;
+      const riskPct = (bStacks * 0.75).toFixed(1);
       items.push({
         key: 'bhumi_burden_stacks',
         name: 'Beban Adaptasi',
         turns: bStacks,
         meta: {
           title: `Beban Adaptasi (${bStacks} Stack)`,
-          desc: `Setiap pemakaian kartu Adapt menambah +1 stack beban. Saat Stres mencapai 10, setiap stack memberikan +5% risiko Overwhelmed (Risiko saat ini: ${riskPct}%).`,
+          desc: `Setiap pemakaian kartu Adapt menambah 1–5 stack beban. Setiap stack memicu +0.75% risiko Overwhelmed di awal setiap babak (Risiko saat ini: ${riskPct}%).`,
           type: 'DEBUFF' as const,
           icon: Brain,
           colorClass: 'text-purple-900 border-purple-400 bg-purple-100',

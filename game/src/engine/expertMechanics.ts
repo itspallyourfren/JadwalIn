@@ -21,7 +21,7 @@ import {
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE,
   RENDRA_DEVIL_REAL_CHANCE, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
 } from '../data/constants'
-import type { CharacterId, Phase, PlayerStats, TechniqueId } from '../data/types'
+import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
 
 // ============================================================================
@@ -36,6 +36,7 @@ export type AdaptGachaResult = {
   consciousBuff: boolean
   subconsciousBuff: boolean
   burdenAdded: number
+  rolls: AdaptRollDetail[]
 }
 
 export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaResult => {
@@ -44,16 +45,54 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
   let finalStress = 0
   let energyGained = 0
   let joyGainedRaw = 0
+  const rolls: AdaptRollDetail[] = []
 
   for (let i = 0; i < stress; i++) {
     const roll = rng()
-    if (roll < 0.30) finalStress += 1
-    else if (roll < 0.55) energyGained += 1
-    else if (roll < 0.75) joyGainedRaw += 1
-    else if (roll < 0.85) energyGained += 2
-    else if (roll < 0.90) joyGainedRaw += 0.5
-    else if (roll < 0.95) finalStress += 3
-    else energyGained += 6
+    const dieIndex = i + 1
+    if (roll < 0.30) {
+      finalStress += 1
+      rolls.push({
+        dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)',
+        deltaEnergy: 0, deltaJoy: 0, deltaStress: 1,
+      })
+    } else if (roll < 0.55) {
+      energyGained += 1
+      rolls.push({
+        dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)',
+        deltaEnergy: 1, deltaJoy: 0, deltaStress: 0,
+      })
+    } else if (roll < 0.75) {
+      joyGainedRaw += 1
+      rolls.push({
+        dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)',
+        deltaEnergy: 0, deltaJoy: 1, deltaStress: 0,
+      })
+    } else if (roll < 0.85) {
+      energyGained += 2
+      rolls.push({
+        dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)',
+        deltaEnergy: 2, deltaJoy: 0, deltaStress: 0,
+      })
+    } else if (roll < 0.90) {
+      joyGainedRaw += 0.5
+      rolls.push({
+        dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)',
+        deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0,
+      })
+    } else if (roll < 0.95) {
+      finalStress += 3
+      rolls.push({
+        dieIndex, roll, outcome: 'STRESS_3', label: 'Spiral Tekanan (+3🔥 Stres)',
+        deltaEnergy: 0, deltaJoy: 0, deltaStress: 3,
+      })
+    } else {
+      energyGained += 6
+      rolls.push({
+        dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)',
+        deltaEnergy: 6, deltaJoy: 0, deltaStress: 0,
+      })
+    }
   }
 
   finalStress = Math.min(10, finalStress)
@@ -62,7 +101,7 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
   const subconsciousBuff = finalStress === 0
   const burdenAdded = BHUMI_ADAPT_BURDEN_MIN + Math.floor(rng() * (BHUMI_ADAPT_BURDEN_MAX - BHUMI_ADAPT_BURDEN_MIN + 1))
 
-  return { initialStress: stress, finalStress, energyGained, joyGained, consciousBuff, subconsciousBuff, burdenAdded }
+  return { initialStress: stress, finalStress, energyGained, joyGained, consciousBuff, subconsciousBuff, burdenAdded, rolls }
 }
 
 export const calcEnergyReserveAddition = (

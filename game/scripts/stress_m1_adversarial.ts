@@ -5,7 +5,6 @@ console.log('=== ADVERSARIAL STRESS TEST: M1 DATA & INTERFACES ===\n')
 
 const dataDir = path.resolve(import.meta.dirname, '../src/data')
 const tasks = JSON.parse(fs.readFileSync(path.join(dataDir, 'tugas_karakter.json'), 'utf8'))
-const chars = JSON.parse(fs.readFileSync(path.join(dataDir, 'karakter.json'), 'utf8'))
 const schedules = JSON.parse(fs.readFileSync(path.join(dataDir, 'jadwal_kuliah.json'), 'utf8'))
 const cards = JSON.parse(fs.readFileSync(path.join(dataDir, 'teknik.json'), 'utf8'))
 

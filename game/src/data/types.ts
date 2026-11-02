@@ -209,6 +209,8 @@ export type ActiveRunState = {
   burdenStacks?: number
   isOverwhelmed?: boolean
   overwhelmedCyclesLeft?: number
+  adaptUsedThisCycle?: boolean
+  adaptOutcome?: AdaptOutcomeData | null
 
   // --- CHR-08 Mahika (Kedokteran) ---
   criticalStacks?: number
@@ -628,5 +630,38 @@ export type PiaReactionDefinition = {
   buffDescription: string
   debuffDescription: string
 }
+
+// --- CHR-07 Bhumi Adapt Mechanics Types ---
+export type AdaptRollOutcome =
+  | 'STRESS_STAY'
+  | 'ENERGY_1'
+  | 'JOY_1'
+  | 'ENERGY_2'
+  | 'JOY_HALF'
+  | 'STRESS_3'
+  | 'JACKPOT_ENERGY_6'
+
+export type AdaptRollDetail = {
+  dieIndex: number
+  roll: number
+  outcome: AdaptRollOutcome
+  label: string
+  deltaEnergy: number
+  deltaJoy: number
+  deltaStress: number
+}
+
+export type AdaptOutcomeData = {
+  initialStress: number
+  finalStress: number
+  energyGained: number
+  joyGained: number
+  reserveGained: number
+  burdenAdded: number
+  consciousBuff: boolean
+  subconsciousBuff: boolean
+  rolls: AdaptRollDetail[]
+}
+
 
 

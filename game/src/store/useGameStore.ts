@@ -110,10 +110,14 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
-        const cleanDiscard = [...run.discardPile, ...run.hand.filter((id) => id !== 'TEK_24')]
-        let { hand, drawPile, discardPile } = drawHand(run.drawPile, cleanDiscard, handSize, rng, run.phase)
+        const cleanDiscard = [
+          ...run.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
+          ...run.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
+        ]
+        const cleanDrawPile = run.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+        let { hand, drawPile, discardPile } = drawHand(cleanDrawPile, cleanDiscard, handSize, rng, run.phase)
 
-        const modified = expert.expertModifyDrawnHand(run, hand, rng)
+        const modified = expert.expertModifyDrawnHand(run, hand, rng, false)
         hand = modified.hand
         const disguise = modified.disguise
 
@@ -296,8 +300,16 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run || run.rerollsLeft <= 0) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase)
+
+        // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
+        const hadBhumiAdapt = run.characterId === 'CHR-07' && run.hand.includes('TEK_36')
+
+        const cleanHand = run.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDraw = run.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+
         let { hand, drawPile, discardPile } = rerollHand(
-          run.hand, run.drawPile, run.discardPile, handSize, rng, run.phase
+          cleanHand, cleanDraw, cleanDiscard, handSize, rng, run.phase
         )
 
         const isCycle16Malam = run.cycle === 16 && run.phase === 'Malam'
@@ -315,9 +327,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
-        const modified = expert.expertModifyDrawnHand(run, hand, rng)
+        const modified = expert.expertModifyDrawnHand(run, hand, rng, true)
         hand = modified.hand
         const disguise = modified.disguise
+
+        if (run.characterId === 'CHR-07') {
+          if (hadBhumiAdapt && !hand.includes('TEK_36')) {
+            hand = [...hand, 'TEK_36']
+          } else if (!hadBhumiAdapt) {
+            hand = hand.filter((id) => id !== 'TEK_36')
+          }
+        }
 
         set({
           currentRun: {

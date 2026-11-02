@@ -89,6 +89,8 @@ export const createInitialRunState = (
     burdenStacks: 0,
     isOverwhelmed: false,
     overwhelmedCyclesLeft: 0,
+    adaptUsedThisCycle: false,
+    adaptOutcome: null,
 
     // --- CHR-08 Mahika ---
     criticalStacks: 0,

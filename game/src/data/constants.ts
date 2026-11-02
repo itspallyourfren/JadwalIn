@@ -65,6 +65,7 @@ export const GRADE_HIERARCHY: readonly Grade[] = [
 // ============================================================================
 
 // --- CHR-07 Bhumi (Psikologi) ---
+export const BHUMI_ADAPT_DRAW_CHANCE = 0.55 // 55% chance to draw Adapt as extra 4th card per phase
 export const BHUMI_ADAPT_BURDEN_MIN = 1
 export const BHUMI_ADAPT_BURDEN_MAX = 5
 export const BHUMI_OVERWHELMED_BURDEN_CHANCE = 0.0075 // +0.75% per burden stack

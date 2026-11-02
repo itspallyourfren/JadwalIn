@@ -135,6 +135,8 @@ export const advanceNightTransition = (
       apathyStreak: morningApathyStreak,
       sleepDebtNights: nextSleepDebtNights,
       thinningUsed: isNewChapter ? false : run.thinningUsed,
+      adaptUsedThisCycle: false,
+      adaptOutcome: null,
       fabianRestsThisCycle: 0,
       lastRestResult: run.lastRestResult,
       actionHistory: [nightLogEntry, ...(run.actionHistory ?? [])],

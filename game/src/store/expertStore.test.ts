@@ -9,7 +9,7 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     useGameStore.setState({ currentRun: null })
   })
 
-  it('TC-STORE-BHUMI-01: initRun sets initial stats E:8, J:5, S:3, reserve 0, and draws 4 cards (including TEK_36)', () => {
+  it('TC-STORE-BHUMI-01: initRun sets initial stats E:8, J:5, S:3, reserve 0, and handles 55% Adapt draw probability', () => {
     useGameStore.getState().initRun('CHR-07', 42)
     const run = useGameStore.getState().currentRun!
     expect(run.characterId).toBe('CHR-07')
@@ -19,17 +19,32 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     expect(run.energyReserve).toBe(0)
     expect(run.burdenStacks).toBe(0)
     expect(run.isOverwhelmed).toBe(false)
-    expect(run.hand).toContain('TEK_36')
-    expect(run.hand.length).toBe(4)
+    expect([3, 4]).toContain(run.hand.length)
+
+    // Verify 55% draw rate across 100 fresh phase draws
+    let adaptDraws = 0
+    for (let s = 1; s <= 100; s++) {
+      useGameStore.getState().initRun('CHR-07', s * 13)
+      if (useGameStore.getState().currentRun!.hand.includes('TEK_36')) {
+        adaptDraws++
+        expect(useGameStore.getState().currentRun!.hand.length).toBe(4)
+      } else {
+        expect(useGameStore.getState().currentRun!.hand.length).toBe(3)
+      }
+    }
+    // With 55% probability, 100 draws should realistically yield between 35 and 75 draws
+    expect(adaptDraws).toBeGreaterThanOrEqual(35)
+    expect(adaptDraws).toBeLessThanOrEqual(75)
   })
 
-  it('TC-STORE-BHUMI-02: activateAdapt executes gacha, routes overflow to energyReserve, and stays in same phase', () => {
+  it('TC-STORE-BHUMI-02: activateAdapt executes gacha, routes overflow to energyReserve, sets adaptOutcome, and stays in same phase', () => {
     useGameStore.getState().initRun('CHR-07', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         stats: { energy: 9, joy: 4, stress: 5 },
         phase: 'Pagi',
+        hand: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_36'],
       } : null,
     }))
 
@@ -37,9 +52,41 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     const run = useGameStore.getState().currentRun!
     expect(run.phase).toBe('Pagi')
     expect(run.hand).not.toContain('TEK_36')
+    expect(run.hand.length).toBe(3)
     expect(run.burdenStacks).toBeGreaterThanOrEqual(1)
     expect(run.burdenStacks).toBeLessThanOrEqual(5)
     expect(run.stats.energy + (run.energyReserve ?? 0)).toBeGreaterThanOrEqual(9)
+    expect(run.adaptUsedThisCycle).toBe(true)
+    expect(run.adaptOutcome).not.toBeNull()
+    expect(run.adaptOutcome!.rolls.length).toBe(5)
+
+    // Test dismissAdaptOutcome
+    useGameStore.getState().dismissAdaptOutcome()
+    expect(useGameStore.getState().currentRun!.adaptOutcome).toBeNull()
+  })
+
+  it('TC-STORE-BHUMI-02B: reroll preserves Adapt in hand without duplicating or discarding into discardPile', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        hand: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_36'],
+        rerollsLeft: 2,
+        drawPile: ['TEK_04', 'TEK_05', 'TEK_06', 'TEK_07'],
+        discardPile: [],
+      } : null,
+    }))
+
+    useGameStore.getState().rerollHandAction()
+    const updated = useGameStore.getState().currentRun!
+    expect(updated.rerollsLeft).toBe(1)
+    // Adapt is locked in hand, regular 3 cards are rerolled
+    expect(updated.hand).toContain('TEK_36')
+    expect(updated.hand.length).toBe(4)
+    expect(updated.discardPile).not.toContain('TEK_36')
+    expect(updated.drawPile).not.toContain('TEK_36')
+    // No duplicate Adapt cards
+    expect(updated.hand.filter((id) => id === 'TEK_36').length).toBe(1)
   })
 
   it('TC-STORE-BHUMI-03: activateAdapt is blocked when stress is 0 or during Overwhelmed', () => {

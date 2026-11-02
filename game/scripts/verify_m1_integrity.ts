@@ -341,7 +341,7 @@ for (const ec of expectedExpertConditions) {
 
 // 6. EXPERT CHARACTERS METADATA
 console.log('--- 6. Testing expertCharacters.ts metadata ---')
-const expertCharsModule = await import('../src/data/expertCharacters.ts')
+const expertCharsModule = await import('../src/data/expertCharacters')
 const expertRoster = expertCharsModule.EXPERT_CHARACTERS
 assert(Array.isArray(expertRoster) && expertRoster.length === 6, `EXPERT_CHARACTERS has 6 entries`)
 for (const c of expertRoster) {

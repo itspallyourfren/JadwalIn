@@ -219,7 +219,26 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     cemas: 'cemas',
     percaya_diri: 'percaya_diri',
   };
-  const cleanExpr = exprMap[normExpr] ?? 'biasa';
+  let cleanExpr = exprMap[normExpr] ?? 'biasa';
+
+  // 6 Karakter Legacy (CHR-01 s.d. CHR-06) hanya memiliki 5 aset ekspresi: biasa, fokus, lelah, panik, senang
+  const isLegacyChar = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'].includes(charId);
+  if (isLegacyChar) {
+    const legacyValid = ['biasa', 'fokus', 'lelah', 'panik', 'senang'];
+    if (!legacyValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga', 'senyum', 'tertawa'].includes(cleanExpr)) {
+        cleanExpr = 'senang';
+      } else if (['cemas', 'tertekan', 'kaget'].includes(cleanExpr)) {
+        cleanExpr = 'panik';
+      } else if (['marah', 'sinis', 'code_blue', 'percaya_diri'].includes(cleanExpr)) {
+        cleanExpr = 'fokus';
+      } else if (['getir', 'pasrah', 'sedih', 'terpukul', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = 'lelah';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+  }
 
   const charCodeMap: Record<string, string> = {
     'CHR-01': 'chr_01_raden',

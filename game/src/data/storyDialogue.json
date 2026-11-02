@@ -4740,7 +4740,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "...Bhum. Kadang cara lu ngomong bikin gue ngeri sendiri tahu nggak. Lu manusia, bukan spons yang kudu nyerep semua kotoran.",
     "Catatan_Konteks": "Kepekaan emosional Raden yang merasakan ada bahaya di balik sikap pasrah Bhumi."
   },
@@ -4870,7 +4870,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Marah",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Bisa-bisanya lu masih mikirin tugas kelompok?! Muka lu pucat kayak mayat, badan lu menggigil demam tinggi! Kenapa lu selalu nahan semuanya sendirian, hah?!",
     "Catatan_Konteks": "Kemarahan tulus Raden merobek topeng palsu Bhumi."
   },
@@ -4896,7 +4896,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Dengerin gue, Bhumi Pradipta. Lu berharga bukan karena lu bisa nanggung beban semua orang. Lu sahabat gue! Lu berhak capek! Berhenti pura-pura kuat di depan gue!",
     "Catatan_Konteks": "Raden memeluk pundak Bhumi, memberikan validasi emosional tanpa syarat."
   },
@@ -4948,7 +4948,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Bangga",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Nah! Itu baru sahabat gue. Mulai sekarang, kalau lu capek, lu wajib ngomong ke gue. Nggak ada lagi acara nahan beban sendirian di tangga darurat!",
     "Catatan_Konteks": "Pengukuhan persahabatan yang saling menopang."
   },
@@ -5000,7 +5000,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Permisi... Mahika ya? Lu nggak apa-apa? Muka lu pucat banget dari tadi pegangan meja terus.",
     "Catatan_Konteks": "Raden yang sedang mengantar berkas ormawa tak sengaja melihat kerentanan Mahika."
   },
@@ -5026,7 +5026,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Tapi tangan lu gemetar loh itu. Nih, kebetulan gue ada permen jahe sama air mineral hangat, lu ambil aja ya.",
     "Catatan_Konteks": "Tindakan suportif Raden yang penuh kepedulian."
   },
@@ -5091,7 +5091,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Minum dulu... Pelan-pelan aja ya.",
     "Catatan_Konteks": "Nirmala hadir dengan secangkir teh chamomile hangat dan saputangan lavender."
   },
@@ -5117,7 +5117,7 @@
     "Urutan_Dialog": 4,
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Nggak usah minta maaf karena menangis, Mahika. Hati itu bukan mesin yang harus selalu berfungsi normal tanpa cela.",
     "Catatan_Konteks": "Penerimaan tanpa syarat dari Nirmala yang menenangkan."
   },
@@ -5273,7 +5273,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Bangga",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Kan gue udah bilang tempo hari, dokter hebat itu dokter yang pernah ngerasain sendiri sakitnya jadi pasien. Pasien lu pasti beruntung banget punya dokter seberempati lu, Mahika.",
     "Catatan_Konteks": "Penegasan makna perjuangan Mahika oleh Raden."
   },
@@ -5325,7 +5325,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Marah",
+    "Ekspresi_Sprite": "Fokus",
     "Teks_Dialog": "Gue kerja halal banting tulang pake keringat sendiri, Rendra. Daripada lu, nongkrong santai sok jagoan tapi uang jajannya hasil amplop haram bapak lu.",
     "Catatan_Konteks": "Fabian membalas telak menusuk luka terdalam Rendra."
   },
@@ -5481,7 +5481,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Nggak. Gue telepon karena gue kenal lu dari SMP, Ren. Lu emang bajingan bermulut pedas, tapi lu bukan kriminal. Jangan biarin rasa benci lu ke bapak lu ngehancurin nurani lu sendiri.",
     "Catatan_Konteks": "Fabian menjadi cermin nurani yang menyelamatkan jiwa Rendra."
   },
@@ -5611,7 +5611,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Iya, iya, halo Rascal ganteng! Nih, gue bawain rendang. Komputer lu boleh diisi listrik, tapi perut manusianya kudu diisi nasi, Sheed.",
     "Catatan_Konteks": "Sifat kebapakan dan mengayomi Divan terhadap Rasheed."
   },
@@ -5637,7 +5637,7 @@
     "Urutan_Dialog": 7,
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Sekarang ada gue, Sheed. Kampus ini luas, lu nggak sendirian lagi di dunia ini.",
     "Catatan_Konteks": "Komitmen persahabatan hangat Divan."
   },
@@ -5754,7 +5754,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Sistemnya nggak mati, Sheed! Ini proteksi kernel failsafe! Lihat layarnya, matriks Sudoku 6x6 buat re-enkripsi tabel partisi! Gue temenin lu hitung logikanya satu per satu sampai nyala lagi!",
     "Catatan_Konteks": "Mekanik pemulihan Sudoku 6x6 diintegrasikan secara naratif menyentuh."
   },
@@ -5988,7 +5988,7 @@
     "Urutan_Dialog": 2,
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Cemas",
+    "Ekspresi_Sprite": "Panik",
     "Teks_Dialog": "Nindya...? Kenapa duduk di lantai dingin begini malam-malam?",
     "Catatan_Konteks": "Nirmala yang baru pulang dari ruang baca sastra menemukan Nindya."
   },
@@ -6027,7 +6027,7 @@
     "Urutan_Dialog": 5,
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Rumah yang kamu gambar itu indah banget, Nindya. Aku pernah liat sketsanya. Itu bukan sekadar hitungan beton, tapi tempat orang merasa aman dan pulang. Jangan biarkan ekspektasi orang lain merobohkan fondasi hati kamu.",
     "Catatan_Konteks": "Kata-kata puitis Nirmala yang menyentuh esensi sejati arsitektur."
   },
@@ -6196,7 +6196,7 @@
     "Urutan_Dialog": 8,
     "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Malu",
+    "Ekspresi_Sprite": "Biasa",
     "Teks_Dialog": "...Makasih. Gue makan di lab.",
     "Catatan_Konteks": "Sheva menerima dengan canggung dan sedikit salah tingkah."
   },
@@ -6378,7 +6378,7 @@
     "Urutan_Dialog": 8,
     "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "Nggak. Mereka bilang... kalau ada Pia di lab, suasana praktikum yang bikin stres jadi kerasa ringan dan seru. Lu punya energi yang orang lain nggak punya.",
     "Catatan_Konteks": "Pengakuan jujur dari Sheva yang sangat menghangatkan hati."
   },
@@ -6404,7 +6404,7 @@
     "Urutan_Dialog": 10,
     "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Malu",
+    "Ekspresi_Sprite": "Biasa",
     "Teks_Dialog": "Fakta empiris. Nggak usah drama. Nih, payungnya pake berdua, gue anterin sampai gerbang depan kosan.",
     "Catatan_Konteks": "Sikap protektif manis Sheva yang menenangkan kecemasan Pia."
   },
@@ -6456,7 +6456,7 @@
     "Urutan_Dialog": 3,
     "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Malu",
+    "Ekspresi_Sprite": "Biasa",
     "Teks_Dialog": "...Nih. Hadiah kelulusan. Katanya lu suka molekul yang stabil.",
     "Catatan_Konteks": "Sheva menyerahkan miniatur akrilik gantungan kunci cetakan 3D lab."
   },
@@ -6495,7 +6495,7 @@
     "Urutan_Dialog": 6,
     "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kanan",
-    "Ekspresi_Sprite": "Hangat",
+    "Ekspresi_Sprite": "Senang",
     "Teks_Dialog": "...Terserah lu dah, Pia. Asal lu bahagia.",
     "Catatan_Konteks": "Senyum tulus Sheva yang mengonfirmasi rasa sayangnya."
   }

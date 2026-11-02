@@ -171,6 +171,27 @@ describe('Story Engine Tests', () => {
       expect(getCharacterExpressionAsset('CHR-11', 'tertekan')).toContain('chr_11_nindya_tertekan.webp')
       expect(getCharacterExpressionAsset('CHR-12', 'malu')).toContain('chr_12_pia_malu.webp')
     })
+
+    it('strictly maps legacy characters (CHR-01 to CHR-06) to only their 5 canonical expressions', () => {
+      const legacyChars: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
+      const canonical = ['_biasa.webp', '_fokus.webp', '_lelah.webp', '_panik.webp', '_senang.webp']
+
+      for (const charId of legacyChars) {
+        const testExprs = ['hangat', 'bangga', 'cemas', 'marah', 'malu', 'sinis', 'code_blue', 'getir', 'tertekan']
+        for (const expr of testExprs) {
+          const asset = getCharacterExpressionAsset(charId, expr)
+          const matchesCanonical = canonical.some((suffix) => asset.endsWith(suffix))
+          expect(matchesCanonical).toBe(true)
+        }
+
+        expect(getCharacterExpressionAsset(charId, 'hangat')).toContain('_senang.webp')
+        expect(getCharacterExpressionAsset(charId, 'bangga')).toContain('_senang.webp')
+        expect(getCharacterExpressionAsset(charId, 'cemas')).toContain('_panik.webp')
+        expect(getCharacterExpressionAsset(charId, 'marah')).toContain('_fokus.webp')
+        expect(getCharacterExpressionAsset(charId, 'malu')).toContain('_biasa.webp')
+        expect(getCharacterExpressionAsset(charId, 'getir')).toContain('_lelah.webp')
+      }
+    })
   })
 
   describe('getNpcAsset speaker and context mapping', () => {

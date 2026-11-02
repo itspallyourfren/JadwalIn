@@ -13,7 +13,10 @@ import type { CharacterId, StoryDialogueLine, StoryCategory, StorySpriteExpressi
 
 interface StoryPrototypeScreenProps { onBackToMainMenu: () => void; }
 
-const ALL_CHAR_IDS: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'];
+const ALL_CHAR_IDS: CharacterId[] = [
+  'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
+  'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12'
+];
 
 const SPRITE_TRANSITION = {
   opacity: { duration: 0.28, ease: 'easeInOut' as const },

@@ -58,8 +58,8 @@ export function resolvePrologueStoryId(charId: CharacterId, rng: () => number = 
   )
 
   if (matchingScenes.length === 0) {
-    const charNum = charId.replace('CHR-0', '')
-    return `STR_PRO_0${charNum}`
+    const charNum = charId.replace('CHR-', '')
+    return `STR_PRO_${charNum}`
   }
 
   const index = Math.floor(rng() * matchingScenes.length)
@@ -132,8 +132,8 @@ export function resolveChapterTransitionStoryId(
   }
 
   if (matchingScenes.length === 0) {
-    const charNum = charId.replace('CHR-0', '')
-    return `STR_CH${fromChapter}_0${charNum}_STABIL`
+    const charNum = charId.replace('CHR-', '')
+    return `STR_CH${fromChapter}_${charNum}_STABIL`
   }
 
   const index = Math.floor(rng() * matchingScenes.length)

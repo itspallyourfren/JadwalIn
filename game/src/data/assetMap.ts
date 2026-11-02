@@ -203,6 +203,21 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     panik: 'panik',
     lelah: 'lelah',
     fokus: 'fokus',
+    getir: 'getir',
+    tertekan: 'tertekan',
+    menangis: 'menangis',
+    malu: 'malu',
+    code_blue: 'code_blue',
+    sinis: 'sinis',
+    marah: 'marah',
+    terpukul: 'terpukul',
+    bangga: 'bangga',
+    hangat: 'hangat',
+    sedih: 'sedih',
+    kaget: 'kaget',
+    pasrah: 'pasrah',
+    cemas: 'cemas',
+    percaya_diri: 'percaya_diri',
   };
   const cleanExpr = exprMap[normExpr] ?? 'biasa';
 
@@ -213,6 +228,12 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     'CHR-04': 'chr_04_fabian',
     'CHR-05': 'chr_05_divan',
     'CHR-06': 'chr_06_sheva',
+    'CHR-07': 'chr_07_bhumi',
+    'CHR-08': 'chr_08_mahika',
+    'CHR-09': 'chr_09_rendra',
+    'CHR-10': 'chr_10_rasheed',
+    'CHR-11': 'chr_11_nindya',
+    'CHR-12': 'chr_12_pia',
   };
 
   const code = charCodeMap[charId];
@@ -237,7 +258,7 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
   const name = (speakerName || '').trim().toLowerCase();
   const ctx = (contextText || '').toLowerCase();
 
-  // 1. Explicit mother / older female parent
+  // 0. Explicit mother / older female parent (Checked before character names to handle "Ibu Raden", "Mama Nirmala")
   if (
     name === 'ibu' ||
     name === 'mama' ||
@@ -251,7 +272,7 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
     return NPC_ASSETS.ibu;
   }
 
-  // 2. Explicit father / older male parent
+  // 1. Explicit father / older male parent (Checked before character names to handle "Ayah Raden", "Bapak Fabian")
   if (
     name === 'ayah' ||
     name === 'bapak' ||
@@ -263,6 +284,28 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
     name.includes('bapak')
   ) {
     return NPC_ASSETS.ayah;
+  }
+
+  // 2. Check if speaker is one of the main playable characters
+  const mainCharacterSprites: Record<string, string> = {
+    raden: '/assets/char/sprites/sprite_chr_01_raden.webp',
+    nirmala: '/assets/char/sprites/sprite_chr_02_nirmala.webp',
+    celyn: '/assets/char/sprites/sprite_chr_03_celyn.webp',
+    fabian: '/assets/char/sprites/sprite_chr_04_fabian.webp',
+    divan: '/assets/char/sprites/sprite_chr_05_divan.webp',
+    sheva: '/assets/char/sprites/sprite_chr_06_sheva.webp',
+    bhumi: '/assets/char/sprites/sprite_chr_07_bhumi.webp',
+    mahika: '/assets/char/sprites/sprite_chr_08_mahika.webp',
+    rendra: '/assets/char/sprites/sprite_chr_09_rendra.webp',
+    rasheed: '/assets/char/sprites/sprite_chr_10_rasheed.webp',
+    nindya: '/assets/char/sprites/sprite_chr_11_nindya.webp',
+    pia: '/assets/char/sprites/sprite_chr_12_pia.webp',
+  };
+
+  for (const [key, spritePath] of Object.entries(mainCharacterSprites)) {
+    if (name.includes(key)) {
+      return spritePath;
+    }
   }
 
   // 3. Generic Parent label ("Orang Tua", "Orang Tua Wali")

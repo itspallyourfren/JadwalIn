@@ -111,12 +111,58 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
-        const cleanDiscard = [
+        const isRendra = run.characterId === 'CHR-09'
+        const isCourtActive = isRendra && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))
+
+        const handToDiscard = isCourtActive
+          ? []
+          : run.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+
+        let cleanDiscard = [
           ...run.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
-          ...run.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
+          ...handToDiscard,
         ]
-        const cleanDrawPile = run.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+        let cleanDrawPile = run.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+
+        if (isRendra) {
+          let devilSeen = false
+          cleanDiscard = cleanDiscard.filter((id) => {
+            if (id === 'TEK_38') {
+              if (devilSeen) return false
+              devilSeen = true
+              return true
+            }
+            return true
+          })
+          cleanDrawPile = cleanDrawPile.filter((id) => {
+            if (id === 'TEK_38') {
+              if (devilSeen) return false
+              devilSeen = true
+              return true
+            }
+            return true
+          })
+
+          const currentTotal = cleanDrawPile.length + cleanDiscard.length
+          if (currentTotal < handSize && run.deck && run.deck.length > 0) {
+            const allDeck = [...run.deck]
+            const currentDeck = [...cleanDrawPile, ...cleanDiscard]
+            for (const c of allDeck) {
+              const countInCurrent = currentDeck.filter((x) => x === c).length
+              const countInDeck = allDeck.filter((x) => x === c).length
+              if (countInCurrent < countInDeck) {
+                cleanDiscard.push(c)
+                currentDeck.push(c)
+              }
+            }
+          }
+        }
+
         let { hand, drawPile, discardPile } = drawHand(cleanDrawPile, cleanDiscard, handSize, rng, run.phase)
+
+        if (isCourtActive) {
+          discardPile = [...discardPile, ...hand.filter((id) => id !== 'TEK_38')]
+        }
 
         const modified = expert.expertModifyDrawnHand(run, hand, rng, false)
         hand = modified.hand
@@ -283,6 +329,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             if (idx >= 0) nextHand.splice(idx, 1)
           }
 
+          const nextDiscard: TechniqueId[] = [...(run.discardPile ?? []), 'TEK_38']
+
           const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
           const logEntry = {
             id: `log_devil_${Date.now()}`,
@@ -309,6 +357,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               courseUnderstanding: nextUnderstanding,
               rerollsLeft: nextRerolls,
               hand: nextHand,
+              discardPile: nextDiscard,
               devilDisguise: null,
               lastDevilOutcome: {
                 isTheCourt: false,

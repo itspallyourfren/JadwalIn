@@ -506,6 +506,84 @@ describe('expertStore — CHR-09 Rendra (The Joker & The Court)', () => {
     expect(run.actionHistory[0].title).toBe('Sidang Mahkamah: The Hanged Man')
     expect(run.actionHistory[0].description).toContain('CARPE DIEM')
   })
+
+  it('TC-STORE-RENDRA-09: outside The Court, Rendra hand NEVER contains more than 1 TEK_38 across draws', () => {
+    // Test across 50 seeded iterations
+    for (let seed = 1; seed <= 50; seed++) {
+      useGameStore.getState().initRun('CHR-09', seed)
+      const hand = useGameStore.getState().currentRun!.hand
+      const devilCount = hand.filter((id) => id === 'TEK_38').length
+      expect(devilCount).toBeLessThanOrEqual(1)
+      expect(hand.length).toBe(3)
+    }
+  })
+
+  it('TC-STORE-RENDRA-10: playing real TEK_38 moves it to discardPile so deck does not shrink', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        hand: ['TEK_01', 'TEK_38', 'TEK_03'],
+        discardPile: ['TEK_04'],
+        devilDisguise: null,
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_38', undefined, 1)
+    const run = useGameStore.getState().currentRun!
+    expect(run.discardPile).toContain('TEK_38')
+    expect(run.hand.length).toBe(3) // Next phase draws fresh hand of 3
+  })
+
+  it('TC-STORE-RENDRA-11: after The Court is resolved, dummy TEK_38 do NOT leak into discardPile and hand draws 3 cards', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        phase: 'Malam',
+        isTheCourt: true,
+        courtVariant: 'The Hanged Man',
+        courtCards: [
+          { cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' },
+          { cardType: 'DEVIL_NETRAL', multiplier: 2, outcome: 'NEUTRAL' },
+          { cardType: 'DEVIL_NETRAL', multiplier: 2, outcome: 'NEUTRAL' },
+          { cardType: 'DEVIL_NETRAL', multiplier: 2, outcome: 'NEUTRAL' },
+          { cardType: 'DEVIL_NETRAL', multiplier: 2, outcome: 'NEUTRAL' },
+        ],
+        hand: ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38'],
+      } : null,
+    }))
+
+    useGameStore.getState().resolveCourtChoice(0)
+    const run = useGameStore.getState().currentRun!
+    // Must advance to Pagi of next cycle
+    expect(run.phase).toBe('Pagi')
+    expect(run.isTheCourt).toBe(false)
+    // Hand must be 3 cards, NOT 5, and at most 1 TEK_38
+    expect(run.hand.length).toBe(3)
+    const devilInHand = run.hand.filter((id) => id === 'TEK_38').length
+    expect(devilInHand).toBeLessThanOrEqual(1)
+    // Discard pile must NOT have 5 dummy TEK_38 cards
+    const devilInDiscard = run.discardPile.filter((id) => id === 'TEK_38').length
+    expect(devilInDiscard).toBeLessThanOrEqual(1)
+  })
+
+  it('TC-STORE-RENDRA-12: deck replenishment fail-safe guarantees Rendra hand is never empty even if piles are empty', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        hand: [],
+        drawPile: [],
+        discardPile: [],
+      } : null,
+    }))
+
+    useGameStore.getState().drawPhaseHand()
+    const run = useGameStore.getState().currentRun!
+    expect(run.hand.length).toBe(3)
+    expect(run.hand.filter((id) => id === 'TEK_38').length).toBeLessThanOrEqual(1)
+  })
 })
 
 describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', () => {

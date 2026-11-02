@@ -3,6 +3,7 @@ import {
   BHUMI_ADAPT_DRAW_CHANCE,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
+  RENDRA_DEVIL_REAL_CHANCE,
 } from '../data/constants'
 import type {
   ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, ConditionState, CriticalNoticeType,
@@ -13,10 +14,10 @@ import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
   calcRasheedAiAutonomousProgress, calcRasheedSplashProgress, calcTriageProgressBonus,
-  checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
+  checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, executeRevival, isNindyaScaleLocked,
-  rollAdaptGacha, rollLecturerAssistance, rollRasheedAiDrift,
-  rollRevivalDraw, rollTarotVariant, rollTheCourtCards, rollDevilHandDisguise,
+  rollAdaptGacha, rollDevilEffect, rollLecturerAssistance, rollRasheedAiDrift,
+  rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
   synthesizePiaReagents, validateRasheedSlotAssignment, type DevilEffect, type ReagentType,
 } from '../engine/expertMechanics'
 import { clampStat, getChapter } from '../engine/formula'
@@ -91,7 +92,8 @@ export type ModifiedDrawnHandResult = {
 
 export const applyDevilDisguiseToHand = (
   hand: readonly TechniqueId[],
-  rng: () => number
+  rng: () => number,
+  deckCards?: readonly TechniqueId[]
 ): {
   hand: TechniqueId[]
   disguise: {
@@ -102,25 +104,56 @@ export const applyDevilDisguiseToHand = (
   } | null
 } => {
   if (hand.length === 0) return { hand: [...hand], disguise: null }
-  const disguise = rollDevilHandDisguise(hand, rng)
-  if (disguise.triggered && disguise.disguisedSlot >= 0 && disguise.disguisedSlot < hand.length) {
-    const nextHand = [...hand]
-    const originalTechniqueId = nextHand[disguise.disguisedSlot]
-    nextHand[disguise.disguisedSlot] = 'TEK_38'
+  const nextHand = [...hand]
+  const firstDevilIdx = nextHand.indexOf('TEK_38')
+
+  // Rule: Outside The Court, at most ONE (1) The Devil can exist in hand!
+  if (firstDevilIdx >= 0) {
+    // If multiple TEK_38 exist (e.g. from corrupt state or past leak), sanitize them
+    for (let i = 0; i < nextHand.length; i++) {
+      if (i !== firstDevilIdx && nextHand[i] === 'TEK_38') {
+        const replacement = deckCards?.find((c) => c !== 'TEK_38') ?? 'TEK_01'
+        nextHand[i] = replacement
+      }
+    }
+
+    const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
+    const candidates = deckCards?.filter((c) => c !== 'TEK_38') ?? ['TEK_01', 'TEK_03', 'TEK_04']
+    const originalTechniqueId = candidates[Math.floor(rng() * candidates.length)] ?? 'TEK_01'
+
     return {
       hand: nextHand,
       disguise: {
-        slotIndex: disguise.disguisedSlot,
+        slotIndex: firstDevilIdx,
         originalTechniqueId,
-        isRealDevil: disguise.isRealDevil,
-        devilEffect: disguise.devilEffect,
+        isRealDevil,
+        devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null,
       },
     }
   }
-  return { hand: [...hand], disguise: null }
+
+  // If hand does NOT contain TEK_38, roll 30% disguise chance
+  if (!checkDevilDisguise(rng)) {
+    return { hand: nextHand, disguise: null }
+  }
+
+  const disguisedSlot = Math.floor(rng() * nextHand.length)
+  const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
+  const originalTechniqueId = nextHand[disguisedSlot]
+  nextHand[disguisedSlot] = 'TEK_38'
+
+  return {
+    hand: nextHand,
+    disguise: {
+      slotIndex: disguisedSlot,
+      originalTechniqueId,
+      isRealDevil,
+      devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null,
+    },
+  }
 }
-export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () => number): TechniqueId[] => {
-  return applyDevilDisguiseToHand(hand, rng).hand
+export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () => number, deckCards?: readonly TechniqueId[]): TechniqueId[] => {
+  return applyDevilDisguiseToHand(hand, rng, deckCards).hand
 }
 
 export const expertModifyDrawnHand = (
@@ -154,7 +187,7 @@ export const expertModifyDrawnHand = (
     if (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) {
       nextHand = ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38']
     } else if (nextHand.length > 0) {
-      const res = applyDevilDisguiseToHand(nextHand, rng)
+      const res = applyDevilDisguiseToHand(nextHand, rng, run.deck)
       nextHand = res.hand
       disguise = res.disguise
     }
@@ -351,6 +384,7 @@ export const expertDrawTheCourt = (set: ExpertStoreSet, get: ExpertStoreGet): vo
   if (!checkTheCourtTrigger(run.devilStacks ?? 0, run.cycle, run.phase, hasBuff, rng)) return
   const variant = rollTarotVariant(rng)
   const courtCards = rollTheCourtCards(variant, rng)
+  const preservedDiscard = [...(run.discardPile ?? []), ...run.hand.filter((id) => id !== 'TEK_38')]
   set({
     currentRun: {
       ...run,
@@ -359,6 +393,7 @@ export const expertDrawTheCourt = (set: ExpertStoreSet, get: ExpertStoreGet): vo
       courtVariant: variant,
       courtCards,
       hand: ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38'],
+      discardPile: preservedDiscard,
       modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
     },
   })
@@ -425,6 +460,7 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
       isTheCourt: false,
       courtVariant: null,
       courtCards: null,
+      hand: [],
       stats: nextStats,
       courseUnderstanding: nextUnderstanding,
       carpeDiemCyclesLeft,

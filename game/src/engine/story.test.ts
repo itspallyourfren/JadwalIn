@@ -1,6 +1,6 @@
 // src/engine/story.test.ts - Unit tests for Visual Novel Story Resolver
 import { describe, expect, it } from 'vitest'
-import { getNpcAsset, NPC_ASSETS } from '../data/assetMap'
+import { getCharacterExpressionAsset, getNpcAsset, NPC_ASSETS } from '../data/assetMap'
 import type { CharacterId } from '../data/types'
 import {
   determineMentalCondition,
@@ -13,6 +13,10 @@ import {
 
 describe('Story Engine Tests', () => {
   const ALL_CHARS: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
+  const ALL_12_CHARS: CharacterId[] = [
+    'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
+    'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12'
+  ]
 
   describe('getStorySceneLines', () => {
     it('returns sorted dialogue lines for a known scene', () => {
@@ -60,6 +64,18 @@ describe('Story Engine Tests', () => {
         const lines = getStorySceneLines(storyId)
         expect(lines.length).toBeGreaterThan(0)
         expect(lines[0].Kategori).toBe('Prologue')
+      }
+    })
+
+    it('resolves valid prologue scenes for all 6 expert characters (CHR-07 s.d. CHR-12)', () => {
+      const expertChars: CharacterId[] = ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12']
+      for (const charId of expertChars) {
+        const storyId = resolvePrologueStoryId(charId, () => 0)
+        expect(storyId).toBeDefined()
+        const lines = getStorySceneLines(storyId)
+        expect(lines.length).toBeGreaterThan(0)
+        expect(lines[0].Kategori).toBe('Prologue')
+        expect(lines[0].Character_Id).toBe(charId)
       }
     })
   })
@@ -116,9 +132,50 @@ describe('Story Engine Tests', () => {
         expect(lines.length).toBeGreaterThan(0)
       }
     })
+
+    it('resolves unique character epilogue for all 6 expert characters (CHR-07 s.d. CHR-12)', () => {
+      const expertChars: CharacterId[] = ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12']
+      for (const charId of expertChars) {
+        const storyId = resolveEndingEpilogueStoryId(charId, 'END_01')
+        expect(storyId).toBeDefined()
+        const lines = getStorySceneLines(storyId)
+        expect(lines.length).toBeGreaterThan(0)
+        expect(lines[0].Character_Id).toBe(charId)
+      }
+    })
+  })
+
+  describe('Character expression asset resolver for all 12 characters', () => {
+    it('resolves expression assets for all 12 characters and various expressions', () => {
+      for (const charId of ALL_12_CHARS) {
+        const assetBiasa = getCharacterExpressionAsset(charId, 'Biasa')
+        expect(assetBiasa).toContain('/assets/char/expressions/')
+        expect(assetBiasa).toContain('_biasa.webp')
+
+        const assetFokus = getCharacterExpressionAsset(charId, 'Fokus')
+        expect(assetFokus).toContain('/assets/char/expressions/')
+        expect(assetFokus).toContain('_fokus.webp')
+      }
+    })
+
+    it('resolves special expert expression assets (getir, tertekan, code_blue, sinis, hangat)', () => {
+      expect(getCharacterExpressionAsset('CHR-07', 'getir')).toContain('chr_07_bhumi_getir.webp')
+      expect(getCharacterExpressionAsset('CHR-08', 'code_blue')).toContain('chr_08_mahika_code_blue.webp')
+      expect(getCharacterExpressionAsset('CHR-09', 'sinis')).toContain('chr_09_rendra_sinis.webp')
+      expect(getCharacterExpressionAsset('CHR-10', 'hangat')).toContain('chr_10_rasheed_hangat.webp')
+      expect(getCharacterExpressionAsset('CHR-11', 'tertekan')).toContain('chr_11_nindya_tertekan.webp')
+      expect(getCharacterExpressionAsset('CHR-12', 'malu')).toContain('chr_12_pia_malu.webp')
+    })
   })
 
   describe('getNpcAsset speaker and context mapping', () => {
+    it('maps fellow playable characters to their respective sprites', () => {
+      expect(getNpcAsset('Raden')).toContain('sprite_chr_01_raden.webp')
+      expect(getNpcAsset('Nirmala')).toContain('sprite_chr_02_nirmala.webp')
+      expect(getNpcAsset('Fabian')).toContain('sprite_chr_04_fabian.webp')
+      expect(getNpcAsset('Divan')).toContain('sprite_chr_05_divan.webp')
+      expect(getNpcAsset('Sheva')).toContain('sprite_chr_06_sheva.webp')
+    })
     it('maps Ibu, Ibu Raden, Mama, and female parent to mother silhouette (ibu)', () => {
       expect(getNpcAsset('Ibu')).toBe(NPC_ASSETS.ibu)
       expect(getNpcAsset('Ibu Raden')).toBe(NPC_ASSETS.ibu)

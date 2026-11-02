@@ -18,6 +18,8 @@ No,Kode Tab Sheet,Nama Modul & Deskripsi,Jumlah Entri,Cakupan Materi Copywriting
 15.0,15_GLOSARIUM_MEKANIK,Glosarium & Konstitusi Game,15.0,"Definisi konstitusi waktu, vitalitas, confidence boost, Aturan 85%, standar kelulusan"
 16.0,16_STORY_VISUAL_NOVEL,Dialog Cerita Visual Novel & Cutscene,30.0,"Prolog awal karakter, transisi antar-chapter (4 kondisi), ending universal & epilog karakter"
 17.0,17_PANDUAN_PROMPT_AI_STORY,Panduan & Prompt Master AI Storytelling,9.0,"Aturan baku copywriter AI, larangan jargon gamer, profil 6 karakter, prompt generator"
+19.0,02B_PILIH_KARAKTER_EXPERT,Setup Dossier 6 Karakter Mahir (CHR-07–12),68.0,"KTM mahasiswa mahir, biografi mendalam, trauma, trait positif/negatif, skripsi spawn"
+20.0,16B_STORY_VN_EXPERT,Dialog Naratif Visual Novel 6 Karakter Mahir,141.0,"Prolog mendalam, krisis midterm/klimaks (Overwhelmed, Code Blue, The Court, Crash), epilog kelulusan"
 TOTAL KESELURUHAN ITEM COPYWRITING:,,,1169.0,Seluruh elemen copywriting telah terinventarisasi 100% tanpa ada yang tertinggal.
 PETUNJUK REVISI COPYWRITING OLEH PENGEMBANG / PENULIS:,,,,
 ,"1. Navigasi Antar-Sheet: Gunakan tab-tab di bawah untuk berpindah antar-modul (Main Menu, Karakter, Kartu Teknik, Event, Tutorial, Ending, dll).",,,

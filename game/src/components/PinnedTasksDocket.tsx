@@ -233,6 +233,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       : 'SEDANG DIKERJAKAN'}
                   </span>
                 </div>
+              ) : isRasheed && slotIndex === 0 && !isReady ? (
+                <div className="absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 bg-[#FAF6EE] border-[#8C6D53] text-[#5C3D24]">
+                  <Pin size={11} className="text-[#8C6D53]" />
+                  <span>SLOT 1 · MEJA MANUAL</span>
+                </div>
               ) : null}
 
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
@@ -265,11 +270,15 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
-                  {task.isAiCompatible && (
+                  {task.isAiCompatible ? (
                     <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] text-[9px] font-black">
                       AI
                     </span>
-                  )}
+                  ) : isRasheed ? (
+                    <span className="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-300 text-stone-700 text-[9px] font-black">
+                      MANUAL
+                    </span>
+                  ) : null}
                   {task.isAccApproved && (
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-800 text-[9px] font-black">
                       ACC
@@ -313,7 +322,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {task.name}
               </h4>
 
-              {/* AI Co-Pilot Telemetry Status Pill (Only for Slot 2) */}
+              {/* AI Co-Pilot Telemetry Status Pill & Drift Risk Bar (Only for Slot 2) */}
               {isAiSlot && (
                 <div
                   onClick={(e) => {
@@ -323,7 +332,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       useGameStore.getState().openSudokuDebug();
                     }
                   }}
-                  className={`mb-2 p-1.5 rounded-lg border flex items-center justify-between text-[10px] font-bold transition-all ${
+                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all ${
                     run.isAiCatastrophicCrash
                       ? 'bg-rose-100 border-rose-400 cursor-pointer hover:bg-rose-200 shadow-xs'
                       : 'bg-[#E0F2FE] border-[#BAE6FD]'
@@ -331,41 +340,59 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   title={
                     run.isAiCatastrophicCrash
                       ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 6×6'
-                      : undefined
+                      : 'Indikator Drift Risk AI Co-Pilot. Risiko meningkat tiap babak saat AI aktif.'
                   }
                 >
-                  <div className="flex items-center gap-1">
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        run.isAiCatastrophicCrash
-                          ? 'bg-rose-600 animate-ping'
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          run.isAiCatastrophicCrash
+                            ? 'bg-rose-600 animate-ping'
+                            : driftRisk > 50
+                            ? 'bg-amber-500 animate-pulse'
+                            : 'bg-emerald-600'
+                        }`}
+                      />
+                      <span className={run.isAiCatastrophicCrash ? 'text-rose-900 font-black' : 'text-[#0369A1] font-black'}>
+                        {run.isAiCatastrophicCrash
+                          ? 'CRASH! (SUDOKU)'
                           : driftRisk > 50
-                          ? 'bg-amber-500 animate-pulse'
-                          : 'bg-emerald-600'
+                          ? 'DRIFT TINGGI'
+                          : 'BOT RUNNING'}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`px-1.5 py-0.2 rounded border text-[9px] font-black ${
+                        run.isAiCatastrophicCrash
+                          ? 'bg-rose-200 text-rose-900 border-rose-400'
+                          : driftRisk < 20
+                          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                          : driftRisk < 50
+                          ? 'bg-amber-100 text-amber-900 border-amber-300'
+                          : 'bg-rose-100 text-rose-900 border-rose-300'
                       }`}
-                    />
-                    <span className={run.isAiCatastrophicCrash ? 'text-rose-900 font-black' : 'text-[#0369A1] font-black'}>
-                      {run.isAiCatastrophicCrash
-                        ? 'CRASH! (SUDOKU)'
-                        : driftRisk > 50
-                        ? 'DRIFT TINGGI'
-                        : 'BOT RUNNING'}
+                    >
+                      {run.isAiCatastrophicCrash ? 'KLIK UNTUK DEBUG' : `DRIFT: ${driftRisk}%`}
                     </span>
                   </div>
 
-                  <span
-                    className={`px-1.5 py-0.2 rounded border text-[9px] font-black ${
-                      run.isAiCatastrophicCrash
-                        ? 'bg-rose-200 text-rose-900 border-rose-400'
-                        : driftRisk < 20
-                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                        : driftRisk < 50
-                        ? 'bg-amber-100 text-amber-900 border-amber-300'
-                        : 'bg-rose-100 text-rose-900 border-rose-300'
-                    }`}
-                  >
-                    {run.isAiCatastrophicCrash ? 'KLIK UNTUK DEBUG' : `DRIFT: ${driftRisk}%`}
-                  </span>
+                  {/* Drift Risk Visual Progress Bar */}
+                  <div className="w-full h-1 bg-white/70 border border-[#BAE6FD] rounded-full overflow-hidden">
+                    <div
+                      className={`h-full transition-all duration-300 rounded-full ${
+                        run.isAiCatastrophicCrash
+                          ? 'bg-rose-600 animate-pulse w-full'
+                          : driftRisk > 65
+                          ? 'bg-rose-600'
+                          : driftRisk >= 35
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-600'
+                      }`}
+                      style={{ width: run.isAiCatastrophicCrash ? '100%' : `${Math.min(100, driftRisk)}%` }}
+                    />
+                  </div>
                 </div>
               )}
 

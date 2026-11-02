@@ -1,9 +1,10 @@
 import React from 'react';
-import { Clock, Zap, X, Pin, Lock } from 'lucide-react';
+import { Clock, Zap, X, Pin, Lock, Bot, Cpu } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
 import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
 import { isNindyaScaleLocked } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
+import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
 import tugasJson from '../data/tugas_karakter.json';
 
@@ -33,10 +34,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   onTurnIn,
   onClutch,
   onTogglePin,
-  isRasheedSlot1: _isRasheedSlot1 = false,
-  isRasheedSlot2: _isRasheedSlot2 = false,
-  onPinSlot1: _onPinSlot1,
-  onPinSlot2: _onPinSlot2,
+  isRasheedSlot1 = false,
+  isRasheedSlot2 = false,
+  onPinSlot1,
+  onPinSlot2,
 }) => {
   const isTA = task.scale === 'Tugas Akhir';
   const isExpired = task.status === 'EXPIRED';
@@ -61,6 +62,8 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const isPrereqLocked = (characterId === 'CHR-08' || characterId === 'CHR-10') && unmetPrereqNames.length > 0;
   const isNindyaLocked = characterId === 'CHR-11' && isNindyaScaleLocked(allTasks) && task.scale !== 'Kecil';
   const isLocked = isPrereqLocked || isNindyaLocked;
+  const isAiCompatible = Boolean(task.isAiCompatible || task.name.includes('[AI]'));
+  const isCrash = Boolean(useGameStore((s) => s.currentRun?.isAiCatastrophicCrash));
 
   const remainingBabak = getTaskEffectiveRemainingBabak(task, cycle, phase);
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
@@ -156,6 +159,18 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <div className="flex items-center gap-2">
           <span className="text-[#5C3D24] font-black">{task.course}</span>
           <TaskScaleBadge scale={task.scale} />
+          {characterId === 'CHR-10' && (
+            isAiCompatible ? (
+              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1">
+                <Bot size={11} className="text-sky-600 shrink-0" />
+                <span>BISA AI CO-PILOT</span>
+              </span>
+            ) : (
+              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1">
+                <span>🛠️ MANDIRI (NO-AI)</span>
+              </span>
+            )
+          )}
         </div>
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs">
           <Clock size={12} />
@@ -237,6 +252,82 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             <span className="tracking-wider truncate max-w-[210px]">
               {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 4 TUGAS KECIL'}
             </span>
+          </div>
+        ) : characterId === 'CHR-10' && onPinSlot1 && onPinSlot2 && isAvailable ? (
+          <div className="flex items-center gap-1.5">
+            <button
+              id={`task-pin-slot1-${task.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onPinSlot1();
+              }}
+              className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot1
+                ? 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+                : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
+              }`}
+              title={isRasheedSlot1 ? 'Kembalikan tugas dari Meja Manual (Slot 1)' : 'Taruh tugas di Meja Manual (Slot 1)'}
+            >
+              {isRasheedSlot1 ? (
+                <>
+                  <X size={12} className="text-rose-700" />
+                  <span className="tracking-wider">LEPAS [MEJA 1]</span>
+                </>
+              ) : (
+                <>
+                  <Pin size={12} className="text-[var(--color-coffee-roast)]" />
+                  <span className="tracking-wider">+ MEJA MANUAL</span>
+                </>
+              )}
+            </button>
+
+            {!isAiCompatible ? (
+              <div
+                className="px-2 py-1 text-xs font-bold flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none"
+                title="Tugas ini tidak kompatibel dengan AI Co-Pilot (hanya bisa dikerjakan secara manual di Meja Manual)"
+              >
+                <Lock size={12} className="text-stone-400 stroke-[2.5]" />
+                <span>NO-AI</span>
+              </div>
+            ) : isCrash ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  soundManager.playCue('warning');
+                  useGameStore.getState().openSudokuDebug();
+                }}
+                className="px-2 py-1 text-xs font-black flex items-center gap-1 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen"
+                title="AI Co-Pilot Crash! Klik untuk membuka Sudoku Debugger"
+              >
+                <Cpu size={12} className="text-rose-700" />
+                <span>CRASH (DEBUG)</span>
+              </button>
+            ) : (
+              <button
+                id={`task-pin-slot2-${task.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPinSlot2();
+                }}
+                className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot2
+                  ? 'border-sky-500 bg-sky-100 text-sky-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+                  : 'border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
+                }`}
+                title={isRasheedSlot2 ? 'Hentikan penugasan AI Co-Pilot (Slot 2)' : 'Tugaskan AI Co-Pilot untuk memproses tugas ini secara otonom (Slot 2)'}
+              >
+                {isRasheedSlot2 ? (
+                  <>
+                    <X size={12} className="text-rose-700" />
+                    <span className="tracking-wider">LEPAS [AI 2]</span>
+                  </>
+                ) : (
+                  <>
+                    <Bot size={12} className="text-sky-600" />
+                    <span className="tracking-wider">+ SLOT AI</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
         ) : onTogglePin && (canPin || canUnpin) ? (
           <button

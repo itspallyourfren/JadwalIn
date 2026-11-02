@@ -418,7 +418,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   // --- CHR-10 Rasheed ---
   if (characterId === 'CHR-10') {
     const isCrash = Boolean(run?.isAiCatastrophicCrash);
-    const driftRiskPct = Math.round((run?.aiDriftRisk ?? 0) * 100);
+    const driftRiskPct = Math.round(run?.aiDriftRisk ?? 0);
     const hasAiTask = Boolean(run?.aiSlotTaskId);
 
     items.push({
@@ -434,7 +434,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: isCrash
           ? 'Model AI mengalami crash fatal (halusinasi ekstrim). Buka terminal Sudoku Debugging untuk memperbaiki bobot model.'
           : hasAiTask
-          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+5 Progres/babak). Risiko halusinasi AI: ${driftRiskPct}%. Jika mencapai 100%, sistem akan crash!`
+          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem akan Catastrophic Crash!`
           : 'Slot 2 kosong. Pasang tugas bertanda [AI] ke Slot Co-Pilot AI agar dikerjakan otomatis tiap babak.',
         type: isCrash ? ('DEBUFF' as const) : ('BUFF' as const),
         icon: Bot,

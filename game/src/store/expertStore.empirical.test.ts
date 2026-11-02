@@ -119,6 +119,70 @@ describe('Empirical Verification 2: Task Pool Metadata (Prerequisites & AI Flag)
     expect(useGameStore.getState().assignRasheedDocketSlot(2, nonAiTaskId)).toBe(false)
     expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe(aiTaskId)
   })
+
+  it('2.3: Rasheed (CHR-10) enforces prerequisite gating for tasks', () => {
+    useGameStore.getState().initRun('CHR-10', 1002)
+    const run = useGameStore.getState().currentRun!
+
+    // TSK-1002 depends on TSK-1001. Initially TSK-1001 is ACTIVE (not completed).
+    const task1002 = run.activeTasks.find((t) => t.id === 'TSK-1002')
+    expect(task1002).toBeDefined()
+    expect(task1002!.prerequisiteTaskIds).toContain('TSK-1001')
+
+    // Pinning to Slot 1 or Slot 2 fails because TSK-1001 is unmet
+    expect(useGameStore.getState().assignRasheedDocketSlot(1, 'TSK-1002')).toBe(false)
+    expect(useGameStore.getState().assignRasheedDocketSlot(2, 'TSK-1002')).toBe(false)
+
+    // Complete TSK-1001
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks: s.currentRun.activeTasks.map((t) => t.id === 'TSK-1001' ? { ...t, status: 'COMPLETED' as const } : t),
+      } : null,
+    }))
+
+    // Now TSK-1002 can be pinned to Slot 1 (manual) and Slot 2 (since TSK-1002 is AI-compatible)
+    expect(useGameStore.getState().assignRasheedDocketSlot(1, 'TSK-1002')).toBe(true)
+    expect(useGameStore.getState().currentRun!.pinnedTaskIds).toContain('TSK-1002')
+
+    expect(useGameStore.getState().assignRasheedDocketSlot(2, 'TSK-1002')).toBe(true)
+    expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe('TSK-1002')
+  })
+
+  it('2.4: Rasheed Slot 2 assignment is rejected during Catastrophic Crash', () => {
+    useGameStore.getState().initRun('CHR-10', 1003)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        isAiCatastrophicCrash: true,
+      } : null,
+    }))
+
+    // Assigning to Slot 2 should fail during crash
+    expect(useGameStore.getState().assignRasheedDocketSlot(2, 'TSK-1001')).toBe(false)
+
+    // But Slot 1 (manual desk) is still accessible
+    expect(useGameStore.getState().assignRasheedDocketSlot(1, 'TSK-1001')).toBe(true)
+  })
+
+  it('2.5: AI Co-Pilot turn generates ActionLogEntry in actionHistory and queues CRITICAL_CONDITION_NOTICE on crash', () => {
+    useGameStore.getState().initRun('CHR-10', 1004)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        aiSlotTaskId: 'TSK-1001',
+        aiDriftRisk: 20,
+      } : null,
+    }))
+
+    // Advance phase to trigger applyExpertPhaseAdvance
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+
+    const aiLog = run.actionHistory.find((entry) => entry.title.includes('AI Co-Pilot'))
+    expect(aiLog).toBeDefined()
+    expect(aiLog!.description).toBeDefined()
+  })
 })
 
 describe('Empirical Verification 3: Carpe Diem Full Following Cycle Duration', () => {

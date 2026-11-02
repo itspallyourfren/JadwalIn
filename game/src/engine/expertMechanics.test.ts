@@ -23,6 +23,7 @@ import {
   checkBurnoutTrigger,
   checkCodeBlueTrigger,
   checkDraftingFatigue,
+  checkMahikaCodeBlueRelapse,
   checkOverwhelmedTrigger,
   checkPrerequisitesMet,
   checkTheCourtTrigger,
@@ -524,15 +525,19 @@ describe('Training Session, Burnout & Engine Adapters', () => {
     expect(checkTrainingSessionLock('CHR-07', false).isLocked).toBe(false)
   })
 
-  it('checkBurnoutTrigger respects Mahika streak 5 and Code Blue immunity', () => {
+  it('checkBurnoutTrigger suppresses standard Burnout for Mahika and checkMahikaCodeBlueRelapse enforces 8-phase limit', () => {
     expect(getBurnoutStreakThreshold('CHR-01')).toBe(3)
     expect(getBurnoutStreakThreshold('CHR-08')).toBe(5)
 
     expect(checkBurnoutTrigger(3, 'CHR-01', false)).toBe(true)
+    // Mahika suppresses direct burnout defeat; enters Code Blue instead
     expect(checkBurnoutTrigger(3, 'CHR-08', false)).toBe(false)
-    expect(checkBurnoutTrigger(5, 'CHR-08', false)).toBe(true)
-    // Code Blue provides defeat immunity
+    expect(checkBurnoutTrigger(5, 'CHR-08', false)).toBe(false)
     expect(checkBurnoutTrigger(10, 'CHR-08', true)).toBe(false)
+
+    // Code Blue relapse check
+    expect(checkMahikaCodeBlueRelapse(7)).toBe(false)
+    expect(checkMahikaCodeBlueRelapse(8)).toBe(true)
   })
 
   it('deck.ts adapters isolate exclusive cards and build Rendra starter deck', () => {
@@ -564,7 +569,7 @@ describe('Training Session, Burnout & Engine Adapters', () => {
     expect(formulaClamp(190, 'CHR-02')).toBe(120)
 
     expect(formulaBurnout(3, 'CHR-08', false)).toBe(false)
-    expect(formulaBurnout(5, 'CHR-08', false)).toBe(true)
+    expect(formulaBurnout(5, 'CHR-08', false)).toBe(false)
     expect(formulaBurnout(5, 'CHR-08', true)).toBe(false)
   })
 })

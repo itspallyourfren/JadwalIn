@@ -85,6 +85,7 @@ export const MAHIKA_PRIME_REST_ENERGY_BONUS = 0.50 // +50% energy regen when cri
 export const MAHIKA_CODE_BLUE_LOCKED_ENERGY = 1
 export const MAHIKA_CODE_BLUE_LOCKED_JOY = 1
 export const MAHIKA_CODE_BLUE_EXTRA_STRESS_PER_PHASE = 1
+export const MAHIKA_CODE_BLUE_MAX_PHASES = 8 // 8 phases (2 cycles) without Revival triggers Burnout Ending (END_07)
 export const MAHIKA_REVIVAL_DRAW_CHANCE = 0.50 // 50% chance to draw Revival during Code Blue
 export const MAHIKA_BURNOUT_STREAK = 5 // Relaxed from 3 to 5 in standard phases
 export const MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK = 0.03 // +3% understanding per task

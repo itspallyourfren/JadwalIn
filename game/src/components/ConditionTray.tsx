@@ -285,26 +285,28 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const isCodeBlue = Boolean(run?.isCodeBlue);
 
     if (isCodeBlue) {
+      const cbPhases = run?.codeBluePhasesCount ?? 0;
       items.push({
         key: 'mahika_code_blue',
-        name: 'CODE BLUE',
-        turns: 0,
+        name: `CODE BLUE (${cbPhases}/8)`,
+        turns: cbPhases,
         meta: {
-          title: 'Darurat Medis: CODE BLUE!',
-          desc: 'Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Hanya kartu Revival (TEK_37) yang dapat menyelamatkan semestermu.',
+          title: `Darurat Medis: CODE BLUE (${cbPhases}/8 Babak Menuju Kolaps)`,
+          desc: `Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Jika bertahan selama 8 babak (2 cycle) tanpa memainkan kartu Revival (TEK_37), Mahika akan mengalami kolaps mental (Burnout Ending).`,
           type: 'DEBUFF' as const,
           icon: AlertOctagon,
           colorClass: 'text-rose-900 border-rose-600 bg-rose-100',
         },
       });
-    } else if (cStacks > 0) {
+    } else if (cStacks > 0 || (run?.burnoutStreak ?? 0) > 0) {
+      const activeCritical = Math.max(cStacks, run?.burnoutStreak ?? 0);
       items.push({
         key: 'mahika_critical_stacks',
-        name: 'Ambang Kritis',
-        turns: cStacks,
+        name: `Ambang Kritis (${activeCritical}/5)`,
+        turns: activeCritical,
         meta: {
-          title: `Ambang Kritis (${cStacks}/5 Babak)`,
-          desc: `Stres berada pada titik maksimal (10) selama ${cStacks} babak berturut-turut. Jika mencapai 5 babak, kamu akan langsung memasuki fase darurat CODE BLUE!`,
+          title: `Ambang Kritis (${activeCritical}/5 Babak)`,
+          desc: `Stres berada pada titik maksimal (10) selama ${activeCritical} babak berturut-turut. Jika mencapai 5 babak, kamu akan langsung memasuki fase darurat CODE BLUE!`,
           type: 'DEBUFF' as const,
           icon: Flame,
           colorClass: 'text-rose-900 border-rose-500 bg-rose-100',

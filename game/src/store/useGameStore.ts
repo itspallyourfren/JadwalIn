@@ -487,6 +487,20 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             currentTasks, run.pinnedTaskIds, run.selectedTaskId
           )
 
+          // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)
+          if (expTurn.isCodeBlueBurnoutRelapse) {
+            set({
+              currentRun: {
+                ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+                pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                burnoutStreak, codeBluePhasesCount: expTurn.codeBluePhasesCount,
+                gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07',
+              },
+            })
+            get().resolveFinalRun()
+            return
+          }
+
           // Code Blue overrides burnout Game Over
           if (checkBurnoutTrigger(burnoutStreak, run.characterId, nextIsCodeBlue)) {
             set({
@@ -518,7 +532,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
               isSudokuDebugOpen: nextIsCrash,
-              criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue, rerollsLeft: nextRerolls,
+              criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
+              codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
+              rerollsLeft: nextRerolls,
               devilStacks: nextDevilStacks, burnoutStreak, apathyStreak,
               isOverwhelmed: expTurn.isOverwhelmed ?? run.isOverwhelmed,
               overwhelmedCyclesLeft: expTurn.overwhelmedCyclesLeft ?? run.overwhelmedCyclesLeft,

@@ -299,7 +299,7 @@ export const expertTriggerCodeBlue = (set: ExpertStoreSet, get: ExpertStoreGet):
   ]
   set({
     currentRun: {
-      ...run, isCodeBlue: true, stats: { ...run.stats, energy: 1, joy: 1 },
+      ...run, isCodeBlue: true, criticalStacks: 5, codeBluePhasesCount: 0, stats: { ...run.stats, energy: 1, joy: 1 },
       hand, rerollsLeft: 0, activeConditions,
       modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
     },
@@ -315,7 +315,7 @@ export const expertExecuteRevival = (set: ExpertStoreSet, get: ExpertStoreGet): 
 
   set({
     currentRun: {
-      ...run, isCodeBlue: false, criticalStacks: 0,
+      ...run, isCodeBlue: false, criticalStacks: 0, codeBluePhasesCount: 0, burnoutStreak: 0,
       stats: { energy: 0, joy: res.newJoy, stress: res.newStress },
       cycle: isGameOver ? 16 : nextCycle, phase: 'Pagi',
       gameState: isGameOver ? 'STATE_FINALE_CLIMAX' : run.gameState,
@@ -665,6 +665,7 @@ export const applyExpertPhaseAdvance = (
 ): {
   tasks: TaskRunState[]; stats: PlayerStats; modalQueue: ActiveModalType[];
   driftRisk: number; isCrash: boolean; criticalStacks: number; isCodeBlue: boolean;
+  codeBluePhasesCount?: number; isCodeBlueBurnoutRelapse?: boolean;
   rerolls: number; devilStacks: number; isOverwhelmed?: boolean; overwhelmedCyclesLeft?: number;
   burdenStacks?: number; energyReserve?: number; isTheCourt?: boolean; courtVariant?: string | null; courtCards?: any[] | null
 } => {
@@ -675,6 +676,8 @@ export const applyExpertPhaseAdvance = (
   let nextIsCrash = isCrash
   let nextCriticalStacks = criticalStacks
   let nextIsCodeBlue = isCodeBlue
+  let nextCodeBluePhasesCount = run.codeBluePhasesCount ?? 0
+  let isCodeBlueBurnoutRelapse = false
   let nextRerolls = rerolls
   let nextDevilStacks = devilStacks
   let nextIsOverwhelmed = run.isOverwhelmed ?? false
@@ -701,13 +704,23 @@ export const applyExpertPhaseAdvance = (
   if (run.characterId === 'CHR-08') {
     if (nextIsCodeBlue) {
       currentStats.stress = clampStat(currentStats.stress + 1)
-    } else if (currentStats.stress >= 10 || nextCriticalStacks >= 5) {
-      nextCriticalStacks += currentStats.stress >= 10 ? 1 : 0
-      if (nextCriticalStacks >= 5) {
+      currentStats.energy = 1
+      currentStats.joy = 1
+      nextCodeBluePhasesCount = (run.codeBluePhasesCount ?? 0) + 1
+      if (nextCodeBluePhasesCount >= 8) {
+        isCodeBlueBurnoutRelapse = true
+      }
+    } else if (currentStats.stress >= 10 || nextCriticalStacks >= 5 || (run.burnoutStreak + (currentStats.stress >= 10 ? 1 : 0)) >= 5) {
+      const isStressMax = currentStats.stress >= 10
+      if (isStressMax) nextCriticalStacks += 1
+      const isStreakMax = (run.burnoutStreak + (isStressMax ? 1 : 0)) >= 5
+      if (nextCriticalStacks >= 5 || isStreakMax) {
         nextIsCodeBlue = true
+        nextCriticalStacks = 5
         currentStats.energy = 1
         currentStats.joy = 1
         nextRerolls = 0
+        nextCodeBluePhasesCount = 0
         currentModalQueue = pushModal(currentModalQueue, 'CRITICAL_CONDITION_NOTICE')
       }
     }
@@ -770,7 +783,8 @@ export const applyExpertPhaseAdvance = (
   return {
     tasks: currentTasks, stats: currentStats, modalQueue: currentModalQueue,
     driftRisk: nextDriftRisk, isCrash: nextIsCrash, criticalStacks: nextCriticalStacks,
-    isCodeBlue: nextIsCodeBlue, rerolls: nextRerolls, devilStacks: nextDevilStacks,
+    isCodeBlue: nextIsCodeBlue, codeBluePhasesCount: nextCodeBluePhasesCount, isCodeBlueBurnoutRelapse,
+    rerolls: nextRerolls, devilStacks: nextDevilStacks,
     isOverwhelmed: nextIsOverwhelmed, overwhelmedCyclesLeft: nextOverwhelmedCyclesLeft,
     burdenStacks: nextBurdenStacks, energyReserve: nextEnergyReserve,
     isTheCourt: nextIsTheCourt, courtVariant: nextCourtVariant, courtCards: nextCourtCards,

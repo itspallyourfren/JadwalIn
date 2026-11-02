@@ -55,6 +55,24 @@ export const advanceNightTransition = (
   if (hasIndustri && nextStats.energy > 9) {
     nextStats.energy = 9
   }
+
+  let nextIsCodeBlue = run.isCodeBlue ?? false
+  let nextCriticalStacks = run.criticalStacks ?? 0
+  let nextCodeBluePhasesCount = run.codeBluePhasesCount ?? 0
+
+  if (run.characterId === 'CHR-08') {
+    if (nextIsCodeBlue) {
+      nextCodeBluePhasesCount += 1
+      nextStats.energy = 1
+      nextStats.joy = 1
+    } else if (malamBurnoutStreak >= 5 || nextCriticalStacks >= 5) {
+      nextIsCodeBlue = true
+      nextCriticalStacks = 5
+      nextCodeBluePhasesCount = 0
+      nextStats.energy = 1
+      nextStats.joy = 1
+    }
+  }
   const morningBurnoutStreak = (nextStats.stress >= 10 && !hasPremortem) ? malamBurnoutStreak : 0
   const morningApathyStreak = nextStats.joy === 0 ? malamApathyStreak : 0
   const nextSleepDebtNights = tookSleepRest || isSleepDebtTriggered ? 0 : (run.sleepDebtNights ?? 0) + 1
@@ -131,6 +149,9 @@ export const advanceNightTransition = (
       pinnedTaskIds: cleanedPins,
       selectedTaskId: cleanedSelectedId,
       rerollsLeft: 2,
+      isCodeBlue: nextIsCodeBlue,
+      criticalStacks: nextCriticalStacks,
+      codeBluePhasesCount: nextCodeBluePhasesCount,
       burnoutStreak: morningBurnoutStreak,
       apathyStreak: morningApathyStreak,
       sleepDebtNights: nextSleepDebtNights,

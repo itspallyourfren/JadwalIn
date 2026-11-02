@@ -2,6 +2,7 @@ import {
   BURNOUT_STREAK,
   CYCLES_PER_CHAPTER,
   MAHIKA_BURNOUT_STREAK,
+  MAHIKA_CODE_BLUE_MAX_PHASES,
   MENTAL_BURDEN_BY_SCALE,
   PHASES,
   STAT_MAX,
@@ -212,6 +213,11 @@ export const checkBurnoutTrigger = (
   characterId?: CharacterId | string,
   isCodeBlue?: boolean
 ): boolean => {
+  if (characterId === 'CHR-08') return false // Mahika never triggers standard Burnout directly; she enters Code Blue instead
   if (isCodeBlue) return false
   return burnoutStreak >= getBurnoutStreakThreshold(characterId)
+}
+
+export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
+  return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
 }

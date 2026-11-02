@@ -296,10 +296,49 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
     const run = useGameStore.getState().currentRun!
     expect(run.isCodeBlue).toBe(false)
     expect(run.criticalStacks).toBe(0)
+    expect(run.codeBluePhasesCount).toBe(0)
     expect(run.stats.stress).toBe(5)
     expect(run.stats.energy).toBe(0)
     expect(run.phase).toBe('Pagi')
     expect(run.cycle).toBe(3)
+  })
+
+  it('TC-STORE-MAHIKA-08: Mahika does not trigger standard Burnout at streak 5, instead enters Code Blue', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        burnoutStreak: 4,
+        stats: { energy: 3, joy: 2, stress: 10 },
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+    expect(run.gameState).not.toBe('STATE_GAME_OVER')
+    expect(run.finalEndingId).not.toBe('END_07')
+    expect(run.isCodeBlue).toBe(true)
+    expect(run.criticalStacks).toBe(5)
+    expect(run.stats.energy).toBe(1)
+    expect(run.stats.joy).toBe(1)
+  })
+
+  it('TC-STORE-MAHIKA-09: Mahika staying in Code Blue for 8 phases triggers Burnout Ending (END_07)', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        isCodeBlue: true,
+        criticalStacks: 5,
+        codeBluePhasesCount: 7, // 7 phases elapsed
+        stats: { energy: 1, joy: 1, stress: 10 },
+      } : null,
+    }))
+
+    useGameStore.getState().advancePhase()
+    const run = useGameStore.getState().currentRun!
+    expect(run.gameState).toBe('STATE_GAME_OVER')
+    expect(run.finalEndingId).toBe('END_07')
   })
 })
 

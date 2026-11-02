@@ -582,19 +582,21 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     expect(run.burnoutStreak).toBe(4)
     expect(run.gameState).not.toBe('STATE_GAME_OVER')
 
-    // At streak 4 with stress 10, advancing triggers Game Over (streak reaches 5)
+    // At streak 4 with stress 10, advancing triggers Code Blue (streak reaches 5) instead of direct Game Over
     useGameStore.getState().advancePhase()
     run = useGameStore.getState().currentRun!
     expect(run.burnoutStreak).toBe(5)
-    expect(run.gameState).toBe('STATE_GAME_OVER')
+    expect(run.isCodeBlue).toBe(true)
+    expect(run.gameState).not.toBe('STATE_GAME_OVER')
 
-    // 2. Under Code Blue, Burnout DO is completely suppressed even with streak >= 5
+    // 2. Under Code Blue, Burnout DO is completely suppressed until 8 phases elapse without Revival
     useGameStore.getState().initRun('CHR-08', 555)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         isCodeBlue: true,
         criticalStacks: 5,
+        codeBluePhasesCount: 4,
         burnoutStreak: 6,
         stats: { energy: 1, joy: 1, stress: 10 },
       } : null,
@@ -602,7 +604,20 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     useGameStore.getState().advancePhase()
     run = useGameStore.getState().currentRun!
     expect(run.isCodeBlue).toBe(true)
+    expect(run.codeBluePhasesCount).toBe(5)
     expect(run.gameState).not.toBe('STATE_GAME_OVER')
+
+    // 3. Reaching 8 phases in Code Blue triggers Burnout Relapse (END_07)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        codeBluePhasesCount: 7,
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    run = useGameStore.getState().currentRun!
+    expect(run.gameState).toBe('STATE_GAME_OVER')
+    expect(run.finalEndingId).toBe('END_07')
   })
 
   it('empirically verifies Bhumi Overwhelmed checks during advancePhase()', () => {

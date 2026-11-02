@@ -215,6 +215,7 @@ export type ActiveRunState = {
   // --- CHR-08 Mahika (Kedokteran) ---
   criticalStacks?: number
   isCodeBlue?: boolean
+  codeBluePhasesCount?: number
 
   // --- CHR-09 Rendra (Hukum) ---
   devilStacks?: number

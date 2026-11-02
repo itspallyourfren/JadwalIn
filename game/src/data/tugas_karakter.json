@@ -3115,7 +3115,10 @@
       "maxCycle": 7
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1001"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3132,7 +3135,10 @@
       "maxCycle": 5
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1002"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3166,7 +3172,10 @@
       "maxCycle": 8
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1004"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3183,7 +3192,10 @@
       "maxCycle": 9
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1005"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3217,7 +3229,10 @@
       "maxCycle": 9
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1007"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3234,7 +3249,10 @@
       "maxCycle": 10
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1008"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3268,7 +3286,10 @@
       "maxCycle": 10
     },
     "probability": "Pasti",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1010"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3285,7 +3306,11 @@
       "maxCycle": 11
     },
     "probability": "Sedang",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1011",
+      "TSK-1013"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3353,7 +3378,10 @@
       "maxCycle": 10
     },
     "probability": "Sedang",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1015"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3370,7 +3398,10 @@
       "maxCycle": 12
     },
     "probability": "Sedang",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1011"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3387,7 +3418,10 @@
       "maxCycle": 13
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1006"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3421,7 +3455,10 @@
       "maxCycle": 8
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1014"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3438,7 +3475,10 @@
       "maxCycle": 10
     },
     "probability": "Sedang",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1010"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3455,7 +3495,10 @@
       "maxCycle": 11
     },
     "probability": "Kecil",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "prerequisiteTaskIds": [
+      "TSK-1012"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3472,7 +3515,10 @@
       "maxCycle": 12
     },
     "probability": "Kecil",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1014"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3489,7 +3535,11 @@
       "maxCycle": 8
     },
     "probability": "Pool TA (Pasti)",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1004",
+      "TSK-1011"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3506,7 +3556,11 @@
       "maxCycle": 8
     },
     "probability": "Pool TA (Sedang)",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1005",
+      "TSK-1013"
+    ]
   },
   {
     "characterId": "CHR-10",
@@ -3523,7 +3577,11 @@
       "maxCycle": 8
     },
     "probability": "Pool TA (Kecil)",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "prerequisiteTaskIds": [
+      "TSK-1002",
+      "TSK-1019"
+    ]
   },
   {
     "characterId": "CHR-11",

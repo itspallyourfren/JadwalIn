@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Sparkles, Pin } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
+import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
@@ -14,19 +15,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   isLocked,
 }) => {
   const isDisguisedDevil = card.id === 'TEK_38';
-
-  const getRarityBadgeStyle = (rarity: string) => {
-    switch (rarity) {
-      case 'Tinggi':
-        return 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900';
-      case 'Sedang':
-        return 'border-purple-300 bg-purple-100 text-purple-900';
-      case 'Rendah':
-        return 'border-blue-300 bg-blue-100 text-blue-900';
-      default:
-        return 'border-stone-300 bg-stone-100 text-stone-800';
-    }
-  };
+  const cardTier = getCardTier(card.rarity);
 
   return (
     <motion.div
@@ -58,10 +47,10 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
               className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${
                 isDisguisedDevil
                   ? 'border-purple-400 bg-purple-100 text-purple-900'
-                  : getRarityBadgeStyle(card.rarity)
+                  : getCardTierBadgeStyle(cardTier)
               }`}
             >
-              {isDisguisedDevil ? '???' : card.rarity}
+              {isDisguisedDevil ? '???' : cardTier}
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">

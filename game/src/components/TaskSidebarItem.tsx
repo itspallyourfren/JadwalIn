@@ -17,6 +17,10 @@ interface TaskSidebarItemProps {
   onTurnIn: () => void;
   onClutch: () => void;
   onTogglePin?: () => void;
+  isRasheedSlot1?: boolean;
+  isRasheedSlot2?: boolean;
+  onPinSlot1?: () => void;
+  onPinSlot2?: () => void;
 }
 
 export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
@@ -29,6 +33,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   onTurnIn,
   onClutch,
   onTogglePin,
+  isRasheedSlot1: _isRasheedSlot1 = false,
+  isRasheedSlot2: _isRasheedSlot2 = false,
+  onPinSlot1: _onPinSlot1,
+  onPinSlot2: _onPinSlot2,
 }) => {
   const isTA = task.scale === 'Tugas Akhir';
   const isExpired = task.status === 'EXPIRED';
@@ -50,7 +58,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
     return found ? found.name : id;
   });
 
-  const isPrereqLocked = characterId === 'CHR-08' && unmetPrereqNames.length > 0;
+  const isPrereqLocked = (characterId === 'CHR-08' || characterId === 'CHR-10') && unmetPrereqNames.length > 0;
   const isNindyaLocked = characterId === 'CHR-11' && isNindyaScaleLocked(allTasks) && task.scale !== 'Kecil';
   const isLocked = isPrereqLocked || isNindyaLocked;
 

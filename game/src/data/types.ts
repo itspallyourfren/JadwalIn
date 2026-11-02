@@ -2,6 +2,7 @@
 export type Phase = 'Pagi' | 'Siang' | 'Sore' | 'Malam'
 export type TimeRequirement = Phase | 'Bebas'
 export type Rarity = 'Sangat Rendah' | 'Rendah' | 'Sedang' | 'Tinggi'
+export type CardTier = 'Biasa' | 'Langka' | 'Epik' | 'Paripurna'
 export type TaskScale = 'Kecil' | 'Sedang' | 'Besar' | 'Tugas Akhir'
 export type TaskStatus = 'ACTIVE' | 'COMPLETED' | 'DROPPED' | 'EXPIRED' | 'QUEUED'
 export type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E'
@@ -41,6 +42,7 @@ export type GameState =
 export type PlayerStats = { energy: number; joy: number; stress: number }
 export type ConditionState = { key: string; name: string; durationTurns: number }
 export type ProgressChange = {
+  taskId?: TaskId
   taskName: string
   delta: number
   prevProgress: number

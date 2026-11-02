@@ -7,6 +7,7 @@ import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
 import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory } from '../data/types';
+import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 
 interface DeckViewerModalProps {
   isOpen: boolean;
@@ -274,11 +275,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                         <h4 className="font-black text-[#3D2614] text-sm truncate">
                           {card.name}
                         </h4>
-                        <div className="flex justify-between text-xs font-black mt-1">
+                        <div className="flex justify-between text-xs font-black mt-1 items-center">
                           <span className="flex items-center gap-1 text-[#1D4ED8]">
                             <Zap size={13} /> {card.energy} Energi
                           </span>
-                          <span className="text-[#B45309]">{card.rarity}</span>
+                          <span className={`text-[10px] font-black uppercase px-1.5 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
+                            {getCardTier(card.rarity)}
+                          </span>
                         </div>
                       </div>
                     );
@@ -307,9 +310,11 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-2.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
+                    <div className="grid grid-cols-2 gap-2 text-xs font-black p-2.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3] items-center">
                       <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
-                      <span className="text-[#B45309]">★ {activeDetailCard.rarity}</span>
+                      <span className={`px-2 py-0.5 rounded border text-[11px] font-black uppercase text-center ${getCardTierBadgeStyle(activeDetailCard.rarity)}`}>
+                        ★ {getCardTier(activeDetailCard.rarity)}
+                      </span>
                       <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
                       <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
                     </div>

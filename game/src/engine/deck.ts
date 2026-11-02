@@ -1,7 +1,36 @@
 // src/engine/deck.ts - Deterministic Deck Cycle & Card Mechanics
 import { DRAFT_OPTION_COUNT, HAND_SIZE, STARTER_DECK_SIZE } from '../data/constants'
 import teknikJson from '../data/teknik.json'
-import type { CharacterId, Phase, Rarity, TechniqueData, TechniqueId } from '../data/types'
+import type { CardTier, CharacterId, Phase, Rarity, TechniqueData, TechniqueId } from '../data/types'
+
+export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
+  Tinggi: 'Biasa',
+  Sedang: 'Langka',
+  Rendah: 'Epik',
+  'Sangat Rendah': 'Paripurna',
+} as const
+
+export const getCardTier = (rarity: Rarity | string): CardTier => {
+  return CARD_TIER_MAP[rarity as Rarity] ?? 'Biasa'
+}
+
+export const getCardTierBadgeStyle = (tierOrRarity: string): string => {
+  switch (tierOrRarity) {
+    case 'Paripurna':
+    case 'Sangat Rendah':
+      return 'border-amber-400 bg-amber-100 text-amber-900 shadow-xs font-black'
+    case 'Epik':
+    case 'Rendah':
+      return 'border-purple-300 bg-purple-100 text-purple-900 font-bold'
+    case 'Langka':
+    case 'Sedang':
+      return 'border-blue-300 bg-blue-100 text-blue-900 font-bold'
+    case 'Biasa':
+    case 'Tinggi':
+    default:
+      return 'border-stone-300 bg-stone-100 text-stone-800 font-semibold'
+  }
+}
 
 export const getTechniqueRarityWeights = (chapter: number = 1): Record<Rarity, number> => {
   const chapterBoost = Math.max(0, Math.min(2, chapter - 1))

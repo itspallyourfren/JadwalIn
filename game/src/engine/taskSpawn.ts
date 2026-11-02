@@ -53,7 +53,38 @@ export const selectRunTaskPool = (
     }
   }
 
-  // 3. Verifikasi Kuota Garansi Minimum (>= 2 Kecil, >= 1 Sedang, >= 1 Besar)
+  // 3. Garansi Tugas Prasyarat Canon (Story / Gating Chain)
+  // Semua tugas yang dibutuhkan sebagai prasyarat oleh TA atau tugas terpilih lainnya WAJIB masuk pool!
+  const requiredPrereqIds = new Set<string>()
+  const collectPrereqs = (rawTask: RawTaskData) => {
+    if (rawTask.prerequisiteTaskIds && rawTask.prerequisiteTaskIds.length > 0) {
+      for (const pId of rawTask.prerequisiteTaskIds) {
+        if (!requiredPrereqIds.has(pId)) {
+          requiredPrereqIds.add(pId)
+          const pTask = rawList.find((t) => t.id === pId)
+          if (pTask) collectPrereqs(pTask)
+        }
+      }
+    }
+  }
+
+  collectPrereqs(chosenTa)
+  for (const task of chosenRegular) {
+    collectPrereqs(task)
+  }
+
+  for (const pId of requiredPrereqIds) {
+    if (!chosenRegular.some((t) => t.id === pId)) {
+      const pTask = rawList.find((t) => t.id === pId)
+      if (pTask) {
+        chosenRegular.push(pTask)
+        const uIdx = unchosenRegular.findIndex((t) => t.id === pId)
+        if (uIdx !== -1) unchosenRegular.splice(uIdx, 1)
+      }
+    }
+  }
+
+  // 4. Verifikasi Kuota Garansi Minimum (>= 2 Kecil, >= 1 Sedang, >= 1 Besar)
   const fillQuota = (scale: TaskScale, minRequired: number) => {
     let currentCount = chosenRegular.filter((t) => t.scale === scale).length
     if (currentCount >= minRequired) return
@@ -132,6 +163,15 @@ export const updateTaskSpawns = (
 
   let activeNonTa = tasks.filter((t) => t.status === 'ACTIVE' && t.scale !== 'Tugas Akhir').length
 
+  const prerequisiteTargetIds = new Set<string>()
+  for (const t of tasks) {
+    if (t.prerequisiteTaskIds) {
+      for (const pId of t.prerequisiteTaskIds) {
+        prerequisiteTargetIds.add(pId)
+      }
+    }
+  }
+
   return tasks.map((t) => {
     if (t.status !== 'QUEUED') return t
 
@@ -141,7 +181,8 @@ export const updateTaskSpawns = (
       return { ...t, status: 'ACTIVE', remainingBabak: semBabak, lifespanBabak: semBabak }
     }
 
-    if (shouldThrottle) return t
+    const isPrereq = prerequisiteTargetIds.has(t.id)
+    if (shouldThrottle && !isPrereq) return t
 
     // Check spawn range
     if (cycle >= t.spawnRange.minCycle && cycle <= t.spawnRange.maxCycle) {
@@ -150,7 +191,7 @@ export const updateTaskSpawns = (
         activeNonTa++
         return { ...t, status: 'ACTIVE', remainingBabak: Math.min(t.remainingBabak, semBabak) }
       }
-      if ((t.scale === 'Kecil' || t.scale === 'Sedang') && activeNonTa < 3) {
+      if ((t.scale === 'Kecil' || t.scale === 'Sedang') && (isPrereq ? activeNonTa < 4 : activeNonTa < 3)) {
         activeNonTa++
         return { ...t, status: 'ACTIVE', remainingBabak: Math.min(t.remainingBabak, semBabak) }
       }
@@ -176,26 +217,75 @@ export const getNextEligibleArrivalTask = (
     return { ...targetTa, remainingBabak: semBabak, lifespanBabak: semBabak }
   }
 
-  // TA Pacing Throttling: Jika TA sudah ACTIVE dan pemain sedang punya >= 3 tugas aktif, hold tugas reguler
   const isTaActive = tasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
   const totalActive = tasks.filter((t) => t.status === 'ACTIVE').length
-  if (isTaActive && totalActive >= 3) {
-    return null
-  }
 
-  // Cek Pemicu Tugas Reguler
+  // Kumpulkan semua task ID yang menjadi prasyarat untuk tugas lain
+  const prerequisiteTargetIds = new Set<string>()
   for (const t of tasks) {
-    if (t.status !== 'QUEUED' || t.scale === 'Tugas Akhir') continue
-
-    if (cycle >= t.spawnRange.minCycle && cycle <= t.spawnRange.maxCycle) {
-      if (t.scale === 'Besar' && cycle >= 5 && activeNonTa < 4) {
-        return { ...t, remainingBabak: Math.min(t.remainingBabak, semBabak) }
-      }
-      if ((t.scale === 'Kecil' || t.scale === 'Sedang') && activeNonTa < 3) {
-        return { ...t, remainingBabak: Math.min(t.remainingBabak, semBabak) }
+    if (t.prerequisiteTaskIds) {
+      for (const pId of t.prerequisiteTaskIds) {
+        prerequisiteTargetIds.add(pId)
       }
     }
   }
+  const completedTaskIds = new Set(tasks.filter((t) => t.status === 'COMPLETED').map((t) => t.id))
 
-  return null
+  // Filter kandidat tugas reguler yang masuk jadwal spawn pada cycle ini
+  const candidates = tasks.filter((t) => {
+    if (t.status !== 'QUEUED' || t.scale === 'Tugas Akhir') return false
+    if (cycle < t.spawnRange.minCycle || cycle > t.spawnRange.maxCycle) return false
+
+    const isPrereq = prerequisiteTargetIds.has(t.id)
+
+    // Jika TA aktif dan tugas sudah >= 3, tugas reguler biasa ditahan, KECUALI tugas prasyarat kunci!
+    if (isTaActive && totalActive >= 3 && !isPrereq) {
+      return false
+    }
+
+    if (t.scale === 'Besar') {
+      if (cycle < 5) return false
+      return activeNonTa < 4
+    } else {
+      return isPrereq ? activeNonTa < 4 : activeNonTa < 3
+    }
+  })
+
+  if (candidates.length === 0) return null
+
+  // Urutkan kandidat berdasarkan prioritas canon / alur cerita
+  candidates.sort((a, b) => {
+    const aIsPrereq = prerequisiteTargetIds.has(a.id)
+    const bIsPrereq = prerequisiteTargetIds.has(b.id)
+
+    // 1. Tugas kunci / prasyarat alur cerita selalu prioritas utama
+    if (aIsPrereq && !bIsPrereq) return -1
+    if (!aIsPrereq && bIsPrereq) return 1
+
+    // 2. Jika sesama prasyarat, tugas yang prasyarat miliknya sendiri sudah selesai harus lebih dulu
+    if (aIsPrereq && bIsPrereq) {
+      const aOwnMet = !a.prerequisiteTaskIds?.some((id) => !completedTaskIds.has(id))
+      const bOwnMet = !b.prerequisiteTaskIds?.some((id) => !completedTaskIds.has(id))
+      if (aOwnMet && !bOwnMet) return -1
+      if (!aOwnMet && bOwnMet) return 1
+    }
+
+    // 3. Min cycle lebih awal lebih didahulukan
+    if (a.spawnRange.minCycle !== b.spawnRange.minCycle) {
+      return a.spawnRange.minCycle - b.spawnRange.minCycle
+    }
+
+    // 4. Di siklus lanjut (cycle >= 7), prioritaskan skala lebih besar (Besar > Sedang > Kecil)
+    if (cycle >= 7) {
+      const weight: Record<string, number> = { Besar: 1, Sedang: 2, Kecil: 3 }
+      const aW = weight[a.scale] ?? 9
+      const bW = weight[b.scale] ?? 9
+      if (aW !== bW) return aW - bW
+    }
+
+    return 0
+  })
+
+  const chosen = candidates[0]
+  return { ...chosen, remainingBabak: Math.min(chosen.remainingBabak, semBabak) }
 }

@@ -140,4 +140,42 @@ describe('taskSpawn engine v2.0', () => {
     const arrival = getNextEligibleArrivalTask(modifiedPool, 'CHR-03', 6)
     expect(arrival).toBeNull()
   })
+
+  it('Canon Prerequisite Guarantee: Mahika CHR-08 pool strictly guarantees TSK-0824 and all its prerequisite tasks across 50 random seeds', () => {
+    const expectedPrereqs = ['TSK-0812', 'TSK-0820', 'TSK-0821', 'TSK-0822']
+    for (let seed = 1; seed <= 50; seed++) {
+      const rng = createRng(seed * 137)
+      const pool = selectRunTaskPool('CHR-08', rng)
+
+      const osce = pool.find((t) => t.id === 'TSK-0824')
+      expect(osce).toBeDefined()
+      expect(osce?.scale).toBe('Tugas Akhir')
+
+      for (const reqId of expectedPrereqs) {
+        const found = pool.find((t) => t.id === reqId)
+        expect(found, `Seed ${seed} must contain prerequisite task ${reqId}`).toBeDefined()
+      }
+    }
+  })
+
+  it('Canon Prerequisite Priority: getNextEligibleArrivalTask prioritizes clinical prerequisite tasks over generic fillers', () => {
+    const rng = createRng(42)
+    const pool = selectRunTaskPool('CHR-08', rng)
+
+    // At Cycle 7, eligible tasks should prioritize prerequisite tasks (TSK-0812 or TSK-0820)
+    const arrivalC7 = getNextEligibleArrivalTask(pool, 'CHR-08', 7)
+    expect(arrivalC7).toBeDefined()
+    expect(['TSK-0812', 'TSK-0820']).toContain(arrivalC7?.id)
+
+    // Prerequisite tasks are exempt from TA throttling so Mahika can unlock OSCE
+    const taActivePool = pool.map((t) => {
+      if (t.id === 'TSK-0824') return { ...t, status: 'ACTIVE' as const }
+      if (t.id === 'TSK-0801' || t.id === 'TSK-0802') return { ...t, status: 'ACTIVE' as const }
+      return { ...t, status: 'QUEUED' as const }
+    })
+    const arrivalWithTaActive = getNextEligibleArrivalTask(taActivePool, 'CHR-08', 8)
+    expect(arrivalWithTaActive).toBeDefined()
+    // TSK-0821 or remaining prerequisite must arrive despite TA active
+    expect(['TSK-0812', 'TSK-0820', 'TSK-0821']).toContain(arrivalWithTaActive?.id)
+  })
 })

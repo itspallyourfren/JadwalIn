@@ -52,7 +52,8 @@ export const applyTechniqueToRun = (
   run: ActiveRunState,
   techniqueId: TechniqueId,
   targetTaskId: TaskId | null,
-  isFreeEnergy?: boolean
+  isFreeEnergy?: boolean,
+  options?: { skipDevilStack?: boolean; skipHandRemoval?: boolean; handIndex?: number }
 ): { nextRun: ActiveRunState; skipNextPhase: boolean } => {
   const tek = getTechniqueData(techniqueId)
   if (!tek) return { nextRun: run, skipNextPhase: false }
@@ -391,6 +392,7 @@ export const applyTechniqueToRun = (
   let nextDevilStacks = run.devilStacks ?? 0
   if (
     run.characterId === 'CHR-09' &&
+    !options?.skipDevilStack &&
     techniqueId !== 'TEK_38' &&
     (run.carpeDiemCyclesLeft ?? 0) <= 0 &&
     (run.judgementCyclesLeft ?? 0) <= 0
@@ -430,7 +432,12 @@ export const applyTechniqueToRun = (
       activeConditions: combinedConditions,
       selectedTaskId: res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId,
       hand: (() => {
+        if (options?.skipHandRemoval) return run.hand
         const nextHand = [...run.hand]
+        if (options?.handIndex !== undefined && options.handIndex !== null && options.handIndex >= 0 && options.handIndex < nextHand.length) {
+          nextHand.splice(options.handIndex, 1)
+          return nextHand
+        }
         const idx = nextHand.indexOf(techniqueId)
         if (idx >= 0) {
           nextHand.splice(idx, 1)

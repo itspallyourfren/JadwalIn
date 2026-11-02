@@ -13,7 +13,7 @@ import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
   calcRasheedAiAutonomousProgress, calcRasheedSplashProgress, calcTriageProgressBonus,
-  checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger,
+  checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, executeRevival, isNindyaScaleLocked,
   rollAdaptGacha, rollLecturerAssistance, rollRasheedAiDrift,
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards, rollDevilHandDisguise,
@@ -374,7 +374,9 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
   let nextStats = { ...run.stats }
   let carpeDiemCyclesLeft = run.carpeDiemCyclesLeft ?? 0
   let judgementCyclesLeft = run.judgementCyclesLeft ?? 0
+  let nextUnderstanding = { ...run.courseUnderstanding }
 
+  const mul = card.multiplier || 1
   if (card.outcome === 'CARPE_DIEM') {
     carpeDiemCyclesLeft = 1
     const cd = applyCarpeDiemModifiers(nextStats)
@@ -385,10 +387,35 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
     nextStats = { energy: jm.energy, joy: jm.joy, stress: jm.stress }
   } else if (card.devilEffect?.delta) {
     const delta = card.devilEffect.delta
-    const mul = card.multiplier || 1
     if (delta.energy) nextStats.energy = clampStat(nextStats.energy + delta.energy * mul)
     if (delta.joy) nextStats.joy = clampStat(nextStats.joy + delta.joy * mul)
     if (delta.stress) nextStats.stress = clampStat(nextStats.stress + delta.stress * mul)
+    if (delta.understanding) {
+      const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
+      const curU = nextUnderstanding[targetCourse] ?? 0
+      nextUnderstanding[targetCourse] = clampCourseUnderstanding(curU + delta.understanding * mul, 'CHR-09')
+    }
+  }
+
+  const logDesc = card.outcome === 'CARPE_DIEM'
+    ? `⚖️ Putusan Sidang: CARPE DIEM! (Pengali ${mul}×)\nEnergi dipulihkan ke 10, Joy berlipat ganda, dan Beban Mental dinetralkan!`
+    : card.outcome === 'JUDGEMENT'
+    ? `⚖️ Putusan Sidang: JUDGEMENT! (Pengali ${mul}×)\n${card.devilEffect?.desc ? `Hukuman Mahkamah: ${card.devilEffect.desc}\n` : ''}Energi dikuras ke 0, Stres berlipat ganda, dan penalti akademik aktif!`
+    : `⚖️ Putusan Sidang: Efek Netral (${mul}×)\n${card.devilEffect?.desc ?? 'Takdir diputuskan mahkamah malam.'}`
+
+  const logEntry = {
+    id: `court-${Date.now()}`,
+    cycle: run.cycle,
+    phase: run.phase,
+    type: 'CARD' as const,
+    techniqueId: 'TEK_38' as const,
+    title: `Sidang Mahkamah: ${run.courtVariant ?? 'The Court'}`,
+    description: logDesc,
+    deltaStats: {
+      energy: nextStats.energy - run.stats.energy,
+      joy: nextStats.joy - run.stats.joy,
+      stress: nextStats.stress - run.stats.stress,
+    },
   }
 
   set({
@@ -399,8 +426,24 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
       courtVariant: null,
       courtCards: null,
       stats: nextStats,
+      courseUnderstanding: nextUnderstanding,
       carpeDiemCyclesLeft,
       judgementCyclesLeft,
+      lastDevilOutcome: {
+        isTheCourt: true,
+        courtVariant: run.courtVariant,
+        courtOutcome: card.outcome,
+        isDisguised: false,
+        devilDesc: card.devilEffect?.desc,
+        multiplier: mul,
+        deltaStats: {
+          energy: nextStats.energy - run.stats.energy,
+          joy: nextStats.joy - run.stats.joy,
+          stress: nextStats.stress - run.stats.stress,
+        },
+        deltaUnderstanding: card.devilEffect?.delta?.understanding ? card.devilEffect.delta.understanding * mul : undefined,
+      },
+      actionHistory: [logEntry, ...(run.actionHistory ?? [])],
       modalQueue: popModal(run.modalQueue, 'COURT'),
     },
   })

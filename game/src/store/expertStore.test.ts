@@ -1,7 +1,7 @@
 // game/src/store/expertStore.test.ts
 // Store Actions & Turn Lifecycle Integration Unit Tests for Expert Characters (CHR-07..12)
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { ReagentType } from '../engine/expertMechanics'
+import { getCourtVariantInfo, type ReagentType } from '../engine/expertMechanics'
 import { useGameStore } from './useGameStore'
 
 describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
@@ -399,6 +399,112 @@ describe('expertStore — CHR-09 Rendra (The Joker & The Court)', () => {
     const run = useGameStore.getState().currentRun!
     expect(run.devilStacks).toBe(0)
     expect(run.modalQueue).not.toContain('COURT')
+  })
+
+  it('TC-STORE-RENDRA-05: playing The Devil Himself (regular) does NOT increment devilStacks and sets lastDevilOutcome', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        hand: ['TEK_01', 'TEK_38', 'TEK_03'],
+        devilStacks: 2,
+        devilDisguise: null,
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_38', undefined, 1)
+    const run = useGameStore.getState().currentRun!
+    // Stacks MUST remain 2 (only non-devil cards increment stacks)
+    expect(run.devilStacks).toBe(2)
+    expect(run.lastDevilOutcome).toBeDefined()
+    expect(run.lastDevilOutcome?.isDisguised).toBe(false)
+    expect(run.lastDevilOutcome?.devilDesc).toBeDefined()
+    expect(run.actionHistory[0].title).toBe('The Devil Himself: Takdir Terbuka')
+    expect(run.actionHistory[0].description).toContain('😈 Efek Devil:')
+  })
+
+  it('TC-STORE-RENDRA-06: playing The Devil Himself (disguised) does NOT increment devilStacks and removes single card', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        hand: ['TEK_01', 'TEK_38', 'TEK_03'],
+        devilStacks: 3,
+        stats: { ...s.currentRun.stats, energy: 5 },
+        devilDisguise: {
+          slotIndex: 1,
+          originalTechniqueId: 'TEK_01',
+          isRealDevil: false,
+          devilEffect: null,
+        },
+      } : null,
+    }))
+
+    // Hand size before play is 3
+    useGameStore.getState().executePlayCard('TEK_38', undefined, 1)
+    const run = useGameStore.getState().currentRun!
+    // Disguised devil play does NOT increment devilStacks
+    expect(run.devilStacks).toBe(3)
+    // Energy cost was free
+    expect(run.stats.energy).toBe(5)
+    // Outcome is recorded
+    expect(run.lastDevilOutcome?.isDisguised).toBe(true)
+    expect(run.lastDevilOutcome?.originalTechniqueId).toBe('TEK_01')
+    expect(run.actionHistory[0].title).toContain('The Devil: Menyamar Sebagai')
+    expect(run.actionHistory[0].description).toContain('🎭 Penyamaran Terbongkar!')
+  })
+
+  it('TC-STORE-RENDRA-07: getCourtVariantInfo returns exact breakdowns and hints for all 7 variants', () => {
+    const fool = getCourtVariantInfo('The Fool')
+    expect(fool.blessingChancePercent).toBe(20)
+    expect(fool.hazardChancePercent).toBe(80)
+    expect(fool.multiplierText).toContain('3×')
+    expect(fool.tacticalHint).toContain('3×')
+
+    const hp = getCourtVariantInfo('The High Priestess')
+    expect(hp.blessingChancePercent).toBe(40)
+    expect(hp.hazardChancePercent).toBe(60)
+
+    const wof = getCourtVariantInfo('Wheel of Fortune')
+    expect(wof.blessingChancePercent).toBe(20)
+    expect(wof.multiplierText).toContain('4×')
+
+    const justice = getCourtVariantInfo('Justice')
+    expect(justice.blessingChancePercent).toBe(100)
+    expect(justice.hazardChancePercent).toBe(0)
+
+    const hangedMan = getCourtVariantInfo('The Hanged Man')
+    expect(hangedMan.blessingChancePercent).toBe(100)
+    expect(hangedMan.hazardChancePercent).toBe(0)
+
+    const hermit = getCourtVariantInfo('The Hermit')
+    expect(hermit.blessingChancePercent).toBe(80)
+    expect(hermit.hazardChancePercent).toBe(20)
+
+    const death = getCourtVariantInfo('Death')
+    expect(death.blessingChancePercent).toBe(0)
+    expect(death.hazardChancePercent).toBe(100)
+  })
+
+  it('TC-STORE-RENDRA-08: resolveCourtChoice logs to actionHistory and records lastDevilOutcome', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        isTheCourt: true,
+        courtVariant: 'The Hanged Man',
+        courtCards: [
+          { cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' },
+        ],
+      } : null,
+    }))
+
+    useGameStore.getState().resolveCourtChoice(0)
+    const run = useGameStore.getState().currentRun!
+    expect(run.lastDevilOutcome?.isTheCourt).toBe(true)
+    expect(run.lastDevilOutcome?.courtOutcome).toBe('CARPE_DIEM')
+    expect(run.actionHistory[0].title).toBe('Sidang Mahkamah: The Hanged Man')
+    expect(run.actionHistory[0].description).toContain('CARPE DIEM')
   })
 })
 

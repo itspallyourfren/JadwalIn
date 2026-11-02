@@ -16,7 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { ActiveRunState, ConditionState } from '../data/types';
-import { REACTION_DEFINITIONS } from '../engine/expertMechanics';
+import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
 interface ConditionTrayProps {
   conditions: ConditionState[];
@@ -355,13 +355,14 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const jmLeft = run?.judgementCyclesLeft ?? 0;
 
     if (isCourt) {
+      const courtInfo = getCourtVariantInfo(run?.courtVariant);
       items.push({
         key: 'rendra_the_court',
         name: 'The Court',
         turns: 0,
         meta: {
-          title: `Sidang Malam: The Court (${run?.courtVariant?.toUpperCase() ?? 'TAROT'})`,
-          desc: 'Mahkamah malam sedang bersidang di mejamu! Pilih 1 dari 5 kartu The Devil Himself untuk menentukan takdir semestermu.',
+          title: `Sidang Malam: ${courtInfo.label}`,
+          desc: `Pengali Efek: ${courtInfo.multiplierText} · Peluang Berkah: ${courtInfo.blessingChancePercent}%\nKomposisi Meja: ${courtInfo.compositionText}\n💡 Petunjuk: ${courtInfo.tacticalHint}`,
           type: 'SPECIAL' as const,
           icon: Scale,
           colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
@@ -569,26 +570,28 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
 
             {/* Flat Paper Popover Tooltip (Muncul ke Bawah Drop-down, 100% Solid & Bebas Terpotong) */}
             {hoveredKey === item.key && (
-              <div className="absolute top-full mt-3 left-0 z-[100] w-84 pointer-events-none text-left select-none drop-shadow-xl">
+              <div className="absolute top-full mt-3 left-0 z-[100] w-96 pointer-events-none text-left select-none drop-shadow-xl">
                 <div className="w-full bg-[#FAF6EE] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2 shadow-xl relative">
                   {/* Panah Indikator ke Atas */}
                   <div className="absolute -top-1.5 left-3.5 w-3 h-3 bg-[#FAF6EE] border-t-2 border-l-2 border-[var(--color-coffee-roast)] rotate-45" />
 
-                  <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5 relative z-10">
-                    <span className="font-black text-sm text-[var(--color-ink)]">
+                  <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5 relative z-10 gap-2">
+                    <span className="font-black text-sm text-[var(--color-ink)] truncate">
                       {item.meta.title}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded text-xs font-black tracking-wider uppercase ${
+                      className={`px-2 py-0.5 rounded text-xs font-black tracking-wider uppercase shrink-0 ${
                         item.meta.type === 'BUFF'
                           ? 'bg-emerald-100 border border-emerald-300 text-emerald-800'
+                          : item.meta.type === 'SPECIAL'
+                          ? 'bg-amber-100 border border-amber-300 text-amber-800'
                           : 'bg-rose-100 border border-rose-300 text-rose-800'
                       }`}
                     >
-                      {item.meta.type === 'BUFF' ? 'POSITIF' : 'NEGATIF'}
+                      {item.meta.type === 'BUFF' ? 'POSITIF' : item.meta.type === 'SPECIAL' ? 'KHUSUS' : 'NEGATIF'}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--color-ink)] font-semibold leading-relaxed relative z-10">
+                  <p className="text-xs text-[var(--color-ink)] font-semibold leading-relaxed relative z-10 whitespace-pre-line">
                     {item.meta.desc}
                   </p>
                 </div>

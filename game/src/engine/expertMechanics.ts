@@ -24,9 +24,7 @@ import {
 import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
 
-// ============================================================================
 // CHR-07 Bhumi (Adaptive Mind, Energize, Overwhelmed)
-// ============================================================================
 
 export type AdaptGachaResult = {
   initialStress: number
@@ -158,9 +156,7 @@ export const calcBhumiBuffMultipliers = (
   }
 }
 
-// ============================================================================
 // CHR-08 Mahika (Triage, Veni Vidi Vici, Code Blue, Revival)
-// ============================================================================
 
 export const calcTriageProgressBonus = (remainingBabak: number, totalLifespanBabak: number): number => {
   if (totalLifespanBabak <= 0) return MAHIKA_TRIAGE_1ST_BONUS
@@ -229,9 +225,7 @@ export const executeRevival = (
   exitCodeBlue: true,
 })
 
-// ============================================================================
 // CHR-09 Rendra (Devil Himself, Disguise, The Court, 200 Cap)
-// ============================================================================
 
 export type TarotVariant = 'The Fool' | 'The High Priestess' | 'Wheel of Fortune' | 'Justice' | 'The Hanged Man' | 'The Hermit' | 'Death'
 export type DevilEffectType = 'POSITIF' | 'NETRAL' | 'NEGATIF'
@@ -362,8 +356,7 @@ export const rollTheCourtCards = (variant: TarotVariant, rng: () => number): Cou
     raw.push({ cardType: 'TECHNIQUE', multiplier: 3, outcome: 'CARPE_DIEM' })
     for (let i = 0; i < 4; i++) raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 3, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
   } else if (variant === 'The High Priestess') {
-    raw.push({ cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' })
-    raw.push({ cardType: 'DEVIL_POSITIF', multiplier: 3, outcome: 'CARPE_DIEM', devilEffect: pick('POSITIF') })
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' }, { cardType: 'DEVIL_POSITIF', multiplier: 3, outcome: 'CARPE_DIEM', devilEffect: pick('POSITIF') })
     for (let i = 0; i < 3; i++) raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 2, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
   } else if (variant === 'Wheel of Fortune') {
     raw.push({ cardType: 'TECHNIQUE', multiplier: 4, outcome: 'CARPE_DIEM' })
@@ -384,6 +377,34 @@ export const rollTheCourtCards = (variant: TarotVariant, rng: () => number): Cou
 
   return shufflePile(raw, rng)
 }
+
+export type CourtVariantInfo = {
+  name: TarotVariant
+  label: string
+  multiplierText: string
+  compositionText: string
+  blessingChancePercent: number
+  hazardChancePercent: number
+  tacticalHint: string
+}
+
+export const COURT_VARIANT_INFO: Record<TarotVariant, CourtVariantInfo> = {
+  'The Fool': { name: 'The Fool', label: 'THE FOOL (0)', multiplierText: '3× Pengali Semua Efek', compositionText: '1 Kartu Carpe Diem (Teknik 3×) & 4 Kartu Judgement (Devil Negatif 3×)', blessingChancePercent: 20, hazardChancePercent: 80, tacticalHint: 'Pertaruhan ekstrem serba 3×! 1 kartu berkah Carpe Diem vs 4 kartu malapetaka Judgement.' },
+  'The High Priestess': { name: 'The High Priestess', label: 'THE HIGH PRIESTESS (II)', multiplierText: '2× – 3× Pengali', compositionText: '2 Kartu Carpe Diem (1 Teknik 2× + 1 Devil Positif 3×) & 3 Kartu Judgement (Devil Negatif 2×)', blessingChancePercent: 40, hazardChancePercent: 60, tacticalHint: 'Peluang berkah 40%. Dua kartu Carpe Diem dengan potensi pengali hingga 3×.' },
+  'Wheel of Fortune': { name: 'Wheel of Fortune', label: 'WHEEL OF FORTUNE (X)', multiplierText: '4× Pengali Jackpot', compositionText: '1 Kartu Carpe Diem (Teknik 4×) & 4 Kartu Judgement (Devil Kosong 1×)', blessingChancePercent: 20, hazardChancePercent: 80, tacticalHint: 'Roda nasib murni! Jackpot Carpe Diem 4×, atau Judgement standar 1×.' },
+  'Justice': { name: 'Justice', label: 'JUSTICE (XI)', multiplierText: '1× – 4× Acak', compositionText: '3 Kartu Teknik (Netral 1–4×) & 2 Kartu Devil Netral (1–4×)', blessingChancePercent: 100, hazardChancePercent: 0, tacticalHint: 'Sidang paling adil! 100% bebas Carpe Diem & Judgement. Semua kartu memberikan efek bermanfaat acak.' },
+  'The Hanged Man': { name: 'The Hanged Man', label: 'THE HANGED MAN (XII)', multiplierText: '2× Pengali Semua Efek', compositionText: '1 Kartu Carpe Diem (Teknik 2×) & 4 Kartu Devil Netral (2×)', blessingChancePercent: 100, hazardChancePercent: 0, tacticalHint: 'Aman tanpa risiko! 0% peluang Judgement. 20% Carpe Diem 2× dan 80% Devil Netral 2×.' },
+  'The Hermit': { name: 'The Hermit', label: 'THE HERMIT (IX)', multiplierText: '2× Pengali Semua Efek', compositionText: '1 Carpe Diem (Teknik 2×), 3 Devil Positif (Netral 2×), & 1 Devil Negatif (Judgement 2×)', blessingChancePercent: 80, hazardChancePercent: 20, tacticalHint: 'Sidang paling bersahabat! 80% kartu menguntungkan, hanya 1 kartu Judgement.' },
+  'Death': { name: 'Death', label: 'DEATH (XIII)', multiplierText: '2× Pengali Hukuman', compositionText: '5 Kartu Judgement (Devil Negatif 2×)', blessingChancePercent: 0, hazardChancePercent: 100, tacticalHint: 'Mahkamah mutlak! Seluruh kartu membawa Judgement 2×. Pilih kartu yang paling minim dampaknya terhadap energimu.' },
+}
+
+export const getCourtVariantInfo = (variant?: string | null): CourtVariantInfo => {
+  if (variant && variant in COURT_VARIANT_INFO) {
+    return COURT_VARIANT_INFO[variant as TarotVariant]
+  }
+  return COURT_VARIANT_INFO['Justice']
+}
+
 
 export const applyCarpeDiemModifiers = (
   stats: PlayerStats
@@ -421,9 +442,7 @@ export const applyJudgementModifiers = (
   joyGainMultiplier: 0.5,
 })
 
-// ============================================================================
 // CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku 6x6)
-// ============================================================================
 
 export const validateRasheedSlotAssignment = (
   slot: 1 | 2,
@@ -561,9 +580,7 @@ export const getSudokuHint = (
 
 export const applyDebuggerHint = getSudokuHint
 
-// ============================================================================
 // CHR-11 Nindya (Scale Lock, Prestressed Resilience, Lecturer Assistance)
-// ============================================================================
 
 export const NINDYA_SMALL_TASKS: readonly string[] = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'] as const
 
@@ -654,9 +671,7 @@ export const applyStudioHangoverClamps = (cycle: number, phase: Phase, stats: Pl
 
 export const applyStudioHangover = applyStudioHangoverClamps
 
-// ============================================================================
 // CHR-12 Pia (10 Real Chemical Reactions — Invoker Trifecta)
-// ============================================================================
 
 export type ReagentType = 'H+' | 'OH-' | 'Cat'
 
@@ -695,9 +710,7 @@ export const isLeChatelierExtinguished = (stress: number): boolean => stress >= 
 
 export const checkLeChatelierExtinction = isLeChatelierExtinguished
 
-// ============================================================================
 // Training Session & Burnout Helpers
-// ============================================================================
 
 export const checkTrainingSessionLock = (
   characterId: string,

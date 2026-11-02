@@ -382,6 +382,62 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         return;
       }
 
+      if (s.selectedCardId === 'TEK_38') {
+        executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+        const updatedRun = useGameStore.getState().currentRun;
+        const outcome = updatedRun?.lastDevilOutcome;
+        if (outcome) {
+          if (outcome.isTheCourt) {
+            const isCd = outcome.courtOutcome === 'CARPE_DIEM';
+            const isJm = outcome.courtOutcome === 'JUDGEMENT';
+            setInterludeMessage(
+              isCd
+                ? `⚖️ Putusan Sidang: CARPE DIEM (${outcome.multiplier ?? 2}×)! Berkah Akademik Bebas Beban Mental!`
+                : isJm
+                ? `⚖️ Putusan Sidang: JUDGEMENT (${outcome.multiplier ?? 2}×)! ${outcome.devilDesc ?? 'Hukuman Mahkamah Malam Ditetapkan!'}`
+                : `⚖️ Putusan Sidang: ${outcome.devilDesc ?? 'Efek Netral'} (${outcome.multiplier ?? 1}×)`
+            );
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+              (outcome.deltaUnderstanding ?? 0) !== 0 && { text: `${outcome.deltaUnderstanding! > 0 ? '+' : ''}${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+              isCd && { text: '✨ Carpe Diem (Bebas Beban Mental)', type: 'gain' as const },
+              isJm && { text: '⚠️ Judgement (Penalti Belajar)', type: 'loss' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          } else if (outcome.isDisguised) {
+            setInterludeMessage(`🎭 Penyamaran Terbongkar: The Devil ternyata kartu '${outcome.originalTechniqueName}'! (Bebas Biaya Energi)`);
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              (outcome.deltaProgress ?? 0) > 0 && { text: `+${outcome.deltaProgress} Progres`, type: 'progress' as const },
+              (outcome.deltaUnderstanding ?? 0) > 0 && { text: `+${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          } else {
+            setInterludeMessage(`😈 The Devil Terbuka: ${outcome.devilDesc ?? 'Takdir Terbuka'}`);
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+              (outcome.deltaUnderstanding ?? 0) !== 0 && { text: `${outcome.deltaUnderstanding! > 0 ? '+' : ''}${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          }
+
+          setTimeout(() => {
+            setInterludeMessage(null);
+          }, 3500);
+        }
+        setSelectedCardId(null);
+        setSelectedCardIndex(null);
+        setHoveredCardId(null);
+        setHoveredCardIndex(null);
+        return;
+      }
+
       const items: Omit<FloatingItem, 'id'>[] = [
         card.progress > 0 && { text: `+${card.progress} Progres`, type: 'progress' as const },
         card.understanding > 0 && { text: `+${card.understanding} Pemahaman`, type: 'gain' as const },

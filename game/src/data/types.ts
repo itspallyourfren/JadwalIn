@@ -232,6 +232,7 @@ export type ActiveRunState = {
   isTheCourt?: boolean
   courtVariant?: string | null
   courtCards?: any[] | null
+  lastDevilOutcome?: DevilOutcome | null
 
   // --- CHR-10 Rasheed (Robotika & AI) ---
   aiSlotTaskId?: TaskId | null
@@ -662,6 +663,21 @@ export type AdaptOutcomeData = {
   consciousBuff: boolean
   subconsciousBuff: boolean
   rolls: AdaptRollDetail[]
+}
+
+export type DevilOutcome = {
+  isTheCourt: boolean
+  courtVariant?: string | null
+  courtOutcome?: 'CARPE_DIEM' | 'JUDGEMENT' | 'NEUTRAL'
+  isDisguised: boolean
+  originalTechniqueId?: TechniqueId
+  originalTechniqueName?: string
+  devilDesc?: string
+  multiplier?: number
+  deltaStats: { energy: number; joy: number; stress: number }
+  deltaProgress?: number
+  deltaUnderstanding?: number
+  taskName?: string
 }
 
 

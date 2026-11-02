@@ -8,7 +8,8 @@ import type {
 } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
 import { calcSemesterRemainingBabak, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
-import { isRasheedEventImmune, rollDevilEffect } from '../engine/expertMechanics'
+import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect } from '../engine/expertMechanics'
+import { getTechniqueData } from '../engine/technique'
 import { createRng } from '../engine/rng'
 import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
@@ -210,25 +211,49 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const isDisguisedSlot = run.devilDisguise && (handIndex === undefined || handIndex === null || run.devilDisguise.slotIndex === handIndex)
           if (isDisguisedSlot && !run.devilDisguise?.isRealDevil && run.devilDisguise?.originalTechniqueId) {
             const originalId = run.devilDisguise.originalTechniqueId
-            const nextHand = (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < run.hand.length)
-              ? [...run.hand.slice(0, handIndex), ...run.hand.slice(handIndex + 1)]
-              : (() => {
-                  const idx = run.hand.indexOf('TEK_38')
-                  return idx >= 0 ? [...run.hand.slice(0, idx), ...run.hand.slice(idx + 1)] : run.hand
-                })()
-
-            const runForPlay = {
-              ...run,
-              hand: nextHand,
-              devilDisguise: null,
-            }
+            const originalTek = getTechniqueData(originalId)
             const { nextRun, skipNextPhase } = applyTechniqueToRun(
-              runForPlay,
+              run,
               originalId,
               targetTaskId ?? run.selectedTaskId,
-              true
+              true,
+              { skipDevilStack: true, handIndex: handIndex ?? undefined }
             )
-            set({ currentRun: nextRun })
+            const dStats = {
+              energy: nextRun.stats.energy - run.stats.energy,
+              joy: nextRun.stats.joy - run.stats.joy,
+              stress: nextRun.stats.stress - run.stats.stress,
+            }
+            const origName = originalTek?.name ?? originalId
+            const origDesc = nextRun.actionHistory?.[0]?.description ?? ''
+            const modifiedLog = {
+              ...(nextRun.actionHistory?.[0] ?? {
+                id: `log_devil_${Date.now()}`, cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId: 'TEK_38' as const,
+              }),
+              title: `The Devil: Menyamar Sebagai ${origName}`,
+              description: `🎭 Penyamaran Terbongkar!\nKartu The Devil ternyata kartu '${origName}' (Bebas Biaya Energi).\n${origDesc}`,
+            }
+            const updatedHistory = nextRun.actionHistory && nextRun.actionHistory.length > 0
+              ? [modifiedLog, ...nextRun.actionHistory.slice(1)]
+              : [modifiedLog]
+
+            set({
+              currentRun: {
+                ...nextRun,
+                devilDisguise: null,
+                lastDevilOutcome: {
+                  isTheCourt: false,
+                  isDisguised: true,
+                  originalTechniqueId: originalId,
+                  originalTechniqueName: origName,
+                  multiplier: 1,
+                  deltaStats: dStats,
+                  deltaProgress: nextRun.actionHistory?.[0]?.deltaProgress?.[0]?.delta,
+                  deltaUnderstanding: nextRun.actionHistory?.[0]?.deltaUnderstanding?.[0]?.delta,
+                },
+                actionHistory: updatedHistory,
+              },
+            })
             get().advancePhase(false, skipNextPhase)
             return
           }
@@ -236,48 +261,74 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const rng = createRng(run.seed + run.cycle * 71 + run.stats.stress * 13)
           const effect = run.devilDisguise?.devilEffect ?? rollDevilEffect(false, rng)
           let nextStats = { ...run.stats }
+          let nextUnderstanding = { ...run.courseUnderstanding }
+          let nextRerolls = run.rerollsLeft ?? 0
           if (effect?.delta) {
             if (effect.delta.energy) nextStats.energy = clampStat(nextStats.energy + effect.delta.energy)
             if (effect.delta.joy) nextStats.joy = clampStat(nextStats.joy + effect.delta.joy)
             if (effect.delta.stress) nextStats.stress = clampStat(nextStats.stress + effect.delta.stress)
+            if (effect.delta.reroll) nextRerolls += effect.delta.reroll
+            if (effect.delta.understanding) {
+              const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
+              const curU = nextUnderstanding[targetCourse] ?? 0
+              nextUnderstanding[targetCourse] = clampCourseUnderstanding(curU + effect.delta.understanding, 'CHR-09')
+            }
           }
 
-          const nextHand = (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < run.hand.length)
-            ? [...run.hand.slice(0, handIndex), ...run.hand.slice(handIndex + 1)]
-            : (() => {
-                const idx = run.hand.indexOf('TEK_38')
-                return idx >= 0 ? [...run.hand.slice(0, idx), ...run.hand.slice(idx + 1)] : run.hand
-              })()
+          const nextHand = [...run.hand]
+          if (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < nextHand.length) {
+            nextHand.splice(handIndex, 1)
+          } else {
+            const idx = nextHand.indexOf('TEK_38')
+            if (idx >= 0) nextHand.splice(idx, 1)
+          }
+
+          const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
+          const logEntry = {
+            id: `log_devil_${Date.now()}`,
+            cycle: run.cycle,
+            phase: run.phase,
+            type: 'CARD' as const,
+            techniqueId: 'TEK_38' as const,
+            title: 'The Devil Himself: Takdir Terbuka',
+            description: `😈 Efek Devil: ${effect?.desc ?? 'Takdir Terbuka'}`,
+            deltaStats: {
+              energy: nextStats.energy - run.stats.energy,
+              joy: nextStats.joy - run.stats.joy,
+              stress: nextStats.stress - run.stats.stress,
+            },
+            deltaUnderstanding: effect?.delta?.understanding
+              ? [{ course: targetCourse, delta: effect.delta.understanding, prevUnderstanding: run.courseUnderstanding[targetCourse] ?? 0, newUnderstanding: nextUnderstanding[targetCourse] }]
+              : undefined,
+          }
 
           set({
             currentRun: {
               ...run,
               stats: nextStats,
+              courseUnderstanding: nextUnderstanding,
+              rerollsLeft: nextRerolls,
               hand: nextHand,
               devilDisguise: null,
-              actionHistory: [
-                {
-                  id: `log_devil_${Date.now()}`,
-                  cycle: run.cycle,
-                  phase: run.phase,
-                  type: 'CARD',
-                  techniqueId: 'TEK_38',
-                  title: 'The Devil Himself',
-                  description: `Efek Devil: ${effect?.desc ?? 'Takdir Terbuka'}`,
-                  deltaStats: {
-                    energy: nextStats.energy - run.stats.energy,
-                    joy: nextStats.joy - run.stats.joy,
-                    stress: nextStats.stress - run.stats.stress,
-                  },
+              lastDevilOutcome: {
+                isTheCourt: false,
+                isDisguised: false,
+                devilDesc: effect?.desc ?? 'Takdir Terbuka',
+                multiplier: 1,
+                deltaStats: {
+                  energy: nextStats.energy - run.stats.energy,
+                  joy: nextStats.joy - run.stats.joy,
+                  stress: nextStats.stress - run.stats.stress,
                 },
-                ...(run.actionHistory ?? []),
-              ],
+                deltaUnderstanding: effect?.delta?.understanding,
+              },
+              actionHistory: [logEntry, ...(run.actionHistory ?? [])],
             },
           })
           get().advancePhase()
           return
         }
-        const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId)
+        const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId, false, { handIndex: handIndex ?? undefined })
         set({ currentRun: nextRun })
         get().advancePhase(false, skipNextPhase)
       },

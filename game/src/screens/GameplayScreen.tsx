@@ -471,8 +471,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
   }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
 
+  const isCourtActive = Boolean(
+    run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0) || run.activeConditions?.some((c) => c.key === 'the_court'))
+  );
+
   const tabletopSrc = useMemo(() => {
-    if (run?.characterId === 'CHR-09' && (run.isTheCourt || run.courtCards)) {
+    if (run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))) {
       return '/assets/bg/tabletop_rendra_the_court.webp';
     }
     if (run?.characterId === 'CHR-08' && run.isCodeBlue) {
@@ -486,7 +490,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const phaseWatermarkText = useMemo(() => {
     if (!run) return '';
-    if (run.characterId === 'CHR-09' && (run.isTheCourt || run.courtCards || run.activeConditions?.some((c) => c.key === 'the_court'))) {
+    if (isCourtActive) {
       return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
     }
     if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) {
@@ -496,7 +500,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       return 'STUDIO CHARRETTE';
     }
     return run.phase.toUpperCase();
-  }, [run]);
+  }, [run, isCourtActive]);
 
   if (!run) return null;
 
@@ -601,13 +605,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
         <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
           <GameplayBottomControls
-            rerollsLeft={run.rerollsLeft}
+            rerollsLeft={isCourtActive ? 0 : run.rerollsLeft}
             isTutorialMode={isTutorialMode}
             selectedCard={selectedCard}
             selectedCardId={selectedCardId}
             isRestSelected={isRestSelected}
             isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
             hasPlayableCard={hasPlayableCard}
+            isRestDisabled={Boolean(run.isStudioCharrette) || isCourtActive}
             onReroll={handleReroll}
             onExecute={handleExecute}
             onCancelSelection={handleCancelSelection}

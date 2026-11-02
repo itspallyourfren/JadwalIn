@@ -254,6 +254,52 @@ export const NPC_ASSETS = {
 
 export type NpcAssetKey = keyof typeof NPC_ASSETS;
 
+export const CHARACTER_NAME_TO_ID: Record<string, CharacterId> = {
+  raden: 'CHR-01',
+  nirmala: 'CHR-02',
+  celyn: 'CHR-03',
+  fabian: 'CHR-04',
+  divan: 'CHR-05',
+  sheva: 'CHR-06',
+  bhumi: 'CHR-07',
+  mahika: 'CHR-08',
+  rendra: 'CHR-09',
+  rasheed: 'CHR-10',
+  nindya: 'CHR-11',
+  pia: 'CHR-12',
+} as const;
+
+export function getPlayableCharacterIdFromName(speakerName?: string): CharacterId | null {
+  if (!speakerName) return null;
+  const name = speakerName.trim().toLowerCase();
+
+  const isExcluded =
+    name.includes('ibu') ||
+    name.includes('mama') ||
+    name.includes('bunda') ||
+    name.includes('ayah') ||
+    name.includes('bapak') ||
+    name.includes('papa') ||
+    name.includes('dosen') ||
+    name.includes('prof') ||
+    name.includes('dekan') ||
+    name.includes('rektor') ||
+    name.includes('staf') ||
+    name.includes('dokter') ||
+    name.includes('teman') ||
+    name.includes('orang tua') ||
+    name.includes('orangtua');
+
+  if (isExcluded) return null;
+
+  for (const [key, charId] of Object.entries(CHARACTER_NAME_TO_ID)) {
+    if (name.includes(key)) {
+      return charId;
+    }
+  }
+  return null;
+}
+
 export function getNpcAsset(speakerName?: string, contextText?: string): string {
   const name = (speakerName || '').trim().toLowerCase();
   const ctx = (contextText || '').toLowerCase();

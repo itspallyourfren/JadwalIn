@@ -9,6 +9,7 @@ import {
   getEndingAsset,
   getCharacterExpressionAsset,
   getNpcAsset,
+  getPlayableCharacterIdFromName,
 } from '../data/assetMap'
 import { getStorySceneLines } from '../engine/story'
 import { useSettingsStore } from '../store/useSettingsStore'
@@ -63,6 +64,25 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       if (currentLine.Ekspresi_Sprite) {
         setLastProtagonistExpression(currentLine.Ekspresi_Sprite as StorySpriteExpression)
       }
+    }
+  }, [currentLine, charData.name])
+
+  // Track interlocutors' latest active spoken expressions (keyed by speaker name)
+  const [interlocutorExpressions, setInterlocutorExpressions] = useState<Record<string, StorySpriteExpression>>({})
+
+  useEffect(() => {
+    if (!currentLine) return
+    const isRight =
+      currentLine.Posisi_Sprite === 'Kanan' ||
+      (currentLine.Nama_Pembicara !== 'Narator' &&
+        currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
+        currentLine.Nama_Pembicara !== charData.name)
+
+    if (isRight && currentLine.Ekspresi_Sprite) {
+      setInterlocutorExpressions((prev) => ({
+        ...prev,
+        [currentLine.Nama_Pembicara]: currentLine.Ekspresi_Sprite as StorySpriteExpression,
+      }))
     }
   }, [currentLine, charData.name])
 
@@ -242,12 +262,40 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }, [currentLine, charAsset.bg])
 
   const characterExpressionSrc = getCharacterExpressionAsset(characterId, lastProtagonistExpression)
-  const npcAssetSrc = getNpcAsset(interlocutorName, sceneContextText)
+  const interlocutorCharId = getPlayableCharacterIdFromName(interlocutorName)
+  const activeInterlocutorExpression = interlocutorExpressions[interlocutorName] ?? 'Biasa'
+  const rightSpriteSrc = interlocutorCharId
+    ? getCharacterExpressionAsset(interlocutorCharId, activeInterlocutorExpression)
+    : getNpcAsset(interlocutorName, sceneContextText)
+
+  // Lightweight visual effects & atmosphere mood
+  const currentExpressionLower = currentLine?.Ekspresi_Sprite?.toLowerCase() ?? ''
+  const isHighTension =
+    currentLine?.Kondisi_Pemicu === 'Kewalahan' ||
+    ['panik', 'marah', 'menangis', 'tertekan', 'terpukul', 'code_blue'].includes(currentExpressionLower)
+  const isCodeBlue = currentExpressionLower === 'code_blue'
+  const isWarmMood =
+    currentLine?.Kondisi_Pemicu === 'Santai' ||
+    ['hangat', 'senang', 'bangga'].includes(currentExpressionLower)
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
       {/* 1. Latar Belakang Kristal / Suasana */}
       <CrystalBackdrop src={sceneBackground} />
+
+      {/* 1b. Dynamic Ambient Mood Tint (Lightweight pure CSS overlay) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-15 transition-all duration-700 ${
+          isCodeBlue
+            ? 'bg-cyan-950/20 shadow-[inset_0_0_140px_rgba(6,182,212,0.25)]'
+            : isHighTension
+            ? 'bg-rose-950/15 shadow-[inset_0_0_140px_rgba(190,18,60,0.22)]'
+            : isWarmMood
+            ? 'bg-amber-950/10 shadow-[inset_0_0_120px_rgba(245,158,11,0.12)]'
+            : 'bg-transparent'
+        }`}
+      />
 
       {/* 2. Top Bar Minimalis (Auto, Lewati [Esc], dan Fast Skip Checkbox) */}
       <div className="absolute top-4 right-6 z-50 flex items-center gap-3 pointer-events-auto">
@@ -325,25 +373,25 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
         {/* Karakter NPC / Lawan Bicara (Kanan) */}
         {hasNpcInScene && !isNarrator && (
           <div className="relative w-[680px] h-[1020px] flex items-end justify-center">
-            <motion.div
-              key={`sprite-right-npc-${interlocutorName}-${npcAssetSrc}`}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{
-                opacity: 1,
-                filter: isSpeakerRight ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
-                scale: isSpeakerRight ? 1.025 : 0.975,
-                y: isSpeakerRight ? 0 : 14,
-              }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={SPRITE_TRANSITION}
-              className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden will-change-transform"
-            >
-              <img
-                src={npcAssetSrc}
-                alt={interlocutorName}
-                className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1] will-change-transform"
-              />
-            </motion.div>
+            <div className="relative w-full h-full flex items-end justify-center">
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={`sprite-right-${interlocutorName}-${activeInterlocutorExpression}-${rightSpriteSrc}`}
+                  src={rightSpriteSrc}
+                  alt={`${interlocutorName} - ${activeInterlocutorExpression}`}
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: 1,
+                    filter: isSpeakerRight ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerRight ? 1.025 : 0.975,
+                    y: isSpeakerRight ? 0 : 14,
+                  }}
+                  exit={{ opacity: 0 }}
+                  transition={SPRITE_TRANSITION}
+                  className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1] will-change-transform"
+                />
+              </AnimatePresence>
+            </div>
           </div>
         )}
       </div>
@@ -359,7 +407,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
       {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, di Atas Meja Belajar) */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-4">
-        <div
+        <motion.div
+          key={`dialogue-box-${dialogueIndex}`}
+          animate={isHighTension ? { x: [0, -3, 3, -2, 2, 0] } : { x: 0 }}
+          transition={{ duration: 0.22, ease: 'easeInOut' }}
           onClick={handleNextDialogue}
           className="relative w-full rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl cursor-pointer hover:border-[#3D2614] transition-all select-none"
         >
@@ -393,7 +444,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               Klik / Spasi untuk Lanjut ▼
             </span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* 6. Feedback Toast */}

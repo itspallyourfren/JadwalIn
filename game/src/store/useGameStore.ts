@@ -384,7 +384,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       executeQuickRest: () => {
         const run = get().currentRun
-        if (!run) return
+        if (!run || run.isStudioCharrette || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
         set({ currentRun: nextRun })
         get().advancePhase(tookSleepRest, skipNextPhase, true)
@@ -397,7 +397,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       rerollHandAction: () => {
         const run = get().currentRun
-        if (!run || run.rerollsLeft <= 0) return
+        if (!run || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase)
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { GraduationCap, AlertCircle, Check, X } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
+import { useGameStore } from '../store/useGameStore';
 
 interface LectureSlotProps {
   onAttend: () => void;
@@ -11,6 +12,7 @@ interface LectureSlotProps {
   absenceCount: number;
   courseName?: string | null;
   phase?: string;
+  isCelyn?: boolean;
 }
 
 export const LectureSlot: React.FC<LectureSlotProps> = ({
@@ -19,7 +21,10 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
   absenceCount,
   courseName,
   phase,
+  isCelyn: propIsCelyn,
 }) => {
+  const storeIsCelyn = useGameStore((s) => s.currentRun?.characterId === 'CHR-03');
+  const isCelyn = propIsCelyn ?? storeIsCelyn;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const handleAttendClick = () => {
@@ -95,7 +100,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 <Check size={16} /> Masuk Kelas &amp; Simak Materi
               </span>
               <p className="text-base font-bold text-blue-950 leading-snug">
-                +20 Poin Pemahaman pada mata kuliah ini (+25 untuk Celyn).
+                +{isCelyn ? 25 : 20} Poin Pemahaman pada mata kuliah ini.
               </p>
               <p className="text-sm font-semibold text-blue-800/80">
                 Biaya: -3 Energi, +1 Stres.

@@ -647,6 +647,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               absenceCount={run.absenceCount}
               courseName={run.scheduledLectureCourse}
               phase={run.phase}
+              isCelyn={run.characterId === 'CHR-03'}
             />
           </div>
         )}

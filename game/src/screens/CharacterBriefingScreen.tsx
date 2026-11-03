@@ -265,14 +265,14 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                 </div>
               </div>
 
-              {/* Kolom Kanan: Paragraf Lore & Panduan Kemampuan Menyeluruh Eksplisit */}
+              {/* Kolom Kanan: Paragraf Latar Belakang & Panduan Kemampuan Mahasiswa */}
               <div className="flex-1 flex flex-col min-h-0 overflow-y-auto pr-2 space-y-4">
                 {/* Lore Mendalam */}
                 <div className="p-4 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
                   <div className="flex items-center gap-2 mb-2">
                     <Sparkles size={18} style={{ color: theme.primary }} />
                     <h3 className="text-base font-black text-[#3D2614] uppercase tracking-wider">
-                      LATAR BELAKANG &amp; KEBIAASAAN BELAJAR MAHASISWA
+                      LATAR BELAKANG &amp; KEBIASAAN BELAJAR MAHASISWA
                     </h3>
                   </div>
                   <p className="text-base text-[#5C3D28] leading-relaxed font-semibold">
@@ -280,7 +280,7 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                   </p>
                 </div>
 
-                {/* Penjelasan Kemampuan Eksplisit */}
+                {/* Penjelasan Kemampuan Karakter */}
                 <div className="p-4 rounded-xl bg-[#FFFBEB] border-2 border-[#FDE68A] space-y-3 shadow-xs">
                   <div className="flex items-center justify-between border-b-2 border-[#FDE68A] pb-2.5">
                     <div className="flex items-center gap-2">
@@ -298,11 +298,11 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                     {briefingInfo?.laymanSkill.summary ?? charData.positiveTrait}
                   </p>
 
-                  {/* Kotak Cara Kerja Eksplisit */}
+                  {/* Kotak Cara Kerja Kemampuan Karakter */}
                   <div className="p-3.5 rounded-xl bg-white border border-[#FDE68A] shadow-xs">
                     <div className="flex items-center gap-2 text-[#92400E] font-black text-xs uppercase mb-1">
                       <Sparkles size={14} className="shrink-0 text-[#B45309]" />
-                      <span>{briefingInfo?.laymanSkill.coreMechanicTitle ?? 'CARA KERJA EKSPLISIT DALAM PERMAINAN'}</span>
+                      <span>{briefingInfo?.laymanSkill.coreMechanicTitle ?? 'CARA KERJA KEMAMPUAN MAHASISWA'}</span>
                     </div>
                     <p className="text-sm font-semibold text-[#78350F] leading-relaxed">
                       {briefingInfo?.laymanSkill.coreMechanicDesc ?? charData.positiveTrait}
@@ -321,11 +321,11 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                       </p>
                     </div>
 
-                    {/* Tantangan / Kelemahan */}
+                    {/* Tantangan Utama */}
                     <div className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">
                       <div className="flex items-center gap-1.5 text-[#991B1B] font-black text-xs uppercase mb-1.5">
                         <ShieldAlert size={16} className="shrink-0" />
-                        <span>{briefingInfo?.laymanSkill.challengeTitle ?? 'TANTANGAN / BEBAN'}</span>
+                        <span>{briefingInfo?.laymanSkill.challengeTitle ?? 'TANTANGAN UTAMA'}</span>
                       </div>
                       <p className="text-sm font-semibold text-[#7F1D1D] leading-relaxed">
                         {briefingInfo?.laymanSkill.challengeDesc ?? charData.negativeTrait}
@@ -382,11 +382,11 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                               {item.formula && renderFormulaBadges(item.formula, theme.primary)}
                             </div>
                             <div className="text-xs text-[#166534] font-semibold bg-[#F0FDF4] p-2 rounded-lg border border-[#86EFAC] leading-relaxed">
-                              <strong className="font-black text-[#15803D]">Dampak Positif (Buff):</strong> {item.buff}
+                              <strong className="font-black text-[#15803D]">Efek Positif:</strong> {item.positiveEffect}
                             </div>
                           </div>
                           <div className="text-xs text-[#991B1B] font-semibold bg-[#FEF2F2] p-2 rounded-lg border border-[#FECACA] leading-relaxed">
-                            <strong className="font-black text-[#B91C1C]">Risiko / Debuff:</strong> {item.debuff}
+                            <strong className="font-black text-[#B91C1C]">Efek Negatif:</strong> {item.negativeEffect}
                           </div>
                         </div>
                       ))}

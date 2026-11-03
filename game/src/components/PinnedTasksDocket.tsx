@@ -356,21 +356,23 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {isAiSlot && (
                 <div
                   onClick={(e) => {
-                    if (run.isAiCatastrophicCrash) {
-                      e.stopPropagation();
-                      soundManager.playCue('warning');
-                      useGameStore.getState().openSudokuDebug();
-                    }
+                    e.stopPropagation();
+                    soundManager.playCue('warning');
+                    useGameStore.getState().openSudokuDebug();
                   }}
-                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all ${
+                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all cursor-pointer hover:brightness-95 shadow-xs ${
                     run.isAiCatastrophicCrash
-                      ? 'bg-rose-100 border-rose-400 cursor-pointer hover:bg-rose-200 shadow-xs'
-                      : 'bg-[#E0F2FE] border-[#BAE6FD]'
+                      ? 'bg-rose-100 border-rose-400 hover:bg-rose-200'
+                      : (run.activeAiIssues?.length ?? 0) > 0
+                      ? 'bg-amber-50 border-amber-400 hover:bg-amber-100'
+                      : 'bg-[#E0F2FE] border-[#BAE6FD] hover:bg-[#BAE6FD]/40'
                   }`}
                   title={
                     run.isAiCatastrophicCrash
                       ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 6×6'
-                      : 'Indikator Drift Risk AI Co-Pilot. Risiko meningkat tiap babak saat AI aktif.'
+                      : (run.activeAiIssues?.length ?? 0) > 0
+                      ? `AI terdegradasi (${run.activeAiIssues!.length} isu). Klik di sini untuk membuka terminal Sudoku Debugger.`
+                      : 'Terminal AI Co-Pilot. Klik untuk membuka kalibrasi Sudoku kapan saja.'
                   }
                 >
                   <div className="flex items-center justify-between">

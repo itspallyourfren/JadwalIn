@@ -660,6 +660,12 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         return (
           <div
             key={item.key}
+            onClick={() => {
+              if (item.key.startsWith('ai_issue_')) {
+                soundManager.playCue('warning');
+                useGameStore.getState().openSudokuDebug();
+              }
+            }}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey(null)}
             className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}

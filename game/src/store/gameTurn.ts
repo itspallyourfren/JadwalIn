@@ -62,15 +62,15 @@ export const applyTechniqueToRun = (
 
   const rng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 3)
   const effectiveTargetTaskId =
-    run.characterId === 'CHR-10' && targetTaskId && targetTaskId === run.aiSlotTaskId
-      ? run.pinnedTaskIds?.[0] ?? null
-      : targetTaskId
+    run.characterId === 'CHR-10'
+      ? (run.pinnedTaskIds?.[0] ?? null)
+      : (targetTaskId && targetTaskId === run.aiSlotTaskId ? run.pinnedTaskIds?.[0] ?? null : targetTaskId)
   const res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
   if (isFreeEnergy) res.energyCost = 0
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask = techniqueId === 'TEK_24' && taTask ? taTask
     : run.activeTasks.find((t) => t.id === effectiveTargetTaskId && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId)) ??
-      run.activeTasks.find((t) => t.status === 'ACTIVE' && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId))
+      (run.characterId === 'CHR-10' ? (run.pinnedTaskIds?.[0] ? run.activeTasks.find((t) => t.id === run.pinnedTaskIds?.[0]) : undefined) : run.activeTasks.find((t) => t.status === 'ACTIVE'))
 
   // --- Expert Character Technique Adjustments ---
   if (run.characterId === 'CHR-08') {
@@ -437,7 +437,9 @@ export const applyTechniqueToRun = (
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
-      selectedTaskId: res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId,
+      selectedTaskId: run.characterId === 'CHR-10'
+        ? (nextPinnedIds[0] ?? null)
+        : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
       hand: (() => {
         if (options?.skipHandRemoval) return run.hand
         const nextHand = [...run.hand]

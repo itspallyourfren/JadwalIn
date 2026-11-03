@@ -498,7 +498,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId
+            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
           let chapterStoryId: string | null = null
@@ -585,7 +585,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const nextDevilStacks = expTurn.devilStacks
 
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId
+            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId, run.characterId
           )
 
           // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)

@@ -148,7 +148,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             );
           }
 
-          const isSelected = !isAiSlot && run.selectedTaskId === task.id;
+          const isSelected = !isAiSlot && (run.selectedTaskId === task.id || (isRasheed && slotIndex === 0));
           const currentUnderstanding = run.courseUnderstanding[task.course] ?? 0;
           const reqUnderstanding = task.targetUnderstanding || 1;
           const understandingPercent = Math.min(
@@ -207,6 +207,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   ? run.isAiCatastrophicCrash
                     ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
                     : 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)'
+                  : isRasheed
+                  ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)'
                   : 'Klik untuk memilih tugas yang dikerjakan di meja manual'
               }
             >
@@ -246,11 +248,6 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
                       : 'SEDANG DIKERJAKAN'}
                   </span>
-                </div>
-              ) : isRasheed && slotIndex === 0 && !isReady ? (
-                <div className="absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 bg-[#FAF6EE] border-[#8C6D53] text-[#5C3D24]">
-                  <Pin size={11} className="text-[#8C6D53]" />
-                  <span>SLOT 1 · MEJA MANUAL</span>
                 </div>
               ) : null}
 

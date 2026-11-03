@@ -139,4 +139,90 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     expect(uAfter).toBeGreaterThanOrEqual(18)
     expect(uAfter).toBeLessThanOrEqual(30)
   })
+
+  it('7. auto-locks Slot 1 task for Rasheed so manual cards strictly target Slot 1 and never arbitrary drawer tasks', () => {
+    useGameStore.getState().initRun('CHR-10', 55)
+    const run = useGameStore.getState().currentRun!
+
+    const slot1Task: TaskRunState = {
+      ...run.activeTasks[0],
+      id: 'TSK-1002',
+      name: 'Dokumentasi Arsitektur Model',
+      progress: 0,
+      targetProgress: 35,
+      status: 'ACTIVE',
+    }
+
+    const drawerTask: TaskRunState = {
+      ...run.activeTasks[1],
+      id: 'TSK-1003',
+      name: 'Analisis Sensitivitas Hyperparameter',
+      progress: 0,
+      targetProgress: 40,
+      status: 'ACTIVE',
+    }
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun
+        ? {
+            ...s.currentRun,
+            activeTasks: [slot1Task, drawerTask],
+            pinnedTaskIds: ['TSK-1002'],
+            selectedTaskId: null, // intentionally null to test auto-lock
+            hand: ['TEK_01'], // Pomodoro: +4 progress
+            stats: { ...s.currentRun.stats, energy: 5 },
+          }
+        : null,
+    }))
+
+    // Execute card play without explicit target
+    useGameStore.getState().executePlayCard('TEK_01')
+    const stateAfterPlay = useGameStore.getState().currentRun!
+
+    const updatedSlot1 = stateAfterPlay.activeTasks.find((t) => t.id === 'TSK-1002')!
+    const updatedDrawer = stateAfterPlay.activeTasks.find((t) => t.id === 'TSK-1003')!
+
+    // Progress MUST enter Slot 1 task (+9 from Pomodoro)
+    expect(updatedSlot1.progress).toBe(9)
+    // Drawer task MUST NOT be touched (0)
+    expect(updatedDrawer.progress).toBe(0)
+    // selectedTaskId must remain locked to Slot 1 task
+    expect(stateAfterPlay.selectedTaskId).toBe('TSK-1002')
+  })
+
+  it('8. ensures ActionLogEntry for Rasheed AI contains clear, visible continuous understanding delta', () => {
+    useGameStore.getState().initRun('CHR-10', 99)
+    const run = useGameStore.getState().currentRun!
+
+    const aiTask: TaskRunState = {
+      ...run.activeTasks[0],
+      id: 'TSK-1001',
+      name: 'Pipeline Preprocessing Dataset Citra [AI]',
+      course: 'Kecerdasan Buatan & Jaringan Saraf Tiruan',
+      isAiCompatible: true,
+      status: 'ACTIVE',
+    }
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun
+        ? {
+            ...s.currentRun,
+            cycle: 1,
+            phase: 'Pagi',
+            activeTasks: [aiTask],
+            aiSlotTaskId: 'TSK-1001',
+          }
+        : null,
+    }))
+
+    useGameStore.getState().advancePhase()
+    const stateAfter = useGameStore.getState().currentRun!
+    const aiLog = stateAfter.actionHistory.find((entry) => entry.title.includes('AI Co-Pilot'))
+
+    expect(aiLog).toBeDefined()
+    expect(aiLog?.deltaUnderstanding).toBeDefined()
+    expect(aiLog!.deltaUnderstanding![0].delta).toBeGreaterThanOrEqual(8)
+    expect(aiLog!.deltaUnderstanding![0].delta).toBeLessThanOrEqual(20)
+    expect(aiLog?.description).toContain('Pemahaman')
+  })
 })

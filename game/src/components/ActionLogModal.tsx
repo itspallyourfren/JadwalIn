@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Moon,
   CalendarDays,
+  Bot,
 } from 'lucide-react';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
@@ -237,13 +238,20 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
               </div>
             ) : (
               filteredHistory.map((item) => {
-                const config = TYPE_CONFIG[item.type] ?? TYPE_CONFIG.CARD;
+                const isAiEntry = item.title.includes('AI Co-Pilot');
+                const config = isAiEntry
+                  ? { label: 'AI CO-PILOT', text: 'text-[#0369A1]', bg: 'bg-[#E0F2FE]', border: 'border-[#0284C7]', icon: Bot }
+                  : (TYPE_CONFIG[item.type] ?? TYPE_CONFIG.CARD);
                 const IconComponent = config.icon;
 
                 return (
                   <div
                     key={item.id}
-                    className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 hover:border-[var(--color-coffee-roast)] rounded-2xl p-4 flex flex-col gap-2.5 transition-colors text-xs relative overflow-hidden shrink-0"
+                    className={`bg-[var(--color-paper-card)] border ${
+                      isAiEntry
+                        ? 'border-[#0284C7]/50 border-l-4 border-l-[#0284C7] bg-[#F0F9FF]/80'
+                        : 'border-[var(--color-coffee-umber)]/20'
+                    } hover:border-[var(--color-coffee-roast)] rounded-2xl p-4 flex flex-col gap-2.5 transition-colors text-xs relative overflow-hidden shrink-0`}
                   >
                     {/* Entry Top Header */}
                     <div className="flex items-center justify-between gap-3">

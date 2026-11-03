@@ -24,28 +24,42 @@ export const sanitizePinsAndSelected = (
   const activeIds = new Set(tasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
   const cleanedPins = pinnedIds.filter((id) => activeIds.has(id))
   let cleanedSelected = selectedId
-  if (cleanedSelected && !activeIds.has(cleanedSelected)) {
-    cleanedSelected = cleanedPins[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
-  }
   const cleanedAiSlot = aiSlotTaskId && activeIds.has(aiSlotTaskId) ? aiSlotTaskId : null
-  if (characterId === 'CHR-10' && cleanedSelected && cleanedSelected === cleanedAiSlot) {
+
+  if (characterId === 'CHR-10') {
+    // Rasheed (CHR-10): Auto-lock Meja Manual Slot 1
+    // Meja manual Slot 1 SELALU terkunci sebagai tugas aktif manual jika terisi
     cleanedSelected = cleanedPins[0] ?? null
+  } else {
+    if (!cleanedSelected || !activeIds.has(cleanedSelected)) {
+      cleanedSelected = cleanedPins[0] ?? null
+    }
   }
+
   return { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot }
 }
 
 export const applySelectTask = (run: ActiveRunState, id: TaskId | null): ActiveRunState => {
-  if (!id) return { ...run, selectedTaskId: null }
+  if (!id) {
+    if (run.characterId === 'CHR-10' && run.pinnedTaskIds?.[0]) return run
+    return { ...run, selectedTaskId: null }
+  }
   // Rasheed (CHR-10): Slot AI otonom tidak boleh dipilih sebagai target pengerjaan manual
   if (run.characterId === 'CHR-10' && id === run.aiSlotTaskId) return run
 
   const targetTask = run.activeTasks.find((t) => t.id === id)
   if (!targetTask || targetTask.status !== 'ACTIVE') return run
 
+  if (run.characterId === 'CHR-10') {
+    return { ...run, pinnedTaskIds: [id], selectedTaskId: id }
+  }
+
   const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(
     run.activeTasks,
     run.pinnedTaskIds,
-    run.selectedTaskId
+    run.selectedTaskId,
+    run.aiSlotTaskId,
+    run.characterId
   )
   if (currentPins.includes(id)) {
     return { ...run, pinnedTaskIds: currentPins, selectedTaskId: id }
@@ -73,7 +87,9 @@ export const applyPinTask = (
   const { pinnedTaskIds: currentPins } = sanitizePinsAndSelected(
     run.activeTasks,
     run.pinnedTaskIds,
-    run.selectedTaskId
+    run.selectedTaskId,
+    run.aiSlotTaskId,
+    run.characterId
   )
   if (currentPins.includes(taskId)) return { nextRun: run, pinned: true }
   if (currentPins.length < 3) {
@@ -98,9 +114,10 @@ export const applyPinTask = (
 export const applyUnpinTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
   const remainingPins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
   const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
-  const nextSelectedId =
+  let nextSelectedId =
     run.selectedTaskId === taskId ? (remainingPins.length > 0 ? remainingPins[0] : null) : run.selectedTaskId
-  return { ...run, pinnedTaskIds: remainingPins, aiSlotTaskId: nextAiSlotTaskId, selectedTaskId: nextSelectedId }
+  const sanitized = sanitizePinsAndSelected(run.activeTasks, remainingPins, nextSelectedId, nextAiSlotTaskId, run.characterId)
+  return { ...run, pinnedTaskIds: sanitized.pinnedTaskIds, aiSlotTaskId: sanitized.aiSlotTaskId, selectedTaskId: sanitized.selectedTaskId }
 }
 
 export const applySwapPinnedSlot = (
@@ -333,8 +350,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   let nextSelectedId = run.selectedTaskId
   if (run.selectedTaskId === taskId) {
-    nextSelectedId = nextPinned[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
+    nextSelectedId = nextPinned[0] ?? (run.characterId === 'CHR-10' ? null : tasks.find((t) => t.status === 'ACTIVE')?.id ?? null)
   }
+  const sanitized = sanitizePinsAndSelected(tasks, nextPinned, nextSelectedId, nextAiSlotTaskId, run.characterId)
 
   const logEntry = {
     id: `act-${Date.now()}`,
@@ -367,9 +385,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   return {
     ...run,
     activeTasks: tasks,
-    pinnedTaskIds: nextPinned,
-    aiSlotTaskId: nextAiSlotTaskId,
-    selectedTaskId: nextSelectedId,
+    pinnedTaskIds: sanitized.pinnedTaskIds,
+    aiSlotTaskId: sanitized.aiSlotTaskId,
+    selectedTaskId: sanitized.selectedTaskId,
     scaleLockActive: run.characterId === 'CHR-11' ? isNindyaScaleLocked(tasks) : run.scaleLockActive,
     isClutchSubmitted: run.isClutchSubmitted,
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,

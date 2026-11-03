@@ -302,7 +302,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   }
 
   const curUnd = run.courseUnderstanding[target.course] ?? 0
-  const tasks = run.activeTasks.map((t) => {
+  let tasks = run.activeTasks.map((t) => {
     if (t.id !== taskId) return t
     if (isReady) {
       const isCelynOvercap = run.characterId === 'CHR-03' && (t.progress >= 120 || (t.targetProgress > 0 && t.progress / t.targetProgress >= 1.2))
@@ -346,6 +346,33 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     }
   }
 
+  let nextRerolls = run.rerollsLeft ?? 0
+  let nextStress = run.stats.stress
+  let nextUnderstanding = { ...(run.courseUnderstanding ?? {}) }
+
+  // Pia (CHR-12): Fischer Esterification (30% splash to other desk tasks + 1 stress)
+  if (isReady && run.characterId === 'CHR-12' && run.piaActiveReaction === 'fischerEsterification') {
+    const pinnedDesk = run.pinnedTaskIds ?? []
+    tasks = tasks.map((t) => {
+      if (t.id !== taskId && t.status === 'ACTIVE' && pinnedDesk.includes(t.id)) {
+        const splashAmt = Math.round(t.targetProgress * 0.3)
+        return { ...t, progress: Math.min(t.targetProgress, t.progress + splashAmt) }
+      }
+      return t
+    })
+    nextStress = clampStat(nextStress + 1)
+    specialEffects.push('🧪 Fischer Esterification: Surplus tuntas menciprat +30% Progres ke tugas meja lainnya (+1 Stres)!')
+  }
+
+  // Pia (CHR-12): Grignard Reagent Synthesis (+1 reroll permanen & +15 pemahaman)
+  if (isReady && run.characterId === 'CHR-12' && run.piaActiveReaction === 'grignardReagentSynthesis') {
+    nextRerolls += 1
+    const curU = nextUnderstanding[target.course] ?? 0
+    const cap = getCourseUnderstandingCap(run.characterId)
+    nextUnderstanding[target.course] = Math.min(cap, curU + 15)
+    specialEffects.push(`🧪 Grignard Reagent: +1 Reroll permanen & +15 Pemahaman (${target.course})!`)
+  }
+
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
   const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   let nextSelectedId = run.selectedTaskId
@@ -384,6 +411,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 
   return {
     ...run,
+    stats: { ...run.stats, stress: nextStress },
+    rerollsLeft: nextRerolls,
+    courseUnderstanding: nextUnderstanding,
     activeTasks: tasks,
     pinnedTaskIds: sanitized.pinnedTaskIds,
     aiSlotTaskId: sanitized.aiSlotTaskId,
@@ -407,7 +437,7 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   if (!taTask || taTask.progress < 85) return run
   const curUnd = run.courseUnderstanding[taTask.course] ?? 0
-  const tasks = run.activeTasks.map((t) => {
+  let tasks = run.activeTasks.map((t) => {
     if (t.id !== taTask.id) return t
     return {
       ...t,

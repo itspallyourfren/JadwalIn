@@ -639,17 +639,22 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const rName = def?.name ?? reactionKey;
     const pos = def?.positiveEffect ?? '+ Efek Katalis Aktif';
     const neg = def?.negativeEffect ?? '- Efek Samping Beban Aktif';
+    const isExtinguished = (reactionKey === 'leChatelierEquilibrium' || reactionKey === 'leChatelierDynamicEquilibrium') && Boolean(run?.isLeChatelierExtinguished);
 
     items.push({
       key: 'pia_reaction_katalis',
-      name: 'Katalis Reagen',
+      name: isExtinguished ? 'Katalis Padam' : 'Katalis Reagen',
       turns: 0,
       meta: {
-        title: `Katalis Kimia: ${rName} (Katalis)`,
-        desc: `Efek Katalis Chapter ${run?.piaActiveChapter ?? 1}: ${pos}`,
-        type: 'BUFF' as const,
-        icon: FlaskConical,
-        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        title: isExtinguished ? `Katalis Kimia: ${rName} [PADAM]` : `Katalis Kimia: ${rName} (Katalis)`,
+        desc: isExtinguished
+          ? `⚠️ Seluruh buff padam untuk sisa Chapter karena Stres menyentuh angka 8.`
+          : `Efek Katalis Chapter ${run?.piaActiveChapter ?? 1}: ${pos}`,
+        type: isExtinguished ? ('DEBUFF' as const) : ('BUFF' as const),
+        icon: isExtinguished ? AlertTriangle : FlaskConical,
+        colorClass: isExtinguished
+          ? 'text-stone-700 border-stone-400 bg-stone-200 line-through opacity-80'
+          : 'text-emerald-900 border-emerald-400 bg-emerald-100',
       },
     });
 

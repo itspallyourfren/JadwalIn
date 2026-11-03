@@ -809,9 +809,14 @@ export const expertSynthesizeReagents = (
   const mapR = (r: PiaReagent | ReagentType): ReagentType =>
     (r === 'H_PLUS' || r === 'H+') ? 'H+' : (r === 'OH_MINUS' || r === 'OH-') ? 'OH-' : 'Cat'
   const reaction = synthesizePiaReagents([mapR(reagents[0]), mapR(reagents[1]), mapR(reagents[2])])
+  const joyBonus = reaction.key === 'zieglerNattaPolymerization' ? 2 : 0
   set({
     currentRun: {
-      ...run, piaActiveReaction: reaction.key, piaActiveChapter: getChapter(run.cycle),
+      ...run,
+      piaActiveReaction: reaction.key,
+      piaActiveChapter: getChapter(run.cycle),
+      isLeChatelierExtinguished: false,
+      stats: { ...run.stats, joy: clampStat(run.stats.joy + joyBonus) },
       modalQueue: popModal(run.modalQueue, 'PIA_REAGENT'),
     },
   })
@@ -840,7 +845,8 @@ export const applyExpertNightTransition = (
   conditions: ConditionState[]
 ): {
   conditions: ConditionState[]; overwhelmed: boolean; overwhelmedCyclesLeft: number;
-  isStudioCharrette: boolean; isStudioHangover: boolean; modalQueue: ActiveModalType[]; energyReserve: number
+  isStudioCharrette: boolean; isStudioHangover: boolean; modalQueue: ActiveModalType[]; energyReserve: number;
+  isLeChatelierExtinguished?: boolean;
 } => {
   let nextOverwhelmed = run.isOverwhelmed ?? false
   let nextOverwhelmedCyclesLeft = run.overwhelmedCyclesLeft ?? 0
@@ -868,8 +874,12 @@ export const applyExpertNightTransition = (
   if (run.characterId === 'CHR-12' && [5, 9, 13].includes(nextRun.cycle)) {
     nextModalQueue = pushModal(nextModalQueue, 'PIA_REAGENT')
   }
+  let nextIsLeChatelierExtinguished = run.isLeChatelierExtinguished ?? false
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && nextRun.stats.stress >= 8) {
+    nextIsLeChatelierExtinguished = true
+  }
   let nextReserve = run.energyReserve ?? 0
-  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && nextRun.stats.stress < 8) {
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && !nextIsLeChatelierExtinguished && nextRun.stats.stress < 8) {
     nextReserve += 1
   }
 
@@ -877,6 +887,7 @@ export const applyExpertNightTransition = (
     conditions: updatedConditions, overwhelmed: nextOverwhelmed,
     overwhelmedCyclesLeft: nextOverwhelmedCyclesLeft, isStudioCharrette: nextIsStudioCharrette,
     isStudioHangover: nextIsStudioHangover, modalQueue: nextModalQueue, energyReserve: nextReserve,
+    isLeChatelierExtinguished: nextIsLeChatelierExtinguished,
   }
 }
 
@@ -901,6 +912,7 @@ export const applyExpertPhaseAdvance = (
   aiLogEntry?: ActionLogEntry | null;
   courseUnderstanding?: Record<string, number>;
   currentAiIssue?: AiIssueType | null;
+  isLeChatelierExtinguished?: boolean;
 } => {
   let currentTasks = tasks
   let currentStats = { ...stats }
@@ -919,6 +931,25 @@ export const applyExpertPhaseAdvance = (
   let nextEnergyReserve = run.energyReserve ?? 0
   let nextUnderstanding: Record<string, number> = { ...(run.courseUnderstanding ?? {}) }
   let nextCurrentAiIssue = run.currentAiIssue ?? null
+  let nextIsLeChatelierExtinguished = run.isLeChatelierExtinguished ?? false
+
+  if (run.characterId === 'CHR-12') {
+    if (run.piaActiveReaction === 'leChatelierEquilibrium' && currentStats.stress >= 8) {
+      nextIsLeChatelierExtinguished = true
+    }
+    if (run.piaActiveReaction === 'acidicTitrationCurve' && targetPhase === 'Malam') {
+      currentStats.joy = clampStat(currentStats.joy - 2)
+    }
+    if (run.piaActiveReaction === 'grignardReagentSynthesis') {
+      const hasUrgentTask = currentTasks.some((t) => t.status === 'ACTIVE' && (t.remainingBabak ?? 99) <= 4)
+      if (hasUrgentTask) {
+        currentStats.joy = Math.min(1, currentStats.joy)
+      }
+    }
+    if (run.piaActiveReaction === 'phosphateBufferedSaline') {
+      currentStats.stress = Math.min(5, currentStats.stress)
+    }
+  }
 
   if (run.characterId === 'CHR-07') {
     if (nextIsOverwhelmed) {
@@ -1157,6 +1188,7 @@ export const applyExpertPhaseAdvance = (
     aiLogEntry,
     courseUnderstanding: nextUnderstanding,
     currentAiIssue: nextCurrentAiIssue,
+    isLeChatelierExtinguished: nextIsLeChatelierExtinguished,
   }
 }
 

@@ -686,7 +686,7 @@ export type ChemicalReactionResult = {
 export const REACTION_DEFINITIONS: Record<string, ChemicalReactionResult> = {
   'H+,H+,H+': { name: 'Piranha Solution', positiveEffect: '+60% Progres Pengerjaan pada seluruh kartu teknik belajar', negativeEffect: '+2 Stres setiap kali memainkan kartu teknik belajar', key: 'piranhaSolution' },
   'OH-,OH-,OH-': { name: 'Phosphate-Buffered Saline', positiveEffect: 'Stres tidak bisa melebihi angka 5; pemulihan istirahat +50%', negativeEffect: 'Progres dipotong -30%', key: 'phosphateBufferedSaline' },
-  'Cat,Cat,Cat': { name: 'Ziegler-Natta Polymerization', positiveEffect: '+50% Poin Pemahaman di seluruh matkul; +2 Joy', negativeEffect: 'Biaya seluruh kartu teknik bertambah +1 Energi', key: 'zieglerNattaPolymerization' },
+  'Cat,Cat,Cat': { name: 'Ziegler-Natta Polymerization', positiveEffect: 'Selalu menarik 4 kartu di tangan tiap babak (Hand Size 4); +50% Poin Pemahaman di seluruh matkul; +2 Joy', negativeEffect: 'Biaya seluruh kartu teknik bertambah +1 Energi', key: 'zieglerNattaPolymerization' },
   'H+,H+,OH-': { name: 'Acidic Titration Curve', positiveEffect: '+35% Progres dan diskon -1 Biaya Energi pada babak Pagi & Siang', negativeEffect: '-2 Joy setiap babak Malam', key: 'acidicTitrationCurve' },
   'Cat,H+,H+': { name: 'Fischer Esterification', positiveEffect: 'Surplus progres tugas tuntas menciprat +30% ke seluruh tugas di meja', negativeEffect: '+1 Stres setiap kali splash terpicu', key: 'fischerEsterification' },
   'H+,OH-,OH-': { name: 'Alkaline Buffer Salt', positiveEffect: 'Biaya Energi kartu teknik tidak pernah melebihi 1 Energi (cap 1 E)', negativeEffect: 'Poin pemahaman maksimal tertahan dan dikunci di angka 70 per matkul', key: 'alkalineBufferSalt' },

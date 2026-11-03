@@ -42,6 +42,7 @@ export const getHandSizeForPhase = (
   }
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'hydroxideFlocculation') return 2
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'fractionalCrystallization' && phase === 'Malam') return 0
+  if (characterId === 'CHR-12' && run?.piaActiveReaction === 'zieglerNattaPolymerization') return 4
 
   if (phase === 'Pagi') {
     if (characterId === 'CHR-02') return 2
@@ -147,7 +148,7 @@ export const applyTechniqueToRun = (
         res.progressGain += 10
       }
     } else if (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') {
-      if (run.stats.stress < 8) {
+      if (!run.isLeChatelierExtinguished && run.stats.stress < 8) {
         res.progressGain = Math.round(res.progressGain * 1.15)
         res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.15)
       }
@@ -392,10 +393,6 @@ export const applyTechniqueToRun = (
     effectiveEnergy = clampStat(effectiveEnergy + res.energyCost)
   }
 
-  if (run.characterId === 'CHR-12' && (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') && run.stats.stress < 8) {
-    nextReserve = clampStat(nextReserve + 1)
-  }
-
   let nextDevilStacks = run.devilStacks ?? 0
   if (
     run.characterId === 'CHR-09' &&
@@ -408,6 +405,7 @@ export const applyTechniqueToRun = (
   }
 
   const nextScaleLockActive = run.characterId === 'CHR-11' ? isNindyaScaleLocked(updatedTasks) : run.scaleLockActive
+  const nextLeChatelierExtinguished = run.isLeChatelierExtinguished || (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && finalStress >= 8)
 
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
@@ -433,6 +431,7 @@ export const applyTechniqueToRun = (
       rerollsLeft: (run.rerollsLeft ?? 0) + piaGrignardRerolls,
       devilStacks: nextDevilStacks,
       scaleLockActive: nextScaleLockActive,
+      isLeChatelierExtinguished: nextLeChatelierExtinguished,
       activeTasks: updatedTasks,
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
@@ -642,6 +641,7 @@ export const applyRestToRun = (
       stats: nextRestStats,
       courseUnderstanding: nextUnderstanding,
       activeConditions: restConditions,
+      isLeChatelierExtinguished: run.isLeChatelierExtinguished || (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && finalRestStress >= 8),
       lastRestResult: restResult,
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     },

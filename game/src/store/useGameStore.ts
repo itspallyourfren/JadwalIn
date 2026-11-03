@@ -570,6 +570,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               judgementActiveCycle: nextJudgementActiveCycle,
               isStudioCharrette: expNight.isStudioCharrette,
               isStudioHangover: expNight.isStudioHangover,
+              isLeChatelierExtinguished: expNight.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
               pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
               pendingEventId: rolledEvent ?? nextRun.pendingEventId,
               gameState: nextGameState,
@@ -664,6 +665,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               isTheCourt: expTurn.isTheCourt ?? run.isTheCourt,
               courtVariant: expTurn.courtVariant ?? run.courtVariant,
               courtCards: expTurn.courtCards ?? run.courtCards,
+              isLeChatelierExtinguished: expTurn.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
               pendingTaskArrival: run.pendingTaskArrival, pendingEventId: rolledEvent ?? run.pendingEventId,
             },
           })

@@ -254,6 +254,7 @@ export type ActiveRunState = {
   // --- CHR-12 Pia (Kimia Murni) ---
   piaActiveReaction?: string | null
   piaActiveChapter?: number
+  isLeChatelierExtinguished?: boolean
 
   // --- Critical Emergency Condition Notice ---
   criticalConditionNotice?: {

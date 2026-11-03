@@ -376,6 +376,7 @@ export type GameStoreState = {
     completedRuns: RunSummary[]
   }
   trainingArchive: Record<string, TrainingRunBackup>
+  groupCharacterLocks?: Record<string, CharacterId>
   activeTrainingSession: TrainingSessionState | null
   trainingSessionState?: { isActive: boolean }
   isTutorialMode: boolean

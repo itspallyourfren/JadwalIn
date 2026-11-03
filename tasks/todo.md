@@ -172,6 +172,27 @@
 - [x] 18.4 Sinkronisasi Database Master: Update CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master Excel `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online (`16B_STORY_VN_EXPERT`), dan runtime `game/src/data/storyDialogue.json` & `storyDialogueExpert.json`.
 - [x] 18.5 Engine Regression & Quality Gate: Jalankan `story.test.ts` untuk memverifikasi resolusi deterministik RNG pada semua adegan baru, `tsc -b`, build Vite berhasil 100%, dan seluruh file < 750 baris.
 
+## [Fase 20: Feedback Keputusan Event Kampus & Lencana Terbang (Campus Event Choice Feedback)]
+
+- [ ] 20.1 Pure Engine Feedback Helper (`src/engine/campusEvent.ts`): Implementasikan `getCampusEventFeedback(choice, run)` untuk memfilter delta stat non-zero, menangani efek kondisi khusus (`buff_flow_state`, `buff_woop`), dan memformat teks efek aktif (`✨ Efek [Nama Status] Telah Aktif!`).
+- [ ] 20.2 TDD Engine Test (`src/engine/campusEvent.test.ts`): Tambahkan unit test untuk memastikan akurasi lencana terbang, teks efek aktif, dan pesan interlude.
+- [ ] 20.3 Styling Lencana Efek Aktif & Elevasi Z-Index (`src/components/FloatingNumbersFx.tsx`): Tambahkan konfigurasi badge emerald paper (`#ECFDF5`, `#34D399`, `#065F46`) dengan ikon `<Sparkles />` untuk efek/kondisi aktif, dan set z-index container ke `z-[150]`.
+- [ ] 20.4 Preview Stat & Trigger Eksekusi pada Modal (`src/screens/CampusEventModal.tsx`): Tampilkan pill preview stat pada Opsi A dan B, serta picu `onTriggerFloatingFx` dan `onSetInterludeMessage` saat konfirmasi pilihan kedua.
+- [ ] 20.5 Integrasi Container & Screen (`GameplayModals.tsx` & `GameplayScreen.tsx`): Sambungkan handler antar komponen dan pastikan `GameplayScreen.tsx` tetap di bawah batas 750 baris (~725 baris).
+- [ ] 20.6 Quality Gate & Verification: `npm test` 100% lulus, `npx tsc --noEmit` 0 error, build Vite sukses.
+
+## [Fase 21: Pembatasan 12 Kelompok & Penguncian Karakter Sesi Pelatihan (Training Session Group Lock)]
+
+- [x] 21.1 Pure Engine Code & Rentang Kelompok (1–12): Perbarui `parseTrainingActivationCode` dan `validateTrainingActivationCode` di `src/engine/trainingCode.ts` agar membatasi nomor kelompok hanya 1..12 (`01` s.d. `12`). Tolak kelompok di luar rentang (`00`, `13+`).
+- [x] 21.2 TDD Engine Tests: Tambahkan pengujian di `src/engine/trainingCode.test.ts` untuk validasi batas 1..12, penolakan kode kelompok out-of-range, dan helper lookup karakter terkunci.
+- [x] 21.3 State Management & Persist: Tambahkan state `groupCharacterLocks: Record<string, CharacterId>` dan action `lockGroupCharacter`, `unlockGroupCharacterByFacilitator` di `src/store/useGameStore.ts`.
+- [x] 21.4 Integrasi Auto-Lock Lintas Run & Restore: Hubungkan penguncian karakter ke `restoreRun1Backup` (cross-laptop support) dan `quitToMainMenu` (Run 2 auto-lock).
+- [x] 21.5 UI/UX Layar Karakter (`CharacterSelectScreen.tsx`): Deteksi status kunci kelompok, auto-select karakter terkunci, nonaktifkan 11 karakter lain (badge gembok), sembunyikan tombol 'X' pemutus sesi, serta sediakan modal konfirmasi penguncian dan emergency override fasilitator (tahan 5 detik).
+- [x] 21.6 Quality Gate & Verification: `npm test` 100% lulus (620 tests pass), `npx tsc --noEmit` 0 error, build produksi sukses, dan audit batas file TS/TSX < 750 baris terjaga (706 baris).
+
+
+
+
 
 
 

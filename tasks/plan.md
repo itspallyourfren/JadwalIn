@@ -174,12 +174,54 @@ flowchart TD
 - **16.4 Sinkronisasi Database & Pipeline Ekstraksi:** Pembaruan file CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master workbook `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online, dan ekstraksi otomatis ke runtime JSON `game/src/data/storyDialogue.json`.
 - **16.5 Engine Verification & Vitest Testing:** Penambahan unit test di `game/src/engine/story.test.ts` untuk memverifikasi seluruh 240 Story_Id ter-resolve secara deterministik oleh RNG tanpa fallback kosong.
 
-### Paket 5: Quality Gate & Verification
+### Paket 17: Pembatasan 12 Kelompok & Penguncian Karakter Sesi Pelatihan (Training Session Group Lock)
+
+- **17.1 Pure Engine Code & Rentang Kelompok (1–12):**
+  - Perbarui `src/engine/trainingCode.ts`: Batasi validasi kelompok secara ketat ke 1..12 (`TRAINING_MAX_GROUPS = 12`). Tolak kelompok di luar rentang (`00`, `13+`).
+  - Tambahkan fungsi murni `validateTrainingActivationCode` dengan status error terstruktur (`GROUP_OUT_OF_RANGE`, `INVALID_RUN`, dll.) serta helper `getLockedCharacterForGroup`.
+  - TDD Vitest: Tambahkan suite pengujian di `src/engine/trainingCode.test.ts` untuk memverifikasi batas 1..12 dan penolakan kelompok > 12.
+- **17.2 State Management & Persist (`src/store/useGameStore.ts`):**
+  - Tambahkan state `groupCharacterLocks: Record<string, CharacterId>` (disimpan persisten di `jadwalin-run`).
+  - Tambahkan actions `lockGroupCharacter(groupCode, characterId)` dan `unlockGroupCharacterByFacilitator(groupCode)`.
+  - Integrasikan ke `restoreRun1Backup` agar saat kode backup Run 1 di-restore di laptop berbeda, karakter langsung terkunci otomatis ke kelompok tersebut.
+  - Integrasikan ke `resolveFinalRun` dan `quitToMainMenu` untuk memastikan persiapan Run 2 tetap terkunci pada karakter Run 1.
+- **17.3 UI/UX Layar Pemilihan Karakter (`src/screens/CharacterSelectScreen.tsx`):**
+  - Deteksi status kunci: jika kelompok sudah memiliki `lockedCharId`, otomatis pilih karakter tersebut dan kunci (disable) 11 karakter lain dengan visual gembok & opacity rendah.
+  - Hilangkan tombol 'X' (Clear Session) bagi peserta saat mode pelatihan aktif untuk mencegah bypass ke karakter expert.
+  - Implementasikan konfirmasi 2 langkah: jika belum terkunci, tombol bertuliskan *"KUNCI KARAKTER & MASUK SEMESTER"*, menampilkan modal konfirmasi resmi sebelum penguncian permanen.
+  - Fasilitator emergency override: sediakan jalan keluar aman via long-press (3 detik) atau dialog unlock fasilitator jika terjadi kesalahan pemilihan di awal.
+  - Audit batas baris: pastikan `CharacterSelectScreen.tsx` tetap terjaga < 750 baris dengan mengekstrak modal konfirmasi jika diperlukan.
+- **17.4 Verification & Quality Gate:**
+  - `npx vitest run` 100% pass (termasuk test baru batas kelompok 12 & penguncian karakter).
+  - `npx tsc --noEmit` zero error.
+  - Uji alur end-to-end: Input kode Kelompok 03 -> Kunci Raden -> Run 1 -> Run 2 otomatis terkunci ke Raden.
+
+### Paket 5: Campus Event Feedback & Floating Badges (`SPEC_CAMPUS_EVENT_FEEDBACK`)
+
+- **18.1 Pure Engine Implementation (`src/engine/campusEvent.ts`):**
+  - Implementasi fungsi murni `getCampusEventFeedback(choice: CampusEventChoice, run: ActiveRunState): EventChoiceFeedback`.
+  - Filter delta non-zero untuk Joy, Energi, Stres, Progres, Pemahaman.
+  - Tangani efek kondisi khusus: `buff_flow_state` (0 Stres), `buff_woop` (+1 Stres Tertahan), dan `specialStatus` (`✨ Efek [Nama Status] Telah Aktif!`).
+  - Unit tests di `src/engine/campusEvent.test.ts` untuk memastikan akurasi feedback 100%.
+- **18.2 Badge Styling & Z-Index Optimization (`src/components/FloatingNumbersFx.tsx`):**
+  - Tambahkan kategori lencana `Efek / Kondisi Aktif` dengan palet kertas zamrud (`#ECFDF5`, `#34D399`, `#065F46`) dan ikon `<Sparkles />`.
+  - Naikkan z-index container ke `z-[150]` agar lencana melayang jelas di atas backdrop modal tanpa tertutup.
+- **18.3 Modal Preview & Resolution Feedback (`src/screens/CampusEventModal.tsx`):**
+  - Tampilkan pills ringkasan dampak stat & status pada kartu Opsi A dan Opsi B.
+  - Integrasikan pemicu `onTriggerFloatingFx` dan `onSetInterludeMessage` saat konfirmasi pilihan kedua.
+  - Tambahkan guard state `isResolving` untuk mencegah multi-click spam.
+- **18.4 Container Wiring & Screen Line-Budget Optimization (`src/components/GameplayModals.tsx` & `src/screens/GameplayScreen.tsx`):**
+  - Sambungkan props dari `GameplayScreen` melalui `GameplayModals` ke `CampusEventModal`.
+  - Audit dan rapikan `GameplayScreen.tsx` agar tetap berada di bawah batas 750 baris (~725 baris).
+
+### Paket 6: Quality Gate & Verification
 
 - `npx tsc --noEmit` bersih tanpa kompromi.
 - Semua file kode TypeScript/TSX di bawah batas 750 baris.
 - Seluruh test suite engine Vitest lulus 100%.
 - Save/load ironman terverifikasi mulus saat reload browser.
+
+
 
 
 

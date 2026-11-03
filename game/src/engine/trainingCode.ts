@@ -11,30 +11,99 @@ import type {
 } from '../data/types'
 import { clampStat } from './formula'
 
+export const TRAINING_MIN_GROUPS = 1
+export const TRAINING_MAX_GROUPS = 12
+
 /**
- * Parses and validates facilitator session code `JI-<KEL>-<RUN>`.
- * Accepts flexible group numbers 1..99 (normalized to 2-digit '01'..'99') and run 1 or 2 (including 01, 02, R1, R2).
- * Examples: "JI-03-1", "JI-03-01", "ji-3-2", "JI_12_R1", "JI 05 02".
+ * Pemetaan rekomendasi fasilitator untuk 12 kelompok pelatihan:
+ * 6 Karakter Reguler didistribusikan merata ke 12 kelompok (2 kelompok per karakter)
+ * untuk memfasilitasi perbandingan sejawat (peer comparison) saat debriefing MAPS-15.
  */
-export const parseTrainingActivationCode = (rawInput: string): TrainingSessionState | null => {
+export const RECOMMENDED_GROUP_CHARACTERS: Record<string, CharacterId> = {
+  '01': 'CHR-01', // Raden (Perfectionist Overthinker)
+  '02': 'CHR-02', // Nirmala (Overcommitted Organization)
+  '03': 'CHR-03', // Celyn (Hesitant Anxious)
+  '04': 'CHR-04', // Fabian (Impulsive Deadliner)
+  '05': 'CHR-05', // Divan (Strategic Minimalist)
+  '06': 'CHR-06', // Sheva (Deep Architect)
+  '07': 'CHR-01', // Raden
+  '08': 'CHR-02', // Nirmala
+  '09': 'CHR-03', // Celyn
+  '10': 'CHR-04', // Fabian
+  '11': 'CHR-05', // Divan
+  '12': 'CHR-06', // Sheva
+}
+
+export type TrainingCodeValidation =
+  | { valid: true; session: TrainingSessionState }
+  | { valid: false; reason: 'EMPTY' | 'MALFORMED' | 'OUT_OF_RANGE' | 'INVALID_RUN' }
+
+/**
+ * Validasi mendalam kode sesi pelatihan dengan feedback terstruktur.
+ * Membatasi nomor kelompok pelatihan tepat 1 s.d. 12 (format 01 s.d. 12).
+ */
+export const validateTrainingActivationCode = (rawInput: string): TrainingCodeValidation => {
   const cleaned = rawInput.trim().toUpperCase()
-  if (!cleaned) return null
+  if (!cleaned) return { valid: false, reason: 'EMPTY' }
+
+  // Cek apakah format diawali JI dengan angka kelompok
+  const prefixMatch = cleaned.match(/^JI[\s\-_:]*(\d{1,3})/i)
+  if (prefixMatch) {
+    const rawNum = parseInt(prefixMatch[1], 10)
+    if (rawNum < TRAINING_MIN_GROUPS || rawNum > TRAINING_MAX_GROUPS) {
+      return { valid: false, reason: 'OUT_OF_RANGE' }
+    }
+  }
 
   const match = cleaned.match(/^JI[\s\-_:]*(\d{1,2})[\s\-_:]*(?:R|RUN)?0*([12])$/)
-  if (!match) return null
+  if (!match) {
+    return { valid: false, reason: 'MALFORMED' }
+  }
 
   const groupNum = parseInt(match[1], 10)
-  if (isNaN(groupNum) || groupNum < 1 || groupNum > 99) return null
+  if (isNaN(groupNum) || groupNum < TRAINING_MIN_GROUPS || groupNum > TRAINING_MAX_GROUPS) {
+    return { valid: false, reason: 'OUT_OF_RANGE' }
+  }
 
   const groupCode = groupNum < 10 ? `0${groupNum}` : `${groupNum}`
   const runNumber = (match[2] === '2' ? 2 : 1) as 1 | 2
-  const canonicalCode = `JI-${groupCode}-${runNumber}`
 
   return {
-    code: canonicalCode,
-    groupCode,
-    runNumber,
+    valid: true,
+    session: {
+      code: `JI-${groupCode}-${runNumber}`,
+      groupCode,
+      runNumber,
+    },
   }
+}
+
+/**
+ * Helper murni untuk mendapatkan ID karakter yang terkunci untuk kelompok tertentu.
+ * Mengutamakan groupLocks aktif, lalu fallback ke riwayat trainingArchive.
+ */
+export const getLockedCharacterForGroup = (
+  groupCode: string,
+  groupLocks?: Record<string, CharacterId> | null,
+  archive?: Record<string, TrainingRunBackup> | null
+): CharacterId | null => {
+  if (groupLocks && groupLocks[groupCode]) {
+    return groupLocks[groupCode]
+  }
+  if (archive && archive[groupCode]?.characterId) {
+    return archive[groupCode].characterId
+  }
+  return null
+}
+
+/**
+ * Parses and validates facilitator session code `JI-<KEL>-<RUN>`.
+ * Strictly accepts group numbers 1..12 (normalized to 2-digit '01'..'12') and run 1 or 2 (including 01, 02, R1, R2).
+ * Examples: "JI-03-1", "JI-03-01", "ji-3-2", "JI_12_R1", "JI 08 02".
+ */
+export const parseTrainingActivationCode = (rawInput: string): TrainingSessionState | null => {
+  const res = validateTrainingActivationCode(rawInput)
+  return res.valid ? res.session : null
 }
 
 const computeChecksum = (payload: string): string => {

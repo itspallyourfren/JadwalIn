@@ -70,6 +70,8 @@ export type GameActions = {
   startStoryAction: (storyId: string) => void
   dismissStoryAction: () => void
   setActiveTrainingSession: (session: TrainingSessionState | null) => void
+  lockGroupCharacter: (groupCode: string, characterId: CharacterId) => void
+  unlockGroupCharacterByFacilitator: (groupCode: string) => void
   saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
   restoreRun1Backup: (backup: TrainingRunBackup) => void
 } & ExpertActions
@@ -80,6 +82,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       currentRun: null,
       archive: { unlockedEndings: [], completedRuns: [] },
       trainingArchive: {},
+      groupCharacterLocks: {},
       activeTrainingSession: null,
       trainingSessionState: { isActive: false },
       isTutorialMode: false,
@@ -755,6 +758,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
+        const nextGroupLocks = { ...(stateTree.groupCharacterLocks ?? {}) }
+        if (run.trainingSession?.groupCode) {
+          nextGroupLocks[run.trainingSession.groupCode] = run.characterId
+        }
+
         set({
           currentRun: {
             ...run, activeTasks: gradedTasks, finalEndingId: endingId, finalGpa: gpa, finalScore, courseGrades,
@@ -765,11 +773,31 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             completedRuns: [summary, ...stateTree.archive.completedRuns],
           },
           trainingArchive: nextTrainingArchive,
+          groupCharacterLocks: nextGroupLocks,
         })
       },
 
       setActiveTrainingSession: (session) =>
         set({ activeTrainingSession: session, trainingSessionState: { isActive: Boolean(session) } }),
+
+      lockGroupCharacter: (groupCode, characterId) => {
+        const cleanCode = groupCode.trim().padStart(2, '0')
+        set((s) => ({
+          groupCharacterLocks: {
+            ...(s.groupCharacterLocks ?? {}),
+            [cleanCode]: characterId,
+          },
+        }))
+      },
+
+      unlockGroupCharacterByFacilitator: (groupCode) => {
+        const cleanCode = groupCode.trim().padStart(2, '0')
+        set((s) => {
+          const nextLocks = { ...(s.groupCharacterLocks ?? {}) }
+          delete nextLocks[cleanCode]
+          return { groupCharacterLocks: nextLocks }
+        })
+      },
 
       saveRunCommitmentPlan: (groupCode, plan) => {
         const stateTree = get()
@@ -802,7 +830,10 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       restoreRun1Backup: (backup) => {
         const stateTree = get()
-        set({ trainingArchive: { ...(stateTree.trainingArchive ?? {}), [backup.groupCode]: backup } })
+        set({
+          trainingArchive: { ...(stateTree.trainingArchive ?? {}), [backup.groupCode]: backup },
+          groupCharacterLocks: { ...(stateTree.groupCharacterLocks ?? {}), [backup.groupCode]: backup.characterId },
+        })
       },
 
       startStoryAction: (storyId: string) => {
@@ -838,7 +869,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       },
 
       abandonCurrentRun: () => set({ currentRun: null }),
-      clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] }, trainingArchive: {} }),
+      clearArchive: () =>
+        set({
+          archive: { unlockedEndings: [], completedRuns: [] },
+          trainingArchive: {},
+          groupCharacterLocks: {},
+        }),
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),
       quitTutorialRun: () => set(finishTutorialState(get())),
@@ -852,6 +888,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           currentRun: s.currentRun ?? null,
           archive: s.archive ?? { unlockedEndings: [], completedRuns: [] },
           trainingArchive: s.trainingArchive ?? {},
+          groupCharacterLocks: s.groupCharacterLocks ?? {},
           activeTrainingSession: s.activeTrainingSession ?? null,
         }
       },
@@ -859,6 +896,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         currentRun: state.isTutorialMode ? state.backupRun : state.currentRun,
         archive: state.archive,
         trainingArchive: state.trainingArchive,
+        groupCharacterLocks: state.groupCharacterLocks ?? {},
         activeTrainingSession: state.activeTrainingSession,
       }),
     }

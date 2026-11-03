@@ -305,4 +305,72 @@ describe('Story Engine Tests', () => {
       expect(getPlayableCharacterIdFromName(undefined)).toBeNull()
     })
   })
+
+  describe('Expert Characters (CHR-07..12) 240 Scenes & Replayability Matrix', () => {
+    const EXPERT_CHARS: CharacterId[] = ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12']
+
+    it('resolves exactly 2 prologue variants (A and B) for each expert character', () => {
+      for (const charId of EXPERT_CHARS) {
+        const charNum = charId.replace('CHR-', '')
+        const sidA = resolvePrologueStoryId(charId, () => 0.0)
+        const sidB = resolvePrologueStoryId(charId, () => 0.99)
+
+        expect(sidA).toBe(`STR_PRO_${charNum}_A`)
+        expect(sidB).toBe(`STR_PRO_${charNum}_B`)
+        expect(getStorySceneLines(sidA).length).toBeGreaterThanOrEqual(3)
+        expect(getStorySceneLines(sidB).length).toBeGreaterThanOrEqual(3)
+      }
+    })
+
+    it('resolves 18 transition scenes (3 chapters x 3 conditions x 2 variants A/B) for each expert character', () => {
+      const conditions: Array<{ name: 'Produktif' | 'Stabil' | 'Kewalahan'; stats: { energy: number; joy: number; stress: number }; burden: number }> = [
+        { name: 'Produktif', stats: { energy: 8, joy: 5, stress: 3 }, burden: 2 },
+        { name: 'Stabil', stats: { energy: 5, joy: 5, stress: 5 }, burden: 2 },
+        { name: 'Kewalahan', stats: { energy: 2, joy: 2, stress: 9 }, burden: 7 },
+      ]
+
+      for (const charId of EXPERT_CHARS) {
+        for (let ch = 1; ch <= 3; ch++) {
+          for (const cond of conditions) {
+            const sidA = resolveChapterTransitionStoryId(charId, ch, cond.stats, cond.burden, () => 0.0)
+            const sidB = resolveChapterTransitionStoryId(charId, ch, cond.stats, cond.burden, () => 0.99)
+
+            expect(sidA).not.toBe(sidB)
+            expect(sidA.endsWith('_A')).toBe(true)
+            expect(sidB.endsWith('_B')).toBe(true)
+
+            const linesA = getStorySceneLines(sidA)
+            const linesB = getStorySceneLines(sidB)
+            expect(linesA.length).toBeGreaterThanOrEqual(2)
+            expect(linesB.length).toBeGreaterThanOrEqual(2)
+            expect(linesA[0].Character_Id).toBe(charId)
+            expect(linesB[0].Character_Id).toBe(charId)
+          }
+        }
+      }
+    })
+
+    it('resolves 20 epilogue scenes (10 endings x 2 variants A/B) for each expert character', () => {
+      for (const charId of EXPERT_CHARS) {
+        for (let i = 1; i <= 10; i++) {
+          const endingId = `END_${String(i).padStart(2, '0')}`
+          const sidA = resolveEndingEpilogueStoryId(charId, endingId, () => 0.0)
+          const sidB = resolveEndingEpilogueStoryId(charId, endingId, () => 0.99)
+
+          expect(sidA).not.toBe(sidB)
+          expect(sidA.endsWith('_A')).toBe(true)
+          expect(sidB.endsWith('_B')).toBe(true)
+
+          const linesA = getStorySceneLines(sidA)
+          const linesB = getStorySceneLines(sidB)
+          expect(linesA.length).toBeGreaterThanOrEqual(2)
+          expect(linesB.length).toBeGreaterThanOrEqual(2)
+          expect(linesA[0].Character_Id).toBe(charId)
+          expect(linesB[0].Character_Id).toBe(charId)
+          expect(linesA[0].Kondisi_Pemicu).toBe(endingId)
+          expect(linesB[0].Kondisi_Pemicu).toBe(endingId)
+        }
+      }
+    })
+  })
 })

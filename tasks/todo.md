@@ -167,10 +167,10 @@
 ## [Fase 18: Narrative Expansion 6 Karakter Expert (240 Adegan Multi-Varian)]
 
 - [x] 18.1 Desain Arsitektur Sistem Naratif & Matriks Cerita: Buat `docs/SPEC_NARRATIVE_EXPANSION_EXPERT_CHARACTERS.md` memuat skema database, konvensi ID `Story_Id`, dan pemetaan 240 adegan (Prologue A/B, Transisi Ch 1-3 kondisi Produktif/Stabil/Kewalahan A/B, Epilog END_01 s.d. END_10 A/B).
-- [ ] 18.2 Penulisan Dialog Batch 1 (Prologue & Transisi Chapter CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog Prologue A/B dan Transisi Chapter A/B (Produktif, Stabil, Kewalahan) untuk Bhumi, Mahika, Rendra, Rasheed, Nindya, Pia.
-- [ ] 18.3 Penulisan Dialog Batch 2 (Ending Epilogues END_01 s.d. END_10 CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog epilog kelulusan dan kegagalan personal masing-masing karakter dengan 2 varian dialog (A dan B).
-- [ ] 18.4 Sinkronisasi Database Master: Update CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master Excel `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online, dan ekstraksi runtime `game/src/data/storyDialogue.json`.
-- [ ] 18.5 Engine Regression & Quality Gate: Jalankan `story.test.ts` untuk memverifikasi resolusi deterministik RNG pada semua adegan baru, `tsc -b`, dan audit batasan arsitektur.
+- [x] 18.2 Penulisan Dialog Batch 1 (Prologue & Transisi Chapter CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog Prologue A/B dan Transisi Chapter A/B (Produktif, Stabil, Kewalahan) untuk Bhumi, Mahika, Rendra, Rasheed, Nindya, Pia.
+- [x] 18.3 Penulisan Dialog Batch 2 (Ending Epilogues END_01 s.d. END_10 CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog epilog kelulusan dan kegagalan personal masing-masing karakter dengan 2 varian dialog (A dan B).
+- [x] 18.4 Sinkronisasi Database Master: Update CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master Excel `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online (`16B_STORY_VN_EXPERT`), dan runtime `game/src/data/storyDialogue.json` & `storyDialogueExpert.json`.
+- [x] 18.5 Engine Regression & Quality Gate: Jalankan `story.test.ts` untuk memverifikasi resolusi deterministik RNG pada semua adegan baru, `tsc -b`, build Vite berhasil 100%, dan seluruh file < 750 baris.
 
 
 

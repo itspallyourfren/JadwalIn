@@ -4,7 +4,11 @@ import type { TrainingRunBackup } from '../data/types'
 import {
   decodeRun1BackupCode,
   encodeRun1BackupCode,
+  getLockedCharacterForGroup,
   parseTrainingActivationCode,
+  RECOMMENDED_GROUP_CHARACTERS,
+  TRAINING_MAX_GROUPS,
+  validateTrainingActivationCode,
 } from './trainingCode'
 
 describe('trainingCode engine', () => {
@@ -51,14 +55,74 @@ describe('trainingCode engine', () => {
     })
   })
 
-  it('rejects empty, malformed, out-of-range group, or invalid run numbers', () => {
+  it('strictly rejects groups outside 1..12 and malformed inputs', () => {
     expect(parseTrainingActivationCode('')).toBeNull()
     expect(parseTrainingActivationCode('   ')).toBeNull()
     expect(parseTrainingActivationCode('JI-00-1')).toBeNull()
+    expect(parseTrainingActivationCode('JI-13-1')).toBeNull()
+    expect(parseTrainingActivationCode('JI-99-1')).toBeNull()
     expect(parseTrainingActivationCode('JI-03-3')).toBeNull()
     expect(parseTrainingActivationCode('JI-03-0')).toBeNull()
     expect(parseTrainingActivationCode('KEL-03-1')).toBeNull()
     expect(parseTrainingActivationCode('JI-ABC-1')).toBeNull()
+
+    expect(validateTrainingActivationCode('JI-13-1')).toEqual({ valid: false, reason: 'OUT_OF_RANGE' })
+    expect(validateTrainingActivationCode('JI-99-2')).toEqual({ valid: false, reason: 'OUT_OF_RANGE' })
+    expect(validateTrainingActivationCode('JI-00-1')).toEqual({ valid: false, reason: 'OUT_OF_RANGE' })
+    expect(validateTrainingActivationCode('JI-12-1')).toEqual({
+      valid: true,
+      session: { code: 'JI-12-1', groupCode: '12', runNumber: 1 },
+    })
+  })
+
+  it('maps recommended characters for all 12 groups across the 6 regular characters', () => {
+    expect(TRAINING_MAX_GROUPS).toBe(12)
+    expect(Object.keys(RECOMMENDED_GROUP_CHARACTERS)).toHaveLength(12)
+    // Verify 2 groups per character
+    const charCounts: Record<string, number> = {}
+    for (const charId of Object.values(RECOMMENDED_GROUP_CHARACTERS)) {
+      charCounts[charId] = (charCounts[charId] || 0) + 1
+    }
+    expect(charCounts['CHR-01']).toBe(2)
+    expect(charCounts['CHR-02']).toBe(2)
+    expect(charCounts['CHR-03']).toBe(2)
+    expect(charCounts['CHR-04']).toBe(2)
+    expect(charCounts['CHR-05']).toBe(2)
+    expect(charCounts['CHR-06']).toBe(2)
+  })
+
+  it('correctly retrieves locked character from groupLocks or trainingArchive', () => {
+    expect(getLockedCharacterForGroup('03', { '03': 'CHR-04' }, null)).toBe('CHR-04')
+    expect(
+      getLockedCharacterForGroup('05', {}, {
+        '05': {
+          groupCode: '05',
+          characterId: 'CHR-02',
+          endingId: 'END_01',
+          finalGpa: 3.5,
+          finalScore: 3000,
+          finalStress: 4,
+          completedTasksCount: 5,
+          initiationScore: 60,
+          timeScore: 70,
+          focusScore: 80,
+          overallScore: 70,
+          archetypeShortCode: 'STRATEGIC',
+          indicators: {
+            startPosition: 0.5,
+            lateStartRate: 0.2,
+            neverStartedRate: 0,
+            deadlineClustering: 0.2,
+            missedRate: 0,
+            overloadNightRate: 0,
+            switchRate: 0.1,
+            abandonRate: 0,
+            distractionRate: 0.2,
+          },
+        },
+      })
+    ).toBe('CHR-02')
+    expect(getLockedCharacterForGroup('08', {}, {})).toBeNull()
   })
 
   it('round-trips TrainingRunBackup with commitment plan and checksum verification', () => {

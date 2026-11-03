@@ -3,56 +3,35 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, CheckCircle2, XCircle, CloudUpload, RefreshCw } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { getCardAsset } from '../data/assetMap';
-import {
-  buildResearchPayload,
-  sendResearchDataToWebhook,
-} from '../engine/researchSync';
+import { buildResearchPayload, sendResearchDataToWebhook } from '../engine/researchSync';
 import teknikJson from '../data/teknik.json';
 import type {
-  ActiveRunState,
-  Maps15DimensionKey,
-  Maps15Evaluation,
-  RunCommitmentPlan,
-  TechniqueData,
-  TechniqueId,
-  TrainingRunBackup,
+  ActiveRunState, Maps15DimensionKey, Maps15Evaluation, RunCommitmentPlan, TechniqueData, TechniqueId, TrainingRunBackup,
 } from '../data/types';
 import { decodeRun1BackupCode, encodeRun1BackupCode } from '../engine/trainingCode';
 import { useGameStore } from '../store/useGameStore';
 
 const IF_OPTIONS: Record<Maps15DimensionKey, string[]> = {
   initiation: [
-    'Tugas baru diterima dari dosen',
-    'Ada tugas yang masih 0% saat pagi hari',
-    'Merasa ragu atau berat memulai tugas besar',
+    'Tugas baru diterima dari dosen', 'Ada tugas yang masih 0% saat pagi hari', 'Merasa ragu atau berat memulai tugas besar',
   ],
   timeManagement: [
-    'Beban pikiran mendekati batas aman (>= 6)',
-    'Memasuki babak Malam dengan lebih dari 2 tugas di meja',
-    'Tenggat waktu tugas tersisa kurang dari 6 babak',
+    'Beban pikiran mendekati batas aman (>= 6)', 'Memasuki babak Malam dengan lebih dari 2 tugas di meja', 'Tenggat waktu tugas tersisa kurang dari 6 babak',
   ],
   focusPersistence: [
-    'Muncul ajakan nongkrong atau dilema kampus mendadak',
-    'Tergoda berpindah ke tugas lain sebelum tugas saat ini beres',
-    'Stres naik tinggi saat mengerjakan tugas beruntun',
+    'Muncul ajakan nongkrong atau dilema kampus mendadak', 'Tergoda berpindah ke tugas lain sebelum tugas saat ini beres', 'Stres naik tinggi saat mengerjakan tugas beruntun',
   ],
 };
 
 const THEN_OPTIONS: Record<Maps15DimensionKey, string[]> = {
   initiation: [
-    'Langsung kerjakan minimal 1 babak di hari yang sama',
-    'Gunakan kartu pemicu langkah pertama (5-Second / 10-Minute Rule)',
-    'Taruh di meja dan cicil bagian paling mudah dulu',
+    'Langsung kerjakan minimal 1 babak di hari yang sama', 'Gunakan kartu pemicu langkah pertama (5-Second / 10-Minute Rule)', 'Taruh di meja dan cicil bagian paling mudah dulu',
   ],
   timeManagement: [
-    'Pecah tugas dengan Task Chunking atau susun prioritas',
-    'Ambil Istirahat Sejenak sebelum lanjut ke babak Malam',
-    'Kumpulkan tugas yang sudah 100% sebelum mengambil tugas baru',
+    'Pecah tugas dengan Task Chunking atau susun prioritas', 'Ambil Istirahat Sejenak sebelum lanjut ke babak Malam', 'Kumpulkan tugas yang sudah 100% sebelum mengambil tugas baru',
   ],
   focusPersistence: [
-    'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan',
-    'Tuntaskan satu tugas di meja sampai selesai baru ganti target',
-    'Jaga ritme dengan Pomodoro agar progres stabil tanpa pindah fokus',
+    'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan', 'Tuntaskan satu tugas di meja sampai selesai baru ganti target', 'Jaga ritme dengan Pomodoro agar progres stabil tanpa pindah fokus',
   ],
 };
 

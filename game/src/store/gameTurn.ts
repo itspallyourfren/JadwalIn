@@ -61,14 +61,16 @@ export const applyTechniqueToRun = (
   if (!tek) return { nextRun: run, skipNextPhase: false }
 
   const rng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 3)
-  const res = calculateTechniqueEffect(run, techniqueId, targetTaskId, rng)
-  if (isFreeEnergy) {
-    res.energyCost = 0
-  }
+  const effectiveTargetTaskId =
+    run.characterId === 'CHR-10'
+      ? (run.pinnedTaskIds?.[0] ?? null)
+      : (targetTaskId && targetTaskId === run.aiSlotTaskId ? run.pinnedTaskIds?.[0] ?? null : targetTaskId)
+  const res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
+  if (isFreeEnergy) res.energyCost = 0
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  const targetTask = techniqueId === 'TEK_24' && taTask
-    ? taTask
-    : run.activeTasks.find((t) => t.id === targetTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
+  const targetTask = techniqueId === 'TEK_24' && taTask ? taTask
+    : run.activeTasks.find((t) => t.id === effectiveTargetTaskId && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId)) ??
+      (run.characterId === 'CHR-10' ? (run.pinnedTaskIds?.[0] ? run.activeTasks.find((t) => t.id === run.pinnedTaskIds?.[0]) : undefined) : run.activeTasks.find((t) => t.status === 'ACTIVE'))
 
   // --- Expert Character Technique Adjustments ---
   if (run.characterId === 'CHR-08') {
@@ -165,9 +167,13 @@ export const applyTechniqueToRun = (
   } else {
     updatedTasks = run.activeTasks.map((t) => {
       if (t.id === targetTask?.id) {
-        const newProg = res.targetCompletedInstant
+        let newProg = res.targetCompletedInstant
           ? Math.max(t.targetProgress, t.progress + res.progressGain)
           : t.progress + res.progressGain
+        // Nindya (CHR-11): Tugas studio non-kecil tertahan di 70% sampai disetujui ACC Dosen
+        if (run.characterId === 'CHR-11' && t.scale !== 'Kecil' && !t.isAccApproved) {
+          newProg = Math.min(Math.floor(t.targetProgress * 0.70), newProg)
+        }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir') {
           const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
@@ -250,29 +256,14 @@ export const applyTechniqueToRun = (
       const cur = nextUnderstanding[fRes.course] ?? 0
       nextUnderstanding[fRes.course] = Math.min(UNDERSTANDING_CAP, cur + fRes.amount)
     } else if (fRes.type === 'PROGRESS') {
-      updatedTasks = updatedTasks.map((t) => {
-        if (t.id === fRes.taskId) {
-          return { ...t, progress: t.progress + fRes.amount }
-        }
-        return t
-      })
+      updatedTasks = updatedTasks.map((t) => (t.id === fRes.taskId ? { ...t, progress: t.progress + fRes.amount } : t))
     } else if (fRes.type === 'JOKI') {
       fabianJokiTriggered = true
       nextUnderstanding[fRes.course] = Math.max(nextUnderstanding[fRes.course] ?? 0, 100)
-      updatedTasks = updatedTasks.map((t) => {
-        if (t.id === fRes.taskId) {
-          return {
-            ...t,
-            progress: t.targetProgress,
-            status: 'COMPLETED' as const,
-            submittedProgress: t.targetProgress,
-            submittedUnderstanding: 100,
-            finalGrade: 'A-' as const,
-            isSubmittedInvalid: false,
-          }
-        }
-        return t
-      })
+      updatedTasks = updatedTasks.map((t) => (t.id === fRes.taskId ? {
+        ...t, progress: t.targetProgress, status: 'COMPLETED' as const,
+        submittedProgress: t.targetProgress, submittedUnderstanding: 100, finalGrade: 'A-' as const, isSubmittedInvalid: false,
+      } : t))
     }
   }
 
@@ -446,7 +437,9 @@ export const applyTechniqueToRun = (
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
-      selectedTaskId: res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId,
+      selectedTaskId: run.characterId === 'CHR-10'
+        ? (nextPinnedIds[0] ?? null)
+        : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
       hand: (() => {
         if (options?.skipHandRemoval) return run.hand
         const nextHand = [...run.hand]
@@ -722,7 +715,7 @@ export const evaluatePhaseConditions = (
   // Chronic Burnout: Peringatan jika stres mencapai 10
   if (stats.stress >= 10) {
     const idx = result.findIndex((c) => c.key === 'chronicBurnout')
-    const cond = { key: 'chronicBurnout', name: 'Burnout Kronis (Stres 10: DO jika 3 babak)', durationTurns: 1 }
+    const cond = { key: 'chronicBurnout' as const, name: 'Burnout Kronis (Stres 10: DO jika 3 babak)', durationTurns: 1 }
     if (idx >= 0) result[idx] = cond; else result.push(cond)
   } else {
     result = result.filter((c) => c.key !== 'chronicBurnout')
@@ -732,16 +725,13 @@ export const evaluatePhaseConditions = (
   if (courseUnderstanding && Object.values(courseUnderstanding).some((v) => v >= 101)) {
     const isMax = Object.values(courseUnderstanding).some((v) => v >= 120)
     const idx = result.findIndex((c) => c.key === 'overCapMastery')
-    const cond = { key: 'overCapMastery', name: isMax ? 'Mastery Sempurna (Fix Nilai A)' : 'Over-Cap Mastery (Range A-/A)', durationTurns: -1 }
+    const cond = { key: 'overCapMastery' as const, name: isMax ? 'Mastery Sempurna (Fix Nilai A)' : 'Over-Cap Mastery (Range A-/A)', durationTurns: -1 }
     if (idx >= 0) result[idx] = cond; else result.push(cond)
   } else {
     result = result.filter((c) => c.key !== 'overCapMastery')
   }
 
-  // Le Chatelier Equilibrium: Padam jika Stres >= 8
-  if (stats.stress >= 8) {
-    result = result.filter((c) => c.key !== 'leChatelierEquilibrium')
-  }
+  if (stats.stress >= 8) result = result.filter((c) => c.key !== 'leChatelierEquilibrium')
 
   return result
 }

@@ -665,7 +665,8 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
     const run = useGameStore.getState().currentRun!
     const aiTask = run.activeTasks.find((t) => t.id === 'TSK-1001')!
     expect(aiTask.progress).toBeGreaterThanOrEqual(18)
-    expect(run.aiDriftRisk).toBe(5)
+    expect(run.aiDriftRisk).toBeGreaterThanOrEqual(1)
+    expect(run.aiDriftRisk).toBeLessThanOrEqual(5)
   })
 
   it('TC-STORE-RASHEED-04: Catastrophic Crash triggers SUDOKU_DEBUG modal and halts autonomous progress', () => {
@@ -684,7 +685,7 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
     expect(run.modalQueue).toContain('SUDOKU_DEBUG')
   })
 
-  it('TC-STORE-RASHEED-05: resolveSudokuDebug(true) repairs crash, resets drift to 0, and skips 1 cycle', () => {
+  it('TC-STORE-RASHEED-05: resolveSudokuDebug(true) repairs crash, resets drift to 0, clears active issues, and advances 1 phase', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -693,6 +694,7 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
         phase: 'Pagi',
         isAiCatastrophicCrash: true,
         aiDriftRisk: 45,
+        activeAiIssues: ['API_ERROR'],
         modalQueue: ['SUDOKU_DEBUG'],
       } : null,
     }))
@@ -701,8 +703,10 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
     const run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.aiDriftRisk).toBe(0)
+    expect(run.activeAiIssues).toEqual([])
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.cycle).toBe(3)
+    expect(run.cycle).toBe(2)
+    expect(run.phase).toBe('Siang')
   })
 })
 

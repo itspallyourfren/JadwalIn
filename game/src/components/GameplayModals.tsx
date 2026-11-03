@@ -7,6 +7,7 @@ import { DeckThinningModal } from '../screens/DeckThinningModal'
 import { PauseMenu } from '../screens/PauseMenu'
 import { ActionLogModal } from './ActionLogModal'
 import { DeckViewerModal, type TabType } from './DeckViewerModal'
+import type { FloatingItem } from './FloatingNumbersFx'
 import { PinReplaceModal } from './PinReplaceModal'
 import { TaskArrivalModal } from './TaskArrivalModal'
 import { TaskTargetSelectorModal } from './TaskTargetSelectorModal'
@@ -47,6 +48,8 @@ type GameplayModalsProps = {
   turnInTaskTarget?: TaskRunState | null
   onCloseTurnIn?: () => void
   onConfirmTurnIn?: (id: TaskId) => void
+  onTriggerFloatingFx?: (items: Omit<FloatingItem, 'id' | 'batchId'>[]) => void
+  onSetInterludeMessage?: (msg: string | null) => void
 }
 
 export const GameplayModals: React.FC<GameplayModalsProps> = ({
@@ -75,6 +78,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   turnInTaskTarget = null,
   onCloseTurnIn,
   onConfirmTurnIn,
+  onTriggerFloatingFx,
+  onSetInterludeMessage,
 }) => {
   const [dismissedReadyTaskIds, setDismissedReadyTaskIds] = useState<TaskId[]>([])
   const isCelyn = run.characterId === 'CHR-03'
@@ -138,6 +143,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
             currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT', decisionStartedAt: Date.now() } : null,
           }))
         }
+        onTriggerFloatingFx={onTriggerFloatingFx}
+        onSetInterludeMessage={onSetInterludeMessage}
       />
       <RestOutcomeModal
         result={run.lastRestResult ?? null}

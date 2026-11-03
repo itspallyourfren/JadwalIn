@@ -135,7 +135,7 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
 
       // Slot 2 (AI):
       expect(html).toContain('Pipeline Preprocessing Dataset Citra [AI]')
-      expect(html).toContain('SLOT 2 · AI CO-PILOT (+8~15 PROG/BABAK)')
+      expect(html).toContain('SLOT 2 · AI CO-PILOT (AKTIF)')
       expect(html).toContain('BOT RUNNING')
       expect(html).toContain('DRIFT: 35%')
 

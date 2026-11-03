@@ -154,6 +154,17 @@ describe('deck engine', () => {
     expect(resMalam.hand).toContain('TEK_07')
   })
 
+  it('drawHand falls back to drawing phase-ineligible cards when not enough eligible cards exist to satisfy hand count', () => {
+    // 2 Bebas cards and 4 Malam cards. In Pagi, requesting 3 cards must return 3 cards (never starved to 2).
+    const drawPile: TechniqueId[] = ['TEK_07', 'TEK_17', 'TEK_28', 'TEK_01', 'TEK_02', 'TEK_24']
+    const res = drawHand(drawPile, [], 3, rng, 'Pagi')
+    expect(res.hand.length).toBe(3)
+    expect(res.hand).toContain('TEK_01')
+    expect(res.hand).toContain('TEK_02')
+    const thirdCard = res.hand.find((id) => id !== 'TEK_01' && id !== 'TEK_02')
+    expect(['TEK_07', 'TEK_17', 'TEK_28', 'TEK_24']).toContain(thirdCard)
+  })
+
   it('isTechniquePlayable evaluates energy, phase, task requirements, and allowedCardId', () => {
     // TEK_01: energy -2, Bebas
     const tek01 = { id: 'TEK_01' as TechniqueId, name: 'Feynman', timeRequirement: 'Bebas' as const, energy: -2, rarity: 'Tinggi' as const, understanding: 4, progress: 12, joy: 0, stress: 1, specialEffect: '', description: '' }

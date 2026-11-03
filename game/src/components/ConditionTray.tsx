@@ -5,6 +5,7 @@ import {
   Flame,
   Sun,
   Moon,
+  Clock,
   Snowflake,
   Brain,
   Sparkles,
@@ -16,6 +17,8 @@ import {
   FlaskConical,
   type LucideIcon,
 } from 'lucide-react';
+import { soundManager } from '../components/AudioPlayer';
+import { useGameStore } from '../store/useGameStore';
 import type { ActiveRunState, ConditionState } from '../data/types';
 import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
@@ -215,6 +218,20 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   }
 
   if (characterId === 'CHR-02') {
+    if (run?.phase === 'Pagi') {
+      items.push({
+        key: 'nirmala_morning_sluggish',
+        name: 'Lesu Pagi',
+        turns: 0,
+        meta: {
+          title: 'Lesu Pagi (Nocturnal Muse)',
+          desc: 'Pasif Karakter: Di babak Pagi, pilihan kartu berkurang 1 (hanya 2 kartu) dan pemulihan energi istirahat terpotong 50%.',
+          type: 'DEBUFF' as const,
+          icon: Clock,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
     items.push({
       key: 'night_surge',
       name: 'Night Surge',
@@ -450,6 +467,22 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const driftRiskPct = Math.round(run?.aiDriftRisk ?? 0);
     const hasAiTask = Boolean(run?.aiSlotTaskId);
 
+    // Pasif Bawaan: Riset Kognitif AI Otonom (+8~20 Pemahaman tiap babak)
+    items.push({
+      key: 'rasheed_ai_pretraining',
+      name: 'Riset AI Otonom',
+      turns: hasAiTask ? 20 : 15,
+      meta: {
+        title: 'Riset Kognitif AI (Pasif Bawaan)',
+        desc: hasAiTask
+          ? 'Asisten AI aktif melakukan riset & pemodelan (+8~20 Pemahaman tiap babak pada mata kuliah tugas di Slot 2).'
+          : 'Asisten AI melakukan crawling & riset mandiri (+5~15 Pemahaman tiap babak pada mata kuliah acak).',
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass: 'text-indigo-900 border-indigo-400 bg-indigo-100',
+      },
+    });
+
     items.push({
       key: 'rasheed_ai_copilot',
       name: 'AI Co-Pilot',
@@ -463,7 +496,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: isCrash
           ? 'Model AI mengalami crash fatal (halusinasi ekstrim). Buka terminal Sudoku Debugging untuk memperbaiki bobot model.'
           : hasAiTask
-          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem akan Catastrophic Crash!`
+          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem PASTI Catastrophic Crash!`
           : 'Slot 2 kosong. Pasang tugas bertanda [AI] ke Slot Co-Pilot AI agar dikerjakan otomatis tiap babak.',
         type: isCrash ? ('DEBUFF' as const) : ('BUFF' as const),
         icon: Bot,
@@ -472,6 +505,65 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
           : 'text-sky-900 border-sky-400 bg-sky-100',
       },
     });
+
+    // 4 Bug Diagnostik AI (Noticeable Debuff di Status Bar)
+    if (run?.activeAiIssues && run.activeAiIssues.length > 0) {
+      for (const issue of run.activeAiIssues) {
+        if (issue === 'HALLUCINATION') {
+          items.push({
+            key: 'ai_issue_hallucination',
+            name: 'Halusinasi AI',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: Halusinasi Bobot Model',
+              desc: 'Bobot model AI terdistorsi: Output pengerjaan tugas di Slot 2 berisiko mengalami anomali (-2~4 Progres) dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: Brain,
+              colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+            },
+          });
+        } else if (issue === 'API_ERROR') {
+          items.push({
+            key: 'ai_issue_api_error',
+            name: 'API Error',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: API Error Overload',
+              desc: 'Gateway API cloud AI timeout / rate limit: AI Co-Pilot berhenti memproses tugas (0 progres) dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: AlertTriangle,
+              colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+            },
+          });
+        } else if (issue === 'LOW_PERFORM') {
+          items.push({
+            key: 'ai_issue_low_perform',
+            name: 'AI Throttling',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: Thermal Throttling',
+              desc: 'VRAM komputasi lab panas / throttling: Kecepatan pengerjaan tugas AI di Slot 2 dipotong 50% dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: Zap,
+              colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+            },
+          });
+        } else if (issue === 'DISCONNECT') {
+          items.push({
+            key: 'ai_issue_disconnect',
+            name: 'AI Disconnect',
+            turns: 2,
+            meta: {
+              title: 'Debuff AI: Socket Disconnect',
+              desc: 'Koneksi socket sub-agent ke server lab kampus putus: Pasif continuous pemahaman AI tidak masuk (0 pemahaman) dan menambah +2 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: AlertOctagon,
+              colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+            },
+          });
+        }
+      }
+    }
   }
 
   // --- CHR-11 Nindya ---
@@ -585,6 +677,12 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         return (
           <div
             key={item.key}
+            onClick={() => {
+              if (item.key.startsWith('ai_issue_')) {
+                soundManager.playCue('warning');
+                useGameStore.getState().openSudokuDebug();
+              }
+            }}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey(null)}
             className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}

@@ -28,6 +28,7 @@ export type TaskId = `TSK-${string}`
 export type TechniqueId = `TEK_${string}`
 export type RestId = `IST_${string}`
 export type ActionId = 'ACT_01' | 'ACT_02'
+export type AiIssueType = 'HALLUCINATION' | 'API_ERROR' | 'LOW_PERFORM' | 'DISCONNECT'
 export type EventId = `EVT_${string}`
 export type EndingId = `END_${string}`
 export type CourseName = string
@@ -241,6 +242,9 @@ export type ActiveRunState = {
   aiDriftRisk?: number
   isAiCatastrophicCrash?: boolean
   isSudokuDebugOpen?: boolean
+  activeAiIssues?: AiIssueType[]
+  currentAiIssue?: AiIssueType | null
+  isAiCalibratedPhase?: boolean
 
   // --- CHR-11 Nindya (Arsitektur) ---
   scaleLockActive?: boolean
@@ -372,6 +376,7 @@ export type GameStoreState = {
     completedRuns: RunSummary[]
   }
   trainingArchive: Record<string, TrainingRunBackup>
+  groupCharacterLocks?: Record<string, CharacterId>
   activeTrainingSession: TrainingSessionState | null
   trainingSessionState?: { isActive: boolean }
   isTutorialMode: boolean

@@ -3090,7 +3090,7 @@
     "id": "TSK-1001",
     "name": "Pipeline Preprocessing Dataset Citra [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 45,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
@@ -3107,7 +3107,7 @@
     "id": "TSK-1002",
     "name": "Fine-Tuning Model ResNet Transfer Learning [AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 46,
     "targetProgress": 75,
     "cycleRangeText": "Cycle 3 - 7",
     "spawnRange": {
@@ -3127,7 +3127,7 @@
     "id": "TSK-1003",
     "name": "Analisis Matriks Konfusi & F1-Score [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 20,
+    "targetUnderstanding": 23,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 2 - 5",
     "spawnRange": {
@@ -3147,7 +3147,7 @@
     "id": "TSK-1004",
     "name": "Simulasi Gerak Invers Kinematika Robot [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 20,
+    "targetUnderstanding": 23,
     "targetProgress": 45,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
@@ -3164,7 +3164,7 @@
     "id": "TSK-1005",
     "name": "Kalibrasi Odometri Sensor Fusion Kalman Filter [AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 46,
     "targetProgress": 80,
     "cycleRangeText": "Cycle 4 - 8",
     "spawnRange": {
@@ -3184,7 +3184,7 @@
     "id": "TSK-1006",
     "name": "Implementasi Path Planning Algoritma A* [AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 40,
     "targetProgress": 70,
     "cycleRangeText": "Cycle 5 - 9",
     "spawnRange": {
@@ -3204,7 +3204,7 @@
     "id": "TSK-1007",
     "name": "Segmentasi Objek Realtime YOLOv8 [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 50,
     "cycleRangeText": "Cycle 2 - 6",
     "spawnRange": {
@@ -3221,7 +3221,7 @@
     "id": "TSK-1008",
     "name": "Estimasi Kedalaman Stereo Vision [AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 45,
+    "targetUnderstanding": 52,
     "targetProgress": 85,
     "cycleRangeText": "Cycle 5 - 9",
     "spawnRange": {
@@ -3241,7 +3241,7 @@
     "id": "TSK-1009",
     "name": "Optimasi Edge Inference Model Quantization [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 45,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -3261,7 +3261,7 @@
     "id": "TSK-1010",
     "name": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 20,
+    "targetUnderstanding": 23,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 2 - 5",
     "spawnRange": {
@@ -3278,7 +3278,7 @@
     "id": "TSK-1011",
     "name": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 46,
     "targetProgress": 75,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -3298,7 +3298,7 @@
     "id": "TSK-1012",
     "name": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
     "scale": "Besar",
-    "targetUnderstanding": 65,
+    "targetUnderstanding": 75,
     "targetProgress": 110,
     "cycleRangeText": "Cycle 7 - 11",
     "spawnRange": {
@@ -3319,7 +3319,7 @@
     "id": "TSK-1013",
     "name": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 40,
     "cycleRangeText": "Cycle 3 - 6",
     "spawnRange": {
@@ -3336,7 +3336,7 @@
     "id": "TSK-1014",
     "name": "Tokenisasi & Embedding Transformer Model [AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 35,
+    "targetUnderstanding": 40,
     "targetProgress": 70,
     "cycleRangeText": "Cycle 5 - 9",
     "spawnRange": {
@@ -3353,7 +3353,7 @@
     "id": "TSK-1015",
     "name": "Audit Bias Algoritmik Model AI [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 45,
     "cycleRangeText": "Cycle 1 - 5",
     "spawnRange": {
@@ -3370,7 +3370,7 @@
     "id": "TSK-1016",
     "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 46,
     "targetProgress": 70,
     "cycleRangeText": "Cycle 6 - 10",
     "spawnRange": {
@@ -3390,7 +3390,7 @@
     "id": "TSK-1017",
     "name": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
     "scale": "Besar",
-    "targetUnderstanding": 65,
+    "targetUnderstanding": 75,
     "targetProgress": 115,
     "cycleRangeText": "Cycle 8 - 12",
     "spawnRange": {
@@ -3410,7 +3410,7 @@
     "id": "TSK-1018",
     "name": "Deploy Sistem Telemetri Swarm Robotics [AI]",
     "scale": "Besar",
-    "targetUnderstanding": 75,
+    "targetUnderstanding": 86,
     "targetProgress": 125,
     "cycleRangeText": "Cycle 9 - 13",
     "spawnRange": {
@@ -3430,7 +3430,7 @@
     "id": "TSK-1019",
     "name": "Eksperimen Reinforcement Learning Navigasi [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
+    "targetUnderstanding": 29,
     "targetProgress": 50,
     "cycleRangeText": "Cycle 4 - 7",
     "spawnRange": {
@@ -3447,7 +3447,7 @@
     "id": "TSK-1020",
     "name": "Benchmark Latensi Model AI Tertanam [AI]",
     "scale": "Kecil",
-    "targetUnderstanding": 20,
+    "targetUnderstanding": 23,
     "targetProgress": 45,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
@@ -3467,7 +3467,7 @@
     "id": "TSK-1021",
     "name": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
     "scale": "Sedang",
-    "targetUnderstanding": 40,
+    "targetUnderstanding": 46,
     "targetProgress": 80,
     "cycleRangeText": "Cycle 7 - 10",
     "spawnRange": {
@@ -3487,7 +3487,7 @@
     "id": "TSK-1022",
     "name": "Platform Robot Patroli Gudang Otonom [No-AI]",
     "scale": "Besar",
-    "targetUnderstanding": 70,
+    "targetUnderstanding": 81,
     "targetProgress": 120,
     "cycleRangeText": "Cycle 8 - 11",
     "spawnRange": {
@@ -3507,7 +3507,7 @@
     "id": "TSK-1023",
     "name": "Arsitektur Agen Multi-Modal LLM Robotik [AI]",
     "scale": "Besar",
-    "targetUnderstanding": 80,
+    "targetUnderstanding": 92,
     "targetProgress": 130,
     "cycleRangeText": "Cycle 9 - 12",
     "spawnRange": {
@@ -3527,7 +3527,7 @@
     "id": "TSK-1024",
     "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 100,
+    "targetUnderstanding": 115,
     "targetProgress": 180,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
@@ -3548,7 +3548,7 @@
     "id": "TSK-1025",
     "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 110,
+    "targetUnderstanding": 126,
     "targetProgress": 210,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
@@ -3569,7 +3569,7 @@
     "id": "TSK-1026",
     "name": "Skripsi: Deep Reinforcement Learning Robotika",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 120,
+    "targetUnderstanding": 138,
     "targetProgress": 260,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {

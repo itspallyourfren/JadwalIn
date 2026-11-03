@@ -70,6 +70,8 @@ export type GameActions = {
   startStoryAction: (storyId: string) => void
   dismissStoryAction: () => void
   setActiveTrainingSession: (session: TrainingSessionState | null) => void
+  lockGroupCharacter: (groupCode: string, characterId: CharacterId) => void
+  unlockGroupCharacterByFacilitator: (groupCode: string) => void
   saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
   restoreRun1Backup: (backup: TrainingRunBackup) => void
 } & ExpertActions
@@ -80,6 +82,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       currentRun: null,
       archive: { unlockedEndings: [], completedRuns: [] },
       trainingArchive: {},
+      groupCharacterLocks: {},
       activeTrainingSession: null,
       trainingSessionState: { isActive: false },
       isTutorialMode: false,
@@ -142,18 +145,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             }
             return true
           })
+        }
 
-          const currentTotal = cleanDrawPile.length + cleanDiscard.length
-          if (currentTotal < handSize && run.deck && run.deck.length > 0) {
-            const allDeck = [...run.deck]
-            const currentDeck = [...cleanDrawPile, ...cleanDiscard]
-            for (const c of allDeck) {
-              const countInCurrent = currentDeck.filter((x) => x === c).length
-              const countInDeck = allDeck.filter((x) => x === c).length
-              if (countInCurrent < countInDeck) {
-                cleanDiscard.push(c)
-                currentDeck.push(c)
-              }
+        const currentTotal = cleanDrawPile.length + cleanDiscard.length
+        if (currentTotal < handSize && run.deck && run.deck.length > 0) {
+          const allDeck = [...run.deck]
+          const currentDeck = [...cleanDrawPile, ...cleanDiscard]
+          for (const c of allDeck) {
+            const countInCurrent = currentDeck.filter((x) => x === c).length
+            const countInDeck = allDeck.filter((x) => x === c).length
+            if (countInCurrent < countInDeck) {
+              cleanDiscard.push(c)
+              currentDeck.push(c)
             }
           }
         }
@@ -399,14 +402,28 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const run = get().currentRun
         if (!run || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
-        const handSize = getHandSizeForPhase(run.characterId, run.phase)
+        const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
 
         // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
         const hadBhumiAdapt = run.characterId === 'CHR-07' && run.hand.includes('TEK_36')
 
         const cleanHand = run.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
         const cleanDraw = run.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        const cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        let cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+
+        const currentRerollTotal = cleanDraw.length + cleanDiscard.length + cleanHand.length
+        if (currentRerollTotal < handSize && run.deck && run.deck.length > 0) {
+          const allDeck = [...run.deck]
+          const currentDeck = [...cleanDraw, ...cleanDiscard, ...cleanHand]
+          for (const c of allDeck) {
+            const countInCurrent = currentDeck.filter((x) => x === c).length
+            const countInDeck = allDeck.filter((x) => x === c).length
+            if (countInCurrent < countInDeck) {
+              cleanDiscard.push(c)
+              currentDeck.push(c)
+            }
+          }
+        }
 
         let { hand, drawPile, discardPile } = rerollHand(
           cleanHand, cleanDraw, cleanDiscard, handSize, rng, run.phase
@@ -498,7 +515,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId
+            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
           let chapterStoryId: string | null = null
@@ -506,7 +523,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
           if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkipEnabled()) {
             const rng = createRng(run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7)
-            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions)
+            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions, nextRun.characterId === 'CHR-10' ? nextRun.aiSlotTaskId : null)
             chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), nextRun.stats, burden, rng)
             nextGameState = 'STATE_CHAPTER_TRANSITION'
           }
@@ -585,7 +602,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const nextDevilStacks = expTurn.devilStacks
 
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId
+            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId, run.characterId
           )
 
           // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)
@@ -631,9 +648,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             currentRun: {
               ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
               pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+              courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
               actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
-              isSudokuDebugOpen: nextIsCrash,
+              isSudokuDebugOpen: nextIsCrash || (currentModalQueue?.includes('SUDOKU_DEBUG') ?? false),
+              currentAiIssue: expTurn.currentAiIssue ?? run.currentAiIssue,
               criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
               codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
               rerollsLeft: nextRerolls,
@@ -739,6 +758,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
         }
 
+        const nextGroupLocks = { ...(stateTree.groupCharacterLocks ?? {}) }
+        if (run.trainingSession?.groupCode) {
+          nextGroupLocks[run.trainingSession.groupCode] = run.characterId
+        }
+
         set({
           currentRun: {
             ...run, activeTasks: gradedTasks, finalEndingId: endingId, finalGpa: gpa, finalScore, courseGrades,
@@ -749,11 +773,39 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             completedRuns: [summary, ...stateTree.archive.completedRuns],
           },
           trainingArchive: nextTrainingArchive,
+          groupCharacterLocks: nextGroupLocks,
         })
       },
 
       setActiveTrainingSession: (session) =>
         set({ activeTrainingSession: session, trainingSessionState: { isActive: Boolean(session) } }),
+
+      lockGroupCharacter: (groupCode, characterId) => {
+        const cleanCode = groupCode.trim().padStart(2, '0')
+        set((s) => ({
+          groupCharacterLocks: {
+            ...(s.groupCharacterLocks ?? {}),
+            [cleanCode]: characterId,
+          },
+        }))
+      },
+
+      unlockGroupCharacterByFacilitator: (groupCode) => {
+        const cleanCode = groupCode.trim().padStart(2, '0')
+        const rawCode = groupCode.trim()
+        set((s) => {
+          const nextLocks = { ...(s.groupCharacterLocks ?? {}) }
+          delete nextLocks[cleanCode]
+          delete nextLocks[rawCode]
+          const nextArchive = { ...(s.trainingArchive ?? {}) }
+          delete nextArchive[cleanCode]
+          delete nextArchive[rawCode]
+          return {
+            groupCharacterLocks: nextLocks,
+            trainingArchive: nextArchive,
+          }
+        })
+      },
 
       saveRunCommitmentPlan: (groupCode, plan) => {
         const stateTree = get()
@@ -786,7 +838,10 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       restoreRun1Backup: (backup) => {
         const stateTree = get()
-        set({ trainingArchive: { ...(stateTree.trainingArchive ?? {}), [backup.groupCode]: backup } })
+        set({
+          trainingArchive: { ...(stateTree.trainingArchive ?? {}), [backup.groupCode]: backup },
+          groupCharacterLocks: { ...(stateTree.groupCharacterLocks ?? {}), [backup.groupCode]: backup.characterId },
+        })
       },
 
       startStoryAction: (storyId: string) => {
@@ -822,7 +877,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       },
 
       abandonCurrentRun: () => set({ currentRun: null }),
-      clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] }, trainingArchive: {} }),
+      clearArchive: () =>
+        set({
+          archive: { unlockedEndings: [], completedRuns: [] },
+          trainingArchive: {},
+          groupCharacterLocks: {},
+        }),
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),
       quitTutorialRun: () => set(finishTutorialState(get())),
@@ -836,6 +896,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           currentRun: s.currentRun ?? null,
           archive: s.archive ?? { unlockedEndings: [], completedRuns: [] },
           trainingArchive: s.trainingArchive ?? {},
+          groupCharacterLocks: s.groupCharacterLocks ?? {},
           activeTrainingSession: s.activeTrainingSession ?? null,
         }
       },
@@ -843,6 +904,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         currentRun: state.isTutorialMode ? state.backupRun : state.currentRun,
         archive: state.archive,
         trainingArchive: state.trainingArchive,
+        groupCharacterLocks: state.groupCharacterLocks ?? {},
         activeTrainingSession: state.activeTrainingSession,
       }),
     }

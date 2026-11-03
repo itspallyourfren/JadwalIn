@@ -242,6 +242,12 @@ export const drawCards = (
     }
   }
 
+  // Fallback: If not enough phase-matching cards exist in deck/discard to satisfy count,
+  // draw from skipped cards so hand is never starved.
+  while (drawn.length < count && skipped.length > 0) {
+    drawn.push(skipped.shift()!)
+  }
+
   // Preserve skipped cards in draw pile for future matching phases
   curDraw = [...curDraw, ...skipped]
 

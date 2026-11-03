@@ -121,6 +121,11 @@ export const CardFan: React.FC<CardFanProps> = ({
       onMouseLeave={() => updateHover(null)}
       onPointerLeave={() => updateHover(null)}
     >
+      {characterId === 'CHR-02' && currentPhase === 'Pagi' && hand.length <= 2 && (
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-100/95 border border-amber-300 text-amber-900 text-[10px] font-black tracking-wider uppercase pointer-events-none shadow-xs z-20 flex items-center gap-1.5">
+          <span>🌙 Lesu Pagi: 2 Pilihan Kartu (Pasif Nirmala)</span>
+        </div>
+      )}
       {hand.map((cardId, handIndex) => {
         const card = allTeknik.find((t) => t.id === cardId);
         if (!card) return null;

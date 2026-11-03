@@ -14,8 +14,9 @@ import {
   NINDYA_STUDIO_HANGOVER_ENERGY, NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
   RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
   RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
+  RASHEED_AI_UNDERSTANDING_ACTIVE_MAX, RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX, RASHEED_AI_UNDERSTANDING_IDLE_MIN,
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
-  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
+  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
 import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
@@ -97,23 +98,18 @@ export const calcOverwhelmedPenalty = (
   progress: Math.floor(progress * BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER),
 })
 
-export const calcBhumiBuffMultipliers = (
-  conscious: boolean,
-  subconscious: boolean
-): { understandingMultiplier: number; progressMultiplier: number; vitalityMultiplier: number } => {
-  const uConscious = conscious ? 1 + BHUMI_CONSCIOUS_UNDERSTANDING_BONUS : 1.0
-  const allSubconscious = subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0
-  return { understandingMultiplier: uConscious * allSubconscious, progressMultiplier: allSubconscious, vitalityMultiplier: allSubconscious }
-}
+export const calcBhumiBuffMultipliers = (conscious: boolean, subconscious: boolean) => ({
+  understandingMultiplier: (conscious ? 1 + BHUMI_CONSCIOUS_UNDERSTANDING_BONUS : 1.0) * (subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0),
+  progressMultiplier: subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0,
+  vitalityMultiplier: subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0,
+})
 
 // CHR-08 Mahika (Triage, Veni Vidi Vici, Code Blue, Revival)
 
 export const calcTriageProgressBonus = (remainingBabak: number, totalLifespanBabak: number): number => {
   if (totalLifespanBabak <= 0) return MAHIKA_TRIAGE_1ST_BONUS
   const ratio = remainingBabak / totalLifespanBabak
-  if (ratio > 2 / 3) return MAHIKA_TRIAGE_1ST_BONUS
-  if (ratio > 1 / 3) return MAHIKA_TRIAGE_2ND_BONUS
-  return MAHIKA_TRIAGE_3RD_BONUS
+  return ratio > 2 / 3 ? MAHIKA_TRIAGE_1ST_BONUS : ratio > 1 / 3 ? MAHIKA_TRIAGE_2ND_BONUS : MAHIKA_TRIAGE_3RD_BONUS
 }
 
 export type MahikaTriageTier = {
@@ -125,14 +121,9 @@ export type MahikaTriageTier = {
 }
 
 export const getMahikaTaskTriageInfo = (remainingBabak: number, totalLifespanBabak: number): MahikaTriageTier => {
-  const lifespan = totalLifespanBabak > 0 ? totalLifespanBabak : 28
-  const ratio = remainingBabak / lifespan
-  if (ratio > 2 / 3) {
-    return { tier: 'STABIL', bonusPercent: Math.round(MAHIKA_TRIAGE_1ST_BONUS * 100), label: 'Triase: Stabil (+15%)', shortLabel: 'Stabil +15%', ratio }
-  }
-  if (ratio > 1 / 3) {
-    return { tier: 'PRIORITAS', bonusPercent: Math.round(MAHIKA_TRIAGE_2ND_BONUS * 100), label: 'Triase: Prioritas (+30%)', shortLabel: 'Prioritas +30%', ratio }
-  }
+  const ratio = remainingBabak / (totalLifespanBabak > 0 ? totalLifespanBabak : 28)
+  if (ratio > 2 / 3) return { tier: 'STABIL', bonusPercent: Math.round(MAHIKA_TRIAGE_1ST_BONUS * 100), label: 'Triase: Stabil (+15%)', shortLabel: 'Stabil +15%', ratio }
+  if (ratio > 1 / 3) return { tier: 'PRIORITAS', bonusPercent: Math.round(MAHIKA_TRIAGE_2ND_BONUS * 100), label: 'Triase: Prioritas (+30%)', shortLabel: 'Prioritas +30%', ratio }
   return { tier: 'DARURAT', bonusPercent: Math.round(MAHIKA_TRIAGE_3RD_BONUS * 100), label: 'Triase: Gawat Darurat (+45%)', shortLabel: 'Darurat +45%', ratio }
 }
 
@@ -144,10 +135,20 @@ export const calcVeniVidiViciBonus = (
   return { understandingBonus: uBonus, progressBonus: pBonus, understandingMult: 1 + uBonus, progressMult: 1 + pBonus }
 }
 
+export const RASHEED_PREREQUISITE_ALTERNATIVES: Record<string, readonly string[]> = {
+  'TSK-1002': ['TSK-1014', 'TSK-1023'],
+  'TSK-1011': ['TSK-1017', 'TSK-1021'],
+}
+
 export const checkPrerequisitesMet = (
   prerequisiteIds: readonly string[],
   completedTaskIds: readonly string[]
-): boolean => prerequisiteIds.every((req) => completedTaskIds.includes(req))
+): boolean =>
+  prerequisiteIds.every(
+    (req) =>
+      completedTaskIds.includes(req) ||
+      (RASHEED_PREREQUISITE_ALTERNATIVES[req]?.some((alt) => completedTaskIds.includes(alt)) ?? false)
+  )
 
 export const filterTasksByPrerequisites = <T extends { prerequisiteTaskIds?: string[] }>(
   tasks: readonly T[],
@@ -198,15 +199,7 @@ export type DevilEffect = {
   type: DevilEffectType
   isCourtOnly: boolean
   desc: string
-  delta: {
-    stress?: number
-    understanding?: number
-    joy?: number
-    energy?: number
-    reroll?: number
-    burden?: number
-    resetMatkul?: boolean
-  }
+  delta: { stress?: number; understanding?: number; joy?: number; energy?: number; reroll?: number; burden?: number; resetMatkul?: boolean }
 }
 
 export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
@@ -241,7 +234,7 @@ export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
 ] as const
 
 export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number =>
-  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : characterId === 'CHR-10' ? UNDERSTANDING_CAP_RASHEED : UNDERSTANDING_CAP
 
 export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number =>
   Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
@@ -368,25 +361,11 @@ export const getCourtVariantInfo = (variant?: string | null): CourtVariantInfo =
 
 
 export const applyCarpeDiemModifiers = (stats: PlayerStats) => ({
-  ...stats,
-  energy: 10,
-  joy: Math.min(10, stats.joy * 2),
-  infiniteEnergy: true,
-  zeroMentalBurden: true,
-  joyMultiplier: 2,
-  joyGainMultiplier: 2.0,
+  ...stats, energy: 10, joy: Math.min(10, stats.joy * 2), infiniteEnergy: true, zeroMentalBurden: true, joyMultiplier: 2, joyGainMultiplier: 2.0,
 })
 
 export const applyJudgementModifiers = (stats: PlayerStats) => ({
-  ...stats,
-  energy: 0,
-  joy: Math.floor(stats.joy * 0.5),
-  stress: Math.min(10, stats.stress * 2),
-  energyRegenMult: 0.5,
-  progressMult: 0.3,
-  understandingMult: 0.3,
-  stressGainMultiplier: 2.0,
-  joyGainMultiplier: 0.5,
+  ...stats, energy: 0, joy: Math.floor(stats.joy * 0.5), stress: Math.min(10, stats.stress * 2), energyRegenMult: 0.5, progressMult: 0.3, understandingMult: 0.3, stressGainMultiplier: 2.0, joyGainMultiplier: 0.5,
 })
 
 // Pasif The Emperor Rendra (CHR-09)
@@ -455,36 +434,114 @@ export const calcAiSplashProgress = calcRasheedSplashProgress
 
 export const isRasheedEventImmune = (eventId: string): boolean => eventId === 'EVT_01' || eventId === 'EVT_04'
 
-export type AiDriftOutcome = 'NORMAL' | 'HALLUCINATION' | 'OUT_OF_CONTEXT' | 'CATASTROPHIC_CRASH'
+export const calcRasheedAiContinuousUnderstanding = (
+  hasActiveAiTask: boolean,
+  rng: () => number
+): number => {
+  const [min, max] = hasActiveAiTask
+    ? [RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_ACTIVE_MAX]
+    : [RASHEED_AI_UNDERSTANDING_IDLE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX]
+  return min + Math.floor(rng() * (max - min + 1))
+}
+
+export type AiIssueType = 'HALLUCINATION' | 'API_ERROR' | 'LOW_PERFORM' | 'DISCONNECT'
+export type AiIssueDetail = { type: AiIssueType; label: string; debuffKey: string; blanksAdded: number; desc: string }
+
+export const AI_ISSUES_META: Record<AiIssueType, AiIssueDetail> = {
+  HALLUCINATION: {
+    type: 'HALLUCINATION',
+    label: 'Halusinasi AI',
+    debuffKey: 'ai_issue_hallucination',
+    blanksAdded: 1,
+    desc: 'Bobot model AI terdistorsi: Output tugas di Slot 2 berisiko cacat (-2~4 Progres) dan menambah +1 sel kosong Sudoku.',
+  },
+  API_ERROR: {
+    type: 'API_ERROR',
+    label: 'API Error Overload',
+    debuffKey: 'ai_issue_api_error',
+    blanksAdded: 1,
+    desc: 'Koneksi gateway API cloud timeout: AI Co-Pilot berhenti bekerja selama babak berjalan dan menambah +1 sel kosong Sudoku.',
+  },
+  LOW_PERFORM: {
+    type: 'LOW_PERFORM',
+    label: 'AI Low Performance',
+    debuffKey: 'ai_issue_low_perform',
+    blanksAdded: 1,
+    desc: 'Thermal throttling GPU lab: Kecepatan pengerjaan AI dipotong 50% dan menambah +1 sel kosong Sudoku.',
+  },
+  DISCONNECT: {
+    type: 'DISCONNECT',
+    label: 'Socket Disconnect',
+    debuffKey: 'ai_issue_disconnect',
+    blanksAdded: 2,
+    desc: 'Koneksi sub-agent ke server putus: Pasif continuous pemahaman AI tidak masuk (0 pemahaman) dan menambah +2 sel kosong Sudoku.',
+  },
+}
+
+export const rollRandomAiIssue = (rng: () => number): AiIssueType => {
+  const issues: AiIssueType[] = ['HALLUCINATION', 'API_ERROR', 'LOW_PERFORM', 'DISCONNECT']
+  return issues[Math.floor(rng() * issues.length)]
+}
+
+export type AiDriftOutcome = 'NORMAL' | 'HALLUCINATION' | 'API_ERROR' | 'LOW_PERFORM' | 'DISCONNECT' | 'OUT_OF_CONTEXT' | 'CATASTROPHIC_CRASH'
 
 export type AiDriftResult = {
   newDriftRisk: number
   outcome: AiDriftOutcome
+  issueType: AiIssueType | null
   progressDelta: number
   stressDelta: number
 }
 
-export const rollRasheedAiDrift = (currentDriftRisk: number, rng: () => number): AiDriftResult => {
-  const newDriftRisk = currentDriftRisk + RASHEED_AI_DRIFT_RISK_PER_PHASE
+export const rollRasheedAiDrift = (
+  currentDriftRisk: number,
+  rng: () => number,
+  driftDelta?: number
+): AiDriftResult => {
+  const delta = driftDelta ?? RASHEED_AI_DRIFT_RISK_PER_PHASE
+  const newDriftRisk = Math.min(100, currentDriftRisk + delta)
   const roll = rng()
-  if (roll < RASHEED_AI_CRASH_CHANCE) {
-    return { newDriftRisk, outcome: 'CATASTROPHIC_CRASH', progressDelta: 0, stressDelta: 0 }
+  if (driftDelta !== undefined) {
+    if (newDriftRisk >= 100 || currentDriftRisk >= 100) {
+      return { newDriftRisk, outcome: 'CATASTROPHIC_CRASH', issueType: rollRandomAiIssue(rng), progressDelta: 0, stressDelta: 1 }
+    }
+    if (roll < newDriftRisk / 100) {
+      const issue = rollRandomAiIssue(rng)
+      return {
+        newDriftRisk, outcome: issue, issueType: issue,
+        progressDelta: issue === 'HALLUCINATION' ? -RASHEED_AI_HALLUCINATION_PROGRESS_LOSS : 0,
+        stressDelta: 1,
+      }
+    }
+    return { newDriftRisk, outcome: 'NORMAL', issueType: null, progressDelta: 0, stressDelta: 0 }
+  }
+  if (newDriftRisk >= 100 || currentDriftRisk >= 100 || roll < RASHEED_AI_CRASH_CHANCE) {
+    return { newDriftRisk, outcome: 'CATASTROPHIC_CRASH', issueType: rollRandomAiIssue(rng), progressDelta: 0, stressDelta: 1 }
   }
   if (roll < RASHEED_AI_CRASH_CHANCE + RASHEED_AI_HALLUCINATION_CHANCE) {
     return {
-      newDriftRisk,
-      outcome: 'HALLUCINATION',
+      newDriftRisk, outcome: 'HALLUCINATION', issueType: 'HALLUCINATION',
       progressDelta: -RASHEED_AI_HALLUCINATION_PROGRESS_LOSS,
       stressDelta: RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
     }
   }
   if (roll < RASHEED_AI_CRASH_CHANCE + RASHEED_AI_HALLUCINATION_CHANCE + RASHEED_AI_OUT_OF_CONTEXT_CHANCE) {
-    return { newDriftRisk, outcome: 'OUT_OF_CONTEXT', progressDelta: 0, stressDelta: 0 }
+    return { newDriftRisk, outcome: 'OUT_OF_CONTEXT', issueType: rollRandomAiIssue(rng), progressDelta: 0, stressDelta: 0 }
   }
-  return { newDriftRisk, outcome: 'NORMAL', progressDelta: 0, stressDelta: 0 }
+  return { newDriftRisk, outcome: 'NORMAL', issueType: null, progressDelta: 0, stressDelta: 0 }
 }
 
 export const evalAiDegradation = rollRasheedAiDrift
+
+export const calcSudokuBlanks = (
+  driftRisk: number,
+  activeIssues: readonly (AiIssueType | string)[] = [],
+  hintsUsed: number = 0
+): number => {
+  const baseBlanks = driftRisk >= 100 ? 18 : driftRisk >= 80 ? 14 : driftRisk >= 40 ? 10 : 6
+  const issueBlanks = activeIssues.reduce((acc, issue) => acc + (AI_ISSUES_META[issue as AiIssueType]?.blanksAdded ?? 1), 0)
+  return Math.max(2, Math.min(20, baseBlanks + issueBlanks - hintsUsed))
+}
 
 export type SudokuDifficulty = 'RINGAN' | 'SEDANG' | 'BERAT'
 
@@ -496,7 +553,7 @@ export const getSudokuDifficultyFromDrift = (driftRisk: number, crashCount: numb
 
 export const generateSudoku6x6 = (
   rng: () => number,
-  difficulty?: SudokuDifficulty
+  difficultyOrBlanks?: SudokuDifficulty | number
 ): { puzzle: number[][]; solution: number[][]; difficulty: SudokuDifficulty; blankCount: number } => {
   const baseSolution = [
     [1, 2, 3, 4, 5, 6], [4, 5, 6, 1, 2, 3],
@@ -505,30 +562,19 @@ export const generateSudoku6x6 = (
   ]
   const solution = baseSolution.map((r) => [...r])
   const puzzle = solution.map((r) => [...r])
-  const diff: SudokuDifficulty = difficulty ?? 'RINGAN'
-
-  let targetBlanks = 2
-  if (diff === 'RINGAN') {
-    targetBlanks = 2 + Math.floor(rng() * 2)
-    const availRows = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
-    const availCols = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
-    for (let i = 0; i < targetBlanks; i++) {
-      puzzle[availRows[i]][availCols[i]] = 0
-    }
-  } else if (diff === 'SEDANG') {
-    targetBlanks = 5 + Math.floor(rng() * 3)
-    const cells: [number, number][] = []
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
-    cells.sort(() => rng() - 0.5)
-    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+  let targetBlanks: number
+  let diff: SudokuDifficulty = 'RINGAN'
+  if (typeof difficultyOrBlanks === 'number') {
+    targetBlanks = Math.max(2, Math.min(20, difficultyOrBlanks))
+    diff = targetBlanks <= 8 ? 'RINGAN' : targetBlanks <= 14 ? 'SEDANG' : 'BERAT'
   } else {
-    targetBlanks = 10 + Math.floor(rng() * 3)
-    const cells: [number, number][] = []
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
-    cells.sort(() => rng() - 0.5)
-    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+    diff = difficultyOrBlanks ?? 'RINGAN'
+    targetBlanks = diff === 'RINGAN' ? 2 + Math.floor(rng() * 2) : diff === 'SEDANG' ? 5 + Math.floor(rng() * 3) : 10 + Math.floor(rng() * 3)
   }
-
+  const cells: [number, number][] = []
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
+  cells.sort(() => rng() - 0.5)
+  for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
   return { puzzle, solution, difficulty: diff, blankCount: targetBlanks }
 }
 
@@ -536,31 +582,16 @@ export const validateSudoku6x6 = (grid: number[][]): boolean => {
   if (grid.length !== 6) return false
   for (let r = 0; r < 6; r++) {
     const row = grid[r]
-    if (row.length !== 6) return false
-    const seen = new Set<number>()
-    for (const val of row) {
-      if (val < 1 || val > 6 || seen.has(val)) return false
-      seen.add(val)
-    }
+    if (row.length !== 6 || new Set(row).size !== 6 || row.some((v) => v < 1 || v > 6)) return false
   }
   for (let c = 0; c < 6; c++) {
-    const seen = new Set<number>()
-    for (let r = 0; r < 6; r++) {
-      const val = grid[r][c]
-      if (val < 1 || val > 6 || seen.has(val)) return false
-      seen.add(val)
-    }
+    const col = [0, 1, 2, 3, 4, 5].map((r) => grid[r][c])
+    if (new Set(col).size !== 6 || col.some((v) => v < 1 || v > 6)) return false
   }
   for (let bR = 0; bR < 3; bR++) {
     for (let bC = 0; bC < 2; bC++) {
-      const seen = new Set<number>()
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 3; c++) {
-          const val = grid[bR * 2 + r][bC * 3 + c]
-          if (val < 1 || val > 6 || seen.has(val)) return false
-          seen.add(val)
-        }
-      }
+      const block = [0, 1].flatMap((r) => [0, 1, 2].map((c) => grid[bR * 2 + r][bC * 3 + c]))
+      if (new Set(block).size !== 6 || block.some((v) => v < 1 || v > 6)) return false
     }
   }
   return true
@@ -572,15 +603,9 @@ export const getSudokuHint = (
   hintsUsed: number
 ): { puzzle: number[][]; hintsUsed: number; success: boolean } => {
   if (hintsUsed >= RASHEED_SUDOKU_MAX_HINTS) return { puzzle, hintsUsed, success: false }
-
   const emptyCoords: [number, number][] = []
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
-      if (puzzle[r][c] === 0) emptyCoords.push([r, c])
-    }
-  }
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (puzzle[r][c] === 0) emptyCoords.push([r, c])
   if (emptyCoords.length === 0) return { puzzle, hintsUsed, success: false }
-
   const [tR, tC] = emptyCoords[0]
   const nextPuzzle = puzzle.map((r) => [...r])
   nextPuzzle[tR][tC] = solution[tR][tC]
@@ -611,35 +636,20 @@ export const isNindyaScaleLocked = (
 
 export const checkScaleLockActive = isNindyaScaleLocked
 
-export const calcPrestressedMentalResilience = (
-  mentalBurden: number
-): { progressMultiplier: number; costDiscount: number } => {
-  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2) {
-    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, costDiscount: NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT }
-  }
-  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER1) {
-    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS, costDiscount: 0 }
-  }
+export const calcPrestressedMentalResilience = (mentalBurden: number): { progressMultiplier: number; costDiscount: number } => {
+  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2) return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, costDiscount: NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT }
+  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER1) return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS, costDiscount: 0 }
   return { progressMultiplier: 1.0, costDiscount: 0 }
 }
 
 export const calcPrestressedResilience = calcPrestressedMentalResilience
-
-export const isDraftingFatigued = (stress: number, mentalBurden: number): boolean => {
-  return stress >= NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD && mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2
-}
-
+export const isDraftingFatigued = (stress: number, mentalBurden: number): boolean =>
+  stress >= NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD && mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2
 export const checkDraftingFatigue = isDraftingFatigued
 
 export const calcLecturerAssistanceOdds = (courseUnderstanding: number): number => {
   const clampedU = Math.max(0, courseUnderstanding)
-  return Math.min(
-    NINDYA_ASSISTANCE_MAX_ACC,
-    Math.max(
-      NINDYA_ASSISTANCE_BASE_ACC,
-      NINDYA_ASSISTANCE_BASE_ACC + NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR * clampedU
-    )
-  )
+  return Math.min(NINDYA_ASSISTANCE_MAX_ACC, Math.max(NINDYA_ASSISTANCE_BASE_ACC, NINDYA_ASSISTANCE_BASE_ACC + NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR * clampedU))
 }
 
 export const rollLecturerAssistance = (
@@ -647,30 +657,18 @@ export const rollLecturerAssistance = (
   currentProgress: number,
   rng: () => number
 ): { acc: boolean; progressDelta: number; stressDelta: number } => {
-  if (currentProgress < NINDYA_ASSISTANCE_PROGRESS_THRESHOLD) {
-    throw new Error('Asistensi dosen hanya dapat diajukan jika progres >= 70%')
-  }
+  if (currentProgress < NINDYA_ASSISTANCE_PROGRESS_THRESHOLD) throw new Error('Asistensi dosen hanya dapat diajukan jika progres >= 70%')
   const odds = calcLecturerAssistanceOdds(courseUnderstanding)
   if (rng() < odds) return { acc: true, progressDelta: 0, stressDelta: 0 }
-  return {
-    acc: false,
-    progressDelta: -Math.round(NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY * 100),
-    stressDelta: NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY,
-  }
+  return { acc: false, progressDelta: -Math.round(NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY * 100), stressDelta: NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY }
 }
 
 export const isStudioCharretteCycle = (cycle: number): boolean => NINDYA_STUDIO_CYCLES.includes(cycle)
 
-export const applyStudioHangoverClamps = (cycle: number, phase: Phase, stats: PlayerStats): PlayerStats => {
-  if (phase === 'Pagi' && [5, 9, 13].includes(cycle)) {
-    return {
-      energy: Math.min(stats.energy, NINDYA_STUDIO_HANGOVER_ENERGY),
-      joy: Math.max(0, stats.joy - NINDYA_STUDIO_HANGOVER_JOY_PENALTY),
-      stress: stats.stress,
-    }
-  }
-  return stats
-}
+export const applyStudioHangoverClamps = (cycle: number, phase: Phase, stats: PlayerStats): PlayerStats =>
+  phase === 'Pagi' && [5, 9, 13].includes(cycle)
+    ? { energy: Math.min(stats.energy, NINDYA_STUDIO_HANGOVER_ENERGY), joy: Math.max(0, stats.joy - NINDYA_STUDIO_HANGOVER_JOY_PENALTY), stress: stats.stress }
+    : stats
 
 export const applyStudioHangover = applyStudioHangoverClamps
 
@@ -708,13 +706,10 @@ export const synthesizePiaReagents = (
 }
 
 export const resolveChemicalReaction = synthesizePiaReagents
-
 export const isLeChatelierExtinguished = (stress: number): boolean => stress >= 8
-
 export const checkLeChatelierExtinction = isLeChatelierExtinguished
 
 // Training Session & Burnout Helpers
-
 export const checkTrainingSessionLock = (
   characterId: string,
   isTrainingActive: boolean
@@ -738,6 +733,5 @@ export const checkBurnoutTrigger = (
   return burnoutStreak >= getBurnoutStreakThreshold(characterId)
 }
 
-export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
-  return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
-}
+export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean =>
+  codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES

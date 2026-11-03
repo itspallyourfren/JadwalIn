@@ -10,6 +10,7 @@ import {
   TOTAL_CYCLES,
   UNDERSTANDING_CAP,
   UNDERSTANDING_CAP_RENDRA,
+  UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
 import type { CharacterId, ConditionState, Phase, PlayerStats, TaskRunState } from '../data/types'
 
@@ -87,9 +88,13 @@ export const getChapter = (cycle: number): number => {
   return Math.min(4, Math.max(1, Math.ceil(cycle / CYCLES_PER_CHAPTER)))
 }
 
-export const calcMentalBurden = (tasks: TaskRunState[], conditions?: ConditionState[]): number => {
+export const calcMentalBurden = (
+  tasks: TaskRunState[],
+  conditions?: ConditionState[],
+  excludedTaskId?: string | null
+): number => {
   const base = tasks
-    .filter((t) => t.status === 'ACTIVE')
+    .filter((t) => t.status === 'ACTIVE' && (!excludedTaskId || t.id !== excludedTaskId))
     .reduce((acc, t) => {
       const scaleBurden = MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1
       const initiationBurden = t.progress === 0 && (t.unstartedBabakCount ?? 0) >= 4 ? 1 : 0
@@ -194,7 +199,9 @@ export const calcTensionMetrics = (
 }
 
 export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number => {
-  return characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+  if (characterId === 'CHR-09') return UNDERSTANDING_CAP_RENDRA
+  if (characterId === 'CHR-10') return UNDERSTANDING_CAP_RASHEED
+  return UNDERSTANDING_CAP
 }
 
 export const clampCourseUnderstanding = (

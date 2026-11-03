@@ -319,14 +319,17 @@ describe('Challenger M2.2 — 4. R1/R2 Engine Adapters', () => {
     }
   })
 
-  it('formula.ts getCourseUnderstandingCap returns 200 for CHR-09 and 120 for others', () => {
+  it('formula.ts getCourseUnderstandingCap returns 200 for CHR-09, 160 for CHR-10, and 120 for others', () => {
     // CHR-09 Rendra
     expect(getCourseUnderstandingCap('CHR-09')).toBe(200)
+
+    // CHR-10 Rasheed
+    expect(getCourseUnderstandingCap('CHR-10')).toBe(160)
 
     // All other characters return 120
     const otherChars: (CharacterId | string | undefined)[] = [
       'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
-      'CHR-07', 'CHR-08', 'CHR-10', 'CHR-11', 'CHR-12',
+      'CHR-07', 'CHR-08', 'CHR-11', 'CHR-12',
       undefined, '', 'UNKNOWN',
     ]
     for (const char of otherChars) {
@@ -338,6 +341,10 @@ describe('Challenger M2.2 — 4. R1/R2 Engine Adapters', () => {
     expect(clampCourseUnderstanding(200, 'CHR-09')).toBe(200)
     expect(clampCourseUnderstanding(250, 'CHR-09')).toBe(200)
     expect(clampCourseUnderstanding(-10, 'CHR-09')).toBe(0)
+
+    expect(clampCourseUnderstanding(150, 'CHR-10')).toBe(150)
+    expect(clampCourseUnderstanding(160, 'CHR-10')).toBe(160)
+    expect(clampCourseUnderstanding(180, 'CHR-10')).toBe(160)
 
     expect(clampCourseUnderstanding(120, 'CHR-01')).toBe(120)
     expect(clampCourseUnderstanding(150, 'CHR-01')).toBe(120)

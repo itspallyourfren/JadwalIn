@@ -148,7 +148,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             );
           }
 
-          const isSelected = run.selectedTaskId === task.id;
+          const isSelected = !isAiSlot && (run.selectedTaskId === task.id || (isRasheed && slotIndex === 0));
           const currentUnderstanding = run.courseUnderstanding[task.course] ?? 0;
           const reqUnderstanding = task.targetUnderstanding || 1;
           const understandingPercent = Math.min(
@@ -182,6 +182,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   useGameStore.getState().openSudokuDebug();
                   return;
                 }
+                if (isAiSlot) {
+                  soundManager.playCue('focus');
+                  return;
+                }
                 soundManager.playCue('select');
                 onSelectTaskId(task.id);
               }}
@@ -198,6 +202,15 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   ? 'bg-[var(--color-paper-warm)] border-[var(--color-accent-amber)]/60 shadow-xs'
                   : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
               }`}
+              title={
+                isAiSlot
+                  ? run.isAiCatastrophicCrash
+                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
+                    : 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)'
+                  : isRasheed
+                  ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)'
+                  : 'Klik untuk memilih tugas yang dikerjakan di meja manual'
+              }
             >
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
               {isAiSlot ? (
@@ -212,7 +225,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <span>
                     {run.isAiCatastrophicCrash
                       ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
-                      : 'SLOT 2 · AI CO-PILOT (+8~15 PROG/BABAK)'}
+                      : (run.activeAiIssues && run.activeAiIssues.length > 0)
+                      ? `SLOT 2 · AI PERLU DEBUG (${run.activeAiIssues.length} ISU)`
+                      : 'SLOT 2 · AI CO-PILOT (AKTIF)'}
                   </span>
                 </div>
               ) : isSelected ? (
@@ -235,11 +250,6 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
                       : 'SEDANG DIKERJAKAN'}
                   </span>
-                </div>
-              ) : isRasheed && slotIndex === 0 && !isReady ? (
-                <div className="absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 bg-[#FAF6EE] border-[#8C6D53] text-[#5C3D24]">
-                  <Pin size={11} className="text-[#8C6D53]" />
-                  <span>SLOT 1 · MEJA MANUAL</span>
                 </div>
               ) : null}
 
@@ -346,21 +356,23 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {isAiSlot && (
                 <div
                   onClick={(e) => {
-                    if (run.isAiCatastrophicCrash) {
-                      e.stopPropagation();
-                      soundManager.playCue('warning');
-                      useGameStore.getState().openSudokuDebug();
-                    }
+                    e.stopPropagation();
+                    soundManager.playCue('warning');
+                    useGameStore.getState().openSudokuDebug();
                   }}
-                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all ${
+                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all cursor-pointer hover:brightness-95 shadow-xs ${
                     run.isAiCatastrophicCrash
-                      ? 'bg-rose-100 border-rose-400 cursor-pointer hover:bg-rose-200 shadow-xs'
-                      : 'bg-[#E0F2FE] border-[#BAE6FD]'
+                      ? 'bg-rose-100 border-rose-400 hover:bg-rose-200'
+                      : (run.activeAiIssues?.length ?? 0) > 0
+                      ? 'bg-amber-50 border-amber-400 hover:bg-amber-100'
+                      : 'bg-[#E0F2FE] border-[#BAE6FD] hover:bg-[#BAE6FD]/40'
                   }`}
                   title={
                     run.isAiCatastrophicCrash
                       ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 6×6'
-                      : 'Indikator Drift Risk AI Co-Pilot. Risiko meningkat tiap babak saat AI aktif.'
+                      : (run.activeAiIssues?.length ?? 0) > 0
+                      ? `AI terdegradasi (${run.activeAiIssues!.length} isu). Klik di sini untuk membuka terminal Sudoku Debugger.`
+                      : 'Terminal AI Co-Pilot. Klik untuk membuka kalibrasi Sudoku kapan saja.'
                   }
                 >
                   <div className="flex items-center justify-between">

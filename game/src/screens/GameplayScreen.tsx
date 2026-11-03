@@ -68,7 +68,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
-  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
+  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions, run.characterId === 'CHR-10' ? run.aiSlotTaskId : null) : 0;
   const minActiveTaskRemaining = run
     ? run.activeTasks.filter((t) => t.status === 'ACTIVE').reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
     : Infinity;
@@ -278,11 +278,26 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     return undefined;
   }, [selectedCard, isRestSelected, run?.stats.energy]);
 
-  const triggerFloatingNotification = (newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
+  const triggerFloatingNotification = useCallback((newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
     const batchId = `b-${Date.now()}`;
     const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
-  };
+  }, []);
+
+  const triggerAiFloatingFeedback = useCallback(() => {
+    const nextRun = useGameStore.getState().currentRun;
+    if (nextRun?.characterId !== 'CHR-10') return;
+    const aiLog = nextRun.actionHistory?.[0];
+    if (!aiLog || !aiLog.title.includes('AI Co-Pilot')) return;
+    const aiItems: Omit<FloatingItem, 'id'>[] = [];
+    aiLog.deltaUnderstanding?.forEach((u) => {
+      aiItems.push({ text: `🤖 Riset AI: +${u.delta} Pemahaman (${u.course})`, type: 'gain' });
+    });
+    aiLog.deltaProgress?.forEach((p) => {
+      aiItems.push({ text: `🤖 AI Slot 2: +${p.delta} Progres`, type: 'progress' });
+    });
+    if (aiItems.length > 0) setTimeout(() => triggerFloatingNotification(aiItems), 350);
+  }, [triggerFloatingNotification]);
 
   // Lecture sequential transition handler (450ms interlude gap)
   const handleLectureWithInterlude = useCallback((attended: boolean) => {
@@ -296,11 +311,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     // 2. Trigger floating notification if attended
     if (attended) {
       const bonusPemahaman = run.characterId === 'CHR-03' ? 25 : 20;
-      triggerFloatingNotification([
-        { text: `+${bonusPemahaman} Pemahaman`, type: 'gain' },
-        { text: '-3 Energi', type: 'loss' },
-        { text: '+1 Stres', type: 'stress' },
-      ]);
+      triggerFloatingNotification([{ text: `+${bonusPemahaman} Pemahaman`, type: 'gain' }, { text: '-3 Energi', type: 'loss' }, { text: '+1 Stres', type: 'stress' }]);
       setInterludeMessage(`✓ Sesi Kuliah ${currentCourse} (${currentPhase}) selesai dihadiri!`);
     } else {
       setInterludeMessage(`Titip absen untuk sesi ${currentCourse} (${currentPhase}).`);
@@ -360,11 +371,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         if (outcome) {
           const stressDiff = outcome.finalStress - outcome.initialStress;
           const items: Omit<FloatingItem, 'id'>[] = [
-            stressDiff < 0
-              ? { text: `${stressDiff} Stres`, type: 'gain' as const }
-              : stressDiff > 0
-              ? { text: `+${stressDiff} Stres`, type: 'stress' as const }
-              : { text: '0 Stres (Tertahan)', type: 'gain' as const },
+            stressDiff !== 0 ? { text: `${stressDiff > 0 ? '+' : ''}${stressDiff} Stres`, type: stressDiff < 0 ? 'gain' as const : 'stress' as const } : { text: '0 Stres (Tertahan)', type: 'gain' as const },
             outcome.energyGained > 0 && { text: `+${outcome.energyGained} Energi`, type: 'gain' as const },
             outcome.reserveGained > 0 && { text: `+${outcome.reserveGained} Cadangan`, type: 'gain' as const },
             outcome.joyGained > 0 && { text: `+${outcome.joyGained} Joy`, type: 'gain' as const },
@@ -375,10 +382,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
           if (items.length > 0) triggerFloatingNotification(items);
         }
-        setSelectedCardId(null);
-        setSelectedCardIndex(null);
-        setHoveredCardId(null);
-        setHoveredCardIndex(null);
+        setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
         return;
       }
 
@@ -431,10 +435,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             setInterludeMessage(null);
           }, 3500);
         }
-        setSelectedCardId(null);
-        setSelectedCardIndex(null);
-        setHoveredCardId(null);
-        setHoveredCardIndex(null);
+        setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
         return;
       }
 
@@ -448,28 +449,22 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (items.length > 0) triggerFloatingNotification(items);
 
       executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
-      setSelectedCardId(null);
-      setSelectedCardIndex(null);
-      setHoveredCardId(null);
-      setHoveredCardIndex(null);
+      triggerAiFloatingFeedback();
+      setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
     } else if (s.isRestSelected) {
       soundManager.playCue('sleep');
       triggerFloatingNotification([{ text: '+3 Energi', type: 'gain' }, { text: '-2 Stres', type: 'gain' }]);
       executeQuickRest();
-      setIsRestSelected(false);
-      setSelectedCardIndex(null);
-      setHoveredCardId(null);
-      setHoveredCardIndex(null);
+      triggerAiFloatingFeedback();
+      setIsRestSelected(false); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
     } else {
       if (hasPlayableCard || !isTutorialMode) return;
       soundManager.playCue('select');
       advancePhase();
-      setSelectedCardId(null);
-      setSelectedCardIndex(null);
-      setHoveredCardId(null);
-      setHoveredCardIndex(null);
+      triggerAiFloatingFeedback();
+      setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
     }
-  }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
+  }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode, triggerAiFloatingFeedback]);
 
   const isCourtActive = Boolean(
     run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0) || run.activeConditions?.some((c) => c.key === 'the_court'))
@@ -707,6 +702,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         turnInTaskTarget={turnInTaskTarget}
         onCloseTurnIn={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
         onConfirmTurnIn={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}
+        onTriggerFloatingFx={triggerFloatingNotification}
+        onSetInterludeMessage={setInterludeMessage}
       />
 
       {/* 8. Interactive Tutorial Guide & 1-Cycle Sandbox Controller */}

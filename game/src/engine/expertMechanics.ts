@@ -1,25 +1,21 @@
 // game/src/engine/expertMechanics.ts
 // Pure Deterministic Engine Logic for Expert Characters (CHR-07 .. CHR-12)
 import {
-  BHUMI_ADAPT_BURDEN_MAX, BHUMI_ADAPT_BURDEN_MIN, BHUMI_CONSCIOUS_STRESS_THRESHOLD,
-  BHUMI_CONSCIOUS_UNDERSTANDING_BONUS, BHUMI_OVERWHELMED_BURDEN_CHANCE, BHUMI_OVERWHELMED_MAX_ENERGY,
-  BHUMI_OVERWHELMED_MAX_JOY, BHUMI_OVERWHELMED_MIN_STRESS, BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER,
-  BHUMI_SUBCONSCIOUS_EFFECT_BONUS, BURNOUT_STREAK, MAHIKA_BURNOUT_STREAK, MAHIKA_CODE_BLUE_MAX_PHASES, MAHIKA_CRITICAL_MAX_STACKS,
-  MAHIKA_CRITICAL_REST_PENALTY_PER_STACK, MAHIKA_PRIME_REST_ENERGY_BONUS, MAHIKA_REVIVAL_DRAW_CHANCE,
-  MAHIKA_TRIAGE_1ST_BONUS, MAHIKA_TRIAGE_2ND_BONUS, MAHIKA_TRIAGE_3RD_BONUS,
-  MAHIKA_VENI_VIDI_VICI_PROGRESS_PER_TASK, MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK,
-  NINDYA_ASSISTANCE_BASE_ACC, NINDYA_ASSISTANCE_MAX_ACC, NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
-  NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY, NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY,
-  NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR, NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD,
-  NINDYA_PRESTRESSED_BURDEN_TIER1, NINDYA_PRESTRESSED_BURDEN_TIER2,
-  NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS, NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT,
-  NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, NINDYA_STUDIO_CYCLES, NINDYA_STUDIO_HANGOVER_ENERGY,
-  NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
-  RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS,
-  RASHEED_AI_HALLUCINATION_STRESS_PENALTY, RASHEED_AI_OUT_OF_CONTEXT_CHANCE,
-  RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
-  RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE,
-  RENDRA_DEVIL_REAL_CHANCE, RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
+  BHUMI_ADAPT_BURDEN_MAX, BHUMI_ADAPT_BURDEN_MIN, BHUMI_CONSCIOUS_STRESS_THRESHOLD, BHUMI_CONSCIOUS_UNDERSTANDING_BONUS,
+  BHUMI_OVERWHELMED_BURDEN_CHANCE, BHUMI_OVERWHELMED_MAX_ENERGY, BHUMI_OVERWHELMED_MAX_JOY, BHUMI_OVERWHELMED_MIN_STRESS,
+  BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER, BHUMI_SUBCONSCIOUS_EFFECT_BONUS, BURNOUT_STREAK, MAHIKA_BURNOUT_STREAK,
+  MAHIKA_CODE_BLUE_MAX_PHASES, MAHIKA_CRITICAL_MAX_STACKS, MAHIKA_CRITICAL_REST_PENALTY_PER_STACK, MAHIKA_PRIME_REST_ENERGY_BONUS,
+  MAHIKA_REVIVAL_DRAW_CHANCE, MAHIKA_TRIAGE_1ST_BONUS, MAHIKA_TRIAGE_2ND_BONUS, MAHIKA_TRIAGE_3RD_BONUS,
+  MAHIKA_VENI_VIDI_VICI_PROGRESS_PER_TASK, MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK, NINDYA_ASSISTANCE_BASE_ACC,
+  NINDYA_ASSISTANCE_MAX_ACC, NINDYA_ASSISTANCE_PROGRESS_THRESHOLD, NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY,
+  NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY, NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR, NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD,
+  NINDYA_PRESTRESSED_BURDEN_TIER1, NINDYA_PRESTRESSED_BURDEN_TIER2, NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS,
+  NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT, NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, NINDYA_STUDIO_CYCLES,
+  NINDYA_STUDIO_HANGOVER_ENERGY, NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
+  RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
+  RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
+  RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
+  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
 } from '../data/constants'
 import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
@@ -107,11 +103,7 @@ export const calcBhumiBuffMultipliers = (
 ): { understandingMultiplier: number; progressMultiplier: number; vitalityMultiplier: number } => {
   const uConscious = conscious ? 1 + BHUMI_CONSCIOUS_UNDERSTANDING_BONUS : 1.0
   const allSubconscious = subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0
-  return {
-    understandingMultiplier: uConscious * allSubconscious,
-    progressMultiplier: allSubconscious,
-    vitalityMultiplier: allSubconscious,
-  }
+  return { understandingMultiplier: uConscious * allSubconscious, progressMultiplier: allSubconscious, vitalityMultiplier: allSubconscious }
 }
 
 // CHR-08 Mahika (Triage, Veni Vidi Vici, Code Blue, Revival)
@@ -175,17 +167,10 @@ export const calcMahikaRestRecovery = (
   baseJoy: number,
   criticalStacks: number
 ): { energy: number; joy: number; isSpacedOut: boolean } => {
-  if (criticalStacks <= 0) {
-    return { energy: Math.round(baseEnergy * (1 + MAHIKA_PRIME_REST_ENERGY_BONUS)), joy: baseJoy, isSpacedOut: false }
-  }
+  if (criticalStacks <= 0) return { energy: Math.round(baseEnergy * (1 + MAHIKA_PRIME_REST_ENERGY_BONUS)), joy: baseJoy, isSpacedOut: false }
   if (criticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) return { energy: 0, joy: 0, isSpacedOut: true }
-
   const pen = criticalStacks * MAHIKA_CRITICAL_REST_PENALTY_PER_STACK
-  return {
-    energy: Math.max(0, Math.round(baseEnergy * (1 - pen))),
-    joy: Math.max(0, Math.round(baseJoy * (1 - pen))),
-    isSpacedOut: false,
-  }
+  return { energy: Math.max(0, Math.round(baseEnergy * (1 - pen))), joy: Math.max(0, Math.round(baseJoy * (1 - pen))), isSpacedOut: false }
 }
 
 export const checkCodeBlueTrigger = (criticalStacks: number): boolean => criticalStacks >= MAHIKA_CRITICAL_MAX_STACKS
@@ -255,13 +240,11 @@ export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
   { id: 28, type: 'NEGATIF', isCourtOnly: true, desc: '-3 Pemahaman Seluruh Matkul Aktif', delta: { understanding: -12 } },
 ] as const
 
-export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number => {
-  return characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
-}
+export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number =>
+  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
 
-export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number => {
-  return Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
-}
+export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number =>
+  Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
 
 export const checkDevilDisguise = (rng: () => number): boolean => rng() < RENDRA_DEVIL_DISGUISE_CHANCE
 export const checkTheJokerDisguise = checkDevilDisguise
@@ -503,7 +486,18 @@ export const rollRasheedAiDrift = (currentDriftRisk: number, rng: () => number):
 
 export const evalAiDegradation = rollRasheedAiDrift
 
-export const generateSudoku6x6 = (rng: () => number): { puzzle: number[][]; solution: number[][] } => {
+export type SudokuDifficulty = 'RINGAN' | 'SEDANG' | 'BERAT'
+
+export const getSudokuDifficultyFromDrift = (driftRisk: number, crashCount: number = 1): SudokuDifficulty => {
+  if (crashCount <= 1 || driftRisk < 60) return 'RINGAN'
+  if (driftRisk < 90) return 'SEDANG'
+  return 'BERAT'
+}
+
+export const generateSudoku6x6 = (
+  rng: () => number,
+  difficulty?: SudokuDifficulty
+): { puzzle: number[][]; solution: number[][]; difficulty: SudokuDifficulty; blankCount: number } => {
   const baseSolution = [
     [1, 2, 3, 4, 5, 6], [4, 5, 6, 1, 2, 3],
     [2, 3, 1, 5, 6, 4], [5, 6, 4, 2, 3, 1],
@@ -511,18 +505,31 @@ export const generateSudoku6x6 = (rng: () => number): { puzzle: number[][]; solu
   ]
   const solution = baseSolution.map((r) => [...r])
   const puzzle = solution.map((r) => [...r])
+  const diff: SudokuDifficulty = difficulty ?? 'RINGAN'
 
-  let emptyCount = 0
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
-      if (rng() < 0.45) {
-        puzzle[r][c] = 0
-        emptyCount++
-      }
+  let targetBlanks = 2
+  if (diff === 'RINGAN') {
+    targetBlanks = 2 + Math.floor(rng() * 2)
+    const availRows = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
+    const availCols = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) {
+      puzzle[availRows[i]][availCols[i]] = 0
     }
+  } else if (diff === 'SEDANG') {
+    targetBlanks = 5 + Math.floor(rng() * 3)
+    const cells: [number, number][] = []
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
+    cells.sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+  } else {
+    targetBlanks = 10 + Math.floor(rng() * 3)
+    const cells: [number, number][] = []
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
+    cells.sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
   }
-  if (emptyCount === 0) puzzle[0][0] = 0
-  return { puzzle, solution }
+
+  return { puzzle, solution, difficulty: diff, blankCount: targetBlanks }
 }
 
 export const validateSudoku6x6 = (grid: number[][]): boolean => {
@@ -608,16 +615,10 @@ export const calcPrestressedMentalResilience = (
   mentalBurden: number
 ): { progressMultiplier: number; costDiscount: number } => {
   if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2) {
-    return {
-      progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS,
-      costDiscount: NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT,
-    }
+    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, costDiscount: NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT }
   }
   if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER1) {
-    return {
-      progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS,
-      costDiscount: 0,
-    }
+    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS, costDiscount: 0 }
   }
   return { progressMultiplier: 1.0, costDiscount: 0 }
 }
@@ -720,25 +721,20 @@ export const checkTrainingSessionLock = (
 ): { isLocked: boolean; reason?: string } => {
   const expertIds = ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12']
   if (isTrainingActive && expertIds.includes(characterId)) {
-    return {
-      isLocked: true,
-      reason: 'Karakter Mahir (CHR-07 s.d. CHR-12) dikunci selama sesi pelatihan intervensi psikologis.',
-    }
+    return { isLocked: true, reason: 'Karakter Mahir (CHR-07 s.d. CHR-12) dikunci selama sesi pelatihan intervensi psikologis.' }
   }
   return { isLocked: false }
 }
 
-export const getBurnoutStreakThreshold = (characterId?: CharacterId | string): number => {
-  return characterId === 'CHR-08' ? MAHIKA_BURNOUT_STREAK : BURNOUT_STREAK
-}
+export const getBurnoutStreakThreshold = (characterId?: CharacterId | string): number =>
+  characterId === 'CHR-08' ? MAHIKA_BURNOUT_STREAK : BURNOUT_STREAK
 
 export const checkBurnoutTrigger = (
   burnoutStreak: number,
   characterId?: CharacterId | string,
   isCodeBlue?: boolean
 ): boolean => {
-  if (characterId === 'CHR-08') return false // Mahika never triggers standard Burnout directly; she enters Code Blue instead
-  if (isCodeBlue) return false
+  if (characterId === 'CHR-08' || isCodeBlue) return false
   return burnoutStreak >= getBurnoutStreakThreshold(characterId)
 }
 

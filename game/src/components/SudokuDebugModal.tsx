@@ -7,7 +7,7 @@ import { soundManager } from './AudioPlayer'
 import { ModalBackdrop } from './ModalBackdrop'
 import type { ActiveRunState } from '../data/types'
 import { RASHEED_SUDOKU_MAX_HINTS } from '../data/constants'
-import { generateSudoku6x6, validateSudoku6x6, getSudokuHint } from '../engine/expertMechanics'
+import { generateSudoku6x6, validateSudoku6x6, getSudokuHint, getSudokuDifficultyFromDrift, SudokuDifficulty } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { useGameStore } from '../store/useGameStore'
 
@@ -26,11 +26,16 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
 }) => {
   if (!isOpen) return null
 
-  // 1. Deterministic Puzzle Generation from Run Seed
-  const { puzzle, solution } = useMemo(() => {
+  // 1. Difficulty Tier from Drift Risk
+  const difficulty: SudokuDifficulty = useMemo(() => {
+    return getSudokuDifficultyFromDrift(run.aiDriftRisk ?? 0)
+  }, [run.aiDriftRisk])
+
+  // 2. Deterministic Puzzle Generation from Run Seed and Difficulty
+  const { puzzle, solution, blankCount } = useMemo(() => {
     const rng = createRng(run.seed + run.cycle * 137 + 42)
-    return generateSudoku6x6(rng)
-  }, [run.seed, run.cycle])
+    return generateSudoku6x6(rng, difficulty)
+  }, [run.seed, run.cycle, difficulty])
 
   // Initial clue mask: cells pre-filled by the puzzle generator
   const clueMask = useMemo(() => {
@@ -159,20 +164,44 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
         {/* Header Bar */}
         <div className="relative z-10 flex items-center justify-between border-b-2 border-[#362217] pb-4 mb-5">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-rose-100 border-2 border-rose-600 flex items-center justify-center text-rose-700">
+            <div className={`w-12 h-12 rounded-xl border-2 flex items-center justify-center ${
+              difficulty === 'RINGAN'
+                ? 'bg-emerald-100 border-emerald-600 text-emerald-800'
+                : difficulty === 'SEDANG'
+                ? 'bg-amber-100 border-amber-600 text-amber-800'
+                : 'bg-rose-100 border-rose-600 text-rose-800'
+            }`}>
               <Cpu size={26} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-black tracking-widest text-rose-700 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                <span className="text-[10px] font-black tracking-widest text-rose-700 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300">
                   KERNEL PANIC · AI CATASTROPHIC CRASH
                 </span>
+                {difficulty === 'RINGAN' && (
+                  <span className="text-[10px] font-black tracking-wider text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                    DIAGNOSTIK RINGAN ({blankCount} ANGKA KOSONG)
+                  </span>
+                )}
+                {difficulty === 'SEDANG' && (
+                  <span className="text-[10px] font-black tracking-wider text-amber-800 uppercase bg-amber-50 px-2 py-0.5 rounded border border-amber-300 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
+                    DIAGNOSTIK MODERAT ({blankCount} ANGKA KOSONG)
+                  </span>
+                )}
+                {difficulty === 'BERAT' && (
+                  <span className="text-[10px] font-black tracking-wider text-rose-800 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
+                    DIAGNOSTIK KRITIS ({blankCount} ANGKA KOSONG)
+                  </span>
+                )}
                 <span className="text-xs font-bold text-[#6b5446]">
-                  Cycle {run.cycle} · Kernel AI Mandiri Mahasiswa
+                  Cycle {run.cycle} · Server Robotika Mahasiswa
                 </span>
               </div>
               <h2 className="text-2xl font-black text-[#241711] tracking-tight">
-                Debugger Kernel Sudoku 6×6
+                Perbaikan Terminal Sudoku 6×6
               </h2>
             </div>
           </div>
@@ -186,13 +215,30 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
           </button>
         </div>
 
-        {/* Warning Banner */}
-        <div className="relative z-10 bg-rose-50 border-l-4 border-rose-600 p-3 rounded-r-lg mb-5 flex items-start gap-3">
-          <AlertTriangle size={20} className="text-rose-600 shrink-0 mt-0.5" />
+        {/* Informative Guidance Banner */}
+        <div className="relative z-10 bg-[#FAF4EB] border-l-4 border-[#3D2614] p-3 rounded-r-lg mb-5 flex items-start gap-3 shadow-xs">
+          <AlertTriangle size={20} className="text-[#8B5235] shrink-0 mt-0.5" />
           <div className="text-xs text-[#241711] leading-relaxed">
-            <strong className="text-rose-700">Peringatan Sistem:</strong> Server AI mengalami kerusakan fatal.
-            Selesaikan papan Sudoku 6×6 untuk memulihkan modul otonom. Proses perbaikan memakan waktu
-            <strong> 1 Cycle penuh (4 Babak)</strong>. Jika hari ini terdapat perkuliahan, kehadiran dianggap <strong>BOLOS</strong>.
+            <strong className="text-[#3D2614]">Panduan Perbaikan Robotika:</strong> Server asisten AI mengalami desinkronisasi sirkuit.
+            Lengkapi angka <strong>1 sampai 6</strong> yang belum ada pada jalur baris atau kolom yang disorot.
+            {difficulty === 'RINGAN' && (
+              <span className="text-emerald-800 font-bold ml-1">
+                (Tingkat Ringan: Cukup lengkapi {blankCount} angka yang hilang tanpa perlu hitungan rumit!).
+              </span>
+            )}
+            {difficulty === 'SEDANG' && (
+              <span className="text-amber-800 font-bold ml-1">
+                (Tingkat Sedang: Lengkapi {blankCount} angka yang hilang pada jalur baris/kolom).
+              </span>
+            )}
+            {difficulty === 'BERAT' && (
+              <span className="text-rose-800 font-bold ml-1">
+                (Tingkat Kritis: Selesaikan {blankCount} angka atau gunakan 3 Bantuan Debugger gratis).
+              </span>
+            )}
+            <div className="mt-1 text-[11px] text-[#6b5446]">
+              *Perbaikan sistem memakan waktu <strong>1 Hari penuh (4 Babak)</strong> untuk me-reset risiko korsleting ke 0%.
+            </div>
           </div>
         </div>
 
@@ -206,6 +252,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                   row.map((val, cIdx) => {
                     const isClue = clueMask[rIdx][cIdx]
                     const isSelected = selectedCell?.r === rIdx && selectedCell?.c === cIdx
+                    const isInCrosshair = (selectedCell?.r === rIdx || selectedCell?.c === cIdx) && !isSelected
                     // Sub-grid dividers for 2x3 blocks
                     const isSubgridRight = cIdx === 2
                     const isSubgridBottom = rIdx === 1 || rIdx === 3
@@ -220,8 +267,8 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                           ${isSubgridBottom ? 'border-b-4 border-b-[#362217]' : 'border-b border-b-[#D4C3A3]'}
                           ${cIdx === 5 ? 'border-r-0' : ''}
                           ${rIdx === 5 ? 'border-b-0' : ''}
-                          ${isClue ? 'bg-[#EDE2D1] text-[#241711] cursor-default' : 'bg-[#FCF8F0] text-[#1E3A8A] hover:bg-[#F5EDE0] cursor-pointer'}
-                          ${isSelected ? 'ring-4 ring-inset ring-[#C97D26] bg-[#F5EDE0]' : ''}
+                          ${isClue ? 'bg-[#EDE2D1] text-[#241711] cursor-default' : isInCrosshair ? 'bg-[#F5EDE0] text-[#1E3A8A] hover:bg-[#EDE2D1] cursor-pointer' : 'bg-[#FCF8F0] text-[#1E3A8A] hover:bg-[#F5EDE0] cursor-pointer'}
+                          ${isSelected ? 'ring-4 ring-inset ring-[#C97D26] bg-[#EDE2D1]' : ''}
                         `}
                       >
                         {val !== 0 ? val : ''}
@@ -235,7 +282,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
               </div>
             </div>
             <span className="text-[11px] font-bold text-[#6b5446] mt-2 tracking-wide">
-              *Sub-grid: 2 Baris × 3 Kolom · Angka 1 s.d. 6
+              *Panduan: Baris, Kolom, dan Kotak 2×3 masing-masing memuat angka 1 s.d. 6
             </span>
           </div>
 

@@ -36,6 +36,7 @@ import {
   executeRevival,
   filterTasksByPrerequisites,
   generateSudoku6x6,
+  getSudokuDifficultyFromDrift,
   getBurnoutStreakThreshold,
   getCourseUnderstandingCap,
   getMahikaTaskTriageInfo,
@@ -498,6 +499,52 @@ describe('CHR-10 Rasheed Mechanics', () => {
     expect(hint1.hintsUsed).toBe(1)
     const hintMax = applyDebuggerHint(puzzle, solution, 3)
     expect(hintMax.success).toBe(false)
+  })
+
+  it('generateSudoku6x6 supports dynamic difficulty: RINGAN (2-3 blanks), SEDANG (5-7 blanks), BERAT (10-12 blanks)', () => {
+    const rng = createRng(12345)
+    // RINGAN: 2-3 blanks in distinct rows and columns
+    const ringan = generateSudoku6x6(rng, 'RINGAN')
+    expect(ringan.difficulty).toBe('RINGAN')
+    expect(ringan.blankCount).toBeGreaterThanOrEqual(2)
+    expect(ringan.blankCount).toBeLessThanOrEqual(3)
+    let blanksRingan = 0
+    const blankRows = new Set<number>()
+    const blankCols = new Set<number>()
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        if (ringan.puzzle[r][c] === 0) {
+          blanksRingan++
+          blankRows.add(r)
+          blankCols.add(c)
+        }
+      }
+    }
+    expect(blanksRingan).toBe(ringan.blankCount)
+    expect(blankRows.size).toBe(ringan.blankCount)
+    expect(blankCols.size).toBe(ringan.blankCount)
+
+    // SEDANG: 5-7 blanks
+    const sedang = generateSudoku6x6(rng, 'SEDANG')
+    expect(sedang.difficulty).toBe('SEDANG')
+    expect(sedang.blankCount).toBeGreaterThanOrEqual(5)
+    expect(sedang.blankCount).toBeLessThanOrEqual(7)
+
+    // BERAT: 10-12 blanks
+    const berat = generateSudoku6x6(rng, 'BERAT')
+    expect(berat.difficulty).toBe('BERAT')
+    expect(berat.blankCount).toBeGreaterThanOrEqual(10)
+    expect(berat.blankCount).toBeLessThanOrEqual(12)
+  })
+
+  it('getSudokuDifficultyFromDrift correctly determines difficulty tier', () => {
+    expect(getSudokuDifficultyFromDrift(20, 1)).toBe('RINGAN')
+    expect(getSudokuDifficultyFromDrift(55, 1)).toBe('RINGAN')
+    expect(getSudokuDifficultyFromDrift(55, 2)).toBe('RINGAN')
+    expect(getSudokuDifficultyFromDrift(70, 2)).toBe('SEDANG')
+    expect(getSudokuDifficultyFromDrift(85, 2)).toBe('SEDANG')
+    expect(getSudokuDifficultyFromDrift(90, 2)).toBe('BERAT')
+    expect(getSudokuDifficultyFromDrift(120, 3)).toBe('BERAT')
   })
 })
 

@@ -65,7 +65,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   return (
     <div
       id="tutorial-active-tasks"
-      className="absolute left-6 top-28 z-20 w-[304px] flex flex-col gap-2.5 pointer-events-auto select-none"
+      className="absolute left-6 top-28 z-20 w-[304px] flex flex-col gap-3.5 pointer-events-auto select-none"
     >
       {/* Header Docket Papan Tugas */}
       <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
@@ -79,7 +79,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       </div>
 
       {/* Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
-      <div id="tutorial-pin-slots" className="flex flex-col gap-2.5">
+      <div id="tutorial-pin-slots" className="flex flex-col gap-4">
         {slotTasks.map((task, slotIndex) => {
           const isAiSlot = isRasheed && slotIndex === 1;
 
@@ -233,8 +233,6 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'SIAP DIKUMPULKAN'
                       : isRasheed
                       ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
-                      : isMahika && triageInfo
-                      ? `SEDANG DIKERJAKAN (${triageInfo.shortLabel.toUpperCase()})`
                       : 'SEDANG DIKERJAKAN'}
                   </span>
                 </div>
@@ -245,20 +243,20 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
               ) : null}
 
-              {/* Sticky Note / Penanda Halaman Triase Klinis Mahika */}
+              {/* Sticky Note / Penanda Halaman Triase Klinis Mahika di Bagian Bawah */}
               {isMahika && triageInfo && (
                 <div
-                  className={`absolute -top-3 right-6 z-20 px-2.5 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 transition-all ${
+                  className={`absolute -bottom-2.5 right-6 z-20 px-2.5 py-0.5 rounded-b-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-b-2 border-x-2 transition-all ${
                     triageInfo.tier === 'DARURAT'
                       ? 'bg-rose-100 border-rose-600 text-rose-900 animate-pulse'
                       : triageInfo.tier === 'PRIORITAS'
-                      ? 'bg-amber-100 border-amber-500 text-amber-900'
+                      ? 'bg-[#FEF3C7] border-amber-500 text-amber-900'
                       : 'bg-emerald-100 border-emerald-500 text-emerald-900'
                   }`}
                   title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu saat mengerjakan tugas ini`}
                 >
                   <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
-                  <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
+                  <span>{triageInfo.tier === 'DARURAT' ? '🚨 TRIASE: DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ TRIASE: PRIORITAS (+30%)' : '🩺 TRIASE: STABIL (+15%)'}</span>
                 </div>
               )}
 

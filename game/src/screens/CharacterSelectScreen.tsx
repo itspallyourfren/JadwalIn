@@ -421,15 +421,15 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     />
                     {isSelected && <Paperclip className="absolute -top-5 left-3 z-40" color={theme.primary} />}
                     <div
-                      className={`relative h-[262px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
+                      className={`relative h-[280px] w-full rounded-2xl flex flex-col justify-between transition-all duration-200 ${
                         isSelected ? 'border-[3px] bg-white shadow-xl' : 'border-2 border-[#D4C3A3] bg-[#F5EFE6] hover:border-[#8C6D53] hover:shadow-md'
                       }`}
                       style={isSelected ? { borderColor: theme.primary } : undefined}
                     >
-                      <div className={`absolute inset-x-0 top-0 bottom-[58px] rounded-t-[13px] overflow-hidden transition-colors ${isSelected ? 'bg-white' : theme.photoBg}`} />
+                      <div className={`absolute inset-x-0 top-0 bottom-[62px] rounded-t-[13px] overflow-hidden transition-colors ${isSelected ? 'bg-white' : theme.photoBg}`} />
                       <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
                         <span
-                          className={`text-[9px] font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
+                          className={`text-xs font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
                             isSelected ? 'text-white border-transparent' : 'text-[#5C3D28] bg-[#EADBCE] border-[#CBB59D]'
                           }`}
                           style={isSelected ? { backgroundColor: theme.primary } : undefined}
@@ -437,38 +437,38 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           {c.id}
                         </span>
                         {isCardLocked ? (
-                          <span className="text-[#7F1D1D] bg-[#FEE2E2] border border-[#FECACA] px-1.5 py-0.5 text-[9px] font-black tracking-wider uppercase rounded flex items-center gap-1">
-                            <Lock size={9} />
+                          <span className="text-[#7F1D1D] bg-[#FEE2E2] border border-[#FECACA] px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded flex items-center gap-1">
+                            <Lock size={11} />
                             <span>TERKUNCI</span>
                           </span>
                         ) : isGroupChoice ? (
-                          <span className="text-white px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded shadow-xs flex items-center gap-1" style={{ backgroundColor: theme.primary }}>
-                            <Lock size={9} />
+                          <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded shadow-xs flex items-center gap-1" style={{ backgroundColor: theme.primary }}>
+                            <Lock size={11} />
                             <span>KUNCI TIM</span>
                           </span>
                         ) : isRecommended ? (
-                          <span className="text-[#92400E] bg-[#FEF3C7] border border-[#FDE68A] px-1.5 py-0.5 text-[9px] font-black tracking-wider uppercase rounded flex items-center gap-1">
+                          <span className="text-[#92400E] bg-[#FEF3C7] border border-[#FDE68A] px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded flex items-center gap-1">
                             <span>★</span>
                             <span>SARAN KEL.{activeSession?.groupCode}</span>
                           </span>
                         ) : isSelected ? (
-                          <span className="text-white px-2 py-0.5 text-[9px] font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: theme.primary }}>
-                            {c.isComingSoon ? <Lock size={10} /> : <span>★</span>}
+                          <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: theme.primary }}>
+                            {c.isComingSoon ? <Lock size={12} /> : <span>★</span>}
                             <span>{c.isComingSoon ? 'TERKUNCI' : 'TERPILIH'}</span>
                           </span>
                         ) : (
-                          <span className={`text-[9px] font-black px-1.5 py-0.5 rounded border flex items-center gap-1 ${c.isComingSoon ? 'border-[#FACC15] bg-[#FEF08A] text-[#854D0E]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
-                            {c.isComingSoon && <Lock size={9} />}
+                          <span className={`text-xs font-black px-2 py-0.5 rounded border flex items-center gap-1 ${c.isComingSoon ? 'border-[#FACC15] bg-[#FEF08A] text-[#854D0E]' : `border-[#CBB59D]/60 ${theme.badgeBg} ${theme.badgeText}`}`}>
+                            {c.isComingSoon && <Lock size={11} />}
                             <span>{c.mbti}</span>
                           </span>
                         )}
                       </div>
 
-                      <div className="absolute inset-x-0 -top-5 bottom-[54px] flex items-start justify-center pointer-events-none z-25 overflow-visible">
+                      <div className="absolute inset-x-0 -top-5 bottom-[58px] flex items-start justify-center pointer-events-none z-25 overflow-visible">
                         <img
                           src={asset.sprite}
                           alt={c.name}
-                          className={`h-[232px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
+                          className={`h-[248px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
                             isSelected ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]' : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                           }`}
                         />
@@ -481,10 +481,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         style={isSelected ? { borderTopColor: theme.primary } : undefined}
                       >
                         <div className="flex items-center justify-between">
-                          <h4 className={`text-sm font-black truncate ${isSelected ? 'text-[#FAF6EE]' : 'text-[#3D2614]'}`}>{c.name}</h4>
-                          <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-[#EADBCE] text-[#5C3D28]'}`}>{c.totalSks} SKS</span>
+                          <h4 className={`text-base font-black truncate ${isSelected ? 'text-[#FAF6EE]' : 'text-[#3D2614]'}`}>{c.name}</h4>
+                          <span className={`text-xs font-black px-2 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-[#EADBCE] text-[#5C3D28]'}`}>{c.totalSks} SKS</span>
                         </div>
-                        <p className={`text-[10px] font-bold truncate mt-0.5 ${isSelected ? 'text-[#D4C3A3]' : 'text-[#7A583A]'}`}>{c.major}</p>
+                        <p className={`text-xs font-bold truncate mt-0.5 ${isSelected ? 'text-[#D4C3A3]' : 'text-[#7A583A]'}`}>{c.major}</p>
                       </div>
                     </div>
                   </div>
@@ -496,7 +496,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
         {/* Kolom Kanan: Showcase + Trait Dossier + Podium Dock */}
         <div className="relative flex-1 flex flex-col justify-end h-full min-h-0">
-          <div className="absolute inset-y-0 left-0 right-[350px] bottom-2 flex items-center justify-center pointer-events-none z-10">
+          <div className="absolute inset-y-0 left-0 right-[390px] bottom-2 flex items-center justify-center pointer-events-none z-10">
             <AnimatePresence mode="wait">
               <motion.img
                 key={current.id}
@@ -511,18 +511,18 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             </AnimatePresence>
           </div>
 
-          <div className="absolute top-1 right-0 w-[350px] z-20 flex flex-col justify-start select-none">
+          <div className="absolute top-1 right-0 w-[390px] z-20 flex flex-col justify-start select-none">
             <div className="relative group/panel">
               <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl -z-10 transition-colors duration-200" style={{ backgroundColor: currentTheme.primary }} />
               <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 shadow-xl">
                 <Paperclip className="absolute -top-3.5 right-6 z-30" color={currentTheme.primary} />
                 <div className="border-b border-[#D4C3A3] pb-2 mb-2.5">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[9px] font-black tracking-widest text-white px-2 py-0.5 rounded uppercase" style={{ backgroundColor: currentTheme.primary }}>{current.id}</span>
-                    <span className="text-[9px] font-black text-[#8C6D53] tracking-widest uppercase">BERKAS TRAIT MAHASISWA</span>
+                    <span className="text-xs font-black tracking-widest text-white px-2 py-0.5 rounded uppercase" style={{ backgroundColor: currentTheme.primary }}>{current.id}</span>
+                    <span className="text-xs font-black text-[#8C6D53] tracking-widest uppercase">BERKAS TRAIT MAHASISWA</span>
                   </div>
-                  <h3 className="text-lg font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">
-                    <Sparkles size={16} style={{ color: currentTheme.primary }} className="shrink-0" />
+                  <h3 className="text-xl font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">
+                    <Sparkles size={18} style={{ color: currentTheme.primary }} className="shrink-0" />
                     <span className="truncate">{current.traitName}</span>
                   </h3>
                 </div>
@@ -534,11 +534,11 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     { title: 'SYARAT TUGAS AKHIR', icon: Award, desc: current.finalProjectSpawn, bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', titleCol: 'text-[#92400E]', textCol: 'text-[#78350F]' },
                   ].map((t) => (
                     <div key={t.title} className={`p-2.5 ${t.bg} border ${t.border} rounded-xl`}>
-                      <div className={`flex items-center gap-1.5 ${t.titleCol} font-black text-[10px] uppercase tracking-wider mb-0.5`}>
-                        <t.icon size={13} className="shrink-0" />
+                      <div className={`flex items-center gap-1.5 ${t.titleCol} font-black text-xs uppercase tracking-wider mb-0.5`}>
+                        <t.icon size={14} className="shrink-0" />
                         <span>{t.title}</span>
                       </div>
-                      <p className={`${t.textCol} font-bold text-xs leading-snug`}>{t.desc}</p>
+                      <p className={`${t.textCol} font-bold text-sm leading-snug`}>{t.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -549,7 +549,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
           {/* Integrated Podium Dock */}
           <div className="relative z-20 w-full mb-1 group select-none">
             <div className="absolute inset-0 translate-x-2 translate-y-2 bg-[#CBB59D] rounded-2xl -z-10" />
-            <div className="w-full h-[142px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
+            <div className="w-full h-[156px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
               <div className="flex-1 flex flex-col justify-center px-7 py-3 min-w-0 border-r border-[#D4C3A3] relative">
                 <div className="absolute left-2.5 top-0 bottom-0 flex flex-col justify-around py-3">
                   <div className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
@@ -559,28 +559,28 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 <AnimatePresence mode="wait">
                   <motion.div key={current.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
                     <div className="flex items-center gap-3">
-                      <h3 className="text-2xl font-black text-[#3D2614] tracking-tight">{current.name}</h3>
-                      <span className="text-xs font-black text-white px-2 py-0.5 rounded shadow-xs" style={{ backgroundColor: currentTheme.primary }}>{current.mbti}</span>
-                      <span className="text-xs font-black text-[#5C3D28] px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D]">{current.totalSks} SKS Total</span>
+                      <h3 className="text-3xl font-black text-[#3D2614] tracking-tight">{current.name}</h3>
+                      <span className="text-sm font-black text-white px-2.5 py-0.5 rounded shadow-xs" style={{ backgroundColor: currentTheme.primary }}>{current.mbti}</span>
+                      <span className="text-sm font-black text-[#5C3D28] px-2.5 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D]">{current.totalSks} SKS Total</span>
                     </div>
-                    <p className="text-xs font-black tracking-wide mt-1" style={{ color: currentTheme.primary }}>{current.faculty} &mdash; {current.major}</p>
+                    <p className="text-sm font-bold tracking-wide mt-1" style={{ color: currentTheme.primary }}>{current.faculty} &mdash; {current.major}</p>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              <div className="w-[370px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
+              <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
                 <div className="space-y-2.5">
                   {[
                     { label: 'ENERGI', icon: '⚡', val: current.initialEnergy, bar: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
                     { label: 'JOY', icon: '★', val: current.initialJoy, bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
                     { label: 'STRES', icon: '⚠', val: current.initialStress, bar: 'bg-[#B91C1C]', text: 'text-[#B91C1C]' },
                   ].map((stat) => (
-                    <div key={stat.label} className="flex items-center gap-2 text-xs font-black">
-                      <span className={`w-16 flex items-center gap-1 ${stat.text}`}><span>{stat.icon}</span><span>{stat.label}</span></span>
-                      <div className="flex-1 h-3 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
+                    <div key={stat.label} className="flex items-center gap-2 text-sm font-black">
+                      <span className={`w-20 flex items-center gap-1 ${stat.text}`}><span>{stat.icon}</span><span>{stat.label}</span></span>
+                      <div className="flex-1 h-4 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
                         <div className={`h-full ${stat.bar} rounded-full transition-all duration-300`} style={{ width: `${(stat.val / 10) * 100}%` }} />
                       </div>
-                      <span className="w-8 text-right text-[#3D2614] font-black text-xs">{stat.val}/10</span>
+                      <span className="w-12 text-right text-[#3D2614] font-black text-sm">{stat.val}/10</span>
                     </div>
                   ))}
                 </div>
@@ -588,16 +588,16 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
               {/* Action Button */}
               {current.isComingSoon || (lockedCharId && current.id !== lockedCharId) ? (
-                <div className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90">
-                  <div className="flex items-center gap-2 text-sm tracking-wide text-[#3D2614]">
-                    <Lock size={15} className="text-[#8C6D53]" />
+                <div className="relative shrink-0 min-w-[290px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90">
+                  <div className="flex items-center gap-2 text-base font-black tracking-wide text-[#3D2614]">
+                    <Lock size={16} className="text-[#8C6D53]" />
                     <span>{lockedCharId ? 'TERKUNCI (SESI PELATIHAN)' : 'TERKUNCI (SEGERA HADIR)'}</span>
                   </div>
-                  <span className="text-[10px] font-bold text-[#8C6D53] tracking-widest uppercase text-center">
+                  <span className="text-xs font-bold text-[#8C6D53] tracking-widest uppercase text-center">
                     {lockedCharId ? `Kel. ${activeSession?.groupCode} memakai ${lockedCharName}` : 'Karakter Dalam Riset'}
                   </span>
                   {lockedCharId && (
-                    <button type="button" onClick={() => { soundManager.playSfx('click'); setShowFacilitatorModal(true); }} className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] underline tracking-wider cursor-pointer mt-0.5">
+                    <button type="button" onClick={() => { soundManager.playSfx('click'); setShowFacilitatorModal(true); }} className="text-xs font-black text-[#B91C1C] hover:text-[#7F1D1D] underline tracking-wider cursor-pointer mt-0.5">
                       Buka Kunci (Akses Fasilitator)
                     </button>
                   )}
@@ -606,10 +606,10 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 <button
                   type="button"
                   onClick={handleConfirm}
-                  className="relative shrink-0 min-w-[260px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
+                  className="relative shrink-0 min-w-[290px] h-full bg-[#3D2614] hover:bg-[#4F321B] border-l-4 flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#FAF6EE] cursor-pointer transition-all flat-sheen group/btn"
                   style={{ borderLeftColor: currentTheme.primary }}
                 >
-                  <div className="flex items-center gap-2.5 text-base tracking-wide">
+                  <div className="flex items-center gap-2.5 text-lg font-black tracking-wide">
                     <span>
                       {activeSession
                         ? lockedCharId
@@ -617,9 +617,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           : `KUNCI & MULAI RUN #${activeSession.runNumber} (${current.name})`
                         : 'MASUK SEMESTER'}
                     </span>
-                    <Play size={18} fill="currentColor" style={{ color: currentTheme.primary }} className="group-hover/btn:translate-x-0.5 transition-transform" />
+                    <Play size={20} fill="currentColor" style={{ color: currentTheme.primary }} className="group-hover/btn:translate-x-0.5 transition-transform" />
                   </div>
-                  <span className="text-[10px] font-bold text-[#D4C3A3] tracking-widest uppercase">
+                  <span className="text-xs font-bold text-[#D4C3A3] tracking-widest uppercase">
                     {activeSession
                       ? lockedCharId
                         ? `Sesi Pelatihan Aktif · Kel. ${activeSession.groupCode}`

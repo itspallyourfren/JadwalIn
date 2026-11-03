@@ -226,14 +226,14 @@ flowchart TD
   - `PinnedTasksDocket.tsx`: Perluas lebar dari `w-[304px]` ke `w-[352px]` (+48px), slot card `h-[100px]`/`h-[108px]`, judul tugas `text-base` (16px), badge/tag `text-xs` (12px font-black), progres/pemahaman `text-xs`/`text-sm` font-black, tab kumpul `text-xs`/`text-sm`.
   - `AcademicSidebar.tsx`: Lebar drawer `w-[760px]` -> `w-[820px]`, judul `text-2xl`, matkul `text-lg`, SKS `text-sm`, stempel KHS `w-12 h-12` (`text-lg`).
   - `TaskSidebarItem.tsx`: Nama tugas `text-lg` (18px font-black), tag skala/AI/ACC/deadline `text-xs` (12px font-black), progres/pemahaman `text-sm` (14px), tombol aksi `text-sm`.
-- **19.3 Character Select & Main Menu Screens:**
+- **[x] 19.3 Character Select & Main Menu Screens:**
   - `CharacterSelectScreen.tsx`: Kartu roster `h-[280px]` (nama `text-base`, jurusan `text-xs`, ID `text-xs`), panel trait `w-[390px]` (judul `text-xl`, kategori `text-xs`, deskripsi `text-sm` font-bold), podium bawah `h-[156px]` (nama `text-3xl`, MBTI `text-sm`, stat bar `text-sm`/`h-4`, tombol `text-lg`/`text-xs`). Jaga file <= 750 baris.
   - `MainMenuScreen.tsx`: Balon komik Anna `w-[420px]` (teks `text-base`, terjemahan `text-sm`), tombol master `h-[116px]` (judul `text-3xl`, subtitle `text-sm`, badge `text-xs`), tombol submenu `h-[112px]` (judul `text-xl`, subtitle `text-sm`, badge `text-xs`).
-- **19.4 Academic Transcript, MAPS-15 & In-Game Modals:**
+- **[x] 19.4 Academic Transcript, MAPS-15 & In-Game Modals:**
   - `AcademicTranscriptPanel.tsx`: IPK `text-6xl`, nama matkul `text-base`, chip SKS `text-xs`, stempel nilai `text-lg`, nomor dokumen `text-xs`.
   - `MapsReflectionPanel.tsx` & `MapsCommitmentPage3.tsx`: Judul dimensi `text-base`, subjudul `text-sm`, delta badge `text-xs` (12px font-black), teks refleksi & input/textarea `text-sm`.
   - `LectureSlot.tsx`, `CampusEventModal.tsx`, `CardDraftModal.tsx`, `DeckThinningModal.tsx`: Teks narasi `text-base` (16px), pill stat `text-xs` (12px font-black), tombol konfirmasi `text-base`.
-- **19.5 Verification & Quality Gate:**
+- **[x] 19.5 Verification & Quality Gate:**
   - `npx tsc --noEmit` zero error.
   - Seluruh file coding TSX tetap terjaga < 750 baris.
   - Evaluasi visual pada viewport 1280x720 (0.667x scale) dan 1536x864 (0.8x scale) memastikan bebas text-clipping dan estetika student notebook tetap otentik.

@@ -117,7 +117,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   const renderDeltaBadge = (currentScore: number, prevScore?: number) => {
     if (runNumber === 1 || prevScore === undefined) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider uppercase bg-[#FEF3C7] text-[#B45309] border border-[#FCD34D]">
+        <span className="px-2 py-0.5 rounded text-xs font-black tracking-wider uppercase bg-[#FEF3C7] text-[#B45309] border border-[#FCD34D]">
           BASELINE RUN #1
         </span>
       );
@@ -125,23 +125,23 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
     const diff = currentScore - prevScore;
     if (diff > 0) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#E8F5E9] text-[#2D6A4F] border border-[#81C784]">
-          <TrendingUp size={12} />
+        <span className="px-2 py-0.5 rounded text-xs font-black tracking-wider flex items-center gap-1 bg-[#E8F5E9] text-[#2D6A4F] border border-[#81C784]">
+          <TrendingUp size={13} />
           <span>+{diff} pt vs Run 1</span>
         </span>
       );
     }
     if (diff < 0) {
       return (
-        <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
-          <TrendingDown size={12} />
+        <span className="px-2 py-0.5 rounded text-xs font-black tracking-wider flex items-center gap-1 bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
+          <TrendingDown size={13} />
           <span>{diff} pt vs Run 1</span>
         </span>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded text-[10px] font-black tracking-wider flex items-center gap-1 bg-[#EADBCE] text-[#6F5643] border border-[#D4C3A3]">
-        <Minus size={12} />
+      <span className="px-2 py-0.5 rounded text-xs font-black tracking-wider flex items-center gap-1 bg-[#EADBCE] text-[#6F5643] border border-[#D4C3A3]">
+        <Minus size={13} />
         <span>Tetap vs Run 1</span>
       </span>
     );
@@ -278,7 +278,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                   <div className="flex items-center gap-2.5">
                     {renderDeltaBadge(evaluation.overallSelfRegulation, runNumber === 2 ? run1Baseline?.overallScore : undefined)}
                     <div className="bg-[#EADBCE] border border-[#D4C3A3] rounded-xl px-3 py-1.5 text-right">
-                      <span className="text-[10px] text-[#8C6D53] block font-black uppercase tracking-wider">
+                      <span className="text-xs text-[#8C6D53] block font-black uppercase tracking-wider">
                         SKOR REGULASI
                       </span>
                       <span className="text-2xl font-black text-[#2D6A4F] leading-none">

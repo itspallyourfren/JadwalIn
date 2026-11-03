@@ -145,7 +145,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
           {/* Subtitle / Tip */}
           <div className="flex items-center justify-between text-[11px] text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
             <span>Deckbuilding · Roguelike RPG Mahasiswa</span>
-            <span>Memuat Aset v0.2.2.5</span>
+            <span>Memuat Aset v0.2.6</span>
           </div>
         </div>
       </div>

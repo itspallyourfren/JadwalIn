@@ -17,6 +17,7 @@ import {
   calcPrestressedMentalResilience,
   calcRasheedAiAutonomousProgress,
   calcRasheedSplashProgress,
+  calcRendraEmperorSplash,
   calcTriageProgressBonus,
   calcVeniVidiViciBonus,
   canMahikaClutchSubmit,
@@ -31,6 +32,7 @@ import {
   checkTrainingSessionLock,
   clampCourseUnderstanding,
   consumeEnergyHierarchical,
+  distributeEmperorSplash,
   executeRevival,
   filterTasksByPrerequisites,
   generateSudoku6x6,
@@ -382,6 +384,35 @@ describe('CHR-09 Rendra Mechanics', () => {
     expect(judge.understandingMult).toBe(0.3)
     expect(judge.stressGainMultiplier).toBe(2.0)
     expect(judge.joyGainMultiplier).toBe(0.5)
+  })
+
+  it('The Emperor passive: calcRendraEmperorSplash scales with understanding and court multipliers', () => {
+    expect(calcRendraEmperorSplash(0, 1)).toBe(0)
+    expect(calcRendraEmperorSplash(9, 1)).toBe(0) // floor(0.9) = 0
+    expect(calcRendraEmperorSplash(10, 1)).toBe(1) // floor(1.0) = 1
+    expect(calcRendraEmperorSplash(25, 2)).toBe(5) // floor(25 * 0.1 * 2) = 5
+    expect(calcRendraEmperorSplash(100, 4)).toBe(40) // The Court 4x multiplier: floor(100 * 0.1 * 4) = 40
+  })
+
+  it('The Emperor passive: distributeEmperorSplash distributes evenly to active unfinished tasks and spreads remainder', () => {
+    const tasks: any[] = [
+      { id: 'T1', name: 'Task 1', status: 'ACTIVE', progress: 0, targetProgress: 50, remainingBabak: 10 },
+      { id: 'T2', name: 'Task 2', status: 'ACTIVE', progress: 10, targetProgress: 50, remainingBabak: 10 },
+      { id: 'T3', name: 'Task 3', status: 'COMPLETED', progress: 50, targetProgress: 50, remainingBabak: 10 },
+      { id: 'T4', name: 'Task 4', status: 'ACTIVE', progress: 50, targetProgress: 50, remainingBabak: 10 }, // 100% finished
+    ]
+
+    // Splash 5 to 2 eligible tasks (T1, T2): base 2 each, 1 remainder
+    const rng = () => 0.1
+    const res = distributeEmperorSplash(tasks, 5, rng)
+    expect(res.distributedMap['T3']).toBeUndefined()
+    expect(res.distributedMap['T4']).toBeUndefined()
+    const totalDistributed = (res.distributedMap['T1'] ?? 0) + (res.distributedMap['T2'] ?? 0)
+    expect(totalDistributed).toBe(5)
+    expect(res.updatedTasks.find((t) => t.id === 'T1')?.progress).toBeGreaterThanOrEqual(2)
+    expect(res.updatedTasks.find((t) => t.id === 'T2')?.progress).toBeGreaterThanOrEqual(12)
+    // T1 started at 0 and now has progress > 0, so firstTouchedDelayBabak should be recorded
+    expect(res.updatedTasks.find((t) => t.id === 'T1')?.firstTouchedDelayBabak).toBeDefined()
   })
 })
 

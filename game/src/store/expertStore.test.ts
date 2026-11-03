@@ -576,6 +576,53 @@ describe('expertStore — CHR-09 Rendra (The Joker & The Court)', () => {
     expect(run.hand.length).toBe(3)
     expect(run.hand.filter((id) => id === 'TEK_38').length).toBeLessThanOrEqual(1)
   })
+
+  it('TC-STORE-RENDRA-13: The Emperor passive triggers splash progress when playing technique cards based on total understanding', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    const activeTasksBefore = useGameStore.getState().currentRun!.activeTasks
+    const targetTask = activeTasksBefore.find((t) => t.id === 'TSK-0901')!
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        courseUnderstanding: { 'Hukum Pidana': 30, 'Hukum Perdata': 20 },
+        hand: ['TEK_01'],
+        selectedTaskId: targetTask.id,
+        activeTasks: s.currentRun.activeTasks.map((t) => ({ ...t, progress: 0 })),
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01', targetTask.id)
+    const run = useGameStore.getState().currentRun!
+    const targetAfter = run.activeTasks.find((t) => t.id === targetTask.id)!
+    expect(targetAfter.progress).toBeGreaterThan(0)
+    const totalProg = run.activeTasks.reduce((sum, t) => sum + t.progress, 0)
+    expect(totalProg).toBeGreaterThan(8)
+    expect(run.actionHistory[0]?.specialEffects?.some((e) => e.includes('The Emperor'))).toBe(true)
+  })
+
+  it('TC-STORE-RENDRA-14: The Emperor passive multiplies splash progress by court card multiplier when resolving The Court', () => {
+    useGameStore.getState().initRun('CHR-09', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        courseUnderstanding: { 'Hukum Pidana': 50, 'Hukum Perdata': 50 },
+        isTheCourt: true,
+        courtVariant: 'The Fool',
+        courtCards: [
+          { cardType: 'TECHNIQUE', label: 'Teknik Terberkahi', multiplier: 3, outcome: 'CARPE_DIEM' },
+        ],
+        activeTasks: s.currentRun.activeTasks.map((t) => ({ ...t, progress: 0 })),
+      } : null,
+    }))
+
+    useGameStore.getState().resolveCourtChoice(0)
+    const run = useGameStore.getState().currentRun!
+    const totalProg = run.activeTasks.reduce((sum, t) => sum + t.progress, 0)
+    expect(totalProg).toBe(30)
+    expect(run.actionHistory[0]?.description).toContain('The Emperor')
+    expect(run.actionHistory[0]?.description).toContain('30 progres')
+  })
 })
 
 describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', () => {

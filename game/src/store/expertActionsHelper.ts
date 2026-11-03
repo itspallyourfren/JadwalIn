@@ -14,9 +14,9 @@ import type {
 import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
-  calcRasheedAiAutonomousProgress, calcRasheedSplashProgress, calcTriageProgressBonus,
+  calcRasheedAiAutonomousProgress, calcRasheedSplashProgress, calcRendraEmperorSplash, calcTriageProgressBonus,
   checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
-  consumeEnergyHierarchical, executeRevival, isNindyaScaleLocked,
+  consumeEnergyHierarchical, distributeEmperorSplash, executeRevival, isNindyaScaleLocked,
   rollAdaptGacha, rollDevilEffect, rollLecturerAssistance, rollRasheedAiDrift,
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
   synthesizePiaReagents, validateRasheedSlotAssignment, type DevilEffect, type ReagentType,
@@ -433,11 +433,23 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
     }
   }
 
-  const logDesc = card.outcome === 'CARPE_DIEM'
+  let nextTasks = run.activeTasks
+  const totalU = Object.values(nextUnderstanding).reduce((sum, v) => sum + (v ?? 0), 0)
+  const splashAmount = calcRendraEmperorSplash(totalU, mul)
+  let emperorNotice = ''
+  if (splashAmount > 0) {
+    const splashRng = createRng(run.seed + run.cycle * 83 + cardIndex * 17)
+    const splashRes = distributeEmperorSplash(nextTasks, splashAmount, splashRng)
+    nextTasks = splashRes.updatedTasks
+    emperorNotice = `\n👑 The Emperor: Splash +${splashAmount} progres (${mul}×) terbagi ke seluruh tugas!`
+  }
+
+  const baseDesc = card.outcome === 'CARPE_DIEM'
     ? `⚖️ Putusan Sidang: CARPE DIEM! (Pengali ${mul}×)\nEnergi dipulihkan ke 10, Joy berlipat ganda, dan Beban Mental dinetralkan!`
     : card.outcome === 'JUDGEMENT'
     ? `⚖️ Putusan Sidang: JUDGEMENT! (Pengali ${mul}×)\n${card.devilEffect?.desc ? `Hukuman Mahkamah: ${card.devilEffect.desc}\n` : ''}Energi dikuras ke 0, Stres berlipat ganda, dan penalti akademik aktif!`
     : `⚖️ Putusan Sidang: Efek Netral (${mul}×)\n${card.devilEffect?.desc ?? 'Takdir diputuskan mahkamah malam.'}`
+  const logDesc = baseDesc + emperorNotice
 
   const logEntry = {
     id: `court-${Date.now()}`,
@@ -457,6 +469,7 @@ export const expertResolveCourt = (set: ExpertStoreSet, get: ExpertStoreGet, car
   set({
     currentRun: {
       ...run,
+      activeTasks: nextTasks,
       devilStacks: 0,
       isTheCourt: false,
       courtVariant: null,

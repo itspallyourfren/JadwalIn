@@ -19,22 +19,16 @@ import {
   RASHEED_AI_HALLUCINATION_STRESS_PENALTY, RASHEED_AI_OUT_OF_CONTEXT_CHANCE,
   RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE,
-  RENDRA_DEVIL_REAL_CHANCE, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
+  RENDRA_DEVIL_REAL_CHANCE, RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
 } from '../data/constants'
-import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TechniqueId } from '../data/types'
+import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
 
 // CHR-07 Bhumi (Adaptive Mind, Energize, Overwhelmed)
 
 export type AdaptGachaResult = {
-  initialStress: number
-  finalStress: number
-  energyGained: number
-  joyGained: number
-  consciousBuff: boolean
-  subconsciousBuff: boolean
-  burdenAdded: number
-  rolls: AdaptRollDetail[]
+  initialStress: number; finalStress: number; energyGained: number; joyGained: number
+  consciousBuff: boolean; subconsciousBuff: boolean; burdenAdded: number; rolls: AdaptRollDetail[]
 }
 
 export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaResult => {
@@ -50,46 +44,25 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
     const dieIndex = i + 1
     if (roll < 0.30) {
       finalStress += 1
-      rolls.push({
-        dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)',
-        deltaEnergy: 0, deltaJoy: 0, deltaStress: 1,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 })
     } else if (roll < 0.55) {
       energyGained += 1
-      rolls.push({
-        dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)',
-        deltaEnergy: 1, deltaJoy: 0, deltaStress: 0,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)', deltaEnergy: 1, deltaJoy: 0, deltaStress: 0 })
     } else if (roll < 0.75) {
       joyGainedRaw += 1
-      rolls.push({
-        dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)',
-        deltaEnergy: 0, deltaJoy: 1, deltaStress: 0,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)', deltaEnergy: 0, deltaJoy: 1, deltaStress: 0 })
     } else if (roll < 0.85) {
       energyGained += 2
-      rolls.push({
-        dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)',
-        deltaEnergy: 2, deltaJoy: 0, deltaStress: 0,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)', deltaEnergy: 2, deltaJoy: 0, deltaStress: 0 })
     } else if (roll < 0.90) {
       joyGainedRaw += 0.5
-      rolls.push({
-        dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)',
-        deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)', deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0 })
     } else if (roll < 0.95) {
       finalStress += 1
-      rolls.push({
-        dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)',
-        deltaEnergy: 0, deltaJoy: 0, deltaStress: 1,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 })
     } else {
       energyGained += 6
-      rolls.push({
-        dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)',
-        deltaEnergy: 6, deltaJoy: 0, deltaStress: 0,
-      })
+      rolls.push({ dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)', deltaEnergy: 6, deltaJoy: 0, deltaStress: 0 })
     }
   }
 
@@ -406,32 +379,18 @@ export const getCourtVariantInfo = (variant?: string | null): CourtVariantInfo =
 }
 
 
-export const applyCarpeDiemModifiers = (
-  stats: PlayerStats
-): PlayerStats & {
-  infiniteEnergy: boolean
-  zeroMentalBurden: boolean
-  joyMultiplier: number
-  joyGainMultiplier: number
-} => ({
+export const applyCarpeDiemModifiers = (stats: PlayerStats) => ({
+  ...stats,
   energy: 10,
   joy: Math.min(10, stats.joy * 2),
-  stress: stats.stress,
   infiniteEnergy: true,
   zeroMentalBurden: true,
   joyMultiplier: 2,
   joyGainMultiplier: 2.0,
 })
 
-export const applyJudgementModifiers = (
-  stats: PlayerStats
-): PlayerStats & {
-  energyRegenMult: number
-  progressMult: number
-  understandingMult: number
-  stressGainMultiplier: number
-  joyGainMultiplier?: number
-} => ({
+export const applyJudgementModifiers = (stats: PlayerStats) => ({
+  ...stats,
   energy: 0,
   joy: Math.floor(stats.joy * 0.5),
   stress: Math.min(10, stats.stress * 2),
@@ -441,6 +400,44 @@ export const applyJudgementModifiers = (
   stressGainMultiplier: 2.0,
   joyGainMultiplier: 0.5,
 })
+
+// Pasif The Emperor Rendra (CHR-09)
+export const calcRendraEmperorSplash = (totalUnderstanding: number, courtMultiplier: number = 1): number => {
+  if (totalUnderstanding <= 0) return 0
+  return Math.floor(totalUnderstanding * RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING * (courtMultiplier || 1))
+}
+
+export const distributeEmperorSplash = (
+  tasks: TaskRunState[],
+  splashAmount: number,
+  rng: () => number
+): { updatedTasks: TaskRunState[]; distributedMap: Record<string, number> } => {
+  const distributedMap: Record<string, number> = {}
+  if (splashAmount <= 0) return { updatedTasks: tasks, distributedMap }
+
+  const eligible = tasks.filter((t) => t.status === 'ACTIVE' && t.progress < t.targetProgress)
+  if (eligible.length === 0) return { updatedTasks: tasks, distributedMap }
+
+  const basePerTask = Math.floor(splashAmount / eligible.length)
+  const remainder = splashAmount % eligible.length
+  for (const t of eligible) distributedMap[t.id] = basePerTask
+
+  const shuffled = [...eligible].sort(() => rng() - 0.5)
+  for (let i = 0; i < remainder; i++) {
+    const targetId = shuffled[i % shuffled.length].id
+    distributedMap[targetId] = (distributedMap[targetId] ?? 0) + 1
+  }
+
+  const updatedTasks = tasks.map((t) => {
+    const add = distributedMap[t.id] ?? 0
+    if (add <= 0) return t
+    const newProg = Math.min(t.targetProgress, t.progress + add)
+    const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
+    return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
+  })
+
+  return { updatedTasks, distributedMap }
+}
 
 // CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku 6x6)
 

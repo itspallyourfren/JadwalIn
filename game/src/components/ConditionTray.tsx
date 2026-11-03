@@ -12,6 +12,7 @@ import {
   AlertOctagon,
   Bot,
   Scale,
+  Crown,
   FlaskConical,
   type LucideIcon,
 } from 'lucide-react';
@@ -352,6 +353,21 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const isCourt = Boolean(run?.isTheCourt);
     const cdLeft = run?.carpeDiemCyclesLeft ?? 0;
     const jmLeft = run?.judgementCyclesLeft ?? 0;
+    const totalU = Object.values(run?.courseUnderstanding ?? {}).reduce((sum, v) => sum + (v ?? 0), 0);
+    const emperorSplash = Math.floor(totalU * 0.1);
+
+    items.push({
+      key: 'rendra_the_emperor',
+      name: 'The Emperor',
+      turns: emperorSplash,
+      meta: {
+        title: `The Emperor (+${emperorSplash} Splash Progres)`,
+        desc: `Kharisma & Otoritas: Setiap 1 poin pemahaman (total ${totalU} poin dari semua matkul) memberikan tambahan +0.1 progres setiap kali memainkan kartu teknik apa pun (dibulatkan ke bawah: +${emperorSplash} progres). Splash ini terbagi merata ke seluruh tugas aktif di meja maupun laci, dan dilipatgandakan saat sidang The Court!`,
+        type: 'BUFF' as const,
+        icon: Crown,
+        colorClass: 'text-amber-900 border-amber-600 bg-amber-50',
+      },
+    });
 
     if (isCourt) {
       const courtInfo = getCourtVariantInfo(run?.courtVariant);

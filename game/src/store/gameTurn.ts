@@ -10,9 +10,11 @@ import {
   calcMahikaRestRecovery,
   calcOverwhelmedPenalty,
   calcPrestressedMentalResilience,
+  calcRendraEmperorSplash,
   calcTriageProgressBonus,
   calcVeniVidiViciBonus,
   consumeEnergyHierarchical,
+  distributeEmperorSplash,
   isDraftingFatigued,
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
@@ -229,6 +231,18 @@ export const applyTechniqueToRun = (
     }
   }
 
+  let emperorSplashInfo: { splash: number; totalU: number } | null = null
+  if (run.characterId === 'CHR-09') {
+    const totalU = Object.values(nextUnderstanding).reduce((sum, v) => sum + (v ?? 0), 0)
+    const emperorSplash = calcRendraEmperorSplash(totalU, 1)
+    if (emperorSplash > 0) {
+      const splashRng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 7 + (techniqueId.charCodeAt(0) || 0))
+      const splashRes = distributeEmperorSplash(updatedTasks, emperorSplash, splashRng)
+      updatedTasks = splashRes.updatedTasks
+      emperorSplashInfo = { splash: emperorSplash, totalU }
+    }
+  }
+
   let fabianJokiTriggered = false
   if (res.fabianSideHustleResult) {
     const fRes = res.fabianSideHustleResult
@@ -266,8 +280,7 @@ export const applyTechniqueToRun = (
   let combinedConditions = [...(run.activeConditions ?? [])]
   for (const nc of res.newConditions) {
     const idx = combinedConditions.findIndex((c) => c.key === nc.key)
-    if (idx >= 0) combinedConditions[idx] = nc
-    else combinedConditions.push(nc)
+    idx >= 0 ? (combinedConditions[idx] = nc) : combinedConditions.push(nc)
   }
   if (res.consumeIvyLee) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_ivy_lee')
   if (res.consumeInterleaving) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_interleaving')
@@ -298,7 +311,7 @@ export const applyTechniqueToRun = (
     else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
   }
 
-  const deltaProgress = []
+  const deltaProgress: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number; remainingBabak?: number }> = []
   if (targetTask && res.progressGain !== 0) {
     const updatedTarget = updatedTasks.find((t) => t.id === targetTask.id)
     if (updatedTarget) deltaProgress.push({ taskName: targetTask.name, delta: res.progressGain, prevProgress: targetTask.progress, newProgress: updatedTarget.progress, targetProgress: targetTask.targetProgress, remainingBabak: targetTask.remainingBabak })
@@ -310,6 +323,16 @@ export const applyTechniqueToRun = (
       if (orig && upd && gain !== 0) deltaProgress.push({ taskName: orig.name, delta: gain, prevProgress: orig.progress, newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak })
     })
   }
+  if (emperorSplashInfo) {
+    updatedTasks.forEach((t) => {
+      const orig = run.activeTasks.find((o) => o.id === t.id)
+      if (orig && t.progress > orig.progress) {
+        const ex = deltaProgress.find((d) => d.taskName === t.name)
+        if (ex) { ex.newProgress = t.progress; ex.delta = t.progress - ex.prevProgress }
+        else deltaProgress.push({ taskName: t.name, delta: t.progress - orig.progress, prevProgress: orig.progress, newProgress: t.progress, targetProgress: t.targetProgress, remainingBabak: t.remainingBabak })
+      }
+    })
+  }
 
   const deltaUnderstanding = []
   if (res.extraUnderstanding !== 0) deltaUnderstanding.push({ course: res.course, delta: res.extraUnderstanding, prevUnderstanding: curUnd, newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding) })
@@ -319,6 +342,7 @@ export const applyTechniqueToRun = (
   }
 
   const specialEffects: string[] = []
+  if (emperorSplashInfo) specialEffects.push(`👑 The Emperor: Splash +${emperorSplashInfo.splash} progres (${emperorSplashInfo.totalU} pemahaman)`)
   if (res.chunkedTasks) specialEffects.push(`Task Chunking: Memecah tugas menjadi 3 sub-tugas [Chunk-1..3]`)
   if (res.targetCompletedInstant) specialEffects.push('Tugas langsung terselesaikan seketika!')
   if (res.skipNextPhase) specialEffects.push('Begadang / Kelelahan: Melewati 1 babak berikutnya')
@@ -326,21 +350,14 @@ export const applyTechniqueToRun = (
   if (res.consumeInterleaving) specialEffects.push('Interleaving: Konsumsi buff rotasi mata kuliah')
   for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
   const condFlags: [string, string][] = [
-    ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'],
-    ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
-    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'],
-    ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
-    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'],
-    ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
-    ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'],
-    ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
-    ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'],
-    ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
+    ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'], ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
+    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'], ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
+    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'], ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
+    ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'], ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
+    ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'], ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
     ['debuff_food_coma', 'Food Coma: Efisiensi progres pengerjaan turun -15%'],
   ]
-  for (const [k, msg] of condFlags) {
-    if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
-  }
+  for (const [k, msg] of condFlags) if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
   if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
   if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.75x (+75%)')
@@ -379,9 +396,7 @@ export const applyTechniqueToRun = (
     const hRes = consumeEnergyHierarchical(reqCost, effectiveEnergy, nextReserve)
     effectiveEnergy = hRes.energy
     nextReserve = hRes.reserve
-  } else if (res.energyCost < 0) {
-    effectiveEnergy = clampStat(effectiveEnergy + res.energyCost)
-  } else if (res.energyCost > 0) {
+  } else if (res.energyCost !== 0) {
     effectiveEnergy = clampStat(effectiveEnergy + res.energyCost)
   }
 

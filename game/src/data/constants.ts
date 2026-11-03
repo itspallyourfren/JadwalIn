@@ -102,6 +102,7 @@ export const RENDRA_COURT_CHANCE_PER_STACK = 0.015 // +1.5% chance per devil sta
 export const RENDRA_COURT_HAND_SIZE = 5
 export const RENDRA_CARPE_DIEM_DURATION_CYCLES = 1
 export const RENDRA_JUDGEMENT_DURATION_CYCLES = 1
+export const RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING = 0.1 // The Emperor: +0.1 progres splash per 1 poin pemahaman total
 
 // --- CHR-10 Rasheed (Robotika & AI) ---
 export const RASHEED_AI_PROGRESS_MIN = 8

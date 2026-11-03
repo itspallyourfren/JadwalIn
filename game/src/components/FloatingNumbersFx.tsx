@@ -124,8 +124,15 @@ function getBadgeConfig(item: FloatingItem) {
     };
   }
 
-  // 8. Buff Spesial (🟢 Hijau Zamrud / Emerald: Solid Paper + Green Ink)
-  if (text.includes('Subconscious') || text.includes('Conscious')) {
+  // 8. Buff Spesial & Efek Aktif (🟢 Hijau Zamrud / Emerald: Solid Paper + Green Ink)
+  if (
+    text.includes('Subconscious') ||
+    text.includes('Conscious') ||
+    text.includes('Efek') ||
+    text.includes('Kondisi') ||
+    text.includes('aktif') ||
+    text.includes('Aktif')
+  ) {
     return {
       bg: 'bg-[#ECFDF5]',
       border: 'border-[#34D399]',
@@ -193,7 +200,7 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({
   };
 
   return (
-    <div className="absolute inset-x-0 top-[34%] pointer-events-none z-[100] flex flex-col items-center justify-center">
+    <div className="absolute inset-x-0 top-[34%] pointer-events-none z-[150] flex flex-col items-center justify-center">
       <AnimatePresence>
         {batches.map((batch) => (
           <motion.div

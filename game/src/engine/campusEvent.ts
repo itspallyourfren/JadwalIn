@@ -1,6 +1,7 @@
 // src/engine/campusEvent.ts - Pure engine for Campus Events EVT_01 to EVT_12 v2.0
 import eventJson from '../data/event_kampus.json'
 import type {
+  CampusEventChoice,
   CampusEventData,
   ConditionState,
   EventId,
@@ -241,4 +242,80 @@ export const parseSpecialStatus = (statusStr?: string, currentCycle?: number): C
 
   return { key, name, durationTurns }
 }
+
+export type CampusEventFeedbackBadge = {
+  text: string
+  type: 'gain' | 'loss' | 'stress' | 'progress' | 'info'
+}
+
+export type CampusEventChoiceFeedback = {
+  items: CampusEventFeedbackBadge[]
+  activeEffectName: string | null
+  interludeText: string
+}
+
+export const getCampusEventFeedback = (
+  choice: CampusEventChoice,
+  run: { cycle: number; activeConditions?: ConditionState[] }
+): CampusEventChoiceFeedback => {
+  const items: CampusEventFeedbackBadge[] = []
+  const hasFlowState = (run.activeConditions ?? []).some((c) => c.key === 'buff_flow_state')
+  const hasWoop = (run.activeConditions ?? []).some((c) => c.key === 'buff_woop')
+
+  // 1. Progres Pengerjaan
+  if (choice.progress > 0) {
+    items.push({ text: `+${choice.progress} Progres`, type: 'progress' })
+  }
+
+  // 2. Pemahaman
+  if (choice.understanding > 0) {
+    items.push({ text: `+${choice.understanding} Pemahaman`, type: 'gain' })
+  } else if (choice.understanding < 0) {
+    items.push({ text: `${choice.understanding} Pemahaman`, type: 'loss' })
+  }
+
+  // 3. Energi
+  if (choice.energy > 0) {
+    items.push({ text: `+${choice.energy} Energi`, type: 'gain' })
+  } else if (choice.energy < 0) {
+    items.push({ text: `${choice.energy} Energi`, type: 'loss' })
+  }
+
+  // 4. Joy
+  if (choice.joy > 0) {
+    items.push({ text: `+${choice.joy} Joy`, type: 'gain' })
+  } else if (choice.joy < 0) {
+    items.push({ text: `${choice.joy} Joy`, type: 'loss' })
+  }
+
+  // 5. Stres (Memperhitungkan Flow State & W.O.O.P.)
+  if (hasFlowState && choice.stress > 0) {
+    items.push({ text: '0 Stres (Flow State)', type: 'gain' })
+  } else if (hasWoop && choice.stress > 1) {
+    items.push({ text: '+1 Stres (Tertahan WOOP)', type: 'stress' })
+  } else if (choice.stress > 0) {
+    items.push({ text: `+${choice.stress} Stres`, type: 'stress' })
+  } else if (choice.stress < 0) {
+    items.push({ text: `${choice.stress} Stres`, type: 'gain' })
+  }
+
+  // 6. Efek Status Khusus
+  const cond = parseSpecialStatus(choice.specialStatus, run.cycle)
+  let activeEffectName: string | null = null
+  if (cond) {
+    activeEffectName = cond.name
+    items.push({ text: `✨ Efek ${cond.name} Telah Aktif!`, type: 'gain' })
+  } else if (hasFlowState && choice.stress > 0) {
+    activeEffectName = 'Flow State'
+    items.push({ text: '✨ Efek Flow State Telah Aktif!', type: 'gain' })
+  }
+
+  const choiceTitle = choice.label || choice.text || 'Pilihan Keputusan'
+  const interludeText = activeEffectName
+    ? `⚡ Dilema Kampus: Pilihan "${choiceTitle}" diambil. Efek ${activeEffectName} telah aktif!`
+    : `⚡ Dilema Kampus: Pilihan "${choiceTitle}" diambil!`
+
+  return { items, activeEffectName, interludeText }
+}
+
 

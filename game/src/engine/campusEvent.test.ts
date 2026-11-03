@@ -4,6 +4,7 @@ import {
   applyEventRestModifiers,
   applyEventTechniqueModifiers,
   getCampusEventData,
+  getCampusEventFeedback,
   isChapterEligible,
   isPhaseEligible,
   parseSpecialStatus,
@@ -412,6 +413,94 @@ describe('Campus Event Engine v2.0', () => {
       expect(updated.progress).toBe(200)
       const cardLog = useGameStore.getState().currentRun!.actionHistory.find((e) => e.type === 'CARD')
       expect(cardLog?.deltaProgress?.[0].delta).toBeGreaterThanOrEqual(30)
+    })
+  })
+
+  describe('getCampusEventFeedback', () => {
+    it('extracts non-zero flying badges for progress, understanding, energy, joy, and stress', () => {
+      const choice = {
+        label: 'Gas Prompt AI!',
+        text: 'Gas Prompt AI!',
+        energy: -1,
+        joy: 0,
+        stress: 1,
+        understanding: -5,
+        progress: 12,
+        specialStatus: 'BUFF/DEBUFF "Shortcut Master" (2 Babak): Efek shortcut.',
+      }
+      const run = { cycle: 3, activeConditions: [] }
+
+      const feedback = getCampusEventFeedback(choice, run)
+      expect(feedback.activeEffectName).toBe('Shortcut Master')
+      expect(feedback.interludeText).toContain('Pilihan "Gas Prompt AI!" diambil')
+      expect(feedback.interludeText).toContain('Efek Shortcut Master telah aktif!')
+
+      const texts = feedback.items.map((i) => i.text)
+      expect(texts).toContain('+12 Progres')
+      expect(texts).toContain('-5 Pemahaman')
+      expect(texts).toContain('-1 Energi')
+      expect(texts).toContain('+1 Stres')
+      expect(texts).toContain('✨ Efek Shortcut Master Telah Aktif!')
+      expect(texts.some((t) => t.includes('Joy'))).toBe(false) // joy is 0
+    })
+
+    it('handles flow state condition by preventing stress increase and noting active effect', () => {
+      const choice = {
+        label: 'Ketik Manual',
+        text: 'Ketik Manual',
+        energy: -3,
+        joy: -1,
+        stress: 2,
+        understanding: 8,
+        progress: 3,
+        specialStatus: 'Tidak Ada',
+      }
+      const run = { cycle: 2, activeConditions: [{ key: 'buff_flow_state', name: 'Flow State', durationTurns: 2 }] }
+
+      const feedback = getCampusEventFeedback(choice, run)
+      const texts = feedback.items.map((i) => i.text)
+      expect(texts).toContain('0 Stres (Flow State)')
+      expect(texts).toContain('✨ Efek Flow State Telah Aktif!')
+      expect(feedback.activeEffectName).toBe('Flow State')
+    })
+
+    it('handles woop condition by capping stress gain > 1 to 1', () => {
+      const choice = {
+        label: 'Bantai Sampe Subuh',
+        text: 'Bantai Sampe Subuh',
+        energy: -4,
+        joy: -2,
+        stress: 4,
+        understanding: 2,
+        progress: 14,
+        specialStatus: 'BUFF "Adrenalin Lembur" (1 Hari): bonus.',
+      }
+      const run = { cycle: 4, activeConditions: [{ key: 'buff_woop', name: 'W.O.O.P.', durationTurns: 3 }] }
+
+      const feedback = getCampusEventFeedback(choice, run)
+      const texts = feedback.items.map((i) => i.text)
+      expect(texts).toContain('+1 Stres (Tertahan WOOP)')
+      expect(texts).toContain('✨ Efek Adrenalin Lembur Telah Aktif!')
+      expect(feedback.activeEffectName).toBe('Adrenalin Lembur')
+    })
+
+    it('omits effect active badge when specialStatus is Tidak Ada or absent', () => {
+      const choice = {
+        label: 'Tidur Cepat',
+        text: 'Tidur Cepat',
+        energy: 4,
+        joy: 2,
+        stress: -3,
+        understanding: 0,
+        progress: 0,
+        specialStatus: 'Tidak Ada',
+      }
+      const run = { cycle: 1, activeConditions: [] }
+
+      const feedback = getCampusEventFeedback(choice, run)
+      expect(feedback.activeEffectName).toBeNull()
+      expect(feedback.items.map((i) => i.text)).toEqual(['+4 Energi', '+2 Joy', '-3 Stres'])
+      expect(feedback.interludeText).toBe('⚡ Dilema Kampus: Pilihan "Tidur Cepat" diambil!')
     })
   })
 })

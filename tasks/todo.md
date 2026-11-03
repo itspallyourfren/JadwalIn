@@ -174,12 +174,12 @@
 
 ## [Fase 20: Feedback Keputusan Event Kampus & Lencana Terbang (Campus Event Choice Feedback)]
 
-- [ ] 20.1 Pure Engine Feedback Helper (`src/engine/campusEvent.ts`): Implementasikan `getCampusEventFeedback(choice, run)` untuk memfilter delta stat non-zero, menangani efek kondisi khusus (`buff_flow_state`, `buff_woop`), dan memformat teks efek aktif (`✨ Efek [Nama Status] Telah Aktif!`).
-- [ ] 20.2 TDD Engine Test (`src/engine/campusEvent.test.ts`): Tambahkan unit test untuk memastikan akurasi lencana terbang, teks efek aktif, dan pesan interlude.
-- [ ] 20.3 Styling Lencana Efek Aktif & Elevasi Z-Index (`src/components/FloatingNumbersFx.tsx`): Tambahkan konfigurasi badge emerald paper (`#ECFDF5`, `#34D399`, `#065F46`) dengan ikon `<Sparkles />` untuk efek/kondisi aktif, dan set z-index container ke `z-[150]`.
-- [ ] 20.4 Preview Stat & Trigger Eksekusi pada Modal (`src/screens/CampusEventModal.tsx`): Tampilkan pill preview stat pada Opsi A dan B, serta picu `onTriggerFloatingFx` dan `onSetInterludeMessage` saat konfirmasi pilihan kedua.
-- [ ] 20.5 Integrasi Container & Screen (`GameplayModals.tsx` & `GameplayScreen.tsx`): Sambungkan handler antar komponen dan pastikan `GameplayScreen.tsx` tetap di bawah batas 750 baris (~725 baris).
-- [ ] 20.6 Quality Gate & Verification: `npm test` 100% lulus, `npx tsc --noEmit` 0 error, build Vite sukses.
+- [x] 20.1 Pure Engine Feedback Helper (`src/engine/campusEvent.ts`): Implementasikan `getCampusEventFeedback(choice, run)` untuk memfilter delta stat non-zero, menangani efek kondisi khusus (`buff_flow_state`, `buff_woop`), dan memformat teks efek aktif (`✨ Efek [Nama Status] Telah Aktif!`).
+- [x] 20.2 TDD Engine Test (`src/engine/campusEvent.test.ts`): Tambahkan unit test untuk memastikan akurasi lencana terbang, teks efek aktif, dan pesan interlude.
+- [x] 20.3 Styling Lencana Efek Aktif & Elevasi Z-Index (`src/components/FloatingNumbersFx.tsx`): Tambahkan konfigurasi badge emerald paper (`#ECFDF5`, `#34D399`, `#065F46`) dengan ikon `<Sparkles />` untuk efek/kondisi aktif, dan set z-index container ke `z-[150]`.
+- [x] 20.4 Preview Stat & Trigger Eksekusi pada Modal (`src/screens/CampusEventModal.tsx`): Tampilkan pill preview stat pada Opsi A dan B, serta picu `onTriggerFloatingFx` dan `onSetInterludeMessage` saat konfirmasi pilihan kedua.
+- [x] 20.5 Integrasi Container & Screen (`GameplayModals.tsx` & `GameplayScreen.tsx`): Sambungkan handler antar komponen dan pastikan `GameplayScreen.tsx` tetap di bawah batas 750 baris (~737 baris).
+- [x] 20.6 Quality Gate & Verification: `npm test` 100% lulus (624 tests passed), `npx tsc --noEmit` 0 error, build Vite sukses.
 
 ## [Fase 21: Pembatasan 12 Kelompok & Penguncian Karakter Sesi Pelatihan (Training Session Group Lock)]
 

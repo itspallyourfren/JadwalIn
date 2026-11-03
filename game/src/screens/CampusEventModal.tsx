@@ -6,20 +6,30 @@ import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
+import type { FloatingItem } from '../components/FloatingNumbersFx';
 import { getCharacterAsset } from '../data/assetMap';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventChoice, CampusEventData, EventId } from '../data/types';
+import { getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
 import { useGameStore } from '../store/useGameStore';
 
 export interface CampusEventModalProps {
   eventId: EventId | null;
   onClose: () => void;
+  onTriggerFloatingFx?: (items: Omit<FloatingItem, 'id' | 'batchId'>[]) => void;
+  onSetInterludeMessage?: (msg: string | null) => void;
 }
 
-export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onClose }) => {
+export const CampusEventModal: React.FC<CampusEventModalProps> = ({
+  eventId,
+  onClose,
+  onTriggerFloatingFx,
+  onSetInterludeMessage,
+}) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const resolveCampusEvent = useGameStore((s) => s.resolveCampusEvent);
   const [selectedOption, setSelectedOption] = React.useState<'A' | 'B' | null>(null);
+  const [isResolving, setIsResolving] = React.useState(false);
 
   if (!eventId || !currentRun) return null;
 
@@ -28,9 +38,21 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
   const charAsset = getCharacterAsset(currentRun.characterId);
 
   const handleChoiceClick = (option: 'A' | 'B', choice: CampusEventChoice) => {
+    if (isResolving) return;
+
     if (selectedOption === option) {
       // Second click: confirm & execute action
+      setIsResolving(true);
       soundManager.playSfx('success');
+
+      const feedback = getCampusEventFeedback(choice, currentRun);
+      if (feedback.items.length > 0) {
+        onTriggerFloatingFx?.(feedback.items);
+      }
+      if (feedback.interludeText) {
+        onSetInterludeMessage?.(feedback.interludeText);
+      }
+
       resolveCampusEvent(choice, event.title);
       onClose();
     } else {
@@ -38,6 +60,68 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
       soundManager.playSfx('click');
       setSelectedOption(option);
     }
+  };
+
+  const renderChoiceStatPills = (choice: CampusEventChoice) => {
+    const cond = parseSpecialStatus(choice.specialStatus, currentRun.cycle);
+    return (
+      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        {choice.progress > 0 && (
+          <span className="px-2 py-0.5 rounded-md bg-[#FDF4FF] border border-[#E879F9] text-[#86198F] text-[11px] font-black tracking-wide">
+            +{choice.progress} Progres
+          </span>
+        )}
+        {choice.understanding !== 0 && (
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+              choice.understanding > 0
+                ? 'bg-[#FFF7ED] border border-[#FB923C] text-[#9A3412]'
+                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
+            }`}
+          >
+            {choice.understanding > 0 ? `+${choice.understanding}` : choice.understanding} Pemahaman
+          </span>
+        )}
+        {choice.energy !== 0 && (
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+              choice.energy > 0
+                ? 'bg-[#EFF6FF] border border-[#60A5FA] text-[#1E40AF]'
+                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#3D2614]'
+            }`}
+          >
+            {choice.energy > 0 ? `+${choice.energy}` : choice.energy} Energi
+          </span>
+        )}
+        {choice.joy !== 0 && (
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+              choice.joy > 0
+                ? 'bg-[#FEFCE8] border border-[#FACC15] text-[#854D0E]'
+                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
+            }`}
+          >
+            {choice.joy > 0 ? `+${choice.joy}` : choice.joy} Joy
+          </span>
+        )}
+        {choice.stress !== 0 && (
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+              choice.stress < 0
+                ? 'bg-[#F0FDF4] border border-[#4ADE80] text-[#166534]'
+                : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
+            }`}
+          >
+            {choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres
+          </span>
+        )}
+        {cond && (
+          <span className="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#34D399] text-[#065F46] text-[11px] font-black tracking-wide flex items-center gap-1">
+            <span>✨ {cond.name} ({cond.durationTurns} Babak)</span>
+          </span>
+        )}
+      </div>
+    );
   };
 
   const isSelectedA = selectedOption === 'A';
@@ -175,6 +259,8 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                       </p>
                     </div>
                   )}
+
+                  {renderChoiceStatPills(event.choiceA)}
                 </div>
 
                 {/* Footer Action Bar with Confirmation State */}
@@ -261,6 +347,8 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({ eventId, onC
                       </p>
                     </div>
                   )}
+
+                  {renderChoiceStatPills(event.choiceB)}
                 </div>
 
                 {/* Footer Action Bar with Confirmation State */}

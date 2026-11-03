@@ -382,10 +382,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
           if (items.length > 0) triggerFloatingNotification(items);
         }
-        setSelectedCardId(null);
-        setSelectedCardIndex(null);
-        setHoveredCardId(null);
-        setHoveredCardIndex(null);
+        setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
         return;
       }
 
@@ -438,10 +435,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             setInterludeMessage(null);
           }, 3500);
         }
-        setSelectedCardId(null);
-        setSelectedCardIndex(null);
-        setHoveredCardId(null);
-        setHoveredCardIndex(null);
+        setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
         return;
       }
 
@@ -708,6 +702,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         turnInTaskTarget={turnInTaskTarget}
         onCloseTurnIn={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
         onConfirmTurnIn={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}
+        onTriggerFloatingFx={triggerFloatingNotification}
+        onSetInterludeMessage={setInterludeMessage}
       />
 
       {/* 8. Interactive Tutorial Guide & 1-Cycle Sandbox Controller */}

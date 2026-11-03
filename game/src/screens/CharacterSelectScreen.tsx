@@ -17,29 +17,15 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
   </svg>
 );
 
-// Personal Student Color Identity Palette
-const CHARACTER_THEMES: Record<CharacterId, { primary: string; badgeBg: string; badgeText: string; photoBg: string }> = {
-  'CHR-01': { primary: '#0284C7', badgeBg: 'bg-[#E0F2FE]', badgeText: 'text-[#0369A1]', photoBg: 'bg-[#F0F9FF]' },
-  'CHR-02': { primary: '#DB2777', badgeBg: 'bg-[#FCE7F3]', badgeText: 'text-[#9D174D]', photoBg: 'bg-[#FDF2F8]' },
-  'CHR-03': { primary: '#7C3AED', badgeBg: 'bg-[#EDE9FE]', badgeText: 'text-[#5B21B6]', photoBg: 'bg-[#F5F3FF]' },
-  'CHR-04': { primary: '#D97706', badgeBg: 'bg-[#FEF3C7]', badgeText: 'text-[#92400E]', photoBg: 'bg-[#FFFBEB]' },
-  'CHR-05': { primary: '#16A34A', badgeBg: 'bg-[#DCFCE7]', badgeText: 'text-[#15803D]', photoBg: 'bg-[#F0FDF4]' },
-  'CHR-06': { primary: '#4F46E5', badgeBg: 'bg-[#EEF2FF]', badgeText: 'text-[#3730A3]', photoBg: 'bg-[#F8FAFC]' },
-  'CHR-07': { primary: '#C26724', badgeBg: 'bg-[#FFEDD5]', badgeText: 'text-[#9A3412]', photoBg: 'bg-[#FFF7ED]' },
-  'CHR-08': { primary: '#E11D48', badgeBg: 'bg-[#FFE4E6]', badgeText: 'text-[#9F1239]', photoBg: 'bg-[#FFF1F2]' },
-  'CHR-09': { primary: '#881337', badgeBg: 'bg-[#FEE2E2]', badgeText: 'text-[#7F1D1D]', photoBg: 'bg-[#FEF2F2]' },
-  'CHR-10': { primary: '#06B6D4', badgeBg: 'bg-[#CFFAFE]', badgeText: 'text-[#0E7490]', photoBg: 'bg-[#ECFEFF]' },
-  'CHR-11': { primary: '#2563EB', badgeBg: 'bg-[#DBEAFE]', badgeText: 'text-[#1E40AF]', photoBg: 'bg-[#EFF6FF]' },
-  'CHR-12': { primary: '#9333EA', badgeBg: 'bg-[#F3E8FF]', badgeText: 'text-[#6B21A8]', photoBg: 'bg-[#FAF5FF]' },
-};
+import { CHARACTER_THEMES } from '../data/characterBriefingData';
 
 interface CharacterSelectScreenProps {
-  onSelectCharacter: (charId: CharacterId) => void;
+  onProceedToBriefing: (charId: CharacterId) => void;
   onBack: () => void;
 }
 
 export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
-  onSelectCharacter,
+  onProceedToBriefing,
   onBack,
 }) => {
   const [rosterTab, setRosterTab] = useState<'all' | 'regular' | 'expert'>('all');
@@ -57,6 +43,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [codeInput, setCodeInput] = useState(activeTrainingSession?.code ?? '');
   const [showRestoreModal, setShowRestoreModal] = useState(false);
   const [showConfirmLockModal, setShowConfirmLockModal] = useState(false);
+  const [showInitialConfirmModal, setShowInitialConfirmModal] = useState(false);
   const [showFacilitatorModal, setShowFacilitatorModal] = useState(false);
   const [restoreInput, setRestoreInput] = useState('');
   const [restoreError, setRestoreError] = useState('');
@@ -161,8 +148,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       setShowConfirmLockModal(true);
       return;
     }
-    soundManager.playSfx('success');
-    onSelectCharacter(current.id);
+    soundManager.playSfx('click');
+    setShowInitialConfirmModal(true);
   };
 
   const handleExecuteLockAndStart = () => {
@@ -171,7 +158,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     }
     soundManager.playSfx('success');
     setShowConfirmLockModal(false);
-    onSelectCharacter(current.id);
+    onProceedToBriefing(current.id);
   };
 
   const handleApplyRestoreCode = () => {
@@ -184,7 +171,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     restoreRun1Backup({ ...decoded, groupCode: targetGroup });
     soundManager.playSfx('success');
     setShowRestoreModal(false);
-    onSelectCharacter(decoded.characterId ?? current.id);
+    onProceedToBriefing(decoded.characterId ?? current.id);
   };
 
   // Facilitator 5s hold timer handlers
@@ -534,10 +521,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     { title: 'SYARAT TUGAS AKHIR', icon: Award, desc: current.finalProjectSpawn, bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', titleCol: 'text-[#92400E]', textCol: 'text-[#78350F]' },
                   ].map((t) => (
                     <div key={t.title} className={`p-2.5 ${t.bg} border ${t.border} rounded-xl`}>
-                      <div className={`flex items-center gap-1.5 ${t.titleCol} font-black text-xs uppercase tracking-wider mb-0.5`}>
-                        <t.icon size={14} className="shrink-0" />
-                        <span>{t.title}</span>
-                      </div>
+                      <div className={`flex items-center gap-1.5 ${t.titleCol} font-black text-xs uppercase tracking-wider mb-0.5`}><t.icon size={14} className="shrink-0" /><span>{t.title}</span></div>
                       <p className={`${t.textCol} font-bold text-sm leading-snug`}>{t.desc}</p>
                     </div>
                   ))}
@@ -552,9 +536,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             <div className="w-full h-[156px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
               <div className="flex-1 flex flex-col justify-center px-7 py-3 min-w-0 border-r border-[#D4C3A3] relative">
                 <div className="absolute left-2.5 top-0 bottom-0 flex flex-col justify-around py-3">
-                  <div className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
-                  <div className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
-                  <div className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
+                  {[1, 2, 3].map((k) => (
+                    <div key={k} className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
+                  ))}
                 </div>
                 <AnimatePresence mode="wait">
                   <motion.div key={current.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
@@ -613,9 +597,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <span>
                       {activeSession
                         ? lockedCharId
-                          ? `MULAI RUN #${activeSession.runNumber} (${current.name})`
-                          : `KUNCI & MULAI RUN #${activeSession.runNumber} (${current.name})`
-                        : 'MASUK SEMESTER'}
+                          ? `ORIENTASI RUN #${activeSession.runNumber} (${current.name})`
+                          : `KUNCI & ORIENTASI #${activeSession.runNumber} (${current.name})`
+                        : 'PILIH & LIHAT BERKAS'}
                     </span>
                     <Play size={20} fill="currentColor" style={{ color: currentTheme.primary }} className="group-hover/btn:translate-x-0.5 transition-transform" />
                   </div>
@@ -624,7 +608,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       ? lockedCharId
                         ? `Sesi Pelatihan Aktif · Kel. ${activeSession.groupCode}`
                         : `Kunci Karakter untuk Kel. ${activeSession.groupCode}`
-                      : 'Mulai Perjalanan · 16 Cycle'}
+                      : 'Orientasi & Rencana Semester'}
                   </span>
                 </button>
               )}
@@ -633,6 +617,53 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         </div>
       </div>
 
+      {/* Modal Konfirmasi Memilih Karakter (Nama, Jurusan, SKS) */}
+      <AnimatePresence>
+        {showInitialConfirmModal && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0F0A]/80 p-6">
+            <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[540px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
+              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white px-2.5 py-0.5 rounded" style={{ backgroundColor: currentTheme.primary }}>
+                    KONFIRMASI PILIHAN MAHASISWA &middot; {current.id}
+                  </span>
+                  <h3 className="text-xl font-black text-[#3D2614] mt-1">Pilih {current.name} untuk Semester Ini?</h3>
+                </div>
+              </div>
+              <div className="flex items-center gap-4 p-3.5 rounded-xl bg-[#F5EFE6] border border-[#CBB59D]">
+                <div className="w-16 h-16 rounded-xl bg-white border border-[#D4C3A3] overflow-hidden flex items-center justify-center shrink-0">
+                  <img src={currentAsset.sprite} alt={current.name} className="h-full w-auto object-contain" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base font-black text-[#3D2614] truncate">{current.name}</span>
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded bg-white text-[#5C3D28] border border-[#D4C3A3]">{current.mbti}</span>
+                  </div>
+                  <p className="text-xs font-bold text-[#7A583A] truncate mt-0.5">{current.faculty} &mdash; {current.major}</p>
+                  <p className="text-xs font-black text-[#3D2614] mt-1">Beban Akademik: <span style={{ color: currentTheme.primary }}>{current.totalSks} SKS Total</span></p>
+                </div>
+              </div>
+              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
+                Sebelum memulai perkuliahan, kamu akan diarahkan ke <strong className="text-[#3D2614]">Lembar Orientasi Akademik</strong> untuk mempelajari panduan kemampuan khusus, jadwal kuliah, dan alur tugas semester.
+              </p>
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
+                <button type="button" onClick={() => setShowInitialConfirmModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">
+                  Pilih Mahasiswa Lain
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShowInitialConfirmModal(false); soundManager.playSfx('success'); onProceedToBriefing(current.id); }}
+                  className="px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black flex items-center gap-2 cursor-pointer flat-sheen"
+                >
+                  <span>Buka Berkas Orientasi Mahasiswa</span>
+                  <Play size={14} fill="currentColor" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Modal Konfirmasi Penguncian Karakter (2-Step Confirmation) */}
       <AnimatePresence>
         {showConfirmLockModal && activeSession && (
@@ -640,9 +671,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[520px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
               <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">
-                    KELOMPOK {activeSession.groupCode} &middot; KONFIRMASI KUNCI KARAKTER
-                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">KELOMPOK {activeSession.groupCode} &middot; KONFIRMASI KUNCI KARAKTER</span>
                   <h3 className="text-lg font-black text-[#3D2614] mt-1">Kunci Pilihan: {current.name}?</h3>
                 </div>
               </div>
@@ -650,12 +679,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 Karakter <strong className="text-[#3D2614]">{current.name} ({current.major})</strong> akan <strong className="text-[#3D2614]">dikunci sepanjang pelatihan (Run 1 &amp; Run 2)</strong> agar perbandingan refleksi MAPS-15 valid. Kelompokmu <strong className="text-[#B91C1C]">tidak dapat mengganti karakter lagi</strong>.
               </p>
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
-                <button type="button" onClick={() => setShowConfirmLockModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">
-                  Batal &amp; Diskusi Lagi
-                </button>
+                <button type="button" onClick={() => setShowConfirmLockModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">Batal &amp; Diskusi Lagi</button>
                 <button type="button" onClick={handleExecuteLockAndStart} className="px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black flex items-center gap-2 cursor-pointer flat-sheen">
-                  <Lock size={14} />
-                  <span>Ya, Kunci Karakter &amp; Mulai</span>
+                  <Lock size={14} /><span>Ya, Kunci Karakter &amp; Lanjut</span>
                 </button>
               </div>
             </motion.div>
@@ -670,22 +696,15 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[500px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
               <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#DC2626] bg-[#FEE2E2] px-2.5 py-0.5 rounded border border-[#FECACA]">
-                    AKSES DARURAT FASILITATOR PELATIHAN
-                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#DC2626] bg-[#FEE2E2] px-2.5 py-0.5 rounded border border-[#FECACA]">AKSES DARURAT FASILITATOR PELATIHAN</span>
                   <h3 className="text-lg font-black text-[#3D2614] mt-1">Buka Kunci Karakter Kelompok {activeSession.groupCode}?</h3>
                 </div>
               </div>
-              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
-                Kelompok {activeSession.groupCode} saat ini terkunci pada karakter <strong className="text-[#3D2614]">{lockedCharName ?? 'Terpilih'}</strong>. Tindakan ini akan mereset kunci karakter agar kelompok dapat memilih ulang.
-              </p>
+              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">Kelompok {activeSession.groupCode} saat ini terkunci pada karakter <strong className="text-[#3D2614]">{lockedCharName ?? 'Terpilih'}</strong>. Tindakan ini akan mereset kunci karakter agar kelompok dapat memilih ulang.</p>
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
-                <button type="button" onClick={() => setShowFacilitatorModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">
-                  Batal
-                </button>
+                <button type="button" onClick={() => setShowFacilitatorModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">Batal</button>
                 <button type="button" onClick={handleFacilitatorUnlock} className="px-5 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-black flex items-center gap-2 cursor-pointer">
-                  <Unlock size={14} />
-                  <span>Lepaskan Kunci Karakter</span>
+                  <Unlock size={14} /><span>Lepaskan Kunci Karakter</span>
                 </button>
               </div>
             </motion.div>
@@ -700,36 +719,21 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[620px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
               <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">
-                    KELOMPOK {activeSession.groupCode} &middot; PERSIAPAN RUN #2
-                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#B45309] bg-[#FEF3C7] px-2.5 py-0.5 rounded border border-[#FDE68A]">KELOMPOK {activeSession.groupCode} &middot; PERSIAPAN RUN #2</span>
                   <h3 className="text-lg font-black text-[#3D2614] mt-1">Data Baseline Run 1 Belum Ditemukan di Perangkat Ini</h3>
                 </div>
-                <button type="button" onClick={() => setShowRestoreModal(false)} className="p-1.5 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] cursor-pointer">
-                  <X size={16} />
-                </button>
+                <button type="button" onClick={() => setShowRestoreModal(false)} className="p-1.5 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] cursor-pointer"><X size={16} /></button>
               </div>
-              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
-                Jika kelompokmu sempat berganti laptop atau riwayat browser terhapus, tempelkan <strong className="text-[#3D2614]">Kode Hasil Run 1</strong> (awalan <code className="bg-[#EADBCE] px-1 rounded">JI-R1|...</code>) di bawah ini agar perbandingan otomatis Run 2 aktif.
-              </p>
+              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">Jika kelompokmu sempat berganti laptop atau riwayat browser terhapus, tempelkan <strong className="text-[#3D2614]">Kode Hasil Run 1</strong> (awalan <code className="bg-[#EADBCE] px-1 rounded">JI-R1|...</code>) di bawah ini agar perbandingan otomatis Run 2 aktif.</p>
               <div className="space-y-1.5">
                 <label className="block text-[11px] font-black uppercase tracking-wider text-[#3D2614]">Tempel Kode Hasil Run 1:</label>
-                <textarea
-                  value={restoreInput}
-                  onChange={(e) => { setRestoreInput(e.target.value); setRestoreError(''); }}
-                  rows={3}
-                  placeholder="JI-R1|K:03|G:3.12|..."
-                  className="w-full p-3 rounded-xl bg-[#F5EFE6] border-2 border-[#CBB59D] text-xs font-bold text-[#3D2614] outline-none focus:border-[#3D2614] resize-none select-text"
-                />
+                <textarea value={restoreInput} onChange={(e) => { setRestoreInput(e.target.value); setRestoreError(''); }} rows={3} placeholder="JI-R1|K:03|G:3.12|..." className="w-full p-3 rounded-xl bg-[#F5EFE6] border-2 border-[#CBB59D] text-xs font-bold text-[#3D2614] outline-none focus:border-[#3D2614] resize-none select-text" />
                 {restoreError && <p className="text-xs font-bold text-[#B91C1C]">{restoreError}</p>}
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#EADBCE] gap-3">
-                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); onSelectCharacter(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">
-                  Lanjut Run 2 Tanpa Baseline
-                </button>
+                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); onProceedToBriefing(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">Lanjut Run 2 Tanpa Baseline</button>
                 <button type="button" onClick={handleApplyRestoreCode} className="flat-sheen px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] text-xs font-black tracking-wider flex items-center gap-2 cursor-pointer transition-colors">
-                  <RotateCcw size={14} />
-                  <span>PULIHKAN &amp; MULAI RUN #2</span>
+                  <RotateCcw size={14} /><span>PULIHKAN &amp; MULAI RUN #2</span>
                 </button>
               </div>
             </motion.div>

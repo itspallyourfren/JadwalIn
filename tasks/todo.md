@@ -198,6 +198,14 @@
 - [x] 22.4 Academic Transcript, MAPS-15 & In-Game Modals (`AcademicTranscriptPanel.tsx`, `MapsReflectionPanel.tsx`, `MapsCommitmentPage3.tsx`, `LectureSlot.tsx`, `CampusEventModal.tsx`, `CardDraftModal.tsx`, `DeckThinningModal.tsx`): IPK `text-6xl`, nama matkul `text-base`, dimensi MAPS-15 `text-base`/`text-sm`, delta badge `text-xs font-black`, teks narasi & pilihan event `text-base`, pill stat `text-xs font-black`.
 - [x] 22.5 Quality Gate & Verification: `npx tsc --noEmit` zero error, seluruh file koding < 750 baris, verifikasi rendering di viewport laptop (0.667x scale) bebas text-clipping & text-overlap.
 
+## [Fase 23: Alur Konfirmasi & Halaman Orientasi Karakter (PG-02B)]
+
+- [x] 23.1 Data Enrichment Panduan Awam (`src/data/characterBriefingData.ts`): Tulis narasi profil mendalam, traits, penjelasan mekanik skill ramah non-gamer & tips belajar mahasiswa untuk 12 karakter.
+- [x] 23.2 Pop-up Konfirmasi Pertama di `CharacterSelectScreen.tsx`: Tampilkan dialog konfirmasi nama, jurusan, dan SKS saat tombol aksi ditekan, dengan opsi Batal atau Buka Berkas Orientasi.
+- [x] 23.3 Layar Orientasi Karakter `CharacterBriefingScreen.tsx` (PG-02B): Bangun layar 16:9 3-tab (Tab 1: Profil & Skill Awam, Tab 2: Jadwal & Matkul Aktif/Pasif, Tab 3: Peta Tugas & Alur Prasyarat), tombol kembali & dock mulai semester dengan konfirmasi cepat.
+- [x] 23.4 Integrasi Layar & Pre-Run State Machine di `App.tsx`: Hubungkan navigasi `char_briefing` antara `CharacterSelectScreen` dan `initRun(charId)` menuju Visual Novel Prolog.
+- [x] 23.5 Quality Gate & Verification: `npx tsc --noEmit` zero error, `npx vitest run` 100% pass (631 tests), dan audit batas file TS/TSX < 750 baris terjaga.
+
 
 
 

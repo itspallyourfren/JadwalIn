@@ -4,6 +4,7 @@ import { AudioPlayer } from './components/AudioPlayer'
 import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
 import type { CharacterId } from './data/types'
+import { CharacterBriefingScreen } from './screens/CharacterBriefingScreen'
 import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
 import { EndingScreen } from './screens/EndingScreen'
 import { GameplayScreen } from './screens/GameplayScreen'
@@ -104,6 +105,7 @@ export function App() {
     }
   })
   const [isCharSelect, setIsCharSelect] = useState(false)
+  const [briefingCharId, setBriefingCharId] = useState<CharacterId | null>(null)
   const [isMainMenu, setIsMainMenu] = useState(false)
   const [isStoryPrototype, setIsStoryPrototype] = useState(() => {
     try {
@@ -146,22 +148,36 @@ export function App() {
   }, [])
 
   const handleStartNewRun = () => {
+    setBriefingCharId(null)
     setIsCharSelect(true)
     setIsMainMenu(false)
   }
 
-  const handleSelectCharacter = (charId: CharacterId) => {
+  const handleProceedToBriefing = (charId: CharacterId) => {
+    setBriefingCharId(charId)
+    setIsCharSelect(false)
+  }
+
+  const handleBackToCharSelect = () => {
+    setBriefingCharId(null)
+    setIsCharSelect(true)
+  }
+
+  const handleConfirmStartBriefing = (charId: CharacterId) => {
+    setBriefingCharId(null)
     setIsCharSelect(false)
     setIsMainMenu(false)
     initRun(charId)
   }
 
   const handleResumeRun = () => {
+    setBriefingCharId(null)
     setIsCharSelect(false)
     setIsMainMenu(false)
   }
 
   const handleStartInteractiveTutorial = () => {
+    setBriefingCharId(null)
     setIsCharSelect(false)
     setIsMainMenu(false)
   }
@@ -177,6 +193,7 @@ export function App() {
       // ignore
     }
     quitToMainMenu()
+    setBriefingCharId(null)
     setIsCharSelect(false)
     setIsPrototype(false)
     setIsStoryPrototype(false)
@@ -190,6 +207,7 @@ export function App() {
     if (typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))) return 'prototype'
     if (isTutorialMode && currentRun) return 'gameplay'
     if (isMainMenu) return 'main_menu'
+    if (briefingCharId) return 'char_briefing'
     if (isCharSelect) return 'char_select'
     if (typeof window !== 'undefined' && window.location.search.includes('preview=ending')) return 'ending'
     if (!currentRun) return 'main_menu'
@@ -241,8 +259,26 @@ export function App() {
               style={{ willChange: 'opacity' }}
             >
               <CharacterSelectScreen
-                onSelectCharacter={handleSelectCharacter}
+                onProceedToBriefing={handleProceedToBriefing}
                 onBack={() => setIsCharSelect(false)}
+              />
+            </motion.div>
+          )}
+
+          {screenKey === 'char_briefing' && briefingCharId && (
+            <motion.div
+              key={`char_briefing_${briefingCharId}`}
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+              style={{ willChange: 'opacity' }}
+            >
+              <CharacterBriefingScreen
+                characterId={briefingCharId}
+                onBack={handleBackToCharSelect}
+                onConfirmStart={handleConfirmStartBriefing}
               />
             </motion.div>
           )}

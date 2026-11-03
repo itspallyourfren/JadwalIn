@@ -209,7 +209,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       turns: 0,
       meta: {
         title: 'Beban Mental Berat',
-        desc: `Akumulasi tugas di meja (${mentalBurden}/6): Tugas di meja membebani pikiran. Pindahkan ke Laci jika ingin meringankan beban mental.`,
+        desc: `Akumulasi tugas aktif (${mentalBurden}/6): Konsumsi energi meningkat jika beban mental melebihi 6.`,
         type: 'DEBUFF' as const,
         icon: Brain,
         colorClass: 'text-purple-900 border-purple-400 bg-purple-100',

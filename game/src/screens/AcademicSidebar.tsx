@@ -292,8 +292,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
                   {/* Compact Mental Burden Chip */}
                   <div
-                    title="Beban Mental dihitung hanya dari tugas yang ditaruh di Meja Belajar. Tugas yang disimpan di Laci tidak membebani pikiran."
-                    className={`px-3 py-1 text-xs font-black flex items-center gap-1.5 border rounded-lg cursor-help ${
+                    className={`px-3 py-1 text-xs font-black flex items-center gap-1.5 border rounded-lg ${
                       mentalBurden > MENTAL_BURDEN_THRESHOLD
                         ? 'bg-rose-100 border-rose-400 text-rose-800'
                         : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)]'
@@ -301,7 +300,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   >
                     <Brain size={15} />
                     <span>
-                      Beban Meja: {mentalBurden}/{MENTAL_BURDEN_THRESHOLD} pt{' '}
+                      Beban: {mentalBurden}/{MENTAL_BURDEN_THRESHOLD} pt{' '}
                       {mentalBurden > MENTAL_BURDEN_THRESHOLD && '(OVER!)'}
                     </span>
                   </div>

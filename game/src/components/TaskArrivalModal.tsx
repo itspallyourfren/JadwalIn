@@ -73,7 +73,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <TaskScaleBadge scale={task.scale} />
               <span className="flex items-center gap-1 text-[11px] font-bold text-[#6B21A8] bg-[#F3E8FF] border border-[#D8B4FE] px-2 py-0.5 rounded shadow-2xs">
                 <Brain size={13} className="text-[#6B21A8]" />
-                <span>+{burden} Beban (jika di meja)</span>
+                <span>+{burden} Beban Pikiran</span>
               </span>
             </div>
           </div>
@@ -141,7 +141,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                   <Pin size={17} className="shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">TARUH DI MEJA BELAJAR</span>
-                    <span className="text-[11px] text-white/90 font-bold">Siap dikerjakan (+{burden} Beban)</span>
+                    <span className="text-[11px] text-white/90 font-bold">Langsung siap dikerjakan</span>
                   </div>
                 </button>
 
@@ -153,7 +153,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                   <FolderOpen size={17} className="text-[#4A3325] shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">SIMPAN DI LACI TUGAS</span>
-                    <span className="text-[11px] text-[#5C3D24] font-bold">Aman dari beban mental (pasang nanti)</span>
+                    <span className="text-[11px] text-[#5C3D24] font-bold">Pasang nanti via [TAB]</span>
                   </div>
                 </button>
               </div>

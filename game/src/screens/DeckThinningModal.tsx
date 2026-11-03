@@ -1,24 +1,26 @@
 // src/screens/DeckThinningModal.tsx - PG-06 Deck Thinning Full Grid Album + Pop-up Detail 2-Click + Skip Confirm (Wide Landscape)
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trash2, X, Clock, Sparkles, AlertTriangle, ArrowRight, RotateCcw } from 'lucide-react';
+import { Trash2, X, Clock, Sparkles, AlertTriangle, ArrowRight, RotateCcw, Lock } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
-import type { TechniqueData, TechniqueId } from '../data/types';
-import { drawCards, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
+import type { ActiveRunState, TechniqueData, TechniqueId } from '../data/types';
+import { canThinTechnique, drawCards, getCardTier, getCardTierBadgeStyle, isCharacterExclusiveTechnique } from '../engine/deck';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
 
 type DeckThinningModalProps = {
   isOpen: boolean;
   onClose: () => void;
+  run?: ActiveRunState | null;
 };
 
-export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, onClose }) => {
-  const currentRun = useGameStore((s) => s.currentRun);
+export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, onClose, run: propRun }) => {
+  const storeRun = useGameStore((s) => s.currentRun);
+  const currentRun = propRun !== undefined ? propRun : storeRun;
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
   const [isDeleteConfirming, setIsDeleteConfirming] = useState<boolean>(false);
   const [isSkipConfirming, setIsSkipConfirming] = useState<boolean>(false);
@@ -50,7 +52,9 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
   };
 
   const handleConfirmRemove = () => {
-    if (!selectedCardId || currentRun.deck.length <= 3) return;
+    if (!selectedCardId) return;
+    const check = canThinTechnique(selectedCardId, currentRun.deck);
+    if (!check.canThin) return;
     const cardId = selectedCardId;
     soundManager.playCue('delete');
 
@@ -164,6 +168,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               <div className="grid grid-cols-4 gap-4">
                 {deckCards.map((card, idx) => {
                   const cardImg = getCardAsset(card.id);
+                  const isExclusive = isCharacterExclusiveTechnique(card.id);
 
                   return (
                     <motion.div
@@ -171,9 +176,21 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       whileHover={{ scale: 1.03, y: -3 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleOpenCardDetail(card.id)}
-                      className="p-3.5 rounded-2xl flex flex-col justify-between transition-all cursor-pointer border-2 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-white)] shadow-xs relative overflow-hidden flat-sheen select-none"
+                      className={`p-3.5 rounded-2xl flex flex-col justify-between transition-all cursor-pointer border-2 shadow-xs relative overflow-hidden flat-sheen select-none ${
+                        isExclusive
+                          ? 'bg-[var(--color-paper-cream)] border-amber-400/80 hover:border-amber-500'
+                          : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-white)]'
+                      }`}
                     >
                       <div>
+                        {/* Badge Eksklusif Karakter jika Terkunci */}
+                        {isExclusive && (
+                          <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-black px-2 py-0.5 rounded-md shadow-xs">
+                            <Lock size={10} className="text-amber-800" />
+                            <span>EKSKLUSIF</span>
+                          </div>
+                        )}
+
                         {/* Gambar Fisik Kartu Tegak 3:4 */}
                         <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 border border-[var(--color-coffee-roast)]/20 bg-white">
                           <img
@@ -201,9 +218,16 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
                       {/* Tombol Periksa */}
                       <div className="mt-3.5 pt-2.5 border-t border-[var(--color-coffee-roast)]/15">
-                        <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full block text-center bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors">
-                          Lihat Detail & Hapus
-                        </span>
+                        {isExclusive ? (
+                          <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full flex items-center justify-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-900">
+                            <Lock size={12} className="text-amber-800" />
+                            <span>Eksklusif (Terkunci)</span>
+                          </span>
+                        ) : (
+                          <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full block text-center bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors">
+                            Lihat Detail & Hapus
+                          </span>
+                        )}
                       </div>
                     </motion.div>
                   );
@@ -246,12 +270,21 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
             >
               {/* Header Pop-up Detail */}
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">
-                <div className="flex items-center gap-2">
-                  <Trash2 size={18} className="text-rose-700" />
-                  <span className="text-sm font-black text-[var(--color-leather-cedar)] uppercase tracking-wider">
-                    TINJAU METODE BELAJAR SEBELUM DIHAPUS
-                  </span>
-                </div>
+                {isCharacterExclusiveTechnique(selectedCard.id) ? (
+                  <div className="flex items-center gap-2">
+                    <Lock size={18} className="text-amber-700" />
+                    <span className="text-sm font-black text-amber-900 uppercase tracking-wider">
+                      RINCIAN METODE BELAJAR · KARTU EKSKLUSIF KARAKTER
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Trash2 size={18} className="text-rose-700" />
+                    <span className="text-sm font-black text-[var(--color-leather-cedar)] uppercase tracking-wider">
+                      TINJAU METODE BELAJAR SEBELUM DIHAPUS
+                    </span>
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={handleCloseCardDetail}
@@ -351,47 +384,80 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       )}
                     </div>
 
-                    {/* Peringatan Destruktif */}
-                    <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-black flex items-center gap-2">
-                      <AlertTriangle size={15} className="text-rose-600 shrink-0" />
-                      <span>Metode yang dihapus tidak akan muncul lagi di sisa semester ini.</span>
-                    </div>
+                    {/* Status / Peringatan */}
+                    {isCharacterExclusiveTechnique(selectedCard.id) ? (
+                      <div className="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs md:text-sm font-bold flex items-start gap-2.5 shadow-xs">
+                        <Lock size={18} className="text-amber-700 shrink-0 mt-0.5" />
+                        <div>
+                          <span className="font-black uppercase tracking-wide block text-amber-900 mb-0.5">
+                            KARTU EKSKLUSIF KARAKTER TIDAK BISA DIHAPUS
+                          </span>
+                          <span className="leading-relaxed">
+                            Kartu ini merupakan kemampuan khusus karaktermu dan bagian permanen dari metode belajarmu. Kartu eksklusif tidak dapat dibuang dari catatan.
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-black flex items-center gap-2">
+                        <AlertTriangle size={15} className="text-rose-600 shrink-0" />
+                        <span>Metode yang dihapus tidak akan muncul lagi di sisa semester ini.</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Tombol Eksekusi Hapus (Mekanisme 2-Click Stabil Tanpa Animasi Grow/Float) */}
                   <div className="pt-2 flex flex-col gap-2">
-                    {!isDeleteConfirming ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundManager.playSfx('click');
-                          setIsDeleteConfirming(true);
-                        }}
-                        className="w-full py-3.5 px-5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md flat-sheen transition-colors active:scale-[0.99]"
-                      >
-                        <Trash2 size={18} />
-                        <span>HAPUS METODE INI</span>
-                        <ArrowRight size={16} />
-                      </button>
+                    {isCharacterExclusiveTechnique(selectedCard.id) ? (
+                      <>
+                        <div className="w-full py-3.5 px-5 rounded-xl bg-stone-100 border-2 border-stone-300 text-stone-500 font-black text-sm md:text-base tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none shadow-xs">
+                          <Lock size={18} />
+                          <span>KARTU EKSKLUSIF TIDAK BISA DIHAPUS</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleCloseCardDetail}
+                          className="w-full py-3 px-4 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          <RotateCcw size={14} />
+                          <span>Kembali ke Lembar Catatan</span>
+                        </button>
+                      </>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={handleConfirmRemove}
-                        className="w-full py-3.5 px-5 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md ring-2 ring-rose-400 flat-sheen transition-colors active:scale-[0.99]"
-                      >
-                        <AlertTriangle size={18} className="text-amber-300" />
-                        <span>YAKIN HAPUS {(selectedCard.name || '').toUpperCase()}? (KLIK 1X LAGI)</span>
-                      </button>
-                    )}
+                      <>
+                        {!isDeleteConfirming ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              soundManager.playSfx('click');
+                              setIsDeleteConfirming(true);
+                            }}
+                            className="w-full py-3.5 px-5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md flat-sheen transition-colors active:scale-[0.99]"
+                          >
+                            <Trash2 size={18} />
+                            <span>HAPUS METODE INI</span>
+                            <ArrowRight size={16} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={handleConfirmRemove}
+                            className="w-full py-3.5 px-5 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md ring-2 ring-rose-400 flat-sheen transition-colors active:scale-[0.99]"
+                          >
+                            <AlertTriangle size={18} className="text-amber-300" />
+                            <span>YAKIN HAPUS {(selectedCard.name || '').toUpperCase()}? (KLIK 1X LAGI)</span>
+                          </button>
+                        )}
 
-                    <button
-                      type="button"
-                      onClick={handleCloseCardDetail}
-                      className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center gap-1.5 py-1 cursor-pointer transition-colors"
-                    >
-                      <RotateCcw size={13} />
-                      <span>Batalkan Pilihan Kartu</span>
-                    </button>
+                        <button
+                          type="button"
+                          onClick={handleCloseCardDetail}
+                          className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center gap-1.5 py-1 cursor-pointer transition-colors"
+                        >
+                          <RotateCcw size={13} />
+                          <span>Batalkan Pilihan Kartu</span>
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

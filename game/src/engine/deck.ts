@@ -52,6 +52,30 @@ export const EXCLUSIVE_TECHNIQUE_IDS: readonly TechniqueId[] = [
   'TEK_38',
 ] as const
 
+export const CHARACTER_EXCLUSIVE_TECHNIQUE_IDS: readonly TechniqueId[] = [
+  'TEK_23',
+  'TEK_36',
+  'TEK_37',
+  'TEK_38',
+] as const
+
+export const isCharacterExclusiveTechnique = (cardId: TechniqueId | string): boolean => {
+  return (CHARACTER_EXCLUSIVE_TECHNIQUE_IDS as readonly string[]).includes(cardId)
+}
+
+export const canThinTechnique = (
+  cardId: TechniqueId,
+  currentDeck: TechniqueId[]
+): { canThin: boolean; reason?: string } => {
+  if (currentDeck.length <= 3) {
+    return { canThin: false, reason: 'Catatan minimal memiliki 3 kartu.' }
+  }
+  if (isCharacterExclusiveTechnique(cardId) || (EXCLUSIVE_TECHNIQUE_IDS as readonly string[]).includes(cardId)) {
+    return { canThin: false, reason: 'Kartu eksklusif karakter tidak dapat dihapus.' }
+  }
+  return { canThin: true }
+}
+
 export const generateStarterDeck = (
   characterId: CharacterId,
   rng: () => number,

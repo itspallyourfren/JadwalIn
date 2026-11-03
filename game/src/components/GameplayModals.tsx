@@ -127,7 +127,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       />
       <PauseMenu isOpen={isPauseOpen} onResume={onResumePause} onQuit={onQuit} />
       <CardDraftModal isOpen={isDraftOpen} onClose={onCloseDraft} />
-      <DeckThinningModal isOpen={isThinningOpen} onClose={onCloseThinning} />
+      <DeckThinningModal isOpen={isThinningOpen} onClose={onCloseThinning} run={run} />
       <PinReplaceModal
         isOpen={Boolean(run.pendingPinSwapTaskId)}
         newTaskId={run.pendingPinSwapTaskId ?? null}

@@ -7,13 +7,7 @@ import { getCharacterAsset } from '../data/assetMap';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
-import {
-  decodeRun1BackupCode,
-  getLockedCharacterForGroup,
-  parseTrainingActivationCode,
-  RECOMMENDED_GROUP_CHARACTERS,
-  validateTrainingActivationCode,
-} from '../engine/trainingCode';
+import { decodeRun1BackupCode, getLockedCharacterForGroup, parseTrainingActivationCode, RECOMMENDED_GROUP_CHARACTERS, validateTrainingActivationCode } from '../engine/trainingCode';
 import { useGameStore } from '../store/useGameStore';
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -24,10 +18,7 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
 );
 
 // Personal Student Color Identity Palette
-const CHARACTER_THEMES: Record<
-  CharacterId,
-  { primary: string; badgeBg: string; badgeText: string; photoBg: string }
-> = {
+const CHARACTER_THEMES: Record<CharacterId, { primary: string; badgeBg: string; badgeText: string; photoBg: string }> = {
   'CHR-01': { primary: '#0284C7', badgeBg: 'bg-[#E0F2FE]', badgeText: 'text-[#0369A1]', photoBg: 'bg-[#F0F9FF]' },
   'CHR-02': { primary: '#DB2777', badgeBg: 'bg-[#FCE7F3]', badgeText: 'text-[#9D174D]', photoBg: 'bg-[#FDF2F8]' },
   'CHR-03': { primary: '#7C3AED', badgeBg: 'bg-[#EDE9FE]', badgeText: 'text-[#5B21B6]', photoBg: 'bg-[#F5F3FF]' },
@@ -127,10 +118,26 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const handleCodeChange = (val: string) => {
     setCodeInput(val);
     const parsed = parseTrainingActivationCode(val);
-    if (parsed && (!activeTrainingSession || activeTrainingSession.code !== parsed.code)) {
+    if (parsed) {
+      if (!activeTrainingSession || activeTrainingSession.code !== parsed.code) {
+        soundManager.playSfx('success');
+      }
+      setActiveTrainingSession(parsed);
+      // Auto-lock to mapped character if not yet locked
+      const existing = getLockedCharacterForGroup(parsed.groupCode, groupCharacterLocks, trainingArchive);
+      if (!existing && RECOMMENDED_GROUP_CHARACTERS[parsed.groupCode]) {
+        lockGroupCharacter(parsed.groupCode, RECOMMENDED_GROUP_CHARACTERS[parsed.groupCode]);
+      }
+    } else {
+      setActiveTrainingSession(null);
+    }
+  };
+
+  const handleLockCurrentCharacter = () => {
+    if (activeSession) {
+      lockGroupCharacter(activeSession.groupCode, current.id);
       soundManager.playSfx('success');
     }
-    setActiveTrainingSession(parsed);
   };
 
   const handleSelect = (idx: number) => {
@@ -286,11 +293,11 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   {lockedCharId ? <Lock size={12} className="shrink-0" /> : <Check size={12} className="shrink-0" />}
                   <span>
                     KEL. {activeSession.groupCode} &middot; RUN #{activeSession.runNumber}
-                    {lockedCharId ? ` (${lockedCharName})` : ' (PILIH 1 KARAKTER)'}
+                    {lockedCharId ? ` (${lockedCharName})` : ''}
                   </span>
                 </div>
 
-                {lockedCharId && (
+                {lockedCharId ? (
                   <button
                     type="button"
                     onMouseDown={startHoldTimer}
@@ -302,7 +309,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       soundManager.playSfx('click');
                       setShowFacilitatorModal(true);
                     }}
-                    title="Klik untuk membuka dialog atau tahan 5 detik untuk membuka langsung"
+                    title="Klik untuk dialog atau tahan 5 detik untuk membuka langsung"
                     className="relative overflow-hidden px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer select-none bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] border-[#FECACA] transition-colors"
                   >
                     {holdProgress > 0 && (
@@ -315,6 +322,16 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <span className="relative z-10">
                       {holdProgress > 0 ? `TAHAN... ${Math.round(holdProgress)}%` : 'LEPAS KUNCI'}
                     </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleLockCurrentCharacter}
+                    title={`Kunci pilihan karakter untuk Kelompok ${activeSession.groupCode}`}
+                    className="px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#166534] border-[#86EFAC] transition-colors flat-sheen"
+                  >
+                    <Lock size={12} className="shrink-0 text-[#166534]" />
+                    <span>KUNCI KE {current.name.toUpperCase()}</span>
                   </button>
                 )}
 
@@ -571,9 +588,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
               {/* Action Button */}
               {current.isComingSoon || (lockedCharId && current.id !== lockedCharId) ? (
-                <div
-                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90"
-                >
+                <div className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90">
                   <div className="flex items-center gap-2 text-sm tracking-wide text-[#3D2614]">
                     <Lock size={15} className="text-[#8C6D53]" />
                     <span>{lockedCharId ? 'TERKUNCI (SESI PELATIHAN)' : 'TERKUNCI (SEGERA HADIR)'}</span>
@@ -582,14 +597,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     {lockedCharId ? `Kel. ${activeSession?.groupCode} memakai ${lockedCharName}` : 'Karakter Dalam Riset'}
                   </span>
                   {lockedCharId && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundManager.playSfx('click');
-                        setShowFacilitatorModal(true);
-                      }}
-                      className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] underline tracking-wider cursor-pointer mt-0.5"
-                    >
+                    <button type="button" onClick={() => { soundManager.playSfx('click'); setShowFacilitatorModal(true); }} className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] underline tracking-wider cursor-pointer mt-0.5">
                       Buka Kunci (Akses Fasilitator)
                     </button>
                   )}
@@ -606,7 +614,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       {activeSession
                         ? lockedCharId
                           ? `MULAI RUN #${activeSession.runNumber} (${current.name})`
-                          : `KUNCI KARAKTER & MASUK SEMESTER`
+                          : `KUNCI & MULAI RUN #${activeSession.runNumber} (${current.name})`
                         : 'MASUK SEMESTER'}
                     </span>
                     <Play size={18} fill="currentColor" style={{ color: currentTheme.primary }} className="group-hover/btn:translate-x-0.5 transition-transform" />
@@ -615,7 +623,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     {activeSession
                       ? lockedCharId
                         ? `Sesi Pelatihan Aktif · Kel. ${activeSession.groupCode}`
-                        : `Kunci Pilihan untuk Kel. ${activeSession.groupCode}`
+                        : `Kunci Karakter untuk Kel. ${activeSession.groupCode}`
                       : 'Mulai Perjalanan · 16 Cycle'}
                   </span>
                 </button>
@@ -639,10 +647,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </div>
               </div>
               <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
-                Karakter <strong className="text-[#3D2614]">{current.name} ({current.major})</strong> akan{' '}
-                <strong className="text-[#3D2614]">dikunci sepanjang pelatihan (Run 1 &amp; Run 2)</strong> agar perbandingan refleksi MAPS-15 valid dan konsisten.
-                <br /><br />
-                Setelah dikonfirmasi, kelompokmu <strong className="text-[#B91C1C]">tidak dapat mengganti karakter lagi</strong>.
+                Karakter <strong className="text-[#3D2614]">{current.name} ({current.major})</strong> akan <strong className="text-[#3D2614]">dikunci sepanjang pelatihan (Run 1 &amp; Run 2)</strong> agar perbandingan refleksi MAPS-15 valid. Kelompokmu <strong className="text-[#B91C1C]">tidak dapat mengganti karakter lagi</strong>.
               </p>
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
                 <button type="button" onClick={() => setShowConfirmLockModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">
@@ -658,7 +663,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Modal Akses Darurat Fasilitator Pelatihan (Unlocked via 5-second hold) */}
+      {/* Modal Akses Darurat Fasilitator Pelatihan */}
       <AnimatePresence>
         {showFacilitatorModal && activeSession && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0F0A]/85 p-6">
@@ -672,9 +677,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </div>
               </div>
               <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
-                Kelompok {activeSession.groupCode} saat ini terkunci pada karakter{' '}
-                <strong className="text-[#3D2614]">{lockedCharName ?? 'Terpilih'}</strong>.
-                Tindakan ini akan mereset kunci karakter sehingga kelompok dapat memilih ulang hanya atas izin fasilitator.
+                Kelompok {activeSession.groupCode} saat ini terkunci pada karakter <strong className="text-[#3D2614]">{lockedCharName ?? 'Terpilih'}</strong>. Tindakan ini akan mereset kunci karakter agar kelompok dapat memilih ulang.
               </p>
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
                 <button type="button" onClick={() => setShowFacilitatorModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">

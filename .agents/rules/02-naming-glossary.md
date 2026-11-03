@@ -114,7 +114,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 

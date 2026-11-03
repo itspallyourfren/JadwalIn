@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { TechniqueId } from '../data/types'
 import {
+  canThinTechnique,
   drawCards,
   drawHand,
   generateDraftOptions,
@@ -8,10 +9,12 @@ import {
   getCardTier,
   getCardTierBadgeStyle,
   getTechniqueRarityWeights,
+  isCharacterExclusiveTechnique,
   isTechniquePlayable,
   rerollHand,
   resolveCardPlayed,
   shufflePile,
+  CHARACTER_EXCLUSIVE_TECHNIQUE_IDS,
 } from './deck'
 import { createRng } from './rng'
 
@@ -197,5 +200,50 @@ describe('deck engine', () => {
     expect(getCardTierBadgeStyle('Langka')).toContain('blue')
     expect(getCardTierBadgeStyle('Epik')).toContain('purple')
     expect(getCardTierBadgeStyle('Paripurna')).toContain('amber')
+  })
+
+  it('isCharacterExclusiveTechnique accurately identifies all character exclusive cards', () => {
+    // Exactly 4 character-exclusive techniques: TEK_23 (Fabian), TEK_36 (Bhumi), TEK_37 (Mahika), TEK_38 (Rendra)
+    expect(CHARACTER_EXCLUSIVE_TECHNIQUE_IDS).toEqual(['TEK_23', 'TEK_36', 'TEK_37', 'TEK_38'])
+
+    for (const cardId of CHARACTER_EXCLUSIVE_TECHNIQUE_IDS) {
+      expect(isCharacterExclusiveTechnique(cardId)).toBe(true)
+    }
+
+    // Standard cards are not character-exclusive
+    const standardCards: TechniqueId[] = ['TEK_01', 'TEK_02', 'TEK_06', 'TEK_12', 'TEK_24', 'TEK_35']
+    for (const cardId of standardCards) {
+      if (CHARACTER_EXCLUSIVE_TECHNIQUE_IDS.includes(cardId as any)) continue
+      expect(isCharacterExclusiveTechnique(cardId)).toBe(false)
+    }
+  })
+
+  it('canThinTechnique strictly blocks thinning for character exclusive cards and small decks', () => {
+    const mockDeck: TechniqueId[] = ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_23', 'TEK_38']
+
+    // 1. Character-exclusive cards cannot be thinned
+    const resFabian = canThinTechnique('TEK_23', mockDeck)
+    expect(resFabian.canThin).toBe(false)
+    expect(resFabian.reason).toContain('Kartu eksklusif karakter tidak dapat dihapus')
+
+    const resRendra = canThinTechnique('TEK_38', mockDeck)
+    expect(resRendra.canThin).toBe(false)
+    expect(resRendra.reason).toContain('Kartu eksklusif karakter tidak dapat dihapus')
+
+    const resBhumi = canThinTechnique('TEK_36', mockDeck)
+    expect(resBhumi.canThin).toBe(false)
+
+    const resMahika = canThinTechnique('TEK_37', mockDeck)
+    expect(resMahika.canThin).toBe(false)
+
+    // 2. Normal technique can be thinned when deck > 3
+    const resNormal = canThinTechnique('TEK_01', mockDeck)
+    expect(resNormal.canThin).toBe(true)
+
+    // 3. Minimum deck size guard: deck <= 3 cannot be thinned
+    const smallDeck: TechniqueId[] = ['TEK_01', 'TEK_02', 'TEK_03']
+    const resSmall = canThinTechnique('TEK_01', smallDeck)
+    expect(resSmall.canThin).toBe(false)
+    expect(resSmall.reason).toContain('Catatan minimal memiliki 3 kartu')
   })
 })

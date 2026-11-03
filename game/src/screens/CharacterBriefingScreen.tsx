@@ -39,6 +39,48 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
   </svg>
 );
 
+const renderFormulaBadges = (formula: string, defaultColor: string) => {
+  const matches = formula.match(/(\[H⁺\]|\[OH⁻\]|\[Cat\]|\[H\+\]|\[OH\-\])/g);
+  if (matches && matches.length > 0) {
+    return (
+      <div className="flex items-center gap-1 shrink-0">
+        {matches.map((token, i) => {
+          let bg = '#9333EA';
+          let border = '#7E22CE';
+          if (token.includes('H⁺') || token.includes('H+')) {
+            bg = '#DC2626';
+            border = '#B91C1C';
+          } else if (token.includes('OH⁻') || token.includes('OH-')) {
+            bg = '#2563EB';
+            border = '#1D4ED8';
+          } else if (token.includes('Cat')) {
+            bg = '#D97706';
+            border = '#B45309';
+          }
+          return (
+            <span
+              key={i}
+              className="text-[11px] font-black px-1.5 py-0.5 rounded text-white tracking-wider shadow-2xs border"
+              style={{ backgroundColor: bg, borderColor: border }}
+            >
+              {token}
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
+
+  return (
+    <span
+      className="text-xs font-black px-2 py-0.5 rounded text-white shrink-0 tracking-wider shadow-2xs"
+      style={{ backgroundColor: defaultColor }}
+    >
+      {formula}
+    </span>
+  );
+};
+
 export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = ({
   characterId,
   onBack,
@@ -307,6 +349,25 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                       </span>
                     </div>
 
+                    {/* Legend 3 Reagen Kimia Pia */}
+                    {characterId === 'CHR-12' && (
+                      <div className="flex items-center gap-3 text-xs font-black px-3.5 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] text-[#5C3D28]">
+                        <span className="text-[#7A583A] uppercase tracking-wider text-[11px]">3 BOTOL REAGEN DASAR:</span>
+                        <span className="flex items-center gap-1.5 text-[#B91C1C]">
+                          <span className="px-1.5 py-0.5 rounded bg-[#DC2626] border border-[#B91C1C] text-white text-[10px] font-black">[H⁺]</span>
+                          <span>Proton Asam Kuat (Progres)</span>
+                        </span>
+                        <span className="flex items-center gap-1.5 text-[#1D4ED8]">
+                          <span className="px-1.5 py-0.5 rounded bg-[#2563EB] border border-[#1D4ED8] text-white text-[10px] font-black">[OH⁻]</span>
+                          <span>Hidroksida (Energi &amp; Stres)</span>
+                        </span>
+                        <span className="flex items-center gap-1.5 text-[#B45309]">
+                          <span className="px-1.5 py-0.5 rounded bg-[#D97706] border border-[#B45309] text-white text-[10px] font-black">[Cat]</span>
+                          <span>Katalis (Pemahaman &amp; Joy)</span>
+                        </span>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-2 gap-3 pt-1">
                       {briefingInfo.specialReference.items.map((item, idx) => (
                         <div
@@ -318,14 +379,7 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                               <span className="text-sm font-black text-[#3D2614] leading-tight">
                                 {item.name}
                               </span>
-                              {item.formula && (
-                                <span
-                                  className="text-xs font-black px-2 py-0.5 rounded text-white shrink-0 tracking-wider shadow-2xs"
-                                  style={{ backgroundColor: theme.primary }}
-                                >
-                                  {item.formula}
-                                </span>
-                              )}
+                              {item.formula && renderFormulaBadges(item.formula, theme.primary)}
                             </div>
                             <div className="text-xs text-[#166534] font-semibold bg-[#F0FDF4] p-2 rounded-lg border border-[#86EFAC] leading-relaxed">
                               <strong className="font-black text-[#15803D]">Dampak Positif (Buff):</strong> {item.buff}

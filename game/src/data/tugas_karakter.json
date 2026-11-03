@@ -2534,14 +2534,14 @@
     "id": "TSK-0812",
     "name": "Portofolio Resusitasi Jantung Paru",
     "scale": "Besar",
-    "targetUnderstanding": 65,
-    "targetProgress": 100,
-    "cycleRangeText": "Cycle 7 - 11",
+    "targetUnderstanding": 55,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 6 - 9",
     "spawnRange": {
-      "minCycle": 7,
-      "maxCycle": 11
+      "minCycle": 6,
+      "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",
@@ -2662,14 +2662,14 @@
     "id": "TSK-0820",
     "name": "Protokol Penanganan Syok Anafilaksis",
     "scale": "Besar",
-    "targetUnderstanding": 70,
-    "targetProgress": 105,
-    "cycleRangeText": "Cycle 7 - 11",
+    "targetUnderstanding": 60,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 6 - 9",
     "spawnRange": {
-      "minCycle": 7,
-      "maxCycle": 11
+      "minCycle": 6,
+      "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",
@@ -2678,14 +2678,14 @@
     "id": "TSK-0821",
     "name": "Manajemen Trauma Tumpul Abdomen",
     "scale": "Besar",
-    "targetUnderstanding": 75,
-    "targetProgress": 115,
-    "cycleRangeText": "Cycle 8 - 12",
+    "targetUnderstanding": 65,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 7 - 10",
     "spawnRange": {
-      "minCycle": 8,
-      "maxCycle": 12
+      "minCycle": 7,
+      "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",
@@ -2694,14 +2694,14 @@
     "id": "TSK-0822",
     "name": "Portofolio Stase Bedah & Rawat Inap",
     "scale": "Besar",
-    "targetUnderstanding": 80,
-    "targetProgress": 125,
-    "cycleRangeText": "Cycle 9 - 13",
+    "targetUnderstanding": 70,
+    "targetProgress": 85,
+    "cycleRangeText": "Cycle 7 - 11",
     "spawnRange": {
-      "minCycle": 9,
-      "maxCycle": 13
+      "minCycle": 7,
+      "maxCycle": 11
     },
-    "probability": "Sedang",
+    "probability": "Pasti",
     "prerequisiteTaskIds": [
       "TSK-0821"
     ]
@@ -2733,12 +2733,12 @@
     "id": "TSK-0824",
     "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
     "scale": "Tugas Akhir",
-    "targetUnderstanding": 120,
-    "targetProgress": 260,
-    "cycleRangeText": "Cycle 9 - 16",
+    "targetUnderstanding": 100,
+    "targetProgress": 135,
+    "cycleRangeText": "Cycle 8 - 12",
     "spawnRange": {
-      "minCycle": 9,
-      "maxCycle": 16
+      "minCycle": 8,
+      "maxCycle": 12
     },
     "probability": "Pasti (Tunggal)",
     "prerequisiteTaskIds": [

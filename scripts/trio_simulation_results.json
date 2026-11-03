@@ -1,0 +1,215 @@
+{
+  "summaries": [
+    {
+      "characterId": "CHR-08",
+      "characterName": "Mahika",
+      "totalRuns": 300,
+      "victories": 185,
+      "defeats": 115,
+      "victoryRatePct": 61.7,
+      "endingCounts": {
+        "END_03": 93,
+        "END_06": 58,
+        "END_01": 29,
+        "END_10": 95,
+        "END_08": 17,
+        "END_07": 3,
+        "END_04": 4,
+        "END_02": 1
+      },
+      "gpaMean": 2.85,
+      "gpaMedian": 3.04,
+      "gpaMin": 0.36,
+      "gpaMax": 4,
+      "gpaStdDev": 0.71,
+      "scoreMean": 15051,
+      "cyclesSurvivedMean": 15.3,
+      "fullSemesterPct": 93.3,
+      "tasksCompletedMean": 10.6,
+      "tasksDroppedMean": 0,
+      "taCompletedPct": 63.3,
+      "clutchSubmitPct": 0,
+      "finalStatsMean": {
+        "energy": 6.4,
+        "joy": 8,
+        "stress": 3.4
+      },
+      "personaBreakdown": {
+        "Mahasiswa Seimbang": {
+          "total": 100,
+          "victories": 65,
+          "winRate": 65,
+          "gpaMean": 2.94
+        },
+        "Mahasiswa Ambisius": {
+          "total": 80,
+          "victories": 45,
+          "winRate": 56.3,
+          "gpaMean": 2.78
+        },
+        "Mahasiswa Santai": {
+          "total": 60,
+          "victories": 38,
+          "winRate": 63.3,
+          "gpaMean": 2.95
+        },
+        "Mahasiswa Deadliner": {
+          "total": 60,
+          "victories": 37,
+          "winRate": 61.7,
+          "gpaMean": 2.69
+        }
+      },
+      "characterSpecific": {
+        "codeBlueOccurrences": 73,
+        "codeBlueRatePct": 24.3,
+        "revivalTotal": 71,
+        "codeBlueRelapseCount": 0,
+        "osceCompletedPct": 63.3,
+        "totalUrgentTriage": 0,
+        "totalCriticalTriage": 0
+      }
+    },
+    {
+      "characterId": "CHR-09",
+      "characterName": "Rendra",
+      "totalRuns": 300,
+      "victories": 265,
+      "defeats": 35,
+      "victoryRatePct": 88.3,
+      "endingCounts": {
+        "END_06": 174,
+        "END_08": 7,
+        "END_01": 13,
+        "END_03": 58,
+        "END_07": 16,
+        "END_10": 9,
+        "END_04": 17,
+        "END_02": 2,
+        "END_09": 3,
+        "END_05": 1
+      },
+      "gpaMean": 2.64,
+      "gpaMedian": 2.76,
+      "gpaMin": 0.47,
+      "gpaMax": 3.94,
+      "gpaStdDev": 0.69,
+      "scoreMean": 14276,
+      "cyclesSurvivedMean": 15,
+      "fullSemesterPct": 91.7,
+      "tasksCompletedMean": 10.6,
+      "tasksDroppedMean": 0,
+      "taCompletedPct": 91.7,
+      "clutchSubmitPct": 0.7,
+      "finalStatsMean": {
+        "energy": 8.8,
+        "joy": 7.3,
+        "stress": 3.4
+      },
+      "personaBreakdown": {
+        "Mahasiswa Seimbang": {
+          "total": 100,
+          "victories": 89,
+          "winRate": 89,
+          "gpaMean": 2.63
+        },
+        "Mahasiswa Ambisius": {
+          "total": 80,
+          "victories": 68,
+          "winRate": 85,
+          "gpaMean": 2.7
+        },
+        "Mahasiswa Santai": {
+          "total": 60,
+          "victories": 56,
+          "winRate": 93.3,
+          "gpaMean": 2.66
+        },
+        "Mahasiswa Deadliner": {
+          "total": 60,
+          "victories": 52,
+          "winRate": 86.7,
+          "gpaMean": 2.53
+        }
+      },
+      "characterSpecific": {
+        "theCourtOccurrences": 256,
+        "theCourtRatePct": 85.3,
+        "totalTheCourtTriggers": 400,
+        "carpeDiemTotal": 300,
+        "judgementTotal": 49,
+        "neutralCourtTotal": 51,
+        "avgDevilPeak": 12.7
+      }
+    },
+    {
+      "characterId": "CHR-10",
+      "characterName": "Rasheed",
+      "totalRuns": 300,
+      "victories": 169,
+      "defeats": 131,
+      "victoryRatePct": 56.3,
+      "endingCounts": {
+        "END_10": 117,
+        "END_05": 124,
+        "END_06": 28,
+        "END_03": 16,
+        "END_01": 1,
+        "END_08": 8,
+        "END_07": 6
+      },
+      "gpaMean": 2.64,
+      "gpaMedian": 2.67,
+      "gpaMin": 0.81,
+      "gpaMax": 3.81,
+      "gpaStdDev": 0.54,
+      "scoreMean": 12811,
+      "cyclesSurvivedMean": 15.5,
+      "fullSemesterPct": 95.3,
+      "tasksCompletedMean": 11.3,
+      "tasksDroppedMean": 0,
+      "taCompletedPct": 57.3,
+      "clutchSubmitPct": 42.3,
+      "finalStatsMean": {
+        "energy": 4.4,
+        "joy": 8.4,
+        "stress": 4.8
+      },
+      "personaBreakdown": {
+        "Mahasiswa Seimbang": {
+          "total": 100,
+          "victories": 64,
+          "winRate": 64,
+          "gpaMean": 2.67
+        },
+        "Mahasiswa Ambisius": {
+          "total": 80,
+          "victories": 40,
+          "winRate": 50,
+          "gpaMean": 2.64
+        },
+        "Mahasiswa Santai": {
+          "total": 60,
+          "victories": 26,
+          "winRate": 43.3,
+          "gpaMean": 2.66
+        },
+        "Mahasiswa Deadliner": {
+          "total": 60,
+          "victories": 39,
+          "winRate": 65,
+          "gpaMean": 2.55
+        }
+      },
+      "characterSpecific": {
+        "aiCrashOccurrences": 209,
+        "aiCrashRatePct": 69.7,
+        "totalAiCrashes": 375,
+        "sudokuDebugResolvedTotal": 375,
+        "aiSlotTasksTotal": 1330,
+        "avgAiDriftPeak": 142.4
+      }
+    }
+  ],
+  "timestamp": "2026-11-03T03:18:36.073Z"
+}

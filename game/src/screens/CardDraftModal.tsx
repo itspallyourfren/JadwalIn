@@ -138,7 +138,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       </div>
 
                       <div className="text-center mt-1">
-                        <span className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border mb-0.5 ${getCardTierBadgeStyle(card.rarity)}`}>
+                        <span className={`inline-block text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border mb-0.5 ${getCardTierBadgeStyle(card.rarity)}`}>
                           {getCardTier(card.rarity)}
                         </span>
                         <h4 className="font-black text-sm text-[var(--color-ink)] truncate leading-tight">
@@ -193,7 +193,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-leather-cedar)] mb-0.5">
                             <span>{selectedCard.id}</span>
                             <span>·</span>
-                            <span className={`px-2 py-0.5 rounded border font-black text-[10px] uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
+                            <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
                               {getCardTier(selectedCard.rarity)}
                             </span>
                           </div>
@@ -210,19 +210,19 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       {/* Stat Grid: Energi, Joy, Stres */}
                       <div className="grid grid-cols-3 gap-2 py-3 border-b border-[var(--color-coffee-roast)]/20 text-center">
                         <div className="bg-blue-50/80 border border-blue-200 rounded-lg p-1.5">
-                          <span className="block text-[10px] font-black text-blue-900 leading-none mb-1">ENERGI</span>
+                          <span className="block text-xs font-black text-blue-900 leading-none mb-1">ENERGI</span>
                           <span className="text-base font-black text-blue-700">
                             {selectedCard.energy > 0 ? `+${selectedCard.energy}` : selectedCard.energy}
                           </span>
                         </div>
                         <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-1.5">
-                          <span className="block text-[10px] font-black text-amber-900 leading-none mb-1">JOY</span>
+                          <span className="block text-xs font-black text-amber-900 leading-none mb-1">JOY</span>
                           <span className="text-base font-black text-amber-700">
                             {selectedCard.joy > 0 ? `+${selectedCard.joy}` : selectedCard.joy}
                           </span>
                         </div>
                         <div className="bg-rose-50/80 border border-rose-200 rounded-lg p-1.5">
-                          <span className="block text-[10px] font-black text-rose-900 leading-none mb-1">STRES</span>
+                          <span className="block text-xs font-black text-rose-900 leading-none mb-1">STRES</span>
                           <span className="text-base font-black text-rose-700">
                             {selectedCard.stress > 0 ? `+${selectedCard.stress}` : selectedCard.stress}
                           </span>
@@ -247,10 +247,10 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                           <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-lg p-2.5 text-xs flex items-start gap-2 shadow-xs">
                             <Sparkles size={14} className="text-[#B45309] shrink-0 mt-0.5" />
                             <div className="flex-1 min-w-0">
-                              <span className="font-black text-[10px] text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
+                              <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
                                 EFEK KHUSUS KARTU
                               </span>
-                              <span className="text-[var(--color-ink)] font-semibold leading-relaxed block whitespace-pre-line">
+                              <span className="text-sm text-[var(--color-ink)] font-semibold leading-relaxed block whitespace-pre-line">
                                 {selectedCard.specialEffect}
                               </span>
                             </div>
@@ -269,7 +269,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={handleConfirmPick}
-                        className="w-full py-3 px-4 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md flat-sheen"
+                        className="w-full py-3.5 px-4 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md flat-sheen"
                       >
                         <CheckCircle2 size={18} className="text-[var(--color-accent-amber)]" />
                         <span>SIMPAN {selectedCard.name.toUpperCase()}</span>
@@ -291,7 +291,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                     <h4 className="font-black text-base text-[var(--color-ink)] mb-1">
                       Pilih Kartu di Sebelah Kiri
                     </h4>
-                    <p className="text-xs leading-relaxed max-w-xs font-medium">
+                    <p className="text-sm leading-relaxed max-w-xs font-semibold">
                       Sentuh atau klik salah satu dari 3 ide belajar untuk membaca rincian efeknya sebelum disimpan ke catatan.
                     </p>
                   </motion.div>

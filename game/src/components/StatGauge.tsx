@@ -64,20 +64,20 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   return (
     <div className="flex flex-col gap-1.5 px-2 select-none">
       {/* Label, Icon, and Numbers */}
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className="flex items-center justify-between gap-3 text-base">
         <span className="flex items-center gap-1.5 font-black tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={17} className={isOverloaded ? 'text-rose-600' : cfg.textColor} />
+          <Icon size={19} className={isOverloaded ? 'text-rose-600' : cfg.textColor} />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
           <span
-            className={`text-lg font-black leading-none ${
+            className={`text-xl font-black leading-none ${
               isOverloaded ? 'text-rose-600' : cfg.textColor
             }`}
           >
             {value}
           </span>
-          <span className="text-sm text-[var(--color-ink-muted)] font-extrabold">
+          <span className="text-base text-[var(--color-ink-muted)] font-extrabold">
             /{max}
           </span>
           {isOverloaded && (
@@ -89,7 +89,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
             <motion.span
               initial={{ opacity: 0, scale: 0.8, x: -2 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              className={`text-xs font-black px-1.5 py-0.5 rounded border ${
+              className={`text-xs font-black px-2 py-0.5 rounded border ${
                 delta > 0
                   ? type === 'stress'
                     ? 'bg-rose-100 text-rose-700 border-rose-300'
@@ -106,7 +106,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
       </div>
 
       {/* 10 Segmented Linear Game Gauge with Ghost Preview */}
-      <div className="flex gap-1 items-center">
+      <div className="flex gap-1.5 items-center">
         {Array.from({ length: max }).map((_, i) => {
           const isCurrentlyFilled = i < clamped;
           const isProjectedLoss =
@@ -117,7 +117,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           return (
             <div
               key={i}
-              className={`h-2.5 flex-1 rounded-[2px] transition-all duration-150 ${
+              className={`h-3.5 flex-1 rounded-[3px] transition-all duration-150 ${
                 isOverloaded
                   ? 'bg-rose-600'
                   : isProjectedLoss
@@ -138,7 +138,7 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
         <motion.div
           animate={{ scale: [1, 1.02, 1], opacity: [0.85, 1, 0.85] }}
           transition={{ repeat: Infinity, duration: 1.2 }}
-          className="text-[10px] font-black leading-tight px-1 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 text-center tracking-tight truncate shadow-xs mt-0.5"
+          className="text-xs font-black leading-tight px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 text-center tracking-tight truncate shadow-xs mt-0.5"
         >
           {dangerBadge}
         </motion.div>

@@ -60,13 +60,13 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
           <GlassPanel
             shape="cutTR"
             tone="glass-strong"
-            className="h-18"
+            className="h-22"
             innerClassName="px-5 py-2.5 flex items-center gap-4"
           >
             {/* Avatar & Nama Karakter */}
             <div id="tutorial-char-crest" className="flex items-center gap-4">
               <div className="relative group cursor-pointer" onClick={() => setShowCharModal(true)}>
-                <div className="w-13 h-13 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
+                <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
                   <img
                     src={charAsset.avatar}
                     alt={charAsset.name}
@@ -89,7 +89,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               {/* Nama & Fakultas */}
               <div className="flex flex-col justify-center">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-black text-lg text-[var(--color-ink)] leading-none">
+                  <h3 className="font-black text-xl text-[var(--color-ink)] leading-none">
                     {charAsset.name}
                   </h3>
                   <button
@@ -100,10 +100,10 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                     className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                     title="Detail Karakter & Trait"
                   >
-                    <Info size={16} />
+                    <Info size={17} />
                   </button>
                 </div>
-                <p className="text-sm text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
+                <p className="text-base text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
                   {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">Chapter {chapter}</span>
                 </p>
               </div>
@@ -130,10 +130,10 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
           <GlassPanel
             shape="cutBL"
             tone="glass-strong"
-            className="min-h-18 h-auto"
-            innerClassName="px-5 py-2 flex items-center gap-3.5"
+            className="min-h-22 h-auto"
+            innerClassName="px-6 py-2.5 flex items-center gap-4"
           >
-            <div id="tutorial-stat-energy" className="w-36">
+            <div id="tutorial-stat-energy" className="w-42">
               <StatGauge
                 label="Energi"
                 value={run.stats.energy}
@@ -141,7 +141,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 delta={previewDeltas?.energy}
               />
             </div>
-            <div id="tutorial-stat-joy" className="w-36">
+            <div id="tutorial-stat-joy" className="w-42">
               <StatGauge
                 label="Joy"
                 value={run.stats.joy}
@@ -150,7 +150,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 dangerBadge={run.stats.joy === 0 ? `⚠️ HILANG SEMANGAT: [Babak ${Math.min(run.apathyStreak + 1, 4)}/4]` : undefined}
               />
             </div>
-            <div id="tutorial-stat-stress" className="w-36">
+            <div id="tutorial-stat-stress" className="w-42">
               <StatGauge
                 label="Stres"
                 value={run.stats.stress}
@@ -159,7 +159,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 dangerBadge={run.stats.stress >= 10 ? `🔥 HAMPIR TUMBANG: [Babak ${Math.min(run.burnoutStreak + 1, 3)}/3]` : undefined}
               />
             </div>
-            <div id="tutorial-stat-burden" className="w-36">
+            <div id="tutorial-stat-burden" className="w-42">
               <StatGauge label="Beban" value={mentalBurden} max={6} type="burden" />
             </div>
           </GlassPanel>
@@ -182,7 +182,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                     <h3 className="font-black text-2xl text-[var(--color-ink)]">
                       {charAsset.name} ({charData?.mbti})
                     </h3>
-                    <p className="text-sm text-[var(--color-leather-cedar)] font-black mt-0.5">
+                    <p className="text-base text-[var(--color-leather-cedar)] font-black mt-0.5">
                       {charData?.faculty} — {charData?.major}
                     </p>
                   </div>
@@ -195,26 +195,26 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 </button>
               </div>
 
-              <div className="p-4 bg-[var(--color-paper-card)] rounded-xl text-sm text-[var(--color-ink)] leading-relaxed border border-[var(--color-coffee-roast)]/20 font-medium">
+              <div className="p-4 bg-[var(--color-paper-card)] rounded-xl text-base text-[var(--color-ink)] leading-relaxed border border-[var(--color-coffee-roast)]/20 font-medium">
                 {charData?.description}
               </div>
 
-              <div className="space-y-3 text-sm">
+              <div className="space-y-3.5 text-base">
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
-                  <span className="font-black text-emerald-800 flex items-center gap-1.5">
+                  <span className="font-black text-sm text-emerald-800 flex items-center gap-1.5 uppercase tracking-wide">
                     <Sparkles size={16} /> Trait Positif:
                   </span>
-                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.positiveTrait}</p>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.positiveTrait}</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300">
-                  <span className="font-black text-rose-800">Trait Negatif:</span>
-                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.negativeTrait}</p>
+                  <span className="font-black text-sm text-rose-800 uppercase tracking-wide">Trait Negatif:</span>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.negativeTrait}</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300">
-                  <span className="font-black text-amber-800">
+                  <span className="font-black text-sm text-amber-800 uppercase tracking-wide">
                     Kemunculan Skripsi (Tugas Akhir):
                   </span>
-                  <p className="text-[var(--color-ink)] mt-1 font-medium">{charData?.finalProjectSpawn}</p>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.finalProjectSpawn}</p>
                 </div>
               </div>
 
@@ -223,7 +223,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setShowCharModal(false)}
-                  className="px-6 py-2.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-sm cursor-pointer transition-colors flat-sheen"
+                  className="px-7 py-2.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base cursor-pointer transition-colors flat-sheen"
                 >
                   Tutup
                 </motion.button>

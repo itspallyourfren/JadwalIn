@@ -65,21 +65,21 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   return (
     <div
       id="tutorial-active-tasks"
-      className="absolute left-6 top-28 z-20 w-[304px] flex flex-col gap-3.5 pointer-events-auto select-none"
+      className="absolute left-6 top-[138px] z-20 w-[352px] flex flex-col gap-4 pointer-events-auto select-none"
     >
       {/* Header Docket Papan Tugas */}
-      <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
+      <div className="flex items-center justify-between px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
         <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
-          {isRasheed ? <Bot size={14} className="text-[#0369A1]" /> : <Pin size={13} className="text-[#B45309]" />}
+          {isRasheed ? <Bot size={15} className="text-[#0369A1]" /> : <Pin size={14} className="text-[#B45309]" />}
           <span>{isRasheed ? 'Papan Tugas & Co-Pilot AI' : 'Papan Tugas Kuliah'}</span>
         </span>
-        <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">
+        <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
           {activePinnedCount}/{slotCount} AKTIF
         </span>
       </div>
 
       {/* Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
-      <div id="tutorial-pin-slots" className="flex flex-col gap-4">
+      <div id="tutorial-pin-slots" className="flex flex-col gap-4 pt-1">
         {slotTasks.map((task, slotIndex) => {
           const isAiSlot = isRasheed && slotIndex === 1;
 
@@ -99,12 +99,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   soundManager.playCue('open');
                   onOpenSidebar();
                 }}
-                className={`rounded-xl border-2 border-dashed p-2.5 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer group select-none shadow-xs flat-sheen ${
+                className={`rounded-xl border-2 border-dashed p-3 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer group select-none shadow-xs flat-sheen ${
                   isAiSlot && run.isAiCatastrophicCrash
-                    ? 'h-[92px] border-rose-500 bg-rose-50/80 hover:bg-rose-100 hover:border-rose-600'
+                    ? 'h-[104px] border-rose-500 bg-rose-50/80 hover:bg-rose-100 hover:border-rose-600'
                     : isAiSlot
-                    ? 'h-[92px] border-[#0284C7]/50 bg-[#F0F9FF]/70 hover:bg-[#F0F9FF] hover:border-[#0284C7]'
-                    : 'h-[84px] border-[#8C6D53]/40 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] hover:border-[#8C6D53]'
+                    ? 'h-[104px] border-[#0284C7]/50 bg-[#F0F9FF]/70 hover:bg-[#F0F9FF] hover:border-[#0284C7]'
+                    : 'h-[96px] border-[#8C6D53]/40 bg-[#FAF6EE]/60 hover:bg-[#FAF6EE] hover:border-[#8C6D53]'
                 }`}
                 title={
                   isAiSlot && run.isAiCatastrophicCrash
@@ -120,9 +120,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   }`}
                 >
                   {isAiSlot ? (
-                    <Cpu size={15} className="text-[#0284C7] group-hover:text-[#0369A1] transition-colors" />
+                    <Cpu size={16} className="text-[#0284C7] group-hover:text-[#0369A1] transition-colors" />
                   ) : (
-                    <Pin size={14} className="text-[#8C6D53] group-hover:text-[#B45309] transition-colors" />
+                    <Pin size={15} className="text-[#8C6D53] group-hover:text-[#B45309] transition-colors" />
                   )}
                   <span>
                     {isAiSlot
@@ -132,13 +132,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       : `+ AMBIL TUGAS [${slotIndex + 1}]`}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold text-[#7A583A]">
+                <span className="text-xs font-bold text-[#7A583A]">
                   {isAiSlot ? (
                     'HANYA MENERIMA TUGAS BERLABEL [AI]'
                   ) : (
                     <>
                       PILIH DARI LACI TUGAS{' '}
-                      <span className="px-1 py-0.2 bg-[#EADBCE] rounded border border-[#CBB59D] font-black">
+                      <span className="px-1.5 py-0.5 bg-[#EADBCE] rounded border border-[#CBB59D] font-black">
                         [TAB]
                       </span>
                     </>
@@ -215,13 +215,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
               {isAiSlot ? (
                 <div
-                  className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
+                  className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-xs font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
                     run.isAiCatastrophicCrash
                       ? 'bg-rose-100 border-rose-500 text-rose-800'
                       : 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
                   }`}
                 >
-                  <Bot size={11} className={run.isAiCatastrophicCrash ? 'text-rose-600' : 'text-[#0284C7]'} />
+                  <Bot size={13} className={run.isAiCatastrophicCrash ? 'text-rose-600' : 'text-[#0284C7]'} />
                   <span>
                     {run.isAiCatastrophicCrash
                       ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
@@ -232,14 +232,14 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
               ) : isSelected ? (
                 <div
-                  className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
+                  className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-xs font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
                     isReady
                       ? 'bg-emerald-100 border-emerald-600 text-emerald-800'
                       : 'bg-[#FEF3C7] border-[#B45309] text-[#92400E]'
                   }`}
                 >
                   <span
-                    className={`w-1.5 h-1.5 rounded-full animate-pulse ${
+                    className={`w-2 h-2 rounded-full animate-pulse ${
                       isReady ? 'bg-emerald-600' : 'bg-[#B45309]'
                     }`}
                   />
@@ -256,7 +256,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Sticky Note / Penanda Halaman Triase Klinis Mahika di Bagian Bawah */}
               {isMahika && triageInfo && (
                 <div
-                  className={`absolute -bottom-2.5 right-6 z-20 px-2.5 py-0.5 rounded-b-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-b-2 border-x-2 transition-all ${
+                  className={`absolute -bottom-2.5 right-6 z-20 px-2.5 py-0.5 rounded-b-md text-xs font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-b-2 border-x-2 transition-all ${
                     triageInfo.tier === 'DARURAT'
                       ? 'bg-rose-100 border-rose-600 text-rose-900 animate-pulse'
                       : triageInfo.tier === 'PRIORITAS'
@@ -265,7 +265,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   }`}
                   title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu saat mengerjakan tugas ini`}
                 >
-                  <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
+                  <Activity size={12} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
                   <span>{triageInfo.tier === 'DARURAT' ? '🚨 TRIASE: DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ TRIASE: PRIORITAS (+30%)' : '🩺 TRIASE: STABIL (+15%)'}</span>
                 </div>
               )}
@@ -280,37 +280,37 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     soundManager.playCue('open');
                     onTurnInClick?.(task);
                   }}
-                  className="absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
+                  className="absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3.5 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
                   title="Target Tercapai! Kumpulkan Tugas Sekarang"
                 >
-                  <Sparkles size={13} className="shrink-0 text-white" />
+                  <Sparkles size={14} className="shrink-0 text-white" />
                   <div className="flex flex-col items-start leading-none gap-0.5">
-                    <span className="text-[8px] font-bold tracking-wider uppercase opacity-85">
+                    <span className="text-[10px] font-extrabold tracking-wider uppercase opacity-85">
                       TARGET 100%
                     </span>
-                    <span className="text-[10px] font-black tracking-wider uppercase flex items-center gap-1">
+                    <span className="text-xs font-black tracking-wider uppercase flex items-center gap-1">
                       <span>KUMPUL</span>
-                      <span className="text-[11px] leading-none">➔</span>
+                      <span className="text-xs leading-none">➔</span>
                     </span>
                   </div>
                 </motion.button>
               )}
 
               {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan */}
-              <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase mb-1.5 leading-none">
+              <div className="flex items-center justify-between text-xs font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
                   {task.isAiCompatible ? (
-                    <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] text-[9px] font-black">
+                    <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] text-xs font-black">
                       AI
                     </span>
                   ) : isRasheed ? (
-                    <span className="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-300 text-stone-700 text-[9px] font-black">
+                    <span className="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-300 text-stone-700 text-xs font-black">
                       MANUAL
                     </span>
                   ) : null}
                   {task.isAccApproved && (
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-800 text-[9px] font-black">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-800 text-xs font-black">
                       ACC
                     </span>
                   )}
@@ -319,7 +319,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span
                     title={`Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`}
-                    className={`flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-black shrink-0 ${
+                    className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-black shrink-0 ${
                       rem <= 2
                         ? 'bg-rose-100 text-rose-700 border border-rose-300'
                         : rem <= 4
@@ -327,7 +327,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                         : 'text-[#5C3D24] bg-[#FAF6EE] border border-[#D4C3A3]'
                     }`}
                   >
-                    <Clock size={10} /> {deadlineInfo.shortLabel} · {rem}b
+                    <Clock size={12} /> {deadlineInfo.shortLabel} · {rem}b
                   </span>
                   {!isTutorialMode && (
                     <button
@@ -338,7 +338,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       className="w-5 h-5 rounded hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
                       title={isAiSlot ? 'Hentikan Penugasan AI' : 'Kembalikan ke Laci Tugas'}
                     >
-                      <X size={12} className="stroke-[2.5]" />
+                      <X size={13} className="stroke-[2.5]" />
                     </button>
                   )}
                 </div>
@@ -346,7 +346,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
               {/* Judul Tugas */}
               <h4
-                className="font-black text-sm text-[var(--color-ink)] truncate leading-snug mb-2"
+                className="font-black text-base text-[var(--color-ink)] truncate leading-snug mb-2"
                 title={task.name}
               >
                 {task.name}
@@ -360,7 +360,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     soundManager.playCue('warning');
                     useGameStore.getState().openSudokuDebug();
                   }}
-                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-[10px] font-bold transition-all cursor-pointer hover:brightness-95 shadow-xs ${
+                  className={`mb-2 p-1.5 rounded-lg border flex flex-col gap-1 text-xs font-bold transition-all cursor-pointer hover:brightness-95 shadow-xs ${
                     run.isAiCatastrophicCrash
                       ? 'bg-rose-100 border-rose-400 hover:bg-rose-200'
                       : (run.activeAiIssues?.length ?? 0) > 0
@@ -396,7 +396,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     </div>
 
                     <span
-                      className={`px-1.5 py-0.2 rounded border text-[9px] font-black ${
+                      className={`px-1.5 py-0.5 rounded border text-xs font-black ${
                         run.isAiCatastrophicCrash
                           ? 'bg-rose-200 text-rose-900 border-rose-400'
                           : driftRisk < 20
@@ -432,8 +432,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               <div className="space-y-1.5">
                 {/* 1. Pemahaman Matkul */}
                 <div className="space-y-0.5">
-                  <div className="flex justify-between items-center text-[11px] font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)] truncate max-w-[170px] flex items-center gap-1">
+                  <div className="flex justify-between items-center text-xs font-bold leading-none">
+                    <span className="text-[var(--color-ink-muted)] truncate max-w-[200px] flex items-center gap-1">
                       <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                           isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
@@ -449,10 +449,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       }
                     >
                       {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%)
-                      {isUnderstandingMet && <CheckCircle2 size={11} className="text-emerald-600 inline" />}
+                      {isUnderstandingMet && <CheckCircle2 size={12} className="text-emerald-600 inline" />}
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
                         isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
@@ -464,7 +464,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
                 {/* 2. Progres Tugas */}
                 <div className="space-y-0.5">
-                  <div className="flex justify-between items-center text-[11px] font-bold leading-none">
+                  <div className="flex justify-between items-center text-xs font-bold leading-none">
                     <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
                       <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
@@ -479,7 +479,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
                         progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
@@ -504,10 +504,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       }));
                       useGameStore.getState().pushModal('LECTURER_ASSISTANCE');
                     }}
-                    className="px-2 py-1 rounded bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-[10px] font-black tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
+                    className="px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-xs font-black tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
                     title="Ajukan lembar kalkir ke meja dosen pembimbing"
                   >
-                    <Ruler size={11} className="text-amber-800" />
+                    <Ruler size={13} className="text-amber-800" />
                     <span>ASISTENSI DOSEN [70%+]</span>
                   </motion.button>
                 </div>
@@ -526,12 +526,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           soundManager.playCue('open');
           onOpenSidebar();
         }}
-        className="w-full py-2.5 px-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-center gap-2 text-xs font-black text-[#3D2614] shadow-xs cursor-pointer transition-all flat-sheen"
+        className="w-full py-2.5 px-3.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-center gap-2 text-sm font-black text-[#3D2614] shadow-xs cursor-pointer transition-all flat-sheen"
         title="Buka Laci Tugas & Lembar Akademik (Shortcut: TAB)"
       >
-        <FolderOpen size={16} className="text-[#B45309]" />
+        <FolderOpen size={18} className="text-[#B45309]" />
         <span>BUKA LACI TUGAS</span>
-        <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-[9px] font-black tracking-wider leading-none">
+        <span className="px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-xs font-black tracking-wider leading-none">
           TAB
         </span>
       </motion.button>

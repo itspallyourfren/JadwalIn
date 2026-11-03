@@ -203,7 +203,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
                         {/* Rarity & Biaya Energi */}
                         <div className="flex items-center justify-between gap-1 mb-1.5">
-                          <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
+                          <span className={`text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
                             {getCardTier(card.rarity)}
                           </span>
                           <span className="text-xs font-black text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
@@ -332,19 +332,19 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                     {/* Stat Grid 3 Vitalitas (Ukuran Seimbang & Proporsional) */}
                     <div className="grid grid-cols-3 gap-2.5 py-2 border-y border-[var(--color-coffee-roast)]/20 text-center">
                       <div className="bg-blue-50 border border-blue-200 rounded-xl py-1.5 px-2">
-                        <span className="block text-[11px] font-black text-blue-900 leading-none mb-1 tracking-wider">ENERGI</span>
+                        <span className="block text-xs font-black text-blue-900 leading-none mb-1 tracking-wider">ENERGI</span>
                         <span className="text-lg font-black text-blue-700">
                           {selectedCard.energy > 0 ? `+${selectedCard.energy}` : selectedCard.energy}
                         </span>
                       </div>
                       <div className="bg-amber-50 border border-amber-200 rounded-xl py-1.5 px-2">
-                        <span className="block text-[11px] font-black text-amber-900 leading-none mb-1 tracking-wider">JOY</span>
+                        <span className="block text-xs font-black text-amber-900 leading-none mb-1 tracking-wider">JOY</span>
                         <span className="text-lg font-black text-amber-700">
                           {selectedCard.joy > 0 ? `+${selectedCard.joy}` : selectedCard.joy}
                         </span>
                       </div>
                       <div className="bg-rose-50 border border-rose-200 rounded-xl py-1.5 px-2">
-                        <span className="block text-[11px] font-black text-rose-900 leading-none mb-1 tracking-wider">STRES</span>
+                        <span className="block text-xs font-black text-rose-900 leading-none mb-1 tracking-wider">STRES</span>
                         <span className="text-lg font-black text-rose-700">
                           {selectedCard.stress > 0 ? `+${selectedCard.stress}` : selectedCard.stress}
                         </span>

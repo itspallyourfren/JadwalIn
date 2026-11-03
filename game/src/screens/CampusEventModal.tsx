@@ -67,13 +67,13 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
     return (
       <div className="flex flex-wrap items-center gap-1.5 pt-1">
         {choice.progress > 0 && (
-          <span className="px-2 py-0.5 rounded-md bg-[#FDF4FF] border border-[#E879F9] text-[#86198F] text-[11px] font-black tracking-wide">
+          <span className="px-2 py-0.5 rounded-md bg-[#FDF4FF] border border-[#E879F9] text-[#86198F] text-xs font-black tracking-wide">
             +{choice.progress} Progres
           </span>
         )}
         {choice.understanding !== 0 && (
           <span
-            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
               choice.understanding > 0
                 ? 'bg-[#FFF7ED] border border-[#FB923C] text-[#9A3412]'
                 : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
@@ -84,7 +84,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
         )}
         {choice.energy !== 0 && (
           <span
-            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
               choice.energy > 0
                 ? 'bg-[#EFF6FF] border border-[#60A5FA] text-[#1E40AF]'
                 : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#3D2614]'
@@ -95,7 +95,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
         )}
         {choice.joy !== 0 && (
           <span
-            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
               choice.joy > 0
                 ? 'bg-[#FEFCE8] border border-[#FACC15] text-[#854D0E]'
                 : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
@@ -106,7 +106,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
         )}
         {choice.stress !== 0 && (
           <span
-            className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-wide ${
+            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
               choice.stress < 0
                 ? 'bg-[#F0FDF4] border border-[#4ADE80] text-[#166534]'
                 : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
@@ -116,7 +116,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
           </span>
         )}
         {cond && (
-          <span className="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#34D399] text-[#065F46] text-[11px] font-black tracking-wide flex items-center gap-1">
+          <span className="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#34D399] text-[#065F46] text-xs font-black tracking-wide flex items-center gap-1">
             <span>✨ {cond.name} ({cond.durationTurns} Babak)</span>
           </span>
         )}
@@ -190,7 +190,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
               <span className="text-xs font-black text-[var(--color-burden)] uppercase tracking-widest block mb-1">
                 {charAsset.name} mencatat:
               </span>
-              <p className="text-base text-[var(--color-coffee-roast)] font-medium leading-relaxed italic">
+              <p className="text-lg text-[var(--color-coffee-roast)] font-semibold leading-relaxed italic">
                 "{event.narrative}"
               </p>
             </div>
@@ -240,7 +240,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                           isSelectedA ? 'bg-[var(--color-accent-amber)] scale-125' : 'bg-[var(--color-accent-amber)]/70'
                         }`}
                       />
-                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                      <h3 className="font-black text-xl text-[var(--color-coffee-roast)] leading-snug">
                         {event.choiceA.label || event.choiceA.text}
                       </h3>
                     </div>
@@ -254,7 +254,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                           : 'bg-[#F3E8D7]/80 border-[var(--color-accent-amber)]/20'
                       }`}
                     >
-                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
+                      <p className="text-base text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceA.thought}"
                       </p>
                     </div>
@@ -265,7 +265,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
                 {/* Footer Action Bar with Confirmation State */}
                 <div
-                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-xs font-black transition-colors ${
+                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-sm font-black transition-colors ${
                     isSelectedA
                       ? 'border-[var(--color-accent-amber)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-accent-amber)]/15 -mx-5 -mb-5 px-5 py-3'
                       : 'border-[var(--color-accent-amber)]/25 text-[var(--color-accent-amber)] group-hover:text-[var(--color-coffee-dark)]'
@@ -274,15 +274,15 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   {isSelectedA ? (
                     <>
                       <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
-                        <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent-amber)] animate-pulse" />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-accent-amber)] animate-pulse" />
                         KLIK SEKALI LAGI UNTUK MEMASTIKAN
                       </span>
-                      <CheckCircle2 size={18} className="text-[var(--color-accent-amber)]" />
+                      <CheckCircle2 size={20} className="text-[var(--color-accent-amber)]" />
                     </>
                   ) : (
                     <>
                       <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
-                      <CheckCircle2 size={16} />
+                      <CheckCircle2 size={18} />
                     </>
                   )}
                 </div>
@@ -328,7 +328,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                           isSelectedB ? 'bg-[var(--color-coffee-roast)] scale-125' : 'bg-[var(--color-coffee-roast)]/70'
                         }`}
                       />
-                      <h3 className="font-black text-lg text-[var(--color-coffee-roast)] leading-snug">
+                      <h3 className="font-black text-xl text-[var(--color-coffee-roast)] leading-snug">
                         {event.choiceB.label || event.choiceB.text}
                       </h3>
                     </div>
@@ -342,7 +342,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                           : 'bg-[#E8DDD0]/80 border-[var(--color-coffee-roast)]/15'
                       }`}
                     >
-                      <p className="text-sm text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
+                      <p className="text-base text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceB.thought}"
                       </p>
                     </div>
@@ -353,7 +353,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
                 {/* Footer Action Bar with Confirmation State */}
                 <div
-                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-xs font-black transition-colors ${
+                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-sm font-black transition-colors ${
                     isSelectedB
                       ? 'border-[var(--color-coffee-roast)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-coffee-roast)]/15 -mx-5 -mb-5 px-5 py-3'
                       : 'border-[var(--color-coffee-roast)]/20 text-[var(--color-coffee-roast)] group-hover:text-[var(--color-leather-cedar)]'
@@ -362,15 +362,15 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   {isSelectedB ? (
                     <>
                       <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
-                        <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-coffee-roast)] animate-pulse" />
+                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-coffee-roast)] animate-pulse" />
                         KLIK SEKALI LAGI UNTUK MEMASTIKAN
                       </span>
-                      <CheckCircle2 size={18} className="text-[var(--color-coffee-roast)]" />
+                      <CheckCircle2 size={20} className="text-[var(--color-coffee-roast)]" />
                     </>
                   ) : (
                     <>
                       <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
-                      <CheckCircle2 size={16} />
+                      <CheckCircle2 size={18} />
                     </>
                   )}
                 </div>

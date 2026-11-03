@@ -173,20 +173,20 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
             initial="closed"
             animate="open"
             exit="closed"
-            className="absolute top-0 right-0 w-[760px] max-w-[95vw] h-full z-[100] p-4 select-none pointer-events-auto flex flex-col"
+            className="absolute top-0 right-0 w-[820px] max-w-[95vw] h-full z-[100] p-4 select-none pointer-events-auto flex flex-col"
           >
             <div className="w-full h-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] flex-1 flex flex-col p-6 text-[var(--color-ink)] overflow-hidden shadow-lg">
               {/* 1. Header with Character Info & Close button */}
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-4 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/40 flex items-center justify-center text-[var(--color-coffee-dark)]">
-                    <BookOpen size={22} />
+                  <div className="w-12 h-12 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/40 flex items-center justify-center text-[var(--color-coffee-dark)]">
+                    <BookOpen size={24} />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">
+                    <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight">
                       LACI TUGAS &amp; LEMBAR AKADEMIK
                     </h3>
-                    <span className="text-xs text-[var(--color-leather-cedar)] font-black tracking-wider">
+                    <span className="text-sm text-[var(--color-leather-cedar)] font-black tracking-wider">
                       {charInfo?.name ?? 'Mahasiswa'} · {charInfo?.faculty ?? 'Akademik'} ({charInfo?.major ?? 'Semester 1'})
                     </span>
                   </div>
@@ -199,23 +199,23 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   className="p-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)] cursor-pointer transition-colors"
                   title="Tutup (Shortcut: Tab / M)"
                 >
-                  <X size={22} />
+                  <X size={24} />
                 </button>
               </div>
 
               {/* 2. Top Section: 2 Columns of Character Course Progress */}
               <div id="tutorial-dossier-courses" className="mt-4 shrink-0">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
-                    <GraduationCap size={18} />
+                  <span className="text-sm font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
+                    <GraduationCap size={19} />
                     <span>MATA KULIAH ({characterCourses.length}) · PROGRES PEMAHAMAN</span>
                   </span>
-                  <span className="text-xs text-[var(--color-ink-muted)] font-bold">
+                  <span className="text-sm text-[var(--color-ink-muted)] font-bold">
                     Target Nilai Akhir
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3.5">
                   {characterCourses.map((course) => {
                     const visualPercent = Math.min(100, Math.round((course.understanding / 120) * 100));
                     const isOvercap = course.understanding > 100;
@@ -224,22 +224,22 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     return (
                       <div
                         key={course.name}
-                        className="p-3.5 rounded-xl bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/30 transition-all flex flex-col justify-between shadow-xs"
+                        className="p-4 rounded-xl bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/30 transition-all flex flex-col justify-between shadow-xs"
                       >
                         {/* Top: Course Name & SKS */}
-                        <div className="flex items-start justify-between gap-1 mb-1.5">
+                        <div className="flex items-start justify-between gap-1.5 mb-1.5">
                           <div className="min-w-0 flex-1">
                             <h4
-                              className="font-black text-base text-[var(--color-ink)] truncate leading-tight"
+                              className="font-black text-lg text-[var(--color-ink)] truncate leading-tight"
                               title={course.name}
                             >
                               {course.name}
                             </h4>
                             <div className="flex items-center gap-2 mt-1">
-                              <span className="px-2 py-0.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 rounded text-xs font-black text-[var(--color-ink)]">
+                              <span className="px-2 py-0.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 rounded text-sm font-black text-[var(--color-ink)]">
                                 {course.sks} SKS
                               </span>
-                              <span className="text-xs text-[var(--color-ink-muted)] font-bold">
+                              <span className="text-sm text-[var(--color-ink-muted)] font-bold">
                                 {course.isPassive && course.taskCount === 0
                                   ? 'Studi Mandiri'
                                   : course.taskCount > 0
@@ -249,15 +249,15 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             </div>
                           </div>
 
-                          <span className={`px-2.5 py-1 border rounded text-xs font-black uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${gradeStyle}`}>
-                            <Award size={15} />
+                          <span className={`px-2.5 py-1 border rounded text-sm font-black uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${gradeStyle}`}>
+                            <Award size={16} />
                             <span>{course.projectedGrade}</span>
                           </span>
                         </div>
 
                         {/* Bottom: Mini Gauge */}
                         <div className="space-y-1">
-                          <div className="flex justify-between text-xs font-black leading-none">
+                          <div className="flex justify-between text-sm font-black leading-none">
                             <span className="text-[var(--color-ink-muted)]">
                               {course.isPassive && course.taskCount === 0 ? 'Evaluasi' : 'Poin'}
                             </span>
@@ -267,7 +267,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                                 : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
                             </span>
                           </div>
-                          <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+                          <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
                             <div
                               className={`h-full transition-all duration-300 ${visualPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
                               style={{ width: `${visualPercent}%` }}
@@ -284,21 +284,21 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               <div id="tutorial-dossier-tasks" className="mt-4 shrink-0 border-t border-[var(--color-coffee-roast)]/20 pt-3">
                 <div className="flex items-center justify-between mb-2.5">
                   <div className="flex items-center gap-2">
-                    <Layers size={18} className="text-[var(--color-coffee-roast)]" />
-                    <span className="text-xs font-black text-[var(--color-ink)] uppercase tracking-wider">
+                    <Layers size={19} className="text-[var(--color-coffee-roast)]" />
+                    <span className="text-sm font-black text-[var(--color-ink)] uppercase tracking-wider">
                       DAFTAR TUGAS ({currentRun.activeTasks.filter((t) => t.status === 'ACTIVE').length} Aktif)
                     </span>
                   </div>
 
                   {/* Compact Mental Burden Chip */}
                   <div
-                    className={`px-3 py-1 text-xs font-black flex items-center gap-1.5 border rounded-lg ${
+                    className={`px-3 py-1 text-sm font-black flex items-center gap-1.5 border rounded-lg ${
                       mentalBurden > MENTAL_BURDEN_THRESHOLD
                         ? 'bg-rose-100 border-rose-400 text-rose-800'
                         : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)]'
                     }`}
                   >
-                    <Brain size={15} />
+                    <Brain size={16} />
                     <span>
                       Beban: {mentalBurden}/{MENTAL_BURDEN_THRESHOLD} pt{' '}
                       {mentalBurden > MENTAL_BURDEN_THRESHOLD && '(OVER!)'}
@@ -313,7 +313,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                       <button
                         key={sc}
                         onClick={() => setFilterScale(sc)}
-                        className={`px-3 py-1 text-xs font-black uppercase transition-all whitespace-nowrap cursor-pointer rounded-lg border flat-sheen ${
+                        className={`px-3.5 py-1 text-sm font-black uppercase transition-all whitespace-nowrap cursor-pointer rounded-lg border flat-sheen ${
                           filterScale === sc
                             ? 'bg-[var(--color-coffee-roast)] text-[var(--color-paper-cream)] border-[var(--color-coffee-umber)]'
                             : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
@@ -330,10 +330,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                 {sortedTasks.length === 0 ? (
                   <div className="py-12 px-4 rounded-xl border border-dashed border-[var(--color-coffee-roast)]/30 bg-[var(--color-paper-card)]/50 flex flex-col items-center justify-center text-center select-none">
                     <BookOpen size={30} className="text-[var(--color-coffee-roast)]/40 mb-2" />
-                    <span className="text-xs font-black uppercase tracking-wider text-[var(--color-ink)]">
+                    <span className="text-sm font-black uppercase tracking-wider text-[var(--color-ink)]">
                       Belum Ada Tugas Diterima
                     </span>
-                    <span className="text-[11px] text-[var(--color-ink-muted)] font-semibold mt-1 max-w-[280px] leading-relaxed">
+                    <span className="text-xs text-[var(--color-ink-muted)] font-semibold mt-1 max-w-[340px] leading-relaxed">
                       Tugas diberikan secara acak oleh dosen pengampu di awal cycle perkuliahan atau setelah tugas sebelumnya selesai dikumpulkan.
                     </span>
                   </div>

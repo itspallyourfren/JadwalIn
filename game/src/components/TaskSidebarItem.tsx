@@ -92,7 +92,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
   if (isExpired) {
     return (
-      <div className="p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-xs select-none">
+      <div className="p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-sm select-none">
         <div className="flex items-center justify-between">
           <span className="font-bold text-[var(--color-ink-muted)] line-through truncate max-w-[240px]">
             {task.name}
@@ -101,20 +101,20 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             GUGUR
           </span>
         </div>
-        <div className="text-[11px] text-rose-800 mt-1 font-semibold">
+        <div className="text-xs text-rose-800 mt-1 font-semibold">
           {task.course} · Batas waktu habis (Nilai E)
         </div>
         {isPinned && onTogglePin && (
           <div className="mt-2.5 pt-2 border-t border-rose-200 flex justify-between items-center">
-            <span className="text-[11px] text-rose-700 italic">Tugas telah gugur</span>
+            <span className="text-xs text-rose-700 italic">Tugas telah gugur</span>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onTogglePin();
               }}
-              className="px-2 py-0.5 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border border-rose-300 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded flat-sheen"
+              className="px-2.5 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border border-rose-300 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded flat-sheen"
             >
-              <X size={12} />
+              <X size={13} />
               <span>LEPAS PIN</span>
             </button>
           </div>
@@ -126,7 +126,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   return (
     <div
       onClick={isAvailable && !isLocked ? onSelect : undefined}
-      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${!isAvailable || isLocked
+      className={`p-4 rounded-xl border-1.5 text-base transition-all select-none ${!isAvailable || isLocked
         ? 'opacity-85 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
         : isSelected
           ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)] shadow-xs cursor-pointer'
@@ -136,7 +136,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         }`}
     >
       <div className="flex items-center justify-between mb-1.5">
-        <span className="font-black text-[var(--color-ink)] text-base truncate max-w-[440px]">
+        <span className="font-black text-[var(--color-ink)] text-lg truncate max-w-[480px]">
           {task.name}
         </span>
         <span
@@ -159,25 +159,25 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </span>
       </div>
 
-      <div className="flex items-center justify-between text-xs font-bold mb-2">
+      <div className="flex items-center justify-between text-sm font-bold mb-2">
         <div className="flex items-center gap-2">
           <span className="text-[#5C3D24] font-black">{task.course}</span>
           <TaskScaleBadge scale={task.scale} />
           {characterId === 'CHR-10' && (
             isAiCompatible ? (
-              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1">
-                <Bot size={11} className="text-sky-600 shrink-0" />
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1">
+                <Bot size={12} className="text-sky-600 shrink-0" />
                 <span>BISA AI CO-PILOT</span>
               </span>
             ) : (
-              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1">
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1">
                 <span>🛠️ MANDIRI (NO-AI)</span>
               </span>
             )
           )}
           {isMahika && triageInfo && (
             <span
-              className={`text-[9px] font-black tracking-wider px-2 py-0.5 rounded flex items-center gap-1 border shadow-2xs ${
+              className={`text-xs font-black tracking-wider px-2 py-0.5 rounded flex items-center gap-1 border shadow-2xs ${
                 triageInfo.tier === 'DARURAT'
                   ? 'bg-rose-100 text-rose-900 border-rose-500 animate-pulse'
                   : triageInfo.tier === 'PRIORITAS'
@@ -186,44 +186,44 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               }`}
               title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu`}
             >
-              <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
+              <Activity size={12} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
               <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
             </span>
           )}
         </div>
-        <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs">
+        <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs text-xs">
           <Clock size={12} />
           <span>{deadlineInfo.label} · {remainingBabak} babak</span>
         </span>
       </div>
 
       {isPrereqLocked && (
-        <div className="flex items-center gap-1.5 px-2.5 py-1 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-bold text-amber-900 select-none">
-          <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+        <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
+          <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
           <span className="truncate">Wajib selesaikan: <strong>{unmetPrereqNames.join(' & ')}</strong></span>
         </div>
       )}
       {isNindyaLocked && (
-        <div className="flex items-center gap-1.5 px-2.5 py-1 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-bold text-amber-900 select-none">
-          <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+        <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
+          <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
           <span>Asistensi terkunci: Selesaikan minimal <strong>4 Tugas Kecil</strong> terlebih dahulu</span>
         </div>
       )}
 
       {/* Dual Objectives (Atas-Bawah): 1. Pemahaman Matkul, 2. Progres Tugas */}
-      <div className="space-y-2 my-2.5">
+      <div className="space-y-2.5 my-3">
         {/* Row 1 (Atas): Pemahaman Matkul */}
-        <div className="space-y-0.5">
-          <div className="flex justify-between items-center text-xs font-bold leading-none">
+        <div className="space-y-1">
+          <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full inline-block ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
+              <span className={`w-2.5 h-2.5 rounded-full inline-block ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
               <span>Target Pemahaman ({task.course}):</span>
             </span>
-            <span className={isUndMet ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
+            <span className={isUndMet ? 'text-emerald-700 text-sm font-black' : 'text-[#C2410C] text-sm font-black'}>
               {effectiveUnderstanding}/{task.targetUnderstanding} pt ({undPct}%) {isUndMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+          <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
               className={`h-full transition-all duration-200 ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                 }`}
@@ -233,17 +233,17 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </div>
 
         {/* Row 2 (Bawah): Progres Pengerjaan Tugas */}
-        <div className="space-y-0.5">
-          <div className="flex justify-between items-center text-xs font-bold leading-none">
+        <div className="space-y-1">
+          <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
+              <span className={`w-2.5 h-2.5 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
               <span>Progres Pengerjaan:</span>
             </span>
-            <span className={isProgMet ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}>
+            <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
               {effectiveProgress}/{task.targetProgress} ({progPct}%) {isProgMet && '✓'}
             </span>
           </div>
-          <div className="w-full h-2 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+          <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
               className={`h-full transition-all duration-200 ${isProgMet
                 ? 'bg-emerald-600'
@@ -260,14 +260,14 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         {isLocked && !isPinned ? (
           <div
             id={`task-pin-button-${task.id}`}
-            className="px-2.5 py-1 text-xs font-black flex items-center gap-1.5 border border-amber-300 bg-amber-50 text-amber-900 rounded-lg cursor-not-allowed select-none shadow-2xs"
+            className="px-3 py-1.5 text-xs font-black flex items-center gap-1.5 border border-amber-300 bg-amber-50 text-amber-900 rounded-lg cursor-not-allowed select-none shadow-2xs"
             title={
               isPrereqLocked
                 ? `Terkunci: Wajib menyelesaikan "${unmetPrereqNames.join(', ')}" terlebih dahulu sebelum dapat ditaruh di meja belajar.`
                 : 'Terkunci: Wajib menyelesaikan minimal 4 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
             }
           >
-            <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+            <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
             <span className="tracking-wider truncate max-w-[210px]">
               {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 4 TUGAS KECIL'}
             </span>
@@ -280,7 +280,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                 e.stopPropagation();
                 onPinSlot1();
               }}
-              className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot1
+              className={`px-3 py-1.5 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot1
                 ? 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
                 : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
               }`}
@@ -288,12 +288,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             >
               {isRasheedSlot1 ? (
                 <>
-                  <X size={12} className="text-rose-700" />
+                  <X size={14} className="text-rose-700" />
                   <span className="tracking-wider">LEPAS [MEJA 1]</span>
                 </>
               ) : (
                 <>
-                  <Pin size={12} className="text-[var(--color-coffee-roast)]" />
+                  <Pin size={14} className="text-[var(--color-coffee-roast)]" />
                   <span className="tracking-wider">+ MEJA MANUAL</span>
                 </>
               )}
@@ -301,10 +301,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
             {!isAiCompatible ? (
               <div
-                className="px-2 py-1 text-xs font-bold flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none"
+                className="px-2.5 py-1.5 text-xs font-black flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none"
                 title="Tugas ini tidak kompatibel dengan AI Co-Pilot (hanya bisa dikerjakan secara manual di Meja Manual)"
               >
-                <Lock size={12} className="text-stone-400 stroke-[2.5]" />
+                <Lock size={14} className="text-stone-400 stroke-[2.5]" />
                 <span>NO-AI</span>
               </div>
             ) : isCrash ? (
@@ -315,10 +315,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   soundManager.playCue('warning');
                   useGameStore.getState().openSudokuDebug();
                 }}
-                className="px-2 py-1 text-xs font-black flex items-center gap-1 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen"
+                className="px-3 py-1.5 text-xs font-black flex items-center gap-1.5 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen"
                 title="AI Co-Pilot Crash! Klik untuk membuka Sudoku Debugger"
               >
-                <Cpu size={12} className="text-rose-700" />
+                <Cpu size={14} className="text-rose-700" />
                 <span>CRASH (DEBUG)</span>
               </button>
             ) : (
@@ -328,7 +328,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   e.stopPropagation();
                   onPinSlot2();
                 }}
-                className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot2
+                className={`px-3 py-1.5 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot2
                   ? 'border-sky-500 bg-sky-100 text-sky-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
                   : 'border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
                 }`}
@@ -336,12 +336,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               >
                 {isRasheedSlot2 ? (
                   <>
-                    <X size={12} className="text-rose-700" />
+                    <X size={14} className="text-rose-700" />
                     <span className="tracking-wider">LEPAS [AI 2]</span>
                   </>
                 ) : (
                   <>
-                    <Bot size={12} className="text-sky-600" />
+                    <Bot size={14} className="text-sky-600" />
                     <span className="tracking-wider">+ SLOT AI</span>
                   </>
                 )}
@@ -355,7 +355,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               e.stopPropagation();
               onTogglePin();
             }}
-            className={`px-2.5 py-1 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isPinned
+            className={`px-3 py-1.5 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isPinned
               ? 'border-[var(--color-accent-amber)] bg-amber-50 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
               : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
               }`}
@@ -363,20 +363,20 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           >
             {isPinned ? (
               <>
-                <Pin size={13} className="fill-current text-amber-800 group-hover:hidden" />
-                <X size={13} className="hidden group-hover:inline text-rose-700" />
+                <Pin size={14} className="fill-current text-amber-800 group-hover:hidden" />
+                <X size={14} className="hidden group-hover:inline text-rose-700" />
                 <span className="group-hover:hidden tracking-wider">TERSEMAT</span>
                 <span className="hidden group-hover:inline tracking-wider">KEMBALIKAN KE LACI</span>
               </>
             ) : (
               <>
-                <Pin size={13} className="text-[var(--color-coffee-roast)]" />
+                <Pin size={14} className="text-[var(--color-coffee-roast)]" />
                 <span className="tracking-wider">+ TARUH DI MEJA</span>
               </>
             )}
           </button>
         ) : (
-          <div className="text-xs font-bold italic">
+          <div className="text-sm font-bold italic">
             {isCompleted ? (
               <span className="text-emerald-700">✓ Tugas telah diterima</span>
             ) : isDropped ? (
@@ -396,9 +396,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onTurnIn();
                   }}
-                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
                 >
-                  <Zap size={14} />
+                  <Zap size={15} />
                   <span>KUMPULKAN SEKARANG</span>
                 </button>
               ) : canClutch && !isCelyn ? (
@@ -407,13 +407,13 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onClutch();
                   }}
-                  className="px-3.5 py-1.5 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-xs flex items-center gap-1 cursor-pointer transition-colors flat-sheen"
+                  className="px-4 py-2 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
                 >
-                  <Zap size={14} />
+                  <Zap size={15} />
                   <span>ATURAN 85% (KUMPUL NEKAT)</span>
                 </button>
               ) : task.scale === 'Tugas Akhir' ? (
-                <span className="text-[11px] text-[var(--color-ink-muted)] font-bold italic px-2 py-1 bg-[var(--color-paper-card)] rounded-lg border border-[var(--color-coffee-roast)]/20">
+                <span className="text-xs text-[var(--color-ink-muted)] font-black italic px-2.5 py-1.5 bg-[var(--color-paper-card)] rounded-lg border border-[var(--color-coffee-roast)]/20">
                   Tugas Akhir Wajib Tuntas
                 </span>
               ) : (
@@ -422,17 +422,17 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     e.stopPropagation();
                     onTurnIn();
                   }}
-                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 rounded-lg text-xs flex items-center gap-1 cursor-pointer font-bold flat-sheen"
+                  className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 rounded-lg text-xs flex items-center gap-1 cursor-pointer font-black flat-sheen"
                   title="Batalkan pengerjaan tugas ini (Tugas akan berstatus Ditolak / Nilai E)"
                 >
-                  <X size={13} />
+                  <X size={14} />
                   <span>Batalkan Tugas (Drop)</span>
                 </button>
               )}
             </>
           )}
           {canClutch && isCelyn && (
-            <span className="text-xs text-[var(--color-stress)] font-bold italic">
+            <span className="text-xs text-[var(--color-stress)] font-black italic">
               [Trait Celyn: Tolak 85%]
             </span>
           )}

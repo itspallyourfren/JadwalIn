@@ -345,7 +345,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                         : 'bg-[#F5EFE6] border-[#D4C3A3] hover:border-[#8C6D53]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[10px] font-black uppercase text-[#7A583A]">
+                    <div className="flex items-center justify-between text-xs font-black uppercase text-[#7A583A]">
                       <span>{item.tag}</span>
                       {isPicked && <Check size={13} className="text-[#B45309]" />}
                     </div>
@@ -363,7 +363,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                 <span className="text-xs font-black uppercase text-[#5C3D28] tracking-wider">
                   3 KARTU KOMITMEN STRATEGI TERPILIH ({committedCards.length}/3):
                 </span>
-                <span className="text-[11px] font-bold text-[#8C6D53]">
+                <span className="text-xs font-bold text-[#8C6D53]">
                   {committedCards.length === 3 ? '✓ Kuota 3 kartu lengkap' : `Pilih ${3 - committedCards.length} kartu lagi`}
                 </span>
               </div>
@@ -403,25 +403,25 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                         <div className="flex-1 min-w-0 space-y-0.5">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black">
+                              <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-xs font-black">
                                 #{idx + 1}
                               </span>
                               <h5 className="font-black text-sm text-[#3D2614] truncate">
                                 {card.name}
                               </h5>
-                              <span className="text-[10px] font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
+                              <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#D4C3A3]">
                                 {tag}
                               </span>
                             </div>
                             {isPreview ? (
-                              <span className="text-[10px] font-black text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
+                              <span className="text-xs font-black text-[#B45309] bg-[#FEF3C7] px-2 py-0.5 rounded border border-[#FDE68A]">
                                 Klik untuk Memilih
                               </span>
                             ) : (
                               <button
                                 type="button"
                                 onClick={() => handleToggleCommitCard(card.id)}
-                                className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] bg-[#FEE2E2] hover:bg-[#FCA5A5] px-2 py-0.5 rounded border border-[#FCA5A5] cursor-pointer transition-colors"
+                                className="text-xs font-black text-[#B91C1C] hover:text-[#7F1D1D] bg-[#FEE2E2] hover:bg-[#FCA5A5] px-2 py-0.5 rounded border border-[#FCA5A5] cursor-pointer transition-colors"
                               >
                                 ✕ Batal
                               </button>
@@ -430,7 +430,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                           <p className="text-xs text-[#2B180D] font-bold line-clamp-2 leading-snug">
                             {card.specialEffect || card.description}
                           </p>
-                          <div className="flex items-center gap-2.5 text-[10px] font-black text-[#6F5643]">
+                          <div className="flex items-center gap-2.5 text-xs font-black text-[#6F5643]">
                             <span>⚡ Energi: {card.energy}</span>
                             <span>💥 Stres: {card.stress > 0 ? `+${card.stress}` : card.stress}</span>
                             <span>📈 Progres: +{card.progress}</span>
@@ -446,12 +446,12 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                       className="p-3 rounded-xl border-2 border-dashed border-[#D4C3A3] bg-[#FAF6EE]/50 flex items-center justify-between text-xs text-[#8C6D53] font-bold"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-[#EADBCE] text-[#6F5643] text-[10px] font-black flex items-center justify-center">
+                        <span className="w-5 h-5 rounded-full bg-[#EADBCE] text-[#6F5643] text-xs font-black flex items-center justify-center">
                           {idx + 1}
                         </span>
                         <span>Slot Komitmen #{idx + 1}: Belum dipilih</span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#A38262]">
+                      <span className="text-xs font-bold text-[#A38262]">
                         Klik salah satu kartu di atas
                       </span>
                     </div>
@@ -538,7 +538,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
             <div className="space-y-3">
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="p-3.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3]">
-                  <span className="text-[10px] font-black text-[#6F5643] block uppercase">
+                  <span className="text-xs font-black text-[#6F5643] block uppercase">
                     PERUBAHAN IPK (&Delta;IPK)
                   </span>
                   <span className="text-xl font-black text-[#2D6A4F] block mt-1">
@@ -551,7 +551,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3]">
-                  <span className="text-[10px] font-black text-[#6F5643] block uppercase">SKOR REGULASI DIRI</span>
+                  <span className="text-xs font-black text-[#6F5643] block uppercase">SKOR REGULASI DIRI</span>
                   <span className="text-xl font-black text-[#B45309] block mt-1">
                     {run1Baseline.overallScore} &rarr; {evaluation.overallSelfRegulation}
                   </span>
@@ -562,7 +562,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3]">
-                  <span className="text-[10px] font-black text-[#6F5643] block uppercase">STRES AKHIR SEMESTER</span>
+                  <span className="text-xs font-black text-[#6F5643] block uppercase">STRES AKHIR SEMESTER</span>
                   <span className="text-xl font-black text-[#3D2614] block mt-1">
                     {run1Baseline.finalStress}/10 &rarr; {currentRun.stats.stress}/10
                   </span>
@@ -676,7 +676,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                           : 'bg-[#FEE2E2] border-[#FCA5A5] text-[#7F1D1D]'
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-black uppercase">
+                      <div className="flex items-center justify-between text-xs font-black uppercase">
                         <span>{isFulfilled ? 'TERLAKSANA' : 'TERLEWAT'}</span>
                         {isFulfilled ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
                       </div>

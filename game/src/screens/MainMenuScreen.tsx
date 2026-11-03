@@ -76,23 +76,23 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
     <button
       type="button"
       onClick={() => { soundManager.playSfx('click'); onClick(); }}
-      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[102px] flex items-stretch gap-3`}
+      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-stretch gap-3`}
     >
       <BinderPunchHoles count={3} />
       <div className="flex-1 flex flex-col justify-between min-w-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">[{index}]</span>
-            <span className={`text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>{badgeText}</span>
+            <span className="text-xs font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">[{index}]</span>
+            <span className={`text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>{badgeText}</span>
           </div>
           <div className="flex items-center gap-2">
-            {stampText && <span className={`border border-dashed px-1.5 py-0.5 rounded text-[8px] font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>{stampText}</span>}
+            {stampText && <span className={`border border-dashed px-1.5 py-0.5 rounded text-xs font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>{stampText}</span>}
             <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">{icon}</div>
           </div>
         </div>
         <div>
-          <h4 className="font-black text-lg text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">{title}</h4>
-          <p className="text-xs font-semibold text-[#6F5643] mt-0.5 truncate">{subtitle}</p>
+          <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">{title}</h4>
+          <p className="text-sm font-bold text-[#6F5643] mt-0.5 truncate">{subtitle}</p>
         </div>
       </div>
     </button>
@@ -397,7 +397,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute left-[690px] top-[180px] z-30 pointer-events-none w-[360px] select-none"
+            className="absolute left-[690px] top-[180px] z-30 pointer-events-none w-[420px] select-none"
           >
             <div className="relative">
               {/* Stacked Paper Shadow Layer */}
@@ -408,11 +408,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
               {/* Isi Kotak Dialog Kertas Memo (Visual Murni Teks Anna Saja Tanpa Kutip) */}
               <div className="relative rounded-2xl bg-[#FAF6EE] border-2 border-[#8C6D53] p-4.5 px-5 shadow-md">
-                <p className="font-black text-sm text-[#3D2614] leading-snug">
+                <p className="font-black text-base text-[#3D2614] leading-snug">
                   {currentDialogue.text}
                 </p>
                 {currentDialogue.translation && (
-                  <p className="text-xs font-semibold text-[#7A583A] mt-2 italic leading-relaxed pt-2 border-t border-dashed border-[#D4C3A3]">
+                  <p className="text-sm font-semibold text-[#7A583A] mt-2 italic leading-relaxed pt-2 border-t border-dashed border-[#D4C3A3]">
                     {currentDialogue.translation}
                   </p>
                 )}
@@ -460,7 +460,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   onStartNewRun();
                 }
               }}
-              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[104px]"
+              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[116px]"
             >
               {/* 4 Corner Brass Protectors */}
               <CornerBrass position="tl" />
@@ -478,22 +478,22 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
                   <div className="flex flex-col justify-center">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase border border-[#D4AF37]/50">
+                      <span className="text-xs font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase border border-[#D4AF37]/50">
                         [01] UTAMA
                       </span>
-                      <span className="text-xs text-[#D4C3A3] font-bold">
+                      <span className="text-sm text-[#D4C3A3] font-bold">
                         {hasActiveRun ? 'Sesi Tersimpan' : 'Semester Baru'}
                       </span>
                       {/* Rubber Stamp Seal */}
-                      <span className="border border-dashed border-[#D4AF37] px-2 py-0.5 rounded text-[9px] font-black tracking-widest text-[#D4AF37] uppercase rotate-[-2deg]">
+                      <span className="border border-dashed border-[#D4AF37] px-2 py-0.5 rounded text-xs font-black tracking-widest text-[#D4AF37] uppercase rotate-[-2deg]">
                         {hasActiveRun ? 'SESI AKTIF' : 'KRS TERDAFTAR'}
                       </span>
                     </div>
 
-                    <h3 className="font-black text-2xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
+                    <h3 className="font-black text-3xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
                       {hasActiveRun ? 'LANJUTKAN SEMESTER' : 'MULAI SEMESTER BARU'}
                     </h3>
-                    <p className="text-xs text-[#D4C3A3] font-semibold mt-0.5">
+                    <p className="text-sm text-[#D4C3A3] font-bold mt-0.5">
                       {hasActiveRun
                         ? `Semester Hari Ke-${currentRun.cycle} · Babak ${
                             currentRun.characterId === 'CHR-09' && (currentRun.isTheCourt || currentRun.courtCards)
@@ -509,8 +509,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-sm uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
-                  <Play size={16} fill="currentColor" />
+                <div className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-base uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
+                  <Play size={18} fill="currentColor" />
                   <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
                 </div>
               </div>

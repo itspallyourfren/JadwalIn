@@ -792,10 +792,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       unlockGroupCharacterByFacilitator: (groupCode) => {
         const cleanCode = groupCode.trim().padStart(2, '0')
+        const rawCode = groupCode.trim()
         set((s) => {
           const nextLocks = { ...(s.groupCharacterLocks ?? {}) }
           delete nextLocks[cleanCode]
-          return { groupCharacterLocks: nextLocks }
+          delete nextLocks[rawCode]
+          const nextArchive = { ...(s.trainingArchive ?? {}) }
+          delete nextArchive[cleanCode]
+          delete nextArchive[rawCode]
+          return {
+            groupCharacterLocks: nextLocks,
+            trainingArchive: nextArchive,
+          }
         })
       },
 

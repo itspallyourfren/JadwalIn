@@ -187,15 +187,18 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     const stepMs = 50;
     const totalMs = 5000;
     let elapsed = 0;
+    if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
     holdIntervalRef.current = setInterval(() => {
       elapsed += stepMs;
       const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
       setHoldProgress(pct);
       if (elapsed >= totalMs) {
-        if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
+        if (holdIntervalRef.current) {
+          clearInterval(holdIntervalRef.current);
+          holdIntervalRef.current = null;
+        }
         setHoldProgress(0);
-        soundManager.playSfx('success');
-        setShowFacilitatorModal(true);
+        handleFacilitatorUnlock();
       }
     }, stepMs);
   };
@@ -276,26 +279,45 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             {activeSession && (
               <div className="flex items-center gap-2">
                 <div
-                  onMouseDown={startHoldTimer}
-                  onMouseUp={cancelHoldTimer}
-                  onMouseLeave={cancelHoldTimer}
-                  onTouchStart={startHoldTimer}
-                  onTouchEnd={cancelHoldTimer}
-                  title={lockedCharId ? 'Fasilitator: Tahan 5 detik untuk membuka kunci karakter' : undefined}
-                  className={`relative overflow-hidden px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 ${
-                    lockedCharId ? 'cursor-pointer select-none bg-[#DCFCE7] text-[#166534] border-[#86EFAC]' : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
+                  className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 ${
+                    lockedCharId ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]' : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
                   }`}
                 >
-                  {holdProgress > 0 && (
-                    <div className="absolute inset-y-0 left-0 bg-[#86EFAC] transition-all duration-75 pointer-events-none opacity-50" style={{ width: `${holdProgress}%` }} />
-                  )}
-                  {lockedCharId ? <Lock size={12} className="relative z-10 shrink-0" /> : <Check size={12} className="relative z-10 shrink-0" />}
-                  <span className="relative z-10">
+                  {lockedCharId ? <Lock size={12} className="shrink-0" /> : <Check size={12} className="shrink-0" />}
+                  <span>
                     KEL. {activeSession.groupCode} &middot; RUN #{activeSession.runNumber}
                     {lockedCharId ? ` (${lockedCharName})` : ' (PILIH 1 KARAKTER)'}
-                    {holdProgress > 0 && ` [${Math.round(holdProgress)}%]`}
                   </span>
                 </div>
+
+                {lockedCharId && (
+                  <button
+                    type="button"
+                    onMouseDown={startHoldTimer}
+                    onMouseUp={cancelHoldTimer}
+                    onMouseLeave={cancelHoldTimer}
+                    onTouchStart={startHoldTimer}
+                    onTouchEnd={cancelHoldTimer}
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setShowFacilitatorModal(true);
+                    }}
+                    title="Klik untuk membuka dialog atau tahan 5 detik untuk membuka langsung"
+                    className="relative overflow-hidden px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer select-none bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] border-[#FECACA] transition-colors"
+                  >
+                    {holdProgress > 0 && (
+                      <div
+                        className="absolute inset-y-0 left-0 bg-[#EF4444] opacity-35 transition-all duration-75 pointer-events-none"
+                        style={{ width: `${holdProgress}%` }}
+                      />
+                    )}
+                    <Unlock size={12} className="relative z-10 shrink-0 text-[#B91C1C]" />
+                    <span className="relative z-10">
+                      {holdProgress > 0 ? `TAHAN... ${Math.round(holdProgress)}%` : 'LEPAS KUNCI'}
+                    </span>
+                  </button>
+                )}
+
                 {activeSession.runNumber === 2 && !hasRun1Baseline && (
                   <button
                     type="button"
@@ -549,19 +571,29 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
               {/* Action Button */}
               {current.isComingSoon || (lockedCharId && current.id !== lockedCharId) ? (
-                <button
-                  type="button"
-                  disabled
-                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1.5 px-6 font-black text-[#7A583A] cursor-not-allowed select-none opacity-85"
+                <div
+                  className="relative shrink-0 min-w-[260px] h-full bg-[#EADBCE] border-l-4 border-l-[#CBB59D] flex flex-col items-center justify-center gap-1 px-6 font-black text-[#7A583A] select-none opacity-90"
                 >
-                  <div className="flex items-center gap-2 text-base tracking-wide text-[#3D2614]">
-                    <Lock size={16} className="text-[#8C6D53]" />
+                  <div className="flex items-center gap-2 text-sm tracking-wide text-[#3D2614]">
+                    <Lock size={15} className="text-[#8C6D53]" />
                     <span>{lockedCharId ? 'TERKUNCI (SESI PELATIHAN)' : 'TERKUNCI (SEGERA HADIR)'}</span>
                   </div>
                   <span className="text-[10px] font-bold text-[#8C6D53] tracking-widest uppercase text-center">
-                    {lockedCharId ? `Kelompok ${activeSession?.groupCode} memakai ${lockedCharName}` : 'Karakter Dalam Riset'}
+                    {lockedCharId ? `Kel. ${activeSession?.groupCode} memakai ${lockedCharName}` : 'Karakter Dalam Riset'}
                   </span>
-                </button>
+                  {lockedCharId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playSfx('click');
+                        setShowFacilitatorModal(true);
+                      }}
+                      className="text-[10px] font-black text-[#B91C1C] hover:text-[#7F1D1D] underline tracking-wider cursor-pointer mt-0.5"
+                    >
+                      Buka Kunci (Akses Fasilitator)
+                    </button>
+                  )}
+                </div>
               ) : (
                 <button
                   type="button"

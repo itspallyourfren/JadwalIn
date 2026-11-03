@@ -87,11 +87,20 @@ export const getLockedCharacterForGroup = (
   groupLocks?: Record<string, CharacterId> | null,
   archive?: Record<string, TrainingRunBackup> | null
 ): CharacterId | null => {
-  if (groupLocks && groupLocks[groupCode]) {
-    return groupLocks[groupCode]
+  const cleanCode = groupCode.trim().padStart(2, '0')
+  const rawCode = groupCode.trim()
+
+  if (groupLocks) {
+    if (groupLocks[cleanCode]) return groupLocks[cleanCode]
+    if (groupLocks[rawCode]) return groupLocks[rawCode]
   }
-  if (archive && archive[groupCode]?.characterId) {
-    return archive[groupCode].characterId
+
+  // Only check archive if groupLocks is null or completely empty
+  if (!groupLocks || Object.keys(groupLocks).length === 0) {
+    if (archive) {
+      if (archive[cleanCode]?.characterId) return archive[cleanCode].characterId
+      if (archive[rawCode]?.characterId) return archive[rawCode].characterId
+    }
   }
   return null
 }

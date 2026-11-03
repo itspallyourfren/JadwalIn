@@ -1,8 +1,8 @@
 import React from 'react';
-import { Clock, Zap, X, Pin, Lock, Bot, Cpu } from 'lucide-react';
+import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
 import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
-import { isNindyaScaleLocked } from '../engine/expertMechanics';
+import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
@@ -85,6 +85,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const isAvailable = task.status === 'ACTIVE';
   const canPin = isAvailable && !isPinned && !isLocked;
   const canUnpin = isPinned;
+  const isMahika = characterId === 'CHR-08';
+  const triageInfo = isMahika && isAvailable
+    ? getMahikaTaskTriageInfo(remainingBabak, task.lifespanBabak || 28)
+    : null;
 
   if (isExpired) {
     return (
@@ -170,6 +174,21 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                 <span>🛠️ MANDIRI (NO-AI)</span>
               </span>
             )
+          )}
+          {isMahika && triageInfo && (
+            <span
+              className={`text-[9px] font-black tracking-wider px-2 py-0.5 rounded flex items-center gap-1 border shadow-2xs ${
+                triageInfo.tier === 'DARURAT'
+                  ? 'bg-rose-100 text-rose-900 border-rose-500 animate-pulse'
+                  : triageInfo.tier === 'PRIORITAS'
+                  ? 'bg-amber-100 text-amber-900 border-amber-400'
+                  : 'bg-emerald-100 text-emerald-900 border-emerald-400'
+              }`}
+              title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu`}
+            >
+              <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
+              <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
+            </span>
           )}
         </div>
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs">

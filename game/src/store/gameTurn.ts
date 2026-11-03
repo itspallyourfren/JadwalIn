@@ -73,7 +73,7 @@ export const applyTechniqueToRun = (
   // --- Expert Character Technique Adjustments ---
   if (run.characterId === 'CHR-08') {
     if (targetTask) {
-      const triageBonus = calcTriageProgressBonus(targetTask.remainingBabak, targetTask.unstartedBabakCount ?? 28)
+      const triageBonus = calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28)
       res.progressGain = Math.round(res.progressGain * (1 + triageBonus))
     }
     const completedTasksCount = run.activeTasks.filter((t) => t.status === 'COMPLETED').length
@@ -343,6 +343,7 @@ export const applyTechniqueToRun = (
 
   const specialEffects: string[] = []
   if (emperorSplashInfo) specialEffects.push(`👑 The Emperor: Splash +${emperorSplashInfo.splash} progres (${emperorSplashInfo.totalU} pemahaman)`)
+  if (run.characterId === 'CHR-08' && targetTask) specialEffects.push(`🩺 Triase Medis Mahika: +${Math.round(calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28) * 100)}% Progres`)
   if (res.chunkedTasks) specialEffects.push(`Task Chunking: Memecah tugas menjadi 3 sub-tugas [Chunk-1..3]`)
   if (res.targetCompletedInstant) specialEffects.push('Tugas langsung terselesaikan seketika!')
   if (res.skipNextPhase) specialEffects.push('Begadang / Kelelahan: Melewati 1 babak berikutnya')

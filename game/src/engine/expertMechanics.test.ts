@@ -38,6 +38,7 @@ import {
   generateSudoku6x6,
   getBurnoutStreakThreshold,
   getCourseUnderstandingCap,
+  getMahikaTaskTriageInfo,
   getSudokuHint,
   isDraftingFatigued,
   isLeChatelierExtinguished,
@@ -147,6 +148,23 @@ describe('CHR-08 Mahika Mechanics', () => {
     expect(calcTriageProgressBonus(6, 12)).toBe(0.30)  // 6/12 in (1/3, 2/3]
     expect(calcTriageProgressBonus(3, 12)).toBe(0.45)  // 3/12 <= 1/3
     expect(calcTriageProgressBonus(0, 0)).toBe(0.15)   // edge case
+  })
+
+  it('getMahikaTaskTriageInfo categorizes tasks into STABIL, PRIORITAS, DARURAT with labels', () => {
+    const s = getMahikaTaskTriageInfo(10, 12)
+    expect(s.tier).toBe('STABIL')
+    expect(s.bonusPercent).toBe(15)
+    expect(s.label).toContain('Stabil')
+
+    const p = getMahikaTaskTriageInfo(6, 12)
+    expect(p.tier).toBe('PRIORITAS')
+    expect(p.bonusPercent).toBe(30)
+    expect(p.label).toContain('Prioritas')
+
+    const d = getMahikaTaskTriageInfo(3, 12)
+    expect(d.tier).toBe('DARURAT')
+    expect(d.bonusPercent).toBe(45)
+    expect(d.label).toContain('Gawat Darurat')
   })
 
   it('calcVeniVidiViciBonus calculates accumulated multipliers', () => {

@@ -329,16 +329,30 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       });
     }
 
+    items.push({
+      key: 'mahika_triage_permanent',
+      name: 'Triase Klinis',
+      turns: 0,
+      meta: {
+        title: 'Triase Klinis (Naluri Meja Belajar)',
+        desc: 'Naluri dokter gawat darurat: Mahika memetakan urgensi tiap tugas di mejanya dalam 3 tingkatan (Stabil +15%, Prioritas +30%, Gawat Darurat +45% Progres). Pantau penanda sticky note triase pada lembar tugas di meja!',
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass: 'text-teal-900 border-teal-500 bg-teal-100',
+      },
+    });
+
     const completedCount = run?.activeTasks?.filter((t) => t.status === 'COMPLETED').length ?? 0;
     if (completedCount > 0) {
-      const bonus = completedCount * 5;
+      const uBonus = completedCount * 3;
+      const pBonus = completedCount * 4;
       items.push({
         key: 'mahika_veni_vidi_vici',
         name: 'Veni Vidi Vici',
         turns: completedCount,
         meta: {
-          title: `Veni Vidi Vici (+${bonus}% Stat)`,
-          desc: `Dedikasi dokter muda: Setiap tugas yang berhasil dikumpulkan memberikan bonus permanen +${bonus}% Poin Pemahaman dan +${bonus}% Progres pada seluruh aksi.`,
+          title: `Veni Vidi Vici (+${pBonus}% Progres, +${uBonus}% Paham)`,
+          desc: `Dedikasi dokter muda: Setiap tugas yang berhasil dikumpulkan memberikan dorongan motivasi belajar permanen sebesar +${pBonus}% Progres dan +${uBonus}% Poin Pemahaman pada seluruh aksi berikutnya (Saat ini: ${completedCount} tugas selesai).`,
           type: 'BUFF' as const,
           icon: Sparkles,
           colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -361,8 +375,8 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       name: 'The Emperor',
       turns: emperorSplash,
       meta: {
-        title: `The Emperor (+${emperorSplash} Splash Progres)`,
-        desc: `Kharisma & Otoritas: Setiap 1 poin pemahaman (total ${totalU} poin dari semua matkul) memberikan tambahan +0.1 progres setiap kali memainkan kartu teknik apa pun (dibulatkan ke bawah: +${emperorSplash} progres). Splash ini terbagi merata ke seluruh tugas aktif di meja maupun laci, dan dilipatgandakan saat sidang The Court!`,
+        title: `The Emperor (+${emperorSplash} Progres Menyebar)`,
+        desc: `Kharisma & Pemahaman Menyeluruh: Rendra menguasai gambaran besar materi kuliah. Setiap akumulasi pemahaman dari seluruh mata kuliah (saat ini total ${totalU} poin pemahaman) menghasilkan tambahan +${emperorSplash} progres belajar setiap kali Rendra belajar menggunakan cara apa pun. Progres tambahan ini otomatis mengalir dan menyebar merata ke tugas-tugas kuliah yang sedang aktif (baik yang di meja maupun di laci tugas). Jika malam hari terjadi Sidang Putusan (The Court), kelipatan vonis sidang juga ikut melipatgandakan bonus ini!`,
         type: 'BUFF' as const,
         icon: Crown,
         colorClass: 'text-amber-900 border-amber-600 bg-amber-50',

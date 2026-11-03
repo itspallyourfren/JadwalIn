@@ -42,28 +42,13 @@ export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaRes
   for (let i = 0; i < stress; i++) {
     const roll = rng()
     const dieIndex = i + 1
-    if (roll < 0.30) {
-      finalStress += 1
-      rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 })
-    } else if (roll < 0.55) {
-      energyGained += 1
-      rolls.push({ dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)', deltaEnergy: 1, deltaJoy: 0, deltaStress: 0 })
-    } else if (roll < 0.75) {
-      joyGainedRaw += 1
-      rolls.push({ dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)', deltaEnergy: 0, deltaJoy: 1, deltaStress: 0 })
-    } else if (roll < 0.85) {
-      energyGained += 2
-      rolls.push({ dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)', deltaEnergy: 2, deltaJoy: 0, deltaStress: 0 })
-    } else if (roll < 0.90) {
-      joyGainedRaw += 0.5
-      rolls.push({ dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)', deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0 })
-    } else if (roll < 0.95) {
-      finalStress += 1
-      rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 })
-    } else {
-      energyGained += 6
-      rolls.push({ dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)', deltaEnergy: 6, deltaJoy: 0, deltaStress: 0 })
-    }
+    if (roll < 0.30) { finalStress += 1; rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 }) }
+    else if (roll < 0.55) { energyGained += 1; rolls.push({ dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)', deltaEnergy: 1, deltaJoy: 0, deltaStress: 0 }) }
+    else if (roll < 0.75) { joyGainedRaw += 1; rolls.push({ dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)', deltaEnergy: 0, deltaJoy: 1, deltaStress: 0 }) }
+    else if (roll < 0.85) { energyGained += 2; rolls.push({ dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)', deltaEnergy: 2, deltaJoy: 0, deltaStress: 0 }) }
+    else if (roll < 0.90) { joyGainedRaw += 0.5; rolls.push({ dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)', deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0 }) }
+    else if (roll < 0.95) { finalStress += 1; rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 }) }
+    else { energyGained += 6; rolls.push({ dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)', deltaEnergy: 6, deltaJoy: 0, deltaStress: 0 }) }
   }
 
   finalStress = Math.min(10, finalStress)
@@ -137,6 +122,26 @@ export const calcTriageProgressBonus = (remainingBabak: number, totalLifespanBab
   if (ratio > 2 / 3) return MAHIKA_TRIAGE_1ST_BONUS
   if (ratio > 1 / 3) return MAHIKA_TRIAGE_2ND_BONUS
   return MAHIKA_TRIAGE_3RD_BONUS
+}
+
+export type MahikaTriageTier = {
+  tier: 'STABIL' | 'PRIORITAS' | 'DARURAT'
+  bonusPercent: number
+  label: string
+  shortLabel: string
+  ratio: number
+}
+
+export const getMahikaTaskTriageInfo = (remainingBabak: number, totalLifespanBabak: number): MahikaTriageTier => {
+  const lifespan = totalLifespanBabak > 0 ? totalLifespanBabak : 28
+  const ratio = remainingBabak / lifespan
+  if (ratio > 2 / 3) {
+    return { tier: 'STABIL', bonusPercent: Math.round(MAHIKA_TRIAGE_1ST_BONUS * 100), label: 'Triase: Stabil (+15%)', shortLabel: 'Stabil +15%', ratio }
+  }
+  if (ratio > 1 / 3) {
+    return { tier: 'PRIORITAS', bonusPercent: Math.round(MAHIKA_TRIAGE_2ND_BONUS * 100), label: 'Triase: Prioritas (+30%)', shortLabel: 'Prioritas +30%', ratio }
+  }
+  return { tier: 'DARURAT', bonusPercent: Math.round(MAHIKA_TRIAGE_3RD_BONUS * 100), label: 'Triase: Gawat Darurat (+45%)', shortLabel: 'Darurat +45%', ratio }
 }
 
 export const calcVeniVidiViciBonus = (

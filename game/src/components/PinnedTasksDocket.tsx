@@ -1,11 +1,12 @@
 // src/components/PinnedTasksDocket.tsx - Left Desk Vertical Academic Docket (Pinned Tasks & Dossier Launcher)
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2, Bot, Cpu, Ruler } from 'lucide-react';
+import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2, Bot, Cpu, Ruler, Activity } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import type { ActiveRunState, TaskId, TaskRunState } from '../data/types';
 import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
 import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
+import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { TaskScaleBadge } from './TaskScaleBadge';
 
@@ -26,6 +27,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 }) => {
   const isRasheed = run.characterId === 'CHR-10';
   const isNindya = run.characterId === 'CHR-11';
+  const isMahika = run.characterId === 'CHR-08';
   const slotCount = isRasheed ? 2 : 3;
 
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
@@ -166,6 +168,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
           const deadlineInfo = calcTaskDeadlineInfo(task, run.cycle, run.phase);
           const driftRisk = run.aiDriftRisk ?? 0;
+          const triageInfo = isMahika ? getMahikaTaskTriageInfo(rem, task.lifespanBabak || 28) : null;
 
           return (
             <motion.div
@@ -230,6 +233,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'SIAP DIKUMPULKAN'
                       : isRasheed
                       ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
+                      : isMahika && triageInfo
+                      ? `SEDANG DIKERJAKAN (${triageInfo.shortLabel.toUpperCase()})`
                       : 'SEDANG DIKERJAKAN'}
                   </span>
                 </div>
@@ -239,6 +244,23 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <span>SLOT 1 · MEJA MANUAL</span>
                 </div>
               ) : null}
+
+              {/* Sticky Note / Penanda Halaman Triase Klinis Mahika */}
+              {isMahika && triageInfo && (
+                <div
+                  className={`absolute -top-3 right-6 z-20 px-2.5 py-0.5 rounded-t-md text-[9px] font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 transition-all ${
+                    triageInfo.tier === 'DARURAT'
+                      ? 'bg-rose-100 border-rose-600 text-rose-900 animate-pulse'
+                      : triageInfo.tier === 'PRIORITAS'
+                      ? 'bg-amber-100 border-amber-500 text-amber-900'
+                      : 'bg-emerald-100 border-emerald-500 text-emerald-900'
+                  }`}
+                  title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu saat mengerjakan tugas ini`}
+                >
+                  <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
+                  <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
+                </div>
+              )}
 
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
               {isReady && (

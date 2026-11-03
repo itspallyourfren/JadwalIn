@@ -1,9 +1,9 @@
 // src/store/useGameStore.ts - Ironman Run State Machine & Archive Store
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { APATHY_STREAK, PHASES } from '../data/constants'
+import { ABSENCE_TOLERANCE, APATHY_STREAK, PHASES } from '../data/constants'
 import type {
-  ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
+  ActionLogEntry, ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
   Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
@@ -16,7 +16,7 @@ import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 import {
   applyAcceptArrivalTask, applyCampusEventChoice, applyDropTask, applyLectureAttendance,
   applyPinTask, applySelectTask, applySubmitClutch, applySwapPinnedSlot, applyTurnInTask,
-  applyUnpinTask, sanitizePinsAndSelected,
+  applyUnpinTask, checkForcedLectureSkip, sanitizePinsAndSelected,
 } from './gameActionsHelper'
 import { createInitialRunState } from './gameInit'
 import { advanceNightTransition } from './gameNight'
@@ -214,9 +214,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           ]
         }
 
+        const forcedLectureCheck = checkForcedLectureSkip(run, get().isTutorialMode)
+        if (forcedLectureCheck.isForcedSkip) {
+          set({ currentRun: forcedLectureCheck.nextRun })
+          if (forcedLectureCheck.isGameOver) get().resolveFinalRun()
+          else get().advancePhase()
+          return
+        }
+
         const { isScheduled, course } = get().isTutorialMode
           ? { isScheduled: false, course: undefined }
           : checkLectureScheduled(run.characterId, run.cycle, run.phase)
+
         set({
           currentRun: {
             ...run,
@@ -477,7 +486,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const { nextRun, isGameOver } = applyLectureAttendance(run, attended)
         set({ currentRun: nextRun })
         if (isGameOver) get().resolveFinalRun()
-        else get().advancePhase()
+        else if (attended) get().advancePhase()
       },
 
       advancePhase: (tookSleepRest = false, skipPhase = false, didRest = false) => {

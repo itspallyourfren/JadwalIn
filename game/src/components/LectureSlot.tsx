@@ -125,7 +125,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div id="tutorial-lecture-skip" className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-rose-900 flex items-center gap-1.5 uppercase tracking-wide">
-                <AlertCircle size={16} /> Titip Absen / Bolos Kuliah
+                <AlertCircle size={16} /> Bolos Kuliah
               </span>
               <p className="text-base font-bold text-rose-950 leading-snug">
                 {absenceCount >= 1
@@ -133,7 +133,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                   : 'Toleransi bolos tersisa 1x. Tidak dapat poin pemahaman.'}
               </p>
               <p className="text-sm font-semibold text-rose-800/80">
-                Melewati sesi kuliah tanpa perubahan stat. Kuota bolos berkurang.
+                Melewati sesi kuliah tanpa perubahan stat. Kuota bolos berkurang. Waktu babak ini bebas kamu pakai untuk beraktivitas di meja!
               </p>
             </div>
 
@@ -146,7 +146,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 isSubmitting ? 'opacity-70 cursor-wait' : ''
               }`}
             >
-              <span>{isSubmitting ? 'MEMPROSES ABSEN...' : 'TITIP ABSEN / BOLOS'}</span>
+              <span>{isSubmitting ? 'MEMPROSES ABSEN...' : 'BOLOS KULIAH'}</span>
               <X size={18} />
             </motion.button>
           </div>

@@ -37,6 +37,8 @@ describe('LectureSlot Understanding Point Dynamic Display', () => {
     expect(html).toContain('+20 Poin Pemahaman pada mata kuliah ini.');
     expect(html).not.toContain('Celyn');
     expect(html).not.toContain('+25');
+    expect(html).toContain('BOLOS KULIAH');
+    expect(html).not.toContain('Titip Absen');
   });
 
   it('renders +25 for Celyn (CHR-03) without cluttering disclaimer in parentheses', () => {

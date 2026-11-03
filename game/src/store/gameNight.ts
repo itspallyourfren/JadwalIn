@@ -1,7 +1,8 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
-import { APATHY_STREAK, MAHIKA_CRITICAL_MAX_STACKS, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
+import { ABSENCE_TOLERANCE, APATHY_STREAK, MAHIKA_CRITICAL_MAX_STACKS, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
 import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
+import { checkLectureScheduled } from './gameTurn'
 
 export type NightAdvanceResult = {
   nextRun: ActiveRunState
@@ -144,11 +145,53 @@ export const advanceNightTransition = (
     specialEffects,
   }
 
+  const nightActionHistory: ActionLogEntry[] = [nightLogEntry, ...(run.actionHistory ?? [])]
+  let nextAbsenceCount = run.absenceCount ?? 0
+  let isSleepDebtLectureGameOver = false
+
+  if (isSleepDebtTriggered && nextCycle <= 16) {
+    const pagiLecture = checkLectureScheduled(run.characterId, nextCycle, 'Pagi')
+    if (pagiLecture.isScheduled) {
+      nextAbsenceCount += 1
+      const sleepDebtLog: ActionLogEntry = {
+        id: `act-${Date.now()}`,
+        cycle: nextCycle,
+        phase: 'Pagi',
+        type: 'LECTURE',
+        title: `Bolos Paksa (Sleep Debt): ${pagiLecture.course ?? 'Kuliah'}`,
+        description: `Terlambat bangun akibat Sleep Debt melewatkan kuliah Pagi (${nextAbsenceCount}/${ABSENCE_TOLERANCE} toleransi)`,
+        decisionTimeMs: 0,
+        specialEffects: [`Sleep Debt: Terlambat bangun, otomatis membolos kuliah Pagi ${pagiLecture.course ?? 'Kuliah'}`],
+      }
+      nightActionHistory.unshift(sleepDebtLog)
+      if (nextAbsenceCount > ABSENCE_TOLERANCE) {
+        isSleepDebtLectureGameOver = true
+      }
+    }
+  }
+
+  if (isSleepDebtLectureGameOver) {
+    return {
+      nextRun: {
+        ...run,
+        cycle: nextCycle,
+        phase: targetPhase,
+        absenceCount: nextAbsenceCount,
+        gameState: 'STATE_GAME_OVER',
+        finalEndingId: 'END_09',
+        actionHistory: nightActionHistory,
+      },
+      isGameOver: true,
+      isClimax: false,
+    }
+  }
+
   return {
     nextRun: {
       ...run,
       cycle: nextCycle,
       phase: targetPhase,
+      absenceCount: nextAbsenceCount,
       stats: nextStats,
       activeTasks: updatedTasks,
       pinnedTaskIds: cleanedPins,
@@ -165,7 +208,7 @@ export const advanceNightTransition = (
       adaptOutcome: null,
       fabianRestsThisCycle: 0,
       lastRestResult: run.lastRestResult,
-      actionHistory: [nightLogEntry, ...(run.actionHistory ?? [])],
+      actionHistory: nightActionHistory,
     },
     isGameOver: false,
     isClimax: false,

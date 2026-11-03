@@ -124,7 +124,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                       <div className="flex items-center gap-2 mb-2">
                         <span className="w-3 h-3 rounded-full bg-[#991B1B]" />
                         <h4 className="font-black text-lg text-[#991B1B]">
-                          Kuliah Wajib: Masuk Kelas vs Titip Absen
+                          Kuliah Wajib: Masuk Kelas vs Bolos Kuliah
                         </h4>
                       </div>
                       <ul className="space-y-2 text-sm md:text-base text-[#5C3D24] font-medium leading-relaxed">
@@ -132,10 +132,10 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                           • <strong>Jadwal Kuliah:</strong> Muncul otomatis di babak &amp; hari kuliah sesuai karaktermu.
                         </li>
                         <li>
-                          • <strong>Masuk Kelas &amp; Simak Materi:</strong> Bayar <strong>-3 Energi, -2 Joy, +1 Stres</strong> ➔ Dapat <strong>+15 Pemahaman</strong> pada matkul bersangkutan.
+                          • <strong>Masuk Kelas &amp; Simak Materi:</strong> Bayar <strong>-3 Energi, +1 Stres</strong> ➔ Dapat <strong>+20 Poin Pemahaman</strong> pada matkul bersangkutan.
                         </li>
                         <li>
-                          • <strong>Titip Absen / Bolos:</strong> Dapat <strong>+2 Joy</strong> santai di kos, <strong>TAPI toleransi bolos maks. 1x</strong> per semester!
+                          • <strong>Bolos Kuliah:</strong> Melewati sesi kelas untuk beraktivitas bebas di meja belajar, <strong>TAPI toleransi bolos maks. 1x</strong> per semester!
                         </li>
                         <li>
                           • <strong>Awas:</strong> Bolos ke-2 kali bakal langsung <strong>dikeluarkan dari kampus (Drop Out)</strong>!

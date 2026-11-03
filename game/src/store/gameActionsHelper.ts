@@ -250,6 +250,58 @@ export const applyLectureAttendance = (
   }
 }
 
+export const checkForcedLectureSkip = (
+  run: ActiveRunState,
+  isTutorial: boolean
+): { isForcedSkip: boolean; nextRun: ActiveRunState; isGameOver: boolean } => {
+  if (isTutorial) return { isForcedSkip: false, nextRun: run, isGameOver: false }
+
+  // 1. Mahika (CHR-08) in Code Blue cannot attend lectures
+  if (run.characterId === 'CHR-08' && run.isCodeBlue) {
+    const { isScheduled, course } = checkLectureScheduled(run.characterId, run.cycle, run.phase)
+    if (isScheduled) {
+      const targetCourse = course ?? 'Kuliah'
+      const nextAbsence = (run.absenceCount ?? 0) + 1
+      const logEntry: ActionLogEntry = {
+        id: `act-${Date.now()}`,
+        cycle: run.cycle,
+        phase: run.phase,
+        type: 'LECTURE',
+        title: `Bolos Paksa (Code Blue): ${targetCourse}`,
+        description: `Kondisi kritis Code Blue menghalangi kehadiran kuliah (${nextAbsence}/${ABSENCE_TOLERANCE} toleransi)`,
+        decisionTimeMs: 0,
+        specialEffects: [`Darurat Medis: Mahika kolaps (Code Blue), otomatis membolos kuliah ${targetCourse}`],
+      }
+      if (nextAbsence > ABSENCE_TOLERANCE) {
+        return {
+          isForcedSkip: true,
+          nextRun: {
+            ...run,
+            absenceCount: nextAbsence,
+            lectureActive: false,
+            gameState: 'STATE_GAME_OVER',
+            finalEndingId: 'END_09',
+            actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+          },
+          isGameOver: true,
+        }
+      }
+      return {
+        isForcedSkip: true,
+        nextRun: {
+          ...run,
+          absenceCount: nextAbsence,
+          lectureActive: false,
+          actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+        },
+        isGameOver: false,
+      }
+    }
+  }
+
+  return { isForcedSkip: false, nextRun: run, isGameOver: false }
+}
+
 export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
   if (!run.pendingTaskArrival) return run
   const arrival = run.pendingTaskArrival

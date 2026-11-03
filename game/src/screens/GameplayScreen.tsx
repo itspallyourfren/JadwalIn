@@ -314,18 +314,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       triggerFloatingNotification([{ text: `+${bonusPemahaman} Pemahaman`, type: 'gain' }, { text: '-3 Energi', type: 'loss' }, { text: '+1 Stres', type: 'stress' }]);
       setInterludeMessage(`✓ Sesi Kuliah ${currentCourse} (${currentPhase}) selesai dihadiri!`);
     } else {
-      setInterludeMessage(`Titip absen untuk sesi ${currentCourse} (${currentPhase}).`);
+      triggerFloatingNotification([{ text: '+1 Bolos Kuliah', type: 'loss' }]);
+      setInterludeMessage(`Membolos sesi ${currentCourse} (${currentPhase}). Waktu babak ini bebas kamu pakai untuk beraktivitas di meja!`);
     }
 
-    // 3. Dispatch store action to record attendance & advance phase
+    // 3. Dispatch store action to record attendance & advance phase (only if attended)
     handleLecture(attended);
 
     // 4. Interlude desk pause (450ms) before allowing next sequential modal to mount
     setTimeout(() => {
       setIsLectureTransitioning(false);
-      setTimeout(() => setInterludeMessage(null), 2200);
+      setTimeout(() => setInterludeMessage(null), 3000);
     }, 450);
-  }, [run, handleLecture]);
+  }, [run, handleLecture, triggerFloatingNotification]);
 
   // Task arrival destination & feedback handler
   const handleAcceptArrivalTask = useCallback((pinToDesk = false) => {

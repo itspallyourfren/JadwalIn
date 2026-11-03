@@ -292,6 +292,54 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                   </div>
                 </div>
 
+                {/* Tabel Referensi Khusus / Matriks Reaksi Kimia / Tarot (Jika Ada) */}
+                {briefingInfo?.specialReference && (
+                  <div className="p-4 rounded-xl bg-white border-2 border-[#D4C3A3] space-y-3 shadow-xs">
+                    <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-2.5">
+                      <div className="flex items-center gap-2">
+                        <Sparkles size={18} style={{ color: theme.primary }} />
+                        <h4 className="text-base font-black text-[#3D2614] tracking-wide">
+                          {briefingInfo.specialReference.title}
+                        </h4>
+                      </div>
+                      <span className="text-xs font-black uppercase text-[#7A583A] bg-[#FAF6EE] px-2.5 py-1 rounded border border-[#D4C3A3]">
+                        {briefingInfo.specialReference.subtitle}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                      {briefingInfo.specialReference.items.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex flex-col justify-between shadow-2xs space-y-2"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between mb-1.5 gap-2">
+                              <span className="text-sm font-black text-[#3D2614] leading-tight">
+                                {item.name}
+                              </span>
+                              {item.formula && (
+                                <span
+                                  className="text-xs font-black px-2 py-0.5 rounded text-white shrink-0 tracking-wider shadow-2xs"
+                                  style={{ backgroundColor: theme.primary }}
+                                >
+                                  {item.formula}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs text-[#166534] font-semibold bg-[#F0FDF4] p-2 rounded-lg border border-[#86EFAC] leading-relaxed">
+                              <strong className="font-black text-[#15803D]">Dampak Positif (Buff):</strong> {item.buff}
+                            </div>
+                          </div>
+                          <div className="text-xs text-[#991B1B] font-semibold bg-[#FEF2F2] p-2 rounded-lg border border-[#FECACA] leading-relaxed">
+                            <strong className="font-black text-[#B91C1C]">Risiko / Debuff:</strong> {item.debuff}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Tips Mahasiswa */}
                 <div className="p-4 rounded-xl bg-[#F0FDF4] border border-[#86EFAC] flex items-start gap-3.5 shadow-xs">
                   <Lightbulb size={22} className="text-[#15803D] shrink-0 mt-0.5" />

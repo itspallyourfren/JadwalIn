@@ -5,6 +5,7 @@ import {
   Flame,
   Sun,
   Moon,
+  Clock,
   Snowflake,
   Brain,
   Sparkles,
@@ -16,6 +17,8 @@ import {
   FlaskConical,
   type LucideIcon,
 } from 'lucide-react';
+import { soundManager } from '../components/AudioPlayer';
+import { useGameStore } from '../store/useGameStore';
 import type { ActiveRunState, ConditionState } from '../data/types';
 import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
@@ -215,6 +218,20 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   }
 
   if (characterId === 'CHR-02') {
+    if (run?.phase === 'Pagi') {
+      items.push({
+        key: 'nirmala_morning_sluggish',
+        name: 'Lesu Pagi',
+        turns: 0,
+        meta: {
+          title: 'Lesu Pagi (Nocturnal Muse)',
+          desc: 'Pasif Karakter: Di babak Pagi, pilihan kartu berkurang 1 (hanya 2 kartu) dan pemulihan energi istirahat terpotong 50%.',
+          type: 'DEBUFF' as const,
+          icon: Clock,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
     items.push({
       key: 'night_surge',
       name: 'Night Surge',

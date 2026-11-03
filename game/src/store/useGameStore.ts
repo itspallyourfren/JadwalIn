@@ -142,18 +142,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             }
             return true
           })
+        }
 
-          const currentTotal = cleanDrawPile.length + cleanDiscard.length
-          if (currentTotal < handSize && run.deck && run.deck.length > 0) {
-            const allDeck = [...run.deck]
-            const currentDeck = [...cleanDrawPile, ...cleanDiscard]
-            for (const c of allDeck) {
-              const countInCurrent = currentDeck.filter((x) => x === c).length
-              const countInDeck = allDeck.filter((x) => x === c).length
-              if (countInCurrent < countInDeck) {
-                cleanDiscard.push(c)
-                currentDeck.push(c)
-              }
+        const currentTotal = cleanDrawPile.length + cleanDiscard.length
+        if (currentTotal < handSize && run.deck && run.deck.length > 0) {
+          const allDeck = [...run.deck]
+          const currentDeck = [...cleanDrawPile, ...cleanDiscard]
+          for (const c of allDeck) {
+            const countInCurrent = currentDeck.filter((x) => x === c).length
+            const countInDeck = allDeck.filter((x) => x === c).length
+            if (countInCurrent < countInDeck) {
+              cleanDiscard.push(c)
+              currentDeck.push(c)
             }
           }
         }
@@ -399,14 +399,28 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const run = get().currentRun
         if (!run || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
-        const handSize = getHandSizeForPhase(run.characterId, run.phase)
+        const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
 
         // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
         const hadBhumiAdapt = run.characterId === 'CHR-07' && run.hand.includes('TEK_36')
 
         const cleanHand = run.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
         const cleanDraw = run.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        const cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        let cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+
+        const currentRerollTotal = cleanDraw.length + cleanDiscard.length + cleanHand.length
+        if (currentRerollTotal < handSize && run.deck && run.deck.length > 0) {
+          const allDeck = [...run.deck]
+          const currentDeck = [...cleanDraw, ...cleanDiscard, ...cleanHand]
+          for (const c of allDeck) {
+            const countInCurrent = currentDeck.filter((x) => x === c).length
+            const countInDeck = allDeck.filter((x) => x === c).length
+            if (countInCurrent < countInDeck) {
+              cleanDiscard.push(c)
+              currentDeck.push(c)
+            }
+          }
+        }
 
         let { hand, drawPile, discardPile } = rerollHand(
           cleanHand, cleanDraw, cleanDiscard, handSize, rng, run.phase

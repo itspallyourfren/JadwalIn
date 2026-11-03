@@ -165,7 +165,42 @@ describe('Empirical Verification 2: Task Pool Metadata (Prerequisites & AI Flag)
     expect(useGameStore.getState().assignRasheedDocketSlot(1, 'TSK-1001')).toBe(true)
   })
 
-  it('2.5: AI Co-Pilot turn generates ActionLogEntry in actionHistory and queues CRITICAL_CONDITION_NOTICE on crash', () => {
+  it('2.5: Rasheed Slot 2 AI task clears aiSlotTaskId when turned in via turnInTask()', () => {
+    useGameStore.getState().initRun('CHR-10', 1004)
+    const aiTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.isAiCompatible)!
+    expect(aiTask).toBeDefined()
+
+    // Assign to Slot 2
+    expect(useGameStore.getState().assignRasheedDocketSlot(2, aiTask.id)).toBe(true)
+    expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe(aiTask.id)
+
+    // Mark task as ready (100% progress)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeTasks: s.currentRun.activeTasks.map((t) => t.id === aiTask.id ? { ...t, progress: t.targetProgress } : t),
+      } : null,
+    }))
+
+    // Turn in task
+    useGameStore.getState().turnInTask(aiTask.id)
+
+    const afterRun = useGameStore.getState().currentRun!
+    const turnedInTask = afterRun.activeTasks.find((t) => t.id === aiTask.id)!
+    expect(turnedInTask.status).toBe('COMPLETED')
+
+    // Bug Fix Verified: aiSlotTaskId MUST be cleared to null
+    expect(afterRun.aiSlotTaskId).toBeNull()
+
+    // Player can assign a new task to Slot 2 without obstruction
+    const nextAiTask = afterRun.activeTasks.find((t) => t.isAiCompatible && t.status === 'ACTIVE' && t.id !== aiTask.id)
+    if (nextAiTask) {
+      expect(useGameStore.getState().assignRasheedDocketSlot(2, nextAiTask.id)).toBe(true)
+      expect(useGameStore.getState().currentRun!.aiSlotTaskId).toBe(nextAiTask.id)
+    }
+  })
+
+  it('2.6: AI Co-Pilot turn generates ActionLogEntry in actionHistory and queues CRITICAL_CONDITION_NOTICE on crash', () => {
     useGameStore.getState().initRun('CHR-10', 1004)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {

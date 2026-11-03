@@ -524,7 +524,8 @@ export const expertAssignRasheedSlot = (
   if (slot === 1) {
     const pins = taskId ? [taskId] : []
     const nextSelected = taskId ?? (run.selectedTaskId === run.pinnedTaskIds?.[0] ? null : run.selectedTaskId)
-    set({ currentRun: { ...run, pinnedTaskIds: pins, selectedTaskId: nextSelected } })
+    const nextAiSlot = run.aiSlotTaskId === taskId ? null : run.aiSlotTaskId
+    set({ currentRun: { ...run, pinnedTaskIds: pins, aiSlotTaskId: nextAiSlot, selectedTaskId: nextSelected } })
     return true
   }
 
@@ -538,7 +539,8 @@ export const expertAssignRasheedSlot = (
     const isAi = Boolean(target?.isAiCompatible || target?.name.includes('[AI]'))
     const valid = validateRasheedSlotAssignment(2, isAi)
     if (!valid.allowed) return false
-    set({ currentRun: { ...run, aiSlotTaskId: taskId } })
+    const pins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
+    set({ currentRun: { ...run, pinnedTaskIds: pins, aiSlotTaskId: taskId } })
     return true
   }
   return false

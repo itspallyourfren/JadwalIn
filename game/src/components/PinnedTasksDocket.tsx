@@ -32,19 +32,19 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
     const t = run.activeTasks.find((task) => task.id === id);
-    return t && t.status !== 'DROPPED' && t.status !== 'EXPIRED';
+    return t && t.status === 'ACTIVE';
   });
 
   // Slot tasks resolution (2 Slots for Rasheed, 3 Slots for others)
   const slotTasks: (TaskRunState | null)[] = isRasheed
     ? [
-        pinnedTaskIds[0] ? run.activeTasks.find((t) => t.id === pinnedTaskIds[0]) ?? null : null,
-        run.aiSlotTaskId ? run.activeTasks.find((t) => t.id === run.aiSlotTaskId) ?? null : null,
+        pinnedTaskIds[0] ? run.activeTasks.find((t) => t.id === pinnedTaskIds[0] && t.status === 'ACTIVE') ?? null : null,
+        run.aiSlotTaskId ? run.activeTasks.find((t) => t.id === run.aiSlotTaskId && t.status === 'ACTIVE') ?? null : null,
       ]
     : [0, 1, 2].map((slotIdx) => {
         const id = pinnedTaskIds[slotIdx];
         if (!id) return null;
-        return run.activeTasks.find((t) => t.id === id) ?? null;
+        return run.activeTasks.find((t) => t.id === id && t.status === 'ACTIVE') ?? null;
       });
 
   const activePinnedCount = slotTasks.filter(Boolean).length;

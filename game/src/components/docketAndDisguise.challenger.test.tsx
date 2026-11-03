@@ -255,6 +255,47 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
         expect(html).not.toContain('HANYA MENERIMA TUGAS BERLABEL [AI]')
       }
     })
+
+    it('EMP-DOCKET-05: Completed or turned-in tasks do not remain rendered in pinned docket slots', () => {
+      useGameStore.getState().initRun('CHR-10', 42)
+      const baseRun = useGameStore.getState().currentRun!
+
+      const completedAiTask: TaskRunState = {
+        id: 'TSK-1001',
+        name: 'Pipeline Preprocessing Dataset Citra [AI]',
+        course: 'Kecerdasan Buatan & Jaringan Saraf Tiruan',
+        scale: 'Kecil',
+        progress: 45,
+        targetProgress: 45,
+        targetUnderstanding: 25,
+        spawnCycle: 1,
+        deadlineCycle: 4,
+        deadlinePhase: 'Malam',
+        status: 'COMPLETED',
+        isAiCompatible: true,
+      }
+
+      // Even if pinnedTaskIds or aiSlotTaskId held the completed task id, PinnedTasksDocket filters status === 'ACTIVE'
+      const runWithCompletedTask: ActiveRunState = {
+        ...baseRun,
+        activeTasks: [completedAiTask],
+        pinnedTaskIds: ['TSK-1001'],
+        aiSlotTaskId: 'TSK-1001',
+      }
+
+      const rawHtml = renderToString(
+        React.createElement(PinnedTasksDocket, {
+          run: runWithCompletedTask,
+          onSelectTaskId: () => {},
+          onOpenSidebar: () => {},
+        })
+      )
+
+      // Slot 1 and Slot 2 must render empty buttons, NOT the task card
+      expect(rawHtml).toContain('+ AMBIL TUGAS MANUAL [SLOT 1]')
+      expect(rawHtml).toContain('+ TUGASKAN AI CO-PILOT [SLOT 2]')
+      expect(rawHtml).not.toContain('Pipeline Preprocessing Dataset Citra')
+    })
   })
 
   // =========================================================================

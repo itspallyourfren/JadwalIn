@@ -16,7 +16,8 @@ export const calcDecisionTimeMs = (run: ActiveRunState): number | undefined => {
 export const sanitizePinsAndSelected = (
   tasks: TaskRunState[],
   pinnedIds: TaskId[] = [],
-  selectedId: TaskId | null
+  selectedId: TaskId | null,
+  aiSlotTaskId?: TaskId | null
 ) => {
   const activeIds = new Set(tasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
   const cleanedPins = pinnedIds.filter((id) => activeIds.has(id))
@@ -24,7 +25,8 @@ export const sanitizePinsAndSelected = (
   if (cleanedSelected && !activeIds.has(cleanedSelected)) {
     cleanedSelected = cleanedPins[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
   }
-  return { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected }
+  const cleanedAiSlot = aiSlotTaskId && activeIds.has(aiSlotTaskId) ? aiSlotTaskId : null
+  return { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot }
 }
 
 export const applySelectTask = (run: ActiveRunState, id: TaskId | null): ActiveRunState => {
@@ -87,9 +89,10 @@ export const applyPinTask = (
 
 export const applyUnpinTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
   const remainingPins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
+  const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   const nextSelectedId =
     run.selectedTaskId === taskId ? (remainingPins.length > 0 ? remainingPins[0] : null) : run.selectedTaskId
-  return { ...run, pinnedTaskIds: remainingPins, selectedTaskId: nextSelectedId }
+  return { ...run, pinnedTaskIds: remainingPins, aiSlotTaskId: nextAiSlotTaskId, selectedTaskId: nextSelectedId }
 }
 
 export const applySwapPinnedSlot = (
@@ -293,6 +296,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   })
 
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
+  const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   let nextSelectedId = run.selectedTaskId
   if (run.selectedTaskId === taskId) {
     nextSelectedId = nextPinned[0] ?? tasks.find((t) => t.status === 'ACTIVE')?.id ?? null
@@ -336,6 +340,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     ...run,
     activeTasks: tasks,
     pinnedTaskIds: nextPinned,
+    aiSlotTaskId: nextAiSlotTaskId,
     selectedTaskId: nextSelectedId,
     scaleLockActive: run.characterId === 'CHR-11' ? isNindyaScaleLocked(tasks) : run.scaleLockActive,
     isClutchSubmitted: run.isClutchSubmitted,
@@ -380,6 +385,7 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     activeTasks: tasks,
     isClutchSubmitted: true,
     pinnedTaskIds: (run.pinnedTaskIds ?? []).filter((id) => id !== taTask.id),
+    aiSlotTaskId: run.aiSlotTaskId === taTask.id ? null : (run.aiSlotTaskId ?? null),
     selectedTaskId: run.selectedTaskId === taTask.id ? null : run.selectedTaskId,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],

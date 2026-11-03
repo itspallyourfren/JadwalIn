@@ -497,8 +497,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(
             run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
-          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected } = sanitizePinsAndSelected(
-            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId
+          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
+            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
           let chapterStoryId: string | null = null
@@ -539,6 +539,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             currentRun: {
               ...nextRun,
               pinnedTaskIds: cleanedPins,
+              aiSlotTaskId: cleanedAiSlot,
               selectedTaskId: cleanedSelected,
               cycle: nextRun.cycle,
               activeConditions: expNight.conditions,
@@ -583,8 +584,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const nextRerolls = expTurn.rerolls
           const nextDevilStacks = expTurn.devilStacks
 
-          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected } = sanitizePinsAndSelected(
-            currentTasks, run.pinnedTaskIds, run.selectedTaskId
+          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
+            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId
           )
 
           // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)
@@ -592,7 +593,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             set({
               currentRun: {
                 ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
-                pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
                 burnoutStreak, codeBluePhasesCount: expTurn.codeBluePhasesCount,
                 gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07',
               },
@@ -606,7 +607,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             set({
               currentRun: {
                 ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
-                pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
                 burnoutStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07',
               },
             })
@@ -618,7 +619,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             set({
               currentRun: {
                 ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
-                pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
                 apathyStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_08',
               },
             })
@@ -629,7 +630,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           set({
             currentRun: {
               ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
-              pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+              pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
               actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
               isSudokuDebugOpen: nextIsCrash,

@@ -166,6 +166,14 @@ flowchart TD
   - Memastikan seluruh file modular: `DeckViewerModal.tsx` (< 350 baris), `TechniqueCatalogView.tsx` (< 280 baris), `RestCatalogView.tsx` (< 280 baris), dan `CampusEventCatalogView.tsx` (< 350 baris) jauh di bawah batas *hard ceiling* 750 baris.
   - Zero regression: `npx tsc --noEmit` bersih dan seluruh unit test engine Vitest (571 test) tetap lulus.
 
+### Paket 16: Narrative Expansion 6 Karakter Expert (240 Adegan Multi-Varian)
+
+- **16.1 Arsitektur Data & Matriks Naratif:** Penyusunan spesifikasi resmi di `docs/SPEC_NARRATIVE_EXPANSION_EXPERT_CHARACTERS.md` mencakup skema `StoryDialogueLine`, konvensi ID `Story_Id` (`STR_PRO_xx_A/B`, `STR_CHx_xx_KOND_A/B`, `STR_END_xx_EPI_CHRxx_A/B`), dan pemetaan relasi antar-karakter.
+- **16.2 Drafting Batch 1 (Prologue & 3 Chapter Transitions):** Penulisan naskah dialog Prologue (2 varian) dan Chapter Transitions (3 Chapter × 3 Kondisi `Produktif`/`Stabil`/`Kewalahan` × 2 Varian = 18 adegan) untuk CHR-07 s.d. CHR-12 (total 120 adegan).
+- **16.3 Drafting Batch 2 (Ending Epilogues END_01 s.d. END_10):** Penulisan naskah dialog epilog untuk seluruh 10 Ending kanonik game × 2 varian dialog personal untuk CHR-07 s.d. CHR-12 (total 120 adegan).
+- **16.4 Sinkronisasi Database & Pipeline Ekstraksi:** Pembaruan file CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master workbook `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online, dan ekstraksi otomatis ke runtime JSON `game/src/data/storyDialogue.json`.
+- **16.5 Engine Verification & Vitest Testing:** Penambahan unit test di `game/src/engine/story.test.ts` untuk memverifikasi seluruh 240 Story_Id ter-resolve secara deterministik oleh RNG tanpa fallback kosong.
+
 ### Paket 5: Quality Gate & Verification
 
 - `npx tsc --noEmit` bersih tanpa kompromi.

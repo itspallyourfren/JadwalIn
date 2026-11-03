@@ -164,6 +164,14 @@
 - [x] 17.6 Integrasi Modal Kartu: Sambungkan `TechniqueCatalogView`, `RestCatalogView`, dan `CampusEventCatalogView` ke `DeckViewerModal.tsx`, pastikan akses mulus dari in-game (shortcut 'D' & dock KARTU) dan dari Main Menu.
 - [x] 17.7 Quality Gate & Verification: Audit baris kode (< 750 baris per file), uji strict TypeScript (`npx tsc --noEmit`), jalankan unit test engine (`npm test` 585 tests pass), dan verifikasi tampilan UI anime notebook di browser.
 
+## [Fase 18: Narrative Expansion 6 Karakter Expert (240 Adegan Multi-Varian)]
+
+- [x] 18.1 Desain Arsitektur Sistem Naratif & Matriks Cerita: Buat `docs/SPEC_NARRATIVE_EXPANSION_EXPERT_CHARACTERS.md` memuat skema database, konvensi ID `Story_Id`, dan pemetaan 240 adegan (Prologue A/B, Transisi Ch 1-3 kondisi Produktif/Stabil/Kewalahan A/B, Epilog END_01 s.d. END_10 A/B).
+- [ ] 18.2 Penulisan Dialog Batch 1 (Prologue & Transisi Chapter CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog Prologue A/B dan Transisi Chapter A/B (Produktif, Stabil, Kewalahan) untuk Bhumi, Mahika, Rendra, Rasheed, Nindya, Pia.
+- [ ] 18.3 Penulisan Dialog Batch 2 (Ending Epilogues END_01 s.d. END_10 CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog epilog kelulusan dan kegagalan personal masing-masing karakter dengan 2 varian dialog (A dan B).
+- [ ] 18.4 Sinkronisasi Database Master: Update CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master Excel `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online, dan ekstraksi runtime `game/src/data/storyDialogue.json`.
+- [ ] 18.5 Engine Regression & Quality Gate: Jalankan `story.test.ts` untuk memverifikasi resolusi deterministik RNG pada semua adegan baru, `tsc -b`, dan audit batasan arsitektur.
+
 
 
 

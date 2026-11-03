@@ -235,10 +235,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
             </button>
             <div className="h-6 w-0.5 bg-[#D4C3A3]" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase">PG-02</span>
-                <h2 className="text-xl font-black text-[#3D2614] tracking-wide">PILIH KARAKTER MAHASISWA</h2>
-              </div>
+              <h2 className="text-xl font-black text-[#3D2614] tracking-wide">PILIH KARAKTER MAHASISWA</h2>
               <span className="text-xs text-[#7A583A] font-bold tracking-wider">
                 {lockedCharId
                   ? `Sesi Pelatihan Kelompok ${activeSession?.groupCode} · Karakter Terkunci: ${lockedCharName}`

@@ -1,7 +1,7 @@
 // src/components/StoryDialoguePlayer.tsx - Production-Grade Visual Novel Narrative Player
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle2, Play, Pause, SkipForward } from 'lucide-react'
+import { CheckCircle2, Play, Pause, SkipForward, Sliders, BookOpen, X } from 'lucide-react'
 import { CrystalBackdrop } from './CrystalBackdrop'
 import { soundManager } from './AudioPlayer'
 import {
@@ -9,6 +9,7 @@ import {
   getEndingAsset,
   getCharacterExpressionAsset,
   getNpcAsset,
+  getPlayableCharacterIdFromName,
 } from '../data/assetMap'
 import { getStorySceneLines } from '../engine/story'
 import { useSettingsStore } from '../store/useSettingsStore'
@@ -41,8 +42,22 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [displayedText, setDisplayedText] = useState<string>('')
   const [isTyping, setIsTyping] = useState<boolean>(false)
   const [isAutoPlay, setIsAutoPlay] = useState<boolean>(false)
-  const isStoryEnabled = useSettingsStore((s) => s.isStoryEnabled)
-  const setStoryEnabled = useSettingsStore((s) => s.setStoryEnabled)
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false)
+  const [isLogOpen, setIsLogOpen] = useState<boolean>(false)
+
+  const {
+    isStoryEnabled,
+    setStoryEnabled,
+    textSpeed,
+    setTextSpeed,
+    autoPlaySpeed,
+    setAutoPlaySpeed,
+    bgmVolume,
+    setBgmVolume,
+    sfxVolume,
+    setSfxVolume,
+  } = useSettingsStore()
+
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null)
   const hasCompletedRef = useRef<boolean>(false)
 
@@ -59,10 +74,28 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa')
 
   useEffect(() => {
-    if (currentLine && (currentLine.Posisi_Sprite === 'Kiri' || currentLine.Nama_Pembicara === charData.name)) {
+    if (currentLine && (currentLine.Nama_Pembicara === charData.name || currentLine.Posisi_Sprite === 'Kiri')) {
       if (currentLine.Ekspresi_Sprite) {
         setLastProtagonistExpression(currentLine.Ekspresi_Sprite as StorySpriteExpression)
       }
+    }
+  }, [currentLine, charData.name])
+
+  // Track interlocutors' latest active spoken expressions (keyed by speaker name)
+  const [interlocutorExpressions, setInterlocutorExpressions] = useState<Record<string, StorySpriteExpression>>({})
+
+  useEffect(() => {
+    if (!currentLine) return
+    const isInterlocutor =
+      currentLine.Nama_Pembicara !== 'Narator' &&
+      currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
+      currentLine.Nama_Pembicara !== charData.name
+
+    if (isInterlocutor && currentLine.Ekspresi_Sprite) {
+      setInterlocutorExpressions((prev) => ({
+        ...prev,
+        [currentLine.Nama_Pembicara]: currentLine.Ekspresi_Sprite as StorySpriteExpression,
+      }))
     }
   }, [currentLine, charData.name])
 
@@ -80,7 +113,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return () => clearTypewriter()
   }, [clearTypewriter])
 
-  // Typewriter animation
+  // Typewriter animation with configurable textSpeed
   useEffect(() => {
     clearTypewriter()
     if (!currentLine) {
@@ -90,6 +123,14 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
 
     const fullText = currentLine.Teks_Dialog
+    const speedMs = textSpeed === 'Instan' ? 0 : textSpeed === 'Cepat' ? 8 : 18
+
+    if (speedMs === 0) {
+      setDisplayedText(fullText)
+      setIsTyping(false)
+      return
+    }
+
     setDisplayedText('')
     setIsTyping(true)
 
@@ -101,10 +142,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
         clearTypewriter()
         setIsTyping(false)
       }
-    }, 18)
+    }, speedMs)
 
     return () => clearTypewriter()
-  }, [currentLine, clearTypewriter])
+  }, [currentLine, clearTypewriter, textSpeed])
 
   // Safety auto-skip jika scene tidak memiliki baris dialog
   useEffect(() => {
@@ -138,14 +179,15 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
   }, [isTyping, currentLine, dialogueIndex, sceneLines.length, clearTypewriter, onComplete])
 
-  // Auto-Play timer
+  // Auto-Play timer with configurable autoPlaySpeed
   useEffect(() => {
-    if (!isAutoPlay || isTyping || !currentLine || hasCompletedRef.current) return
+    if (!isAutoPlay || isTyping || !currentLine || hasCompletedRef.current || isSettingsOpen || isLogOpen) return
+    const delayMs = autoPlaySpeed === 'Cepat' ? 1500 : autoPlaySpeed === 'Santai' ? 3800 : 2500
     const timer = setTimeout(() => {
       handleNextDialogue()
-    }, 2800)
+    }, delayMs)
     return () => clearTimeout(timer)
-  }, [isAutoPlay, isTyping, currentLine, handleNextDialogue])
+  }, [isAutoPlay, isTyping, currentLine, handleNextDialogue, autoPlaySpeed, isSettingsOpen, isLogOpen])
 
   // Skip scene handler
   const handleSkip = useCallback(() => {
@@ -160,20 +202,40 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
   }, [clearTypewriter, onSkipScene, onComplete])
 
-  // Keyboard navigation: Space/Enter = next, Esc = skip
+  // Keyboard navigation: Space/Enter = next, Esc = skip or close modal, L = Log, P = Pengaturan
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Space' || e.code === 'Enter') {
+      if (e.code === 'Escape') {
         e.preventDefault()
-        handleNextDialogue()
-      } else if (e.code === 'Escape') {
-        e.preventDefault()
+        if (isSettingsOpen) {
+          setIsSettingsOpen(false)
+          return
+        }
+        if (isLogOpen) {
+          setIsLogOpen(false)
+          return
+        }
         handleSkip()
+      } else if (e.code === 'KeyL') {
+        e.preventDefault()
+        if (!isSettingsOpen) {
+          setIsLogOpen((prev) => !prev)
+        }
+      } else if (e.code === 'KeyP') {
+        e.preventDefault()
+        if (!isLogOpen) {
+          setIsSettingsOpen((prev) => !prev)
+        }
+      } else if (e.code === 'Space' || e.code === 'Enter') {
+        if (!isSettingsOpen && !isLogOpen) {
+          e.preventDefault()
+          handleNextDialogue()
+        }
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [handleNextDialogue, handleSkip])
+  }, [handleNextDialogue, handleSkip, isSettingsOpen, isLogOpen])
 
   // Toggle fast skip preference via Settings Store
   const handleToggleFastSkip = (skipChecked: boolean) => {
@@ -188,36 +250,39 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }
 
   // Interlocutor detection (tracks active or latest right-side speaker in multi-NPC scenes)
-  const interlocutorName = useMemo(() => {
-    const isRightLine = (line: StoryDialogueLine) =>
-      line.Posisi_Sprite === 'Kanan' ||
-      (line.Nama_Pembicara !== 'Narator' &&
-        line.Nama_Pembicara !== 'Narasi Penutup' &&
-        line.Nama_Pembicara !== charData.name)
-
-    if (currentLine && isRightLine(currentLine)) {
-      return currentLine.Nama_Pembicara
-    }
-    for (let i = dialogueIndex - 1; i >= 0; i--) {
-      if (sceneLines[i] && isRightLine(sceneLines[i])) {
-        return sceneLines[i].Nama_Pembicara
-      }
-    }
-    const firstRightLine = sceneLines.find(isRightLine)
-    return firstRightLine?.Nama_Pembicara ?? 'Lawan Bicara'
-  }, [currentLine, dialogueIndex, sceneLines, charData.name])
-
-  const sceneContextText = useMemo(() => {
-    return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
-  }, [sceneLines])
-
   const hasNpcInScene = useMemo(() => {
     return sceneLines.some(
       (line) =>
-        line.Posisi_Sprite === 'Kanan' ||
-        (line.Nama_Pembicara !== 'Narator' &&
-          line.Nama_Pembicara !== 'Narasi Penutup' &&
-          line.Nama_Pembicara !== charData.name)
+        line.Nama_Pembicara !== 'Narator' &&
+        line.Nama_Pembicara !== 'Narasi Penutup' &&
+        line.Nama_Pembicara !== charData.name
+    )
+  }, [sceneLines, charData.name])
+
+  const interlocutorName = useMemo(() => {
+    const isNpcLine = (line: StoryDialogueLine) =>
+      line.Nama_Pembicara !== 'Narator' &&
+      line.Nama_Pembicara !== 'Narasi Penutup' &&
+      line.Nama_Pembicara !== charData.name
+
+    if (currentLine && isNpcLine(currentLine)) {
+      return currentLine.Nama_Pembicara
+    }
+    for (let i = dialogueIndex - 1; i >= 0; i--) {
+      if (sceneLines[i] && isNpcLine(sceneLines[i])) {
+        return sceneLines[i].Nama_Pembicara
+      }
+    }
+    const firstNpcLine = sceneLines.find(isNpcLine)
+    return firstNpcLine?.Nama_Pembicara ?? 'Lawan Bicara'
+  }, [currentLine, dialogueIndex, sceneLines, charData.name])
+
+  const hasProtagonistInScene = useMemo(() => {
+    return sceneLines.some(
+      (line) =>
+        line.Nama_Pembicara === charData.name ||
+        line.Posisi_Sprite === 'Kiri' ||
+        (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== 'Narasi Penutup')
     )
   }, [sceneLines, charData.name])
 
@@ -225,8 +290,13 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     currentLine?.Nama_Pembicara === 'Narator' ||
     currentLine?.Nama_Pembicara === 'Narasi Penutup' ||
     currentLine?.Posisi_Sprite === 'None'
-  const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name
-  const isSpeakerRight = currentLine?.Posisi_Sprite === 'Kanan' || (currentLine && !isNarrator && !isSpeakerLeft)
+
+  const isSpeakerLeft = !isNarrator && currentLine?.Nama_Pembicara === charData.name
+  const isSpeakerRight = !isNarrator && hasNpcInScene && currentLine?.Nama_Pembicara !== charData.name
+
+  const sceneContextText = useMemo(() => {
+    return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
+  }, [sceneLines])
 
   // Dynamic Background
   const sceneBackground = useMemo(() => {
@@ -242,27 +312,70 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }, [currentLine, charAsset.bg])
 
   const characterExpressionSrc = getCharacterExpressionAsset(characterId, lastProtagonistExpression)
-  const npcAssetSrc = getNpcAsset(interlocutorName, sceneContextText)
+  const interlocutorCharId = getPlayableCharacterIdFromName(interlocutorName)
+  const activeInterlocutorExpression = interlocutorExpressions[interlocutorName] ?? 'Biasa'
+  const rightSpriteSrc = interlocutorCharId
+    ? getCharacterExpressionAsset(interlocutorCharId, activeInterlocutorExpression)
+    : getNpcAsset(interlocutorName, sceneContextText)
+
+  // Lightweight visual effects & atmosphere mood
+  const currentExpressionLower = currentLine?.Ekspresi_Sprite?.toLowerCase() ?? ''
+  const isHighTension =
+    currentLine?.Kondisi_Pemicu === 'Kewalahan' ||
+    ['panik', 'marah', 'menangis', 'tertekan', 'terpukul', 'code_blue'].includes(currentExpressionLower)
+  const isCodeBlue = currentExpressionLower === 'code_blue'
+  const isWarmMood =
+    currentLine?.Kondisi_Pemicu === 'Santai' ||
+    ['hangat', 'senang', 'bangga'].includes(currentExpressionLower)
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
       {/* 1. Latar Belakang Kristal / Suasana */}
       <CrystalBackdrop src={sceneBackground} />
 
-      {/* 2. Top Bar Minimalis (Auto, Lewati [Esc], dan Fast Skip Checkbox) */}
-      <div className="absolute top-4 right-6 z-50 flex items-center gap-3 pointer-events-auto">
-        {allowFastSkipPreference && (
-          <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/90 border border-[#D4C3A3] text-[11px] font-bold text-[#5C3D28] cursor-pointer hover:bg-[#FAF6EE] shadow-sm">
-            <input
-              type="checkbox"
-              checked={!isStoryEnabled}
-              onChange={(e) => handleToggleFastSkip(e.target.checked)}
-              className="w-3.5 h-3.5 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
-            />
-            <span>Lewati Otomatis</span>
-          </label>
-        )}
+      {/* 1b. Dynamic Ambient Mood Tint (Lightweight pure CSS overlay) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-15 transition-all duration-700 ${
+          isCodeBlue
+            ? 'bg-cyan-950/20 shadow-[inset_0_0_140px_rgba(6,182,212,0.25)]'
+            : isHighTension
+            ? 'bg-rose-950/15 shadow-[inset_0_0_140px_rgba(190,18,60,0.22)]'
+            : isWarmMood
+            ? 'bg-amber-950/10 shadow-[inset_0_0_120px_rgba(245,158,11,0.12)]'
+            : 'bg-transparent'
+        }`}
+      />
 
+      {/* 2. Top Bar Visual Novel (Log, Pengaturan, Auto, Lewati [Esc]) */}
+      <div className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto">
+        {/* Tombol Log Riwayat Dialog */}
+        <button
+          onClick={() => {
+            soundManager.playSfx('click')
+            setIsLogOpen(true)
+          }}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/95 hover:bg-[#FAF6EE] text-[#5C3D28] border border-[#D4C3A3] font-black text-xs uppercase tracking-wider shadow-sm cursor-pointer transition-all active:scale-95"
+          title="Buka Catatan Riwayat Dialog [L]"
+        >
+          <BookOpen size={12} />
+          <span>Log</span>
+        </button>
+
+        {/* Tombol Pengaturan Cerita Visual Novel */}
+        <button
+          onClick={() => {
+            soundManager.playSfx('click')
+            setIsSettingsOpen(true)
+          }}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/95 hover:bg-[#FAF6EE] text-[#5C3D28] border border-[#D4C3A3] font-black text-xs uppercase tracking-wider shadow-sm cursor-pointer transition-all active:scale-95"
+          title="Pengaturan Teks & Audio [P]"
+        >
+          <Sliders size={12} />
+          <span>Pengaturan</span>
+        </button>
+
+        {/* Tombol Auto-Play */}
         <button
           onClick={() => {
             soundManager.playSfx('click')
@@ -278,6 +391,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           <span>{isAutoPlay ? 'Auto ON' : 'Auto'}</span>
         </button>
 
+        {/* Tombol Lewati */}
         <button
           onClick={handleSkip}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/95 hover:bg-[#FAF6EE] text-[#5C3D28] border-2 border-[#D4C3A3] font-black text-xs uppercase tracking-wider shadow-sm cursor-pointer transition-all active:scale-95"
@@ -299,7 +413,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             !hasNpcInScene ? 'w-[780px]' : 'w-[680px]'
           }`}
         >
-          {!isNarrator && (
+          {hasProtagonistInScene && (
             <div className="relative w-full h-full flex items-end justify-center">
               <AnimatePresence mode="sync">
                 <motion.img
@@ -309,9 +423,13 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{
                     opacity: 1,
-                    filter: isSpeakerLeft ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
-                    scale: isSpeakerLeft ? 1.025 : 0.975,
-                    y: isSpeakerLeft ? 0 : 14,
+                    filter: isSpeakerLeft
+                      ? 'brightness(1) contrast(1)'
+                      : isNarrator
+                      ? 'brightness(0.7) contrast(0.95)'
+                      : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerLeft ? 1.025 : isNarrator ? 1.0 : 0.975,
+                    y: isSpeakerLeft ? 0 : isNarrator ? 8 : 14,
                   }}
                   exit={{ opacity: 0 }}
                   transition={SPRITE_TRANSITION}
@@ -323,27 +441,31 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
         </div>
 
         {/* Karakter NPC / Lawan Bicara (Kanan) */}
-        {hasNpcInScene && !isNarrator && (
+        {hasNpcInScene && (
           <div className="relative w-[680px] h-[1020px] flex items-end justify-center">
-            <motion.div
-              key={`sprite-right-npc-${interlocutorName}-${npcAssetSrc}`}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{
-                opacity: 1,
-                filter: isSpeakerRight ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
-                scale: isSpeakerRight ? 1.025 : 0.975,
-                y: isSpeakerRight ? 0 : 14,
-              }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={SPRITE_TRANSITION}
-              className="relative h-full w-full flex flex-col items-center justify-end overflow-hidden will-change-transform"
-            >
-              <img
-                src={npcAssetSrc}
-                alt={interlocutorName}
-                className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1] will-change-transform"
-              />
-            </motion.div>
+            <div className="relative w-full h-full flex items-end justify-center">
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={`sprite-right-${interlocutorName}-${activeInterlocutorExpression}-${rightSpriteSrc}`}
+                  src={rightSpriteSrc}
+                  alt={`${interlocutorName} - ${activeInterlocutorExpression}`}
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: 1,
+                    filter: isSpeakerRight
+                      ? 'brightness(1) contrast(1)'
+                      : isNarrator
+                      ? 'brightness(0.7) contrast(0.95)'
+                      : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerRight ? 1.025 : isNarrator ? 1.0 : 0.975,
+                    y: isSpeakerRight ? 0 : isNarrator ? 8 : 14,
+                  }}
+                  exit={{ opacity: 0 }}
+                  transition={SPRITE_TRANSITION}
+                  className="absolute bottom-0 h-full w-auto object-contain origin-bottom drop-shadow-[0_16px_28px_rgba(20,10,5,0.65)] scale-x-[-1] will-change-transform"
+                />
+              </AnimatePresence>
+            </div>
           </div>
         )}
       </div>
@@ -359,7 +481,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
       {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, di Atas Meja Belajar) */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-4">
-        <div
+        <motion.div
+          key={`dialogue-box-${dialogueIndex}`}
+          animate={isHighTension ? { x: [0, -3, 3, -2, 2, 0] } : { x: 0 }}
+          transition={{ duration: 0.22, ease: 'easeInOut' }}
           onClick={handleNextDialogue}
           className="relative w-full rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl cursor-pointer hover:border-[#3D2614] transition-all select-none"
         >
@@ -393,7 +518,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               Klik / Spasi untuk Lanjut ▼
             </span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* 6. Feedback Toast */}
@@ -408,6 +533,213 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             <CheckCircle2 size={16} className="text-[#D4AF37]" />
             <span>{feedbackToast}</span>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 7. Modal Pengaturan Visual Novel */}
+      <AnimatePresence>
+        {isSettingsOpen && (
+          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-lg rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl flex flex-col gap-4 text-[#3D2614]"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3]">
+                <div className="flex items-center gap-2">
+                  <Sliders size={18} className="text-[#8C6D53]" />
+                  <h3 className="text-base font-black uppercase tracking-wide">Pengaturan Cerita Visual Novel</h3>
+                </div>
+                <button
+                  onClick={() => setIsSettingsOpen(false)}
+                  className="p-1 rounded-lg hover:bg-[#EADBCE] text-[#5C3D28] cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Opsi 1: Kecepatan Teks */}
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">Kecepatan Teks Dialog</span>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['Normal', 'Cepat', 'Instan'] as const).map((spd) => (
+                    <button
+                      key={spd}
+                      onClick={() => {
+                        setTextSpeed(spd)
+                        soundManager.playSfx('click')
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                        textSpeed === spd
+                          ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614] shadow-sm'
+                          : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
+                      }`}
+                    >
+                      {spd === 'Normal' ? 'Normal (18ms)' : spd === 'Cepat' ? 'Cepat (8ms)' : 'Instan (0ms)'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Opsi 2: Jeda Lanjut Otomatis (Auto-Play) */}
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">Jeda Lanjut Otomatis (Auto-Play)</span>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['Santai', 'Normal', 'Cepat'] as const).map((spd) => (
+                    <button
+                      key={spd}
+                      onClick={() => {
+                        setAutoPlaySpeed(spd)
+                        soundManager.playSfx('click')
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                        autoPlaySpeed === spd
+                          ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614] shadow-sm'
+                          : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
+                      }`}
+                    >
+                      {spd === 'Santai' ? 'Santai (3.8s)' : spd === 'Normal' ? 'Normal (2.5s)' : 'Cepat (1.5s)'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Opsi 3: Volume Musik BGM & SFX */}
+              <div className="flex flex-col gap-2.5 pt-1">
+                <div className="flex flex-col gap-1">
+                  <div className="flex justify-between text-xs font-black text-[#5C3D28]">
+                    <span>Volume Musik Kampus (BGM)</span>
+                    <span>{Math.round(bgmVolume * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={bgmVolume}
+                    onChange={(e) => {
+                      setBgmVolume(parseFloat(e.target.value))
+                      soundManager.playVolumeFeedback()
+                    }}
+                    className="w-full h-2 bg-[#D4C3A3] rounded-lg accent-[#3D2614] cursor-pointer"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <div className="flex justify-between text-xs font-black text-[#5C3D28]">
+                    <span>Volume Efek Suara (SFX)</span>
+                    <span>{Math.round(sfxVolume * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value={sfxVolume}
+                    onChange={(e) => {
+                      setSfxVolume(parseFloat(e.target.value))
+                      soundManager.playVolumeFeedback()
+                    }}
+                    className="w-full h-2 bg-[#D4C3A3] rounded-lg accent-[#3D2614] cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* Opsi 4: Lewati Otomatis Cerita */}
+              {allowFastSkipPreference && (
+                <div className="pt-2 border-t border-[#D4C3A3]">
+                  <label className="flex items-center gap-2.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={!isStoryEnabled}
+                      onChange={(e) => handleToggleFastSkip(e.target.checked)}
+                      className="w-4 h-4 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
+                    />
+                    <div className="flex flex-col">
+                      <span className="text-xs font-black text-[#3D2614]">Lewati Otomatis Cerita ke Depan</span>
+                      <span className="text-[10px] text-[#7A583A]">Langsung masuk babak bermain tanpa membuka jendela cerita.</span>
+                    </div>
+                  </label>
+                </div>
+              )}
+
+              {/* Tombol Tutup */}
+              <div className="flex justify-end pt-2 border-t border-[#D4C3A3]">
+                <button
+                  onClick={() => setIsSettingsOpen(false)}
+                  className="px-5 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider hover:bg-[#5C3D28] cursor-pointer active:scale-95 transition-all shadow-sm"
+                >
+                  Selesai
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* 8. Modal Log Riwayat Dialog */}
+      <AnimatePresence>
+        {isLogOpen && (
+          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-2xl max-h-[80vh] rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl flex flex-col gap-4 text-[#3D2614]"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3]">
+                <div className="flex items-center gap-2">
+                  <BookOpen size={18} className="text-[#8C6D53]" />
+                  <h3 className="text-base font-black uppercase tracking-wide">Riwayat Dialog (Log Cerita)</h3>
+                </div>
+                <button
+                  onClick={() => setIsLogOpen(false)}
+                  className="p-1 rounded-lg hover:bg-[#EADBCE] text-[#5C3D28] cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Daftar Percakapan yang Telah Lewat */}
+              <div className="flex-1 overflow-y-auto pr-2 flex flex-col gap-2.5 min-h-[200px] max-h-[480px]">
+                {sceneLines.slice(0, dialogueIndex + 1).map((line, idx) => (
+                  <div
+                    key={`log-line-${idx}`}
+                    className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex flex-col gap-1"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wide">
+                        {line.Nama_Pembicara}
+                      </span>
+                      {line.Ekspresi_Sprite && line.Ekspresi_Sprite !== 'Biasa' && (
+                        <span className="text-[10px] font-bold text-[#7A583A] uppercase tracking-wider">
+                          ({line.Ekspresi_Sprite})
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm font-bold text-[#3D2614] leading-relaxed">
+                      {line.Teks_Dialog}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tombol Tutup */}
+              <div className="flex justify-end pt-2 border-t border-[#D4C3A3]">
+                <button
+                  onClick={() => setIsLogOpen(false)}
+                  className="px-5 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider hover:bg-[#5C3D28] cursor-pointer active:scale-95 transition-all shadow-sm"
+                >
+                  Tutup [Esc]
+                </button>
+              </div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </div>

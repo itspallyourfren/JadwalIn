@@ -1,7 +1,36 @@
 // src/engine/deck.ts - Deterministic Deck Cycle & Card Mechanics
 import { DRAFT_OPTION_COUNT, HAND_SIZE, STARTER_DECK_SIZE } from '../data/constants'
 import teknikJson from '../data/teknik.json'
-import type { CharacterId, Phase, Rarity, TechniqueData, TechniqueId } from '../data/types'
+import type { CardTier, CharacterId, Phase, Rarity, TechniqueData, TechniqueId } from '../data/types'
+
+export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
+  Tinggi: 'Biasa',
+  Sedang: 'Langka',
+  Rendah: 'Epik',
+  'Sangat Rendah': 'Paripurna',
+} as const
+
+export const getCardTier = (rarity: Rarity | string): CardTier => {
+  return CARD_TIER_MAP[rarity as Rarity] ?? 'Biasa'
+}
+
+export const getCardTierBadgeStyle = (tierOrRarity: string): string => {
+  switch (tierOrRarity) {
+    case 'Paripurna':
+    case 'Sangat Rendah':
+      return 'border-amber-400 bg-amber-100 text-amber-900 shadow-xs font-black'
+    case 'Epik':
+    case 'Rendah':
+      return 'border-purple-300 bg-purple-100 text-purple-900 font-bold'
+    case 'Langka':
+    case 'Sedang':
+      return 'border-blue-300 bg-blue-100 text-blue-900 font-bold'
+    case 'Biasa':
+    case 'Tinggi':
+    default:
+      return 'border-stone-300 bg-stone-100 text-stone-800 font-semibold'
+  }
+}
 
 export const getTechniqueRarityWeights = (chapter: number = 1): Record<Rarity, number> => {
   const chapterBoost = Math.max(0, Math.min(2, chapter - 1))
@@ -15,19 +44,30 @@ export const getTechniqueRarityWeights = (chapter: number = 1): Record<Rarity, n
 
 export const TECHNIQUE_RARITY_WEIGHTS: Record<Rarity, number> = getTechniqueRarityWeights(1)
 
+export const EXCLUSIVE_TECHNIQUE_IDS: readonly TechniqueId[] = [
+  'TEK_23',
+  'TEK_24',
+  'TEK_36',
+  'TEK_37',
+  'TEK_38',
+] as const
+
 export const generateStarterDeck = (
   characterId: CharacterId,
   rng: () => number,
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
-  const pool = allCards.filter((t) => t.id !== 'TEK_23' && t.id !== 'TEK_24')
+  const pool = allCards.filter(
+    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+  )
 
   const chosen: TechniqueId[] = []
   const remaining = [...pool]
   const weights = getTechniqueRarityWeights(1)
+  const targetCount = characterId === 'CHR-09' ? 5 : count
 
-  while (chosen.length < count && remaining.length > 0) {
+  while (chosen.length < targetCount && remaining.length > 0) {
     const totalWeight = remaining.reduce(
       (sum, card) => sum + (weights[card.rarity] ?? 10),
       0
@@ -53,6 +93,11 @@ export const generateStarterDeck = (
     return [...chosen, 'TEK_23']
   }
 
+  // Rendra (CHR-09) gets 5 common starter cards + exclusive TEK_38 (Total 6 cards)
+  if (characterId === 'CHR-09') {
+    return [...chosen, 'TEK_38']
+  }
+
   return chosen
 }
 
@@ -60,11 +105,15 @@ export const generateDraftOptions = (
   existingDeck: TechniqueId[],
   rng: () => number,
   count: number = DRAFT_OPTION_COUNT,
-  chapter: number = 1
+  chapter: number = 1,
+  characterId?: string
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
   const pool = allCards.filter(
-    (t) => t.id !== 'TEK_23' && t.id !== 'TEK_24' && !existingDeck.includes(t.id)
+    (t) =>
+      !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
+      !existingDeck.includes(t.id) &&
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
   )
 
   const selected: TechniqueData[] = []
@@ -124,8 +173,10 @@ export const isTechniquePlayable = (
   currentEnergy: number,
   phase: Phase,
   hasActiveFinalProject: boolean = false,
-  allowedCardId?: string | null
+  allowedCardId?: string | null,
+  characterId?: string
 ): boolean => {
+  if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
   const isTaMatch = card.id !== 'TEK_24' || hasActiveFinalProject
@@ -138,8 +189,12 @@ export const getTechniqueDisabledReason = (
   currentEnergy: number,
   phase: Phase,
   hasActiveFinalProject: boolean = false,
-  allowedCardId?: string | null
+  allowedCardId?: string | null,
+  characterId?: string
 ): string | null => {
+  if (characterId === 'CHR-11' && card.id === 'TEK_02') {
+    return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+  }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     return 'Terkunci Tutorial'
   }

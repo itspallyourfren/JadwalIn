@@ -1,52 +1,35 @@
 // src/store/useGameStore.ts - Ironman Run State Machine & Archive Store
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { APATHY_STREAK, BURNOUT_STREAK, PHASES } from '../data/constants'
+import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
-  ActiveModalType,
-  CampusEventChoice,
-  CharacterId,
-  GameStoreState,
-  Phase,
-  RunCommitmentPlan,
-  TaskId,
-  TechniqueId,
-  TrainingRunBackup,
-  TrainingSessionState,
+  ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
+  Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
-import { calcSemesterRemainingBabak, calcMentalBurden, getChapter } from '../engine/formula'
+import { calcSemesterRemainingBabak, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
+import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect } from '../engine/expertMechanics'
+import { getTechniqueData } from '../engine/technique'
 import { createRng } from '../engine/rng'
 import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 import {
-  applyAcceptArrivalTask,
-  applyCampusEventChoice,
-  applyDropTask,
-  applyLectureAttendance,
-  applyPinTask,
-  applySelectTask,
-  applySubmitClutch,
-  applySwapPinnedSlot,
-  applyTurnInTask,
-  applyUnpinTask,
-  sanitizePinsAndSelected,
+  applyAcceptArrivalTask, applyCampusEventChoice, applyDropTask, applyLectureAttendance,
+  applyPinTask, applySelectTask, applySubmitClutch, applySwapPinnedSlot, applyTurnInTask,
+  applyUnpinTask, sanitizePinsAndSelected,
 } from './gameActionsHelper'
 import { createInitialRunState } from './gameInit'
 import { advanceNightTransition } from './gameNight'
 import { rollCampusEvent } from '../engine/campusEvent'
 import {
-  applyRestToRun,
-  applyTechniqueToRun,
-  checkLectureScheduled,
-  decrementConditionsCountdown,
-  decrementTasksCountdown,
-  evaluatePhaseConditions,
-  getHandSizeForPhase,
+  applyRestToRun, applyTechniqueToRun, checkLectureScheduled,
+  decrementConditionsCountdown, decrementTasksCountdown, evaluatePhaseConditions, getHandSizeForPhase,
 } from './gameTurn'
 import { computeRunResolution } from './runResolution'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
 import { useSettingsStore } from './useSettingsStore'
+import type { ExpertActions } from './expertActionsHelper'
+import * as expert from './expertActionsHelper'
 
 const isFastSkipEnabled = (): boolean => {
   try {
@@ -59,7 +42,7 @@ const isFastSkipEnabled = (): boolean => {
 export type GameActions = {
   initRun: (characterId: CharacterId, seed?: number) => void
   drawPhaseHand: () => void
-  executePlayCard: (techniqueId: TechniqueId, targetTaskId?: TaskId) => void
+  executePlayCard: (techniqueId: TechniqueId, targetTaskId?: TaskId, handIndex?: number) => void
   executeQuickRest: () => void
   clearLastRestResult: () => void
   rerollHandAction: () => void
@@ -89,7 +72,7 @@ export type GameActions = {
   setActiveTrainingSession: (session: TrainingSessionState | null) => void
   saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
   restoreRun1Backup: (backup: TrainingRunBackup) => void
-}
+} & ExpertActions
 
 export const useGameStore = create<GameStoreState & GameActions>()(
   persist(
@@ -98,8 +81,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       archive: { unlockedEndings: [], completedRuns: [] },
       trainingArchive: {},
       activeTrainingSession: null,
+      trainingSessionState: { isActive: false },
       isTutorialMode: false,
       backupRun: null,
+
+      ...expert.createExpertActions(set, get),
 
       initRun: (characterId, seed) => {
         const runSeed = seed ?? (Date.now() ^ Math.floor(Math.random() * 0x1000000))
@@ -110,14 +96,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
         set({ currentRun: initialRun })
         get().drawPhaseHand()
-        const isFastSkip = isFastSkipEnabled()
-        if (!isFastSkip) {
+        if (!isFastSkipEnabled()) {
           const rng = createRng(initialRun.seed)
           const prolStoryId = resolvePrologueStoryId(characterId, rng)
           set((s) => ({
-            currentRun: s.currentRun
-              ? { ...s.currentRun, gameState: 'STATE_SEMESTER_INIT', activeStoryId: prolStoryId }
-              : null,
+            currentRun: s.currentRun ? { ...s.currentRun, gameState: 'STATE_SEMESTER_INIT', activeStoryId: prolStoryId } : null,
           }))
         }
       },
@@ -127,9 +110,63 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run) return
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
-        const handSize = getHandSizeForPhase(run.characterId, run.phase)
-        const cleanDiscard = [...run.discardPile, ...run.hand.filter((id) => id !== 'TEK_24')]
-        let { hand, drawPile, discardPile } = drawHand(run.drawPile, cleanDiscard, handSize, rng, run.phase)
+        const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
+        const isRendra = run.characterId === 'CHR-09'
+        const isCourtActive = isRendra && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))
+
+        const handToDiscard = isCourtActive
+          ? []
+          : run.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+
+        let cleanDiscard = [
+          ...run.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
+          ...handToDiscard,
+        ]
+        let cleanDrawPile = run.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+
+        if (isRendra) {
+          let devilSeen = false
+          cleanDiscard = cleanDiscard.filter((id) => {
+            if (id === 'TEK_38') {
+              if (devilSeen) return false
+              devilSeen = true
+              return true
+            }
+            return true
+          })
+          cleanDrawPile = cleanDrawPile.filter((id) => {
+            if (id === 'TEK_38') {
+              if (devilSeen) return false
+              devilSeen = true
+              return true
+            }
+            return true
+          })
+
+          const currentTotal = cleanDrawPile.length + cleanDiscard.length
+          if (currentTotal < handSize && run.deck && run.deck.length > 0) {
+            const allDeck = [...run.deck]
+            const currentDeck = [...cleanDrawPile, ...cleanDiscard]
+            for (const c of allDeck) {
+              const countInCurrent = currentDeck.filter((x) => x === c).length
+              const countInDeck = allDeck.filter((x) => x === c).length
+              if (countInCurrent < countInDeck) {
+                cleanDiscard.push(c)
+                currentDeck.push(c)
+              }
+            }
+          }
+        }
+
+        let { hand, drawPile, discardPile } = drawHand(cleanDrawPile, cleanDiscard, handSize, rng, run.phase)
+
+        if (isCourtActive) {
+          discardPile = [...discardPile, ...hand.filter((id) => id !== 'TEK_38')]
+        }
+
+        const modified = expert.expertModifyDrawnHand(run, hand, rng, false)
+        hand = modified.hand
+        const disguise = modified.disguise
 
         // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
         if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
@@ -154,8 +191,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           malamRerollCount = 0
           if (isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
             if (rng() < 0.10) {
-              const bumpedCard = hand[hand.length - 1]
-              drawPile = [bumpedCard, ...drawPile]
+              drawPile = [hand[hand.length - 1], ...drawPile]
               hand = [...hand.slice(0, hand.length - 1), 'TEK_24']
             }
           }
@@ -167,11 +203,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         let activeConditions = [...(run.activeConditions ?? [])]
         let nirmalaCycleTriggered = run.nirmalaInAMoodCycleTriggered
-        if (
-          run.characterId === 'CHR-02' &&
-          nirmalaCycleTriggered !== run.cycle &&
-          rng() < 0.15
-        ) {
+        if (run.characterId === 'CHR-02' && nirmalaCycleTriggered !== run.cycle && rng() < 0.15) {
           nirmalaCycleTriggered = run.cycle
           activeConditions = [
             ...activeConditions.filter((c) => c.key !== 'in_a_mood'),
@@ -190,6 +222,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             discardPile,
             activeConditions,
             malamRerollCount,
+            devilDisguise: disguise,
             nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
             scheduledLectureCourse: isScheduled ? (course ?? null) : null,
@@ -204,17 +237,154 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         })
       },
 
-      executePlayCard: (techniqueId, targetTaskId) => {
+      executePlayCard: (techniqueId, targetTaskId, handIndex) => {
         const run = get().currentRun
         if (!run) return
-        const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId)
+        if (techniqueId === 'TEK_36') {
+          get().activateAdapt()
+          return
+        }
+        if (techniqueId === 'TEK_37') {
+          get().activateRevival()
+          return
+        }
+        if (techniqueId === 'TEK_38') {
+          if (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) {
+            get().resolveCourtChoice(handIndex ?? 0)
+            return
+          }
+
+          const isDisguisedSlot = run.devilDisguise && (handIndex === undefined || handIndex === null || run.devilDisguise.slotIndex === handIndex)
+          if (isDisguisedSlot && !run.devilDisguise?.isRealDevil && run.devilDisguise?.originalTechniqueId) {
+            const originalId = run.devilDisguise.originalTechniqueId
+            const originalTek = getTechniqueData(originalId)
+            const { nextRun, skipNextPhase } = applyTechniqueToRun(
+              run,
+              originalId,
+              targetTaskId ?? run.selectedTaskId,
+              true,
+              { skipDevilStack: true, handIndex: handIndex ?? undefined }
+            )
+            const dStats = {
+              energy: nextRun.stats.energy - run.stats.energy,
+              joy: nextRun.stats.joy - run.stats.joy,
+              stress: nextRun.stats.stress - run.stats.stress,
+            }
+            const origName = originalTek?.name ?? originalId
+            const origDesc = nextRun.actionHistory?.[0]?.description ?? ''
+            const modifiedLog = {
+              ...(nextRun.actionHistory?.[0] ?? {
+                id: `log_devil_${Date.now()}`, cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId: 'TEK_38' as const,
+              }),
+              title: `The Devil: Menyamar Sebagai ${origName}`,
+              description: `🎭 Penyamaran Terbongkar!\nKartu The Devil ternyata kartu '${origName}' (Bebas Biaya Energi).\n${origDesc}`,
+            }
+            const updatedHistory = nextRun.actionHistory && nextRun.actionHistory.length > 0
+              ? [modifiedLog, ...nextRun.actionHistory.slice(1)]
+              : [modifiedLog]
+
+            set({
+              currentRun: {
+                ...nextRun,
+                devilDisguise: null,
+                lastDevilOutcome: {
+                  isTheCourt: false,
+                  isDisguised: true,
+                  originalTechniqueId: originalId,
+                  originalTechniqueName: origName,
+                  multiplier: 1,
+                  deltaStats: dStats,
+                  deltaProgress: nextRun.actionHistory?.[0]?.deltaProgress?.[0]?.delta,
+                  deltaUnderstanding: nextRun.actionHistory?.[0]?.deltaUnderstanding?.[0]?.delta,
+                },
+                actionHistory: updatedHistory,
+              },
+            })
+            get().advancePhase(false, skipNextPhase)
+            return
+          }
+
+          const rng = createRng(run.seed + run.cycle * 71 + run.stats.stress * 13)
+          const effect = run.devilDisguise?.devilEffect ?? rollDevilEffect(false, rng)
+          let nextStats = { ...run.stats }
+          let nextUnderstanding = { ...run.courseUnderstanding }
+          let nextRerolls = run.rerollsLeft ?? 0
+          if (effect?.delta) {
+            if (effect.delta.energy) nextStats.energy = clampStat(nextStats.energy + effect.delta.energy)
+            if (effect.delta.joy) nextStats.joy = clampStat(nextStats.joy + effect.delta.joy)
+            if (effect.delta.stress) nextStats.stress = clampStat(nextStats.stress + effect.delta.stress)
+            if (effect.delta.reroll) nextRerolls += effect.delta.reroll
+            if (effect.delta.understanding) {
+              const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
+              const curU = nextUnderstanding[targetCourse] ?? 0
+              nextUnderstanding[targetCourse] = clampCourseUnderstanding(curU + effect.delta.understanding, 'CHR-09')
+            }
+          }
+
+          const nextHand = [...run.hand]
+          if (handIndex !== undefined && handIndex !== null && handIndex >= 0 && handIndex < nextHand.length) {
+            nextHand.splice(handIndex, 1)
+          } else {
+            const idx = nextHand.indexOf('TEK_38')
+            if (idx >= 0) nextHand.splice(idx, 1)
+          }
+
+          const nextDiscard: TechniqueId[] = [...(run.discardPile ?? []), 'TEK_38']
+
+          const targetCourse = run.activeTasks.find((t) => run.pinnedTaskIds?.includes(t.id))?.course ?? run.activeTasks[0]?.course ?? 'Hukum Pidana'
+          const logEntry = {
+            id: `log_devil_${Date.now()}`,
+            cycle: run.cycle,
+            phase: run.phase,
+            type: 'CARD' as const,
+            techniqueId: 'TEK_38' as const,
+            title: 'The Devil Himself: Takdir Terbuka',
+            description: `😈 Efek Devil: ${effect?.desc ?? 'Takdir Terbuka'}`,
+            deltaStats: {
+              energy: nextStats.energy - run.stats.energy,
+              joy: nextStats.joy - run.stats.joy,
+              stress: nextStats.stress - run.stats.stress,
+            },
+            deltaUnderstanding: effect?.delta?.understanding
+              ? [{ course: targetCourse, delta: effect.delta.understanding, prevUnderstanding: run.courseUnderstanding[targetCourse] ?? 0, newUnderstanding: nextUnderstanding[targetCourse] }]
+              : undefined,
+          }
+
+          set({
+            currentRun: {
+              ...run,
+              stats: nextStats,
+              courseUnderstanding: nextUnderstanding,
+              rerollsLeft: nextRerolls,
+              hand: nextHand,
+              discardPile: nextDiscard,
+              devilDisguise: null,
+              lastDevilOutcome: {
+                isTheCourt: false,
+                isDisguised: false,
+                devilDesc: effect?.desc ?? 'Takdir Terbuka',
+                multiplier: 1,
+                deltaStats: {
+                  energy: nextStats.energy - run.stats.energy,
+                  joy: nextStats.joy - run.stats.joy,
+                  stress: nextStats.stress - run.stats.stress,
+                },
+                deltaUnderstanding: effect?.delta?.understanding,
+              },
+              actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+            },
+          })
+          get().advancePhase()
+          return
+        }
+        const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId, false, { handIndex: handIndex ?? undefined })
         set({ currentRun: nextRun })
         get().advancePhase(false, skipNextPhase)
       },
 
       executeQuickRest: () => {
         const run = get().currentRun
-        if (!run) return
+        if (!run || run.isStudioCharrette || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
         set({ currentRun: nextRun })
         get().advancePhase(tookSleepRest, skipNextPhase, true)
@@ -222,57 +392,57 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       clearLastRestResult: () => {
         const run = get().currentRun
-        if (!run) return
-        set({ currentRun: { ...run, lastRestResult: null, decisionStartedAt: Date.now() } })
+        if (run) set({ currentRun: { ...run, lastRestResult: null, decisionStartedAt: Date.now() } })
       },
 
       rerollHandAction: () => {
         const run = get().currentRun
-        if (!run || run.rerollsLeft <= 0) return
+        if (!run || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase)
 
-        // Reroll kartu di tangan secara normal (jika TEK_24 ada di tangan, ikut ter-reroll)
+        // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
+        const hadBhumiAdapt = run.characterId === 'CHR-07' && run.hand.includes('TEK_36')
+
+        const cleanHand = run.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDraw = run.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+
         let { hand, drawPile, discardPile } = rerollHand(
-          run.hand,
-          run.drawPile,
-          run.discardPile,
-          handSize,
-          rng,
-          run.phase
+          cleanHand, cleanDraw, cleanDiscard, handSize, rng, run.phase
         )
 
-        // Dynamic SKS chance in Cycle 16 Malam:
-        // Reroll 1: 15%, Reroll 2+: 20%
         const isCycle16Malam = run.cycle === 16 && run.phase === 'Malam'
         const nextMalamRerollCount = isCycle16Malam ? (run.malamRerollCount ?? 0) + 1 : (run.malamRerollCount ?? 0)
         const isNotCelyn = run.characterId !== 'CHR-03'
         const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
         const isTaActiveAndUnfinished = taTask && taTask.status === 'ACTIVE' && taTask.progress < taTask.targetProgress
 
-        if (
-          isCycle16Malam &&
-          isNotCelyn &&
-          isTaActiveAndUnfinished &&
-          !run.exhaustPile.includes('TEK_24') &&
-          !hand.includes('TEK_24') &&
-          hand.length > 0
-        ) {
+        if (isCycle16Malam && isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
           const sksChance = nextMalamRerollCount === 1 ? 0.15 : 0.20
           const sksRng = createRng(run.seed + run.cycle * 91 + nextMalamRerollCount * 37 + run.rerollsLeft * 11)
           if (sksRng() < sksChance) {
-            const bumpedCard = hand[hand.length - 1]
-            drawPile = [bumpedCard, ...drawPile]
+            drawPile = [hand[hand.length - 1], ...drawPile]
             hand = [...hand.slice(0, hand.length - 1), 'TEK_24']
+          }
+        }
+
+        const modified = expert.expertModifyDrawnHand(run, hand, rng, true)
+        hand = modified.hand
+        const disguise = modified.disguise
+
+        if (run.characterId === 'CHR-07') {
+          if (hadBhumiAdapt && !hand.includes('TEK_36')) {
+            hand = [...hand, 'TEK_36']
+          } else if (!hadBhumiAdapt) {
+            hand = hand.filter((id) => id !== 'TEK_36')
           }
         }
 
         set({
           currentRun: {
-            ...run,
-            hand,
-            drawPile,
-            discardPile,
+            ...run, hand, drawPile, discardPile,
+            devilDisguise: disguise,
             rerollsLeft: run.rerollsLeft - 1,
             malamRerollCount: nextMalamRerollCount,
           },
@@ -281,8 +451,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       resolveCampusEvent: (choice, eventTitle) => {
         const run = get().currentRun
-        if (!run) return
-        set({ currentRun: applyCampusEventChoice(run, choice, eventTitle) })
+        if (run) set({ currentRun: applyCampusEventChoice(run, choice, eventTitle) })
       },
 
       handleLectureAction: (attended) => {
@@ -290,11 +459,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (!run) return
         const { nextRun, isGameOver } = applyLectureAttendance(run, attended)
         set({ currentRun: nextRun })
-        if (isGameOver) {
-          get().resolveFinalRun()
-        } else {
-          get().advancePhase()
-        }
+        if (isGameOver) get().resolveFinalRun()
+        else get().advancePhase()
       },
 
       advancePhase: (tookSleepRest = false, skipPhase = false, didRest = false) => {
@@ -312,11 +478,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const semBabak = calcSemesterRemainingBabak(nextCycle, targetPhase)
         const updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
         let updatedConditions = evaluatePhaseConditions(
-          run.stats,
-          targetPhase,
-          updatedTasks,
-          decrementConditionsCountdown(run.activeConditions, step),
-          run.courseUnderstanding
+          run.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding
         )
         if (willTriggerSleepDebt) {
           const sleepDebtCond = { key: 'sleepDebt', name: 'Sleep Debt (Terlambat Bangun: Skip Pagi)', durationTurns: 1 }
@@ -326,48 +488,71 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
         const arrivalTask = isNightCrossed && nextCycle <= 13 ? getNextEligibleArrivalTask(updatedTasks, run.characterId, nextCycle) : null
         const eventRng = createRng(run.seed + nextCycle * 31 + PHASES.indexOf(targetPhase) * 7)
-        const rolledEvent = !get().isTutorialMode && !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
+        let rolledEvent = !get().isTutorialMode && !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
+        if (rolledEvent && run.characterId === 'CHR-10' && isRasheedEventImmune(rolledEvent)) {
+          rolledEvent = null
+        }
 
         if (isNightCrossed) {
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(
-            run,
-            updatedTasks,
-            tookSleepRest || didRest,
-            targetPhase,
-            willTriggerSleepDebt
+            run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
-          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected } = sanitizePinsAndSelected(
-            nextRun.activeTasks,
-            nextRun.pinnedTaskIds ?? run.pinnedTaskIds,
-            nextRun.selectedTaskId ?? run.selectedTaskId
+          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
+            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
-          const isFastSkip = isFastSkipEnabled()
           let chapterStoryId: string | null = null
           let nextGameState = nextRun.gameState
 
-          if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkip) {
-            const rng = createRng(
-              run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7
-            )
+          if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkipEnabled()) {
+            const rng = createRng(run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7)
             const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions)
-            chapterStoryId = resolveChapterTransitionStoryId(
-              run.characterId,
-              getChapter(run.cycle),
-              nextRun.stats,
-              burden,
-              rng
-            )
+            chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), nextRun.stats, burden, rng)
             nextGameState = 'STATE_CHAPTER_TRANSITION'
           }
 
+          let nextCarpeDiem = run.carpeDiemCyclesLeft ?? 0
+          let nextCarpeDiemActiveCycle = run.carpeDiemActiveCycle
+          if (nextCarpeDiem > 0) {
+            if (run.carpeDiemActiveCycle === run.cycle) {
+              nextCarpeDiem = Math.max(0, nextCarpeDiem - 1)
+              nextCarpeDiemActiveCycle = undefined
+            } else {
+              nextCarpeDiemActiveCycle = nextRun.cycle
+            }
+          }
+
+          let nextJudgement = run.judgementCyclesLeft ?? 0
+          let nextJudgementActiveCycle = run.judgementActiveCycle
+          if (nextJudgement > 0) {
+            if (run.judgementActiveCycle === run.cycle) {
+              nextJudgement = Math.max(0, nextJudgement - 1)
+              nextJudgementActiveCycle = undefined
+            } else {
+              nextJudgementActiveCycle = nextRun.cycle
+              nextRun.stats.energy = 0
+            }
+          }
+
+          const expNight = expert.applyExpertNightTransition(run, nextRun, updatedConditions)
           set({
             currentRun: {
               ...nextRun,
               pinnedTaskIds: cleanedPins,
+              aiSlotTaskId: cleanedAiSlot,
               selectedTaskId: cleanedSelected,
               cycle: nextRun.cycle,
-              activeConditions: updatedConditions,
+              activeConditions: expNight.conditions,
+              modalQueue: expNight.modalQueue,
+              energyReserve: expNight.energyReserve,
+              isOverwhelmed: expNight.overwhelmed,
+              overwhelmedCyclesLeft: expNight.overwhelmedCyclesLeft,
+              carpeDiemCyclesLeft: nextCarpeDiem,
+              carpeDiemActiveCycle: nextCarpeDiemActiveCycle,
+              judgementCyclesLeft: nextJudgement,
+              judgementActiveCycle: nextJudgementActiveCycle,
+              isStudioCharrette: expNight.isStudioCharrette,
+              isStudioHangover: expNight.isStudioHangover,
               pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
               pendingEventId: rolledEvent ?? nextRun.pendingEventId,
               gameState: nextGameState,
@@ -383,24 +568,47 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const burnoutStreak = (run.stats.stress >= 10 && !hasPremortem) ? run.burnoutStreak + 1 : 0
           const apathyStreak = run.stats.joy === 0 ? run.apathyStreak + 1 : 0
 
-          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected } = sanitizePinsAndSelected(
-            updatedTasks,
-            run.pinnedTaskIds,
-            run.selectedTaskId
+          const expTurn = expert.applyExpertPhaseAdvance(
+            run, targetPhase, updatedTasks, run.stats, run.modalQueue ?? [],
+            run.aiDriftRisk ?? 0, run.isAiCatastrophicCrash ?? false,
+            run.criticalStacks ?? 0, run.isCodeBlue ?? false,
+            run.rerollsLeft, run.devilStacks ?? 0
+          )
+          const currentTasks = expTurn.tasks
+          const currentStats = expTurn.stats
+          const currentModalQueue = expTurn.modalQueue
+          const nextDriftRisk = expTurn.driftRisk
+          const nextIsCrash = expTurn.isCrash
+          const nextCriticalStacks = expTurn.criticalStacks
+          const nextIsCodeBlue = expTurn.isCodeBlue
+          const nextRerolls = expTurn.rerolls
+          const nextDevilStacks = expTurn.devilStacks
+
+          const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
+            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId
           )
 
-          if (burnoutStreak >= BURNOUT_STREAK) {
+          // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)
+          if (expTurn.isCodeBlueBurnoutRelapse) {
             set({
               currentRun: {
-                ...run,
-                phase: targetPhase,
-                activeTasks: updatedTasks,
-                pinnedTaskIds: cleanedPins,
-                selectedTaskId: cleanedSelected,
-                activeConditions: updatedConditions,
-                burnoutStreak,
-                gameState: 'STATE_GAME_OVER',
-                finalEndingId: 'END_07',
+                ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                burnoutStreak, codeBluePhasesCount: expTurn.codeBluePhasesCount,
+                gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07',
+              },
+            })
+            get().resolveFinalRun()
+            return
+          }
+
+          // Code Blue overrides burnout Game Over
+          if (checkBurnoutTrigger(burnoutStreak, run.characterId, nextIsCodeBlue)) {
+            set({
+              currentRun: {
+                ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                burnoutStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07',
               },
             })
             get().resolveFinalRun()
@@ -410,15 +618,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           if (apathyStreak >= APATHY_STREAK) {
             set({
               currentRun: {
-                ...run,
-                phase: targetPhase,
-                activeTasks: updatedTasks,
-                pinnedTaskIds: cleanedPins,
-                selectedTaskId: cleanedSelected,
-                activeConditions: updatedConditions,
-                apathyStreak,
-                gameState: 'STATE_GAME_OVER',
-                finalEndingId: 'END_08',
+                ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+                pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+                apathyStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_08',
               },
             })
             get().resolveFinalRun()
@@ -427,16 +629,23 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
           set({
             currentRun: {
-              ...run,
-              phase: targetPhase,
-              activeTasks: updatedTasks,
-              pinnedTaskIds: cleanedPins,
-              selectedTaskId: cleanedSelected,
-              activeConditions: updatedConditions,
-              burnoutStreak,
-              apathyStreak,
-              pendingTaskArrival: run.pendingTaskArrival,
-              pendingEventId: rolledEvent ?? run.pendingEventId,
+              ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+              pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+              actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
+              modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
+              isSudokuDebugOpen: nextIsCrash,
+              criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
+              codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
+              rerollsLeft: nextRerolls,
+              devilStacks: nextDevilStacks, burnoutStreak, apathyStreak,
+              isOverwhelmed: expTurn.isOverwhelmed ?? run.isOverwhelmed,
+              overwhelmedCyclesLeft: expTurn.overwhelmedCyclesLeft ?? run.overwhelmedCyclesLeft,
+              burdenStacks: expTurn.burdenStacks ?? run.burdenStacks,
+              energyReserve: expTurn.energyReserve ?? run.energyReserve,
+              isTheCourt: expTurn.isTheCourt ?? run.isTheCourt,
+              courtVariant: expTurn.courtVariant ?? run.courtVariant,
+              courtCards: expTurn.courtCards ?? run.courtCards,
+              pendingTaskArrival: run.pendingTaskArrival, pendingEventId: rolledEvent ?? run.pendingEventId,
             },
           })
         }
@@ -445,7 +654,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       setSelectedTaskId: (id) => {
         const run = get().currentRun
-        if (run) set({ currentRun: applySelectTask(run, id) })
+        if (run && (!id || expert.expertCanPinTask(run, id))) set({ currentRun: applySelectTask(run, id) })
       },
 
       acceptArrivalTask: () => {
@@ -455,7 +664,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       pinTask: (taskId) => {
         const run = get().currentRun
-        if (!run) return false
+        if (!run || !expert.expertCanPinTask(run, taskId)) return false
         const { nextRun, pinned } = applyPinTask(run, taskId)
         set({ currentRun: nextRun })
         return pinned
@@ -490,7 +699,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       submitClutchFinalProject: () => {
         const run = get().currentRun
-        if (run) set({ currentRun: applySubmitClutch(run) })
+        if (run && expert.expertCanClutchSubmit(run)) set({ currentRun: applySubmitClutch(run) })
       },
 
       turnInTask: (taskId) => {
@@ -512,62 +721,27 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         if (run.trainingSession?.runNumber === 1 && summary.maps15) {
           const grp = run.trainingSession.groupCode
-          const existingPlan = nextTrainingArchive[grp]?.plan
+          const m = summary.maps15
           const weakest = [
-            {
-              k: 'initiation' as const,
-              s: summary.maps15.initiation.score,
-              ifC: 'Tugas baru diterima dari dosen',
-              thenA: 'Langsung kerjakan minimal 1 babak di hari yang sama',
-            },
-            {
-              k: 'timeManagement' as const,
-              s: summary.maps15.timeManagement.score,
-              ifC: 'Beban pikiran mendekati batas aman (>= 6)',
-              thenA: 'Pecah tugas dengan Task Chunking atau susun prioritas',
-            },
-            {
-              k: 'focusPersistence' as const,
-              s: summary.maps15.focusPersistence.score,
-              ifC: 'Muncul ajakan nongkrong atau dilema kampus mendadak',
-              thenA: 'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan',
-            },
+            { k: 'initiation' as const, s: m.initiation.score, ifC: 'Tugas baru diterima dari dosen', thenA: 'Langsung kerjakan minimal 1 babak di hari yang sama' },
+            { k: 'timeManagement' as const, s: m.timeManagement.score, ifC: 'Beban pikiran mendekati batas aman (>= 6)', thenA: 'Pecah tugas dengan Task Chunking atau susun prioritas' },
+            { k: 'focusPersistence' as const, s: m.focusPersistence.score, ifC: 'Muncul ajakan nongkrong atau dilema kampus mendadak', thenA: 'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan' },
           ].sort((a, b) => a.s - b.s)[0]
-
-          const defaultPlan: RunCommitmentPlan = existingPlan ?? {
-            focusDimension: weakest.k,
-            ifCondition: weakest.ifC,
-            thenAction: weakest.thenA,
-            committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
+          const defaultPlan: RunCommitmentPlan = nextTrainingArchive[grp]?.plan ?? {
+            focusDimension: weakest.k, ifCondition: weakest.ifC, thenAction: weakest.thenA, committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
           }
-
           summary.commitmentPlan = defaultPlan
           nextTrainingArchive[grp] = {
-            groupCode: grp,
-            characterId: run.characterId,
-            endingId,
-            finalGpa: gpa,
-            finalScore,
-            finalStress: run.stats.stress,
-            completedTasksCount: summary.completedTasksCount,
-            initiationScore: summary.maps15.initiation.score,
-            timeScore: summary.maps15.timeManagement.score,
-            focusScore: summary.maps15.focusPersistence.score,
-            overallScore: summary.maps15.overallSelfRegulation,
-            archetypeShortCode: summary.maps15.archetype.shortCode,
-            indicators: summary.maps15.indicators,
-            plan: defaultPlan,
+            groupCode: grp, characterId: run.characterId, endingId, finalGpa: gpa, finalScore,
+            finalStress: run.stats.stress, completedTasksCount: summary.completedTasksCount,
+            initiationScore: m.initiation.score, timeScore: m.timeManagement.score, focusScore: m.focusPersistence.score,
+            overallScore: m.overallSelfRegulation, archetypeShortCode: m.archetype.shortCode, indicators: m.indicators, plan: defaultPlan,
           }
         }
 
         set({
           currentRun: {
-            ...run,
-            activeTasks: gradedTasks,
-            finalEndingId: endingId,
-            finalGpa: gpa,
-            finalScore,
-            courseGrades,
+            ...run, activeTasks: gradedTasks, finalEndingId: endingId, finalGpa: gpa, finalScore, courseGrades,
             gameState: isVictory ? 'STATE_RUN_COMPLETE' : 'STATE_GAME_OVER',
           },
           archive: {
@@ -578,7 +752,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         })
       },
 
-      setActiveTrainingSession: (session) => set({ activeTrainingSession: session }),
+      setActiveTrainingSession: (session) =>
+        set({ activeTrainingSession: session, trainingSessionState: { isActive: Boolean(session) } }),
 
       saveRunCommitmentPlan: (groupCode, plan) => {
         const stateTree = get()
@@ -591,20 +766,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const latest = stateTree.archive.completedRuns[0]
           if (latest?.maps15) {
             nextTrainingArchive[cleanGroup] = {
-              groupCode: cleanGroup,
-              characterId: latest.characterId,
-              endingId: latest.endingId,
-              finalGpa: latest.finalGpa,
-              finalScore: latest.finalScore,
-              finalStress: latest.finalStress ?? 5,
-              completedTasksCount: latest.completedTasksCount,
-              initiationScore: latest.maps15.initiation.score,
-              timeScore: latest.maps15.timeManagement.score,
-              focusScore: latest.maps15.focusPersistence.score,
-              overallScore: latest.maps15.overallSelfRegulation,
-              archetypeShortCode: latest.maps15.archetype.shortCode,
-              indicators: latest.maps15.indicators,
-              plan,
+              groupCode: cleanGroup, characterId: latest.characterId, endingId: latest.endingId,
+              finalGpa: latest.finalGpa, finalScore: latest.finalScore, finalStress: latest.finalStress ?? 5,
+              completedTasksCount: latest.completedTasksCount, initiationScore: latest.maps15.initiation.score,
+              timeScore: latest.maps15.timeManagement.score, focusScore: latest.maps15.focusPersistence.score,
+              overallScore: latest.maps15.overallSelfRegulation, archetypeShortCode: latest.maps15.archetype.shortCode,
+              indicators: latest.maps15.indicators, plan,
             }
           }
         }
@@ -613,42 +780,25 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         )
         set({
           trainingArchive: nextTrainingArchive,
-          archive: {
-            ...stateTree.archive,
-            completedRuns: nextCompletedRuns,
-          },
+          archive: { ...stateTree.archive, completedRuns: nextCompletedRuns },
         })
       },
 
       restoreRun1Backup: (backup) => {
         const stateTree = get()
-        set({
-          trainingArchive: {
-            ...(stateTree.trainingArchive ?? {}),
-            [backup.groupCode]: backup,
-          },
-        })
+        set({ trainingArchive: { ...(stateTree.trainingArchive ?? {}), [backup.groupCode]: backup } })
       },
 
       startStoryAction: (storyId: string) => {
         const run = get().currentRun
-        if (!run) return
-        set({
-          currentRun: {
-            ...run,
-            activeStoryId: storyId,
-            gameState: 'STATE_CHAPTER_TRANSITION',
-          },
-        })
+        if (run) set({ currentRun: { ...run, activeStoryId: storyId, gameState: 'STATE_CHAPTER_TRANSITION' } })
       },
 
       dismissStoryAction: () => {
         const run = get().currentRun
-        if (!run) return
-        set({
+        if (run) set({
           currentRun: {
-            ...run,
-            activeStoryId: null,
+            ...run, activeStoryId: null,
             gameState: run.pendingEventId ? 'STATE_CAMPUS_EVENT' : 'STATE_ACTION_SELECT',
             decisionStartedAt: Date.now(),
           },
@@ -663,21 +813,15 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const run = stateTree.currentRun
           if (run && (run.gameState === 'STATE_RUN_COMPLETE' || run.gameState === 'STATE_GAME_OVER')) {
             const activeSess = stateTree.activeTrainingSession
-            const nextSession =
-              activeSess && activeSess.runNumber === 1
-                ? {
-                    code: `JI-${activeSess.groupCode}-2`,
-                    groupCode: activeSess.groupCode,
-                    runNumber: 2 as const,
-                  }
-                : null
+            const nextSession = activeSess && activeSess.runNumber === 1
+              ? { code: `JI-${activeSess.groupCode}-2`, groupCode: activeSess.groupCode, runNumber: 2 as const }
+              : null
             set({ currentRun: null, activeTrainingSession: nextSession })
           }
         }
       },
 
       abandonCurrentRun: () => set({ currentRun: null }),
-
       clearArchive: () => set({ archive: { unlockedEndings: [], completedRuns: [] }, trainingArchive: {} }),
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),

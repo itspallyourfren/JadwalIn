@@ -28,6 +28,7 @@ import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumb
 import { soundManager } from '../components/AudioPlayer';
 import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
+import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 
 interface GameplayPrototypeScreenProps {
   onReturnToMainMenu: () => void;
@@ -613,8 +614,8 @@ export const GameplayPrototypeScreen: React.FC<GameplayPrototypeScreenProps> = (
                     {selectedCardId === inspectedCard.id && <Pin size={15} className="text-[#B45309]" />}
                     <span>{inspectedCard.id}</span>
                     <span className="text-[#8C6D53]">·</span>
-                    <span className="px-2 py-0.5 rounded border border-purple-300 bg-purple-100 text-purple-900 text-xs font-black uppercase">
-                      {inspectedCard.rarity}
+                    <span className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${getCardTierBadgeStyle(inspectedCard.rarity)}`}>
+                      {getCardTier(inspectedCard.rarity)}
                     </span>
                   </div>
                   <h3 className="text-2xl font-black text-[#3D2614] leading-tight truncate">

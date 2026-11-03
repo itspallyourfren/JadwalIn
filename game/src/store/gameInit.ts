@@ -7,6 +7,7 @@ import type {
   CourseName,
 } from '../data/types'
 import { generateStarterDeck, shufflePile } from '../engine/deck'
+import { isNindyaScaleLocked } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { selectRunTaskPool } from '../engine/taskSpawn'
 
@@ -50,8 +51,11 @@ export const createInitialRunState = (
       stress: char.initialStress,
     },
     activeTasks,
-    pinnedTaskIds: activeTasks.filter((t) => t.status === 'ACTIVE').slice(0, 3).map((t) => t.id),
-    modalQueue: [],
+    pinnedTaskIds: activeTasks
+      .filter((t) => t.status === 'ACTIVE')
+      .slice(0, characterId === 'CHR-10' ? 1 : 3)
+      .map((t) => t.id),
+    modalQueue: characterId === 'CHR-12' ? ['PIA_REAGENT'] : [],
     pendingPinSwapTaskId: null,
     courseUnderstanding: initialUnderstanding,
     deck: starterDeck,
@@ -79,5 +83,39 @@ export const createInitialRunState = (
     fabianRestsThisCycle: 0,
     fabianJokiUsed: false,
     decisionStartedAt: Date.now(),
+
+    // --- CHR-07 Bhumi ---
+    energyReserve: 0,
+    burdenStacks: 0,
+    isOverwhelmed: false,
+    overwhelmedCyclesLeft: 0,
+    adaptUsedThisCycle: false,
+    adaptOutcome: null,
+
+    // --- CHR-08 Mahika ---
+    criticalStacks: 0,
+    isCodeBlue: false,
+
+    // --- CHR-09 Rendra ---
+    devilStacks: 0,
+    carpeDiemCyclesLeft: 0,
+    judgementCyclesLeft: 0,
+
+    // --- CHR-10 Rasheed ---
+    aiSlotTaskId: characterId === 'CHR-10'
+      ? (activeTasks.find((t) => t.status === 'ACTIVE' && t.id !== activeTasks[0]?.id && (t.isAiCompatible || t.name.includes('[AI]')) )?.id ?? null)
+      : null,
+    aiDriftRisk: 0,
+    isAiCatastrophicCrash: false,
+    isSudokuDebugOpen: false,
+
+    // --- CHR-11 Nindya ---
+    scaleLockActive: characterId === 'CHR-11' ? isNindyaScaleLocked(activeTasks) : false,
+    isStudioCharrette: false,
+    isStudioHangover: false,
+
+    // --- CHR-12 Pia ---
+    piaActiveReaction: null,
+    piaActiveChapter: 1,
   }
 }

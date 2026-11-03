@@ -154,4 +154,24 @@
 - [x] 16.6 Ending Visual Illustration Hook & Fallback (`src/data/assetMap.ts` & `src/screens/EndingScreen.tsx`): Menyediakan resolver gambar aset visual ending per ID (`/assets/ending/end_01.webp` s/d `end_10.webp`) dengan fallback aman ke hero splash art karakter.
 - [x] 16.7 Quality Gate & Verification: `npx tsc -b` & `npm run build` sukses 0 error, `npm test` 184 tests 100% pass, dan seluruh file < 500 baris.
 
+## [Fase 17: Kompendium In-Game: Katalog Ragam Istirahat, Dilema Event Kampus, & Diferensiasi Kartu Teknik]
+
+- [x] 17.1 Desain Arsitektur & Spesifikasi: Buat `docs/SPEC_CATALOG_MODAL_EXPANSION.md` dan dekomposisi task vertical slices.
+- [x] 17.2 Perluasan Tipe & Tab Navigation: Update `TabType` di `src/components/DeckViewerModal.tsx` dengan `'REST_CATALOG'` dan `'EVENT_CATALOG'`, serta pasang tab navigasi responsif dengan badge jumlah item.
+- [x] 17.3 Implementasi `src/components/RestCatalogView.tsx`: Master-Detail browser 12 opsi istirahat (`IST_01` s.d. `IST_12`), filter rarity/probabilitas (35%/20%/10%), visualisasi dampak 4 stat vital, dan rincian efek khusus/sinergi waktu (Siang/Malam).
+- [x] 17.4 Implementasi `src/components/CampusEventCatalogView.tsx`: Master-Detail browser 20 event kampus (`EVT_01` s.d. `EVT_20`), filter chapter (1–4) & waktu pemicu, narasi dilema kampus, serta komparator side-by-side Pilihan A vs Pilihan B (pikiran batin, matriks delta 5 stat/progres, target scope tugas, dan status buff/debuff).
+- [x] 17.5 Ekstraksi & Diferensiasi `src/components/TechniqueCatalogView.tsx`: Pisahkan 33 Kartu Teknik Ilmiah Nyata vs 5 Kartu Fiksi Karakter/Game, pasang filter chips (`Semua 38`, `Ilmiah Nyata 33`, `Fiksi Karakter 5`), section header pemisah, visual badge pembeda (`📘 TEKNIK NYATA` vs `🎭 KARTU FIKSI GAME`), dan info tokoh/karakter.
+- [x] 17.6 Integrasi Modal Kartu: Sambungkan `TechniqueCatalogView`, `RestCatalogView`, dan `CampusEventCatalogView` ke `DeckViewerModal.tsx`, pastikan akses mulus dari in-game (shortcut 'D' & dock KARTU) dan dari Main Menu.
+- [x] 17.7 Quality Gate & Verification: Audit baris kode (< 750 baris per file), uji strict TypeScript (`npx tsc --noEmit`), jalankan unit test engine (`npm test` 585 tests pass), dan verifikasi tampilan UI anime notebook di browser.
+
+## [Fase 18: Narrative Expansion 6 Karakter Expert (240 Adegan Multi-Varian)]
+
+- [x] 18.1 Desain Arsitektur Sistem Naratif & Matriks Cerita: Buat `docs/SPEC_NARRATIVE_EXPANSION_EXPERT_CHARACTERS.md` memuat skema database, konvensi ID `Story_Id`, dan pemetaan 240 adegan (Prologue A/B, Transisi Ch 1-3 kondisi Produktif/Stabil/Kewalahan A/B, Epilog END_01 s.d. END_10 A/B).
+- [x] 18.2 Penulisan Dialog Batch 1 (Prologue & Transisi Chapter CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog Prologue A/B dan Transisi Chapter A/B (Produktif, Stabil, Kewalahan) untuk Bhumi, Mahika, Rendra, Rasheed, Nindya, Pia.
+- [x] 18.3 Penulisan Dialog Batch 2 (Ending Epilogues END_01 s.d. END_10 CHR-07 s.d. CHR-12, 120 Adegan): Tulis naskah dialog epilog kelulusan dan kegagalan personal masing-masing karakter dengan 2 varian dialog (A dan B).
+- [x] 18.4 Sinkronisasi Database Master: Update CSV `copywriting/16B_STORY_VISUAL_NOVEL_EXPERT.csv`, master Excel `COPYWRITING_MASTER_JADWALIN.xlsx`, Google Sheets online (`16B_STORY_VN_EXPERT`), dan runtime `game/src/data/storyDialogue.json` & `storyDialogueExpert.json`.
+- [x] 18.5 Engine Regression & Quality Gate: Jalankan `story.test.ts` untuk memverifikasi resolusi deterministik RNG pada semua adegan baru, `tsc -b`, build Vite berhasil 100%, dan seluruh file < 750 baris.
+
+
+
 

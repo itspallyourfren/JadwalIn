@@ -1,0 +1,212 @@
+// game/src/components/catalogExpansion.test.tsx - Unit & Integration Test Suite for Catalog Expansion
+import { describe, it, expect } from 'vitest';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { RestCatalogView } from './RestCatalogView';
+import { CampusEventCatalogView } from './CampusEventCatalogView';
+import { TechniqueCatalogView } from './TechniqueCatalogView';
+import { DeckViewerModal } from './DeckViewerModal';
+import istirahatJson from '../data/istirahat.json';
+import eventJson from '../data/event_kampus.json';
+import teknikJson from '../data/teknik.json';
+import { EXCLUSIVE_TECHNIQUE_IDS } from '../engine/deck';
+
+function cleanHtml(raw: string): string {
+  return raw
+    .replace(/<!-- -->/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'");
+}
+
+describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
+  describe('1. RestCatalogView (Katalog 12 Opsi Istirahat)', () => {
+    it('renders all 12 rest action names from istirahat.json', () => {
+      const html = cleanHtml(renderToString(React.createElement(RestCatalogView)));
+
+      expect(istirahatJson).toHaveLength(12);
+      for (const item of istirahatJson) {
+        expect(html).toContain(item.name);
+      }
+    });
+
+    it('displays vitality impacts and conditional time synergy badges', () => {
+      const html = cleanHtml(renderToString(React.createElement(RestCatalogView)));
+
+      // Verifies Power Nap synergy
+      expect(html).toContain('Bonus Siang');
+      // Verifies Tidur Nyenyak 1.5x malam
+      expect(html).toContain('Efek 1.5x Malam');
+      // Verifies Tidur Kebablasan risk warning
+      expect(html).toContain('Risiko: Skip 1 Babak');
+      // Verifies Wajib Babak Malam for IST_07
+      expect(html).toContain('Wajib Babak Malam');
+    });
+
+    it('renders rarity weight tags accurately', () => {
+      const html = cleanHtml(renderToString(React.createElement(RestCatalogView)));
+
+      expect(html).toContain('Tinggi');
+      expect(html).toContain('Sedang');
+      expect(html).toContain('Rendah');
+    });
+  });
+
+  describe('2. CampusEventCatalogView (Katalog 12 Event Kampus & Dual Choices)', () => {
+    it('renders all campus events from event_kampus.json', () => {
+      const html = cleanHtml(renderToString(React.createElement(CampusEventCatalogView)));
+
+      expect(eventJson).toHaveLength(12);
+      // Check the first event is selected and rendered by default
+      const firstEvent = eventJson[0];
+      expect(html).toContain(firstEvent.title);
+      expect(html).toContain(firstEvent.narrative);
+    });
+
+    it('renders side-by-side Choice A and Choice B with inner thoughts and stat deltas', () => {
+      const html = cleanHtml(renderToString(React.createElement(CampusEventCatalogView)));
+
+      const firstEvent = eventJson[0];
+      // Pilihan A
+      expect(html).toContain('PILIHAN A');
+      expect(html).toContain(firstEvent.choiceA.label);
+      expect(html).toContain(firstEvent.choiceA.thought);
+      expect(html).toContain('Shortcut Master');
+
+      // Pilihan B
+      expect(html).toContain('PILIHAN B');
+      expect(html).toContain(firstEvent.choiceB.label);
+      expect(html).toContain(firstEvent.choiceB.thought);
+      expect(html).toContain('Fondasi Teori Kuat');
+    });
+
+    it('renders target scope and special condition status tags', () => {
+      const html = cleanHtml(renderToString(React.createElement(CampusEventCatalogView)));
+
+      expect(html).toContain('Sasaran: Acak (Semua Tugas Aktif)');
+      expect(html).toContain('Efek Kondisi & Status:');
+    });
+  });
+
+  describe('3. TechniqueCatalogView (Pemisahan 33 Nyata vs 5 Fiksi Karakter)', () => {
+    it('accurately distinguishes 33 real-world techniques from 5 fictional character cards', () => {
+      const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
+
+      expect(teknikJson).toHaveLength(38);
+      expect(EXCLUSIVE_TECHNIQUE_IDS).toHaveLength(5);
+
+      // Category filter buttons
+      expect(html).toContain('Semua Kartu (38)');
+      expect(html).toContain('Teknik Ilmiah Nyata (33)');
+      expect(html).toContain('Kartu Fiksi & Karakter (5)');
+
+      // Section Dividers in default 'ALL' view
+      expect(html).toContain('33 Teknik Belajar Ilmiah & Manajemen Waktu (Sains Nyata)');
+      expect(html).toContain('5 Kartu Fiksi Karakter & Mekanik Khusus Permainan (RPG)');
+
+      // Badges
+      expect(html).toContain('📘 Nyata');
+      expect(html).toContain('🎭 Fiksi');
+    });
+
+    it('displays character RPG lore for fictional cards', () => {
+      const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
+
+      // Verifies all 5 exclusive cards are recognized
+      for (const excId of EXCLUSIVE_TECHNIQUE_IDS) {
+        expect(html).toContain(excId);
+      }
+    });
+  });
+
+  describe('4. DeckViewerModal Integration & Tab Navigation', () => {
+    it('supports tab switching across ACTIVE DECK, CATALOG, REST_CATALOG, and EVENT_CATALOG', () => {
+      // 1. Initial tab REST_CATALOG
+      const htmlRest = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: ['TEK_01', 'TEK_02'],
+            drawPile: ['TEK_01'],
+            hand: ['TEK_02'],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'REST_CATALOG',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlRest).toContain('Katalog Ragam Istirahat (12 Opsi & Efek Vitalitas)');
+      expect(htmlRest).toContain('Power Nap');
+
+      // 2. Initial tab EVENT_CATALOG
+      const htmlEvent = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: ['TEK_01', 'TEK_02'],
+            drawPile: ['TEK_01'],
+            hand: ['TEK_02'],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'EVENT_CATALOG',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlEvent).toContain('Katalog Dilema Event Kampus (12 Event & Pilihan A vs B)');
+      expect(htmlEvent).toContain('PILIHAN A');
+      expect(htmlEvent).toContain('PILIHAN B');
+
+      // 3. Initial tab CATALOG
+      const htmlCatalog = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: ['TEK_01', 'TEK_02'],
+            drawPile: ['TEK_01'],
+            hand: ['TEK_02'],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'CATALOG',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlCatalog).toContain('Katalog 38 Kartu Teknik (Metode Nyata & Fiksi Karakter)');
+      expect(htmlCatalog).toContain('The Devil Himself');
+      expect(htmlCatalog).toContain('tek_38_the_devil_himself');
+    });
+
+    it('renders active deck cards when player is in game', () => {
+      const htmlDeck = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: ['TEK_01', 'TEK_02', 'TEK_03'],
+            drawPile: ['TEK_01'],
+            hand: ['TEK_02'],
+            discardPile: ['TEK_03'],
+            exhaustPile: [],
+            initialTab: 'ALL',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlDeck).toContain('Daftar Catatan Belajar (3 Kartu Aktif)');
+      expect(htmlDeck).toContain('Pomodoro Technique');
+      expect(htmlDeck).toContain('Task Chunking');
+      expect(htmlDeck).toContain('Temptation Bundling');
+    });
+  });
+});

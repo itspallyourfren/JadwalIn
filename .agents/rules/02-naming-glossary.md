@@ -67,6 +67,7 @@ Mata kuliah tidak punya ID di sheet → `CourseName = string` (nama verbatim, mi
 type Phase = 'Pagi' | 'Siang' | 'Sore' | 'Malam'
 type TimeRequirement = Phase | 'Bebas'
 type Rarity = 'Sangat Rendah' | 'Rendah' | 'Sedang' | 'Tinggi'
+type CardTier = 'Biasa' | 'Langka' | 'Epik' | 'Paripurna'
 type TaskScale = 'Kecil' | 'Sedang' | 'Besar' | 'Tugas Akhir'
 type TaskStatus = 'ACTIVE' | 'COMPLETED' | 'DROPPED'
 type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E'
@@ -159,6 +160,7 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
      - `Drafting Kartu` → `Pilih Ide Belajar Baru`
      - `Deck Thinning` → `Rapikan Catatan Belajar`
      - `Buff & Debuff` → `Kondisi Positif & Beban Pikiran`
+     - `Tingkat Kartu (Tier)`: `Biasa` (Tinggi), `Langka` (Sedang), `Epik` (Rendah), `Paripurna` (Sangat Rendah / Eksklusif)
   5. **Tiga Stat Vitalitas Kanonik (Terkunci)**: `Energi`, `Joy`, dan `Stres` **TIDAK BOLEH DIGANTI**.
   6. **Nama Karakter (Terkunci)**: `Raden`, `Nirmala`, `Celyn`, `Fabian`, `Divan`, `Sheva` **TIDAK BOLEH DIGANTI**.
   7. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.

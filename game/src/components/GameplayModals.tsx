@@ -14,6 +14,10 @@ import { CampusEventModal } from '../screens/CampusEventModal'
 import { RestOutcomeModal } from './RestOutcomeModal'
 import { TaskReadyPopup } from './TaskReadyPopup'
 import { TurnInModal } from './TurnInModal'
+import { CriticalConditionNoticeModal } from './CriticalConditionNoticeModal'
+import { LecturerAssistanceModal } from './LecturerAssistanceModal'
+import { SudokuDebugModal } from './SudokuDebugModal'
+import { PiaReagentModal } from './PiaReagentModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -165,6 +169,48 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         isTutorialMode={isTutorialMode}
         onClose={onCloseTurnIn ?? (() => {})}
         onConfirm={onConfirmTurnIn ?? (() => {})}
+      />
+      {/* Expert Modals (CHR-07 .. CHR-12) */}
+      <CriticalConditionNoticeModal
+        isOpen={Boolean(run.modalQueue?.includes('CRITICAL_CONDITION_NOTICE'))}
+        run={run}
+        onClose={() => useGameStore.getState().dismissCriticalNotice()}
+      />
+      <LecturerAssistanceModal
+        isOpen={Boolean(run.modalQueue?.includes('LECTURER_ASSISTANCE'))}
+        taskId={run.selectedTaskId}
+        run={run}
+        onClose={() => {
+          useGameStore.setState((s) => ({
+            currentRun: s.currentRun
+              ? {
+                  ...s.currentRun,
+                  modalQueue: (s.currentRun.modalQueue ?? []).filter((m) => m !== 'LECTURER_ASSISTANCE'),
+                }
+              : null,
+          }))
+        }}
+      />
+      <SudokuDebugModal
+        isOpen={Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))}
+        run={run}
+        onClose={() => useGameStore.getState().resolveSudokuDebug(false)}
+        onResolve={(solved) => useGameStore.getState().resolveSudokuDebug(solved)}
+      />
+      <PiaReagentModal
+        isOpen={Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))}
+        run={run}
+        onSynthesize={(reagents) => useGameStore.getState().synthesizePiaReaction(reagents)}
+        onClose={() => {
+          useGameStore.setState((s) => ({
+            currentRun: s.currentRun
+              ? {
+                  ...s.currentRun,
+                  modalQueue: (s.currentRun.modalQueue ?? []).filter((m) => m !== 'PIA_REAGENT'),
+                }
+              : null,
+          }))
+        }}
       />
     </>
   )

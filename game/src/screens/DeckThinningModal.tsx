@@ -8,7 +8,7 @@ import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
-import { drawCards } from '../engine/deck';
+import { drawCards, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
 
@@ -186,8 +186,8 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
                         {/* Rarity & Biaya Energi */}
                         <div className="flex items-center justify-between gap-1 mb-1.5">
-                          <span className="text-xs font-black uppercase text-[var(--color-leather-cedar)] tracking-wider">
-                            {card.rarity}
+                          <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
+                            {getCardTier(card.rarity)}
                           </span>
                           <span className="text-xs font-black text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                             ⚡ {card.energy}
@@ -287,8 +287,8 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
                         <span>{selectedCard.id}</span>
                         <span>·</span>
-                        <span className="px-2 py-0.5 bg-purple-100 text-purple-900 border border-purple-300 rounded font-black text-xs uppercase">
-                          {selectedCard.rarity}
+                        <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
+                          {getCardTier(selectedCard.rarity)}
                         </span>
                       </div>
                       <h3 className="text-2xl md:text-3xl font-black text-[var(--color-ink)] leading-tight">

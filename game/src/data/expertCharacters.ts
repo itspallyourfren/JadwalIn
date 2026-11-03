@@ -17,7 +17,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Dapat beradaptasi di bawah tekanan yang tinggi. Dapat merubah stres menjadi dorongan energi atau kesenangan selama berkuliah. Dapat melewati batas maksimal energi dan secara otomatis disimpan ke dalam tabungan cadangan.',
     negativeTrait: 'Saat tekanan terlalu besar dan Bhumi semakin terdesak, Bhumi rentan mengalami kelelahan mental mendadak yang menguras habis seluruh tabungan energi cadangannya dan memaksanya beristirahat.',
     description: 'Mahasiswa psikologi reflektif dengan kecerdasan emosional tinggi. Mampu mengelola emosi dan stres menjadi daya dorong kognitif melalui adaptasi mental.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-08',
@@ -34,7 +34,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Seorang genius muda yang terbiasa dengan ritme klinis yang ketat. Sangat cepat dalam mengerjakan tugas-tugas yang terus berdatangan. Semakin banyak tugas yang diselesaikan, semakin cepat pula pengerjaan tugas berikutnya.',
     negativeTrait: 'Di balik kepintarannya, Mahika menyimpan kerentanan jiwa. Dirinya rapuh terhadap tekanan sekecil apapun, memaksanya untuk beristirahat dan mencari pertolongan segera.',
     description: 'Mahasiswi kedokteran berdaya tahan luar biasa tinggi. Mampu memulihkan stamina secara masif lewat rehat klinis, namun rentan mengalami kolaps fisik mendadak jika mengabaikan sinyal lelah.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-09',
@@ -51,7 +51,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Kecerdasannya memahami dokumen hukum jauh di atas rata-rata, terlebih dengan kebiasaannya membalik lembar kartu di waktu malam, meningkatkan naluri ilmiahnya untuk selalu menjadi pemenang.',
     negativeTrait: 'Kebiasaan Rendra untuk bertaruh akan membuatnya sering kali terjebak untuk bermain kotor secara paksa. Membuat dirinya selangkah menghancurkan dirinya sendiri.',
     description: 'Mahasiswa hukum karismatik dan ahli retorika. Mengandalkan celah taktis dan taruhan risiko tinggi di malam hari untuk membalikkan keadaan dalam sekejap.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-10',

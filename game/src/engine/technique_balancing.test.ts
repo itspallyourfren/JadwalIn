@@ -54,8 +54,8 @@ const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => {
 describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)', () => {
   const rng = () => 0.5
 
-  it('verifies that all 35 cards exist in dataset with valid stat boundaries', () => {
-    expect(teknikJson.length).toBe(35)
+  it('verifies that all cards exist in dataset with valid stat boundaries', () => {
+    expect(teknikJson.length).toBe(38)
     teknikJson.forEach((c) => {
       expect(c.id).toMatch(/^TEK_\d{2}$/)
       expect(typeof c.energy).toBe('number')

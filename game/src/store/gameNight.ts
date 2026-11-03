@@ -1,7 +1,7 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
-import { APATHY_STREAK, BURNOUT_STREAK, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
+import { APATHY_STREAK, MAHIKA_CRITICAL_MAX_STACKS, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
-import { calcDailyTransition, calcMentalBurden, clampStat, getChapter } from '../engine/formula'
+import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 
 export type NightAdvanceResult = {
   nextRun: ActiveRunState
@@ -20,7 +20,7 @@ export const advanceNightTransition = (
   const malamBurnoutStreak = (run.stats.stress >= 10 && !hasPremortem) ? run.burnoutStreak + 1 : 0
   const malamApathyStreak = run.stats.joy === 0 ? run.apathyStreak + 1 : 0
 
-  if (malamBurnoutStreak >= BURNOUT_STREAK) {
+  if (checkBurnoutTrigger(malamBurnoutStreak, run.characterId, run.isCodeBlue)) {
     return {
       nextRun: { ...run, stats: run.stats, burnoutStreak: malamBurnoutStreak, gameState: 'STATE_GAME_OVER', finalEndingId: 'END_07' },
       isGameOver: true,
@@ -54,6 +54,29 @@ export const advanceNightTransition = (
   }
   if (hasIndustri && nextStats.energy > 9) {
     nextStats.energy = 9
+  }
+
+  let nextIsCodeBlue = run.isCodeBlue ?? false
+  let nextCriticalStacks = run.criticalStacks ?? 0
+  let nextCodeBluePhasesCount = run.codeBluePhasesCount ?? 0
+
+  if (run.characterId === 'CHR-08') {
+    if (nextIsCodeBlue) {
+      nextCodeBluePhasesCount += 1
+      nextStats.energy = 1
+      nextStats.joy = 1
+    } else {
+      if (run.stats.stress >= 10) {
+        nextCriticalStacks += 1
+      }
+      if (nextCriticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) {
+        nextIsCodeBlue = true
+        nextCriticalStacks = MAHIKA_CRITICAL_MAX_STACKS
+        nextCodeBluePhasesCount = 0
+        nextStats.energy = 1
+        nextStats.joy = 1
+      }
+    }
   }
   const morningBurnoutStreak = (nextStats.stress >= 10 && !hasPremortem) ? malamBurnoutStreak : 0
   const morningApathyStreak = nextStats.joy === 0 ? malamApathyStreak : 0
@@ -131,10 +154,15 @@ export const advanceNightTransition = (
       pinnedTaskIds: cleanedPins,
       selectedTaskId: cleanedSelectedId,
       rerollsLeft: 2,
+      isCodeBlue: nextIsCodeBlue,
+      criticalStacks: nextCriticalStacks,
+      codeBluePhasesCount: nextCodeBluePhasesCount,
       burnoutStreak: morningBurnoutStreak,
       apathyStreak: morningApathyStreak,
       sleepDebtNights: nextSleepDebtNights,
       thinningUsed: isNewChapter ? false : run.thinningUsed,
+      adaptUsedThisCycle: false,
+      adaptOutcome: null,
       fabianRestsThisCycle: 0,
       lastRestResult: run.lastRestResult,
       actionHistory: [nightLogEntry, ...(run.actionHistory ?? [])],

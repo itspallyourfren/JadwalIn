@@ -453,5 +453,44 @@
     "stress": 2,
     "specialEffect": "Kebiasaan yang terus menumpuk: Memberikan bonus +4 Kemajuan Tugas permanen yang terus bertambah setiap kali kartu ini dimainkan sepanjang semester (Penggunaan ke-1: +4, ke-2: +8, ke-3: +12, dst).",
     "description": "Mengaitkan kebiasaan belajar dengan rutinitas harian yang sudah pasti kamu lakukan, seperti membaca materi 5 menit tepat setelah selesai menyeduh teh pagi."
+  },
+  {
+    "id": "TEK_36",
+    "name": "Adapt (Kartu Eksklusif Bhumi)",
+    "timeRequirement": "Bebas",
+    "rarity": "Sangat Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": 0,
+    "joy": 0,
+    "stress": 0,
+    "specialEffect": "Konversi Stres Mandiri (Eksklusif Bhumi, 1x/Cycle, Biaya 0⚡, Tidak Melewati Babak):\nMengonversi tiap 1 poin Stres secara independen:\n• 30%: Tetap 1 Stres\n• 25%: Menjadi 1 Energi (disimpan ke Cadangan)\n• 20%: Menjadi 1 Joy\n• 10%: Menjadi 2 Energi\n• 5%: Menjadi 0.5 Joy (dibulatkan ke bawah)\n• 5%: Memburuk menjadi 3 Stres (maks 10)\n• 5%: JACKPOT! Menjadi 6 Energi!\nEnergi berlebih disimpan ke Cadangan Energi (energyReserve) tanpa batas. Memberikan 1-5 stack Burden (+0.75%/stack peluang Overwhelmed). Jika Stres akhir < 3: aktifkan Conscious (+15% Pemahaman); jika Stres = 0: aktifkan Subconscious (+20% seluruh efek).",
+    "description": "Membumilah. Mengelola ketegangan batin dan menyelaraskan energi emosi menjadi daya dorong kognitif produktif."
+  },
+  {
+    "id": "TEK_37",
+    "name": "Revival (Kartu Eksklusif Mahika)",
+    "timeRequirement": "Bebas",
+    "rarity": "Sangat Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": -1,
+    "joy": -1,
+    "stress": -6,
+    "specialEffect": "Protokol Resusitasi Darurat (Eksklusif Mahika, 50% Muncul Saat Code Blue):\n• Mereduksi -6 Stres dan -1 Joy seketika.\n• Mengakhiri fase Code Blue dan me-reset seluruh stack Critical menjadi 0.\n• Melompati seluruh sisa babak hari ini dan langsung melompat ke babak Pagi cycle berikutnya.\n• Tiba di Pagi berikutnya dengan Energi = 0 (1 Energi yang terkunci saat Code Blue terpotong biaya kartu: 1 - 1 = 0⚡).",
+    "description": "Takdir ada bersamaku. Protokol resusitasi medis darurat untuk memulihkan kesadaran dari kelelahan fisik dan biologis kritis."
+  },
+  {
+    "id": "TEK_38",
+    "name": "The Devil Himself (Kartu Eksklusif Rendra)",
+    "timeRequirement": "Bebas",
+    "rarity": "Sangat Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": 0,
+    "joy": 0,
+    "stress": 0,
+    "specialEffect": "Taruhan Nasib & Sidang Malam (Eksklusif Rendra, Biaya 0⚡):\n• Babak Reguler: 30% peluang kartu di tangan tersamar menjadi Devil (50% kartu teknik asli berbiaya 0⚡ vs 50% Devil sebenarnya dengan 1 dari 28 efek acak: 33% Positif, 33% Netral, 33% Negatif).\n• Tiap teknik biasa yang dimainkan menambah +1 stack Devil (+1.5% peluang Sidang Malam The Court di babak Malam).\n• Sidang Malam The Court: Menarik 5 kartu Devil dalam 7 varian Tarot (The Fool, The High Priestess, Wheel of Fortune, Justice, The Hanged Man, The Hermit, Death) dengan pengali efek 1x s.d. 4x serta memicu buff Carpe Diem atau debuff Judgement.",
+    "description": "The Star, The Sun, The Moon, is I, who conquer The World. Taruhan retorika berisiko tinggi yang dapat membalikkan keadaan dalam sekejap."
   }
 ]

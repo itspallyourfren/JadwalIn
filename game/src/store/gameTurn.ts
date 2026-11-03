@@ -1,10 +1,24 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
-import { HAND_SIZE, UNDERSTANDING_CAP } from '../data/constants'
+import { HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
 import { resolveCardPlayed } from '../engine/deck'
-import { clampStat } from '../engine/formula'
+import {
+  applyOverwhelmedStatClamps,
+  calcBhumiBuffMultipliers,
+  calcMahikaRestRecovery,
+  calcOverwhelmedPenalty,
+  calcPrestressedMentalResilience,
+  calcRendraEmperorSplash,
+  calcTriageProgressBonus,
+  calcVeniVidiViciBonus,
+  consumeEnergyHierarchical,
+  distributeEmperorSplash,
+  isDraftingFatigued,
+  isNindyaScaleLocked,
+} from '../engine/expertMechanics'
+import { calcMentalBurden, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
 import { calculateTechniqueEffect, getTechniqueData } from '../engine/technique'
@@ -16,7 +30,19 @@ export const checkLectureScheduled = (characterId: CharacterId, cycle: number, p
   return { isScheduled: !!match, course: match?.course }
 }
 
-export const getHandSizeForPhase = (characterId: CharacterId, phase: Phase): number => {
+export const getHandSizeForPhase = (
+  characterId: CharacterId,
+  phase: Phase,
+  run?: ActiveRunState
+): number => {
+  if (characterId === 'CHR-08' && run?.isCodeBlue) return 0
+  if (characterId === 'CHR-11' && run) {
+    const burden = calcMentalBurden(run.activeTasks, run.activeConditions)
+    if (isDraftingFatigued(run.stats.stress, burden)) return 2
+  }
+  if (characterId === 'CHR-12' && run?.piaActiveReaction === 'hydroxideFlocculation') return 2
+  if (characterId === 'CHR-12' && run?.piaActiveReaction === 'fractionalCrystallization' && phase === 'Malam') return 0
+
   if (phase === 'Pagi') {
     if (characterId === 'CHR-02') return 2
     if (characterId === 'CHR-04') return 4
@@ -27,17 +53,104 @@ export const getHandSizeForPhase = (characterId: CharacterId, phase: Phase): num
 export const applyTechniqueToRun = (
   run: ActiveRunState,
   techniqueId: TechniqueId,
-  targetTaskId: TaskId | null
+  targetTaskId: TaskId | null,
+  isFreeEnergy?: boolean,
+  options?: { skipDevilStack?: boolean; skipHandRemoval?: boolean; handIndex?: number }
 ): { nextRun: ActiveRunState; skipNextPhase: boolean } => {
   const tek = getTechniqueData(techniqueId)
   if (!tek) return { nextRun: run, skipNextPhase: false }
 
   const rng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 3)
   const res = calculateTechniqueEffect(run, techniqueId, targetTaskId, rng)
+  if (isFreeEnergy) {
+    res.energyCost = 0
+  }
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask = techniqueId === 'TEK_24' && taTask
     ? taTask
     : run.activeTasks.find((t) => t.id === targetTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
+
+  // --- Expert Character Technique Adjustments ---
+  if (run.characterId === 'CHR-08') {
+    if (targetTask) {
+      const triageBonus = calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28)
+      res.progressGain = Math.round(res.progressGain * (1 + triageBonus))
+    }
+    const completedTasksCount = run.activeTasks.filter((t) => t.status === 'COMPLETED').length
+    const vvv = calcVeniVidiViciBonus(completedTasksCount)
+    res.progressGain = Math.round(res.progressGain * vvv.progressMult)
+    res.extraUnderstanding = Math.round(res.extraUnderstanding * vvv.understandingMult)
+  }
+
+  if (run.characterId === 'CHR-11') {
+    const burden = calcMentalBurden(run.activeTasks, run.activeConditions)
+    const pres = calcPrestressedMentalResilience(burden)
+    res.progressGain = Math.round(res.progressGain * pres.progressMultiplier)
+    if (res.energyCost < 0 && pres.costDiscount > 0) {
+      res.energyCost = Math.min(0, res.energyCost + pres.costDiscount)
+    }
+    if (run.isStudioCharrette) {
+      res.energyCost = 0
+      res.progressGain = Math.round(res.progressGain * 1.4)
+    }
+  }
+
+  if (run.characterId === 'CHR-07') {
+    if (run.isOverwhelmed) {
+      const pen = calcOverwhelmedPenalty(res.extraUnderstanding, res.progressGain)
+      res.extraUnderstanding = pen.understanding
+      res.progressGain = pen.progress
+    } else {
+      const hasConscious = run.activeConditions?.some((c) => c.key === 'buff_conscious') ?? false
+      const hasSubconscious = run.activeConditions?.some((c) => c.key === 'buff_subconscious') ?? false
+      if (hasConscious || hasSubconscious) {
+        const bMult = calcBhumiBuffMultipliers(hasConscious, hasSubconscious)
+        res.extraUnderstanding = Math.round(res.extraUnderstanding * bMult.understandingMultiplier)
+        res.progressGain = Math.round(res.progressGain * bMult.progressMultiplier)
+      }
+    }
+  }
+
+  if (run.characterId === 'CHR-09' && (run.judgementCyclesLeft ?? 0) > 0) {
+    res.progressGain = Math.round(res.progressGain * 0.3)
+    res.extraUnderstanding = Math.round(res.extraUnderstanding * 0.3)
+    if (res.nextJoy > run.stats.joy) res.nextJoy = clampStat(run.stats.joy + Math.round((res.nextJoy - run.stats.joy) * 0.5))
+    if (res.nextStress > run.stats.stress) res.nextStress = clampStat(run.stats.stress + (res.nextStress - run.stats.stress) * 2)
+  }
+
+  if (run.characterId === 'CHR-12') {
+    if (run.piaActiveReaction === 'piranhaSolution') {
+      res.progressGain = Math.round(res.progressGain * 1.6)
+      res.nextStress = clampStat(res.nextStress + 2)
+    } else if (run.piaActiveReaction === 'phosphateBufferedSaline') {
+      res.progressGain = Math.round(res.progressGain * 0.7)
+      res.nextStress = Math.min(5, res.nextStress)
+    } else if (run.piaActiveReaction === 'zieglerNattaPolymerization') {
+      res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.5)
+      res.nextJoy = clampStat(res.nextJoy + 2)
+      res.energyCost = res.energyCost - 1
+    } else if (run.piaActiveReaction === 'acidicTitrationCurve') {
+      if (run.phase === 'Pagi' || run.phase === 'Siang') {
+        res.progressGain = Math.round(res.progressGain * 1.35)
+        if (res.energyCost < 0) res.energyCost = Math.min(0, res.energyCost + 1)
+      } else if (run.phase === 'Malam') {
+        res.nextJoy = clampStat(res.nextJoy - 2)
+      }
+    } else if (run.piaActiveReaction === 'alkalineBufferSalt') {
+      if (res.energyCost < -1) res.energyCost = -1
+    } else if (run.piaActiveReaction === 'grignardReagentSynthesis') {
+      if (run.activeTasks.some((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4)) res.nextJoy = Math.min(1, res.nextJoy)
+    } else if (run.piaActiveReaction === 'fractionalCrystallization') {
+      if (res.extraUnderstanding > 0 && targetTask) {
+        res.progressGain += 10
+      }
+    } else if (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') {
+      if (run.stats.stress < 8) {
+        res.progressGain = Math.round(res.progressGain * 1.15)
+        res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.15)
+      }
+    }
+  }
 
   const bonusMap = res.otherTasksBonus
     ? new Map(res.otherTasksBonus.map((b) => [b.taskId, b.progressDelta]))
@@ -57,7 +170,7 @@ export const applyTechniqueToRun = (
           : t.progress + res.progressGain
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir') {
-          const isClutchValid = run.characterId !== 'CHR-03' && (newProg / t.targetProgress >= 0.85)
+          const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
           if (isClutchValid || newProg >= t.targetProgress) {
             return {
               ...t,
@@ -84,11 +197,50 @@ export const applyTechniqueToRun = (
     })
   }
 
+  let curCap = getCourseUnderstandingCap(run.characterId)
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'alkalineBufferSalt') curCap = Math.min(curCap, 70)
   const curUnd = run.courseUnderstanding[res.course] ?? 0
-  const nextUnderstanding = { ...run.courseUnderstanding, [res.course]: Math.max(0, Math.min(UNDERSTANDING_CAP, curUnd + res.extraUnderstanding)) }
+  const nextUnderstanding = { ...run.courseUnderstanding, [res.course]: Math.max(0, Math.min(curCap, curUnd + res.extraUnderstanding)) }
   if (res.splashCourse) {
     const oldSplash = nextUnderstanding[res.splashCourse.course] ?? 0
-    nextUnderstanding[res.splashCourse.course] = Math.min(UNDERSTANDING_CAP, oldSplash + res.splashCourse.amount)
+    nextUnderstanding[res.splashCourse.course] = Math.min(curCap, oldSplash + res.splashCourse.amount)
+  }
+
+  let piaGrignardRerolls = 0
+  const targetCompletedNow = Boolean(targetTask && targetTask.progress < targetTask.targetProgress && updatedTasks.some((t) => t.id === targetTask.id && (t.progress >= t.targetProgress || t.status === 'COMPLETED')))
+  if (targetCompletedNow && run.characterId === 'CHR-12') {
+    if (run.piaActiveReaction === 'fischerEsterification') {
+      updatedTasks = updatedTasks.map((t) => (t.id !== targetTask!.id && t.status === 'ACTIVE' ? { ...t, progress: t.progress + Math.round(t.targetProgress * 0.3) } : t))
+      res.nextStress = clampStat(res.nextStress + 1)
+    } else if (run.piaActiveReaction === 'grignardReagentSynthesis') {
+      piaGrignardRerolls = 1
+      nextUnderstanding[targetTask!.course] = Math.min(curCap, (nextUnderstanding[targetTask!.course] ?? 0) + 15)
+    }
+  }
+
+  if ((run.carpeDiemCyclesLeft ?? 0) > 0) {
+    if (res.progressGain > 0) {
+      const otherActive = updatedTasks.filter((t) => t.id !== targetTask?.id && t.status === 'ACTIVE')
+      for (let i = 0; i < Math.min(2, otherActive.length); i++) {
+        otherActive[i].progress = Math.min(otherActive[i].targetProgress, otherActive[i].progress + Math.round(res.progressGain * 0.3))
+      }
+    }
+    if (res.extraUnderstanding > 0) {
+      const otherCourses = Object.keys(run.courseUnderstanding).filter((c) => c !== res.course).slice(0, 4)
+      for (const c of otherCourses) nextUnderstanding[c] = Math.min(curCap, (nextUnderstanding[c] ?? 0) + Math.round(res.extraUnderstanding * 0.5))
+    }
+  }
+
+  let emperorSplashInfo: { splash: number; totalU: number } | null = null
+  if (run.characterId === 'CHR-09') {
+    const totalU = Object.values(nextUnderstanding).reduce((sum, v) => sum + (v ?? 0), 0)
+    const emperorSplash = calcRendraEmperorSplash(totalU, 1)
+    if (emperorSplash > 0) {
+      const splashRng = createRng(run.seed + run.cycle * 13 + run.stats.energy * 7 + (techniqueId.charCodeAt(0) || 0))
+      const splashRes = distributeEmperorSplash(updatedTasks, emperorSplash, splashRng)
+      updatedTasks = splashRes.updatedTasks
+      emperorSplashInfo = { splash: emperorSplash, totalU }
+    }
   }
 
   let fabianJokiTriggered = false
@@ -128,8 +280,7 @@ export const applyTechniqueToRun = (
   let combinedConditions = [...(run.activeConditions ?? [])]
   for (const nc of res.newConditions) {
     const idx = combinedConditions.findIndex((c) => c.key === nc.key)
-    if (idx >= 0) combinedConditions[idx] = nc
-    else combinedConditions.push(nc)
+    idx >= 0 ? (combinedConditions[idx] = nc) : combinedConditions.push(nc)
   }
   if (res.consumeIvyLee) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_ivy_lee')
   if (res.consumeInterleaving) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_interleaving')
@@ -144,7 +295,8 @@ export const applyTechniqueToRun = (
     nextPinnedIds = [...remainingPins, ...chunkIds].slice(0, 3)
   }
 
-  const finalStress = combinedConditions.some((c) => c.key === 'buff_premortem') ? 9 : res.nextStress
+  let finalStress = combinedConditions.some((c) => c.key === 'buff_premortem') ? 9 : res.nextStress
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'phosphateBufferedSaline') finalStress = Math.min(5, finalStress)
 
   const undStr = res.extraUnderstanding >= 0 ? `+${res.extraUnderstanding}` : `${res.extraUnderstanding}`
   const engStr = res.energyCost > 0 ? `+${res.energyCost}` : `${res.energyCost}`
@@ -159,7 +311,7 @@ export const applyTechniqueToRun = (
     else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
   }
 
-  const deltaProgress = []
+  const deltaProgress: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number; remainingBabak?: number }> = []
   if (targetTask && res.progressGain !== 0) {
     const updatedTarget = updatedTasks.find((t) => t.id === targetTask.id)
     if (updatedTarget) deltaProgress.push({ taskName: targetTask.name, delta: res.progressGain, prevProgress: targetTask.progress, newProgress: updatedTarget.progress, targetProgress: targetTask.targetProgress, remainingBabak: targetTask.remainingBabak })
@@ -171,6 +323,16 @@ export const applyTechniqueToRun = (
       if (orig && upd && gain !== 0) deltaProgress.push({ taskName: orig.name, delta: gain, prevProgress: orig.progress, newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak })
     })
   }
+  if (emperorSplashInfo) {
+    updatedTasks.forEach((t) => {
+      const orig = run.activeTasks.find((o) => o.id === t.id)
+      if (orig && t.progress > orig.progress) {
+        const ex = deltaProgress.find((d) => d.taskName === t.name)
+        if (ex) { ex.newProgress = t.progress; ex.delta = t.progress - ex.prevProgress }
+        else deltaProgress.push({ taskName: t.name, delta: t.progress - orig.progress, prevProgress: orig.progress, newProgress: t.progress, targetProgress: t.targetProgress, remainingBabak: t.remainingBabak })
+      }
+    })
+  }
 
   const deltaUnderstanding = []
   if (res.extraUnderstanding !== 0) deltaUnderstanding.push({ course: res.course, delta: res.extraUnderstanding, prevUnderstanding: curUnd, newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding) })
@@ -180,6 +342,8 @@ export const applyTechniqueToRun = (
   }
 
   const specialEffects: string[] = []
+  if (emperorSplashInfo) specialEffects.push(`👑 The Emperor: Splash +${emperorSplashInfo.splash} progres (${emperorSplashInfo.totalU} pemahaman)`)
+  if (run.characterId === 'CHR-08' && targetTask) specialEffects.push(`🩺 Triase Medis Mahika: +${Math.round(calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28) * 100)}% Progres`)
   if (res.chunkedTasks) specialEffects.push(`Task Chunking: Memecah tugas menjadi 3 sub-tugas [Chunk-1..3]`)
   if (res.targetCompletedInstant) specialEffects.push('Tugas langsung terselesaikan seketika!')
   if (res.skipNextPhase) specialEffects.push('Begadang / Kelelahan: Melewati 1 babak berikutnya')
@@ -187,21 +351,14 @@ export const applyTechniqueToRun = (
   if (res.consumeInterleaving) specialEffects.push('Interleaving: Konsumsi buff rotasi mata kuliah')
   for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
   const condFlags: [string, string][] = [
-    ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'],
-    ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
-    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'],
-    ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
-    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'],
-    ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
-    ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'],
-    ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
-    ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'],
-    ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
+    ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'], ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
+    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'], ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
+    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'], ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
+    ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'], ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
+    ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'], ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
     ['debuff_food_coma', 'Food Coma: Efisiensi progres pengerjaan turun -15%'],
   ]
-  for (const [k, msg] of condFlags) {
-    if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
-  }
+  for (const [k, msg] of condFlags) if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
   if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
   if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.75x (+75%)')
@@ -230,11 +387,42 @@ export const applyTechniqueToRun = (
     specialEffects.push(`🎉 Tugas Rampung: ${targetTask.name} mencapai target 100%!`)
   }
 
+  let effectiveEnergy = run.stats.energy
+  let nextReserve = run.energyReserve ?? 0
+  const reqCost = Math.abs(res.energyCost)
+
+  if ((run.carpeDiemCyclesLeft ?? 0) > 0) {
+    effectiveEnergy = 10
+  } else if (run.characterId === 'CHR-07' && nextReserve > 0 && res.energyCost < 0) {
+    const hRes = consumeEnergyHierarchical(reqCost, effectiveEnergy, nextReserve)
+    effectiveEnergy = hRes.energy
+    nextReserve = hRes.reserve
+  } else if (res.energyCost !== 0) {
+    effectiveEnergy = clampStat(effectiveEnergy + res.energyCost)
+  }
+
+  if (run.characterId === 'CHR-12' && (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') && run.stats.stress < 8) {
+    nextReserve = clampStat(nextReserve + 1)
+  }
+
+  let nextDevilStacks = run.devilStacks ?? 0
+  if (
+    run.characterId === 'CHR-09' &&
+    !options?.skipDevilStack &&
+    techniqueId !== 'TEK_38' &&
+    (run.carpeDiemCyclesLeft ?? 0) <= 0 &&
+    (run.judgementCyclesLeft ?? 0) <= 0
+  ) {
+    nextDevilStacks += 1
+  }
+
+  const nextScaleLockActive = run.characterId === 'CHR-11' ? isNindyaScaleLocked(updatedTasks) : run.scaleLockActive
+
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`, cycle: run.cycle, phase: run.phase, type: 'CARD' as const, techniqueId,
     title: `Mainkan: ${tek.name}`, description: desc, decisionTimeMs,
-    deltaStats: { energy: clampStat(run.stats.energy + res.energyCost) - run.stats.energy, joy: res.nextJoy - run.stats.joy, stress: finalStress - run.stats.stress },
+    deltaStats: { energy: effectiveEnergy - run.stats.energy, joy: res.nextJoy - run.stats.joy, stress: finalStress - run.stats.stress },
     deltaProgress: deltaProgress.length > 0 ? deltaProgress : undefined,
     deltaUnderstanding: deltaUnderstanding.length > 0 ? deltaUnderstanding : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
@@ -242,19 +430,39 @@ export const applyTechniqueToRun = (
 
   const isClutchSubmittedNow = techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir' &&
     run.characterId !== 'CHR-03' &&
+    run.characterId !== 'CHR-08' &&
     ((targetTask.progress + res.progressGain) / targetTask.targetProgress >= 0.85) &&
     ((targetTask.progress + res.progressGain) < targetTask.targetProgress)
 
   return {
     nextRun: {
       ...run,
-      stats: { energy: clampStat(run.stats.energy + res.energyCost), joy: res.nextJoy, stress: finalStress },
+      stats: { energy: effectiveEnergy, joy: res.nextJoy, stress: finalStress },
+      energyReserve: nextReserve,
+      rerollsLeft: (run.rerollsLeft ?? 0) + piaGrignardRerolls,
+      devilStacks: nextDevilStacks,
+      scaleLockActive: nextScaleLockActive,
       activeTasks: updatedTasks,
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
       selectedTaskId: res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId,
-      hand: run.hand.filter((id) => id !== techniqueId),
+      hand: (() => {
+        if (options?.skipHandRemoval) return run.hand
+        const nextHand = [...run.hand]
+        if (options?.handIndex !== undefined && options.handIndex !== null && options.handIndex >= 0 && options.handIndex < nextHand.length) {
+          nextHand.splice(options.handIndex, 1)
+          return nextHand
+        }
+        const idx = nextHand.indexOf(techniqueId)
+        if (idx >= 0) {
+          nextHand.splice(idx, 1)
+        } else {
+          const dIdx = nextHand.indexOf('TEK_38')
+          if (dIdx >= 0) nextHand.splice(dIdx, 1)
+        }
+        return nextHand
+      })(),
       discardPile,
       exhaustPile,
       isClutchSubmitted: run.isClutchSubmitted || isClutchSubmittedNow,
@@ -270,6 +478,10 @@ export const applyTechniqueToRun = (
 export const applyRestToRun = (
   run: ActiveRunState
 ): { nextRun: ActiveRunState; tookSleepRest: boolean; skipNextPhase: boolean } => {
+  if (run.characterId === 'CHR-11' && run.isStudioCharrette) {
+    return { nextRun: run, tookSleepRest: false, skipNextPhase: false }
+  }
+
   const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking')
   const rng = createRng(run.seed + run.cycle * 50 + run.stats.energy * 7)
   const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress)
@@ -315,6 +527,22 @@ export const applyRestToRun = (
   deltaJoy = evtRest.deltaJoy
   deltaStress = evtRest.deltaStress
 
+  if (run.characterId === 'CHR-08') {
+    const mRest = calcMahikaRestRecovery(deltaEnergy, deltaJoy, run.criticalStacks ?? 0)
+    deltaEnergy = mRest.energy
+    deltaJoy = mRest.joy
+  }
+  if (run.characterId === 'CHR-12') {
+    if (run.piaActiveReaction === 'hydroxideFlocculation') {
+      deltaEnergy = Math.round(deltaEnergy * 2)
+      deltaJoy = Math.round(deltaJoy * 2)
+      deltaStress = Math.min(deltaStress - 3, -3)
+    } else if (run.piaActiveReaction === 'phosphateBufferedSaline') {
+      deltaEnergy = Math.round(deltaEnergy * 1.5)
+      deltaJoy = Math.round(deltaJoy * 1.5)
+    }
+  }
+
   if (isTimeBlocking) {
     if (deltaEnergy > 0) deltaEnergy = Math.max(1, Math.round(deltaEnergy * 0.5))
     if (deltaJoy > 0) deltaJoy = Math.round(deltaJoy * 0.5)
@@ -338,7 +566,7 @@ export const applyRestToRun = (
     let restUnd = roll.rest.understanding + bonus
     if (run.characterId === 'CHR-05' && restUnd > 0) restUnd = Math.round(restUnd * 2.5)
     if (isRadenNongkrong) restUnd += 7
-    nextUnderstanding[targetCourse] = Math.min(UNDERSTANDING_CAP, curUnd + restUnd)
+    nextUnderstanding[targetCourse] = Math.min(getCourseUnderstandingCap(run.characterId), curUnd + restUnd)
     restUndAmount = restUnd
     restUndCourse = targetCourse
     prevUnd = curUnd
@@ -346,78 +574,52 @@ export const applyRestToRun = (
 
   let restConditions = [...(run.activeConditions ?? [])]
   if (is135) restConditions = restConditions.filter((c) => c.key !== 'buff_135_rule')
-  if (studiedAtSiang) {
-    const idx = restConditions.findIndex((c) => c.key === 'calmNoon')
-    const calmNoonCond = { key: 'calmNoon', name: 'Calm Noon (+6 Progres Malam ke 2 Tugas)', durationTurns: 2 }
-    if (idx >= 0) restConditions[idx] = calmNoonCond
-    else restConditions.push(calmNoonCond)
+  const setRestCond = (key: string, name: string, durationTurns: number) => {
+    const idx = restConditions.findIndex((c) => c.key === key)
+    const cond = { key, name, durationTurns }
+    if (idx >= 0) restConditions[idx] = cond; else restConditions.push(cond)
   }
-  if (roll.rest.id === 'IST_02' && run.phase === 'Malam') {
-    const idx = restConditions.findIndex((c) => c.key === 'buff_deep_sleep')
-    const deepSleepCond = { key: 'buff_deep_sleep', name: 'Tidur Nyenyak (Pemulihan 1.5x)', durationTurns: 5 }
-    if (idx >= 0) restConditions[idx] = deepSleepCond
-    else restConditions.push(deepSleepCond)
-  }
-  if (roll.rest.id === 'IST_08') {
-    const idx = restConditions.findIndex((c) => c.key === 'buff_novel_reading')
-    const novelCond = { key: 'buff_novel_reading', name: 'Membaca Novel (+10% Paham)', durationTurns: 2 }
-    if (idx >= 0) restConditions[idx] = novelCond
-    else restConditions.push(novelCond)
-  }
-  if (roll.rest.id === 'IST_05') {
-    const idx = restConditions.findIndex((c) => c.key === 'debuff_doomscrolling')
-    const cond = { key: 'debuff_doomscrolling', name: 'Doomscrolling (-20% Paham)', durationTurns: 3 }
-    if (idx >= 0) restConditions[idx] = cond
-    else restConditions.push(cond)
-  }
-  if (roll.rest.id === 'IST_07') {
-    const idx = restConditions.findIndex((c) => c.key === 'debuff_late_hangout')
-    const cond = { key: 'debuff_late_hangout', name: 'Nongkrong Kemaleman (Biaya Energi 2x)', durationTurns: 2 }
-    if (idx >= 0) restConditions[idx] = cond
-    else restConditions.push(cond)
-  }
-  if (roll.rest.id === 'IST_10') {
-    const idx = restConditions.findIndex((c) => c.key === 'debuff_binge_watch')
-    const cond = { key: 'debuff_binge_watch', name: 'Binge Watch (Biaya Energi +1)', durationTurns: 2 }
-    if (idx >= 0) restConditions[idx] = cond
-    else restConditions.push(cond)
-  }
-  if (roll.rest.id === 'IST_11') {
-    const idx = restConditions.findIndex((c) => c.key === 'debuff_food_coma')
-    const cond = { key: 'debuff_food_coma', name: 'Food Coma (-15% Progres)', durationTurns: 2 }
-    if (idx >= 0) restConditions[idx] = cond
-    else restConditions.push(cond)
-  }
+  if (studiedAtSiang) setRestCond('calmNoon', 'Calm Noon (+6 Progres Malam ke 2 Tugas)', 2)
+  if (roll.rest.id === 'IST_02' && run.phase === 'Malam') setRestCond('buff_deep_sleep', 'Tidur Nyenyak (Pemulihan 1.5x)', 5)
+  if (roll.rest.id === 'IST_08') setRestCond('buff_novel_reading', 'Membaca Novel (+10% Paham)', 2)
+  if (roll.rest.id === 'IST_05') setRestCond('debuff_doomscrolling', 'Doomscrolling (-20% Paham)', 3)
+  if (roll.rest.id === 'IST_07') setRestCond('debuff_late_hangout', 'Nongkrong Kemaleman (Biaya Energi 2x)', 2)
+  if (roll.rest.id === 'IST_10') setRestCond('debuff_binge_watch', 'Binge Watch (Biaya Energi +1)', 2)
+  if (roll.rest.id === 'IST_11') setRestCond('debuff_food_coma', 'Food Coma (-15% Progres)', 2)
   if (nextJoy < 9) restConditions = restConditions.filter((c) => c.key !== 'theZone')
   else if (!restConditions.some((c) => c.key === 'theZone')) restConditions.push({ key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 })
   const urgentTasksCount = run.activeTasks.filter((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4).length
   if (nextJoy >= 3 && urgentTasksCount <= 3) restConditions = restConditions.filter((c) => c.key !== 'taskFreeze')
 
-  const finalRestStress = restConditions.some((c) => c.key === 'buff_premortem')
-    ? 9
-    : clampStat(run.stats.stress + deltaStress)
+  let finalRestStress = restConditions.some((c) => c.key === 'buff_premortem') ? 9 : clampStat(run.stats.stress + deltaStress)
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'phosphateBufferedSaline') finalRestStress = Math.min(5, finalRestStress)
 
   const specialEffects: string[] = []
-  if (isTaskFreeze) specialEffects.push('Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)')
-  if (isTimeBlocking) specialEffects.push('Time Blocking: Efisiensi pemulihan istirahat -50%')
-  if (studiedAtSiang) specialEffects.push('Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.')
-  if (is135) specialEffects.push('Metode 1-3-5: Pemulihan energi & stres digandakan 2x (Buff dikonsumsi)')
-  if (isDeepSleep) specialEffects.push('Tidur Nyenyak: Efek pemulihan dikalikan 1.5x lipat')
-  if (roll.rest.id === 'IST_02' && run.phase === 'Malam') specialEffects.push('+ Kondisi: Tidur Nyenyak (Pemulihan 1.5x selama 5 babak)')
-  if (roll.rest.id === 'IST_08') specialEffects.push('+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)')
-  if (roll.rest.id === 'IST_05') specialEffects.push('Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak')
-  if (roll.rest.id === 'IST_07') specialEffects.push('Nongkrong Kemaleman: Konsumsi energi aksi belajar babak berikutnya jadi 2x lipat')
-  if (roll.rest.id === 'IST_09' && hasActiveTasks) specialEffects.push('Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra')
-  if (roll.rest.id === 'IST_10') specialEffects.push('Binge Watch Maraton: Konsumsi energi aksi belajar babak berikutnya bertambah +1⚡')
-  if (roll.rest.id === 'IST_11') specialEffects.push('Food Coma: Kantuk berat menurunkan efisiensi progres belajar babak berikutnya -15%')
-  if (roll.rest.id === 'IST_12') specialEffects.push('Prokrastinasi Produktif: Energi habis terkuras untuk beres-beres kamar')
-  if (roll.tookSleepRest) specialEffects.push('Tidur Cukup: Terhindar dari penalti Begadang saat malam')
-  if (roll.skipNextPhase) specialEffects.push('Tidur Pulas: Melewati 1 babak berikutnya')
-  if (run.characterId === 'CHR-05') specialEffects.push('Fokus Akademik Divan: Istirahat memberi +2 Energi dan +150% efisiensi pemahaman')
-  if (isRadenNongkrong) specialEffects.push('Rehat Nongkrong Raden: Bonus +7 Pemahaman & +2 Joy sosial')
-  if (run.characterId === 'CHR-02' && run.phase === 'Pagi') specialEffects.push('Kelelahan Pagi Nirmala: Pemulihan energi pagi -50%')
-  if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_06') specialEffects.push('Deep Architect Sheva: Nongkrong menguras -1 Energi bukannya memulihkan')
-  if (run.characterId === 'CHR-06' && roll.rest.id === 'IST_03') specialEffects.push('Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy')
+  const restEffects: [boolean, string][] = [
+    [isTaskFreeze, 'Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)'],
+    [isTimeBlocking, 'Time Blocking: Efisiensi pemulihan istirahat -50%'],
+    [studiedAtSiang, 'Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.'],
+    [is135, 'Metode 1-3-5: Pemulihan energi & stres digandakan 2x (Buff dikonsumsi)'],
+    [isDeepSleep, 'Tidur Nyenyak: Efek pemulihan dikalikan 1.5x lipat'],
+    [roll.rest.id === 'IST_02' && run.phase === 'Malam', '+ Kondisi: Tidur Nyenyak (Pemulihan 1.5x selama 5 babak)'],
+    [roll.rest.id === 'IST_08', '+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)'],
+    [roll.rest.id === 'IST_05', 'Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak'],
+    [roll.rest.id === 'IST_07', 'Nongkrong Kemaleman: Konsumsi energi aksi belajar babak berikutnya jadi 2x lipat'],
+    [roll.rest.id === 'IST_09' && hasActiveTasks, 'Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra'],
+    [roll.rest.id === 'IST_10', 'Binge Watch Maraton: Konsumsi energi aksi belajar babak berikutnya bertambah +1⚡'],
+    [roll.rest.id === 'IST_11', 'Food Coma: Kantuk berat menurunkan efisiensi progres belajar babak berikutnya -15%'],
+    [roll.rest.id === 'IST_12', 'Prokrastinasi Produktif: Energi habis terkuras untuk beres-beres kamar'],
+    [roll.tookSleepRest, 'Tidur Cukup: Terhindar dari penalti Begadang saat malam'],
+    [roll.skipNextPhase, 'Tidur Pulas: Melewati 1 babak berikutnya'],
+    [run.characterId === 'CHR-05', 'Fokus Akademik Divan: Istirahat memberi +2 Energi dan +150% efisiensi pemahaman'],
+    [isRadenNongkrong, 'Rehat Nongkrong Raden: Bonus +7 Pemahaman & +2 Joy sosial'],
+    [run.characterId === 'CHR-02' && run.phase === 'Pagi', 'Kelelahan Pagi Nirmala: Pemulihan energi pagi -50%'],
+    [run.characterId === 'CHR-06' && roll.rest.id === 'IST_06', 'Deep Architect Sheva: Nongkrong menguras -1 Energi bukannya memulihkan'],
+    [run.characterId === 'CHR-06' && roll.rest.id === 'IST_03', 'Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy'],
+    [run.characterId === 'CHR-08' && (run.criticalStacks ?? 0) >= MAHIKA_CRITICAL_MAX_STACKS, 'Spaced Out Mahika: Kelelahan biologis ekstrem membuat rehat tidak memulihkan apa pun.'],
+    [run.characterId === 'CHR-12' && run.piaActiveReaction === 'hydroxideFlocculation', 'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra'],
+  ]
+  for (const [cond, msg] of restEffects) if (cond) specialEffects.push(msg)
 
   const deltaUnderstanding = restUndAmount > 0 ? [{ course: restUndCourse, delta: restUndAmount, prevUnderstanding: prevUnd, newUnderstanding: nextUnderstanding[restUndCourse] ?? prevUnd + restUndAmount }] : []
   const restResult = {
@@ -436,11 +638,15 @@ export const applyRestToRun = (
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
+  const nextRestStats = run.characterId === 'CHR-07' && run.isOverwhelmed
+    ? applyOverwhelmedStatClamps({ energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress })
+    : { energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress }
+
   return {
     nextRun: {
       ...run,
       fabianRestsThisCycle: run.characterId === 'CHR-04' ? (run.fabianRestsThisCycle ?? 0) + 1 : run.fabianRestsThisCycle,
-      stats: { energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress },
+      stats: nextRestStats,
       courseUnderstanding: nextUnderstanding,
       activeConditions: restConditions,
       lastRestResult: restResult,
@@ -530,6 +736,11 @@ export const evaluatePhaseConditions = (
     if (idx >= 0) result[idx] = cond; else result.push(cond)
   } else {
     result = result.filter((c) => c.key !== 'overCapMastery')
+  }
+
+  // Le Chatelier Equilibrium: Padam jika Stres >= 8
+  if (stats.stress >= 8) {
+    result = result.filter((c) => c.key !== 'leChatelierEquilibrium')
   }
 
   return result

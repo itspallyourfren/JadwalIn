@@ -5,6 +5,8 @@ import {
   drawHand,
   generateDraftOptions,
   generateStarterDeck,
+  getCardTier,
+  getCardTierBadgeStyle,
   getTechniqueRarityWeights,
   isTechniquePlayable,
   rerollHand,
@@ -171,5 +173,18 @@ describe('deck engine', () => {
     // allowedCardId (Tutorial constraint)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_01')).toBe(true)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_02')).toBe(false)
+  })
+
+  it('maps sheet spawn rarity into player-friendly card tiers (Biasa, Langka, Epik, Paripurna)', () => {
+    expect(getCardTier('Tinggi')).toBe('Biasa')
+    expect(getCardTier('Sedang')).toBe('Langka')
+    expect(getCardTier('Rendah')).toBe('Epik')
+    expect(getCardTier('Sangat Rendah')).toBe('Paripurna')
+
+    // Badge styling matches the visual tier progression
+    expect(getCardTierBadgeStyle('Biasa')).toContain('stone')
+    expect(getCardTierBadgeStyle('Langka')).toContain('blue')
+    expect(getCardTierBadgeStyle('Epik')).toContain('purple')
+    expect(getCardTierBadgeStyle('Paripurna')).toContain('amber')
   })
 })

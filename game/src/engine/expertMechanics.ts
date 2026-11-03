@@ -1,0 +1,743 @@
+// game/src/engine/expertMechanics.ts
+// Pure Deterministic Engine Logic for Expert Characters (CHR-07 .. CHR-12)
+import {
+  BHUMI_ADAPT_BURDEN_MAX, BHUMI_ADAPT_BURDEN_MIN, BHUMI_CONSCIOUS_STRESS_THRESHOLD, BHUMI_CONSCIOUS_UNDERSTANDING_BONUS,
+  BHUMI_OVERWHELMED_BURDEN_CHANCE, BHUMI_OVERWHELMED_MAX_ENERGY, BHUMI_OVERWHELMED_MAX_JOY, BHUMI_OVERWHELMED_MIN_STRESS,
+  BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER, BHUMI_SUBCONSCIOUS_EFFECT_BONUS, BURNOUT_STREAK, MAHIKA_BURNOUT_STREAK,
+  MAHIKA_CODE_BLUE_MAX_PHASES, MAHIKA_CRITICAL_MAX_STACKS, MAHIKA_CRITICAL_REST_PENALTY_PER_STACK, MAHIKA_PRIME_REST_ENERGY_BONUS,
+  MAHIKA_REVIVAL_DRAW_CHANCE, MAHIKA_TRIAGE_1ST_BONUS, MAHIKA_TRIAGE_2ND_BONUS, MAHIKA_TRIAGE_3RD_BONUS,
+  MAHIKA_VENI_VIDI_VICI_PROGRESS_PER_TASK, MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK, NINDYA_ASSISTANCE_BASE_ACC,
+  NINDYA_ASSISTANCE_MAX_ACC, NINDYA_ASSISTANCE_PROGRESS_THRESHOLD, NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY,
+  NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY, NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR, NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD,
+  NINDYA_PRESTRESSED_BURDEN_TIER1, NINDYA_PRESTRESSED_BURDEN_TIER2, NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS,
+  NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT, NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, NINDYA_STUDIO_CYCLES,
+  NINDYA_STUDIO_HANGOVER_ENERGY, NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
+  RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
+  RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
+  RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
+  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
+} from '../data/constants'
+import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
+import { shufflePile } from './deck'
+
+// CHR-07 Bhumi (Adaptive Mind, Energize, Overwhelmed)
+
+export type AdaptGachaResult = {
+  initialStress: number; finalStress: number; energyGained: number; joyGained: number
+  consciousBuff: boolean; subconsciousBuff: boolean; burdenAdded: number; rolls: AdaptRollDetail[]
+}
+
+export const rollAdaptGacha = (stress: number, rng: () => number): AdaptGachaResult => {
+  if (stress <= 0) throw new Error('Adapt card cannot be played with 0 Stress')
+
+  let finalStress = 0
+  let energyGained = 0
+  let joyGainedRaw = 0
+  const rolls: AdaptRollDetail[] = []
+
+  for (let i = 0; i < stress; i++) {
+    const roll = rng()
+    const dieIndex = i + 1
+    if (roll < 0.30) { finalStress += 1; rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 }) }
+    else if (roll < 0.55) { energyGained += 1; rolls.push({ dieIndex, roll, outcome: 'ENERGY_1', label: 'Fokus Adaptif (+1⚡ Energi)', deltaEnergy: 1, deltaJoy: 0, deltaStress: 0 }) }
+    else if (roll < 0.75) { joyGainedRaw += 1; rolls.push({ dieIndex, roll, outcome: 'JOY_1', label: 'Katarsis Emosi (+1😊 Joy)', deltaEnergy: 0, deltaJoy: 1, deltaStress: 0 }) }
+    else if (roll < 0.85) { energyGained += 2; rolls.push({ dieIndex, roll, outcome: 'ENERGY_2', label: 'Terobosan Mental (+2⚡ Energi)', deltaEnergy: 2, deltaJoy: 0, deltaStress: 0 }) }
+    else if (roll < 0.90) { joyGainedRaw += 0.5; rolls.push({ dieIndex, roll, outcome: 'JOY_HALF', label: 'Ketenangan Batin (+0.5😊 Joy)', deltaEnergy: 0, deltaJoy: 0.5, deltaStress: 0 }) }
+    else if (roll < 0.95) { finalStress += 1; rolls.push({ dieIndex, roll, outcome: 'STRESS_STAY', label: 'Tetap 1:1 (Stres Tertahan)', deltaEnergy: 0, deltaJoy: 0, deltaStress: 1 }) }
+    else { energyGained += 6; rolls.push({ dieIndex, roll, outcome: 'JACKPOT_ENERGY_6', label: 'Eureka Euphoria! (+6⚡ Energi)', deltaEnergy: 6, deltaJoy: 0, deltaStress: 0 }) }
+  }
+
+  finalStress = Math.min(10, finalStress)
+  const joyGained = Math.floor(joyGainedRaw)
+  const consciousBuff = finalStress > 0 && finalStress < BHUMI_CONSCIOUS_STRESS_THRESHOLD
+  const subconsciousBuff = finalStress === 0
+  const burdenAdded = BHUMI_ADAPT_BURDEN_MIN + Math.floor(rng() * (BHUMI_ADAPT_BURDEN_MAX - BHUMI_ADAPT_BURDEN_MIN + 1))
+
+  return { initialStress: stress, finalStress, energyGained, joyGained, consciousBuff, subconsciousBuff, burdenAdded, rolls }
+}
+
+export const calcEnergyReserveAddition = (
+  currentEnergy: number,
+  energyGained: number,
+  currentReserve: number
+): { energy: number; reserve: number } => {
+  const total = currentEnergy + energyGained
+  return total > 10
+    ? { energy: 10, reserve: currentReserve + (total - 10) }
+    : { energy: total, reserve: currentReserve }
+}
+
+export const consumeEnergyHierarchical = (
+  cost: number,
+  energy: number,
+  reserve: number
+): { energy: number; reserve: number; success: boolean } => {
+  if (energy + reserve < cost) return { energy, reserve, success: false }
+  if (reserve >= cost) return { energy, reserve: reserve - cost, success: true }
+  return { energy: energy - (cost - reserve), reserve: 0, success: true }
+}
+
+export const consumeEnergyWithReserve = consumeEnergyHierarchical
+
+export const checkOverwhelmedTrigger = (burdenStacks: number, rng: () => number): boolean => {
+  return rng() < burdenStacks * BHUMI_OVERWHELMED_BURDEN_CHANCE
+}
+
+export const applyOverwhelmedStatClamps = (stats: PlayerStats): PlayerStats => ({
+  stress: Math.max(BHUMI_OVERWHELMED_MIN_STRESS, stats.stress),
+  energy: Math.min(BHUMI_OVERWHELMED_MAX_ENERGY, stats.energy),
+  joy: Math.min(BHUMI_OVERWHELMED_MAX_JOY, stats.joy),
+})
+
+export const calcOverwhelmedPenalty = (
+  understanding: number,
+  progress: number
+): { understanding: number; progress: number } => ({
+  understanding: Math.floor(understanding * BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER),
+  progress: Math.floor(progress * BHUMI_OVERWHELMED_STAT_PENALTY_MULTIPLIER),
+})
+
+export const calcBhumiBuffMultipliers = (
+  conscious: boolean,
+  subconscious: boolean
+): { understandingMultiplier: number; progressMultiplier: number; vitalityMultiplier: number } => {
+  const uConscious = conscious ? 1 + BHUMI_CONSCIOUS_UNDERSTANDING_BONUS : 1.0
+  const allSubconscious = subconscious ? 1 + BHUMI_SUBCONSCIOUS_EFFECT_BONUS : 1.0
+  return { understandingMultiplier: uConscious * allSubconscious, progressMultiplier: allSubconscious, vitalityMultiplier: allSubconscious }
+}
+
+// CHR-08 Mahika (Triage, Veni Vidi Vici, Code Blue, Revival)
+
+export const calcTriageProgressBonus = (remainingBabak: number, totalLifespanBabak: number): number => {
+  if (totalLifespanBabak <= 0) return MAHIKA_TRIAGE_1ST_BONUS
+  const ratio = remainingBabak / totalLifespanBabak
+  if (ratio > 2 / 3) return MAHIKA_TRIAGE_1ST_BONUS
+  if (ratio > 1 / 3) return MAHIKA_TRIAGE_2ND_BONUS
+  return MAHIKA_TRIAGE_3RD_BONUS
+}
+
+export type MahikaTriageTier = {
+  tier: 'STABIL' | 'PRIORITAS' | 'DARURAT'
+  bonusPercent: number
+  label: string
+  shortLabel: string
+  ratio: number
+}
+
+export const getMahikaTaskTriageInfo = (remainingBabak: number, totalLifespanBabak: number): MahikaTriageTier => {
+  const lifespan = totalLifespanBabak > 0 ? totalLifespanBabak : 28
+  const ratio = remainingBabak / lifespan
+  if (ratio > 2 / 3) {
+    return { tier: 'STABIL', bonusPercent: Math.round(MAHIKA_TRIAGE_1ST_BONUS * 100), label: 'Triase: Stabil (+15%)', shortLabel: 'Stabil +15%', ratio }
+  }
+  if (ratio > 1 / 3) {
+    return { tier: 'PRIORITAS', bonusPercent: Math.round(MAHIKA_TRIAGE_2ND_BONUS * 100), label: 'Triase: Prioritas (+30%)', shortLabel: 'Prioritas +30%', ratio }
+  }
+  return { tier: 'DARURAT', bonusPercent: Math.round(MAHIKA_TRIAGE_3RD_BONUS * 100), label: 'Triase: Gawat Darurat (+45%)', shortLabel: 'Darurat +45%', ratio }
+}
+
+export const calcVeniVidiViciBonus = (
+  completedTasks: number
+): { understandingBonus: number; progressBonus: number; understandingMult: number; progressMult: number } => {
+  const uBonus = completedTasks * MAHIKA_VENI_VIDI_VICI_UNDERSTANDING_PER_TASK
+  const pBonus = completedTasks * MAHIKA_VENI_VIDI_VICI_PROGRESS_PER_TASK
+  return { understandingBonus: uBonus, progressBonus: pBonus, understandingMult: 1 + uBonus, progressMult: 1 + pBonus }
+}
+
+export const checkPrerequisitesMet = (
+  prerequisiteIds: readonly string[],
+  completedTaskIds: readonly string[]
+): boolean => prerequisiteIds.every((req) => completedTaskIds.includes(req))
+
+export const filterTasksByPrerequisites = <T extends { prerequisiteTaskIds?: string[] }>(
+  tasks: readonly T[],
+  completedTaskIds: readonly string[]
+): T[] => tasks.filter((t) => !t.prerequisiteTaskIds?.length || checkPrerequisitesMet(t.prerequisiteTaskIds, completedTaskIds))
+
+export const canMahikaClutchSubmit = (): boolean => false
+
+export const calcMahikaRestEnergy = (baseEnergy: number, criticalStacks: number): number => {
+  if (criticalStacks <= 0) return Math.round(baseEnergy * (1 + MAHIKA_PRIME_REST_ENERGY_BONUS))
+  if (criticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) return 0
+  return Math.max(0, Math.round(baseEnergy * (1 - criticalStacks * MAHIKA_CRITICAL_REST_PENALTY_PER_STACK)))
+}
+
+export const calcMahikaRestRecovery = (
+  baseEnergy: number,
+  baseJoy: number,
+  criticalStacks: number
+): { energy: number; joy: number; isSpacedOut: boolean } => {
+  if (criticalStacks <= 0) return { energy: Math.round(baseEnergy * (1 + MAHIKA_PRIME_REST_ENERGY_BONUS)), joy: baseJoy, isSpacedOut: false }
+  if (criticalStacks >= MAHIKA_CRITICAL_MAX_STACKS) return { energy: 0, joy: 0, isSpacedOut: true }
+  const pen = criticalStacks * MAHIKA_CRITICAL_REST_PENALTY_PER_STACK
+  return { energy: Math.max(0, Math.round(baseEnergy * (1 - pen))), joy: Math.max(0, Math.round(baseJoy * (1 - pen))), isSpacedOut: false }
+}
+
+export const checkCodeBlueTrigger = (criticalStacks: number): boolean => criticalStacks >= MAHIKA_CRITICAL_MAX_STACKS
+
+export const rollRevivalDraw = (rng: () => number): boolean => rng() < MAHIKA_REVIVAL_DRAW_CHANCE
+
+export const executeRevival = (
+  currentStress: number,
+  currentJoy: number
+): { newStress: number; newJoy: number; newEnergy: number; criticalStacks: number; exitCodeBlue: boolean } => ({
+  newStress: Math.max(0, currentStress - 6),
+  newJoy: Math.max(0, currentJoy - 1),
+  newEnergy: 0,
+  criticalStacks: 0,
+  exitCodeBlue: true,
+})
+
+// CHR-09 Rendra (Devil Himself, Disguise, The Court, 200 Cap)
+
+export type TarotVariant = 'The Fool' | 'The High Priestess' | 'Wheel of Fortune' | 'Justice' | 'The Hanged Man' | 'The Hermit' | 'Death'
+export type DevilEffectType = 'POSITIF' | 'NETRAL' | 'NEGATIF'
+
+export type DevilEffect = {
+  id: number
+  type: DevilEffectType
+  isCourtOnly: boolean
+  desc: string
+  delta: {
+    stress?: number
+    understanding?: number
+    joy?: number
+    energy?: number
+    reroll?: number
+    burden?: number
+    resetMatkul?: boolean
+  }
+}
+
+export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
+  { id: 1, type: 'POSITIF', isCourtOnly: false, desc: '-3 Stres', delta: { stress: -3 } },
+  { id: 2, type: 'POSITIF', isCourtOnly: false, desc: '+10 Pemahaman Acak', delta: { understanding: 10 } },
+  { id: 3, type: 'POSITIF', isCourtOnly: false, desc: '+5 Pemahaman Acak', delta: { understanding: 5 } },
+  { id: 4, type: 'POSITIF', isCourtOnly: false, desc: '+2 Joy', delta: { joy: 2 } },
+  { id: 5, type: 'POSITIF', isCourtOnly: false, desc: '+3 Energi', delta: { energy: 3 } },
+  { id: 6, type: 'POSITIF', isCourtOnly: false, desc: '+2 Energi', delta: { energy: 2 } },
+  { id: 7, type: 'POSITIF', isCourtOnly: true, desc: '+15 Pemahaman Acak', delta: { understanding: 15 } },
+  { id: 8, type: 'POSITIF', isCourtOnly: true, desc: '+2 Kuota Reroll', delta: { reroll: 2 } },
+  { id: 9, type: 'POSITIF', isCourtOnly: true, desc: '-2 Beban Mental', delta: { burden: -2 } },
+  { id: 10, type: 'POSITIF', isCourtOnly: true, desc: '+20 Pemahaman 2 Matkul', delta: { understanding: 40 } },
+  { id: 11, type: 'POSITIF', isCourtOnly: true, desc: '+10 Pemahaman 4 Matkul', delta: { understanding: 40 } },
+  { id: 12, type: 'NETRAL', isCourtOnly: false, desc: '-10 Pemahaman, +2 Energi', delta: { understanding: -10, energy: 2 } },
+  { id: 13, type: 'NETRAL', isCourtOnly: false, desc: '-5 Energi, +6 Joy', delta: { energy: -5, joy: 6 } },
+  { id: 14, type: 'NETRAL', isCourtOnly: false, desc: '+5 Pemahaman 2 Matkul, -10 Pemahaman 1 Matkul', delta: { understanding: 0 } },
+  { id: 15, type: 'NETRAL', isCourtOnly: false, desc: '+2 Energi, +2 Joy, +4 Stres', delta: { energy: 2, joy: 2, stress: 4 } },
+  { id: 16, type: 'NETRAL', isCourtOnly: false, desc: '+4 Stres', delta: { stress: 4 } },
+  { id: 17, type: 'NETRAL', isCourtOnly: true, desc: '+5 Energi, -5 Pemahaman', delta: { energy: 5, understanding: -5 } },
+  { id: 18, type: 'NETRAL', isCourtOnly: true, desc: '+2 Stres, -2 Pemahaman, +3 Joy', delta: { stress: 2, understanding: -2, joy: 3 } },
+  { id: 19, type: 'NETRAL', isCourtOnly: true, desc: '+12 Pemahaman 1 Matkul, -4 Pemahaman 3 Matkul', delta: { understanding: 0 } },
+  { id: 20, type: 'NETRAL', isCourtOnly: true, desc: '+20 Pemahaman 2 Matkul, -20 Pemahaman 1 Matkul', delta: { understanding: 20 } },
+  { id: 21, type: 'NEGATIF', isCourtOnly: false, desc: '-3 Joy', delta: { joy: -3 } },
+  { id: 22, type: 'NEGATIF', isCourtOnly: false, desc: '+4 Stres', delta: { stress: 4 } },
+  { id: 23, type: 'NEGATIF', isCourtOnly: false, desc: '-6 Energi', delta: { energy: -6 } },
+  { id: 24, type: 'NEGATIF', isCourtOnly: false, desc: '-8 Pemahaman', delta: { understanding: -8 } },
+  { id: 25, type: 'NEGATIF', isCourtOnly: false, desc: '-10 Pemahaman Matkul Pinned', delta: { understanding: -10 } },
+  { id: 26, type: 'NEGATIF', isCourtOnly: true, desc: 'Reset 1 Matkul ke 0', delta: { resetMatkul: true } },
+  { id: 27, type: 'NEGATIF', isCourtOnly: true, desc: '-10 Pemahaman 4 Matkul', delta: { understanding: -40 } },
+  { id: 28, type: 'NEGATIF', isCourtOnly: true, desc: '-3 Pemahaman Seluruh Matkul Aktif', delta: { understanding: -12 } },
+] as const
+
+export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number =>
+  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+
+export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number =>
+  Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
+
+export const checkDevilDisguise = (rng: () => number): boolean => rng() < RENDRA_DEVIL_DISGUISE_CHANCE
+export const checkTheJokerDisguise = checkDevilDisguise
+
+export type DevilHandDisguiseResult = {
+  triggered: boolean
+  disguisedSlot: number
+  isRealDevil: boolean
+  devilEffect: DevilEffect | null
+}
+export type JokerHandDisguiseResult = DevilHandDisguiseResult
+
+export const rollDevilEffect = (isCourt: boolean, rng: () => number): DevilEffect => {
+  const roll = rng()
+  const targetType: DevilEffectType = roll < 1 / 3 ? 'POSITIF' : roll < 2 / 3 ? 'NETRAL' : 'NEGATIF'
+  const eligible = DEVIL_EFFECTS_SPEC.filter((e) => e.type === targetType && (isCourt || !e.isCourtOnly))
+  return eligible[Math.floor(rng() * eligible.length)]
+}
+
+export const rollDevilHandDisguise = (
+  hand: readonly TechniqueId[],
+  rng: () => number
+): DevilHandDisguiseResult => {
+  if (hand.length === 0 || !checkDevilDisguise(rng)) {
+    return { triggered: false, disguisedSlot: -1, isRealDevil: false, devilEffect: null }
+  }
+  const disguisedSlot = Math.floor(rng() * hand.length)
+  const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
+  return { triggered: true, disguisedSlot, isRealDevil, devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null }
+}
+export const rollTheJokerHandDisguise = rollDevilHandDisguise
+
+export const checkTheCourtTrigger = (
+  devilStacks: number,
+  cycle: number,
+  phase: string,
+  hasCarpeDiemOrJudgement: boolean,
+  rng: () => number
+): boolean => {
+  if (cycle === 16 || phase !== 'Malam' || hasCarpeDiemOrJudgement) return false
+  return rng() < devilStacks * RENDRA_COURT_CHANCE_PER_STACK
+}
+
+export const rollTheCourtTrigger = checkTheCourtTrigger
+
+export const rollTarotVariant = (rng: () => number): TarotVariant => {
+  const variants: TarotVariant[] = [
+    'The Fool', 'The High Priestess', 'Wheel of Fortune', 'Justice', 'The Hanged Man', 'The Hermit', 'Death',
+  ]
+  return variants[Math.floor(rng() * variants.length)]
+}
+
+export type CourtCardType = 'TECHNIQUE' | 'DEVIL_POSITIF' | 'DEVIL_NETRAL' | 'DEVIL_NEGATIF' | 'DEVIL_KOSONG'
+
+export type CourtCard = {
+  cardType: CourtCardType
+  multiplier: number
+  outcome: 'CARPE_DIEM' | 'JUDGEMENT' | 'NEUTRAL'
+  devilEffect?: DevilEffect
+}
+
+export const rollTheCourtCards = (variant: TarotVariant, rng: () => number): CourtCard[] => {
+  const pick = (type: DevilEffectType): DevilEffect => {
+    const list = DEVIL_EFFECTS_SPEC.filter((e) => e.type === type)
+    return list[Math.floor(rng() * list.length)]
+  }
+
+  const raw: CourtCard[] = []
+  if (variant === 'The Fool') {
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 3, outcome: 'CARPE_DIEM' })
+    for (let i = 0; i < 4; i++) raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 3, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
+  } else if (variant === 'The High Priestess') {
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' }, { cardType: 'DEVIL_POSITIF', multiplier: 3, outcome: 'CARPE_DIEM', devilEffect: pick('POSITIF') })
+    for (let i = 0; i < 3; i++) raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 2, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
+  } else if (variant === 'Wheel of Fortune') {
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 4, outcome: 'CARPE_DIEM' })
+    for (let i = 0; i < 4; i++) raw.push({ cardType: 'DEVIL_KOSONG', multiplier: 1, outcome: 'JUDGEMENT' })
+  } else if (variant === 'Justice') {
+    for (let i = 0; i < 3; i++) raw.push({ cardType: 'TECHNIQUE', multiplier: 1 + Math.floor(rng() * 4), outcome: 'NEUTRAL' })
+    for (let i = 0; i < 2; i++) raw.push({ cardType: 'DEVIL_NETRAL', multiplier: 1 + Math.floor(rng() * 4), outcome: 'NEUTRAL', devilEffect: pick('NETRAL') })
+  } else if (variant === 'The Hanged Man') {
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' })
+    for (let i = 0; i < 4; i++) raw.push({ cardType: 'DEVIL_NETRAL', multiplier: 2, outcome: 'NEUTRAL', devilEffect: pick('NETRAL') })
+  } else if (variant === 'The Hermit') {
+    raw.push({ cardType: 'TECHNIQUE', multiplier: 2, outcome: 'CARPE_DIEM' })
+    for (let i = 0; i < 3; i++) raw.push({ cardType: 'DEVIL_POSITIF', multiplier: 2, outcome: 'NEUTRAL', devilEffect: pick('POSITIF') })
+    raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 2, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
+  } else if (variant === 'Death') {
+    for (let i = 0; i < 5; i++) raw.push({ cardType: 'DEVIL_NEGATIF', multiplier: 2, outcome: 'JUDGEMENT', devilEffect: pick('NEGATIF') })
+  }
+
+  return shufflePile(raw, rng)
+}
+
+export type CourtVariantInfo = {
+  name: TarotVariant
+  label: string
+  multiplierText: string
+  compositionText: string
+  blessingChancePercent: number
+  hazardChancePercent: number
+  tacticalHint: string
+}
+
+export const COURT_VARIANT_INFO: Record<TarotVariant, CourtVariantInfo> = {
+  'The Fool': { name: 'The Fool', label: 'THE FOOL (0)', multiplierText: '3× Pengali Semua Efek', compositionText: '1 Kartu Carpe Diem (Teknik 3×) & 4 Kartu Judgement (Devil Negatif 3×)', blessingChancePercent: 20, hazardChancePercent: 80, tacticalHint: 'Pertaruhan ekstrem serba 3×! 1 kartu berkah Carpe Diem vs 4 kartu malapetaka Judgement.' },
+  'The High Priestess': { name: 'The High Priestess', label: 'THE HIGH PRIESTESS (II)', multiplierText: '2× – 3× Pengali', compositionText: '2 Kartu Carpe Diem (1 Teknik 2× + 1 Devil Positif 3×) & 3 Kartu Judgement (Devil Negatif 2×)', blessingChancePercent: 40, hazardChancePercent: 60, tacticalHint: 'Peluang berkah 40%. Dua kartu Carpe Diem dengan potensi pengali hingga 3×.' },
+  'Wheel of Fortune': { name: 'Wheel of Fortune', label: 'WHEEL OF FORTUNE (X)', multiplierText: '4× Pengali Jackpot', compositionText: '1 Kartu Carpe Diem (Teknik 4×) & 4 Kartu Judgement (Devil Kosong 1×)', blessingChancePercent: 20, hazardChancePercent: 80, tacticalHint: 'Roda nasib murni! Jackpot Carpe Diem 4×, atau Judgement standar 1×.' },
+  'Justice': { name: 'Justice', label: 'JUSTICE (XI)', multiplierText: '1× – 4× Acak', compositionText: '3 Kartu Teknik (Netral 1–4×) & 2 Kartu Devil Netral (1–4×)', blessingChancePercent: 100, hazardChancePercent: 0, tacticalHint: 'Sidang paling adil! 100% bebas Carpe Diem & Judgement. Semua kartu memberikan efek bermanfaat acak.' },
+  'The Hanged Man': { name: 'The Hanged Man', label: 'THE HANGED MAN (XII)', multiplierText: '2× Pengali Semua Efek', compositionText: '1 Kartu Carpe Diem (Teknik 2×) & 4 Kartu Devil Netral (2×)', blessingChancePercent: 100, hazardChancePercent: 0, tacticalHint: 'Aman tanpa risiko! 0% peluang Judgement. 20% Carpe Diem 2× dan 80% Devil Netral 2×.' },
+  'The Hermit': { name: 'The Hermit', label: 'THE HERMIT (IX)', multiplierText: '2× Pengali Semua Efek', compositionText: '1 Carpe Diem (Teknik 2×), 3 Devil Positif (Netral 2×), & 1 Devil Negatif (Judgement 2×)', blessingChancePercent: 80, hazardChancePercent: 20, tacticalHint: 'Sidang paling bersahabat! 80% kartu menguntungkan, hanya 1 kartu Judgement.' },
+  'Death': { name: 'Death', label: 'DEATH (XIII)', multiplierText: '2× Pengali Hukuman', compositionText: '5 Kartu Judgement (Devil Negatif 2×)', blessingChancePercent: 0, hazardChancePercent: 100, tacticalHint: 'Mahkamah mutlak! Seluruh kartu membawa Judgement 2×. Pilih kartu yang paling minim dampaknya terhadap energimu.' },
+}
+
+export const getCourtVariantInfo = (variant?: string | null): CourtVariantInfo => {
+  if (variant && variant in COURT_VARIANT_INFO) {
+    return COURT_VARIANT_INFO[variant as TarotVariant]
+  }
+  return COURT_VARIANT_INFO['Justice']
+}
+
+
+export const applyCarpeDiemModifiers = (stats: PlayerStats) => ({
+  ...stats,
+  energy: 10,
+  joy: Math.min(10, stats.joy * 2),
+  infiniteEnergy: true,
+  zeroMentalBurden: true,
+  joyMultiplier: 2,
+  joyGainMultiplier: 2.0,
+})
+
+export const applyJudgementModifiers = (stats: PlayerStats) => ({
+  ...stats,
+  energy: 0,
+  joy: Math.floor(stats.joy * 0.5),
+  stress: Math.min(10, stats.stress * 2),
+  energyRegenMult: 0.5,
+  progressMult: 0.3,
+  understandingMult: 0.3,
+  stressGainMultiplier: 2.0,
+  joyGainMultiplier: 0.5,
+})
+
+// Pasif The Emperor Rendra (CHR-09)
+export const calcRendraEmperorSplash = (totalUnderstanding: number, courtMultiplier: number = 1): number => {
+  if (totalUnderstanding <= 0) return 0
+  return Math.floor(totalUnderstanding * RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING * (courtMultiplier || 1))
+}
+
+export const distributeEmperorSplash = (
+  tasks: TaskRunState[],
+  splashAmount: number,
+  rng: () => number
+): { updatedTasks: TaskRunState[]; distributedMap: Record<string, number> } => {
+  const distributedMap: Record<string, number> = {}
+  if (splashAmount <= 0) return { updatedTasks: tasks, distributedMap }
+
+  const eligible = tasks.filter((t) => t.status === 'ACTIVE' && t.progress < t.targetProgress)
+  if (eligible.length === 0) return { updatedTasks: tasks, distributedMap }
+
+  const basePerTask = Math.floor(splashAmount / eligible.length)
+  const remainder = splashAmount % eligible.length
+  for (const t of eligible) distributedMap[t.id] = basePerTask
+
+  const shuffled = [...eligible].sort(() => rng() - 0.5)
+  for (let i = 0; i < remainder; i++) {
+    const targetId = shuffled[i % shuffled.length].id
+    distributedMap[targetId] = (distributedMap[targetId] ?? 0) + 1
+  }
+
+  const updatedTasks = tasks.map((t) => {
+    const add = distributedMap[t.id] ?? 0
+    if (add <= 0) return t
+    const newProg = Math.min(t.targetProgress, t.progress + add)
+    const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
+    return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
+  })
+
+  return { updatedTasks, distributedMap }
+}
+
+// CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku 6x6)
+
+export const validateRasheedSlotAssignment = (
+  slot: 1 | 2,
+  isAiTagged: boolean
+): { allowed: boolean; reason?: string } => {
+  if (slot === 1) return { allowed: true }
+  if (slot === 2) {
+    return isAiTagged ? { allowed: true } : { allowed: false, reason: 'Slot 2 Autonomous AI hanya menerima tugas berlabel [AI]' }
+  }
+  return { allowed: false, reason: 'Rasheed hanya memiliki 2 slot pengerjaan' }
+}
+
+export const calcRasheedAiAutonomousProgress = (rng: () => number): number => {
+  return RASHEED_AI_PROGRESS_MIN + Math.floor(rng() * (RASHEED_AI_PROGRESS_MAX - RASHEED_AI_PROGRESS_MIN + 1))
+}
+
+export const calcAiAutonomousProgress = calcRasheedAiAutonomousProgress
+
+export const calcRasheedSplashProgress = (parentTarget: number, rng: () => number): number => {
+  const ratio = RASHEED_AI_SPLASH_MIN + rng() * (RASHEED_AI_SPLASH_MAX - RASHEED_AI_SPLASH_MIN)
+  return Math.round(parentTarget * ratio)
+}
+
+export const calcAiSplashProgress = calcRasheedSplashProgress
+
+export const isRasheedEventImmune = (eventId: string): boolean => eventId === 'EVT_01' || eventId === 'EVT_04'
+
+export type AiDriftOutcome = 'NORMAL' | 'HALLUCINATION' | 'OUT_OF_CONTEXT' | 'CATASTROPHIC_CRASH'
+
+export type AiDriftResult = {
+  newDriftRisk: number
+  outcome: AiDriftOutcome
+  progressDelta: number
+  stressDelta: number
+}
+
+export const rollRasheedAiDrift = (currentDriftRisk: number, rng: () => number): AiDriftResult => {
+  const newDriftRisk = currentDriftRisk + RASHEED_AI_DRIFT_RISK_PER_PHASE
+  const roll = rng()
+  if (roll < RASHEED_AI_CRASH_CHANCE) {
+    return { newDriftRisk, outcome: 'CATASTROPHIC_CRASH', progressDelta: 0, stressDelta: 0 }
+  }
+  if (roll < RASHEED_AI_CRASH_CHANCE + RASHEED_AI_HALLUCINATION_CHANCE) {
+    return {
+      newDriftRisk,
+      outcome: 'HALLUCINATION',
+      progressDelta: -RASHEED_AI_HALLUCINATION_PROGRESS_LOSS,
+      stressDelta: RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
+    }
+  }
+  if (roll < RASHEED_AI_CRASH_CHANCE + RASHEED_AI_HALLUCINATION_CHANCE + RASHEED_AI_OUT_OF_CONTEXT_CHANCE) {
+    return { newDriftRisk, outcome: 'OUT_OF_CONTEXT', progressDelta: 0, stressDelta: 0 }
+  }
+  return { newDriftRisk, outcome: 'NORMAL', progressDelta: 0, stressDelta: 0 }
+}
+
+export const evalAiDegradation = rollRasheedAiDrift
+
+export type SudokuDifficulty = 'RINGAN' | 'SEDANG' | 'BERAT'
+
+export const getSudokuDifficultyFromDrift = (driftRisk: number, crashCount: number = 1): SudokuDifficulty => {
+  if (crashCount <= 1 || driftRisk < 60) return 'RINGAN'
+  if (driftRisk < 90) return 'SEDANG'
+  return 'BERAT'
+}
+
+export const generateSudoku6x6 = (
+  rng: () => number,
+  difficulty?: SudokuDifficulty
+): { puzzle: number[][]; solution: number[][]; difficulty: SudokuDifficulty; blankCount: number } => {
+  const baseSolution = [
+    [1, 2, 3, 4, 5, 6], [4, 5, 6, 1, 2, 3],
+    [2, 3, 1, 5, 6, 4], [5, 6, 4, 2, 3, 1],
+    [3, 1, 2, 6, 4, 5], [6, 4, 5, 3, 1, 2],
+  ]
+  const solution = baseSolution.map((r) => [...r])
+  const puzzle = solution.map((r) => [...r])
+  const diff: SudokuDifficulty = difficulty ?? 'RINGAN'
+
+  let targetBlanks = 2
+  if (diff === 'RINGAN') {
+    targetBlanks = 2 + Math.floor(rng() * 2)
+    const availRows = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
+    const availCols = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) {
+      puzzle[availRows[i]][availCols[i]] = 0
+    }
+  } else if (diff === 'SEDANG') {
+    targetBlanks = 5 + Math.floor(rng() * 3)
+    const cells: [number, number][] = []
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
+    cells.sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+  } else {
+    targetBlanks = 10 + Math.floor(rng() * 3)
+    const cells: [number, number][] = []
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
+    cells.sort(() => rng() - 0.5)
+    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+  }
+
+  return { puzzle, solution, difficulty: diff, blankCount: targetBlanks }
+}
+
+export const validateSudoku6x6 = (grid: number[][]): boolean => {
+  if (grid.length !== 6) return false
+  for (let r = 0; r < 6; r++) {
+    const row = grid[r]
+    if (row.length !== 6) return false
+    const seen = new Set<number>()
+    for (const val of row) {
+      if (val < 1 || val > 6 || seen.has(val)) return false
+      seen.add(val)
+    }
+  }
+  for (let c = 0; c < 6; c++) {
+    const seen = new Set<number>()
+    for (let r = 0; r < 6; r++) {
+      const val = grid[r][c]
+      if (val < 1 || val > 6 || seen.has(val)) return false
+      seen.add(val)
+    }
+  }
+  for (let bR = 0; bR < 3; bR++) {
+    for (let bC = 0; bC < 2; bC++) {
+      const seen = new Set<number>()
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 3; c++) {
+          const val = grid[bR * 2 + r][bC * 3 + c]
+          if (val < 1 || val > 6 || seen.has(val)) return false
+          seen.add(val)
+        }
+      }
+    }
+  }
+  return true
+}
+
+export const getSudokuHint = (
+  puzzle: number[][],
+  solution: number[][],
+  hintsUsed: number
+): { puzzle: number[][]; hintsUsed: number; success: boolean } => {
+  if (hintsUsed >= RASHEED_SUDOKU_MAX_HINTS) return { puzzle, hintsUsed, success: false }
+
+  const emptyCoords: [number, number][] = []
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      if (puzzle[r][c] === 0) emptyCoords.push([r, c])
+    }
+  }
+  if (emptyCoords.length === 0) return { puzzle, hintsUsed, success: false }
+
+  const [tR, tC] = emptyCoords[0]
+  const nextPuzzle = puzzle.map((r) => [...r])
+  nextPuzzle[tR][tC] = solution[tR][tC]
+  return { puzzle: nextPuzzle, hintsUsed: hintsUsed + 1, success: true }
+}
+
+export const applyDebuggerHint = getSudokuHint
+
+// CHR-11 Nindya (Scale Lock, Prestressed Resilience, Lecturer Assistance)
+
+export const NINDYA_SMALL_TASKS: readonly string[] = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'] as const
+
+export const isNindyaScaleLocked = (
+  completedTasksOrIds: readonly (string | { id: string; isCompleted?: boolean; status?: string })[]
+): boolean => {
+  if (completedTasksOrIds.length === 0) return true
+  if (typeof completedTasksOrIds[0] === 'string') {
+    const ids = completedTasksOrIds as readonly string[]
+    return !NINDYA_SMALL_TASKS.every((req) => ids.includes(req))
+  }
+  const tasks = completedTasksOrIds as readonly { id: string; isCompleted?: boolean; status?: string }[]
+  return NINDYA_SMALL_TASKS.some((reqId) => {
+    const t = tasks.find((item) => item.id === reqId)
+    if (!t) return true
+    return t.isCompleted !== true && t.status !== 'COMPLETED'
+  })
+}
+
+export const checkScaleLockActive = isNindyaScaleLocked
+
+export const calcPrestressedMentalResilience = (
+  mentalBurden: number
+): { progressMultiplier: number; costDiscount: number } => {
+  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2) {
+    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, costDiscount: NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT }
+  }
+  if (mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER1) {
+    return { progressMultiplier: 1 + NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS, costDiscount: 0 }
+  }
+  return { progressMultiplier: 1.0, costDiscount: 0 }
+}
+
+export const calcPrestressedResilience = calcPrestressedMentalResilience
+
+export const isDraftingFatigued = (stress: number, mentalBurden: number): boolean => {
+  return stress >= NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD && mentalBurden >= NINDYA_PRESTRESSED_BURDEN_TIER2
+}
+
+export const checkDraftingFatigue = isDraftingFatigued
+
+export const calcLecturerAssistanceOdds = (courseUnderstanding: number): number => {
+  const clampedU = Math.max(0, courseUnderstanding)
+  return Math.min(
+    NINDYA_ASSISTANCE_MAX_ACC,
+    Math.max(
+      NINDYA_ASSISTANCE_BASE_ACC,
+      NINDYA_ASSISTANCE_BASE_ACC + NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR * clampedU
+    )
+  )
+}
+
+export const rollLecturerAssistance = (
+  courseUnderstanding: number,
+  currentProgress: number,
+  rng: () => number
+): { acc: boolean; progressDelta: number; stressDelta: number } => {
+  if (currentProgress < NINDYA_ASSISTANCE_PROGRESS_THRESHOLD) {
+    throw new Error('Asistensi dosen hanya dapat diajukan jika progres >= 70%')
+  }
+  const odds = calcLecturerAssistanceOdds(courseUnderstanding)
+  if (rng() < odds) return { acc: true, progressDelta: 0, stressDelta: 0 }
+  return {
+    acc: false,
+    progressDelta: -Math.round(NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY * 100),
+    stressDelta: NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY,
+  }
+}
+
+export const isStudioCharretteCycle = (cycle: number): boolean => NINDYA_STUDIO_CYCLES.includes(cycle)
+
+export const applyStudioHangoverClamps = (cycle: number, phase: Phase, stats: PlayerStats): PlayerStats => {
+  if (phase === 'Pagi' && [5, 9, 13].includes(cycle)) {
+    return {
+      energy: Math.min(stats.energy, NINDYA_STUDIO_HANGOVER_ENERGY),
+      joy: Math.max(0, stats.joy - NINDYA_STUDIO_HANGOVER_JOY_PENALTY),
+      stress: stats.stress,
+    }
+  }
+  return stats
+}
+
+export const applyStudioHangover = applyStudioHangoverClamps
+
+// CHR-12 Pia (10 Real Chemical Reactions — Invoker Trifecta)
+
+export type ReagentType = 'H+' | 'OH-' | 'Cat'
+
+export type ChemicalReactionResult = {
+  name: string
+  positiveEffect: string
+  negativeEffect: string
+  key: string
+}
+
+export const REACTION_DEFINITIONS: Record<string, ChemicalReactionResult> = {
+  'H+,H+,H+': { name: 'Piranha Solution', positiveEffect: '+60% Progres Pengerjaan pada seluruh kartu teknik belajar', negativeEffect: '+2 Stres setiap kali memainkan kartu teknik belajar', key: 'piranhaSolution' },
+  'OH-,OH-,OH-': { name: 'Phosphate-Buffered Saline', positiveEffect: 'Stres tidak bisa melebihi angka 5; pemulihan istirahat +50%', negativeEffect: 'Progres dipotong -30%', key: 'phosphateBufferedSaline' },
+  'Cat,Cat,Cat': { name: 'Ziegler-Natta Polymerization', positiveEffect: '+50% Poin Pemahaman di seluruh matkul; +2 Joy', negativeEffect: 'Biaya seluruh kartu teknik bertambah +1 Energi', key: 'zieglerNattaPolymerization' },
+  'H+,H+,OH-': { name: 'Acidic Titration Curve', positiveEffect: '+35% Progres dan diskon -1 Biaya Energi pada babak Pagi & Siang', negativeEffect: '-2 Joy setiap babak Malam', key: 'acidicTitrationCurve' },
+  'Cat,H+,H+': { name: 'Fischer Esterification', positiveEffect: 'Surplus progres tugas tuntas menciprat +30% ke seluruh tugas di meja', negativeEffect: '+1 Stres setiap kali splash terpicu', key: 'fischerEsterification' },
+  'H+,OH-,OH-': { name: 'Alkaline Buffer Salt', positiveEffect: 'Biaya Energi kartu teknik tidak pernah melebihi 1 Energi (cap 1 E)', negativeEffect: 'Poin pemahaman maksimal tertahan dan dikunci di angka 70 per matkul', key: 'alkalineBufferSalt' },
+  'Cat,OH-,OH-': { name: 'Hydroxide Flocculation', positiveEffect: 'Aksi istirahat memulihkan stat 2x lipat (+100%) dan mereduksi -3 Stres', negativeEffect: 'Opsi kartu di tangan dibatasi hanya 2 kartu saja', key: 'hydroxideFlocculation' },
+  'Cat,Cat,H+': { name: 'Grignard Reagent Synthesis', positiveEffect: 'Setiap tugas tuntas memberi +1 Reroll permanen & +15 Pemahaman acak', negativeEffect: 'Jika ada deadline <= 4 babak, Joy dikunci di angka 1', key: 'grignardReagentSynthesis' },
+  'Cat,Cat,OH-': { name: 'Fractional Crystallization', positiveEffect: 'Setiap Pemahaman naik, otomatis menambah +10 Progres gratis ke tugas terkait', negativeEffect: 'Tidak dapat memainkan kartu teknik pada babak Malam', key: 'fractionalCrystallization' },
+  'Cat,H+,OH-': { name: "Le Chatelier's Dynamic Equilibrium", positiveEffect: '+15% Progres, +15% Pemahaman, dan +1 Cadangan Energi tiap Pagi', negativeEffect: 'Jika Stres menyentuh angka 8, seluruh buff padam untuk sisa Chapter', key: 'leChatelierEquilibrium' },
+}
+
+export const synthesizePiaReagents = (
+  reagents: readonly [ReagentType, ReagentType, ReagentType]
+): ChemicalReactionResult => {
+  const sortedKey = [...reagents].sort().join(',')
+  const match = REACTION_DEFINITIONS[sortedKey]
+  if (!match) throw new Error(`Kombinasi reagen tidak valid: ${sortedKey}`)
+  return match
+}
+
+export const resolveChemicalReaction = synthesizePiaReagents
+
+export const isLeChatelierExtinguished = (stress: number): boolean => stress >= 8
+
+export const checkLeChatelierExtinction = isLeChatelierExtinguished
+
+// Training Session & Burnout Helpers
+
+export const checkTrainingSessionLock = (
+  characterId: string,
+  isTrainingActive: boolean
+): { isLocked: boolean; reason?: string } => {
+  const expertIds = ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12']
+  if (isTrainingActive && expertIds.includes(characterId)) {
+    return { isLocked: true, reason: 'Karakter Mahir (CHR-07 s.d. CHR-12) dikunci selama sesi pelatihan intervensi psikologis.' }
+  }
+  return { isLocked: false }
+}
+
+export const getBurnoutStreakThreshold = (characterId?: CharacterId | string): number =>
+  characterId === 'CHR-08' ? MAHIKA_BURNOUT_STREAK : BURNOUT_STREAK
+
+export const checkBurnoutTrigger = (
+  burnoutStreak: number,
+  characterId?: CharacterId | string,
+  isCodeBlue?: boolean
+): boolean => {
+  if (characterId === 'CHR-08' || isCodeBlue) return false
+  return burnoutStreak >= getBurnoutStreakThreshold(characterId)
+}
+
+export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
+  return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
+}

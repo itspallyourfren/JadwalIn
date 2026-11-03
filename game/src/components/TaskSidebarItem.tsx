@@ -1,9 +1,12 @@
 import React from 'react';
-import { Clock, Zap, X, Pin } from 'lucide-react';
+import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
 import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
+import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
+import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
+import tugasJson from '../data/tugas_karakter.json';
 
 interface TaskSidebarItemProps {
   task: TaskRunState;
@@ -15,6 +18,10 @@ interface TaskSidebarItemProps {
   onTurnIn: () => void;
   onClutch: () => void;
   onTogglePin?: () => void;
+  isRasheedSlot1?: boolean;
+  isRasheedSlot2?: boolean;
+  onPinSlot1?: () => void;
+  onPinSlot2?: () => void;
 }
 
 export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
@@ -27,6 +34,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   onTurnIn,
   onClutch,
   onTogglePin,
+  isRasheedSlot1 = false,
+  isRasheedSlot2 = false,
+  onPinSlot1,
+  onPinSlot2,
 }) => {
   const isTA = task.scale === 'Tugas Akhir';
   const isExpired = task.status === 'EXPIRED';
@@ -35,6 +46,25 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
   const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
   const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
+  const characterId = useGameStore((s) => s.currentRun?.characterId);
+  const allTasks = useGameStore((s) => s.currentRun?.activeTasks ?? []);
+
+  // Determine prerequisites and scale locks
+  const rawTask = (tugasJson as Array<{ id: string; name: string; prerequisiteTaskIds?: string[] }>).find((rt) => rt.id === task.id);
+  const prereqIds = task.prerequisiteTaskIds ?? rawTask?.prerequisiteTaskIds ?? [];
+  const completedTaskIds = new Set<string>(allTasks.filter((t) => t.status === 'COMPLETED').map((t) => t.id));
+  const unmetPrereqIds = prereqIds.filter((id) => !completedTaskIds.has(id));
+  const unmetPrereqNames = unmetPrereqIds.map((id) => {
+    const found = (tugasJson as Array<{ id: string; name: string }>).find((rt) => rt.id === id);
+    return found ? found.name : id;
+  });
+
+  const isPrereqLocked = (characterId === 'CHR-08' || characterId === 'CHR-10') && unmetPrereqNames.length > 0;
+  const isNindyaLocked = characterId === 'CHR-11' && isNindyaScaleLocked(allTasks) && task.scale !== 'Kecil';
+  const isLocked = isPrereqLocked || isNindyaLocked;
+  const isAiCompatible = Boolean(task.isAiCompatible || task.name.includes('[AI]'));
+  const isCrash = Boolean(useGameStore((s) => s.currentRun?.isAiCatastrophicCrash));
+
   const remainingBabak = getTaskEffectiveRemainingBabak(task, cycle, phase);
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
 
@@ -53,8 +83,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const isProgMet = effectiveProgress >= task.targetProgress;
 
   const isAvailable = task.status === 'ACTIVE';
-  const canPin = isAvailable && !isPinned;
+  const canPin = isAvailable && !isPinned && !isLocked;
   const canUnpin = isPinned;
+  const isMahika = characterId === 'CHR-08';
+  const triageInfo = isMahika && isAvailable
+    ? getMahikaTaskTriageInfo(remainingBabak, task.lifespanBabak || 28)
+    : null;
 
   if (isExpired) {
     return (
@@ -91,9 +125,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
   return (
     <div
-      onClick={isAvailable ? onSelect : undefined}
-      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${!isAvailable
-        ? 'opacity-70 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
+      onClick={isAvailable && !isLocked ? onSelect : undefined}
+      className={`p-4 rounded-xl border-1.5 text-sm transition-all select-none ${!isAvailable || isLocked
+        ? 'opacity-85 bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 cursor-default'
         : isSelected
           ? 'bg-[var(--color-paper-white)] border-2 border-[var(--color-accent-amber)] shadow-xs cursor-pointer'
           : isProgMet || (canClutch && !isCelyn)
@@ -129,12 +163,52 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <div className="flex items-center gap-2">
           <span className="text-[#5C3D24] font-black">{task.course}</span>
           <TaskScaleBadge scale={task.scale} />
+          {characterId === 'CHR-10' && (
+            isAiCompatible ? (
+              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1">
+                <Bot size={11} className="text-sky-600 shrink-0" />
+                <span>BISA AI CO-PILOT</span>
+              </span>
+            ) : (
+              <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1">
+                <span>🛠️ MANDIRI (NO-AI)</span>
+              </span>
+            )
+          )}
+          {isMahika && triageInfo && (
+            <span
+              className={`text-[9px] font-black tracking-wider px-2 py-0.5 rounded flex items-center gap-1 border shadow-2xs ${
+                triageInfo.tier === 'DARURAT'
+                  ? 'bg-rose-100 text-rose-900 border-rose-500 animate-pulse'
+                  : triageInfo.tier === 'PRIORITAS'
+                  ? 'bg-amber-100 text-amber-900 border-amber-400'
+                  : 'bg-emerald-100 text-emerald-900 border-emerald-400'
+              }`}
+              title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu`}
+            >
+              <Activity size={10} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
+              <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
+            </span>
+          )}
         </div>
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs">
           <Clock size={12} />
           <span>{deadlineInfo.label} · {remainingBabak} babak</span>
         </span>
       </div>
+
+      {isPrereqLocked && (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-bold text-amber-900 select-none">
+          <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+          <span className="truncate">Wajib selesaikan: <strong>{unmetPrereqNames.join(' & ')}</strong></span>
+        </div>
+      )}
+      {isNindyaLocked && (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-bold text-amber-900 select-none">
+          <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+          <span>Asistensi terkunci: Selesaikan minimal <strong>4 Tugas Kecil</strong> terlebih dahulu</span>
+        </div>
+      )}
 
       {/* Dual Objectives (Atas-Bawah): 1. Pemahaman Matkul, 2. Progres Tugas */}
       <div className="space-y-2 my-2.5">
@@ -183,7 +257,98 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
       {/* Actions (Pin, Drop, Clutch) */}
       <div className="mt-2.5 pt-2 border-t border-[var(--color-coffee-roast)]/20 flex items-center justify-between shrink-0">
-        {onTogglePin && (canPin || canUnpin) ? (
+        {isLocked && !isPinned ? (
+          <div
+            id={`task-pin-button-${task.id}`}
+            className="px-2.5 py-1 text-xs font-black flex items-center gap-1.5 border border-amber-300 bg-amber-50 text-amber-900 rounded-lg cursor-not-allowed select-none shadow-2xs"
+            title={
+              isPrereqLocked
+                ? `Terkunci: Wajib menyelesaikan "${unmetPrereqNames.join(', ')}" terlebih dahulu sebelum dapat ditaruh di meja belajar.`
+                : 'Terkunci: Wajib menyelesaikan minimal 4 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
+            }
+          >
+            <Lock size={13} className="text-amber-800 shrink-0 stroke-[2.5]" />
+            <span className="tracking-wider truncate max-w-[210px]">
+              {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 4 TUGAS KECIL'}
+            </span>
+          </div>
+        ) : characterId === 'CHR-10' && onPinSlot1 && onPinSlot2 && isAvailable ? (
+          <div className="flex items-center gap-1.5">
+            <button
+              id={`task-pin-slot1-${task.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onPinSlot1();
+              }}
+              className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot1
+                ? 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+                : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
+              }`}
+              title={isRasheedSlot1 ? 'Kembalikan tugas dari Meja Manual (Slot 1)' : 'Taruh tugas di Meja Manual (Slot 1)'}
+            >
+              {isRasheedSlot1 ? (
+                <>
+                  <X size={12} className="text-rose-700" />
+                  <span className="tracking-wider">LEPAS [MEJA 1]</span>
+                </>
+              ) : (
+                <>
+                  <Pin size={12} className="text-[var(--color-coffee-roast)]" />
+                  <span className="tracking-wider">+ MEJA MANUAL</span>
+                </>
+              )}
+            </button>
+
+            {!isAiCompatible ? (
+              <div
+                className="px-2 py-1 text-xs font-bold flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none"
+                title="Tugas ini tidak kompatibel dengan AI Co-Pilot (hanya bisa dikerjakan secara manual di Meja Manual)"
+              >
+                <Lock size={12} className="text-stone-400 stroke-[2.5]" />
+                <span>NO-AI</span>
+              </div>
+            ) : isCrash ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  soundManager.playCue('warning');
+                  useGameStore.getState().openSudokuDebug();
+                }}
+                className="px-2 py-1 text-xs font-black flex items-center gap-1 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen"
+                title="AI Co-Pilot Crash! Klik untuk membuka Sudoku Debugger"
+              >
+                <Cpu size={12} className="text-rose-700" />
+                <span>CRASH (DEBUG)</span>
+              </button>
+            ) : (
+              <button
+                id={`task-pin-slot2-${task.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPinSlot2();
+                }}
+                className={`px-2 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot2
+                  ? 'border-sky-500 bg-sky-100 text-sky-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
+                  : 'border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
+                }`}
+                title={isRasheedSlot2 ? 'Hentikan penugasan AI Co-Pilot (Slot 2)' : 'Tugaskan AI Co-Pilot untuk memproses tugas ini secara otonom (Slot 2)'}
+              >
+                {isRasheedSlot2 ? (
+                  <>
+                    <X size={12} className="text-rose-700" />
+                    <span className="tracking-wider">LEPAS [AI 2]</span>
+                  </>
+                ) : (
+                  <>
+                    <Bot size={12} className="text-sky-600" />
+                    <span className="tracking-wider">+ SLOT AI</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        ) : onTogglePin && (canPin || canUnpin) ? (
           <button
             id={`task-pin-button-${task.id}`}
             onClick={(e) => {

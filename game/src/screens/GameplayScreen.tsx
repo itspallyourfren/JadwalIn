@@ -18,19 +18,20 @@ import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
-import type { TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
+import type { ActiveRunState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 
-export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void }> = ({
+export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
   onQuit,
   onStartNewRun,
+  run: propRun,
 }) => {
-  const currentRun = useGameStore((s) => s.currentRun);
-  const lastRunRef = useRef(currentRun);
-  if (currentRun) lastRunRef.current = currentRun;
-  const run = currentRun ?? lastRunRef.current;
+  const storeRun = useGameStore((s) => s.currentRun);
+  const lastRunRef = useRef(storeRun);
+  if (storeRun) lastRunRef.current = storeRun;
+  const run = propRun ?? storeRun ?? lastRunRef.current;
   const isTutorialMode = useGameStore((s) => s.isTutorialMode);
   const executePlayCard = useGameStore((s) => s.executePlayCard);
   const executeQuickRest = useGameStore((s) => s.executeQuickRest);
@@ -51,17 +52,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isLogOpen, setLogOpen] = useState(false);
   const [isTargetModalOpen, setTargetModalOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
+  const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
   const [pendingCardIdToPlay, setPendingCardIdToPlay] = useState<TechniqueId | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
+  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
   const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
   const [interludeMessage, setInterludeMessage] = useState<string | null>(null);
 
-  const stateRef = useRef({ run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
+  const stateRef = useRef({ run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
-    stateRef.current = { run, selectedCardId, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
+    stateRef.current = { run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
@@ -90,7 +93,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   useEffect(() => {
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, [run?.phase, run?.cycle]);
 
@@ -191,7 +196,16 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (r && [4, 8, 12].includes(r.cycle) && !r.thinningUsed) setTimeout(() => setThinningOpen(true), 200);
   }, []);
 
-  const handleCardPlayInitiate = useCallback((id: TechniqueId) => {
+  const handleCardPlayInitiate = useCallback((id: TechniqueId, handIndex?: number) => {
+    if (id === 'TEK_38') {
+      soundManager.playSfx('card');
+      setSelectedCardId(id);
+      setSelectedCardIndex(handIndex ?? null);
+      setHoveredCardId(null);
+      setHoveredCardIndex(null);
+      setIsRestSelected(false);
+      return;
+    }
     let sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
     const isTaskActive = sTaskId && run?.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE');
     if (!isTaskActive && run) {
@@ -209,7 +223,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
     soundManager.playSfx('card');
     setSelectedCardId(id);
+    setSelectedCardIndex(handIndex ?? null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, [run, setSelectedTaskIdStore]);
 
@@ -217,14 +233,18 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (isTutorialMode) return;
     soundManager.playCue('cancel');
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
   }, [isTutorialMode]);
 
   const handleReroll = useCallback(() => {
     if ((stateRef.current.run?.rerollsLeft ?? 0) > 0) {
       soundManager.playCue('retry');
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
       rerollHand();
     }
   }, [rerollHand]);
@@ -232,7 +252,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleCancelSelection = useCallback(() => {
     soundManager.playCue('cancel');
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
     setIsRestSelected(false);
   }, []);
 
@@ -331,6 +353,91 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (!card) return;
       soundManager.playCue('snap');
 
+      if (s.selectedCardId === 'TEK_36') {
+        executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+        const updatedRun = useGameStore.getState().currentRun;
+        const outcome = updatedRun?.adaptOutcome;
+        if (outcome) {
+          const stressDiff = outcome.finalStress - outcome.initialStress;
+          const items: Omit<FloatingItem, 'id'>[] = [
+            stressDiff < 0
+              ? { text: `${stressDiff} Stres`, type: 'gain' as const }
+              : stressDiff > 0
+              ? { text: `+${stressDiff} Stres`, type: 'stress' as const }
+              : { text: '0 Stres (Tertahan)', type: 'gain' as const },
+            outcome.energyGained > 0 && { text: `+${outcome.energyGained} Energi`, type: 'gain' as const },
+            outcome.reserveGained > 0 && { text: `+${outcome.reserveGained} Cadangan`, type: 'gain' as const },
+            outcome.joyGained > 0 && { text: `+${outcome.joyGained} Joy`, type: 'gain' as const },
+            outcome.burdenAdded > 0 && { text: `+${outcome.burdenAdded} Beban`, type: 'loss' as const },
+            outcome.subconsciousBuff && { text: '✨ Subconscious (+20%)', type: 'gain' as const },
+            outcome.consciousBuff && { text: '💡 Conscious (+15%)', type: 'gain' as const },
+          ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+
+          if (items.length > 0) triggerFloatingNotification(items);
+        }
+        setSelectedCardId(null);
+        setSelectedCardIndex(null);
+        setHoveredCardId(null);
+        setHoveredCardIndex(null);
+        return;
+      }
+
+      if (s.selectedCardId === 'TEK_38') {
+        executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+        const updatedRun = useGameStore.getState().currentRun;
+        const outcome = updatedRun?.lastDevilOutcome;
+        if (outcome) {
+          if (outcome.isTheCourt) {
+            const isCd = outcome.courtOutcome === 'CARPE_DIEM';
+            const isJm = outcome.courtOutcome === 'JUDGEMENT';
+            setInterludeMessage(
+              isCd
+                ? `⚖️ Putusan Sidang: CARPE DIEM (${outcome.multiplier ?? 2}×)! Berkah Akademik Bebas Beban Mental!`
+                : isJm
+                ? `⚖️ Putusan Sidang: JUDGEMENT (${outcome.multiplier ?? 2}×)! ${outcome.devilDesc ?? 'Hukuman Mahkamah Malam Ditetapkan!'}`
+                : `⚖️ Putusan Sidang: ${outcome.devilDesc ?? 'Efek Netral'} (${outcome.multiplier ?? 1}×)`
+            );
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+              (outcome.deltaUnderstanding ?? 0) !== 0 && { text: `${outcome.deltaUnderstanding! > 0 ? '+' : ''}${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+              isCd && { text: '✨ Carpe Diem (Bebas Beban Mental)', type: 'gain' as const },
+              isJm && { text: '⚠️ Judgement (Penalti Belajar)', type: 'loss' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          } else if (outcome.isDisguised) {
+            setInterludeMessage(`🎭 Penyamaran Terbongkar: The Devil ternyata kartu '${outcome.originalTechniqueName}'! (Bebas Biaya Energi)`);
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              (outcome.deltaProgress ?? 0) > 0 && { text: `+${outcome.deltaProgress} Progres`, type: 'progress' as const },
+              (outcome.deltaUnderstanding ?? 0) > 0 && { text: `+${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          } else {
+            setInterludeMessage(`😈 The Devil Terbuka: ${outcome.devilDesc ?? 'Takdir Terbuka'}`);
+            const statItems: Omit<FloatingItem, 'id'>[] = [
+              outcome.deltaStats.energy !== 0 && { text: `${outcome.deltaStats.energy > 0 ? '+' : ''}${outcome.deltaStats.energy} Energi`, type: outcome.deltaStats.energy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.joy !== 0 && { text: `${outcome.deltaStats.joy > 0 ? '+' : ''}${outcome.deltaStats.joy} Joy`, type: outcome.deltaStats.joy > 0 ? 'gain' as const : 'loss' as const },
+              outcome.deltaStats.stress !== 0 && { text: `${outcome.deltaStats.stress > 0 ? '+' : ''}${outcome.deltaStats.stress} Stres`, type: 'stress' as const },
+              (outcome.deltaUnderstanding ?? 0) !== 0 && { text: `${outcome.deltaUnderstanding! > 0 ? '+' : ''}${outcome.deltaUnderstanding} Pemahaman`, type: 'gain' as const },
+            ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
+            if (statItems.length > 0) triggerFloatingNotification(statItems);
+          }
+
+          setTimeout(() => {
+            setInterludeMessage(null);
+          }, 3500);
+        }
+        setSelectedCardId(null);
+        setSelectedCardIndex(null);
+        setHoveredCardId(null);
+        setHoveredCardIndex(null);
+        return;
+      }
+
       const items: Omit<FloatingItem, 'id'>[] = [
         card.progress > 0 && { text: `+${card.progress} Progres`, type: 'progress' as const },
         card.understanding > 0 && { text: `+${card.understanding} Pemahaman`, type: 'gain' as const },
@@ -340,30 +447,67 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
       if (items.length > 0) triggerFloatingNotification(items);
 
-      executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined);
+      executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     } else if (s.isRestSelected) {
       soundManager.playCue('sleep');
       triggerFloatingNotification([{ text: '+3 Energi', type: 'gain' }, { text: '-2 Stres', type: 'gain' }]);
       executeQuickRest();
       setIsRestSelected(false);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     } else {
       if (hasPlayableCard || !isTutorialMode) return;
       soundManager.playCue('select');
       advancePhase();
       setSelectedCardId(null);
+      setSelectedCardIndex(null);
       setHoveredCardId(null);
+      setHoveredCardIndex(null);
     }
   }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode]);
+
+  const isCourtActive = Boolean(
+    run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0) || run.activeConditions?.some((c) => c.key === 'the_court'))
+  );
+
+  const tabletopSrc = useMemo(() => {
+    if (run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))) {
+      return '/assets/bg/tabletop_rendra_the_court.webp';
+    }
+    if (run?.characterId === 'CHR-08' && run.isCodeBlue) {
+      return '/assets/bg/tabletop_mahika_code_blue.webp';
+    }
+    if (run?.characterId === 'CHR-11' && run.isStudioCharrette) {
+      return '/assets/bg/tabletop_nindya_studio.webp';
+    }
+    return '/assets/bg/tabletop_game.webp';
+  }, [run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
+
+  const phaseWatermarkText = useMemo(() => {
+    if (!run) return '';
+    if (isCourtActive) {
+      return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
+    }
+    if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) {
+      return 'CODE BLUE';
+    }
+    if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) {
+      return 'STUDIO CHARRETTE';
+    }
+    return run.phase.toUpperCase();
+  }, [run, isCourtActive]);
 
   if (!run) return null;
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-6 bg-[var(--color-blue-abyss)] overflow-hidden select-none">
-      {/* 0. Layer Latar: CrystalBackdrop dengan tabletop_game.webp + Blue Color Grading */}
-      <CrystalBackdrop src="/assets/bg/tabletop_game.webp" />
+      {/* 0. Layer Latar: CrystalBackdrop dengan tabletop dinamis sesuai kondisi darurat karakter */}
+      <CrystalBackdrop src={tabletopSrc} />
 
       {/* 0.1 Dynamic Background Dimming (Latar meja belajar menggelap proporsional terhadap tensi) */}
       {tension.dimOpacity > 0 && (
@@ -392,7 +536,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">HARI {run.cycle}/16</span>
-        <span className="text-8xl font-black text-white/40 tracking-[0.25em] my-0.5">{run.phase.toUpperCase()}</span>
+        <span
+          className={`${
+            phaseWatermarkText.length > 10
+              ? 'text-5xl sm:text-6xl md:text-7xl tracking-[0.16em]'
+              : 'text-8xl tracking-[0.25em]'
+          } font-black text-white/40 my-0.5 text-center px-4`}
+        >
+          {phaseWatermarkText}
+        </span>
         <span className="text-3xl font-black text-white/30 tracking-[0.35em]">CHAPTER {chapter}</span>
       </div>
 
@@ -432,28 +584,35 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             hand={run.hand}
             selectedCardId={selectedCardId}
             hoveredCardId={hoveredCardId}
+            selectedCardIndex={selectedCardIndex}
+            hoveredCardIndex={hoveredCardIndex}
             currentEnergy={run.stats.energy}
             currentPhase={run.phase}
+            characterId={run.characterId}
             allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
             hasActiveFinalProject={run.activeTasks.some(
               (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
             )}
             onPlayCard={handleCardPlayInitiate}
             onCancelCard={handleCancelCard}
-            onHoverCard={setHoveredCardId}
+            onHoverCard={(id, index) => {
+              setHoveredCardId(id);
+              setHoveredCardIndex(index ?? null);
+            }}
           />
         </div>
 
         {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
         <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
           <GameplayBottomControls
-            rerollsLeft={run.rerollsLeft}
+            rerollsLeft={isCourtActive ? 0 : run.rerollsLeft}
             isTutorialMode={isTutorialMode}
             selectedCard={selectedCard}
             selectedCardId={selectedCardId}
             isRestSelected={isRestSelected}
             isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
             hasPlayableCard={hasPlayableCard}
+            isRestDisabled={Boolean(run.isStudioCharrette) || isCourtActive}
             onReroll={handleReroll}
             onExecute={handleExecute}
             onCancelSelection={handleCancelSelection}

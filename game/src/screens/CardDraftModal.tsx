@@ -7,7 +7,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { getCardAsset } from '../data/assetMap';
 import type { TechniqueData, TechniqueId } from '../data/types';
-import { generateDraftOptions } from '../engine/deck';
+import { generateDraftOptions, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getChapter } from '../engine/formula';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
@@ -25,7 +25,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     if (!currentRun) return [];
     const rng = createRng(currentRun.seed + currentRun.cycle * 999);
     const chapter = getChapter(currentRun.cycle);
-    return generateDraftOptions(currentRun.deck, rng, undefined, chapter);
+    return generateDraftOptions(currentRun.deck, rng, undefined, chapter, currentRun.characterId);
   }, [currentRun?.seed, currentRun?.cycle, currentRun?.deck]);
 
   const selectedCard = useMemo(
@@ -138,8 +138,8 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       </div>
 
                       <div className="text-center mt-1">
-                        <span className="text-[10px] font-black uppercase text-[var(--color-leather-cedar)] tracking-wider">
-                          {card.rarity}
+                        <span className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border mb-0.5 ${getCardTierBadgeStyle(card.rarity)}`}>
+                          {getCardTier(card.rarity)}
                         </span>
                         <h4 className="font-black text-sm text-[var(--color-ink)] truncate leading-tight">
                           {card.name}
@@ -193,8 +193,8 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-leather-cedar)] mb-0.5">
                             <span>{selectedCard.id}</span>
                             <span>·</span>
-                            <span className="px-1.5 py-0.2 bg-purple-100 text-purple-900 border border-purple-300 rounded font-black text-[10px] uppercase">
-                              {selectedCard.rarity}
+                            <span className={`px-2 py-0.5 rounded border font-black text-[10px] uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
+                              {getCardTier(selectedCard.rarity)}
                             </span>
                           </div>
                           <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">

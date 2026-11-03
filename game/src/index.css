@@ -49,11 +49,16 @@
   --color-stat-complete:     #16A34A;   /* 🟢 Hijau Tuntas (saat 100%) */
   --color-burden:            #6b21a8;   /* Ungu Plum Kayu Gelap */
 
-  /* Frame & Stamp Rarity */
-  --color-rarity-tinggi:        #c97d26;
-  --color-rarity-sedang:        #6b21a8;
-  --color-rarity-rendah:        #1d4ed8;
-  --color-rarity-sangat-rendah: #6b5446;
+  /* Frame & Stamp Tingkat Kartu (Biasa, Langka, Epik, Paripurna) */
+  --color-tier-biasa:           #78716c;   /* Biasa (Stone Netral) */
+  --color-tier-langka:          #2563eb;   /* Langka (Biru Safir) */
+  --color-tier-epik:            #9333ea;   /* Epik (Ungu Amethyst) */
+  --color-tier-paripurna:       #d97706;   /* Paripurna (Emas Amber) */
+
+  --color-rarity-tinggi:        var(--color-tier-biasa);
+  --color-rarity-sedang:        var(--color-tier-langka);
+  --color-rarity-rendah:        var(--color-tier-epik);
+  --color-rarity-sangat-rendah: var(--color-tier-paripurna);
 
   --font-body: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'Plus Jakarta Sans', sans-serif;

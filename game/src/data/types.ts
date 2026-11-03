@@ -2,6 +2,7 @@
 export type Phase = 'Pagi' | 'Siang' | 'Sore' | 'Malam'
 export type TimeRequirement = Phase | 'Bebas'
 export type Rarity = 'Sangat Rendah' | 'Rendah' | 'Sedang' | 'Tinggi'
+export type CardTier = 'Biasa' | 'Langka' | 'Epik' | 'Paripurna'
 export type TaskScale = 'Kecil' | 'Sedang' | 'Besar' | 'Tugas Akhir'
 export type TaskStatus = 'ACTIVE' | 'COMPLETED' | 'DROPPED' | 'EXPIRED' | 'QUEUED'
 export type Grade = 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'E'
@@ -41,6 +42,7 @@ export type GameState =
 export type PlayerStats = { energy: number; joy: number; stress: number }
 export type ConditionState = { key: string; name: string; durationTurns: number }
 export type ProgressChange = {
+  taskId?: TaskId
   taskName: string
   delta: number
   prevProgress: number
@@ -90,6 +92,7 @@ export type TaskProbability =
   | 'Pool TA (Pasti)'
   | 'Pool TA (Sedang)'
   | 'Pool TA (Kecil)'
+  | 'Pasti (Tunggal)'
 
 export type TaskSpawnRange = {
   minCycle: number
@@ -108,6 +111,8 @@ export type RawTaskData = {
   cycleRangeText: string
   spawnRange: TaskSpawnRange
   probability: TaskProbability
+  prerequisiteTaskIds?: TaskId[]
+  isAiCompatible?: boolean
 }
 
 export type TaskRunState = {
@@ -130,6 +135,11 @@ export type TaskRunState = {
   isSubmittedInvalid?: boolean
   unstartedBabakCount?: number
   firstTouchedDelayBabak?: number
+  prerequisiteTaskIds?: TaskId[]
+  isAiCompatible?: boolean
+  isAccApproved?: boolean
+  parentId?: TaskId
+  spawnCycle?: number
 }
 
 export type ActiveModalType =
@@ -143,6 +153,11 @@ export type ActiveModalType =
   | 'DECK_VIEWER'
   | 'ACTION_LOG'
   | 'PAUSE_MENU'
+  | 'CRITICAL_CONDITION_NOTICE'
+  | 'SUDOKU_DEBUG'
+  | 'PIA_REAGENT'
+  | 'COURT'
+  | 'LECTURER_ASSISTANCE'
 
 export type ActiveRunState = {
   seed: number
@@ -190,6 +205,60 @@ export type ActiveRunState = {
   decisionStartedAt?: number
   activeStoryId?: string | null
   trainingSession?: TrainingSessionState | null
+
+  // --- CHR-07 Bhumi (Psikologi) ---
+  energyReserve?: number
+  burdenStacks?: number
+  isOverwhelmed?: boolean
+  overwhelmedCyclesLeft?: number
+  adaptUsedThisCycle?: boolean
+  adaptOutcome?: AdaptOutcomeData | null
+
+  // --- CHR-08 Mahika (Kedokteran) ---
+  criticalStacks?: number
+  isCodeBlue?: boolean
+  codeBluePhasesCount?: number
+
+  // --- CHR-09 Rendra (Hukum) ---
+  devilStacks?: number
+  carpeDiemCyclesLeft?: number
+  carpeDiemActiveCycle?: number
+  judgementCyclesLeft?: number
+  judgementActiveCycle?: number
+  devilDisguise?: {
+    slotIndex: number
+    originalTechniqueId: TechniqueId
+    isRealDevil: boolean
+    devilEffect: any
+  } | null
+  isTheCourt?: boolean
+  courtVariant?: string | null
+  courtCards?: any[] | null
+  lastDevilOutcome?: DevilOutcome | null
+
+  // --- CHR-10 Rasheed (Robotika & AI) ---
+  aiSlotTaskId?: TaskId | null
+  aiDriftRisk?: number
+  isAiCatastrophicCrash?: boolean
+  isSudokuDebugOpen?: boolean
+
+  // --- CHR-11 Nindya (Arsitektur) ---
+  scaleLockActive?: boolean
+  isStudioCharrette?: boolean
+  isStudioHangover?: boolean
+
+  // --- CHR-12 Pia (Kimia Murni) ---
+  piaActiveReaction?: string | null
+  piaActiveChapter?: number
+
+  // --- Critical Emergency Condition Notice ---
+  criticalConditionNotice?: {
+    type: CriticalNoticeType
+    title?: string
+    message?: string
+    badge?: string
+    severity?: string
+  } | null
 }
 
 export type Maps15DimensionKey = 'initiation' | 'timeManagement' | 'focusPersistence'
@@ -304,6 +373,7 @@ export type GameStoreState = {
   }
   trainingArchive: Record<string, TrainingRunBackup>
   activeTrainingSession: TrainingSessionState | null
+  trainingSessionState?: { isActive: boolean }
   isTutorialMode: boolean
   backupRun: ActiveRunState | null
 }
@@ -443,4 +513,174 @@ export type StoryDialogueLine = {
   Teks_Dialog: string
   Catatan_Konteks: string
 }
+
+// --- Expert Mechanics Types ---
+export type ExpertTechniqueId = 'TEK_36' | 'TEK_37' | 'TEK_38'
+
+export type CriticalNoticeType =
+  | 'OVERWHELMED'
+  | 'CODE_BLUE'
+  | 'THE_COURT'
+  | 'AI_CRASH'
+  | 'STUDIO_CHARRETTE'
+
+export type BhumiAdaptConversionType =
+  | 'STRESS_1_1'
+  | 'ENERGY_1_1'
+  | 'JOY_1_1'
+  | 'ENERGY_1_2'
+  | 'JOY_2_1'
+  | 'STRESS_1_3'
+  | 'ENERGY_JACKPOT_1_6'
+
+export type BhumiAdaptResult = {
+  originalStress: number
+  finalStress: number
+  deltaEnergy: number
+  deltaJoy: number
+  addedBurden: number
+  activatedConscious: boolean
+  activatedSubconscious: boolean
+  conversions: BhumiAdaptConversionType[]
+}
+
+export type CourtTarotVariant =
+  | 'THE_FOOL'
+  | 'THE_HIGH_PRIESTESS'
+  | 'WHEEL_OF_FORTUNE'
+  | 'JUSTICE'
+  | 'THE_HANGED_MAN'
+  | 'THE_HERMIT'
+  | 'DEATH'
+
+export type DevilEffectCategory = 'POSITIF' | 'NETRAL' | 'NEGATIF'
+export type DevilEffectScope = 'REGULAR_AND_COURT' | 'COURT_ONLY'
+
+export type DevilCardEffect = {
+  id: number
+  category: DevilEffectCategory
+  scope: DevilEffectScope
+  description: string
+  deltaEnergy?: number
+  deltaJoy?: number
+  deltaStress?: number
+  deltaUnderstanding?: {
+    scope: 'RANDOM_SINGLE' | 'RANDOM_TWO' | 'RANDOM_FOUR' | 'ALL_ACTIVE' | 'PINNED_TASKS'
+    amount: number
+  }
+  deltaProgress?: {
+    scope: 'RANDOM_SINGLE' | 'ALL_PINNED'
+    amount: number
+  }
+  deltaRerollQuota?: number
+  deltaMentalBurden?: number
+  resetRandomCourseUnderstanding?: boolean
+}
+
+export type CourtCardType = 'TECHNIQUE' | 'DEVIL_POSITIF' | 'DEVIL_NETRAL' | 'DEVIL_NEGATIF' | 'DEVIL_KOSONG'
+
+export type CourtCard = {
+  cardType: CourtCardType
+  multiplier: number
+  outcome: 'CARPE_DIEM' | 'JUDGEMENT' | 'NEUTRAL'
+  devilEffect?: DevilCardEffect
+}
+
+export type SudokuCell = {
+  row: number
+  col: number
+  value: number
+  isGiven: boolean
+}
+
+export type Sudoku6x6Board = {
+  grid: number[][]
+  solution: number[][]
+  initialGrid: number[][]
+}
+
+export type AiDriftOutcome =
+  | 'NORMAL'
+  | 'HALLUCINATION'
+  | 'OUT_OF_CONTEXT'
+  | 'CATASTROPHIC_CRASH'
+
+export type LecturerAssistanceResult = {
+  isAcc: boolean
+  accChance: number
+  deltaProgress: number
+  deltaStress: number
+}
+
+export type PiaReagent = 'H_PLUS' | 'OH_MINUS' | 'CATALYST'
+
+export type PiaChemicalReactionKey =
+  | 'PIRANHA_SOLUTION'
+  | 'PHOSPHATE_BUFFERED_SALINE'
+  | 'ZIEGLER_NATTA_POLYMERIZATION'
+  | 'ACIDIC_TITRATION_CURVE'
+  | 'FISCHER_ESTERIFICATION'
+  | 'ALKALINE_BUFFER_SALT'
+  | 'HYDROXIDE_FLOCCULATION'
+  | 'GRIGNARD_REAGENT_SYNTHESIS'
+  | 'FRACTIONAL_CRYSTALLIZATION'
+  | 'LE_CHATELIER_EQUILIBRIUM'
+
+export type PiaReactionDefinition = {
+  key: PiaChemicalReactionKey
+  name: string
+  reagents: [PiaReagent, PiaReagent, PiaReagent]
+  formulaText: string
+  buffDescription: string
+  debuffDescription: string
+}
+
+// --- CHR-07 Bhumi Adapt Mechanics Types ---
+export type AdaptRollOutcome =
+  | 'STRESS_STAY'
+  | 'ENERGY_1'
+  | 'JOY_1'
+  | 'ENERGY_2'
+  | 'JOY_HALF'
+  | 'STRESS_3'
+  | 'JACKPOT_ENERGY_6'
+
+export type AdaptRollDetail = {
+  dieIndex: number
+  roll: number
+  outcome: AdaptRollOutcome
+  label: string
+  deltaEnergy: number
+  deltaJoy: number
+  deltaStress: number
+}
+
+export type AdaptOutcomeData = {
+  initialStress: number
+  finalStress: number
+  energyGained: number
+  joyGained: number
+  reserveGained: number
+  burdenAdded: number
+  consciousBuff: boolean
+  subconsciousBuff: boolean
+  rolls: AdaptRollDetail[]
+}
+
+export type DevilOutcome = {
+  isTheCourt: boolean
+  courtVariant?: string | null
+  courtOutcome?: 'CARPE_DIEM' | 'JUDGEMENT' | 'NEUTRAL'
+  isDisguised: boolean
+  originalTechniqueId?: TechniqueId
+  originalTechniqueName?: string
+  devilDesc?: string
+  multiplier?: number
+  deltaStats: { energy: number; joy: number; stress: number }
+  deltaProgress?: number
+  deltaUnderstanding?: number
+  taskName?: string
+}
+
+
 

@@ -113,7 +113,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   if (!currentRun) return null;
   const mentalBurden = calcMentalBurden(currentRun.activeTasks);
   const isCelyn = currentRun.characterId === 'CHR-03';
-  const pinnedIds = (currentRun.pinnedTaskIds ?? []).filter((id) =>
+  const pinnedIds = [
+    ...(currentRun.pinnedTaskIds ?? []),
+    ...(currentRun.characterId === 'CHR-10' && currentRun.aiSlotTaskId ? [currentRun.aiSlotTaskId] : []),
+  ].filter((id) =>
     currentRun.activeTasks.some((t) => t.id === id && t.status === 'ACTIVE')
   );
 
@@ -335,37 +338,81 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     </span>
                   </div>
                 ) : (
-                  sortedTasks.map((t) => (
-                    <TaskSidebarItem
-                      key={t.id}
-                      task={t}
-                      currentUnderstanding={currentRun.courseUnderstanding[t.course] ?? 0}
-                      isSelected={selectedTaskId === t.id}
-                      isCelyn={isCelyn}
-                      isPinned={pinnedIds.includes(t.id)}
-                      onSelect={() => {
-                        if (t.status === 'ACTIVE') {
-                          soundManager.playCue('select');
-                          onSelectTask(t.id);
-                        }
-                      }}
-                      onTurnIn={() => {
-                        setTurnInTarget(t);
-                      }}
-                      onClutch={() => {
-                        setTurnInTarget(t);
-                      }}
-                      onTogglePin={() => {
-                        if (pinnedIds.includes(t.id)) {
-                          soundManager.playCue('collapse');
-                          unpinTask(t.id);
-                        } else {
-                          soundManager.playCue('snap');
-                          pinTask(t.id);
-                        }
-                      }}
-                    />
-                  ))
+                  sortedTasks.map((t) => {
+                    const isRasheed = currentRun.characterId === 'CHR-10';
+                    const isSlot1 = Boolean(isRasheed && currentRun.pinnedTaskIds?.includes(t.id));
+                    const isSlot2 = Boolean(isRasheed && currentRun.aiSlotTaskId === t.id);
+                    return (
+                      <TaskSidebarItem
+                        key={t.id}
+                        task={t}
+                        currentUnderstanding={currentRun.courseUnderstanding[t.course] ?? 0}
+                        isSelected={selectedTaskId === t.id}
+                        isCelyn={isCelyn}
+                        isPinned={pinnedIds.includes(t.id)}
+                        isRasheedSlot1={isSlot1}
+                        isRasheedSlot2={isSlot2}
+                        onPinSlot1={() => {
+                          if (isSlot1) {
+                            soundManager.playCue('collapse');
+                            useGameStore.getState().assignRasheedDocketSlot(1, null);
+                          } else {
+                            soundManager.playCue('snap');
+                            useGameStore.getState().assignRasheedDocketSlot(1, t.id);
+                          }
+                        }}
+                        onPinSlot2={() => {
+                          if (isSlot2) {
+                            soundManager.playCue('collapse');
+                            useGameStore.getState().assignRasheedDocketSlot(2, null);
+                          } else {
+                            soundManager.playCue('snap');
+                            useGameStore.getState().assignRasheedDocketSlot(2, t.id);
+                          }
+                        }}
+                        onSelect={() => {
+                          if (t.status === 'ACTIVE') {
+                            soundManager.playCue('select');
+                            onSelectTask(t.id);
+                          }
+                        }}
+                        onTurnIn={() => {
+                          setTurnInTarget(t);
+                        }}
+                        onClutch={() => {
+                          setTurnInTarget(t);
+                        }}
+                        onTogglePin={() => {
+                          if (pinnedIds.includes(t.id)) {
+                            soundManager.playCue('collapse');
+                            if (currentRun.characterId === 'CHR-10') {
+                              if (currentRun.pinnedTaskIds?.includes(t.id)) {
+                                useGameStore.getState().assignRasheedDocketSlot(1, null);
+                              }
+                              if (currentRun.aiSlotTaskId === t.id) {
+                                useGameStore.getState().assignRasheedDocketSlot(2, null);
+                              }
+                            } else {
+                              unpinTask(t.id);
+                            }
+                          } else {
+                            soundManager.playCue('snap');
+                            if (currentRun.characterId === 'CHR-10') {
+                              if (!currentRun.pinnedTaskIds || currentRun.pinnedTaskIds.length === 0) {
+                                useGameStore.getState().assignRasheedDocketSlot(1, t.id);
+                              } else if (!currentRun.aiSlotTaskId) {
+                                useGameStore.getState().assignRasheedDocketSlot(2, t.id);
+                              } else {
+                                useGameStore.getState().assignRasheedDocketSlot(1, t.id);
+                              }
+                            } else {
+                              pinTask(t.id);
+                            }
+                          }
+                        }}
+                      />
+                    );
+                  })
                 )}
               </div>
 

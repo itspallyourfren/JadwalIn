@@ -119,6 +119,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 burnoutStreak={run.burnoutStreak}
                 joy={run.stats.joy}
                 apathyStreak={run.apathyStreak}
+                run={run}
               />
             </div>
           </GlassPanel>

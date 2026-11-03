@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Sparkles, Pin } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
+import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
@@ -13,18 +14,8 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   card,
   isLocked,
 }) => {
-  const getRarityBadgeStyle = (rarity: string) => {
-    switch (rarity) {
-      case 'Tinggi':
-        return 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900';
-      case 'Sedang':
-        return 'border-purple-300 bg-purple-100 text-purple-900';
-      case 'Rendah':
-        return 'border-blue-300 bg-blue-100 text-blue-900';
-      default:
-        return 'border-stone-300 bg-stone-100 text-stone-800';
-    }
-  };
+  const isDisguisedDevil = card.id === 'TEK_38';
+  const cardTier = getCardTier(card.rarity);
 
   return (
     <motion.div
@@ -53,21 +44,23 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             <span>{card.id}</span>
             <span className="text-[var(--color-ink-muted)]">·</span>
             <span
-              className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${getRarityBadgeStyle(
-                card.rarity
-              )}`}
+              className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${
+                isDisguisedDevil
+                  ? 'border-purple-400 bg-purple-100 text-purple-900'
+                  : getCardTierBadgeStyle(cardTier)
+              }`}
             >
-              {card.rarity}
+              {isDisguisedDevil ? '???' : cardTier}
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
-            {card.name}
+            {isDisguisedDevil ? 'The Devil Himself' : card.name}
           </h3>
         </div>
 
         <div className="shrink-0 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 px-3 py-1.5 rounded-lg mt-0.5">
           <Clock size={16} className="text-[var(--color-leather-cedar)]" />
-          <span>{card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+          <span>{isDisguisedDevil ? 'Bebas' : card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
         </div>
       </div>
 
@@ -76,19 +69,19 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         <div className="bg-[#5170FF]/10 border border-[#5170FF]/40 rounded-xl p-2.5 text-center">
           <span className="block text-xs font-black text-[#5170FF] mb-0.5">ENERGI</span>
           <span className="text-xl font-black text-[#5170FF]">
-            {card.energy > 0 ? `+${card.energy}` : card.energy}
+            {isDisguisedDevil ? '0⚡' : card.energy > 0 ? `+${card.energy}` : card.energy}
           </span>
         </div>
         <div className="bg-[#F0E714]/15 border border-[#F0E714]/50 rounded-xl p-2.5 text-center">
           <span className="block text-xs font-black text-[#854D0E] mb-0.5">JOY</span>
           <span className="text-xl font-black text-[#854D0E]">
-            {card.joy > 0 ? `+${card.joy}` : card.joy}
+            {isDisguisedDevil ? '???' : card.joy > 0 ? `+${card.joy}` : card.joy}
           </span>
         </div>
         <div className="bg-[#FF3600]/10 border border-[#FF3600]/40 rounded-xl p-2.5 text-center">
           <span className="block text-xs font-black text-[#FF3600] mb-0.5">STRES</span>
           <span className="text-xl font-black text-[#FF3600]">
-            {card.stress > 0 ? `+${card.stress}` : card.stress}
+            {isDisguisedDevil ? '???' : card.stress > 0 ? `+${card.stress}` : card.stress}
           </span>
         </div>
       </div>
@@ -98,20 +91,32 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         <div className="bg-[#FF976A]/10 border border-[#FF976A]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
           <span className="text-sm font-bold text-[#9A3412]">Pemahaman</span>
           <span className="text-lg font-black text-[#EA580C]">
-            +{card.understanding} pt
+            {isDisguisedDevil ? '??? pt' : `+${card.understanding} pt`}
           </span>
         </div>
         <div className="bg-[#FF73FE]/10 border border-[#FF73FE]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
           <span className="text-sm font-bold text-[#86198F]">Progres</span>
           <span className="text-lg font-black text-[#C026D3]">
-            +{card.progress} pt
+            {isDisguisedDevil ? '??? pt' : `+${card.progress} pt`}
           </span>
         </div>
       </div>
 
-      {/* Special Effect & Mechanics Footer (Replaced Narrative Lore) */}
+      {/* Special Effect & Mechanics Footer */}
       <div id="tutorial-inspector-footer" className="py-3">
-        {card.specialEffect ? (
+        {isDisguisedDevil ? (
+          <div className="bg-[var(--color-paper-warm)] border border-[#B45309]/50 rounded-xl p-3.5 text-[var(--color-ink)] text-sm leading-relaxed flex items-start gap-2.5 shadow-xs">
+            <Sparkles size={18} className="text-[#B45309] shrink-0 mt-0.5" />
+            <div className="flex-1 min-w-0">
+              <span className="font-black text-xs text-[#B45309] uppercase tracking-wider block mb-1">
+                EFEK KHUSUS KARTU
+              </span>
+              <p className="text-[var(--color-ink)] font-black text-lg tracking-widest leading-relaxed">
+                ???
+              </p>
+            </div>
+          </div>
+        ) : card.specialEffect ? (
           <div className="bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 rounded-xl p-3.5 text-[var(--color-ink)] text-sm leading-relaxed flex items-start gap-2.5 shadow-xs">
             <Sparkles size={18} className="text-[#B45309] shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">

@@ -203,8 +203,72 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     panik: 'panik',
     lelah: 'lelah',
     fokus: 'fokus',
+    getir: 'getir',
+    tertekan: 'tertekan',
+    menangis: 'menangis',
+    malu: 'malu',
+    code_blue: 'code_blue',
+    sinis: 'sinis',
+    marah: 'marah',
+    terpukul: 'terpukul',
+    bangga: 'bangga',
+    hangat: 'hangat',
+    sedih: 'sedih',
+    kaget: 'kaget',
+    pasrah: 'pasrah',
+    cemas: 'cemas',
+    percaya_diri: 'percaya_diri',
   };
-  const cleanExpr = exprMap[normExpr] ?? 'biasa';
+  let cleanExpr = exprMap[normExpr] ?? 'biasa';
+
+  // 6 Karakter Legacy (CHR-01 s.d. CHR-06) hanya memiliki 5 aset ekspresi: biasa, fokus, lelah, panik, senang
+  const isLegacyChar = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'].includes(charId);
+  const EXPERT_SIGNATURES: Record<string, string> = {
+    'CHR-07': 'getir',
+    'CHR-08': 'code_blue',
+    'CHR-09': 'sinis',
+    'CHR-10': 'bangga',
+    'CHR-11': 'tertekan',
+    'CHR-12': 'malu',
+  };
+
+  if (isLegacyChar) {
+    const legacyValid = ['biasa', 'fokus', 'lelah', 'panik', 'senang'];
+    if (!legacyValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga', 'senyum', 'tertawa'].includes(cleanExpr)) {
+        cleanExpr = 'senang';
+      } else if (['cemas', 'tertekan', 'kaget'].includes(cleanExpr)) {
+        cleanExpr = 'panik';
+      } else if (['marah', 'sinis', 'code_blue', 'percaya_diri'].includes(cleanExpr)) {
+        cleanExpr = 'fokus';
+      } else if (['getir', 'pasrah', 'sedih', 'terpukul', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = 'lelah';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+  } else {
+    // 6 Karakter Expert (CHR-07 s.d. CHR-12): 5 ekspresi standar + 1 ekspresi khas per karakter
+    const sig = EXPERT_SIGNATURES[charId];
+    const expertValid = ['biasa', 'fokus', 'lelah', 'panik', 'senang', sig].filter(Boolean);
+    if (!expertValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga', 'senyum', 'tertawa'].includes(cleanExpr)) {
+        cleanExpr = sig === 'bangga' ? 'bangga' : 'senang';
+      } else if (['cemas', 'kaget'].includes(cleanExpr)) {
+        cleanExpr = 'panik';
+      } else if (['tertekan', 'marah', 'terpukul'].includes(cleanExpr)) {
+        cleanExpr = sig === 'tertekan' ? 'tertekan' : sig === 'getir' ? 'getir' : 'panik';
+      } else if (['sinis', 'percaya_diri'].includes(cleanExpr)) {
+        cleanExpr = sig === 'sinis' ? 'sinis' : 'fokus';
+      } else if (['getir', 'pasrah', 'sedih', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = sig === 'getir' ? 'getir' : 'lelah';
+      } else if (['malu'].includes(cleanExpr)) {
+        cleanExpr = sig === 'malu' ? 'malu' : 'biasa';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+  }
 
   const charCodeMap: Record<string, string> = {
     'CHR-01': 'chr_01_raden',
@@ -213,6 +277,12 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     'CHR-04': 'chr_04_fabian',
     'CHR-05': 'chr_05_divan',
     'CHR-06': 'chr_06_sheva',
+    'CHR-07': 'chr_07_bhumi',
+    'CHR-08': 'chr_08_mahika',
+    'CHR-09': 'chr_09_rendra',
+    'CHR-10': 'chr_10_rasheed',
+    'CHR-11': 'chr_11_nindya',
+    'CHR-12': 'chr_12_pia',
   };
 
   const code = charCodeMap[charId];
@@ -233,11 +303,57 @@ export const NPC_ASSETS = {
 
 export type NpcAssetKey = keyof typeof NPC_ASSETS;
 
+export const CHARACTER_NAME_TO_ID: Record<string, CharacterId> = {
+  raden: 'CHR-01',
+  nirmala: 'CHR-02',
+  celyn: 'CHR-03',
+  fabian: 'CHR-04',
+  divan: 'CHR-05',
+  sheva: 'CHR-06',
+  bhumi: 'CHR-07',
+  mahika: 'CHR-08',
+  rendra: 'CHR-09',
+  rasheed: 'CHR-10',
+  nindya: 'CHR-11',
+  pia: 'CHR-12',
+} as const;
+
+export function getPlayableCharacterIdFromName(speakerName?: string): CharacterId | null {
+  if (!speakerName) return null;
+  const name = speakerName.trim().toLowerCase();
+
+  const isExcluded =
+    name.includes('ibu') ||
+    name.includes('mama') ||
+    name.includes('bunda') ||
+    name.includes('ayah') ||
+    name.includes('bapak') ||
+    name.includes('papa') ||
+    name.includes('dosen') ||
+    name.includes('prof') ||
+    name.includes('dekan') ||
+    name.includes('rektor') ||
+    name.includes('staf') ||
+    name.includes('dokter') ||
+    name.includes('teman') ||
+    name.includes('orang tua') ||
+    name.includes('orangtua');
+
+  if (isExcluded) return null;
+
+  for (const [key, charId] of Object.entries(CHARACTER_NAME_TO_ID)) {
+    if (name.includes(key)) {
+      return charId;
+    }
+  }
+  return null;
+}
+
 export function getNpcAsset(speakerName?: string, contextText?: string): string {
   const name = (speakerName || '').trim().toLowerCase();
   const ctx = (contextText || '').toLowerCase();
 
-  // 1. Explicit mother / older female parent
+  // 0. Explicit mother / older female parent (Checked before character names to handle "Ibu Raden", "Mama Nirmala")
   if (
     name === 'ibu' ||
     name === 'mama' ||
@@ -251,7 +367,7 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
     return NPC_ASSETS.ibu;
   }
 
-  // 2. Explicit father / older male parent
+  // 1. Explicit father / older male parent (Checked before character names to handle "Ayah Raden", "Bapak Fabian")
   if (
     name === 'ayah' ||
     name === 'bapak' ||
@@ -263,6 +379,28 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
     name.includes('bapak')
   ) {
     return NPC_ASSETS.ayah;
+  }
+
+  // 2. Check if speaker is one of the main playable characters
+  const mainCharacterSprites: Record<string, string> = {
+    raden: '/assets/char/sprites/sprite_chr_01_raden.webp',
+    nirmala: '/assets/char/sprites/sprite_chr_02_nirmala.webp',
+    celyn: '/assets/char/sprites/sprite_chr_03_celyn.webp',
+    fabian: '/assets/char/sprites/sprite_chr_04_fabian.webp',
+    divan: '/assets/char/sprites/sprite_chr_05_divan.webp',
+    sheva: '/assets/char/sprites/sprite_chr_06_sheva.webp',
+    bhumi: '/assets/char/sprites/sprite_chr_07_bhumi.webp',
+    mahika: '/assets/char/sprites/sprite_chr_08_mahika.webp',
+    rendra: '/assets/char/sprites/sprite_chr_09_rendra.webp',
+    rasheed: '/assets/char/sprites/sprite_chr_10_rasheed.webp',
+    nindya: '/assets/char/sprites/sprite_chr_11_nindya.webp',
+    pia: '/assets/char/sprites/sprite_chr_12_pia.webp',
+  };
+
+  for (const [key, spritePath] of Object.entries(mainCharacterSprites)) {
+    if (name.includes(key)) {
+      return spritePath;
+    }
   }
 
   // 3. Generic Parent label ("Orang Tua", "Orang Tua Wali")

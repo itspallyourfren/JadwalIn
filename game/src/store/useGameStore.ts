@@ -523,7 +523,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
           if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkipEnabled()) {
             const rng = createRng(run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7)
-            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions, nextRun.characterId === 'CHR-10' ? nextRun.aiSlotTaskId : null)
+            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions, cleanedPins)
             chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), nextRun.stats, burden, rng)
             nextGameState = 'STATE_CHAPTER_TRANSITION'
           }

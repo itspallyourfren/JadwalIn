@@ -111,7 +111,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
 
   if (!currentRun) return null;
-  const mentalBurden = calcMentalBurden(currentRun.activeTasks, currentRun.activeConditions, currentRun.characterId === 'CHR-10' ? currentRun.aiSlotTaskId : null);
+  const mentalBurden = calcMentalBurden(currentRun.activeTasks, currentRun.activeConditions, currentRun.pinnedTaskIds);
   const isCelyn = currentRun.characterId === 'CHR-03';
   const pinnedIds = [
     ...(currentRun.pinnedTaskIds ?? []),
@@ -292,7 +292,8 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
                   {/* Compact Mental Burden Chip */}
                   <div
-                    className={`px-3 py-1 text-xs font-black flex items-center gap-1.5 border rounded-lg ${
+                    title="Beban Mental dihitung hanya dari tugas yang ditaruh di Meja Belajar. Tugas yang disimpan di Laci tidak membebani pikiran."
+                    className={`px-3 py-1 text-xs font-black flex items-center gap-1.5 border rounded-lg cursor-help ${
                       mentalBurden > MENTAL_BURDEN_THRESHOLD
                         ? 'bg-rose-100 border-rose-400 text-rose-800'
                         : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)]'
@@ -300,7 +301,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   >
                     <Brain size={15} />
                     <span>
-                      Beban: {mentalBurden}/{MENTAL_BURDEN_THRESHOLD} pt{' '}
+                      Beban Meja: {mentalBurden}/{MENTAL_BURDEN_THRESHOLD} pt{' '}
                       {mentalBurden > MENTAL_BURDEN_THRESHOLD && '(OVER!)'}
                     </span>
                   </div>

@@ -33,12 +33,34 @@ describe('formula engine', () => {
 
   it('calcMentalBurden aggregates only ACTIVE tasks', () => {
     const tasks: Partial<TaskRunState>[] = [
-      { scale: 'Kecil', status: 'ACTIVE' },       // 1
-      { scale: 'Sedang', status: 'ACTIVE' },      // 2
-      { scale: 'Besar', status: 'COMPLETED' },    // ignored
-      { scale: 'Tugas Akhir', status: 'ACTIVE' }, // 4
+      { id: 'TSK-1', scale: 'Kecil', status: 'ACTIVE' },       // 1
+      { id: 'TSK-2', scale: 'Sedang', status: 'ACTIVE' },      // 2
+      { id: 'TSK-3', scale: 'Besar', status: 'COMPLETED' },    // ignored
+      { id: 'TSK-4', scale: 'Tugas Akhir', status: 'ACTIVE' }, // 4
     ]
     expect(calcMentalBurden(tasks as TaskRunState[])).toBe(7)
+  })
+
+  it('calcMentalBurden only counts tasks on the desk (pinnedTaskIds) and ignores tasks in drawer', () => {
+    const tasks: Partial<TaskRunState>[] = [
+      { id: 'TSK-01', scale: 'Kecil', status: 'ACTIVE' },       // 1 (in drawer)
+      { id: 'TSK-02', scale: 'Sedang', status: 'ACTIVE' },      // 2 (on desk)
+      { id: 'TSK-03', scale: 'Besar', status: 'ACTIVE' },       // 3 (on desk)
+      { id: 'TSK-04', scale: 'Tugas Akhir', status: 'ACTIVE' }, // 4 (in drawer)
+    ]
+    // Only TSK-02 (2) and TSK-03 (3) are pinned on desk -> burden = 5
+    expect(calcMentalBurden(tasks as TaskRunState[], [], ['TSK-02', 'TSK-03'])).toBe(5)
+
+    // Empty desk -> burden = 0
+    expect(calcMentalBurden(tasks as TaskRunState[], [], [])).toBe(0)
+
+    // Unstarted task (> 4 babak) only triggers +1 initiation burden when placed on desk
+    const tasksWithUnstarted: Partial<TaskRunState>[] = [
+      { id: 'TSK-01', scale: 'Sedang', status: 'ACTIVE', progress: 0, unstartedBabakCount: 5 }, // 2 + 1 = 3
+      { id: 'TSK-02', scale: 'Besar', status: 'ACTIVE', progress: 0, unstartedBabakCount: 5 },  // 3 + 1 = 4 (in drawer)
+    ]
+    // Only TSK-01 on desk -> 3
+    expect(calcMentalBurden(tasksWithUnstarted as TaskRunState[], [], ['TSK-01'])).toBe(3)
   })
 
   it('calcProgressMultiplier applies understanding and stress penalties', () => {

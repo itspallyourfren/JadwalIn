@@ -37,7 +37,7 @@ export const getHandSizeForPhase = (
 ): number => {
   if (characterId === 'CHR-08' && run?.isCodeBlue) return 0
   if (characterId === 'CHR-11' && run) {
-    const burden = calcMentalBurden(run.activeTasks, run.activeConditions)
+    const burden = calcMentalBurden(run.activeTasks, run.activeConditions, run.pinnedTaskIds)
     if (isDraftingFatigued(run.stats.stress, burden)) return 2
   }
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'hydroxideFlocculation') return 2
@@ -85,7 +85,7 @@ export const applyTechniqueToRun = (
   }
 
   if (run.characterId === 'CHR-11') {
-    const burden = calcMentalBurden(run.activeTasks, run.activeConditions)
+    const burden = calcMentalBurden(run.activeTasks, run.activeConditions, run.pinnedTaskIds)
     const pres = calcPrestressedMentalResilience(burden)
     res.progressGain = Math.round(res.progressGain * pres.progressMultiplier)
     if (res.energyCost < 0 && pres.costDiscount > 0) {

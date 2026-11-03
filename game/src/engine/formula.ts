@@ -12,7 +12,7 @@ import {
   UNDERSTANDING_CAP_RENDRA,
   UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
-import type { CharacterId, ConditionState, Phase, PlayerStats, TaskRunState } from '../data/types'
+import type { CharacterId, ConditionState, Phase, PlayerStats, TaskId, TaskRunState } from '../data/types'
 
 export const calcSemesterRemainingBabak = (cycle: number, phase: Phase): number => {
   const phaseIdx = PHASES.indexOf(phase)
@@ -91,10 +91,25 @@ export const getChapter = (cycle: number): number => {
 export const calcMentalBurden = (
   tasks: TaskRunState[],
   conditions?: ConditionState[],
+  pinnedTaskIds?: TaskId[] | string | null,
   excludedTaskId?: string | null
 ): number => {
+  let deskTaskIds: Set<TaskId> | null = null
+  let excluded: string | null = excludedTaskId ?? null
+
+  if (Array.isArray(pinnedTaskIds)) {
+    deskTaskIds = new Set(pinnedTaskIds)
+  } else if (typeof pinnedTaskIds === 'string') {
+    excluded = pinnedTaskIds
+  }
+
   const base = tasks
-    .filter((t) => t.status === 'ACTIVE' && (!excludedTaskId || t.id !== excludedTaskId))
+    .filter((t) => {
+      if (t.status !== 'ACTIVE') return false
+      if (deskTaskIds && !deskTaskIds.has(t.id)) return false
+      if (excluded && t.id === excluded) return false
+      return true
+    })
     .reduce((acc, t) => {
       const scaleBurden = MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1
       const initiationBurden = t.progress === 0 && (t.unstartedBabakCount ?? 0) >= 4 ? 1 : 0

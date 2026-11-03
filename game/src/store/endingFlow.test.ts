@@ -74,7 +74,13 @@ describe('Ending & Return to Main Menu Flow', () => {
     const overloadedTasks = run.activeTasks.map((t, idx) =>
       idx < 4 ? { ...t, status: 'ACTIVE' as const, scale: 'Besar' as const, progress: 10, firstTouchedDelayBabak: 0 } : t
     )
-    const { nextRun } = advanceNightTransition({ ...run, activeTasks: overloadedTasks }, overloadedTasks, true, 'Pagi')
+    const deskPins = overloadedTasks.slice(0, 3).map((t) => t.id)
+    const { nextRun } = advanceNightTransition(
+      { ...run, activeTasks: overloadedTasks, pinnedTaskIds: deskPins },
+      overloadedTasks,
+      true,
+      'Pagi'
+    )
     const evalData = evaluateMaps15(nextRun)
     expect(evalData.timeManagement.secondaryFact).toContain('1 malam dengan tumpukan Beban Mental berlebih (Overload ≥ 8)')
   })

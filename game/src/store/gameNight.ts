@@ -38,7 +38,7 @@ export const advanceNightTransition = (
 
   const hasAdrenaline = run.activeConditions?.some((c) => c.key === 'adrenalineRush')
   const hasIndustri = run.activeConditions?.some((c) => c.key === 'evt_pengalaman_industri')
-  const burden = calcMentalBurden(updatedTasks, run.activeConditions, run.characterId === 'CHR-10' ? run.aiSlotTaskId : null)
+  const burden = calcMentalBurden(updatedTasks, run.activeConditions, run.pinnedTaskIds)
   const nextStats = calcDailyTransition(run.stats, burden, tookSleepRest)
   if (run.characterId === 'CHR-04' && nextStats.stress > run.stats.stress) {
     const rawDelta = nextStats.stress - run.stats.stress

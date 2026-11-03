@@ -598,9 +598,11 @@ export async function runAllTrioSimulations(): Promise<{
     console.log(`✔ Finished ${charName}: Win Rate ${summary.victoryRatePct}%, Avg GPA: ${summary.gpaMean}, Full Semester: ${summary.fullSemesterPct}%`)
   }
 
-  const outputPath = path.join(__dirname, 'trio_simulation_results.json')
+  const outputPath = path.resolve(process.cwd(), 'scripts', 'trio_simulation_results.json')
   fs.writeFileSync(outputPath, JSON.stringify({ summaries: allSummaries, timestamp: new Date().toISOString() }, null, 2), 'utf-8')
   console.log(`\n💾 Saved detailed batch metrics to ${outputPath}`)
+  console.log('\n=== DETAILED SUMMARY JSON ===')
+  console.log(JSON.stringify(allSummaries, null, 2))
   return { summaries: allSummaries, allRuns: allRuns as Record<CharacterId, TrioRunMetrics[]> }
 }
 

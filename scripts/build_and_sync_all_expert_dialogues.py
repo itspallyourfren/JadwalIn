@@ -53,9 +53,15 @@ def normalize_posisi(pos: str) -> str:
         return "Tengah"
     return pos_clean
 
-def normalize_line(line: dict) -> dict:
+def normalize_line(line: dict, hero_name: str) -> dict:
     cleaned = dict(line)
-    cleaned["Posisi_Sprite"] = normalize_posisi(cleaned.get("Posisi_Sprite", "None"))
+    speaker = cleaned.get("Nama_Pembicara", "").strip()
+    if speaker in ("Narator", "Narasi Penutup"):
+        cleaned["Posisi_Sprite"] = "None"
+    elif speaker == hero_name:
+        cleaned["Posisi_Sprite"] = "Kiri"
+    else:
+        cleaned["Posisi_Sprite"] = "Kanan"
     cleaned["Urutan_Dialog"] = int(cleaned.get("Urutan_Dialog", 1))
     cleaned["Chapter"] = str(cleaned.get("Chapter", "1"))
     return cleaned
@@ -78,7 +84,7 @@ def main():
     for char_id, name, dataset in characters:
         scenes = defaultdict(list)
         for row in dataset:
-            cleaned = normalize_line(row)
+            cleaned = normalize_line(row, name)
             all_expert_lines.append(cleaned)
             scenes[cleaned["Story_Id"]].append(cleaned)
 

@@ -226,25 +226,25 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   }, [selectedCategory, currentLine, charAsset.bg]);
 
   // Active speaker detection
-  const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name;
-  const isSpeakerRight =
-    currentLine?.Posisi_Sprite === 'Kanan' ||
-    (currentLine &&
-      currentLine.Nama_Pembicara !== 'Narator' &&
-      currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
-      currentLine.Nama_Pembicara !== charData.name);
   const isNarrator =
     currentLine?.Nama_Pembicara === 'Narator' ||
     currentLine?.Nama_Pembicara === 'Narasi Penutup' ||
     currentLine?.Posisi_Sprite === 'None';
 
+  const isSpeakerLeft = !isNarrator && currentLine?.Nama_Pembicara === charData.name;
+  const isSpeakerRight =
+    !isNarrator &&
+    currentLine &&
+    currentLine.Nama_Pembicara !== 'Narator' &&
+    currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
+    currentLine.Nama_Pembicara !== charData.name;
+
   // Find NPC/Interlocutor name in the current scene (dynamic for multi-NPC scenes)
   const interlocutorName = useMemo(() => {
     const isRightLine = (line: StoryDialogueLine) =>
-      line.Posisi_Sprite === 'Kanan' ||
-      (line.Nama_Pembicara !== 'Narator' &&
-        line.Nama_Pembicara !== 'Narasi Penutup' &&
-        line.Nama_Pembicara !== charData.name);
+      line.Nama_Pembicara !== 'Narator' &&
+      line.Nama_Pembicara !== 'Narasi Penutup' &&
+      line.Nama_Pembicara !== charData.name;
 
     if (currentLine && isRightLine(currentLine)) {
       return currentLine.Nama_Pembicara;
@@ -266,10 +266,9 @@ export const StoryPrototypeScreen: React.FC<StoryPrototypeScreenProps> = ({ onBa
   const hasNpcInScene = useMemo(() => {
     return currentSceneLines.some(
       (line) =>
-        line.Posisi_Sprite === 'Kanan' ||
-        (line.Nama_Pembicara !== 'Narator' &&
-          line.Nama_Pembicara !== 'Narasi Penutup' &&
-          line.Nama_Pembicara !== charData.name)
+        line.Nama_Pembicara !== 'Narator' &&
+        line.Nama_Pembicara !== 'Narasi Penutup' &&
+        line.Nama_Pembicara !== charData.name
     );
   }, [currentSceneLines, charData.name]);
 

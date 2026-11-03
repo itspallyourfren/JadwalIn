@@ -74,7 +74,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa')
 
   useEffect(() => {
-    if (currentLine && (currentLine.Posisi_Sprite === 'Kiri' || currentLine.Nama_Pembicara === charData.name)) {
+    if (currentLine && (currentLine.Nama_Pembicara === charData.name || currentLine.Posisi_Sprite === 'Kiri')) {
       if (currentLine.Ekspresi_Sprite) {
         setLastProtagonistExpression(currentLine.Ekspresi_Sprite as StorySpriteExpression)
       }
@@ -86,13 +86,12 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
   useEffect(() => {
     if (!currentLine) return
-    const isRight =
-      currentLine.Posisi_Sprite === 'Kanan' ||
-      (currentLine.Nama_Pembicara !== 'Narator' &&
-        currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
-        currentLine.Nama_Pembicara !== charData.name)
+    const isInterlocutor =
+      currentLine.Nama_Pembicara !== 'Narator' &&
+      currentLine.Nama_Pembicara !== 'Narasi Penutup' &&
+      currentLine.Nama_Pembicara !== charData.name
 
-    if (isRight && currentLine.Ekspresi_Sprite) {
+    if (isInterlocutor && currentLine.Ekspresi_Sprite) {
       setInterlocutorExpressions((prev) => ({
         ...prev,
         [currentLine.Nama_Pembicara]: currentLine.Ekspresi_Sprite as StorySpriteExpression,
@@ -251,36 +250,39 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }
 
   // Interlocutor detection (tracks active or latest right-side speaker in multi-NPC scenes)
-  const interlocutorName = useMemo(() => {
-    const isRightLine = (line: StoryDialogueLine) =>
-      line.Posisi_Sprite === 'Kanan' ||
-      (line.Nama_Pembicara !== 'Narator' &&
-        line.Nama_Pembicara !== 'Narasi Penutup' &&
-        line.Nama_Pembicara !== charData.name)
-
-    if (currentLine && isRightLine(currentLine)) {
-      return currentLine.Nama_Pembicara
-    }
-    for (let i = dialogueIndex - 1; i >= 0; i--) {
-      if (sceneLines[i] && isRightLine(sceneLines[i])) {
-        return sceneLines[i].Nama_Pembicara
-      }
-    }
-    const firstRightLine = sceneLines.find(isRightLine)
-    return firstRightLine?.Nama_Pembicara ?? 'Lawan Bicara'
-  }, [currentLine, dialogueIndex, sceneLines, charData.name])
-
-  const sceneContextText = useMemo(() => {
-    return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
-  }, [sceneLines])
-
   const hasNpcInScene = useMemo(() => {
     return sceneLines.some(
       (line) =>
-        line.Posisi_Sprite === 'Kanan' ||
-        (line.Nama_Pembicara !== 'Narator' &&
-          line.Nama_Pembicara !== 'Narasi Penutup' &&
-          line.Nama_Pembicara !== charData.name)
+        line.Nama_Pembicara !== 'Narator' &&
+        line.Nama_Pembicara !== 'Narasi Penutup' &&
+        line.Nama_Pembicara !== charData.name
+    )
+  }, [sceneLines, charData.name])
+
+  const interlocutorName = useMemo(() => {
+    const isNpcLine = (line: StoryDialogueLine) =>
+      line.Nama_Pembicara !== 'Narator' &&
+      line.Nama_Pembicara !== 'Narasi Penutup' &&
+      line.Nama_Pembicara !== charData.name
+
+    if (currentLine && isNpcLine(currentLine)) {
+      return currentLine.Nama_Pembicara
+    }
+    for (let i = dialogueIndex - 1; i >= 0; i--) {
+      if (sceneLines[i] && isNpcLine(sceneLines[i])) {
+        return sceneLines[i].Nama_Pembicara
+      }
+    }
+    const firstNpcLine = sceneLines.find(isNpcLine)
+    return firstNpcLine?.Nama_Pembicara ?? 'Lawan Bicara'
+  }, [currentLine, dialogueIndex, sceneLines, charData.name])
+
+  const hasProtagonistInScene = useMemo(() => {
+    return sceneLines.some(
+      (line) =>
+        line.Nama_Pembicara === charData.name ||
+        line.Posisi_Sprite === 'Kiri' ||
+        (line.Nama_Pembicara !== 'Narator' && line.Nama_Pembicara !== 'Narasi Penutup')
     )
   }, [sceneLines, charData.name])
 
@@ -288,8 +290,13 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     currentLine?.Nama_Pembicara === 'Narator' ||
     currentLine?.Nama_Pembicara === 'Narasi Penutup' ||
     currentLine?.Posisi_Sprite === 'None'
-  const isSpeakerLeft = currentLine?.Posisi_Sprite === 'Kiri' || currentLine?.Nama_Pembicara === charData.name
-  const isSpeakerRight = currentLine?.Posisi_Sprite === 'Kanan' || (currentLine && !isNarrator && !isSpeakerLeft)
+
+  const isSpeakerLeft = !isNarrator && currentLine?.Nama_Pembicara === charData.name
+  const isSpeakerRight = !isNarrator && hasNpcInScene && currentLine?.Nama_Pembicara !== charData.name
+
+  const sceneContextText = useMemo(() => {
+    return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
+  }, [sceneLines])
 
   // Dynamic Background
   const sceneBackground = useMemo(() => {
@@ -406,7 +413,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             !hasNpcInScene ? 'w-[780px]' : 'w-[680px]'
           }`}
         >
-          {!isNarrator && (
+          {hasProtagonistInScene && (
             <div className="relative w-full h-full flex items-end justify-center">
               <AnimatePresence mode="sync">
                 <motion.img
@@ -416,9 +423,13 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{
                     opacity: 1,
-                    filter: isSpeakerLeft ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
-                    scale: isSpeakerLeft ? 1.025 : 0.975,
-                    y: isSpeakerLeft ? 0 : 14,
+                    filter: isSpeakerLeft
+                      ? 'brightness(1) contrast(1)'
+                      : isNarrator
+                      ? 'brightness(0.7) contrast(0.95)'
+                      : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerLeft ? 1.025 : isNarrator ? 1.0 : 0.975,
+                    y: isSpeakerLeft ? 0 : isNarrator ? 8 : 14,
                   }}
                   exit={{ opacity: 0 }}
                   transition={SPRITE_TRANSITION}
@@ -430,7 +441,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
         </div>
 
         {/* Karakter NPC / Lawan Bicara (Kanan) */}
-        {hasNpcInScene && !isNarrator && (
+        {hasNpcInScene && (
           <div className="relative w-[680px] h-[1020px] flex items-end justify-center">
             <div className="relative w-full h-full flex items-end justify-center">
               <AnimatePresence mode="sync">
@@ -441,9 +452,13 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{
                     opacity: 1,
-                    filter: isSpeakerRight ? 'brightness(1) contrast(1)' : 'brightness(0.55) contrast(0.92)',
-                    scale: isSpeakerRight ? 1.025 : 0.975,
-                    y: isSpeakerRight ? 0 : 14,
+                    filter: isSpeakerRight
+                      ? 'brightness(1) contrast(1)'
+                      : isNarrator
+                      ? 'brightness(0.7) contrast(0.95)'
+                      : 'brightness(0.55) contrast(0.92)',
+                    scale: isSpeakerRight ? 1.025 : isNarrator ? 1.0 : 0.975,
+                    y: isSpeakerRight ? 0 : isNarrator ? 8 : 14,
                   }}
                   exit={{ opacity: 0 }}
                   transition={SPRITE_TRANSITION}

@@ -53,6 +53,12 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
   const theme = CHARACTER_THEMES[characterId];
   const briefingInfo = CHARACTER_BRIEFINGS[characterId];
 
+  // Helper to resolve task name without displaying technical database codes (Hukum 13)
+  const getTaskNameById = (taskId: string) => {
+    const found = (tugasJson as RawTaskData[]).find((t) => t.id === taskId);
+    return found ? found.name : 'Tugas Prasyarat Terkait';
+  };
+
   // Raw schedules & tasks
   const rawSchedules = (jadwalKuliahJson as Array<{
     characterId: string;
@@ -95,18 +101,18 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
           <div className="flex items-center gap-5 px-5 py-3 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
             <button
               onClick={() => { soundManager.playSfx('click'); onBack(); }}
-              className="px-4 h-10 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
+              className="px-5 h-11 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
             >
-              <ArrowLeft size={16} />
+              <ArrowLeft size={18} />
               <span>KEMBALI KE PEMILIHAN</span>
             </button>
-            <div className="h-6 w-0.5 bg-[#D4C3A3]" />
+            <div className="h-7 w-0.5 bg-[#D4C3A3]" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black tracking-widest text-[#FAF6EE] px-2 py-0.5 rounded uppercase" style={{ backgroundColor: theme.primary }}>PG-02B</span>
-                <h2 className="text-xl font-black text-[#3D2614] tracking-wide">ORIENTASI &amp; RENCANA STUDI MAHASISWA</h2>
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs font-black tracking-widest text-[#FAF6EE] px-3 py-0.5 rounded uppercase" style={{ backgroundColor: theme.primary }}>ORIENTASI MAHASISWA</span>
+                <h2 className="text-2xl font-black text-[#3D2614] tracking-wide">ORIENTASI &amp; RENCANA STUDI MAHASISWA</h2>
               </div>
-              <span className="text-xs text-[#7A583A] font-bold tracking-wider">
+              <span className="text-sm text-[#7A583A] font-bold tracking-wider">
                 Panduan Karakter, Jadwal Kuliah &amp; Alur Tugas &middot; Semester Baru 16 Cycle
               </span>
             </div>
@@ -116,63 +122,63 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
         {/* Character Quick Identity Badge */}
         <div className="relative">
           <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
-          <div className="flex items-center gap-4 px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#D4C3A3] overflow-hidden flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-4 px-5 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-white border border-[#D4C3A3] overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
               <img src={asset.sprite} alt={charData.name} className="h-full w-auto object-contain" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-base font-black text-[#3D2614]">{charData.name}</span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded text-white" style={{ backgroundColor: theme.primary }}>{charData.id}</span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#EADBCE] text-[#5C3D28]">{charData.mbti}</span>
+              <div className="flex items-center gap-2.5">
+                <span className="text-lg font-black text-[#3D2614]">{charData.name}</span>
+                <span className="text-xs font-black px-2.5 py-0.5 rounded text-white" style={{ backgroundColor: theme.primary }}>{charData.faculty}</span>
+                <span className="text-xs font-black px-2.5 py-0.5 rounded bg-[#EADBCE] text-[#5C3D28]">{charData.mbti}</span>
               </div>
-              <p className="text-xs font-bold text-[#7A583A]">{charData.faculty} &mdash; {charData.major} ({charData.totalSks} SKS)</p>
+              <p className="text-sm font-bold text-[#7A583A]">{charData.major} &mdash; <strong className="text-[#3D2614]">{charData.totalSks} SKS Total</strong></p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Container: Binder Notebook */}
-      <div className="relative z-20 flex-1 flex flex-col min-h-0 mt-3 mb-2">
+      <div className="relative z-20 flex-1 flex flex-col min-h-0 mt-2.5 mb-2">
         {/* Navigation Tabs Bar */}
         <div className="flex items-center gap-2 px-2 shrink-0 z-30">
           <button
             type="button"
             onClick={() => handleTabChange('profile')}
-            className={`px-5 py-2.5 rounded-t-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-2 border-t-2 border-x-2 ${
+            className={`px-6 py-3 rounded-t-xl text-sm font-black tracking-wide transition-all cursor-pointer flex items-center gap-2.5 border-t-2 border-x-2 ${
               activeTab === 'profile'
-                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3'
+                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3.5'
                 : 'bg-[#EADBCE] text-[#7A583A] hover:bg-[#FAF6EE]/80 border-[#CBB59D]'
             }`}
           >
-            <BookOpen size={15} style={{ color: activeTab === 'profile' ? theme.primary : undefined }} />
-            <span>TAB 1: PROFIL &amp; PANDUAN KEMAMPUAN</span>
+            <BookOpen size={17} style={{ color: activeTab === 'profile' ? theme.primary : undefined }} />
+            <span>HALAMAN 1: PROFIL &amp; PANDUAN KEMAMPUAN</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleTabChange('schedule')}
-            className={`px-5 py-2.5 rounded-t-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-2 border-t-2 border-x-2 ${
+            className={`px-6 py-3 rounded-t-xl text-sm font-black tracking-wide transition-all cursor-pointer flex items-center gap-2.5 border-t-2 border-x-2 ${
               activeTab === 'schedule'
-                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3'
+                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3.5'
                 : 'bg-[#EADBCE] text-[#7A583A] hover:bg-[#FAF6EE]/80 border-[#CBB59D]'
             }`}
           >
-            <Calendar size={15} style={{ color: activeTab === 'schedule' ? theme.primary : undefined }} />
-            <span>TAB 2: JADWAL &amp; MATA KULIAH ({activeCourses.length} AKTIF &middot; {passiveCourses.length} PASIF)</span>
+            <Calendar size={17} style={{ color: activeTab === 'schedule' ? theme.primary : undefined }} />
+            <span>HALAMAN 2: JADWAL &amp; MATA KULIAH ({activeCourses.length} AKTIF &middot; {passiveCourses.length} PASIF)</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleTabChange('tasks')}
-            className={`px-5 py-2.5 rounded-t-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-2 border-t-2 border-x-2 ${
+            className={`px-6 py-3 rounded-t-xl text-sm font-black tracking-wide transition-all cursor-pointer flex items-center gap-2.5 border-t-2 border-x-2 ${
               activeTab === 'tasks'
-                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3'
+                ? 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] shadow-xs -mb-[2px] pb-3.5'
                 : 'bg-[#EADBCE] text-[#7A583A] hover:bg-[#FAF6EE]/80 border-[#CBB59D]'
             }`}
           >
-            <FileText size={15} style={{ color: activeTab === 'tasks' ? theme.primary : undefined }} />
-            <span>TAB 3: PETA TUGAS &amp; ALUR KELULUSAN</span>
+            <FileText size={17} style={{ color: activeTab === 'tasks' ? theme.primary : undefined }} />
+            <span>HALAMAN 3: PETA TUGAS &amp; ALUR KELULUSAN</span>
           </button>
         </div>
 
@@ -180,25 +186,25 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
         <div className="relative flex-1 bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl rounded-tl-none p-6 shadow-xl flex flex-col min-h-0 overflow-hidden">
           <Paperclip className="absolute top-2 right-6 z-40" color={theme.primary} />
 
-          {/* TAB 1: PROFIL & PANDUAN KEMAMPUAN AWAM */}
+          {/* TAB 1: PROFIL & PANDUAN KEMAMPUAN MENYELURUH */}
           {activeTab === 'profile' && (
             <div className="flex-1 flex gap-8 items-stretch min-h-0">
-              {/* Kolom Kiri: Ilustrasi Karakter & Vitalitas */}
-              <div className="w-[380px] shrink-0 flex flex-col justify-between rounded-xl bg-[#F5EFE6] border border-[#CBB59D] p-5">
-                <div className="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-[#D4C3A3] mb-4">
+              {/* Kolom Kiri: Ilustrasi Standing Sprite & Vitalitas */}
+              <div className="w-[430px] shrink-0 flex flex-col justify-between rounded-2xl bg-[#F5EFE6] border-2 border-[#CBB59D] p-5 shadow-xs">
+                <div className="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-white border-2 border-[#D4C3A3] mb-4">
                   <img
-                    src={asset.splash}
+                    src={asset.sprite}
                     alt={charData.name}
-                    className="max-h-[380px] w-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.2)]"
+                    className="h-[430px] w-auto max-w-none object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.25)] scale-110 -translate-y-2 pointer-events-none"
                   />
-                  <div className="absolute top-3 left-3 bg-[#3D2614] text-white px-2.5 py-0.5 rounded text-xs font-black">
+                  <div className="absolute top-3 left-3 bg-[#3D2614] text-white px-3 py-1 rounded-lg text-xs font-black shadow-xs">
                     {charData.mbti} &middot; {charData.faculty}
                   </div>
                 </div>
 
                 {/* Starting Vitality Gauges */}
-                <div className="space-y-2 bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#8C6D53] block mb-1">
+                <div className="space-y-2.5 bg-[#FAF6EE] p-4 rounded-xl border border-[#D4C3A3]">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#8C6D53] block mb-1">
                     VITALITAS AWAL SEMESTER
                   </span>
                   {[
@@ -206,69 +212,80 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                     { label: 'JOY AWAL', val: charData.initialJoy, icon: '★', bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
                     { label: 'STRES AWAL', val: charData.initialStress, icon: '⚠', bar: 'bg-[#B91C1C]', text: 'text-[#B91C1C]' },
                   ].map((s) => (
-                    <div key={s.label} className="flex items-center gap-2 text-xs font-black">
-                      <span className={`w-28 flex items-center gap-1.5 ${s.text}`}><span>{s.icon}</span><span>{s.label}</span></span>
-                      <div className="flex-1 h-3 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
+                    <div key={s.label} className="flex items-center gap-2 text-sm font-black">
+                      <span className={`w-32 flex items-center gap-1.5 ${s.text}`}><span>{s.icon}</span><span>{s.label}</span></span>
+                      <div className="flex-1 h-4 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
                         <div className={`h-full ${s.bar} rounded-full`} style={{ width: `${(s.val / 10) * 100}%` }} />
                       </div>
-                      <span className="w-10 text-right text-[#3D2614] font-black">{s.val}/10</span>
+                      <span className="w-12 text-right text-[#3D2614] font-black">{s.val}/10</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Kolom Kanan: Paragraf Lore & Panduan Kemampuan Ramah Awam */}
+              {/* Kolom Kanan: Paragraf Lore & Panduan Kemampuan Menyeluruh Eksplisit */}
               <div className="flex-1 flex flex-col min-h-0 overflow-y-auto pr-2 space-y-4">
                 {/* Lore Mendalam */}
                 <div className="p-4 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <Sparkles size={16} style={{ color: theme.primary }} />
-                    <h3 className="text-sm font-black text-[#3D2614] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles size={18} style={{ color: theme.primary }} />
+                    <h3 className="text-base font-black text-[#3D2614] uppercase tracking-wider">
                       LATAR BELAKANG &amp; KEBIAASAAN BELAJAR MAHASISWA
                     </h3>
                   </div>
-                  <p className="text-sm text-[#5C3D28] leading-relaxed font-semibold">
+                  <p className="text-base text-[#5C3D28] leading-relaxed font-semibold">
                     {briefingInfo?.extendedLore ?? charData.description}
                   </p>
                 </div>
 
-                {/* Penjelasan Skill Awam */}
-                <div className="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#FDE68A] pb-2">
+                {/* Penjelasan Kemampuan Eksplisit */}
+                <div className="p-4 rounded-xl bg-[#FFFBEB] border-2 border-[#FDE68A] space-y-3 shadow-xs">
+                  <div className="flex items-center justify-between border-b-2 border-[#FDE68A] pb-2.5">
                     <div className="flex items-center gap-2">
-                      <Award size={18} className="text-[#B45309]" />
-                      <h3 className="text-base font-black text-[#92400E]">
+                      <Award size={20} className="text-[#B45309]" />
+                      <h3 className="text-xl font-black text-[#92400E]">
                         {briefingInfo?.laymanSkill.skillName ?? charData.traitName}
                       </h3>
                     </div>
-                    <span className="text-[11px] font-black uppercase text-[#B45309] bg-white px-2 py-0.5 rounded border border-[#FDE68A]">
+                    <span className="text-xs font-black uppercase text-[#B45309] bg-white px-2.5 py-1 rounded border border-[#FDE68A]">
                       PANDUAN KEMAMPUAN AWAM
                     </span>
                   </div>
 
-                  <p className="text-xs font-bold text-[#78350F] leading-snug">
+                  <p className="text-sm font-bold text-[#78350F] leading-snug">
                     {briefingInfo?.laymanSkill.summary ?? charData.positiveTrait}
                   </p>
 
+                  {/* Kotak Cara Kerja Eksplisit */}
+                  <div className="p-3.5 rounded-xl bg-white border border-[#FDE68A] shadow-xs">
+                    <div className="flex items-center gap-2 text-[#92400E] font-black text-xs uppercase mb-1">
+                      <Sparkles size={14} className="shrink-0 text-[#B45309]" />
+                      <span>{briefingInfo?.laymanSkill.coreMechanicTitle ?? 'CARA KERJA EKSPLISIT DALAM PERMAINAN'}</span>
+                    </div>
+                    <p className="text-sm font-semibold text-[#78350F] leading-relaxed">
+                      {briefingInfo?.laymanSkill.coreMechanicDesc ?? charData.positiveTrait}
+                    </p>
+                  </div>
+
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     {/* Keunggulan Positif */}
-                    <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#86EFAC]">
-                      <div className="flex items-center gap-1.5 text-[#166534] font-black text-xs uppercase mb-1">
-                        <Check size={14} className="shrink-0" />
+                    <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#86EFAC]">
+                      <div className="flex items-center gap-1.5 text-[#166534] font-black text-xs uppercase mb-1.5">
+                        <Check size={16} className="shrink-0" />
                         <span>{briefingInfo?.laymanSkill.advantageTitle ?? 'KEUNGGULAN UTAMA'}</span>
                       </div>
-                      <p className="text-xs font-semibold text-[#14532D] leading-relaxed">
+                      <p className="text-sm font-semibold text-[#14532D] leading-relaxed">
                         {briefingInfo?.laymanSkill.advantageDesc ?? charData.positiveTrait}
                       </p>
                     </div>
 
                     {/* Tantangan / Kelemahan */}
-                    <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA]">
-                      <div className="flex items-center gap-1.5 text-[#991B1B] font-black text-xs uppercase mb-1">
-                        <ShieldAlert size={14} className="shrink-0" />
+                    <div className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">
+                      <div className="flex items-center gap-1.5 text-[#991B1B] font-black text-xs uppercase mb-1.5">
+                        <ShieldAlert size={16} className="shrink-0" />
                         <span>{briefingInfo?.laymanSkill.challengeTitle ?? 'TANTANGAN / BEBAN'}</span>
                       </div>
-                      <p className="text-xs font-semibold text-[#7F1D1D] leading-relaxed">
+                      <p className="text-sm font-semibold text-[#7F1D1D] leading-relaxed">
                         {briefingInfo?.laymanSkill.challengeDesc ?? charData.negativeTrait}
                       </p>
                     </div>
@@ -276,13 +293,13 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                 </div>
 
                 {/* Tips Mahasiswa */}
-                <div className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#86EFAC] flex items-start gap-3">
-                  <Lightbulb size={20} className="text-[#15803D] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-[#F0FDF4] border border-[#86EFAC] flex items-start gap-3.5 shadow-xs">
+                  <Lightbulb size={22} className="text-[#15803D] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs font-black uppercase tracking-wider text-[#15803D] block mb-0.5">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#15803D] block mb-1">
                       SARAN STRATEGI BELAJAR MAHASISWA
                     </span>
-                    <p className="text-xs font-bold text-[#14532D] leading-relaxed">
+                    <p className="text-sm font-bold text-[#14532D] leading-relaxed">
                       {briefingInfo?.laymanSkill.studentAdvice ?? 'Jaga keseimbangan antara energi dan progres tugas setiap hari.'}
                     </p>
                   </div>
@@ -296,26 +313,26 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
             <div className="flex-1 flex flex-col min-h-0 overflow-y-auto pr-2 space-y-4">
               {/* Panduan Ramah Awam Perbedaan Aktif vs Pasif */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-3 h-3 rounded-full bg-[#1D4ED8]" />
-                    <h4 className="text-xs font-black uppercase tracking-wider text-[#1E3A8A]">
+                <div className="p-4 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="w-3.5 h-3.5 rounded-full bg-[#1D4ED8]" />
+                    <h4 className="text-sm font-black uppercase tracking-wider text-[#1E3A8A]">
                       MATA KULIAH UTAMA (AKTIF / MASUK BABAK)
                     </h4>
                   </div>
-                  <p className="text-xs text-[#5C3D28] leading-relaxed font-semibold">
+                  <p className="text-sm text-[#5C3D28] leading-relaxed font-semibold">
                     Kuliah tatap muka langsung di dalam babak permainan. Pemain bebas memilih hadir untuk meningkatkan pemahaman (menggunakan energi/joy) atau bolos jika terdesak tugas lain.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-3 h-3 rounded-full bg-[#16A34A]" />
-                    <h4 className="text-xs font-black uppercase tracking-wider text-[#166534]">
+                <div className="p-4 rounded-xl bg-white border border-[#D4C3A3] shadow-xs">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="w-3.5 h-3.5 rounded-full bg-[#16A34A]" />
+                    <h4 className="text-sm font-black uppercase tracking-wider text-[#166534]">
                       MATA KULIAH TEORI / PENDUKUNG (PASIF / OTOMATIS)
                     </h4>
                   </div>
-                  <p className="text-xs text-[#5C3D28] leading-relaxed font-semibold">
+                  <p className="text-sm text-[#5C3D28] leading-relaxed font-semibold">
                     Kuliah teori penunjang yang dihadiri otomatis di luar babak bermainmu. Tidak memotong waktu babak dan tidak mengurangi stamina harian pemain.
                   </p>
                 </div>
@@ -323,24 +340,24 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
 
               {/* Daftar Mata Kuliah Aktif */}
               <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-black uppercase tracking-widest text-white px-2 py-0.5 rounded bg-[#1D4ED8]">
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="text-xs font-black uppercase tracking-widest text-white px-3 py-1 rounded bg-[#1D4ED8]">
                     KULIAH AKTIF PLAYABLE ({activeCourses.length} MATA KULIAH)
                   </span>
-                  <span className="text-xs font-bold text-[#7A583A]">Memerlukan kehadiran di babak tertentu</span>
+                  <span className="text-sm font-bold text-[#7A583A]">Memerlukan kehadiran di babak tertentu</span>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3.5">
                   {activeCourses.map((c) => (
-                    <div key={c.course} className="p-3 rounded-xl bg-white border-2 border-[#D4C3A3] flex flex-col justify-between shadow-xs">
+                    <div key={c.course} className="p-3.5 rounded-xl bg-white border-2 border-[#D4C3A3] flex flex-col justify-between shadow-xs">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h5 className="text-sm font-black text-[#3D2614]">{c.course}</h5>
-                          <span className="text-xs font-bold text-[#7A583A]">{c.day} &middot; Babak {c.phase}</span>
+                          <h5 className="text-base font-black text-[#3D2614]">{c.course}</h5>
+                          <span className="text-sm font-bold text-[#7A583A]">{c.day} &middot; Babak {c.phase}</span>
                         </div>
-                        <span className="text-xs font-black px-2 py-0.5 rounded bg-[#E0F2FE] text-[#0369A1]">{c.sks} SKS</span>
+                        <span className="text-xs font-black px-2.5 py-1 rounded bg-[#E0F2FE] text-[#0369A1]">{c.sks} SKS</span>
                       </div>
-                      <div className="mt-2 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-[11px] font-bold text-[#5C3D28]">
-                        <span className="flex items-center gap-1"><Clock size={12} /><span>{c.activeCycles}</span></span>
+                      <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs font-bold text-[#5C3D28]">
+                        <span className="flex items-center gap-1.5"><Clock size={14} /><span>{c.activeCycles}</span></span>
                         <span className="text-[#1D4ED8] font-black">{c.impact.split('|')[0]?.trim()}</span>
                       </div>
                     </div>
@@ -350,20 +367,20 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
 
               {/* Daftar Mata Kuliah Pasif */}
               <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-black uppercase tracking-widest text-white px-2 py-0.5 rounded bg-[#16A34A]">
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="text-xs font-black uppercase tracking-widest text-white px-3 py-1 rounded bg-[#16A34A]">
                     KULIAH PASIF OFF-CYCLE ({passiveCourses.length} MATA KULIAH)
                   </span>
-                  <span className="text-xs font-bold text-[#7A583A]">Otomatis hadir tanpa biaya energi</span>
+                  <span className="text-sm font-bold text-[#7A583A]">Otomatis hadir tanpa biaya energi</span>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3.5">
                   {passiveCourses.map((c) => (
-                    <div key={c.course} className="p-3 rounded-xl bg-[#F0FDF4] border border-[#86EFAC] flex items-center justify-between shadow-xs">
+                    <div key={c.course} className="p-3.5 rounded-xl bg-[#F0FDF4] border border-[#86EFAC] flex items-center justify-between shadow-xs">
                       <div>
-                        <h5 className="text-sm font-black text-[#14532D]">{c.course}</h5>
-                        <span className="text-xs font-bold text-[#15803D]">{c.passiveSchedule !== '-' ? c.passiveSchedule : `${c.day} (Off-Cycle)`}</span>
+                        <h5 className="text-base font-black text-[#14532D]">{c.course}</h5>
+                        <span className="text-sm font-bold text-[#15803D]">{c.passiveSchedule !== '-' ? c.passiveSchedule : `${c.day} (Off-Cycle)`}</span>
                       </div>
-                      <span className="text-xs font-black px-2 py-0.5 rounded bg-[#DCFCE7] text-[#166534]">{c.sks} SKS</span>
+                      <span className="text-xs font-black px-2.5 py-1 rounded bg-[#DCFCE7] text-[#166534]">{c.sks} SKS</span>
                     </div>
                   ))}
                 </div>
@@ -375,24 +392,24 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
           {activeTab === 'tasks' && (
             <div className="flex-1 flex flex-col min-h-0 overflow-y-auto pr-2 space-y-4">
               {/* Info Syarat Tugas Akhir */}
-              <div className="p-4 rounded-xl bg-[#FFFBEB] border-2 border-[#FDE68A] flex items-start gap-3 shadow-xs">
-                <GraduationCap size={24} className="text-[#B45309] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[#FFFBEB] border-2 border-[#FDE68A] flex items-start gap-4 shadow-xs">
+                <GraduationCap size={28} className="text-[#B45309] shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-black uppercase tracking-wider text-[#92400E]">
+                    <h4 className="text-base font-black uppercase tracking-wider text-[#92400E]">
                       SYARAT TUGAS AKHIR / KARYA KELULUSAN
                     </h4>
-                    <span className="text-xs font-black text-[#B45309] bg-white px-2 py-0.5 rounded border border-[#FDE68A]">
+                    <span className="text-xs font-black text-[#B45309] bg-white px-3 py-1 rounded border border-[#FDE68A]">
                       TARGET: 100 POIN
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[#78350F] leading-relaxed mt-1">
+                  <p className="text-sm font-bold text-[#78350F] leading-relaxed mt-1">
                     {charData.finalProjectSpawn}
                   </p>
                   {taTasks.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
                       {taTasks.map((ta) => (
-                        <span key={ta.id} className="text-[11px] font-black px-2 py-0.5 rounded bg-white text-[#92400E] border border-[#FDE68A]">
+                        <span key={ta.id} className="text-xs font-black px-3 py-1 rounded bg-white text-[#92400E] border border-[#FDE68A]">
                           ★ {ta.name} (Kemajuan: {ta.targetProgress} Poin)
                         </span>
                       ))}
@@ -401,32 +418,37 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                 </div>
               </div>
 
-              {/* Rantai Prasyarat Khusus (Jika ada) */}
+              {/* Rantai Prasyarat Khusus (Tanpa Kode Teknis, Menampilkan Nama Tugas Nyata) */}
               {hasPrereqChain ? (
                 <div className="p-4 rounded-xl bg-white border-2 border-[#D4C3A3] space-y-3">
                   <div className="flex items-center gap-2">
-                    <ArrowRight size={18} style={{ color: theme.primary }} />
-                    <h4 className="text-sm font-black text-[#3D2614] uppercase tracking-wider">
+                    <ArrowRight size={20} style={{ color: theme.primary }} />
+                    <h4 className="text-base font-black text-[#3D2614] uppercase tracking-wider">
                       BAGAN ALUR PRASYARAT TUGAS BERANTAI
                     </h4>
                   </div>
-                  <p className="text-xs text-[#5C3D28] font-semibold">
+                  <p className="text-sm text-[#5C3D28] font-semibold">
                     Karakter ini memiliki urutan tugas prasyarat khusus. Selesaikan tugas awal untuk membuka akses ke tugas lanjutan dan Tugas Akhir:
                   </p>
 
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {tasksWithPrereq.map((task) => (
-                      <div key={task.id} className="p-3 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] flex items-center gap-3">
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-white">Prasyarat:</span>
-                          <span className="text-xs font-bold text-[#7A583A]">
-                            {task.prerequisiteTaskIds?.join(', ')}
+                      <div key={task.id} className="p-3.5 rounded-xl bg-[#F5EFE6] border-2 border-[#CBB59D] flex items-center gap-4">
+                        <div className="flex-1 min-w-0">
+                          <span className="text-xs font-black uppercase tracking-wider text-[#8C6D53] block mb-1">
+                            Wajib Menyelesaikan Tugas Prasyarat:
+                          </span>
+                          <span className="text-sm font-black text-[#B91C1C] block">
+                            {task.prerequisiteTaskIds?.map((pId) => getTaskNameById(pId)).join(' dan ')}
                           </span>
                         </div>
-                        <ArrowRight size={14} className="text-[#8C6D53] shrink-0" />
+                        <ArrowRight size={20} className="text-[#8C6D53] shrink-0" />
                         <div className="flex-1 min-w-0">
-                          <span className="text-xs font-black text-[#3D2614] truncate block">{task.name}</span>
-                          <span className="text-[10px] font-bold text-[#7A583A]">Skala: {task.scale} &middot; Target: {task.targetProgress} Kemajuan</span>
+                          <span className="text-xs font-black uppercase tracking-wider text-[#166534] block mb-1">
+                            Membuka Akses Tugas Lanjutan:
+                          </span>
+                          <span className="text-sm font-black text-[#15803D] block truncate">{task.name}</span>
+                          <span className="text-xs font-bold text-[#7A583A]">Skala {task.scale} &middot; Target {task.targetProgress} Kemajuan</span>
                         </div>
                       </div>
                     ))}
@@ -436,30 +458,30 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
 
               {/* Tugas-Tugas Pasti Muncul Lainnya */}
               <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-black uppercase tracking-widest text-white px-2 py-0.5 rounded" style={{ backgroundColor: theme.primary }}>
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="text-xs font-black uppercase tracking-widest text-white px-3 py-1 rounded" style={{ backgroundColor: theme.primary }}>
                     TUGAS PASTI MUNCUL ({guaranteedTasks.length} TUGAS)
                   </span>
-                  <span className="text-xs font-bold text-[#7A583A]">Dijadwalkan pasti masuk ke meja tokomu</span>
+                  <span className="text-sm font-bold text-[#7A583A]">Dijadwalkan pasti masuk ke meja tokomu</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3.5">
                   {guaranteedTasks.map((t) => (
-                    <div key={t.id} className="p-3 rounded-xl bg-white border border-[#D4C3A3] flex flex-col justify-between shadow-xs">
+                    <div key={t.id} className="p-3.5 rounded-xl bg-white border-2 border-[#D4C3A3] flex flex-col justify-between shadow-xs">
                       <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[#F5EFE6] text-[#5C3D28] border border-[#D4C3A3]">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded bg-[#F5EFE6] text-[#5C3D28] border border-[#D4C3A3]">
                             {t.scale}
                           </span>
-                          <span className="text-[11px] font-black text-[#8C6D53]">
+                          <span className="text-xs font-black text-[#8C6D53]">
                             Cycle {t.spawnRange.minCycle} - {t.spawnRange.maxCycle}
                           </span>
                         </div>
-                        <h5 className="text-sm font-black text-[#3D2614] line-clamp-1">{t.name}</h5>
-                        <p className="text-xs font-bold text-[#7A583A]">{t.course}</p>
+                        <h5 className="text-base font-black text-[#3D2614] line-clamp-1">{t.name}</h5>
+                        <p className="text-sm font-bold text-[#7A583A]">{t.course}</p>
                       </div>
 
-                      <div className="mt-2 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs font-black">
+                      <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-sm font-black">
                         <span className="text-[#FF73FE]">Kemajuan: {t.targetProgress}</span>
                         <span className="text-[#FF976A]">Pemahaman: {t.targetUnderstanding}</span>
                       </div>
@@ -472,53 +494,97 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
         </div>
       </div>
 
-      {/* Bottom Action Dock */}
+      {/* Bottom Action Dock: Step-by-Step 3-Page Flow */}
       <div className="relative z-30 flex items-center justify-between pt-2 shrink-0">
-        <button
-          type="button"
-          onClick={() => { soundManager.playSfx('click'); onBack(); }}
-          className="px-6 py-3.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
-        >
-          <ArrowLeft size={16} />
-          <span>KEMBALI KE ROSTER KARAKTER</span>
-        </button>
+        {/* Tombol Kiri */}
+        {activeTab === 'profile' ? (
+          <button
+            type="button"
+            onClick={() => { soundManager.playSfx('click'); onBack(); }}
+            className="px-6 h-13 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
+          >
+            <ArrowLeft size={18} />
+            <span>KEMBALI KE ROSTER KARAKTER</span>
+          </button>
+        ) : activeTab === 'schedule' ? (
+          <button
+            type="button"
+            onClick={() => handleTabChange('profile')}
+            className="px-6 h-13 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
+          >
+            <ArrowLeft size={18} />
+            <span>KEMBALI KE HALAMAN 1 (PROFIL)</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => handleTabChange('schedule')}
+            className="px-6 h-13 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-2 cursor-pointer transition-all flat-sheen"
+          >
+            <ArrowLeft size={18} />
+            <span>KEMBALI KE HALAMAN 2 (JADWAL)</span>
+          </button>
+        )}
 
-        <button
-          type="button"
-          onClick={() => { soundManager.playSfx('click'); setShowConfirmModal(true); }}
-          className="px-8 py-3.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-3 cursor-pointer flat-sheen shadow-lg"
-          style={{ borderLeft: `4px solid ${theme.primary}` }}
-        >
-          <span>MULAI SEMESTER DENGAN {charData.name.toUpperCase()}</span>
-          <Play size={18} fill="currentColor" style={{ color: theme.primary }} />
-        </button>
+        {/* Tombol Kanan */}
+        {activeTab === 'profile' ? (
+          <button
+            type="button"
+            onClick={() => handleTabChange('schedule')}
+            className="px-8 h-13 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-3 cursor-pointer flat-sheen shadow-lg"
+            style={{ borderLeft: `4px solid ${theme.primary}` }}
+          >
+            <span>LANJUT KE HALAMAN 2: JADWAL KULIAH</span>
+            <ArrowRight size={18} />
+          </button>
+        ) : activeTab === 'schedule' ? (
+          <button
+            type="button"
+            onClick={() => handleTabChange('tasks')}
+            className="px-8 h-13 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-3 cursor-pointer flat-sheen shadow-lg"
+            style={{ borderLeft: `4px solid ${theme.primary}` }}
+          >
+            <span>LANJUT KE HALAMAN 3: PETA TUGAS &amp; KELULUSAN</span>
+            <ArrowRight size={18} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => { soundManager.playSfx('click'); setShowConfirmModal(true); }}
+            className="px-9 h-13 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-base font-black flex items-center gap-3 cursor-pointer flat-sheen shadow-xl"
+            style={{ borderLeft: `4px solid ${theme.primary}` }}
+          >
+            <span>MULAI SEMESTER DENGAN {charData.name.toUpperCase()}</span>
+            <Play size={20} fill="currentColor" style={{ color: theme.primary }} />
+          </button>
+        )}
       </div>
 
       {/* Pop-up Konfirmasi Cepat Memulai Semester */}
       <AnimatePresence>
         {showConfirmModal && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0F0A]/80 p-6">
-            <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[500px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
+            <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[580px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 shadow-2xl space-y-5">
+              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3.5">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white px-2.5 py-0.5 rounded" style={{ backgroundColor: theme.primary }}>
+                  <span className="text-xs font-black uppercase tracking-widest text-white px-3 py-1 rounded" style={{ backgroundColor: theme.primary }}>
                     MULAI PERMAINAN &middot; 16 CYCLE
                   </span>
-                  <h3 className="text-xl font-black text-[#3D2614] mt-1">
+                  <h3 className="text-2xl font-black text-[#3D2614] mt-2 tracking-tight">
                     Yakin Ingin Memulai Semester?
                   </h3>
                 </div>
               </div>
 
-              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
+              <p className="text-base font-semibold text-[#5C3D28] leading-relaxed">
                 Kamu akan memulai petualangan semester perkuliahan dan membuka cerita prolog visual novel sebagai mahasiswa <strong className="text-[#3D2614]">{charData.name} ({charData.major}, {charData.totalSks} SKS)</strong>.
               </p>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
+              <div className="flex items-center justify-end gap-3.5 pt-3.5 border-t border-[#EADBCE]">
                 <button
                   type="button"
                   onClick={() => setShowConfirmModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer"
+                  className="px-5 py-3 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-sm font-black cursor-pointer"
                 >
                   Periksa Berkas Lagi
                 </button>
@@ -529,10 +595,10 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                     soundManager.playSfx('success');
                     onConfirmStart(characterId);
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black flex items-center gap-2 cursor-pointer flat-sheen"
+                  className="px-7 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-2.5 cursor-pointer flat-sheen"
                 >
                   <span>Mulai Semester Sekarang!</span>
-                  <Play size={14} fill="currentColor" />
+                  <Play size={16} fill="currentColor" />
                 </button>
               </div>
             </motion.div>

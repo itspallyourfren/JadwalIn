@@ -621,42 +621,42 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       <AnimatePresence>
         {showInitialConfirmModal && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0F0A]/80 p-6">
-            <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[540px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 shadow-xl space-y-4">
-              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3">
+            <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, y: 8 }} className="w-[620px] max-w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 shadow-2xl space-y-5">
+              <div className="flex items-start justify-between border-b-2 border-[#EADBCE] pb-3.5">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white px-2.5 py-0.5 rounded" style={{ backgroundColor: currentTheme.primary }}>
-                    KONFIRMASI PILIHAN MAHASISWA &middot; {current.id}
+                  <span className="text-xs font-black uppercase tracking-widest text-white px-3 py-1 rounded" style={{ backgroundColor: currentTheme.primary }}>
+                    KONFIRMASI MAHASISWA &middot; {current.faculty}
                   </span>
-                  <h3 className="text-xl font-black text-[#3D2614] mt-1">Pilih {current.name} untuk Semester Ini?</h3>
+                  <h3 className="text-2xl font-black text-[#3D2614] mt-2 tracking-tight">Pilih {current.name} untuk Semester Ini?</h3>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-3.5 rounded-xl bg-[#F5EFE6] border border-[#CBB59D]">
-                <div className="w-16 h-16 rounded-xl bg-white border border-[#D4C3A3] overflow-hidden flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-5 p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#CBB59D]">
+                <div className="w-20 h-20 rounded-xl bg-white border border-[#D4C3A3] overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
                   <img src={currentAsset.sprite} alt={current.name} className="h-full w-auto object-contain" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-base font-black text-[#3D2614] truncate">{current.name}</span>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded bg-white text-[#5C3D28] border border-[#D4C3A3]">{current.mbti}</span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-2xl font-black text-[#3D2614] truncate">{current.name}</span>
+                    <span className="text-xs font-black px-2.5 py-0.5 rounded bg-white text-[#5C3D28] border border-[#D4C3A3]">{current.mbti}</span>
                   </div>
-                  <p className="text-xs font-bold text-[#7A583A] truncate mt-0.5">{current.faculty} &mdash; {current.major}</p>
-                  <p className="text-xs font-black text-[#3D2614] mt-1">Beban Akademik: <span style={{ color: currentTheme.primary }}>{current.totalSks} SKS Total</span></p>
+                  <p className="text-sm font-bold text-[#7A583A] truncate mt-0.5">{current.faculty} &mdash; {current.major}</p>
+                  <p className="text-sm font-black text-[#3D2614] mt-1">Beban Akademik: <span style={{ color: currentTheme.primary }}>{current.totalSks} SKS Total</span></p>
                 </div>
               </div>
-              <p className="text-xs font-semibold text-[#5C3D28] leading-relaxed">
-                Sebelum memulai perkuliahan, kamu akan diarahkan ke <strong className="text-[#3D2614]">Lembar Orientasi Akademik</strong> untuk mempelajari panduan kemampuan khusus, jadwal kuliah, dan alur tugas semester.
+              <p className="text-sm font-semibold text-[#5C3D28] leading-relaxed">
+                Sebelum memulai perkuliahan, kamu akan diarahkan ke <strong className="text-[#3D2614]">Lembar Orientasi Akademik</strong> untuk mempelajari panduan kemampuan khusus, jadwal kuliah, dan alur tugas semester secara menyeluruh.
               </p>
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#EADBCE]">
-                <button type="button" onClick={() => setShowInitialConfirmModal(false)} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black cursor-pointer">
+              <div className="flex items-center justify-end gap-3.5 pt-3.5 border-t border-[#EADBCE]">
+                <button type="button" onClick={() => setShowInitialConfirmModal(false)} className="px-5 py-3 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-sm font-black cursor-pointer">
                   Pilih Mahasiswa Lain
                 </button>
                 <button
                   type="button"
                   onClick={() => { setShowInitialConfirmModal(false); soundManager.playSfx('success'); onProceedToBriefing(current.id); }}
-                  className="px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black flex items-center gap-2 cursor-pointer flat-sheen"
+                  className="px-6 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-2.5 cursor-pointer flat-sheen"
                 >
                   <span>Buka Berkas Orientasi Mahasiswa</span>
-                  <Play size={14} fill="currentColor" />
+                  <Play size={16} fill="currentColor" />
                 </button>
               </div>
             </motion.div>

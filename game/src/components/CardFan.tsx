@@ -192,7 +192,8 @@ export const CardFan: React.FC<CardFanProps> = ({
         return (
           <motion.div
             key={`${cardId}_${handIndex}`}
-            id={`tutorial-card-${cardId}-${handIndex}`}
+            id={hand.indexOf(cardId) === handIndex ? `tutorial-card-${cardId}` : `tutorial-card-${cardId}-${handIndex}`}
+            data-card-id={cardId}
             animate={target}
             transition={cardTransition}
             style={{ bottom: isPlayed ? 12 : -30, marginLeft: -cardWidth / 2, zIndex, willChange: 'transform' }}

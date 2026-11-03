@@ -139,15 +139,19 @@ describe('gameTutorial sandbox unit tests', () => {
     expect(useGameStore.getState().currentRun?.rerollsLeft).toBe(1)
     expect(useGameStore.getState().currentRun?.hand).toHaveLength(3)
 
-    // 3. Practice Quick Rest
+    // 3. Practice Quick Rest & Outcome Dismissal
     expect(useGameStore.getState().currentRun?.lastRestResult).toBeNull()
     store.executeQuickRest()
     const runAfterRest = useGameStore.getState().currentRun!
     expect(runAfterRest.lastRestResult).toBeDefined()
     expect(runAfterRest.lastRestResult?.name).toBeDefined()
 
-    // Clear rest outcome
+    // Dismiss rest outcome (verifying clearLastRestResult unlocks subsequent card play)
     store.clearLastRestResult()
     expect(useGameStore.getState().currentRun?.lastRestResult).toBeNull()
+
+    // Verify starter hand contains TEK_01 (Pomodoro Technique) for practice step 6
+    const hand = useGameStore.getState().currentRun?.hand ?? []
+    expect(hand).toContain('TEK_01')
   })
 })

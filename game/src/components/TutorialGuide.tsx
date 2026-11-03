@@ -162,6 +162,50 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     return () => window.removeEventListener('click', handleCardClick, true)
   }, [currentStep])
 
+  // Click & key listener for PRACTICE_REST_OUTCOME step
+  useEffect(() => {
+    if (currentStep !== 'PRACTICE_REST_OUTCOME') return
+    let dismissed = false
+
+    const handleOutcomeDismiss = () => {
+      if (dismissed) return
+      dismissed = true
+      soundManager.playSfx('click')
+      useGameStore.getState().clearLastRestResult()
+      setHasPracticedRest(true)
+      if (driverInstanceRef.current?.isActive()) {
+        driverInstanceRef.current.destroy()
+        driverInstanceRef.current = null
+      }
+    }
+
+    const handleClick = (e: MouseEvent | PointerEvent) => {
+      const target = e.target as HTMLElement | null
+      // Do not dismiss if the player is clicking the skip tour button
+      if (target && target.closest('button')?.textContent?.includes('LEWATI TUTORIAL')) {
+        return
+      }
+      e.stopPropagation()
+      handleOutcomeDismiss()
+    }
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        e.stopPropagation()
+        handleOutcomeDismiss()
+      }
+    }
+
+    window.addEventListener('click', handleClick, true)
+    window.addEventListener('pointerdown', handleClick, true)
+    window.addEventListener('keydown', handleKey, true)
+    return () => {
+      window.removeEventListener('click', handleClick, true)
+      window.removeEventListener('pointerdown', handleClick, true)
+      window.removeEventListener('keydown', handleKey, true)
+    }
+  }, [currentStep])
+
   // 1. Comprehensive 25-Step Driver.js UI Walkthrough on mount
   useEffect(() => {
     let isCancelled = false
@@ -281,7 +325,12 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
         }
       case 'SELECT_POMODORO':
         return {
-          element: '#tutorial-card-TEK_01', title: 'Praktik 6/7: Pilih Kartu Pomodoro',
+          element: document.querySelector('#tutorial-card-TEK_01')
+            ? '#tutorial-card-TEK_01'
+            : document.querySelector('[id^="tutorial-card-TEK_01"]')
+            ? '[id^="tutorial-card-TEK_01"]'
+            : '#tutorial-hand-cards',
+          title: 'Praktik 6/7: Pilih Kartu Pomodoro',
           description: 'Saatnya nugas! Klik kartu Pomodoro Technique di tanganmu untuk menguncinya di meja belajar sebagai rencana aksi giliran ini.',
           side: 'top', align: 'center', badge: 'PRAKTIK 6/7 · PILIH KARTU', bannerTitle: 'Tugas Pertama: Fokus Pomodoro',
           instruction: 'Pilih kartu Pomodoro Technique di tangan bawah.', tip: 'Makin tinggi tabungan pemahaman materimu, makin cepat persentase tugasmu merayap naik!',

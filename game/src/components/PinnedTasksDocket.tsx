@@ -65,7 +65,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   return (
     <div
       id="tutorial-active-tasks"
-      className="absolute left-6 top-28 z-20 w-[352px] flex flex-col gap-3.5 pointer-events-auto select-none"
+      className="absolute left-6 top-[138px] z-20 w-[352px] flex flex-col gap-4 pointer-events-auto select-none"
     >
       {/* Header Docket Papan Tugas */}
       <div className="flex items-center justify-between px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
@@ -79,7 +79,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       </div>
 
       {/* Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
-      <div id="tutorial-pin-slots" className="flex flex-col gap-4">
+      <div id="tutorial-pin-slots" className="flex flex-col gap-4 pt-1">
         {slotTasks.map((task, slotIndex) => {
           const isAiSlot = isRasheed && slotIndex === 1;
 

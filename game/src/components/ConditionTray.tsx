@@ -450,6 +450,22 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const driftRiskPct = Math.round(run?.aiDriftRisk ?? 0);
     const hasAiTask = Boolean(run?.aiSlotTaskId);
 
+    // Pasif Bawaan: Riset Kognitif AI Otonom (+8~20 Pemahaman tiap babak)
+    items.push({
+      key: 'rasheed_ai_pretraining',
+      name: 'Riset AI Otonom',
+      turns: hasAiTask ? 20 : 15,
+      meta: {
+        title: 'Riset Kognitif AI (Pasif Bawaan)',
+        desc: hasAiTask
+          ? 'Asisten AI aktif melakukan riset & pemodelan (+8~20 Pemahaman tiap babak pada mata kuliah tugas di Slot 2).'
+          : 'Asisten AI melakukan crawling & riset mandiri (+5~15 Pemahaman tiap babak pada mata kuliah acak).',
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass: 'text-indigo-900 border-indigo-400 bg-indigo-100',
+      },
+    });
+
     items.push({
       key: 'rasheed_ai_copilot',
       name: 'AI Co-Pilot',
@@ -463,7 +479,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         desc: isCrash
           ? 'Model AI mengalami crash fatal (halusinasi ekstrim). Buka terminal Sudoku Debugging untuk memperbaiki bobot model.'
           : hasAiTask
-          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem akan Catastrophic Crash!`
+          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem PASTI Catastrophic Crash!`
           : 'Slot 2 kosong. Pasang tugas bertanda [AI] ke Slot Co-Pilot AI agar dikerjakan otomatis tiap babak.',
         type: isCrash ? ('DEBUFF' as const) : ('BUFF' as const),
         icon: Bot,

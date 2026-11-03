@@ -10,6 +10,7 @@ import {
   TOTAL_CYCLES,
   UNDERSTANDING_CAP,
   UNDERSTANDING_CAP_RENDRA,
+  UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
 import type { CharacterId, ConditionState, Phase, PlayerStats, TaskRunState } from '../data/types'
 
@@ -194,7 +195,9 @@ export const calcTensionMetrics = (
 }
 
 export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number => {
-  return characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+  if (characterId === 'CHR-09') return UNDERSTANDING_CAP_RENDRA
+  if (characterId === 'CHR-10') return UNDERSTANDING_CAP_RASHEED
+  return UNDERSTANDING_CAP
 }
 
 export const clampCourseUnderstanding = (

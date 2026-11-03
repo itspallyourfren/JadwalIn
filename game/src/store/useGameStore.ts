@@ -631,6 +631,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             currentRun: {
               ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
               pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+              courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
               actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
               isSudokuDebugOpen: nextIsCrash,

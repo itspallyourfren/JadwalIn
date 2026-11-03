@@ -14,14 +14,14 @@ import type {
 import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
-  calcRasheedAiAutonomousProgress, calcRasheedSplashProgress, calcRendraEmperorSplash, calcTriageProgressBonus,
+  calcRasheedAiAutonomousProgress, calcRasheedAiContinuousUnderstanding, calcRendraEmperorSplash, calcTriageProgressBonus,
   checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, distributeEmperorSplash, executeRevival, isNindyaScaleLocked,
   rollAdaptGacha, rollDevilEffect, rollLecturerAssistance, rollRasheedAiDrift,
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
   synthesizePiaReagents, validateRasheedSlotAssignment, type DevilEffect, type ReagentType,
 } from '../engine/expertMechanics'
-import { clampStat, getChapter } from '../engine/formula'
+import { clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
 import { createRng } from '../engine/rng'
 import tugasJson from '../data/tugas_karakter.json'
 
@@ -540,7 +540,8 @@ export const expertAssignRasheedSlot = (
     const valid = validateRasheedSlotAssignment(2, isAi)
     if (!valid.allowed) return false
     const pins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
-    set({ currentRun: { ...run, pinnedTaskIds: pins, aiSlotTaskId: taskId } })
+    const nextSelected = run.selectedTaskId === taskId ? (pins[0] ?? null) : run.selectedTaskId
+    set({ currentRun: { ...run, pinnedTaskIds: pins, aiSlotTaskId: taskId, selectedTaskId: nextSelected } })
     return true
   }
   return false
@@ -561,21 +562,17 @@ export const expertTickAiTurn = (set: ExpertStoreSet, get: ExpertStoreGet): void
   const prevProg = currentTask.progress
   const totalProgChange = prog + drift.progressDelta
   currentTask.progress = Math.min(currentTask.targetProgress, Math.max(0, currentTask.progress + totalProgChange))
-  let splashText = ''
-  if (currentTask.progress >= currentTask.targetProgress) {
-    currentTask.status = 'COMPLETED'
-    if (currentTask.parentId) {
-      const pIdx = updatedTasks.findIndex((t) => t.id === currentTask.parentId)
-      if (pIdx >= 0) {
-        const parent = updatedTasks[pIdx]
-        const splash = calcRasheedSplashProgress(parent.targetProgress, rng)
-        updatedTasks[pIdx] = { ...parent, progress: Math.min(parent.targetProgress, parent.progress + splash) }
-        splashText = `\n🌊 Efek Splash: +${splash}% ke Tugas Induk (${parent.name})!`
-      }
-    }
-  }
   updatedTasks[taskIndex] = currentTask
 
+  // Continuous AI understanding
+  const nextUnderstanding = { ...(run.courseUnderstanding ?? {}) }
+  const uGain = calcRasheedAiContinuousUnderstanding(true, rng)
+  const cap = getCourseUnderstandingCap('CHR-10')
+  const prevU = nextUnderstanding[currentTask.course] ?? 0
+  const nextU = Math.min(cap, prevU + uGain)
+  nextUnderstanding[currentTask.course] = nextU
+
+  const splashText = ''
   const isCrash = drift.outcome === 'CATASTROPHIC_CRASH'
   let aiLogEntry: ActionLogEntry | null = null
   if (isCrash) {
@@ -644,6 +641,7 @@ export const expertTickAiTurn = (set: ExpertStoreSet, get: ExpertStoreGet): void
       isAiCatastrophicCrash: isCrash, isSudokuDebugOpen: isCrash,
       stats: { ...run.stats, stress: clampStat(run.stats.stress + drift.stressDelta) },
       actionHistory: nextActionHistory,
+      courseUnderstanding: nextUnderstanding,
       modalQueue: isCrash ? pushModal(pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'), 'SUDOKU_DEBUG') : run.modalQueue,
     },
   })
@@ -833,6 +831,7 @@ export const applyExpertPhaseAdvance = (
   rerolls: number; devilStacks: number; isOverwhelmed?: boolean; overwhelmedCyclesLeft?: number;
   burdenStacks?: number; energyReserve?: number; isTheCourt?: boolean; courtVariant?: string | null; courtCards?: any[] | null;
   aiLogEntry?: ActionLogEntry | null;
+  courseUnderstanding?: Record<string, number>;
 } => {
   let currentTasks = tasks
   let currentStats = { ...stats }
@@ -849,6 +848,7 @@ export const applyExpertPhaseAdvance = (
   let nextOverwhelmedCyclesLeft = run.overwhelmedCyclesLeft ?? 0
   let nextBurdenStacks = run.burdenStacks ?? 0
   let nextEnergyReserve = run.energyReserve ?? 0
+  let nextUnderstanding: Record<string, number> = { ...(run.courseUnderstanding ?? {}) }
 
   if (run.characterId === 'CHR-07') {
     if (nextIsOverwhelmed) {
@@ -915,10 +915,33 @@ export const applyExpertPhaseAdvance = (
   }
 
   let aiLogEntry: ActionLogEntry | null = null
-  if (run.characterId === 'CHR-10' && run.aiSlotTaskId && !nextIsCrash) {
-    const tIdx = currentTasks.findIndex((t) => t.id === run.aiSlotTaskId && t.status === 'ACTIVE')
-    if (tIdx >= 0) {
-      const aiRng = createRng(run.seed + run.cycle * 83 + targetPhase.length * 11)
+  if (run.characterId === 'CHR-10' && !nextIsCrash) {
+    const aiRng = createRng(run.seed + run.cycle * 83 + targetPhase.length * 11)
+    const activeAiTask = run.aiSlotTaskId
+      ? currentTasks.find((t) => t.id === run.aiSlotTaskId && t.status === 'ACTIVE')
+      : null
+
+    let targetCourse: string | null = activeAiTask ? activeAiTask.course : null
+    if (!targetCourse) {
+      const courses = Object.keys(nextUnderstanding)
+      if (courses.length > 0) {
+        const cIdx = Math.floor(aiRng() * courses.length)
+        targetCourse = courses[cIdx]
+      }
+    }
+
+    const uGain = calcRasheedAiContinuousUnderstanding(Boolean(activeAiTask), aiRng)
+    let prevCourseU = 0
+    let nextCourseU = 0
+    if (targetCourse) {
+      prevCourseU = nextUnderstanding[targetCourse] ?? 0
+      const cap = getCourseUnderstandingCap('CHR-10')
+      nextCourseU = Math.min(cap, prevCourseU + uGain)
+      nextUnderstanding[targetCourse] = nextCourseU
+    }
+
+    if (activeAiTask) {
+      const tIdx = currentTasks.findIndex((t) => t.id === activeAiTask.id)
       const aDrift = rollRasheedAiDrift(nextDriftRisk, aiRng)
       nextDriftRisk = aDrift.newDriftRisk
       currentStats.stress = clampStat(currentStats.stress + aDrift.stressDelta)
@@ -927,21 +950,12 @@ export const applyExpertPhaseAdvance = (
       const prevAiProg = curAiTask.progress
       const totalProgDelta = aProg + aDrift.progressDelta
       curAiTask.progress = Math.min(curAiTask.targetProgress, Math.max(0, curAiTask.progress + totalProgDelta))
-      let splashText = ''
-      if (curAiTask.progress >= curAiTask.targetProgress) {
-        curAiTask.status = 'COMPLETED'
-        if (curAiTask.parentId) {
-          const pIdx = currentTasks.findIndex((t) => t.id === curAiTask.parentId)
-          if (pIdx >= 0) {
-            const parent = currentTasks[pIdx]
-            const splash = calcRasheedSplashProgress(parent.targetProgress, aiRng)
-            currentTasks[pIdx] = { ...parent, progress: Math.min(parent.targetProgress, parent.progress + splash) }
-            splashText = `\n🌊 Efek Splash: +${splash}% ke Tugas Induk (${parent.name})!`
-          }
-        }
-      }
+      // CATATAN: Tugas di slot AI TIDAK boleh diset status = 'COMPLETED' otomatis disini!
+      // Tugas tetap 'ACTIVE' dengan progres >= targetProgress agar klip 'TARGET 100% · KUMPUL'
+      // tampil di meja pemain, dan diubah jadi COMPLETED saat pemain menekan kumpul (applyTurnInTask).
       currentTasks = [...currentTasks]
       currentTasks[tIdx] = curAiTask
+
       if (aDrift.outcome === 'CATASTROPHIC_CRASH') {
         nextIsCrash = true
         currentModalQueue = pushModal(currentModalQueue, 'CRITICAL_CONDITION_NOTICE')
@@ -952,7 +966,7 @@ export const applyExpertPhaseAdvance = (
           phase: run.phase,
           type: 'CARD',
           title: '💥 AI Co-Pilot: Catastrophic Crash!',
-          description: `Sistem AI kolaps fatal akibat degradasi bobot model! Tugas "${curAiTask.name}" terhenti. Buka terminal Sudoku Debugging untuk memperbaiki bobot model.${splashText}`,
+          description: `Sistem AI kolaps fatal akibat degradasi bobot model! Tugas "${curAiTask.name}" terhenti. Buka terminal Sudoku Debugging untuk memperbaiki bobot model.`,
           deltaStats: { stress: aDrift.stressDelta > 0 ? aDrift.stressDelta : undefined },
         }
       } else if (aDrift.outcome === 'HALLUCINATION') {
@@ -962,7 +976,7 @@ export const applyExpertPhaseAdvance = (
           phase: run.phase,
           type: 'CARD',
           title: '⚠️ AI Co-Pilot: Halusinasi Kode!',
-          description: `AI menghasilkan fungsi fiktif pada "${curAiTask.name}". Progres berkurang ${Math.abs(aDrift.progressDelta)}, Stres +${aDrift.stressDelta}.${splashText}`,
+          description: `AI menghasilkan fungsi fiktif pada "${curAiTask.name}". Progres berkurang ${Math.abs(aDrift.progressDelta)}, Stres +${aDrift.stressDelta}. (📚 Riset AI: +${uGain} Pemahaman ${targetCourse})`,
           deltaStats: { stress: aDrift.stressDelta },
           deltaProgress: [{
             taskId: curAiTask.id,
@@ -973,6 +987,12 @@ export const applyExpertPhaseAdvance = (
             targetProgress: curAiTask.targetProgress,
             remainingBabak: curAiTask.remainingBabak,
           }],
+          deltaUnderstanding: targetCourse ? [{
+            course: targetCourse,
+            delta: uGain,
+            prevUnderstanding: prevCourseU,
+            newUnderstanding: nextCourseU,
+          }] : undefined,
         }
       } else if (aDrift.outcome === 'OUT_OF_CONTEXT') {
         aiLogEntry = {
@@ -981,16 +1001,23 @@ export const applyExpertPhaseAdvance = (
           phase: run.phase,
           type: 'CARD',
           title: '🔄 AI Co-Pilot: Out of Context!',
-          description: `Model AI kehilangan konteks pengerjaan "${curAiTask.name}". Tidak ada progres yang diperoleh babak ini (0 progres).${splashText}`,
+          description: `Model AI kehilangan konteks pengerjaan "${curAiTask.name}" (0 progres). (📚 Riset AI: +${uGain} Pemahaman ${targetCourse})`,
+          deltaUnderstanding: targetCourse ? [{
+            course: targetCourse,
+            delta: uGain,
+            prevUnderstanding: prevCourseU,
+            newUnderstanding: nextCourseU,
+          }] : undefined,
         }
       } else {
+        const isReadyMsg = curAiTask.progress >= curAiTask.targetProgress ? ' ✨ Target 100% tercapai! Siap dikumpulkan.' : ''
         aiLogEntry = {
           id: `ai-turn-${Date.now()}`,
           cycle: run.cycle,
           phase: run.phase,
           type: 'CARD',
-          title: '🤖 AI Co-Pilot: Progres Otonom',
-          description: `AI berhasil memproses sub-modul "${curAiTask.name}" secara otonom (+${aProg} Progres). Drift Risk bertambah +5%.${splashText}`,
+          title: '🤖 AI Co-Pilot: Progres Otonom & Riset',
+          description: `AI memproses "${curAiTask.name}" (+${aProg} Progres). Riset AI: +${uGain} Pemahaman ${targetCourse}.${isReadyMsg}`,
           deltaProgress: [{
             taskId: curAiTask.id,
             taskName: curAiTask.name,
@@ -1000,7 +1027,29 @@ export const applyExpertPhaseAdvance = (
             targetProgress: curAiTask.targetProgress,
             remainingBabak: curAiTask.remainingBabak,
           }],
+          deltaUnderstanding: targetCourse ? [{
+            course: targetCourse,
+            delta: uGain,
+            prevUnderstanding: prevCourseU,
+            newUnderstanding: nextCourseU,
+          }] : undefined,
         }
+      }
+    } else {
+      // Slot AI kosong / standby: dapet pemahaman ke matkul acak
+      aiLogEntry = {
+        id: `ai-turn-${Date.now()}`,
+        cycle: run.cycle,
+        phase: run.phase,
+        type: 'CARD',
+        title: '🤖 AI Co-Pilot: Riset Latar Belakang',
+        description: `Slot AI sedang kosong. AI melakukan riset mandiri (+${uGain} Pemahaman ${targetCourse}).`,
+        deltaUnderstanding: targetCourse ? [{
+          course: targetCourse,
+          delta: uGain,
+          prevUnderstanding: prevCourseU,
+          newUnderstanding: nextCourseU,
+        }] : undefined,
       }
     }
   }
@@ -1014,6 +1063,7 @@ export const applyExpertPhaseAdvance = (
     burdenStacks: nextBurdenStacks, energyReserve: nextEnergyReserve,
     isTheCourt: nextIsTheCourt, courtVariant: nextCourtVariant, courtCards: nextCourtCards,
     aiLogEntry,
+    courseUnderstanding: nextUnderstanding,
   }
 }
 

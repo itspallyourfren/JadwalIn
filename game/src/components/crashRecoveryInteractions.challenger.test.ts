@@ -258,7 +258,8 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
     assignedSlot2Card.props.onClick()
 
     expect(openSudokuSpy).not.toHaveBeenCalled()
-    expect(selectTaskMock).toHaveBeenCalledWith('TSK-1001')
+    // AI Slot is isolated: clicking slot 2 does NOT select task for manual player card execution
+    expect(selectTaskMock).not.toHaveBeenCalled()
 
     openSudokuSpy.mockRestore()
   })

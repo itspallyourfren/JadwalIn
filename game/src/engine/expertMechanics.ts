@@ -14,8 +14,9 @@ import {
   NINDYA_STUDIO_HANGOVER_ENERGY, NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
   RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
   RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
+  RASHEED_AI_UNDERSTANDING_ACTIVE_MAX, RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX, RASHEED_AI_UNDERSTANDING_IDLE_MIN,
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
-  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA,
+  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
 import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
@@ -241,7 +242,7 @@ export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
 ] as const
 
 export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number =>
-  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : UNDERSTANDING_CAP
+  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : characterId === 'CHR-10' ? UNDERSTANDING_CAP_RASHEED : UNDERSTANDING_CAP
 
 export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number =>
   Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
@@ -455,6 +456,16 @@ export const calcAiSplashProgress = calcRasheedSplashProgress
 
 export const isRasheedEventImmune = (eventId: string): boolean => eventId === 'EVT_01' || eventId === 'EVT_04'
 
+export const calcRasheedAiContinuousUnderstanding = (
+  hasActiveAiTask: boolean,
+  rng: () => number
+): number => {
+  const [min, max] = hasActiveAiTask
+    ? [RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_ACTIVE_MAX]
+    : [RASHEED_AI_UNDERSTANDING_IDLE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX]
+  return min + Math.floor(rng() * (max - min + 1))
+}
+
 export type AiDriftOutcome = 'NORMAL' | 'HALLUCINATION' | 'OUT_OF_CONTEXT' | 'CATASTROPHIC_CRASH'
 
 export type AiDriftResult = {
@@ -467,8 +478,8 @@ export type AiDriftResult = {
 export const rollRasheedAiDrift = (currentDriftRisk: number, rng: () => number): AiDriftResult => {
   const newDriftRisk = currentDriftRisk + RASHEED_AI_DRIFT_RISK_PER_PHASE
   const roll = rng()
-  if (roll < RASHEED_AI_CRASH_CHANCE) {
-    return { newDriftRisk, outcome: 'CATASTROPHIC_CRASH', progressDelta: 0, stressDelta: 0 }
+  if (newDriftRisk >= 100 || currentDriftRisk >= 100 || roll < RASHEED_AI_CRASH_CHANCE) {
+    return { newDriftRisk: Math.min(100, newDriftRisk), outcome: 'CATASTROPHIC_CRASH', progressDelta: 0, stressDelta: 0 }
   }
   if (roll < RASHEED_AI_CRASH_CHANCE + RASHEED_AI_HALLUCINATION_CHANCE) {
     return {
@@ -506,23 +517,12 @@ export const generateSudoku6x6 = (
   const solution = baseSolution.map((r) => [...r])
   const puzzle = solution.map((r) => [...r])
   const diff: SudokuDifficulty = difficulty ?? 'RINGAN'
-
-  let targetBlanks = 2
+  const targetBlanks = diff === 'RINGAN' ? 2 + Math.floor(rng() * 2) : diff === 'SEDANG' ? 5 + Math.floor(rng() * 3) : 10 + Math.floor(rng() * 3)
   if (diff === 'RINGAN') {
-    targetBlanks = 2 + Math.floor(rng() * 2)
     const availRows = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
     const availCols = [0, 1, 2, 3, 4, 5].sort(() => rng() - 0.5)
-    for (let i = 0; i < targetBlanks; i++) {
-      puzzle[availRows[i]][availCols[i]] = 0
-    }
-  } else if (diff === 'SEDANG') {
-    targetBlanks = 5 + Math.floor(rng() * 3)
-    const cells: [number, number][] = []
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
-    cells.sort(() => rng() - 0.5)
-    for (let i = 0; i < targetBlanks; i++) puzzle[cells[i][0]][cells[i][1]] = 0
+    for (let i = 0; i < targetBlanks; i++) puzzle[availRows[i]][availCols[i]] = 0
   } else {
-    targetBlanks = 10 + Math.floor(rng() * 3)
     const cells: [number, number][] = []
     for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) cells.push([r, c])
     cells.sort(() => rng() - 0.5)
@@ -708,13 +708,10 @@ export const synthesizePiaReagents = (
 }
 
 export const resolveChemicalReaction = synthesizePiaReagents
-
 export const isLeChatelierExtinguished = (stress: number): boolean => stress >= 8
-
 export const checkLeChatelierExtinction = isLeChatelierExtinguished
 
 // Training Session & Burnout Helpers
-
 export const checkTrainingSessionLock = (
   characterId: string,
   isTrainingActive: boolean
@@ -738,6 +735,5 @@ export const checkBurnoutTrigger = (
   return burnoutStreak >= getBurnoutStreakThreshold(characterId)
 }
 
-export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
-  return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
-}
+export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean =>
+  codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES

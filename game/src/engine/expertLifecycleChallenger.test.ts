@@ -177,19 +177,29 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
       }
     })
 
-    // Tick AI turn
+    // Tick AI turn: childTask progress reaches 100% and remains ACTIVE awaiting player turnIn
     useGameStore.getState().tickRasheedAiTurn()
     const updated = useGameStore.getState().currentRun!
     const cTask = updated.activeTasks.find((t) => t.id === 'TSK-1001')!
     const pTask = updated.activeTasks.find((t) => t.id === 'TSK-1024')!
 
-    expect(cTask.status).toBe('COMPLETED')
-    // Parent should have received splash between 10% (18) and 15% (27)
-    expect(pTask.progress).toBeGreaterThanOrEqual(18)
-    expect(pTask.progress).toBeLessThanOrEqual(27)
+    expect(cTask.progress).toBe(cTask.targetProgress)
+    expect(cTask.status).toBe('ACTIVE')
 
-    // Ticking again should NOT duplicate splash because cTask is no longer ACTIVE
-    const pProgBefore = pTask.progress
+    // Player turns in the task via turnInTask() -> applies splash and completes task
+    useGameStore.getState().turnInTask('TSK-1001')
+    const updatedTurnIn = useGameStore.getState().currentRun!
+    const cTaskDone = updatedTurnIn.activeTasks.find((t) => t.id === 'TSK-1001')!
+    const pTaskDone = updatedTurnIn.activeTasks.find((t) => t.id === 'TSK-1024')!
+
+    expect(cTaskDone.status).toBe('COMPLETED')
+    // Parent should have received splash between 10% (18) and 15% (27)
+    expect(pTaskDone.progress).toBeGreaterThanOrEqual(18)
+    expect(pTaskDone.progress).toBeLessThanOrEqual(27)
+    expect(updatedTurnIn.aiSlotTaskId).toBeNull()
+
+    // Ticking again should NOT duplicate splash because aiSlotTaskId is cleared and task is COMPLETED
+    const pProgBefore = pTaskDone.progress
     useGameStore.getState().tickRasheedAiTurn()
     const updated2 = useGameStore.getState().currentRun!
     const pProgAfter = updated2.activeTasks.find((t) => t.id === 'TSK-1024')!.progress
@@ -481,10 +491,20 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     const cTask = run.activeTasks.find((t) => t.id === 'TSK-1001')!
     const pTask = run.activeTasks.find((t) => t.id === 'TSK-1024')!
 
-    expect(cTask.status).toBe('COMPLETED')
+    expect(cTask.progress).toBe(cTask.targetProgress)
+    expect(cTask.status).toBe('ACTIVE')
+
+    // Player turns in the task, releasing splash to parent
+    useGameStore.getState().turnInTask('TSK-1001')
+    const postTurnInRun = useGameStore.getState().currentRun!
+    const cTaskDone = postTurnInRun.activeTasks.find((t) => t.id === 'TSK-1001')!
+    const pTaskDone = postTurnInRun.activeTasks.find((t) => t.id === 'TSK-1024')!
+
+    expect(cTaskDone.status).toBe('COMPLETED')
     // Parent task must receive splash (10% to 15% of 180 = 18..27; initial 10 -> 28..37)
-    expect(pTask.progress).toBeGreaterThanOrEqual(28)
-    expect(pTask.progress).toBeLessThanOrEqual(37)
+    expect(pTaskDone.progress).toBeGreaterThanOrEqual(28)
+    expect(pTaskDone.progress).toBeLessThanOrEqual(37)
+    expect(postTurnInRun.aiSlotTaskId).toBeNull()
   })
 
   it('empirically verifies Rasheed Out of Context halts AI progress during advancePhase()', () => {

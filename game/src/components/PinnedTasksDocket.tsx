@@ -148,7 +148,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             );
           }
 
-          const isSelected = run.selectedTaskId === task.id;
+          const isSelected = !isAiSlot && run.selectedTaskId === task.id;
           const currentUnderstanding = run.courseUnderstanding[task.course] ?? 0;
           const reqUnderstanding = task.targetUnderstanding || 1;
           const understandingPercent = Math.min(
@@ -182,6 +182,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   useGameStore.getState().openSudokuDebug();
                   return;
                 }
+                if (isAiSlot) {
+                  soundManager.playCue('focus');
+                  return;
+                }
                 soundManager.playCue('select');
                 onSelectTaskId(task.id);
               }}
@@ -198,6 +202,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   ? 'bg-[var(--color-paper-warm)] border-[var(--color-accent-amber)]/60 shadow-xs'
                   : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
               }`}
+              title={
+                isAiSlot
+                  ? run.isAiCatastrophicCrash
+                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
+                    : 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)'
+                  : 'Klik untuk memilih tugas yang dikerjakan di meja manual'
+              }
             >
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
               {isAiSlot ? (

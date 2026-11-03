@@ -105,8 +105,13 @@ export const RENDRA_JUDGEMENT_DURATION_CYCLES = 1
 export const RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING = 0.1 // The Emperor: +0.1 progres splash per 1 poin pemahaman total
 
 // --- CHR-10 Rasheed (Robotika & AI) ---
+export const UNDERSTANDING_CAP_RASHEED = 160 // Expanded to accommodate continuous AI pretraining understanding
 export const RASHEED_AI_PROGRESS_MIN = 8
 export const RASHEED_AI_PROGRESS_MAX = 15
+export const RASHEED_AI_UNDERSTANDING_ACTIVE_MIN = 8
+export const RASHEED_AI_UNDERSTANDING_ACTIVE_MAX = 20
+export const RASHEED_AI_UNDERSTANDING_IDLE_MIN = 5
+export const RASHEED_AI_UNDERSTANDING_IDLE_MAX = 15
 export const RASHEED_AI_SPLASH_MIN = 0.10 // +10% splash
 export const RASHEED_AI_SPLASH_MAX = 0.15 // +15% splash
 export const RASHEED_AI_DRIFT_RISK_PER_PHASE = 5 // +5% per phase

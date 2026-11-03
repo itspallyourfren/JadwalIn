@@ -190,6 +190,14 @@
 - [x] 21.5 UI/UX Layar Karakter (`CharacterSelectScreen.tsx`): Deteksi status kunci kelompok, auto-select karakter terkunci, nonaktifkan 11 karakter lain (badge gembok), sembunyikan tombol 'X' pemutus sesi, serta sediakan modal konfirmasi penguncian dan emergency override fasilitator (tahan 5 detik).
 - [x] 21.6 Quality Gate & Verification: `npm test` 100% lulus (620 tests pass), `npx tsc --noEmit` 0 error, build produksi sukses, dan audit batas file TS/TSX < 750 baris terjaga (706 baris).
 
+## [Fase 22: Typographic Uplift & Component Upscaling (`SPEC_TYPOGRAPHY_AND_SCALING.md`)]
+
+- [x] 22.1 Core HUD & Desk Controls Uplift (`StatGauge.tsx`, `ConditionTray.tsx`, `GameplayTopBar.tsx`, `GameplayBottomControls.tsx`, `CardInspectorPanel.tsx`): Naikkan gauge width ke `w-42`, bar ke `h-3.5`, label ke `text-base`, angka ke `text-xl`, badge bahaya ke `text-xs font-black`. Upscale tombol eksekusi ke `w-[420px] h-21` (teks aksi `text-xl`), tombol bulat ke `w-21 h-21`, inspector ke `w-[580px]` (efek `text-base`).
+- [x] 22.2 Academic Tasks & Sidebar Drawer (`PinnedTasksDocket.tsx`, `AcademicSidebar.tsx`, `TaskSidebarItem.tsx`): Perluas docket dari `w-[304px]` ke `w-[352px]` (+48px), slot card `h-[100px]`/`h-[108px]`, judul tugas `text-base`, badge/tag `text-xs font-black`, progres/pemahaman `text-sm font-black`, kumpul tab `text-sm font-black`. Perluas drawer ke `w-[820px]`, judul `text-2xl`, matkul `text-lg`, stempel KHS `w-12 h-12`.
+- [ ] 22.3 Character Select & Main Menu Screens (`CharacterSelectScreen.tsx`, `MainMenuScreen.tsx`): Upscale roster card `h-[280px]` (nama `text-base`), panel trait `w-[390px]` (judul `text-xl`, kategori `text-xs`, deskripsi `text-sm`), podium bawah `h-[156px]` (nama `text-3xl`, bar `text-sm`/`h-4`, tombol `text-lg`). Upscale balon Anna `w-[420px]` (`text-base`), master button `h-[116px]` (`text-3xl`), submenu `h-[112px]` (`text-xl`). Audit line limit <= 750 baris.
+- [ ] 22.4 Academic Transcript, MAPS-15 & In-Game Modals (`AcademicTranscriptPanel.tsx`, `MapsReflectionPanel.tsx`, `MapsCommitmentPage3.tsx`, `LectureSlot.tsx`, `CampusEventModal.tsx`, `CardDraftModal.tsx`, `DeckThinningModal.tsx`): IPK `text-6xl`, nama matkul `text-base`, dimensi MAPS-15 `text-base`/`text-sm`, delta badge `text-xs font-black`, teks narasi & pilihan event `text-base`, pill stat `text-xs font-black`.
+- [ ] 22.5 Quality Gate & Verification: `npx tsc --noEmit` zero error, seluruh file koding < 750 baris, verifikasi rendering di viewport laptop (0.667x scale) bebas text-clipping & text-overlap.
+
 
 
 

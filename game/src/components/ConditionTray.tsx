@@ -685,25 +685,25 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
             }}
             onMouseEnter={() => setHoveredKey(item.key)}
             onMouseLeave={() => setHoveredKey(null)}
-            className={`relative w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}
+            className={`relative w-12 h-12 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}
           >
-            <Icon size={20} />
+            <Icon size={22} />
 
             {item.turns > 0 && (
-              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[var(--color-coffee-dark)] border border-[var(--color-paper-cream)] rounded-full text-[10px] font-black text-[var(--color-paper-cream)] leading-none">
+              <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[var(--color-coffee-dark)] border border-[var(--color-paper-cream)] rounded-full text-xs font-black text-[var(--color-paper-cream)] leading-none">
                 {item.turns}
               </span>
             )}
 
             {/* Flat Paper Popover Tooltip (Muncul ke Bawah Drop-down, 100% Solid & Bebas Terpotong) */}
             {hoveredKey === item.key && (
-              <div className="absolute top-full mt-3 left-0 z-[100] w-96 pointer-events-none text-left select-none drop-shadow-xl">
+              <div className="absolute top-full mt-3 left-0 z-[100] w-[420px] pointer-events-none text-left select-none drop-shadow-xl">
                 <div className="w-full bg-[#FAF6EE] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2 shadow-xl relative">
                   {/* Panah Indikator ke Atas */}
-                  <div className="absolute -top-1.5 left-3.5 w-3 h-3 bg-[#FAF6EE] border-t-2 border-l-2 border-[var(--color-coffee-roast)] rotate-45" />
+                  <div className="absolute -top-1.5 left-4 w-3.5 h-3.5 bg-[#FAF6EE] border-t-2 border-l-2 border-[var(--color-coffee-roast)] rotate-45" />
 
                   <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5 relative z-10 gap-2">
-                    <span className="font-black text-sm text-[var(--color-ink)] truncate">
+                    <span className="font-black text-base text-[var(--color-ink)] truncate">
                       {item.meta.title}
                     </span>
                     <span
@@ -718,7 +718,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
                       {item.meta.type === 'BUFF' ? 'POSITIF' : item.meta.type === 'SPECIAL' ? 'KHUSUS' : 'NEGATIF'}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--color-ink)] font-semibold leading-relaxed relative z-10 whitespace-pre-line">
+                  <p className="text-sm text-[var(--color-ink)] font-semibold leading-relaxed relative z-10 whitespace-pre-line">
                     {item.meta.desc}
                   </p>
                 </div>

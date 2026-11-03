@@ -126,7 +126,8 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     useGameStore.getState().advancePhase()
     let curRun = useGameStore.getState().currentRun!
     expect(curRun.phase).toBe('Siang')
-    expect(curRun.aiDriftRisk).toBe(initialDrift + 5)
+    expect(curRun.aiDriftRisk).toBeGreaterThanOrEqual(initialDrift + 1)
+    expect(curRun.aiDriftRisk).toBeLessThanOrEqual(initialDrift + 5)
     let newProg = curRun.activeTasks.find((t) => t.id === taskId)!.progress
     expect(newProg).toBeGreaterThan(initialProg)
 
@@ -136,14 +137,16 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     useGameStore.getState().advancePhase()
     curRun = useGameStore.getState().currentRun!
     expect(curRun.phase).toBe('Sore')
-    expect(curRun.aiDriftRisk).toBe(initialDrift + 5)
+    expect(curRun.aiDriftRisk).toBeGreaterThanOrEqual(initialDrift + 1)
+    expect(curRun.aiDriftRisk).toBeLessThanOrEqual(initialDrift + 5)
 
     // Advance to Malam
     initialDrift = curRun.aiDriftRisk ?? 0
     useGameStore.getState().advancePhase()
     curRun = useGameStore.getState().currentRun!
     expect(curRun.phase).toBe('Malam')
-    expect(curRun.aiDriftRisk).toBe(initialDrift + 5)
+    expect(curRun.aiDriftRisk).toBeGreaterThanOrEqual(initialDrift + 1)
+    expect(curRun.aiDriftRisk).toBeLessThanOrEqual(initialDrift + 5)
   })
 
   it('checks AI splash progress behavior when task completes via tickRasheedAiTurn', () => {
@@ -233,9 +236,9 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.isSudokuDebugOpen).toBe(false)
     expect(run.aiDriftRisk).toBe(0)
-    // Sanksi Waktu: Skips 1 full cycle, returns to Pagi
-    expect(run.cycle).toBe(4)
-    expect(run.phase).toBe('Pagi')
+    // Sanksi Waktu: Only advances 1 phase (Siang -> Sore), does NOT skip cycle
+    expect(run.cycle).toBe(3)
+    expect(run.phase).toBe('Sore')
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
   })
 })
@@ -507,18 +510,8 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     expect(postTurnInRun.aiSlotTaskId).toBeNull()
   })
 
-  it('empirically verifies Rasheed Out of Context halts AI progress during advancePhase()', () => {
-    // Find seed where rollRasheedAiDrift returns OUT_OF_CONTEXT for Pagi -> Siang
-    let oocSeed = 1
-    for (let s = 1; s < 5000; s++) {
-      const rng = createRng(s + 1 * 83 + 5 * 11)
-      if (rollRasheedAiDrift(0, rng).outcome === 'OUT_OF_CONTEXT') {
-        oocSeed = s
-        break
-      }
-    }
-
-    useGameStore.getState().initRun('CHR-10', oocSeed)
+  it('empirically verifies Rasheed API Error debuff halts AI progress during advancePhase()', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => {
       if (!s.currentRun) return {}
       const childTask: TaskRunState = {
@@ -536,6 +529,7 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
           phase: 'Pagi',
           aiSlotTaskId: 'TSK-1001',
           aiDriftRisk: 0,
+          activeAiIssues: ['API_ERROR'],
           activeTasks: [childTask, ...s.currentRun.activeTasks.slice(1)],
         },
       }
@@ -544,7 +538,7 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     useGameStore.getState().advancePhase()
     const run = useGameStore.getState().currentRun!
     const task = run.activeTasks.find((t) => t.id === 'TSK-1001')!
-    // AI progress must be strictly halted (0 progress gained)
+    // AI progress must be strictly halted (0 progress gained) due to API_ERROR debuff
     expect(task.progress).toBe(20)
   })
 

@@ -338,7 +338,7 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
   // -------------------------------------------------------------------------
   // 5. Modal Resolution & Dismissal Resilience
   // -------------------------------------------------------------------------
-  it('CRASH-05: resolveSudokuDebug(true) repairs crash, resets drift risk, skips 1 cycle, and pops modal', () => {
+  it('CRASH-05: resolveSudokuDebug(true) repairs crash, resets drift risk, advances 1 phase, and pops modal', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun
@@ -361,17 +361,18 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
     expect(run.isSudokuDebugOpen).toBe(false)
     expect(run.aiDriftRisk).toBe(0)
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.cycle).toBe(4) // Skipped to next cycle
-    expect(run.phase).toBe('Pagi') // Resets to Morning
+    expect(run.cycle).toBe(3) // Only advances 1 phase, does NOT skip cycle
+    expect(run.phase).toBe('Sore')
   })
 
-  it('CRASH-06: resolveSudokuDebug(false) must close SudokuDebugModal by setting isSudokuDebugOpen to false and popping modalQueue', () => {
+  it('CRASH-06: resolveSudokuDebug(false) must close SudokuDebugModal when drift < 100% and not catastrophic crash', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun
         ? {
             ...s.currentRun,
-            isAiCatastrophicCrash: true,
+            isAiCatastrophicCrash: false,
+            aiDriftRisk: 30,
             isSudokuDebugOpen: false,
             modalQueue: [],
           }
@@ -387,13 +388,37 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
     useGameStore.getState().resolveSudokuDebug(false)
     run = useGameStore.getState().currentRun!
 
-    // Verify whether isSudokuDebugOpen was reset to false
+    // Verify whether isSudokuDebugOpen was reset to false and issue accumulated
     expect(run.isSudokuDebugOpen).toBe(false)
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
+    expect(run.activeAiIssues?.length).toBeGreaterThan(0)
 
     // In GameplayModals.tsx:
     // isOpen={Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))}
     const isModalOpenInUI = Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))
     expect(isModalOpenInUI).toBe(false)
+  })
+
+  it('CRASH-06B: resolveSudokuDebug(false) cannot dismiss modal when isAiCatastrophicCrash is true or drift >= 100%', () => {
+    useGameStore.getState().initRun('CHR-10', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun
+        ? {
+            ...s.currentRun,
+            isAiCatastrophicCrash: true,
+            aiDriftRisk: 100,
+            isSudokuDebugOpen: true,
+            modalQueue: ['SUDOKU_DEBUG'],
+          }
+        : null,
+    }))
+
+    // Player attempts to dismiss during 100% crash
+    useGameStore.getState().resolveSudokuDebug(false)
+    const run = useGameStore.getState().currentRun!
+
+    // Modal remains open because full crash must be fixed
+    expect(run.isSudokuDebugOpen).toBe(true)
+    expect(run.modalQueue).toContain('SUDOKU_DEBUG')
   })
 })

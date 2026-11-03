@@ -68,7 +68,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
-  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions) : 0;
+  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions, run.characterId === 'CHR-10' ? run.aiSlotTaskId : null) : 0;
   const minActiveTaskRemaining = run
     ? run.activeTasks.filter((t) => t.status === 'ACTIVE').reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
     : Infinity;

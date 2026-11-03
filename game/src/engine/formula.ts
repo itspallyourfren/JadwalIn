@@ -88,9 +88,13 @@ export const getChapter = (cycle: number): number => {
   return Math.min(4, Math.max(1, Math.ceil(cycle / CYCLES_PER_CHAPTER)))
 }
 
-export const calcMentalBurden = (tasks: TaskRunState[], conditions?: ConditionState[]): number => {
+export const calcMentalBurden = (
+  tasks: TaskRunState[],
+  conditions?: ConditionState[],
+  excludedTaskId?: string | null
+): number => {
   const base = tasks
-    .filter((t) => t.status === 'ACTIVE')
+    .filter((t) => t.status === 'ACTIVE' && (!excludedTaskId || t.id !== excludedTaskId))
     .reduce((acc, t) => {
       const scaleBurden = MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1
       const initiationBurden = t.progress === 0 && (t.unstartedBabakCount ?? 0) >= 4 ? 1 : 0

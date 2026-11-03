@@ -342,7 +342,7 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
     expect(task.progress).toBe(15)
   })
 
-  it('4.3: resolveSudokuDebug(true) repairs crash, resets drift to 0, pops modal, and skips 1 cycle', () => {
+  it('4.3: resolveSudokuDebug(true) repairs crash, resets drift to 0, pops modal, clears active issues, and advances 1 phase', () => {
     useGameStore.getState().initRun('CHR-10', 403)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -351,6 +351,7 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
         phase: 'Pagi',
         isAiCatastrophicCrash: true,
         aiDriftRisk: 35,
+        activeAiIssues: ['HALLUCINATION', 'LOW_PERFORM'],
         modalQueue: ['SUDOKU_DEBUG'],
       } : null,
     }))
@@ -359,9 +360,10 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
     const run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.aiDriftRisk).toBe(0)
+    expect(run.activeAiIssues).toEqual([])
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.cycle).toBe(6)
-    expect(run.phase).toBe('Pagi')
+    expect(run.cycle).toBe(5)
+    expect(run.phase).toBe('Siang')
   })
 })
 

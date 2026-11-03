@@ -488,6 +488,65 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
           : 'text-sky-900 border-sky-400 bg-sky-100',
       },
     });
+
+    // 4 Bug Diagnostik AI (Noticeable Debuff di Status Bar)
+    if (run?.activeAiIssues && run.activeAiIssues.length > 0) {
+      for (const issue of run.activeAiIssues) {
+        if (issue === 'HALLUCINATION') {
+          items.push({
+            key: 'ai_issue_hallucination',
+            name: 'Halusinasi AI',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: Halusinasi Bobot Model',
+              desc: 'Bobot model AI terdistorsi: Output pengerjaan tugas di Slot 2 berisiko mengalami anomali (-2~4 Progres) dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: Brain,
+              colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+            },
+          });
+        } else if (issue === 'API_ERROR') {
+          items.push({
+            key: 'ai_issue_api_error',
+            name: 'API Error',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: API Error Overload',
+              desc: 'Gateway API cloud AI timeout / rate limit: AI Co-Pilot berhenti memproses tugas (0 progres) dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: AlertTriangle,
+              colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+            },
+          });
+        } else if (issue === 'LOW_PERFORM') {
+          items.push({
+            key: 'ai_issue_low_perform',
+            name: 'AI Throttling',
+            turns: 1,
+            meta: {
+              title: 'Debuff AI: Thermal Throttling',
+              desc: 'VRAM komputasi lab panas / throttling: Kecepatan pengerjaan tugas AI di Slot 2 dipotong 50% dan menambah +1 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: Zap,
+              colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+            },
+          });
+        } else if (issue === 'DISCONNECT') {
+          items.push({
+            key: 'ai_issue_disconnect',
+            name: 'AI Disconnect',
+            turns: 2,
+            meta: {
+              title: 'Debuff AI: Socket Disconnect',
+              desc: 'Koneksi socket sub-agent ke server lab kampus putus: Pasif continuous pemahaman AI tidak masuk (0 pemahaman) dan menambah +2 sel kosong Sudoku saat debug.',
+              type: 'DEBUFF' as const,
+              icon: AlertOctagon,
+              colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+            },
+          });
+        }
+      }
+    }
   }
 
   // --- CHR-11 Nindya ---

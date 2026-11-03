@@ -216,7 +216,8 @@ describe('Milestone 4 — Store & Modal Queue Integration', () => {
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.isSudokuDebugOpen).toBe(false)
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.cycle).toBe(2) // Advances 1 cycle
+    expect(run.cycle).toBe(1)
+    expect(run.phase).toBe('Siang') // Advances 1 phase instead of 1 cycle
   })
 
   it('routes PiaReagentModal reaction synthesis in store', () => {

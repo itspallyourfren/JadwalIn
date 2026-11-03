@@ -506,7 +506,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
           if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkipEnabled()) {
             const rng = createRng(run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7)
-            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions)
+            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions, nextRun.characterId === 'CHR-10' ? nextRun.aiSlotTaskId : null)
             chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), nextRun.stats, burden, rng)
             nextGameState = 'STATE_CHAPTER_TRANSITION'
           }
@@ -634,7 +634,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
               actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
-              isSudokuDebugOpen: nextIsCrash,
+              isSudokuDebugOpen: nextIsCrash || (currentModalQueue?.includes('SUDOKU_DEBUG') ?? false),
+              currentAiIssue: expTurn.currentAiIssue ?? run.currentAiIssue,
               criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
               codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
               rerollsLeft: nextRerolls,

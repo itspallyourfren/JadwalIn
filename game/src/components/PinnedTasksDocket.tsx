@@ -225,7 +225,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <span>
                     {run.isAiCatastrophicCrash
                       ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
-                      : 'SLOT 2 · AI CO-PILOT (+8~15 PROG/BABAK)'}
+                      : (run.activeAiIssues && run.activeAiIssues.length > 0)
+                      ? `SLOT 2 · AI PERLU DEBUG (${run.activeAiIssues.length} ISU)`
+                      : 'SLOT 2 · AI CO-PILOT (AKTIF)'}
                   </span>
                 </div>
               ) : isSelected ? (

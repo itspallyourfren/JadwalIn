@@ -7,7 +7,7 @@ import { soundManager } from './AudioPlayer'
 import { ModalBackdrop } from './ModalBackdrop'
 import type { ActiveRunState } from '../data/types'
 import { RASHEED_SUDOKU_MAX_HINTS } from '../data/constants'
-import { generateSudoku6x6, validateSudoku6x6, getSudokuHint, getSudokuDifficultyFromDrift, SudokuDifficulty } from '../engine/expertMechanics'
+import { generateSudoku6x6, validateSudoku6x6, getSudokuHint, calcSudokuBlanks, AI_ISSUES_META } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { useGameStore } from '../store/useGameStore'
 
@@ -26,16 +26,18 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
 }) => {
   if (!isOpen) return null
 
-  // 1. Difficulty Tier from Drift Risk
-  const difficulty: SudokuDifficulty = useMemo(() => {
-    return getSudokuDifficultyFromDrift(run.aiDriftRisk ?? 0)
-  }, [run.aiDriftRisk])
+  const isCatastrophic = (run.aiDriftRisk ?? 0) >= 100 || Boolean(run.isAiCatastrophicCrash)
 
-  // 2. Deterministic Puzzle Generation from Run Seed and Difficulty
-  const { puzzle, solution, blankCount } = useMemo(() => {
-    const rng = createRng(run.seed + run.cycle * 137 + 42)
-    return generateSudoku6x6(rng, difficulty)
-  }, [run.seed, run.cycle, difficulty])
+  // 1. Dynamic Blank Count & Difficulty Tier from Drift Risk & Active Issues
+  const targetBlanks = useMemo(() => {
+    return calcSudokuBlanks(run.aiDriftRisk ?? 0, run.activeAiIssues ?? [])
+  }, [run.aiDriftRisk, run.activeAiIssues])
+
+  // 2. Deterministic Puzzle Generation from Run Seed and Dynamic Blanks
+  const { puzzle, solution, difficulty, blankCount } = useMemo(() => {
+    const rng = createRng(run.seed + run.cycle * 137 + (run.activeAiIssues?.length ?? 0) * 19 + 42)
+    return generateSudoku6x6(rng, targetBlanks)
+  }, [run.seed, run.cycle, targetBlanks, run.activeAiIssues])
 
   // Initial clue mask: cells pre-filled by the puzzle generator
   const clueMask = useMemo(() => {
@@ -134,13 +136,13 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
 
   const handleDismiss = () => {
     soundManager.playSfx('click')
-    if (onResolve) onResolve(false)
-    else if (onClose) onClose()
-    else useGameStore.getState().resolveSudokuDebug(false)
+    if (isCatastrophic) return
+    if (onClose) onClose()
+    else useGameStore.getState().dismissSudokuDebug()
   }
 
   return (
-    <ModalBackdrop zIndex="z-[140]" onClose={handleDismiss}>
+    <ModalBackdrop zIndex="z-[140]" onClose={isCatastrophic ? undefined : handleDismiss}>
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -175,51 +177,95 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <span className="text-[10px] font-black tracking-widest text-rose-700 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300">
+                <span className={`text-[10px] font-black tracking-widest uppercase px-2 py-0.5 rounded border ${
+                  isCatastrophic
+                    ? 'text-rose-800 bg-rose-100 border-rose-400 animate-pulse'
+                    : 'text-rose-700 bg-rose-50 border-rose-300'
+                }`}>
                   KERNEL PANIC · AI CATASTROPHIC CRASH
                 </span>
+
+                {isCatastrophic ? (
+                  <span className="text-[10px] font-black tracking-wider text-rose-800 uppercase bg-rose-100 px-2 py-0.5 rounded border border-rose-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping" />
+                    CRASH 100% (WAJIB PERBAIKI)
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-black tracking-wider text-amber-800 uppercase bg-amber-50 px-2 py-0.5 rounded border border-amber-300 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
+                    PREVENTIF ({run.aiDriftRisk ?? 0}% DRIFT)
+                  </span>
+                )}
+
                 {difficulty === 'RINGAN' && (
                   <span className="text-[10px] font-black tracking-wider text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                    DIAGNOSTIK RINGAN ({blankCount} ANGKA KOSONG)
+                    RINGAN ({blankCount} ANGKA KOSONG)
                   </span>
                 )}
                 {difficulty === 'SEDANG' && (
                   <span className="text-[10px] font-black tracking-wider text-amber-800 uppercase bg-amber-50 px-2 py-0.5 rounded border border-amber-300 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
-                    DIAGNOSTIK MODERAT ({blankCount} ANGKA KOSONG)
+                    MODERAT ({blankCount} ANGKA KOSONG)
                   </span>
                 )}
                 {difficulty === 'BERAT' && (
                   <span className="text-[10px] font-black tracking-wider text-rose-800 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse" />
-                    DIAGNOSTIK KRITIS ({blankCount} ANGKA KOSONG)
+                    KRITIS ({blankCount} ANGKA KOSONG)
                   </span>
                 )}
                 <span className="text-xs font-bold text-[#6b5446]">
-                  Cycle {run.cycle} · Server Robotika Mahasiswa
+                  Cycle {run.cycle} · Lab Robotika & AI
                 </span>
               </div>
               <h2 className="text-2xl font-black text-[#241711] tracking-tight">
                 Perbaikan Terminal Sudoku 6×6
               </h2>
+              {/* Active Issues Chips */}
+              {run.activeAiIssues && run.activeAiIssues.length > 0 && (
+                <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold text-[#6b5446]">Isu Menumpuk:</span>
+                  {run.activeAiIssues.map((issue) => {
+                    const meta = AI_ISSUES_META[issue]
+                    return (
+                      <span
+                        key={issue}
+                        className="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-1"
+                        title={meta?.desc}
+                      >
+                        ⚠️ {meta?.label ?? issue} (+{meta?.blanksAdded ?? 1} Blanks)
+                      </span>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
-          <button
-            onClick={handleDismiss}
-            className="w-9 h-9 rounded-lg border border-[#D4C3A3] bg-[#F5EDE0] hover:bg-[#EDE2D1] flex items-center justify-center text-[#6b5446] transition-colors cursor-pointer"
-            title="Tutup Sementara"
-          >
-            <X size={18} />
-          </button>
+          {!isCatastrophic ? (
+            <button
+              onClick={handleDismiss}
+              className="w-9 h-9 rounded-lg border border-[#D4C3A3] bg-[#F5EDE0] hover:bg-[#EDE2D1] flex items-center justify-center text-[#6b5446] transition-colors cursor-pointer"
+              title="Abaikan Sementara (Benerin Nanti)"
+            >
+              <X size={18} />
+            </button>
+          ) : (
+            <div
+              className="px-2.5 py-1 rounded-lg border border-rose-400 bg-rose-100 text-rose-900 text-[10px] font-black uppercase tracking-wider"
+              title="Reboot wajib diselesaikan"
+            >
+              LOCKED
+            </div>
+          )}
         </div>
 
         {/* Informative Guidance Banner */}
         <div className="relative z-10 bg-[#FAF4EB] border-l-4 border-[#3D2614] p-3 rounded-r-lg mb-5 flex items-start gap-3 shadow-xs">
           <AlertTriangle size={20} className="text-[#8B5235] shrink-0 mt-0.5" />
           <div className="text-xs text-[#241711] leading-relaxed">
-            <strong className="text-[#3D2614]">Panduan Perbaikan Robotika:</strong> Server asisten AI mengalami desinkronisasi sirkuit.
+            <strong className="text-[#3D2614]">Panduan Perbaikan Robotika:</strong> Server asisten AI mengalami desinkronisasi logika.
             Lengkapi angka <strong>1 sampai 6</strong> yang belum ada pada jalur baris atau kolom yang disorot.
             {difficulty === 'RINGAN' && (
               <span className="text-emerald-800 font-bold ml-1">
@@ -237,7 +283,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
               </span>
             )}
             <div className="mt-1 text-[11px] text-[#6b5446]">
-              *Perbaikan sistem memakan waktu <strong>1 Hari penuh (4 Babak)</strong> untuk me-reset risiko korsleting ke 0%.
+              *Perbaikan di laboratorium hanya memakan waktu <strong>1 Babak belajar (+15 Pemahaman AI, -2 Stres, +1 Joy)</strong> dan menghapus seluruh bug AI!
             </div>
           </div>
         </div>
@@ -377,10 +423,26 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                 </>
               ) : (
                 <>
-                  <Terminal size={18} /> Kompilasi & Perbaiki Kernel
+                  <Terminal size={18} /> Kompilasi & Perbaiki Kernel (1 Babak)
                 </>
               )}
             </button>
+
+            {/* Dismiss Button / Warning */}
+            {!isCatastrophic ? (
+              <button
+                type="button"
+                onClick={handleDismiss}
+                className="w-full py-2.5 px-4 rounded-xl border border-[#D4C3A3] bg-[#FAF6EE] hover:bg-rose-50 text-stone-600 hover:text-rose-700 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                title="Tunda perbaikan. Isu akan menumpuk sebagai debuff aktif dan menambah kesulitan saat debug nanti."
+              >
+                <X size={14} /> Abaikan Sementara (Benerin Nanti)
+              </button>
+            ) : (
+              <div className="text-center text-[10px] font-bold text-rose-800 bg-rose-100/80 p-2 rounded-lg border border-rose-300">
+                ⚠️ KERNEL CRASH 100%: Debugging wajib diselesaikan di lab.
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

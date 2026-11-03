@@ -5,9 +5,11 @@ import {
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
   RENDRA_DEVIL_REAL_CHANCE,
+  RASHEED_AI_DRIFT_MIN_PER_PHASE,
+  RASHEED_AI_DRIFT_MAX_PER_PHASE,
 } from '../data/constants'
 import type {
-  ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, ConditionState, CriticalNoticeType,
+  ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, AiIssueType, ConditionState, CriticalNoticeType,
   GameStoreState, LecturerAssistanceResult, Phase, PiaReagent, PlayerStats,
   TaskId, TaskRunState, TechniqueId,
 } from '../data/types'
@@ -46,6 +48,7 @@ export type ExpertActions = {
   applyDevilHandDisguise: () => void; applyJokerHandDisguise: () => void; assignRasheedDocketSlot: (slot: 1 | 2, taskId: TaskId | null) => boolean
   setAiSlotTask: (taskId: TaskId | null) => void; tickRasheedAiTurn: () => void; resolveSudokuSolution: (solved: boolean) => void
   resolveSudokuDebug: (solved: boolean) => void; openSudokuDebug: () => void; requestSudokuHintAction: () => { row: number; col: number; val: number } | null
+  dismissSudokuDebug: () => boolean
   requestLecturerAssistanceAction: (taskId: TaskId) => LecturerAssistanceResult | null; requestLecturerAssistance: (taskId: TaskId) => LecturerAssistanceResult | null
   applyStudioCharrette: () => void; applyStudioHangover: () => void
   synthesizeChapterReagents: (reagents: [PiaReagent, PiaReagent, PiaReagent] | [ReagentType, ReagentType, ReagentType]) => void
@@ -651,20 +654,85 @@ export const expertResolveSudoku = (set: ExpertStoreSet, get: ExpertStoreGet, so
   const run = get().currentRun
   if (!run || run.characterId !== 'CHR-10') return
   if (solved) {
-    const nextCycle = run.cycle + 1
-    const isGameOver = nextCycle > 16
+    const nextStats = {
+      ...run.stats,
+      stress: Math.max(0, run.stats.stress - 2),
+      joy: Math.min(10, run.stats.joy + 1),
+    }
+    const nextUnderstanding = { ...(run.courseUnderstanding ?? {}) }
+    const aiTask = run.activeTasks.find((t) => t.id === run.aiSlotTaskId)
+    const targetCourse = aiTask?.course ?? 'Kecerdasan Buatan & Jaringan Saraf Tiruan'
+    const prevU = nextUnderstanding[targetCourse] ?? 0
+    const cap = getCourseUnderstandingCap('CHR-10')
+    nextUnderstanding[targetCourse] = Math.min(cap, prevU + 15)
+
+    const debugLog: ActionLogEntry = {
+      id: `debug-sudoku-${Date.now()}`,
+      cycle: run.cycle,
+      phase: run.phase,
+      type: 'CARD',
+      title: '🔧 Terminal AI: Debugging Berhasil!',
+      description: `Sistem AI berhasil di-reboot dan dikalibrasi di lab (1 Babak). Seluruh bug AI dibersihkan! Stres -2, Joy +1, dan +15 Pemahaman ${targetCourse}.`,
+      deltaStats: { stress: -2, joy: 1 },
+      deltaUnderstanding: [{
+        course: targetCourse,
+        delta: 15,
+        prevUnderstanding: prevU,
+        newUnderstanding: nextUnderstanding[targetCourse],
+      }],
+    }
+
     set({
       currentRun: {
-        ...run, isAiCatastrophicCrash: false, isSudokuDebugOpen: false, aiDriftRisk: 0,
-        cycle: isGameOver ? 16 : nextCycle, phase: 'Pagi',
-        gameState: isGameOver ? 'STATE_FINALE_CLIMAX' : run.gameState,
+        ...run,
+        stats: nextStats,
+        courseUnderstanding: nextUnderstanding,
+        isAiCatastrophicCrash: false,
+        isSudokuDebugOpen: false,
+        aiDriftRisk: 0,
+        activeAiIssues: [],
+        currentAiIssue: null,
+        isAiCalibratedPhase: true,
         modalQueue: popModal(run.modalQueue, 'SUDOKU_DEBUG'),
+        actionHistory: [debugLog, ...(run.actionHistory ?? [])],
       },
     })
-    if (!isGameOver) get().drawPhaseHand()
+    // Maintenance di lab hanya memakan 1 babak
+    get().advancePhase()
   } else {
-    set({ currentRun: { ...run, isSudokuDebugOpen: false, modalQueue: popModal(run.modalQueue, 'SUDOKU_DEBUG') } })
+    expertDismissSudokuDebug(set, get)
   }
+}
+
+export const expertDismissSudokuDebug = (set: ExpertStoreSet, get: ExpertStoreGet): boolean => {
+  const run = get().currentRun
+  if (!run || run.characterId !== 'CHR-10') return false
+  if ((run.aiDriftRisk ?? 0) >= 100 || run.isAiCatastrophicCrash) return false
+
+  const issue = run.currentAiIssue ?? 'LOW_PERFORM'
+  const nextIssues = [...(run.activeAiIssues ?? [])]
+  if (!nextIssues.includes(issue)) nextIssues.push(issue)
+
+  const dismissLog: ActionLogEntry = {
+    id: `dismiss-ai-debug-${Date.now()}`,
+    cycle: run.cycle,
+    phase: run.phase,
+    type: 'CARD',
+    title: '⚠️ AI Co-Pilot: Debugging Ditunda',
+    description: `Kamu menunda perbaikan model AI. Isu [${issue}] menumpuk sebagai debuff aktif dan menambah kesulitan saat debug nanti. AI beroperasi dengan efisiensi terdegradasi.`,
+  }
+
+  set({
+    currentRun: {
+      ...run,
+      isSudokuDebugOpen: false,
+      activeAiIssues: nextIssues,
+      currentAiIssue: null,
+      modalQueue: popModal(run.modalQueue, 'SUDOKU_DEBUG'),
+      actionHistory: [dismissLog, ...(run.actionHistory ?? [])],
+    },
+  })
+  return true
 }
 
 export const expertOpenSudokuDebug = (set: ExpertStoreSet, get: ExpertStoreGet): void => {
@@ -832,6 +900,7 @@ export const applyExpertPhaseAdvance = (
   burdenStacks?: number; energyReserve?: number; isTheCourt?: boolean; courtVariant?: string | null; courtCards?: any[] | null;
   aiLogEntry?: ActionLogEntry | null;
   courseUnderstanding?: Record<string, number>;
+  currentAiIssue?: AiIssueType | null;
 } => {
   let currentTasks = tasks
   let currentStats = { ...stats }
@@ -849,6 +918,7 @@ export const applyExpertPhaseAdvance = (
   let nextBurdenStacks = run.burdenStacks ?? 0
   let nextEnergyReserve = run.energyReserve ?? 0
   let nextUnderstanding: Record<string, number> = { ...(run.courseUnderstanding ?? {}) }
+  let nextCurrentAiIssue = run.currentAiIssue ?? null
 
   if (run.characterId === 'CHR-07') {
     if (nextIsOverwhelmed) {
@@ -930,34 +1000,44 @@ export const applyExpertPhaseAdvance = (
       }
     }
 
-    const uGain = calcRasheedAiContinuousUnderstanding(Boolean(activeAiTask), aiRng)
+    nextCurrentAiIssue = run.currentAiIssue ?? null
+    const hasApiError = run.activeAiIssues?.includes('API_ERROR')
+    const hasLowPerform = run.activeAiIssues?.includes('LOW_PERFORM')
+    const hasDisconnect = run.activeAiIssues?.includes('DISCONNECT')
+    const hasHallucination = run.activeAiIssues?.includes('HALLUCINATION')
+
+    const uGain = hasDisconnect ? 0 : calcRasheedAiContinuousUnderstanding(Boolean(activeAiTask), aiRng)
     let prevCourseU = 0
     let nextCourseU = 0
-    if (targetCourse) {
+    if (targetCourse && uGain > 0) {
       prevCourseU = nextUnderstanding[targetCourse] ?? 0
       const cap = getCourseUnderstandingCap('CHR-10')
       nextCourseU = Math.min(cap, prevCourseU + uGain)
       nextUnderstanding[targetCourse] = nextCourseU
     }
 
-    if (activeAiTask) {
+    if (run.isAiCalibratedPhase) {
+      // Babak maintenance di lab: model AI baru saja dikalibrasi bersih (0% drift)
+      nextDriftRisk = 0
+    } else if (activeAiTask) {
       const tIdx = currentTasks.findIndex((t) => t.id === activeAiTask.id)
-      const aDrift = rollRasheedAiDrift(nextDriftRisk, aiRng)
+      const driftDelta = RASHEED_AI_DRIFT_MIN_PER_PHASE + Math.floor(aiRng() * (RASHEED_AI_DRIFT_MAX_PER_PHASE - RASHEED_AI_DRIFT_MIN_PER_PHASE + 1))
+      const aDrift = rollRasheedAiDrift(nextDriftRisk, aiRng, driftDelta)
       nextDriftRisk = aDrift.newDriftRisk
       currentStats.stress = clampStat(currentStats.stress + aDrift.stressDelta)
-      const aProg = aDrift.outcome === 'OUT_OF_CONTEXT' ? 0 : calcRasheedAiAutonomousProgress(aiRng)
+      let aProg = aDrift.outcome === 'OUT_OF_CONTEXT' || hasApiError || aDrift.issueType === 'API_ERROR' ? 0 : calcRasheedAiAutonomousProgress(aiRng)
+      if (hasLowPerform) aProg = Math.floor(aProg * 0.5)
       const curAiTask = { ...currentTasks[tIdx] }
       const prevAiProg = curAiTask.progress
-      const totalProgDelta = aProg + aDrift.progressDelta
+      let totalProgDelta = aProg + aDrift.progressDelta
+      if (hasHallucination) totalProgDelta -= (2 + Math.floor(aiRng() * 3))
       curAiTask.progress = Math.min(curAiTask.targetProgress, Math.max(0, curAiTask.progress + totalProgDelta))
-      // CATATAN: Tugas di slot AI TIDAK boleh diset status = 'COMPLETED' otomatis disini!
-      // Tugas tetap 'ACTIVE' dengan progres >= targetProgress agar klip 'TARGET 100% · KUMPUL'
-      // tampil di meja pemain, dan diubah jadi COMPLETED saat pemain menekan kumpul (applyTurnInTask).
       currentTasks = [...currentTasks]
       currentTasks[tIdx] = curAiTask
 
       if (aDrift.outcome === 'CATASTROPHIC_CRASH') {
         nextIsCrash = true
+        nextCurrentAiIssue = aDrift.issueType
         currentModalQueue = pushModal(currentModalQueue, 'CRITICAL_CONDITION_NOTICE')
         currentModalQueue = pushModal(currentModalQueue, 'SUDOKU_DEBUG')
         aiLogEntry = {
@@ -968,6 +1048,18 @@ export const applyExpertPhaseAdvance = (
           title: '💥 AI Co-Pilot: Catastrophic Crash!',
           description: `Sistem AI kolaps fatal akibat degradasi bobot model! Tugas "${curAiTask.name}" terhenti. Buka terminal Sudoku Debugging untuk memperbaiki bobot model.`,
           deltaStats: { stress: aDrift.stressDelta > 0 ? aDrift.stressDelta : undefined },
+        }
+      } else if (aDrift.issueType) {
+        nextCurrentAiIssue = aDrift.issueType
+        currentModalQueue = pushModal(currentModalQueue, 'SUDOKU_DEBUG')
+        aiLogEntry = {
+          id: `ai-turn-${Date.now()}`,
+          cycle: run.cycle,
+          phase: run.phase,
+          type: 'CARD',
+          title: '⚠️ AI Co-Pilot: Gangguan Diagnostik Terdeteksi!',
+          description: `Anomali pada sistem AI (${aDrift.issueType}). Progres AI terpengaruh. Buka terminal debug atau tunda perbaikan.`,
+          deltaStats: { stress: aDrift.stressDelta },
         }
       } else if (aDrift.outcome === 'HALLUCINATION') {
         aiLogEntry = {
@@ -1064,6 +1156,7 @@ export const applyExpertPhaseAdvance = (
     isTheCourt: nextIsTheCourt, courtVariant: nextCourtVariant, courtCards: nextCourtCards,
     aiLogEntry,
     courseUnderstanding: nextUnderstanding,
+    currentAiIssue: nextCurrentAiIssue,
   }
 }
 
@@ -1083,6 +1176,7 @@ export const createExpertActions = (set: ExpertStoreSet, get: ExpertStoreGet): E
   setAiSlotTask: (taskId) => { expertAssignRasheedSlot(set, get, 2, taskId) }, tickRasheedAiTurn: () => expertTickAiTurn(set, get),
   resolveSudokuSolution: (solved) => expertResolveSudoku(set, get, solved), resolveSudokuDebug: (solved) => expertResolveSudoku(set, get, solved),
   openSudokuDebug: () => expertOpenSudokuDebug(set, get), requestSudokuHintAction: () => expertRequestSudokuHint(set, get),
+  dismissSudokuDebug: () => expertDismissSudokuDebug(set, get),
   requestLecturerAssistanceAction: (taskId) => expertRequestLecturerAssistance(set, get, taskId), requestLecturerAssistance: (taskId) => expertRequestLecturerAssistance(set, get, taskId),
   applyStudioCharrette: () => expertApplyStudioCharrette(set, get), applyStudioHangover: () => expertApplyStudioHangover(set, get),
   synthesizeChapterReagents: (reagents) => expertSynthesizeReagents(set, get, reagents), synthesizePiaReaction: (reagents) => expertSynthesizeReagents(set, get, reagents),

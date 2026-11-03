@@ -213,7 +213,7 @@ export async function simulateTrioRun(
     const completedRegular = activeTasks.find((t) => t.scale !== 'Tugas Akhir' && t.progress >= t.targetProgress)
     if (completedRegular) {
       if (charId === 'CHR-08') {
-        const triage = getMahikaTaskTriageInfo(completedRegular, run.cycle, run.phase)
+        const triage = getMahikaTaskTriageInfo(completedRegular.remainingBabak, completedRegular.lifespanBabak || 28)
         if (triage.label === 'DARURAT') triageStats.urgent++
         else if (triage.label === 'KRITIS') triageStats.critical++
         else if (triage.label === 'WASPADA') triageStats.alert++
@@ -265,8 +265,8 @@ export async function simulateTrioRun(
       const validCandidates = activeTasks.filter((t) => expertCanPinTask(run, t.id))
       if (validCandidates.length > 0) {
         validCandidates.sort((a, b) => {
-          const tA = getMahikaTaskTriageInfo(a, run.cycle, run.phase)
-          const tB = getMahikaTaskTriageInfo(b, run.cycle, run.phase)
+          const tA = getMahikaTaskTriageInfo(a.remainingBabak, a.lifespanBabak || 28)
+          const tB = getMahikaTaskTriageInfo(b.remainingBabak, b.lifespanBabak || 28)
           const scoreMap: Record<string, number> = { DARURAT: 4, KRITIS: 3, WASPADA: 2, STABIL: 1 }
           const sA = scoreMap[tA.label] ?? 1
           const sB = scoreMap[tB.label] ?? 1

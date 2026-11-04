@@ -68,7 +68,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Memanfaatkan bot asisten AI otonom untuk mencicil dua tugas di meja secara bersamaan. Menyelesaikan teka-teki logika algoritma melipatgandakan kecepatan belajar dan progres pengerjaan robotika.',
     negativeTrait: 'Memacu daya komputasi berlebihan dapat memicu korsleting sirkuit: file tugas mengalami korupsi data dan kartu teknik berenergi berat terkunci sementara waktu.',
     description: 'Mahasiswa robotika jenius yang mendelegasikan cicilan tugas ke bot asisten AI otonom miliknya. Sangat efisien, namun rentan konslet jika sistem pendinginnya overheat.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-11',
@@ -85,7 +85,7 @@ export const EXPERT_CHARACTERS: CharacterData[] = [
     positiveTrait: 'Memiliki ketahanan mental sekuat baja. Semakin padat tumpukan tugas, semakin fokus dan tajam kemampuannya, meningkatkan efisiensi energi. Berdiam diri di studio setiap beberapa waktu sekali untuk menyelesaikan tugasnya yang menumpuk.',
     negativeTrait: 'Setiap tugas besar milik Nindya perlu melalui asistensi, membuatnya berdiri di antara keberhasilan dan kegagalan.',
     description: 'Calon arsitek tangguh dengan ketahanan kompresi tinggi. Semakin berat tumpukan tugas di mejanya, semakin solid performa belajarnya, asalkan struktur mentalnya tidak retak.',
-    isComingSoon: true,
+    isComingSoon: false,
   },
   {
     id: 'CHR-12',

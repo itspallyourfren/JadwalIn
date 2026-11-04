@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useRef } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
-  Sparkles, AlertCircle, CheckCircle2,
+  AlertCircle, CheckCircle2,
   RotateCcw, BookOpen, X, Check, Play,
 } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
@@ -156,7 +156,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
         className="relative h-[520px] w-full flex items-end justify-center select-none"
         onMouseLeave={() => setHoveredHandIndex(null)}
       >
-        {/* 1. COMPACT REACTION EFFECT BAR (Only appears above the 3 boxes when 3 cards are thrown) */}
+        {/* 1. COMPACT REACTION EFFECT BAR (Centered Title on Top, Left-Right Positive/Negative Below) */}
         <AnimatePresence>
           {activeReaction && (
             <motion.div
@@ -166,38 +166,28 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
               exit={{ opacity: 0, y: 12, scale: 0.95 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               style={{ bottom: 472 }}
-              className="pointer-events-auto absolute left-1/2 -translate-x-1/2 z-30 w-[820px] bg-[#FAF6EE]/95 border-3 border-[#362217] rounded-2xl shadow-2xl px-5 py-3 flex items-center gap-4"
+              className="pointer-events-auto absolute left-1/2 -translate-x-1/2 z-30 w-[668px] bg-[#FAF6EE]/95 border-3 border-[#362217] rounded-2xl shadow-2xl px-5 py-3.5 flex flex-col gap-2.5"
             >
-              {/* Erlenmeyer Icon + Reaction Title */}
-              <div className="flex items-center gap-3 shrink-0 pr-4 border-r-2 border-[#D4C3A3]">
-                <img
-                  src={PIA_LAB_ASSETS.apparatusErlenmeyer}
-                  alt="Reaksi"
-                  className="w-12 h-12 object-contain drop-shadow-sm"
-                />
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <Sparkles size={16} className="text-[#D97706] shrink-0" />
-                    <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
-                      {slots.map((s) => `[${s}]`).join(' + ')}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-black text-[#241711] tracking-tight leading-snug">
-                    {activeReaction.name}
-                  </h3>
-                </div>
+              {/* Top Row: Centered Reaction Title */}
+              <div className="flex flex-col items-center justify-center text-center border-b-2 border-[#D4C3A3] pb-2">
+                <span className="text-xs font-black uppercase tracking-widest text-[#B45309]">
+                  {slots.map((s) => `[${s}]`).join(' + ')}
+                </span>
+                <h3 className="text-xl font-black text-[#241711] tracking-tight leading-snug mt-0.5">
+                  {activeReaction.name}
+                </h3>
               </div>
 
-              {/* Compact Positive & Negative Effect Chips */}
-              <div className="flex-1 grid grid-cols-2 gap-2.5">
-                <div className="px-3 py-2 rounded-xl border-2 border-[#16A34A] bg-[#16A34A]/10 flex items-center gap-2">
+              {/* Bottom Row: Left Positive Effect | Right Negative Effect */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="px-3.5 py-2.5 rounded-xl border-2 border-[#16A34A] bg-[#16A34A]/10 flex items-center gap-2.5">
                   <CheckCircle2 size={18} className="text-[#16A34A] shrink-0" />
                   <p className="text-sm font-black text-[#14532D] leading-snug">
                     {activeReaction.positiveEffect}
                   </p>
                 </div>
 
-                <div className="px-3 py-2 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-center gap-2">
+                <div className="px-3.5 py-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-center gap-2.5">
                   <AlertCircle size={18} className="text-rose-600 shrink-0" />
                   <p className="text-sm font-black text-rose-900 leading-snug">
                     {activeReaction.negativeEffect}

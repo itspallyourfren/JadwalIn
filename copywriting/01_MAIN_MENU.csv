@@ -4,31 +4,18 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 ▶ Layar Utama Main Menu (PG-01),,,,,,,,
 1.0,Main Menu,MM-LOGO,Logo & Identitas Judul,Tengah atas layar utama,Jadwal-In!,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 2.0,Main Menu,MM-SUBTITLE,Tagline / Banner Semester,Pita bawah menu utama,"64 Babak, 16 Hari, 1 Semester!",,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-3.0,Main Menu,MM-BTN-01-TITLE,Tombol Utama (Run Baru),Tombol kartu binder terbesar [01],MULAI SEMESTER BARU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+3.0,Main Menu,MM-BTN-01-TITLE,Tombol Utama (Run Baru),Tombol kartu binder utama,MULAI SEMESTER BARU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 4.0,Main Menu,MM-BTN-01-SUB,Subtitle Tombol Run Baru,Di bawah judul tombol [01],Pilih Mahasiswa & Tempur di Meja Belajar,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-5.0,Main Menu,MM-BTN-01-BADGE,Badge Header Tombol [01],Badge kiri atas kartu [01],[01] UTAMA · Semester Baru,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-6.0,Main Menu,MM-BTN-01-STAMP,Stempel Fisik Tombol [01],Stempel cap miring kartu [01],KRS TERDAFTAR,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-7.0,Main Menu,MM-BTN-01-CTA,Teks Tombol Aksi Run Baru,Pill aksi kanan kartu [01],Mulai Sekarang,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-8.0,Main Menu,MM-BTN-RESUME-TITLE,Tombol Utama (Lanjut),Tombol kartu binder saat ada run aktif,LANJUTKAN RUN AKTIF,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-9.0,Main Menu,MM-BTN-RESUME-SUB,Subtitle Tombol Lanjut,Menampilkan posisi cycle & phase aktif,Semester Hari Ke-{cycle} · Babak {phase.toUpperCase()},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-10.0,Main Menu,MM-BTN-RESUME-STAMP,Stempel Fisik Tombol Lanjut,Stempel cap miring kartu [01],SESI AKTIF,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-11.0,Main Menu,MM-BTN-RESUME-CTA,Teks Tombol Aksi Lanjut,Pill aksi kanan kartu [01],Lanjutkan,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-12.0,Main Menu,MM-BTN-02-TITLE,Tombol Menu [02] Arsip,Grid menu baris 2 kiri,ARSIP PERMAINAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-13.0,Main Menu,MM-BTN-02-SUB,Subtitle Menu [02],Di bawah judul [02],Riwayat & Transkrip KHS,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-14.0,Main Menu,MM-BTN-02-BADGE,Badge Header Menu [02],Badge sudut kartu [02],[02] HISTORI,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-15.0,Main Menu,MM-BTN-02-STAMP,Stempel Menu [02],Stempel cap kartu [02],ARSIP,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-16.0,Main Menu,MM-BTN-03-TITLE,Tombol Menu [03] Galeri Kartu,Grid menu baris 2 kanan,GALERI KARTU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-17.0,Main Menu,MM-BTN-03-SUB,Subtitle Menu [03],Di bawah judul [03],Teknik, Istirahat, Event & Riset,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-18.0,Main Menu,MM-BTN-03-BADGE,Badge Header Menu [03],Badge sudut kartu [03],[03] KATALOG,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-19.0,Main Menu,MM-BTN-03-STAMP,Stempel Menu [03],Stempel cap kartu [03],KOLEKSI,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-20.0,Main Menu,MM-BTN-04-TITLE,Tombol Menu [04] Panduan,Grid menu baris 3 kiri,CARA BERMAIN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-21.0,Main Menu,MM-BTN-04-SUB,Subtitle Menu [04],Di bawah judul [04],Pedoman & Simulasi Praktik,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-22.0,Main Menu,MM-BTN-04-BADGE,Badge Header Menu [04],Badge sudut kartu [04],[04] PANDUAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-23.0,Main Menu,MM-BTN-04-TAPE,Washi Tape Menu [04],Aksesoris pita washi kartu [04],HANDBOOK,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-24.0,Main Menu,MM-BTN-04-STAMP,Stempel Menu [04],Stempel cap kartu [04],PANDUAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-25.0,Main Menu,MM-BTN-05-TITLE,Tombol Menu [05] Sistem,Grid menu baris 3 kanan,PENGATURAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-26.0,Main Menu,MM-BTN-05-SUB,Subtitle Menu [05],Di bawah judul [05],Audio & Suasana Belajar,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-27.0,Main Menu,MM-BTN-05-BADGE,Badge Header Menu [05],Badge sudut kartu [05],[05] SISTEM,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-28.0,Main Menu,MM-BTN-05-TAPE,Washi Tape Menu [05],Aksesoris pita washi kartu [05],AMBIENCE,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
-29.0,Main Menu,MM-BTN-05-STAMP,Stempel Menu [05],Stempel cap kartu [05],AUDIO,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-30.0,Main Menu,MM-ENDING-BADGE,Pojok Bawah Kanan Ending,Tombol ensiklopedia ending,Ending Terbuka: {unlockedCount} / 10,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+5.0,Main Menu,MM-BTN-01-CTA,Teks Tombol Aksi Run Baru,Pill aksi kanan kartu utama,Mulai Sekarang,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+6.0,Main Menu,MM-BTN-RESUME-TITLE,Tombol Utama (Lanjut),Tombol kartu binder saat ada run aktif,LANJUTKAN SEMESTER,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+7.0,Main Menu,MM-BTN-RESUME-SUB,Subtitle Tombol Lanjut,Menampilkan posisi cycle & phase aktif,Semester Hari Ke-{cycle} · Babak {phase.toUpperCase()},,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+8.0,Main Menu,MM-BTN-RESUME-CTA,Teks Tombol Aksi Lanjut,Pill aksi kanan kartu utama,Lanjutkan,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif
+9.0,Main Menu,MM-BTN-02-TITLE,Tombol Menu Histori,Grid menu baris 2 kiri,HISTORI PERMAINAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+10.0,Main Menu,MM-BTN-02-SUB,Subtitle Menu Histori,Di bawah judul histori,Riwayat & Transkrip KHS,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+11.0,Main Menu,MM-BTN-03-TITLE,Tombol Menu Galeri,Grid menu baris 2 kanan,GALERI PERMAINAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+12.0,Main Menu,MM-BTN-03-SUB,Subtitle Menu Galeri,Di bawah judul galeri,Teknik, Istirahat, dan Dilema,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+13.0,Main Menu,MM-BTN-04-TITLE,Tombol Menu Tutorial,Grid menu baris 3 kiri,TUTORIAL,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+14.0,Main Menu,MM-BTN-04-SUB,Subtitle Menu Tutorial,Di bawah judul tutorial,Pedoman & Simulasi Praktik,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+15.0,Main Menu,MM-BTN-05-TITLE,Tombol Menu Pengaturan,Grid menu baris 3 kanan,PENGATURAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+16.0,Main Menu,MM-BTN-05-SUB,Subtitle Menu Pengaturan,Di bawah judul pengaturan,Audio & Suasana Belajar,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+17.0,Main Menu,MM-ENDING-BADGE,Pojok Bawah Kanan Ending,Tombol ensiklopedia ending,Ending Terbuka: {unlockedCount} / 10,,Tetap (Sesuai Asli),Teks asli sudah natural & komunikatif

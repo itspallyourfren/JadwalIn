@@ -411,15 +411,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       style={isSelected ? { borderColor: theme.primary } : undefined}
                     >
                       <div className={`absolute inset-x-0 top-0 bottom-[62px] rounded-t-[13px] overflow-hidden transition-colors ${isSelected ? 'bg-white' : theme.photoBg}`} />
-                      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
-                        <span
-                          className={`text-xs font-black tracking-widest px-2 py-0.5 rounded border transition-colors ${
-                            isSelected ? 'text-white border-transparent' : 'text-[#5C3D28] bg-[#EADBCE] border-[#CBB59D]'
-                          }`}
-                          style={isSelected ? { backgroundColor: theme.primary } : undefined}
-                        >
-                          {c.id}
-                        </span>
+                      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-end pointer-events-none">
                         {isCardLocked ? (
                           <span className="text-[#7F1D1D] bg-[#FEE2E2] border border-[#FECACA] px-2 py-0.5 text-xs font-black tracking-wider uppercase rounded flex items-center gap-1">
                             <Lock size={11} />
@@ -502,7 +494,6 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 <Paperclip className="absolute -top-3.5 right-6 z-30" color={currentTheme.primary} />
                 <div className="border-b border-[#D4C3A3] pb-2 mb-2.5">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-black tracking-widest text-white px-2 py-0.5 rounded uppercase" style={{ backgroundColor: currentTheme.primary }}>{current.id}</span>
                     <span className="text-xs font-black text-[#8C6D53] tracking-widest uppercase">BERKAS TRAIT MAHASISWA</span>
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">

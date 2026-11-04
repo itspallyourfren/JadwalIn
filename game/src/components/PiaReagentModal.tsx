@@ -67,8 +67,6 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
   // Deterministic slight tilt per thrown card index (like CardFan pileTransforms)
   const slotTilts = useRef<number[]>([-3.5, 2.5, -2.0, 3.0, -2.5, 3.5, -3.0, 2.0, -2.5])
 
-  if (!isOpen) return null
-
   const slots: [ReagentType | null, ReagentType | null, ReagentType | null] = [
     selectedCardIndices[0] !== undefined ? HAND_REAGENT_POOL[selectedCardIndices[0]] : null,
     selectedCardIndices[1] !== undefined ? HAND_REAGENT_POOL[selectedCardIndices[1]] : null,
@@ -83,6 +81,8 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
       return null
     }
   }, [slots[0], slots[1], slots[2]])
+
+  if (!isOpen) return null
 
   const handleThrowOrReturnCard = (handIndex: number) => {
     if (isSynthesizing) return

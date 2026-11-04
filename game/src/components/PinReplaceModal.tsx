@@ -26,13 +26,14 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
   onSwapSlot,
   onCancel,
 }) => {
+  const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
+  const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
+
   if (!isOpen || !newTaskId) return null;
 
   const newTask = activeTasks.find((t) => t.id === newTaskId);
   if (!newTask) return null;
 
-  const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
-  const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
   const newTaskRemaining = getTaskEffectiveRemainingBabak(newTask, cycle, phase);
 
   const currentPinnedTasks = pinnedTaskIds.map((id) => activeTasks.find((t) => t.id === id) ?? null);

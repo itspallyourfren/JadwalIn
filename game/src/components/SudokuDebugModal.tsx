@@ -24,8 +24,6 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
   onClose,
   onResolve,
 }) => {
-  if (!isOpen) return null
-
   const isCatastrophic = (run.aiDriftRisk ?? 0) >= 100 || Boolean(run.isAiCatastrophicCrash)
 
   // 1. Dynamic Blank Count & Difficulty Tier from Drift Risk & Active Issues
@@ -80,6 +78,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
 
   // 4. Keyboard Navigation & Input
   useEffect(() => {
+    if (!isOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
         e.preventDefault()
@@ -104,7 +103,9 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [handleSetCellValue])
+  }, [isOpen, handleSetCellValue])
+
+  if (!isOpen) return null
 
   // 5. Debugger Hint Handler
   const handleRequestHint = () => {

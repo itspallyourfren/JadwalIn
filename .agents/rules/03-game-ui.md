@@ -31,13 +31,14 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - **Kartu Teknik Fisik Berilustrasi Utuh**: Menggunakan langsung gambar kartu asli dari `public/assets/cards/` tanpa frame HTML buatan, hover lift + tilt responsif, redup jika tidak dapat dimainkan.
 - **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
 
-## Design Tokens
-- Semua warna, font, radius, shadow didefinisikan di `src/index.css` (`@theme`).
-- Warna Kertas & Memo: `--color-paper-cream`, `--color-paper-warm`, `--color-paper-desk`, `--color-paper-line`.
-- Warna Kopi & Bumi: `--color-coffee-dark`, `--color-coffee-roast`, `--color-coffee-umber`, `--color-leather-cedar`, `--color-peanut-tan`.
-- Warna Teks: `--color-ink` (`#3D2614`), `--color-ink-muted` (`#7A583A`), `--color-ink-faint` (`#A38262`).
-- Warna Stat: `--color-energy` (`#5170FF`), `--color-joy` (`#F0E714`), `--color-stress` (`#FF3600`), `--color-understanding` (`#FF976A`), `--color-progress` (`#FF73FE`), `--color-stat-complete` (`#16A34A`), `--color-burden` (`#6B21A8`).
-- Rarity: `--color-rarity-sangat-rendah` … `--color-rarity-tinggi`.
+## Design Tokens & Palet Warna Hex
+- Token utama (warna, font, radius, shadow) didefinisikan di `src/index.css` (`@theme`).
+- Penggunaan class warna hex langsung di Tailwind (mis. `bg-[#FAF6EE]`, `border-[#D4C3A3]`, `text-[#3D2614]`) **diizinkan** selama konsisten dengan palet kertas hangat, kayu/kopi, dan tinta akademik resmi di bawah ini:
+  - Warna Kertas & Memo: `--color-paper-cream` (`#FAF6EE`), `--color-paper-warm` (`#F5EFE6`), `--color-paper-desk` (`#F4EBE1`), `--color-paper-line` (`#D4C3A3`, `#CBB59D`, `#EADBCE`).
+  - Warna Kopi & Bumi: `--color-coffee-dark` (`#241711`), `--color-coffee-roast` (`#3D2614`), `--color-coffee-umber` (`#5C3D24`), `--color-leather-cedar`, `--color-peanut-tan`.
+  - Warna Teks: `--color-ink` (`#3D2614`), `--color-ink-muted` (`#7A583A`), `--color-ink-faint` (`#A38262`).
+  - Warna Stat (Wajib Presisi): `--color-energy` (`#5170FF`), `--color-joy` (`#F0E714`), `--color-stress` (`#FF3600`), `--color-understanding` (`#FF976A`), `--color-progress` (`#FF73FE`), `--color-stat-complete` (`#16A34A`), `--color-burden` (`#6B21A8`).
+  - Rarity: `--color-rarity-sangat-rendah` … `--color-rarity-tinggi`.
 
 ## Motion (Framer Motion)
 - Preset animasi bersama didefinisikan sekali dan dipakai ulang.
@@ -72,6 +73,28 @@ Stage game terkunci pada resolusi kanonik **1920×1080 (16:9)** dan di-scale oto
 | **Nilai IPK Transkrip Akademik** | `text-6xl font-black` | 60px | ~40px | stempel besar di tengah kartu KHS |
 | **Tombol Aksi Utama (Eksekusi, Mulai)** | `text-lg font-black` | 18px | ~12px | `uppercase tracking-wide` |
 | **Master CTA Menu Utama** | `text-3xl font-black` | 30px | ~20px | tinggi tombol `h-[116px]` |
+
+### 3. Kebijakan Transisi Teks Mikro (Freeze Layout Lama + Larangan Total di Kode Baru)
+- **Komponen & Fitur Baru**: Dilarang keras memakai `text-[8px]`, `text-[9px]`, `text-[10px]`, atau `text-[11px]`. Seluruh komponen baru wajib mematuhi Matriks Ukuran Font Minimum di atas.
+- **File Lama yang Sudah Stabil**: Untuk komponen/modal lama yang masih memuat ukuran mikro namun sudah berjalan baik dan memiliki tata letak rapat yang presisi, **jangan mengubah ukuran font-nya secara sepihak** saat melakukan bugfix atau revisi lain agar layout tidak bergeser/pecah—hanya lakukan upscaling pada file lama tersebut jika diminta secara eksplisit oleh user.
+
+---
+
+## Hierarki Z-Index Kanonik & Stacking Context
+
+Gunakan rentang `z-index` standar berikut pada stage 16:9 agar tidak terjadi tumpang tindih atau *stacking context trap*:
+
+| Lapisan | Rentang Tailwind `z-*` | Contoh Komponen |
+|---|---|---|
+| **1. Background & Meja** | `z-0` s.d. `z-10` | `CrystalBackdrop`, ilustrasi meja belajar, watermark babak |
+| **2. Kartu Tangan & Inspector** | `z-10` s.d. `z-30` | `CardFan` (kartu normal `10+idx`, hover `30`), `CardInspectorPanel` (`z-30`) |
+| **3. HUD Utama & Papan Tugas** | `z-30` s.d. `z-40` | `GameplayTopBar`, `PinnedTasksDocket`, `GameplayBottomControls` |
+| **4. Drawer, Sidebar & VN Story** | `z-50` | `AcademicSidebar`, `StoryDialoguePlayer`, slide-in drawer |
+| **5. Modal In-Game & Pop-up** | `z-[100]` s.d. `z-[110]` | `GameplayModals`, `RestOutcomeModal`, `PauseMenu`, modal karakter Expert |
+| **6. Toast & Floating FX** | `z-[120]` | Notifikasi delta stat melayang, banner interlude |
+| **7. Tutorial & Spotlight Overlay** | `z-[100000]` ke atas | Driver.js overlay/popover, tombol `LEWATI TUTORIAL` |
+
+> **Peringatan Stacking Context**: Elemen induk yang memiliki properti CSS `transform` (termasuk animasi `<motion.div>`) atau `position: fixed/absolute` dengan `z-index` rendah akan mengurung `z-index` seluruh elemen anaknya. Jika anak di dalamnya disorot oleh Driver.js, pastikan event klik ditangani lewat *capturing listener* di `window` sesuai guardrail di bawah.
 
 ---
 

@@ -12,14 +12,14 @@ Sinonim dilarang: satu konsep = satu nama. (mis. jangan campur `understanding` /
 
 | Entitas (sheet) | Tipe TS | Format | Contoh |
 |---|---|---|---|
-| Karakter | `CharacterId` | `CHR-0n` (strip) | `CHR-01` … `CHR-06` |
-| Tugas_Karakter | `TaskId` | `TSK-cctt` (strip) | `TSK-0101` |
-| Teknik (kartu) | `TechniqueId` | `TEK_nn` (underscore) | `TEK_01` |
+| Karakter | `CharacterId` | `CHR-nn` (strip) | `CHR-01` … `CHR-12` (`CHR-01`–`06` Reguler, `CHR-07`–`12` Expert) |
+| Tugas_Karakter | `TaskId` | `TSK-cctt` (strip) | `TSK-0101` … `TSK-1208` |
+| Teknik (kartu) | `TechniqueId` | `TEK_nn` (underscore) | `TEK_01` … `TEK_39` |
 | Istirahat | `RestId` | `IST_nn` | `IST_01` … `IST_12` |
 | Aksi_Dasar | `ActionId` | `ACT_nn` | `ACT_01` Belajar, `ACT_02` Istirahat |
 | Event_Kampus | `EventId` | `EVT_nn` | `EVT_01` |
-| Ending | `EndingId` | `END_nn` | `END_01` … |
-| Arsitektur_Halaman_UI | — (dokumen) | `PG-nn` | `PG-03` |
+| Ending | `EndingId` | `END_nn` | `END_01` … `END_10` |
+| Arsitektur_Halaman_UI | — (dokumen) | `PG-nn` | `PG-01` … `PG-11` (+ `PG-02B`) |
 
 Mata kuliah tidak punya ID di sheet → `CourseName = string` (nama verbatim, mis. `'Komunikasi Massa'`).
 
@@ -114,7 +114,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 
@@ -124,6 +124,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 |---|---|
 | PG-01 | `MainMenuScreen.tsx` |
 | PG-02 | `CharacterSelectScreen.tsx` |
+| PG-02B | `CharacterBriefingScreen.tsx` |
 | PG-03 | `GameplayScreen.tsx` |
 | PG-04 | `AcademicSidebar.tsx` |
 | PG-05 | `CardDraftModal.tsx` |
@@ -134,8 +135,8 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 | PG-10 | `PauseMenu.tsx` |
 | PG-11 | `EndingScreen.tsx` |
 
-Komponen UI Reusable (`src/components/`):
-`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · tipe `GlassShape`
+Komponen UI & Modal Mekanik (`src/components/`):
+`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · `GameplayTopBar` · `GameplayBottomControls` · `PinnedTasksDocket` · `CardFan` · `CardInspectorPanel` · `GameplayModals` · `RestOutcomeModal` · `TutorialGuide` · `StoryDialoguePlayer` · `PiaReagentModal` · `CourtModal` · `SudokuDebugModal` · `LecturerAssistanceModal` · `CriticalConditionNoticeModal` · tipe `GlassShape`
 
 Konvensi: komponen `PascalCase.tsx`; engine `camelCase.ts`; store `useXxxStore.ts`; boolean diawali `is`/`has`/`can`; handler `onXxx` (props) / `handleXxx` (lokal).
 
@@ -146,7 +147,7 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
 - **Target Audiens Utama**: Mahasiswa dan pemuda usia **17–25 tahun** dalam konteks pelatihan/intervensi psikologi penanganan prokrastinasi akademik.
 - **Profil Karakteristik**: Mayoritas **bukan gamer (non-gamer)**, dengan proporsi signifikan perempuan yang tidak terbiasa dengan mekanik roguelike/deckbuilding.
 - **Hukum Penamaan Teks Pemain (In-Game Copywriting)**:
-  1. **Larangan Simbol Kode**: Dilarang keras menampilkan kode sistem internal (seperti `END_01`–`END_10`, `CHR-01`–`CHR-06`, `TSK-0101`, dll.) di teks UI pemain.
+  1. **Larangan Simbol Kode**: Dilarang keras menampilkan kode sistem internal (seperti `END_01`–`END_10`, `CHR-01`–`CHR-12`, `TSK-0101`, dll.) di teks UI pemain.
   2. **Larangan Kata "Ending" di Narasi**: Di dalam gameplay, dialog, epilog, kondisi, dan kartu, dilarang menyebut kata "Ending". Gunakan narasi peristiwa nyata ("Drop Out karena Burnout", "Patah Semangat", "Dikeluarkan karena Presensi", "Lulus Cum Laude").
   3. **Penamaan di Galeri Capaian (Ending Gallery)**: Hanya di layar Galeri / Ensiklopedia kata "Ending" diizinkan sebagai arsip pencapaian, dan **wajib** menggunakan format ramah awam: **`Ending 1`**, **`Ending 2`**, s.d. **`Ending 10`** (bukan `END_01`).
   4. **Pembersihan Jargon Teknis**:
@@ -162,5 +163,8 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
      - `Buff & Debuff` → `Kondisi Positif & Beban Pikiran`
      - `Tingkat Kartu (Tier)`: `Biasa` (Tinggi), `Langka` (Sedang), `Epik` (Rendah), `Paripurna` (Sangat Rendah / Eksklusif)
   5. **Tiga Stat Vitalitas Kanonik (Terkunci)**: `Energi`, `Joy`, dan `Stres` **TIDAK BOLEH DIGANTI**.
-  6. **Nama Karakter (Terkunci)**: `Raden`, `Nirmala`, `Celyn`, `Fabian`, `Divan`, `Sheva` **TIDAK BOLEH DIGANTI**.
+  6. **Nama 12 Karakter (Terkunci)**:
+     - **Reguler (`CHR-01`–`CHR-06`)**: `Raden`, `Nirmala`, `Celyn`, `Fabian`, `Divan`, `Sheva`
+     - **Expert (`CHR-07`–`CHR-12`)**: `Bhumi`, `Mahika`, `Rendra`, `Rasheed`, `Nindya`, `Pia`
+     - Seluruh nama di atas **TIDAK BOLEH DIGANTI**.
   7. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.

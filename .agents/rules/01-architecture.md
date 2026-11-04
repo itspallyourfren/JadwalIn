@@ -22,23 +22,25 @@ d:\JadwalIn\
       ├─ index.css           # Tailwind + @theme design tokens
       ├─ data/               # *.json hasil sync + types.ts + constants.ts
       ├─ engine/             # TS murni: formula, deck, rng, grade, ending
-      ├─ store/              # useGameStore.ts, useSettingsStore.ts
+      ├─ store/              # useGameStore.ts, useSettingsStore.ts (+ helper actions)
       ├─ screens/            # 1 file per halaman PG-xx
-      └─ components/         # UI game reusable (dipakai ≥ 2 screen)
+      ├─ components/         # UI game reusable & modal mekanik
+      └─ prototype/          # sandbox eksperimen (dikecualikan dari rule UI ketat & batas baris)
 ```
 
 Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
 
 ## Batas Ukuran & Prinsip YAGNI
-- File kode: **maksimal 750 baris** (termasuk import). Batasan ini **hanya berlaku untuk file codingan** (TypeScript/TSX/CSS). File data non-kode (JSON), file khusus copywriting/narasi teks, dan dokumentasi dikecualikan.
-- **Hindari Over-Splitting:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul (karena kompleksitas game berkembang dan membutuhkan baris lebih). Batas 750 baris adalah *hard ceiling*, bukan target yang harus dicapai.
-- Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 750 baris.
+- File kode: **maksimal 1.000 baris** (termasuk import). Batasan ini **hanya berlaku untuk file codingan** (TypeScript/TSX/CSS). File data non-kode (JSON), file khusus copywriting/narasi teks, dokumentasi, dan folder `src/prototype/` dikecualikan.
+- **Izin Kompleksitas Sistem (> 1.000 Baris):** Melewati 1.000 baris diizinkan atas persetujuan user apabila modul memang kompleks dan kohesif secara arsitektural (pengecualian resmi yang diizinkan saat ini: `src/store/expertActionsHelper.ts`).
+- **Hindari Over-Splitting & Anti-Gaming Batas Baris:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul. Sebaliknya, **dilarang keras** memadatkan import atau menumpuk banyak statement ke dalam satu baris semata-mata demi mengakali angka batas baris.
+- Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 1.000 baris.
 - Fungsi: tulis fungsi yang ramping, langsung menyelesaikan masalah (early return / guard clauses), tanpa membungkus logika standar platform.
-- **Verifikasi Skala Visual 16:9 & Laptop (~0.667x):** Seluruh komponen UI game wajib teruji pada stage kanonik 1920×1080 yang di-scale down ke layar laptop target (~0.667x). Bebas dari teks terpotong (overflow/clipping), teks mikro tak terbaca, dan tabrakan posisi antar komponen tetangga (zero collision).
+- **Verifikasi Skala Visual 16:9 & Laptop (~0.667x):** Seluruh komponen UI game wajib teruji pada stage kanonik 1920×1080 yang di-scale down ke layar laptop target (~0.667x). Bebas dari teks terpotong (overflow/clipping), teks mikro tak terbaca pada komponen baru, dan tabrakan posisi antar komponen tetangga (zero collision).
 
 ## Lapisan & Arah Dependensi
 `data` ← `engine` ← `store` ← `screens/components`. Tidak boleh terbalik.
-- `engine/`: tanpa React, tanpa Zustand, tanpa DOM, tanpa `Math.random()`. Input → output murni.
+- `engine/`: tanpa React, tanpa Zustand, tanpa DOM. Input → output murni. Seluruh perhitungan mekanik/outcome gameplay wajib menggunakan seeded RNG (`src/engine/rng.ts`); `Math.random()` hanya diizinkan untuk kebutuhan non-gameplay/kosmetik (ID unik log `act-...`, jitter visual kartu, pembangkitan seed awal, atau fallback parameter opsional saat tes terisolasi).
 - `store/`: memanggil engine, menyimpan state. Tidak ada formula inline di store.
 - `screens/components`: membaca store via selector, memanggil action store. **Dilarang** menghitung stat/formula.
 
@@ -50,29 +52,31 @@ Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `
 - Persist menyertakan `version`; ubah bentuk state → naikkan versi + `migrate`.
 
 ## TypeScript Pragmatis
-- `strict: true`. Pakai `type`, bukan `interface`. **Tanpa `enum`** → union literal + `as const`.
+- `strict: true`. Union dan domain data memakai `type`; kontrak `Props` komponen React boleh memakai `interface` atau `type` (serta `React.FC`). **Tanpa `enum`** → union literal + `as const`.
 - `any` hanya di batas parsing JSON di `scripts/`. Di `src/` dilarang.
 - Tanpa class, decorator, DI, generic berlapis, atau overload.
 - Named export saja. **Tanpa barrel file (`index.ts`)** dan tanpa default export (kecuali `App`).
 
 ## Dependency yang Diizinkan
-Runtime: `react`, `react-dom`, `zustand`, `framer-motion`, `tailwindcss` (+ plugin Vite resminya).
-Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest` (khusus `engine/`), `tsx` (menjalankan `scripts/`).
-**Dilarang** tanpa izin: router, UI kit (shadcn, MUI, Chakra, DaisyUI), icon pack, lodash, axios, react-query, immer, CSS-in-JS, i18n lib, animasi lain (GSAP, react-spring).
+Runtime: `react`, `react-dom`, `zustand`, `framer-motion`, `tailwindcss` (+ plugin Vite resminya), `lucide-react` (ikon UI), `driver.js` (spotlight tutorial interaktif), `uisfx` (efek suara mikro UI).
+Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest`, `tsx` (menjalankan `scripts/`).
+**Dilarang** tanpa izin: router, UI kit (shadcn, MUI, Chakra, DaisyUI), lodash, axios, react-query, immer, CSS-in-JS, i18n lib, animasi lain (GSAP, react-spring).
 
 ## Data Pipeline
 - `scripts/sync-sheet.ts` mengubah teks sheet menjadi tipe bersih saat sync (mis. `"Plus 10"` → `10`, `"Minus 4"` → `-4`).
 - `src/data/*.json` **tidak diedit manual** — selalu regenerate dari sheet.
 - Semua angka balancing ada di `src/data/constants.ts`. **Tanpa magic number** di engine/komponen.
 
-## Testing
+## Testing & Definition of Done
 - Setiap fungsi `engine/` yang memuat formula dari sheet wajib punya tes Vitest (`*.test.ts` di sebelahnya).
-- Tidak ada tes komponen/snapshot kecuali diminta.
+- Pengujian Vitest juga diizinkan pada `store/` (state machine, alur kuliah/bolos, tutorial, karakter expert) dan `components/` (tes render SSR `renderToString` & ketahanan modal).
+- **Definition of Done (DoD)**: Setiap perubahan wajib lulus `npm run build` (`tsc -b && vite build`) dan `npm test -- --run` tanpa error sebelum di-commit.
 
 ## Larangan Over-Engineering
 Tidak ada: event bus, plugin system, ECS, abstract base, generic "manager", config loader, feature flag, logger custom, error boundary berlapis, service worker, SSR, monorepo.
 
-## Git Branching & Remote Guardrails
+## Git Branching, Remote & Commit Hygiene Guardrails
 - **Branch `development` (Active Working Branch)**: Seluruh proses koding, refactor, dan penambahan fitur wajib berada di branch `development`. Setiap perubahan yang di-commit **wajib langsung di-push ke remote** (`git push origin development`) sebagai cadangan/backup otomatis.
 - **Branch `main` (Strictly Protected)**: **DILARANG KERAS** melakukan commit, merge, atau push ke branch `main` tanpa instruksi eksplisit dari pengguna (misal: "push ke main", "merge ke main", "deploy ke main").
+- **Kebersihan Commit (Atomic Staging)**: Saat melakukan commit, hanya stage file yang relevan dengan tugas aktif (`git add <file-spesifik>`). Dilarang menyapu bersih perubahan WIP dari fitur lain yang belum selesai ke dalam commit yang tidak berkaitan. Sebaliknya, setiap file aset baru (`.webp`, `.png`, audio) yang direferensikan di kode **wajib** ikut di-stage dan di-commit bersama kode pemanggilnya agar repositori tidak pernah mengalami broken asset (404).
 

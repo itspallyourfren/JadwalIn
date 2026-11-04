@@ -170,6 +170,38 @@ describe('expertStore — CHR-07 Bhumi (Adaptive Mind & Overwhelmed)', () => {
     expect(run.overwhelmedCyclesLeft).toBe(0)
     expect(run.isOverwhelmed).toBe(false)
   })
+
+  it('TC-STORE-BHUMI-07: Invariant Guard — Hand length NEVER exceeds 3 if TEK_36 is absent across draws, rerolls, and Seinfeld streak injections', () => {
+    useGameStore.getState().initRun('CHR-07', 42)
+    // Force a state with seinfeld streak active and mock 4 cards without TEK_36
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak', durationTurns: 3 }],
+        hand: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04'],
+        drawPile: ['TEK_05', 'TEK_06'],
+        discardPile: [],
+      } : null,
+    }))
+
+    // Reroll should strictly enforce max 3 cards when TEK_36 is not in hand
+    useGameStore.getState().rerollHandAction()
+    const afterReroll = useGameStore.getState().currentRun!
+    if (!afterReroll.hand.includes('TEK_36')) {
+      expect(afterReroll.hand.length).toBe(3)
+    } else {
+      expect(afterReroll.hand.length).toBe(4)
+    }
+
+    // Phase draw should also strictly trim to 3 if TEK_36 is not in hand
+    useGameStore.getState().drawPhaseHand()
+    const afterDraw = useGameStore.getState().currentRun!
+    if (!afterDraw.hand.includes('TEK_36')) {
+      expect(afterDraw.hand.length).toBe(3)
+    } else {
+      expect(afterDraw.hand.length).toBe(4)
+    }
+  })
 })
 
 describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () => {
@@ -331,6 +363,24 @@ describe('expertStore — CHR-08 Mahika (Quick Learner, Triage, Code Blue)', () 
     const run = useGameStore.getState().currentRun!
     expect(run.gameState).toBe('STATE_GAME_OVER')
     expect(run.finalEndingId).toBe('END_07')
+  })
+
+  it('TC-STORE-MAHIKA-09: Code Blue bad-luck protection — Revival TEK_37 is guaranteed to appear after at least 1 phase in Code Blue', () => {
+    useGameStore.getState().initRun('CHR-08', 42)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        isCodeBlue: true,
+        criticalStacks: 3,
+        codeBluePhasesCount: 1, // Already spent 1 phase in Code Blue without drawing Revival
+        stats: { energy: 1, joy: 1, stress: 10 },
+      } : null,
+    }))
+
+    useGameStore.getState().drawPhaseHand()
+    const run = useGameStore.getState().currentRun!
+    expect(run.hand).toEqual(['TEK_37'])
+    expect(run.hand.length).toBe(1)
   })
 })
 

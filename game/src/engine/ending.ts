@@ -4,7 +4,8 @@ import {
   APATHY_STREAK,
   BURNOUT_STREAK,
 } from '../data/constants'
-import type { ActiveRunState, EndingId } from '../data/types'
+import type { ActiveRunState, EndingId, RawTaskData } from '../data/types'
+import tugasJson from '../data/tugas_karakter.json'
 
 export const resolveEnding = (
   state: ActiveRunState,
@@ -52,8 +53,27 @@ export const resolveEnding = (
   // 3. KELULUSAN STANDAR (Prioritas 3 - TA 100% Selesai & IPK >= 2.00)
   const { joy, stress } = state.stats
 
-  // S: Mahakarya Paripurna
-  if (gpa >= 3.51 && joy >= 7 && stress <= 4) {
+  // Verifikasi Integritas Kurikulum Wajib untuk Capaian Ending 1 (Perfect Run)
+  // Syarat Mutlak S-Rank (Mahakarya Paripurna):
+  // 1. IPK >= 3.51
+  // 2. Joy >= 7
+  // 3. Stres <= 4
+  // 4. Seluruh tugas wajib (Pasti) karakter tuntas 100% tanpa ada yang Expired, Dropped, atau terlewat
+  const characterPastiTasks = (tugasJson as RawTaskData[]).filter(
+    (t) => t.characterId === state.characterId && t.probability.includes('Pasti')
+  )
+  const completedTaskIds = new Set(
+    state.activeTasks.filter((t) => t.status === 'COMPLETED').map((t) => t.id)
+  )
+  const hasDroppedOrExpired = state.activeTasks.some(
+    (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'
+  )
+  const allPastiCompleted =
+    !hasDroppedOrExpired &&
+    (characterPastiTasks.length === 0 || characterPastiTasks.every((pt) => completedTaskIds.has(pt.id)))
+
+  // S: Mahakarya Paripurna (Hanya jika seluruh tugas wajib kurikulum tuntas 100%)
+  if (gpa >= 3.51 && joy >= 7 && stress <= 4 && allPastiCompleted) {
     return 'END_01'
   }
 
@@ -62,7 +82,7 @@ export const resolveEnding = (
     return 'END_02'
   }
 
-  // A: Harmoni Kehidupan
+  // A: Harmoni Kehidupan (Termasuk jika IPK tinggi tapi ada tugas wajib yang terlewat)
   if (gpa >= 3.0 && joy >= 6 && stress <= 7) {
     return 'END_03'
   }

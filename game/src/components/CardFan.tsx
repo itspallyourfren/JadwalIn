@@ -17,6 +17,7 @@ export type CardFanProps = {
   hasActiveFinalProject?: boolean;
   allowedCardId?: TechniqueId | null;
   characterId?: string;
+  isCodeBlue?: boolean;
   onPlayCard: (id: TechniqueId, handIndex?: number) => void;
   onCancelCard: () => void;
   onHoverCard?: (id: TechniqueId | null, handIndex?: number | null) => void;
@@ -53,6 +54,7 @@ export const CardFan: React.FC<CardFanProps> = ({
   hasActiveFinalProject,
   allowedCardId,
   characterId,
+  isCodeBlue,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -124,6 +126,20 @@ export const CardFan: React.FC<CardFanProps> = ({
       {characterId === 'CHR-02' && currentPhase === 'Pagi' && hand.length <= 2 && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-100/95 border border-amber-300 text-amber-900 text-[10px] font-black tracking-wider uppercase pointer-events-none shadow-xs z-20 flex items-center gap-1.5">
           <span>🌙 Lesu Pagi: 2 Pilihan Kartu (Pasif Nirmala)</span>
+        </div>
+      )}
+      {characterId === 'CHR-08' && (isCodeBlue || hand.length === 0) && hand.length === 0 && (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center p-6 bg-[#FFF1F2] border-2 border-[#E11D48] rounded-2xl shadow-xl max-w-lg text-center z-20 pointer-events-none">
+          <div className="flex items-center gap-2 text-[#E11D48] font-black text-lg mb-1.5">
+            <span className="text-2xl animate-pulse">🚨</span>
+            <span>DARURAT CODE BLUE: MAHIKA KOLAPS</span>
+          </div>
+          <p className="text-[#881337] text-sm font-semibold leading-relaxed mb-3">
+            Kelelahan klinis ekstrem membuat Mahika tidak dapat mengerjakan tugas akademik saat ini.
+          </p>
+          <div className="bg-white/90 rounded-xl px-4 py-2 border border-[#FECDD3] text-xs text-[#9F1239] font-black tracking-wide">
+            Ambil <span className="underline decoration-2">Istirahat Sejenak</span> di bawah untuk menstabilkan kondisi fisik dan menunggu kartu <strong>Revival</strong>!
+          </div>
         </div>
       )}
       {hand.map((cardId, handIndex) => {

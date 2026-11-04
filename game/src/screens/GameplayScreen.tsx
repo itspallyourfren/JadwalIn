@@ -570,7 +570,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             <CardFan
               hand={run.hand} selectedCardId={selectedCardId} hoveredCardId={hoveredCardId}
               selectedCardIndex={selectedCardIndex} hoveredCardIndex={hoveredCardIndex}
-              currentEnergy={run.stats.energy} currentPhase={run.phase} characterId={run.characterId}
+              currentEnergy={run.stats.energy} currentPhase={run.phase} characterId={run.characterId} isCodeBlue={run.isCodeBlue}
               allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
               hasActiveFinalProject={run.activeTasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')}
               onPlayCard={handleCardPlayInitiate} onCancelCard={handleCancelCard}

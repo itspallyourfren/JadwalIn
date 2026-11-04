@@ -2,6 +2,7 @@
 import {
   BHUMI_ADAPT_DRAW_CHANCE,
   BHUMI_OVERWHELMED_DURATION_CYCLES,
+  HAND_SIZE,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
   RENDRA_DEVIL_REAL_CHANCE,
@@ -170,7 +171,8 @@ export const expertModifyDrawnHand = (
   let disguise: ModifiedDrawnHandResult['disguise'] = null
 
   if (run.characterId === 'CHR-08' && run.isCodeBlue) {
-    nextHand = rollRevivalDraw(rng) ? ['TEK_37'] : []
+    const isGuaranteedRevival = (run.codeBluePhasesCount ?? 0) >= 1
+    nextHand = (isGuaranteedRevival || rollRevivalDraw(rng)) ? ['TEK_37'] : []
   }
   if (
     run.characterId === 'CHR-07' &&
@@ -181,6 +183,9 @@ export const expertModifyDrawnHand = (
     !isReroll
   ) {
     if (rng() < BHUMI_ADAPT_DRAW_CHANCE) {
+      if (nextHand.length > HAND_SIZE) {
+        nextHand = nextHand.slice(0, HAND_SIZE)
+      }
       nextHand = [...nextHand, 'TEK_36']
     }
   }

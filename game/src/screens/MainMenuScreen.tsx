@@ -54,6 +54,7 @@ interface MenuActionButtonProps {
   title: string;
   subtitle: string;
   icon: React.ReactNode;
+  iconContainerStyle?: string;
   cardBg?: string;
   hoverBorder?: string;
   accessory?: 'paperclip' | 'ribbon';
@@ -64,6 +65,7 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
   title,
   subtitle,
   icon,
+  iconContainerStyle = 'bg-[#EADBCE]/70 border-[#CBB59D]',
   cardBg = 'bg-[#FAF6EE]',
   hoverBorder = 'hover:border-[#8C6D53]',
   accessory,
@@ -76,16 +78,20 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
     <button
       type="button"
       onClick={() => { soundManager.playSfx('click'); onClick(); }}
-      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-stretch gap-3.5`}
+      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4.5 px-5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-center gap-3.5`}
     >
       <BinderPunchHoles count={3} />
-      <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
-        <div className="flex items-center justify-end">
-          <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">{icon}</div>
+      <div className="flex-1 flex items-center justify-between min-w-0 pr-1">
+        <div className="min-w-0 pr-3">
+          <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
+            {title}
+          </h4>
+          <p className="text-sm font-bold text-[#6F5643] mt-1.5 truncate">
+            {subtitle}
+          </p>
         </div>
-        <div>
-          <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">{title}</h4>
-          <p className="text-sm font-bold text-[#6F5643] mt-1 truncate">{subtitle}</p>
+        <div className={`shrink-0 w-12 h-12 rounded-xl border flex items-center justify-center transition-transform group-hover:scale-110 duration-150 shadow-2xs ${iconContainerStyle}`}>
+          {icon}
         </div>
       </div>
     </button>
@@ -517,7 +523,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <MenuActionButton
               title="HISTORI PERMAINAN"
               subtitle="Riwayat & Transkrip KHS"
-              icon={<BookMarked size={22} className="text-[#5C3D28]" />}
+              icon={<BookMarked size={24} className="text-[#5C3D28]" />}
+              iconContainerStyle="bg-[#EADBCE]/70 border-[#CBB59D]"
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#5C3D28]"
               accessory="paperclip"
@@ -527,7 +534,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <MenuActionButton
               title="GALERI PERMAINAN"
               subtitle="Teknik, Istirahat, dan Dilema"
-              icon={<Layers size={22} className="text-[#8B5235]" />}
+              icon={<Layers size={24} className="text-[#8B5235]" />}
+              iconContainerStyle="bg-[#EADBCE]/70 border-[#CBB59D]"
               cardBg="bg-[#F5EFE6]"
               hoverBorder="hover:border-[#8B5235]"
               accessory="ribbon"
@@ -543,7 +551,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <MenuActionButton
               title="TUTORIAL"
               subtitle="Pedoman & Simulasi Praktik"
-              icon={<HelpCircle size={22} className="text-[#2D6A4F]" />}
+              icon={<HelpCircle size={24} className="text-[#2D6A4F]" />}
+              iconContainerStyle="bg-[#E8F5E9] border-[#C8E6C9]"
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#2D6A4F]"
               onClick={() => setShowGuideChoice(true)}
@@ -552,7 +561,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <MenuActionButton
               title="PENGATURAN"
               subtitle="Audio & Suasana Belajar"
-              icon={<Settings size={22} className="text-[#6B21A8]" />}
+              icon={<Settings size={24} className="text-[#6B21A8]" />}
+              iconContainerStyle="bg-[#F3E8FF] border-[#E9D5FF]"
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#6B21A8]"
               onClick={() => setShowSettings(true)}

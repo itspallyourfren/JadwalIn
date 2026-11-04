@@ -43,15 +43,15 @@ DIVAN_DIALOGUES = [
      "Teks_Dialog": "Amor fati... Keren banget istilah lu, Van. Beneran langsung nurunin detak jantung gue yang overthinking.",
      "Catatan_Konteks": "Raden tersenyum merasakan kelegaan."},
 
-    # STR_PRO_05_B: Divan membaca buku linguistik di bawah pohon rindang
+    # STR_PRO_05_B: Divan membaca buku linguistik disapa Rasheed
     {"Story_Id": "STR_PRO_05_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-05", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 1,
-     "Nama_Pembicara": "Budi (Teman)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Panik",
-     "Teks_Dialog": "Bisa-bisanya lu malah asyik me-time baca novel klasik, Van! Besok lusa kelompok kita giliran microteaching loh!",
-     "Catatan_Konteks": "Teman sekelas panik melihat ketenangan Divan."},
+     "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
+     "Teks_Dialog": "Bang Van! Lihat, Rascal sekarang udah bisa bawa buku catatan tanpa jatuh! Semua berkat saran Abang soal distribusi beban kemarin!",
+     "Catatan_Konteks": "Rasheed memamerkan progres robotik anjingnya dengan bangga."},
     {"Story_Id": "STR_PRO_05_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-05", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Tenang saja, Budi... Memahami psikologi siswa justru berawal dari menyelami karakter manusia di dalam literatur. Rencana pembelajarannya sudah tersusun rapi.",
-     "Catatan_Konteks": "Divan menjelaskan perspektif mendalam pembelajar reflektif."},
+     "Teks_Dialog": "Luar biasa, Sheed... Perceptio est principium sapientiae. Belajar dari hal kecil adalah awal dari pemahaman besar. Teruslah bereksperimen.",
+     "Catatan_Konteks": "Divan tersenyum lembut mengutip pepatah Latin dan memberi apresiasi hangat."},
 
     # =========================================================================
     # CHAPTER 1 TRANSITION (Hari ke-4 -> Hari ke-5)

@@ -22,11 +22,11 @@ DIVAN_DIALOGUES = [
      "Catatan_Konteks": "Divan bergumam pelan menyisipkan kutipan Latin tentang ketenangan."},
     {"Story_Id": "STR_PRO_05_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-05", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Cemas",
-     "Teks_Dialog": "Bang Divan! Maaf mengganggu... Rangkaian servo lengan Rascal mendadak korslet lagi. Rasheed bingung harus mulai solder dari jalur mana...",
+     "Teks_Dialog": "Bang Van! Maaf mengganggu... Rangkaian servo lengan Rascal mendadak korslet lagi. Rasheed bingung harus mulai solder dari jalur mana...",
      "Catatan_Konteks": "Rasheed menghampiri Divan dengan cemas mencari bimbingan kakak."},
     {"Story_Id": "STR_PRO_05_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-05", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Tarik napas pelan-pelan, Rasheed... Festina lente, bergeraklah perlahan tapi pasti. Duduk di sini, minum teh hangat ini dulu, nanti kita periksa jalurnya bersama.",
+     "Teks_Dialog": "Tarik napas pelan-pelan, Sheed... Festina lente, bergeraklah perlahan tapi pasti. Duduk di sini, minum teh hangat ini dulu, nanti kita periksa jalurnya bersama.",
      "Catatan_Konteks": "Divan menenangkan Rasheed dengan tutur kata pelan dan kehangatan mengayomi."},
 
     # STR_PRO_05_A: Divan berbincang tenang dengan Raden di perpustakaan
@@ -188,11 +188,11 @@ DIVAN_DIALOGUES = [
     # STR_END_03_EPI_CHR05: END_03 Lulus & Diterima Mengajar bersama Rasheed
     {"Story_Id": "STR_END_03_EPI_CHR05_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_03", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Bangga",
-     "Teks_Dialog": "Bang Divan! Lihat, robot Rascal bawa buket bunga buat Bang Divan! Selamat atas kelulusannya, Bang! Rasheed bangga banget punya mentor kayak Abang!",
+     "Teks_Dialog": "Bang Van! Lihat, robot Rascal bawa buket bunga buat Bang Van! Selamat atas kelulusannya, Bang! Rasheed bangga banget punya mentor kayak Abang!",
      "Catatan_Konteks": "Rasheed membawa robot Rascal memberi selamat wisuda kepada Divan."},
     {"Story_Id": "STR_END_03_EPI_CHR05_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_03", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Terima kasih banyak, Rasheed... Dan terima kasih juga, Rascal kecil. Melihat kalian tumbuh cerdas adalah kebahagiaan terbesar bagiku.",
+     "Teks_Dialog": "Terima kasih banyak, Sheed... Dan terima kasih juga, Rascal kecil. Melihat kalian tumbuh cerdas adalah kebahagiaan terbesar bagiku.",
      "Catatan_Konteks": "Divan tersenyum haru mengusap pundak Rasheed dan kepala robot Rascal."},
     {"Story_Id": "STR_END_03_EPI_CHR05_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_03", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Kepala Sekolah", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
@@ -212,11 +212,11 @@ DIVAN_DIALOGUES = [
     # STR_EPI_K1_CHR05_B: END_02 Lulus Memuaskan bersama Raden
     {"Story_Id": "STR_EPI_K1_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_02", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Selamat, Divan! Obrolan tenang bareng lu di taman selalu jadi obat mujarab buat overthinking gue. Sekarang lu beneran jadi pendidik hebat!",
+     "Teks_Dialog": "Selamat, Van! Obrolan tenang bareng lu di taman selalu jadi obat mujarab buat overthinking gue. Sekarang lu beneran jadi pendidik hebat!",
      "Catatan_Konteks": "Raden memberi selamat dengan pelukan hangat sahabat."},
     {"Story_Id": "STR_EPI_K1_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_02", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Terima kasih banyak, Raden. Semangatmu sebagai anak sulung yang mengayomi selalu menjadi inspirasi kepemimpinan yang berharga bagiku.",
+     "Teks_Dialog": "Terima kasih banyak, Den. Semangatmu sebagai anak sulung yang mengayomi selalu menjadi inspirasi kepemimpinan yang berharga bagiku.",
      "Catatan_Konteks": "Divan membalas dengan respek tulus."},
 
     # STR_EPI_K2_CHR05_A: END_04 Lulus Bersyarat bersama Dosen
@@ -232,11 +232,11 @@ DIVAN_DIALOGUES = [
     # STR_EPI_K2_CHR05_B: END_05 Mengulang Semester bersama Rasheed
     {"Story_Id": "STR_EPI_K2_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
-     "Teks_Dialog": "Bang Divan, jangan sedih ya... Abang yang selalu ajarin Rasheed kalau kegagalan kecil adalah langkah awal menuju algoritma yang sempurna.",
+     "Teks_Dialog": "Bang Van, jangan sedih ya... Abang yang selalu ajarin Rasheed kalau kegagalan kecil adalah langkah awal menuju algoritma yang sempurna.",
      "Catatan_Konteks": "Rasheed menghibur Divan."},
     {"Story_Id": "STR_EPI_K2_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Kamu benar, Rasheed... Festina lente. Kita akan kembali belajar bersama semester depan dengan pemahaman yang lebih kaya.",
+     "Teks_Dialog": "Kamu benar, Sheed... Festina lente. Kita akan kembali belajar bersama semester depan dengan pemahaman yang lebih kaya.",
      "Catatan_Konteks": "Divan tersenyum bijak menerima proses."},
 
     # STR_END_09_EPI_CHR05: END_09 Dikeluarkan karena Presensi bersama Budi
@@ -286,10 +286,10 @@ DIVAN_DIALOGUES = [
     # STR_EPI_K4_CHR05_B: END_10 Semester Gantung bersama Rasheed
     {"Story_Id": "STR_EPI_K4_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Bang Divan, semester depan Rasheed siap bantu ketik data penelitian Abang sampai beres! Kita lulus bareng ya, Bang!",
+     "Teks_Dialog": "Bang Van, semester depan Rasheed siap bantu ketik data penelitian Abang sampai beres! Kita lulus bareng ya, Bang!",
      "Catatan_Konteks": "Rasheed memberi semangat penuh kesetiaan."},
     {"Story_Id": "STR_EPI_K4_CHR05_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-05", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Terima kasih banyak, Rasheed... Memiliki sahabat sepertimu adalah hadiah terindah. Mari kita selesaikan semester depan bersama.",
+     "Teks_Dialog": "Terima kasih banyak, Sheed... Memiliki sahabat sepertimu adalah hadiah terindah. Mari kita selesaikan semester depan bersama.",
      "Catatan_Konteks": "Divan tersenyum hangat membalas kebaikan Rasheed."},
 ]

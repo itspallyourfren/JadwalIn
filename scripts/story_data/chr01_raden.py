@@ -21,7 +21,7 @@ RADEN_DIALOGUES = [
      "Catatan_Konteks": "Raden menyapa adik pertamanya dengan nada suara penuh kehangatan anak sulung."},
     {"Story_Id": "STR_PRO_01_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-01", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rangga (Adik)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Udah nyampe, Mas! Makasih banyak ya. Mas Raden semangat kuliahnya! Rangga mau buktiin kalau Rangga bisa sekeren Mas Raden!",
+     "Teks_Dialog": "Udah nyampe, Mas! Makasih banyak ya. Mas Den semangat kuliahnya! Rangga mau buktiin kalau Rangga bisa sekeren Mas Den!",
      "Catatan_Konteks": "Rangga mengungkapkan kekagumannya pada Raden sebagai sosok role model."},
     {"Story_Id": "STR_PRO_01_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-01", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
@@ -104,7 +104,7 @@ RADEN_DIALOGUES = [
      "Catatan_Konteks": "Evaluasi kondisi stabil Raden."},
     {"Story_Id": "STR_CH1_01_STABIL_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-01", "Chapter": "1", "Kondisi_Pemicu": "Stabil", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Sejauh ini ritmenya pas. Masih bisa seimbang antara kuliah, ngobrol bareng Divan, dan mantau adik-adik di rumah.",
+     "Teks_Dialog": "Sejauh ini ritmenya pas. Masih bisa seimbang antara kuliah, ngobrol bareng Van, dan mantau adik-adik di rumah.",
      "Catatan_Konteks": "Refleksi stabil Raden menjaga keseimbangan hidup."},
 
     # =========================================================================
@@ -147,7 +147,7 @@ RADEN_DIALOGUES = [
      "Catatan_Konteks": "Kondisi stabil Raden di chapter 2."},
     {"Story_Id": "STR_CH2_01_STABIL_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-01", "Chapter": "2", "Kondisi_Pemicu": "Stabil", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Rencana belajar berjalan sesuai jalur. Diskusiku sama Divan dan Bhumi kemarin beneran bantu ngurangin overthinking.",
+     "Teks_Dialog": "Rencana belajar berjalan sesuai jalur. Diskusiku sama Van dan Imub kemarin beneran bantu ngurangin overthinking.",
      "Catatan_Konteks": "Raden mengapresiasi dukungan teman-teman dekatnya."},
 
     # =========================================================================
@@ -160,7 +160,7 @@ RADEN_DIALOGUES = [
      "Catatan_Konteks": "Raden memasuki fase klimaks dengan keyakinan tinggi."},
     {"Story_Id": "STR_CH3_01_PROD_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-01", "Chapter": "3", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Tinggal selangkah lagi menuju garis akhir. Rangga, adik-adikku... Mas Raden bakal bawa pulang kabar terbaik buat kalian!",
+     "Teks_Dialog": "Tinggal selangkah lagi menuju garis akhir. Rangga, adik-adikku... Mas Den bakal bawa pulang kabar terbaik buat kalian!",
      "Catatan_Konteks": "Dedikasi Raden untuk membanggakan adik-adiknya."},
 
     # STR_CH3_01_KEWAL: Tekanan fase akhir yang mendera
@@ -199,7 +199,7 @@ RADEN_DIALOGUES = [
     # STR_END_01_EPI_CHR01: Kelulusan Cum Laude bersama Rangga, Ibu, Ayah
     {"Story_Id": "STR_END_01_EPI_CHR01_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rangga (Adik)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Mas Raden! Lihat, selempang wisudanya keren banget! Rangga bangga banget punya kakak kayak Mas Raden!",
+     "Teks_Dialog": "Mas Den! Lihat, selempang wisudanya keren banget! Rangga bangga banget punya kakak kayak Mas Den!",
      "Catatan_Konteks": "Rangga memeluk Raden dengan bangga di pelataran rektorat."},
     {"Story_Id": "STR_END_01_EPI_CHR01_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -253,7 +253,7 @@ RADEN_DIALOGUES = [
     # STR_END_07_EPI_CHR01: END_07 Putus Studi karena Burnout
     {"Story_Id": "STR_END_07_EPI_CHR01_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rangga (Adik)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Panik",
-     "Teks_Dialog": "Mas Raden! Kenapa Mas nggak pernah bilang kalau Mas capek banget? Mas nggak perlu selalu kelihatan kuat demi Rangga...",
+     "Teks_Dialog": "Mas Den! Kenapa Mas nggak pernah bilang kalau Mas capek banget? Mas nggak perlu selalu kelihatan kuat demi Rangga...",
      "Catatan_Konteks": "Rangga menangis di kamar kosan Raden saat Raden tumbang."},
     {"Story_Id": "STR_END_07_EPI_CHR01_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Lelah",
@@ -261,7 +261,7 @@ RADEN_DIALOGUES = [
      "Catatan_Konteks": "Raden menunduk sedih atas kelelahan mentalnya."},
     {"Story_Id": "STR_END_07_EPI_CHR01_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rangga (Adik)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Enggak, Mas. Mas Raden tetap pahlawan Rangga. Sekarang Mas istirahat dulu ya, kita mulai lagi sama-sama pelan-pelan.",
+     "Teks_Dialog": "Enggak, Mas. Mas Den tetap pahlawan Rangga. Sekarang Mas istirahat dulu ya, kita mulai lagi sama-sama pelan-pelan.",
      "Catatan_Konteks": "Rangga menggenggam tangan Raden memberikan penghiburan tulus."},
 
     # STR_EPI_K3_CHR01_A: END_07 variasi bersama Ibu
@@ -297,7 +297,7 @@ RADEN_DIALOGUES = [
     # STR_EPI_K4_CHR01_B: END_10 Semester Gantung bersama Rangga
     {"Story_Id": "STR_EPI_K4_CHR01_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rangga (Adik)", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Mas Raden masih ada sisa skripsi kan? Tenang aja Mas, Rangga bakal bantu beresin kamar kosan biar Mas bisa nulis lebih fokus!",
+     "Teks_Dialog": "Mas Den masih ada sisa skripsi kan? Tenang aja Mas, Rangga bakal bantu beresin kamar kosan biar Mas bisa nulis lebih fokus!",
      "Catatan_Konteks": "Dukungan penuh kasih Rangga untuk kakaknya."},
     {"Story_Id": "STR_EPI_K4_CHR01_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-01", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Raden", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",

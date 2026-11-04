@@ -22,25 +22,25 @@ NIRMALA_DIALOGUES = [
      "Catatan_Konteks": "Nirmala membaca sebaris bait puisi tentang kekagumannya pada sang kakak."},
     {"Story_Id": "STR_PRO_02_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Nirmala Sayang! Astaga, pagi-pagi udah aesthetic banget sih duduk di sini! Nih gue bawain boba brown sugar kesukaan lu, biar inspirasi nulisnya makin lancar!",
+     "Teks_Dialog": "Nir Sayang! Astaga, pagi-pagi udah aesthetic banget sih duduk di sini! Nih gue bawain boba brown sugar kesukaan lu, biar inspirasi nulisnya makin lancar!",
      "Catatan_Konteks": "Celyn menyapa heboh dan ceria memecah kesendirian Nirmala."},
     {"Story_Id": "STR_PRO_02_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Terima kasih banyak, Celyn... Kehadiranmu selalu berhasil memberi warna cerah di duniaku yang sering sunyi. Mari duduk bersama.",
+     "Teks_Dialog": "Terima kasih banyak, Cel... Kehadiranmu selalu berhasil memberi warna cerah di duniaku yang sering sunyi. Mari duduk bersama.",
      "Catatan_Konteks": "Nirmala menjawab dengan tutur kata sangat sopan dan hangat."},
 
     # STR_PRO_02_A: Nirmala berdiskusi santun dengan Mahika di kantin sehat
     {"Story_Id": "STR_PRO_02_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Selamat pagi, Mahika... Senang sekali bisa bertemu denganmu sebelum perkuliahan dimulai. Kamu terlihat sangat rapi dan siap hari ini.",
+     "Teks_Dialog": "Selamat pagi, Ka... Senang sekali bisa bertemu denganmu sebelum perkuliahan dimulai. Kamu terlihat sangat rapi dan siap hari ini.",
      "Catatan_Konteks": "Nirmala menyapa Mahika dengan santun."},
     {"Story_Id": "STR_PRO_02_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
-     "Teks_Dialog": "Pagi, Nirmala. Terima kasih ya. Caramu bertutur kata selalu bikin hati terasa tenang... Kamu semalam begadang menulis esai lagi ya?",
+     "Teks_Dialog": "Pagi, Nir. Terima kasih ya. Caramu bertutur kata selalu bikin hati terasa tenang... Kamu semalam begadang menulis esai lagi ya?",
      "Catatan_Konteks": "Mahika menanyakan kebiasaan nocturnal muse Nirmala."},
     {"Story_Id": "STR_PRO_02_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Iya, Mahika... Jika pagi kepalaku masih sedikit berkabut. Namun begitu malam tiba dan suasana kamar kos hening, jemariku seperti menemukan iramanya sendiri.",
+     "Teks_Dialog": "Iya, Ka... Jika pagi kepalaku masih sedikit berkabut. Namun begitu malam tiba dan suasana kamar kos hening, jemariku seperti menemukan iramanya sendiri.",
      "Catatan_Konteks": "Nirmala menjelaskan ritme produktivitas malam harinya dengan santun."},
 
     # STR_PRO_02_B: Celyn dan Nirmala di perpustakaan
@@ -50,7 +50,7 @@ NIRMALA_DIALOGUES = [
      "Catatan_Konteks": "Celyn penasaran dengan tokoh di balik esai Nirmala."},
     {"Story_Id": "STR_PRO_02_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Iya, Celyn... Tulisan itu terinspirasi dari Kakakku. Kami sudah jarang sekali bertatap muka sejak beliau tinggal sendiri, jadi aku menuangkan rindu dan kekagumanku lewat aksara.",
+     "Teks_Dialog": "Iya, Cel... Tulisan itu terinspirasi dari Kakakku. Kami sudah jarang sekali bertatap muka sejak beliau tinggal sendiri, jadi aku menuangkan rindu dan kekagumanku lewat aksara.",
      "Catatan_Konteks": "Nirmala tersenyum lembut menceritakan sosok kakaknya."},
     {"Story_Id": "STR_PRO_02_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
@@ -81,7 +81,7 @@ NIRMALA_DIALOGUES = [
      "Catatan_Konteks": "Keluhan lembut Nirmala saat kelelahan."},
     {"Story_Id": "STR_CH1_02_KEWAL_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-02", "Chapter": "1", "Kondisi_Pemicu": "Kewalahan", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
-     "Teks_Dialog": "Nirmala, minumlah air hangat ini dulu. Istirahatlah sejenak di selasar perpustakaan, jangan memaksakan tubuhmu melampaui batas.",
+     "Teks_Dialog": "Nir, minumlah air hangat ini dulu. Istirahatlah sejenak di selasar perpustakaan, jangan memaksakan tubuhmu melampaui batas.",
      "Catatan_Konteks": "Mahika memberikan perhatian hangat."},
 
     # STR_CH1_02_SANTAI: Menikmati secangkir teh dan buku cerpen
@@ -220,7 +220,7 @@ NIRMALA_DIALOGUES = [
     # STR_EPI_K1_CHR02_B: END_02 bersama Celyn dan Mahika
     {"Story_Id": "STR_EPI_K1_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_02", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Nirmala Sayang! Sumpah lu cantik dan anggun banget pakai toga gini! Kita bertiga harus foto bareng sekarang juga, no excuse!",
+     "Teks_Dialog": "Nir Sayang! Sumpah lu cantik dan anggun banget pakai toga gini! Kita bertiga harus foto bareng sekarang juga, no excuse!",
      "Catatan_Konteks": "Celyn merangkul Nirmala mengajak foto selebrasi wisuda."},
     {"Story_Id": "STR_EPI_K1_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_02", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -240,7 +240,7 @@ NIRMALA_DIALOGUES = [
     # STR_EPI_K2_CHR02_B: END_05 Mengulang Semester bersama Mahika
     {"Story_Id": "STR_EPI_K2_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
-     "Teks_Dialog": "Nirmala, jangan berkecil hati ya. Mengulang satu mata kuliah teori bukan berarti karyamu tidak bermakna. Aku akan selalu menemanimu belajar.",
+     "Teks_Dialog": "Nir, jangan berkecil hati ya. Mengulang satu mata kuliah teori bukan berarti karyamu tidak bermakna. Aku akan selalu menemanimu belajar.",
      "Catatan_Konteks": "Mahika menguatkan Nirmala di selasar perpus."},
     {"Story_Id": "STR_EPI_K2_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -274,7 +274,7 @@ NIRMALA_DIALOGUES = [
     # STR_EPI_K3_CHR02_B: END_09 Dikeluarkan karena Presensi bersama Mahika
     {"Story_Id": "STR_EPI_K3_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_09", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Cemas",
-     "Teks_Dialog": "Nirmala, seandainya kamu memberitahuku kalau kamu sering sakit di pagi hari... Aku pasti akan membantumu mengurus surat izin ke bagian administrasi.",
+     "Teks_Dialog": "Nir, seandainya kamu memberitahuku kalau kamu sering sakit di pagi hari... Aku pasti akan membantumu mengurus surat izin ke bagian administrasi.",
      "Catatan_Konteks": "Mahika menyayangkan masalah presensi Nirmala."},
     {"Story_Id": "STR_EPI_K3_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_09", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
@@ -298,6 +298,6 @@ NIRMALA_DIALOGUES = [
      "Catatan_Konteks": "Celyn memberi semangat ceria."},
     {"Story_Id": "STR_EPI_K4_CHR02_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-02", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Iya, Celyn... Kehangatan sahabat seperti kalian berdua adalah berkah terindah bagi saya. Saya siap menuntaskannya di semester mendatang.",
+     "Teks_Dialog": "Iya, Cel... Kehangatan sahabat seperti kalian berdua adalah berkah terindah bagi saya. Saya siap menuntaskannya di semester mendatang.",
      "Catatan_Konteks": "Nirmala menyambut semester baru dengan senyum lembut."},
 ]

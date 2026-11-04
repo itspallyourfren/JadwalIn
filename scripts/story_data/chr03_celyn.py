@@ -22,17 +22,17 @@ CELYN_DIALOGUES = [
      "Catatan_Konteks": "Perfeksionisme visual Celyn yang menuntut detail karya sempurna."},
     {"Story_Id": "STR_PRO_03_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Nindya", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Celyn, dua piksel itu nggak bakal kelihatan kalau dipajang dari jarak dua meter. Jangan bikin dirimu burn out di minggu pertama kuliah.",
+     "Teks_Dialog": "Cel, dua piksel itu nggak bakal kelihatan kalau dipajang dari jarak dua meter. Jangan bikin dirimu burn out di minggu pertama kuliah.",
      "Catatan_Konteks": "Nindya menegur santai dengan pola pikir arsitektur yang pragmatis."},
     {"Story_Id": "STR_PRO_03_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Di mata gue kelihatan jelas banget, Nindya Sayang! Dari kecil gue udah dibilangin seni tuh nggak ada cuannya. Tapi honestly... so what? Ini passion gue, and I will make it stunning!",
+     "Teks_Dialog": "Di mata gue kelihatan jelas banget, Nin Sayang! Dari kecil gue udah dibilangin seni tuh nggak ada cuannya. Tapi honestly... so what? Ini passion gue, and I will make it stunning!",
      "Catatan_Konteks": "Celyn menegaskan prinsip hidupnya yang berani mendobrak stigma seni."},
 
     # STR_PRO_03_A: Celyn nongkrong seru bareng Mahika dan Nirmala
     {"Story_Id": "STR_PRO_03_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Nih ya, Mahika, Nirmala... Vibe nongkrong sore ini tuh cozy banget! Perpaduan mahasiswi kedokteran, sastra, sama desain... Circle kita literally the most iconic trio di kampus!",
+     "Teks_Dialog": "Nih ya, Ka, Nir... Vibe nongkrong sore ini tuh cozy banget! Perpaduan mahasiswi kedokteran, sastra, sama desain... Circle kita literally the most iconic trio di kampus!",
      "Catatan_Konteks": "Celyn heboh dan ceria mencairkan suasana di kafe kampus."},
     {"Story_Id": "STR_PRO_03_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
@@ -140,7 +140,7 @@ CELYN_DIALOGUES = [
      "Catatan_Konteks": "Kondisi stabil Celyn di babak tengah."},
     {"Story_Id": "STR_CH2_03_STABIL_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-03", "Chapter": "2", "Kondisi_Pemicu": "Stabil", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Semuanya under control. Masukan dari Mahika sama Nirmala kemarin ngebantu banget bikin konsep desain gue makin grounded.",
+     "Teks_Dialog": "Semuanya under control. Masukan dari Ka sama Nir kemarin ngebantu banget bikin konsep desain gue makin grounded.",
      "Catatan_Konteks": "Celyn mengapresiasi masukan sahabat-sahabatnya."},
 
     # =========================================================================
@@ -183,7 +183,7 @@ CELYN_DIALOGUES = [
      "Catatan_Konteks": "Kesiapan materi sidang Celyn."},
     {"Story_Id": "STR_CH3_03_STABIL_VAR2", "Kategori": "Chapter_Transition", "Character_Id": "CHR-03", "Chapter": "3", "Kondisi_Pemicu": "Stabil", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Visual narrative-nya udah klop banget. Nindya, Mahika, sama Nirmala udah di barisan penonton buat dukung gue. Let's do this!",
+     "Teks_Dialog": "Visual narrative-nya udah klop banget. Nin, Ka, sama Nir udah di barisan penonton buat dukung gue. Let's do this!",
      "Catatan_Konteks": "Kekuatan mental Celyn berkat dukungan para sahabat."},
 
     # =========================================================================
@@ -192,7 +192,7 @@ CELYN_DIALOGUES = [
     # STR_END_01_EPI_CHR03: END_01 Cum Laude & Karya Pameran Terbaik bersama Besties
     {"Story_Id": "STR_END_01_EPI_CHR03_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Mahika", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Celyn! Karya visualmu dapet penghargaan Best Design se-fakultas! Sumpah, aku sama Nirmala bangga banget sama kamu!",
+     "Teks_Dialog": "Cel! Karya visualmu dapet penghargaan Best Design se-fakultas! Sumpah, aku sama Nirmala bangga banget sama kamu!",
      "Catatan_Konteks": "Mahika bersorak memeluk Celyn di panggung pameran."},
     {"Story_Id": "STR_END_01_EPI_CHR03_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -206,7 +206,7 @@ CELYN_DIALOGUES = [
     # STR_END_06_EPI_CHR03: END_06 Cuti Akademik / Refresh Mood Kreatif
     {"Story_Id": "STR_END_06_EPI_CHR03_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_06", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Celyn, mengambil jeda satu semester untuk memulihkan inspirasi bukanlah suatu kegagalan... Jiwa seni terkadang butuh ruang untuk bernapas.",
+     "Teks_Dialog": "Cel, mengambil jeda satu semester untuk memulihkan inspirasi bukanlah suatu kegagalan... Jiwa seni terkadang butuh ruang untuk bernapas.",
      "Catatan_Konteks": "Nirmala menenangkan Celyn yang mengambil cuti."},
     {"Story_Id": "STR_END_06_EPI_CHR03_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_06", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
@@ -250,7 +250,7 @@ CELYN_DIALOGUES = [
      "Catatan_Konteks": "Mahika menyemangati Celyn."},
     {"Story_Id": "STR_EPI_K2_CHR03_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "You are literally the best, Mahika! Lu bener, I will make this failure as my biggest creative breakthrough!",
+     "Teks_Dialog": "You are literally the best, Ka! Lu bener, I will make this failure as my biggest creative breakthrough!",
      "Catatan_Konteks": "Celyn kembali bersemangat."},
 
     # STR_EPI_K3_CHR03_A: END_07 Burnout bersama Ibu
@@ -286,10 +286,10 @@ CELYN_DIALOGUES = [
     # STR_EPI_K4_CHR03_B: END_10 Semester Gantung bersama Nirmala
     {"Story_Id": "STR_EPI_K4_CHR03_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Celyn, jangan berkecil hati ya. Karya besarmu hanya butuh sedikit polesan waktu lagi untuk benar-benar bersinar.",
+     "Teks_Dialog": "Cel, jangan berkecil hati ya. Karya besarmu hanya butuh sedikit polesan waktu lagi untuk benar-benar bersinar.",
      "Catatan_Konteks": "Nirmala menenangkan Celyn."},
     {"Story_Id": "STR_EPI_K4_CHR03_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-03", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Makasih banyak, Nirmala... Suara lembut lu selalu bisa redain panik gue. Semester depan gue janji kita wisuda bareng!",
+     "Teks_Dialog": "Makasih banyak, Nir... Suara lembut lu selalu bisa redain panik gue. Semester depan gue janji kita wisuda bareng!",
      "Catatan_Konteks": "Celyn tersenyum hangat memeluk Nirmala."},
 ]

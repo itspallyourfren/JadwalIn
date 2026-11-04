@@ -23,7 +23,7 @@ FABIAN_DIALOGUES = [
      "Catatan_Konteks": "Fabian bergumam santai tentang efisiensi waktu dan cuan."},
     {"Story_Id": "STR_PRO_04_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-04", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rendra", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Sinis",
-     "Teks_Dialog": "Masih sibuk hitung recehan, Fabian? Jangan sampai ambisi bisnis lu bikin indeks prestasi lu kalah telak dari draf riset hukum gue semester ini.",
+     "Teks_Dialog": "Masih sibuk hitung recehan, Fab? Jangan sampai ambisi bisnis lu bikin indeks prestasi lu kalah telak dari draf riset hukum gue semester ini.",
      "Catatan_Konteks": "Rendra lewat melontarkan sindiran rivalitas tajam."},
     {"Story_Id": "STR_PRO_04_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-04", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Fabian", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -193,7 +193,7 @@ FABIAN_DIALOGUES = [
     # STR_END_01_EPI_CHR04_VAR2: END_01 Cum Laude & Respek Tertinggi bersama Rendra
     {"Story_Id": "STR_END_01_EPI_CHR04_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-04", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rendra", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Gue harus akuin kehebatan lu, Fabian. Nilai skripsi lu sempurna, dan valuasi bisnis rintisan lu beneran tembus pasar. Selamat, Kawan.",
+     "Teks_Dialog": "Gue harus akuin kehebatan lu, Fab. Nilai skripsi lu sempurna, dan valuasi bisnis rintisan lu beneran tembus pasar. Selamat, Kawan.",
      "Catatan_Konteks": "Rendra menjabat tangan Fabian dengan senyum tulus mengakui kehebatannya."},
     {"Story_Id": "STR_END_01_EPI_CHR04_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-04", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Fabian", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -247,7 +247,7 @@ FABIAN_DIALOGUES = [
     # STR_END_07_EPI_CHR04_VAR2: END_07 Putus Studi karena Burnout bersama Rendra
     {"Story_Id": "STR_END_07_EPI_CHR04_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-04", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rendra", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Fabian... Buka mata lu. Berhenti mikirin cuan dan proyek klien dulu. Badan lu ambruk total karena lu nggak pernah mau dengerin sinyal tubuh lu sendiri.",
+     "Teks_Dialog": "Fab... Buka mata lu. Berhenti mikirin cuan dan proyek klien dulu. Badan lu ambruk total karena lu nggak pernah mau dengerin sinyal tubuh lu sendiri.",
      "Catatan_Konteks": "Rendra mendatangi kamar kosan Fabian yang terbaring lemah."},
     {"Story_Id": "STR_END_07_EPI_CHR04_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-04", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Fabian", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Lelah",

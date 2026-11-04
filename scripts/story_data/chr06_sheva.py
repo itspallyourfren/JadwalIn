@@ -34,15 +34,15 @@ SHEVA_DIALOGUES = [
     # STR_PRO_06_A: Pia membawakan bekal kue ke meja lab Sheva
     {"Story_Id": "STR_PRO_06_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-06", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Malu",
-     "Teks_Dialog": "K-Kak Sheva... Ini tadi Pia bikin brownies kukus di kosan. Katanya Kak Sheva belum makan siang dari pagi...",
+     "Teks_Dialog": "K-Kak Shev... Ini tadi Ia bikin brownies kukus di kosan. Katanya Kak Sheva belum makan siang dari pagi...",
      "Catatan_Konteks": "Pia tersipu malu menyodorkan kotak bekal ke meja Sheva."},
     {"Story_Id": "STR_PRO_06_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-06", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Sheva", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Buat gue?... Repot amat. Tapi... makasih. Hati-hati di jalan, Pia.",
+     "Teks_Dialog": "Buat gue?... Repot amat. Tapi... makasih. Hati-hati di jalan, Ya.",
      "Catatan_Konteks": "Sheva sempat heran, tapi mulai tersentuh dan menjawab dengan perhatian subtle."},
     {"Story_Id": "STR_PRO_06_A_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-06", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "I-iya, Kak! Dimakan ya Kak! Pia balik ke lab kimia dulu!",
+     "Teks_Dialog": "I-iya, Kak! Dimakan ya Kak! Ia balik ke lab kimia dulu!",
      "Catatan_Konteks": "Pia berlari senang setelah mendengar ucapan terima kasih Sheva."},
 
     # STR_PRO_06_B: Sheva berjalan bersama Bhumi dalam keheningan yang nyaman
@@ -220,11 +220,11 @@ SHEVA_DIALOGUES = [
      "Catatan_Konteks": "Nindya menepuk pundak teman SMA-nya dengan bangga."},
     {"Story_Id": "STR_END_01_EPI_CHR06_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Malu",
-     "Teks_Dialog": "Kak Sheva... S-selamat ya! Pia bawain buket bunga ini buat Kak Sheva...",
+     "Teks_Dialog": "Kak Shev... S-selamat ya! Ia bawain buket bunga ini buat Kak Shev...",
      "Catatan_Konteks": "Pia menyerahkan bunga dengan pipi memerah malu."},
     {"Story_Id": "STR_END_01_EPI_CHR06_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 5,
      "Nama_Pembicara": "Sheva", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Bunganya bagus. Makasih banyak ya, Pia... Berkat lu juga.",
+     "Teks_Dialog": "Bunganya bagus. Makasih banyak ya, Ya... Berkat lu juga.",
      "Catatan_Konteks": "Sheva menerima bunga itu dengan senyum tulus yang jarang ia perlihatkan."},
 
     # STR_EPI_K1_CHR06_A: END_01 bersama Ibu
@@ -260,11 +260,11 @@ SHEVA_DIALOGUES = [
     # STR_EPI_K2_CHR06_B: END_05 Mengulang Semester bersama Pia
     {"Story_Id": "STR_EPI_K2_CHR06_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Hangat",
-     "Teks_Dialog": "Kak Sheva... Jangan patah semangat ya. Pia siap nemenin Kak Sheva di lab kapan pun Kak Sheva butuh teman.",
+     "Teks_Dialog": "Kak Shev... Jangan patah semangat ya. Ia siap nemenin Kak Sheva di lab kapan pun Kak Sheva butuh teman.",
      "Catatan_Konteks": "Pia menghibur Sheva dengan ketulusan hati."},
     {"Story_Id": "STR_EPI_K2_CHR06_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_05", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Sheva", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Nggak apa-apa, Pia. Cuma satu mata kuliah. Makasih ya... lu baik banget.",
+     "Teks_Dialog": "Nggak apa-apa, Ya. Cuma satu mata kuliah. Makasih ya... lu baik banget.",
      "Catatan_Konteks": "Sheva membalas dengan rasa peduli yang hangat."},
 
     # STR_END_07_EPI_CHR06: END_07 Putus Studi karena Burnout bersama Nindya & Pia
@@ -278,7 +278,7 @@ SHEVA_DIALOGUES = [
      "Catatan_Konteks": "Pengakuan lelah Sheva."},
     {"Story_Id": "STR_END_07_EPI_CHR06_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Panik",
-     "Teks_Dialog": "Kak Sheva! Pia bawain bubur hangat sama obat... Kak Sheva istirahat dulu ya, jangan buka laptop lagi!",
+     "Teks_Dialog": "Kak Shev! Ia bawain bubur hangat sama obat... Kak Sheva istirahat dulu ya, jangan buka laptop lagi!",
      "Catatan_Konteks": "Pia merawat Sheva dengan penuh perhatian."},
 
     # STR_EPI_K3_CHR06_A: END_07 bersama Ibu
@@ -314,10 +314,10 @@ SHEVA_DIALOGUES = [
     # STR_EPI_K4_CHR06_B: END_10 Semester Gantung bersama Pia
     {"Story_Id": "STR_EPI_K4_CHR06_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Pia", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Kak Sheva! Semester depan Pia bantu catat jadwal kuliah Kak Sheva ya, biar nggak ada yang kelewat lagi!",
+     "Teks_Dialog": "Kak Shev! Semester depan Ia bantu catat jadwal kuliah Kak Sheva ya, biar nggak ada yang kelewat lagi!",
      "Catatan_Konteks": "Pia menawarkan bantuan dengan penuh semangat."},
     {"Story_Id": "STR_EPI_K4_CHR06_B_VAR2", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-06", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Sheva", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Boleh... Makasih banyak ya, Pia.",
+     "Teks_Dialog": "Boleh... Makasih banyak ya, Ya.",
      "Catatan_Konteks": "Sheva tersenyum menerima perhatian tulus Pia."},
 ]

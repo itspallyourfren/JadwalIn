@@ -89,6 +89,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
     if (dismissedReadyTaskIds.includes(t.id)) return false
     return t.progress >= t.targetProgress
   }) ?? null
+  const isPiaLabActive = Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))
   return (
     <>
       <AcademicSidebar
@@ -98,7 +99,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         selectedTaskId={run.selectedTaskId}
       />
       <TaskArrivalModal
-        task={run.pendingTaskArrival ?? null}
+        task={!isPiaLabActive ? (run.pendingTaskArrival ?? null) : null}
         onAccept={onAcceptArrivalTask}
         canPinToDesk={canPinToDesk}
       />
@@ -126,8 +127,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         actionHistory={run.actionHistory ?? []}
       />
       <PauseMenu isOpen={isPauseOpen} onResume={onResumePause} onQuit={onQuit} />
-      <CardDraftModal isOpen={isDraftOpen} onClose={onCloseDraft} />
-      <DeckThinningModal isOpen={isThinningOpen} onClose={onCloseThinning} run={run} />
+      <CardDraftModal isOpen={!isPiaLabActive && isDraftOpen} onClose={onCloseDraft} />
+      <DeckThinningModal isOpen={!isPiaLabActive && isThinningOpen} onClose={onCloseThinning} run={run} />
       <PinReplaceModal
         isOpen={Boolean(run.pendingPinSwapTaskId)}
         newTaskId={run.pendingPinSwapTaskId ?? null}
@@ -137,7 +138,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         onCancel={() => useGameStore.getState().setPendingPinSwapTaskId(null)}
       />
       <CampusEventModal
-        eventId={!isDraftOpen && !isThinningOpen ? run.pendingEventId : null}
+        eventId={!isPiaLabActive && !isDraftOpen && !isThinningOpen ? run.pendingEventId : null}
         onClose={() =>
           useGameStore.setState((s) => ({
             currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT', decisionStartedAt: Date.now() } : null,
@@ -147,11 +148,11 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         onSetInterludeMessage={onSetInterludeMessage}
       />
       <RestOutcomeModal
-        result={run.lastRestResult ?? null}
+        result={!isPiaLabActive ? (run.lastRestResult ?? null) : null}
         onClose={() => useGameStore.getState().clearLastRestResult()}
       />
       <TaskReadyPopup
-        task={readyTaskToNotify}
+        task={!isPiaLabActive ? readyTaskToNotify : null}
         isCelyn={isCelyn}
         isTutorialMode={isTutorialMode}
         onClose={() => {

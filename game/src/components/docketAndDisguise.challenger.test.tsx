@@ -802,5 +802,32 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
       expect(html).toContain('PAGI')
     })
+
+    it('EMP-WATERMARK-05: CHR-12 Pia at Chapter start prioritizes Laboratorium Reagent synthesis BEFORE Lecture popup', () => {
+      useGameStore.getState().initRun('CHR-12', 42)
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          cycle: 1,
+          phase: 'Pagi',
+          lectureActive: true,
+          scheduledLectureCourse: 'Kimia Analitik Spektroskopi',
+          modalQueue: ['PIA_REAGENT'],
+        } : null,
+      }))
+
+      const run = useGameStore.getState().currentRun!
+      const html = cleanHtml(renderToString(React.createElement(GameplayScreen, { run, onQuit: () => {} })))
+      expect(html).toContain('LABORATORIUM')
+      expect(html).toContain('FASE EKSPERIMEN')
+      // Lecture popup MUST be suppressed while PIA_REAGENT is active
+      expect(html).not.toContain('id="tutorial-lecture"')
+
+      // After synthesizing reagents, lecture popup becomes visible
+      useGameStore.getState().synthesizePiaReaction(['H+', 'OH-', 'Cat'])
+      const postRun = useGameStore.getState().currentRun!
+      const postHtml = cleanHtml(renderToString(React.createElement(GameplayScreen, { run: postRun, onQuit: () => {} })))
+      expect(postHtml).toContain('id="tutorial-lecture"')
+    })
   })
 })

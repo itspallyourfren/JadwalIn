@@ -33,14 +33,6 @@ const BookmarkRibbon: React.FC<{ color?: string; className?: string }> = ({ colo
   <div className={`w-4 h-6 select-none pointer-events-none shadow-xs ${className}`} style={{ backgroundColor: color, clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 75%, 0% 100%)' }} />
 );
 
-const WashiTape: React.FC<{ label?: string; bg?: string; textColor?: string; borderColor?: string; rotate?: string; className?: string }> = ({
-  label, bg = 'bg-[#EADBCE]', textColor = 'text-[#5C3D28]', borderColor = 'border-[#CBB59D]', rotate = '-rotate-2', className = '',
-}) => (
-  <div className={`px-2.5 py-0.5 text-[8px] font-black tracking-widest uppercase border ${borderColor} select-none pointer-events-none shadow-xs flex items-center justify-center ${bg} ${textColor} ${rotate} ${className}`} style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}>
-    {label}
-  </div>
-);
-
 const BinderPunchHoles: React.FC<{ count?: number; className?: string }> = ({ count = 3, className = '' }) => (
   <div className={`flex flex-col justify-around py-1.5 pr-2.5 pl-1.5 border-r border-dashed border-[#D4C3A3] shrink-0 select-none pointer-events-none ${className}`}>
     {Array.from({ length: count }).map((_, i) => (
@@ -59,40 +51,41 @@ const CornerBrass: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ positi
 };
 
 interface MenuActionButtonProps {
-  index: string; badgeText: string; badgeStyle: string; title: string; subtitle: string; icon: React.ReactNode;
-  cardBg?: string; hoverBorder?: string; accessory?: 'paperclip' | 'ribbon' | 'tape';
-  tapeLabel?: string; tapeBg?: string; tapeTextColor?: string; stampText?: string; stampColor?: string; onClick: () => void;
+  title: string;
+  subtitle: string;
+  icon: React.ReactNode;
+  cardBg?: string;
+  hoverBorder?: string;
+  accessory?: 'paperclip' | 'ribbon';
+  onClick: () => void;
 }
 
 const MenuActionButton: React.FC<MenuActionButtonProps> = ({
-  index, badgeText, badgeStyle, title, subtitle, icon, cardBg = 'bg-[#FAF6EE]', hoverBorder = 'hover:border-[#8C6D53]',
-  accessory, tapeLabel, tapeBg = 'bg-[#EADBCE]', tapeTextColor = 'text-[#5C3D28]', stampText, stampColor = 'border-[#8C6D53] text-[#8C6D53]', onClick,
+  title,
+  subtitle,
+  icon,
+  cardBg = 'bg-[#FAF6EE]',
+  hoverBorder = 'hover:border-[#8C6D53]',
+  accessory,
+  onClick,
 }) => (
   <div className="relative group w-full">
     <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
     {accessory === 'paperclip' && <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />}
     {accessory === 'ribbon' && <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />}
-    {accessory === 'tape' && tapeLabel && <div className="absolute -top-2.5 right-6 z-20"><WashiTape label={tapeLabel} bg={tapeBg} textColor={tapeTextColor} /></div>}
     <button
       type="button"
       onClick={() => { soundManager.playSfx('click'); onClick(); }}
-      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-4.5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-stretch gap-3`}
+      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 pr-5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-stretch gap-3.5`}
     >
       <BinderPunchHoles count={3} />
-      <div className="flex-1 flex flex-col justify-between min-w-0">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-black tracking-widest text-[#8C6D53] bg-[#EADBCE] px-1.5 py-0.5 rounded border border-[#CBB59D]">[{index}]</span>
-            <span className={`text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}`}>{badgeText}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {stampText && <span className={`border border-dashed px-1.5 py-0.5 rounded text-xs font-black tracking-widest uppercase rotate-[-2deg] opacity-80 ${stampColor}`}>{stampText}</span>}
-            <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">{icon}</div>
-          </div>
+      <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
+        <div className="flex items-center justify-end">
+          <div className="shrink-0 transition-transform group-hover:scale-110 duration-150">{icon}</div>
         </div>
         <div>
           <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">{title}</h4>
-          <p className="text-sm font-bold text-[#6F5643] mt-0.5 truncate">{subtitle}</p>
+          <p className="text-sm font-bold text-[#6F5643] mt-1 truncate">{subtitle}</p>
         </div>
       </div>
     </button>
@@ -477,23 +470,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <BinderPunchHoles count={3} className="border-r border-dashed border-[#8C6D53]/60" />
 
                   <div className="flex flex-col justify-center">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-black tracking-widest text-[#FAF6EE] bg-[#B45309] px-2 py-0.5 rounded uppercase border border-[#D4AF37]/50">
-                        [01] UTAMA
-                      </span>
-                      <span className="text-sm text-[#D4C3A3] font-bold">
-                        {hasActiveRun ? 'Sesi Tersimpan' : 'Semester Baru'}
-                      </span>
-                      {/* Rubber Stamp Seal */}
-                      <span className="border border-dashed border-[#D4AF37] px-2 py-0.5 rounded text-xs font-black tracking-widest text-[#D4AF37] uppercase rotate-[-2deg]">
-                        {hasActiveRun ? 'SESI AKTIF' : 'KRS TERDAFTAR'}
-                      </span>
-                    </div>
-
                     <h3 className="font-black text-3xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
                       {hasActiveRun ? 'LANJUTKAN SEMESTER' : 'MULAI SEMESTER BARU'}
                     </h3>
-                    <p className="text-sm text-[#D4C3A3] font-bold mt-0.5">
+                    <p className="text-sm text-[#D4C3A3] font-bold mt-1">
                       {hasActiveRun
                         ? `Semester Hari Ke-${currentRun.cycle} · Babak ${
                             currentRun.characterId === 'CHR-09' && (currentRun.isTheCourt || currentRun.courtCards)
@@ -532,35 +512,25 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           )}
 
-          {/* BARIS 2: [02] Arsip Permainan & [03] Galeri Kartu */}
+          {/* BARIS 2: Histori Permainan & Galeri Permainan */}
           <div className="grid grid-cols-2 gap-3.5">
             <MenuActionButton
-              index="02"
-              badgeText="HISTORI"
-              badgeStyle="bg-[#EADBCE] text-[#5C3D28] border-[#CBB59D]"
-              title="ARSIP PERMAINAN"
+              title="HISTORI PERMAINAN"
               subtitle="Riwayat & Transkrip KHS"
-              icon={<BookMarked size={20} className="text-[#5C3D28]" />}
+              icon={<BookMarked size={22} className="text-[#5C3D28]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#5C3D28]"
               accessory="paperclip"
-              stampText="ARSIP"
-              stampColor="border-[#5C3D28] text-[#5C3D28]"
               onClick={() => setShowGallery(true)}
             />
 
             <MenuActionButton
-              index="03"
-              badgeText="KATALOG"
-              badgeStyle="bg-[#EADBCE] text-[#8B5235] border-[#CBB59D]"
-              title="GALERI KARTU"
-              subtitle="Teknik, Istirahat, Event & Riset"
-              icon={<Layers size={20} className="text-[#8B5235]" />}
+              title="GALERI PERMAINAN"
+              subtitle="Teknik, Istirahat, dan Dilema"
+              icon={<Layers size={22} className="text-[#8B5235]" />}
               cardBg="bg-[#F5EFE6]"
               hoverBorder="hover:border-[#8B5235]"
               accessory="ribbon"
-              stampText="KOLEKSI"
-              stampColor="border-[#8B5235] text-[#8B5235]"
               onClick={() => {
                 setCatalogInitialTab('CATALOG');
                 setShowCatalogModal(true);
@@ -568,41 +538,23 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
           </div>
 
-          {/* BARIS 3: [04] Cara Bermain & [05] Pengaturan */}
+          {/* BARIS 3: Tutorial & Pengaturan */}
           <div className="grid grid-cols-2 gap-3.5">
             <MenuActionButton
-              index="04"
-              badgeText="PANDUAN"
-              badgeStyle="bg-[#E8F5E9] text-[#2D6A4F] border-[#C8E6C9]"
-              title="CARA BERMAIN"
+              title="TUTORIAL"
               subtitle="Pedoman & Simulasi Praktik"
-              icon={<HelpCircle size={20} className="text-[#2D6A4F]" />}
+              icon={<HelpCircle size={22} className="text-[#2D6A4F]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#2D6A4F]"
-              accessory="tape"
-              tapeLabel="HANDBOOK"
-              tapeBg="bg-[#E8F5E9]"
-              tapeTextColor="text-[#2D6A4F]"
-              stampText="PANDUAN"
-              stampColor="border-[#2D6A4F] text-[#2D6A4F]"
               onClick={() => setShowGuideChoice(true)}
             />
 
             <MenuActionButton
-              index="05"
-              badgeText="SISTEM"
-              badgeStyle="bg-[#F3E8FF] text-[#6B21A8] border-[#E9D5FF]"
               title="PENGATURAN"
               subtitle="Audio & Suasana Belajar"
-              icon={<Settings size={20} className="text-[#6B21A8]" />}
+              icon={<Settings size={22} className="text-[#6B21A8]" />}
               cardBg="bg-[#FAF6EE]"
               hoverBorder="hover:border-[#6B21A8]"
-              accessory="tape"
-              tapeLabel="AMBIENCE"
-              tapeBg="bg-[#F3E8FF]"
-              tapeTextColor="text-[#6B21A8]"
-              stampText="AUDIO"
-              stampColor="border-[#6B21A8] text-[#6B21A8]"
               onClick={() => setShowSettings(true)}
             />
           </div>

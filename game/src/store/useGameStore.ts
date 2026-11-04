@@ -1,9 +1,9 @@
 // src/store/useGameStore.ts - Ironman Run State Machine & Archive Store
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { ABSENCE_TOLERANCE, APATHY_STREAK, PHASES } from '../data/constants'
+import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
-  ActionLogEntry, ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
+  ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
   Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'

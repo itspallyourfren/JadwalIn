@@ -47,3 +47,66 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 ## Aksesibilitas Minimum
 - Teks kontras WCAG AA terhadap latarnya.
 - Shortcut: `Tab` = sidebar akademik, `Esc` = pause. Semua tombol dapat difokus.
+
+## Standar Tipografi & Skala Teks (Anti-Mikro & Skala Laptop)
+
+### 1. Prinsip Skala Laptop (~0.667x)
+Stage game terkunci pada resolusi kanonik **1920×1080 (16:9)** dan di-scale otomatis oleh letterbox CSS (`stage-viewport-wrapper`). Pada mayoritas laptop target pengguna (layar 1366×768 atau 1080p dengan display scaling OS 125%–150%), viewport efektif game tereduksi menjadi **~0.667x** dari ukuran desain:
+- Teks `text-[10px]` (10px) tereduksi menjadi **6.67px** di layar fisik pemain (sama sekali tidak terbaca / unreadable).
+- Teks `text-xs` (12px) tereduksi menjadi **8px** (melelahkan mata non-gamer).
+- Teks `text-base` (16px) tereduksi menjadi **~10.7px** (terbaca nyaman dan jelas).
+
+**DILARANG KERAS** menggunakan ukuran font mikro (`text-[8px]`, `text-[9px]`, `text-[10px]`, `text-[11px]`) untuk seluruh elemen gameplay, narasi, nama matkul, efek kartu, indikator stat, dan tombol aksi.
+
+### 2. Matriks Ukuran Font Minimum (Terkunci)
+
+| Kategori Teks UI | Kelas Tailwind Wajib | Desain (1080p) | Tampilan Laptop (~0.667x) | Catatan & Styling |
+|---|---|---|---|---|
+| **Bodi / Narasi / Dialog Balon / Event** | `text-base` | 16px | ~10.7px | `font-medium` / `font-semibold`, leading `leading-relaxed` |
+| **Deskripsi Efek Kartu & Inspektor** | `text-base` | 16px | ~10.7px | `font-bold` / `font-black`, langsung menyebut angka stat |
+| **Keterangan Sekunder / Durasi Babak** | `text-sm` | 14px | ~9.3px | `font-medium` / `font-bold` (batas absolut teks non-badge) |
+| **Badge Kategori / Status / Shortcut Tab** | `text-xs font-black` | 12px | 8px | `uppercase tracking-wider`, kontras tinggi solid |
+| **Sub-Judul / Nama Matkul / Kartu Tugas** | `text-base` s.d. `text-lg` | 16px–18px | ~10.7px–12px | `font-black` / `font-bold`, leading `leading-snug` |
+| **Header Modal / Judul Screen / KHS** | `text-xl` s.d. `text-3xl` | 20px–30px | ~13.3px–20px | `font-black tracking-wide` |
+| **Angka Vitalitas HUD (Energi, Joy, Stres)** | `text-xl font-black` | 20px | ~13.3px | `tabular-nums tracking-tight` |
+| **Nilai IPK Transkrip Akademik** | `text-6xl font-black` | 60px | ~40px | stempel besar di tengah kartu KHS |
+| **Tombol Aksi Utama (Eksekusi, Mulai)** | `text-lg font-black` | 18px | ~12px | `uppercase tracking-wide` |
+| **Master CTA Menu Utama** | `text-3xl font-black` | 30px | ~20px | tinggi tombol `h-[116px]` |
+
+---
+
+## Dimensi Komponen & Spacing Anti-Tabrakan (Anti-Collision Guardrail)
+
+### 1. Aturan Propagasi Offset Layout Saat Upscaling
+Ketika dimensi suatu komponen di-upscale untuk menampung teks yang lebih besar (misal: `GameplayTopBar` bertambah tinggi dari 96px menjadi ~120px–130px):
+1. **Dilarang keras membiarkan komponen di sekitarnya menumpuk (overlapping).**
+2. Developer **wajib menghitung ulang** koordinat anchor (`top`, `bottom`, `left`, `right`) komponen di sekitarnya agar memiliki ruang nafas visual minimal **16px–24px**.
+3. **Contoh Nyata**: Papan tugas aktif (`PinnedTasksDocket`) di sisi kiri atas awalnya berada di `top-28` (112px). Setelah TopBar di-upscale, badge profil karakter menabrak papan tugas. Offset `PinnedTasksDocket` wajib digeser ke `top-[138px]` sehingga tidak ada lagi irisan/tabrakan visual antara profil karakter dan papan tugas.
+
+### 2. Standar Dimensi Minimum Komponen In-Game
+- **HUD Vitalitas (`StatGauge.tsx`)**: Lebar gauge minimal `w-40` hingga `w-42`, tinggi bar minimal `h-3.5` hingga `h-4`.
+- **Papan Tugas Kuliah (`PinnedTasksDocket.tsx`)**: Lebar papan minimal `w-[352px]` (bukan 304px), kartu tugas minimal `min-h-[100px]`, gap antar kartu `gap-2.5`.
+- **Tombol Eksekusi Aksi Bawah (`GameplayBottomControls.tsx`)**: Tombol eksekusi tengah minimal `w-[400px]` s.d. `w-[420px]`, `h-20` s.d. `h-21`. Tombol bulat aksi (Rehat/Reroll) minimal `w-20 h-20` s.d. `w-21 h-21`.
+- **Inspektor Kartu (`CardInspectorPanel.tsx`)**: Lebar panel minimal `w-[560px]` s.d. `w-[580px]`.
+- **Laci Tugas & Lembar Akademik (`AcademicSidebar.tsx`)**: Lebar drawer minimal `w-[800px]` s.d. `w-[820px]`.
+- **Pilihan Karakter (`CharacterSelectScreen.tsx`)**: Kartu roster `h-[280px]`, panel trait `w-[390px]`, podium konfirmasi bawah `h-[156px]`.
+
+---
+
+## Interaksi Modal & Driver.js Tutorial Spotlight Guardrail
+
+Saat elemen UI menjadi target sorotan Driver.js (pada tutorial interaktif atau alur terpandu):
+1. **Perilaku Bawaan Driver.js**: Driver.js memasang overlay SVG dan menambahkan event listener penangkap (`capture: true`) pada `document` yang memotong event klik bubbling React (`e.stopPropagation()` / `e.stopImmediatePropagation()`).
+2. **Dual Click Binding pada Modal**:
+   Setiap modal atau kartu yang menjadi target interaksi (misal `RestOutcomeModal`) wajib memiliki atribut `onClick={onClose}`, `cursor-pointer`, dan `pointer-events-auto` langsung pada kontainer ber-ID (`#tutorial-rest-outcome-card`), bukan hanya di wrapper `<motion.div>` di luarnya.
+3. **Capturing Listener di TutorialGuide**:
+   Setiap langkah tutorial yang menunggu klik pemain (seperti `PRACTICE_ACTIVATE_TASK`, `PRACTICE_REST_OUTCOME`, dll.) **WAJIB** memasang event listener penangkap pada window (`window.addEventListener('click', handler, true)` dan `pointerdown`) di [TutorialGuide.tsx](file:///d:/JadwalIn/game/src/components/TutorialGuide.tsx). Listener ini memicu aksi store, memutar audio SFX, menghancurkan instance Driver aktif, dan memajukan langkah tutorial secara deterministik sebelum event ditelan Driver.js.
+4. **Sinkronisasi ID Selektor & Fallback**:
+   Selektor Driver.js wajib sinkron persis dengan ID elemen yang dirender di DOM (misal `tutorial-card-${cardId}` vs `tutorial-card-${cardId}-${handIndex}`). Selalu gunakan fallback selector fleksibel:
+   ```tsx
+   element: document.querySelector('#tutorial-card-TEK_01')
+     ? '#tutorial-card-TEK_01'
+     : document.querySelector('[id^="tutorial-card-TEK_01"]')
+     ? '[id^="tutorial-card-TEK_01"]'
+     : '#tutorial-hand-cards'
+   ```

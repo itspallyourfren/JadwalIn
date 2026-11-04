@@ -1,5 +1,5 @@
 import { ABSENCE_TOLERANCE } from '../data/constants'
-import type { ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
+import type { ActionLogEntry, ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
 import { calcSemesterRemainingBabak, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { isNindyaScaleLocked, calcRasheedSplashProgress } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'

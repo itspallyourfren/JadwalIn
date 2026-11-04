@@ -34,6 +34,7 @@ Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `
 - **Hindari Over-Splitting:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul (karena kompleksitas game berkembang dan membutuhkan baris lebih). Batas 750 baris adalah *hard ceiling*, bukan target yang harus dicapai.
 - Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 750 baris.
 - Fungsi: tulis fungsi yang ramping, langsung menyelesaikan masalah (early return / guard clauses), tanpa membungkus logika standar platform.
+- **Verifikasi Skala Visual 16:9 & Laptop (~0.667x):** Seluruh komponen UI game wajib teruji pada stage kanonik 1920×1080 yang di-scale down ke layar laptop target (~0.667x). Bebas dari teks terpotong (overflow/clipping), teks mikro tak terbaca, dan tabrakan posisi antar komponen tetangga (zero collision).
 
 ## Lapisan & Arah Dependensi
 `data` ← `engine` ← `store` ← `screens/components`. Tidak boleh terbalik.

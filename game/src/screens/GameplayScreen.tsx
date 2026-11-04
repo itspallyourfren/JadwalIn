@@ -470,33 +470,24 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isCourtActive = Boolean(
     run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0) || run.activeConditions?.some((c) => c.key === 'the_court'))
   );
+  const isPiaLabActive = Boolean(run?.characterId === 'CHR-12' && run?.modalQueue?.includes('PIA_REAGENT'));
 
   const tabletopSrc = useMemo(() => {
-    if (run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))) {
-      return '/assets/bg/tabletop_rendra_the_court.webp';
-    }
-    if (run?.characterId === 'CHR-08' && run.isCodeBlue) {
-      return '/assets/bg/tabletop_mahika_code_blue.webp';
-    }
-    if (run?.characterId === 'CHR-11' && run.isStudioCharrette) {
-      return '/assets/bg/tabletop_nindya_studio.webp';
-    }
+    if (isPiaLabActive) return '/assets/bg/tabletop_pia_lab.webp';
+    if (run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))) return '/assets/bg/tabletop_rendra_the_court.webp';
+    if (run?.characterId === 'CHR-08' && run.isCodeBlue) return '/assets/bg/tabletop_mahika_code_blue.webp';
+    if (run?.characterId === 'CHR-11' && run.isStudioCharrette) return '/assets/bg/tabletop_nindya_studio.webp';
     return '/assets/bg/tabletop_game.webp';
-  }, [run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
+  }, [isPiaLabActive, run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
 
   const phaseWatermarkText = useMemo(() => {
     if (!run) return '';
-    if (isCourtActive) {
-      return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
-    }
-    if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) {
-      return 'CODE BLUE';
-    }
-    if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) {
-      return 'STUDIO CHARRETTE';
-    }
+    if (isPiaLabActive) return 'LABORATORIUM';
+    if (isCourtActive) return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
+    if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) return 'CODE BLUE';
+    if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) return 'STUDIO CHARRETTE';
     return run.phase.toUpperCase();
-  }, [run, isCourtActive]);
+  }, [run, isCourtActive, isPiaLabActive]);
 
   if (!run) return null;
 
@@ -531,7 +522,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
-        <span className="text-4xl font-black text-white/30 tracking-[0.28em]">HARI {run.cycle}/16</span>
+        <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
+          {isPiaLabActive ? 'FASE EKSPERIMEN' : `HARI ${run.cycle}/16`}
+        </span>
         <span
           className={`${
             phaseWatermarkText.length > 10
@@ -552,70 +545,51 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       />
 
       <PinnedTasksDocket
-        run={run}
-        isTutorialMode={isTutorialMode}
-        onSelectTaskId={handleSelectTask}
-        onOpenSidebar={handleOpenSidebar}
-        onTurnInClick={handleTurnInClick}
+        run={run} isTutorialMode={isTutorialMode} onSelectTaskId={handleSelectTask}
+        onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
       />
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
-      <div
-        className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
-        onClick={() => { if (hoveredCardId) setHoveredCardId(null); }}
-      >
-        {/* Top Emergency SKS Alert Banner if active */}
-        <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
-          {run.hand.includes('TEK_24') && (
-            <div className="px-6 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/50 shadow-lg flex items-center gap-2.5 text-xs font-black text-rose-300 select-none">
-              <span>🚨</span>
-              <span>KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS)</span>
-            </div>
-          )}
-        </div>
-
-        {/* 3 Playing Cards Fan */}
-        <div id="tutorial-hand-cards" className="w-full flex justify-center items-end relative">
-          <CardFan
-            hand={run.hand}
-            selectedCardId={selectedCardId}
-            hoveredCardId={hoveredCardId}
-            selectedCardIndex={selectedCardIndex}
-            hoveredCardIndex={hoveredCardIndex}
-            currentEnergy={run.stats.energy}
-            currentPhase={run.phase}
-            characterId={run.characterId}
-            allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
-            hasActiveFinalProject={run.activeTasks.some(
-              (t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE'
+      {!isPiaLabActive && (
+        <div
+          className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
+          onClick={() => { if (hoveredCardId) setHoveredCardId(null); }}
+        >
+          {/* Top Emergency SKS Alert Banner if active */}
+          <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
+            {run.hand.includes('TEK_24') && (
+              <div className="px-6 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/50 shadow-lg flex items-center gap-2.5 text-xs font-black text-rose-300 select-none">
+                <span>🚨</span>
+                <span>KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS)</span>
+              </div>
             )}
-            onPlayCard={handleCardPlayInitiate}
-            onCancelCard={handleCancelCard}
-            onHoverCard={(id, index) => {
-              setHoveredCardId(id);
-              setHoveredCardIndex(index ?? null);
-            }}
-          />
-        </div>
+          </div>
 
-        {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
-        <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
-          <GameplayBottomControls
-            rerollsLeft={isCourtActive ? 0 : run.rerollsLeft}
-            isTutorialMode={isTutorialMode}
-            selectedCard={selectedCard}
-            selectedCardId={selectedCardId}
-            isRestSelected={isRestSelected}
-            isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
-            hasPlayableCard={hasPlayableCard}
-            isRestDisabled={Boolean(run.isStudioCharrette) || isCourtActive}
-            onReroll={handleReroll}
-            onExecute={handleExecute}
-            onCancelSelection={handleCancelSelection}
-            onToggleRest={handleToggleRest}
-          />
+          {/* 3 Playing Cards Fan */}
+          <div id="tutorial-hand-cards" className="w-full flex justify-center items-end relative">
+            <CardFan
+              hand={run.hand} selectedCardId={selectedCardId} hoveredCardId={hoveredCardId}
+              selectedCardIndex={selectedCardIndex} hoveredCardIndex={hoveredCardIndex}
+              currentEnergy={run.stats.energy} currentPhase={run.phase} characterId={run.characterId}
+              allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
+              hasActiveFinalProject={run.activeTasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')}
+              onPlayCard={handleCardPlayInitiate} onCancelCard={handleCancelCard}
+              onHoverCard={(id, index) => { setHoveredCardId(id); setHoveredCardIndex(index ?? null); }}
+            />
+          </div>
+
+          {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
+          <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
+            <GameplayBottomControls
+              rerollsLeft={isCourtActive ? 0 : run.rerollsLeft} isTutorialMode={isTutorialMode}
+              selectedCard={selectedCard} selectedCardId={selectedCardId} isRestSelected={isRestSelected}
+              isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
+              hasPlayableCard={hasPlayableCard} isRestDisabled={Boolean(run.isStudioCharrette) || isCourtActive}
+              onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
       <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">

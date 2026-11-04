@@ -115,7 +115,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
-      <div className="relative w-full max-w-6xl w-[1200px] max-h-[90vh] select-none">
+      <div className="relative w-full max-w-6xl w-[1240px] max-h-[90vh] select-none">
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
@@ -126,13 +126,13 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 flex items-center justify-center text-[var(--color-coffee-roast)] shrink-0">
-                <ScrollText size={22} />
+                <ScrollText size={24} />
               </div>
               <div>
                 <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
                   JURNAL AKADEMIK MAHASISWA
                 </span>
-                <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-0.5">
+                <h2 className="text-3xl font-black text-[var(--color-coffee-roast)] mt-0.5">
                   Riwayat Semester ({actionHistory.length} Catatan)
                 </h2>
               </div>
@@ -140,17 +140,17 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/20 text-[var(--color-coffee-umber)] flex items-center justify-center cursor-pointer transition-colors"
+              className="w-10 h-10 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/20 text-[var(--color-coffee-umber)] flex items-center justify-center cursor-pointer transition-colors"
               title="Tutup (Esc)"
             >
-              <X size={18} />
+              <X size={20} />
             </button>
           </div>
 
           {/* Cycle Selector & Filter Tabs */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+          <div className="flex gap-3 justify-between items-center">
             {/* Filter Tabs */}
-            <div className="flex gap-1.5 overflow-x-auto pb-1 text-sm">
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
               {(
                 [
                   { id: 'ALL', label: `Semua (${cycleHistory.length})` },
@@ -165,7 +165,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => setFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-xl font-black text-xs whitespace-nowrap transition-colors cursor-pointer relative overflow-hidden flat-sheen ${
+                  className={`px-3.5 py-2 rounded-xl font-black text-sm whitespace-nowrap transition-colors cursor-pointer relative overflow-hidden flat-sheen ${
                     filter === tab.id
                       ? 'bg-[var(--color-coffee-roast)] text-white'
                       : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 text-[var(--color-coffee-umber)] hover:border-[var(--color-coffee-roast)]'
@@ -177,7 +177,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
             </div>
 
             {/* Cycle / Hari Filter Selector */}
-            <div className="flex items-center gap-1.5 shrink-0 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-xl p-1.5 self-end sm:self-auto">
+            <div className="flex items-center gap-1.5 shrink-0 bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-xl p-1.5">
               <button
                 type="button"
                 disabled={selectedCycle === 'ALL' || (availableCycles.length > 0 && selectedCycle <= availableCycles[0])}
@@ -186,17 +186,17 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   const idx = availableCycles.indexOf(selectedCycle);
                   if (idx > 0) setSelectedCycle(availableCycles[idx - 1]);
                 }}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-sm font-black transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-base font-black transition-colors cursor-pointer"
                 title="Hari Sebelumnya"
               >
                 ‹
               </button>
               <div className="flex items-center gap-2 px-2">
-                <CalendarDays size={15} className="text-[var(--color-coffee-roast)] shrink-0" />
+                <CalendarDays size={16} className="text-[var(--color-coffee-roast)] shrink-0" />
                 <select
                   value={selectedCycle}
                   onChange={(e) => setSelectedCycle(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value))}
-                  className="bg-transparent text-[var(--color-coffee-roast)] font-black text-xs outline-none cursor-pointer"
+                  className="bg-transparent text-[var(--color-coffee-roast)] font-black text-sm outline-none cursor-pointer"
                 >
                   <option value="ALL" className="bg-[var(--color-paper-cream)] text-[var(--color-coffee-roast)]">Semua Hari</option>
                   {availableCycles.map((c) => (
@@ -217,7 +217,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   const idx = availableCycles.indexOf(selectedCycle);
                   if (idx < availableCycles.length - 1) setSelectedCycle(availableCycles[idx + 1]);
                 }}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-sm font-black transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-base font-black transition-colors cursor-pointer"
                 title="Hari Berikutnya"
               >
                 ›
@@ -226,10 +226,10 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
           </div>
 
           {/* History Entries List */}
-          <div className="flex-1 overflow-y-auto pr-2 pb-4 flex flex-col gap-3.5">
+          <div className="flex-1 overflow-y-auto pr-2 pb-4 flex flex-col gap-4">
             {filteredHistory.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[var(--color-coffee-umber)] bg-[var(--color-paper-card)] rounded-2xl border border-[var(--color-coffee-umber)]/20 flex flex-col items-center gap-2.5">
-                <ScrollText size={28} className="opacity-40 text-[var(--color-coffee-umber)]" />
+              <div className="p-12 text-center text-base font-semibold text-[var(--color-coffee-umber)] bg-[var(--color-paper-card)] rounded-2xl border border-[var(--color-coffee-umber)]/20 flex flex-col items-center gap-2.5">
+                <ScrollText size={32} className="opacity-40 text-[var(--color-coffee-umber)]" />
                 <span>
                   {selectedCycle !== 'ALL'
                     ? `Belum ada tindakan pada Hari ${selectedCycle} untuk kategori ini.`
@@ -251,46 +251,46 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                       isAiEntry
                         ? 'border-[#0284C7]/50 border-l-4 border-l-[#0284C7] bg-[#F0F9FF]/80'
                         : 'border-[var(--color-coffee-umber)]/20'
-                    } hover:border-[var(--color-coffee-roast)] rounded-2xl p-4 flex flex-col gap-2.5 transition-colors text-xs relative overflow-hidden shrink-0`}
+                    } hover:border-[var(--color-coffee-roast)] rounded-2xl p-5 flex flex-col gap-3 transition-colors text-sm relative overflow-hidden shrink-0`}
                   >
                     {/* Entry Top Header */}
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <span
-                          className={`flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-md border ${config.bg} ${config.text} ${config.border}`}
+                          className={`flex items-center gap-1.5 text-xs font-black uppercase px-3 py-1 rounded-md border ${config.bg} ${config.text} ${config.border}`}
                         >
-                          <IconComponent size={13} />
+                          <IconComponent size={15} />
                           <span>{config.label}</span>
                         </span>
-                        <h4 className="font-black text-[var(--color-coffee-roast)] text-sm tracking-wide">
+                        <h4 className="font-black text-[var(--color-coffee-roast)] text-lg tracking-wide leading-snug">
                           {item.title}
                         </h4>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {item.decisionTimeMs !== undefined && item.decisionTimeMs > 0 && (
-                          <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] bg-[var(--color-paper-light)] px-2 py-0.5 rounded border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
+                          <span className="text-xs font-bold text-[var(--color-coffee-umber)] bg-[var(--color-paper-light)] px-2.5 py-1 rounded-md border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
                             ⏱ {(item.decisionTimeMs / 1000).toFixed(1)} dtk
                           </span>
                         )}
-                        <span className="text-[11px] font-black text-[var(--color-coffee-roast)] bg-[var(--color-peanut-tan)]/35 px-2.5 py-0.5 rounded border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
+                        <span className="text-xs font-black text-[var(--color-coffee-roast)] bg-[var(--color-peanut-tan)]/35 px-3 py-1 rounded-md border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
                           HARI {item.cycle} · {item.phase.toUpperCase()}
                         </span>
                       </div>
                     </div>
 
                     {/* Narrative Description */}
-                    <p className="text-xs text-[var(--color-coffee-umber)] leading-relaxed font-medium whitespace-pre-line">
+                    <p className="text-base text-[var(--color-coffee-umber)] leading-relaxed font-medium whitespace-pre-line">
                       {item.description}
                     </p>
 
                     {/* Section 1: Base Stat Deltas */}
                     {item.deltaStats && (
-                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
                         {item.deltaStats.energy !== undefined && item.deltaStats.energy !== 0 && (
                           <span
-                            className="flex items-center gap-1 px-2 py-0.5 rounded-md border font-black text-[11px] bg-[var(--color-energy)]/15 text-[var(--color-energy)] border-[var(--color-energy)]/30"
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-lg border font-black text-sm bg-[var(--color-energy)]/15 text-[var(--color-energy)] border-[var(--color-energy)]/30"
                           >
-                            <Zap size={12} fill="currentColor" />
+                            <Zap size={15} fill="currentColor" />
                             <span>
                               {item.deltaStats.energy > 0 ? `+${item.deltaStats.energy}` : item.deltaStats.energy} Energi
                             </span>
@@ -299,9 +299,9 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                         {item.deltaStats.joy !== undefined && item.deltaStats.joy !== 0 && (
                           <span
-                            className="flex items-center gap-1 px-2 py-0.5 rounded-md border font-black text-[11px] bg-[var(--color-joy)]/15 text-[var(--color-coffee-roast)] border-[var(--color-joy)]/40"
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-lg border font-black text-sm bg-[var(--color-joy)]/15 text-[var(--color-coffee-roast)] border-[var(--color-joy)]/40"
                           >
-                            <Heart size={12} fill="currentColor" />
+                            <Heart size={15} fill="currentColor" />
                             <span>
                               {item.deltaStats.joy > 0 ? `+${item.deltaStats.joy}` : item.deltaStats.joy} Joy
                             </span>
@@ -310,9 +310,9 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                         {item.deltaStats.stress !== undefined && item.deltaStats.stress !== 0 && (
                           <span
-                            className="flex items-center gap-1 px-2 py-0.5 rounded-md border font-black text-[11px] bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30"
+                            className="flex items-center gap-1.5 px-3 py-1 rounded-lg border font-black text-sm bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30"
                           >
-                            <AlertTriangle size={12} />
+                            <AlertTriangle size={15} />
                             <span>
                               {item.deltaStats.stress > 0 ? `+${item.deltaStats.stress}` : item.deltaStats.stress} Stres
                             </span>
@@ -323,8 +323,8 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                     {/* Section 2: Progress Fluctuations */}
                     {item.deltaProgress && item.deltaProgress.length > 0 && (
-                      <div className="flex flex-col gap-1.5 pt-1.5 border-t border-[var(--color-coffee-umber)]/15">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
+                      <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-coffee-umber)]/15">
+                        <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
                           Fluktuasi Progres Pengerjaan Tugas:
                         </span>
                         {item.deltaProgress.map((p, idx) => {
@@ -334,25 +334,25 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           return (
                             <div
                               key={idx}
-                              className="flex flex-col gap-1 px-3 py-1.5 rounded-xl bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-[11px]"
+                              className="flex flex-col gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-sm"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-1.5 text-[var(--color-coffee-roast)] font-bold truncate">
-                                  <Target size={12} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF73FE] shrink-0"} />
+                                <div className="flex items-center gap-2 text-[var(--color-coffee-roast)] font-bold truncate">
+                                  <Target size={15} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF73FE] shrink-0"} />
                                   <span className="truncate">{p.taskName}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF73FE]'}`}>
                                     {p.delta > 0 ? `▲ +${p.delta}%` : p.delta < 0 ? `▼ ${p.delta}%` : '0%'}
                                   </span>
-                                  <span className="text-[11px] text-[var(--color-coffee-umber)]">
+                                  <span className="text-xs font-bold text-[var(--color-coffee-umber)]">
                                     ({p.prevProgress}% → {p.newProgress}% / {p.targetProgress}%)
                                   </span>
                                 </div>
                               </div>
 
                               {/* Flat Progress Bar */}
-                              <div className="w-full h-1.5 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
+                              <div className="w-full h-2 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
                                 <div
                                   className={`h-full transition-all duration-300 ${isComplete ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`}
                                   style={{ width: `${newPct}%` }}
@@ -360,8 +360,8 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               </div>
 
                               {isComplete && (
-                                <div className="flex items-center gap-1 text-[11px] font-black text-emerald-700">
-                                  <CheckCircle2 size={12} />
+                                <div className="flex items-center gap-1.5 text-xs font-black text-emerald-700">
+                                  <CheckCircle2 size={14} />
                                   <span>Target Tercapai (100%) · Siap Dikumpulkan!</span>
                                 </div>
                               )}
@@ -373,8 +373,8 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                     {/* Section 3: Understanding Fluctuations */}
                     {item.deltaUnderstanding && item.deltaUnderstanding.length > 0 && (
-                      <div className="flex flex-col gap-1.5 pt-1.5 border-t border-[var(--color-coffee-umber)]/15">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
+                      <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-coffee-umber)]/15">
+                        <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
                           Fluktuasi Poin Pemahaman Mata Kuliah:
                         </span>
                         {item.deltaUnderstanding.map((u, idx) => {
@@ -385,28 +385,28 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           return (
                             <div
                               key={idx}
-                              className="flex flex-col gap-1 px-3 py-1.5 rounded-xl bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-[11px]"
+                              className="flex flex-col gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-sm"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-1.5 text-[var(--color-coffee-roast)] font-bold truncate">
-                                  <BookOpen size={12} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF976A] shrink-0"} />
+                                <div className="flex items-center gap-2 text-[var(--color-coffee-roast)] font-bold truncate">
+                                  <BookOpen size={15} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF976A] shrink-0"} />
                                   <span className="truncate">{u.course}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF976A]'}`}>
                                     {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} Paham
                                   </span>
-                                  <span className="text-[11px] text-[var(--color-coffee-umber)]">
+                                  <span className="text-xs font-bold text-[var(--color-coffee-umber)]">
                                     ({u.prevUnderstanding} → {u.newUnderstanding}/120)
                                   </span>
-                                  <span className={`text-[11px] font-bold ${tier.color}`}>
+                                  <span className={`text-xs font-black ${tier.color}`}>
                                     [{tier.label}]
                                   </span>
                                 </div>
                               </div>
 
                               {/* Flat Mastery Bar */}
-                              <div className="w-full h-1.5 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
+                              <div className="w-full h-2 rounded-full bg-[var(--color-peanut-tan)]/40 overflow-hidden relative">
                                 <div
                                   className={`h-full transition-all duration-300 ${isComplete ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
                                   style={{ width: `${pct}%` }}
@@ -420,18 +420,18 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                     {/* Section 4: Special Effects & Buff/Debuff Explanations */}
                     {item.specialEffects && item.specialEffects.length > 0 && (
-                      <div className="flex flex-col gap-1 pt-1.5 border-t border-[var(--color-coffee-umber)]/15">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
+                      <div className="flex flex-col gap-1.5 pt-2 border-t border-[var(--color-coffee-umber)]/15">
+                        <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
                           Efek Khusus & Kondisi Terpicu:
                         </span>
-                        <div className="flex flex-col gap-1">
+                        <div className="flex flex-col gap-1.5">
                           {item.specialEffects.map((eff, idx) => (
                             <div
                               key={idx}
-                              className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-[11px] text-[var(--color-coffee-roast)] font-medium"
+                              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-sm text-[var(--color-coffee-roast)] font-semibold"
                             >
-                              <Sparkles size={11} className="text-[var(--color-accent-amber)] shrink-0" />
-                              <span className="leading-tight">{eff}</span>
+                              <Sparkles size={14} className="text-[var(--color-accent-amber)] shrink-0" />
+                              <span className="leading-snug">{eff}</span>
                             </div>
                           ))}
                         </div>

@@ -12,10 +12,10 @@ def read_dialogue_csv(csv_path):
     rows = []
     if not os.path.exists(csv_path):
         return rows
-    with open(csv_path, "r", encoding="utf-8") as f:
+    with open(csv_path, "r", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for r in reader:
-            clean_row = {k.strip(): v.strip() for k, v in r.items() if k}
+            clean_row = {k.strip().replace('\ufeff', ''): v.strip() for k, v in r.items() if k}
             try:
                 clean_row["Urutan_Dialog"] = int(float(clean_row["Urutan_Dialog"]))
             except (ValueError, KeyError):

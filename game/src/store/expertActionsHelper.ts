@@ -810,13 +810,31 @@ export const expertSynthesizeReagents = (
     (r === 'H_PLUS' || r === 'H+') ? 'H+' : (r === 'OH_MINUS' || r === 'OH-') ? 'OH-' : 'Cat'
   const reaction = synthesizePiaReagents([mapR(reagents[0]), mapR(reagents[1]), mapR(reagents[2])])
   const joyBonus = reaction.key === 'zieglerNattaPolymerization' ? 2 : 0
+  const nextStress = reaction.key === 'phosphateBufferedSaline' ? Math.min(5, run.stats.stress) : run.stats.stress
+  const isExtinguished = reaction.key === 'leChatelierEquilibrium' && nextStress >= 8
+  const nextReserve = (run.energyReserve ?? 0) + (reaction.key === 'leChatelierEquilibrium' && !isExtinguished ? 1 : 0)
+
+  let nextHand = [...run.hand]
+  let nextDrawPile = [...run.drawPile]
+  if (reaction.key === 'zieglerNattaPolymerization') {
+    while (nextHand.length < 4 && nextDrawPile.length > 0) {
+      nextHand.push(nextDrawPile.shift()!)
+    }
+  } else if (reaction.key === 'hydroxideFlocculation' && nextHand.length > 2) {
+    const returned = nextHand.splice(2)
+    nextDrawPile = [...returned, ...nextDrawPile]
+  }
+
   set({
     currentRun: {
       ...run,
       piaActiveReaction: reaction.key,
       piaActiveChapter: getChapter(run.cycle),
-      isLeChatelierExtinguished: false,
-      stats: { ...run.stats, joy: clampStat(run.stats.joy + joyBonus) },
+      isLeChatelierExtinguished: isExtinguished,
+      energyReserve: nextReserve,
+      hand: nextHand,
+      drawPile: nextDrawPile,
+      stats: { ...run.stats, joy: clampStat(run.stats.joy + joyBonus), stress: nextStress },
       modalQueue: popModal(run.modalQueue, 'PIA_REAGENT'),
     },
   })

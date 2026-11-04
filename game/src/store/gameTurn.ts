@@ -385,7 +385,7 @@ export const applyTechniqueToRun = (
 
   if ((run.carpeDiemCyclesLeft ?? 0) > 0) {
     effectiveEnergy = 10
-  } else if (run.characterId === 'CHR-07' && nextReserve > 0 && res.energyCost < 0) {
+  } else if ((run.characterId === 'CHR-07' || run.characterId === 'CHR-12') && nextReserve > 0 && res.energyCost < 0) {
     const hRes = consumeEnergyHierarchical(reqCost, effectiveEnergy, nextReserve)
     effectiveEnergy = hRes.energy
     nextReserve = hRes.reserve

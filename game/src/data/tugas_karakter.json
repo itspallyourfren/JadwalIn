@@ -2397,7 +2397,7 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-08",
@@ -2445,7 +2445,7 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-08",
@@ -2493,7 +2493,7 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-08",
@@ -2573,7 +2573,7 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-08",
@@ -2685,7 +2685,7 @@
       "minCycle": 7,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-08",
@@ -2701,10 +2701,7 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Pasti",
-    "prerequisiteTaskIds": [
-      "TSK-0821"
-    ]
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",

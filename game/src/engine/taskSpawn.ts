@@ -184,8 +184,9 @@ export const updateTaskSpawns = (
     const isPrereq = prerequisiteTargetIds.has(t.id)
     if (shouldThrottle && !isPrereq) return t
 
-    // Check spawn range
-    if (cycle >= t.spawnRange.minCycle && cycle <= t.spawnRange.maxCycle) {
+    // Check spawn range (Tugas Pasti tidak boleh hangus sebelum freeze window)
+    const isPasti = t.probability === 'Pasti'
+    if (cycle >= t.spawnRange.minCycle && (isPasti || cycle <= t.spawnRange.maxCycle)) {
       const semBabak = calcSemesterRemainingBabak(cycle, 'Pagi')
       if (t.scale === 'Besar' && cycle >= 5 && activeNonTa < 4) {
         activeNonTa++
@@ -234,7 +235,9 @@ export const getNextEligibleArrivalTask = (
   // Filter kandidat tugas reguler yang masuk jadwal spawn pada cycle ini
   const candidates = tasks.filter((t) => {
     if (t.status !== 'QUEUED' || t.scale === 'Tugas Akhir') return false
-    if (cycle < t.spawnRange.minCycle || cycle > t.spawnRange.maxCycle) return false
+    const isPasti = t.probability === 'Pasti'
+    if (cycle < t.spawnRange.minCycle) return false
+    if (!isPasti && cycle > t.spawnRange.maxCycle) return false
 
     const isPrereq = prerequisiteTargetIds.has(t.id)
 
@@ -270,12 +273,18 @@ export const getNextEligibleArrivalTask = (
       if (!aOwnMet && bOwnMet) return 1
     }
 
-    // 3. Min cycle lebih awal lebih didahulukan
+    // 3. Tugas Pasti (garansi kurikulum canon) selalu diprioritaskan di atas tugas opsional filler
+    const aIsPasti = a.probability === 'Pasti'
+    const bIsPasti = b.probability === 'Pasti'
+    if (aIsPasti && !bIsPasti) return -1
+    if (!aIsPasti && bIsPasti) return 1
+
+    // 4. Min cycle lebih awal lebih didahulukan
     if (a.spawnRange.minCycle !== b.spawnRange.minCycle) {
       return a.spawnRange.minCycle - b.spawnRange.minCycle
     }
 
-    // 4. Di siklus lanjut (cycle >= 7), prioritaskan skala lebih besar (Besar > Sedang > Kecil)
+    // 5. Di siklus lanjut (cycle >= 7), prioritaskan skala lebih besar (Besar > Sedang > Kecil)
     if (cycle >= 7) {
       const weight: Record<string, number> = { Besar: 1, Sedang: 2, Kecil: 3 }
       const aW = weight[a.scale] ?? 9

@@ -142,7 +142,7 @@ describe('taskSpawn engine v2.0', () => {
   })
 
   it('Canon Prerequisite Guarantee: Mahika CHR-08 pool strictly guarantees TSK-0824 and all its prerequisite tasks across 50 random seeds', () => {
-    const expectedPrereqs = ['TSK-0812', 'TSK-0820', 'TSK-0821', 'TSK-0822']
+    const expectedPrereqs = ['TSK-0812', 'TSK-0820', 'TSK-0822']
     for (let seed = 1; seed <= 50; seed++) {
       const rng = createRng(seed * 137)
       const pool = selectRunTaskPool('CHR-08', rng)
@@ -162,10 +162,10 @@ describe('taskSpawn engine v2.0', () => {
     const rng = createRng(42)
     const pool = selectRunTaskPool('CHR-08', rng)
 
-    // At Cycle 7, eligible tasks should prioritize prerequisite tasks (TSK-0812 or TSK-0820)
+    // At Cycle 7, eligible tasks should prioritize prerequisite tasks (TSK-0808, TSK-0812, or TSK-0820)
     const arrivalC7 = getNextEligibleArrivalTask(pool, 'CHR-08', 7)
     expect(arrivalC7).toBeDefined()
-    expect(['TSK-0812', 'TSK-0820']).toContain(arrivalC7?.id)
+    expect(['TSK-0808', 'TSK-0812', 'TSK-0820']).toContain(arrivalC7?.id)
 
     // Prerequisite tasks are exempt from TA throttling so Mahika can unlock OSCE
     const taActivePool = pool.map((t) => {
@@ -175,7 +175,6 @@ describe('taskSpawn engine v2.0', () => {
     })
     const arrivalWithTaActive = getNextEligibleArrivalTask(taActivePool, 'CHR-08', 8)
     expect(arrivalWithTaActive).toBeDefined()
-    // TSK-0821 or remaining prerequisite must arrive despite TA active
-    expect(['TSK-0812', 'TSK-0820', 'TSK-0821']).toContain(arrivalWithTaActive?.id)
+    expect(['TSK-0808', 'TSK-0812', 'TSK-0820', 'TSK-0822']).toContain(arrivalWithTaActive?.id)
   })
 })

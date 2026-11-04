@@ -138,7 +138,15 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         onCancel={() => useGameStore.getState().setPendingPinSwapTaskId(null)}
       />
       <CampusEventModal
-        eventId={!isPiaLabActive && !isDraftOpen && !isThinningOpen ? run.pendingEventId : null}
+        eventId={
+          !isPiaLabActive &&
+          !isDraftOpen &&
+          !isThinningOpen &&
+          !run.pendingTaskArrival &&
+          !run.lectureActive
+            ? run.pendingEventId
+            : null
+        }
         onClose={() =>
           useGameStore.setState((s) => ({
             currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT', decisionStartedAt: Date.now() } : null,

@@ -3,6 +3,23 @@ import type { ActiveRunState } from '../data/types'
 import { resolveEnding } from './ending'
 
 const mockState = (overrides: Partial<ActiveRunState> = {}): ActiveRunState => {
+  const pastiTaskIds = ['TSK-0101', 'TSK-0102', 'TSK-0104', 'TSK-0105', 'TSK-0110']
+  const regularTasks = pastiTaskIds.map((id) => ({
+    id,
+    characterId: 'CHR-01' as const,
+    course: 'Komunikasi',
+    name: `Tugas ${id}`,
+    scale: 'Kecil' as const,
+    targetUnderstanding: 30,
+    targetProgress: 50,
+    progress: 50,
+    lifespanBabak: 64,
+    remainingBabak: 0,
+    status: 'COMPLETED' as const,
+    spawnRange: { minCycle: 1, maxCycle: 4 },
+    probability: 'Pasti' as const,
+  }))
+
   return {
     seed: 1,
     rngState: 1,
@@ -12,8 +29,9 @@ const mockState = (overrides: Partial<ActiveRunState> = {}): ActiveRunState => {
     phase: 'Malam',
     stats: { energy: 5, joy: 5, stress: 5 },
     activeTasks: [
+      ...regularTasks,
       {
-        id: 'TSK-0101',
+        id: 'TSK-0119',
         characterId: 'CHR-01',
         course: 'Skripsi',
         name: 'Tugas Akhir',
@@ -120,9 +138,24 @@ describe('ending engine', () => {
     expect(resolveEnding(s, 3.2)).toBe('END_05')
   })
 
-  it('resolves END_01 (S Rank) on high GPA >= 3.51 with high joy & low stress', () => {
+  it('resolves END_01 (S Rank) on high GPA >= 3.51 with high joy & low stress and all guaranteed tasks completed', () => {
     const s = mockState({ stats: { energy: 7, joy: 8, stress: 2 } })
     expect(resolveEnding(s, 3.85)).toBe('END_01')
+  })
+
+  it('rejects END_01 and falls back to END_03 if any guaranteed task was uncompleted or missed', () => {
+    const base = mockState({ stats: { energy: 7, joy: 8, stress: 2 } })
+    // Remove one guaranteed task (e.g. TSK-0102 was never finished/spawned)
+    const incompleteTasks = base.activeTasks.filter((t) => t.id !== 'TSK-0102')
+    const s = { ...base, activeTasks: incompleteTasks }
+    expect(resolveEnding(s, 3.85)).toBe('END_03')
+  })
+
+  it('rejects END_01 and falls back to END_03 if any task was DROPPED or EXPIRED', () => {
+    const base = mockState({ stats: { energy: 7, joy: 8, stress: 2 } })
+    const droppedTasks = base.activeTasks.map((t) => (t.id === 'TSK-0104' ? { ...t, status: 'DROPPED' as const } : t))
+    const s = { ...base, activeTasks: droppedTasks }
+    expect(resolveEnding(s, 3.85)).toBe('END_03')
   })
 
   it('resolves END_02 (A Rank Hollow) on high GPA >= 3.51 but high stress', () => {

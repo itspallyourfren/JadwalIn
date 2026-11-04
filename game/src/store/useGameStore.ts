@@ -175,13 +175,15 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
           const drawIdx = drawPile.indexOf('TEK_05')
           const discardIdx = discardPile.indexOf('TEK_05')
-          const replacedCard = hand[hand.length - 1]
+          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
+          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
+          const replacedCard = hand[replaceIdx]
           if (drawIdx !== -1) {
             drawPile = [...drawPile.slice(0, drawIdx), replacedCard, ...drawPile.slice(drawIdx + 1)]
-            hand = [...hand.slice(0, hand.length - 1), 'TEK_05']
+            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
           } else if (discardIdx !== -1) {
             discardPile = [...discardPile.slice(0, discardIdx), replacedCard, ...discardPile.slice(discardIdx + 1)]
-            hand = [...hand.slice(0, hand.length - 1), 'TEK_05']
+            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
           }
         }
 
@@ -194,14 +196,26 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           malamRerollCount = 0
           if (isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
             if (rng() < 0.10) {
-              drawPile = [hand[hand.length - 1], ...drawPile]
-              hand = [...hand.slice(0, hand.length - 1), 'TEK_24']
+              const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
+              const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
+              const replacedCard = hand[replaceIdx]
+              drawPile = [replacedCard, ...drawPile]
+              hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
             }
           }
         }
 
         if (get().isTutorialMode && !hand.includes('TEK_01') && hand.length > 0) {
           hand = ['TEK_01', ...hand.slice(1)]
+        }
+
+        // Invariant guard for CHR-07 Bhumi: hand must NEVER exceed standard handSize unless TEK_36 (Adapt) is present
+        if (run.characterId === 'CHR-07') {
+          if (!hand.includes('TEK_36') && hand.length > handSize) {
+            const excess = hand.slice(handSize)
+            hand = hand.slice(0, handSize)
+            discardPile = [...discardPile, ...excess]
+          }
         }
 
         let activeConditions = [...(run.activeConditions ?? [])]
@@ -459,9 +473,14 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         if (run.characterId === 'CHR-07') {
           if (hadBhumiAdapt && !hand.includes('TEK_36')) {
-            hand = [...hand, 'TEK_36']
+            hand = [...hand.slice(0, handSize), 'TEK_36']
           } else if (!hadBhumiAdapt) {
             hand = hand.filter((id) => id !== 'TEK_36')
+            if (hand.length > handSize) {
+              const excess = hand.slice(handSize)
+              hand = hand.slice(0, handSize)
+              discardPile = [...discardPile, ...excess]
+            }
           }
         }
 

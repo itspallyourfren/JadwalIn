@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  FlaskConical, Beaker, Sparkles, AlertCircle, CheckCircle2,
+  FlaskConical, Sparkles, AlertCircle, CheckCircle2,
   RotateCcw, ArrowRight, FileText, BookOpen, X, Flame,
 } from 'lucide-react'
 import { soundManager } from './AudioPlayer'

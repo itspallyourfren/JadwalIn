@@ -461,3 +461,13 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
   // 6. Default male student / peer figure (Dimas, Rian, Budi, Teman Lab, Rekan Kerja, etc.)
   return NPC_ASSETS.mahasiswa;
 }
+
+export const PIA_LAB_ASSETS = {
+  reagentHPlus: '/assets/cards/reagent_h_plus.webp',
+  reagentOHMinus: '/assets/cards/reagent_oh_minus.webp',
+  reagentCatalyst: '/assets/cards/reagent_catalyst.webp',
+  apparatusTestTube: '/assets/cards/apparatus_test_tube.webp',
+  apparatusErlenmeyer: '/assets/cards/apparatus_erlenmeyer.webp',
+  stampLabApproved: '/assets/cards/stamp_lab_approved.webp',
+  tabletopPiaLab: '/assets/bg/tabletop_pia_lab.webp',
+} as const;

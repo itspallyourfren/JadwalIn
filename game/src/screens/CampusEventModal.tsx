@@ -28,39 +28,51 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const resolveCampusEvent = useGameStore((s) => s.resolveCampusEvent);
-  const [selectedOption, setSelectedOption] = React.useState<'A' | 'B' | null>(null);
   const [isResolving, setIsResolving] = React.useState(false);
 
-  if (!eventId || !currentRun) return null;
+  React.useEffect(() => {
+    setIsResolving(false);
+  }, [eventId]);
 
   const campusEvents = eventJson as unknown as CampusEventData[];
-  const event = campusEvents.find((e) => e.id === eventId) ?? campusEvents[0];
-  const charAsset = getCharacterAsset(currentRun.characterId);
+  const event = (eventId ? campusEvents.find((e) => e.id === eventId) : null) ?? campusEvents[0];
+  const charAsset = getCharacterAsset(currentRun?.characterId ?? 'CHR-01');
 
-  const handleChoiceClick = (option: 'A' | 'B', choice: CampusEventChoice) => {
-    if (isResolving) return;
+  const handleApplyChoice = React.useCallback((choice: CampusEventChoice) => {
+    if (isResolving || !currentRun || !eventId) return;
 
-    if (selectedOption === option) {
-      // Second click: confirm & execute action
-      setIsResolving(true);
-      soundManager.playSfx('success');
+    setIsResolving(true);
+    soundManager.playSfx('success');
 
-      const feedback = getCampusEventFeedback(choice, currentRun);
-      if (feedback.items.length > 0) {
-        onTriggerFloatingFx?.(feedback.items);
-      }
-      if (feedback.interludeText) {
-        onSetInterludeMessage?.(feedback.interludeText);
-      }
-
-      resolveCampusEvent(choice, event.title);
-      onClose();
-    } else {
-      // First click: select and enter hold-hover confirmation state
-      soundManager.playSfx('click');
-      setSelectedOption(option);
+    const feedback = getCampusEventFeedback(choice, currentRun);
+    if (feedback.items.length > 0) {
+      onTriggerFloatingFx?.(feedback.items);
     }
-  };
+    if (feedback.interludeText) {
+      onSetInterludeMessage?.(feedback.interludeText);
+    }
+
+    resolveCampusEvent(choice, event.title);
+    onClose();
+  }, [isResolving, currentRun, eventId, event.title, onTriggerFloatingFx, onSetInterludeMessage, resolveCampusEvent, onClose]);
+
+  // Keyboard accessibility: 1 / A for Choice A, 2 / B for Choice B
+  React.useEffect(() => {
+    if (!eventId) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === '1' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        handleApplyChoice(event.choiceA);
+      } else if (e.key === '2' || e.key === 'b' || e.key === 'B') {
+        e.preventDefault();
+        handleApplyChoice(event.choiceB);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [eventId, event, handleApplyChoice]);
+
+  if (!eventId || !currentRun) return null;
 
   const renderChoiceStatPills = (choice: CampusEventChoice) => {
     const cond = parseSpecialStatus(choice.specialStatus, currentRun.cycle);
@@ -145,9 +157,6 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
     );
   };
 
-  const isSelectedA = selectedOption === 'A';
-  const isSelectedB = selectedOption === 'B';
-
   return (
     <ModalBackdrop zIndex="z-[120]">
       <motion.div
@@ -155,7 +164,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1080px] max-w-[95vw] select-none"
+        className="w-[1080px] max-w-[95vw] select-none pointer-events-auto"
       >
         <GlassPanel
           shape="cutBoth"
@@ -221,21 +230,15 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
           </div>
 
           {/* 3. Decision Choices (Two Stylized Notebook Memo Cards) */}
-          <div className="grid grid-cols-2 gap-5 pt-1">
+          <div className="grid grid-cols-2 gap-5 pt-1 pointer-events-auto">
             {/* OPSI A - Warm Amber Coffee Tone with Tape & Clip */}
             <motion.div
               whileHover={{ scale: 1.015, y: -2 }}
               whileTap={{ scale: 0.985 }}
-              onClick={() => handleChoiceClick('A', event.choiceA)}
-              className="cursor-pointer group flex flex-col relative"
+              onClick={() => handleApplyChoice(event.choiceA)}
+              className="cursor-pointer group flex flex-col relative pointer-events-auto"
             >
-              <div
-                className={`h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm ${
-                  isSelectedA
-                    ? 'border-[var(--color-accent-amber)] bg-[#FFF9F0] ring-2 ring-[var(--color-accent-amber)] shadow-md -translate-y-1'
-                    : 'border-[var(--color-accent-amber)]/40 hover:border-[var(--color-accent-amber)] bg-[#FAF4EA]'
-                }`}
-              >
+              <div className="h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm border-[var(--color-accent-amber)]/50 hover:border-[var(--color-accent-amber)] bg-[#FAF4EA] hover:bg-[#FFF9F0] hover:shadow-md">
                 {/* Visual Accessory: Top Washi Tape (Amber Tan) */}
                 <div className="absolute top-0 left-6 w-24 h-3 bg-[#E4C59E]/75 border-b border-[#CFA877]/60 rotate-[-1deg] rounded-b pointer-events-none" />
 
@@ -245,22 +248,14 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                 </div>
 
                 {/* Translucent Watermark Letter A */}
-                <span
-                  className={`absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 transition-opacity ${
-                    isSelectedA ? 'text-[var(--color-accent-amber)]/[0.22]' : 'text-[var(--color-accent-amber)]/[0.12]'
-                  }`}
-                >
+                <span className="absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 text-[var(--color-accent-amber)]/[0.12] group-hover:text-[var(--color-accent-amber)]/[0.22] transition-opacity">
                   A
                 </span>
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-3 border-b border-[var(--color-accent-amber)]/25 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <span
-                        className={`w-2.5 h-2.5 rounded-full shrink-0 transition-transform ${
-                          isSelectedA ? 'bg-[var(--color-accent-amber)] scale-125' : 'bg-[var(--color-accent-amber)]/70'
-                        }`}
-                      />
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-[var(--color-accent-amber)]" />
                       <h3 className="font-black text-xl text-[var(--color-coffee-roast)] leading-snug">
                         {event.choiceA.label || event.choiceA.text}
                       </h3>
@@ -268,13 +263,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   </div>
 
                   {event.choiceA.thought && (
-                    <div
-                      className={`p-4 rounded-xl border transition-colors shadow-inner ${
-                        isSelectedA
-                          ? 'bg-[#FBEEDC] border-[var(--color-accent-amber)]/35'
-                          : 'bg-[#F3E8D7]/80 border-[var(--color-accent-amber)]/20'
-                      }`}
-                    >
+                    <div className="p-4 rounded-xl border transition-colors shadow-inner bg-[#F3E8D7]/80 border-[var(--color-accent-amber)]/20 group-hover:bg-[#FBEEDC]">
                       <p className="text-base text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceA.thought}"
                       </p>
@@ -284,28 +273,12 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   {renderChoiceStatPills(event.choiceA)}
                 </div>
 
-                {/* Footer Action Bar with Confirmation State */}
-                <div
-                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-sm font-black transition-colors ${
-                    isSelectedA
-                      ? 'border-[var(--color-accent-amber)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-accent-amber)]/15 -mx-5 -mb-5 px-5 py-3'
-                      : 'border-[var(--color-accent-amber)]/25 text-[var(--color-accent-amber)] group-hover:text-[var(--color-coffee-dark)]'
-                  }`}
-                >
-                  {isSelectedA ? (
-                    <>
-                      <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-accent-amber)] animate-pulse" />
-                        KLIK SEKALI LAGI UNTUK MEMASTIKAN
-                      </span>
-                      <CheckCircle2 size={20} className="text-[var(--color-accent-amber)]" />
-                    </>
-                  ) : (
-                    <>
-                      <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
-                      <CheckCircle2 size={18} />
-                    </>
-                  )}
+                {/* Direct Action Button Bar */}
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-accent-amber)]/25 text-[var(--color-coffee-dark)] flex items-center justify-between text-sm font-black transition-colors group-hover:text-[#B45309]">
+                  <span className="tracking-wide flex items-center gap-1.5 font-black">
+                    PILIH KEPUTUSAN A
+                  </span>
+                  <CheckCircle2 size={18} className="text-[var(--color-accent-amber)] group-hover:scale-110 transition-transform" />
                 </div>
               </div>
             </motion.div>
@@ -314,16 +287,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
             <motion.div
               whileHover={{ scale: 1.015, y: -2 }}
               whileTap={{ scale: 0.985 }}
-              onClick={() => handleChoiceClick('B', event.choiceB)}
-              className="cursor-pointer group flex flex-col relative"
+              onClick={() => handleApplyChoice(event.choiceB)}
+              className="cursor-pointer group flex flex-col relative pointer-events-auto"
             >
-              <div
-                className={`h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm ${
-                  isSelectedB
-                    ? 'border-[var(--color-coffee-roast)] bg-[#FAF5EE] ring-2 ring-[var(--color-coffee-roast)] shadow-md -translate-y-1'
-                    : 'border-[var(--color-coffee-roast)]/35 hover:border-[var(--color-coffee-roast)] bg-[#F5EFE7]'
-                }`}
-              >
+              <div className="h-full p-5 pt-6 rounded-2xl border-2 transition-all flex flex-col justify-between gap-4 relative overflow-hidden shadow-sm border-[var(--color-coffee-roast)]/40 hover:border-[var(--color-coffee-roast)] bg-[#F5EFE7] hover:bg-[#FAF5EE] hover:shadow-md">
                 {/* Visual Accessory: Top Washi Tape (Cedar Kraft) */}
                 <div className="absolute top-0 left-6 w-24 h-3 bg-[#D9C7B5]/85 border-b border-[#B8A28E]/60 rotate-[1deg] rounded-b pointer-events-none" />
 
@@ -333,22 +300,14 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                 </div>
 
                 {/* Translucent Watermark Letter B */}
-                <span
-                  className={`absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 transition-opacity ${
-                    isSelectedB ? 'text-[var(--color-coffee-umber)]/[0.22]' : 'text-[var(--color-coffee-umber)]/[0.12]'
-                  }`}
-                >
+                <span className="absolute -bottom-7 -right-2 text-[125px] font-black pointer-events-none select-none leading-none z-0 text-[var(--color-coffee-umber)]/[0.12] group-hover:text-[var(--color-coffee-umber)]/[0.22] transition-opacity">
                   B
                 </span>
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-3 border-b border-[var(--color-coffee-roast)]/20 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <span
-                        className={`w-2.5 h-2.5 rounded-full shrink-0 transition-transform ${
-                          isSelectedB ? 'bg-[var(--color-coffee-roast)] scale-125' : 'bg-[var(--color-coffee-roast)]/70'
-                        }`}
-                      />
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-[var(--color-coffee-roast)]" />
                       <h3 className="font-black text-xl text-[var(--color-coffee-roast)] leading-snug">
                         {event.choiceB.label || event.choiceB.text}
                       </h3>
@@ -356,13 +315,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   </div>
 
                   {event.choiceB.thought && (
-                    <div
-                      className={`p-4 rounded-xl border transition-colors shadow-inner ${
-                        isSelectedB
-                          ? 'bg-[#EFE4D7] border-[var(--color-coffee-roast)]/30'
-                          : 'bg-[#E8DDD0]/80 border-[var(--color-coffee-roast)]/15'
-                      }`}
-                    >
+                    <div className="p-4 rounded-xl border transition-colors shadow-inner bg-[#E8DDD0]/80 border-[var(--color-coffee-roast)]/15 group-hover:bg-[#EFE4D7]">
                       <p className="text-base text-[var(--color-coffee-roast)] italic font-semibold leading-relaxed">
                         "{event.choiceB.thought}"
                       </p>
@@ -372,28 +325,12 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   {renderChoiceStatPills(event.choiceB)}
                 </div>
 
-                {/* Footer Action Bar with Confirmation State */}
-                <div
-                  className={`relative z-10 overflow-hidden pt-3 border-t flex items-center justify-between text-sm font-black transition-colors ${
-                    isSelectedB
-                      ? 'border-[var(--color-coffee-roast)]/40 text-[var(--color-coffee-dark)] bg-[var(--color-coffee-roast)]/15 -mx-5 -mb-5 px-5 py-3'
-                      : 'border-[var(--color-coffee-roast)]/20 text-[var(--color-coffee-roast)] group-hover:text-[var(--color-leather-cedar)]'
-                  }`}
-                >
-                  {isSelectedB ? (
-                    <>
-                      <span className="tracking-wide flex items-center gap-1.5 font-extrabold text-[var(--color-coffee-roast)]">
-                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--color-coffee-roast)] animate-pulse" />
-                        KLIK SEKALI LAGI UNTUK MEMASTIKAN
-                      </span>
-                      <CheckCircle2 size={20} className="text-[var(--color-coffee-roast)]" />
-                    </>
-                  ) : (
-                    <>
-                      <span className="tracking-wide">PILIH KEPUTUSAN INI</span>
-                      <CheckCircle2 size={18} />
-                    </>
-                  )}
+                {/* Direct Action Button Bar */}
+                <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-roast)]/20 text-[var(--color-coffee-roast)] flex items-center justify-between text-sm font-black transition-colors group-hover:text-[#5C3D28]">
+                  <span className="tracking-wide flex items-center gap-1.5 font-black">
+                    PILIH KEPUTUSAN B
+                  </span>
+                  <CheckCircle2 size={18} className="text-[var(--color-coffee-roast)] group-hover:scale-110 transition-transform" />
                 </div>
               </div>
             </motion.div>

@@ -551,15 +551,15 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
             <MenuActionButton
               index="03"
-              badgeText="GRIMOIRE"
+              badgeText="KATALOG"
               badgeStyle="bg-[#EADBCE] text-[#8B5235] border-[#CBB59D]"
               title="GALERI KARTU"
-              subtitle="35 Teknik & Riset Nyata"
+              subtitle="Teknik, Istirahat, Event & Riset"
               icon={<Layers size={20} className="text-[#8B5235]" />}
               cardBg="bg-[#F5EFE6]"
               hoverBorder="hover:border-[#8B5235]"
               accessory="ribbon"
-              stampText="35 KARTU"
+              stampText="KOLEKSI"
               stampColor="border-[#8B5235] text-[#8B5235]"
               onClick={() => {
                 setCatalogInitialTab('CATALOG');

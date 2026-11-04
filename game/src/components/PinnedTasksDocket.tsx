@@ -161,10 +161,17 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           const isTA = task.scale === 'Tugas Akhir';
           const isReady = task.progress >= task.targetProgress;
           const maxProgCap = isCelyn ? 1.2 : 1.0;
-          const progressPercent = Math.min(
-            100 * maxProgCap,
-            Math.round((task.progress / task.targetProgress) * 100)
-          );
+          const isNindyaLockedAt70 =
+            isNindya &&
+            task.scale !== 'Kecil' &&
+            !task.isAccApproved &&
+            task.progress >= Math.ceil(task.targetProgress * 0.70);
+          const progressPercent = isNindyaLockedAt70
+            ? 70
+            : Math.min(
+                100 * maxProgCap,
+                Math.round((task.progress / task.targetProgress) * 100)
+              );
           const rem = getTaskEffectiveRemainingBabak(task, run.cycle, run.phase);
           const deadlineInfo = calcTaskDeadlineInfo(task, run.cycle, run.phase);
           const driftRisk = run.aiDriftRisk ?? 0;
@@ -474,15 +481,15 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       <span>Progres Pengerjaan</span>
                     </span>
                     <span
-                      className={progressPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C026D3] font-black'}
+                      className={progressPercent >= 100 ? 'text-emerald-700 font-black' : isNindyaLockedAt70 ? 'text-amber-800 font-black' : 'text-[#C026D3] font-black'}
                     >
-                      {task.progress}/{task.targetProgress} ({progressPercent}%) {progressPercent >= 100 && '✓'}
+                      {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
                   <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
-                        progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
+                        progressPercent >= 100 ? 'bg-emerald-600' : isNindyaLockedAt70 ? 'bg-amber-500' : 'bg-[#FF73FE]'
                       }`}
                       style={{ width: `${Math.min(100, progressPercent)}%` }}
                     />
@@ -491,7 +498,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               </div>
 
               {/* Nindya Asistensi Dosen Action Chip */}
-              {isNindya && progressPercent >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD && !task.isAccApproved && (
+              {isNindya && task.scale !== 'Kecil' && (isNindyaLockedAt70 || progressPercent >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD) && !task.isAccApproved && (
                 <div className="mt-2 pt-1.5 border-t border-[#D4C3A3]/60 flex justify-end">
                   <motion.button
                     whileHover={{ scale: 1.02 }}

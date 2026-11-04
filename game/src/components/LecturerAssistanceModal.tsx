@@ -43,14 +43,21 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
 
   // Resolve target task
   const targetTask: TaskRunState | null = useMemo(() => {
+    const isTaskEligibleForAssistance = (t: TaskRunState) =>
+      t.status === 'ACTIVE' &&
+      t.scale !== 'Kecil' &&
+      !t.isAccApproved &&
+      (t.progress >= Math.ceil(t.targetProgress * 0.70) ||
+        (t.progress / t.targetProgress) * 100 >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD)
+
     if (!taskId) {
       // Fallback: pick first eligible task in pinned or active tasks
-      const eligible = run.activeTasks.find(
-        (t) => t.status === 'ACTIVE' && (t.progress / t.targetProgress) * 100 >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD
-      )
-      return eligible ?? run.activeTasks[0] ?? null
+      const eligible = run.activeTasks.find(isTaskEligibleForAssistance)
+      return eligible ?? run.activeTasks.find((t) => t.scale !== 'Kecil') ?? run.activeTasks[0] ?? null
     }
-    return run.activeTasks.find((t) => t.id === taskId) ?? null
+    const found = run.activeTasks.find((t) => t.id === taskId)
+    if (found && found.scale !== 'Kecil') return found
+    return run.activeTasks.find(isTaskEligibleForAssistance) ?? found ?? null
   }, [taskId, run.activeTasks])
 
   const courseUnderstanding = useMemo(() => {
@@ -60,11 +67,21 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
 
   const progressPercent = useMemo(() => {
     if (!targetTask || targetTask.targetProgress <= 0) return 0
+    if (
+      targetTask.scale !== 'Kecil' &&
+      !targetTask.isAccApproved &&
+      targetTask.progress >= Math.ceil(targetTask.targetProgress * 0.70)
+    ) {
+      return 70
+    }
     return Math.round((targetTask.progress / targetTask.targetProgress) * 100)
   }, [targetTask])
 
   const isEligible =
-    progressPercent >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD && !targetTask?.isAccApproved
+    Boolean(targetTask && targetTask.scale !== 'Kecil') &&
+    (progressPercent >= NINDYA_ASSISTANCE_PROGRESS_THRESHOLD ||
+      (targetTask ? targetTask.progress >= Math.ceil(targetTask.targetProgress * 0.70) : false)) &&
+    !targetTask?.isAccApproved
 
   // Kalkulasi dinamis peluang ACC berdasarkan poin pemahaman matkul (maks 95%)
   const accOdds = useMemo(() => {

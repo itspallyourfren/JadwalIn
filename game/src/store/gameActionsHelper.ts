@@ -488,6 +488,7 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
   if (run.characterId === 'CHR-03') return run
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   if (!taTask || taTask.progress < 85) return run
+  if (run.characterId === 'CHR-11' && !taTask.isAccApproved) return run
   const curUnd = run.courseUnderstanding[taTask.course] ?? 0
   let tasks = run.activeTasks.map((t) => {
     if (t.id !== taTask.id) return t
@@ -550,12 +551,21 @@ export const applyCampusEventChoice = (
   )
 
   let updatedTasks = run.activeTasks
+  let nindyaLockedByEvent = false
   if (targetTask && choice.progress !== 0) {
     const isCelyn = run.characterId === 'CHR-03'
-    const maxCap = isCelyn ? Math.round(targetTask.targetProgress * 1.2) : targetTask.targetProgress
+    const isNindyaUnapproved = run.characterId === 'CHR-11' && targetTask.scale !== 'Kecil' && !targetTask.isAccApproved
+    const maxCap = isNindyaUnapproved
+      ? Math.ceil(targetTask.targetProgress * 0.70)
+      : isCelyn
+        ? Math.round(targetTask.targetProgress * 1.2)
+        : targetTask.targetProgress
     updatedTasks = run.activeTasks.map((t) => {
       if (t.id === targetTask.id) {
         const nextProg = Math.max(0, Math.min(maxCap, t.progress + choice.progress))
+        if (isNindyaUnapproved && nextProg >= maxCap) {
+          nindyaLockedByEvent = true
+        }
         const touchedDelay =
           t.progress === 0 && nextProg > 0
             ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
@@ -583,12 +593,14 @@ export const applyCampusEventChoice = (
   if (newCondition) specialEffects.push(`+ Kondisi: ${newCondition.name} (${newCondition.durationTurns} babak)`)
   if (hasFlowState && choice.stress > 0) specialEffects.push('Flow State: Kenaikan stres dibatalkan')
   if (hasPremortem) specialEffects.push('Pre-Mortem: Stres dikunci pada nilai aman 9')
+  if (nindyaLockedByEvent && targetTask) specialEffects.push(`📐 Tertahan di 70%: Tugas "${targetTask.name}" wajib Asistensi Dosen (ACC)!`)
 
+  const updatedTargetAfterEvent = targetTask ? updatedTasks.find((t) => t.id === targetTask.id) : undefined
   const deltaProgress = targetTask && choice.progress !== 0 ? [{
     taskName: targetTask.name,
     delta: choice.progress,
     prevProgress: targetTask.progress,
-    newProgress: Math.max(0, Math.min(run.characterId === 'CHR-03' ? Math.round(targetTask.targetProgress * 1.2) : targetTask.targetProgress, targetTask.progress + choice.progress)),
+    newProgress: updatedTargetAfterEvent ? updatedTargetAfterEvent.progress : targetTask.progress,
     targetProgress: targetTask.targetProgress,
   }] : undefined
 
@@ -614,12 +626,20 @@ export const applyCampusEventChoice = (
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
+  const nextModalQueue = nindyaLockedByEvent
+    ? ((run.modalQueue ?? []).includes('LECTURER_ASSISTANCE')
+      ? (run.modalQueue ?? [])
+      : [...(run.modalQueue ?? []), 'LECTURER_ASSISTANCE' as const])
+    : run.modalQueue
+
   return {
     ...run,
     stats: nextStats,
     activeTasks: updatedTasks,
     courseUnderstanding: nextUnderstanding,
     activeConditions: updatedConditions,
+    modalQueue: nextModalQueue,
+    selectedTaskId: nindyaLockedByEvent && targetTask ? targetTask.id : run.selectedTaskId,
     pendingEventId: null,
     gameState: 'STATE_ACTION_SELECT',
     decisionStartedAt: Date.now(),

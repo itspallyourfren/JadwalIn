@@ -268,13 +268,13 @@ describe('Empirical Challenger — Lecturer Assistance (CHR-11 Nindya)', () => {
     const run = useGameStore.getState().currentRun!
     const task = run.activeTasks[0]
 
-    // Set progress to exactly 70%
+    // Set progress to exactly 70% on a Sedang task
     useGameStore.setState((s) => ({
       currentRun: s.currentRun
         ? {
             ...s.currentRun,
             activeTasks: s.currentRun.activeTasks.map((t) =>
-              t.id === task.id ? { ...t, progress: Math.ceil(t.targetProgress * 0.7) } : t
+              t.id === task.id ? { ...t, scale: 'Sedang' as const, progress: Math.ceil(t.targetProgress * 0.7) } : t
             ),
           }
         : null,
@@ -305,7 +305,7 @@ describe('Empirical Challenger — Lecturer Assistance (CHR-11 Nindya)', () => {
           ? {
               ...s.currentRun,
               activeTasks: s.currentRun.activeTasks.map((t) =>
-                t.id === targetTask.id ? { ...t, progress: setProg, isAccApproved: false } : t
+                t.id === targetTask.id ? { ...t, scale: 'Sedang' as const, progress: setProg, isAccApproved: false } : t
               ),
               stats: { ...s.currentRun.stats, stress: 3 },
             }

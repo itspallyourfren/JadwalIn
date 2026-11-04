@@ -159,6 +159,11 @@ export const applyTechniqueToRun = (
     ? new Map(res.otherTasksBonus.map((b) => [b.taskId, b.progressDelta]))
     : null
 
+  const getNindyaCap = (t: TaskRunState): number | null =>
+    run.characterId === 'CHR-11' && t.scale !== 'Kecil' && !t.isAccApproved
+      ? Math.ceil(t.targetProgress * 0.70)
+      : null
+
   let updatedTasks: TaskRunState[] = []
   if (res.chunkedTasks) {
     for (const t of run.activeTasks) {
@@ -172,11 +177,12 @@ export const applyTechniqueToRun = (
           ? Math.max(t.targetProgress, t.progress + res.progressGain)
           : t.progress + res.progressGain
         // Nindya (CHR-11): Tugas studio non-kecil tertahan di 70% sampai disetujui ACC Dosen
-        if (run.characterId === 'CHR-11' && t.scale !== 'Kecil' && !t.isAccApproved) {
-          newProg = Math.min(Math.floor(t.targetProgress * 0.70), newProg)
+        const nindyaCap = getNindyaCap(t)
+        if (nindyaCap !== null) {
+          newProg = Math.min(nindyaCap, newProg)
         }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
-        if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir') {
+        if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir' && nindyaCap === null) {
           const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
           if (isClutchValid || newProg >= t.targetProgress) {
             return {
@@ -196,7 +202,8 @@ export const applyTechniqueToRun = (
       if (res.splashProgress && t.status === 'ACTIVE') extra += res.splashProgress
       if (bonusMap?.has(t.id) && t.status === 'ACTIVE') extra += bonusMap.get(t.id)!
       if (extra > 0) {
-        const newProg = t.progress + extra
+        const nindyaCap = getNindyaCap(t)
+        const newProg = nindyaCap !== null ? Math.min(nindyaCap, t.progress + extra) : t.progress + extra
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
@@ -379,6 +386,20 @@ export const applyTechniqueToRun = (
     specialEffects.push(`🎉 Tugas Rampung: ${targetTask.name} mencapai target 100%!`)
   }
 
+  let newlyLockedNindyaTask: TaskRunState | undefined
+  if (run.characterId === 'CHR-11') {
+    newlyLockedNindyaTask = updatedTasks.find((t) => {
+      if (t.status !== 'ACTIVE' || t.scale === 'Kecil' || t.isAccApproved) return false
+      const cap70 = Math.ceil(t.targetProgress * 0.70)
+      const prevTask = run.activeTasks.find((o) => o.id === t.id)
+      const wasBelow70 = !prevTask || prevTask.progress < cap70
+      return t.progress >= cap70 && (wasBelow70 || t.id === targetTask?.id)
+    })
+    if (newlyLockedNindyaTask) {
+      specialEffects.push(`📐 Tertahan di 70%: Tugas "${newlyLockedNindyaTask.name}" wajib Asistensi Dosen (ACC) untuk lanjut ke 100%!`)
+    }
+  }
+
   let effectiveEnergy = run.stats.energy
   let nextReserve = run.energyReserve ?? 0
   const reqCost = Math.abs(res.energyCost)
@@ -420,8 +441,15 @@ export const applyTechniqueToRun = (
   const isClutchSubmittedNow = techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir' &&
     run.characterId !== 'CHR-03' &&
     run.characterId !== 'CHR-08' &&
+    !(run.characterId === 'CHR-11' && !targetTask.isAccApproved) &&
     ((targetTask.progress + res.progressGain) / targetTask.targetProgress >= 0.85) &&
     ((targetTask.progress + res.progressGain) < targetTask.targetProgress)
+
+  const nextModalQueue = newlyLockedNindyaTask
+    ? ((run.modalQueue ?? []).includes('LECTURER_ASSISTANCE')
+      ? (run.modalQueue ?? [])
+      : [...(run.modalQueue ?? []), 'LECTURER_ASSISTANCE' as const])
+    : run.modalQueue
 
   return {
     nextRun: {
@@ -436,9 +464,12 @@ export const applyTechniqueToRun = (
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
-      selectedTaskId: run.characterId === 'CHR-10'
-        ? (nextPinnedIds[0] ?? null)
-        : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
+      modalQueue: nextModalQueue,
+      selectedTaskId: newlyLockedNindyaTask
+        ? newlyLockedNindyaTask.id
+        : run.characterId === 'CHR-10'
+          ? (nextPinnedIds[0] ?? null)
+          : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
       hand: (() => {
         if (options?.skipHandRemoval) return run.hand
         const nextHand = [...run.hand]

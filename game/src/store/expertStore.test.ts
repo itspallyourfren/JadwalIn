@@ -782,7 +782,7 @@ describe('expertStore — CHR-11 Nindya (Scale Lock, Lecturer Assistance, Studio
         ...s.currentRun,
         courseUnderstanding: { ...s.currentRun.courseUnderstanding, [task.course]: 80 },
         activeTasks: s.currentRun.activeTasks.map((t) =>
-          t.id === task.id ? { ...t, progress: Math.floor(t.targetProgress * 0.75) } : t
+          t.id === task.id ? { ...t, scale: 'Sedang' as const, progress: Math.floor(t.targetProgress * 0.75) } : t
         ),
       } : null,
     }))

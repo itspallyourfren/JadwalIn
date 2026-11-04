@@ -757,12 +757,14 @@ export const expertRequestLecturerAssistance = (
   const taskIndex = run.activeTasks.findIndex((t) => t.id === taskId)
   if (taskIndex === -1) return null
   const task = run.activeTasks[taskIndex]
+  if (task.scale === 'Kecil') return null
+  const cap70 = Math.ceil(task.targetProgress * 0.70)
   const progressPercent = task.targetProgress > 0 ? (task.progress / task.targetProgress) * 100 : 0
-  if (task.isAccApproved || progressPercent < NINDYA_ASSISTANCE_PROGRESS_THRESHOLD) return null
+  if (task.isAccApproved || (task.progress < cap70 && progressPercent < NINDYA_ASSISTANCE_PROGRESS_THRESHOLD)) return null
 
   const understanding = run.courseUnderstanding[task.course] ?? 0
   const rng = createRng(run.seed + run.cycle * 67 + Math.floor(task.progress))
-  const roll = rollLecturerAssistance(understanding, progressPercent, rng)
+  const roll = rollLecturerAssistance(understanding, Math.max(progressPercent, NINDYA_ASSISTANCE_PROGRESS_THRESHOLD), rng)
 
   const updatedTasks = [...run.activeTasks]
   const nextTask = { ...task }

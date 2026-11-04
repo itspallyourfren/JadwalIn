@@ -402,12 +402,12 @@ describe('Empirical Challenger — CHR-11 Nindya Scale Lock & Lecturer Assistanc
     const res = useGameStore.getState().requestLecturerAssistance(task.id)
     expect(res).toBeNull()
 
-    // Now set progress to 75% (>= 70%)
+    // Now set progress to 75% (>= 70%) on a Sedang task
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         activeTasks: s.currentRun.activeTasks.map((t) =>
-          t.id === task.id ? { ...t, progress: Math.floor(t.targetProgress * 0.75) } : t
+          t.id === task.id ? { ...t, scale: 'Sedang' as const, progress: Math.floor(t.targetProgress * 0.75) } : t
         ),
       } : null,
     }))

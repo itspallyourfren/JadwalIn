@@ -640,3 +640,113 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     expect(nextRun.energyReserve).toBe(0)
   })
 })
+
+describe('Empirical Verification 6: Nindya (CHR-11) 70% Hard Lock & Lecturer Assistance (ACC Dosen)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ currentRun: null })
+  })
+
+  it('6.1: Kecil tasks (TSK-1101..1104) are NOT locked at 70% and can reach 100% directly', () => {
+    useGameStore.getState().initRun('CHR-11', 1101)
+    const run = useGameStore.getState().currentRun!
+    const smallTask = run.activeTasks.find((t) => t.scale === 'Kecil')!
+    expect(smallTask).toBeDefined()
+
+    // Set progress near 70% (e.g. 25 / 35)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 10, joy: 8, stress: 1 },
+        hand: ['TEK_01'], // +9 progress -> 34 / 35 (97% > 70%)
+        selectedTaskId: smallTask.id,
+        pinnedTaskIds: [smallTask.id],
+        activeTasks: s.currentRun.activeTasks.map((t) =>
+          t.id === smallTask.id ? { ...t, progress: 25, isAccApproved: false } : t
+        ),
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_01')
+    const after = useGameStore.getState().currentRun!
+    const updatedSmall = after.activeTasks.find((t) => t.id === smallTask.id)!
+    expect(updatedSmall.progress).toBeGreaterThan(Math.ceil(smallTask.targetProgress * 0.70))
+    expect(after.modalQueue ?? []).not.toContain('LECTURER_ASSISTANCE')
+  })
+
+  it('6.2: Non-Kecil task with odd targetProgress (75) hard-stops at Math.ceil(75 * 0.70) = 53 (70%), queues LECTURER_ASSISTANCE, and allows ACC request', () => {
+    useGameStore.getState().initRun('CHR-11', 1102)
+    const sedTaskId = 'TSK-1105' as const
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        scaleLockActive: false,
+        stats: { energy: 10, joy: 8, stress: 1 },
+        courseUnderstanding: { ...s.currentRun.courseUnderstanding, 'Studio Perancangan Arsitektur': 120 },
+        hand: ['TEK_01'],
+        selectedTaskId: sedTaskId,
+        pinnedTaskIds: [sedTaskId],
+        activeTasks: [
+          ...s.currentRun.activeTasks.filter((t) => t.id !== sedTaskId),
+          {
+            id: sedTaskId,
+            name: 'Denah & Potongan Prinsip',
+            course: 'Studio Perancangan Arsitektur',
+            scale: 'Sedang',
+            targetProgress: 75,
+            targetUnderstanding: 55,
+            progress: 50,
+            status: 'ACTIVE',
+            lifespanBabak: 20,
+            remainingBabak: 20,
+            isAccApproved: false,
+          },
+        ],
+      } : null,
+    }))
+
+    // Play TEK_01 (+9 progress): 50 + 9 = 59, must hard-stop at ceil(75 * 0.70) = 53!
+    useGameStore.getState().executePlayCard('TEK_01')
+    let after = useGameStore.getState().currentRun!
+    let updatedSed = after.activeTasks.find((t) => t.id === sedTaskId)!
+    expect(updatedSed.progress).toBe(53)
+    expect(after.modalQueue).toContain('LECTURER_ASSISTANCE')
+    expect(after.selectedTaskId).toBe(sedTaskId)
+
+    // Splash progress from another card (e.g. TEK_30 Kanban Focus or TEK_18 Blurting) must ALSO stay locked at 53!
+    const smallTask = after.activeTasks.find((t) => t.scale === 'Kecil')!
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 10, joy: 8, stress: 1 },
+        hand: ['TEK_30'], // Kanban Focus: +7 target, +4 splash to other active tasks
+        selectedTaskId: smallTask.id,
+        pinnedTaskIds: [smallTask.id, sedTaskId],
+      } : null,
+    }))
+    useGameStore.getState().executePlayCard('TEK_30')
+    after = useGameStore.getState().currentRun!
+    updatedSed = after.activeTasks.find((t) => t.id === sedTaskId)!
+    expect(updatedSed.progress).toBe(53)
+
+    // Request Lecturer Assistance at 53/75 (previously deadlocked at 52/75 = 69.3%!)
+    const accRes = useGameStore.getState().requestLecturerAssistance(sedTaskId)
+    expect(accRes).not.toBeNull()
+
+    // Force ACC approval and verify progress can now exceed 53 up to 75
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 10, joy: 8, stress: 1 },
+        hand: ['TEK_01'],
+        selectedTaskId: sedTaskId,
+        activeTasks: s.currentRun.activeTasks.map((t) =>
+          t.id === sedTaskId ? { ...t, progress: 53, isAccApproved: true } : t
+        ),
+      } : null,
+    }))
+    useGameStore.getState().executePlayCard('TEK_01')
+    after = useGameStore.getState().currentRun!
+    updatedSed = after.activeTasks.find((t) => t.id === sedTaskId)!
+    expect(updatedSed.progress).toBeGreaterThan(53)
+  })
+})

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity } from 'lucide-react';
+import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity, Ruler } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
 import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
 import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMechanics';
@@ -79,7 +79,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const undPct = Math.min(100, Math.round((effectiveUnderstanding / targetUnd) * 100));
   const isUndMet = effectiveUnderstanding >= targetUnd;
 
-  const progPct = calcProgressPercent(effectiveProgress, task.targetProgress);
+  const isNindyaLockedAt70 =
+    characterId === 'CHR-11' &&
+    task.scale !== 'Kecil' &&
+    !task.isAccApproved &&
+    effectiveProgress >= Math.ceil(task.targetProgress * 0.70);
+  const progPct = isNindyaLockedAt70 ? 70 : calcProgressPercent(effectiveProgress, task.targetProgress);
   const isProgMet = effectiveProgress >= task.targetProgress;
 
   const isAvailable = task.status === 'ACTIVE';
@@ -239,15 +244,17 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <span className={`w-2.5 h-2.5 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
               <span>Progres Pengerjaan:</span>
             </span>
-            <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
-              {effectiveProgress}/{task.targetProgress} ({progPct}%) {isProgMet && '✓'}
+            <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : isNindyaLockedAt70 ? 'text-amber-800 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
+              {effectiveProgress}/{task.targetProgress} ({progPct}%{isNindyaLockedAt70 ? ' · WAJIB ACC DOSEN' : ''}) {isProgMet && '✓'}
             </span>
           </div>
           <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
               className={`h-full transition-all duration-200 ${isProgMet
                 ? 'bg-emerald-600'
-                : 'bg-[#FF73FE]'
+                : isNindyaLockedAt70
+                  ? 'bg-amber-500'
+                  : 'bg-[#FF73FE]'
                 }`}
               style={{ width: `${Math.min(100, progPct)}%` }}
             />
@@ -388,6 +395,22 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         )}
 
         <div className="flex items-center gap-2">
+          {task.status === 'ACTIVE' && isNindyaLockedAt70 && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                soundManager.playCue('open');
+                useGameStore.setState((s) => ({
+                  currentRun: s.currentRun ? { ...s.currentRun, selectedTaskId: task.id } : null,
+                }));
+                useGameStore.getState().pushModal('LECTURER_ASSISTANCE');
+              }}
+              className="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 rounded-lg text-xs font-black tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
+            >
+              <Ruler size={14} className="text-amber-800" />
+              <span>ASISTENSI DOSEN [70%]</span>
+            </button>
+          )}
           {task.status === 'ACTIVE' && (
             <>
               {isProgMet ? (

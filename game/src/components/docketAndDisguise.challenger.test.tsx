@@ -307,10 +307,10 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       const baseRun = useGameStore.getState().currentRun!
 
       const taskAt70: TaskRunState = {
-        id: 'TSK-1101',
-        name: 'Studi Tipologi Ruang Komunal Hunian',
+        id: 'TSK-1105',
+        name: 'Denah & Potongan Prinsip',
         course: 'Studio Perancangan Arsitektur Lanjut',
-        scale: 'Kecil',
+        scale: 'Sedang',
         progress: 28,
         targetProgress: 40, // 28/40 = 70%
         targetUnderstanding: 25,
@@ -324,7 +324,7 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       const runWith70: ActiveRunState = {
         ...baseRun,
         activeTasks: [taskAt70],
-        pinnedTaskIds: ['TSK-1101'],
+        pinnedTaskIds: ['TSK-1105'],
       }
 
       const html = cleanHtml(

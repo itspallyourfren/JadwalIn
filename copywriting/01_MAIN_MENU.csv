@@ -17,10 +17,10 @@ No,Modul / Layar,ID / Kode Elemen,Nama Elemen / Lokasi Tampilan,Konteks & Kapan 
 13.0,Main Menu,MM-BTN-02-SUB,Subtitle Menu [02],Di bawah judul [02],Riwayat & Transkrip KHS,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 14.0,Main Menu,MM-BTN-02-BADGE,Badge Header Menu [02],Badge sudut kartu [02],[02] HISTORI,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 15.0,Main Menu,MM-BTN-02-STAMP,Stempel Menu [02],Stempel cap kartu [02],ARSIP,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-16.0,Main Menu,MM-BTN-03-TITLE,Tombol Menu [03] Grimoire,Grid menu baris 2 kanan,GALERI KARTU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-17.0,Main Menu,MM-BTN-03-SUB,Subtitle Menu [03],Di bawah judul [03],35 Teknik & Riset Nyata,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-18.0,Main Menu,MM-BTN-03-BADGE,Badge Header Menu [03],Badge sudut kartu [03],[03] GRIMOIRE,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
-19.0,Main Menu,MM-BTN-03-STAMP,Stempel Menu [03],Stempel cap kartu [03],35 KARTU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+16.0,Main Menu,MM-BTN-03-TITLE,Tombol Menu [03] Galeri Kartu,Grid menu baris 2 kanan,GALERI KARTU,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+17.0,Main Menu,MM-BTN-03-SUB,Subtitle Menu [03],Di bawah judul [03],Teknik, Istirahat, Event & Riset,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+18.0,Main Menu,MM-BTN-03-BADGE,Badge Header Menu [03],Badge sudut kartu [03],[03] KATALOG,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
+19.0,Main Menu,MM-BTN-03-STAMP,Stempel Menu [03],Stempel cap kartu [03],KOLEKSI,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 20.0,Main Menu,MM-BTN-04-TITLE,Tombol Menu [04] Panduan,Grid menu baris 3 kiri,CARA BERMAIN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 21.0,Main Menu,MM-BTN-04-SUB,Subtitle Menu [04],Di bawah judul [04],Pedoman & Simulasi Praktik,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer
 22.0,Main Menu,MM-BTN-04-BADGE,Badge Header Menu [04],Badge sudut kartu [04],[04] PANDUAN,,Tetap (Sesuai Asli),Bahasa mahasiswa komunikatif & ramah non-gamer

@@ -167,4 +167,17 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
      - **Reguler (`CHR-01`–`CHR-06`)**: `Raden`, `Nirmala`, `Celyn`, `Fabian`, `Divan`, `Sheva`
      - **Expert (`CHR-07`–`CHR-12`)**: `Bhumi`, `Mahika`, `Rendra`, `Rasheed`, `Nindya`, `Pia`
      - Seluruh nama di atas **TIDAK BOLEH DIGANTI**.
-  7. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.
+  7. **Panggilan / Sapaan Akrab Karakter (Terkunci)**:
+     - `Raden`: `Den` (atau `Mas Den` oleh adiknya Rangga)
+     - `Nirmala`: `Nir`
+     - `Celyn`: `Cel`
+     - `Divan`: `Van` (atau `Bang Van` oleh Rasheed)
+     - `Fabian`: `Fab`
+     - `Sheva`: `Shev` (atau `Kak Shev` oleh Pia)
+     - `Rendra`: `Ren`
+     - `Mahika`: `Ka` / `Ika`
+     - `Bhumi`: `Mi` / `Mub` / `Imub` (panggilan lucu)
+     - `Rasheed`: `Sheed` / `Shid`
+     - `Pia`: `Ia` / `Ya`
+     - `Nindya`: `Nin` / `Dy`
+  8. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.

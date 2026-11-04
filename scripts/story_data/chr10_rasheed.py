@@ -20,7 +20,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan masuk membawa kotak susu hangat dan roti bakar."},
     {"Story_Id": "STR_PRO_10_A", "Kategori": "Prologue", "Character_Id": "CHR-10", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Pagi, Bang Divan... Iya, algoritma deteksi wajahnya baru selesai ditraining semalam. Rascal ngenalin suara Abang.",
+     "Teks_Dialog": "Pagi, Bang Van... Iya, algoritma deteksi wajahnya baru selesai ditraining semalam. Rascal ngenalin suara Abang.",
      "Catatan_Konteks": "Rasheed berbicara pelan tapi matanya berbinar di balik kacamata kawatnya."},
     {"Story_Id": "STR_PRO_10_A", "Kategori": "Prologue", "Character_Id": "CHR-10", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 4,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
@@ -28,7 +28,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan meletakkan roti bakar di meja bersih."},
     {"Story_Id": "STR_PRO_10_A", "Kategori": "Prologue", "Character_Id": "CHR-10", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 5,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Makasih banyak, Bang... Rascal, duduk dulu ya. Kita sarapan bareng Bang Divan.",
+     "Teks_Dialog": "Makasih banyak, Bang... Rascal, duduk dulu ya. Kita sarapan bareng Bang Van.",
      "Catatan_Konteks": "Rasheed tersenyum malu-malu mengelus kepala logam Rascal."},
 
     # STR_PRO_10_B: Kenangan sunyi panti asuhan membongkar CPU tua
@@ -128,7 +128,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan tertawa bangga menyaksikan kecerdasan Rascal."},
     {"Story_Id": "STR_CH2_10_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-10", "Chapter": "2", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Iya, Bang Divan... Rascal udah belajar membaca tag ruangan. Saya seneng banget Rascal bisa berguna buat orang banyak.",
+     "Teks_Dialog": "Iya, Bang Van... Rascal udah belajar membaca tag ruangan. Saya seneng banget Rascal bisa berguna buat orang banyak.",
      "Catatan_Konteks": "Wajah Rasheed memerah hangat karena bahagia."},
 
     # STR_CH2_10_STABIL_A: Stabil Varian A
@@ -191,7 +191,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan menunjukkan koran kampus dengan wajah semringah."},
     {"Story_Id": "STR_CH3_10_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-10", "Chapter": "3", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Terima kasih banyak, Bang Divan... Rascal bukan cuma robot biasa buat saya, dia keluarga yang selalu ada.",
+     "Teks_Dialog": "Terima kasih banyak, Bang Van... Rascal bukan cuma robot biasa buat saya, dia keluarga yang selalu ada.",
      "Catatan_Konteks": "Mata Rasheed berkaca-kaca haru."},
 
     # STR_CH3_10_STABIL_A: Stabil Varian A
@@ -231,7 +231,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan menahan kedua tangan Rasheed yang gemetar histeris di meja bengkel."},
     {"Story_Id": "STR_CH3_10_KEWAL_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-10", "Chapter": "3", "Kondisi_Pemicu": "Kewalahan", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Panik",
-     "Teks_Dialog": "Waktunya tinggal empat hari, Bang Divan! Kalau prototipe ini gagal, impian saya hancur dan saya bakal sendirian lagi...",
+     "Teks_Dialog": "Waktunya tinggal empat hari, Bang Van! Kalau prototipe ini gagal, impian saya hancur dan saya bakal sendirian lagi...",
      "Catatan_Konteks": "Suara Rasheed tercekat menahan keputusasaan yang membakar dadanya."},
 
     # =========================================================================
@@ -248,7 +248,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan memeluk Rasheed dengan mata berkaca-kaca bangga."},
     {"Story_Id": "STR_END_01_EPI_CHR10_A", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Bangga",
-     "Teks_Dialog": "Terima kasih banyak, Bang Divan... Sekarang saya tahu, saya nggak pernah sendirian lagi di dunia ini.",
+     "Teks_Dialog": "Terima kasih banyak, Bang Van... Sekarang saya tahu, saya nggak pernah sendirian lagi di dunia ini.",
      "Catatan_Konteks": "Rasheed menggendong Rascal dengan senyum paling bahagia seumur hidupnya."},
 
     {"Story_Id": "STR_END_01_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_01", "Urutan_Dialog": 1,
@@ -282,7 +282,7 @@ RASHEED_DIALOGUES = [
     # END_03: Harmoni Kehidupan (A & B)
     {"Story_Id": "STR_END_03_EPI_CHR10_A", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_03", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Nilai sidang memuaskan, robot Rascal berfungsi stabil, dan gue punya waktu buat nongkrong santai bareng Bang Divan makan sate ayam.",
+     "Teks_Dialog": "Nilai sidang memuaskan, robot Rascal berfungsi stabil, dan gue punya waktu buat nongkrong santai bareng Bang Van makan sate ayam.",
      "Catatan_Konteks": "Rasheed duduk santai di warung tenda depan kampus."},
     {"Story_Id": "STR_END_03_EPI_CHR10_A", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_03", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
@@ -310,7 +310,7 @@ RASHEED_DIALOGUES = [
 
     {"Story_Id": "STR_END_04_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_04", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Divan", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Selamat ya, Rasheed! Resmi menyandang gelar sarjana teknik! Habis ini mau ngembangin Rascal ke arah mana?",
+     "Teks_Dialog": "Selamat ya, Sheed! Resmi menyandang gelar sarjana teknik! Habis ini mau ngembangin Rascal ke arah mana?",
      "Catatan_Konteks": "Divan memberi selamat di halaman fakultas."},
     {"Story_Id": "STR_END_04_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_04", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Biasa",
@@ -394,7 +394,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan menggedor pintu kamar kos Rasheed yang terkunci rapat."},
     {"Story_Id": "STR_END_08_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_08", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Lelah",
-     "Teks_Dialog": "Bawa pulang aja servonya, Bang Divan... Saya udah nggak mau nyentuh robotik lagi seumur hidup.",
+     "Teks_Dialog": "Bawa pulang aja servonya, Bang Van... Saya udah nggak mau nyentuh robotik lagi seumur hidup.",
      "Catatan_Konteks": "Suara tanpa nada dari balik pintu kamar kos."},
 
     # END_09: Terjegal Presensi / Attendance Trap (A & B)
@@ -413,7 +413,7 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan menyayangkan kegagalan presensi Rasheed di lobi FTI."},
     {"Story_Id": "STR_END_09_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_09", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Lelah",
-     "Teks_Dialog": "Saya salah perhitungan, Bang Divan... Saya kira hasil kode yang bagus bisa menggantikan kehadiran di kelas. Ternyata aturan kampus nggak kayak logika komputer.",
+     "Teks_Dialog": "Saya salah perhitungan, Bang Van... Saya kira hasil kode yang bagus bisa menggantikan kehadiran di kelas. Ternyata aturan kampus nggak kayak logika komputer.",
      "Catatan_Konteks": "Menundukkan kepala mengakui kelalaian fatalnya."},
 
     # END_10: Karya yang Menggantung / Unfinished Semester (A & B)
@@ -436,6 +436,6 @@ RASHEED_DIALOGUES = [
      "Catatan_Konteks": "Divan menepuk pundak Rasheed menenangkan kekecewaannya."},
     {"Story_Id": "STR_END_10_EPI_CHR10_B", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-10", "Chapter": "4", "Kondisi_Pemicu": "END_10", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Rasheed", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Biasa",
-     "Teks_Dialog": "Iya, Bang Divan. Gagal menyelesaikan tepat waktu bukan berarti robot ini gagal berfungsi. Kami bakal kembali lebih siap.",
+     "Teks_Dialog": "Iya, Bang Van. Gagal menyelesaikan tepat waktu bukan berarti robot ini gagal berfungsi. Kami bakal kembali lebih siap.",
      "Catatan_Konteks": "Mengangguk mantap memegang tangan Divan."},
 ]

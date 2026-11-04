@@ -57,7 +57,7 @@ NINDYA_DIALOGUES = [
     # STR_CH1_11_PROD_B: Produktif Varian B
     {"Story_Id": "STR_CH1_11_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-11", "Chapter": "1", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Selamat, Nindya! Dosen studio yang terkenal galak itu tadi memuji konsep pencahayaan alami di rancanganmu ya?",
+     "Teks_Dialog": "Selamat, Nin! Dosen studio yang terkenal galak itu tadi memuji konsep pencahayaan alami di rancanganmu ya?",
      "Catatan_Konteks": "Nirmala menyambut Nindya di pintu keluar studio."},
     {"Story_Id": "STR_CH1_11_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-11", "Chapter": "1", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nindya", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -183,7 +183,7 @@ NINDYA_DIALOGUES = [
     # STR_CH3_11_PROD_B: Produktif Varian B
     {"Story_Id": "STR_CH3_11_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-11", "Chapter": "3", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
-     "Teks_Dialog": "Indah sekali maket ini, Nindya! Setiap lekukannya seperti memiliki jiwa dan cerita yang hidup.",
+     "Teks_Dialog": "Indah sekali maket ini, Nin! Setiap lekukannya seperti memiliki jiwa dan cerita yang hidup.",
      "Catatan_Konteks": "Nirmala mengagumi maket Nindya di ruang studio."},
     {"Story_Id": "STR_CH3_11_PROD_B", "Kategori": "Chapter_Transition", "Character_Id": "CHR-11", "Chapter": "3", "Kondisi_Pemicu": "Produktif", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nindya", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
@@ -358,7 +358,7 @@ NINDYA_DIALOGUES = [
      "Catatan_Konteks": "Kondisi fisik Nindya kolaps total di ruang studio."},
     {"Story_Id": "STR_END_07_EPI_CHR11_A", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-11", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 2,
      "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Panik",
-     "Teks_Dialog": "Nindya! Bangun, Nindya! Kenapa kamu memaksakan diri sampai pingsan begini di studio?!",
+     "Teks_Dialog": "Nindya! Bangun, Nin! Kenapa kamu memaksakan diri sampai pingsan begini di studio?!",
      "Catatan_Konteks": "Nirmala memegangi kepala Nindya dengan air mata menetes cemas."},
     {"Story_Id": "STR_END_07_EPI_CHR11_A", "Kategori": "Ending_Epilogue", "Character_Id": "CHR-11", "Chapter": "4", "Kondisi_Pemicu": "END_07", "Urutan_Dialog": 3,
      "Nama_Pembicara": "Nindya", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Tertekan",

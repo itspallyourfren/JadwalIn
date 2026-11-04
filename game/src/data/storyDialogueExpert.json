@@ -555,7 +555,7 @@
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Bhumi! Stop ngetik sekarang juga! Tangan lu udah gemeteran parah kayak gitu masih lu paksa?!",
+    "Teks_Dialog": "Imub! Stop ngetik sekarang juga! Tangan lu udah gemeteran parah kayak gitu masih lu paksa?!",
     "Catatan_Konteks": "Raden menarik paksa laptop dari hadapan Bhumi."
   },
   {
@@ -1153,7 +1153,7 @@
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Eh, Mahika! Lu pucat banget, jalan lu kayak mau roboh gitu. Pegangan ke gue sini!",
+    "Teks_Dialog": "Eh, Ka! Lu pucat banget, jalan lu kayak mau roboh gitu. Pegangan ke gue sini!",
     "Catatan_Konteks": "Raden yang kebetulan mengurus surat izin kegiatan sigap menahan lengan Mahika."
   },
   {
@@ -1530,7 +1530,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Mahika, tarik napas... Jangan digigit bibirnya sampai berdarah gitu. Pegang tangan Nirmala, kamu aman di sini.",
+    "Teks_Dialog": "Ka, tarik napas... Jangan digigit bibirnya sampai berdarah gitu. Pegang tangan Nirmala, kamu aman di sini.",
     "Catatan_Konteks": "Nirmala mendekap Mahika yang gemetar hebat di selasar FIB."
   },
   {
@@ -1582,7 +1582,7 @@
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Dokter muda Mahika! Tadi gue denger dari anak FK, lu dapet nilai tertinggi di simulasi triase gawat darurat kemarin ya?!",
+    "Teks_Dialog": "Dokter muda Ka! Tadi gue denger dari anak FK, lu dapet nilai tertinggi di simulasi triase gawat darurat kemarin ya?!",
     "Catatan_Konteks": "Raden melambai heboh di depan gerbang kampus."
   },
   {
@@ -1907,7 +1907,7 @@
     "Nama_Pembicara": "Raden",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Selamat ya, Mahika! Akhirnya perjuangan lu bolak-balik minum obat dan jaga malam selesai juga!",
+    "Teks_Dialog": "Selamat ya, Ka! Akhirnya perjuangan lu bolak-balik minum obat dan jaga malam selesai juga!",
     "Catatan_Konteks": "Raden membawakan buket bunga sederhana."
   },
   {
@@ -1959,7 +1959,7 @@
     "Nama_Pembicara": "Dokter Jaga",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Dokter Muda Mahika, berkasmu masuk sepuluh detik sebelum sistem terkunci. Nyaris saja kamu harus mengulang stase ini.",
+    "Teks_Dialog": "Dokter Muda Ka, berkasmu masuk sepuluh detik sebelum sistem terkunci. Nyaris saja kamu harus mengulang stase ini.",
     "Catatan_Konteks": "Dokter konsulen menggelengkan kepala melihat riwayat submit."
   },
   {
@@ -2011,7 +2011,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Langkahmu mungkin tertatih, Mahika, tapi jejak yang kamu tinggalkan penuh keberanian yang luar biasa.",
+    "Teks_Dialog": "Langkahmu mungkin tertatih, Ka, tapi jejak yang kamu tinggalkan penuh keberanian yang luar biasa.",
     "Catatan_Konteks": "Nirmala menggenggam tangan Mahika yang masih pucat."
   },
   {
@@ -2076,7 +2076,7 @@
     "Nama_Pembicara": "Dokter Jaga",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Mahika, kamu harus dirawat intensif minimal dua minggu. Seluruh kegiatan stase semester ini resmi dihentikan demi keselamatan nyawamu.",
+    "Teks_Dialog": "Ka, kamu harus dirawat intensif minimal dua minggu. Seluruh kegiatan stase semester ini resmi dihentikan demi keselamatan nyawamu.",
     "Catatan_Konteks": "Dokter konsulen menyampaikan keputusan medis yang tak bisa diganggu gugat."
   },
   {
@@ -2128,7 +2128,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Mahika, tolong tatap Nirmala... Katakan sesuatu... Jangan diam membeku seperti ini...",
+    "Teks_Dialog": "Ka, tolong tatap Nirmala... Katakan sesuatu... Jangan diam membeku seperti ini...",
     "Catatan_Konteks": "Nirmala memegang kedua pundak Mahika yang kaku tak merespons."
   },
   {
@@ -2661,7 +2661,7 @@
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rendra! Lu mau ngapain nongkrong di kasino bawah tanah semalem?! Lu udah gila mau ngerusak karier lu sendiri sebelum sidang?!",
+    "Teks_Dialog": "Ren! Lu mau ngapain nongkrong di kasino bawah tanah semalem?! Lu udah gila mau ngerusak karier lu sendiri sebelum sidang?!",
     "Catatan_Konteks": "Fabian menarik kerah jas Rendra di area parkir basement."
   },
   {
@@ -2674,7 +2674,7 @@
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Sinis",
-    "Teks_Dialog": "Lepasin, Fabian! Gue cuma cari pelarian dari kepala gue yang mau meledak! Lu nggak bakal pernah ngerti rasanya jadi gue!",
+    "Teks_Dialog": "Lepasin, Fab! Gue cuma cari pelarian dari kepala gue yang mau meledak! Lu nggak bakal pernah ngerti rasanya jadi gue!",
     "Catatan_Konteks": "Menepis tangan Fabian dengan napas memburu kemarahan."
   },
   {
@@ -2817,7 +2817,7 @@
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rendra! Jangan berani-berani lu sogok panitia moot court pakai uang amplop bokap lu! Lu mau jadi penjahat beneran?!",
+    "Teks_Dialog": "Ren! Jangan berani-berani lu sogok panitia moot court pakai uang amplop bokap lu! Lu mau jadi penjahat beneran?!",
     "Catatan_Konteks": "Fabian menghadang jalan Rendra di depan ruang administrasi sidang."
   },
   {
@@ -2830,7 +2830,7 @@
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Gue udah di ujung tanduk, Fabian! Kalau gue kalah di sini, seumur hidup gue bakal dianggep sampah sama keluarga gue!",
+    "Teks_Dialog": "Gue udah di ujung tanduk, Fab! Kalau gue kalah di sini, seumur hidup gue bakal dianggep sampah sama keluarga gue!",
     "Catatan_Konteks": "Suara Rendra bergetar putus asa menatap amplop cokelat di tangannya."
   },
   {
@@ -3090,7 +3090,7 @@
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Gila lu, Rendra! Satu detik lagi telat, lu didiskualifikasi seumur hidup dari kejuaraan moot court!",
+    "Teks_Dialog": "Gila lu, Ren! Satu detik lagi telat, lu didiskualifikasi seumur hidup dari kejuaraan moot court!",
     "Catatan_Konteks": "Fabian terbelalak tak percaya melihat hasil sidang."
   },
   {
@@ -3181,7 +3181,7 @@
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rendra! Bangun, Ren! Lu mimisan parah dan badan lu demam tinggi! Buka mata lu!",
+    "Teks_Dialog": "Ren! Bangun, Ren! Lu mimisan parah dan badan lu demam tinggi! Buka mata lu!",
     "Catatan_Konteks": "Fabian mendobrak pintu apartemen dan panik melihat kondisi Rendra."
   },
   {
@@ -3259,7 +3259,7 @@
     "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rendra! Sidang skripsi lu tinggal dua jam lagi! Kenapa lu malah duduk ngelamun di taman kayak orang ilang ingatan?!",
+    "Teks_Dialog": "Ren! Sidang skripsi lu tinggal dua jam lagi! Kenapa lu malah duduk ngelamun di taman kayak orang ilang ingatan?!",
     "Catatan_Konteks": "Fabian mengguncang pundak Rendra di taman kampus."
   },
   {
@@ -3363,7 +3363,7 @@
     "Nama_Pembicara": "Rendra",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Fokus",
-    "Teks_Dialog": "Semester depan gue bakal balik lagi. Bukan buat pamer ke Fabian, tapi buat membuktikan kapasitas diri gue sendiri.",
+    "Teks_Dialog": "Semester depan gue bakal balik lagi. Bukan buat pamer ke Fab, tapi buat membuktikan kapasitas diri gue sendiri.",
     "Catatan_Konteks": "Menutup map perkara dengan tekad baru yang lebih bersih."
   },
   {
@@ -3415,7 +3415,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Pagi, Rasheed! Wah, Rascal udah dipasangin sensor kamera baru ya? Lucu banget ekornya gerak-gerak gitu!",
+    "Teks_Dialog": "Pagi, Sheed! Wah, Rascal udah dipasangin sensor kamera baru ya? Lucu banget ekornya gerak-gerak gitu!",
     "Catatan_Konteks": "Divan masuk membawa kotak susu hangat dan roti bakar."
   },
   {
@@ -3428,7 +3428,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Pagi, Bang Divan... Iya, algoritma deteksi wajahnya baru selesai ditraining semalam. Rascal ngenalin suara Abang.",
+    "Teks_Dialog": "Pagi, Bang Van... Iya, algoritma deteksi wajahnya baru selesai ditraining semalam. Rascal ngenalin suara Abang.",
     "Catatan_Konteks": "Rasheed berbicara pelan tapi matanya berbinar di balik kacamata kawatnya."
   },
   {
@@ -3454,7 +3454,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Makasih banyak, Bang... Rascal, duduk dulu ya. Kita sarapan bareng Bang Divan.",
+    "Teks_Dialog": "Makasih banyak, Bang... Rascal, duduk dulu ya. Kita sarapan bareng Bang Van.",
     "Catatan_Konteks": "Rasheed tersenyum malu-malu mengelus kepala logam Rascal."
   },
   {
@@ -3532,7 +3532,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Rasheed, hebat banget! Laporan kinematika lu dapet nilai A plus dari dosen kepala lab!",
+    "Teks_Dialog": "Sheed, hebat banget! Laporan kinematika lu dapet nilai A plus dari dosen kepala lab!",
     "Catatan_Konteks": "Divan datang membawa kabar gembira dari ruang dosen."
   },
   {
@@ -3636,7 +3636,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rasheed! Bau kabel kebakar dari mana nih?! Lu jangan maksa naikin tegangan adaptor kayak gitu, bahaya!",
+    "Teks_Dialog": "Sheed! Bau kabel kebakar dari mana nih?! Lu jangan maksa naikin tegangan adaptor kayak gitu, bahaya!",
     "Catatan_Konteks": "Divan mencium bau hangus dari arah meja Rasheed."
   },
   {
@@ -3688,7 +3688,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Rasheed! Rascal barusan nganterin berkas dokumen dari meja depan ke ruangan dosen sendiri! Semua anak lab heboh tepuk tangan!",
+    "Teks_Dialog": "Sheed! Rascal barusan nganterin berkas dokumen dari meja depan ke ruangan dosen sendiri! Semua anak lab heboh tepuk tangan!",
     "Catatan_Konteks": "Divan tertawa bangga menyaksikan kecerdasan Rascal."
   },
   {
@@ -3701,7 +3701,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Iya, Bang Divan... Rascal udah belajar membaca tag ruangan. Saya seneng banget Rascal bisa berguna buat orang banyak.",
+    "Teks_Dialog": "Iya, Bang Van... Rascal udah belajar membaca tag ruangan. Saya seneng banget Rascal bisa berguna buat orang banyak.",
     "Catatan_Konteks": "Wajah Rasheed memerah hangat karena bahagia."
   },
   {
@@ -3792,7 +3792,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rasheed! Lu pusing sampai mimisan gini kok masih megang solder panas?! Duduk di sofa dulu, biar abang yang cabut colokannya!",
+    "Teks_Dialog": "Sheed! Lu pusing sampai mimisan gini kok masih megang solder panas?! Duduk di sofa dulu, biar abang yang cabut colokannya!",
     "Catatan_Konteks": "Divan merebut solder dari tangan Rasheed yang gemetar lelah."
   },
   {
@@ -3844,7 +3844,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Rasheed! Berita robot anjing AI buatan lu masuk buletin kampus edisi dies natalis! Dosen-dosen pada muji inovasi lu!",
+    "Teks_Dialog": "Sheed! Berita robot anjing AI buatan lu masuk buletin kampus edisi dies natalis! Dosen-dosen pada muji inovasi lu!",
     "Catatan_Konteks": "Divan menunjukkan koran kampus dengan wajah semringah."
   },
   {
@@ -3857,7 +3857,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Terima kasih banyak, Bang Divan... Rascal bukan cuma robot biasa buat saya, dia keluarga yang selalu ada.",
+    "Teks_Dialog": "Terima kasih banyak, Bang Van... Rascal bukan cuma robot biasa buat saya, dia keluarga yang selalu ada.",
     "Catatan_Konteks": "Mata Rasheed berkaca-kaca haru."
   },
   {
@@ -3948,7 +3948,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rasheed! Tenang dulu, istighfar! Jangan dibanting obengnya! Sini, abang bantu cek jalur kabel power-nya pelan-pelan!",
+    "Teks_Dialog": "Sheed! Tenang dulu, istighfar! Jangan dibanting obengnya! Sini, abang bantu cek jalur kabel power-nya pelan-pelan!",
     "Catatan_Konteks": "Divan menahan kedua tangan Rasheed yang gemetar histeris di meja bengkel."
   },
   {
@@ -3961,7 +3961,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Waktunya tinggal empat hari, Bang Divan! Kalau prototipe ini gagal, impian saya hancur dan saya bakal sendirian lagi...",
+    "Teks_Dialog": "Waktunya tinggal empat hari, Bang Van! Kalau prototipe ini gagal, impian saya hancur dan saya bakal sendirian lagi...",
     "Catatan_Konteks": "Suara Rasheed tercekat menahan keputusasaan yang membakar dadanya."
   },
   {
@@ -4000,7 +4000,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Bangga",
-    "Teks_Dialog": "Terima kasih banyak, Bang Divan... Sekarang saya tahu, saya nggak pernah sendirian lagi di dunia ini.",
+    "Teks_Dialog": "Terima kasih banyak, Bang Van... Sekarang saya tahu, saya nggak pernah sendirian lagi di dunia ini.",
     "Catatan_Konteks": "Rasheed menggendong Rascal dengan senyum paling bahagia seumur hidupnya."
   },
   {
@@ -4065,7 +4065,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Rasheed, piala robot terbaik lu ada di lemari lab. Tapi liat mata lu... Lu kayak orang yang kehilangan arah hidup.",
+    "Teks_Dialog": "Sheed, piala robot terbaik lu ada di lemari lab. Tapi liat mata lu... Lu kayak orang yang kehilangan arah hidup.",
     "Catatan_Konteks": "Divan menyodorkan semangkuk bubur ayam hangat."
   },
   {
@@ -4091,7 +4091,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Nilai sidang memuaskan, robot Rascal berfungsi stabil, dan gue punya waktu buat nongkrong santai bareng Bang Divan makan sate ayam.",
+    "Teks_Dialog": "Nilai sidang memuaskan, robot Rascal berfungsi stabil, dan gue punya waktu buat nongkrong santai bareng Bang Van makan sate ayam.",
     "Catatan_Konteks": "Rasheed duduk santai di warung tenda depan kampus."
   },
   {
@@ -4169,7 +4169,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Selamat ya, Rasheed! Resmi menyandang gelar sarjana teknik! Habis ini mau ngembangin Rascal ke arah mana?",
+    "Teks_Dialog": "Selamat ya, Sheed! Resmi menyandang gelar sarjana teknik! Habis ini mau ngembangin Rascal ke arah mana?",
     "Catatan_Konteks": "Divan memberi selamat di halaman fakultas."
   },
   {
@@ -4390,7 +4390,7 @@
     "Nama_Pembicara": "Divan",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Rasheed, buka pintunya! Abang bawain suku cadang servo baru yang lu cari kemarin! Ayo bangun, Sheed!",
+    "Teks_Dialog": "Sheed, buka pintunya! Abang bawain suku cadang servo baru yang lu cari kemarin! Ayo bangun, Sheed!",
     "Catatan_Konteks": "Divan menggedor pintu kamar kos Rasheed yang terkunci rapat."
   },
   {
@@ -4403,7 +4403,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Bawa pulang aja servonya, Bang Divan... Saya udah nggak mau nyentuh robotik lagi seumur hidup.",
+    "Teks_Dialog": "Bawa pulang aja servonya, Bang Van... Saya udah nggak mau nyentuh robotik lagi seumur hidup.",
     "Catatan_Konteks": "Suara tanpa nada dari balik pintu kamar kos."
   },
   {
@@ -4455,7 +4455,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Saya salah perhitungan, Bang Divan... Saya kira hasil kode yang bagus bisa menggantikan kehadiran di kelas. Ternyata aturan kampus nggak kayak logika komputer.",
+    "Teks_Dialog": "Saya salah perhitungan, Bang Van... Saya kira hasil kode yang bagus bisa menggantikan kehadiran di kelas. Ternyata aturan kampus nggak kayak logika komputer.",
     "Catatan_Konteks": "Menundukkan kepala mengakui kelalaian fatalnya."
   },
   {
@@ -4520,7 +4520,7 @@
     "Nama_Pembicara": "Rasheed",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Iya, Bang Divan. Gagal menyelesaikan tepat waktu bukan berarti robot ini gagal berfungsi. Kami bakal kembali lebih siap.",
+    "Teks_Dialog": "Iya, Bang Van. Gagal menyelesaikan tepat waktu bukan berarti robot ini gagal berfungsi. Kami bakal kembali lebih siap.",
     "Catatan_Konteks": "Mengangguk mantap memegang tangan Divan."
   },
   {
@@ -4650,7 +4650,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Selamat, Nindya! Dosen studio yang terkenal galak itu tadi memuji konsep pencahayaan alami di rancanganmu ya?",
+    "Teks_Dialog": "Selamat, Nin! Dosen studio yang terkenal galak itu tadi memuji konsep pencahayaan alami di rancanganmu ya?",
     "Catatan_Konteks": "Nirmala menyambut Nindya di pintu keluar studio."
   },
   {
@@ -4754,7 +4754,7 @@
     "Nama_Pembicara": "Teman Studio",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Nindya, mata lu sayu banget kayak orang nggak tidur empat hari! Muka lu pucat kena debu amplas maket!",
+    "Teks_Dialog": "Nin, mata lu sayu banget kayak orang nggak tidur empat hari! Muka lu pucat kena debu amplas maket!",
     "Catatan_Konteks": "Teman studio khawatir melihat kondisi fisik Nindya."
   },
   {
@@ -4806,7 +4806,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Nindya, lihat! Maket buatanmu dipajang di etalase lobi utama FTSP! Banyak dosen yang berhenti untuk melihatnya!",
+    "Teks_Dialog": "Nin, lihat! Maket buatanmu dipajang di etalase lobi utama FTSP! Banyak dosen yang berhenti untuk melihatnya!",
     "Catatan_Konteks": "Nirmala menarik tangan Nindya melihat pajangan lobi."
   },
   {
@@ -4910,7 +4910,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Nindya! Kenapa tanganmu gemetar hebat begini? Duduk dulu, minum teh melati ini pelan-pelan...",
+    "Teks_Dialog": "Nin! Kenapa tanganmu gemetar hebat begini? Duduk dulu, minum teh melati ini pelan-pelan...",
     "Catatan_Konteks": "Nirmala mendapati Nindya duduk lemas di pojok selasar yang gelap."
   },
   {
@@ -4962,7 +4962,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Indah sekali maket ini, Nindya! Setiap lekukannya seperti memiliki jiwa dan cerita yang hidup.",
+    "Teks_Dialog": "Indah sekali maket ini, Nin! Setiap lekukannya seperti memiliki jiwa dan cerita yang hidup.",
     "Catatan_Konteks": "Nirmala mengagumi maket Nindya di ruang studio."
   },
   {
@@ -5066,7 +5066,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Nindya, lepas cutternya! Jari kamu berdarah kena pecahan akrilik! Ayo ke poliklinik sekarang!",
+    "Teks_Dialog": "Nin, lepas cutternya! Jari kamu berdarah kena pecahan akrilik! Ayo ke poliklinik sekarang!",
     "Catatan_Konteks": "Nirmala menarik tangan Nindya yang terluka."
   },
   {
@@ -5430,7 +5430,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Nindya! Bangun, Nindya! Kenapa kamu memaksakan diri sampai pingsan begini di studio?!",
+    "Teks_Dialog": "Nin! Bangun, Nin! Kenapa kamu memaksakan diri sampai pingsan begini di studio?!",
     "Catatan_Konteks": "Nirmala memegangi kepala Nindya dengan air mata menetes cemas."
   },
   {
@@ -5508,7 +5508,7 @@
     "Nama_Pembicara": "Nirmala",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Panik",
-    "Teks_Dialog": "Nindya! Sidang maketmu hari ini! Kenapa kamu belum siap dan malah mengurung diri di kamar?!",
+    "Teks_Dialog": "Nin! Sidang maketmu hari ini! Kenapa kamu belum siap dan malah mengurung diri di kamar?!",
     "Catatan_Konteks": "Nirmala mengetuk pintu kamar kos Nindya dengan cemas."
   },
   {
@@ -5664,7 +5664,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Kaget",
-    "Teks_Dialog": "Waaah! Kak Sheva, ini asam nitratnya kok mendadak berbuih oranye gini?! Padahal takarannya udah pas lima mililiter!",
+    "Teks_Dialog": "Waaah! Kak Shev, ini asam nitratnya kok mendadak berbuih oranye gini?! Padahal takarannya udah pas lima mililiter!",
     "Catatan_Konteks": "Pia berseru panik meminta pertolongan Sheva yang ada di meja sebelah."
   },
   {
@@ -5729,7 +5729,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Semangat",
-    "Teks_Dialog": "Uhuu makasih Celyn! Semester ini jadwal praktikumku beneran padat merayap. Tapi aku gamau dipandang cuma anak bawang, aku bakal buktiin riset kimiaku bakal keren!",
+    "Teks_Dialog": "Uhuu makasih Cel! Semester ini jadwal praktikumku beneran padat merayap. Tapi aku gamau dipandang cuma anak bawang, aku bakal buktiin riset kimiaku bakal keren!",
     "Catatan_Konteks": "Pia mengepalkan tangannya dengan tatapan ceria bertekad tinggi."
   },
   {
@@ -5794,7 +5794,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Malu",
-    "Teks_Dialog": "E-eh... beneran rapi menurut Kak Sheva? Syukurlah... aku ngitungnya sampe cek tiga kali di kalkulator saintifik.",
+    "Teks_Dialog": "E-eh... beneran rapi menurut Kak Shev? Syukurlah... aku ngitungnya sampe cek tiga kali di kalkulator saintifik.",
     "Catatan_Konteks": "Pia tersipu dan memainkan ujung rambutnya dengan canggung bahagia."
   },
   {
@@ -6028,7 +6028,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Malu",
-    "Teks_Dialog": "I-iya Kak Sheva... Berkat arahan Kakak waktu purifikasi kemarin... Makasih banyak ya.",
+    "Teks_Dialog": "I-iya Kak Shev... Berkat arahan Kakak waktu purifikasi kemarin... Makasih banyak ya.",
     "Catatan_Konteks": "Pia menunduk menyembunyikan wajahnya yang merona merah dipuji Sheva."
   },
   {
@@ -6262,7 +6262,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Malu",
-    "Teks_Dialog": "Kak Sheva sengaja bikinin buat aku...? Makasih banyak... Hangat banget rasanya...",
+    "Teks_Dialog": "Kak Shev sengaja bikinin buat aku...? Makasih banyak... Hangat banget rasanya...",
     "Catatan_Konteks": "Pia menggenggam termos dengan kedua tangan, pipinya memerah hangat."
   },
   {
@@ -6327,7 +6327,7 @@
     "Nama_Pembicara": "Celyn",
     "Posisi_Sprite": "Kanan",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Duduk diem dulu bentar, Pia! Rambut poni lu berantakan kena angin lab. Nah... jepit pita ini bakal bawa hoki buat lu!",
+    "Teks_Dialog": "Duduk diem dulu bentar, Ia! Rambut poni lu berantakan kena angin lab. Nah... jepit pita ini bakal bawa hoki buat lu!",
     "Catatan_Konteks": "Celyn merapikan rambut Pia dengan jepit pita merah muda mungil."
   },
   {
@@ -6340,7 +6340,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Senang",
-    "Teks_Dialog": "Ihhh lucu banget jepitnya! Makasih Celyn, lu selalu paling ngerti cara bikin mood aku cerah lagi.",
+    "Teks_Dialog": "Ihhh lucu banget jepitnya! Makasih Cel, lu selalu paling ngerti cara bikin mood aku cerah lagi.",
     "Catatan_Konteks": "Pia memegang jepit rambutnya sambil tersenyum manis."
   },
   {
@@ -6509,7 +6509,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Malu",
-    "Teks_Dialog": "K-Kak Sheva... bunganya indah banget... Makasih banyak udah selalu percaya sama aku sejak hari pertama di lab...",
+    "Teks_Dialog": "K-Kak Shev... bunganya indah banget... Makasih banyak udah selalu percaya sama aku sejak hari pertama di lab...",
     "Catatan_Konteks": "Pia memeluk buket itu dengan wajah merona bahagia."
   },
   {
@@ -6808,7 +6808,7 @@
     "Nama_Pembicara": "Pia",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Malu",
-    "Teks_Dialog": "Kak Sheva selalu nolongin aku di saat-saat paling genting... Aku bener-bener berhutang budi...",
+    "Teks_Dialog": "Kak Shev selalu nolongin aku di saat-saat paling genting... Aku bener-bener berhutang budi...",
     "Catatan_Konteks": "Pia menatap Sheva dengan mata berbinar penuh rasa terima kasih."
   },
   {

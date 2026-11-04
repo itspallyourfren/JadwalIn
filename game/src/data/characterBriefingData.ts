@@ -55,9 +55,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-01': {
     characterId: 'CHR-01',
     extendedLore:
-      'Raden adalah mahasiswa Program Studi Hubungan Masyarakat yang aktif berorganisasi dan memiliki jejaring pertemanan sangat luas. ' +
-      'Baterai energinya terisi penuh lewat interaksi sosial nyata—obrolan santai di kantin kampus, diskusi kelompok di kafe, dan canda tawa rekan seangkatan. ' +
-      'Namun di balik sifatnya yang supel dan ceria, Raden memiliki kelemahan mendasar: ia sangat sulit belajar sendirian di kamar kos saat larut malam. Keheningan malam justru membuat pikirannya jenuh, konsentrasinya buyar, dan staminanya terkuras jauh lebih cepat.',
+      'Raden adalah anak sulung dari keluarga besar yang menjadi tumpuan harapan orang tuanya. Adik-adiknya sangat menyayanginya, terutama adik pertamanya, Rangga, yang memandang Raden sebagai sosok panutan hidup yang luar biasa. ' +
+      'Di kampus, Raden adalah mahasiswa Humas yang supel dan aktif berorganisasi. Namun di balik sifatnya yang ramah, ia memikul beban psikologis anak sulung: ia overthinker, perfeksionis, dan cemas berlebih jika rencananya meleset karena takut mengecewakan adik-adiknya. ' +
+      'Dalam pergaulan kampus, Raden memiliki hubungan yang sangat dekat dengan Divan—tempat ia belajar meredakan kecemasan lewat obrolan reflektif—serta sering berbagi keluh kesah dan saling menguatkan beban pikiran bersama Bhumi.',
     laymanSkill: {
       skillName: 'Jiwa Sosial & Resonansi Komunitas (Social Butterfly)',
       summary: 'Mengisi kegembiraan mental saat berinteraksi sosial, namun staminanya cepat anjlok jika memaksakan diri belajar larut malam.',
@@ -73,9 +73,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-02': {
     characterId: 'CHR-02',
     extendedLore:
-      'Nirmala adalah mahasiswi Sastra Indonesia yang tenang, reflektif, dan memiliki imajinasi sastra yang kaya. ' +
-      'Di pagi dan siang hari, Nirmala sering tampak lesu, mengantuk, atau tenggelam dalam lamunan panjang di sudut perpustakaan. ' +
-      'Namun begitu matahari terbenam dan suasana kos mulai hening di malam hari, ketajaman berpikir dan inspirasi kreatifnya menyala dengan kekuatan penuh—menjadikannya penulis dan penelaah materi kuliah yang sangat produktif.',
+      'Nirmala adalah mahasiswi Sastra Indonesia yang kontemplatif dan sebenarnya sangat suka menyendiri. ' +
+      'Ia memiliki seorang kakak kandung yang sangat ia kagumi, namun keduanya sudah jarang bertemu sejak sang kakak memutuskan tinggal mandiri. Kerinduan dan kekaguman itu kerap Nirmala tuangkan ke dalam bait-bait puisi dan esai reflektif yang ia tulis dalam hening. ' +
+      'Dalam bertutur kata, Nirmala sangat sopan, halus, dan menghargai orang lain. Di lingkungan kampus, Nirmala menemukan kenyamanan berteman bersama Celyn yang selalu ceria menghidupkan suasana serta Mahika yang hangat dan penuh perhatian.',
     laymanSkill: {
       skillName: 'Daya Cipta Jam Larut (Nocturnal Muse)',
       summary: 'Produktivitas melonjak drastis sebesar +75% pada malam hari, namun mengawali pagi hari dengan langkah gontai dan pilihan aksi terbatas.',
@@ -91,9 +91,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-03': {
     characterId: 'CHR-03',
     extendedLore:
-      'Celyn adalah mahasiswi Desain Komunikasi Visual dengan dedikasi artistik luar biasa dan standar kesempurnaan yang sangat tinggi. ' +
-      'Bagi Celyn, sebuah karya visual belum boleh dikumpulkan jika detail warna, proporsi, dan tipografinya belum memenuhi standarnya. ' +
-      'Sifat perfeksionis ini membuat karya Celyn dipuji oleh para dosen, namun juga menjadi beban mental tersendiri: ia pantang mengumpulkan tugas setengah jadi dan sangat mudah stres jika dihadapkan pada target tugas yang rumit.',
+      'Celyn adalah mahasiswi Desain Komunikasi Visual yang asik, seru, gaul, dan penuh energi positif. ' +
+      'Sejak kecil ia sudah jatuh cinta pada dunia menggambar. Ia sempat menghadapi stigma sinis dari sekitarnya bahwa menekuni seni tidak akan pernah menghasilkan masa depan menjanjikan. Celyn memahami realitas itu, namun ia memilih bersikap tegas: "So what? Ini hidup gue dan seni adalah passion gue!" ' +
+      'Gaya bicaranya khas anak muda gaul yang mencampurkan bahasa Indonesia dan istilah santai Inggris. Di kampus, Celyn menjadi sahabat karib yang sangat dekat dengan Mahika, Nirmala, dan Nindya, selalu siap memberi semangat di studio maupun saat nongkrong.',
     laymanSkill: {
       skillName: 'Sentuhan Perfeksionis (Perfectionist Touch)',
       summary: 'Mampu memoles tugas hingga melampaui 100% untuk mendongkrak nilai akhir, namun anti jalan pintas dan rentan tertekan target besar.',
@@ -109,9 +109,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-04': {
     characterId: 'CHR-04',
     extendedLore:
-      'Fabian adalah mahasiswa Manajemen Keuangan yang serba taktis, berorientasi hasil, dan terbiasa membagi waktu antara kuliah dengan proyek bisnis. ' +
-      'Ia memiliki visi jangka panjang yang rapi dan mental baja yang tidak mudah goyah oleh tenggat waktu tugas yang mendekat. ' +
-      'Namun karena terlalu memforsir diri dan merasa sanggup menyelesaikan semuanya sekaligus, tubuhnya bisa drop kelelahan jika tidak diberikan jeda rehat teratur.',
+      'Fabian berasal dari keluarga berada yang terpandang namun kental dengan nilai-nilai kultural Sunda. Pemuda ini sangat menyukai uang, bisnis, dan peluang perputaran modal. ' +
+      'Kepribadiannya memiliki keunikan kontras: dalam keseharian ia senang berbicara santai mencampurkan bahasa Indonesia dan celetukan Sunda yang blak-blakan, namun begitu situasi beralih ke ranah profesional, presentasi, atau negosiasi bisnis, gaya bicaranya berubah total menjadi sangat terstruktur, lugas, dan berkelas. ' +
+      'Di kampus, Fabian merupakan rival berat dari Rendra dalam memperebutkan prestasi dan pengaruh; kendati sering bersitegang argumen, jauh di lubuk hatinya Fabian menganggap Rendra sebagai sahabat sejati yang paling ia hormati.',
     laymanSkill: {
       skillName: 'Perencana Taktis & Eksekusi Bisnis (Pragmatic Hustler)',
       summary: 'Pilihan kartu lebih banyak di pagi hari dan sangat tahan stres deadline, namun wajib istirahat minimal sekali sehari agar tidak tumbang.',
@@ -127,9 +127,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-05': {
     characterId: 'CHR-05',
     extendedLore:
-      'Divan adalah calon pendidik bahasa Inggris yang ramah, hangat, dan sangat menghargai pemaknaan mendalam dari setiap ilmu yang dipelajarinya. ' +
-      'Bagi Divan, memahami konsep dan filosofi di balik materi kuliah jauh lebih memuaskan daripada sekadar mengejar angka ujian. ' +
-      'Bahkan saat sedang bersantai membaca novel atau menonton video dokumenter, pikirannya aktif menyerap wawasan baru. Namun ia merasa canggung dan lamban bila dipaksa mengebut tugas hafalan tanpa memahami maknanya.',
+      'Divan adalah calon pendidik bahasa Inggris yang santun, berbicara pelan, penuh perhitungan, dan sebenarnya sangat pemalu di balik ketenangannya. ' +
+      'Ia memiliki ketertarikan mendalam pada robotika dan mecha sejak kecil, di mana ia gemar merakit mainan robot yang melatih ketelitiannya. Bagi Rasheed, Divan adalah figur kakak yang dapat diandalkan—meskipun sebenarnya mereka sebaya, Rasheed selalu menaruh rasa hormat tinggi dan menjadikannya tempat berteduh. ' +
+      'Divan gemar menikmati teh atau kopi hangat sambil membaca buku sastra dan filsafat. Ia kerap menggambarkan perasaannya melalui kutipan filsafat Latin klasik. Di lingkungan kampus, ia juga merupakan sahabat dekat bagi Raden.',
     laymanSkill: {
       skillName: 'Pembelajar Reflektif & Makna Esensial (Reflective Learner)',
       summary: 'Menyerap pemahaman materi bahkan saat sedang bersantai, namun lamban jika dipaksa mengerjakan tugas tanpa pemahaman teori.',
@@ -145,9 +145,9 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
   'CHR-06': {
     characterId: 'CHR-06',
     extendedLore:
-      'Sheva adalah mahasiswa Informatika bertipe analis mandiri yang senang memecahkan sistem rumit di balik layar laptopnya. ' +
-      'Ketika suasana tenang dan ia berhasil mencapai konsentrasi penuh (The Zone), kecepatannya menuntaskan kode program melesat tanpa tanding dengan energi yang sangat hemat. ' +
-      'Sebaliknya, keramaian sosial kampus adalah penguras stamina terbesarnya: obrolan basa-basi di tempat bising langsung membuat baterai sosialnya habis.',
+      'Sheva adalah mahasiswa Informatika bertipe analis mandiri yang irit bicara dan terbiasa berbicara dalam kalimat-kalimat pendek to-the-point. ' +
+      'Sheva sadar bahwa Pia menaruh rasa suka dan kerap mendekatinya; awalnya ia merasa aneh dan tidak memedulikan hal tersebut, namun perlahan kepedulian tulus Pia menumbuhkan getaran rasa tersendiri di hatinya. ' +
+      'Sheva membenci basa-basi sosial yang menguras energinya. Di kampus, ia terkadang menghabiskan waktu tenang bersama Bhumi, dan menjalin hubungan pertemanan santai tanpa canggung dengan Nindya yang merupakan teman masa SMA-nya.',
     laymanSkill: {
       skillName: 'Arsitektur Fokus Puncak (Deep Architect & The Zone)',
       summary: 'Kecepatan kerja melonjak +30% dan hemat energi saat fokus penuh (The Zone), namun baterai sosialnya sangat cepat terkuras di keramaian.',

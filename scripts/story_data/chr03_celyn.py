@@ -43,15 +43,19 @@ CELYN_DIALOGUES = [
      "Teks_Dialog": "Aman, Dokter Cantik! Tenang aja, mood gue lagi on fire kok. Abis ini gue langsung gaskeun revisi portofolio!",
      "Catatan_Konteks": "Celyn penuh semangat."},
 
-    # STR_PRO_03_B: Celyn mengalami artistic block di studio
+    # STR_PRO_03_B: Celyn disapa Nirmala saat artistic block di studio
     {"Story_Id": "STR_PRO_03_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 1,
      "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Lelah",
-     "Teks_Dialog": "Udah nyoret tiga lembar sketchbook tapi feel visualnya nggak dapet sama sekali... Kepala gue buntu total nyari konsep brand identity yang beneran nendang.",
-     "Catatan_Konteks": "Celyn mengalami hambatan kreatif."},
+     "Teks_Dialog": "Udah nyoret tiga lembar sketchbook tapi feel visualnya belum dapet sama sekali... Kepala gue buntu total nyari konsep brand identity yang beneran nendang.",
+     "Catatan_Konteks": "Celyn mengalami hambatan kreatif di studio."},
     {"Story_Id": "STR_PRO_03_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 2,
-     "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Fokus",
-     "Teks_Dialog": "Mending gue take a break dulu sambil strolling di Behance atau ngobrol santai bareng Nirmala. Refresh mood dulu biar tarikan garisnya hidup lagi!",
-     "Catatan_Konteks": "Resolusi mandiri Celyn memulihkan energi kreatif."},
+     "Nama_Pembicara": "Nirmala", "Posisi_Sprite": "Kanan", "Ekspresi_Sprite": "Senang",
+     "Teks_Dialog": "Cel... kalau pikiranmu sedang buntu, mari jalan-jalan sebentar ke selasar taman sastra. Angin sore di sana sejuk untuk mengurai benang kusut di kepala.",
+     "Catatan_Konteks": "Nirmala datang mengajak Celyn rehat sejenak dengan tutur kata lembutnya."},
+    {"Story_Id": "STR_PRO_03_B_VAR2", "Kategori": "Prologue", "Character_Id": "CHR-03", "Chapter": "1", "Kondisi_Pemicu": "Awal", "Urutan_Dialog": 3,
+     "Nama_Pembicara": "Celyn", "Posisi_Sprite": "Kiri", "Ekspresi_Sprite": "Senang",
+     "Teks_Dialog": "Omg Nir... lu beneran malaikat penyelamat gue! Tarik gue keluar dari studio ini sekarang juga sebelum gue pusing liat monitor!",
+     "Catatan_Konteks": "Celyn berterima kasih dan lega diajak jalan santai oleh Nirmala."},
 
     # =========================================================================
     # CHAPTER 1 TRANSITION (Hari ke-4 -> Hari ke-5)

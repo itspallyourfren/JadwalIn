@@ -20,6 +20,7 @@ import {
 import { soundManager } from '../components/AudioPlayer';
 import { useGameStore } from '../store/useGameStore';
 import type { ActiveRunState, ConditionState } from '../data/types';
+import { EVENT_CONDITION_DISPLAY } from '../engine/campusEvent';
 import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
 interface ConditionTrayProps {
@@ -33,7 +34,7 @@ interface ConditionTrayProps {
   run?: ActiveRunState;
 }
 
-interface ConditionMeta {
+export interface ConditionMeta {
   title: string;
   desc: string;
   type: 'BUFF' | 'DEBUFF' | 'SPECIAL';
@@ -44,21 +45,28 @@ interface ConditionMeta {
 const CONDITION_META: Record<string, ConditionMeta> = {
   theZone: {
     title: 'The Zone',
-    desc: 'Joy >= 9: +4 Progres & -1 Biaya Energi per aksi (Nonaktif jika Joy < 9).',
+    desc: 'Semangat lagi di puncak (Joy >= 9): Setiap kartu belajar memberi bonus +4 Progres dan hemat 1 Energi (otomatis hilang jika Joy turun di bawah 9).',
     type: 'BUFF',
     icon: Zap,
     colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
   },
   adrenalineRush: {
     title: 'Adrenaline Rush',
-    desc: 'Malam: Progres 2x lipat & kebal kantuk (Pagi: Stres +4, Energi = 1).',
+    desc: 'Kebut tenggat di malam hari: Progres pengerjaan tugas meningkat 2x lipat dan bebas kantuk malam ini, tetapi besok Pagi Stres naik +4 dan Energi sisa 1.',
     type: 'BUFF',
     icon: Flame,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   calmNoon: {
     title: 'Calm Noon',
-    desc: 'Siang: -5 Stres & +2 Joy, +6 Progres ke 2 tugas acak saat Malam.',
+    desc: 'Rehat sore yang menenangkan sehabis belajar siang: Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +6 Progres ke 2 tugas aktif secara acak.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  buff_calm_noon: {
+    title: 'Calm Noon',
+    desc: 'Rehat sore yang menenangkan sehabis belajar siang: Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +6 Progres ke 2 tugas aktif secara acak.',
     type: 'BUFF',
     icon: Sun,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -71,75 +79,299 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   sleepDebt: {
-    title: 'Sleep Debt',
-    desc: 'Kebablasan bangun akibat begadang 3 malam: Babak Pagi terlewati/skip.',
+    title: 'Sleep Debt (Kurang Tidur)',
+    desc: 'Kebablasan bangun akibat begadang 3 malam berturut-turut: Kamu otomatis melewatkan 1 babak Pagi.',
     type: 'DEBUFF',
     icon: Moon,
     colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
   },
   taskFreeze: {
-    title: 'Task Freeze',
-    desc: 'Joy <= 0 atau >3 tugas mepet deadline: Pemulihan Joy dari istirahat dipotong 50% (min +1).',
+    title: 'Task Freeze (Kewalahan Tugas)',
+    desc: 'Pikiran buntu karena Joy habis (0) atau lebih dari 3 tugas mepet tenggat: Pemulihan Joy saat Istirahat Sejenak berkurang setengah (minimal +1) sampai Joy kembali ke angka 3.',
     type: 'DEBUFF',
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   overCapMastery: {
-    title: 'Over-Cap Mastery',
-    desc: 'Pemahaman matkul 101%-120%: Menjamin evaluasi grade A- / A (Fix A mutlak pada 120%).',
+    title: 'Penguasaan Materi Mendalam',
+    desc: 'Pemahaman mata kuliah menembus 101%–120%: Menjamin nilai tugas berada di rentang A- atau A (dijamin A mutlak jika mencapai 120%).',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   in_a_mood: {
     title: 'In A Mood',
-    desc: 'Suasana hati pas (Nirmala): Bonus +15% Progres dan +15% Pemahaman pada babak ini.',
+    desc: 'Suasana hati lagi pas (Nirmala): Bonus +15% Progres dan +15% Poin Pemahaman pada babak ini.',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
   },
   debuff_doomscrolling: {
     title: 'Doomscrolling',
-    desc: 'Terdistraksi linimasa medsos: Efektivitas pemahaman belajar berkurang 20%.',
+    desc: 'Terdistraksi linimasa medsos: Perolehan Poin Pemahaman saat belajar berkurang 20%.',
     type: 'DEBUFF',
     icon: AlertTriangle,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   debuff_late_hangout: {
     title: 'Begadang Nongkrong',
-    desc: 'Kurang tidur karena nongkrong larut malam: Konsumsi energi kartu belajar menjadi 2x lipat.',
+    desc: 'Kurang tidur karena nongkrong larut malam: Kartu belajar menguras Energi 2x lipat lebih banyak.',
     type: 'DEBUFF',
     icon: Moon,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   debuff_binge_watch: {
     title: 'Lelah Maraton Serial',
-    desc: 'Mata lelah sehabis nonton maraton: Konsumsi energi kartu belajar bertambah +1.',
+    desc: 'Mata lelah sehabis nonton maraton: Setiap kartu belajar menguras ekstra 1 Energi.',
     type: 'DEBUFF',
     icon: AlertTriangle,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   debuff_food_coma: {
     title: 'Food Coma (Kekenyangan)',
-    desc: 'Kantuk berat sehabis makan banyak: Efisiensi progres belajar turun 15%.',
+    desc: 'Kantuk berat sehabis makan kenyang: Progres pengerjaan tugas berkurang 15%.',
     type: 'DEBUFF',
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
   },
   buff_conscious: {
     title: 'Conscious',
-    desc: 'Adaptasi fokus terarah (Stres < 3): Perolehan Pemahaman materi belajar naik +15% hingga akhir hari.',
+    desc: 'Adaptasi fokus terarah (Stres < 3): Perolehan Poin Pemahaman materi belajar naik +15% hingga akhir hari.',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_subconscious: {
     title: 'Subconscious',
-    desc: 'Katarsis mental total (Stres = 0): Seluruh efek (stat, buff, debuff, pemahaman, dan progres) meningkat +20% hingga akhir hari.',
+    desc: 'Katarsis mental total (Stres = 0): Seluruh perolehan Progres dan Poin Pemahaman meningkat +20% hingga akhir hari.',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
   },
+  buff_temptation_bundling: {
+    title: 'Temptation Bundling',
+    desc: 'Belajar sambil menikmati hiburan favorit: Selama efek ini aktif, semangatmu (Joy) tidak akan berkurang saat memakai kartu belajar yang menguras Joy.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_135_rule: {
+    title: 'Aturan 1-3-5 (Rehat 2x Lipat)',
+    desc: 'Jadwal kerja sudah tertata rapi: Saat kamu mengambil Istirahat Sejenak berikutnya, pemulihan Energi dan penurunan Stres menjadi 2x lipat lebih besar.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_time_blocking: {
+    title: 'Time Blocking',
+    desc: 'Jadwal fokus terkunci rapat: Progres pengerjaan tugas meningkat +35% dan hemat 1 Energi per kartu, tetapi pemulihan saat Istirahat Sejenak berkurang setengah (-50%).',
+    type: 'SPECIAL',
+    icon: Clock,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  buff_woop: {
+    title: 'Perisai Mental WOOP',
+    desc: 'Kendala belajar sudah diantisipasi: Jika kamu memakai kartu atau menghadapi kejadian yang menaikkan banyak Stres, kenaikan Stres ditahan maksimal hanya +1 poin.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+  },
+  buff_premortem: {
+    title: 'Simulasi Pre-Mortem',
+    desc: 'Skenario terburuk sudah diantisipasi: Progres dan Poin Pemahaman naik +50% (1.5x lipat), sementara Stres dikunci aman di angka 9 (tidak bisa menyentuh 10).',
+    type: 'SPECIAL',
+    icon: Flame,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  buff_feynman: {
+    title: 'Metode Feynman',
+    desc: 'Menjelaskan ulang materi dengan bahasa sederhana: Perolehan Poin Pemahaman dari kartu belajar meningkat +20%.',
+    type: 'BUFF',
+    icon: Brain,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_leitner: {
+    title: 'Sistem Kotak Leitner',
+    desc: 'Hafalan kartu catatan terstruktur: Perolehan Poin Pemahaman dari kartu belajar meningkat +15%.',
+    type: 'BUFF',
+    icon: Brain,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_blurting: {
+    title: 'Metode Blurting',
+    desc: 'Menuangkan isi ingatan ke kertas: Setiap kali kartu belajarmu menghasilkan Poin Pemahaman, seluruh tugas aktif lain juga mendapat cipratan Progres sebesar 2x poin pemahaman tersebut.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
+  },
+  buff_interleaving: {
+    title: 'Rotasi Materi (Interleaving)',
+    desc: 'Belajar silang mata kuliah: Jika babak ini kamu mengerjakan tugas dari mata kuliah yang berbeda dari babak sebelumnya, kamu mendapat bonus +50% Pemahaman dan +4 Progres.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+  },
+  buff_mind_mapping: {
+    title: 'Mind Mapping',
+    desc: 'Peta konsep terhubung rapi di kepala: Seluruh kartu belajar yang menghasilkan progres tugas mendapat bonus tambahan +33% Progres.',
+    type: 'BUFF',
+    icon: Brain,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_side_hustle: {
+    title: 'Manajemen Side Hustle',
+    desc: 'Terbiasa mengatur proyek sampingan: Beban pikiran dari tumpukan tugas di meja berkurang 1 poin (-1 Beban Mental) selama efek ini aktif.',
+    type: 'BUFF',
+    icon: Zap,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_eisenhower: {
+    title: 'Matriks Eisenhower',
+    desc: 'Prioritas tugas penting-mendesak sudah jelas: Setiap kartu belajar yang menambah progres pengerjaan tugas mendapat bonus tambahan +4 Progres.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_ivy_lee: {
+    title: 'Metode Ivy Lee (Prioritas Pagi)',
+    desc: 'Daftar prioritas esok hari sudah disiapkan malam ini: Pada babak Pagi berikutnya, kartu belajar atau hadir kuliah hemat 50% Energi dan mendapat bonus +6 Progres.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  buff_flow_state: {
+    title: 'Flow State (Fokus Mengalir)',
+    desc: 'Pikiran menyatu penuh dengan tugas: Selama efek ini aktif, segala kenaikan Stres dari kartu belajar maupun kejadian kampus dibatalkan sepenuhnya (0 tambahan Stres).',
+    type: 'BUFF',
+    icon: Zap,
+    colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+  },
+  buff_deep_sleep: {
+    title: 'Tidur Malam Berkualitas',
+    desc: 'Tubuh pulih maksimal sehabis tidur nyenyak: Setiap kali mengambil Istirahat Sejenak, pemulihan Energi dan penurunan Stres meningkat 1.5x lipat.',
+    type: 'BUFF',
+    icon: Moon,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_novel_reading: {
+    title: 'Pikiran Segar (Sehabis Baca Novel)',
+    desc: 'Imajinasi dan fokus kembali rileks: Perolehan Poin Pemahaman dari kartu belajar meningkat +10%.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  code_blue: {
+    title: 'Darurat Medis: CODE BLUE',
+    desc: 'Kondisi kolaps klinis! Energi dan Joy terkunci di angka 1, serta Stres bertambah +1 tiap babak. Segera mainkan kartu Revival saat muncul di tangan.',
+    type: 'DEBUFF',
+    icon: AlertOctagon,
+    colorClass: 'text-rose-900 border-rose-600 bg-rose-100',
+  },
+  overwhelmed: {
+    title: 'Overwhelmed (Kewalahan Adaptasi)',
+    desc: 'Sistem adaptasi mental macet: Kartu Adapt terkunci, Cadangan Energi hangus, dan perolehan Progres serta Pemahaman berkurang 50%.',
+    type: 'DEBUFF',
+    icon: Brain,
+    colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
+  },
+};
+
+export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; badgeCount: number } => {
+  if (c.key === 'habit_stacking_count') {
+    const count = Math.max(1, parseInt(c.name.match(/\d+/)?.[0] ?? '1', 10));
+    const currentBonus = count * 4;
+    const nextBonus = (count + 1) * 4;
+    return {
+      badgeCount: count,
+      meta: {
+        title: `Habit Stacking (Rantai Kebiasaan x${count})`,
+        desc: `Kebiasaan kecil yang terus ditumpuk secara konsisten! Kartu Habit Stacking telah kamu pakai ${count} kali (+${currentBonus} Progres terakhir). Pemakaian berikutnya akan langsung memberi bonus +${nextBonus} Progres!`,
+        type: 'BUFF',
+        icon: Sparkles,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    };
+  }
+
+  if (c.key === 'seinfeld_streak') {
+    const streak = Math.max(1, parseInt(c.name.match(/x(\d+)/)?.[1] ?? c.name.match(/\d+/)?.[0] ?? '1', 10));
+    const nextStreak = streak + 1;
+    const nextBonusText = nextStreak === 2 ? '+10 Progres & +1 Joy' : '+16 Progres & +2 Joy';
+    return {
+      badgeCount: c.durationTurns > 0 ? c.durationTurns : streak,
+      meta: {
+        title: `Rantai Konsistensi Seinfeld (x${streak})`,
+        desc: `Jangan putus rantai belajarmu! Kartu Seinfeld Strategy dijamin muncul lagi di tanganmu babak berikutnya. Jika dipakai beruntun (x${nextStreak}), kamu mendapat bonus ekstra ${nextBonusText}!`,
+        type: 'BUFF',
+        icon: Flame,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    };
+  }
+
+  if (c.key === 'leitner_box_count') {
+    const box = Math.max(1, Math.min(3, parseInt(c.name.match(/(\d+)/)?.[1] ?? '1', 10)));
+    const nextBox = Math.min(3, box + 1);
+    const nextBoxReward =
+      nextBox === 2
+        ? '+12 Pemahaman & +1 Joy'
+        : '+16 Pemahaman, +2 Joy, dan -1 Stres';
+    return {
+      badgeCount: box,
+      meta: {
+        title: `Sistem Leitner (Kotak ${box}/3)`,
+        desc: `Kartu catatanmu sudah naik ke Kotak ${box} dari 3 tingkat penguasaan. Saat kamu memakai kartu Leitner System lagi, tingkatnya naik ke Kotak ${nextBox} (${nextBoxReward}).`,
+        type: 'BUFF',
+        icon: Brain,
+        colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+      },
+    };
+  }
+
+  if (EVENT_CONDITION_DISPLAY[c.key]) {
+    const evt = EVENT_CONDITION_DISPLAY[c.key];
+    return {
+      badgeCount: c.durationTurns > 0 ? c.durationTurns : 0,
+      meta: {
+        title: `Efek Kejadian Kampus: ${evt.title}`,
+        desc: evt.desc,
+        type: evt.type,
+        icon: evt.type === 'DEBUFF' ? AlertTriangle : evt.type === 'SPECIAL' ? Clock : Sparkles,
+        colorClass:
+          evt.type === 'DEBUFF'
+            ? 'text-rose-900 border-rose-400 bg-rose-100'
+            : evt.type === 'SPECIAL'
+            ? 'text-amber-900 border-amber-400 bg-amber-100'
+            : 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    };
+  }
+
+  if (CONDITION_META[c.key]) {
+    return {
+      badgeCount: c.durationTurns > 0 ? c.durationTurns : 0,
+      meta: CONDITION_META[c.key],
+    };
+  }
+
+  const parenMatch = c.name.match(/^([^(]+)\(([^)]+)\)/);
+  const cleanTitle = parenMatch ? parenMatch[1].trim() : c.name;
+  const detailHint = parenMatch ? parenMatch[2].trim() : '';
+
+  return {
+    badgeCount: c.durationTurns > 0 ? c.durationTurns : 0,
+    meta: {
+      title: cleanTitle,
+      desc: detailHint
+        ? `Kondisi aktif pada karakter: ${detailHint}.`
+        : `Kondisi "${cleanTitle}" sedang aktif memengaruhi aktivitas belajarmu.`,
+      type: c.key.startsWith('debuff_') ? 'DEBUFF' : 'BUFF',
+      icon: c.key.startsWith('debuff_') ? AlertTriangle : Sparkles,
+      colorClass: c.key.startsWith('debuff_')
+        ? 'text-rose-900 border-rose-400 bg-rose-100'
+        : 'text-[var(--color-ink)] border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)]',
+    },
+  };
 };
 
 export const ConditionTray: React.FC<ConditionTrayProps> = ({
@@ -156,17 +388,11 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
 
   const items = [
     ...conditions.map((c) => {
-      const meta = CONDITION_META[c.key] ?? {
-        title: c.name,
-        desc: 'Efek aktif pada karakter.',
-        type: 'BUFF' as const,
-        icon: Sparkles,
-        colorClass: 'text-[var(--color-ink)] border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)]',
-      };
+      const { meta, badgeCount } = resolveConditionMeta(c);
       return {
         key: c.key,
         name: c.name,
-        turns: c.durationTurns,
+        turns: badgeCount,
         meta,
       };
     }),

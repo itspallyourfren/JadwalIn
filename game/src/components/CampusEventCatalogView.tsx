@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventData, EventId, CampusEventChoice } from '../data/types';
+import { EVENT_CONDITION_DISPLAY, parseSpecialStatus } from '../engine/campusEvent';
 
 export const CampusEventCatalogView: React.FC = () => {
   const allEvents = eventJson as unknown as CampusEventData[];
@@ -160,15 +161,28 @@ export const CampusEventCatalogView: React.FC = () => {
           </div>
 
           {/* Buff / Debuff Status Box */}
-          {choice.specialStatus && choice.specialStatus !== 'Tidak Ada' && (
-            <div className="p-2.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl text-[11px] leading-relaxed">
-              <div className="flex items-center gap-1 text-[#5C3D28] font-black uppercase text-[10px] mb-1">
-                <Sparkles size={12} className="text-[#B45309]" />
-                <span>Efek Kondisi & Status:</span>
+          {choice.specialStatus && choice.specialStatus !== 'Tidak Ada' && (() => {
+            const cond = parseSpecialStatus(choice.specialStatus, 1);
+            const condDisplay = cond ? EVENT_CONDITION_DISPLAY[cond.key] : undefined;
+            return (
+              <div className="p-2.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl text-[11px] leading-relaxed">
+                <div className="flex items-center justify-between gap-1 text-[#5C3D28] font-black uppercase text-[10px] mb-1">
+                  <span className="flex items-center gap-1">
+                    <Sparkles size={12} className="text-[#B45309]" />
+                    <span>Efek Kondisi & Status: {condDisplay?.title ?? cond?.name ?? ''}</span>
+                  </span>
+                  {cond && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                      {cond.durationTurns} Babak
+                    </span>
+                  )}
+                </div>
+                <p className="text-[#3D2614] font-semibold">
+                  {condDisplay?.desc ?? choice.specialStatus}
+                </p>
               </div>
-              <p className="text-[#3D2614] font-semibold">{choice.specialStatus}</p>
-            </div>
-          )}
+            );
+          })()}
         </div>
       </div>
     );

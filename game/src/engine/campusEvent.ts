@@ -63,6 +63,155 @@ export const EVENT_CONDITION_MODIFIERS: Record<string, EventModifierRule> = {
   evt_fokus_kelulusan: { progressDelta: 3, progressScales: ['Tugas Akhir'] },
 }
 
+export type EventConditionDisplayInfo = {
+  title: string
+  desc: string
+  type: 'BUFF' | 'DEBUFF' | 'SPECIAL'
+}
+
+export const EVENT_CONDITION_DISPLAY: Record<string, EventConditionDisplayInfo> = {
+  evt_shortcut_master: {
+    title: 'Shortcut Master',
+    desc: 'Jalan pintas AI: Kartu belajar lebih hemat 1 Energi, tetapi perolehan Poin Pemahaman berkurang -4 poin karena kurang mendalami materi.',
+    type: 'SPECIAL',
+  },
+  evt_pemahaman_dangkal: {
+    title: 'Pemahaman Dangkal',
+    desc: 'Konsep materi belum matang: Perolehan Poin Pemahaman dari setiap kartu belajar berkurang -2 poin.',
+    type: 'DEBUFF',
+  },
+  evt_fondasi_teori_kuat: {
+    title: 'Fondasi Teori Kuat',
+    desc: 'Konsep dasar dikuasai matang: Setiap kartu belajar yang menambah pemahaman memberi bonus ekstra +2 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_adrenalin_lembur: {
+    title: 'Adrenalin Lembur',
+    desc: 'Sisa pacuan begadang semalam: Pengerjaan Tugas Besar mendapat bonus +5 Progres, tetapi menguras ekstra 1 Energi karena tubuh lelah.',
+    type: 'SPECIAL',
+  },
+  evt_kebugaran_prima: {
+    title: 'Kebugaran Prima',
+    desc: 'Tubuh bugar dan pikiran jernih sehabis tidur cukup: Kartu belajar lebih hemat 1 Energi dan kenaikan Stres berkurang 1 poin.',
+    type: 'BUFF',
+  },
+  evt_apresiasi_dosen: {
+    title: 'Apresiasi Dosen',
+    desc: 'Dipercaya dosen pengampu: Setiap kartu belajar yang menambah pemahaman memberi bonus ekstra +2 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_fokus_tunggal: {
+    title: 'Fokus Tunggal',
+    desc: 'Fokus penuh tanpa cabang pikiran: Pengerjaan Tugas Besar dan Tugas Akhir (Skripsi) mendapat bonus +4 Progres per kartu.',
+    type: 'BUFF',
+  },
+  evt_referensi_lengkap: {
+    title: 'Referensi Lengkap',
+    desc: 'Pegangan buku rujukan lengkap di meja: Setiap kartu belajar yang menambah pemahaman memberi bonus ekstra +2 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_dompet_aman_mindful: {
+    title: 'Dompet Aman & Mindful',
+    desc: 'Keuangan kos aman terkendali: Setiap kali mengambil Istirahat Sejenak, kamu mendapat tambahan pemulihan +1 Joy.',
+    type: 'BUFF',
+  },
+  evt_mood_booster: {
+    title: 'Mood Booster',
+    desc: 'Suasana hati seru sehabis nongkrong: Setiap kartu belajar memberi +1 Joy, tetapi menguras ekstra 1 Energi karena lelah bersosialisasi.',
+    type: 'SPECIAL',
+  },
+  evt_konsentrasi_penuh: {
+    title: 'Konsentrasi Penuh',
+    desc: 'Suasana kamar kos tenang dan hening: Setiap kartu belajar yang menambah pemahaman memberi bonus ekstra +2 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_solo_carry: {
+    title: 'Solo Carry',
+    desc: 'Menggendong tugas kelompok sendirian: Pengerjaan Tugas Besar mendapat bonus +3 Progres, tetapi menguras ekstra 1 Energi per kartu.',
+    type: 'SPECIAL',
+  },
+  evt_integritas_kelompok: {
+    title: 'Integritas Kelompok',
+    desc: 'Pembagian beban tugas sudah adil sesuai porsi: Kartu belajar yang membutuhkan energi menjadi lebih hemat 1 Energi.',
+    type: 'BUFF',
+  },
+  evt_drama_kelompok: {
+    title: 'Drama Kelompok',
+    desc: 'Suasana kelompok canggung: Kartu belajar hemat 1 Energi, tetapi mengurangi 1 Joy setiap beraktivitas.',
+    type: 'SPECIAL',
+  },
+  evt_recharge_sosial: {
+    title: 'Recharge Sosial',
+    desc: 'Pikiran segar sehabis kumpul bareng teman: Kenaikan Stres berkurang 30%, tetapi di babak Pagi perolehan Poin Pemahaman berkurang -2 poin.',
+    type: 'SPECIAL',
+  },
+  evt_fokus_ulet: {
+    title: 'Fokus Ulet',
+    desc: 'Tekun belajar di kamar meski menahan bosan: Perolehan Poin Pemahaman bertambah +2 poin, tetapi Joy berkurang 1 poin saat belajar.',
+    type: 'SPECIAL',
+  },
+  evt_fomo_tongkrongan: {
+    title: 'FOMO Tongkrongan',
+    desc: 'Pikiran terdistraksi keseruan teman: Pengerjaan Tugas Kecil hemat 1 Energi, tetapi mengurangi 1 Joy.',
+    type: 'SPECIAL',
+  },
+  evt_teknisi_mandiri: {
+    title: 'Teknisi Mandiri',
+    desc: 'Terbiasa mengatasi kendala teknis sendiri: Setiap kartu belajar yang menambah pemahaman memberi bonus ekstra +2 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_fasilitas_lab_kampus: {
+    title: 'Fasilitas Lab Kampus',
+    desc: 'Nugas pakai komputer lab kampus yang stabil: Pengerjaan Tugas Sedang dan Tugas Besar mendapat bonus +2 Progres per kartu.',
+    type: 'BUFF',
+  },
+  evt_masa_pemulihan: {
+    title: 'Masa Pemulihan',
+    desc: 'Tubuh sedang pemulihan sehabis sakit: Istirahat Sejenak memberi bonus +2 Joy & meredakan -2 Stres ekstra, tetapi belajar di babak Malam hanya menghasilkan 50% Progres & Pemahaman.',
+    type: 'SPECIAL',
+  },
+  evt_adrenalin_tempur: {
+    title: 'Adrenalin Tempur',
+    desc: 'Memaksakan kuliah saat kurang enak badan: Perolehan Poin Pemahaman bertambah +2 poin, tetapi setiap aksi belajar menguras ekstra 1 Energi.',
+    type: 'SPECIAL',
+  },
+  evt_tubuh_ringkih: {
+    title: 'Tubuh Ringkih',
+    desc: 'Fisik masih lemas: Aksi belajar menguras ekstra 1 Energi dan semangat (Joy) tidak bisa bertambah sementara waktu.',
+    type: 'DEBUFF',
+  },
+  evt_uang_saku_tebal: {
+    title: 'Uang Saku Tebal',
+    desc: 'Dompet tebal sehabis lembur kerja paruh waktu: Setiap aksi Istirahat Sejenak memberi bonus tambahan +2 Joy.',
+    type: 'BUFF',
+  },
+  evt_kompak_bareng_tim: {
+    title: 'Kompak Bareng Tim',
+    desc: 'Kerja kelompok kompak dan rapi: Kartu belajar untuk mengerjakan Tugas Besar menjadi lebih hemat 1 Energi.',
+    type: 'BUFF',
+  },
+  evt_data_cepat_saji: {
+    title: 'Data Cepat Saji',
+    desc: 'Kuesioner skripsi cepat terkumpul lewat undian hadiah: Pengerjaan Tugas Akhir (Skripsi) mendapat bonus +2 Progres, tetapi menambah +1 Stres karena data rawan bias.',
+    type: 'SPECIAL',
+  },
+  evt_riset_empiris_solid: {
+    title: 'Riset Empiris Solid',
+    desc: 'Data lapangan skripsi sangat kuat dan valid: Setiap aksi belajar pada Tugas Akhir (Skripsi) memberi bonus ekstra +3 Poin Pemahaman.',
+    type: 'BUFF',
+  },
+  evt_pengalaman_industri: {
+    title: 'Pengalaman Industri',
+    desc: 'Mental terlatih di tempat magang: Kenaikan Stres berkurang 1 poin saat belajar, tetapi menguras ekstra 1 Energi (batas Energi harian maks 9) karena membagi waktu dengan magang.',
+    type: 'SPECIAL',
+  },
+  evt_fokus_kelulusan: {
+    title: 'Fokus Kelulusan',
+    desc: 'Fokus penuh mengejar wisuda tepat waktu: Setiap aksi pengerjaan Tugas Akhir (Skripsi) mendapat bonus tambahan +3 Progres.',
+    type: 'BUFF',
+  },
+}
+
 export const applyEventTechniqueModifiers = (
   conditions: ConditionState[] | undefined,
   phase: Phase,

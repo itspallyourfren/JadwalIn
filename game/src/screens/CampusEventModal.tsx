@@ -10,7 +10,7 @@ import type { FloatingItem } from '../components/FloatingNumbersFx';
 import { getCharacterAsset } from '../data/assetMap';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventChoice, CampusEventData, EventId } from '../data/types';
-import { getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
+import { EVENT_CONDITION_DISPLAY, getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
 import { useGameStore } from '../store/useGameStore';
 
 export interface CampusEventModalProps {
@@ -64,61 +64,82 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
   const renderChoiceStatPills = (choice: CampusEventChoice) => {
     const cond = parseSpecialStatus(choice.specialStatus, currentRun.cycle);
+    const condDisplay = cond ? EVENT_CONDITION_DISPLAY[cond.key] : undefined;
     return (
-      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-        {choice.progress > 0 && (
-          <span className="px-2 py-0.5 rounded-md bg-[#FDF4FF] border border-[#E879F9] text-[#86198F] text-xs font-black tracking-wide">
-            +{choice.progress} Progres
-          </span>
-        )}
-        {choice.understanding !== 0 && (
-          <span
-            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
-              choice.understanding > 0
-                ? 'bg-[#FFF7ED] border border-[#FB923C] text-[#9A3412]'
-                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
-            }`}
-          >
-            {choice.understanding > 0 ? `+${choice.understanding}` : choice.understanding} Pemahaman
-          </span>
-        )}
-        {choice.energy !== 0 && (
-          <span
-            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
-              choice.energy > 0
-                ? 'bg-[#EFF6FF] border border-[#60A5FA] text-[#1E40AF]'
-                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#3D2614]'
-            }`}
-          >
-            {choice.energy > 0 ? `+${choice.energy}` : choice.energy} Energi
-          </span>
-        )}
-        {choice.joy !== 0 && (
-          <span
-            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
-              choice.joy > 0
-                ? 'bg-[#FEFCE8] border border-[#FACC15] text-[#854D0E]'
-                : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
-            }`}
-          >
-            {choice.joy > 0 ? `+${choice.joy}` : choice.joy} Joy
-          </span>
-        )}
-        {choice.stress !== 0 && (
-          <span
-            className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
-              choice.stress < 0
-                ? 'bg-[#F0FDF4] border border-[#4ADE80] text-[#166534]'
-                : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
-            }`}
-          >
-            {choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres
-          </span>
-        )}
+      <div className="space-y-2.5 pt-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {choice.progress !== 0 && (
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
+                choice.progress > 0
+                  ? 'bg-[#FDF4FF] border border-[#E879F9] text-[#86198F]'
+                  : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
+              }`}
+            >
+              {choice.progress > 0 ? `+${choice.progress}` : choice.progress} Progres
+            </span>
+          )}
+          {choice.understanding !== 0 && (
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
+                choice.understanding > 0
+                  ? 'bg-[#FFF7ED] border border-[#FB923C] text-[#9A3412]'
+                  : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
+              }`}
+            >
+              {choice.understanding > 0 ? `+${choice.understanding}` : choice.understanding} Pemahaman
+            </span>
+          )}
+          {choice.energy !== 0 && (
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
+                choice.energy > 0
+                  ? 'bg-[#EFF6FF] border border-[#60A5FA] text-[#1E40AF]'
+                  : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#3D2614]'
+              }`}
+            >
+              {choice.energy > 0 ? `+${choice.energy}` : choice.energy} Energi
+            </span>
+          )}
+          {choice.joy !== 0 && (
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
+                choice.joy > 0
+                  ? 'bg-[#FEFCE8] border border-[#FACC15] text-[#854D0E]'
+                  : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
+              }`}
+            >
+              {choice.joy > 0 ? `+${choice.joy}` : choice.joy} Joy
+            </span>
+          )}
+          {choice.stress !== 0 && (
+            <span
+              className={`px-2 py-0.5 rounded-md text-xs font-black tracking-wide ${
+                choice.stress < 0
+                  ? 'bg-[#F0FDF4] border border-[#4ADE80] text-[#166534]'
+                  : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
+              }`}
+            >
+              {choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres
+            </span>
+          )}
+        </div>
         {cond && (
-          <span className="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#34D399] text-[#065F46] text-xs font-black tracking-wide flex items-center gap-1">
-            <span>✨ {cond.name} ({cond.durationTurns} Babak)</span>
-          </span>
+          <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#34D399] text-[#065F46] space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-black tracking-wide">
+                Kondisi Aktif: {condDisplay?.title ?? cond.name}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-[#065F46] text-[#ECFDF5] text-xs font-black">
+                {cond.durationTurns} Babak
+              </span>
+            </div>
+            {condDisplay?.desc && (
+              <p className="text-sm font-semibold text-[#064E3B] leading-snug">
+                {condDisplay.desc}
+              </p>
+            )}
+          </div>
         )}
       </div>
     );

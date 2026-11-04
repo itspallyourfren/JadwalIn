@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   applyEventRestModifiers,
   applyEventTechniqueModifiers,
+  EVENT_CONDITION_DISPLAY,
+  EVENT_CONDITION_MODIFIERS,
   getCampusEventData,
   getCampusEventFeedback,
   isChapterEligible,
@@ -11,6 +13,7 @@ import {
   resolveEventTargetTask,
   rollCampusEvent,
 } from './campusEvent'
+import { resolveConditionMeta } from '../components/ConditionTray'
 import eventJson from '../data/event_kampus.json'
 import type { CampusEventData, EventTargetScope, Phase, TaskRunState } from '../data/types'
 import { useGameStore } from '../store/useGameStore'
@@ -501,6 +504,87 @@ describe('Campus Event Engine v2.0', () => {
       expect(feedback.activeEffectName).toBeNull()
       expect(feedback.items.map((i) => i.text)).toEqual(['+4 Energi', '+2 Joy', '-3 Stres'])
       expect(feedback.interludeText).toBe('⚡ Dilema Kampus: Pilihan "Tidur Cepat" diambil!')
+    })
+  })
+
+  describe('resolveConditionMeta & EVENT_CONDITION_DISPLAY completeness', () => {
+    it('maps every Campus Event specialStatus and EVENT_CONDITION_MODIFIERS key to a clear non-generic Indonesian description', () => {
+      for (const evtKey of Object.keys(EVENT_CONDITION_MODIFIERS)) {
+        expect(EVENT_CONDITION_DISPLAY[evtKey]).toBeDefined()
+        const resolved = resolveConditionMeta({ key: evtKey, name: evtKey, durationTurns: 4 })
+        expect(resolved.meta.desc).not.toBe('Efek aktif pada karakter.')
+        expect(resolved.meta.desc.length).toBeGreaterThan(20)
+      }
+
+      const events = eventJson as CampusEventData[]
+      for (const evt of events) {
+        for (const choice of [evt.choiceA, evt.choiceB]) {
+          const parsed = parseSpecialStatus(choice.specialStatus, 1)
+          if (parsed) {
+            expect(EVENT_CONDITION_DISPLAY[parsed.key]).toBeDefined()
+            const resolved = resolveConditionMeta(parsed)
+            expect(resolved.meta.desc).not.toBe('Efek aktif pada karakter.')
+          }
+        }
+      }
+    })
+
+    it('resolves all card and rest condition keys (including dynamic Habit Stacking, Seinfeld Streak, and Leitner Box) with specific descriptions', () => {
+      const habit = resolveConditionMeta({ key: 'habit_stacking_count', name: 'Habit Stacking x3', durationTurns: -1 })
+      expect(habit.badgeCount).toBe(3)
+      expect(habit.meta.title).toContain('x3')
+      expect(habit.meta.desc).toContain('+12 Progres')
+      expect(habit.meta.desc).toContain('+16 Progres')
+
+      const seinfeld = resolveConditionMeta({ key: 'seinfeld_streak', name: 'Seinfeld Streak x2', durationTurns: 2 })
+      expect(seinfeld.meta.title).toContain('x2')
+      expect(seinfeld.meta.desc).toContain('+16 Progres & +2 Joy')
+
+      const leitner = resolveConditionMeta({ key: 'leitner_box_count', name: 'Leitner Kotak 2', durationTurns: -1 })
+      expect(leitner.badgeCount).toBe(2)
+      expect(leitner.meta.title).toContain('Kotak 2/3')
+      expect(leitner.meta.desc).toContain('Kotak 3')
+
+      const cardAndRestKeys = [
+        'theZone',
+        'adrenalineRush',
+        'calmNoon',
+        'buff_calm_noon',
+        'chronicBurnout',
+        'sleepDebt',
+        'taskFreeze',
+        'overCapMastery',
+        'in_a_mood',
+        'debuff_doomscrolling',
+        'debuff_late_hangout',
+        'debuff_binge_watch',
+        'debuff_food_coma',
+        'buff_conscious',
+        'buff_subconscious',
+        'buff_temptation_bundling',
+        'buff_135_rule',
+        'buff_time_blocking',
+        'buff_woop',
+        'buff_premortem',
+        'buff_feynman',
+        'buff_leitner',
+        'buff_blurting',
+        'buff_interleaving',
+        'buff_mind_mapping',
+        'buff_side_hustle',
+        'buff_eisenhower',
+        'buff_ivy_lee',
+        'buff_flow_state',
+        'buff_deep_sleep',
+        'buff_novel_reading',
+        'code_blue',
+        'overwhelmed',
+      ]
+      for (const k of cardAndRestKeys) {
+        const res = resolveConditionMeta({ key: k, name: k, durationTurns: 2 })
+        expect(res.meta.desc).not.toBe('Efek aktif pada karakter.')
+        expect(res.meta.desc.length).toBeGreaterThan(20)
+      }
     })
   })
 })

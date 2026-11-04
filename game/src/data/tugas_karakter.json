@@ -2541,7 +2541,7 @@
       "minCycle": 6,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",
@@ -2701,10 +2701,7 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang",
-    "prerequisiteTaskIds": [
-      "TSK-0821"
-    ]
+    "probability": "Pasti"
   },
   {
     "characterId": "CHR-08",
@@ -2742,7 +2739,9 @@
     },
     "probability": "Pasti (Tunggal)",
     "prerequisiteTaskIds": [
-      "TSK-0820"
+      "TSK-0812",
+      "TSK-0820",
+      "TSK-0822"
     ]
   },
   {

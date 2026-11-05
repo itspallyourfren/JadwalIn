@@ -789,7 +789,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
 
         const nextGroupLocks = { ...(stateTree.groupCharacterLocks ?? {}) }
-        if (run.trainingSession?.groupCode) {
+        if (run.trainingSession?.groupCode && !run.trainingSession.isAdmin) {
           nextGroupLocks[run.trainingSession.groupCode] = run.characterId
         }
 
@@ -899,7 +899,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           if (run && (run.gameState === 'STATE_RUN_COMPLETE' || run.gameState === 'STATE_GAME_OVER')) {
             const activeSess = stateTree.activeTrainingSession
             const nextSession = activeSess && activeSess.runNumber === 1
-              ? { code: `JI-${activeSess.groupCode}-2`, groupCode: activeSess.groupCode, runNumber: 2 as const }
+              ? {
+                  code: activeSess.isAdmin ? 'JI-ADMIN-02' : `JI-${activeSess.groupCode}-2`,
+                  groupCode: activeSess.groupCode,
+                  runNumber: 2 as const,
+                  isAdmin: activeSess.isAdmin,
+                }
               : null
             set({ currentRun: null, activeTrainingSession: nextSession })
           }

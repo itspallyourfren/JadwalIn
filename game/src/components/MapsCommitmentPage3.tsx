@@ -76,7 +76,7 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
   const allTeknik = teknikJson as TechniqueData[];
   const saveRunCommitmentPlan = useGameStore((s) => s.saveRunCommitmentPlan);
   const restoreRun1Backup = useGameStore((s) => s.restoreRun1Backup);
-  const session = currentRun.trainingSession;
+  const session = currentRun.trainingSession?.isAdmin ? null : currentRun.trainingSession;
 
   const weakestDimension: Maps15DimensionKey = useMemo(() => {
     const dims: Array<{ k: Maps15DimensionKey; s: number }> = [

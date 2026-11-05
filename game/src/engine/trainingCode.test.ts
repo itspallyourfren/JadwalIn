@@ -55,6 +55,56 @@ describe('trainingCode engine', () => {
     })
   })
 
+  it('parses special facilitator training admin code JI-ADMIN-01 without group lock', () => {
+    expect(parseTrainingActivationCode('JI-ADMIN-01')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('ji-admin-01')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('JI_ADMIN_01')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('JI ADMIN 01')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('JI-ADMIN-1')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('JI-ADMIN-02')).toEqual({
+      code: 'JI-ADMIN-02',
+      groupCode: 'ADMIN',
+      runNumber: 2,
+      isAdmin: true,
+    })
+    expect(parseTrainingActivationCode('JI-ADMIN')).toEqual({
+      code: 'JI-ADMIN-01',
+      groupCode: 'ADMIN',
+      runNumber: 1,
+      isAdmin: true,
+    })
+    expect(validateTrainingActivationCode('JI-ADMIN-03')).toEqual({
+      valid: false,
+      reason: 'INVALID_RUN',
+    })
+    expect(getLockedCharacterForGroup('ADMIN', { ADMIN: 'CHR-01' }, null)).toBeNull()
+  })
+
   it('strictly rejects groups outside 1..12 and malformed inputs', () => {
     expect(parseTrainingActivationCode('')).toBeNull()
     expect(parseTrainingActivationCode('   ')).toBeNull()

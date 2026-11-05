@@ -440,7 +440,7 @@ export const generateTelemetryCode = (
   run1Baseline?: TrainingRunBackup
 ): string => {
   const effectiveGroup = run.trainingSession?.groupCode || groupCode
-  const effectiveRunNum = run.trainingSession?.runNumber || runNumber
+  const effectiveRunNum = run.trainingSession?.isAdmin ? runNumber : (run.trainingSession?.runNumber || runNumber)
 
   const cleanGroup =
     effectiveGroup

@@ -11,6 +11,7 @@ import { DeckViewerModal } from '../components/DeckViewerModal';
 import { EndingGalleryModal } from '../components/EndingGalleryModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
+import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
 import { TeaserVideoWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
@@ -216,6 +217,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       }, 5500);
     }, 24000);
   }, []);
+
+  // Pemulihan otomatis data pelatihan yang belum sempat masuk ke webhook penelitian
+  useEffect(() => {
+    void resendArchivedTrainingRuns(archive?.completedRuns ?? []);
+  }, [archive?.completedRuns]);
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {

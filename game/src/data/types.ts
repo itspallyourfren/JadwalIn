@@ -329,6 +329,7 @@ export type TrainingSessionState = {
   code: string
   groupCode: string
   runNumber: 1 | 2
+  isAdmin?: boolean
 }
 
 export type RunCommitmentPlan = {

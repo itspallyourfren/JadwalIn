@@ -47,7 +47,7 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
   const allTeknik = teknikJson as TechniqueData[];
   const trainingArchive = useGameStore((s) => s.trainingArchive);
 
-  const session = currentRun.trainingSession;
+  const session = currentRun.trainingSession?.isAdmin ? null : currentRun.trainingSession;
   const [groupCode, setGroupCode] = useState<string>(session?.groupCode ?? '01');
   const [manualRunNumber, setManualRunNumber] = useState<1 | 2>(() => session?.runNumber ?? 1);
   const [activePage, setActivePage] = useState<1 | 2 | 3>(1);

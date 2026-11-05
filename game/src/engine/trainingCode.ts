@@ -46,6 +46,25 @@ export const validateTrainingActivationCode = (rawInput: string): TrainingCodeVa
   const cleaned = rawInput.trim().toUpperCase()
   if (!cleaned) return { valid: false, reason: 'EMPTY' }
 
+  // Admin Pelatihan: JI-ADMIN-01 / JI-ADMIN-02 / JI-ADMIN-1 dsb.
+  const adminPrefix = cleaned.match(/^JI[\s\-_:]*ADMIN/i)
+  if (adminPrefix) {
+    const adminMatch = cleaned.match(/^JI[\s\-_:]*ADMIN(?:[\s\-_:]*(?:R|RUN)?0*([12]))?$/)
+    if (!adminMatch) {
+      return { valid: false, reason: 'INVALID_RUN' }
+    }
+    const runNum = adminMatch[1] === '2' ? 2 : 1
+    return {
+      valid: true,
+      session: {
+        code: `JI-ADMIN-0${runNum}`,
+        groupCode: 'ADMIN',
+        runNumber: runNum as 1 | 2,
+        isAdmin: true,
+      },
+    }
+  }
+
   // Cek apakah format diawali JI dengan angka kelompok
   const prefixMatch = cleaned.match(/^JI[\s\-_:]*(\d{1,3})/i)
   if (prefixMatch) {
@@ -87,6 +106,7 @@ export const getLockedCharacterForGroup = (
   groupLocks?: Record<string, CharacterId> | null,
   archive?: Record<string, TrainingRunBackup> | null
 ): CharacterId | null => {
+  if (groupCode.trim().toUpperCase() === 'ADMIN') return null
   const cleanCode = groupCode.trim().padStart(2, '0')
   const rawCode = groupCode.trim()
 

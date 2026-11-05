@@ -56,10 +56,11 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const activeSession = parsedSession ?? activeTrainingSession;
   const validationResult = validateTrainingActivationCode(codeInput);
   const isOutOfRange = !parsedSession && codeInput.trim().length > 0 && validationResult.valid === false && validationResult.reason === 'OUT_OF_RANGE';
-  const isTrainingActive = Boolean(activeSession || trainingSessionState?.isActive);
+  const isAdminSession = Boolean(activeSession?.isAdmin);
+  const isTrainingActive = !isAdminSession && Boolean(activeSession || trainingSessionState?.isActive);
 
   // Locked Character per Group detection
-  const lockedCharId = activeSession
+  const lockedCharId = activeSession && !isAdminSession
     ? getLockedCharacterForGroup(activeSession.groupCode, groupCharacterLocks, trainingArchive)
     : null;
 
@@ -98,7 +99,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const currentAsset = getCharacterAsset(current.id);
   const currentTheme = CHARACTER_THEMES[current.id];
 
-  const hasRun1Baseline = activeSession?.runNumber === 2
+  const hasRun1Baseline = activeSession?.runNumber === 2 && !isAdminSession
     ? Boolean(trainingArchive?.[activeSession.groupCode])
     : true;
 
@@ -112,7 +113,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       setActiveTrainingSession(parsed);
       // Auto-lock to mapped character if not yet locked
       const existing = getLockedCharacterForGroup(parsed.groupCode, groupCharacterLocks, trainingArchive);
-      if (!existing && RECOMMENDED_GROUP_CHARACTERS[parsed.groupCode]) {
+      if (!parsed.isAdmin && !existing && RECOMMENDED_GROUP_CHARACTERS[parsed.groupCode]) {
         lockGroupCharacter(parsed.groupCode, RECOMMENDED_GROUP_CHARACTERS[parsed.groupCode]);
       }
     } else {
@@ -121,7 +122,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   };
 
   const handleLockCurrentCharacter = () => {
-    if (activeSession) {
+    if (activeSession && !isAdminSession) {
       lockGroupCharacter(activeSession.groupCode, current.id);
       soundManager.playSfx('success');
     }
@@ -153,7 +154,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   };
 
   const handleExecuteLockAndStart = () => {
-    if (activeSession) {
+    if (activeSession && !isAdminSession) {
       lockGroupCharacter(activeSession.groupCode, current.id);
     }
     soundManager.playSfx('success');
@@ -276,7 +277,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 >
                   {lockedCharId ? <Lock size={12} className="shrink-0" /> : <Check size={12} className="shrink-0" />}
                   <span>
-                    KEL. {activeSession.groupCode} &middot; RUN #{activeSession.runNumber}
+                    {isAdminSession ? 'ADMIN PELATIHAN' : `KEL. ${activeSession.groupCode}`} &middot; RUN #{activeSession.runNumber}
                     {lockedCharId ? ` (${lockedCharName})` : ''}
                   </span>
                 </div>
@@ -307,7 +308,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       {holdProgress > 0 ? `TAHAN... ${Math.round(holdProgress)}%` : 'LEPAS KUNCI'}
                     </span>
                   </button>
-                ) : (
+                ) : isAdminSession ? null : (
                   <button
                     type="button"
                     onClick={handleLockCurrentCharacter}
@@ -319,7 +320,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </button>
                 )}
 
-                {activeSession.runNumber === 2 && !hasRun1Baseline && (
+                {activeSession.runNumber === 2 && !isAdminSession && !hasRun1Baseline && (
                   <button
                     type="button"
                     onClick={() => { soundManager.playSfx('click'); setRestoreError(''); setShowRestoreModal(true); }}

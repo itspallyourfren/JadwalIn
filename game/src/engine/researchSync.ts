@@ -2,6 +2,7 @@
 import type {
   ActiveRunState,
   Maps15Evaluation,
+  RunSummary,
   TrainingRunBackup,
 } from '../data/types'
 import { clampStat } from './formula'
@@ -16,6 +17,7 @@ const getEnvWebhookUrl = (): string => {
 export const DEFAULT_RESEARCH_WEBHOOK_URL = getEnvWebhookUrl()
 
 export type ResearchSyncPayload = {
+  recovered?: boolean
   timestamp: string
   groupCode: string
   runNumber: number
@@ -142,28 +144,72 @@ export const sendResearchDataToWebhook = async (
   try {
     const bodyStr = JSON.stringify(payload)
 
-    // navigator.sendBeacon is preferred on page close / background unload
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([bodyStr], { type: 'text/plain;charset=UTF-8' })
-      const beaconSent = navigator.sendBeacon(targetUrl, blob)
-      if (beaconSent) {
+    // Retry dengan jeda acak agar banyak kelompok tidak menabrak server bersamaan.
+    // Sukses = fetch tidak melempar error (respons no-cors memang tidak bisa dibaca).
+    const MAX_ATTEMPTS = 4
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: bodyStr,
+        })
         return { success: true }
+      } catch (err: unknown) {
+        if (attempt === MAX_ATTEMPTS) throw err
+        await new Promise((r) => setTimeout(r, 1000 * attempt + Math.random() * 1000))
       }
     }
-
-    // Fallback to fetch with no-cors (Google Apps Script redirects 302 -> echo JSON)
-    await fetch(targetUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=UTF-8',
-      },
-      body: bodyStr,
-    })
-
-    return { success: true }
+    return { success: false, error: 'Gagal mengirim' }
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err)
     return { success: false, error: errorMsg }
+  }
+}
+
+/**
+ * Pemulihan: kirim ulang run pelatihan dari arsip lokal yang belum pernah tercatat terkirim.
+ * Server men-dedupe berdasarkan groupCode + runNumber (flag recovered).
+ */
+export const resendArchivedTrainingRuns = async (runs: RunSummary[]): Promise<void> => {
+  const SENT_KEY = 'jadwalin-research-recovered'
+  const sent: string[] = JSON.parse(localStorage.getItem(SENT_KEY) ?? '[]')
+  for (const r of runs) {
+    if (!r.trainingGroupCode || !r.maps15 || sent.includes(r.runId)) continue
+    const m = r.maps15
+    const res = await sendResearchDataToWebhook({
+      recovered: true,
+      timestamp: new Date().toISOString(),
+      groupCode: r.trainingGroupCode.trim().toUpperCase(),
+      runNumber: r.trainingRunNumber ?? 1,
+      characterId: r.characterId,
+      finalGpa: Number(r.finalGpa.toFixed(2)),
+      finalScore: Math.round(r.finalScore),
+      finalEndingId: r.endingId,
+      finalStress: r.finalStress ?? 0,
+      completedTasksCount: r.completedTasksCount,
+      initiationScore: m.initiation.score,
+      timeManagementScore: m.timeManagement.score,
+      focusScore: m.focusPersistence.score,
+      overallSelfRegulation: m.overallSelfRegulation,
+      avgLatencySeconds: Number(m.latency.avgDecisionSeconds.toFixed(1)),
+      impulsiveRate: m.latency.impulsiveRate,
+      hesitationRate: m.latency.hesitationRate,
+      taskSwitchCount: m.taskSwitchCount,
+      tempoLabel: m.latency.tempoLabel,
+      archetypeId: m.archetype.id,
+      archetypeName: m.archetype.title,
+      archetype: m.archetype.title,
+      actionCounts: m.actionCounts,
+      categoryCounts: m.categoryCounts,
+      topCards: m.topCards.map((c) => `${c.id}:${c.count}`).join(',') || 'NONE',
+      telemetryCode: `RECOVERED-${r.runId}`,
+    })
+    if (res.success) {
+      sent.push(r.runId)
+      localStorage.setItem(SENT_KEY, JSON.stringify(sent))
+    }
   }
 }

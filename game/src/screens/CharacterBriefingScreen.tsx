@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -14,6 +14,7 @@ import {
   ArrowRight,
   GraduationCap,
   Lightbulb,
+  Lock,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
@@ -94,6 +95,13 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
   const asset = getCharacterAsset(characterId);
   const theme = CHARACTER_THEMES[characterId];
   const briefingInfo = CHARACTER_BRIEFINGS[characterId];
+
+  // Defensive lock guard: redirect to character selection if character is not yet playable
+  useEffect(() => {
+    if (charData?.isComingSoon) {
+      onBack();
+    }
+  }, [charData?.isComingSoon, onBack]);
 
   // Helper to resolve task name without displaying technical database codes (Hukum 13)
   const getTaskNameById = (taskId: string) => {
@@ -649,6 +657,11 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
             <span>LANJUT KE HALAMAN 3: PETA TUGAS &amp; KELULUSAN</span>
             <ArrowRight size={18} />
           </button>
+        ) : charData.isComingSoon ? (
+          <div className="px-9 h-13 rounded-xl bg-[#EADBCE] text-[#8C6D53] text-base font-black flex items-center gap-3 select-none">
+            <Lock size={18} />
+            <span>KARAKTER DALAM RISET (TERKUNCI)</span>
+          </div>
         ) : (
           <button
             type="button"

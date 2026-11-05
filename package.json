@@ -1,6 +1,6 @@
 {
   "name": "jadwalin-root",
-  "version": "1.9.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Jadwal-In! Roguelike RPG Mahasiswa - Workspace & Cloudflare Deployment",
   "scripts": {

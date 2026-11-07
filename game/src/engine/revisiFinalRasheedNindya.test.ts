@@ -132,4 +132,75 @@ describe('Revisi Final Karakter Rasheed (CHR-10) & Nindya (CHR-11) Pure Engine T
       expect(clampedUnder.stress).toBe(8)
     })
   })
+
+  describe('Rasheed AI Autonomous Progress on Night Transition & Desk-Sidebar Sync', () => {
+    it('executes AI autonomous progress on night transition (applyExpertNightTransition)', async () => {
+      const { applyExpertNightTransition } = await import('../store/expertActionsHelper')
+      const initialTask: TaskRunState = {
+        id: 'TSK-1002',
+        name: 'AI Model Optimization',
+        course: 'Kecerdasan Buatan',
+        scale: 'Sedang',
+        status: 'ACTIVE',
+        progress: 10,
+        targetProgress: 30,
+        remainingBabak: 12,
+        targetUnderstanding: 30,
+        isAiCompatible: true,
+      }
+      const run: any = {
+        characterId: 'CHR-10',
+        seed: 42,
+        cycle: 4,
+        phase: 'Malam',
+        aiSlotTaskId: 'TSK-1002',
+        aiDriftRisk: 20,
+        isAiCatastrophicCrash: false,
+        activeTasks: [initialTask],
+        courseUnderstanding: { 'Kecerdasan Buatan': 15 },
+        stats: { energy: 5, joy: 5, stress: 3 },
+      }
+      const nextRun: any = {
+        ...run,
+        cycle: 5,
+        phase: 'Pagi',
+        activeTasks: [{ ...initialTask, remainingBabak: 11 }],
+      }
+
+      const result = applyExpertNightTransition(run, nextRun, [])
+      expect(result.tasks).toBeDefined()
+      expect(result.tasks![0].progress).toBeGreaterThan(10)
+      expect(result.courseUnderstanding!['Kecerdasan Buatan']).toBeGreaterThanOrEqual(15)
+      expect(result.aiDriftRisk).toBeGreaterThan(20)
+      expect(result.aiLogEntry).toBeDefined()
+    })
+
+    it('clears aiSlotTaskId on night transition if the assigned task is no longer active', async () => {
+      const { advanceNightTransition } = await import('../store/gameNight')
+      const expiredTask: TaskRunState = {
+        id: 'TSK-1001',
+        name: 'Algoritma Pemrograman',
+        course: 'Struktur Data',
+        scale: 'Kecil',
+        status: 'EXPIRED',
+        progress: 5,
+        targetProgress: 20,
+        remainingBabak: 0,
+        targetUnderstanding: 20,
+      }
+      const run: any = {
+        characterId: 'CHR-10',
+        seed: 42,
+        cycle: 4,
+        phase: 'Malam',
+        aiSlotTaskId: 'TSK-1001',
+        pinnedTaskIds: ['TSK-1001'],
+        stats: { energy: 5, joy: 5, stress: 3 },
+        activeTasks: [expiredTask],
+      }
+      const { nextRun } = advanceNightTransition(run, [expiredTask], true, 'Pagi')
+      expect(nextRun.aiSlotTaskId).toBeNull()
+      expect(nextRun.pinnedTaskIds).toEqual([])
+    })
+  })
 })

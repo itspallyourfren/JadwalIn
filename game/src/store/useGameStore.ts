@@ -571,8 +571,10 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(
             run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
+          const expNight = expert.applyExpertNightTransition(run, nextRun, updatedConditions)
+          const expNightTasks = expNight.tasks ?? nextRun.activeTasks
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            nextRun.activeTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
+            expNightTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
           let chapterStoryId: string | null = null
@@ -580,8 +582,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
           if (!isGameOver && !isClimax && isNewChapter && nextRun.cycle <= 16 && !isFastSkipEnabled()) {
             const rng = createRng(run.seed + nextRun.cycle * 71 + nextRun.stats.stress * 17 + nextRun.stats.joy * 13 + nextRun.stats.energy * 7)
-            const burden = calcMentalBurden(nextRun.activeTasks, nextRun.activeConditions, cleanedPins)
-            chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), nextRun.stats, burden, rng)
+            const burden = calcMentalBurden(expNightTasks, expNight.conditions, cleanedPins)
+            chapterStoryId = resolveChapterTransitionStoryId(run.characterId, getChapter(run.cycle), expNight.stats ?? nextRun.stats, burden, rng)
             nextGameState = 'STATE_CHAPTER_TRANSITION'
           }
 
@@ -608,7 +610,6 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             }
           }
 
-          const expNight = expert.applyExpertNightTransition(run, nextRun, updatedConditions)
           set({
             currentRun: {
               ...nextRun,
@@ -616,6 +617,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               aiSlotTaskId: cleanedAiSlot,
               selectedTaskId: cleanedSelected,
               cycle: nextRun.cycle,
+              activeTasks: expNightTasks,
+              courseUnderstanding: expNight.courseUnderstanding ?? nextRun.courseUnderstanding,
+              stats: expNight.stats ?? nextRun.stats,
+              aiDriftRisk: expNight.aiDriftRisk ?? nextRun.aiDriftRisk,
+              isAiCatastrophicCrash: expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash,
+              isSudokuDebugOpen: (expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash) || (expNight.modalQueue?.includes('SUDOKU_DEBUG') ?? false),
+              actionHistory: expNight.aiLogEntry ? [expNight.aiLogEntry, ...(nextRun.actionHistory ?? [])] : nextRun.actionHistory,
               activeConditions: expNight.conditions,
               modalQueue: expNight.modalQueue,
               energyReserve: expNight.energyReserve,

@@ -14,7 +14,6 @@ import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
-import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
@@ -102,9 +101,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setIsRestSelected(false);
   }, [run?.phase, run?.cycle]);
 
+  const draftTriggeredCycleRef = useRef<number | null>(null);
   useEffect(() => {
     if (!run) return;
-    if (run.cycle % 2 === 0 && run.lastDraftCycle !== run.cycle && !isDraftOpen) {
+    if (run.cycle % 2 === 0 && run.lastDraftCycle !== run.cycle && draftTriggeredCycleRef.current !== run.cycle && !isDraftOpen) {
+      draftTriggeredCycleRef.current = run.cycle;
       setDraftOpen(true);
     }
   }, [run?.cycle, run?.lastDraftCycle, isDraftOpen]);
@@ -195,8 +196,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
-    const r = stateRef.current.run;
-    if (r && [4, 8, 12].includes(r.cycle) && !r.thinningUsed) setTimeout(() => setThinningOpen(true), 200);
+    const cur = useGameStore.getState().currentRun;
+    if (cur && [4, 8, 12].includes(cur.cycle) && !cur.thinningUsed) {
+      setTimeout(() => setThinningOpen(true), 200);
+    }
   }, []);
 
   const handleCardPlayInitiate = useCallback((id: TechniqueId, handIndex?: number) => {
@@ -699,17 +702,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}
           onQuit={onQuit}
         />
-      )}
-
-      {/* 9. Chapter Transition Visual Novel Story Layer */}
-      {run.gameState === 'STATE_CHAPTER_TRANSITION' && run.activeStoryId && (
-        <div className="absolute inset-0 z-50 overflow-hidden">
-          <StoryDialoguePlayer
-            storyId={run.activeStoryId}
-            characterId={run.characterId}
-            onComplete={() => useGameStore.getState().dismissStoryAction()}
-          />
-        </div>
       )}
     </div>
   );

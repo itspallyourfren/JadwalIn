@@ -341,12 +341,7 @@ export function App() {
                   characterId={currentRun.characterId}
                   onComplete={() => useGameStore.getState().dismissStoryAction()}
                 />
-              ) : (
-                <GameplayScreen
-                  onQuit={handleReturnToMainMenu}
-                  onStartNewRun={handleStartNewRun}
-                />
-              )}
+              ) : null}
             </motion.div>
           )}
 

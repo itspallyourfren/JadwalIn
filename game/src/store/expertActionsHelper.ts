@@ -10,7 +10,7 @@ import {
   RASHEED_AI_DRIFT_MAX_PER_PHASE,
 } from '../data/constants'
 import type {
-  ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, AiIssueType, ConditionState, CriticalNoticeType,
+  ActionLogEntry, ActiveModalType, ActiveRunState, AdaptOutcomeData, AiIssueType, ConditionState, CourseName, CriticalNoticeType,
   GameStoreState, LecturerAssistanceResult, Phase, PiaReagent, PlayerStats,
   TaskId, TaskRunState, TechniqueId,
 } from '../data/types'
@@ -868,6 +868,143 @@ export const expertDebugSetExpertState = expertDebugSetState
 
 // --- Lifecycle Integration Helpers for Store advancePhase ---
 
+export const processRasheedAiAutonomousTurn = (
+  run: ActiveRunState,
+  currentTasks: TaskRunState[],
+  nextUnderstanding: Record<CourseName, number>,
+  currentStats: PlayerStats,
+  currentModalQueue: ActiveModalType[],
+  targetPhase: Phase,
+  isCrashAlready: boolean,
+  currentDriftRisk: number
+): {
+  tasks: TaskRunState[];
+  courseUnderstanding: Record<CourseName, number>;
+  stats: PlayerStats;
+  modalQueue: ActiveModalType[];
+  driftRisk: number;
+  isCrash: boolean;
+  aiLogEntry: ActionLogEntry | null;
+} => {
+  let nextIsCrash = isCrashAlready
+  let nextDriftRisk = currentDriftRisk
+  let aiLogEntry: ActionLogEntry | null = null
+  let updatedTasks = currentTasks
+  const updatedUnderstanding = { ...nextUnderstanding }
+  const updatedStats = { ...currentStats }
+  let updatedModalQueue = [...currentModalQueue]
+
+  if (nextIsCrash) {
+    nextIsCrash = true
+  } else {
+    const aiRng = createRng(run.seed + run.cycle * 83 + targetPhase.length * 11)
+    const activeAiTask = run.aiSlotTaskId
+      ? updatedTasks.find((t) => t.id === run.aiSlotTaskId && t.status === 'ACTIVE')
+      : null
+
+    let targetCourse: string | null = activeAiTask ? activeAiTask.course : null
+    if (!targetCourse) {
+      const courses = Object.keys(updatedUnderstanding)
+      if (courses.length > 0) {
+        const cIdx = Math.floor(aiRng() * courses.length)
+        targetCourse = courses[cIdx]
+      }
+    }
+
+    const uGain = calcRasheedAiContinuousUnderstanding(Boolean(activeAiTask), aiRng)
+    let prevCourseU = 0
+    let nextCourseU = 0
+    if (targetCourse && uGain > 0) {
+      prevCourseU = updatedUnderstanding[targetCourse] ?? 0
+      const cap = getCourseUnderstandingCap('CHR-10')
+      nextCourseU = Math.min(cap, prevCourseU + uGain)
+      updatedUnderstanding[targetCourse] = nextCourseU
+    }
+
+    if (run.isAiCalibratedPhase) {
+      nextDriftRisk = run.aiDriftRisk ?? 0
+    } else if (activeAiTask) {
+      const tIdx = updatedTasks.findIndex((t) => t.id === activeAiTask.id)
+      const driftDelta = RASHEED_AI_DRIFT_MIN_PER_PHASE + Math.floor(aiRng() * (RASHEED_AI_DRIFT_MAX_PER_PHASE - RASHEED_AI_DRIFT_MIN_PER_PHASE + 1))
+      nextDriftRisk = Math.min(100, (run.aiDriftRisk ?? 0) + driftDelta)
+      const isBroken = nextDriftRisk >= 100 || (aiRng() < (nextDriftRisk / 100))
+
+      if (isBroken) {
+        nextIsCrash = true
+        updatedStats.stress = clampStat(updatedStats.stress + 1)
+        updatedModalQueue = pushModal(updatedModalQueue, 'CRITICAL_CONDITION_NOTICE')
+        updatedModalQueue = pushModal(updatedModalQueue, 'SUDOKU_DEBUG')
+        aiLogEntry = {
+          id: `ai-turn-${Date.now()}`,
+          cycle: run.cycle,
+          phase: run.phase,
+          type: 'CARD',
+          title: '💥 AI Co-Pilot: Malfungsi Model Rusak!',
+          description: `Sistem AI mengalami malfungsi logika akibat drift (${nextDriftRisk}%)! Tugas "${activeAiTask.name}" terhenti. Segera selesaikan Sudoku 4x4 untuk mereparasi AI.`,
+          deltaStats: { stress: 1 },
+        }
+      } else {
+        const aProg = calcRasheedAiAutonomousProgress(aiRng)
+        const curAiTask = { ...updatedTasks[tIdx] }
+        const prevAiProg = curAiTask.progress
+        curAiTask.progress = Math.min(curAiTask.targetProgress, curAiTask.progress + aProg)
+        updatedTasks = [...updatedTasks]
+        updatedTasks[tIdx] = curAiTask
+
+        const isReadyMsg = curAiTask.progress >= curAiTask.targetProgress ? ' ✨ Target 100% tercapai! Siap dikumpulkan.' : ''
+        aiLogEntry = {
+          id: `ai-turn-${Date.now()}`,
+          cycle: run.cycle,
+          phase: run.phase,
+          type: 'CARD',
+          title: '🤖 AI Co-Pilot: Progres Otonom & Riset',
+          description: `AI memproses "${curAiTask.name}" (+${aProg} Progres). Riset AI: +${uGain} Pemahaman ${targetCourse}.${isReadyMsg}`,
+          deltaProgress: [{
+            taskId: curAiTask.id,
+            taskName: curAiTask.name,
+            delta: aProg,
+            prevProgress: prevAiProg,
+            newProgress: curAiTask.progress,
+            targetProgress: curAiTask.targetProgress,
+            remainingBabak: curAiTask.remainingBabak,
+          }],
+          deltaUnderstanding: targetCourse ? [{
+            course: targetCourse,
+            delta: uGain,
+            prevUnderstanding: prevCourseU,
+            newUnderstanding: nextCourseU,
+          }] : undefined,
+        }
+      }
+    } else {
+      aiLogEntry = {
+        id: `ai-turn-${Date.now()}`,
+        cycle: run.cycle,
+        phase: run.phase,
+        type: 'CARD',
+        title: '🤖 AI Co-Pilot: Riset Latar Belakang',
+        description: `Slot AI sedang standby. AI melakukan riset mandiri (+${uGain} Pemahaman ${targetCourse}).`,
+        deltaUnderstanding: targetCourse ? [{
+          course: targetCourse,
+          delta: uGain,
+          prevUnderstanding: prevCourseU,
+          newUnderstanding: nextCourseU,
+        }] : undefined,
+      }
+    }
+  }
+
+  return {
+    tasks: updatedTasks,
+    courseUnderstanding: updatedUnderstanding,
+    stats: updatedStats,
+    modalQueue: updatedModalQueue,
+    driftRisk: nextDriftRisk,
+    isCrash: nextIsCrash,
+    aiLogEntry,
+  }
+}
+
 export const applyExpertNightTransition = (
   run: ActiveRunState,
   nextRun: ActiveRunState,
@@ -876,6 +1013,9 @@ export const applyExpertNightTransition = (
   conditions: ConditionState[]; overwhelmed: boolean; overwhelmedCyclesLeft: number;
   isStudioCharrette: boolean; isStudioHangover: boolean; modalQueue: ActiveModalType[]; energyReserve: number;
   isLeChatelierExtinguished?: boolean;
+  tasks?: TaskRunState[]; courseUnderstanding?: Record<CourseName, number>;
+  stats?: PlayerStats; aiDriftRisk?: number; isAiCatastrophicCrash?: boolean;
+  aiLogEntry?: ActionLogEntry | null;
 } => {
   let nextOverwhelmed = run.isOverwhelmed ?? false
   let nextOverwhelmedCyclesLeft = run.overwhelmedCyclesLeft ?? 0
@@ -913,11 +1053,32 @@ export const applyExpertNightTransition = (
     nextReserve += 1
   }
 
+  let aiRes: ReturnType<typeof processRasheedAiAutonomousTurn> | undefined
+  if (run.characterId === 'CHR-10') {
+    aiRes = processRasheedAiAutonomousTurn(
+      run,
+      nextRun.activeTasks,
+      nextRun.courseUnderstanding ?? run.courseUnderstanding,
+      nextRun.stats,
+      nextModalQueue,
+      'Pagi',
+      run.isAiCatastrophicCrash ?? false,
+      run.aiDriftRisk ?? 0
+    )
+    nextModalQueue = aiRes.modalQueue
+  }
+
   return {
     conditions: updatedConditions, overwhelmed: nextOverwhelmed,
     overwhelmedCyclesLeft: nextOverwhelmedCyclesLeft, isStudioCharrette: nextIsStudioCharrette,
     isStudioHangover: nextIsStudioHangover, modalQueue: nextModalQueue, energyReserve: nextReserve,
     isLeChatelierExtinguished: nextIsLeChatelierExtinguished,
+    tasks: aiRes?.tasks,
+    courseUnderstanding: aiRes?.courseUnderstanding,
+    stats: aiRes?.stats,
+    aiDriftRisk: aiRes?.driftRisk,
+    isAiCatastrophicCrash: aiRes?.isCrash,
+    aiLogEntry: aiRes?.aiLogEntry,
   }
 }
 
@@ -1055,110 +1216,23 @@ export const applyExpertPhaseAdvance = (
 
   let aiLogEntry: ActionLogEntry | null = null
   if (run.characterId === 'CHR-10') {
-    if (nextIsCrash) {
-      // AI sudah crash / rusak sebelumnya, tetap dalam kondisi crash sampai Sudoku diselesaikan
-      nextIsCrash = true
-    } else {
-      const aiRng = createRng(run.seed + run.cycle * 83 + targetPhase.length * 11)
-      const activeAiTask = run.aiSlotTaskId
-        ? currentTasks.find((t) => t.id === run.aiSlotTaskId && t.status === 'ACTIVE')
-        : null
-
-      let targetCourse: string | null = activeAiTask ? activeAiTask.course : null
-      if (!targetCourse) {
-        const courses = Object.keys(nextUnderstanding)
-        if (courses.length > 0) {
-          const cIdx = Math.floor(aiRng() * courses.length)
-          targetCourse = courses[cIdx]
-        }
-      }
-
-      nextCurrentAiIssue = null
-
-      const uGain = calcRasheedAiContinuousUnderstanding(Boolean(activeAiTask), aiRng)
-      let prevCourseU = 0
-      let nextCourseU = 0
-      if (targetCourse && uGain > 0) {
-        prevCourseU = nextUnderstanding[targetCourse] ?? 0
-        const cap = getCourseUnderstandingCap('CHR-10')
-        nextCourseU = Math.min(cap, prevCourseU + uGain)
-        nextUnderstanding[targetCourse] = nextCourseU
-      }
-
-      if (run.isAiCalibratedPhase) {
-        // Babak reparasi di lab: pertahankan hasil reduksi drift dan jangan picu crash
-        nextDriftRisk = run.aiDriftRisk ?? 0
-      } else if (activeAiTask) {
-        const tIdx = currentTasks.findIndex((t) => t.id === activeAiTask.id)
-        const driftDelta = RASHEED_AI_DRIFT_MIN_PER_PHASE + Math.floor(aiRng() * (RASHEED_AI_DRIFT_MAX_PER_PHASE - RASHEED_AI_DRIFT_MIN_PER_PHASE + 1))
-        nextDriftRisk = Math.min(100, (run.aiDriftRisk ?? 0) + driftDelta)
-        const isBroken = nextDriftRisk >= 100 || (aiRng() < (nextDriftRisk / 100))
-
-        if (isBroken) {
-          nextIsCrash = true
-          currentStats.stress = clampStat(currentStats.stress + 1)
-          currentModalQueue = pushModal(currentModalQueue, 'CRITICAL_CONDITION_NOTICE')
-          currentModalQueue = pushModal(currentModalQueue, 'SUDOKU_DEBUG')
-          aiLogEntry = {
-            id: `ai-turn-${Date.now()}`,
-            cycle: run.cycle,
-            phase: run.phase,
-            type: 'CARD',
-            title: '💥 AI Co-Pilot: Malfungsi Model Rusak!',
-            description: `Sistem AI mengalami malfungsi logika akibat drift (${nextDriftRisk}%)! Tugas "${activeAiTask.name}" terhenti. Segera selesaikan Sudoku 4x4 untuk mereparasi AI.`,
-            deltaStats: { stress: 1 },
-          }
-        } else {
-          const aProg = calcRasheedAiAutonomousProgress(aiRng)
-          const curAiTask = { ...currentTasks[tIdx] }
-          const prevAiProg = curAiTask.progress
-          curAiTask.progress = Math.min(curAiTask.targetProgress, curAiTask.progress + aProg)
-          currentTasks = [...currentTasks]
-          currentTasks[tIdx] = curAiTask
-
-          const isReadyMsg = curAiTask.progress >= curAiTask.targetProgress ? ' ✨ Target 100% tercapai! Siap dikumpulkan.' : ''
-          aiLogEntry = {
-            id: `ai-turn-${Date.now()}`,
-            cycle: run.cycle,
-            phase: run.phase,
-            type: 'CARD',
-            title: '🤖 AI Co-Pilot: Progres Otonom & Riset',
-            description: `AI memproses "${curAiTask.name}" (+${aProg} Progres). Riset AI: +${uGain} Pemahaman ${targetCourse}.${isReadyMsg}`,
-            deltaProgress: [{
-              taskId: curAiTask.id,
-              taskName: curAiTask.name,
-              delta: aProg,
-              prevProgress: prevAiProg,
-              newProgress: curAiTask.progress,
-              targetProgress: curAiTask.targetProgress,
-              remainingBabak: curAiTask.remainingBabak,
-            }],
-            deltaUnderstanding: targetCourse ? [{
-              course: targetCourse,
-              delta: uGain,
-              prevUnderstanding: prevCourseU,
-              newUnderstanding: nextCourseU,
-            }] : undefined,
-          }
-        }
-      } else {
-        // Slot AI standby
-        aiLogEntry = {
-          id: `ai-turn-${Date.now()}`,
-          cycle: run.cycle,
-          phase: run.phase,
-          type: 'CARD',
-          title: '🤖 AI Co-Pilot: Riset Latar Belakang',
-          description: `Slot AI sedang standby. AI melakukan riset mandiri (+${uGain} Pemahaman ${targetCourse}).`,
-          deltaUnderstanding: targetCourse ? [{
-            course: targetCourse,
-            delta: uGain,
-            prevUnderstanding: prevCourseU,
-            newUnderstanding: nextCourseU,
-          }] : undefined,
-        }
-      }
-    }
+    const aiRes = processRasheedAiAutonomousTurn(
+      run,
+      currentTasks,
+      nextUnderstanding,
+      currentStats,
+      currentModalQueue,
+      targetPhase,
+      nextIsCrash,
+      nextDriftRisk
+    )
+    currentTasks = aiRes.tasks
+    nextUnderstanding = aiRes.courseUnderstanding
+    currentStats = aiRes.stats
+    currentModalQueue = aiRes.modalQueue
+    nextDriftRisk = aiRes.driftRisk
+    nextIsCrash = aiRes.isCrash
+    aiLogEntry = aiRes.aiLogEntry
   }
 
   return {

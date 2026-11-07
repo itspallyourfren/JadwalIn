@@ -78,16 +78,19 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
       if (handIdx !== -1) {
         nextHand.splice(handIdx, 1);
-        nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
-        const rng = createRng(nextRngState);
-        let replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
-        if (replacement.drawn.length === 0 && (nextDraw.length > 0 || nextDiscard.length > 0)) {
-          replacement = drawCards(nextDraw, nextDiscard, 1, rng, undefined);
-        }
-        if (replacement.drawn.length > 0) {
-          nextHand.push(...replacement.drawn);
-          nextDraw = replacement.drawPile;
-          nextDiscard = replacement.discardPile;
+        const isNindyaStudio = s.currentRun.characterId === 'CHR-11' && s.currentRun.isStudioCharrette;
+        if (!isNindyaStudio) {
+          nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
+          const rng = createRng(nextRngState);
+          let replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
+          if (replacement.drawn.length === 0 && (nextDraw.length > 0 || nextDiscard.length > 0)) {
+            replacement = drawCards(nextDraw, nextDiscard, 1, rng, undefined);
+          }
+          if (replacement.drawn.length > 0) {
+            nextHand.push(...replacement.drawn);
+            nextDraw = replacement.drawPile;
+            nextDiscard = replacement.discardPile;
+          }
         }
       }
 

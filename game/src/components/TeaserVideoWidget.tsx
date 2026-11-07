@@ -1,7 +1,7 @@
 // src/components/TeaserVideoWidget.tsx - School Utility & Student Notebook Teaser Video Kiosk & Modal
 import React, { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize, Minimize, X, Film, Sparkles } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize, Minimize, X, Film, Sparkles, Smartphone, FileText, ChevronLeft, ChevronRight, Newspaper } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -89,90 +89,272 @@ const VideoScrubber: React.FC<VideoScrubberProps> = memo(({ videoRef, duration }
 });
 
 // =========================================================================
-// 1. IN-MENU TEASER KIOSK CONTAINER (Kiri Atas Mading Kampus)
+// 1. IN-MENU CAMPUS BULLETIN & EVENT WIDGET (Mading Pengumuman & Log Pembaruan)
 // =========================================================================
-interface TeaserVideoWidgetProps {
+export type BulletinTab = 'mobile' | 'teaser' | 'devlog';
+
+export interface CampusBulletinWidgetProps {
   onOpenModal: () => void;
   isModalOpen?: boolean;
 }
 
-export const TeaserVideoWidget: React.FC<TeaserVideoWidgetProps> = ({ onOpenModal }) => {
+export const CampusBulletinWidget: React.FC<CampusBulletinWidgetProps> = ({ onOpenModal }) => {
+  const [activeTab, setActiveTab] = useState<BulletinTab>('mobile');
+
+  const tabs: { id: BulletinTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'mobile', label: 'Mobile', icon: <Smartphone size={13} /> },
+    { id: 'teaser', label: 'Teaser', icon: <Film size={13} /> },
+    { id: 'devlog', label: 'Dev Log', icon: <FileText size={13} /> },
+  ];
+
+  const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    soundManager.playSfx('click');
+    const prevIdx = (currentTabIdx - 1 + tabs.length) % tabs.length;
+    setActiveTab(tabs[prevIdx].id);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    soundManager.playSfx('click');
+    const nextIdx = (currentTabIdx + 1) % tabs.length;
+    setActiveTab(tabs[nextIdx].id);
+  };
+
+  const selectTab = (tab: BulletinTab) => {
+    soundManager.playSfx('click');
+    setActiveTab(tab);
+  };
+
   return (
-    <div className="relative group w-[290px] select-none pointer-events-auto">
+    <div className="relative group w-[360px] select-none pointer-events-auto">
       {/* Paper stack depth shadow */}
-      <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform duration-150" />
+      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
 
       {/* Top Washi Tape */}
       <div
-        className="absolute -top-2.5 left-4 z-20 px-2.5 py-0.5 text-[8.5px] font-black tracking-widest uppercase border border-[#CBB59D] select-none pointer-events-none shadow-xs flex items-center gap-1.5 bg-[#EADBCE] text-[#5C3D28] -rotate-1"
+        className="absolute -top-3 left-6 z-20 px-3 py-1 text-xs font-black tracking-widest uppercase border border-[#CBB59D] select-none pointer-events-none shadow-xs flex items-center gap-1.5 bg-[#EADBCE] text-[#5C3D28] -rotate-1"
         style={{ clipPath: 'polygon(3% 0%, 97% 0%, 100% 100%, 0% 100%)' }}
       >
-        <Film size={10} className="text-[#8C6D53]" />
-        <span>CUPLIKAN PERDANA</span>
+        <Newspaper size={13} className="text-[#8C6D53]" />
+        <span>WARTA &amp; PENGUMUMAN</span>
       </div>
 
       {/* Main Card Frame */}
-      <div className="rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] p-2.5 pt-3 transition-all shadow-xs flex flex-col gap-1.5">
-        {/* Header Row */}
-        <div className="flex items-center justify-between px-0.5">
+      <div className="rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] p-3.5 pt-4 transition-all shadow-xs flex flex-col gap-3">
+        {/* Navigation Strip: Tab Pills + Arrow Controls */}
+        <div className="flex items-center justify-between pt-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] font-black tracking-wider text-[#FAF6EE] bg-[#B45309] px-1.5 py-0.5 rounded border border-[#D4AF37]/50 uppercase">
-              SEGERA HADIR
-            </span>
-            <span className="text-[11px] font-black text-[#3D2614] tracking-tight">
-              6 Mahasiswa Baru
-            </span>
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => selectTab(tab.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black tracking-wider transition-all cursor-pointer border ${
+                    isActive
+                      ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-xs scale-102'
+                      : 'bg-[#EADBCE] text-[#5C3D28] border-[#CBB59D] hover:bg-[#FAF6EE]'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
-          <span className="text-[8.5px] font-bold text-[#8C6D53] bg-[#EADBCE] px-1 py-0.5 rounded border border-[#CBB59D]">
-            10 DETIK
-          </span>
+
+          {/* Prev & Next Arrows */}
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={handlePrev}
+              title="Warta Sebelumnya"
+              className="w-7 h-7 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              title="Warta Selanjutnya"
+              className="w-7 h-7 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <ChevronRight size={15} />
+            </button>
+          </div>
         </div>
 
-        {/* 16:9 Lightweight Poster Viewport Container (Zero Network Waste) */}
-        <div
-          onClick={onOpenModal}
-          className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#1A0F0A] border-2 border-[#8C6D53] cursor-pointer group/vid shadow-inner"
-          title="Klik untuk menonton cuplikan layar lebar"
-        >
-          <img
-            src="/assets/bg/bg_college_time.webp"
-            alt="Cuplikan 6 Mahasiswa Baru"
-            className="w-full h-full object-cover group-hover/vid:scale-105 transition-transform duration-300 opacity-80"
-          />
+        {/* Tab Content Box */}
+        <div className="min-h-[220px] flex flex-col justify-between">
+          <AnimatePresence mode="wait">
+            {/* TAB 1: MOBILE & TABLET READY */}
+            {activeTab === 'mobile' && (
+              <motion.div
+                key="mobile"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col gap-2.5"
+              >
+                {/* Header Badge Row */}
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-wider text-[#166534] bg-[#DCFCE7] border border-[#86EFAC] px-2.5 py-0.5 rounded-md uppercase">
+                    FITUR TERBARU
+                  </span>
+                  <span className="text-xs font-bold text-[#8C6D53] bg-[#EADBCE] px-2 py-0.5 rounded-md border border-[#CBB59D]">
+                    v1.2 · Mobile Ready
+                  </span>
+                </div>
 
-          {/* Dark Overlay with Title Badge */}
-          <div className="absolute inset-0 bg-black/30 group-hover/vid:bg-black/15 transition-colors flex flex-col items-center justify-center p-2 text-center">
-            {/* Play Badge */}
-            <div className="w-10 h-10 rounded-full bg-[#FAF6EE]/90 group-hover/vid:bg-white border-2 border-[#3D2614] flex items-center justify-center text-[#3D2614] shadow-md group-hover/vid:scale-110 transition-transform mb-1">
-              <Play size={16} fill="currentColor" className="ml-0.5 text-[#B45309]" />
-            </div>
-            <span className="text-[10px] font-black text-white drop-shadow-sm tracking-wide">
-              Trailer Mahasiswa Baru
-            </span>
-          </div>
+                <div>
+                  <h4 className="text-base font-black text-[#3D2614] leading-snug">
+                    Jadwal-In! Hadir di Layar Ponsel &amp; Tablet!
+                  </h4>
+                  <p className="text-sm font-semibold text-[#5C3D28] leading-relaxed mt-1">
+                    Kini kamu bisa mengatur jadwal kuliah, melempar kartu strategi, dan menuntaskan skripsi langsung dari genggaman ponselmu!
+                  </p>
+                </div>
 
-          {/* Bottom-right Fullscreen Hint Badge */}
-          <div className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-[#1A0F0A]/85 text-[#FAF6EE] text-[8.5px] font-black flex items-center gap-1 border border-[#8C6D53]/60">
-            <Maximize size={9} />
-            <span>Layar Penuh</span>
-          </div>
-        </div>
+                {/* 3 Fitur Unggulan Mobile */}
+                <div className="space-y-1.5 bg-[#F5EFE6] p-2.5 rounded-xl border border-[#D4C3A3]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#DCFCE7] border border-[#86EFAC] flex items-center justify-center text-[#166534] shrink-0 font-black">✓</span>
+                    <span><strong>1-Tap Card Throw:</strong> Lempar kartu instan tanpa double klik.</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#DBEAFE] border border-[#93C5FD] flex items-center justify-center text-[#1D4ED8] shrink-0 font-black">✓</span>
+                    <span><strong>Skala 16:9 Adaptif:</strong> Pas &amp; nyaman di layar landscape HP/Tab.</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center text-[#B45309] shrink-0 font-black">✓</span>
+                    <span><strong>Ringan &amp; Hemat Data:</strong> Aset optimal &amp; bebas lag.</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
 
-        {/* Bottom Action Bar */}
-        <div className="flex items-center justify-between pt-0.5 px-0.5">
-          <button
-            type="button"
-            onClick={onOpenModal}
-            className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-[11px] font-black cursor-pointer transition-colors flat-sheen shadow-xs"
-          >
-            <Sparkles size={12} className="text-[#D4AF37]" />
-            <span>Tonton Layar Lebar</span>
-          </button>
+            {/* TAB 2: TEASER KARAKTER EXPERT BARU */}
+            {activeTab === 'teaser' && (
+              <motion.div
+                key="teaser"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col gap-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-wider text-[#FAF6EE] bg-[#B45309] px-2.5 py-0.5 rounded-md border border-[#D4AF37]/50 uppercase">
+                    SEGERA HADIR
+                  </span>
+                  <span className="text-xs font-bold text-[#8C6D53] bg-[#EADBCE] px-2 py-0.5 rounded-md border border-[#CBB59D]">
+                    Cuplikan 10 Detik
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="text-base font-black text-[#3D2614] leading-snug">
+                    Trailer 6 Karakter Mahasiswa Baru
+                  </h4>
+                  <p className="text-sm font-semibold text-[#5C3D28] leading-tight mt-0.5">
+                    Bhumi, Mahika, Rendra, Rasheed, Nindya, &amp; Pia siap masuk kampus!
+                  </p>
+                </div>
+
+                {/* 16:9 Video Thumbnail */}
+                <div
+                  onClick={onOpenModal}
+                  className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#1A0F0A] border-2 border-[#8C6D53] cursor-pointer group/vid shadow-inner"
+                  title="Klik untuk menonton cuplikan layar lebar"
+                >
+                  <img
+                    src="/assets/bg/bg_college_time.webp"
+                    alt="Cuplikan 6 Mahasiswa Baru"
+                    className="w-full h-full object-cover group-hover/vid:scale-105 transition-transform duration-300 opacity-80"
+                  />
+                  <div className="absolute inset-0 bg-black/30 group-hover/vid:bg-black/15 transition-colors flex flex-col items-center justify-center p-2 text-center">
+                    <div className="w-11 h-11 rounded-full bg-[#FAF6EE]/90 group-hover/vid:bg-white border-2 border-[#3D2614] flex items-center justify-center text-[#3D2614] shadow-md group-hover/vid:scale-110 transition-transform mb-1">
+                      <Play size={18} fill="currentColor" className="ml-0.5 text-[#B45309]" />
+                    </div>
+                    <span className="text-xs font-black text-white drop-shadow-sm tracking-wide">
+                      Tonton Cuplikan Trailer
+                    </span>
+                  </div>
+                  <div className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-[#1A0F0A]/85 text-[#FAF6EE] text-[11px] font-black flex items-center gap-1 border border-[#8C6D53]/60">
+                    <Maximize size={11} />
+                    <span>Layar Penuh</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onOpenModal}
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black cursor-pointer transition-colors flat-sheen shadow-xs"
+                >
+                  <Sparkles size={14} className="text-[#D4AF37]" />
+                  <span>Buka Cuplikan Layar Lebar</span>
+                </button>
+              </motion.div>
+            )}
+
+            {/* TAB 3: DEV LOG / ROADMAP PENGEMBANGAN GAME */}
+            {activeTab === 'devlog' && (
+              <motion.div
+                key="devlog"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18 }}
+                className="flex flex-col gap-2.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-wider text-[#6B21A8] bg-[#F3E8FF] border border-[#E9D5FF] px-2.5 py-0.5 rounded-md uppercase">
+                    WARTA PENGEMBANG
+                  </span>
+                  <span className="text-xs font-bold text-[#8C6D53] bg-[#EADBCE] px-2 py-0.5 rounded-md border border-[#CBB59D]">
+                    Roadmap Rilis
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="text-base font-black text-[#3D2614] leading-snug">
+                    Pelatihan Selesai, Menuju Game Seutuhnya!
+                  </h4>
+                  <p className="text-sm font-semibold text-[#5C3D28] leading-relaxed mt-1">
+                    Sesi intervensi dan pelatihan telah sukses rampung. Tim kini berfokus penuh pada pemolesan pengalaman bermain roguelike mahasiswa seutuhnya!
+                  </p>
+                </div>
+
+                <div className="space-y-1.5 bg-[#F5EFE6] p-2.5 rounded-xl border border-[#D4C3A3]">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#EDE9FE] border border-[#DDD6FE] flex items-center justify-center text-[#6B21A8] shrink-0 font-black">★</span>
+                    <span><strong>Visual Novel Mendalam:</strong> Dialog &amp; cerita karakter baru.</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#EDE9FE] border border-[#DDD6FE] flex items-center justify-center text-[#6B21A8] shrink-0 font-black">★</span>
+                    <span><strong>Ekspansi Kartu Belajar:</strong> Ragam teknik &amp; mekanik taktis.</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#3D2614]">
+                    <span className="w-5 h-5 rounded-full bg-[#EDE9FE] border border-[#DDD6FE] flex items-center justify-center text-[#6B21A8] shrink-0 font-black">★</span>
+                    <span><strong>Balancing Ending KHS:</strong> 10 variasi capaian semester.</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
   );
 };
+
+// Backward-compatible alias for existing imports
+export const TeaserVideoWidget = CampusBulletinWidget;
 
 // =========================================================================
 // 2. THEATER / FULLSCREEN MODAL (Diraster di Top-Level agar selalu di atas tombol)

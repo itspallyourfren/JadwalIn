@@ -14,7 +14,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { TeaserVideoWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
+import { CampusBulletinWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -455,9 +455,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* LAYER 1.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru (Kiri Atas) */}
+      {/* LAYER 1.5: Papan Mading Kampus - Warta Pembaruan, Mobile & Teaser (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto">
-        <TeaserVideoWidget
+        <CampusBulletinWidget
           onOpenModal={() => setShowTeaserModal(true)}
           isModalOpen={showTeaserModal}
         />

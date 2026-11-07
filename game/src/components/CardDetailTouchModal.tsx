@@ -50,7 +50,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="w-[640px] max-w-[94vw] max-h-[92vh] flex flex-col bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-3xl p-6 shadow-2xl relative select-none overflow-hidden"
+          className="w-[680px] max-w-[95%] max-h-[920px] flex flex-col bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-3xl p-6 shadow-2xl relative select-none overflow-hidden"
         >
           {/* Top Paper Highlight Stripe */}
           <div className="absolute top-0 inset-x-0 h-2 bg-[#8C6D53]" />

@@ -58,7 +58,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[780px] max-w-[95vw]"
+        className="w-[780px] max-w-[95%]"
       >
         <GlassPanel
           shape="cutBoth"

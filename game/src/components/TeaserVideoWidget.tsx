@@ -201,12 +201,13 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
       soundManager.pauseBgm();
       setIsPlaying(true);
     } else {
-      soundManager.resumeBgm();
-      if (document.fullscreenElement) {
+      // Hanya keluar dari fullscreen jika video modal sedang aktif dalam native fullscreen modal
+      if (isNativeFullscreen && document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
+        setIsNativeFullscreen(false);
       }
     }
-  }, [isOpen]);
+  }, [isOpen, isNativeFullscreen]);
 
   // Esc key listener
   useEffect(() => {
@@ -288,7 +289,7 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 6 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`relative bg-[#FAF6EE] border-4 border-[#8C6D53] rounded-3xl p-5 shadow-2xl flex flex-col select-none overflow-hidden max-w-[95vw] ${
+            className={`relative bg-[#FAF6EE] border-4 border-[#8C6D53] rounded-3xl p-5 shadow-2xl flex flex-col select-none overflow-hidden max-w-[95%] ${
               isNativeFullscreen ? 'w-full h-full max-w-none rounded-none p-6 justify-center' : 'w-[1140px]'
             }`}
           >

@@ -20,7 +20,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
 
   return (
     <ModalBackdrop zIndex="z-[50000]" onClose={() => {}}>
-      <div className="w-[1040px] max-w-[96vw] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-8 flex flex-col justify-between select-none">
+      <div className="w-[1040px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-8 flex flex-col justify-between select-none">
         {/* Header Celebration */}
         <div className="flex items-center justify-between border-b border-[#D4C3A3] pb-4 shrink-0">
           <div className="flex items-center gap-4">

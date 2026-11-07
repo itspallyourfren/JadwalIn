@@ -164,7 +164,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1080px] max-w-[95vw] select-none pointer-events-auto"
+        className="w-[1080px] max-w-[95%] select-none pointer-events-auto"
       >
         <GlassPanel
           shape="cutBoth"

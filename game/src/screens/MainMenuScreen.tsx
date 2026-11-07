@@ -691,7 +691,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (
         <ModalBackdrop zIndex="z-[120]" onClose={() => setShowResetConfirm(false)}>
-          <div className="w-[480px] max-w-[90vw] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
+          <div className="w-[480px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
             <h4 className="text-xl font-black text-[#3D2614] mb-2">Mulai Semester Baru?</h4>
             <p className="text-xs text-[#5C3D24] mb-6">
               Sesi permainan aktif saat ini akan dihapus dan tidak dapat dipulihkan. Apakah kamu yakin ingin mengulang dari awal?

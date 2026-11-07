@@ -88,7 +88,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
       }
     };
 
-    window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: false });
+    window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: true });
     return () => window.removeEventListener('scroll', forceZeroScroll, { capture: true });
   }, []);
 

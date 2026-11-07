@@ -82,7 +82,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[680px] max-w-[95vw]"
+        className="w-[680px] max-w-[95%]"
       >
         <GlassPanel
           shape="cutBoth"

@@ -145,8 +145,8 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
-      <div className="relative w-full w-[1280px] max-w-[96vw] max-h-[92vh] select-none">
-        <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 flex flex-col gap-4 max-h-[92vh] shadow-xl">
+      <div className="relative w-[1300px] max-w-[95%] h-[880px] max-h-[900px] select-none">
+        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 flex flex-col gap-4 shadow-xl">
           {/* Header */}
           <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4">
             <div className="flex items-center gap-3">
@@ -306,7 +306,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               </div>
 
               {/* Real World Cards Grid */}
-              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 max-h-[62vh]">
+              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 h-full max-h-[640px]">
                 {filteredRealWorld.map((item) => {
                   const cardImg = getCardAsset(item.id);
 
@@ -351,7 +351,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
             /* Active Run Player Deck View */
             <div className="flex-1 overflow-hidden flex gap-6">
               {/* Cards Grid */}
-              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 max-h-[64vh]">
+              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 h-full max-h-[640px]">
                 {currentCards.length === 0 ? (
                   <div className="col-span-4 p-12 text-center text-base font-semibold text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
                     Belum ada kartu di bagian ini.
@@ -400,7 +400,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Sidebar Detail Card Info (When Selected or Default) */}
               {activeDetailCard && (
-                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[64vh] shadow-xs">
+                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-xs">
                   <div className="space-y-3">
                     <div className="w-40 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3]">
                       <img

@@ -48,12 +48,12 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-[140]" onClose={onClose}>
-      <div className="relative w-full w-[1280px] max-w-[96vw] max-h-[92vh] select-none">
+      <div className="relative w-[1280px] max-w-[95%] h-[880px] max-h-[900px] select-none">
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
           className="w-full h-full"
-          innerClassName="p-8 flex flex-col gap-5 max-h-[92vh] text-[var(--color-coffee-roast)]"
+          innerClassName="p-8 flex flex-col gap-5 h-full text-[var(--color-coffee-roast)]"
         >
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
@@ -153,7 +153,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
             </div>
 
             {/* Right Column: Deep Explanation Scrollable Panel */}
-            <div className="flex-1 overflow-y-auto pr-2 space-y-4 max-h-[72vh]">
+            <div className="flex-1 overflow-y-auto pr-2 space-y-4 h-full max-h-[660px]">
               {/* Section 1: Real-World Definition */}
               <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 text-[var(--color-burden)]">

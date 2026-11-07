@@ -448,7 +448,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.97 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute top-20 left-1/2 -translate-x-1/2 z-[1000000001] pointer-events-none select-none w-[680px] max-w-[92vw]"
+            className="absolute top-20 left-1/2 -translate-x-1/2 z-[1000000001] pointer-events-none select-none w-[680px] max-w-[90%]"
           >
             <div className="rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xl p-3 px-4 flex items-center justify-between gap-4 text-[#3D2614]">
               <div className="flex items-start gap-3">

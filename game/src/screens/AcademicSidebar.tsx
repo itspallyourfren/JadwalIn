@@ -173,7 +173,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
             initial="closed"
             animate="open"
             exit="closed"
-            className="absolute top-0 right-0 w-[820px] max-w-[95vw] h-full z-[100] p-4 select-none pointer-events-auto flex flex-col"
+            className="absolute top-0 right-0 w-[820px] max-w-[95%] h-full z-[100] p-4 select-none pointer-events-auto flex flex-col"
           >
             <div className="w-full h-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] flex-1 flex flex-col p-6 text-[var(--color-ink)] overflow-hidden shadow-lg">
               {/* 1. Header with Character Info & Close button */}

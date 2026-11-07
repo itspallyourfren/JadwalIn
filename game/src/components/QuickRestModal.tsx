@@ -36,7 +36,7 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1120px] max-w-[95vw] select-none"
+        className="w-[1120px] max-w-[95%] select-none"
       >
         <GlassPanel
           shape="cutBoth"

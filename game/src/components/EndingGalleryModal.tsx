@@ -63,7 +63,7 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
 
   return (
     <ModalBackdrop zIndex="z-[130]" onClose={onClose}>
-      <div className="relative w-[1240px] max-w-[96vw] max-h-[92vh] select-none bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-7 flex flex-col gap-4 text-[#3D2614]">
+      <div className="relative w-[1280px] max-w-[95%] h-[880px] max-h-[920px] select-none bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-7 flex flex-col gap-4 text-[#3D2614]">
         {/* Header Bar */}
         <div className="flex items-center justify-between border-b border-[#D4C3A3] pb-4">
           <div className="flex items-center gap-3">
@@ -95,9 +95,9 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
         </div>
 
         {/* Main 2-Column Body */}
-        <div className="grid grid-cols-12 gap-5 flex-1 min-h-[480px] overflow-hidden">
+        <div className="grid grid-cols-12 gap-6 flex-1 min-h-0 overflow-hidden">
           {/* Left Column: 10 Endings List (5 Cols) */}
-          <div className="col-span-5 flex flex-col gap-2 overflow-y-auto pr-1.5 max-h-[510px]">
+          <div className="col-span-5 flex flex-col gap-2.5 overflow-y-auto pr-2 h-full">
             {allEndings.map((ending) => {
               const isUnlocked = unlockedEndingIds.has(ending.id);
               const isSelected = ending.id === selectedEndingId;
@@ -164,7 +164,7 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
           </div>
 
           {/* Right Column: Detail Panel (7 Cols) */}
-          <div className="col-span-7 flex flex-col justify-between p-6 bg-[#F4EBE1] border border-[#D4C3A3] rounded-2xl overflow-hidden relative">
+          <div className="col-span-7 flex flex-col justify-between p-6 bg-[#F4EBE1] border border-[#D4C3A3] rounded-2xl overflow-y-auto h-full relative">
             <div className="space-y-4 relative z-10">
               {/* Header Detail: Ending Title & Tier */}
               <div className="flex items-start justify-between gap-4 border-b border-[#D4C3A3] pb-4">

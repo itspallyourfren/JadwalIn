@@ -132,7 +132,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
           initial="hidden"
           animate="visible"
           exit="exit"
-          className="w-[1320px] max-w-[96vw] h-[840px] max-h-[92vh] select-none"
+          className="w-[1320px] max-w-[95%] h-[860px] max-h-[900px] select-none"
         >
           <div className="w-full h-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between gap-4">
             {/* Header Utama */}
@@ -266,7 +266,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 10 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="w-[1140px] max-w-[96vw] max-h-[92vh] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col justify-between gap-5"
+              className="w-[1140px] max-w-[95%] h-[820px] max-h-[860px] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col justify-between gap-5"
             >
               {/* Header Pop-up Detail */}
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">
@@ -480,7 +480,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="w-[500px] max-w-[92vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl flex flex-col items-center text-center gap-5"
+              className="w-[500px] max-w-[95%] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl flex flex-col items-center text-center gap-5"
             >
               <div className="w-16 h-16 rounded-2xl bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 flex items-center justify-center text-[var(--color-coffee-roast)] shadow-xs">
                 <AlertTriangle size={32} className="text-[var(--color-accent-amber)]" />

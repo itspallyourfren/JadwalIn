@@ -241,15 +241,12 @@ export const CardFan: React.FC<CardFanProps> = ({
                 updateHover(null);
                 if (isPlayed) {
                   onCancelCard();
+                } else if (isPlayable) {
+                  // Langsung mainkan/taruh kartu ke meja belajar (zero delay, tanpa double click)
+                  onPlayCard(cardId, handIndex);
                 } else {
-                  const isTouch =
-                    typeof window !== 'undefined' &&
-                    (window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
-                  if (isTouch) {
-                    setTouchInspectCard({ card, handIndex, isPlayable, disabledReason });
-                  } else if (isPlayable) {
-                    onPlayCard(cardId, handIndex);
-                  }
+                  // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason });
                 }
               }}
               onMouseEnter={() => {

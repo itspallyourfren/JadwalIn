@@ -50,7 +50,7 @@ export const PinReplaceModal: React.FC<PinReplaceModalProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.2 }}
-        className="w-[960px] max-w-[95vw] select-none"
+        className="w-[960px] max-w-[95%] select-none"
       >
         <GlassPanel
           shape="cutBoth"

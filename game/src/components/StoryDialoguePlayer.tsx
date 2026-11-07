@@ -689,7 +689,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-2xl max-h-[80vh] rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl flex flex-col gap-4 text-[#3D2614]"
+              className="w-full max-w-2xl h-[780px] max-h-[820px] rounded-2xl bg-[#FAF6EE] border-3 border-[#8C6D53] p-6 shadow-2xl flex flex-col gap-4 text-[#3D2614]"
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3]">

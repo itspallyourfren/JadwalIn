@@ -149,7 +149,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.94 }}
         transition={{ duration: 0.2 }}
-        className="w-[880px] max-w-[95vw] bg-[#FAF6EE] border-4 border-[#362217] rounded-2xl shadow-2xl p-6 relative select-none text-[#241711] overflow-hidden"
+        className="w-[880px] max-w-[95%] bg-[#FAF6EE] border-4 border-[#362217] rounded-2xl shadow-2xl p-6 relative select-none text-[#241711] overflow-hidden"
       >
         {/* Solid Millimeter Graph Paper Background Pattern (Zero CSS Gradients) */}
         <svg

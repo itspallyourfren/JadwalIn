@@ -225,7 +225,7 @@ export const CampusEventCatalogView: React.FC = () => {
         </div>
 
         {/* List of 20 Events */}
-        <div className="flex-1 overflow-y-auto pr-1 space-y-2 max-h-[58vh]">
+        <div className="flex-1 overflow-y-auto pr-1 space-y-2 h-full max-h-[640px]">
           {filteredEvents.length === 0 ? (
             <div className="p-6 text-center text-xs text-[#8C6D53] bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
               Tidak ada event yang cocok dengan pencarian.
@@ -265,7 +265,7 @@ export const CampusEventCatalogView: React.FC = () => {
       </div>
 
       {/* Kolom Kanan: Dossier & Dual Comparator (Side-by-Side Pilihan A vs B) */}
-      <div className="flex-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[62vh] shadow-sm">
+      <div className="flex-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-sm">
         <div className="space-y-4">
           {/* Header Dossier */}
           <div className="border-b-2 border-[#EADBCE] pb-3 flex items-start justify-between gap-4">

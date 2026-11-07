@@ -1,7 +1,7 @@
 // src/components/TeaserVideoWidget.tsx - School Utility & Student Notebook Teaser Video Kiosk & Modal
 import React, { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize, Minimize, X, Film, Sparkles, Smartphone, ChevronLeft, ChevronRight, Newspaper, ClipboardList } from 'lucide-react';
+import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize, Minimize, X, Film, Sparkles, Smartphone, ChevronLeft, ChevronRight, Newspaper, ClipboardList, ExternalLink } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -381,8 +381,8 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 className="flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black tracking-wider text-[#1D4ED8] bg-[#EFF6FF] border border-[#93C5FD] px-3 py-1 rounded-md uppercase">
-                    SEGERA RILIS
+                  <span className="text-xs font-black tracking-wider text-[#166534] bg-[#DCFCE7] border border-[#86EFAC] px-3 py-1 rounded-md uppercase">
+                    SUDAH RILIS &amp; DAPAT DIAKSES
                   </span>
                   <span className="text-xs font-bold text-[#8C6D53] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#CBB59D]">
                     v1.0 · Task Manager Mahasiswa
@@ -412,6 +412,18 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     <span><strong>Focus Timer Pomodoro:</strong> Integrasi teknik kartu belajar langsung di dunia nyata.</span>
                   </div>
                 </div>
+
+                {/* Direct CTA Button to app.jadwalin.xyz */}
+                <a
+                  href="https://app.jadwalin.xyz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => soundManager.playSfx('click')}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-[#FAF6EE] text-sm font-black cursor-pointer transition-colors flat-sheen shadow-xs"
+                >
+                  <span>Buka Jadwal-In Task Manager (app.jadwalin.xyz)</span>
+                  <ExternalLink size={16} />
+                </a>
               </motion.div>
             )}
           </AnimatePresence>
@@ -421,7 +433,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
         <div className="flex items-center justify-between pt-2 border-t border-[#EADBCE]">
           <span className="text-xs font-bold text-[#8C6D53]">
             {activeTab === 'app'
-              ? 'Tersedia segera untuk Web & Mobile Companion'
+              ? 'Tautan resmi: app.jadwalin.xyz'
               : activeTab === 'mobile'
               ? 'Teruji optimal pada Chrome Mobile & Android'
               : 'Disutradarai untuk memperkenalkan karakter expert'}

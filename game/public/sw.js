@@ -85,3 +85,22 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+// 3. Dynamic On-Demand Pre-warming (Triggered during Character Select / Briefing)
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'PREWARM_ASSETS' && Array.isArray(event.data.urls)) {
+    caches.open(CACHE_NAME).then((cache) => {
+      event.data.urls.forEach((url) => {
+        cache.match(url).then((exists) => {
+          if (!exists) {
+            fetch(url).then((response) => {
+              if (response && response.status === 200) {
+                cache.put(url, response);
+              }
+            }).catch(() => {});
+          }
+        });
+      });
+    });
+  }
+});

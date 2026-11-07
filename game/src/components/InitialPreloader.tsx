@@ -94,6 +94,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
             <img
               src="/assets/char/mascot_anna.webp"
               alt="Mascot Jadwal-In!"
+              decoding="async"
               className="relative w-28 h-28 object-contain"
             />
           </div>
@@ -101,6 +102,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
           <img
             src="/assets/logo/logo_jadwalin.webp"
             alt="Logo Jadwal-In!"
+            decoding="async"
             className="w-56 h-auto object-contain"
           />
         </motion.div>

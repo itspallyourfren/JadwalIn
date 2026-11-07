@@ -197,6 +197,14 @@ body {
   color: var(--color-ink);
   user-select: none;
   overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Zero-Latency Mobile Touch & Tap Polish */
+button, [role="button"], a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Custom Student Notebook Scrollbar */

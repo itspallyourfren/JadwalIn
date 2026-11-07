@@ -159,12 +159,33 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     setShowInitialConfirmModal(true);
   };
 
+  const prewarmCharacterAssets = (charId: CharacterId) => {
+    try {
+      const asset = getCharacterAsset(charId);
+      const urls = [asset.bg, asset.splash, asset.sprite].filter(Boolean);
+      if (typeof navigator !== 'undefined' && navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'PREWARM_ASSETS',
+          urls,
+        });
+      } else {
+        urls.forEach((src) => {
+          const img = new Image();
+          img.src = src;
+        });
+      }
+    } catch {
+      // ignore
+    }
+  };
+
   const handleExecuteLockAndStart = () => {
     if (activeSession && !isAdminSession) {
       lockGroupCharacter(activeSession.groupCode, current.id);
     }
     soundManager.playSfx('success');
     setShowConfirmLockModal(false);
+    prewarmCharacterAssets(current.id);
     onProceedToBriefing(current.id);
   };
 
@@ -178,7 +199,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     restoreRun1Backup({ ...decoded, groupCode: targetGroup });
     soundManager.playSfx('success');
     setShowRestoreModal(false);
-    onProceedToBriefing(decoded.characterId ?? current.id);
+    const chosenId = (decoded.characterId as CharacterId) ?? current.id;
+    prewarmCharacterAssets(chosenId);
+    onProceedToBriefing(chosenId);
   };
 
   // Facilitator 5s hold timer handlers
@@ -471,6 +494,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         <img
                           src={asset.sprite}
                           alt={c.name}
+                          decoding="async"
                           className={`h-[248px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
                             isSelected ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]' : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                           }`}
@@ -505,6 +529,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 key={current.id}
                 src={currentAsset.splash}
                 alt={current.name}
+                decoding="async"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
@@ -667,7 +692,12 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setShowInitialConfirmModal(false); soundManager.playSfx('success'); onProceedToBriefing(current.id); }}
+                  onClick={() => {
+                    setShowInitialConfirmModal(false);
+                    soundManager.playSfx('success');
+                    prewarmCharacterAssets(current.id);
+                    onProceedToBriefing(current.id);
+                  }}
                   className="px-6 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-2.5 cursor-pointer flat-sheen"
                 >
                   <span>Buka Berkas Orientasi Mahasiswa</span>
@@ -746,7 +776,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 {restoreError && <p className="text-xs font-bold text-[#B91C1C]">{restoreError}</p>}
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#EADBCE] gap-3">
-                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); onProceedToBriefing(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">Lanjut Run 2 Tanpa Baseline</button>
+                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); prewarmCharacterAssets(current.id); onProceedToBriefing(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">Lanjut Run 2 Tanpa Baseline</button>
                 <button type="button" onClick={handleApplyRestoreCode} className="flat-sheen px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] text-xs font-black tracking-wider flex items-center gap-2 cursor-pointer transition-colors">
                   <RotateCcw size={14} /><span>PULIHKAN &amp; MULAI RUN #2</span>
                 </button>

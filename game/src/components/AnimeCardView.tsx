@@ -39,6 +39,7 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
       <img
         src={cardSrc}
         alt={card.name}
+        decoding="async"
         className={`w-full h-full object-contain pointer-events-none transition-[filter] duration-200 ${
           isPlayable ? 'brightness-100' : 'brightness-70'
         }`}

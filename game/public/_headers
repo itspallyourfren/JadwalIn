@@ -1,0 +1,20 @@
+# Cloudflare Pages HTTP Headers for Jadwal-In!
+
+# Immutable Long-Term Caching for Static Assets (Images, Audio, Hashed JS/CSS)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# Service Worker must always re-validate immediately so updates propagate seamlessly
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+
+# HTML Documents must re-validate so new deploys are instantly picked up
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff

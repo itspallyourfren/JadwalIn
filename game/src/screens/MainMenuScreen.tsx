@@ -404,6 +404,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <img
               src={mascotImageSrc}
               alt="Duta Kampus Anna"
+              decoding="async"
               className="h-full object-contain pointer-events-none select-none"
             />
           </motion.div>
@@ -470,6 +471,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <img
               src="/assets/logo/logo_jadwalin.webp"
               alt="Jadwal-In! Logo"
+              decoding="async"
               className="w-[740px] max-w-full drop-shadow-[0_12px_28px_rgba(26,15,10,0.7)] object-contain"
             />
           </div>

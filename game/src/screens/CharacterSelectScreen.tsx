@@ -223,7 +223,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const lockedCharName = lockedCharId ? characters.find((c) => c.id === lockedCharId)?.name ?? lockedCharId : null;
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between px-12 py-8 bg-[var(--color-paper-cream)] overflow-hidden select-none">
+    <div className="relative w-full h-full flex flex-col justify-between px-10 pt-5 pb-4 bg-[var(--color-paper-cream)] overflow-hidden select-none">
       <div className="absolute inset-0 pointer-events-none">
         <CrystalBackdrop src={currentAsset.bg} />
       </div>
@@ -362,7 +362,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
       </div>
 
       {/* Main Content */}
-      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-6 mb-2">
+      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-3 mb-1">
         {/* Kolom Kiri: Roster Mahasiswa */}
         <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1 min-h-0">
           <div className="flex items-center gap-2 mb-2 px-1 shrink-0">
@@ -547,9 +547,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
           {/* Integrated Podium Dock */}
           <div className="relative z-20 w-full mb-1 group select-none">
-            <div className="absolute inset-0 translate-x-2 translate-y-2 bg-[#CBB59D] rounded-2xl -z-10" />
-            <div className="w-full h-[156px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
-              <div className="flex-1 flex flex-col justify-center px-7 py-3 min-w-0 border-r border-[#D4C3A3] relative">
+            <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#CBB59D] rounded-2xl -z-10" />
+            <div className="w-full h-[142px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
+              <div className="flex-1 flex flex-col justify-center px-7 py-2 min-w-0 border-r border-[#D4C3A3] relative">
                 <div className="absolute left-2.5 top-0 bottom-0 flex flex-col justify-around py-3">
                   {[1, 2, 3].map((k) => (
                     <div key={k} className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
@@ -567,8 +567,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </AnimatePresence>
               </div>
 
-              <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
-                <div className="space-y-2.5">
+              <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-2 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
+                <div className="space-y-1.5">
                   {[
                     { label: 'ENERGI', icon: '⚡', val: current.initialEnergy, bar: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
                     { label: 'JOY', icon: '★', val: current.initialJoy, bar: 'bg-[#D97706]', text: 'text-[#D97706]' },

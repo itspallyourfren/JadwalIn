@@ -11,29 +11,16 @@ const CRITICAL_ASSETS = [
   '/assets/bg/tabletop_game.webp',
   '/assets/logo/logo_jadwalin.webp',
   '/assets/char/mascot_anna.webp',
-  '/assets/char/splash/splash_chr_01_raden.webp',
-  '/assets/char/splash/splash_chr_02_nirmala.webp',
-  '/assets/char/splash/splash_chr_03_celyn.webp',
-  '/assets/char/splash/splash_chr_04_fabian.webp',
-  '/assets/char/splash/splash_chr_05_divan.webp',
-  '/assets/char/splash/splash_chr_06_sheva.webp',
-  '/assets/cards/tek_01_pomodoro.webp',
-  '/assets/cards/tek_02_task_chunking.webp',
-  '/assets/cards/tek_03_temptation_bundling.webp',
-  '/assets/cards/tek_04_zeigarnik.webp',
-  '/assets/cards/tek_05_seinfeld.webp',
-  '/assets/cards/tek_06_85_rule.webp',
-  '/assets/cards/tek_07_ulysses.webp',
 ]
 
 export function InitialPreloader({ onComplete, freeze = false }: InitialPreloaderProps) {
   const [progress, setProgress] = useState(freeze ? 68 : 0)
   const [statusText, setStatusText] = useState(
-    freeze ? 'Menyiapkan Meja Belajar & Kartu Teknik...' : 'Menginisialisasi Modul Semester...'
+    freeze ? 'Menyiapkan Meja Belajar...' : 'Menginisialisasi Semester...'
   )
 
   useEffect(() => {
-    // 1. Kick off parallel network asset pre-warming
+    // 1. Kick off parallel network asset pre-warming for primary menu essentials only
     for (const src of CRITICAL_ASSETS) {
       const img = new Image()
       img.src = src
@@ -41,9 +28,9 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
 
     if (freeze) return
 
-    // 2. Controlled 2.0s progress animation
+    // 2. Snappy progress animation (~450ms for swift mobile launch)
     const startTime = performance.now()
-    const duration = 2000 // 2.0 seconds
+    const duration = 450 // 0.45 seconds (snappy loading)
 
     let frameId: number
 
@@ -56,12 +43,10 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
 
       setProgress(currentPct)
 
-      if (currentPct < 35) {
-        setStatusText('Menginisialisasi Modul Semester...')
-      } else if (currentPct < 70) {
-        setStatusText('Menyiapkan Meja Belajar & Kartu Teknik...')
-      } else if (currentPct < 95) {
-        setStatusText('Memuat Suasana Kampus & Musik Lo-Fi...')
+      if (currentPct < 40) {
+        setStatusText('Menginisialisasi Semester...')
+      } else if (currentPct < 80) {
+        setStatusText('Menyiapkan Meja Belajar...')
       } else {
         setStatusText('Siap Memulai Perkuliahan!')
       }
@@ -77,7 +62,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
         }
         setTimeout(() => {
           onComplete()
-        }, 180)
+        }, 120)
       }
     }
 

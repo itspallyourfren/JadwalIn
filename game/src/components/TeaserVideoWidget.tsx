@@ -96,23 +96,7 @@ interface TeaserVideoWidgetProps {
   isModalOpen?: boolean;
 }
 
-export const TeaserVideoWidget: React.FC<TeaserVideoWidgetProps> = ({ onOpenModal, isModalOpen = false }) => {
-  const [isPreviewMuted, setIsPreviewMuted] = useState(true);
-  const previewVideoRef = useRef<HTMLVideoElement>(null);
-
-  // Pause preview saat modal dibuka agar tidak ada dual decoding bersamaan (mengatasi patah-patah)
-  useEffect(() => {
-    const video = previewVideoRef.current;
-    if (!video) return;
-
-    if (isModalOpen) {
-      video.pause();
-    } else {
-      video.muted = isPreviewMuted;
-      video.play().catch(() => {});
-    }
-  }, [isModalOpen, isPreviewMuted]);
-
+export const TeaserVideoWidget: React.FC<TeaserVideoWidgetProps> = ({ onOpenModal }) => {
   return (
     <div className="relative group w-[290px] select-none pointer-events-auto">
       {/* Paper stack depth shadow */}
@@ -144,30 +128,27 @@ export const TeaserVideoWidget: React.FC<TeaserVideoWidgetProps> = ({ onOpenModa
           </span>
         </div>
 
-        {/* 16:9 Video Viewport Container */}
+        {/* 16:9 Lightweight Poster Viewport Container (Zero Network Waste) */}
         <div
           onClick={onOpenModal}
           className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#1A0F0A] border-2 border-[#8C6D53] cursor-pointer group/vid shadow-inner"
           title="Klik untuk menonton cuplikan layar lebar"
         >
-          <video
-            ref={previewVideoRef}
-            loop
-            autoPlay
-            muted={isPreviewMuted}
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover group-hover/vid:scale-105 transition-transform duration-300"
-          >
-            <source src={MP4_SRC} type="video/mp4" />
-            <source src={WEBM_SRC} type="video/webm" />
-          </video>
+          <img
+            src="/assets/bg/bg_college_time.webp"
+            alt="Cuplikan 6 Mahasiswa Baru"
+            className="w-full h-full object-cover group-hover/vid:scale-105 transition-transform duration-300 opacity-80"
+          />
 
-          {/* Play Badge Overlay */}
-          <div className="absolute inset-0 bg-black/25 group-hover/vid:bg-black/10 transition-colors flex items-center justify-center">
-            <div className="w-9 h-9 rounded-full bg-[#FAF6EE]/90 group-hover/vid:bg-white border-2 border-[#3D2614] flex items-center justify-center text-[#3D2614] shadow-md group-hover/vid:scale-110 transition-transform">
-              <Play size={15} fill="currentColor" className="ml-0.5" />
+          {/* Dark Overlay with Title Badge */}
+          <div className="absolute inset-0 bg-black/30 group-hover/vid:bg-black/15 transition-colors flex flex-col items-center justify-center p-2 text-center">
+            {/* Play Badge */}
+            <div className="w-10 h-10 rounded-full bg-[#FAF6EE]/90 group-hover/vid:bg-white border-2 border-[#3D2614] flex items-center justify-center text-[#3D2614] shadow-md group-hover/vid:scale-110 transition-transform mb-1">
+              <Play size={16} fill="currentColor" className="ml-0.5 text-[#B45309]" />
             </div>
+            <span className="text-[10px] font-black text-white drop-shadow-sm tracking-wide">
+              Trailer Mahasiswa Baru
+            </span>
           </div>
 
           {/* Bottom-right Fullscreen Hint Badge */}
@@ -182,23 +163,10 @@ export const TeaserVideoWidget: React.FC<TeaserVideoWidgetProps> = ({ onOpenModa
           <button
             type="button"
             onClick={onOpenModal}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1 px-2.5 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-[11px] font-black cursor-pointer transition-colors flat-sheen shadow-xs"
+            className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-[11px] font-black cursor-pointer transition-colors flat-sheen shadow-xs"
           >
             <Sparkles size={12} className="text-[#D4AF37]" />
             <span>Tonton Layar Lebar</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              soundManager.playSfx('click');
-              setIsPreviewMuted((prev) => !prev);
-            }}
-            className="ml-1.5 p-1 rounded-lg border border-[#D4C3A3] bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#5C3D28] cursor-pointer transition-colors"
-            title={isPreviewMuted ? 'Nyalakan Suara Preview' : 'Bisukan Suara Preview'}
-          >
-            {isPreviewMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
           </button>
         </div>
       </div>

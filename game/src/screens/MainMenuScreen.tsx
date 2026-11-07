@@ -231,11 +231,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {
-    // Preload variasi sprite Anna ke cache browser
-    Object.values(ANNA_SPRITES).forEach((src) => {
-      if (src) { const img = new Image(); img.src = src; }
-    });
-
     const hour = new Date().getHours();
     let initialGreeting: { text: string; pose: AnnaPose } | null = null;
 
@@ -255,6 +250,32 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         pose: 'semangat',
       };
     }
+
+    const initialPose: AnnaPose = initialGreeting?.pose || 'default';
+    // Preload HANYA sprite pose awal untuk menghemat kuota sinyal HP saat pertama kali buka
+    if (ANNA_SPRITES[initialPose]) {
+      const img = new Image();
+      img.src = ANNA_SPRITES[initialPose];
+    }
+
+    // Pose sekunder dimuat bertahap (idle loading) saat browser santai
+    const idleLoader = typeof window !== 'undefined' && 'requestIdleCallback' in window
+      ? (window as unknown as { requestIdleCallback: (cb: () => void) => number }).requestIdleCallback
+      : (cb: () => void) => setTimeout(cb, 4000);
+
+    idleLoader(() => {
+      const secondarySprites = Object.values(ANNA_SPRITES).filter((s) => s !== ANNA_SPRITES[initialPose]);
+      let delay = 0;
+      secondarySprites.forEach((src) => {
+        if (src) {
+          setTimeout(() => {
+            const img = new Image();
+            img.src = src;
+          }, delay);
+          delay += 1200; // bertahap 1.2 detik per sprite agar tidak mencekik sinyal HP
+        }
+      });
+    });
 
     if (initialGreeting) {
       setCustomDialogue({ text: initialGreeting.text, pose: initialGreeting.pose });

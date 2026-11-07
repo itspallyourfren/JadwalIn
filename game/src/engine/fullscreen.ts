@@ -37,7 +37,11 @@ export async function toggleFullscreen(): Promise<boolean> {
     } else {
       const docEl = document.documentElement;
       if (docEl.requestFullscreen) {
-        await docEl.requestFullscreen({ navigationUI: 'hide' });
+        try {
+          await docEl.requestFullscreen({ navigationUI: 'hide' });
+        } catch {
+          await docEl.requestFullscreen();
+        }
       } else if ((docEl as any).webkitRequestFullscreen) {
         await (docEl as any).webkitRequestFullscreen();
       } else if ((docEl as any).mozRequestFullScreen) {

@@ -498,31 +498,32 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
   const [duration, setDuration] = useState(10);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
 
-  // Sinkronisasi BGM game: jeda saat buka modal, lanjutkan saat tutup
+  // Sinkronisasi BGM game: jeda saat buka modal
   useEffect(() => {
     if (isOpen) {
       soundManager.pauseBgm();
       setIsPlaying(true);
-    } else {
-      // Hanya keluar dari fullscreen jika video modal sedang aktif dalam native fullscreen modal
-      if (isNativeFullscreen && document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-        setIsNativeFullscreen(false);
-      }
     }
-  }, [isOpen, isNativeFullscreen]);
+  }, [isOpen]);
+
+  const handleClose = () => {
+    if (modalContainerRef.current && document.fullscreenElement === modalContainerRef.current) {
+      document.exitFullscreen().catch(() => {});
+    }
+    onClose();
+  };
 
   // Esc key listener
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        handleClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // Net Volume Calculation
   const effectiveVolume = isGlobalMuted || isModalMuted ? 0 : Math.max(0, Math.min(1, masterVolume * sfxVolume));
@@ -563,7 +564,7 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
     soundManager.playSfx('click');
     if (!modalContainerRef.current) return;
 
-    if (!document.fullscreenElement) {
+    if (document.fullscreenElement !== modalContainerRef.current) {
       modalContainerRef.current.requestFullscreen().then(() => {
         setIsNativeFullscreen(true);
       }).catch(() => {});
@@ -574,18 +575,27 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
     }
   };
 
+  // Fullscreen tracking HANYA saat modal terbuka & HANYA untuk modal container ini sendiri
   useEffect(() => {
+    if (!isOpen) return;
     const handleFsChange = () => {
-      setIsNativeFullscreen(Boolean(document.fullscreenElement));
+      setIsNativeFullscreen(Boolean(
+        modalContainerRef.current && document.fullscreenElement === modalContainerRef.current
+      ));
     };
     document.addEventListener('fullscreenchange', handleFsChange);
-    return () => document.removeEventListener('fullscreenchange', handleFsChange);
-  }, []);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      if (modalContainerRef.current && document.fullscreenElement === modalContainerRef.current) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <ModalBackdrop zIndex="z-[200]" onClose={onClose}>
+        <ModalBackdrop zIndex="z-[200]" onClose={handleClose}>
           <motion.div
             ref={modalContainerRef}
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -626,7 +636,7 @@ export const TeaserVideoModal: React.FC<TeaserVideoModalProps> = ({ isOpen, onCl
 
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="p-1.5 rounded-xl bg-[#3D2614] hover:bg-[#991B1B] text-[#FAF6EE] cursor-pointer transition-colors"
                   title="Tutup (Esc)"
                 >

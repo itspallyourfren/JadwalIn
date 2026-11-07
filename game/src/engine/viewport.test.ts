@@ -116,4 +116,13 @@ describe('evaluateViewport engine', () => {
     expect(res.scale * res.stageHeight).toBeCloseTo(390, 1)
     expect(Math.abs(res.scale * res.stageWidth - 844)).toBeLessThan(1)
   })
+
+  it('adaptively fills mobile landscape with visible address bar (1024x349, aspect ~2.93) with zero black bars', () => {
+    const res = evaluateViewport(1024, 349)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageHeight).toBe(1080)
+    expect(res.stageWidth).toBeGreaterThan(2560)
+    expect(Math.abs(res.scale * res.stageHeight - 349)).toBeLessThan(1)
+    expect(Math.abs(res.scale * res.stageWidth - 1024)).toBeLessThan(1)
+  })
 })

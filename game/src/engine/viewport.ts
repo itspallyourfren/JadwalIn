@@ -6,7 +6,7 @@ export const MIN_LANDSCAPE_HEIGHT = 270
 
 export const BASE_ASPECT = DESIGN_WIDTH / DESIGN_HEIGHT // 16 / 9 ≈ 1.7777777778
 export const MIN_ASPECT = 4 / 3 // 1.3333333333 (supports 4:3, 3:2, 16:10 without black bars)
-export const MAX_ASPECT = 2.4 // supports up to 21:9 ultrawide (2560x1080 ≈ 2.37) without black bars
+export const MAX_ASPECT = 3.2 // supports up to ultra-wide phone landscape with browser navigation chrome without black bars
 
 export type ViewportMode = 'DESKTOP_READY' | 'NEED_LANDSCAPE' | 'SCREEN_TOO_SMALL'
 

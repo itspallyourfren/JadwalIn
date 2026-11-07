@@ -34,32 +34,38 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
 
-  const [viewport, setViewport] = useState<ViewportStatus>(() =>
-    typeof window !== 'undefined'
-      ? evaluateViewport(window.innerWidth, window.innerHeight)
-      : {
-          mode: 'DESKTOP_READY',
-          scale: 1,
-          isPortrait: false,
-          isTooSmall: false,
-          width: 1920,
-          height: 1080,
-          stageWidth: 1920,
-          stageHeight: 1080,
-        }
-  );
+  const getVisibleDimensions = () => {
+    if (typeof window === 'undefined') return { width: 1920, height: 1080 };
+    const w = window.visualViewport?.width ? Math.round(window.visualViewport.width) : window.innerWidth;
+    const h = window.visualViewport?.height ? Math.round(window.visualViewport.height) : window.innerHeight;
+    return { width: Math.max(1, w), height: Math.max(1, h) };
+  };
+
+  const [viewport, setViewport] = useState<ViewportStatus>(() => {
+    const { width, height } = getVisibleDimensions();
+    return evaluateViewport(width, height);
+  });
 
   useEffect(() => {
     const handleResize = () => {
-      setViewport(evaluateViewport(window.innerWidth, window.innerHeight));
+      const { width, height } = getVisibleDimensions();
+      setViewport(evaluateViewport(width, height));
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleResize);
+      window.visualViewport.addEventListener('scroll', handleResize);
+    }
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleResize);
+        window.visualViewport.removeEventListener('scroll', handleResize);
+      }
     };
   }, []);
 
@@ -107,7 +113,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
 
   if (viewport.mode === 'NEED_LANDSCAPE') {
     return (
-      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+      <div className="fixed inset-0 bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden">
         <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
           <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#B45309]">
             <svg
@@ -163,7 +169,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
 
   if (viewport.mode === 'SCREEN_TOO_SMALL') {
     return (
-      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+      <div className="fixed inset-0 bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden">
         <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
           <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#5C3D24]">
             <svg
@@ -214,7 +220,15 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     <div
       id="stage-viewport-container"
       ref={containerRef}
-      className="relative w-screen h-screen overflow-hidden bg-[#1A0F0A] flex items-center justify-center select-none"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: `${viewport.width}px`,
+        height: `${viewport.height}px`,
+        overflow: 'hidden',
+      }}
+      className="bg-[#1A0F0A] flex items-center justify-center select-none"
     >
       <div
         id="stage-viewport-wrapper"

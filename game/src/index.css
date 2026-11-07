@@ -356,8 +356,9 @@ html, body, #root, #stage-viewport-container, #stage-viewport-wrapper, #game-sta
 }
 
 html, body {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
   margin: 0;
   padding: 0;
 }

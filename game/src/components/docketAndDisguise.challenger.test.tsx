@@ -645,8 +645,8 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       const html3 = cleanHtml(
         renderToString(React.createElement(GameplayModals, { run: runSudoku, ...dummyProps }))
       )
-      expect(html3).toContain('KERNEL PANIC · AI CATASTROPHIC CRASH')
-      expect(html3).toContain('Kompilasi & Perbaiki Kernel')
+      expect(html3).toContain('Terminal Perbaikan Sudoku 4×4')
+      expect(html3).toContain('Kompilasi & Reparasi AI (2 Babak)')
 
       // 4. Pia Reagent (Pia CHR-12)
       useGameStore.getState().initRun('CHR-12', 42)

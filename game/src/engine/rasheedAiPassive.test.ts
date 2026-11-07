@@ -312,49 +312,34 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     expect(checkPrerequisitesMet(['TSK-0801'], ['TSK-1014'])).toBe(false)
   })
 
-  it('13. verifies dismissSudokuDebug accumulates issues when drift < 100% and resolves cleanly in 1 phase', () => {
+  it('13. verifies dismissSudokuDebug is disabled and resolveSudokuDebug advances 2 phases with drift reduction', () => {
     useGameStore.getState().initRun('CHR-10', 101)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         cycle: 3,
         phase: 'Pagi',
-        aiDriftRisk: 30,
-        isAiCatastrophicCrash: false,
-        currentAiIssue: 'HALLUCINATION',
-        modalQueue: ['SUDOKU_DEBUG'],
-      } : null,
-    }))
-
-    // 1. Dismiss debug (Benerin Nanti)
-    const dismissed = useGameStore.getState().dismissSudokuDebug()
-    expect(dismissed).toBe(true)
-
-    const runAfterDismiss = useGameStore.getState().currentRun!
-    expect(runAfterDismiss.activeAiIssues).toContain('HALLUCINATION')
-    expect(runAfterDismiss.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(runAfterDismiss.cycle).toBe(3)
-    expect(runAfterDismiss.phase).toBe('Pagi') // No phase advance on dismiss!
-
-    // 2. Cannot dismiss when 100% crash
-    useGameStore.setState((s) => ({
-      currentRun: s.currentRun ? {
-        ...s.currentRun,
-        aiDriftRisk: 100,
+        aiDriftRisk: 40,
         isAiCatastrophicCrash: true,
         modalQueue: ['SUDOKU_DEBUG'],
       } : null,
     }))
 
-    const dismissedWhenCrash = useGameStore.getState().dismissSudokuDebug()
-    expect(dismissedWhenCrash).toBe(false)
+    // 1. Dismiss debug is strictly disabled in final revision
+    const dismissed = useGameStore.getState().dismissSudokuDebug()
+    expect(dismissed).toBe(false)
 
-    // 3. Resolve Sudoku Debugging: advances 1 phase, clears issues, resets drift, gives rewards
+    // Modal queue remains untouched
+    const runAfterAttempt = useGameStore.getState().currentRun!
+    expect(runAfterAttempt.modalQueue).toContain('SUDOKU_DEBUG')
+    expect(runAfterAttempt.cycle).toBe(3)
+    expect(runAfterAttempt.phase).toBe('Pagi')
+
+    // 2. Resolve Sudoku Debugging: advances 2 phases, reduces drift by 50-100%, clears crash
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         stats: { ...s.currentRun.stats, stress: 7, joy: 5 },
-        activeAiIssues: ['HALLUCINATION', 'API_ERROR'],
       } : null,
     }))
 
@@ -362,10 +347,12 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     const runAfterResolve = useGameStore.getState().currentRun!
 
     expect(runAfterResolve.isAiCatastrophicCrash).toBe(false)
-    expect(runAfterResolve.aiDriftRisk).toBe(0)
+    // Drift is reduced by 50-100% (initial was 40 -> max remaining is 20)
+    expect(runAfterResolve.aiDriftRisk).toBeLessThanOrEqual(20)
     expect(runAfterResolve.activeAiIssues).toEqual([])
+    expect(runAfterResolve.modalQueue).not.toContain('SUDOKU_DEBUG')
     expect(runAfterResolve.cycle).toBe(3)
-    expect(runAfterResolve.phase).toBe('Siang') // Advances 1 phase only
+    expect(runAfterResolve.phase).toBe('Sore') // Advances 2 phases (Pagi -> Sore)
     expect(runAfterResolve.stats.stress).toBe(5) // -2 Stress
     expect(runAfterResolve.stats.joy).toBe(6) // +1 Joy
   })

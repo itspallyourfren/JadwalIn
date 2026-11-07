@@ -216,6 +216,18 @@
 - [ ] 24.6 Integrasi Entry Point Navigasi: Pasang tombol pintasan capaian di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
 - [ ] 24.7 Quality Gate & Definition of Done: Verifikasi `npx tsc --noEmit` zero error, `npm test -- --run` lulus 100%, verifikasi layout laptop (~0.667x scale) dan kepatuhan aturan konstitusi.
 
+## [Fase 25: Revisi Final Karakter Rasheed (CHR-10) & Nindya (CHR-11)]
+
+- [x] 25.1 Data & Konstanta (`constants.ts`, `types.ts`): Daftarkan konstanta Sudoku 4x4 (4-6 blanks) dan Studio Hangover (siklus 5, 9, 13; maks energi 5, maks joy 5, min stres 5), bersihkan enum `AiIssueType` lama.
+- [x] 25.2 Engine Sudoku 4x4 & Evaluator AI Rasheed (`expertMechanics.ts`): Implementasi generator & validator Sudoku 4x4, formula reduksi drift 50%-100%, dan kalkulasi beban mental drift (+1 per 25% drift jika tidak error).
+- [x] 25.3 Engine Clamps & Multiplier Nindya (`expertMechanics.ts`, `formula.ts`): Implementasi `applyNindyaStudioClamps` (Joy 1, Stres 9, Energi abadi/biaya 0) dan `applyStudioHangoverClamps` (Siklus 5, 9, 13: batas energi <= 5, joy <= 5, stres >= 5).
+- [x] 25.4 State Machine & Store Action Rasheed (`expertActionsHelper.ts`): AI rusak langsung trigger Sudoku (tanpa close/tunda), penyelesaian Sudoku skip 2 babak dengan deteksi bolos kuliah otomatis via `jadwal_kuliah.json`, reduksi drift 50%-100%.
+- [x] 25.5 State Machine & Store Action Nindya (`useGameStore.ts`, `gameTurn.ts`, `expertActionsHelper.ts`): Single draw 5 kartu unik di Pagi hari studio, zero draw di Siang/Sore/Malam, reroll dimatikan, aksi istirahat diizinkan tanpa merusak kartu tangan, stat terkunci sepanjang studio.
+- [x] 25.6 UI Refactor Sudoku 4x4 (`SudokuDebugModal.tsx`): Desain ulang board dari 6x6 ke 4x4 (angka 1-4, subgrid 2x2), hilangkan tombol close/dismiss, keypad angka 1-4, copywriting ramah non-gamer & peringatan 2 babak + bolos kuliah.
+- [x] 25.7 UI Badge & Status Visual (`GameplayScreen.tsx`, `ConditionTray.tsx`): Izinkan tombol istirahat saat studio Nindya, tampilkan badge status Studio Charrette & Studio Hangover, tampilkan status drift & beban mental Rasheed.
+- [x] 25.8 Automated Test Suite & Definition of Done (`revisiFinalRasheedNindya.test.ts`, `npm test`, `npm run build`): Validasi 100% tes lewat (672 tests lulus), verifikasi batas file < 1.000 baris, zero TypeScript error.
+
+
 
 
 

@@ -147,17 +147,18 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
           narrativeText:
             'Lonceng studio berbunyi! Pintu studio dikunci dari luar. Kertas kalkir A0, penggaris T, dan lem maket siap beradu dengan kantuk sepanjang hari hingga fajar menyingsing.',
           vitalityHighlights: [
-            { label: 'Biaya Belajar', value: '0 Energi', colorClass: 'text-emerald-700' },
-            { label: 'Bonus Progres', value: '+40%', colorClass: 'text-fuchsia-700' },
-            { label: 'Aksi Istirahat', value: 'DILARANG', colorClass: 'text-rose-700' },
+            { label: 'Energi Immortal', value: '10 (Biaya 0)', colorClass: 'text-emerald-700' },
+            { label: 'Joy / Stres', value: 'Kunci (1 / 9)', colorClass: 'text-amber-700' },
+            { label: 'Kartu Tangan', value: '5 Kartu (No Draw)', colorClass: 'text-purple-700' },
           ],
           rulePoints: [
-            'Seluruh kartu teknik belajar berbiaya 0 Energi (bebas dimainkan tanpa memotong vitalitas).',
-            'Pemain DILARANG mengambil aksi istirahat sekejap pun selama 4 babak seharian penuh.',
-            'Bebas dari jadwal kuliah tatap muka; namun mengalami Studio Hangover di pagi berikutnya (Energi max 2, Joy -2).',
+            'Seluruh kartu teknik berbiaya 0 Energi; Joy terkunci di 1 dan Stres terkunci di 9 sepanjang studio.',
+            'Nindya menarik 5 kartu unik di Pagi hari (tanpa draw baru di babak berikutnya dan tanpa reroll).',
+            'Aksi istirahat diizinkan untuk melewati babak tanpa membuang kartu tangan.',
+            'Studio Hangover berlangsung 1 siklus penuh di hari berikutnya (Energi & Joy maks 5, Stres min 5).',
           ],
           recommendedAction:
-            'Gunakan efisiensi 0 Energi untuk memacu progres tugas studio maket sebesar-besarnya hari ini!',
+            'Manfaatkan energi tanpa batas untuk memacu progres tugas studio maket sebesar-besarnya hari ini!',
           confirmButtonText: 'Masuk Meja Studio',
         }
 
@@ -202,18 +203,19 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
           narrativeText:
             'Drift akumulatif model AI melampaui toleransi memori GPU kosan. Server sub-agent mengalami crash total dan menghasilkan infinite loop pada memori register!',
           vitalityHighlights: [
-            { label: 'Slot AI Otonom', value: 'OFFLINE', colorClass: 'text-rose-700' },
-            { label: 'Pemulihan Sistem', value: 'Sudoku 6×6', colorClass: 'text-blue-700' },
-            { label: 'Sanksi Waktu', value: 'Lewati 1 Cycle', colorClass: 'text-amber-800' },
+            { label: 'Slot AI Otonom', value: 'ERROR / RUSAK', colorClass: 'text-rose-700' },
+            { label: 'Reparasi Sistem', value: 'Sudoku 4×4', colorClass: 'text-blue-700' },
+            { label: 'Waktu Reparasi', value: 'Skip 2 Babak', colorClass: 'text-amber-800' },
           ],
           rulePoints: [
-            'Progres otomatis Slot 2 terhenti total hingga prosedur debugging berhasil diselesaikan.',
-            'Pemain wajib memecahkan 1 papan teka-teki logika Sudoku 6×6 (tersedia 3x Hint Bantuan).',
-            'Proses perbaikan menuntut waktu seharian penuh (melompati 1 cycle dan berisiko bolos kuliah bila ada jadwal).',
+            'Progres otomatis tugas di Slot 2 terhenti total hingga prosedur reparasi diselesaikan.',
+            'Rasheed wajib memecahkan papan logika Sudoku 4×4 (angka 1 s.d. 4, tersedia 3x bantuan debugger).',
+            'Reparasi memakan waktu 2 babak belajar di lab. Jadwal kuliah di jam tersebut otomatis dihitung Bolos!',
+            'Pasca-reparasi, akumulasi drift AI berkurang 50%–100%.',
           ],
           recommendedAction:
-            'Buka papan kalkir Sudoku 6×6, selesaikan penataan angka logika, dan gunakan bantuan debugger jika terdesak.',
-          confirmButtonText: 'Buka Protokol Debugging',
+            'Buka terminal Sudoku 4×4, lengkapi angka logika 1–4, dan gunakan bantuan debugger jika terdesak.',
+          confirmButtonText: 'Buka Protokol Reparasi',
         }
     }
   }, [effectiveNotice])

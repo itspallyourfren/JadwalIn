@@ -111,7 +111,16 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
 
   if (!currentRun) return null;
-  const mentalBurden = calcMentalBurden(currentRun.activeTasks, currentRun.activeConditions, currentRun.pinnedTaskIds);
+  const rasheedExtraBurden = (currentRun.characterId === 'CHR-10' && !currentRun.isAiCatastrophicCrash)
+    ? Math.floor((currentRun.aiDriftRisk ?? 0) / 25)
+    : 0;
+  const mentalBurden = calcMentalBurden(
+    currentRun.activeTasks,
+    currentRun.activeConditions,
+    currentRun.pinnedTaskIds,
+    currentRun.characterId === 'CHR-10' ? currentRun.aiSlotTaskId : null,
+    rasheedExtraBurden
+  );
   const isCelyn = currentRun.characterId === 'CHR-03';
   const pinnedIds = [
     ...(currentRun.pinnedTaskIds ?? []),

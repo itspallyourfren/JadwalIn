@@ -124,6 +124,8 @@ export const RASHEED_AI_OUT_OF_CONTEXT_CHANCE = 0.10 // 10%
 export const RASHEED_AI_OUT_OF_CONTEXT_DURATION_PHASES = 2
 export const RASHEED_AI_CRASH_CHANCE = 0.05 // 5%
 export const RASHEED_SUDOKU_MAX_HINTS = 3
+export const RASHEED_SUDOKU_4X4_MIN_BLANKS = 4
+export const RASHEED_SUDOKU_4X4_MAX_BLANKS = 6
 
 // --- CHR-11 Nindya (Arsitektur) ---
 export const NINDYA_PRESTRESSED_BURDEN_TIER1 = 4 // Burden >= 4: +25% progress
@@ -142,8 +144,12 @@ export const NINDYA_ASSISTANCE_REJECTION_PROGRESS_PENALTY = 0.20 // -20% progres
 export const NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY = 2 // +2 stress
 export const NINDYA_STUDIO_CYCLES: readonly number[] = [4, 8, 12, 16] as const
 export const NINDYA_STUDIO_PROGRESS_BONUS = 0.40 // +40% progress
+export const NINDYA_STUDIO_HANGOVER_CYCLES: readonly number[] = [5, 9, 13] as const
 export const NINDYA_STUDIO_HANGOVER_ENERGY = 2
 export const NINDYA_STUDIO_HANGOVER_JOY_PENALTY = 2
+export const NINDYA_STUDIO_HANGOVER_MAX_ENERGY = 5
+export const NINDYA_STUDIO_HANGOVER_MAX_JOY = 5
+export const NINDYA_STUDIO_HANGOVER_MIN_STRESS = 5
 
 // --- CHR-12 Pia (Kimia Murni) ---
 export const PIA_CHAPTER_CYCLES: readonly number[] = [1, 5, 9, 13] as const

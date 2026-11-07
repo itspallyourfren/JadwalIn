@@ -11,7 +11,8 @@ import {
   NINDYA_ASSISTANCE_REJECTION_STRESS_PENALTY, NINDYA_ASSISTANCE_UNDERSTANDING_FACTOR, NINDYA_DRAFTING_FATIGUE_STRESS_THRESHOLD,
   NINDYA_PRESTRESSED_BURDEN_TIER1, NINDYA_PRESTRESSED_BURDEN_TIER2, NINDYA_PRESTRESSED_TIER1_PROGRESS_BONUS,
   NINDYA_PRESTRESSED_TIER2_ENERGY_DISCOUNT, NINDYA_PRESTRESSED_TIER2_PROGRESS_BONUS, NINDYA_STUDIO_CYCLES,
-  NINDYA_STUDIO_HANGOVER_ENERGY, NINDYA_STUDIO_HANGOVER_JOY_PENALTY, RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
+  NINDYA_STUDIO_HANGOVER_MAX_ENERGY, NINDYA_STUDIO_HANGOVER_MAX_JOY, NINDYA_STUDIO_HANGOVER_MIN_STRESS,
+  RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
   RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
   RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
   RASHEED_AI_UNDERSTANDING_ACTIVE_MAX, RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX, RASHEED_AI_UNDERSTANDING_IDLE_MIN,
@@ -614,6 +615,123 @@ export const getSudokuHint = (
 
 export const applyDebuggerHint = getSudokuHint
 
+export const generateSudoku4x4 = (
+  rng: () => number,
+  blankCount?: number
+): { puzzle: number[][]; solution: number[][]; blankCount: number } => {
+  const base = [
+    [1, 2, 3, 4],
+    [3, 4, 1, 2],
+    [2, 1, 4, 3],
+    [4, 3, 2, 1],
+  ]
+  const nums = [1, 2, 3, 4]
+  for (let i = nums.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    const temp = nums[i]
+    nums[i] = nums[j]
+    nums[j] = temp
+  }
+  const mapping: Record<number, number> = { 1: nums[0], 2: nums[1], 3: nums[2], 4: nums[3] }
+
+  let solution = base.map((row) => row.map((val) => mapping[val]))
+  if (rng() < 0.5) {
+    const temp = solution[0]
+    solution[0] = solution[1]
+    solution[1] = temp
+  }
+  if (rng() < 0.5) {
+    const temp = solution[2]
+    solution[2] = solution[3]
+    solution[3] = temp
+  }
+  if (rng() < 0.5) {
+    for (let r = 0; r < 4; r++) {
+      const temp = solution[r][0]
+      solution[r][0] = solution[r][1]
+      solution[r][1] = temp
+    }
+  }
+  if (rng() < 0.5) {
+    for (let r = 0; r < 4; r++) {
+      const temp = solution[r][2]
+      solution[r][2] = solution[r][3]
+      solution[r][3] = temp
+    }
+  }
+
+  const puzzle = solution.map((row) => [...row])
+  const targetBlanks = blankCount !== undefined
+    ? Math.max(2, Math.min(12, blankCount))
+    : 4 + Math.floor(rng() * 3) // 4, 5, or 6 blanks
+
+  const cells: [number, number][] = []
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      cells.push([r, c])
+    }
+  }
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    const temp = cells[i]
+    cells[i] = cells[j]
+    cells[j] = temp
+  }
+  for (let i = 0; i < targetBlanks; i++) {
+    puzzle[cells[i][0]][cells[i][1]] = 0
+  }
+
+  return { puzzle, solution, blankCount: targetBlanks }
+}
+
+export const validateSudoku4x4 = (grid: number[][]): boolean => {
+  if (grid.length !== 4) return false
+  for (let r = 0; r < 4; r++) {
+    const row = grid[r]
+    if (row.length !== 4 || new Set(row).size !== 4 || row.some((v) => v < 1 || v > 4)) return false
+  }
+  for (let c = 0; c < 4; c++) {
+    const col = [0, 1, 2, 3].map((r) => grid[r][c])
+    if (new Set(col).size !== 4 || col.some((v) => v < 1 || v > 4)) return false
+  }
+  for (let bR = 0; bR < 2; bR++) {
+    for (let bC = 0; bC < 2; bC++) {
+      const block = [0, 1].flatMap((r) => [0, 1].map((c) => grid[bR * 2 + r][bC * 2 + c]))
+      if (new Set(block).size !== 4 || block.some((v) => v < 1 || v > 4)) return false
+    }
+  }
+  return true
+}
+
+export const getSudoku4x4Hint = (
+  puzzle: number[][],
+  solution: number[][],
+  hintsUsed: number
+): { puzzle: number[][]; hintsUsed: number; success: boolean } => {
+  if (hintsUsed >= RASHEED_SUDOKU_MAX_HINTS) return { puzzle, hintsUsed, success: false }
+  const emptyCoords: [number, number][] = []
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (puzzle[r][c] === 0) emptyCoords.push([r, c])
+    }
+  }
+  if (emptyCoords.length === 0) return { puzzle, hintsUsed, success: false }
+  const [tR, tC] = emptyCoords[0]
+  const nextPuzzle = puzzle.map((r) => [...r])
+  nextPuzzle[tR][tC] = solution[tR][tC]
+  return { puzzle: nextPuzzle, hintsUsed: hintsUsed + 1, success: true }
+}
+
+export const calcRasheedDriftReduction = (driftRisk: number, rng: () => number): number => {
+  const reductionFactor = 0.5 + rng() * 0.5
+  return Math.max(0, Math.round(driftRisk * (1 - reductionFactor)))
+}
+
+export const calcRasheedDriftBurden = (driftRisk: number, isBroken: boolean = false): number => {
+  if (isBroken || driftRisk < 25) return 0
+  return Math.min(4, Math.floor(driftRisk / 25))
+}
+
 // CHR-11 Nindya (Scale Lock, Prestressed Resilience, Lecturer Assistance)
 
 export const NINDYA_SMALL_TASKS: readonly string[] = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'] as const
@@ -665,9 +783,21 @@ export const rollLecturerAssistance = (
 
 export const isStudioCharretteCycle = (cycle: number): boolean => NINDYA_STUDIO_CYCLES.includes(cycle)
 
-export const applyStudioHangoverClamps = (cycle: number, phase: Phase, stats: PlayerStats): PlayerStats =>
-  phase === 'Pagi' && [5, 9, 13].includes(cycle)
-    ? { energy: Math.min(stats.energy, NINDYA_STUDIO_HANGOVER_ENERGY), joy: Math.max(0, stats.joy - NINDYA_STUDIO_HANGOVER_JOY_PENALTY), stress: stats.stress }
+export const applyNindyaStudioClamps = (_stats?: PlayerStats): PlayerStats => ({
+  energy: 10,
+  joy: 1,
+  stress: 9,
+})
+
+export const isNindyaHangoverCycle = (cycle: number): boolean => [5, 9, 13].includes(cycle)
+
+export const applyStudioHangoverClamps = (cycle: number, _phase: Phase, stats: PlayerStats): PlayerStats =>
+  [5, 9, 13].includes(cycle)
+    ? {
+        energy: Math.min(NINDYA_STUDIO_HANGOVER_MAX_ENERGY, stats.energy),
+        joy: Math.min(NINDYA_STUDIO_HANGOVER_MAX_JOY, stats.joy),
+        stress: Math.max(NINDYA_STUDIO_HANGOVER_MIN_STRESS, stats.stress),
+      }
     : stats
 
 export const applyStudioHangover = applyStudioHangoverClamps

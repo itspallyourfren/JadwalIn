@@ -600,6 +600,12 @@ export type SudokuCell = {
   isGiven: boolean
 }
 
+export type Sudoku4x4Board = {
+  grid: number[][]
+  solution: number[][]
+  initialGrid: number[][]
+}
+
 export type Sudoku6x6Board = {
   grid: number[][]
   solution: number[][]

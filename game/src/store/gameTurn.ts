@@ -1,7 +1,7 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
 import { HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
-import type { ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
+import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
 import { resolveCardPlayed } from '../engine/deck'
 import {
@@ -95,6 +95,11 @@ export const applyTechniqueToRun = (
     if (run.isStudioCharrette) {
       res.energyCost = 0
       res.progressGain = Math.round(res.progressGain * 1.4)
+      res.nextJoy = 1
+      res.nextStress = 9
+    } else if ([5, 9, 13].includes(run.cycle) || run.isStudioHangover) {
+      res.nextJoy = Math.min(5, res.nextJoy)
+      res.nextStress = Math.max(5, res.nextStress)
     }
   }
 
@@ -502,7 +507,23 @@ export const applyRestToRun = (
   run: ActiveRunState
 ): { nextRun: ActiveRunState; tookSleepRest: boolean; skipNextPhase: boolean } => {
   if (run.characterId === 'CHR-11' && run.isStudioCharrette) {
-    return { nextRun: run, tookSleepRest: false, skipNextPhase: false }
+    const restLog: ActionLogEntry = {
+      id: `act-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      cycle: run.cycle,
+      phase: run.phase,
+      type: 'REST',
+      title: 'Istirahat Sejenak di Studio',
+      description: 'Nindya mengambil napas sejenak di tengah padatnya studio maket. Tidak ada kartu yang terbuang, fokus tetap terjaga.',
+    }
+    return {
+      nextRun: {
+        ...run,
+        stats: { energy: 10, joy: 1, stress: 9 },
+        actionHistory: [restLog, ...(run.actionHistory ?? [])],
+      },
+      tookSleepRest: false,
+      skipNextPhase: false,
+    }
   }
 
   const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking')
@@ -661,9 +682,17 @@ export const applyRestToRun = (
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
-  const nextRestStats = run.characterId === 'CHR-07' && run.isOverwhelmed
+  let nextRestStats = run.characterId === 'CHR-07' && run.isOverwhelmed
     ? applyOverwhelmedStatClamps({ energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress })
     : { energy: clampStat(run.stats.energy + deltaEnergy), joy: nextJoy, stress: finalRestStress }
+
+  if (run.characterId === 'CHR-11' && ([5, 9, 13].includes(run.cycle) || run.isStudioHangover)) {
+    nextRestStats = {
+      energy: Math.min(5, nextRestStats.energy),
+      joy: Math.min(5, nextRestStats.joy),
+      stress: Math.max(5, nextRestStats.stress),
+    }
+  }
 
   return {
     nextRun: {

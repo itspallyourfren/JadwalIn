@@ -338,7 +338,7 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
   // -------------------------------------------------------------------------
   // 5. Modal Resolution & Dismissal Resilience
   // -------------------------------------------------------------------------
-  it('CRASH-05: resolveSudokuDebug(true) repairs crash, resets drift risk, advances 1 phase, and pops modal', () => {
+  it('CRASH-05: resolveSudokuDebug(true) repairs crash, reduces drift risk 50-100%, advances 2 phases, and pops modal', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun
@@ -359,13 +359,14 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
     const run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.isSudokuDebugOpen).toBe(false)
-    expect(run.aiDriftRisk).toBe(0)
+    // Drift is reduced by 50-100% (75 * 0.5 = 37.5 -> max remaining is 38)
+    expect(run.aiDriftRisk).toBeLessThanOrEqual(38)
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.cycle).toBe(3) // Only advances 1 phase, does NOT skip cycle
-    expect(run.phase).toBe('Sore')
+    expect(run.cycle).toBe(3)
+    expect(run.phase).toBe('Malam') // Advances 2 phases (Siang -> Sore -> Malam)
   })
 
-  it('CRASH-06: resolveSudokuDebug(false) must close SudokuDebugModal when drift < 100% and not catastrophic crash', () => {
+  it('CRASH-06: resolveSudokuDebug(false) cannot dismiss modal in final revision (must solve sudoku)', () => {
     useGameStore.getState().initRun('CHR-10', 42)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun
@@ -384,19 +385,16 @@ describe('EMPIRICAL CHALLENGER: AI Crash Recovery & Docket Interactions', () => 
     expect(run.isSudokuDebugOpen).toBe(true)
     expect(run.modalQueue).toContain('SUDOKU_DEBUG')
 
-    // Now player clicks 'Tutup Sementara' (dismisses modal without solving)
+    // Player attempts to dismiss modal without solving
     useGameStore.getState().resolveSudokuDebug(false)
     run = useGameStore.getState().currentRun!
 
-    // Verify whether isSudokuDebugOpen was reset to false and issue accumulated
-    expect(run.isSudokuDebugOpen).toBe(false)
-    expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(run.activeAiIssues?.length).toBeGreaterThan(0)
+    // In final revision: cannot close or dismiss, must resolve sudoku
+    expect(run.isSudokuDebugOpen).toBe(true)
+    expect(run.modalQueue).toContain('SUDOKU_DEBUG')
 
-    // In GameplayModals.tsx:
-    // isOpen={Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))}
     const isModalOpenInUI = Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))
-    expect(isModalOpenInUI).toBe(false)
+    expect(isModalOpenInUI).toBe(true)
   })
 
   it('CRASH-06B: resolveSudokuDebug(false) cannot dismiss modal when isAiCatastrophicCrash is true or drift >= 100%', () => {

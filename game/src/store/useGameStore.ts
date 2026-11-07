@@ -8,7 +8,7 @@ import type {
 } from '../data/types'
 import { drawHand, rerollHand } from '../engine/deck'
 import { calcSemesterRemainingBabak, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
-import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect } from '../engine/expertMechanics'
+import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect, applyNindyaStudioClamps } from '../engine/expertMechanics'
 import { getTechniqueData } from '../engine/technique'
 import { createRng } from '../engine/rng'
 import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
@@ -111,6 +111,35 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       drawPhaseHand: () => {
         const run = get().currentRun
         if (!run) return
+
+        // Nindya CHR-11 Studio Charrette:
+        if (run.characterId === 'CHR-11' && run.isStudioCharrette) {
+          if (run.phase !== 'Pagi') {
+            // Babak Siang, Sore, Malam: TIDAK draw kartu baru, pertahankan 5 kartu terpilih!
+            return
+          }
+          // Pagi: Draw 5 kartu unik dari deck
+          const rng = createRng(run.seed + run.cycle * 100 + 42)
+          const uniqueDeck = Array.from(new Set(run.deck || []))
+          const shuffled = [...uniqueDeck]
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1))
+            const temp = shuffled[i]
+            shuffled[i] = shuffled[j]
+            shuffled[j] = temp
+          }
+          const studioHand = shuffled.slice(0, 5)
+          set({
+            currentRun: {
+              ...run,
+              hand: studioHand,
+              rerollsLeft: 0,
+              stats: applyNindyaStudioClamps(run.stats),
+            },
+          })
+          return
+        }
+
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
@@ -410,7 +439,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       executeQuickRest: () => {
         const run = get().currentRun
-        if (!run || run.isStudioCharrette || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
+        if (!run || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
         set({ currentRun: nextRun })
         get().advancePhase(tookSleepRest, skipNextPhase, true)
@@ -423,7 +452,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       rerollHandAction: () => {
         const run = get().currentRun
-        if (!run || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
+        if (!run || run.isStudioCharrette || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
 
@@ -694,6 +723,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               courtVariant: expTurn.courtVariant ?? run.courtVariant,
               courtCards: expTurn.courtCards ?? run.courtCards,
               isLeChatelierExtinguished: expTurn.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
+              isAiCalibratedPhase: false,
               pendingTaskArrival: run.pendingTaskArrival, pendingEventId: rolledEvent ?? run.pendingEventId,
             },
           })

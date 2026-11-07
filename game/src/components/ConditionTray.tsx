@@ -709,21 +709,22 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       },
     });
 
+    const extraBurden = (!isCrash && driftRiskPct >= 25) ? Math.floor(driftRiskPct / 25) : 0;
     items.push({
       key: 'rasheed_ai_copilot',
       name: 'AI Co-Pilot',
       turns: driftRiskPct,
       meta: {
         title: isCrash
-          ? 'AI Co-Pilot (CATASTROPHIC CRASH)'
+          ? 'AI Co-Pilot (RUSAK / ERROR)'
           : hasAiTask
-          ? `AI Co-Pilot Aktif (${driftRiskPct}% Drift)`
+          ? `AI Co-Pilot Aktif (${driftRiskPct}% Drift${extraBurden > 0 ? ` · +${extraBurden} Beban` : ''})`
           : 'AI Co-Pilot (Standby)',
         desc: isCrash
-          ? 'Model AI mengalami crash fatal (halusinasi ekstrim). Buka terminal Sudoku Debugging untuk memperbaiki bobot model.'
+          ? 'Sistem AI mengalami kerusakan logika! Buka terminal Sudoku 4x4 untuk mereparasi bobot model (memakan 2 babak belajar di lab).'
           : hasAiTask
-          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Risiko degradasi model: ${driftRiskPct}%. Jika mencapai 100%, sistem PASTI Catastrophic Crash!`
-          : 'Slot 2 kosong. Pasang tugas bertanda [AI] ke Slot Co-Pilot AI agar dikerjakan otomatis tiap babak.',
+          ? `Tugas di Slot 2 dikerjakan otomatis oleh AI (+8~15 Progres/babak). Peluang error: ${driftRiskPct}%. Setiap 25% drift menyumbang +1 Beban Mental (${extraBurden > 0 ? `saat ini +${extraBurden}` : 'belum ada'}).`
+          : 'Slot 2 kosong. Pasang tugas berlabel [AI] ke Slot Co-Pilot agar dikerjakan otomatis tiap babak.',
         type: isCrash ? ('DEBUFF' as const) : ('BUFF' as const),
         icon: Bot,
         colorClass: isCrash
@@ -833,8 +834,8 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         name: 'Studio Charrette',
         turns: 0,
         meta: {
-          title: 'Studio Charrette (Sprint 48 Jam)',
-          desc: 'Suasana studio arsitektur membara! Meja berubah menjadi Studio Charrette. Progres dan pemahaman berlipat ganda, namun waspada kelelahan Studio Hangover di hari berikutnya.',
+          title: 'Studio Charrette (Fokus Immortal)',
+          desc: 'Studio maket arsitektur berlangsung: Energi tidak berkurang (biaya 0), Joy terkunci di 1, dan Stres terkunci di 9. Hanya 5 kartu terpilih yang bisa dimainkan hari ini.',
           type: 'SPECIAL' as const,
           icon: Sparkles,
           colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
@@ -848,8 +849,8 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         name: 'Studio Hangover',
         turns: 0,
         meta: {
-          title: 'Studio Hangover (Kelelahan Sprint)',
-          desc: 'Efek samping begadang maraton di studio: Regenerasi energi berkurang dan stres meningkat.',
+          title: 'Studio Hangover (1 Siklus Penuh)',
+          desc: 'Efek samping begadang maraton di studio: Energi maksimal dibatasi 5, Joy maksimal dibatasi 5, dan Stres minimal 5 sepanjang hari.',
           type: 'DEBUFF' as const,
           icon: Flame,
           colorClass: 'text-stone-800 border-stone-400 bg-stone-200',

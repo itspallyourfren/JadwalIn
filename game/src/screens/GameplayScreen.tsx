@@ -68,7 +68,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   });
 
   const selectedTaskId = run?.selectedTaskId ?? null;
-  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions, run.pinnedTaskIds) : 0;
+  const rasheedExtraBurden = Boolean(run && run.characterId === 'CHR-10' && !run.isAiCatastrophicCrash)
+    ? Math.floor((run?.aiDriftRisk ?? 0) / 25)
+    : 0;
+  const mentalBurden = run ? calcMentalBurden(run.activeTasks, run.activeConditions, run.pinnedTaskIds, run.characterId === 'CHR-10' ? run.aiSlotTaskId : null, rasheedExtraBurden) : 0;
   const minActiveTaskRemaining = run
     ? run.activeTasks.filter((t) => t.status === 'ACTIVE').reduce((min, t) => Math.min(min, getTaskEffectiveRemainingBabak(t, run.cycle, run.phase)), Infinity)
     : Infinity;
@@ -584,7 +587,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               rerollsLeft={isCourtActive ? 0 : run.rerollsLeft} isTutorialMode={isTutorialMode}
               selectedCard={selectedCard} selectedCardId={selectedCardId} isRestSelected={isRestSelected}
               isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
-              hasPlayableCard={hasPlayableCard} isRestDisabled={Boolean(run.isStudioCharrette) || isCourtActive}
+              hasPlayableCard={hasPlayableCard} isRestDisabled={isCourtActive}
               onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
             />
           </div>

@@ -342,7 +342,7 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
     expect(task.progress).toBe(15)
   })
 
-  it('4.3: resolveSudokuDebug(true) repairs crash, resets drift to 0, pops modal, clears active issues, and advances 1 phase', () => {
+  it('4.3: resolveSudokuDebug(true) repairs crash, reduces drift by 50-100%, pops modal, and advances 2 phases', () => {
     useGameStore.getState().initRun('CHR-10', 403)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -351,7 +351,6 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
         phase: 'Pagi',
         isAiCatastrophicCrash: true,
         aiDriftRisk: 35,
-        activeAiIssues: ['HALLUCINATION', 'LOW_PERFORM'],
         modalQueue: ['SUDOKU_DEBUG'],
       } : null,
     }))
@@ -359,11 +358,10 @@ describe('Empirical Challenger — CHR-10 Rasheed AI Slot & Sudoku Crash', () =>
     useGameStore.getState().resolveSudokuDebug(true)
     const run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
-    expect(run.aiDriftRisk).toBe(0)
-    expect(run.activeAiIssues).toEqual([])
+    expect(run.aiDriftRisk).toBeLessThanOrEqual(18) // 35 reduced by 50%-100% -> <= 18
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
     expect(run.cycle).toBe(5)
-    expect(run.phase).toBe('Siang')
+    expect(run.phase).toBe('Sore') // Skips 2 babak: Pagi + Siang -> Sore
   })
 })
 
@@ -446,7 +444,9 @@ describe('Empirical Challenger — CHR-11 Nindya Scale Lock & Lecturer Assistanc
     expect(nextRun.cycle).toBe(5)
     expect(nextRun.isStudioHangover).toBe(true)
     expect(nextRun.isStudioCharrette).toBe(false)
-    expect(nextRun.stats.energy).toBeLessThanOrEqual(2)
+    expect(nextRun.stats.energy).toBeLessThanOrEqual(5)
+    expect(nextRun.stats.joy).toBeLessThanOrEqual(5)
+    expect(nextRun.stats.stress).toBeGreaterThanOrEqual(5)
   })
 
   it('5.4 [CHALLENGE]: scaleLockActive behavior when all 4 small tasks are completed via turnInTask', () => {

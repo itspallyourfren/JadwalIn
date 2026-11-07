@@ -589,7 +589,7 @@ describe('CHR-11 Nindya Mechanics', () => {
     expect(isStudioCharretteCycle(5)).toBe(false)
 
     const hangover = applyStudioHangoverClamps(5, 'Pagi', { energy: 8, joy: 4, stress: 3 })
-    expect(hangover).toEqual({ energy: 2, joy: 2, stress: 3 })
+    expect(hangover).toEqual({ energy: 5, joy: 4, stress: 5 })
   })
 })
 

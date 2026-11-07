@@ -14,7 +14,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { CampusBulletinWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
+import { CampusBulletinButton, CampusBulletinModal, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -186,6 +186,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showTeaserModal, setShowTeaserModal] = useState(false);
+  const [showBulletinModal, setShowBulletinModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
 
   useEffect(() => {
@@ -457,10 +458,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 1.5: Papan Mading Kampus - Warta Pembaruan, Mobile & Teaser (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto">
-        <CampusBulletinWidget
-          onOpenModal={() => setShowTeaserModal(true)}
-          isModalOpen={showTeaserModal}
-        />
+        <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -687,6 +685,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
       <TeaserVideoModal isOpen={showTeaserModal} onClose={() => setShowTeaserModal(false)} />
+      <CampusBulletinModal
+        isOpen={showBulletinModal}
+        onClose={() => setShowBulletinModal(false)}
+        onOpenTeaserVideo={() => setShowTeaserModal(true)}
+      />
 
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (

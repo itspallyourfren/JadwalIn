@@ -155,6 +155,11 @@ export function App() {
         const img = new Image()
         img.src = src
       }
+      // Eagerly pre-import lazy screens during idle so screen transitions have zero blank flash
+      import('./screens/CharacterSelectScreen')
+      import('./screens/CharacterBriefingScreen')
+      import('./screens/GameplayScreen')
+      import('./screens/EndingScreen')
     }
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prefetch)
@@ -264,7 +269,7 @@ export function App() {
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
         <Suspense fallback={null}>
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             {screenKey === 'char_select' && (
             <motion.div
               key="char_select"

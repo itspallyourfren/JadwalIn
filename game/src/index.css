@@ -386,11 +386,4 @@ html, body {
   }
 }
 
-/* Ensure mobile text scaling remains legible in landscape */
-@media screen and (max-height: 540px) {
-  html {
-    font-size: clamp(13px, 1.8vh, 16px);
-  }
-}
-
 

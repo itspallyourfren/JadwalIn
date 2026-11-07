@@ -46,9 +46,18 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     return evaluateViewport(width, height);
   });
 
+  const prevDimensionsRef = React.useRef<{ width: number; height: number }>({ width: 0, height: 0 });
+
   useEffect(() => {
     const handleResize = () => {
       const { width, height } = getVisibleDimensions();
+      if (
+        Math.abs(width - prevDimensionsRef.current.width) <= 1 &&
+        Math.abs(height - prevDimensionsRef.current.height) <= 1
+      ) {
+        return;
+      }
+      prevDimensionsRef.current = { width, height };
       setViewport(evaluateViewport(width, height));
     };
 
@@ -57,35 +66,43 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     window.addEventListener('orientationchange', handleResize);
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleResize);
-      window.visualViewport.addEventListener('scroll', handleResize);
     }
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
       if (window.visualViewport) {
         window.visualViewport.removeEventListener('resize', handleResize);
-        window.visualViewport.removeEventListener('scroll', handleResize);
       }
     };
   }, []);
 
-  // Captured scroll enforcement: reset any scrollLeft/scrollTop on any element instantly
+  // Captured scroll enforcement: reset any scrollLeft/scrollTop on any element instantly without flickering
   useEffect(() => {
+    let ticking = false;
     const forceZeroScroll = () => {
-      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
-      if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
-      if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
-      if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
-      if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
-      if (containerRef.current && containerRef.current.scrollLeft !== 0) containerRef.current.scrollLeft = 0;
-      if (containerRef.current && containerRef.current.scrollTop !== 0) containerRef.current.scrollTop = 0;
-      if (wrapperRef.current && wrapperRef.current.scrollLeft !== 0) wrapperRef.current.scrollLeft = 0;
-      if (wrapperRef.current && wrapperRef.current.scrollTop !== 0) wrapperRef.current.scrollTop = 0;
-      const stage = document.getElementById('game-stage');
-      if (stage && (stage.scrollLeft !== 0 || stage.scrollTop !== 0)) {
-        stage.scrollLeft = 0;
-        stage.scrollTop = 0;
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
+        if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
+        if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
+        if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
+        if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+        if (containerRef.current && (containerRef.current.scrollLeft !== 0 || containerRef.current.scrollTop !== 0)) {
+          containerRef.current.scrollLeft = 0;
+          containerRef.current.scrollTop = 0;
+        }
+        if (wrapperRef.current && (wrapperRef.current.scrollLeft !== 0 || wrapperRef.current.scrollTop !== 0)) {
+          wrapperRef.current.scrollLeft = 0;
+          wrapperRef.current.scrollTop = 0;
+        }
+        const stage = document.getElementById('game-stage');
+        if (stage && (stage.scrollLeft !== 0 || stage.scrollTop !== 0)) {
+          stage.scrollLeft = 0;
+          stage.scrollTop = 0;
+        }
+      });
     };
 
     window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: true });
@@ -247,14 +264,13 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           style={{
             width: `${viewport.stageWidth}px`,
             height: `${viewport.stageHeight}px`,
-            transform: `scale(${viewport.scale}) translateZ(0)`,
+            transform: `scale(${viewport.scale})`,
             transformOrigin: 'top left',
-            willChange: 'transform',
             position: 'absolute',
             top: 0,
             left: 0,
           }}
-          className="overflow-hidden bg-[#140A06] shadow-2xl select-none transform-gpu"
+          className="overflow-hidden bg-[#140A06] shadow-2xl select-none"
         >
           {children}
         </div>

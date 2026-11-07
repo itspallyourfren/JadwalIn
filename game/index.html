@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/assets/logo/logo_jadwalin.webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Jadwal-In! — Roguelike RPG Mahasiswa</title>
 
     <!-- Primary Meta Tags -->
@@ -33,8 +35,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Preload Critical LCP Assets for Instant Visual Render -->
+    <link rel="preload" as="image" href="/assets/bg/bg_main_menu.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/char/mascot_anna.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/logo/logo_jadwalin.webp" type="image/webp">
   </head>
-  <body class="bg-[#0b1120] text-slate-100 overflow-hidden select-none m-0 p-0 w-screen h-screen">
+  <body class="bg-[#0b1120] text-slate-100 overflow-hidden select-none m-0 p-0 w-full h-full">
     <div id="root" class="w-full h-full flex items-center justify-center"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

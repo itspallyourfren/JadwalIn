@@ -286,6 +286,18 @@ class SoundManager {
     }
   }
 
+  pauseAmbience() {
+    if (this.ambienceAudio) {
+      this.ambienceAudio.pause()
+    }
+  }
+
+  suspendAudioContext() {
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {})
+    }
+  }
+
   resumeBgm() {
     if (this.bgmAudio && this.bgmAudio.volume > 0) {
       this.bgmAudio.play().catch(() => {})
@@ -370,6 +382,21 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ screen = 'menu' }) => 
 
   useEffect(() => {
     syncAudio()
+  }, [screen, masterVolume, bgmVolume, sfxVolume, isMuted, ambiencePreset, isFocusDucking])
+
+  // Battery & Thermal Saver: Automatically pause audio processing when the phone is locked or tab is hidden
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.hidden) {
+        soundManager.pauseBgm()
+        soundManager.pauseAmbience()
+        soundManager.suspendAudioContext()
+      } else {
+        syncAudio()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => document.removeEventListener('visibilitychange', handleVisibility)
   }, [screen, masterVolume, bgmVolume, sfxVolume, isMuted, ambiencePreset, isFocusDucking])
 
   return null

@@ -83,7 +83,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[1240px] max-w-[96vw] select-none"
+        className="w-[1240px] max-w-[95%] select-none"
       >
         <div className="w-full rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 flex flex-col gap-5 shadow-2xl">
           {/* Header */}

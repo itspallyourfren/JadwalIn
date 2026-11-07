@@ -1,18 +1,34 @@
-import { Component, ErrorInfo, ReactNode, useEffect, useState } from 'react'
+import { Component, ErrorInfo, ReactNode, Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence, motion, type Variants } from 'framer-motion'
 import { AudioPlayer } from './components/AudioPlayer'
 import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
 import type { CharacterId } from './data/types'
-import { CharacterBriefingScreen } from './screens/CharacterBriefingScreen'
-import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
-import { EndingScreen } from './screens/EndingScreen'
-import { GameplayScreen } from './screens/GameplayScreen'
 import { MainMenuScreen } from './screens/MainMenuScreen'
-import { GameplayPrototypeScreen } from './prototype/GameplayPrototypeScreen'
-import { StoryPrototypeScreen } from './prototype/StoryPrototypeScreen'
-import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { useGameStore } from './store/useGameStore'
+
+// Lazy-loaded secondary screens & heavy components for faster initial load on mobile
+const CharacterSelectScreen = lazy(() =>
+  import('./screens/CharacterSelectScreen').then((m) => ({ default: m.CharacterSelectScreen }))
+)
+const CharacterBriefingScreen = lazy(() =>
+  import('./screens/CharacterBriefingScreen').then((m) => ({ default: m.CharacterBriefingScreen }))
+)
+const GameplayScreen = lazy(() =>
+  import('./screens/GameplayScreen').then((m) => ({ default: m.GameplayScreen }))
+)
+const EndingScreen = lazy(() =>
+  import('./screens/EndingScreen').then((m) => ({ default: m.EndingScreen }))
+)
+const StoryDialoguePlayer = lazy(() =>
+  import('./components/StoryDialoguePlayer').then((m) => ({ default: m.StoryDialoguePlayer }))
+)
+const GameplayPrototypeScreen = lazy(() =>
+  import('./prototype/GameplayPrototypeScreen').then((m) => ({ default: m.GameplayPrototypeScreen }))
+)
+const StoryPrototypeScreen = lazy(() =>
+  import('./prototype/StoryPrototypeScreen').then((m) => ({ default: m.StoryPrototypeScreen }))
+)
 
 const screenTransitionVariants: Variants = {
   initial: { opacity: 0 },
@@ -139,6 +155,11 @@ export function App() {
         const img = new Image()
         img.src = src
       }
+      // Eagerly pre-import lazy screens during idle so screen transitions have zero blank flash
+      import('./screens/CharacterSelectScreen')
+      import('./screens/CharacterBriefingScreen')
+      import('./screens/GameplayScreen')
+      import('./screens/EndingScreen')
     }
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prefetch)
@@ -247,8 +268,9 @@ export function App() {
       </AnimatePresence>
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
-        <AnimatePresence>
-          {screenKey === 'char_select' && (
+        <Suspense fallback={null}>
+          <AnimatePresence mode="wait">
+            {screenKey === 'char_select' && (
             <motion.div
               key="char_select"
               variants={screenTransitionVariants}
@@ -387,7 +409,8 @@ export function App() {
             </motion.div>
           )}
         </AnimatePresence>
-      </ErrorBoundary>
+      </Suspense>
+    </ErrorBoundary>
     </StageContainer>
   )
 }

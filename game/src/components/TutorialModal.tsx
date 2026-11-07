@@ -31,7 +31,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.2 }}
-          className="w-[1200px] max-w-[96vw] max-h-[900px]"
+          className="w-[1200px] max-w-[95%] max-h-[900px]"
         >
           <GlassPanel
             shape="cutBoth"

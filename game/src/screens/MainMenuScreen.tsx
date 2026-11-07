@@ -1,8 +1,9 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, Maximize, Minimize } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
+import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
@@ -13,7 +14,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { TeaserVideoWidget, TeaserVideoModal } from '../components/TeaserVideoWidget';
+import { CampusBulletinButton, CampusBulletinModal, TeaserVideoModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -185,6 +186,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showTeaserModal, setShowTeaserModal] = useState(false);
+  const [showBulletinModal, setShowBulletinModal] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+
+  useEffect(() => {
+    return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
 
   // State Interaktivitas Maskot Anna
   const [dialogueIndex, setDialogueIndex] = useState(0);
@@ -225,11 +232,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {
-    // Preload variasi sprite Anna ke cache browser
-    Object.values(ANNA_SPRITES).forEach((src) => {
-      if (src) { const img = new Image(); img.src = src; }
-    });
-
     const hour = new Date().getHours();
     let initialGreeting: { text: string; pose: AnnaPose } | null = null;
 
@@ -249,6 +251,32 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         pose: 'semangat',
       };
     }
+
+    const initialPose: AnnaPose = initialGreeting?.pose || 'default';
+    // Preload HANYA sprite pose awal untuk menghemat kuota sinyal HP saat pertama kali buka
+    if (ANNA_SPRITES[initialPose]) {
+      const img = new Image();
+      img.src = ANNA_SPRITES[initialPose];
+    }
+
+    // Pose sekunder dimuat bertahap (idle loading) saat browser santai
+    const idleLoader = typeof window !== 'undefined' && 'requestIdleCallback' in window
+      ? (window as unknown as { requestIdleCallback: (cb: () => void) => number }).requestIdleCallback
+      : (cb: () => void) => setTimeout(cb, 4000);
+
+    idleLoader(() => {
+      const secondarySprites = Object.values(ANNA_SPRITES).filter((s) => s !== ANNA_SPRITES[initialPose]);
+      let delay = 0;
+      secondarySprites.forEach((src) => {
+        if (src) {
+          setTimeout(() => {
+            const img = new Image();
+            img.src = src;
+          }, delay);
+          delay += 1200; // bertahap 1.2 detik per sprite agar tidak mencekik sinyal HP
+        }
+      });
+    });
 
     if (initialGreeting) {
       setCustomDialogue({ text: initialGreeting.text, pose: initialGreeting.pose });
@@ -377,6 +405,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <img
               src={mascotImageSrc}
               alt="Duta Kampus Anna"
+              decoding="async"
               className="h-full object-contain pointer-events-none select-none"
             />
           </motion.div>
@@ -427,12 +456,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* LAYER 1.5: Cuplikan Mading Kampus - Teaser 6 Karakter Baru (Kiri Atas) */}
+      {/* LAYER 1.5: Papan Mading Kampus - Warta Pembaruan, Mobile & Teaser (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto">
-        <TeaserVideoWidget
-          onOpenModal={() => setShowTeaserModal(true)}
-          isModalOpen={showTeaserModal}
-        />
+        <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -443,6 +469,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             <img
               src="/assets/logo/logo_jadwalin.webp"
               alt="Jadwal-In! Logo"
+              decoding="async"
               className="w-[740px] max-w-full drop-shadow-[0_12px_28px_rgba(26,15,10,0.7)] object-contain"
             />
           </div>
@@ -591,6 +618,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
+      {/* Pojok Bawah Kiri: Tombol Layar Penuh (Fullscreen) */}
+      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={async () => {
+            soundManager.playSfx('click');
+            await toggleFullscreen();
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
+        >
+          {isFullscreen ? (
+            <Minimize size={16} className="text-[#B45309]" />
+          ) : (
+            <Maximize size={16} className="text-[#B45309]" />
+          )}
+          <span>Layar Penuh:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
+          </span>
+        </button>
+      </div>
+
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}
       <div className="absolute right-12 bottom-6 z-30 pointer-events-auto group">
         <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
@@ -634,11 +685,16 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
       <TeaserVideoModal isOpen={showTeaserModal} onClose={() => setShowTeaserModal(false)} />
+      <CampusBulletinModal
+        isOpen={showBulletinModal}
+        onClose={() => setShowBulletinModal(false)}
+        onOpenTeaserVideo={() => setShowTeaserModal(true)}
+      />
 
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (
         <ModalBackdrop zIndex="z-[120]" onClose={() => setShowResetConfirm(false)}>
-          <div className="w-[480px] max-w-[90vw] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
+          <div className="w-[480px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
             <h4 className="text-xl font-black text-[#3D2614] mb-2">Mulai Semester Baru?</h4>
             <p className="text-xs text-[#5C3D24] mb-6">
               Sesi permainan aktif saat ini akan dihapus dan tidak dapat dipulihkan. Apakah kamu yakin ingin mengulang dari awal?

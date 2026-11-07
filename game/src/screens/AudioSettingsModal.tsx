@@ -1,12 +1,13 @@
 // src/screens/AudioSettingsModal.tsx - PG-09 Audio Settings Modal with GlassPanel
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { X, RotateCcw, Settings } from 'lucide-react';
+import { X, RotateCcw, Settings, Maximize, Minimize } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import type { AmbiencePreset } from '../data/types';
+import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener, isFullscreenSupported } from '../engine/fullscreen';
 import { useSettingsStore } from '../store/useSettingsStore';
 
 interface AudioSettingsModalProps {
@@ -39,6 +40,12 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     resetToDefaults,
   } = useSettingsStore();
 
+  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+
+  useEffect(() => {
+    return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
+
   const handleSliderChange = (setter: (v: number) => void, val: number) => {
     setter(val);
     soundManager.playVolumeFeedback();
@@ -51,7 +58,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[780px] max-w-[95vw]"
+        className="w-[780px] max-w-[95%]"
       >
         <GlassPanel
           shape="cutBoth"
@@ -191,6 +198,45 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               }`}
             >
               {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+            </button>
+          </div>
+
+          {/* Opsi Tampilan & Layar Penuh (Fullscreen) */}
+          <div className="p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 flex items-center justify-between shadow-xs">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
+                  TAMPILAN & LAYAR PENUH (FULLSCREEN)
+                </span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                  {isFullscreen ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </div>
+              <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] block mt-0.5">
+                {isFullscreen
+                  ? 'Layar penuh sedang aktif. Browser chrome dan address bar disembunyikan.'
+                  : 'Aktifkan untuk menyembunyikan bilah peramban dan memaksimalkan ruang meja belajar.'}
+              </span>
+              {!isFullscreenSupported() && (
+                <span className="text-[10px] font-bold text-amber-800 block mt-1 italic">
+                  * Catatan iOS Safari (iPhone): Tambahkan web ke Home Screen ('Add to Home Screen') untuk mode layar penuh tanpa navigasi Safari.
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                soundManager.playCue(isFullscreen ? 'toggle-off' : 'toggle-on');
+                await toggleFullscreen();
+              }}
+              className={`px-3.5 py-2 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center gap-1.5 shrink-0 ml-3 ${
+                isFullscreen
+                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                  : 'bg-[var(--color-coffee-roast)] text-[#FAF6EE] border-[var(--color-coffee-umber)]'
+              }`}
+            >
+              {isFullscreen ? <Minimize size={14} /> : <Maximize size={14} />}
+              <span>{isFullscreen ? 'Keluar Fullscreen' : 'Masuk Fullscreen'}</span>
             </button>
           </div>
 

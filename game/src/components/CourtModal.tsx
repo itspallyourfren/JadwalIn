@@ -119,7 +119,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="w-[1080px] max-w-[96vw] rounded-2xl bg-[#1C130E] border-4 border-[#8C6D53] p-7 text-[#FAF6EE] select-none shadow-2xl relative overflow-hidden flex flex-col gap-5"
+        className="w-[1080px] max-w-[95%] rounded-2xl bg-[#1C130E] border-4 border-[#8C6D53] p-7 text-[#FAF6EE] select-none shadow-2xl relative overflow-hidden flex flex-col gap-5"
       >
         {/* Top Header Seal Bar */}
         <div className="flex items-center justify-between border-b border-[#8C6D53]/40 pb-4">

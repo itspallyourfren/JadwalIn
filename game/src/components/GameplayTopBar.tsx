@@ -170,7 +170,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
       {showCharModal && (
         <div className="pointer-events-auto">
           <ModalBackdrop zIndex="z-50" onClose={() => setShowCharModal(false)}>
-            <div id="tutorial-char-modal-card" className="w-[720px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 space-y-5 select-none text-left">
+            <div id="tutorial-char-modal-card" className="w-[720px] max-w-[95%] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-8 space-y-5 select-none text-left">
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-4">
                 <div className="flex items-center gap-3.5">
                   <img

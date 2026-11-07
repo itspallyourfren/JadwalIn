@@ -48,7 +48,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.2 }}
-        className="w-[820px] max-w-[95vw] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 flex flex-col gap-5 select-none"
+        className="w-[820px] max-w-[95%] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 flex flex-col gap-5 select-none"
       >
         {/* Header Foto Kelas Sinematik Rounded */}
         <div className="relative h-56 w-full rounded-xl overflow-hidden border border-[var(--color-coffee-roast)]/30">

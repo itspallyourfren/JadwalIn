@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw, Lock, Unlock } from 'lucide-react';
+import { ArrowLeft, Play, Sparkles, Check, ShieldAlert, Award, KeyRound, X, RotateCcw, Lock, Unlock, Maximize, Minimize } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
@@ -8,6 +8,7 @@ import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
 import { decodeRun1BackupCode, getLockedCharacterForGroup, parseTrainingActivationCode, RECOMMENDED_GROUP_CHARACTERS, validateTrainingActivationCode } from '../engine/trainingCode';
+import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { useGameStore } from '../store/useGameStore';
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
@@ -47,6 +48,11 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const [showFacilitatorModal, setShowFacilitatorModal] = useState(false);
   const [restoreInput, setRestoreInput] = useState('');
   const [restoreError, setRestoreError] = useState('');
+  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+
+  useEffect(() => {
+    return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
 
   // 5-second hold state for facilitator emergency unlock
   const [holdProgress, setHoldProgress] = useState(0);
@@ -153,12 +159,33 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     setShowInitialConfirmModal(true);
   };
 
+  const prewarmCharacterAssets = (charId: CharacterId) => {
+    try {
+      const asset = getCharacterAsset(charId);
+      const urls = [asset.bg, asset.splash, asset.sprite].filter(Boolean);
+      if (typeof navigator !== 'undefined' && navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'PREWARM_ASSETS',
+          urls,
+        });
+      } else {
+        urls.forEach((src) => {
+          const img = new Image();
+          img.src = src;
+        });
+      }
+    } catch {
+      // ignore
+    }
+  };
+
   const handleExecuteLockAndStart = () => {
     if (activeSession && !isAdminSession) {
       lockGroupCharacter(activeSession.groupCode, current.id);
     }
     soundManager.playSfx('success');
     setShowConfirmLockModal(false);
+    prewarmCharacterAssets(current.id);
     onProceedToBriefing(current.id);
   };
 
@@ -172,7 +199,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
     restoreRun1Backup({ ...decoded, groupCode: targetGroup });
     soundManager.playSfx('success');
     setShowRestoreModal(false);
-    onProceedToBriefing(decoded.characterId ?? current.id);
+    const chosenId = (decoded.characterId as CharacterId) ?? current.id;
+    prewarmCharacterAssets(chosenId);
+    onProceedToBriefing(chosenId);
   };
 
   // Facilitator 5s hold timer handlers
@@ -217,7 +246,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const lockedCharName = lockedCharId ? characters.find((c) => c.id === lockedCharId)?.name ?? lockedCharId : null;
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between px-12 py-8 bg-[var(--color-paper-cream)] overflow-hidden select-none">
+    <div className="relative w-full h-full flex flex-col justify-between px-10 pt-5 pb-4 bg-[var(--color-paper-cream)] overflow-hidden select-none">
       <div className="absolute inset-0 pointer-events-none">
         <CrystalBackdrop src={currentAsset.bg} />
       </div>
@@ -246,97 +275,117 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
           </div>
         </div>
 
-        {/* Training Session Activation Box */}
-        <div className="relative">
-          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
-          <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
-            <div className="flex items-center gap-1.5 text-[#5C3D28]">
-              <KeyRound size={15} />
-              <span className="text-[11px] font-black tracking-wider uppercase">KODE SESI:</span>
-            </div>
-            <input
-              type="text"
-              value={codeInput}
-              onChange={(e) => handleCodeChange(e.target.value)}
-              disabled={Boolean(lockedCharId)}
-              maxLength={12}
-              placeholder="JI-01-1"
-              className="w-28 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center disabled:opacity-75"
-            />
-            {isOutOfRange && (
-              <span className="px-2 py-1 rounded-lg text-[10px] font-black text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA]">
-                Batas: 01 s.d. 12
-              </span>
-            )}
-            {activeSession && (
-              <div className="flex items-center gap-2">
-                <div
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 ${
-                    lockedCharId ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]' : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
-                  }`}
-                >
-                  {lockedCharId ? <Lock size={12} className="shrink-0" /> : <Check size={12} className="shrink-0" />}
-                  <span>
-                    {isAdminSession ? 'ADMIN PELATIHAN' : `KEL. ${activeSession.groupCode}`} &middot; RUN #{activeSession.runNumber}
-                    {lockedCharId ? ` (${lockedCharName})` : ''}
-                  </span>
-                </div>
-
-                {lockedCharId ? (
-                  <button
-                    type="button"
-                    onMouseDown={startHoldTimer}
-                    onMouseUp={cancelHoldTimer}
-                    onMouseLeave={cancelHoldTimer}
-                    onTouchStart={startHoldTimer}
-                    onTouchEnd={cancelHoldTimer}
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setShowFacilitatorModal(true);
-                    }}
-                    title="Klik untuk dialog atau tahan 5 detik untuk membuka langsung"
-                    className="relative overflow-hidden px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer select-none bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] border-[#FECACA] transition-colors"
-                  >
-                    {holdProgress > 0 && (
-                      <div
-                        className="absolute inset-y-0 left-0 bg-[#EF4444] opacity-35 transition-all duration-75 pointer-events-none"
-                        style={{ width: `${holdProgress}%` }}
-                      />
-                    )}
-                    <Unlock size={12} className="relative z-10 shrink-0 text-[#B91C1C]" />
-                    <span className="relative z-10">
-                      {holdProgress > 0 ? `TAHAN... ${Math.round(holdProgress)}%` : 'LEPAS KUNCI'}
-                    </span>
-                  </button>
-                ) : isAdminSession ? null : (
-                  <button
-                    type="button"
-                    onClick={handleLockCurrentCharacter}
-                    title={`Kunci pilihan karakter untuk Kelompok ${activeSession.groupCode}`}
-                    className="px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#166534] border-[#86EFAC] transition-colors flat-sheen"
-                  >
-                    <Lock size={12} className="shrink-0 text-[#166534]" />
-                    <span>KUNCI KE {current.name.toUpperCase()}</span>
-                  </button>
-                )}
-
-                {activeSession.runNumber === 2 && !isAdminSession && !hasRun1Baseline && (
-                  <button
-                    type="button"
-                    onClick={() => { soundManager.playSfx('click'); setRestoreError(''); setShowRestoreModal(true); }}
-                    className="px-2.5 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider cursor-pointer hover:bg-[#5C3D28]"
-                  >
-                    Pulihkan Run 1
-                  </button>
-                )}
+        {/* Right Header Cluster: Training Session Activation Box + Fullscreen Toggle */}
+        <div className="flex items-center gap-3">
+          {/* Training Session Activation Box */}
+          <div className="relative">
+            <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10" />
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs">
+              <div className="flex items-center gap-1.5 text-[#5C3D28]">
+                <KeyRound size={15} />
+                <span className="text-[11px] font-black tracking-wider uppercase">KODE SESI:</span>
               </div>
-            )}
+              <input
+                type="text"
+                value={codeInput}
+                onChange={(e) => handleCodeChange(e.target.value)}
+                disabled={Boolean(lockedCharId)}
+                maxLength={12}
+                placeholder="JI-01-1"
+                className="w-28 px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#CBB59D] text-xs font-black text-[#3D2614] uppercase tracking-wider outline-none focus:border-[#3D2614] text-center disabled:opacity-75"
+              />
+              {isOutOfRange && (
+                <span className="px-2 py-1 rounded-lg text-[10px] font-black text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA]">
+                  Batas: 01 s.d. 12
+                </span>
+              )}
+              {activeSession && (
+                <div className="flex items-center gap-2">
+                  <div
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 ${
+                      lockedCharId ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]' : 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]'
+                    }`}
+                  >
+                    {lockedCharId ? <Lock size={12} className="shrink-0" /> : <Check size={12} className="shrink-0" />}
+                    <span>
+                      {isAdminSession ? 'ADMIN PELATIHAN' : `KEL. ${activeSession.groupCode}`} &middot; RUN #{activeSession.runNumber}
+                      {lockedCharId ? ` (${lockedCharName})` : ''}
+                    </span>
+                  </div>
+
+                  {lockedCharId ? (
+                    <button
+                      type="button"
+                      onMouseDown={startHoldTimer}
+                      onMouseUp={cancelHoldTimer}
+                      onMouseLeave={cancelHoldTimer}
+                      onTouchStart={startHoldTimer}
+                      onTouchEnd={cancelHoldTimer}
+                      onClick={() => {
+                        soundManager.playSfx('click');
+                        setShowFacilitatorModal(true);
+                      }}
+                      title="Klik untuk dialog atau tahan 5 detik untuk membuka langsung"
+                      className="relative overflow-hidden px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer select-none bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] border-[#FECACA] transition-colors"
+                    >
+                      {holdProgress > 0 && (
+                        <div
+                          className="absolute inset-y-0 left-0 bg-[#EF4444] opacity-35 transition-all duration-75 pointer-events-none"
+                          style={{ width: `${holdProgress}%` }}
+                        />
+                      )}
+                      <Unlock size={12} className="relative z-10 shrink-0 text-[#B91C1C]" />
+                      <span className="relative z-10">
+                        {holdProgress > 0 ? `TAHAN... ${Math.round(holdProgress)}%` : 'LEPAS KUNCI'}
+                      </span>
+                    </button>
+                  ) : isAdminSession ? null : (
+                    <button
+                      type="button"
+                      onClick={handleLockCurrentCharacter}
+                      title={`Kunci pilihan karakter untuk Kelompok ${activeSession.groupCode}`}
+                      className="px-2.5 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border flex items-center gap-1.5 cursor-pointer bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#166534] border-[#86EFAC] transition-colors flat-sheen"
+                    >
+                      <Lock size={12} className="shrink-0 text-[#166534]" />
+                      <span>KUNCI KE {current.name.toUpperCase()}</span>
+                    </button>
+                  )}
+
+                  {activeSession.runNumber === 2 && !isAdminSession && !hasRun1Baseline && (
+                    <button
+                      type="button"
+                      onClick={() => { soundManager.playSfx('click'); setRestoreError(''); setShowRestoreModal(true); }}
+                      className="px-2.5 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider cursor-pointer hover:bg-[#5C3D28]"
+                    >
+                      Pulihkan Run 1
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Quick Fullscreen Button in Character Select Header */}
+          <div className="relative group">
+            <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform" />
+            <button
+              type="button"
+              onClick={async () => {
+                soundManager.playSfx('click');
+                await toggleFullscreen();
+              }}
+              className="h-[46px] px-3.5 rounded-2xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs font-black text-[#5C3D24] flex items-center gap-1.5 cursor-pointer shadow-xs transition-all flat-sheen"
+              title={isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+            >
+              {isFullscreen ? <Minimize size={16} className="text-[#B45309]" /> : <Maximize size={16} className="text-[#B45309]" />}
+              <span className="text-[11px] uppercase tracking-wider">{isFullscreen ? 'Keluar Penuh' : 'Layar Penuh'}</span>
+            </button>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-6 mb-2">
+      <div className="relative z-20 flex-1 flex gap-8 items-stretch min-h-0 mt-3 mb-1">
         {/* Kolom Kiri: Roster Mahasiswa */}
         <div className="w-[660px] shrink-0 flex flex-col justify-start pt-1 min-h-0">
           <div className="flex items-center gap-2 mb-2 px-1 shrink-0">
@@ -445,6 +494,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                         <img
                           src={asset.sprite}
                           alt={c.name}
+                          decoding="async"
                           className={`h-[248px] w-auto max-w-none object-contain pointer-events-none transition-transform duration-200 ${
                             isSelected ? 'scale-108 -translate-y-1.5 drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]' : 'group-hover:scale-105 group-hover:-translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)]'
                           }`}
@@ -479,6 +529,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 key={current.id}
                 src={currentAsset.splash}
                 alt={current.name}
+                decoding="async"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
@@ -521,9 +572,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
           {/* Integrated Podium Dock */}
           <div className="relative z-20 w-full mb-1 group select-none">
-            <div className="absolute inset-0 translate-x-2 translate-y-2 bg-[#CBB59D] rounded-2xl -z-10" />
-            <div className="w-full h-[156px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
-              <div className="flex-1 flex flex-col justify-center px-7 py-3 min-w-0 border-r border-[#D4C3A3] relative">
+            <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#CBB59D] rounded-2xl -z-10" />
+            <div className="w-full h-[142px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl flex items-stretch overflow-hidden shadow-md">
+              <div className="flex-1 flex flex-col justify-center px-7 py-2 min-w-0 border-r border-[#D4C3A3] relative">
                 <div className="absolute left-2.5 top-0 bottom-0 flex flex-col justify-around py-3">
                   {[1, 2, 3].map((k) => (
                     <div key={k} className="w-2 h-2 rounded-full bg-[#1A0F0A] border border-[#CBB59D]/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" />
@@ -541,8 +592,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </AnimatePresence>
               </div>
 
-              <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-3 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
-                <div className="space-y-2.5">
+              <div className="w-[390px] shrink-0 flex flex-col justify-center px-6 py-2 border-r border-[#D4C3A3] bg-[#F5EFE6]/50">
+                <div className="space-y-1.5">
                   {[
                     { label: 'ENERGI', icon: '⚡', val: current.initialEnergy, bar: 'bg-[#1D4ED8]', text: 'text-[#1D4ED8]' },
                     { label: 'JOY', icon: '★', val: current.initialJoy, bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
@@ -641,7 +692,12 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setShowInitialConfirmModal(false); soundManager.playSfx('success'); onProceedToBriefing(current.id); }}
+                  onClick={() => {
+                    setShowInitialConfirmModal(false);
+                    soundManager.playSfx('success');
+                    prewarmCharacterAssets(current.id);
+                    onProceedToBriefing(current.id);
+                  }}
                   className="px-6 py-3 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-sm font-black flex items-center gap-2.5 cursor-pointer flat-sheen"
                 >
                   <span>Buka Berkas Orientasi Mahasiswa</span>
@@ -720,7 +776,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 {restoreError && <p className="text-xs font-bold text-[#B91C1C]">{restoreError}</p>}
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#EADBCE] gap-3">
-                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); onProceedToBriefing(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">Lanjut Run 2 Tanpa Baseline</button>
+                <button type="button" onClick={() => { soundManager.playSfx('click'); setShowRestoreModal(false); prewarmCharacterAssets(current.id); onProceedToBriefing(current.id); }} className="px-4 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#3D2614] text-xs font-black tracking-wider cursor-pointer transition-colors">Lanjut Run 2 Tanpa Baseline</button>
                 <button type="button" onClick={handleApplyRestoreCode} className="flat-sheen px-5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border border-[#8C6D53] text-xs font-black tracking-wider flex items-center gap-2 cursor-pointer transition-colors">
                   <RotateCcw size={14} /><span>PULIHKAN &amp; MULAI RUN #2</span>
                 </button>

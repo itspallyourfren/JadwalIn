@@ -44,7 +44,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[660px] max-w-[95vw] select-none"
+        className="w-[660px] max-w-[95%] select-none"
       >
         <GlassPanel
           shape="cutBoth"

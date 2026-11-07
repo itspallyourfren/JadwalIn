@@ -153,7 +153,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({ onOp
         </div>
 
         {/* Card Grid Area */}
-        <div className="flex-1 overflow-y-auto pr-2 max-h-[62vh] space-y-4">
+        <div className="flex-1 overflow-y-auto pr-2 h-full max-h-[640px] space-y-4">
           {kindFilter === 'ALL' && (
             <>
               {/* Bagian 1: 33 Teknik Ilmiah Nyata */}
@@ -205,7 +205,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({ onOp
       </div>
 
       {/* Kolom Kanan: Detail Card Inspection Sheet */}
-      <div className="w-84 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[62vh] shadow-sm shrink-0">
+      <div className="w-84 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-sm shrink-0">
         <div className="space-y-3.5">
           {/* Card Poster Preview */}
           <div className="w-36 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3] bg-[#EADBCE]">

@@ -27,6 +27,7 @@ function NotebookBackdropComponent({
           alt=""
           className={`absolute inset-0 w-full h-full object-cover ${srcClassName}`}
           loading="eager"
+          decoding="async"
           onError={() => {
             // Jika gambar 404/broken, fallback ke latar kampus yang valid agar tidak broken image
             if (imgSrc !== '/assets/bg/bg_college_time.webp') {

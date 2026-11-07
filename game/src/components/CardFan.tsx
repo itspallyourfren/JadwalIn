@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
+import { CardDetailTouchModal } from './CardDetailTouchModal';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
@@ -63,6 +64,12 @@ export const CardFan: React.FC<CardFanProps> = ({
   const pileTransforms = useRef(new Map<string, PileTransform>());
   const [internalHoveredId, setInternalHoveredId] = useState<TechniqueId | null>(null);
   const [internalHoveredIndex, setInternalHoveredIndex] = useState<number | null>(null);
+  const [touchInspectCard, setTouchInspectCard] = useState<{
+    card: TechniqueData;
+    handIndex: number;
+    isPlayable: boolean;
+    disabledReason: string | null;
+  } | null>(null);
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
@@ -232,8 +239,15 @@ export const CardFan: React.FC<CardFanProps> = ({
               }}
               onTap={() => {
                 updateHover(null);
-                if (isPlayed) onCancelCard();
-                else if (isPlayable) onPlayCard(cardId, handIndex);
+                if (isPlayed) {
+                  onCancelCard();
+                } else if (isPlayable) {
+                  // Langsung mainkan/taruh kartu ke meja belajar (zero delay, tanpa double click)
+                  onPlayCard(cardId, handIndex);
+                } else {
+                  // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason });
+                }
               }}
               onMouseEnter={() => {
                 if (!isPlayed) updateHover(cardId, handIndex);
@@ -316,6 +330,21 @@ export const CardFan: React.FC<CardFanProps> = ({
           </motion.div>
         );
       })}
+
+      {/* Touch Screen Card Detail Inspection Modal */}
+      <CardDetailTouchModal
+        isOpen={Boolean(touchInspectCard)}
+        card={touchInspectCard?.card ?? null}
+        isPlayable={touchInspectCard?.isPlayable ?? false}
+        disabledReason={touchInspectCard?.disabledReason}
+        onPlaceOnTable={(id) => {
+          if (touchInspectCard) {
+            onPlayCard(id, touchInspectCard.handIndex);
+            setTouchInspectCard(null);
+          }
+        }}
+        onClose={() => setTouchInspectCard(null)}
+      />
     </div>
   );
 };

@@ -1,5 +1,7 @@
 // src/components/StageContainer.tsx - Responsive 16:9 Stage with Desktop Guard
 import React, { useEffect, useState } from 'react';
+import { soundManager } from './AudioPlayer';
+import { toggleFullscreen } from '../engine/fullscreen';
 import {
   evaluateViewport,
   type ViewportStatus,
@@ -32,61 +34,103 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
 
-  const [viewport, setViewport] = useState<ViewportStatus>(() =>
-    typeof window !== 'undefined'
-      ? evaluateViewport(window.innerWidth, window.innerHeight)
-      : {
-          mode: 'DESKTOP_READY',
-          scale: 1,
-          isPortrait: false,
-          isTooSmall: false,
-          width: 1920,
-          height: 1080,
-          stageWidth: 1920,
-          stageHeight: 1080,
-        }
-  );
+  const getVisibleDimensions = () => {
+    if (typeof window === 'undefined') return { width: 1920, height: 1080 };
+    const w = window.visualViewport?.width ? Math.round(window.visualViewport.width) : window.innerWidth;
+    const h = window.visualViewport?.height ? Math.round(window.visualViewport.height) : window.innerHeight;
+    return { width: Math.max(1, w), height: Math.max(1, h) };
+  };
+
+  const [viewport, setViewport] = useState<ViewportStatus>(() => {
+    const { width, height } = getVisibleDimensions();
+    return evaluateViewport(width, height);
+  });
+
+  const prevDimensionsRef = React.useRef<{ width: number; height: number }>({ width: 0, height: 0 });
 
   useEffect(() => {
     const handleResize = () => {
-      setViewport(evaluateViewport(window.innerWidth, window.innerHeight));
+      const { width, height } = getVisibleDimensions();
+      if (
+        Math.abs(width - prevDimensionsRef.current.width) <= 1 &&
+        Math.abs(height - prevDimensionsRef.current.height) <= 1
+      ) {
+        return;
+      }
+      prevDimensionsRef.current = { width, height };
+      setViewport(evaluateViewport(width, height));
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleResize);
+    }
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleResize);
+      }
     };
   }, []);
 
-  // Captured scroll enforcement: reset any scrollLeft/scrollTop on any element instantly
+  // Captured scroll enforcement: reset any scrollLeft/scrollTop on any element instantly without flickering
   useEffect(() => {
+    let ticking = false;
     const forceZeroScroll = () => {
-      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
-      if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
-      if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
-      if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
-      if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
-      if (containerRef.current && containerRef.current.scrollLeft !== 0) containerRef.current.scrollLeft = 0;
-      if (containerRef.current && containerRef.current.scrollTop !== 0) containerRef.current.scrollTop = 0;
-      if (wrapperRef.current && wrapperRef.current.scrollLeft !== 0) wrapperRef.current.scrollLeft = 0;
-      if (wrapperRef.current && wrapperRef.current.scrollTop !== 0) wrapperRef.current.scrollTop = 0;
-      const stage = document.getElementById('game-stage');
-      if (stage && (stage.scrollLeft !== 0 || stage.scrollTop !== 0)) {
-        stage.scrollLeft = 0;
-        stage.scrollTop = 0;
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
+        if (document.documentElement.scrollLeft !== 0) document.documentElement.scrollLeft = 0;
+        if (document.documentElement.scrollTop !== 0) document.documentElement.scrollTop = 0;
+        if (document.body.scrollLeft !== 0) document.body.scrollLeft = 0;
+        if (document.body.scrollTop !== 0) document.body.scrollTop = 0;
+        if (containerRef.current && (containerRef.current.scrollLeft !== 0 || containerRef.current.scrollTop !== 0)) {
+          containerRef.current.scrollLeft = 0;
+          containerRef.current.scrollTop = 0;
+        }
+        if (wrapperRef.current && (wrapperRef.current.scrollLeft !== 0 || wrapperRef.current.scrollTop !== 0)) {
+          wrapperRef.current.scrollLeft = 0;
+          wrapperRef.current.scrollTop = 0;
+        }
+        const stage = document.getElementById('game-stage');
+        if (stage && (stage.scrollLeft !== 0 || stage.scrollTop !== 0)) {
+          stage.scrollLeft = 0;
+          stage.scrollTop = 0;
+        }
+      });
     };
 
-    window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: false });
+    window.addEventListener('scroll', forceZeroScroll, { capture: true, passive: true });
     return () => window.removeEventListener('scroll', forceZeroScroll, { capture: true });
+  }, []);
+
+  // Web Audio unlock on the user's first touch/pointer gesture anywhere on the viewport
+  useEffect(() => {
+    const handleFirstInteraction = () => {
+      soundManager.unlock();
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, true);
+    window.addEventListener('touchstart', handleFirstInteraction, true);
+    window.addEventListener('keydown', handleFirstInteraction, true);
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
   }, []);
 
   if (viewport.mode === 'NEED_LANDSCAPE') {
     return (
-      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+      <div className="fixed inset-0 bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden">
         <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
           <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#B45309]">
             <svg
@@ -114,6 +158,21 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
             Jadwal-In! menggunakan format panggung 16:9 meja belajar. Silakan miringkan layar gawai Anda ke posisi horizontal atau mainkan di PC / Laptop.
           </p>
+
+          <button
+            type="button"
+            onClick={async () => {
+              soundManager.playSfx('click');
+              await toggleFullscreen();
+            }}
+            className="w-full py-3.5 px-4 mb-4 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-xs tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95 flat-sheen"
+          >
+            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5m-6 16H4m0 0v-4m0 0l5 5m11-5v4m0 0h-4m0 0l5-5" />
+            </svg>
+            <span>Buka Layar Penuh & Putar</span>
+          </button>
+
           <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex justify-between">
             <span>Resolusi Layar:</span>
             <span className="text-[#3D2614] font-bold">
@@ -127,7 +186,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
 
   if (viewport.mode === 'SCREEN_TOO_SMALL') {
     return (
-      <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
+      <div className="fixed inset-0 bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden">
         <div className="relative z-10 max-w-sm flex flex-col items-center bg-[#FAF6EE] border-2 border-[#D4C3A3] p-8 rounded-2xl shadow-xl">
           <div className="w-16 h-16 rounded-full bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center mb-5 text-[#5C3D24]">
             <svg
@@ -178,7 +237,15 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     <div
       id="stage-viewport-container"
       ref={containerRef}
-      className="relative w-screen h-screen overflow-hidden bg-[#1A0F0A] flex items-center justify-center select-none"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: `${viewport.width}px`,
+        height: `${viewport.height}px`,
+        overflow: 'hidden',
+      }}
+      className="bg-[#1A0F0A] flex items-center justify-center select-none"
     >
       <div
         id="stage-viewport-wrapper"
@@ -197,14 +264,13 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           style={{
             width: `${viewport.stageWidth}px`,
             height: `${viewport.stageHeight}px`,
-            transform: `scale(${viewport.scale}) translateZ(0)`,
+            transform: `scale(${viewport.scale})`,
             transformOrigin: 'top left',
-            willChange: 'transform',
             position: 'absolute',
             top: 0,
             left: 0,
           }}
-          className="overflow-hidden bg-[#140A06] shadow-2xl select-none transform-gpu"
+          className="overflow-hidden bg-[#140A06] shadow-2xl select-none"
         >
           {children}
         </div>

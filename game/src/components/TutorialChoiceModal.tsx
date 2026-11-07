@@ -22,7 +22,7 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-50" onClose={onClose}>
-      <div className="w-[1040px] max-w-[95vw] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-8 flex flex-col justify-between select-none">
+      <div className="w-[1040px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-8 flex flex-col justify-between select-none">
         {/* Header Bar */}
         <div className="flex justify-between items-center border-b border-[#D4C3A3] pb-4">
           <div>

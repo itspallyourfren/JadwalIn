@@ -115,12 +115,12 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
-      <div className="relative w-full max-w-6xl w-[1240px] max-h-[90vh] select-none">
+      <div className="relative w-[1240px] max-w-[95%] h-[860px] max-h-[880px] select-none">
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
           className="w-full h-full"
-          innerClassName="p-7 flex flex-col gap-4 max-h-[90vh]"
+          innerClassName="p-7 flex flex-col gap-4 h-full"
         >
           {/* Modal Header */}
           <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">

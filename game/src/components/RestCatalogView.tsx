@@ -81,7 +81,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
         </div>
 
         {/* Grid 12 Opsi Istirahat */}
-        <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-2 md:grid-cols-3 gap-3.5 max-h-[62vh]">
+        <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-2 md:grid-cols-3 gap-3.5 h-full max-h-[640px]">
           {filteredRests.map((item) => {
             const isSelected = activeRest.id === item.id;
             const synergy = getTimeSynergyBadge(item.id);
@@ -142,7 +142,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
       </div>
 
       {/* Kolom Kanan: Detail Sheet Inspection */}
-      <div className="w-84 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto max-h-[62vh] shadow-sm shrink-0">
+      <div className="w-84 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-sm shrink-0">
         <div className="space-y-4">
           {/* Header Memo */}
           <div className="border-b-2 border-[#EADBCE] pb-3">

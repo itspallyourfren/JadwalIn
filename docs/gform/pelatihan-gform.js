@@ -294,6 +294,7 @@ function huruf(n) {
 function pasangAnalisis() {
   const ssId = PropertiesService.getScriptProperties().getProperty('SS_ID');
   const ss = ssId ? SpreadsheetApp.openById(ssId) : SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetLocale('en_US');
   const sheet = nama => ss.getSheetByName(nama) || ss.insertSheet(nama);
   const reset = nama => { const s = sheet(nama); s.clear(); return s; };
 
@@ -349,7 +350,7 @@ function bangunGame(sh, SC) {
       `=IFERROR(IF(${endR2}="END_07","Ya","Tidak"),"")`,
       `=IF(AND(ISNUMBER(B${r}),ISNUMBER(C${r})),C${r}-B${r},"")`,
       '',
-      `=IFERROR(INDEX(FILTER(Pasca!$${kolGame}$2:$${kolGame}$${MAX_BARIS},LEFT(UPPER(TRIM(Pasca!$${kolKode}$2:$${kolKode}$${MAX_BARIS})),2)=A${r},LEN(TRIM(Pasca!$${kolGame}$2:$${kolGame}$${MAX_BARIS}))>5),1),"")`,
+      `=IFERROR(INDEX(FILTER(Pasca!$${kolGame}$2:$${kolGame},LEFT(UPPER(TRIM(Pasca!$${kolKode}$2:$${kolKode})),2)=A${r},LEN(TRIM(Pasca!$${kolGame}$2:$${kolGame}))>5),1),"")`,
     ]);
   }
   sh.getRange(1, 1, rows.length, head.length).setValues(rows);
@@ -367,18 +368,18 @@ function bangunSkor(sh, PC, SC, praLast, pasLast) {
   MAPS.forEach(m => dims[m[1]].push(m[0]));
   const rev = new Set(REVERSE);
 
-  const praRef = n => `INDEX(Pra!$A$1:$${praLast}$${MAX_BARIS},$C#,${PC['m' + n]})`;
-  const pasRef = n => `INDEX(Pasca!$A$1:$${pasLast}$${MAX_BARIS},$D#,${SC['m' + n]})`;
+  const praRef = n => `INDEX(Pra!$A:$${praLast},$C#,${PC['m' + n]})`;
+  const pasRef = n => `INDEX(Pasca!$A:$${pasLast},$D#,${SC['m' + n]})`;
   const jumlah = (ref, ns, guard) => {
     const t = ns.map(n => rev.has(n) ? `(6-${ref(n)})` : ref(n)).join(',');
     return `=IF($A#="","",IF($${guard}#=0,"",SUM(${t})))`;
   };
-  const pasKol = k => `INDEX(Pasca!$A$1:$${pasLast}$${MAX_BARIS},$D#,${SC[k]})`;
+  const pasKol = k => `INDEX(Pasca!$A:$${pasLast},$D#,${SC[k]})`;
   const rata = keys => `=IF($A#="","",IF($D#=0,"",AVERAGE(${keys.map(pasKol).join(',')})))`;
   const kunci = k => `=IF($A#="","",IF($D#=0,"",IFERROR(VLOOKUP(${pasKol(k)},Kunci!$B$2:$C$40,2,FALSE),0)))`;
   const norm = `ARRAYFORMULA(UPPER(TRIM({Pra!$${huruf(PC.kode)}$2:$${huruf(PC.kode)};Pasca!$${huruf(SC.kode)}$2:$${huruf(SC.kode)}})))`;
   const cari = (sheetName, kolKode) =>
-    `=IF($A#="","",MAX(ARRAYFORMULA(IF(UPPER(TRIM(${sheetName}!$${kolKode}$2:$${kolKode}$${MAX_BARIS}))=$A#,ROW(${sheetName}!$${kolKode}$2:$${kolKode}$${MAX_BARIS}),0))))`;
+    `=IF($A#="","",MAX(ARRAYFORMULA(IF(UPPER(TRIM(${sheetName}!$${kolKode}$2:$${kolKode}))=$A#,ROW(${sheetName}!$${kolKode}$2:$${kolKode}),0))))`;
 
   // [header, rumus-per-baris dengan # = nomor baris]
   const kolom = [
@@ -386,7 +387,7 @@ function bangunSkor(sh, PC, SC, praLast, pasLast) {
     ['Kelompok', '=IF($A#="","",LEFT($A#,2))'],
     ['Baris Pra', cari('Pra', huruf(PC.kode))],
     ['Baris Pasca', cari('Pasca', huruf(SC.kode))],
-    ['Nama', `=IF($A#="","",IF($D#>0,${pasKol('nama')},IF($C#>0,INDEX(Pra!$A$1:$${praLast}$${MAX_BARIS},$C#,${PC.nama}),"")))`],
+    ['Nama', `=IF($A#="","",IF($D#>0,${pasKol('nama')},IF($C#>0,INDEX(Pra!$A:$${praLast},$C#,${PC.nama}),"")))`],
     ['Pra CP', jumlah(praRef, dims.CP, 'C')],
     ['Pra PTM', jumlah(praRef, dims.PTM, 'C')],
     ['Pra WD', jumlah(praRef, dims.WD, 'C')],
@@ -445,7 +446,7 @@ function bangunRingkasan(sh, SC) {
     put([d[0],
       `=IFERROR(AVERAGEIFS(${rng(d[1])},${rng('O')},"Lengkap"),"")`,
       `=IFERROR(AVERAGEIFS(${rng(d[2])},${rng('O')},"Lengkap"),"")`,
-      `=IFERROR(C${r}-B${r},"")`,
+      `=IF(OR(B${r}="",C${r}=""),"",C${r}-B${r})`,
       `=IFERROR(D${r}/(STDEV(${diff})/SQRT(${n})),"")`,
       `=IFERROR(T.DIST.2T(ABS(E${r}),${n}-1),"")`,
       `=IFERROR(-D${r}/STDEV(${diff}),"")`,
@@ -460,7 +461,7 @@ function bangunRingkasan(sh, SC) {
   put(['Butir (semua respons Pasca)', 'Rata-rata (1-5)']);
   REAKSI.forEach((_, i) => {
     const c = huruf(SC['r' + (i + 1)]);
-    put([`=Pasca!${c}1`, `=IFERROR(AVERAGE(Pasca!$${c}$2:$${c}$${MAX_BARIS}),"")`]);
+    put([`=Pasca!${c}1`, `=IFERROR(AVERAGE(Pasca!$${c}$2:$${c}),"")`]);
   });
   put(['']);
 
@@ -475,7 +476,7 @@ function bangunRingkasan(sh, SC) {
 
   put(['LEVEL 4 — RESULTS: KPI Kelompok (dari tab Game)']);
   put(['Indikator', 'Baseline (Run 1)', 'Pasca (Run 2)', 'Target', 'Status']);
-  const g = c => `Game!$${c}$2:$${c}$25`;
+  const g = c => `Game!$${c}$2:$${c}$13`;
   let r = rows.length + 1;
   put(['Rata-rata IPK simulasi', `=IFERROR(AVERAGE(${g('B')}),"")`, `=IFERROR(AVERAGE(${g('C')}),"")`,
     `Naik >= +${K.dIpk.toFixed(2)}`, `=IFERROR(IF(AVERAGE(${g('J')})>=${K.dIpk},"Tercapai","Belum tercapai"),"Data belum ada")`]);
@@ -483,18 +484,18 @@ function bangunRingkasan(sh, SC) {
   put(['Rata-rata Δ IPK per kelompok', '', `=IFERROR(AVERAGE(${g('J')}),"")`, '', '']);
   r = rows.length + 1;
   put(['Proporsi kelompok Strategic Student',
-    `=IFERROR(COUNTIF(${g('D')},"Strategic Student")/COUNTA(${g('D')}),"")`,
-    `=IFERROR(COUNTIF(${g('E')},"Strategic Student")/COUNTA(${g('E')}),"")`,
+    `=IFERROR(COUNTIF(${g('D')},"Strategic Student")/COUNTIF(${g('D')},"?*"),"")`,
+    `=IFERROR(COUNTIF(${g('E')},"Strategic Student")/COUNTIF(${g('E')},"?*"),"")`,
     `>= ${K.strategic * 100}%`, `=IF(C${r}="","Data belum ada",IF(C${r}>=${K.strategic},"Tercapai","Belum tercapai"))`]);
   r = rows.length + 1;
   put(['Tingkat kelulusan semester',
-    `=IFERROR(COUNTIF(${g('F')},"Ya")/COUNTA(${g('F')}),"")`,
-    `=IFERROR(COUNTIF(${g('G')},"Ya")/COUNTA(${g('G')}),"")`,
+    `=IFERROR(COUNTIF(${g('F')},"Ya")/COUNTIF(${g('F')},"?*"),"")`,
+    `=IFERROR(COUNTIF(${g('G')},"Ya")/COUNTIF(${g('G')},"?*"),"")`,
     `>= ${K.lulus * 100}%`, `=IF(C${r}="","Data belum ada",IF(C${r}>=${K.lulus},"Tercapai","Belum tercapai"))`]);
   r = rows.length + 1;
   put(['Tingkat burnout',
-    `=IFERROR(COUNTIF(${g('H')},"Ya")/COUNTA(${g('H')}),"")`,
-    `=IFERROR(COUNTIF(${g('I')},"Ya")/COUNTA(${g('I')}),"")`,
+    `=IFERROR(COUNTIF(${g('H')},"Ya")/COUNTIF(${g('H')},"?*"),"")`,
+    `=IFERROR(COUNTIF(${g('I')},"Ya")/COUNTIF(${g('I')},"?*"),"")`,
     `<= ${K.burnout * 100}%`, `=IF(C${r}="","Data belum ada",IF(C${r}<=${K.burnout},"Tercapai","Belum tercapai"))`]);
   put(['']);
   put(['KUALITAS DATA']);

@@ -206,6 +206,18 @@
 - [x] 23.4 Integrasi Layar & Pre-Run State Machine di `App.tsx`: Hubungkan navigasi `char_briefing` antara `CharacterSelectScreen` dan `initRun(charId)` menuju Visual Novel Prolog.
 - [x] 23.5 Quality Gate & Verification: `npx tsc --noEmit` zero error, `npx vitest run` 100% pass (631 tests), dan audit batas file TS/TSX < 750 baris terjaga.
 
+## [Fase 24: Sistem Capaian Prestasi Mahasiswa (Achievement System - 31 Capaian)]
+
+- [ ] 24.1 Kontrak Data & Definisi Naming (`types.ts`, `02-naming-glossary.md`, `achievementsData.ts`): Daftarkan 31 Capaian Prestasi Mahasiswa (Pilar A-D, IPK 4.00 vs Tier S terpisah, variasi teknik, 6 expert, 12 karakter lengkap, mekanik Mahika/Rendra/Rasheed/Pia).
+- [ ] 24.2 Logika Evaluator Murni & TDD Vitest (`achievement.ts`, `achievement.test.ts`): Implementasikan `evaluateRuntimeAchievements`, `evaluateRunEndAchievements`, dan `reconcileRetroactiveAchievements` beserta 31 skenario uji Vitest.
+- [ ] 24.3 Integrasi Zustand Store & Audio Cue (`useGameStore.ts`, `runResolution.ts`, `expertActionsHelper.ts`): Hubungkan penyimpanan persistensi `unlockedAchievements`, event hooks aksi runtime, rekonsiliasi run lama, dan audio cue `soundManager.playCue('achievement')`.
+- [ ] 24.4 Komponen In-Game Toast Notifikasi (`AchievementToast.tsx`): Buat banner notifikasi capaian mengambang flat paper sheet saat pemain meraih capaian di tengah permainan.
+- [ ] 24.5 Modal Ensiklopedia Capaian (`AchievementModal.tsx`): Buat modal buku piagam catatan prestasi mahasiswa dengan tab filter, progress bar, dan status terbuka/terkunci (petunjuk motivasi non-spoiler).
+- [ ] 24.6 Integrasi Entry Point Navigasi: Pasang tombol pintasan capaian di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
+- [ ] 24.7 Quality Gate & Definition of Done: Verifikasi `npx tsc --noEmit` zero error, `npm test -- --run` lulus 100%, verifikasi layout laptop (~0.667x scale) dan kepatuhan aturan konstitusi.
+
+
+
 
 
 

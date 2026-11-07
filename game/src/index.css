@@ -349,6 +349,10 @@ body.driver-active:not(.driver-interactive-sandbox) #tutorial-dossier-launcher {
 html, body, #root, #stage-viewport-container, #stage-viewport-wrapper, #game-stage {
   overflow: hidden !important;
   overscroll-behavior: none !important;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 html, body {
@@ -356,6 +360,14 @@ html, body {
   height: 100vh;
   margin: 0;
   padding: 0;
+}
+
+/* Safe area padding utilities for notched mobile devices */
+.safe-area-container {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
 }
 
 /* Touchscreen & Mobile Ergonomics */

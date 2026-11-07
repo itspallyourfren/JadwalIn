@@ -97,4 +97,23 @@ describe('evaluateViewport engine', () => {
     expect(res.stageWidth * res.scale).toBe(2560)
     expect(res.stageHeight * res.scale).toBe(1080)
   })
+
+  it('adaptively fills iPad 4:3 (1024x768) with stageHeight 1440 and zero black bars', () => {
+    const res = evaluateViewport(1024, 768)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageWidth).toBe(1920)
+    expect(res.stageHeight).toBe(1440)
+    expect(res.scale).toBeCloseTo(1024 / 1920, 4)
+    expect(res.stageWidth * res.scale).toBeCloseTo(1024, 1)
+    expect(res.stageHeight * res.scale).toBeCloseTo(768, 1)
+  })
+
+  it('adaptively fills iPhone 19.5:9 (844x390) with expanded stageWidth and zero black bars', () => {
+    const res = evaluateViewport(844, 390)
+    expect(res.mode).toBe('DESKTOP_READY')
+    expect(res.stageHeight).toBe(1080)
+    expect(res.stageWidth).toBeGreaterThan(1920)
+    expect(res.scale * res.stageHeight).toBeCloseTo(390, 1)
+    expect(Math.abs(res.scale * res.stageWidth - 844)).toBeLessThan(1)
+  })
 })

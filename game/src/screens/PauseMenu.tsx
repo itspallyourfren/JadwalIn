@@ -1,5 +1,5 @@
 // src/screens/PauseMenu.tsx - PG-10 Quick Pause Menu with GlassPanel (Desk Organizer Grid)
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Play,
@@ -13,6 +13,8 @@ import {
   X,
   Settings,
   BookMarked,
+  Maximize,
+  Minimize,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
@@ -21,6 +23,7 @@ import { modalVariants } from '../components/motion';
 import { TutorialModal } from '../components/TutorialModal';
 import charactersData from '../data/karakter.json';
 import { getChapter } from '../engine/formula';
+import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
@@ -35,6 +38,11 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   const [showSettings, setShowSettings] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [confirmAction, setConfirmAction] = useState<'none' | 'discard' | 'surrender'>('none');
+  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+
+  useEffect(() => {
+    return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
 
   const resolveFinalRun = useGameStore((s) => s.resolveFinalRun);
   const abandonCurrentRun = useGameStore((s) => s.abandonCurrentRun);
@@ -175,6 +183,39 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               }`}
             >
               {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+            </button>
+          </div>
+
+          {/* Quick Fullscreen Toggle Strip */}
+          <div className="w-full p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 flex items-center justify-between shadow-xs">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--color-coffee-roast)]/10 text-[var(--color-coffee-roast)] flex items-center justify-center shrink-0">
+                {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+              </div>
+              <div className="flex flex-col text-left">
+                <span className="text-base font-black text-[var(--color-coffee-roast)] uppercase tracking-wide">
+                  LAYAR PENUH (FULLSCREEN)
+                </span>
+                <span className="text-sm text-[var(--color-ink-muted)] font-medium">
+                  {isFullscreen
+                    ? 'Aktif (Tampilan layar penuh penuh)'
+                    : 'Nonaktif (Tampilan jendela normal)'}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                soundManager.playCue(isFullscreen ? 'toggle-off' : 'toggle-on');
+                await toggleFullscreen();
+              }}
+              className={`px-4 py-2 rounded-lg text-sm font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 ${
+                isFullscreen
+                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                  : 'bg-[var(--color-coffee-roast)] text-[#FAF6EE] border-[var(--color-coffee-umber)]'
+              }`}
+            >
+              {isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
             </button>
           </div>
 

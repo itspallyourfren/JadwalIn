@@ -1,5 +1,7 @@
 // src/components/StageContainer.tsx - Responsive 16:9 Stage with Desktop Guard
 import React, { useEffect, useState } from 'react';
+import { soundManager } from './AudioPlayer';
+import { toggleFullscreen } from '../engine/fullscreen';
 import {
   evaluateViewport,
   type ViewportStatus,
@@ -84,6 +86,25 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
     return () => window.removeEventListener('scroll', forceZeroScroll, { capture: true });
   }, []);
 
+  // Web Audio unlock on the user's first touch/pointer gesture anywhere on the viewport
+  useEffect(() => {
+    const handleFirstInteraction = () => {
+      soundManager.unlock();
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, true);
+    window.addEventListener('touchstart', handleFirstInteraction, true);
+    window.addEventListener('keydown', handleFirstInteraction, true);
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
+  }, []);
+
   if (viewport.mode === 'NEED_LANDSCAPE') {
     return (
       <div className="w-screen h-screen bg-[#1A0F0A] flex flex-col items-center justify-center p-6 text-center select-none text-[#3D2614] overflow-hidden relative">
@@ -114,6 +135,21 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
             Jadwal-In! menggunakan format panggung 16:9 meja belajar. Silakan miringkan layar gawai Anda ke posisi horizontal atau mainkan di PC / Laptop.
           </p>
+
+          <button
+            type="button"
+            onClick={async () => {
+              soundManager.playSfx('click');
+              await toggleFullscreen();
+            }}
+            className="w-full py-3.5 px-4 mb-4 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-xs tracking-wider uppercase shadow-md flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95 flat-sheen"
+          >
+            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5m-6 16H4m0 0v-4m0 0l5 5m11-5v4m0 0h-4m0 0l5-5" />
+            </svg>
+            <span>Buka Layar Penuh & Putar</span>
+          </button>
+
           <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex justify-between">
             <span>Resolusi Layar:</span>
             <span className="text-[#3D2614] font-bold">

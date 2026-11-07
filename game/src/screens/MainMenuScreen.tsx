@@ -1,8 +1,9 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, Maximize, Minimize } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
+import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
@@ -185,6 +186,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showTeaserModal, setShowTeaserModal] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+
+  useEffect(() => {
+    return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
 
   // State Interaktivitas Maskot Anna
   const [dialogueIndex, setDialogueIndex] = useState(0);
@@ -589,6 +595,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Pojok Bawah Kiri: Tombol Layar Penuh (Fullscreen) */}
+      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={async () => {
+            soundManager.playSfx('click');
+            await toggleFullscreen();
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
+        >
+          {isFullscreen ? (
+            <Minimize size={16} className="text-[#B45309]" />
+          ) : (
+            <Maximize size={16} className="text-[#B45309]" />
+          )}
+          <span>Layar Penuh:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
+          </span>
+        </button>
       </div>
 
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}

@@ -108,7 +108,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 }`}
                 title={
                   isAiSlot && run.isAiCatastrophicCrash
-                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
+                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4'
                     : isAiSlot
                     ? 'Klik untuk menugaskan bot AI menjalankan tugas komputasi [AI]'
                     : 'Klik untuk memilih tugas yang ingin disematkan'
@@ -212,7 +212,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               title={
                 isAiSlot
                   ? run.isAiCatastrophicCrash
-                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 6×6'
+                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4'
                     : 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)'
                   : isRasheed
                   ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)'
@@ -376,7 +376,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   }`}
                   title={
                     run.isAiCatastrophicCrash
-                      ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 6×6'
+                      ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 4×4'
                       : (run.activeAiIssues?.length ?? 0) > 0
                       ? `AI terdegradasi (${run.activeAiIssues!.length} isu). Klik di sini untuk membuka terminal Sudoku Debugger.`
                       : 'Terminal AI Co-Pilot. Klik untuk membuka kalibrasi Sudoku kapan saja.'

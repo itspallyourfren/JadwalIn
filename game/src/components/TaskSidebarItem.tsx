@@ -211,7 +211,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       {isNindyaLocked && (
         <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
           <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
-          <span>Asistensi terkunci: Selesaikan minimal <strong>4 Tugas Kecil</strong> terlebih dahulu</span>
+          <span>Asistensi terkunci: Selesaikan minimal <strong>3 Tugas Kecil</strong> terlebih dahulu</span>
         </div>
       )}
 
@@ -271,12 +271,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             title={
               isPrereqLocked
                 ? `Terkunci: Wajib menyelesaikan "${unmetPrereqNames.join(', ')}" terlebih dahulu sebelum dapat ditaruh di meja belajar.`
-                : 'Terkunci: Wajib menyelesaikan minimal 4 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
+                : 'Terkunci: Wajib menyelesaikan minimal 3 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
             }
           >
             <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
             <span className="tracking-wider truncate max-w-[210px]">
-              {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 4 TUGAS KECIL'}
+              {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 3 TUGAS KECIL'}
             </span>
           </div>
         ) : characterId === 'CHR-10' && onPinSlot1 && onPinSlot2 && isAvailable ? (

@@ -529,6 +529,67 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
               </div>
 
               {/* Rantai Prasyarat Khusus (Tanpa Kode Teknis, Menampilkan Nama Tugas Nyata) */}
+              {characterId === 'CHR-11' && (
+                <div className="p-5 rounded-xl bg-white border-2 border-[#D4C3A3] space-y-3.5 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <ArrowRight size={22} style={{ color: theme.primary }} />
+                    <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wider">
+                      ALUR KELULUSAN &amp; GERBANG STUDIO (SCALE LOCK)
+                    </h4>
+                  </div>
+                  <p className="text-base text-[#3D2614] font-semibold leading-relaxed">
+                    Nindya memiliki aturan kurikulum studio arsitektur terstruktur. Selesaikan 3 tugas studio dasar terlebih dahulu untuk membuka akses tugas lanjutan dan Tugas Akhir:
+                  </p>
+                  <div className="grid grid-cols-3 gap-3.5">
+                    <div className="p-4 rounded-xl bg-[#EFF6FF] border-2 border-[#93C5FD] flex flex-col justify-between">
+                      <div>
+                        <span className="text-xs font-black uppercase tracking-wider text-[#1D4ED8] block mb-1">
+                          TAHAP 1 (CYCLE 1 - 4)
+                        </span>
+                        <h6 className="text-base font-black text-[#1E3A8A]">3 Tugas Kecil Studio Dasar</h6>
+                        <p className="text-xs font-bold text-[#1E40AF] mt-1.5 leading-relaxed">
+                          Wajib menuntaskan 3 tugas kecil studio di awal semester untuk membuka gerbang tugas skala Sedang, Besar, dan Tugas Akhir.
+                        </p>
+                      </div>
+                      <span className="mt-3 text-xs font-black px-2.5 py-1 rounded bg-[#DBEAFE] text-[#1E40AF] self-start border border-[#93C5FD]">
+                        Syarat Buka Kunci
+                      </span>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-[#FEF3C7] border-2 border-[#FCD34D] flex flex-col justify-between">
+                      <div>
+                        <span className="text-xs font-black uppercase tracking-wider text-[#B45309] block mb-1">
+                          TAHAP 2 (CYCLE 5+)
+                        </span>
+                        <h6 className="text-base font-black text-[#92400E]">Asistensi Dosen 70%</h6>
+                        <p className="text-xs font-bold text-[#78350F] mt-1.5 leading-relaxed">
+                          Tugas Sedang dan Besar terbuka. Pada progres 70%, ajukan asistensi dosen pembimbing. Tingkatkan pemahaman matkul agar lolos ACC!
+                        </p>
+                      </div>
+                      <span className="mt-3 text-xs font-black px-2.5 py-1 rounded bg-[#FDE68A] text-[#92400E] self-start border border-[#FCD34D]">
+                        Gerbang Asistensi
+                      </span>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-[#F0FDF4] border-2 border-[#86EFAC] flex flex-col justify-between">
+                      <div>
+                        <span className="text-xs font-black uppercase tracking-wider text-[#166534] block mb-1">
+                          TAHAP 3 (CYCLE 9 - 16)
+                        </span>
+                        <h6 className="text-base font-black text-[#14532D]">Tugas Akhir Studio &amp; Maket</h6>
+                        <p className="text-xs font-bold text-[#15803D] mt-1.5 leading-relaxed">
+                          Tugas Akhir muncul di Cycle 9. Manfaatkan Karantina Studio Abadi (Cycle 4, 8, 12, 16) untuk menuntaskan progres karya hingga 100%.
+                        </p>
+                      </div>
+                      <span className="mt-3 text-xs font-black px-2.5 py-1 rounded bg-[#DCFCE7] text-[#166534] self-start border border-[#86EFAC]">
+                        Karya Kelulusan
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Rantai Prasyarat Khusus (Tanpa Kode Teknis, Menampilkan Nama Tugas Nyata) */}
               {hasPrereqChain ? (
                 <div className="p-5 rounded-xl bg-white border-2 border-[#D4C3A3] space-y-3.5">
                   <div className="flex items-center gap-2.5">

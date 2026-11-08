@@ -806,7 +806,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         turns: 0,
         meta: {
           title: 'Scale Lock (Studio Dasar)',
-          desc: 'Bimbingan ketat dosen: Kamu wajib menyelesaikan dan mengumpulkan seluruh 4 tugas Kecil studio sebelum diizinkan menyentuh tugas skala Sedang, Besar, atau Tugas Akhir.',
+          desc: 'Bimbingan ketat dosen: Kamu wajib menyelesaikan dan mengumpulkan seluruh 3 tugas Kecil studio sebelum diizinkan menyentuh tugas skala Sedang, Besar, atau Tugas Akhir.',
           type: 'DEBUFF' as const,
           icon: AlertTriangle,
           colorClass: 'text-amber-900 border-amber-500 bg-amber-100',

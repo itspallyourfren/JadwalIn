@@ -325,6 +325,7 @@ export function App() {
             >
               {currentRun?.activeStoryId ? (
                 <StoryDialoguePlayer
+                  key={currentRun.activeStoryId}
                   storyId={currentRun.activeStoryId}
                   characterId={currentRun.characterId}
                   onComplete={() => useGameStore.getState().dismissStoryAction()}

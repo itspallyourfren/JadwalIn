@@ -68,10 +68,30 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return getStorySceneLines(storyId)
   }, [storyId])
 
-  const currentLine: StoryDialogueLine | undefined = sceneLines[dialogueIndex]
+  // Guard against stale dialogueIndex out of bounds
+  const safeDialogueIndex = dialogueIndex < sceneLines.length ? dialogueIndex : 0
+  const currentLine: StoryDialogueLine | undefined = sceneLines[safeDialogueIndex]
 
   // Track the protagonist's last active spoken expression
   const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa')
+
+  // Reset all scene state when storyId changes
+  useEffect(() => {
+    clearTypewriter()
+    setDialogueIndex(0)
+    setDisplayedText('')
+    setIsTyping(false)
+    hasCompletedRef.current = false
+    setLastProtagonistExpression('Biasa')
+    setInterlocutorExpressions({})
+  }, [storyId])
+
+  // Sync dialogueIndex if out of bounds
+  useEffect(() => {
+    if (sceneLines.length > 0 && dialogueIndex >= sceneLines.length) {
+      setDialogueIndex(0)
+    }
+  }, [dialogueIndex, sceneLines.length])
 
   useEffect(() => {
     if (currentLine && (currentLine.Nama_Pembicara === charData.name || currentLine.Posisi_Sprite === 'Kiri')) {
@@ -109,10 +129,6 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
   }, [])
 
-  useEffect(() => {
-    return () => clearTypewriter()
-  }, [clearTypewriter])
-
   // Typewriter animation with configurable textSpeed
   useEffect(() => {
     clearTypewriter()
@@ -123,7 +139,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
 
     const fullText = currentLine.Teks_Dialog
-    const speedMs = textSpeed === 'Instan' ? 0 : textSpeed === 'Cepat' ? 8 : 18
+    const effectiveSpeed = textSpeed ?? 'Normal'
+    const speedMs = effectiveSpeed === 'Instan' ? 0 : effectiveSpeed === 'Cepat' ? 8 : 18
 
     if (speedMs === 0) {
       setDisplayedText(fullText)
@@ -131,10 +148,11 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       return
     }
 
-    setDisplayedText('')
+    // Immediately show first character to prevent any blank frame while typing
+    setDisplayedText(fullText.slice(0, 1))
     setIsTyping(true)
 
-    let charIndex = 0
+    let charIndex = 1
     typewriterTimerRef.current = setInterval(() => {
       charIndex += 1
       setDisplayedText(fullText.slice(0, charIndex))

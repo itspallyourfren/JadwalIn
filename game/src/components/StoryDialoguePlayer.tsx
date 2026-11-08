@@ -329,7 +329,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     ['hangat', 'senang', 'bangga'].includes(currentExpressionLower)
 
   return (
-    <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
+    <div
+      onClick={handleNextDialogue}
+      className="relative w-full h-full overflow-hidden select-none bg-[#2A1810] cursor-pointer"
+    >
       {/* 1. Latar Belakang Kristal / Suasana */}
       <CrystalBackdrop src={sceneBackground} />
 
@@ -348,7 +351,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       />
 
       {/* 2. Top Bar Visual Novel (Log, Pengaturan, Auto, Lewati [Esc]) */}
-      <div className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto"
+      >
         {/* Tombol Log Riwayat Dialog */}
         <button
           onClick={() => {
@@ -539,7 +545,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       {/* 7. Modal Pengaturan Visual Novel */}
       <AnimatePresence>
         {isSettingsOpen && (
-          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -683,7 +692,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       {/* 8. Modal Log Riwayat Dialog */}
       <AnimatePresence>
         {isLogOpen && (
-          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}

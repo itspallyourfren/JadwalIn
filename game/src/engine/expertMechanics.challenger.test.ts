@@ -220,33 +220,31 @@ describe('Challenger M2.2 — 2. Mahika Triage, Code Blue & Revival', () => {
 })
 
 describe('Challenger M2.2 — 3. Nindya Scale Lock & Prestressed Resilience', () => {
-  it('isNindyaScaleLocked strictly requires all 4 small studio tasks (TSK-1101..1104)', () => {
+  it('isNindyaScaleLocked strictly requires all 3 small studio tasks (TSK-1101..1103)', () => {
     // String array input
     expect(isNindyaScaleLocked([])).toBe(true)
     expect(isNindyaScaleLocked(['TSK-1101'])).toBe(true)
     expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102'])).toBe(true)
-    expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103'])).toBe(true)
-    expect(isNindyaScaleLocked(['TSK-1102', 'TSK-1103', 'TSK-1104'])).toBe(true) // missing TSK-1101
+    expect(isNindyaScaleLocked(['TSK-1102', 'TSK-1103'])).toBe(true) // missing TSK-1101
     expect(isNindyaScaleLocked(['TSK-1105', 'TSK-1108', 'TSK-1114'])).toBe(true) // only non-small tasks
 
-    // Exactly all 4 small tasks completed
-    expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'])).toBe(false)
+    // Exactly all 3 small tasks completed
+    expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103'])).toBe(false)
 
-    // All 4 small tasks + higher scale tasks
+    // All 3 small tasks + higher scale tasks
     expect(
-      isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104', 'TSK-1105', 'TSK-1108'])
+      isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1105', 'TSK-1108'])
     ).toBe(false)
 
     // Object array input (TaskRunState objects)
     const taskObjs = [
       { id: 'TSK-1101', isCompleted: true },
       { id: 'TSK-1102', isCompleted: true },
-      { id: 'TSK-1103', isCompleted: true },
-      { id: 'TSK-1104', isCompleted: false },
+      { id: 'TSK-1103', isCompleted: false },
     ]
     expect(isNindyaScaleLocked(taskObjs)).toBe(true)
 
-    taskObjs[3].isCompleted = true
+    taskObjs[2].isCompleted = true
     expect(isNindyaScaleLocked(taskObjs)).toBe(false)
   })
 

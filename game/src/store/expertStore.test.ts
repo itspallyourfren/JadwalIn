@@ -781,9 +781,9 @@ describe('expertStore — CHR-11 Nindya (Scale Lock, Lecturer Assistance, Studio
     expect(useGameStore.getState().currentRun!.pinnedTaskIds).not.toContain('TSK-1105')
   })
 
-  it('TC-STORE-NINDYA-03: completing all 4 small tasks automatically unlocks scaleLockActive', () => {
+  it('TC-STORE-NINDYA-03: completing all 3 small tasks automatically unlocks scaleLockActive', () => {
     useGameStore.getState().initRun('CHR-11', 42)
-    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104']
+    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103']
     expect(useGameStore.getState().currentRun!.scaleLockActive).toBe(true)
 
     useGameStore.setState((s) => ({

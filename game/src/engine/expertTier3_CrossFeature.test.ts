@@ -208,12 +208,11 @@ describe('Tier 3 — Cross-Feature: Rasheed AI Autonomous Slot + Drift + Crash +
 
 describe('Tier 3 — Cross-Feature: Nindya Studio Charrette + Scale Lock + Resilience + Assistance', () => {
   it('TC-T3-NINDYA-CASCADE: Scale Lock release enables high burden, activating resilience and Studio Charrette', () => {
-    // 1. Scale Lock active while 4 small studio tasks are incomplete
+    // 1. Scale Lock active while 3 small studio tasks are incomplete
     const initialSmallTasks = [
       { id: 'TSK-1101', isCompleted: true },
       { id: 'TSK-1102', isCompleted: false },
       { id: 'TSK-1103', isCompleted: false },
-      { id: 'TSK-1104', isCompleted: false },
     ]
     expect(checkScaleLockActive(initialSmallTasks)).toBe(true)
 

@@ -239,11 +239,11 @@ console.log('✓ Mahika: Triage boundaries, Code Blue 5-stack gate, and Revival 
 // -----------------------------------------------------------------------------
 console.log('>>> [3/4] Stress-Testing Nindya Scale Lock & Prestressed Resilience...')
 
-// Power set of 4 small tasks: only the full set of 4 should unlock
-const smallTasks = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104']
-for (let mask = 0; mask < 15; mask++) {
+// Power set of 3 small tasks: only the full set of 3 should unlock
+const smallTasks = ['TSK-1101', 'TSK-1102', 'TSK-1103']
+for (let mask = 0; mask < 7; mask++) {
   const subset: string[] = []
-  for (let b = 0; b < 4; b++) {
+  for (let b = 0; b < 3; b++) {
     if ((mask & (1 << b)) !== 0) subset.push(smallTasks[b])
   }
   assert(
@@ -251,7 +251,7 @@ for (let mask = 0; mask < 15; mask++) {
     `Subset [${subset.join(',')}] must be locked!`
   )
 }
-assert(isNindyaScaleLocked(smallTasks) === false, 'Full set of 4 small tasks must UNLOCK!')
+assert(isNindyaScaleLocked(smallTasks) === false, 'Full set of 3 small tasks must UNLOCK!')
 assert(isNindyaScaleLocked([...smallTasks, 'TSK-1105']) === false, 'Full set + extra must UNLOCK!')
 
 // Object-based checking

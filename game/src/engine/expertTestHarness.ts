@@ -423,7 +423,7 @@ export const applyDebuggerHint = (
 export const checkScaleLockActive = (
   smallTasksStatus: { id: string; isCompleted: boolean }[]
 ): boolean => {
-  // TSK-1101 s.d. TSK-1104
+  // TSK-1101 s.d. TSK-1103
   return smallTasksStatus.some((t) => !t.isCompleted)
 }
 

@@ -734,7 +734,7 @@ export const calcRasheedDriftBurden = (driftRisk: number, isBroken: boolean = fa
 
 // CHR-11 Nindya (Scale Lock, Prestressed Resilience, Lecturer Assistance)
 
-export const NINDYA_SMALL_TASKS: readonly string[] = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'] as const
+export const NINDYA_SMALL_TASKS: readonly string[] = ['TSK-1101', 'TSK-1102', 'TSK-1103'] as const
 
 export const isNindyaScaleLocked = (
   completedTasksOrIds: readonly (string | { id: string; isCompleted?: boolean; status?: string })[]

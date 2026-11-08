@@ -449,11 +449,11 @@ describe('Empirical Challenger — CHR-11 Nindya Scale Lock & Lecturer Assistanc
     expect(nextRun.stats.stress).toBeGreaterThanOrEqual(5)
   })
 
-  it('5.4 [CHALLENGE]: scaleLockActive behavior when all 4 small tasks are completed via turnInTask', () => {
+  it('5.4 [CHALLENGE]: scaleLockActive behavior when all 3 small tasks are completed via turnInTask', () => {
     useGameStore.getState().initRun('CHR-11', 504)
-    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104']
+    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103']
 
-    // Set all 4 small tasks to 100% progress
+    // Set all 3 small tasks to 100% progress
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
@@ -467,7 +467,7 @@ describe('Empirical Challenger — CHR-11 Nindya Scale Lock & Lecturer Assistanc
       } : null,
     }))
 
-    // Turn in the 4 small tasks
+    // Turn in the 3 small tasks
     for (const id of smallIds) {
       useGameStore.getState().turnInTask(id)
     }

@@ -299,13 +299,13 @@ for (const t of rasheedTasks) {
 assert(aiCompatibleCount === 18, `Rasheed has 18 AI-compatible tasks (found: ${aiCompatibleCount})`)
 assert(nonAiCount === 8, `Rasheed has 8 non-AI tasks (found: ${nonAiCount})`)
 
-// Specific check: Nindya (CHR-11) Scale Lock 4 initial tasks
+// Specific check: Nindya (CHR-11) Scale Lock 3 initial tasks
 console.log('--- Checking Nindya (CHR-11) Scale Lock Tasks ---')
 const nindyaTasks = tasksByChar['CHR-11'] || []
 assert(nindyaTasks.length === 16, `Nindya has 16 tasks`)
-const nindyaInitial = nindyaTasks.slice(0, 4)
+const nindyaInitial = nindyaTasks.slice(0, 3)
 for (const t of nindyaInitial) {
-  assert(['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'].includes(t.id), `${t.id} is one of 4 initial tasks`)
+  assert(['TSK-1101', 'TSK-1102', 'TSK-1103'].includes(t.id), `${t.id} is one of 3 initial tasks`)
   assert(t.scale === 'Kecil', `${t.id} is Kecil scale`)
   assert(t.spawnRange.minCycle === 1 && t.spawnRange.maxCycle === 4, `${t.id} cycle range is 1-4`)
 }

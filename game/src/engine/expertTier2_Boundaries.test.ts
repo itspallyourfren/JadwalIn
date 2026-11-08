@@ -255,23 +255,21 @@ describe('Tier 2 — Boundary Conditions: Sudoku 6x6 Edge Cases & 3x Hint Exhaus
 
 describe('Tier 2 — Boundary Conditions: Nindya Scale Lock & Lecturer Odds Clamping', () => {
   it('TC-T2-NINDYA-01: Scale Lock strictly active if even 1 small task is incomplete', () => {
-    // 3 complete, 1 incomplete
+    // 2 complete, 1 incomplete
     expect(
       checkScaleLockActive([
         { id: 'TSK-1101', isCompleted: true },
         { id: 'TSK-1102', isCompleted: true },
-        { id: 'TSK-1103', isCompleted: true },
-        { id: 'TSK-1104', isCompleted: false },
+        { id: 'TSK-1103', isCompleted: false },
       ])
     ).toBe(true)
 
-    // All 4 complete
+    // All 3 complete
     expect(
       checkScaleLockActive([
         { id: 'TSK-1101', isCompleted: true },
         { id: 'TSK-1102', isCompleted: true },
         { id: 'TSK-1103', isCompleted: true },
-        { id: 'TSK-1104', isCompleted: true },
       ])
     ).toBe(false)
   })

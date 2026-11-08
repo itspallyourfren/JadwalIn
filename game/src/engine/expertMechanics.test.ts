@@ -549,10 +549,10 @@ describe('CHR-10 Rasheed Mechanics', () => {
 })
 
 describe('CHR-11 Nindya Mechanics', () => {
-  it('isNindyaScaleLocked checks all 4 small studio tasks', () => {
+  it('isNindyaScaleLocked checks all 3 small studio tasks', () => {
     expect(isNindyaScaleLocked([])).toBe(true)
     expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102'])).toBe(true)
-    expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'])).toBe(false)
+    expect(isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103'])).toBe(false)
   })
 
   it('calcPrestressedMentalResilience applies Tier 1 and Tier 2 bonuses', () => {

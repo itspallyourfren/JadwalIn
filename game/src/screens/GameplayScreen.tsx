@@ -616,7 +616,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       </div>
 
       {/* 6. Lecture Pop-up if Active (Wrapped with AnimatePresence & Unique Session Key) */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {run.lectureActive && !isLectureTransitioning && !isPiaLabActive && (
           <div
             id="tutorial-lecture"

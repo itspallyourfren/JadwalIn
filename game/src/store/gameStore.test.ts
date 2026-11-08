@@ -517,4 +517,42 @@ describe('useGameStore state machine', () => {
     expect(runAfter.gameState).toBe('STATE_ACTION_SELECT')
     expect(runAfter.activeStoryId).toBeNull()
   })
+
+  it('triggers STATE_CHAPTER_TRANSITION for expert characters Rasheed and Nindya with valid storyId', () => {
+    // Rasheed CHR-10
+    useGameStore.getState().initRun('CHR-10', 9999)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        gameState: 'STATE_ACTION_SELECT',
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    const rasheedRun = useGameStore.getState().currentRun!
+    expect(rasheedRun.cycle).toBe(5)
+    expect(rasheedRun.phase).toBe('Pagi')
+    expect(rasheedRun.gameState).toBe('STATE_CHAPTER_TRANSITION')
+    expect(rasheedRun.activeStoryId).toBeTruthy()
+    expect(rasheedRun.activeStoryId).toContain('STR_CH1_10_')
+
+    // Nindya CHR-11
+    useGameStore.getState().initRun('CHR-11', 8888)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        gameState: 'STATE_ACTION_SELECT',
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    const nindyaRun = useGameStore.getState().currentRun!
+    expect(nindyaRun.cycle).toBe(5)
+    expect(nindyaRun.phase).toBe('Pagi')
+    expect(nindyaRun.gameState).toBe('STATE_CHAPTER_TRANSITION')
+    expect(nindyaRun.activeStoryId).toBeTruthy()
+    expect(nindyaRun.activeStoryId).toContain('STR_CH1_11_')
+  })
 })

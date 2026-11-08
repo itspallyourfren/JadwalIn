@@ -257,7 +257,7 @@ export function App() {
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
         <Suspense fallback={null}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {screenKey === 'char_select' && (
             <motion.div
               key="char_select"

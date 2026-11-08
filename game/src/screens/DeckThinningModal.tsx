@@ -269,7 +269,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 10 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="w-[1140px] max-w-[95%] h-[820px] max-h-[860px] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col justify-between gap-5"
+              className="w-[1140px] max-w-[95%] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col gap-6"
             >
               {/* Header Pop-up Detail */}
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">

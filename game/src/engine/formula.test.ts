@@ -11,6 +11,7 @@ import {
   getTaskEffectiveRemainingBabak,
   calcTaskDeadlineInfo,
   calcTensionMetrics,
+  getSkippedPhasesBetween,
 } from './formula'
 
 describe('formula engine', () => {
@@ -170,5 +171,30 @@ describe('formula engine', () => {
     expect(ta.deadlinePhase).toBe('Malam')
     expect(ta.label).toBe('Hari 16 (Malam)')
     expect(ta.shortLabel).toBe('H16 Malam')
+  })
+
+  it('getSkippedPhasesBetween identifies any skipped phases accurately', () => {
+    // Normal advance: no skipped phases
+    expect(getSkippedPhasesBetween({ cycle: 1, phase: 'Pagi' }, { cycle: 1, phase: 'Siang' })).toEqual([])
+    expect(getSkippedPhasesBetween({ cycle: 1, phase: 'Malam' }, { cycle: 2, phase: 'Pagi' })).toEqual([])
+
+    // 1 Phase skipped (e.g. skipPhase from Pagi to Sore)
+    const skipped1 = getSkippedPhasesBetween({ cycle: 2, phase: 'Pagi' }, { cycle: 2, phase: 'Sore' })
+    expect(skipped1).toEqual([{ cycle: 2, phase: 'Siang' }])
+
+    // 1 Phase skipped across night transition (Sore -> Pagi Day+1 skips Malam)
+    const skippedNight = getSkippedPhasesBetween({ cycle: 3, phase: 'Sore' }, { cycle: 4, phase: 'Pagi' })
+    expect(skippedNight).toEqual([{ cycle: 3, phase: 'Malam' }])
+
+    // 2 Phases skipped (e.g. Sudoku Repair from Siang to Pagi Day+1 skips Sore and Malam)
+    const skippedRepair = getSkippedPhasesBetween({ cycle: 3, phase: 'Siang' }, { cycle: 4, phase: 'Pagi' })
+    expect(skippedRepair).toEqual([
+      { cycle: 3, phase: 'Sore' },
+      { cycle: 3, phase: 'Malam' },
+    ])
+
+    // Same phase or reset/backwards returns empty array
+    expect(getSkippedPhasesBetween({ cycle: 2, phase: 'Pagi' }, { cycle: 2, phase: 'Pagi' })).toEqual([])
+    expect(getSkippedPhasesBetween({ cycle: 2, phase: 'Sore' }, { cycle: 1, phase: 'Pagi' })).toEqual([])
   })
 })

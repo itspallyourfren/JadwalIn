@@ -17,8 +17,8 @@ import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
-import type { ActiveRunState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
-import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
+import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
+import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 
@@ -319,6 +319,35 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
     setFloatingItems((prev) => [...prev, ...itemsWithId]);
   }, []);
+
+  // Track phase advancement and notify when phases are skipped (e.g. sleep, cards, or Sudoku repair)
+  const prevRunSeedRef = useRef<number | null>(null);
+  const prevPhaseTrackRef = useRef<{ cycle: number; phase: Phase } | null>(null);
+
+  useEffect(() => {
+    if (!run) return;
+    const current = { cycle: run.cycle, phase: run.phase };
+
+    // Reset reference if switching runs
+    if (prevRunSeedRef.current !== run.seed) {
+      prevRunSeedRef.current = run.seed;
+      prevPhaseTrackRef.current = current;
+      return;
+    }
+
+    if (prevPhaseTrackRef.current) {
+      const skipped = getSkippedPhasesBetween(prevPhaseTrackRef.current, current);
+      if (skipped.length > 0) {
+        soundManager.playCue('warning');
+        const notifItems: Omit<FloatingItem, 'id' | 'batchId'>[] = skipped.map((s) => ({
+          text: `⏳ Babak ${s.phase} (Hari ${s.cycle}) Terlewati!`,
+          type: 'info',
+        }));
+        triggerFloatingNotification(notifItems);
+      }
+    }
+    prevPhaseTrackRef.current = current;
+  }, [run?.cycle, run?.phase, run?.seed, triggerFloatingNotification]);
 
   const triggerAiFloatingFeedback = useCallback(() => {
     const nextRun = useGameStore.getState().currentRun;

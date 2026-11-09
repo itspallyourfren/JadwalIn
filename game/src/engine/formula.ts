@@ -244,3 +244,23 @@ export const checkBurnoutTrigger = (
 export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
   return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
 }
+
+export const getSkippedPhasesBetween = (
+  prev: { cycle: number; phase: Phase },
+  curr: { cycle: number; phase: Phase }
+): Array<{ cycle: number; phase: Phase }> => {
+  const prevIdx = (prev.cycle - 1) * 4 + PHASES.indexOf(prev.phase)
+  const currIdx = (curr.cycle - 1) * 4 + PHASES.indexOf(curr.phase)
+  const diff = currIdx - prevIdx
+
+  if (diff <= 1) return []
+
+  const skipped: Array<{ cycle: number; phase: Phase }> = []
+  for (let i = prevIdx + 1; i < currIdx; i++) {
+    const cycle = Math.floor(i / 4) + 1
+    const phase = PHASES[i % 4] as Phase
+    skipped.push({ cycle, phase })
+  }
+  return skipped
+}
+

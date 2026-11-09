@@ -8,11 +8,13 @@ import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 interface CardInspectorPanelProps {
   card: TechniqueData;
   isLocked: boolean;
+  isFree?: boolean;
 }
 
 export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   card,
   isLocked,
+  isFree,
 }) => {
   const isDisguisedDevil = card.id === 'TEK_38';
   const cardTier = getCardTier(card.rarity);
@@ -41,8 +43,6 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
             {isLocked && <Pin size={16} className="text-[var(--color-accent-amber)]" />}
-            <span>{card.id}</span>
-            <span className="text-[var(--color-ink-muted)]">·</span>
             <span
               className={`px-2 py-0.5 rounded border text-sm font-black uppercase ${
                 isDisguisedDevil
@@ -69,7 +69,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         <div className="bg-[#5170FF]/10 border border-[#5170FF]/40 rounded-xl p-2.5 text-center">
           <span className="block text-sm font-black text-[#5170FF] mb-0.5">ENERGI</span>
           <span className="text-2xl font-black text-[#5170FF]">
-            {isDisguisedDevil ? '0⚡' : card.energy > 0 ? `+${card.energy}` : card.energy}
+            {isDisguisedDevil ? '0⚡' : isFree ? 'GRATIS (0⚡)' : card.energy > 0 ? `+${card.energy}` : card.energy}
           </span>
         </div>
         <div className="bg-[#F0E714]/15 border border-[#F0E714]/50 rounded-xl p-2.5 text-center">

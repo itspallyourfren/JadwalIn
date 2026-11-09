@@ -5,24 +5,14 @@ import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
 import type { CharacterId } from './data/types'
 import { MainMenuScreen } from './screens/MainMenuScreen'
+import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
+import { CharacterBriefingScreen } from './screens/CharacterBriefingScreen'
+import { GameplayScreen } from './screens/GameplayScreen'
+import { EndingScreen } from './screens/EndingScreen'
+import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { useGameStore } from './store/useGameStore'
 
-// Lazy-loaded secondary screens & heavy components for faster initial load on mobile
-const CharacterSelectScreen = lazy(() =>
-  import('./screens/CharacterSelectScreen').then((m) => ({ default: m.CharacterSelectScreen }))
-)
-const CharacterBriefingScreen = lazy(() =>
-  import('./screens/CharacterBriefingScreen').then((m) => ({ default: m.CharacterBriefingScreen }))
-)
-const GameplayScreen = lazy(() =>
-  import('./screens/GameplayScreen').then((m) => ({ default: m.GameplayScreen }))
-)
-const EndingScreen = lazy(() =>
-  import('./screens/EndingScreen').then((m) => ({ default: m.EndingScreen }))
-)
-const StoryDialoguePlayer = lazy(() =>
-  import('./components/StoryDialoguePlayer').then((m) => ({ default: m.StoryDialoguePlayer }))
-)
+// Lazy-loaded dev prototype screens
 const GameplayPrototypeScreen = lazy(() =>
   import('./prototype/GameplayPrototypeScreen').then((m) => ({ default: m.GameplayPrototypeScreen }))
 )
@@ -155,11 +145,9 @@ export function App() {
         const img = new Image()
         img.src = src
       }
-      // Eagerly pre-import lazy screens during idle so screen transitions have zero blank flash
-      import('./screens/CharacterSelectScreen')
-      import('./screens/CharacterBriefingScreen')
-      import('./screens/GameplayScreen')
-      import('./screens/EndingScreen')
+      // Preload dev prototype screens during idle
+      import('./prototype/GameplayPrototypeScreen')
+      import('./prototype/StoryPrototypeScreen')
     }
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prefetch)
@@ -269,7 +257,7 @@ export function App() {
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
         <Suspense fallback={null}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {screenKey === 'char_select' && (
             <motion.div
               key="char_select"
@@ -337,16 +325,12 @@ export function App() {
             >
               {currentRun?.activeStoryId ? (
                 <StoryDialoguePlayer
+                  key={currentRun.activeStoryId}
                   storyId={currentRun.activeStoryId}
                   characterId={currentRun.characterId}
                   onComplete={() => useGameStore.getState().dismissStoryAction()}
                 />
-              ) : (
-                <GameplayScreen
-                  onQuit={handleReturnToMainMenu}
-                  onStartNewRun={handleStartNewRun}
-                />
-              )}
+              ) : null}
             </motion.div>
           )}
 

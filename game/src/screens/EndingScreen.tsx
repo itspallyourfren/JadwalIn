@@ -129,6 +129,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             className="w-full h-full absolute inset-0 z-30"
           >
             <StoryDialoguePlayer
+              key={univStoryId}
               storyId={univStoryId}
               characterId={charId}
               onComplete={() => setStage('STORY_EPI')}
@@ -149,6 +150,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             className="w-full h-full absolute inset-0 z-30"
           >
             <StoryDialoguePlayer
+              key={epiStoryId}
               storyId={epiStoryId}
               characterId={charId}
               onComplete={() => setStage('CLIMAX')}

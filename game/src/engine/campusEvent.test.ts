@@ -390,11 +390,11 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().executePlayCard('TEK_33', task.id)
       const afterPlay = useGameStore.getState().currentRun!
-      // Sore TEK_33 gives +2 energy, -2 stress, 0 cost flat, understanding preserved
+      // Sore TEK_33 gives +6 energy, -4 stress, 0 cost flat, understanding preserved
       expect(afterPlay.courseUnderstanding[task.course]).toBe(2)
-      expect(afterPlay.stats.energy).toBe(6)
-      expect(afterPlay.stats.stress).toBe(4)
-      expect(afterPlay.actionHistory[0].description).toContain('+2⚡')
+      expect(afterPlay.stats.energy).toBe(10)
+      expect(afterPlay.stats.stress).toBe(2)
+      expect(afterPlay.actionHistory[0].description).toContain('+6⚡')
     })
 
     it('preserves TEK_06 Finisher 100% completion even under evt_masa_pemulihan night study penalty', () => {
@@ -534,11 +534,11 @@ describe('Campus Event Engine v2.0', () => {
       expect(habit.badgeCount).toBe(3)
       expect(habit.meta.title).toContain('x3')
       expect(habit.meta.desc).toContain('+12 Progres')
-      expect(habit.meta.desc).toContain('+16 Progres')
+      expect(habit.meta.desc).toContain('+18 Progres')
 
       const seinfeld = resolveConditionMeta({ key: 'seinfeld_streak', name: 'Seinfeld Streak x2', durationTurns: 2 })
       expect(seinfeld.meta.title).toContain('x2')
-      expect(seinfeld.meta.desc).toContain('+16 Progres & +2 Joy')
+      expect(seinfeld.meta.desc).toContain('+14 Progres')
 
       const leitner = resolveConditionMeta({ key: 'leitner_box_count', name: 'Leitner Kotak 2', durationTurns: -1 })
       expect(leitner.badgeCount).toBe(2)

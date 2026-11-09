@@ -1,5 +1,7 @@
 // src/engine/mapsReflection.ts - Pure Engine MAPS-15 Self-Regulation (9 Normalized Ratios) & Decision Latency Evaluator
+import { ARCHIVE_PINNED_LIMIT, ARCHIVE_RECENT_LIMIT } from '../data/constants'
 import type {
+  ActionLogEntry,
   ActiveRunState,
   DecisionLatencyMetrics,
   Maps15DimensionScore,
@@ -7,6 +9,7 @@ import type {
   Maps15IndicatorRatios,
   Maps15RegulationLabel,
   ProcrastinationArchetype,
+  RunSummary,
   TechniqueId,
   TrainingRunBackup,
 } from '../data/types'
@@ -491,4 +494,91 @@ export const generateTelemetryCode = (
   }
 
   return parts.join('|')
+}
+
+export const calcRunActionTiming = (
+  actionHistory: ActionLogEntry[] = []
+): { avgCardDecisionMs: number; avgRestDecisionMs: number } => {
+  const cardEntries = actionHistory.filter(
+    (e) => e.type === 'CARD' && typeof e.decisionTimeMs === 'number' && e.decisionTimeMs > 0
+  )
+  const restEntries = actionHistory.filter(
+    (e) => e.type === 'REST' && typeof e.decisionTimeMs === 'number' && e.decisionTimeMs > 0
+  )
+
+  const avgCardDecisionMs =
+    cardEntries.length > 0
+      ? Math.round(cardEntries.reduce((sum, e) => sum + (e.decisionTimeMs ?? 0), 0) / cardEntries.length)
+      : 0
+
+  const avgRestDecisionMs =
+    restEntries.length > 0
+      ? Math.round(restEntries.reduce((sum, e) => sum + (e.decisionTimeMs ?? 0), 0) / restEntries.length)
+      : 0
+
+  return { avgCardDecisionMs, avgRestDecisionMs }
+}
+
+export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {
+  if (!runs || runs.length === 0) return []
+
+  let bestRun: RunSummary | null = null
+  for (const r of runs) {
+    if (!bestRun) {
+      bestRun = r
+      continue
+    }
+    if (r.finalScore > bestRun.finalScore) {
+      bestRun = r
+    } else if (r.finalScore === bestRun.finalScore && r.finalGpa > bestRun.finalGpa) {
+      bestRun = r
+    }
+  }
+  const bestRunId = bestRun?.runId ?? null
+
+  let pinnedCount = 0
+  let recentCount = 0
+  const result: RunSummary[] = []
+
+  for (const r of runs) {
+    const isBest = r.runId === bestRunId
+    let isPinned = Boolean(r.isPinned)
+    if (isPinned) {
+      if (pinnedCount < ARCHIVE_PINNED_LIMIT) {
+        pinnedCount += 1
+      } else {
+        isPinned = false
+      }
+    }
+
+    if (isBest || isPinned) {
+      result.push({ ...r, isBestRun: isBest, isPinned })
+    } else if (recentCount < ARCHIVE_RECENT_LIMIT) {
+      recentCount += 1
+      result.push({ ...r, isBestRun: false, isPinned: false })
+    }
+  }
+
+  return result
+}
+
+export const toggleArchivePin = (
+  runs: RunSummary[],
+  runId: string
+): { runs: RunSummary[]; status: 'PINNED' | 'UNPINNED' | 'LIMIT_REACHED' } => {
+  const target = runs.find((r) => r.runId === runId)
+  if (!target) return { runs, status: 'UNPINNED' }
+
+  if (target.isPinned) {
+    const next = runs.map((r) => (r.runId === runId ? { ...r, isPinned: false } : r))
+    return { runs: pruneArchiveRuns(next), status: 'UNPINNED' }
+  }
+
+  const currentPinnedCount = runs.filter((r) => r.isPinned).length
+  if (currentPinnedCount >= ARCHIVE_PINNED_LIMIT) {
+    return { runs, status: 'LIMIT_REACHED' }
+  }
+
+  const next = runs.map((r) => (r.runId === runId ? { ...r, isPinned: true } : r))
+  return { runs: pruneArchiveRuns(next), status: 'PINNED' }
 }

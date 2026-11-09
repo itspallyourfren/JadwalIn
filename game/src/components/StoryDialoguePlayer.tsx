@@ -68,10 +68,30 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return getStorySceneLines(storyId)
   }, [storyId])
 
-  const currentLine: StoryDialogueLine | undefined = sceneLines[dialogueIndex]
+  // Guard against stale dialogueIndex out of bounds
+  const safeDialogueIndex = dialogueIndex < sceneLines.length ? dialogueIndex : 0
+  const currentLine: StoryDialogueLine | undefined = sceneLines[safeDialogueIndex]
 
   // Track the protagonist's last active spoken expression
   const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa')
+
+  // Reset all scene state when storyId changes
+  useEffect(() => {
+    clearTypewriter()
+    setDialogueIndex(0)
+    setDisplayedText('')
+    setIsTyping(false)
+    hasCompletedRef.current = false
+    setLastProtagonistExpression('Biasa')
+    setInterlocutorExpressions({})
+  }, [storyId])
+
+  // Sync dialogueIndex if out of bounds
+  useEffect(() => {
+    if (sceneLines.length > 0 && dialogueIndex >= sceneLines.length) {
+      setDialogueIndex(0)
+    }
+  }, [dialogueIndex, sceneLines.length])
 
   useEffect(() => {
     if (currentLine && (currentLine.Nama_Pembicara === charData.name || currentLine.Posisi_Sprite === 'Kiri')) {
@@ -109,10 +129,6 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
   }, [])
 
-  useEffect(() => {
-    return () => clearTypewriter()
-  }, [clearTypewriter])
-
   // Typewriter animation with configurable textSpeed
   useEffect(() => {
     clearTypewriter()
@@ -123,7 +139,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     }
 
     const fullText = currentLine.Teks_Dialog
-    const speedMs = textSpeed === 'Instan' ? 0 : textSpeed === 'Cepat' ? 8 : 18
+    const effectiveSpeed = textSpeed ?? 'Normal'
+    const speedMs = effectiveSpeed === 'Instan' ? 0 : effectiveSpeed === 'Cepat' ? 8 : 18
 
     if (speedMs === 0) {
       setDisplayedText(fullText)
@@ -131,10 +148,11 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       return
     }
 
-    setDisplayedText('')
+    // Immediately show first character to prevent any blank frame while typing
+    setDisplayedText(fullText.slice(0, 1))
     setIsTyping(true)
 
-    let charIndex = 0
+    let charIndex = 1
     typewriterTimerRef.current = setInterval(() => {
       charIndex += 1
       setDisplayedText(fullText.slice(0, charIndex))
@@ -168,9 +186,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       return
     }
 
-    if (dialogueIndex < sceneLines.length - 1) {
+    const currentIndex = dialogueIndex < sceneLines.length ? dialogueIndex : 0
+    if (currentIndex < sceneLines.length - 1) {
       soundManager.playSfx('click')
-      setDialogueIndex((prev) => prev + 1)
+      setDialogueIndex(currentIndex + 1)
     } else {
       hasCompletedRef.current = true
       clearTypewriter()
@@ -268,14 +287,14 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     if (currentLine && isNpcLine(currentLine)) {
       return currentLine.Nama_Pembicara
     }
-    for (let i = dialogueIndex - 1; i >= 0; i--) {
+    for (let i = safeDialogueIndex - 1; i >= 0; i--) {
       if (sceneLines[i] && isNpcLine(sceneLines[i])) {
         return sceneLines[i].Nama_Pembicara
       }
     }
     const firstNpcLine = sceneLines.find(isNpcLine)
     return firstNpcLine?.Nama_Pembicara ?? 'Lawan Bicara'
-  }, [currentLine, dialogueIndex, sceneLines, charData.name])
+  }, [currentLine, safeDialogueIndex, sceneLines, charData.name])
 
   const hasProtagonistInScene = useMemo(() => {
     return sceneLines.some(
@@ -329,7 +348,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     ['hangat', 'senang', 'bangga'].includes(currentExpressionLower)
 
   return (
-    <div className="relative w-full h-full overflow-hidden select-none bg-[#2A1810]">
+    <div
+      onClick={handleNextDialogue}
+      className="relative w-full h-full overflow-hidden select-none bg-[#2A1810] cursor-pointer"
+    >
       {/* 1. Latar Belakang Kristal / Suasana */}
       <CrystalBackdrop src={sceneBackground} />
 
@@ -348,7 +370,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       />
 
       {/* 2. Top Bar Visual Novel (Log, Pengaturan, Auto, Lewati [Esc]) */}
-      <div className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute top-4 right-6 z-50 flex items-center gap-2.5 pointer-events-auto"
+      >
         {/* Tombol Log Riwayat Dialog */}
         <button
           onClick={() => {
@@ -482,7 +507,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       {/* 5. Kotak Dialog Kertas Memo di Bagian Bawah (Z-30, di Atas Meja Belajar) */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-5xl px-4">
         <motion.div
-          key={`dialogue-box-${dialogueIndex}`}
+          key={`dialogue-box-${safeDialogueIndex}`}
           animate={isHighTension ? { x: [0, -3, 3, -2, 2, 0] } : { x: 0 }}
           transition={{ duration: 0.22, ease: 'easeInOut' }}
           onClick={handleNextDialogue}
@@ -539,7 +564,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       {/* 7. Modal Pengaturan Visual Novel */}
       <AnimatePresence>
         {isSettingsOpen && (
-          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -683,7 +711,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
       {/* 8. Modal Log Riwayat Dialog */}
       <AnimatePresence>
         {isLogOpen && (
-          <div className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-0 z-60 flex items-center justify-center p-6 bg-black/60 pointer-events-auto"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -707,7 +738,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
               {/* Daftar Percakapan yang Telah Lewat */}
               <div className="flex-1 overflow-y-auto pr-2 flex flex-col gap-2.5 min-h-[200px] max-h-[480px]">
-                {sceneLines.slice(0, dialogueIndex + 1).map((line, idx) => (
+                {sceneLines.slice(0, safeDialogueIndex + 1).map((line, idx) => (
                   <div
                     key={`log-line-${idx}`}
                     className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex flex-col gap-1"

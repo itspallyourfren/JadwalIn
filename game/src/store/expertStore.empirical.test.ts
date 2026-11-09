@@ -33,7 +33,7 @@ describe('Empirical Verification 1: Nindya Turn-In & Scale Lock Release', () => 
     expect(useGameStore.getState().pinTask('TSK-1105')).toBe(false)
 
     // Complete small tasks incrementally
-    const smallTasks = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104'] as const
+    const smallTasks = ['TSK-1101', 'TSK-1102', 'TSK-1103'] as const
 
     // Set high progress so they can be turned in
     useGameStore.setState((s) => ({
@@ -57,11 +57,6 @@ describe('Empirical Verification 1: Nindya Turn-In & Scale Lock Release', () => 
 
     // Turn in 3rd small task
     useGameStore.getState().turnInTask('TSK-1103')
-    expect(useGameStore.getState().currentRun!.scaleLockActive).toBe(true)
-    expect(useGameStore.getState().pinTask('TSK-1105')).toBe(false)
-
-    // Turn in 4th small task
-    useGameStore.getState().turnInTask('TSK-1104')
     const finalRun = useGameStore.getState().currentRun!
     expect(finalRun.scaleLockActive).toBe(false)
 
@@ -652,16 +647,16 @@ describe('Empirical Verification 6: Nindya (CHR-11) 70% Hard Lock & Lecturer Ass
     const smallTask = run.activeTasks.find((t) => t.scale === 'Kecil')!
     expect(smallTask).toBeDefined()
 
-    // Set progress near 70% (e.g. 25 / 35)
+    // Set progress near 70% (e.g. 30 / 48)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         stats: { energy: 10, joy: 8, stress: 1 },
-        hand: ['TEK_01'], // +9 progress -> 34 / 35 (97% > 70%)
+        hand: ['TEK_01'], // +9 progress -> 39 / 48 (81% > 70%)
         selectedTaskId: smallTask.id,
         pinnedTaskIds: [smallTask.id],
         activeTasks: s.currentRun.activeTasks.map((t) =>
-          t.id === smallTask.id ? { ...t, progress: 25, isAccApproved: false } : t
+          t.id === smallTask.id ? { ...t, progress: 30, isAccApproved: false } : t
         ),
       } : null,
     }))

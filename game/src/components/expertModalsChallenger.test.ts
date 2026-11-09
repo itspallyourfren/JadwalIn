@@ -147,7 +147,7 @@ describe('Empirical Challenger — Sudoku 6x6 Debugger (CHR-10 Rasheed)', () => 
     expect(updatedRun.isSudokuDebugOpen).toBe(false)
     expect(updatedRun.modalQueue).not.toContain('SUDOKU_DEBUG')
     expect(updatedRun.cycle).toBe(initialCycle)
-    expect(updatedRun.phase).toBe('Siang') // Advances 1 phase instead of 1 cycle
+    expect(updatedRun.phase).toBe('Sore') // Advances 2 phases (Pagi -> Sore)
   })
 })
 

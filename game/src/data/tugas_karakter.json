@@ -3525,7 +3525,7 @@
     "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 115,
-    "targetProgress": 180,
+    "targetProgress": 170,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,
@@ -3546,7 +3546,7 @@
     "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 126,
-    "targetProgress": 210,
+    "targetProgress": 200,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,
@@ -3567,7 +3567,7 @@
     "name": "Skripsi: Deep Reinforcement Learning Robotika",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 138,
-    "targetProgress": 260,
+    "targetProgress": 250,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,
@@ -3587,8 +3587,8 @@
     "id": "TSK-1101",
     "name": "Studi Tipologi Ruang Komunal Hunian [Syarat Babak Awal]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
-    "targetProgress": 40,
+    "targetUnderstanding": 30,
+    "targetProgress": 48,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
       "minCycle": 1,
@@ -3603,8 +3603,8 @@
     "id": "TSK-1102",
     "name": "Analisis Tapak & Mikroklimat Tropis [Syarat Babak Awal]",
     "scale": "Kecil",
-    "targetUnderstanding": 25,
-    "targetProgress": 45,
+    "targetUnderstanding": 30,
+    "targetProgress": 54,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
       "minCycle": 1,
@@ -3619,8 +3619,8 @@
     "id": "TSK-1103",
     "name": "Detail Sambungan Baja & Fasad Kaca [Syarat Babak Awal]",
     "scale": "Kecil",
-    "targetUnderstanding": 20,
-    "targetProgress": 45,
+    "targetUnderstanding": 24,
+    "targetProgress": 54,
     "cycleRangeText": "Cycle 1 - 4",
     "spawnRange": {
       "minCycle": 1,
@@ -3633,16 +3633,16 @@
     "course": "Teknologi Bahan & Detail Arsitektur",
     "sks": 4,
     "id": "TSK-1104",
-    "name": "Kajian Pencahayaan Alami & Shading Fasad [Syarat Babak Awal]",
+    "name": "Kajian Pencahayaan Alami & Shading Fasad",
     "scale": "Kecil",
     "targetUnderstanding": 25,
     "targetProgress": 40,
-    "cycleRangeText": "Cycle 1 - 4",
+    "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
-      "minCycle": 1,
-      "maxCycle": 4
+      "minCycle": 5,
+      "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Sedang"
   },
   {
     "characterId": "CHR-11",

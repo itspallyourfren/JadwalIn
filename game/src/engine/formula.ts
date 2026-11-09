@@ -92,7 +92,8 @@ export const calcMentalBurden = (
   tasks: TaskRunState[],
   conditions?: ConditionState[],
   pinnedTaskIds?: TaskId[] | string | null,
-  excludedTaskId?: string | null
+  excludedTaskId?: string | null,
+  extraBurden?: number
 ): number => {
   let deskTaskIds: Set<TaskId> | null = null
   let excluded: string | null = excludedTaskId ?? null
@@ -116,7 +117,7 @@ export const calcMentalBurden = (
       return acc + scaleBurden + initiationBurden
     }, 0)
   const discount = conditions?.some((c) => c.key === 'buff_side_hustle') ? 1 : 0
-  return Math.max(0, base - discount)
+  return Math.max(0, base - discount + (extraBurden ?? 0))
 }
 
 export const calcProgressMultiplier = (
@@ -243,3 +244,23 @@ export const checkBurnoutTrigger = (
 export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean => {
   return codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
 }
+
+export const getSkippedPhasesBetween = (
+  prev: { cycle: number; phase: Phase },
+  curr: { cycle: number; phase: Phase }
+): Array<{ cycle: number; phase: Phase }> => {
+  const prevIdx = (prev.cycle - 1) * 4 + PHASES.indexOf(prev.phase)
+  const currIdx = (curr.cycle - 1) * 4 + PHASES.indexOf(curr.phase)
+  const diff = currIdx - prevIdx
+
+  if (diff <= 1) return []
+
+  const skipped: Array<{ cycle: number; phase: Phase }> = []
+  for (let i = prevIdx + 1; i < currIdx; i++) {
+    const cycle = Math.floor(i / 4) + 1
+    const phase = PHASES[i % 4] as Phase
+    skipped.push({ cycle, phase })
+  }
+  return skipped
+}
+

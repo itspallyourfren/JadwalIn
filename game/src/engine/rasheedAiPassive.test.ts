@@ -6,7 +6,10 @@ import {
   calcSudokuBlanks,
   AI_ISSUES_META,
   checkPrerequisitesMet,
+  checkRasheedAiCrash,
+  calcRasheedAiCappedProgress,
 } from './expertMechanics'
+import { RASHEED_AI_PROGRESS_CAP_RATIO } from '../data/constants'
 import { getCourseUnderstandingCap, calcMentalBurden } from './formula'
 import { createRng } from './rng'
 import { useGameStore } from '../store/useGameStore'
@@ -312,49 +315,34 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     expect(checkPrerequisitesMet(['TSK-0801'], ['TSK-1014'])).toBe(false)
   })
 
-  it('13. verifies dismissSudokuDebug accumulates issues when drift < 100% and resolves cleanly in 1 phase', () => {
+  it('13. verifies dismissSudokuDebug is disabled and resolveSudokuDebug advances 2 phases with drift reduction', () => {
     useGameStore.getState().initRun('CHR-10', 101)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         cycle: 3,
         phase: 'Pagi',
-        aiDriftRisk: 30,
-        isAiCatastrophicCrash: false,
-        currentAiIssue: 'HALLUCINATION',
-        modalQueue: ['SUDOKU_DEBUG'],
-      } : null,
-    }))
-
-    // 1. Dismiss debug (Benerin Nanti)
-    const dismissed = useGameStore.getState().dismissSudokuDebug()
-    expect(dismissed).toBe(true)
-
-    const runAfterDismiss = useGameStore.getState().currentRun!
-    expect(runAfterDismiss.activeAiIssues).toContain('HALLUCINATION')
-    expect(runAfterDismiss.modalQueue).not.toContain('SUDOKU_DEBUG')
-    expect(runAfterDismiss.cycle).toBe(3)
-    expect(runAfterDismiss.phase).toBe('Pagi') // No phase advance on dismiss!
-
-    // 2. Cannot dismiss when 100% crash
-    useGameStore.setState((s) => ({
-      currentRun: s.currentRun ? {
-        ...s.currentRun,
-        aiDriftRisk: 100,
+        aiDriftRisk: 40,
         isAiCatastrophicCrash: true,
         modalQueue: ['SUDOKU_DEBUG'],
       } : null,
     }))
 
-    const dismissedWhenCrash = useGameStore.getState().dismissSudokuDebug()
-    expect(dismissedWhenCrash).toBe(false)
+    // 1. Dismiss debug is strictly disabled in final revision
+    const dismissed = useGameStore.getState().dismissSudokuDebug()
+    expect(dismissed).toBe(false)
 
-    // 3. Resolve Sudoku Debugging: advances 1 phase, clears issues, resets drift, gives rewards
+    // Modal queue remains untouched
+    const runAfterAttempt = useGameStore.getState().currentRun!
+    expect(runAfterAttempt.modalQueue).toContain('SUDOKU_DEBUG')
+    expect(runAfterAttempt.cycle).toBe(3)
+    expect(runAfterAttempt.phase).toBe('Pagi')
+
+    // 2. Resolve Sudoku Debugging: advances 2 phases, reduces drift by 50-100%, clears crash
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         stats: { ...s.currentRun.stats, stress: 7, joy: 5 },
-        activeAiIssues: ['HALLUCINATION', 'API_ERROR'],
       } : null,
     }))
 
@@ -362,11 +350,118 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     const runAfterResolve = useGameStore.getState().currentRun!
 
     expect(runAfterResolve.isAiCatastrophicCrash).toBe(false)
-    expect(runAfterResolve.aiDriftRisk).toBe(0)
+    // Drift is reduced by 50-100% (initial was 40 -> max remaining is 20)
+    expect(runAfterResolve.aiDriftRisk).toBeLessThanOrEqual(20)
     expect(runAfterResolve.activeAiIssues).toEqual([])
+    expect(runAfterResolve.modalQueue).not.toContain('SUDOKU_DEBUG')
     expect(runAfterResolve.cycle).toBe(3)
-    expect(runAfterResolve.phase).toBe('Siang') // Advances 1 phase only
+    expect(runAfterResolve.phase).toBe('Sore') // Advances 2 phases (Pagi -> Sore)
     expect(runAfterResolve.stats.stress).toBe(5) // -2 Stress
     expect(runAfterResolve.stats.joy).toBe(6) // +1 Joy
+  })
+
+  it('14. verifies Skripsi Rasheed TSK-1026 has targetProgress calibrated to 250', () => {
+    const rasheedTasks = (tugasJson as any[]).filter((t) => t.id.startsWith('TSK-10'))
+    const tsk1026 = rasheedTasks.find((t) => t.id === 'TSK-1026')
+    expect(tsk1026).toBeDefined()
+    expect(tsk1026?.targetProgress).toBe(250)
+    expect(tsk1026?.targetUnderstanding).toBe(138)
+    expect(tsk1026?.isAiCompatible).toBe(true)
+  })
+
+  it('15. verifies checkRasheedAiCrash safe zone (<40% drift = 0% crash) and 100% crash at >=100% drift', () => {
+    // 1. Safe zone: Any drift under 40% NEVER crashes regardless of roll
+    for (let d = 0; d < 40; d += 5) {
+      expect(checkRasheedAiCrash(d, 0.0001)).toBe(false)
+      expect(checkRasheedAiCrash(d, 0.5)).toBe(false)
+      expect(checkRasheedAiCrash(d, 0.999)).toBe(false)
+    }
+
+    // 2. Scaled moderate zone: 40% to 99% has reduced moderate crash odds
+    // At drift 50%: crashChance is ((50-35)/100)*0.35 = 0.0525 (5.25%)
+    expect(checkRasheedAiCrash(50, 0.05)).toBe(true)
+    expect(checkRasheedAiCrash(50, 0.06)).toBe(false)
+
+    // At drift 80%: crashChance is ((80-35)/100)*0.35 = 0.1575 (15.75%)
+    expect(checkRasheedAiCrash(80, 0.15)).toBe(true)
+    expect(checkRasheedAiCrash(80, 0.16)).toBe(false)
+
+    // 3. Guaranteed crash at 100% or above
+    expect(checkRasheedAiCrash(100, 0.9999)).toBe(true)
+    expect(checkRasheedAiCrash(120, 0.9999)).toBe(true)
+  })
+
+  it('16. verifies calcRasheedAiCappedProgress strictly caps AI task progress at 75%', () => {
+    expect(RASHEED_AI_PROGRESS_CAP_RATIO).toBe(0.75)
+
+    // Example with Skripsi: targetProgress = 250, 75% cap = 187
+    const target = 250
+    const cap = Math.floor(target * 0.75) // 187
+    expect(cap).toBe(187)
+
+    // Below cap: gains normal progress
+    const res1 = calcRasheedAiCappedProgress(150, target, 15)
+    expect(res1.nextProgress).toBe(165)
+    expect(res1.actualGain).toBe(15)
+    expect(res1.isCapped).toBe(false)
+
+    // Approaching cap: gains up to 187 and isCapped becomes true
+    const res2 = calcRasheedAiCappedProgress(180, target, 15)
+    expect(res2.nextProgress).toBe(187)
+    expect(res2.actualGain).toBe(7)
+    expect(res2.isCapped).toBe(true)
+
+    // At or above cap: gains 0 progress and remains capped
+    const res3 = calcRasheedAiCappedProgress(187, target, 15)
+    expect(res3.nextProgress).toBe(187)
+    expect(res3.actualGain).toBe(0)
+    expect(res3.isCapped).toBe(true)
+
+    const res4 = calcRasheedAiCappedProgress(200, target, 10)
+    expect(res4.nextProgress).toBe(200)
+    expect(res4.actualGain).toBe(0)
+    expect(res4.isCapped).toBe(true)
+  })
+
+  it('17. verifies advancePhase() with Rasheed AI task respects 75% progress ceiling', () => {
+    useGameStore.getState().initRun('CHR-10', 999)
+    const run = useGameStore.getState().currentRun!
+
+    const skripsiTask: TaskRunState = {
+      ...run.activeTasks[0],
+      id: 'TSK-1026',
+      name: 'Skripsi: Deep Reinforcement Learning Robotika',
+      scale: 'Tugas Akhir',
+      progress: 185, // Near 75% cap (187 of 250)
+      targetProgress: 250,
+      targetUnderstanding: 138,
+      status: 'ACTIVE',
+      isAiCompatible: true,
+    }
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 10,
+        phase: 'Pagi',
+        activeTasks: [skripsiTask],
+        aiSlotTaskId: 'TSK-1026',
+        aiDriftRisk: 10, // Safe zone, no crash
+      } : null,
+    }))
+
+    // Advance Pagi -> Siang: AI processes autonomous progress
+    useGameStore.getState().advancePhase()
+    const stateAfter1 = useGameStore.getState().currentRun!
+    const taskAfter1 = stateAfter1.activeTasks.find((t) => t.id === 'TSK-1026')!
+
+    // Must be capped at exactly 187 (75% of 250)
+    expect(taskAfter1.progress).toBe(187)
+
+    // Advance Siang -> Sore: AI should NOT increase progress beyond 187
+    useGameStore.getState().advancePhase()
+    const stateAfter2 = useGameStore.getState().currentRun!
+    const taskAfter2 = stateAfter2.activeTasks.find((t) => t.id === 'TSK-1026')!
+    expect(taskAfter2.progress).toBe(187)
   })
 })

@@ -36,7 +36,7 @@
       "Minus 3",
       "Plus 1",
       "Plus 1",
-      "Saat teknik ini digunakan, memberikan tambahan POIN PEMAHAMAN sebesar 0,14 untuk setiap POIN PEMAHAMAN yang dimiliki saat ini (minimal penambahan 1 poin). Efek aktif setelah POIN PEMAHAMAN dari teknik diterima.",
+      "Mendongkrak penguasaan materi: Langsung menambah bonus +15% Poin Pemahaman pada mata kuliah tugas yang kamu targetkan (minimal +1 poin).",
       "Belajar dan istirahat secara teratur."
     ],
     [
@@ -56,7 +56,7 @@
       "TEK_03",
       "Temptation Bundling",
       "Bebas",
-      "Sedang",
+      "Tinggi",
       "Plus 3",
       "Plus 8",
       "Minus 3",
@@ -69,33 +69,33 @@
       "TEK_04",
       "The Zeigarnik Effect",
       "Bebas",
-      "Sedang",
+      "Tinggi",
       "Plus 3",
       "Plus 10",
       "Minus 5",
       "Minus 2",
       "Plus 3",
-      "Jika POIN PEMAHAMAN saat ini di bawah 30, langsung memberikan tambahan 16 POIN PEMAHAMAN secara instan.",
+      "Pemicu rasa penasaran: Jika Poin Pemahaman mata kuliah ini masih di bawah 30 poin, kamu langsung mendapatkan lonjakan +20 Poin Pemahaman tambahan secara instan.",
       "Mengambil langkah pertama!"
     ],
     [
       "TEK_05",
       "Seinfeld Strategy",
       "Bebas",
-      "Rendah",
+      "Sedang",
       "Plus 3",
       "Plus 7",
       "Minus 3",
       "Minus 2",
       "Plus 2",
-      "Menggunakan teknik ini secara beruntun memberikan bonus bertingkat: penggunaan pertama Plus 0, kedua Plus 7, dan ketiga Plus 14 PROGRES PENGERJAAN (bertambah Plus 7 di setiap kelipatan berikutnya). Selain itu, meningkatkan peluang kemunculan teknik ini sebesar 100% pada kesempatan berikutnya.",
+      "Rantai kebiasaan beruntun: Memberikan kemajuan tugas yang meningkat jika dimainkan tanpa putus rantai: Progres = 8 + (n × 2) poin di pemakaian ke-n (ke-1: +8, ke-2: +12, ke-3: +14, dst).",
       "Menjaga konsistensi belajar setiap hari."
     ],
     [
       "TEK_06",
       "The 85% Rule",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "Plus 4",
       "Plus 14",
       "Minus 4",
@@ -108,33 +108,33 @@
       "TEK_07",
       "Ulysses Pact",
       "Malam",
-      "Sedang",
+      "Rendah",
       "Plus 2",
       "Plus 14",
       "Minus 6",
       "Minus 4",
       "Plus 5",
-      "Perolehan PROGRES PENGERJAAN tugas pada babak ini dilipatgandakan menjadi 2x lipat.",
+      "Komitmen malam tanpa kompromi (Hanya Malam): Seluruh Kemajuan Tugas yang kamu hasilkan di babak Malam ini dilipatgandakan 2.5x lipat (+150% lebih cepat).",
       "Mengikat komitmen untuk fokus maksimal."
     ],
     [
       "TEK_08",
       "The 10-Minute Rule",
       "Bebas",
-      "Rendah",
+      "Sedang",
       "Plus 3",
       "Plus 8",
       "Minus 2",
       "Plus 1",
       "Plus 1",
-      "Jika JOY saat ini di atas 5, pemain mendapatkan bonus 15% PROGRES PENGERJAAN ke tugas acak atau tambahan 10% POIN PEMAHAMAN ke mata kuliah acak.",
+      "Langkah awal anti-malas (Aktif jika Joy > 3): Peluang 50% memberikan salah satu kejutan:\n• Pilihan A: +30 Kemajuan Tugas ke 1 tugas aktif acak di mejamu, ATAU\n• Pilihan B: +25 Poin Pemahaman ke 1 mata kuliah acak.",
       "Fokus sepuluh menit pertama untuk memulai."
     ],
     [
       "TEK_09",
       "Eat That Frog!",
       "Pagi",
-      "Sedang",
+      "Rendah",
       "Plus 4",
       "Plus 17",
       "Minus 6",
@@ -153,7 +153,7 @@
       "Minus 5",
       "Minus 2",
       "Plus 2",
-      "Jika POIN PEMAHAMAN saat ini di bawah 80, pemain memperoleh bonus POIN PEMAHAMAN tambahan sebesar 50% dari total POIN PEMAHAMAN yang sedang dimiliki (maksimal penambahan 12 poin).",
+      "Fokus materi inti paling berpengaruh: Jika Poin Pemahaman mata kuliah ini masih di bawah 80 poin, kamu mendapatkan bonus +50% dari pemahaman saat ini (maksimal +25 poin).",
       "Memprioritaskan hal yang paling berdampak."
     ],
     [
@@ -166,20 +166,20 @@
       "Minus 3",
       "Plus 1",
       "Plus 1",
-      "Pada aksi istirahat berikutnya, seluruh efek pemulihan istirahat (pemulihan ENERGI dan penurunan STRES) dilipatgandakan menjadi 2x lipat.",
+      "Skala prioritas harian (Hanya Pagi):\n• Memberi bonus +7 Kemajuan Tugas ke 2 tugas aktif lainnya di mejamu.\n• Efek Istirahat berikutnya melipatgandakan pemulihan Energi 2x lipat.",
       "Menyusun target harian secara bertingkat."
     ],
     [
       "TEK_12",
       "Time Blocking",
       "Pagi",
-      "Sangat Rendah",
+      "Sedang",
       "Plus 5",
       "Plus 10",
       "Minus 6",
       "Minus 4",
       "Plus 5",
-      "Tidak dapat beristirahat sama sekali selama 4 babak ke depan. Sebagai gantinya, seluruh efek status (ENERGI, JOY, STRES, POIN PEMAHAMAN, dan PROGRES PENGERJAAN) meningkat sebesar 1,5x lipat.",
+      "Kunci blok waktu belajar (Berlaku 2 Babak ke depan):\n• Perolehan Kemajuan Tugas naik +25%.\n• Diskon pemakaian -1 Energi setiap kali mengerjakan tugas.\n• Namun pemulihan aksi Istirahat berkurang -25%.",
       "Mengalokasikan blok waktu khusus untuk belajar."
     ],
     [
@@ -192,7 +192,7 @@
       "Minus 3",
       "Minus 1",
       "Plus 1",
-      "Membatasi peningkatan STRES selama 4 babak ke depan menjadi hanya Plus 1 per babak (kecuali dipicu oleh EFEK PRIORITAS).",
+      "Konversi rintangan jadi semangat: Langsung mengubah hingga 3 poin Stresmu saat ini menjadi Joy (1:1). Selama 2 Babak ke depan, kenaikan Stres dibatasi maksimal hanya +1 poin per babak.",
       "Merancang rencana dan mengantisipasi hambatan."
     ],
     [
@@ -205,7 +205,7 @@
       "Minus 5",
       "Minus 5",
       "Plus 2",
-      "Mengunci nilai STRES tetap di angka 9 selama 3 babak ke depan (EFEK PRIORITAS) dan memberikan kekebalan Burnout Total. Selama penguncian aktif, seluruh perolehan PROGRES PENGERJAAN dan POIN PEMAHAMAN dikalikan 1,5x lipat.",
+      "Menghadapi skenario terburuk (Berlaku 3 Babak ke depan):\n• Stres terkunci aman di angka 9 (kebal dari bahaya Burnout Game Over).\n• Seluruh perolehan Kemajuan Tugas dan Pemahaman dinaikkan 1.75x lipat (+75%).",
       "Mengidentifikasi potensi kegagalan sejak awal."
     ],
     [
@@ -218,27 +218,27 @@
       "Minus 6",
       "Minus 2",
       "Plus 3",
-      "Meningkatkan perolehan POIN PEMAHAMAN sebesar 20% selama 3 babak ke depan.",
+      "Belajar dengan menyederhanakan materi (Berlaku 3 Babak ke depan): Seluruh perolehan Poin Pemahaman dari aktivitas apa pun bertambah +25% lebih banyak.",
       "Menjelaskan konsep rumit dengan bahasa sederhana."
     ],
     [
       "TEK_16",
       "Active Recall & Flashcard",
       "Bebas",
-      "Tinggi",
+      "Sedang",
       "Plus 6",
       "Plus 4",
       "Minus 3",
       "0",
       "Plus 1",
-      "Secara instan memberikan bonus POIN PEMAHAMAN tambahan sebesar 3% dari total POIN PEMAHAMAN yang dimiliki saat ini.",
+      "Uji ingatan mandiri: Langsung menambah bonus +17% Poin Pemahaman pada mata kuliah tugas yang sedang dikerjakan (minimal +1 poin).",
       "Menguji ingatan secara mandiri tanpa catatan."
     ],
     [
       "TEK_17",
       "SQ3R Method",
       "Malam",
-      "Rendah",
+      "Sedang",
       "Plus 9",
       "Plus 7",
       "Minus 7",
@@ -257,7 +257,7 @@
       "Minus 5",
       "Minus 3",
       "Plus 3",
-      "Selama 2 babak ke depan, setiap perolehan 1 POIN PEMAHAMAN akan otomatis menambahkan 2 PROGRES PENGERJAAN untuk setiap tugas yang sedang aktif.",
+      "Tumpahan ingatan ke seluruh tugas (Berlaku 2 Babak ke depan): Setiap kali kamu memperoleh +1 Poin Pemahaman, otomatis memberikan +4 Kemajuan Tugas ke seluruh tugas aktif di mejamu.",
       "Menuliskan semua ingatan dengan cepat."
     ],
     [
@@ -270,7 +270,7 @@
       "Minus 5",
       "Minus 3",
       "Plus 2",
-      "Selama 5 babak ke depan, mengganti mata pelajaran/subjek di setiap babak akan melipatgandakan perolehan POIN PEMAHAMAN sebesar 1,5x pada babak berikutnya. Efek hilang jika mempelajari subjek yang sama secara berturut-turut.",
+      "Belajar bersilangan antar-mata kuliah (Berlaku 4 Babak ke depan): Setiap kali berganti mengerjakan tugas dari mata kuliah berbeda, dapatkan bonus +15 Pemahaman dan +10 Kemajuan Tugas. Nilai bonus meningkat +5 di setiap pergantian matkul berikutnya.",
       "Mempelajari beberapa materi secara bergantian."
     ],
     [
@@ -283,14 +283,14 @@
       "Minus 5",
       "Minus 2",
       "Plus 2",
-      "Selama 3 babak ke depan, seluruh perolehan POIN PEMAHAMAN mendapatkan bonus tambahan sebesar 15%.",
+      "Sistem 3 kotak hafalan bertingkat sepanjang semester:\n• Kotak 1: +10 Poin Pemahaman.\n• Kotak 2 (pemakaian ke-2): +15 Poin Pemahaman & +1 Joy.\n• Kotak 3 (pemakaian ke-3 dst): +20 Poin Pemahaman, +2 Joy, dan -1 Stres (kuasai materi permanen).",
       "Mengulang materi sesuai tingkat kesulitan."
     ],
     [
       "TEK_21",
       "Mind Mapping",
       "Bebas",
-      "Sedang",
+      "Tinggi",
       "Plus 5",
       "Plus 12",
       "Minus 5",
@@ -309,7 +309,7 @@
       "Minus 4",
       "0",
       "Plus 1",
-      "Menyalin dan memberikan 30% dari POIN PEMAHAMAN yang baru didapatkan ke 1 bidang pemahaman lain secara acak.",
+      "Paduan visual dan teks: Menambah +6 Pemahaman pada tugas ini, dan langsung menyalin +10 Pemahaman ke salah satu mata kuliah lain secara acak.",
       "Menggabungkan teks dan visual untuk memperkuat pemahaman."
     ],
     [
@@ -348,20 +348,20 @@
       "Minus 5",
       "Minus 2",
       "Plus 2",
-      "Selama 3 babak ke depan, setiap aksi yang menghasilkan PROGRES PENGERJAAN mendapatkan bonus flat Plus 4 poin PROGRES PENGERJAAN tambahan per babak.",
+      "Pilah tugas penting vs mendesak (Hanya Pagi, 3 Babak): Setiap kali kamu mengerjakan tugas di 3 babak ke depan, kamu mendapatkan tambahan flat +8 Kemajuan Tugas.",
       "Memilah tugas berdasarkan tingkat kepentingan dan urgensi."
     ],
     [
       "TEK_26",
       "Structured Procrastination",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "Plus 2",
       "Plus 12",
       "Minus 3",
       "Plus 1",
       "Plus 1",
-      "Memberikan tambahan instan Plus 2 JOY dan menambahkan PROGRES PENGERJAAN sebesar 26% dari target masing-masing ke maksimal 2 tugas aktif lain yang belum selesai di papan.",
+      "Menunda dengan produktif: Mendapatkan +2 Joy & -1 Stres instan, serta menyicil +15 Kemajuan Tugas flat ke 2 tugas aktif acak yang kamu miliki (baik di meja maupun di laci).",
       "Memanfaatkan prokrastinasi secara produktif untuk tugas lain."
     ],
     [
@@ -370,24 +370,24 @@
       "Bebas",
       "Tinggi",
       "0",
-      "Plus 17",
-      "Minus 6",
-      "Minus 2",
+      "Plus 11",
+      "Minus 5",
+      "Minus 3",
       "Plus 3",
-      "Jika ENERGI saat kartu dimainkan bernilai lebih dari 7 poin, gandakan perolehan PROGRES PENGERJAAN dari kartu ini menjadi 2x lipat (total Plus 34 PROGRES PENGERJAAN). Tidak memberikan POIN PEMAHAMAN.",
+      "Sprint aksi bertenaga tinggi: Jika Energimu saat ini berada di atas 8 poin, kamu mendapatkan bonus kilat +10 Kemajuan Tugas (total menghasilkan +21 poin!).",
       "Gerak cepat mengubah konsep belajar menjadi tindakan nyata."
     ],
     [
       "TEK_28",
       "Ivy Lee Method",
       "Malam",
-      "Sedang",
+      "Rendah",
       "Plus 2",
       "Plus 9",
       "Plus 2",
       "Plus 1",
       "Minus 1",
-      "Mengurangi konsumsi ENERGI sebesar 50% (dibulatkan ke atas) pada babak pertama (Phase 1) di hari/cycle berikutnya.",
+      "Perencanaan 6 prioritas malam (Hanya Malam): Aksi belajar di babak Pagi esok hari mendapat diskon -50% Energi, DAN tugas aktif di mejamu otomatis langsung menerima suntikan +10 Kemajuan Tugas.",
       "Menentukan prioritas terpenting malam sebelum hari esok."
     ],
     [
@@ -400,7 +400,7 @@
       "Minus 7",
       "Minus 2",
       "Minus 2",
-      "Jika kondisi awal STRES kurang dari 6 saat kartu dimainkan: seketika mendapatkan bonus tambahan Plus 10 PROGRES PENGERJAAN (total Plus 29), dan mengunci nilai STRES agar tidak dapat bertambah (Plus 0 STRES) selama 1 babak berikutnya.",
+      "Tenggelam dalam konsentrasi (Aktif jika Stres < 4):\n• Menghasilkan bonus +10 Kemajuan Tugas (total +22 poin).\n• Mengunci Stres agar tidak bisa bertambah sama sekali (+0 Stres) selama 2 babak ke depan.",
       "Fokus mendalam tanpa distraksi untuk melipatgandakan hasil."
     ],
     [
@@ -413,7 +413,7 @@
       "Minus 5",
       "Minus 3",
       "Plus 3",
-      "Saat kartu ini dimainkan, memberikan bonus PROGRES PENGERJAAN ke seluruh tugas sebesar jumlah total tugas yang sedang aktif (contoh: jika ada 6 tugas aktif, seluruh tugas aktif masing-masing mendapatkan Plus 6 PROGRES PENGERJAAN secara merata).",
+      "Dorongan papan alur kerja: Memberikan lonjakan Kemajuan Tugas ke seluruh tugas aktif di mejamu sebesar 6x lipat jumlah total tugas aktif (1 tugas: +6, 2 tugas: +12, 3 tugas: +18).",
       "Visualisasi alur kerja di papan untuk mendorong progres seluruh tugas secara bersamaan."
     ],
     [
@@ -433,52 +433,52 @@
       "TEK_32",
       "Rubber Duck Debugging",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "Plus 7",
       "Plus 7",
       "Minus 4",
       "0",
       "Plus 4",
-      "Jika babak sebelumnya memainkan kartu aksi belajar/pemahaman: melipatgandakan perolehan POIN PEMAHAMAN kartu ini menjadi 2x lipat dan memulihkan 1 ENERGI dan 1 STRES.",
+      "Bercerita ke teman meja belajar: Jika di babak sebelumnya kamu baru saja masuk kuliah atau belajar:\n• Pemakaian kartu ini menjadi GRATIS (0 Energi).\n• Poin Pemahaman dilipatgandakan 2x lipat.\n• Bonus pemulihan: +2 Energi, -3 Stres, dan +2 Joy.",
       "Menjelaskan konsep secara rinci kepada benda mati untuk mengurai kerumitan berpikir."
     ],
     [
       "TEK_33",
       "Biological Prime Time",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "Plus 5",
       "Plus 10",
       "Minus 5",
       "Plus 1",
       "Plus 2",
-      "Jika dimainkan pada fase pagi: bonus Plus 2 JOY. Jika dimainkan pada fase siang: bonus Minus 3 STRES. Jika dimainkan pada fase sore: bonus Plus 2 ENERGI, Plus 1 JOY, dan Minus 1 STRES. Jika dimainkan pada fase malam: bonus Plus 5 ENERGI.",
+      "Ritme biologis tubuh mahasiswa (Flat 0 Biaya):\n• Pagi: +5 Joy & +15 Pemahaman ke matkul acak.\n• Siang: +15 Progres & +20 Pemahaman ke tugas & matkul acak.\n• Sore: Pulihkan +6 Energi & Turunkan -4 Stres.\n• Malam: Turunkan -10 Stres, -5 Joy, dan Pulihkan +6 Energi.",
       "Mengoptimalkan jam puncak energi biologis untuk mencapai produktivitas tertinggi."
     ],
     [
       "TEK_34",
       "Hukum Parkinson",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "0",
       "Plus 22",
       "Minus 7",
       "Minus 3",
       "Plus 5",
-      "Jika sisa tenggat tugas aktif kurang dari sama dengan 1 Cycle (status Mendekati Deadline): melipatgandakan PROGRES PENGERJAAN menjadi 2x lipat (total Plus 44 poin), namun meningkatkan STRES sebesar Plus 3 poin.",
+      "Kekuatan magis mepet deadline: Jika sisa tenggat tugas tinggal 2 Hari atau kurang (≤ 8 Babak):\n• Mendapatkan bonus lonjakan +12 Kemajuan Tugas (total +26 poin!).\n• Namun menambah +4 Stres tambahan akibat panik deadline.",
       "Menyelesaikan pekerjaan lebih cepat dengan menetapkan batas waktu pengerjaan yang sangat ketat."
     ],
     [
       "TEK_35",
       "Habit Stacking",
       "Bebas",
-      "Sedang",
+      "Rendah",
       "Plus 3",
       "Plus 7",
       "Minus 4",
       "Minus 3",
       "Plus 2",
-      "Setiap kali kartu ini dimainkan, meningkatkan efek kartu secara permanen pada run tersebut dengan menambahkan Plus 3 PROGRES PENGERJAAN.",
+      "Kebiasaan yang terus menumpuk: Memberikan bonus +6 Kemajuan Tugas yang bertambah setiap kali kartu ini dimainkan sepanjang semester mulai penggunaan ke-2 (+6 di ke-2, +12 di ke-3, +18 di ke-4, dst).",
       "Menumpuk kebiasaan baru di atas kebiasaan rutin untuk membangun momentum jangka panjang."
     ],
     [
@@ -5583,7 +5583,7 @@
       "Prototipe Lengan Robot AI Otonom 6-DOF",
       "Tugas Akhir",
       100,
-      180,
+      170,
       "Cycle 5 - 8",
       "Pool TA (Pasti)"
     ],
@@ -5595,7 +5595,7 @@
       "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
       "Tugas Akhir",
       110,
-      210,
+      200,
       "Cycle 5 - 8",
       "Pool TA (Sedang)"
     ],
@@ -5607,7 +5607,7 @@
       "Skripsi: Deep Reinforcement Learning Robotika",
       "Tugas Akhir",
       120,
-      260,
+      250,
       "Cycle 5 - 8",
       "Pool TA (Kecil)"
     ],

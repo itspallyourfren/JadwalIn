@@ -1,6 +1,10 @@
 // src/components/DeckViewerModal.tsx - Academic Notebook Compendium: Deck, Techniques, Rest & Events
 import React, { useState } from 'react';
-import { Layers, X, Zap, Sparkles, BookOpen, Coffee, Landmark, ArrowUpRight, User } from 'lucide-react';
+import {
+  Layers, X, Zap, Sparkles, BookOpen, Coffee, Landmark, ArrowUpRight, User,
+  ChevronLeft, ChevronRight, Maximize2, Bookmark, Paperclip,
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ModalBackdrop } from './ModalBackdrop';
 import { RealWorldDetailModal } from './RealWorldDetailModal';
 import { RestCatalogView } from './RestCatalogView';
@@ -52,13 +56,30 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<RealWorldCategory | 'Semua'>('Semua');
   const [selectedRealWorldCardId, setSelectedRealWorldCardId] = useState<TechniqueId | null>(null);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
+  const [fullCardViewId, setFullCardViewId] = useState<TechniqueId | null>(null);
 
   React.useEffect(() => {
     if (isOpen) {
       setActiveTab(initialTab);
       setSelectedCardId(null);
+      setFullCardViewId(null);
+      setIsSidebarCollapsed(true);
     }
   }, [isOpen, initialTab]);
+
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && fullCardViewId) {
+        e.stopPropagation();
+        setFullCardViewId(null);
+      }
+    };
+    if (fullCardViewId) {
+      window.addEventListener('keydown', handleKeyDown, true);
+      return () => window.removeEventListener('keydown', handleKeyDown, true);
+    }
+  }, [fullCardViewId]);
 
   if (!isOpen) return null;
 
@@ -133,7 +154,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
       case 'EVENT_CATALOG':
         return `Katalog Dilema Event Kampus (${allCampusEvents.length} Event & Pilihan A vs B)`;
       case 'REAL_WORLD':
-        return `Ensiklopedia ${allRealWorld.length} Teknik Belajar (Teori & Sains Nyata)`;
+        return 'Ensiklopedia Teknik Belajar';
       case 'CATALOG':
         return `Katalog ${allTeknik.length} Kartu Teknik (Metode Nyata & Fiksi Karakter)`;
       default:
@@ -142,13 +163,192 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   };
 
   const showActiveDeckTabs = deck.length > 0;
+  const isDeckActive = ['ALL', 'DRAW', 'HAND', 'DISCARD', 'EXHAUST'].includes(activeTab);
+
+  const bookmarkItems = [
+    ...(showActiveDeckTabs
+      ? [
+          {
+            id: 'ALL' as TabType,
+            title: 'Dek Belajar Aktif',
+            subtitle: `${deck.length} Kartu Semester`,
+            count: deck.length,
+            isActive: isDeckActive,
+            bg: 'bg-[#9A3412]',
+            hoverBg: 'hover:bg-[#7C2D12]',
+            border: 'border-[#7C2D12]',
+            badgeBg: 'bg-[#7C2D12]',
+            icon: Layers,
+          },
+        ]
+      : []),
+    {
+      id: 'CATALOG' as TabType,
+      title: 'Katalog Kartu Teknik',
+      subtitle: 'Metode & Kartu Karakter',
+      count: allTeknik.length,
+      isActive: activeTab === 'CATALOG',
+      bg: 'bg-[#2D6A4F]',
+      hoverBg: 'hover:bg-[#1B4332]',
+      border: 'border-[#1B4332]',
+      badgeBg: 'bg-[#1B4332]',
+      icon: Sparkles,
+    },
+    {
+      id: 'REST_CATALOG' as TabType,
+      title: 'Ragam Istirahat',
+      subtitle: 'Pilihan Rehat Mahasiswa',
+      count: allRests.length,
+      isActive: activeTab === 'REST_CATALOG',
+      bg: 'bg-[#B45309]',
+      hoverBg: 'hover:bg-[#92400E]',
+      border: 'border-[#92400E]',
+      badgeBg: 'bg-[#92400E]',
+      icon: Coffee,
+    },
+    {
+      id: 'EVENT_CATALOG' as TabType,
+      title: 'Dilema Kampus',
+      subtitle: 'Event & Pilihan A vs B',
+      count: allCampusEvents.length,
+      isActive: activeTab === 'EVENT_CATALOG',
+      bg: 'bg-[#6B21A8]',
+      hoverBg: 'hover:bg-[#581C87]',
+      border: 'border-[#581C87]',
+      badgeBg: 'bg-[#581C87]',
+      icon: Landmark,
+    },
+    ...(allowRealWorldCatalog
+      ? [
+          {
+            id: 'REAL_WORLD' as TabType,
+            title: 'Ensiklopedia Teknik Belajar',
+            subtitle: 'Studi & Literatur Ilmiah',
+            count: allRealWorld.length,
+            isActive: activeTab === 'REAL_WORLD',
+            bg: 'bg-[#1D4ED8]',
+            hoverBg: 'hover:bg-[#1E3A8A]',
+            border: 'border-[#1E3A8A]',
+            badgeBg: 'bg-[#1E3A8A]',
+            icon: BookOpen,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
-      <div className="relative w-[1300px] max-w-[95%] h-[880px] max-h-[900px] select-none">
-        <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 flex flex-col gap-4 shadow-xl">
-          {/* Header */}
-          <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4">
+      <div className="relative w-[1240px] max-w-[90%] h-[880px] max-h-[920px] select-none ml-14">
+        {/* Outward Colorful Bookmark Tabs & Slide-Out Sidebar (Mencuat Keluar & Keluar ke Samping, Tidak Mengambil Spot di Dalam Kotak) */}
+        <aside
+          aria-label="Penanda Buku Kategori"
+          className="absolute right-full top-7 -mr-1 z-10 flex flex-col items-end gap-2.5"
+        >
+          {/* Toggle Handle Bookmark (Bentuk Tab Klem Sekat Pembatas) */}
+          <button
+            type="button"
+            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+            title={isSidebarCollapsed ? 'Buka Penanda Buku ke Samping' : 'Tutup Penanda Buku'}
+            style={{
+              clipPath: 'polygon(14px 0%, 100% 0%, 100% 100%, 14px 100%, 0% 50%)',
+              filter: 'drop-shadow(-3px 3px 0px rgba(36, 23, 17, 0.4))',
+            }}
+            className="flat-sheen pl-4 pr-3.5 py-1.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] flex items-center gap-1.5 text-xs font-black tracking-wider uppercase cursor-pointer transition-all select-none"
+          >
+            <Bookmark size={14} className="text-[#F59E0B] fill-[#F59E0B]" />
+            {!isSidebarCollapsed && <span>Tutup Sekat</span>}
+            {isSidebarCollapsed ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
+          </button>
+
+          {/* Colorful Physical Bookmark Strips (Siluet Pita Pembatas Panah Chevron Fisik dengan Jahitan & Keling Kuningan) */}
+          {bookmarkItems.map((bm) => {
+            const IconComp = bm.icon;
+            const expandedWidth = 284;
+            const collapsedWidth = bm.isActive ? 104 : 96;
+
+            return (
+              <motion.button
+                key={bm.id}
+                type="button"
+                initial={false}
+                animate={{
+                  width: isSidebarCollapsed ? collapsedWidth : expandedWidth,
+                  x: bm.isActive ? -8 : 0,
+                }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => {
+                  if (isSidebarCollapsed) {
+                    setIsSidebarCollapsed(false);
+                    setActiveTab(bm.id);
+                    setSelectedCardId(null);
+                  } else if (bm.isActive) {
+                    setIsSidebarCollapsed(true);
+                  } else {
+                    setActiveTab(bm.id);
+                    setSelectedCardId(null);
+                  }
+                }}
+                title={`${bm.title} (${bm.count})`}
+                style={{
+                  clipPath: 'polygon(24px 0%, 100% 0%, 100% 100%, 24px 100%, 0% 50%)',
+                  filter: 'drop-shadow(-4px 4px 0px rgba(36, 23, 17, 0.45))',
+                }}
+                className={`flat-sheen relative ${bm.bg} ${bm.hoverBg} text-[#FAF6EE] py-3 pl-3 pr-4 flex items-center justify-between gap-2.5 cursor-pointer overflow-hidden text-left transition-colors select-none ${
+                  bm.isActive ? 'brightness-110' : 'opacity-95 hover:opacity-100'
+                }`}
+              >
+                {/* Stitched Seam Detail (Garis Jahitan Benang Putih-Krem Sepanjang Tepi Atas & Bawah Pita) */}
+                <div className="absolute inset-y-1 left-7 right-0 border-y border-dashed border-white/30 pointer-events-none" />
+
+                {/* Left Tip Geometry: Brass Eyelet Ring inside Chevron Head + Category Icon */}
+                <div className="flex items-center gap-2.5 min-w-0 pl-3.5 relative z-10">
+                  {/* Brass Eyelet Ring (Mata Ayam / Cincin Keling Kuningan di Ujung Pita) */}
+                  <div
+                    className="w-4 h-4 rounded-full bg-[#E5C158] border-2 border-[#5C3D24] shadow-inner flex items-center justify-center shrink-0"
+                    title="Cincin Logam Pengikat Pita"
+                  >
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#241711] shadow-xs" />
+                  </div>
+
+                  {/* Icon Badge */}
+                  <div className={`p-1.5 rounded-xl shrink-0 ${bm.badgeBg} text-[#FAF6EE] border border-white/25 shadow-xs`}>
+                    <IconComp size={18} />
+                  </div>
+
+                  {!isSidebarCollapsed && (
+                    <div className="min-w-0 pr-1">
+                      <div className="text-sm font-black leading-tight truncate text-[#FAF6EE]">
+                        {bm.title}
+                      </div>
+                      <div className="text-xs font-bold text-[#FAF6EE]/80 truncate mt-0.5">
+                        {bm.subtitle}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Side: Count Pill */}
+                {!isSidebarCollapsed && (
+                  <span className={`text-xs font-black px-2 py-0.5 rounded-full shrink-0 ${bm.badgeBg} text-[#FAF6EE] border border-white/25 shadow-xs relative z-10`}>
+                    {bm.count}
+                  </span>
+                )}
+
+                {/* Active Bookmark Pinned Paperclip on Top Right (Klip Kertas Penanda Aktif) */}
+                {bm.isActive && (
+                  <div className="absolute top-1 right-2 pointer-events-none opacity-90 z-20">
+                    <Paperclip size={15} className="text-[#FDE68A] rotate-45 drop-shadow-xs" />
+                  </div>
+                )}
+              </motion.button>
+            );
+          })}
+        </aside>
+
+        {/* Main Clean Notebook Box (100% Dedicated to Main Component) */}
+        <div className="relative z-20 w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-7 flex flex-col gap-4 shadow-xl">
+          {/* Header (Clean without Sekat Button) */}
+          <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4 shrink-0">
             <div className="flex items-center gap-3">
               <Layers size={26} className="text-[#5C3D28]" />
               <div>
@@ -163,293 +363,261 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] cursor-pointer transition-colors"
+              className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] cursor-pointer transition-colors flat-sheen"
             >
               <X size={20} />
             </button>
           </div>
 
-          {/* Tab Selector */}
-          <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 overflow-x-auto">
-            {/* Active Deck Tabs (Only shown if player has active run deck) */}
-            {showActiveDeckTabs && (
-              <>
-                {[
-                  { id: 'ALL' as TabType, label: `Semua Catatan (${deck.length})` },
-                  { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
-                  { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
-                  { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
-                  { id: 'EXHAUST' as TabType, label: `Sekali Pakai (${exhaustPile.length})` },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveTab(tab.id);
-                      setSelectedCardId(null);
-                    }}
-                    className={`flat-sheen px-3.5 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap border ${
-                      activeTab === tab.id
-                        ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                        : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-                <span className="text-[#D4C3A3] font-bold mx-1">|</span>
-              </>
-            )}
-
-            {/* Encyclopedia & Compendium Tabs */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('CATALOG');
-                setSelectedCardId(null);
-              }}
-              className={`flat-sheen px-3.5 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap border ${
-                activeTab === 'CATALOG'
-                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
-              }`}
-            >
-              Katalog {allTeknik.length} Teknik
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('REST_CATALOG');
-                setSelectedCardId(null);
-              }}
-              className={`flat-sheen px-3.5 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 border ${
-                activeTab === 'REST_CATALOG'
-                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
-              }`}
-            >
-              <Coffee size={15} className={activeTab === 'REST_CATALOG' ? 'text-[#FAF6EE]' : 'text-[#B45309]'} />
-              <span>Ragam Istirahat ({allRests.length})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('EVENT_CATALOG');
-                setSelectedCardId(null);
-              }}
-              className={`flat-sheen px-3.5 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 border ${
-                activeTab === 'EVENT_CATALOG'
-                  ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                  : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
-              }`}
-            >
-              <Landmark size={15} className={activeTab === 'EVENT_CATALOG' ? 'text-[#FAF6EE]' : 'text-[#8C6D53]'} />
-              <span>Dilema Kampus ({allCampusEvents.length})</span>
-            </button>
-
-            {/* Real-World Tab */}
-            {allowRealWorldCatalog && (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('REAL_WORLD');
-                  setSelectedCardId(null);
-                }}
-                className={`flat-sheen ml-auto px-4 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 border-2 shadow-xs ${
-                  activeTab === 'REAL_WORLD'
-                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                    : 'bg-[#EADBCE] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#FAF6EE]'
-                }`}
-              >
-                <BookOpen size={16} />
-                <span>🔬 Teori Sains Nyata (33)</span>
-              </button>
-            )}
-          </div>
-
-          {/* Tab Content Display */}
-          {activeTab === 'REST_CATALOG' ? (
-            <RestCatalogView />
-          ) : activeTab === 'EVENT_CATALOG' ? (
-            <CampusEventCatalogView />
-          ) : activeTab === 'CATALOG' ? (
-            <TechniqueCatalogView
-              onOpenRealWorld={(id) => {
-                setActiveTab('REAL_WORLD');
-                setSelectedRealWorldCardId(id);
-              }}
-            />
-          ) : activeTab === 'REAL_WORLD' ? (
-            /* REAL_WORLD Tab View */
-            <div className="flex-1 overflow-hidden flex flex-col gap-3.5">
-              {/* Category Filter Chips */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
-                <span className="text-sm font-black text-[#8C6D53] uppercase tracking-wider mr-1">
-                  Kategori:
-                </span>
-                {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus'] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`flat-sheen px-3.5 py-1.5 rounded-lg text-sm font-black tracking-wide transition-colors cursor-pointer whitespace-nowrap border ${
-                      selectedCategory === cat
-                        ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                        : 'bg-[#FAF6EE] text-[#6F5643] border-[#D4C3A3] hover:border-[#8C6D53] hover:text-[#3D2614]'
-                    }`}
-                  >
-                    {cat} {cat === 'Semua' ? `(${allRealWorld.length})` : ''}
-                  </button>
-                ))}
-              </div>
-
-              {/* Real World Cards Grid */}
-              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 h-full max-h-[640px]">
-                {filteredRealWorld.map((item) => {
-                  const cardImg = getCardAsset(item.id);
-
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => setSelectedRealWorldCardId(item.id)}
-                      className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3.5 flex flex-col justify-between transition-colors cursor-pointer shadow-xs hover:bg-[#F5EFE6]"
-                    >
-                      <div>
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3]">
-                          <img
-                            src={cardImg}
-                            alt={item.name}
-                            className="w-full h-full object-contain"
-                          />
-                          <span className="absolute top-1.5 left-1.5 text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
-                            {item.id}
-                          </span>
-                        </div>
-
-                        <h4 className="font-black text-[#3D2614] text-base leading-snug line-clamp-1 group-hover:text-[#5C3D28] transition-colors">
-                          {item.name}
-                        </h4>
-
-                        <div className="flex items-center gap-1.5 text-xs text-[#6F5643] font-bold mt-1 truncate">
-                          <User size={13} className="text-[#8C6D53] shrink-0" />
-                          <span className="truncate">{item.creator}</span>
-                        </div>
-                      </div>
-
-                      <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#5C3D28] font-black">
-                        <span className="truncate max-w-[140px]">{item.category}</span>
-                        <ArrowUpRight size={15} />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            /* Active Run Player Deck View */
-            <div className="flex-1 overflow-hidden flex gap-6">
-              {/* Cards Grid */}
-              <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-4 gap-4 h-full max-h-[640px]">
-                {currentCards.length === 0 ? (
-                  <div className="col-span-4 p-12 text-center text-base font-semibold text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
-                    Belum ada kartu di bagian ini.
-                  </div>
-                ) : (
-                  currentCards.map((cardId, index) => {
-                    const card = allTeknik.find((t) => t.id === cardId);
-                    if (!card) return null;
-                    const cardImg = getCardAsset(card.id);
-                    const isSelected = selectedCardId === card.id;
-
-                    return (
-                      <div
-                        key={`${cardId}-${index}`}
-                        onClick={() => setSelectedCardId(card.id)}
-                        className={`border-2 rounded-2xl p-3 flex flex-col justify-between transition-colors cursor-pointer shadow-xs ${
-                          isSelected
-                            ? 'border-[#8C6D53] bg-[#EADBCE]'
-                            : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'
+          {/* Body Container: 100% Full Width Main Content Area */}
+          <div className="flex-1 flex min-h-0 overflow-hidden relative">
+            <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+              {/* Tab Content Display */}
+              {activeTab === 'REST_CATALOG' ? (
+                <RestCatalogView />
+              ) : activeTab === 'EVENT_CATALOG' ? (
+                <CampusEventCatalogView />
+              ) : activeTab === 'CATALOG' ? (
+                <TechniqueCatalogView
+                  onOpenRealWorld={(id) => {
+                    setActiveTab('REAL_WORLD');
+                    setSelectedRealWorldCardId(id);
+                  }}
+                  onViewCardImage={(id) => setFullCardViewId(id)}
+                />
+              ) : activeTab === 'REAL_WORLD' ? (
+                /* REAL_WORLD Tab View */
+                <div className="flex-1 overflow-hidden flex flex-col gap-3.5">
+                  {/* Category Filter Chips */}
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
+                    <span className="text-sm font-black text-[#8C6D53] uppercase tracking-wider mr-1">
+                      Kategori:
+                    </span>
+                    {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus'] as const).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSelectedCategory(cat)}
+                        className={`flat-sheen shrink-0 px-3.5 py-1.5 rounded-lg text-sm font-black tracking-wide transition-colors cursor-pointer whitespace-nowrap border ${
+                          selectedCategory === cat
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#FAF6EE] text-[#6F5643] border-[#D4C3A3] hover:border-[#8C6D53] hover:text-[#3D2614]'
                         }`}
                       >
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 shadow-xs bg-[#EADBCE] border border-[#D4C3A3]">
-                          <img
-                            src={cardImg}
-                            alt={card.name}
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-
-                        <h4 className="font-black text-[#3D2614] text-base truncate">
-                          {card.name}
-                        </h4>
-                        <div className="flex justify-between items-center text-xs font-black mt-1">
-                          <span className="flex items-center gap-1 text-[#1D4ED8]">
-                            <Zap size={13} /> {card.energy} Energi
-                          </span>
-                          <span className={`text-xs font-black px-2 py-0.5 rounded border ${getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
-                            {getCardTier(card.rarity)}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-
-              {/* Sidebar Detail Card Info (When Selected or Default) */}
-              {activeDetailCard && (
-                <div className="w-88 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-xs">
-                  <div className="space-y-3">
-                    <div className="w-40 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3]">
-                      <img
-                        src={getCardAsset(activeDetailCard.id)}
-                        alt={activeDetailCard.name}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-
-                    <div className="text-center">
-                      <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-                        {activeDetailCard.id} · {activeDetailCard.timeRequirement}
-                      </span>
-                      <h3 className="font-black text-xl text-[#3D2614] mt-0.5">
-                        {activeDetailCard.name}
-                      </h3>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 text-sm font-black p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
-                      <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
-                      <span className="text-[#B45309]">★ {getCardTier(activeDetailCard.rarity)}</span>
-                      <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
-                      <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
-                    </div>
-
-                    {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' ? (
-                      <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl shadow-xs">
-                        <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
-                          <Sparkles size={15} className="text-[#B45309]" />
-                          <span>Efek Khusus Kartu</span>
-                        </div>
-                        <p className="text-sm text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
-                          {activeDetailCard.specialEffect}
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-[#6F5643] italic bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
-                        Tidak ada efek khusus tambahan pada kartu ini.
-                      </p>
-                    )}
+                        {cat} {cat === 'Semua' ? `(${allRealWorld.length})` : ''}
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="pt-2.5 text-center text-sm text-[#8C6D53] border-t-2 border-[#EADBCE] mt-3 font-semibold">
-                    Klik kartu lain di grid untuk membaca efek lengkapnya.
+                  {/* Real World Cards Grid */}
+                  <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 h-full max-h-[640px] content-start auto-rows-max">
+                    {filteredRealWorld.map((item) => {
+                      const cardImg = getCardAsset(item.id);
+
+                      return (
+                        <div
+                          key={item.id}
+                          onClick={() => setSelectedRealWorldCardId(item.id)}
+                          className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3.5 flex flex-col transition-colors cursor-pointer shadow-xs hover:bg-[#F5EFE6] h-fit"
+                        >
+                          <div>
+                            <div
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setFullCardViewId(item.id);
+                              }}
+                              title="Klik untuk memperbesar gambar kartu"
+                              className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3] cursor-zoom-in group"
+                            >
+                              <img
+                                src={cardImg}
+                                alt={item.name}
+                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                              />
+                              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                <span className="p-1.5 rounded-full bg-black/60 text-white shadow-sm">
+                                  <Maximize2 size={16} />
+                                </span>
+                              </div>
+                            </div>
+
+                            <h4 className="font-black text-[#3D2614] text-base leading-snug line-clamp-1 group-hover:text-[#5C3D28] transition-colors">
+                              {item.name}
+                            </h4>
+
+                            <div className="flex items-center gap-1.5 text-xs text-[#6F5643] font-bold mt-1 truncate">
+                              <User size={13} className="text-[#8C6D53] shrink-0" />
+                              <span className="truncate">{item.creator}</span>
+                            </div>
+                          </div>
+
+                          <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#5C3D28] font-black">
+                            <span className="truncate max-w-[140px]">{item.category}</span>
+                            <ArrowUpRight size={15} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                /* Active Run Player Deck View */
+                <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+                  {/* Horizontal Sub-Filter Tabs (5 tabs, shrink-0, zero clipping, 1 row) */}
+                  <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 mb-3 overflow-x-auto shrink-0">
+                    {[
+                      { id: 'ALL' as TabType, label: `Semua Catatan (${deck.length})` },
+                      { id: 'DRAW' as TabType, label: `Tumpukan Ide (${drawPile.length})` },
+                      { id: 'HAND' as TabType, label: `Di Tangan (${hand.length})` },
+                      { id: 'DISCARD' as TabType, label: `Sudah Dipakai (${discardPile.length})` },
+                      { id: 'EXHAUST' as TabType, label: `Sekali Pakai (${exhaustPile.length})` },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          setSelectedCardId(null);
+                        }}
+                        className={`flat-sheen shrink-0 px-4 py-2 rounded-xl text-sm font-black transition-colors cursor-pointer whitespace-nowrap border ${
+                          activeTab === tab.id
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Cards Grid & Inspector Sheet */}
+                  <div className="flex-1 overflow-hidden flex gap-5">
+                    {/* Cards Grid */}
+                    <div className={`flex-1 overflow-y-auto pr-2 grid gap-4 content-start auto-rows-max h-full max-h-[640px] ${
+                      activeDetailCard ? 'grid-cols-4' : 'grid-cols-5'
+                    }`}>
+                      {currentCards.length === 0 ? (
+                        <div className="col-span-full p-12 text-center text-base font-semibold text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
+                          Belum ada kartu di bagian ini.
+                        </div>
+                      ) : (
+                        currentCards.map((cardId, index) => {
+                          const card = allTeknik.find((t) => t.id === cardId);
+                          if (!card) return null;
+                          const cardImg = getCardAsset(card.id);
+                          const isSelected = selectedCardId === card.id;
+
+                          return (
+                            <div
+                              key={`${cardId}-${index}`}
+                              onClick={() => setSelectedCardId(card.id)}
+                              className={`border-2 rounded-2xl p-3 flex flex-col transition-colors cursor-pointer shadow-xs h-fit ${
+                                isSelected
+                                  ? 'border-[#8C6D53] bg-[#EADBCE]'
+                                  : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'
+                              }`}
+                            >
+                              <div
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedCardId(card.id);
+                                  setFullCardViewId(card.id);
+                                }}
+                                title="Klik untuk melihat gambar kartu ukuran penuh"
+                                className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] border border-[#D4C3A3] cursor-zoom-in group relative"
+                              >
+                                <img
+                                  src={cardImg}
+                                  alt={card.name}
+                                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                                />
+                                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                  <span className="p-1.5 rounded-full bg-black/60 text-white shadow-sm">
+                                    <Maximize2 size={16} />
+                                  </span>
+                                </div>
+                              </div>
+
+                              <h4 className="font-black text-[#3D2614] text-base truncate">
+                                {card.name}
+                              </h4>
+                              <div className="flex justify-between items-center text-xs font-black mt-2 pt-2 border-t border-[#D4C3A3]/60">
+                                <span className="flex items-center gap-1 text-[#1D4ED8]">
+                                  <Zap size={13} /> {card.energy} Energi
+                                </span>
+                                <span className={`text-xs font-black px-2 py-0.5 rounded border ${getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
+                                  {getCardTier(card.rarity)}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {/* Sidebar Detail Card Info (When Selected or Default) */}
+                    {activeDetailCard && (
+                      <div className="w-80 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-xs shrink-0">
+                        <div className="space-y-3">
+                          <div
+                            onClick={() => setFullCardViewId(activeDetailCard.id)}
+                            title="Klik untuk melihat gambar kartu ukuran penuh"
+                            className="w-36 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3] cursor-zoom-in group relative hover:border-[#8C6D53] transition-all"
+                          >
+                            <img
+                              src={getCardAsset(activeDetailCard.id)}
+                              alt={activeDetailCard.name}
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                            />
+                            <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-black pointer-events-none">
+                              <Maximize2 size={16} />
+                              <span>Perbesar</span>
+                            </div>
+                          </div>
+
+                          <div className="text-center">
+                            <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
+                              Syarat Waktu: {activeDetailCard.timeRequirement}
+                            </span>
+                            <h3 className="font-black text-xl text-[#3D2614] mt-0.5">
+                              {activeDetailCard.name}
+                            </h3>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-sm font-black p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
+                            <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
+                            <span className="text-[#B45309]">★ {getCardTier(activeDetailCard.rarity)}</span>
+                            <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
+                            <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
+                          </div>
+
+                          {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' ? (
+                            <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl shadow-xs">
+                              <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
+                                <Sparkles size={15} className="text-[#B45309]" />
+                                <span>Efek Khusus Kartu</span>
+                              </div>
+                              <p className="text-sm text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
+                                {activeDetailCard.specialEffect}
+                              </p>
+                            </div>
+                          ) : (
+                            <p className="text-sm text-[#6F5643] italic bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3]">
+                              Tidak ada efek khusus tambahan pada kartu ini.
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-2.5 text-center text-sm text-[#8C6D53] border-t-2 border-[#EADBCE] mt-3 font-semibold">
+                          Klik kartu lain di grid untuk membaca efek lengkapnya.
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
-            </div>
-          )}
+            </main>
+          </div>
         </div>
       </div>
 
@@ -463,6 +631,49 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
         currentIndex={currentRealWorldIndex}
         totalCount={filteredRealWorld.length}
       />
+
+      {/* Pop-up Full Card Image Viewer (Tanpa Frame, High-Res Card Image Full) */}
+      <AnimatePresence>
+        {fullCardViewId && (
+          <div
+            className="fixed inset-0 z-[150] flex flex-col items-center justify-center bg-black/80 select-none p-4"
+            onClick={() => setFullCardViewId(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.88, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="relative flex flex-col items-center max-h-[92vh] max-w-[92vw]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Floating Close Button Top Right */}
+              <button
+                type="button"
+                onClick={() => setFullCardViewId(null)}
+                title="Tutup (ESC)"
+                className="absolute -top-12 right-0 p-2 rounded-full bg-black/70 hover:bg-black/90 text-white/90 hover:text-white border border-white/20 transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-lg"
+              >
+                <X size={22} />
+              </button>
+
+              {/* Pure Card Asset Image - NO Frame, Full Display */}
+              <img
+                src={getCardAsset(fullCardViewId)}
+                alt={fullCardViewId}
+                onClick={() => setFullCardViewId(null)}
+                title="Klik gambar untuk menutup"
+                className="h-[780px] max-h-[84vh] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
+              />
+
+              {/* Minimal Hint Underneath */}
+              <span className="mt-3 text-xs font-bold text-white/85 tracking-wide bg-black/60 px-3.5 py-1 rounded-full border border-white/15 shadow-sm">
+                Klik kartu atau tekan ESC untuk menutup
+              </span>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </ModalBackdrop>
   );
 };

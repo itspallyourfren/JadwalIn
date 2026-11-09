@@ -1,9 +1,13 @@
 # SPEC — Sistem Capaian Prestasi Mahasiswa (Achievement System) Jadwal-In!
 
-**Versi:** 2.0.0 (Revisi Komprehensif Berdasarkan Masukan Pengguna)  
-**Status:** PROPOSED & READY FOR APPROVAL  
+**Versi:** 2.1.0 (Draft Ekspansi: Target Minimal 120 Capaian untuk 100% Completion)  
+**Status:** ON HOLD & UNDER IMPROVEMENT (Menunggu perluasan katalog)  
 **Role:** The Architect (Principal Software Architect & Technical Product Lead)  
 **Prinsip Desain:** Student Notebook & School Utility Aesthetic, Ponytail YAGNI, Ramah Non-Gamer, Deterministic Engine.
+
+> [!IMPORTANT]
+> **Catatan Pengarah Desain & Roadmap**:
+> Sesuai arahan, implementasi fitur ini ditahan sementara untuk ditingkatkan terlebih dahulu. Rencana saat rilis nanti **tidak hanya menyediakan 31 capaian**, melainkan **minimal 120 capaian (achievements)** yang terdistribusi ke seluruh aspek gameplay agar pemain dapat mengejar progres **100% gameplay completion**. Katalog 31 capaian di bawah ini berfungsi sebagai draft dasar fondasi pilar A–D yang akan diekspansi lebih lanjut.
 
 ---
 

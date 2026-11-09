@@ -1,7 +1,7 @@
 // src/components/FloatingNumbersFx.tsx - Anime Combat-Style Floating Action Text & Numbers
 import React, { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, BookOpen, Zap, Smile, Flame, CheckCircle2 } from 'lucide-react';
+import { Sparkles, BookOpen, Zap, Smile, Flame, CheckCircle2, Clock } from 'lucide-react';
 
 export interface FloatingItem {
   id: string;
@@ -138,6 +138,21 @@ function getBadgeConfig(item: FloatingItem) {
       border: 'border-[#34D399]',
       text: 'text-[#065F46]',
       icon: <Sparkles size={14} className="text-[#059669] shrink-0" />,
+    };
+  }
+
+  // 9. Skip Babak / Waktu Terlewati (Aksen Kertas Amber Hangat + Tinta Cokelat Kayu / Rust)
+  if (
+    text.includes('Terlewati') ||
+    text.includes('terlewati') ||
+    text.includes('Melewati') ||
+    text.includes('Skip')
+  ) {
+    return {
+      bg: 'bg-[#FEF3C7]',
+      border: 'border-[#F59E0B]',
+      text: 'text-[#92400E]',
+      icon: <Clock size={14} className="text-[#B45309] shrink-0" />,
     };
   }
 

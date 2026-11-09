@@ -90,8 +90,8 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
     });
   });
 
-  describe('3. TechniqueCatalogView (Pemisahan 33 Nyata vs 5 Fiksi Karakter)', () => {
-    it('accurately distinguishes 33 real-world techniques from 5 fictional character cards', () => {
+  describe('3. TechniqueCatalogView (Pemisahan 33 Teknik Ilmiah vs 5 Kartu Karakter)', () => {
+    it('accurately distinguishes 33 real-world techniques from 5 character cards without technical ID or Nyata/Fiksi badges', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
       expect(teknikJson).toHaveLength(38);
@@ -99,25 +99,28 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
 
       // Category filter buttons
       expect(html).toContain('Semua Kartu (38)');
-      expect(html).toContain('Teknik Ilmiah Nyata (33)');
-      expect(html).toContain('Kartu Fiksi & Karakter (5)');
+      expect(html).toContain('Teknik Ilmiah (33)');
+      expect(html).toContain('Kartu Karakter & Mekanik (5)');
 
       // Section Dividers in default 'ALL' view
-      expect(html).toContain('33 Teknik Belajar Ilmiah & Manajemen Waktu (Sains Nyata)');
-      expect(html).toContain('5 Kartu Fiksi Karakter & Mekanik Khusus Permainan (RPG)');
+      expect(html).toContain('Teknik Belajar Ilmiah & Manajemen Waktu');
+      expect(html).toContain('Kartu Karakter & Mekanik Khusus Permainan');
 
-      // Badges
-      expect(html).toContain('📘 Nyata');
-      expect(html).toContain('🎭 Fiksi');
+      // Badges "Nyata", "Fiksi", "TEK_...", and "CHR-..." must NOT appear in rendered copy
+      expect(html).not.toContain('📘 Nyata');
+      expect(html).not.toContain('🎭 Fiksi');
+      expect(html).not.toContain('TEK_01');
+      expect(html).not.toContain('CHR-');
     });
 
-    it('displays character RPG lore for fictional cards', () => {
+    it('renders all 5 exclusive character cards by their card names', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
-      // Verifies all 5 exclusive cards are recognized
-      for (const excId of EXCLUSIVE_TECHNIQUE_IDS) {
-        expect(html).toContain(excId);
-      }
+      expect(html).toContain('Side Hustle');
+      expect(html).toContain('Sistem Kebut Semalam');
+      expect(html).toContain('Adapt');
+      expect(html).toContain('Revival');
+      expect(html).toContain('The Devil Himself');
     });
   });
 

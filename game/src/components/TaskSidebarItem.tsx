@@ -64,6 +64,8 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const isLocked = isPrereqLocked || isNindyaLocked;
   const isAiCompatible = Boolean(task.isAiCompatible || task.name.includes('[AI]'));
   const isCrash = Boolean(useGameStore((s) => s.currentRun?.isAiCatastrophicCrash));
+  const aiSlotTaskId = useGameStore((s) => s.currentRun?.aiSlotTaskId);
+  const isAiSlot = aiSlotTaskId === task.id;
 
   const remainingBabak = getTaskEffectiveRemainingBabak(task, cycle, phase);
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
@@ -84,6 +86,13 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
     task.scale !== 'Kecil' &&
     !task.isAccApproved &&
     effectiveProgress >= Math.ceil(task.targetProgress * 0.70);
+  const isAiCappedAt75 = Boolean(
+    characterId === 'CHR-10' &&
+    isAiSlot &&
+    task.scale === 'Tugas Akhir' &&
+    effectiveProgress >= Math.floor(task.targetProgress * 0.75) &&
+    effectiveProgress < task.targetProgress
+  );
   const progPct = isNindyaLockedAt70 ? 70 : calcProgressPercent(effectiveProgress, task.targetProgress);
   const isProgMet = effectiveProgress >= task.targetProgress;
 
@@ -211,7 +220,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       {isNindyaLocked && (
         <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
           <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
-          <span>Asistensi terkunci: Selesaikan minimal <strong>4 Tugas Kecil</strong> terlebih dahulu</span>
+          <span>Asistensi terkunci: Selesaikan minimal <strong>3 Tugas Kecil</strong> terlebih dahulu</span>
         </div>
       )}
 
@@ -244,15 +253,15 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <span className={`w-2.5 h-2.5 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
               <span>Progres Pengerjaan:</span>
             </span>
-            <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : isNindyaLockedAt70 ? 'text-amber-800 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
-              {effectiveProgress}/{task.targetProgress} ({progPct}%{isNindyaLockedAt70 ? ' · WAJIB ACC DOSEN' : ''}) {isProgMet && '✓'}
+            <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : isNindyaLockedAt70 || isAiCappedAt75 ? 'text-amber-800 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
+              {effectiveProgress}/{task.targetProgress} ({progPct}%{isNindyaLockedAt70 ? ' · WAJIB ACC DOSEN' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {isProgMet && '✓'}
             </span>
           </div>
           <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
             <div
               className={`h-full transition-all duration-200 ${isProgMet
                 ? 'bg-emerald-600'
-                : isNindyaLockedAt70
+                : isNindyaLockedAt70 || isAiCappedAt75
                   ? 'bg-amber-500'
                   : 'bg-[#FF73FE]'
                 }`}
@@ -271,12 +280,12 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             title={
               isPrereqLocked
                 ? `Terkunci: Wajib menyelesaikan "${unmetPrereqNames.join(', ')}" terlebih dahulu sebelum dapat ditaruh di meja belajar.`
-                : 'Terkunci: Wajib menyelesaikan minimal 4 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
+                : 'Terkunci: Wajib menyelesaikan minimal 3 Tugas Kecil terlebih dahulu untuk membuka asistensi tugas skala ini.'
             }
           >
             <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
             <span className="tracking-wider truncate max-w-[210px]">
-              {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 4 TUGAS KECIL'}
+              {isPrereqLocked ? `BUTUH: ${unmetPrereqNames[0]}` : 'BUTUH: 3 TUGAS KECIL'}
             </span>
           </div>
         ) : characterId === 'CHR-10' && onPinSlot1 && onPinSlot2 && isAvailable ? (

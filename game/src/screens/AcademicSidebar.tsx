@@ -111,7 +111,16 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
 
   if (!currentRun) return null;
-  const mentalBurden = calcMentalBurden(currentRun.activeTasks, currentRun.activeConditions, currentRun.pinnedTaskIds);
+  const rasheedExtraBurden = (currentRun.characterId === 'CHR-10' && !currentRun.isAiCatastrophicCrash)
+    ? Math.floor((currentRun.aiDriftRisk ?? 0) / 25)
+    : 0;
+  const mentalBurden = calcMentalBurden(
+    currentRun.activeTasks,
+    currentRun.activeConditions,
+    currentRun.pinnedTaskIds,
+    currentRun.characterId === 'CHR-10' ? currentRun.aiSlotTaskId : null,
+    rasheedExtraBurden
+  );
   const isCelyn = currentRun.characterId === 'CHR-03';
   const pinnedIds = [
     ...(currentRun.pinnedTaskIds ?? []),
@@ -340,8 +349,8 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                 ) : (
                   sortedTasks.map((t) => {
                     const isRasheed = currentRun.characterId === 'CHR-10';
-                    const isSlot1 = Boolean(isRasheed && currentRun.pinnedTaskIds?.includes(t.id));
-                    const isSlot2 = Boolean(isRasheed && currentRun.aiSlotTaskId === t.id);
+                    const isSlot1 = Boolean(isRasheed && t.status === 'ACTIVE' && currentRun.pinnedTaskIds?.includes(t.id));
+                    const isSlot2 = Boolean(isRasheed && t.status === 'ACTIVE' && currentRun.aiSlotTaskId === t.id);
                     return (
                       <TaskSidebarItem
                         key={t.id}
@@ -400,7 +409,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             if (currentRun.characterId === 'CHR-10') {
                               if (!currentRun.pinnedTaskIds || currentRun.pinnedTaskIds.length === 0) {
                                 useGameStore.getState().assignRasheedDocketSlot(1, t.id);
-                              } else if (!currentRun.aiSlotTaskId) {
+                              } else if (!currentRun.aiSlotTaskId || !currentRun.activeTasks.some((a) => a.id === currentRun.aiSlotTaskId && a.status === 'ACTIVE')) {
                                 useGameStore.getState().assignRasheedDocketSlot(2, t.id);
                               } else {
                                 useGameStore.getState().assignRasheedDocketSlot(1, t.id);

@@ -752,11 +752,10 @@ describe('expertStore — CHR-10 Rasheed (Autonomous Sub-Agent AI & Sudoku)', ()
     useGameStore.getState().resolveSudokuDebug(true)
     const run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
-    expect(run.aiDriftRisk).toBe(0)
-    expect(run.activeAiIssues).toEqual([])
+    expect(run.aiDriftRisk).toBeLessThanOrEqual(23) // 45 reduced by 50%-100% -> <= 23
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
     expect(run.cycle).toBe(2)
-    expect(run.phase).toBe('Siang')
+    expect(run.phase).toBe('Sore') // Skips 2 babak: Pagi + Siang -> Sore
   })
 })
 
@@ -782,9 +781,9 @@ describe('expertStore — CHR-11 Nindya (Scale Lock, Lecturer Assistance, Studio
     expect(useGameStore.getState().currentRun!.pinnedTaskIds).not.toContain('TSK-1105')
   })
 
-  it('TC-STORE-NINDYA-03: completing all 4 small tasks automatically unlocks scaleLockActive', () => {
+  it('TC-STORE-NINDYA-03: completing all 3 small tasks automatically unlocks scaleLockActive', () => {
     useGameStore.getState().initRun('CHR-11', 42)
-    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103', 'TSK-1104']
+    const smallIds = ['TSK-1101', 'TSK-1102', 'TSK-1103']
     expect(useGameStore.getState().currentRun!.scaleLockActive).toBe(true)
 
     useGameStore.setState((s) => ({
@@ -857,7 +856,9 @@ describe('expertStore — CHR-11 Nindya (Scale Lock, Lecturer Assistance, Studio
     const run = useGameStore.getState().currentRun!
     expect(run.cycle).toBe(5)
     expect(run.isStudioHangover).toBe(true)
-    expect(run.stats.energy).toBeLessThanOrEqual(2)
+    expect(run.stats.energy).toBeLessThanOrEqual(5)
+    expect(run.stats.joy).toBeLessThanOrEqual(5)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(5)
   })
 })
 

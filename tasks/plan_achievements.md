@@ -1,9 +1,14 @@
 # Task Plan: Sistem Capaian Prestasi Mahasiswa (Achievement System)
 
 **Dokumen Spesifikasi:** `docs/SPEC_ACHIEVEMENT_SYSTEM.md`  
+**Status Rencana:** ON HOLD & UNDER IMPROVEMENT (Menunggu perancangan ekspansi katalog)  
+**Target Rilis:** **Minimal 120 Capaian Prestasi Mahasiswa** untuk mencapai **100% Gameplay Completion**  
 **Prinsip Desain:** Vertical Slices, TDD Red-Green (Engine First), Zero Web UI, Ponytail YAGNI.  
 **Batas File:** Maksimal 1.000 baris per file codingan.  
-**Total Cakupan:** 31 Capaian Prestasi Mahasiswa (4 Pilar Intervensi).
+
+> [!IMPORTANT]
+> **Catatan Pengarah Desain**:
+> Draft awal 31 capaian ditangguhkan untuk di-improve terlebih dahulu. Saat rilis nanti, sistem capaian wajib menyediakan minimal 120 achievement yang mencakup seluruh spektrum kedalaman gameplay (12 karakter, kartu teknik, event kampus, krisis, ending, dan easter eggs) agar pemain dapat mengejar target 100% completion.
 
 ---
 

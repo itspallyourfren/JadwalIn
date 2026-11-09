@@ -433,6 +433,20 @@ describe('useGameStore state machine', () => {
     const totalCardsAfter = runAfter.hand.length + runAfter.drawPile.length + runAfter.discardPile.length
     expect(runAfter.hand).toContain('TEK_05')
     expect(totalCardsAfter).toBe(totalCardsBefore)
+
+    // Reroll should also preserve Seinfeld in hand if streak is active
+    useGameStore.setState((s) => {
+      if (!s.currentRun) return {}
+      return {
+        currentRun: {
+          ...s.currentRun,
+          rerollsLeft: 2,
+        },
+      }
+    })
+    useGameStore.getState().rerollHandAction()
+    const runAfterReroll = useGameStore.getState().currentRun!
+    expect(runAfterReroll.hand).toContain('TEK_05')
   })
 
   it('advancePhase triggers END_07 when stress >= 10 for 3 consecutive babak during daytime', () => {
@@ -516,5 +530,103 @@ describe('useGameStore state machine', () => {
     const runAfter = useGameStore.getState().currentRun!
     expect(runAfter.gameState).toBe('STATE_ACTION_SELECT')
     expect(runAfter.activeStoryId).toBeNull()
+  })
+
+  it('triggers STATE_CHAPTER_TRANSITION for expert characters Rasheed and Nindya with valid storyId', () => {
+    // Rasheed CHR-10
+    useGameStore.getState().initRun('CHR-10', 9999)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        gameState: 'STATE_ACTION_SELECT',
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    const rasheedRun = useGameStore.getState().currentRun!
+    expect(rasheedRun.cycle).toBe(5)
+    expect(rasheedRun.phase).toBe('Pagi')
+    expect(rasheedRun.gameState).toBe('STATE_CHAPTER_TRANSITION')
+    expect(rasheedRun.activeStoryId).toBeTruthy()
+    expect(rasheedRun.activeStoryId).toContain('STR_CH1_10_')
+
+    // Nindya CHR-11
+    useGameStore.getState().initRun('CHR-11', 8888)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 4,
+        phase: 'Malam',
+        gameState: 'STATE_ACTION_SELECT',
+      } : null,
+    }))
+    useGameStore.getState().advancePhase()
+    const nindyaRun = useGameStore.getState().currentRun!
+    expect(nindyaRun.cycle).toBe(5)
+    expect(nindyaRun.phase).toBe('Pagi')
+    expect(nindyaRun.gameState).toBe('STATE_CHAPTER_TRANSITION')
+    expect(nindyaRun.activeStoryId).toBeTruthy()
+    expect(nindyaRun.activeStoryId).toContain('STR_CH1_11_')
+  })
+
+  it('executePlayCard logs deltaProgress for all active tasks receiving Kanban Focus (TEK_30) splash', () => {
+    useGameStore.getState().initRun('CHR-01', 9999)
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        stats: { energy: 10, joy: 6, stress: 2 },
+        hand: ['TEK_30'],
+        activeTasks: [
+          {
+            id: 'TSK-0101',
+            characterId: 'CHR-01',
+            name: 'Tugas Utama',
+            scale: 'Kecil',
+            course: 'Komunikasi Massa',
+            targetProgress: 50,
+            progress: 10,
+            remainingBabak: 12,
+            status: 'ACTIVE',
+            unstartedBabakCount: 0,
+          },
+          {
+            id: 'TSK-0102',
+            characterId: 'CHR-01',
+            name: 'Tugas Sampingan 1',
+            scale: 'Kecil',
+            course: 'Komunikasi Massa',
+            targetProgress: 50,
+            progress: 5,
+            remainingBabak: 12,
+            status: 'ACTIVE',
+            unstartedBabakCount: 0,
+          },
+          {
+            id: 'TSK-0103',
+            characterId: 'CHR-01',
+            name: 'Tugas Sampingan 2',
+            scale: 'Kecil',
+            course: 'Komunikasi Massa',
+            targetProgress: 50,
+            progress: 0,
+            remainingBabak: 12,
+            status: 'ACTIVE',
+            unstartedBabakCount: 0,
+          },
+        ],
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_30', 'TSK-0101')
+    const run = useGameStore.getState().currentRun!
+    const lastAction = run.actionHistory?.[0]
+    expect(lastAction).toBeDefined()
+    expect(lastAction?.deltaProgress).toBeDefined()
+    // Kanban Focus with 3 active tasks should give progress to TSK-0101 AND splash to TSK-0102 & TSK-0103
+    const deltaNames = lastAction?.deltaProgress?.map((d) => d.taskName) ?? []
+    expect(deltaNames).toContain('Tugas Utama')
+    expect(deltaNames).toContain('Tugas Sampingan 1')
+    expect(deltaNames).toContain('Tugas Sampingan 2')
   })
 })

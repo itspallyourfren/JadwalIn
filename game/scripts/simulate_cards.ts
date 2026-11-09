@@ -118,21 +118,21 @@ export function runCardSimulations(): CardSimulationReport {
       // Card-specific deterministic formula verifications
       switch (card.id) {
         case 'TEK_01':
-          if (res.extraUnderstanding !== card.understanding + Math.max(1, Math.round(40 * 0.14))) {
+          if (res.extraUnderstanding !== card.understanding + Math.max(1, Math.round(40 * 0.15))) {
             cardPassed = false
             cardNotes.push('TEK_01 formula mismatch')
           }
           break
         case 'TEK_03':
-          if (res.nextJoy !== 5 || res.nextStress !== 5) {
+          if (res.nextJoy !== baseRun.stats.joy + 3 || res.nextStress !== baseRun.stats.stress - 2 || !res.newConditions.some((c) => c.key === 'buff_temptation_bundling')) {
             cardPassed = false
-            cardNotes.push('TEK_03 joy/stress equalizing failed')
+            cardNotes.push('TEK_03 joy loss immunity buff failed')
           }
           break
         case 'TEK_04': {
           const lowUndRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 25 } })
           const resLow = calculateTechniqueEffect(lowUndRun, 'TEK_04', lowUndRun.selectedTaskId, createRng(1))
-          if (resLow.extraUnderstanding !== card.understanding + 16) {
+          if (resLow.extraUnderstanding !== card.understanding + 20) {
             cardPassed = false
             cardNotes.push('TEK_04 <30 understanding bonus failed')
           }
@@ -150,7 +150,7 @@ export function runCardSimulations(): CardSimulationReport {
         case 'TEK_10': {
           const lowRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 20 } })
           const resLow = calculateTechniqueEffect(lowRun, 'TEK_10', lowRun.selectedTaskId, createRng(1))
-          if (resLow.extraUnderstanding !== card.understanding + Math.min(12, Math.round(20 * 0.5))) {
+          if (resLow.extraUnderstanding !== card.understanding + Math.min(25, Math.round(20 * 0.5))) {
             cardPassed = false
             cardNotes.push('TEK_10 pareto bonus failed')
           }
@@ -165,9 +165,9 @@ export function runCardSimulations(): CardSimulationReport {
         case 'TEK_27': {
           const lowEnergyRun = createMockRun({ stats: { energy: 6, joy: 6, stress: 3 } })
           const resLow = calculateTechniqueEffect(lowEnergyRun, 'TEK_27', lowEnergyRun.selectedTaskId, createRng(1))
-          if (res.progressGain !== resLow.progressGain + 8) {
+          if (res.progressGain !== resLow.progressGain + 10) {
             cardPassed = false
-            cardNotes.push('TEK_27 >7 energy sprint bonus failed')
+            cardNotes.push('TEK_27 >=8 energy sprint bonus failed')
           }
           break
         }
@@ -175,7 +175,7 @@ export function runCardSimulations(): CardSimulationReport {
           const deadlineTask = createMockTask({ remainingBabak: 3 })
           const dlRun = createMockRun({ activeTasks: [deadlineTask], selectedTaskId: deadlineTask.id })
           const resDL = calculateTechniqueEffect(dlRun, 'TEK_34', deadlineTask.id, createRng(1))
-          if (resDL.progressGain !== res.progressGain + 10) {
+          if (resDL.progressGain !== res.progressGain + 12) {
             cardPassed = false
             cardNotes.push('TEK_34 deadline sprint bonus failed')
           }
@@ -256,23 +256,19 @@ export function runCardSimulations(): CardSimulationReport {
     }
   }
 
-  // Test buff_feynman (+20% understanding) & buff_leitner (+15% understanding)
+  // Test buff_feynman (+25% understanding)
   {
     const feynmanRun = createMockRun({
       activeConditions: [{ key: 'buff_feynman', name: 'Feynman', durationTurns: 3 }],
     })
-    const leitnerRun = createMockRun({
-      activeConditions: [{ key: 'buff_leitner', name: 'Leitner', durationTurns: 3 }],
-    })
     const resBase = calculateTechniqueEffect(createMockRun(), 'TEK_01', null, createRng(1))
     const resFeynman = calculateTechniqueEffect(feynmanRun, 'TEK_01', null, createRng(1))
-    const resLeitner = calculateTechniqueEffect(leitnerRun, 'TEK_01', null, createRng(1))
-    if (resFeynman.extraUnderstanding <= resBase.extraUnderstanding || resLeitner.extraUnderstanding <= resBase.extraUnderstanding) {
+    if (resFeynman.extraUnderstanding <= resBase.extraUnderstanding) {
       buffTestsPassed = false
     }
   }
 
-  // Test buff_mind_mapping (+33% progress) & buff_eisenhower (+4 flat progress)
+  // Test buff_mind_mapping (+33% progress) & buff_eisenhower (+8 flat progress)
   {
     const mmRun = createMockRun({
       activeConditions: [{ key: 'buff_mind_mapping', name: 'Mind Mapping', durationTurns: 3 }],
@@ -283,7 +279,7 @@ export function runCardSimulations(): CardSimulationReport {
     const resBase = calculateTechniqueEffect(createMockRun(), 'TEK_01', null, createRng(1))
     const resMM = calculateTechniqueEffect(mmRun, 'TEK_01', null, createRng(1))
     const resEisen = calculateTechniqueEffect(eisenRun, 'TEK_01', null, createRng(1))
-    if (resMM.progressGain <= resBase.progressGain || resEisen.progressGain !== resBase.progressGain + 4) {
+    if (resMM.progressGain <= resBase.progressGain || resEisen.progressGain !== resBase.progressGain + 8) {
       buffTestsPassed = false
     }
   }
@@ -318,7 +314,7 @@ export function runCardSimulations(): CardSimulationReport {
       activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x3', durationTurns: 2 }],
     })
     const resStreak = calculateTechniqueEffect(streakRun, 'TEK_05', streakRun.selectedTaskId, createRng(1))
-    if (resStreak.progressGain < 21) {
+    if (resStreak.progressGain !== 19) {
       buffTestsPassed = false
     }
   }
@@ -329,7 +325,7 @@ export function runCardSimulations(): CardSimulationReport {
       activeConditions: [{ key: 'habit_stacking_count', name: 'Habit Stacking x2', durationTurns: -1 }],
     })
     const resHabit = calculateTechniqueEffect(habitRun, 'TEK_35', habitRun.selectedTaskId, createRng(1))
-    if (resHabit.progressGain < 12) {
+    if (resHabit.progressGain !== 22) {
       buffTestsPassed = false
     }
   }
@@ -340,7 +336,7 @@ export function runCardSimulations(): CardSimulationReport {
       activeConditions: [{ key: 'buff_blurting', name: 'Blurting', durationTurns: 2 }],
     })
     const resBlurting = calculateTechniqueEffect(blurtingRun, 'TEK_01', blurtingRun.selectedTaskId, createRng(1))
-    if (!resBlurting.splashProgress || resBlurting.splashProgress !== Math.max(1, Math.round(resBlurting.extraUnderstanding * 2))) {
+    if (!resBlurting.splashProgress || resBlurting.splashProgress !== Math.max(1, Math.round(resBlurting.extraUnderstanding * 4))) {
       buffTestsPassed = false
     }
 
@@ -357,16 +353,17 @@ export function runCardSimulations(): CardSimulationReport {
     const resDiff = calculateTechniqueEffect(interRunDiff, 'TEK_01', interRunDiff.selectedTaskId, createRng(1))
     const resSame = calculateTechniqueEffect(interRunSame, 'TEK_01', interRunSame.selectedTaskId, createRng(1))
     if (
-      resDiff.progressGain !== resBase.progressGain + 4 ||
-      resDiff.extraUnderstanding <= resBase.extraUnderstanding ||
-      !resSame.consumeInterleaving
+      resDiff.progressGain !== resBase.progressGain + 10 ||
+      resDiff.extraUnderstanding !== resBase.extraUnderstanding + 15 ||
+      resSame.progressGain !== resBase.progressGain
     ) {
       buffTestsPassed = false
     }
   }
 
-  // Verify all 15 cards that spawn active conditions
+  // Verify all cards that spawn active conditions
   const conditionSpawners: Array<{ id: TechniqueId; expectedKey: string; stateOverrides?: Partial<ActiveRunState> }> = [
+    { id: 'TEK_03', expectedKey: 'buff_temptation_bundling' },
     { id: 'TEK_05', expectedKey: 'seinfeld_streak' },
     { id: 'TEK_11', expectedKey: 'buff_135_rule' },
     { id: 'TEK_12', expectedKey: 'buff_time_blocking' },
@@ -375,7 +372,7 @@ export function runCardSimulations(): CardSimulationReport {
     { id: 'TEK_15', expectedKey: 'buff_feynman' },
     { id: 'TEK_18', expectedKey: 'buff_blurting' },
     { id: 'TEK_19', expectedKey: 'buff_interleaving' },
-    { id: 'TEK_20', expectedKey: 'buff_leitner' },
+    { id: 'TEK_20', expectedKey: 'leitner_box_count' },
     { id: 'TEK_21', expectedKey: 'buff_mind_mapping' },
     { id: 'TEK_23', expectedKey: 'buff_side_hustle' },
     { id: 'TEK_25', expectedKey: 'buff_eisenhower' },
@@ -388,6 +385,7 @@ export function runCardSimulations(): CardSimulationReport {
     const run = createMockRun(item.stateOverrides)
     const res = calculateTechniqueEffect(run, item.id, run.selectedTaskId, createRng(1))
     if (!res.newConditions.some((c) => c.key === item.expectedKey)) {
+      console.log('Condition spawner missing:', item.id, item.expectedKey, res.newConditions)
       buffTestsPassed = false
     }
   }
@@ -403,21 +401,21 @@ export function runCardSimulations(): CardSimulationReport {
     const runHigh = createMockRun({ activeTasks: [taskHigh], selectedTaskId: taskHigh.id })
     const resLow = calculateTechniqueEffect(runLow, 'TEK_06', taskLow.id, createRng(1))
     const resHigh = calculateTechniqueEffect(runHigh, 'TEK_06', taskHigh.id, createRng(1))
-    if (resLow.targetCompletedInstant !== false || resHigh.targetCompletedInstant !== true) {
+    if (Boolean(resLow.targetCompletedInstant) !== false || Boolean(resHigh.targetCompletedInstant) !== true) {
       specialMechanicsPassed = false
     }
   }
 
-  // TEK_33 (4-Phase Trade-offs)
+  // TEK_33 (Adaptive Circadian Boost)
   {
     const phases = ['Pagi', 'Siang', 'Sore', 'Malam'] as const
     for (const p of phases) {
       const runPhase = createMockRun({ characterId: 'CHR-03', phase: p })
       const res = calculateTechniqueEffect(runPhase, 'TEK_33', runPhase.selectedTaskId, createRng(1))
-      if (p === 'Pagi' && (res.energyCost !== -2 || res.extraUnderstanding !== 6)) specialMechanicsPassed = false
-      if (p === 'Siang' && (res.energyCost !== 4 || res.progressGain !== 4)) specialMechanicsPassed = false
-      if (p === 'Sore' && (res.energyCost !== 3 || res.extraUnderstanding !== -4)) specialMechanicsPassed = false
-      if (p === 'Malam' && (res.energyCost !== 4 || res.progressGain !== 0)) specialMechanicsPassed = false
+      if (p === 'Pagi' && (res.nextJoy !== Math.min(10, runPhase.stats.joy + 5) || (res.extraUnderstanding !== 15 && !res.splashCourse))) specialMechanicsPassed = false
+      if (p === 'Siang' && (res.energyCost !== 0 || (res.progressGain !== 15 && !res.otherTasksBonus))) specialMechanicsPassed = false
+      if (p === 'Sore' && (res.energyCost !== 6 || res.nextStress !== Math.max(0, runPhase.stats.stress - 4))) specialMechanicsPassed = false
+      if (p === 'Malam' && (res.energyCost !== 6 || res.nextStress !== 0 || res.nextJoy !== 1)) specialMechanicsPassed = false
     }
   }
 

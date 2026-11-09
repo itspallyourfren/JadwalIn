@@ -1,5 +1,5 @@
 // Service Worker - Cache-First for Assets, Network-First for HTML
-const CACHE_NAME = 'jadwalin-cache-v1';
+const CACHE_NAME = 'jadwalin-cache-v2';
 
 // Static assets to immediately warm up
 const PRECACHE_URLS = [
@@ -37,8 +37,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Exclude external API/webhooks (e.g., Google Scripts, training endpoints)
-  if (!url.origin.includes(self.location.origin)) {
+  // Exclude external API/webhooks (e.g., Google Scripts, training endpoints) and local dev
+  if (!url.origin.includes(self.location.origin) || url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
     return;
   }
 

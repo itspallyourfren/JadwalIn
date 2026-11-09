@@ -227,14 +227,18 @@ Pemain dapat memilih opsi **Istirahat Sejenak** di babak manapun. Sistem akan me
 9. **Rendra (CHR-09)** — *Moot Court Combative* (Ilmu Hukum / FH / 23 SKS)
    - *Mekanik Unik*: Simulasi Sidang Semu (*Moot Court*). Berdebat memacu lonjakan adrenalin dan stres tinggi demi mengejar kemenangan argumentasi hukum.
 10. **Rasheed (CHR-10)** — *Synthetic Optimization* (Robotika & Kecerdasan Buatan / FTI / 24 SKS)
-    - *Mekanik Unik*: Korsleting AI (*AI Drift & Kernel Panic*) yang memicu mini-game interaktif **Sudoku Debugger 6×6** dengan 3 variasi tingkat kesulitan:
-      - *Ringan*: 2–3 angka kosong (waktu 5–15 detik, ramah pemula).
-      - *Sedang*: 5–7 angka kosong (waktu 20–40 detik).
-      - *Berat*: 10–12 angka kosong dengan dukungan 3 token bantuan instan.
-11. **Nindya (CHR-11)** — *Studio Ascetic* (Arsitektur / FTSP / 24 SKS)
-    - *Mekanik Unik*: Pembuatan Maket Fisik Studio & Asistensi Revisi Dosen yang menguras energi fisik tanpa henti.
+    - *Status Roster*: Terbuka & Dapat Dimainkan (*Unlocked & Playable*) di branch `development`.
+    - *Mekanik Unik*: Meja Belajar 2 Slot (Slot 1 Manual & Slot 2 Bot AI Otonom). Bot AI mencicil +8 sampai 15 Progres dan +8 sampai 20 Pemahaman per babak tanpa biaya energi. Tugas kecil yang selesai memberi cipratan progres +10% sampai 15% ke tugas induk. Setiap 25% AI Drift menambah +1 Beban Mental saat normal. Kerusakan AI memicu mini-game interaktif **Sudoku Debugger 4×4** (angka 1–4, 4–6 kotak kosong, 3 token bantuan debugger) yang mengunci antarmuka hingga selesai. Menyelesaikan Sudoku melompati 2 babak waktu belajar (berisiko bolos jika bertepatan jadwal kuliah) dan memulihkan 50%–100% drift.
+11. **Nindya (CHR-11)** — *Studio Ascetic* (Arsitektur / FTSP / 23 SKS)
+    - *Status Roster*: Terbuka & Dapat Dimainkan (*Unlocked & Playable*) di branch `development`.
+    - *Mekanik Unik*: 
+      - *Prestressed Resilience*: Diskon -1 Energi dan bonus progres +50% saat Beban Mental $\ge 6$.
+      - *Scale Lock 3 Tugas Kecil Studio*: Di awal semester, Nindya wajib menyelesaikan 3 tugas kecil studio dasar (`TSK-1101`, `TSK-1102`, `TSK-1103` dengan target +20%) sebelum tugas skala Sedang, Besar, dan Tugas Akhir di Laci Tugas dapat dibuka.
+      - *Asistensi Dosen 70%*: Progres tugas terkunci pada 70% dan wajib mengajukan asistensi dosen pembimbing. Peluang ACC dinamis berbasis pemahaman mata kuliah (`min(95%, 40% + 0.5 \times Pemahaman)`). Jika disetujui boleh lanjut ke 100%; jika Coret Merah terkena penalti progres -20% dan +2 Stres.
+      - *Karantina Studio Abadi & Hangover*: Pada akhir chapter (Cycle 4, 8, 12, 16), Nindya masuk Karantina Studio (Energi 0⚡ abadi, Joy 1, Stres 9, 5 kartu unik di Pagi hari tanpa reroll/draw tambahan). Keesokan harinya (Cycle 5, 9, 13), Nindya mengalami Kelelahan Studio (Hangover) dengan batas maks Energi & Joy 5, serta min Stres 5 sepanjang hari.
 12. **Pia (CHR-12)** — *Lab Volatility* (Kimia Murni / FMIPA / 22 SKS)
-    - *Mekanik Unik*: Reaksi Titrasi & Stabilitas Reagen Kimia. Kegagalan reaksi di lab memicu risiko ledakan eksperimen yang menghanguskan progres.
+    - *Status Roster*: Terbuka & Dapat Dimainkan (*Unlocked & Playable*).
+    - *Mekanik Unik*: Trifecta Reagen Kimia Laboratorium di awal setiap chapter (Cycle 1, 5, 9, 13) meracik formula `[H⁺]`, `[OH⁻]`, dan `[Cat]` yang menghasilkan 1 dari 10 Reaksi Kimia Riil dengan efek laboratoris terukur.
 
 ---
 
@@ -371,3 +375,24 @@ Dokumen ini adalah **dokumen hidup (living document)** yang merefleksikan kondis
 2. **Larangan Membuat Berkas Spesifikasi Sementara yang Dibiarkan Berserakan**: Jika sebuah fitur baru dirancang melalui file spesifikasi terpisah (misal `SPEC_FITUR_X.md`), setelah fitur tersebut selesai diimplementasikan dan diuji, **seluruh inti aturan dan data fitur tersebut wajib diserap ke dalam `docs/PRD.md`**, lalu file spesifikasi sementara tersebut dapat diarsipkan atau dibersihkan.
 3. **Penyelarasan dengan Google Sheets**: Seluruh angka probabilitas, stat karakter, dan efek kartu pada dokumen ini harus selalu selaras dengan file master spreadsheet `sheet.xlsx` atau `sheet_dump.json`.
 4. **Verifikasi Sebelum Mengubah Nilai**: Jangan pernah mengubah formula inti pada Bab 3, 4, atau 9 tanpa menjalankan unit test engine (`npm test`) dan simulasi headless untuk membuktikan bahwa perubahan tidak merusak kurva kemenangan game (*win rate* kasual 45–55%).
+
+---
+
+## 14. Rutin Pengembang: Manajemen Roster Karakter & Kebijakan Service Worker (PWA)
+
+### 14.1 Prosedur Buka/Kunci Karakter Roster (Developer Routine)
+1. **File Sumber Kebenaran Status Roster**: `game/src/data/expertCharacters.ts`.
+2. **Cara Membuka Karakter untuk Pengujian**:
+   - Cukup ubah nilai field `isComingSoon: false` pada karakter yang bersangkutan (misal `CHR-10` Rasheed, `CHR-11` Nindya, `CHR-12` Pia).
+   - Karakter akan langsung muncul dengan status aktif, lencana MBTI, dan tombol "Mulai Semester" di layar `CharacterSelectScreen.tsx` dan `CharacterBriefingScreen.tsx`.
+3. **Cara Mengunci Karakter (Segera Hadir / Produksi)**:
+   - Kembalikan `isComingSoon: true` jika karakter belum siap dirilis ke branch produksi `main`.
+
+### 14.2 Kebijakan Isolasi Service Worker (`sw.js`) & Lingkungan Dev
+1. **Tujuan Service Worker**: Cache-First precaching aset statis (gambar karakter, latar, musik latar, SFX) untuk optimasi performa offline di perangkat mobile.
+2. **Aturan Isolasi Lingkungan Pengembangan (Development / Localhost)**:
+   - Service Worker **DILARANG KERAS** melakukan interupsi atau caching skrip JavaScript di lingkungan `localhost` (`http://localhost:5174/`, `127.0.0.1`).
+   - Pada file `game/src/main.tsx`, jika aplikasi berjalan di mode `import.meta.env.DEV`, Service Worker otomatis di-unregister dan seluruh storage cache browser (`caches.delete()`) otomatis dibersihkan.
+   - Pada file `game/public/sw.js`, request dengan origin `localhost` atau `127.0.0.1` langsung di-bypass (*early return*) tanpa masuk ke cache matching.
+3. **Pencegahan Stale Script Cache Trap**:
+   - Isolasi ini menjamin setiap perubahan status karakter (`isComingSoon: false`), formula engine, atau komponen UI langsung terefleksi secara instan (HMR) tanpa risiko tersandera oleh cache browser versi lama.

@@ -163,20 +163,66 @@
   will-change: transform;
 }
 
-/* Campus Falling Leaves Ambient (Lightweight CSS Drift) */
-@keyframes campusLeafFall {
+/* CodePen Falling Leaves Animation (Aaron Griffin @uurrnn /pen/WNLVdN) */
+#leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+#leaves i {
+  display: inline-block;
+  position: absolute;
+  top: -80px;
+  pointer-events: none;
+  border-radius: 5% 40% 70%;
+  box-shadow: inset 0px 0px 2px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  will-change: transform, opacity;
+}
+
+#leaves i::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  transform: rotate(15deg);
+}
+
+@keyframes leafFalling1 {
   0% {
-    transform: translate3d(0, -30px, 0) rotate(0deg) scale(0.8);
+    transform: translate3d(240px, -60px, 0) rotate(0deg) skew(20deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-320px, 1180px, 0) rotate(380deg) skew(20deg);
     opacity: 0;
   }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
+}
+
+@keyframes leafFalling2 {
+  0% {
+    transform: translate3d(120px, -60px, 0) rotate(90deg) skew(15deg);
     opacity: 0.85;
   }
   100% {
-    transform: translate3d(240px, 1150px, 0) rotate(360deg) scale(1);
+    transform: translate3d(-380px, 1180px, 0) rotate(480deg) skew(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFalling3 {
+  0% {
+    transform: translate3d(40px, -60px, 0) rotate(-20deg) skew(25deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-220px, 1180px, 0) rotate(320deg) skew(25deg);
     opacity: 0;
   }
 }
@@ -185,8 +231,8 @@
   position: absolute;
   top: -30px;
   pointer-events: none;
-  animation-name: campusLeafFall;
-  animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  animation-name: leafFalling1;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
 }

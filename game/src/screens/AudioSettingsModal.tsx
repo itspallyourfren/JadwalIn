@@ -1,24 +1,81 @@
-// src/screens/AudioSettingsModal.tsx - PG-09 Audio Settings Modal with GlassPanel
+// src/screens/AudioSettingsModal.tsx - PG-09 Game, Audio & Preferences Modal (Student Notebook Aesthetic)
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { X, RotateCcw, Settings, Maximize, Minimize } from 'lucide-react';
+import {
+  X, RotateCcw, Settings, Maximize, Minimize, Volume2, VolumeX,
+  Music, Sparkles, Coffee, CloudRain, Moon, Headphones,
+  BookOpen, Keyboard, Sliders, MessageSquare, Radio,
+} from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
-import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import type { AmbiencePreset } from '../data/types';
 import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener, isFullscreenSupported } from '../engine/fullscreen';
-import { useSettingsStore } from '../store/useSettingsStore';
+import { useSettingsStore, type TextSpeed, type AutoPlaySpeed } from '../store/useSettingsStore';
 
 interface AudioSettingsModalProps {
   onClose: () => void;
 }
 
-const PRESETS: AmbiencePreset[] = [
-  'Lo-Fi Cozy Study',
-  'Kafe Kampus Ramai',
-  'Hujan & Perpustakaan',
-  'Hening Malam Kamar Kos',
+type SettingsTab = 'AUDIO' | 'TEXT' | 'DISPLAY';
+
+interface AmbienceMeta {
+  id: AmbiencePreset;
+  channel: string;
+  frequency: string;
+  frequencyNum: number;
+  needlePercent: number;
+  title: string;
+  subtitle: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  accentColor: string;
+}
+
+const AMBIENCE_LIST: AmbienceMeta[] = [
+  {
+    id: 'Lo-Fi Cozy Study',
+    channel: '1',
+    frequency: '88.5 FM',
+    frequencyNum: 88.5,
+    needlePercent: 12,
+    title: 'Lo-Fi Cozy Study',
+    subtitle: 'Beat instrumen santai & fokus belajar',
+    icon: Headphones,
+    accentColor: '#3B82F6',
+  },
+  {
+    id: 'Kafe Kampus Ramai',
+    channel: '2',
+    frequency: '92.4 FM',
+    frequencyNum: 92.4,
+    needlePercent: 37,
+    title: 'Kafe Kampus Ramai',
+    subtitle: 'Obrolan santai kafe & gemerincing cangkir',
+    icon: Coffee,
+    accentColor: '#B45309',
+  },
+  {
+    id: 'Hujan & Perpustakaan',
+    channel: '3',
+    frequency: '98.0 FM',
+    frequencyNum: 98.0,
+    needlePercent: 63,
+    title: 'Hujan & Perpustakaan',
+    subtitle: 'Rintik hujan di kaca & gemerisik buku',
+    icon: CloudRain,
+    accentColor: '#0D9488',
+  },
+  {
+    id: 'Hening Malam Kamar Kos',
+    channel: '4',
+    frequency: '104.5 FM',
+    frequencyNum: 104.5,
+    needlePercent: 88,
+    title: 'Hening Malam Kamar Kos',
+    subtitle: 'Deru hening larut malam tanpa gangguan',
+    icon: Moon,
+    accentColor: '#6366F1',
+  },
 ];
 
 export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose }) => {
@@ -30,6 +87,8 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     ambiencePreset,
     isFocusDucking,
     isStoryEnabled,
+    textSpeed,
+    autoPlaySpeed,
     setMasterVolume,
     setBgmVolume,
     setSfxVolume,
@@ -37,10 +96,17 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     setAmbiencePreset,
     toggleFocusDucking,
     toggleStoryEnabled,
+    setTextSpeed,
+    setAutoPlaySpeed,
     resetToDefaults,
   } = useSettingsStore();
 
+  const [activeTab, setActiveTab] = useState<SettingsTab>('AUDIO');
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+  const [typingPreviewKey, setTypingPreviewKey] = useState(0);
+
+  const currentStation = AMBIENCE_LIST.find((item) => item.id === ambiencePreset) ?? AMBIENCE_LIST[0];
+  const StationIcon = currentStation.icon;
 
   useEffect(() => {
     return addFullscreenChangeListener((active) => setIsFullscreen(active));
@@ -51,6 +117,16 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     soundManager.playVolumeFeedback();
   };
 
+  const handleTestSfx = () => {
+    soundManager.playSfx('card');
+  };
+
+  const handleTriggerTypingPreview = (speed: TextSpeed) => {
+    soundManager.playCue('select');
+    setTextSpeed(speed);
+    setTypingPreviewKey((k) => k + 1);
+  };
+
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
       <motion.div
@@ -58,229 +134,667 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="w-[780px] max-w-[95%]"
+        className="w-[880px] max-w-[95%] select-none"
       >
-        <GlassPanel
-          shape="cutBoth"
-          tone="glass-strong"
-          className="w-full"
-          innerClassName="p-8 flex flex-col gap-6"
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--color-coffee-umber)]/20 pb-4">
+        <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl p-7 flex flex-col gap-5 shadow-2xl relative overflow-hidden">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4 shrink-0">
             <div className="flex items-center gap-3">
-              <Settings size={24} className="text-[var(--color-coffee-roast)]" />
-              <h3 className="font-black text-2xl text-[var(--color-coffee-roast)] tracking-wide">
-                PENGATURAN GAME & SUARA
-              </h3>
+              <div className="p-2.5 rounded-xl bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                <Settings size={22} />
+              </div>
+              <div>
+                <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase block">
+                  Preferensi &amp; Aksesibilitas
+                </span>
+                <h3 className="font-black text-2xl text-[#3D2614] tracking-wide mt-0.5">
+                  PENGATURAN GAME &amp; SUARA
+                </h3>
+              </div>
             </div>
+
             <button
+              type="button"
               onClick={() => {
                 soundManager.playCue('close');
                 onClose();
               }}
-              className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-umber)]/20"
+              className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#3D2614] cursor-pointer transition-colors border border-[#D4C3A3] flat-sheen"
+              title="Tutup Pengaturan (ESC)"
             >
               <X size={20} />
             </button>
           </div>
 
-          {/* Volume Sliders */}
-          <div className="flex flex-col gap-5 text-sm font-extrabold text-[var(--color-coffee-roast)]">
-            <div>
-              <div className="flex justify-between mb-1.5">
-                <span>VOLUME MASTER</span>
-                <span className="text-[var(--color-energy)] text-base font-black">
-                  {Math.round(masterVolume * 100)}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={masterVolume}
-                onChange={(e) =>
-                  handleSliderChange(setMasterVolume, parseFloat(e.target.value))
-                }
-                className="w-full accent-[var(--color-energy)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between mb-1.5">
-                <span>BGM (MUSIK LATAR)</span>
-                <span className="text-[var(--color-accent-amber)] text-base font-black">
-                  {Math.round(bgmVolume * 100)}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={bgmVolume}
-                onChange={(e) =>
-                  handleSliderChange(setBgmVolume, parseFloat(e.target.value))
-                }
-                className="w-full accent-[var(--color-accent-amber)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between mb-1.5">
-                <span>SFX (EFEK SUARA KARTU)</span>
-                <span className="text-[var(--color-understanding)] text-base font-black">
-                  {Math.round(sfxVolume * 100)}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={sfxVolume}
-                onChange={(e) =>
-                  handleSliderChange(setSfxVolume, parseFloat(e.target.value))
-                }
-                className="w-full accent-[var(--color-understanding)] cursor-pointer h-2.5 bg-[var(--color-peanut-tan)]/40 rounded-full"
-              />
-            </div>
-          </div>
-
-          {/* Ambience Preset Selector */}
-          <div>
-            <label className="text-xs font-black text-[var(--color-coffee-umber)] mb-2.5 block uppercase tracking-wider">
-              PRESET SUASANA NUGAS (AMBIENCE)
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              {PRESETS.map((p) => (
+          {/* Binder Tabs Navigation */}
+          <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 shrink-0">
+            {[
+              { id: 'AUDIO' as SettingsTab, label: 'Audio & Suasana', icon: Sliders },
+              { id: 'TEXT' as SettingsTab, label: 'Teks & Cerita VN', icon: MessageSquare },
+              { id: 'DISPLAY' as SettingsTab, label: 'Tampilan & Kontrol', icon: Keyboard },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
                 <button
-                  key={p}
+                  key={tab.id}
+                  type="button"
                   onClick={() => {
                     soundManager.playCue('select');
-                    setAmbiencePreset(p);
+                    setActiveTab(tab.id);
                   }}
-                  className={`p-3.5 rounded-xl text-sm font-bold text-left border transition-all cursor-pointer relative overflow-hidden flat-sheen ${
-                    ambiencePreset === p
-                      ? 'bg-[var(--color-coffee-roast)] text-white border-[var(--color-coffee-roast)] font-black'
-                      : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-umber)]/25 text-[var(--color-coffee-roast)] hover:border-[var(--color-coffee-roast)]'
+                  className={`flat-sheen px-4 py-2 rounded-xl text-sm font-black flex items-center gap-2 transition-all cursor-pointer border ${
+                    isActive
+                      ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53] shadow-xs'
+                      : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
                   }`}
                 >
-                  {p}
+                  <TabIcon size={16} />
+                  <span>{tab.label}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          {/* Opsi Cerita & Dialog Visual Novel */}
-          <div className="p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 flex items-center justify-between shadow-xs">
-            <div>
-              <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
-                CERITA & DIALOG VISUAL NOVEL
-              </span>
-              <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] block mt-0.5">
-                {isStoryEnabled
-                  ? 'Aktif: Prolog awal, transisi babak, dan epilog cerita akan selalu ditayangkan.'
-                  : 'Dilewati: Langsung masuk ke meja belajar tanpa jeda adegan cerita.'}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
-                toggleStoryEnabled();
-              }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 ${
-                isStoryEnabled
-                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
-                  : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
-              }`}
-            >
-              {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
-            </button>
-          </div>
+          {/* Tab Body Content */}
+          <div className="min-h-[420px] max-h-[500px] overflow-y-auto pr-1 space-y-5">
+            {/* TAB 1: AUDIO & SUASANA */}
+            {activeTab === 'AUDIO' && (
+              <div className="space-y-5">
+                {/* 3 Game-Grade Volume Faders */}
+                <div className="space-y-4 bg-[#F5EFE6] p-4.5 rounded-2xl border-2 border-[#D4C3A3]">
+                  {/* Master Volume */}
+                  <div>
+                    <div className="flex justify-between items-center mb-1.5">
+                      <div className="flex items-center gap-2">
+                        {isMuted || masterVolume === 0 ? (
+                          <VolumeX size={17} className="text-[#B91C1C]" />
+                        ) : (
+                          <Volume2 size={17} className="text-[#1D4ED8]" />
+                        )}
+                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                          Volume Master
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-base font-black text-[#1D4ED8] tabular-nums">
+                          {isMuted ? 'Muted' : `${Math.round(masterVolume * 100)}%`}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value={isMuted ? 0 : masterVolume}
+                        disabled={isMuted}
+                        onChange={(e) => handleSliderChange(setMasterVolume, parseFloat(e.target.value))}
+                        className="flex-1 accent-[#1D4ED8] cursor-pointer h-3 bg-[#EADBCE] rounded-full disabled:opacity-50"
+                      />
+                      <div className="flex gap-1">
+                        {[0, 0.5, 1].map((pct) => (
+                          <button
+                            key={pct}
+                            type="button"
+                            onClick={() => handleSliderChange(setMasterVolume, pct)}
+                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
+                          >
+                            {pct === 0 ? '0%' : `${pct * 100}%`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
 
-          {/* Opsi Tampilan & Layar Penuh (Fullscreen) */}
-          <div className="p-4 rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 flex items-center justify-between shadow-xs">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
-                  TAMPILAN & LAYAR PENUH (FULLSCREEN)
-                </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
-                  {isFullscreen ? 'Aktif' : 'Nonaktif'}
-                </span>
+                  {/* BGM Volume */}
+                  <div className="pt-2 border-t border-[#D4C3A3]/60">
+                    <div className="flex justify-between items-center mb-1.5">
+                      <div className="flex items-center gap-2">
+                        <Music size={17} className="text-[#B45309]" />
+                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                          Musik Latar (BGM)
+                        </span>
+                      </div>
+                      <span className="text-base font-black text-[#B45309] tabular-nums">
+                        {Math.round(bgmVolume * 100)}%
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value={bgmVolume}
+                        onChange={(e) => handleSliderChange(setBgmVolume, parseFloat(e.target.value))}
+                        className="flex-1 accent-[#B45309] cursor-pointer h-3 bg-[#EADBCE] rounded-full"
+                      />
+                      <div className="flex gap-1">
+                        {[0, 0.5, 1].map((pct) => (
+                          <button
+                            key={pct}
+                            type="button"
+                            onClick={() => handleSliderChange(setBgmVolume, pct)}
+                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
+                          >
+                            {pct === 0 ? '0%' : `${pct * 100}%`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* SFX Volume */}
+                  <div className="pt-2 border-t border-[#D4C3A3]/60">
+                    <div className="flex justify-between items-center mb-1.5">
+                      <div className="flex items-center gap-2">
+                        <Sparkles size={17} className="text-[#2D6A4F]" />
+                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                          Efek Suara UI &amp; Kartu (SFX)
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-base font-black text-[#2D6A4F] tabular-nums">
+                          {Math.round(sfxVolume * 100)}%
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleTestSfx}
+                          className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#2D6A4F] border border-[#2D6A4F]/40 cursor-pointer flex items-center gap-1"
+                          title="Uji Efek Suara Kartu"
+                        >
+                          <span>Tes SFX</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value={sfxVolume}
+                        onChange={(e) => handleSliderChange(setSfxVolume, parseFloat(e.target.value))}
+                        className="flex-1 accent-[#2D6A4F] cursor-pointer h-3 bg-[#EADBCE] rounded-full"
+                      />
+                      <div className="flex gap-1">
+                        {[0, 0.5, 1].map((pct) => (
+                          <button
+                            key={pct}
+                            type="button"
+                            onClick={() => handleSliderChange(setSfxVolume, pct)}
+                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
+                          >
+                            {pct === 0 ? '0%' : `${pct * 100}%`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Audio Toggles: Mute & Focus Ducking (Positioned directly under Volume Faders) */}
+                <div className="grid grid-cols-2 gap-3.5">
+                  <div
+                    onClick={() => {
+                      if (isMuted) soundManager.playCue('toggle-on');
+                      else soundManager.playCue('toggle-off');
+                      toggleMute();
+                    }}
+                    className="p-3.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-between cursor-pointer transition-colors flat-sheen"
+                  >
+                    <div>
+                      <span className="text-xs font-black text-[#3D2614] uppercase tracking-wide block">
+                        Bisukan Suara (Mute)
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643] block mt-0.5">
+                        Matikan seluruh musik &amp; efek suara
+                      </span>
+                    </div>
+                    <div
+                      className={`w-12 h-6.5 rounded-full p-0.5 transition-colors flex items-center ${
+                        isMuted ? 'bg-[#B91C1C]' : 'bg-[#D4C3A3]'
+                      }`}
+                    >
+                      <motion.div
+                        layout
+                        className="w-5 h-5 rounded-full bg-white shadow-xs"
+                        style={{ marginLeft: isMuted ? 'auto' : '0' }}
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    onClick={() => {
+                      soundManager.playCue(!isFocusDucking ? 'toggle-on' : 'toggle-off');
+                      toggleFocusDucking();
+                    }}
+                    className="p-3.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] flex items-center justify-between cursor-pointer transition-colors flat-sheen"
+                  >
+                    <div>
+                      <span className="text-xs font-black text-[#3D2614] uppercase tracking-wide block">
+                        Focus Ducking
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643] block mt-0.5">
+                        Redam BGM saat membaca dialog &amp; event
+                      </span>
+                    </div>
+                    <div
+                      className={`w-12 h-6.5 rounded-full p-0.5 transition-colors flex items-center ${
+                        isFocusDucking ? 'bg-[#2D6A4F]' : 'bg-[#D4C3A3]'
+                      }`}
+                    >
+                      <motion.div
+                        layout
+                        className="w-5 h-5 rounded-full bg-white shadow-xs"
+                        style={{ marginLeft: isFocusDucking ? 'auto' : '0' }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Radio Meja Belajar FM Tuner (Vintage Campus Radio) */}
+                <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 text-[#3D2614] shadow-xs relative overflow-hidden">
+                  {/* Radio Top Header & Status */}
+                  <div className="flex items-center justify-between border-b border-[#EADBCE] pb-3 mb-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-xl bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614]">
+                        <Radio size={18} />
+                      </div>
+                      <div>
+                        <span className="text-xs font-black tracking-wider text-[#8C6D53] uppercase block">
+                          Radio Meja Belajar • FM Tuner
+                        </span>
+                        <h4 className="text-base font-black text-[#3D2614] tracking-wide mt-0.5">
+                          GELOMBANG SUASANA NUGAS
+                        </h4>
+                      </div>
+                    </div>
+
+                    {/* Radio Status Display (Tuned + Frequency Display) */}
+                    <div className="flex items-center gap-2.5 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
+                        <span className="text-xs font-black text-[#15803D] tracking-wider uppercase">
+                          TUNED
+                        </span>
+                      </div>
+                      <div className="h-4 w-px bg-[#D4C3A3]" />
+                      <span className="text-sm font-black text-[#B45309] tracking-wider tabular-nums">
+                        {currentStation.frequency}
+                      </span>
+                      <span className="px-2 py-0.5 rounded text-xs font-black bg-[#EADBCE] text-[#3D2614] uppercase tracking-wider">
+                        STEREO
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Analog Frequency Scale Bar with Moving Needle */}
+                  <div className="mb-4">
+                    <div
+                      className="relative h-14 bg-[#241711] rounded-xl border-2 border-[#3D2614] px-4 flex items-center justify-between select-none overflow-hidden"
+                      title="Pita frekuensi gelombang radio kampus"
+                    >
+                      {/* Background Frequency Graduations & Numbers */}
+                      <div className="absolute inset-0 flex items-center justify-between px-6 pointer-events-none text-xs font-black text-[#CBB59D] tracking-wider">
+                        <span>88</span>
+                        <span>92</span>
+                        <span>96</span>
+                        <span>100</span>
+                        <span>104</span>
+                        <span>108</span>
+                      </div>
+
+                      {/* Graduation Tick Marks Top */}
+                      <div className="absolute inset-x-0 top-0 h-2 flex justify-between px-4 pointer-events-none opacity-40">
+                        {Array.from({ length: 33 }).map((_, i) => (
+                          <div key={i} className={`w-0.5 bg-[#FAF6EE] ${i % 4 === 0 ? 'h-2' : 'h-1'}`} />
+                        ))}
+                      </div>
+                      {/* Graduation Tick Marks Bottom */}
+                      <div className="absolute inset-x-0 bottom-0 h-2 flex justify-between px-4 pointer-events-none opacity-40">
+                        {Array.from({ length: 33 }).map((_, i) => (
+                          <div key={i} className={`w-0.5 bg-[#FAF6EE] ${i % 4 === 0 ? 'h-2' : 'h-1'}`} />
+                        ))}
+                      </div>
+
+                      {/* Station Frequency Pins on Dial */}
+                      {AMBIENCE_LIST.map((station) => (
+                        <button
+                          key={station.id}
+                          type="button"
+                          onClick={() => {
+                            soundManager.playCue('select');
+                            setAmbiencePreset(station.id);
+                          }}
+                          style={{ left: `${station.needlePercent}%` }}
+                          className="absolute -translate-x-1/2 top-1.5 bottom-1.5 px-2 flex flex-col items-center justify-center z-10 group cursor-pointer"
+                          title={`Saluran ${station.channel}: ${station.title} (${station.frequency})`}
+                        >
+                          <div
+                            className={`w-2.5 h-2.5 rounded-full transition-transform ${
+                              ambiencePreset === station.id
+                                ? 'bg-[#FDE68A] ring-2 ring-[#B45309] scale-125'
+                                : 'bg-[#5C3D24] group-hover:bg-[#FAF6EE]'
+                            }`}
+                          />
+                        </button>
+                      ))}
+
+                      {/* Red Tuning Needle with Spring Motion */}
+                      <motion.div
+                        animate={{ left: `${currentStation.needlePercent}%` }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                        className="absolute top-0 bottom-0 w-1 bg-[#EF4444] z-20 pointer-events-none shadow-sm"
+                      >
+                        <div className="w-3 h-1.5 bg-[#EF4444] rounded-b -translate-x-1" />
+                        <div className="w-3 h-1.5 bg-[#EF4444] rounded-t -translate-x-1 absolute bottom-0" />
+                      </motion.div>
+                    </div>
+                  </div>
+
+                  {/* Active Station Display Card & 4 Chunky Push-Buttons */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+                    {/* Active Station Display Card (7 cols) */}
+                    <div className="md:col-span-7 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-3 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 rounded-xl bg-[#FAF6EE] border border-[#CBB59D] flex items-center justify-center text-[#5C3D24] shrink-0">
+                          <StationIcon size={22} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                              SALURAN {currentStation.channel}
+                            </span>
+                            <span className="text-xs font-black text-[#8C6D53] tabular-nums">
+                              {currentStation.frequency}
+                            </span>
+                          </div>
+                          <h5 className="text-base font-black text-[#3D2614] truncate mt-0.5">
+                            {currentStation.title}
+                          </h5>
+                          <p className="text-sm font-medium text-[#6F5643] truncate">
+                            {currentStation.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Animated Equalizer Wave */}
+                      <div className="flex items-end gap-1 h-5 shrink-0 px-1.5">
+                        <span className="w-1 bg-[#B45309] h-5 rounded-full animate-pulse" />
+                        <span className="w-1 bg-[#B45309] h-3 rounded-full animate-bounce" />
+                        <span className="w-1 bg-[#B45309] h-4 rounded-full animate-pulse" />
+                      </div>
+                    </div>
+
+                    {/* 4 Chunky Radio Push Buttons: 1, 2, 3, 4 (5 cols) */}
+                    <div className="md:col-span-5 grid grid-cols-4 gap-2">
+                      {AMBIENCE_LIST.map((item) => {
+                        const isSelected = ambiencePreset === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              soundManager.playCue('select');
+                              setAmbiencePreset(item.id);
+                            }}
+                            className={`flat-sheen h-15 rounded-xl font-black flex flex-col items-center justify-center transition-all cursor-pointer border-2 ${
+                              isSelected
+                                ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53] shadow-inner translate-y-0.5'
+                                : 'bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#3D2614] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
+                            }`}
+                            title={`Saluran ${item.channel}: ${item.title} (${item.frequency})`}
+                          >
+                            <span className="text-xl font-black leading-none">{item.channel}</span>
+                            <span
+                              className={`text-xs font-black mt-1 leading-none ${
+                                isSelected ? 'text-[#FDE68A]' : 'text-[#8C6D53]'
+                              }`}
+                            >
+                              {item.frequency.split(' ')[0]}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
               </div>
-              <span className="text-[11px] font-bold text-[var(--color-coffee-umber)] block mt-0.5">
-                {isFullscreen
-                  ? 'Layar penuh sedang aktif. Browser chrome dan address bar disembunyikan.'
-                  : 'Aktifkan untuk menyembunyikan bilah peramban dan memaksimalkan ruang meja belajar.'}
-              </span>
-              {!isFullscreenSupported() && (
-                <span className="text-[10px] font-bold text-amber-800 block mt-1 italic">
-                  * Catatan iOS Safari (iPhone): Tambahkan web ke Home Screen ('Add to Home Screen') untuk mode layar penuh tanpa navigasi Safari.
-                </span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={async () => {
-                soundManager.playCue(isFullscreen ? 'toggle-off' : 'toggle-on');
-                await toggleFullscreen();
-              }}
-              className={`px-3.5 py-2 rounded-lg text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center gap-1.5 shrink-0 ml-3 ${
-                isFullscreen
-                  ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
-                  : 'bg-[var(--color-coffee-roast)] text-[#FAF6EE] border-[var(--color-coffee-umber)]'
-              }`}
-            >
-              {isFullscreen ? <Minimize size={14} /> : <Maximize size={14} />}
-              <span>{isFullscreen ? 'Keluar Fullscreen' : 'Masuk Fullscreen'}</span>
-            </button>
+            )}
+
+            {/* TAB 2: TEKS & CERITA VISUAL NOVEL */}
+            {activeTab === 'TEXT' && (
+              <div className="space-y-5">
+                {/* Mode Adegan Cerita Mahasiswa */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] flex items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <BookOpen size={18} className="text-[#8C6D53]" />
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                        Adegan Cerita &amp; Dialog Visual Novel
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[520px]">
+                      {isStoryEnabled
+                        ? 'Aktif: Prolog orientasi, transisi pergantian babak, dan epilog ending karakter akan ditayangkan.'
+                        : 'Dilewati: Lewati seluruh adegan cerita dan langsung fokus ke gameplay meja belajar.'}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
+                      toggleStoryEnabled();
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 ${
+                      isStoryEnabled
+                        ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                        : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
+                    }`}
+                  >
+                    {isStoryEnabled ? 'Cerita Ditayangkan' : 'Cerita Dilewati'}
+                  </button>
+                </div>
+
+                {/* Kecepatan Ketik Dialog (Text Speed) */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
+                        Kecepatan Animasi Ketik Teks Dialog
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643]">
+                        Kecepatan kemunculan huruf pada balon dialog karakter
+                      </span>
+                    </div>
+                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                      {textSpeed}
+                    </span>
+                  </div>
+
+                  {/* 3 Speed Options */}
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {(['Normal', 'Cepat', 'Instan'] as TextSpeed[]).map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => handleTriggerTypingPreview(spd)}
+                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
+                          textSpeed === spd
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                        }`}
+                      >
+                        {spd} {spd === 'Normal' ? '(40ms)' : spd === 'Cepat' ? '(15ms)' : '(Tanpa Jeda)'}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Interactive Animated Preview Box */}
+                  <div className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3] mt-2">
+                    <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
+                      Pratinjau Kecepatan Teks:
+                    </span>
+                    <p
+                      key={typingPreviewKey}
+                      className="text-xs font-bold text-[#3D2614] italic leading-relaxed"
+                    >
+                      "Halo! Semangat kuliah ya, jangan sampai tumpukan tugas di laci bikin kamu panik!"
+                    </p>
+                  </div>
+                </div>
+
+                {/* Kecepatan Auto-Play Dialog */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
+                        Jeda Putar Otomatis (Auto-Play)
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643]">
+                        Durasi jeda sebelum balon dialog cerita berganti ke kalimat berikutnya
+                      </span>
+                    </div>
+                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                      {autoPlaySpeed}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {(['Santai', 'Normal', 'Cepat'] as AutoPlaySpeed[]).map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => {
+                          soundManager.playCue('select');
+                          setAutoPlaySpeed(spd);
+                        }}
+                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
+                          autoPlaySpeed === spd
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                        }`}
+                      >
+                        {spd} {spd === 'Santai' ? '(3 Detik)' : spd === 'Normal' ? '(2 Detik)' : '(1 Detik)'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: TAMPILAN & KONTROL */}
+            {activeTab === 'DISPLAY' && (
+              <div className="space-y-5">
+                {/* Fullscreen Mode Card */}
+                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] flex items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                        Mode Layar Penuh (Fullscreen)
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider border ${
+                          isFullscreen
+                            ? 'bg-[#2D6A4F]/15 text-[#2D6A4F] border-[#2D6A4F]/30'
+                            : 'bg-[#EADBCE] text-[#3D2614] border-[#CBB59D]'
+                        }`}
+                      >
+                        {isFullscreen ? 'Aktif' : 'Nonaktif'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[500px]">
+                      {isFullscreen
+                        ? 'Layar penuh sedang aktif. Bilah alamat peramban disembunyikan untuk pengalaman meja belajar maksimal.'
+                        : 'Aktifkan untuk menyembunyikan bilah browser dan memaksimalkan ruang stage 16:9 permainan.'}
+                    </p>
+                    {!isFullscreenSupported() && (
+                      <span className="text-xs font-bold text-amber-800 block mt-1 italic">
+                        * Catatan iOS Safari: Tambahkan web ke Home Screen ('Add to Home Screen') untuk mode layar penuh.
+                      </span>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      soundManager.playCue(isFullscreen ? 'toggle-off' : 'toggle-on');
+                      await toggleFullscreen();
+                    }}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shadow-xs active:scale-95 flex items-center gap-2 shrink-0 ${
+                      isFullscreen
+                        ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                        : 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                    }`}
+                  >
+                    {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
+                    <span>{isFullscreen ? 'Keluar Fullscreen' : 'Masuk Fullscreen'}</span>
+                  </button>
+                </div>
+
+                {/* Keyboard Shortcuts Reference Guide */}
+                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center gap-2 border-b border-[#D4C3A3]/60 pb-2">
+                    <Keyboard size={18} className="text-[#8C6D53]" />
+                    <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                      Panduan Pintasan Tombol Keyboard (Shortcuts)
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 text-xs">
+                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="font-semibold text-[#6F5643]">Buka/Tutup Laci Tugas:</span>
+                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
+                        Tab
+                      </kbd>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="font-semibold text-[#6F5643]">Cari Ide Lain (Reroll):</span>
+                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
+                        R
+                      </kbd>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="font-semibold text-[#6F5643]">Menu Jeda / Batal:</span>
+                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
+                        Esc
+                      </kbd>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="font-semibold text-[#6F5643]">Lanjut Dialog Cerita:</span>
+                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
+                        Spasi / Klik
+                      </kbd>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Toggles & Reset */}
-          <div className="flex items-center justify-between pt-4 border-t border-[var(--color-coffee-umber)]/20 text-sm font-bold">
-            <div className="flex gap-5">
-              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-coffee-roast)]">
-                <input
-                  type="checkbox"
-                  checked={isMuted}
-                  onChange={() => {
-                    if (isMuted) soundManager.playCue('toggle-on');
-                    else soundManager.playCue('toggle-off');
-                    toggleMute();
-                  }}
-                  className="w-4 h-4 accent-[var(--color-stress)]"
-                />
-                Bisukan Suara (Mute)
-              </label>
-              <label className="flex items-center gap-2.5 cursor-pointer text-[var(--color-coffee-roast)]">
-                <input
-                  type="checkbox"
-                  checked={isFocusDucking}
-                  onChange={() => {
-                    soundManager.playCue(!isFocusDucking ? 'toggle-on' : 'toggle-off');
-                    toggleFocusDucking();
-                  }}
-                  className="w-4 h-4 accent-[var(--color-energy)]"
-                />
-                Focus Ducking
-              </label>
-            </div>
+          {/* Footer Bar: Reset to Defaults & Save Hint */}
+          <div className="flex items-center justify-between pt-3.5 border-t-2 border-[#EADBCE] shrink-0">
             <button
+              type="button"
               onClick={() => {
                 soundManager.playCue('undo');
                 resetToDefaults();
               }}
-              className="text-xs font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="text-xs font-black text-[#8C6D53] hover:text-[#3D2614] flex items-center gap-1.5 cursor-pointer transition-colors p-1"
             >
               <RotateCcw size={15} />
-              <span>Reset Default</span>
+              <span>Kembalikan ke Pengaturan Default</span>
             </button>
+
+            <span className="text-xs font-bold text-[#8C6D53]">
+              * Pengaturan tersimpan otomatis di perangkatmu
+            </span>
           </div>
-        </GlassPanel>
+        </div>
       </motion.div>
     </ModalBackdrop>
   );

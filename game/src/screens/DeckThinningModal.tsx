@@ -78,16 +78,19 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
       if (handIdx !== -1) {
         nextHand.splice(handIdx, 1);
-        nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
-        const rng = createRng(nextRngState);
-        let replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
-        if (replacement.drawn.length === 0 && (nextDraw.length > 0 || nextDiscard.length > 0)) {
-          replacement = drawCards(nextDraw, nextDiscard, 1, rng, undefined);
-        }
-        if (replacement.drawn.length > 0) {
-          nextHand.push(...replacement.drawn);
-          nextDraw = replacement.drawPile;
-          nextDiscard = replacement.discardPile;
+        const isNindyaStudio = s.currentRun.characterId === 'CHR-11' && s.currentRun.isStudioCharrette;
+        if (!isNindyaStudio) {
+          nextRngState = ((s.currentRun.rngState ?? s.currentRun.seed) + 31) >>> 0;
+          const rng = createRng(nextRngState);
+          let replacement = drawCards(nextDraw, nextDiscard, 1, rng, s.currentRun.phase);
+          if (replacement.drawn.length === 0 && (nextDraw.length > 0 || nextDiscard.length > 0)) {
+            replacement = drawCards(nextDraw, nextDiscard, 1, rng, undefined);
+          }
+          if (replacement.drawn.length > 0) {
+            nextHand.push(...replacement.drawn);
+            nextDraw = replacement.drawPile;
+            nextDiscard = replacement.discardPile;
+          }
         }
       }
 
@@ -266,7 +269,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 10 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="w-[1140px] max-w-[95%] h-[820px] max-h-[860px] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col justify-between gap-5"
+              className="w-[1140px] max-w-[95%] rounded-2xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] p-7 shadow-2xl relative flex flex-col gap-6"
             >
               {/* Header Pop-up Detail */}
               <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-3">
@@ -318,8 +321,6 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                     {/* Header Kartu */}
                     <div>
                       <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
-                        <span>{selectedCard.id}</span>
-                        <span>·</span>
                         <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
                           {getCardTier(selectedCard.rarity)}
                         </span>

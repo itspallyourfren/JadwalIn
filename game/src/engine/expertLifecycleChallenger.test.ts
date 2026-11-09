@@ -106,7 +106,7 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
   })
 
   it('stress tests multi-cycle turn advance loop simulating Rasheed AI slot in useGameStore', () => {
-    useGameStore.getState().initRun('CHR-10', 4242)
+    useGameStore.getState().initRun('CHR-10', 999)
     const run = useGameStore.getState().currentRun!
     expect(run.characterId).toBe('CHR-10')
 
@@ -144,6 +144,9 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     initialDrift = curRun.aiDriftRisk ?? 0
     useGameStore.getState().advancePhase()
     curRun = useGameStore.getState().currentRun!
+    expect(curRun.phase).toBe('Malam')
+    expect(curRun.aiDriftRisk).toBeGreaterThanOrEqual(initialDrift + 1)
+    expect(curRun.aiDriftRisk).toBeLessThanOrEqual(initialDrift + 5)
     expect(curRun.phase).toBe('Malam')
     expect(curRun.aiDriftRisk).toBeGreaterThanOrEqual(initialDrift + 1)
     expect(curRun.aiDriftRisk).toBeLessThanOrEqual(initialDrift + 5)
@@ -209,7 +212,7 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     expect(pProgAfter).toBe(pProgBefore)
   })
 
-  it('verifies Sudoku Debug modal halts AI turn and resolveSudokuDebug(true) repairs crash and skips 1 cycle', () => {
+  it('verifies Sudoku Debug modal halts AI turn and resolveSudokuDebug(true) repairs crash and skips 2 phases', () => {
     useGameStore.getState().initRun('CHR-10', 101)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -235,10 +238,11 @@ describe('Challenger M3.2 — 1. Rasheed Autonomous AI Co-Pilot & Degradation', 
     run = useGameStore.getState().currentRun!
     expect(run.isAiCatastrophicCrash).toBe(false)
     expect(run.isSudokuDebugOpen).toBe(false)
-    expect(run.aiDriftRisk).toBe(0)
-    // Sanksi Waktu: Only advances 1 phase (Siang -> Sore), does NOT skip cycle
+    // Drift is reduced by 50-100% of current drift (35 * 0.5 = 17.5)
+    expect(run.aiDriftRisk).toBeLessThanOrEqual(18)
+    // Sanksi Waktu: Advances 2 phases (Siang -> Sore -> Malam)
     expect(run.cycle).toBe(3)
-    expect(run.phase).toBe('Sore')
+    expect(run.phase).toBe('Malam')
     expect(run.modalQueue).not.toContain('SUDOKU_DEBUG')
   })
 })
@@ -259,43 +263,47 @@ describe('Challenger M3.2 — 2. Nindya Studio Charrette & Studio Hangover Lifec
     }
   })
 
-  it('empirically verifies Studio Charrette gameplay effects: Energy cost 0, +40% progress buff, rest blocked', () => {
+  it('empirically verifies Studio Charrette gameplay effects: Immortal Energy 10, Joy 1, Stress 9, +40% progress buff, rest enabled as pass-turn', () => {
     useGameStore.getState().initRun('CHR-11', 505)
     let run = useGameStore.getState().currentRun!
     expect(run.characterId).toBe('CHR-11')
 
     // Inject Studio Charrette mode
-    run = { ...run, isStudioCharrette: true, stats: { ...run.stats, energy: 0, joy: 5, stress: 3 } }
+    run = { ...run, isStudioCharrette: true, stats: { energy: 10, joy: 1, stress: 9 } }
 
-    // 1. Rest is blocked in applyRestToRun
+    // 1. Rest is enabled as pass-turn: maintains immortal clamps (E:10, J:1, S:9) and preserves hand
     const restRes = applyRestToRun(run)
-    expect(restRes.nextRun.stats.energy).toBe(0)
+    expect(restRes.nextRun.stats.energy).toBe(10)
+    expect(restRes.nextRun.stats.joy).toBe(1)
+    expect(restRes.nextRun.stats.stress).toBe(9)
     expect(restRes.tookSleepRest).toBe(false)
     expect(restRes.skipNextPhase).toBe(false)
 
-    // 2. Technique card costs 0 Energy and receives +40% progress
+    // 2. Technique card costs 0 Energy and receives +40% progress while maintaining immortal clamps
     const cardRes = applyTechniqueToRun(run, 'TEK_01', run.activeTasks[0].id)
-    // TEK_01 normally costs 3 Energy. Under Charrette, energy is 0 and not deducted
-    expect(cardRes.nextRun.stats.energy).toBe(0)
-    // Check progress gain buff: TEK_01 base progress is 9 -> 9 * 1.4 = 12.6 ~ 13
+    // TEK_01 normally costs 3 Energy. Under Charrette, energy stays 10, Joy=1, Stress=9
+    expect(cardRes.nextRun.stats.energy).toBe(10)
+    expect(cardRes.nextRun.stats.joy).toBe(1)
+    expect(cardRes.nextRun.stats.stress).toBe(9)
+    // Check progress gain buff: TEK_01 base progress modified by Prestressed Mental Resilience & 1.4x Charrette buff
     const delta = cardRes.nextRun.actionHistory?.[0]?.deltaProgress?.[0]?.delta
-    expect(delta).toBe(13)
+    expect(delta).toBe(11)
   })
 
-  it('empirically verifies Studio Hangover clamps on cycles 5, 9, 13 Pagi (Energy <= 2, Joy penalized by -2)', () => {
+  it('empirically verifies Studio Hangover clamps on cycles 5, 9, 13 across full day (Energy <= 5, Joy <= 5, Stress >= 5)', () => {
     const testCases = [
-      { cycle: 5, phase: 'Pagi' as const, stats: { energy: 8, joy: 5, stress: 3 }, expectedE: 2, expectedJ: 3 },
-      { cycle: 9, phase: 'Pagi' as const, stats: { energy: 6, joy: 2, stress: 4 }, expectedE: 2, expectedJ: 0 },
-      { cycle: 13, phase: 'Pagi' as const, stats: { energy: 1, joy: 4, stress: 2 }, expectedE: 1, expectedJ: 2 },
-      { cycle: 4, phase: 'Pagi' as const, stats: { energy: 8, joy: 5, stress: 3 }, expectedE: 8, expectedJ: 5 }, // not hangover
-      { cycle: 5, phase: 'Siang' as const, stats: { energy: 8, joy: 5, stress: 3 }, expectedE: 8, expectedJ: 5 }, // not Pagi
+      { cycle: 5, phase: 'Pagi' as const, stats: { energy: 8, joy: 6, stress: 3 }, expectedE: 5, expectedJ: 5, expectedS: 5 },
+      { cycle: 5, phase: 'Siang' as const, stats: { energy: 8, joy: 6, stress: 3 }, expectedE: 5, expectedJ: 5, expectedS: 5 },
+      { cycle: 9, phase: 'Sore' as const, stats: { energy: 4, joy: 4, stress: 7 }, expectedE: 4, expectedJ: 4, expectedS: 7 },
+      { cycle: 13, phase: 'Malam' as const, stats: { energy: 10, joy: 9, stress: 2 }, expectedE: 5, expectedJ: 5, expectedS: 5 },
+      { cycle: 4, phase: 'Pagi' as const, stats: { energy: 8, joy: 5, stress: 3 }, expectedE: 8, expectedJ: 5, expectedS: 3 }, // not hangover
     ]
 
     for (const tc of testCases) {
       const clamped = applyStudioHangoverClamps(tc.cycle, tc.phase, tc.stats)
       expect(clamped.energy).toBe(tc.expectedE)
       expect(clamped.joy).toBe(tc.expectedJ)
-      expect(clamped.stress).toBe(tc.stats.stress)
+      expect(clamped.stress).toBe(tc.expectedS)
     }
   })
 
@@ -319,9 +327,9 @@ describe('Challenger M3.2 — 2. Nindya Studio Charrette & Studio Hangover Lifec
     expect(run.phase).toBe('Pagi')
     expect(run.isStudioCharrette).toBe(false)
     expect(run.isStudioHangover).toBe(true)
-    expect(run.stats.energy).toBeLessThanOrEqual(2)
-    // Joy was 5, minus 2 = 3
-    expect(run.stats.joy).toBeLessThanOrEqual(3)
+    expect(run.stats.energy).toBeLessThanOrEqual(5)
+    expect(run.stats.joy).toBeLessThanOrEqual(5)
+    expect(run.stats.stress).toBeGreaterThanOrEqual(5)
   })
 })
 
@@ -529,7 +537,7 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
           phase: 'Pagi',
           aiSlotTaskId: 'TSK-1001',
           aiDriftRisk: 0,
-          activeAiIssues: ['API_ERROR'],
+          isAiCatastrophicCrash: true,
           activeTasks: [childTask, ...s.currentRun.activeTasks.slice(1)],
         },
       }
@@ -538,7 +546,7 @@ describe('Challenger M3.2 — 4. Empirical Turn Advance & Lifecycle Invariants',
     useGameStore.getState().advancePhase()
     const run = useGameStore.getState().currentRun!
     const task = run.activeTasks.find((t) => t.id === 'TSK-1001')!
-    // AI progress must be strictly halted (0 progress gained) due to API_ERROR debuff
+    // AI progress must be strictly halted (0 progress gained) when AI is crashed
     expect(task.progress).toBe(20)
   })
 

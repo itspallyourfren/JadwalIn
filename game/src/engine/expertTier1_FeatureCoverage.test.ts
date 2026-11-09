@@ -292,7 +292,6 @@ describe('Tier 1 — Feature Coverage: CHR-11 Nindya (Arsitektur)', () => {
       { id: 'TSK-1101', isCompleted: true },
       { id: 'TSK-1102', isCompleted: true },
       { id: 'TSK-1103', isCompleted: false },
-      { id: 'TSK-1104', isCompleted: true },
     ]
     expect(checkScaleLockActive(tasksIncomplete)).toBe(true)
 
@@ -300,7 +299,6 @@ describe('Tier 1 — Feature Coverage: CHR-11 Nindya (Arsitektur)', () => {
       { id: 'TSK-1101', isCompleted: true },
       { id: 'TSK-1102', isCompleted: true },
       { id: 'TSK-1103', isCompleted: true },
-      { id: 'TSK-1104', isCompleted: true },
     ]
     expect(checkScaleLockActive(tasksComplete)).toBe(false)
   })

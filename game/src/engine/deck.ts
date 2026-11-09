@@ -82,8 +82,12 @@ export const generateStarterDeck = (
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
+  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId)
   const pool = allCards.filter(
-    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+    (t) =>
+      !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (!isCelynOrMahika || t.id !== 'TEK_06')
   )
 
   const chosen: TechniqueId[] = []
@@ -133,11 +137,13 @@ export const generateDraftOptions = (
   characterId?: string
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
+  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId || '')
   const pool = allCards.filter(
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
       !existingDeck.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (!isCelynOrMahika || t.id !== 'TEK_06')
   )
 
   const selected: TechniqueData[] = []
@@ -186,9 +192,12 @@ export const isCardEligibleForPhase = (cardId: TechniqueId, phase?: Phase): bool
   return card.timeRequirement === 'Bebas' || card.timeRequirement === phase
 }
 
-export const getTechniqueRequiredEnergy = (card: TechniqueData, phase?: Phase): number => {
-  if (card.id === 'TEK_17') return 4
-  if (card.id === 'TEK_33') return phase === 'Pagi' ? 2 : 0
+export const getTechniqueRequiredEnergy = (
+  card: TechniqueData,
+  _phase?: Phase,
+  isFree?: boolean
+): number => {
+  if (isFree) return 0
   return card.energy < 0 ? Math.abs(card.energy) : 0
 }
 
@@ -196,28 +205,33 @@ export const isTechniquePlayable = (
   card: TechniqueData,
   currentEnergy: number,
   phase: Phase,
-  hasActiveFinalProject: boolean = false,
+  _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
-  characterId?: string
+  characterId?: string,
+  isFree?: boolean
 ): boolean => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
+  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
-  const isTaMatch = card.id !== 'TEK_24' || hasActiveFinalProject
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
-  return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch && isTaMatch
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
+  return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch
 }
 
 export const getTechniqueDisabledReason = (
   card: TechniqueData,
   currentEnergy: number,
   phase: Phase,
-  hasActiveFinalProject: boolean = false,
+  _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
-  characterId?: string
+  characterId?: string,
+  isFree?: boolean
 ): string | null => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') {
     return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+  }
+  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) {
+    return 'Ditolak Karakter'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     return 'Terkunci Tutorial'
@@ -225,12 +239,9 @@ export const getTechniqueDisabledReason = (
   if (card.timeRequirement !== 'Bebas' && card.timeRequirement !== phase) {
     return `Wajib Babak ${card.timeRequirement}`
   }
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
   if (currentEnergy < reqEnergy) {
     return `Energi Kurang (${currentEnergy}/${reqEnergy})`
-  }
-  if (card.id === 'TEK_24' && !hasActiveFinalProject) {
-    return 'Khusus Skripsi'
   }
   return null
 }
@@ -259,7 +270,7 @@ export const drawCards = (
     }
     const card = curDraw.shift()
     if (!card) continue
-    if (isCardEligibleForPhase(card, phase)) {
+    if (isCardEligibleForPhase(card, phase) && !drawn.includes(card)) {
       drawn.push(card)
     } else {
       skipped.push(card)
@@ -267,9 +278,14 @@ export const drawCards = (
   }
 
   // Fallback: If not enough phase-matching cards exist in deck/discard to satisfy count,
-  // draw from skipped cards so hand is never starved.
+  // draw from unique skipped cards so hand is never starved and never duplicated.
   while (drawn.length < count && skipped.length > 0) {
-    drawn.push(skipped.shift()!)
+    const fallbackCard = skipped.shift()!
+    if (!drawn.includes(fallbackCard)) {
+      drawn.push(fallbackCard)
+    } else {
+      curDraw.push(fallbackCard)
+    }
   }
 
   // Preserve skipped cards in draw pile for future matching phases
@@ -321,3 +337,85 @@ export const resolveCardPlayed = (
     exhaustPile,
   }
 }
+
+export interface SanitizedPilesResult {
+  deck: TechniqueId[]
+  hand: TechniqueId[]
+  drawPile: TechniqueId[]
+  discardPile: TechniqueId[]
+}
+
+export const sanitizeDeckPiles = (
+  deck: TechniqueId[],
+  hand: TechniqueId[],
+  drawPile: TechniqueId[],
+  discardPile: TechniqueId[],
+  exhaustPile: TechniqueId[] = [],
+  characterId?: string,
+  isCourtActive?: boolean
+): SanitizedPilesResult => {
+  const isRendraCourt = characterId === 'CHR-09' && isCourtActive
+
+  const poolCards = Array.from(new Set([...(deck || []), ...(drawPile || []), ...(discardPile || []), ...(hand || [])]))
+  const cleanDeck = Array.from(new Set(deck && deck.length > 0 ? deck : poolCards))
+
+  const cleanHand: TechniqueId[] = []
+  const handSet = new Set<TechniqueId>()
+  for (const c of hand || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanHand.push(c)
+    } else if (!handSet.has(c)) {
+      handSet.add(c)
+      cleanHand.push(c)
+    }
+  }
+
+  // If hand lost duplicate cards, replenish hand up to previous length with unique cards from pool
+  if (cleanHand.length < (hand || []).length && poolCards.length > 0) {
+    const held = new Set([...cleanHand, ...exhaustPile])
+    for (const c of poolCards) {
+      if (cleanHand.length >= (hand || []).length) break
+      if (!held.has(c)) {
+        cleanHand.push(c)
+        held.add(c)
+      }
+    }
+  }
+
+  const alreadyInPlay = new Set([...cleanHand, ...exhaustPile])
+  const cleanDraw: TechniqueId[] = []
+  for (const c of drawPile || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanDraw.push(c)
+    } else if (!alreadyInPlay.has(c)) {
+      cleanDraw.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  const cleanDiscard: TechniqueId[] = []
+  for (const c of discardPile || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanDiscard.push(c)
+    } else if (!alreadyInPlay.has(c)) {
+      cleanDiscard.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  // Restore any missing cards from cleanDeck to cleanDraw
+  for (const c of cleanDeck) {
+    if (!alreadyInPlay.has(c)) {
+      cleanDraw.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  return {
+    deck: cleanDeck,
+    hand: cleanHand,
+    drawPile: cleanDraw,
+    discardPile: cleanDiscard,
+  }
+}
+

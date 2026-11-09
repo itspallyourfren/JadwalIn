@@ -13,6 +13,7 @@ import {
   isTechniquePlayable,
   rerollHand,
   resolveCardPlayed,
+  sanitizeDeckPiles,
   shufflePile,
   CHARACTER_EXCLUSIVE_TECHNIQUE_IDS,
 } from './deck'
@@ -39,6 +40,20 @@ describe('deck engine', () => {
     expect(deck).toContain('TEK_23')
     const unique = new Set(deck)
     expect(unique.size).toBe(8)
+  })
+
+  it('generateStarterDeck and generateDraftOptions strictly exclude TEK_06 for Celyn and Mahika', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const celynDeck = generateStarterDeck('CHR-03', createRng(seed))
+      const mahikaDeck = generateStarterDeck('CHR-08', createRng(seed))
+      expect(celynDeck).not.toContain('TEK_06')
+      expect(mahikaDeck).not.toContain('TEK_06')
+
+      const celynDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-03')
+      const mahikaDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-08')
+      expect(celynDraft.map((c) => c.id)).not.toContain('TEK_06')
+      expect(mahikaDraft.map((c) => c.id)).not.toContain('TEK_06')
+    }
   })
 
   it('generateStarterDeck generates varied decks with different seeds', () => {
@@ -179,14 +194,29 @@ describe('deck engine', () => {
     expect(isTechniquePlayable(tek07, 3, 'Malam')).toBe(true)
     expect(isTechniquePlayable(tek07, 3, 'Siang')).toBe(false)
 
-    // TEK_24: Sprint Skripsi (requires active TA)
-    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'Sprint', timeRequirement: 'Bebas' as const, energy: -4, rarity: 'Sangat Rendah' as const, understanding: 10, progress: 25, joy: -2, stress: 3, specialEffect: '', description: '' }
-    expect(isTechniquePlayable(tek24, 4, 'Sore', false)).toBe(false)
-    expect(isTechniquePlayable(tek24, 4, 'Sore', true)).toBe(true)
+    // TEK_24: SKS (playable in any phase, rejected for Celyn and Mahika)
+    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'SKS', timeRequirement: 'Bebas' as const, energy: -9, rarity: 'Sangat Rendah' as const, understanding: 0, progress: 39, joy: -6, stress: 6, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-01')).toBe(true)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-03')).toBe(false)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-08')).toBe(false)
 
     // allowedCardId (Tutorial constraint)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_01')).toBe(true)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_02')).toBe(false)
+
+    // TEK_33: Biological Prime Time costs 0 energy in all phases
+    const tek33 = { id: 'TEK_33' as TechniqueId, name: 'BPT', timeRequirement: 'Bebas' as const, energy: 0, rarity: 'Rendah' as const, understanding: 0, progress: 0, joy: 0, stress: 0, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek33, 0, 'Pagi')).toBe(true)
+
+    // TEK_32: Rubber Duck free when isFree is true
+    const tek32 = { id: 'TEK_32' as TechniqueId, name: 'Rubber Duck', timeRequirement: 'Bebas' as const, energy: -4, rarity: 'Rendah' as const, understanding: 8, progress: 8, joy: 1, stress: 0, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek32, 0, 'Siang', false, null, undefined, true)).toBe(true)
+    expect(isTechniquePlayable(tek32, 0, 'Siang', false, null, undefined, false)).toBe(false)
+
+    // TEK_31: 5-Second Rule free when isFree is true (< 25% target progress)
+    const tek31 = { id: 'TEK_31' as TechniqueId, name: '5-Second Rule', timeRequirement: 'Bebas' as const, energy: -3, rarity: 'Sedang' as const, understanding: 1, progress: 10, joy: -2, stress: 3, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek31, 0, 'Pagi', false, null, undefined, true)).toBe(true)
+    expect(isTechniquePlayable(tek31, 0, 'Pagi', false, null, undefined, false)).toBe(false)
   })
 
   it('maps sheet spawn rarity into player-friendly card tiers (Biasa, Langka, Epik, Paripurna)', () => {
@@ -245,5 +275,49 @@ describe('deck engine', () => {
     const resSmall = canThinTechnique('TEK_01', smallDeck)
     expect(resSmall.canThin).toBe(false)
     expect(resSmall.reason).toContain('Catatan minimal memiliki 3 kartu')
+  })
+
+  it('drawCards never produces duplicate cards in hand even if drawPile has duplicates', () => {
+    // Simulated bug condition: drawPile contains duplicate TEK_12
+    const corruptedDrawPile: TechniqueId[] = ['TEK_12', 'TEK_12', 'TEK_01', 'TEK_03']
+    const res = drawCards(corruptedDrawPile, [], 3, rng, 'Pagi')
+    expect(res.drawn.length).toBe(3)
+    const uniqueDrawn = new Set(res.drawn)
+    expect(uniqueDrawn.size).toBe(3)
+    // The second TEK_12 must not be in drawn
+    expect(res.drawn.filter((c) => c === 'TEK_12').length).toBe(1)
+  })
+
+  it('sanitizeDeckPiles cleanses duplicate cards and reconciles missing cards into drawPile', () => {
+    const corruptedDeck: TechniqueId[] = ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_05', 'TEK_06', 'TEK_12', 'TEK_12']
+    const corruptedHand: TechniqueId[] = ['TEK_01', 'TEK_12', 'TEK_12']
+    const corruptedDraw: TechniqueId[] = ['TEK_12', 'TEK_02', 'TEK_03']
+    const corruptedDiscard: TechniqueId[] = ['TEK_12', 'TEK_04', 'TEK_05']
+
+    const sanitized = sanitizeDeckPiles(
+      corruptedDeck,
+      corruptedHand,
+      corruptedDraw,
+      corruptedDiscard,
+      [],
+      'CHR-11',
+      false
+    )
+
+    // 1. Deck must be strictly unique
+    expect(sanitized.deck.length).toBe(7)
+    expect(new Set(sanitized.deck).size).toBe(7)
+
+    // 2. Hand must be strictly unique and replenished to length 3
+    expect(sanitized.hand.length).toBe(3)
+    expect(new Set(sanitized.hand).size).toBe(3)
+    expect(sanitized.hand.filter((c) => c === 'TEK_12').length).toBe(1)
+
+    // 3. Total cards across hand + draw + discard must equal deck size exactly (7)
+    const totalInGame = [...sanitized.hand, ...sanitized.drawPile, ...sanitized.discardPile]
+    expect(totalInGame.length).toBe(7)
+    expect(new Set(totalInGame).size).toBe(7)
+    expect(sanitized.drawPile).not.toContain('TEK_12')
+    expect(sanitized.discardPile).not.toContain('TEK_12')
   })
 })

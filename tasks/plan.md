@@ -245,6 +245,21 @@ flowchart TD
 - Seluruh test suite engine Vitest lulus 100%.
 - Save/load ironman terverifikasi mulus saat reload browser.
 
+---
+
+## [Fase 25: Revisi Final Karakter Rasheed (CHR-10) & Nindya (CHR-11)]
+
+### Tujuan & Ruang Lingkup
+1. **Nindya (`CHR-11`)**: Studio Charrette Immortal (Energi abadi, Joy=1, Stres=9, 5 kartu unik ditarik di Pagi hari, 0 draw di babak berikutnya, reroll mati, istirahat diizinkan) & Studio Hangover 1 cycle penuh di siklus 5, 9, 13 (plafon energi 5, plafon joy 5, lantai stres 5).
+2. **Rasheed (`CHR-10`)**: Eliminasi bug variasi & penundaan perbaikan, ganti Sudoku menjadi 4x4 (angka 1-4, 4-6 blanks acak), auto skip 2 babak dengan auto bolos jika ada kuliah terjadwal, reduksi drift 50%-100%, serta tambahan beban mental (+1 per 25% drift saat AI tidak error).
+
+### Urutan Implementasi (Dependency Order)
+1. **Engine & Data**: Sudoku 4x4 generator/validator, drift reduction & burden formula, Nindya studio/hangover stat clamps.
+2. **Store & State Machine**: Single draw 5 kartu di Pagi studio Nindya, zero draw intra-day, istirahat aman; Rasheed AI break trigger modal langsung (no close), 2-babak skip dengan pengecekan jadwal kuliah.
+3. **UI Components**: `SudokuDebugModal.tsx` diubah ke 4x4 (keypad 1-4, no close button), tombol istirahat diaktifkan di studio pada `GameplayScreen.tsx`, indikator status drift & studio.
+4. **Testing**: Test suite komprehensif Vitest `revisiFinalRasheedNindya.test.ts` & build pass.
+
+
 
 
 

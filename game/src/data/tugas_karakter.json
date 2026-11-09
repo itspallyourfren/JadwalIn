@@ -3525,7 +3525,7 @@
     "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 115,
-    "targetProgress": 360,
+    "targetProgress": 170,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,
@@ -3546,7 +3546,7 @@
     "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 126,
-    "targetProgress": 420,
+    "targetProgress": 200,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,
@@ -3567,7 +3567,7 @@
     "name": "Skripsi: Deep Reinforcement Learning Robotika",
     "scale": "Tugas Akhir",
     "targetUnderstanding": 138,
-    "targetProgress": 520,
+    "targetProgress": 250,
     "cycleRangeText": "Cycle 5 - 8",
     "spawnRange": {
       "minCycle": 5,

@@ -259,7 +259,7 @@ export const drawCards = (
     }
     const card = curDraw.shift()
     if (!card) continue
-    if (isCardEligibleForPhase(card, phase)) {
+    if (isCardEligibleForPhase(card, phase) && !drawn.includes(card)) {
       drawn.push(card)
     } else {
       skipped.push(card)
@@ -267,9 +267,14 @@ export const drawCards = (
   }
 
   // Fallback: If not enough phase-matching cards exist in deck/discard to satisfy count,
-  // draw from skipped cards so hand is never starved.
+  // draw from unique skipped cards so hand is never starved and never duplicated.
   while (drawn.length < count && skipped.length > 0) {
-    drawn.push(skipped.shift()!)
+    const fallbackCard = skipped.shift()!
+    if (!drawn.includes(fallbackCard)) {
+      drawn.push(fallbackCard)
+    } else {
+      curDraw.push(fallbackCard)
+    }
   }
 
   // Preserve skipped cards in draw pile for future matching phases

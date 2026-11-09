@@ -46,11 +46,12 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     const cardId = selectedCardId;
     useGameStore.setState((s) => {
       if (!s.currentRun) return s;
+      const isAlreadyInDeck = s.currentRun.deck.includes(cardId);
       return {
         currentRun: {
           ...s.currentRun,
-          deck: [...s.currentRun.deck, cardId],
-          drawPile: [...s.currentRun.drawPile, cardId],
+          deck: isAlreadyInDeck ? s.currentRun.deck : [...s.currentRun.deck, cardId],
+          drawPile: isAlreadyInDeck ? s.currentRun.drawPile : [...s.currentRun.drawPile, cardId],
           lastDraftCycle: s.currentRun.cycle,
           decisionStartedAt: Date.now(),
         },

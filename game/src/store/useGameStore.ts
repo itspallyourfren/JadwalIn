@@ -129,10 +129,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             shuffled[j] = temp
           }
           const studioHand = shuffled.slice(0, 5)
+          const studioDrawPile = shuffled.slice(5)
           set({
             currentRun: {
               ...run,
               hand: studioHand,
+              drawPile: studioDrawPile,
+              discardPile: [],
               rerollsLeft: 0,
               stats: applyNindyaStudioClamps(run.stats),
             },

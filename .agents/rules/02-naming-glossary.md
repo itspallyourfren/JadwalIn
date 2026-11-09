@@ -138,7 +138,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 | PG-11 | `EndingScreen.tsx` |
 
 Komponen UI & Modal Mekanik (`src/components/`):
-`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · `ArchiveRunDetailModal` · `GameplayTopBar` · `GameplayBottomControls` · `PinnedTasksDocket` · `CardFan` · `CardInspectorPanel` · `GameplayModals` · `RestOutcomeModal` · `TutorialGuide` · `StoryDialoguePlayer` · `PiaReagentModal` · `CourtModal` · `SudokuDebugModal` · `LecturerAssistanceModal` · `CriticalConditionNoticeModal` · tipe `GlassShape`
+`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · `ArchiveRunDetailModal` · `CampusBulletinModal` · `GameplayTopBar` · `GameplayBottomControls` · `PinnedTasksDocket` · `CardFan` · `CardInspectorPanel` · `GameplayModals` · `RestOutcomeModal` · `TutorialGuide` · `StoryDialoguePlayer` · `PiaReagentModal` · `CourtModal` · `SudokuDebugModal` · `LecturerAssistanceModal` · `CriticalConditionNoticeModal` · tipe `GlassShape`
 
 Konvensi: komponen `PascalCase.tsx`; engine `camelCase.ts`; store `useXxxStore.ts`; boolean diawali `is`/`has`/`can`; handler `onXxx` (props) / `handleXxx` (lokal).
 

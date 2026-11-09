@@ -14,7 +14,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { CampusBulletinButton, CampusBulletinModal, TeaserVideoModal } from '../components/TeaserVideoWidget';
+import { CampusBulletinButton, CampusBulletinModal } from '../components/TeaserVideoWidget';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
@@ -257,7 +257,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
-  const [showTeaserModal, setShowTeaserModal] = useState(false);
   const [showBulletinModal, setShowBulletinModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
 
@@ -776,11 +775,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         }}
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
-      <TeaserVideoModal isOpen={showTeaserModal} onClose={() => setShowTeaserModal(false)} />
       <CampusBulletinModal
         isOpen={showBulletinModal}
         onClose={() => setShowBulletinModal(false)}
-        onOpenTeaserVideo={() => setShowTeaserModal(true)}
       />
 
       {/* Modal Konfirmasi Reset Semester */}

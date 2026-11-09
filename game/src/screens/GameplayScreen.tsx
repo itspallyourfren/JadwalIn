@@ -19,7 +19,7 @@ import type { TabType } from '../components/DeckViewerModal';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getTaskEffectiveRemainingBabak } from '../engine/formula';
-import { isTechniquePlayable } from '../engine/deck';
+import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
@@ -119,6 +119,36 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }, tension.heartbeatIntervalMs);
     return () => clearInterval(interval);
   }, [tension.tensionIndex, tension.heartbeatIntervalMs, isPauseOpen, run]);
+
+  // Auto-heal duplicate cards in hand or deck desync (instant fix for active runs)
+  useEffect(() => {
+    if (!run || run.characterId === 'CHR-09') return;
+    const isHandDuplicated = new Set(run.hand).size < run.hand.length;
+    const isDeckDuplicated = new Set(run.deck).size < run.deck.length;
+    if (isHandDuplicated || isDeckDuplicated) {
+      const sanitized = sanitizeDeckPiles(
+        run.deck,
+        run.hand,
+        run.drawPile,
+        run.discardPile,
+        run.exhaustPile,
+        run.characterId,
+        false
+      );
+      useGameStore.setState((s) => {
+        if (!s.currentRun) return s;
+        return {
+          currentRun: {
+            ...s.currentRun,
+            deck: sanitized.deck,
+            hand: sanitized.hand,
+            drawPile: sanitized.drawPile,
+            discardPile: sanitized.discardPile,
+          },
+        };
+      });
+    }
+  }, [run?.hand, run?.deck, run?.characterId]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

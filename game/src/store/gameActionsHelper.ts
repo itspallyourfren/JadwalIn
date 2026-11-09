@@ -1,5 +1,8 @@
 import { ABSENCE_TOLERANCE } from '../data/constants'
-import type { ActionLogEntry, ActiveRunState, CampusEventChoice, TaskId, TaskRunState } from '../data/types'
+import type {
+  ActionLogEntry, ActiveRunState, CampusEventChoice, CharacterId,
+  RunCommitmentPlan, RunSummary, TaskId, TaskRunState, TrainingRunBackup,
+} from '../data/types'
 import { calcSemesterRemainingBabak, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { isNindyaScaleLocked, calcRasheedSplashProgress } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
@@ -646,3 +649,79 @@ export const applyCampusEventChoice = (
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
   }
 }
+
+export const applyLockGroupCharacter = (
+  locks: Record<string, CharacterId> | undefined,
+  groupCode: string,
+  characterId: CharacterId
+): Record<string, CharacterId> => {
+  const cleanCode = groupCode.trim().padStart(2, '0')
+  return {
+    ...(locks ?? {}),
+    [cleanCode]: characterId,
+  }
+}
+
+export const applyUnlockGroupCharacter = (
+  locks: Record<string, CharacterId> | undefined,
+  trainingArchive: Record<string, TrainingRunBackup> | undefined,
+  groupCode: string
+): { groupCharacterLocks: Record<string, CharacterId>; trainingArchive: Record<string, TrainingRunBackup> } => {
+  const cleanCode = groupCode.trim().padStart(2, '0')
+  const rawCode = groupCode.trim()
+  const nextLocks = { ...(locks ?? {}) }
+  delete nextLocks[cleanCode]
+  delete nextLocks[rawCode]
+  const nextArchive = { ...(trainingArchive ?? {}) }
+  delete nextArchive[cleanCode]
+  delete nextArchive[rawCode]
+  return {
+    groupCharacterLocks: nextLocks,
+    trainingArchive: nextArchive,
+  }
+}
+
+export const applySaveRunCommitmentPlan = (
+  trainingArchive: Record<string, TrainingRunBackup> | undefined,
+  completedRuns: RunSummary[],
+  groupCode: string,
+  plan: RunCommitmentPlan
+): { trainingArchive: Record<string, TrainingRunBackup>; completedRuns: RunSummary[] } => {
+  const cleanGroup = groupCode.trim().toUpperCase() || '01'
+  const existingBackup = trainingArchive?.[cleanGroup]
+  const nextTrainingArchive = { ...(trainingArchive ?? {}) }
+
+  if (existingBackup) {
+    nextTrainingArchive[cleanGroup] = { ...existingBackup, groupCode: cleanGroup, plan }
+  } else {
+    const latest = completedRuns[0]
+    if (latest?.maps15) {
+      nextTrainingArchive[cleanGroup] = {
+        groupCode: cleanGroup,
+        characterId: latest.characterId,
+        endingId: latest.endingId,
+        finalGpa: latest.finalGpa,
+        finalScore: latest.finalScore,
+        finalStress: latest.finalStress ?? 5,
+        completedTasksCount: latest.completedTasksCount,
+        initiationScore: latest.maps15.initiation.score,
+        timeScore: latest.maps15.timeManagement.score,
+        focusScore: latest.maps15.focusPersistence.score,
+        overallScore: latest.maps15.overallSelfRegulation,
+        archetypeShortCode: latest.maps15.archetype.shortCode,
+        indicators: latest.maps15.indicators,
+        plan,
+      }
+    }
+  }
+
+  const nextCompletedRuns = completedRuns.map((r, idx) =>
+    idx === 0 ? { ...r, commitmentPlan: plan } : r
+  )
+
+  return {
+    trainingArchive: nextTrainingArchive,
+    completedRuns: nextCompletedRuns,
+  }
+}
+

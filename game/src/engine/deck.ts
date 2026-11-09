@@ -326,3 +326,85 @@ export const resolveCardPlayed = (
     exhaustPile,
   }
 }
+
+export interface SanitizedPilesResult {
+  deck: TechniqueId[]
+  hand: TechniqueId[]
+  drawPile: TechniqueId[]
+  discardPile: TechniqueId[]
+}
+
+export const sanitizeDeckPiles = (
+  deck: TechniqueId[],
+  hand: TechniqueId[],
+  drawPile: TechniqueId[],
+  discardPile: TechniqueId[],
+  exhaustPile: TechniqueId[] = [],
+  characterId?: string,
+  isCourtActive?: boolean
+): SanitizedPilesResult => {
+  const isRendraCourt = characterId === 'CHR-09' && isCourtActive
+
+  const poolCards = Array.from(new Set([...(deck || []), ...(drawPile || []), ...(discardPile || []), ...(hand || [])]))
+  const cleanDeck = Array.from(new Set(deck && deck.length > 0 ? deck : poolCards))
+
+  const cleanHand: TechniqueId[] = []
+  const handSet = new Set<TechniqueId>()
+  for (const c of hand || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanHand.push(c)
+    } else if (!handSet.has(c)) {
+      handSet.add(c)
+      cleanHand.push(c)
+    }
+  }
+
+  // If hand lost duplicate cards, replenish hand up to previous length with unique cards from pool
+  if (cleanHand.length < (hand || []).length && poolCards.length > 0) {
+    const held = new Set([...cleanHand, ...exhaustPile])
+    for (const c of poolCards) {
+      if (cleanHand.length >= (hand || []).length) break
+      if (!held.has(c)) {
+        cleanHand.push(c)
+        held.add(c)
+      }
+    }
+  }
+
+  const alreadyInPlay = new Set([...cleanHand, ...exhaustPile])
+  const cleanDraw: TechniqueId[] = []
+  for (const c of drawPile || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanDraw.push(c)
+    } else if (!alreadyInPlay.has(c)) {
+      cleanDraw.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  const cleanDiscard: TechniqueId[] = []
+  for (const c of discardPile || []) {
+    if (isRendraCourt && c === 'TEK_38') {
+      cleanDiscard.push(c)
+    } else if (!alreadyInPlay.has(c)) {
+      cleanDiscard.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  // Restore any missing cards from cleanDeck to cleanDraw
+  for (const c of cleanDeck) {
+    if (!alreadyInPlay.has(c)) {
+      cleanDraw.push(c)
+      alreadyInPlay.add(c)
+    }
+  }
+
+  return {
+    deck: cleanDeck,
+    hand: cleanHand,
+    drawPile: cleanDraw,
+    discardPile: cleanDiscard,
+  }
+}
+

@@ -6,7 +6,7 @@ import type {
   ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
   Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
-import { drawHand, rerollHand } from '../engine/deck'
+import { drawHand, rerollHand, sanitizeDeckPiles } from '../engine/deck'
 import { calcSemesterRemainingBabak, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect, applyNindyaStudioClamps } from '../engine/expertMechanics'
 import { getTechniqueData } from '../engine/technique'
@@ -15,7 +15,8 @@ import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engi
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 import {
   applyAcceptArrivalTask, applyCampusEventChoice, applyDropTask, applyLectureAttendance,
-  applyPinTask, applySelectTask, applySubmitClutch, applySwapPinnedSlot, applyTurnInTask,
+  applyLockGroupCharacter, applyPinTask, applySaveRunCommitmentPlan, applySelectTask,
+  applySubmitClutch, applySwapPinnedSlot, applyTurnInTask, applyUnlockGroupCharacter,
   applyUnpinTask, checkForcedLectureSkip, sanitizePinsAndSelected,
 } from './gameActionsHelper'
 import { createInitialRunState } from './gameInit'
@@ -147,17 +148,27 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
         const isRendra = run.characterId === 'CHR-09'
-        const isCourtActive = isRendra && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))
+        const isCourtActive = Boolean(isRendra && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)))
+
+        const sanitized = sanitizeDeckPiles(
+          run.deck,
+          run.hand,
+          run.drawPile,
+          run.discardPile,
+          run.exhaustPile,
+          run.characterId,
+          isCourtActive
+        )
 
         const handToDiscard = isCourtActive
           ? []
-          : run.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+          : sanitized.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
 
         let cleanDiscard = [
-          ...run.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
+          ...sanitized.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
           ...handToDiscard,
         ]
-        let cleanDrawPile = run.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
+        let cleanDrawPile = sanitized.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
 
         if (isRendra) {
           let devilSeen = false
@@ -180,8 +191,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
 
         const currentTotal = cleanDrawPile.length + cleanDiscard.length
-        if (currentTotal < handSize && run.deck && run.deck.length > 0) {
-          const allDeck = [...run.deck]
+        if (currentTotal < handSize && sanitized.deck && sanitized.deck.length > 0) {
+          const allDeck = [...sanitized.deck]
           const currentDeck = [...cleanDrawPile, ...cleanDiscard]
           for (const c of allDeck) {
             const countInCurrent = currentDeck.filter((x) => x === c).length
@@ -459,16 +470,26 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
 
-        // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
-        const hadBhumiAdapt = run.characterId === 'CHR-07' && run.hand.includes('TEK_36')
+        const sanitized = sanitizeDeckPiles(
+          run.deck,
+          run.hand,
+          run.drawPile,
+          run.discardPile,
+          run.exhaustPile,
+          run.characterId,
+          false
+        )
 
-        const cleanHand = run.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        const cleanDraw = run.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        let cleanDiscard = run.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
+        const hadBhumiAdapt = run.characterId === 'CHR-07' && sanitized.hand.includes('TEK_36')
+
+        const cleanHand = sanitized.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDraw = sanitized.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        let cleanDiscard = sanitized.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
 
         const currentRerollTotal = cleanDraw.length + cleanDiscard.length + cleanHand.length
-        if (currentRerollTotal < handSize && run.deck && run.deck.length > 0) {
-          const allDeck = [...run.deck]
+        if (currentRerollTotal < handSize && sanitized.deck && sanitized.deck.length > 0) {
+          const allDeck = [...sanitized.deck]
           const currentDeck = [...cleanDraw, ...cleanDiscard, ...cleanHand]
           for (const c of allDeck) {
             const countInCurrent = currentDeck.filter((x) => x === c).length
@@ -851,60 +872,16 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       setActiveTrainingSession: (session) =>
         set({ activeTrainingSession: session, trainingSessionState: { isActive: Boolean(session) } }),
 
-      lockGroupCharacter: (groupCode, characterId) => {
-        const cleanCode = groupCode.trim().padStart(2, '0')
-        set((s) => ({
-          groupCharacterLocks: {
-            ...(s.groupCharacterLocks ?? {}),
-            [cleanCode]: characterId,
-          },
-        }))
-      },
+      lockGroupCharacter: (groupCode, characterId) =>
+        set((s) => ({ groupCharacterLocks: applyLockGroupCharacter(s.groupCharacterLocks, groupCode, characterId) })),
 
-      unlockGroupCharacterByFacilitator: (groupCode) => {
-        const cleanCode = groupCode.trim().padStart(2, '0')
-        const rawCode = groupCode.trim()
-        set((s) => {
-          const nextLocks = { ...(s.groupCharacterLocks ?? {}) }
-          delete nextLocks[cleanCode]
-          delete nextLocks[rawCode]
-          const nextArchive = { ...(s.trainingArchive ?? {}) }
-          delete nextArchive[cleanCode]
-          delete nextArchive[rawCode]
-          return {
-            groupCharacterLocks: nextLocks,
-            trainingArchive: nextArchive,
-          }
-        })
-      },
+      unlockGroupCharacterByFacilitator: (groupCode) =>
+        set((s) => applyUnlockGroupCharacter(s.groupCharacterLocks, s.trainingArchive, groupCode)),
 
       saveRunCommitmentPlan: (groupCode, plan) => {
         const stateTree = get()
-        const cleanGroup = groupCode.trim().toUpperCase() || '01'
-        const existingBackup = stateTree.trainingArchive?.[cleanGroup]
-        const nextTrainingArchive = { ...(stateTree.trainingArchive ?? {}) }
-        if (existingBackup) {
-          nextTrainingArchive[cleanGroup] = { ...existingBackup, groupCode: cleanGroup, plan }
-        } else {
-          const latest = stateTree.archive.completedRuns[0]
-          if (latest?.maps15) {
-            nextTrainingArchive[cleanGroup] = {
-              groupCode: cleanGroup, characterId: latest.characterId, endingId: latest.endingId,
-              finalGpa: latest.finalGpa, finalScore: latest.finalScore, finalStress: latest.finalStress ?? 5,
-              completedTasksCount: latest.completedTasksCount, initiationScore: latest.maps15.initiation.score,
-              timeScore: latest.maps15.timeManagement.score, focusScore: latest.maps15.focusPersistence.score,
-              overallScore: latest.maps15.overallSelfRegulation, archetypeShortCode: latest.maps15.archetype.shortCode,
-              indicators: latest.maps15.indicators, plan,
-            }
-          }
-        }
-        const nextCompletedRuns = stateTree.archive.completedRuns.map((r, idx) =>
-          idx === 0 ? { ...r, commitmentPlan: plan } : r
-        )
-        set({
-          trainingArchive: nextTrainingArchive,
-          archive: { ...stateTree.archive, completedRuns: nextCompletedRuns },
-        })
+        const res = applySaveRunCommitmentPlan(stateTree.trainingArchive, stateTree.archive.completedRuns, groupCode, plan)
+        set({ trainingArchive: res.trainingArchive, archive: { ...stateTree.archive, completedRuns: res.completedRuns } })
       },
 
       restoreRun1Backup: (backup) => {
@@ -968,12 +945,26 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       version: 2,
       migrate: (persistedState: unknown) => {
         const s = (persistedState as Partial<GameStoreState>) ?? {}
+        let cur = s.currentRun ?? null
+        if (cur && cur.characterId !== 'CHR-09') {
+          const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
+          cur = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+        }
         return {
-          currentRun: s.currentRun ?? null,
+          currentRun: cur,
           archive: s.archive ?? { unlockedEndings: [], completedRuns: [] },
           trainingArchive: s.trainingArchive ?? {},
           groupCharacterLocks: s.groupCharacterLocks ?? {},
           activeTrainingSession: s.activeTrainingSession ?? null,
+        }
+      },
+      onRehydrateStorage: () => (state) => {
+        if (state?.currentRun && state.currentRun.characterId !== 'CHR-09') {
+          const cur = state.currentRun
+          if (new Set(cur.hand).size < cur.hand.length || new Set(cur.deck).size < cur.deck.length) {
+            const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
+            state.currentRun = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+          }
         }
       },
       partialize: (state) => ({

@@ -13,6 +13,7 @@ import {
   isTechniquePlayable,
   rerollHand,
   resolveCardPlayed,
+  sanitizeDeckPiles,
   shufflePile,
   CHARACTER_EXCLUSIVE_TECHNIQUE_IDS,
 } from './deck'
@@ -245,5 +246,49 @@ describe('deck engine', () => {
     const resSmall = canThinTechnique('TEK_01', smallDeck)
     expect(resSmall.canThin).toBe(false)
     expect(resSmall.reason).toContain('Catatan minimal memiliki 3 kartu')
+  })
+
+  it('drawCards never produces duplicate cards in hand even if drawPile has duplicates', () => {
+    // Simulated bug condition: drawPile contains duplicate TEK_12
+    const corruptedDrawPile: TechniqueId[] = ['TEK_12', 'TEK_12', 'TEK_01', 'TEK_03']
+    const res = drawCards(corruptedDrawPile, [], 3, rng, 'Pagi')
+    expect(res.drawn.length).toBe(3)
+    const uniqueDrawn = new Set(res.drawn)
+    expect(uniqueDrawn.size).toBe(3)
+    // The second TEK_12 must not be in drawn
+    expect(res.drawn.filter((c) => c === 'TEK_12').length).toBe(1)
+  })
+
+  it('sanitizeDeckPiles cleanses duplicate cards and reconciles missing cards into drawPile', () => {
+    const corruptedDeck: TechniqueId[] = ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_05', 'TEK_06', 'TEK_12', 'TEK_12']
+    const corruptedHand: TechniqueId[] = ['TEK_01', 'TEK_12', 'TEK_12']
+    const corruptedDraw: TechniqueId[] = ['TEK_12', 'TEK_02', 'TEK_03']
+    const corruptedDiscard: TechniqueId[] = ['TEK_12', 'TEK_04', 'TEK_05']
+
+    const sanitized = sanitizeDeckPiles(
+      corruptedDeck,
+      corruptedHand,
+      corruptedDraw,
+      corruptedDiscard,
+      [],
+      'CHR-11',
+      false
+    )
+
+    // 1. Deck must be strictly unique
+    expect(sanitized.deck.length).toBe(7)
+    expect(new Set(sanitized.deck).size).toBe(7)
+
+    // 2. Hand must be strictly unique and replenished to length 3
+    expect(sanitized.hand.length).toBe(3)
+    expect(new Set(sanitized.hand).size).toBe(3)
+    expect(sanitized.hand.filter((c) => c === 'TEK_12').length).toBe(1)
+
+    // 3. Total cards across hand + draw + discard must equal deck size exactly (7)
+    const totalInGame = [...sanitized.hand, ...sanitized.drawPile, ...sanitized.discardPile]
+    expect(totalInGame.length).toBe(7)
+    expect(new Set(totalInGame).size).toBe(7)
+    expect(sanitized.drawPile).not.toContain('TEK_12')
+    expect(sanitized.discardPile).not.toContain('TEK_12')
   })
 })

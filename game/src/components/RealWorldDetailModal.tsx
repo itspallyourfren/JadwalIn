@@ -63,9 +63,6 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[var(--color-peanut-tan)]/40 text-[var(--color-coffee-roast)] border border-[var(--color-coffee-umber)]/25">
-                    {technique.id}
-                  </span>
                   <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
                     {technique.category}
                   </span>
@@ -123,11 +120,6 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                   alt={technique.name}
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-2 bg-[var(--color-coffee-roast)]/90 text-center">
-                  <span className="text-sm font-black text-white tracking-wide">
-                    Teknik #{technique.id}
-                  </span>
-                </div>
               </div>
 
               {/* Creator & Literature Box */}

@@ -363,8 +363,23 @@ export type RunSummary = {
   finalGpa: number
   finalScore: number
   finalStress?: number
+  finalEnergy?: number
+  finalJoy?: number
   completedTasksCount: number
   date: string
+  isVictory?: boolean
+  isPinned?: boolean
+  isBestRun?: boolean
+  finalCycle?: number
+  finalPhase?: Phase
+  absenceCount?: number
+  finalDeck?: TechniqueId[]
+  avgCardDecisionMs?: number
+  avgRestDecisionMs?: number
+  courseGrades?: Record<CourseName, Grade>
+  courseUnderstanding?: Record<CourseName, number>
+  activeTasks?: TaskRunState[]
+  actionHistory?: ActionLogEntry[]
   maps15?: Maps15Evaluation
   trainingGroupCode?: string
   trainingRunNumber?: 1 | 2

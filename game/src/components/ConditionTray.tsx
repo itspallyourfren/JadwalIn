@@ -157,14 +157,14 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_135_rule: {
     title: 'Aturan 1-3-5 (Rehat 2x Lipat)',
-    desc: 'Jadwal kerja sudah tertata rapi: Saat kamu mengambil Istirahat Sejenak berikutnya, pemulihan Energi dan penurunan Stres menjadi 2x lipat lebih besar.',
+    desc: 'Jadwal kerja sudah tertata rapi: Saat kamu mengambil Istirahat Sejenak berikutnya, pemulihan Energi menjadi 2x lipat lebih besar (Joy dan Stres normal).',
     type: 'BUFF',
     icon: Sun,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
   },
   buff_time_blocking: {
     title: 'Time Blocking',
-    desc: 'Jadwal fokus terkunci rapat: Progres pengerjaan tugas meningkat +35% dan hemat 1 Energi per kartu, tetapi pemulihan saat Istirahat Sejenak berkurang setengah (-50%).',
+    desc: 'Jadwal fokus terkunci rapat: Progres pengerjaan tugas meningkat +25% dan hemat 1 Energi per kartu, tetapi pemulihan saat Istirahat Sejenak berkurang 25%.',
     type: 'SPECIAL',
     icon: Clock,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -178,14 +178,14 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_premortem: {
     title: 'Simulasi Pre-Mortem',
-    desc: 'Skenario terburuk sudah diantisipasi: Progres dan Poin Pemahaman naik +50% (1.5x lipat), sementara Stres dikunci aman di angka 9 (tidak bisa menyentuh 10).',
+    desc: 'Skenario terburuk sudah diantisipasi: Progres dan Poin Pemahaman naik 1.75x lipat (+75%), sementara Stres dikunci aman di angka 9 (kebal bahaya Burnout).',
     type: 'SPECIAL',
     icon: Flame,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_feynman: {
     title: 'Metode Feynman',
-    desc: 'Menjelaskan ulang materi dengan bahasa sederhana: Perolehan Poin Pemahaman dari kartu belajar meningkat +20%.',
+    desc: 'Menjelaskan ulang materi dengan bahasa sederhana: Perolehan Poin Pemahaman dari kartu belajar meningkat +25%.',
     type: 'BUFF',
     icon: Brain,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
@@ -199,14 +199,14 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_blurting: {
     title: 'Metode Blurting',
-    desc: 'Menuangkan isi ingatan ke kertas: Setiap kali kartu belajarmu menghasilkan Poin Pemahaman, seluruh tugas aktif lain juga mendapat cipratan Progres sebesar 2x poin pemahaman tersebut.',
+    desc: 'Menuangkan isi ingatan ke kertas: Setiap kali kartu belajarmu menghasilkan Poin Pemahaman, seluruh tugas aktif lain juga mendapat cipratan Progres sebesar 4x poin pemahaman tersebut.',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
   },
   buff_interleaving: {
     title: 'Rotasi Materi (Interleaving)',
-    desc: 'Belajar silang mata kuliah: Jika babak ini kamu mengerjakan tugas dari mata kuliah yang berbeda dari babak sebelumnya, kamu mendapat bonus +50% Pemahaman dan +4 Progres.',
+    desc: 'Belajar bersilangan antar-mata kuliah: Setiap kali berganti mengerjakan tugas dari mata kuliah berbeda, kamu mendapat bonus +15 Pemahaman dan +10 Progres (meningkat +5 di setiap pergantian berikutnya).',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
@@ -227,21 +227,21 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_eisenhower: {
     title: 'Matriks Eisenhower',
-    desc: 'Prioritas tugas penting-mendesak sudah jelas: Setiap kartu belajar yang menambah progres pengerjaan tugas mendapat bonus tambahan +4 Progres.',
+    desc: 'Prioritas tugas penting-mendesak sudah jelas: Setiap kartu belajar yang menambah progres pengerjaan tugas mendapat bonus tambahan +8 Progres.',
     type: 'BUFF',
     icon: Sparkles,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
   },
   buff_ivy_lee: {
     title: 'Metode Ivy Lee (Prioritas Pagi)',
-    desc: 'Daftar prioritas esok hari sudah disiapkan malam ini: Pada babak Pagi berikutnya, kartu belajar atau hadir kuliah hemat 50% Energi dan mendapat bonus +6 Progres.',
+    desc: 'Daftar prioritas esok hari sudah disiapkan malam ini: Pada babak Pagi berikutnya, kartu belajar atau hadir kuliah hemat 50% Energi dan mendapat bonus +10 Progres.',
     type: 'BUFF',
     icon: Sun,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_flow_state: {
     title: 'Flow State (Fokus Mengalir)',
-    desc: 'Pikiran menyatu penuh dengan tugas: Selama efek ini aktif, segala kenaikan Stres dari kartu belajar maupun kejadian kampus dibatalkan sepenuhnya (0 tambahan Stres).',
+    desc: 'Pikiran menyatu penuh dengan tugas: Selama 2 babak ke depan, segala kenaikan Stres dari kartu belajar maupun kejadian kampus dibatalkan sepenuhnya (0 tambahan Stres).',
     type: 'BUFF',
     icon: Zap,
     colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
@@ -279,8 +279,8 @@ const CONDITION_META: Record<string, ConditionMeta> = {
 export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; badgeCount: number } => {
   if (c.key === 'habit_stacking_count') {
     const count = Math.max(1, parseInt(c.name.match(/\d+/)?.[0] ?? '1', 10));
-    const currentBonus = count * 4;
-    const nextBonus = (count + 1) * 4;
+    const currentBonus = count >= 2 ? (count - 1) * 6 : 0;
+    const nextBonus = count * 6;
     return {
       badgeCount: count,
       meta: {
@@ -296,12 +296,12 @@ export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; 
   if (c.key === 'seinfeld_streak') {
     const streak = Math.max(1, parseInt(c.name.match(/x(\d+)/)?.[1] ?? c.name.match(/\d+/)?.[0] ?? '1', 10));
     const nextStreak = streak + 1;
-    const nextBonusText = nextStreak === 2 ? '+10 Progres & +1 Joy' : '+16 Progres & +2 Joy';
+    const nextBonusText = `+${8 + nextStreak * 2} Progres`;
     return {
       badgeCount: c.durationTurns > 0 ? c.durationTurns : streak,
       meta: {
         title: `Rantai Konsistensi Seinfeld (x${streak})`,
-        desc: `Jangan putus rantai belajarmu! Kartu Seinfeld Strategy dijamin muncul lagi di tanganmu babak berikutnya. Jika dipakai beruntun (x${nextStreak}), kamu mendapat bonus ekstra ${nextBonusText}!`,
+        desc: `Jangan putus rantai belajarmu! Kartu Seinfeld Strategy dijamin muncul lagi di tanganmu babak berikutnya. Jika dipakai beruntun (x${nextStreak}), kamu mendapat total ${nextBonusText}!`,
         type: 'BUFF',
         icon: Flame,
         colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -314,8 +314,8 @@ export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; 
     const nextBox = Math.min(3, box + 1);
     const nextBoxReward =
       nextBox === 2
-        ? '+12 Pemahaman & +1 Joy'
-        : '+16 Pemahaman, +2 Joy, dan -1 Stres';
+        ? '+15 Pemahaman & +1 Joy'
+        : '+20 Pemahaman, +2 Joy, dan -1 Stres';
     return {
       badgeCount: box,
       meta: {
@@ -323,6 +323,22 @@ export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; 
         desc: `Kartu catatanmu sudah naik ke Kotak ${box} dari 3 tingkat penguasaan. Saat kamu memakai kartu Leitner System lagi, tingkatnya naik ke Kotak ${nextBox} (${nextBoxReward}).`,
         type: 'BUFF',
         icon: Brain,
+        colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+      },
+    };
+  }
+
+  if (c.key === 'interleaving_switch_count') {
+    const switches = Math.max(1, parseInt(c.name.match(/x(\d+)/)?.[1] ?? '1', 10));
+    const nextBonusUnd = 15 + switches * 5;
+    const nextBonusProg = 10 + switches * 5;
+    return {
+      badgeCount: switches,
+      meta: {
+        title: `Rotasi Interleaving (Pergantian x${switches})`,
+        desc: `Kamu telah berganti mata kuliah sebanyak ${switches} kali saat Interleaving aktif! Pergantian matkul berikutnya akan memberi bonus bertingkat +${nextBonusUnd} Pemahaman dan +${nextBonusProg} Progres!`,
+        type: 'BUFF',
+        icon: Sparkles,
         colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
       },
     };
@@ -536,7 +552,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         turns: cbPhases,
         meta: {
           title: `Darurat Medis: CODE BLUE (${cbPhases}/8 Babak Menuju Kolaps)`,
-          desc: `Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Peluang menarik kartu Revival (TEK_37) adalah 33%. Jika bertahan selama 8 babak (2 cycle) tanpa memainkan kartu Revival, Mahika akan mengalami kolaps mental (Drop Out karena Burnout).`,
+          desc: `Kondisi kegawatdaruratan klinis aktif! Energi dan Joy terkunci di 1, stres bertambah +1 tiap babak. Peluang menarik kartu Revival adalah 33%. Jika bertahan selama 8 babak (2 cycle) tanpa memainkan kartu Revival, Mahika akan mengalami kolaps mental (Drop Out karena Burnout).`,
           type: 'DEBUFF' as const,
           icon: AlertOctagon,
           colorClass: 'text-rose-900 border-rose-600 bg-rose-100',

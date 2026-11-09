@@ -26,7 +26,8 @@ import {
   applyRestToRun, applyTechniqueToRun, checkLectureScheduled,
   decrementConditionsCountdown, decrementTasksCountdown, evaluatePhaseConditions, getHandSizeForPhase,
 } from './gameTurn'
-import { computeRunResolution } from './runResolution'
+import { resolveFinalRunState } from './runResolution'
+import { pruneArchiveRuns, toggleArchivePin } from '../engine/mapsReflection'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
 import { useSettingsStore } from './useSettingsStore'
 import type { ExpertActions } from './expertActionsHelper'
@@ -65,6 +66,7 @@ export type GameActions = {
   quitToMainMenu: () => void
   abandonCurrentRun: () => void
   clearArchive: () => void
+  togglePinRun: (runId: string) => 'PINNED' | 'UNPINNED' | 'LIMIT_REACHED'
   startTutorialRun: () => void
   finishTutorialRun: () => void
   quitTutorialRun: () => void
@@ -214,11 +216,25 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         hand = modified.hand
         const disguise = modified.disguise
 
+        // Exhaust SKS (TEK_24): Guaranteed in Cycle 16 (Day 16) for non-Celyn & non-Mahika as long as not exhausted
+        const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
+        let malamRerollCount = run.malamRerollCount ?? 0
+        if (run.cycle === 16 && run.phase === 'Malam') {
+          malamRerollCount = 0
+        }
+        if (run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
+          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
+          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
+          const replacedCard = hand[replaceIdx]
+          drawPile = [replacedCard, ...drawPile]
+          hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
+        }
+
         // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
         if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
           const drawIdx = drawPile.indexOf('TEK_05')
           const discardIdx = discardPile.indexOf('TEK_05')
-          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
+          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37' && id !== 'TEK_24')
           const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
           const replacedCard = hand[replaceIdx]
           if (drawIdx !== -1) {
@@ -227,24 +243,6 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           } else if (discardIdx !== -1) {
             discardPile = [...discardPile.slice(0, discardIdx), replacedCard, ...discardPile.slice(discardIdx + 1)]
             hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
-          }
-        }
-
-        // Exhaust SKS (TEK_24): 10% chance in Cycle 16 Malam for TA emergency (only if TA active & unfinished, disabled for Celyn)
-        const isNotCelyn = run.characterId !== 'CHR-03'
-        const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-        const isTaActiveAndUnfinished = taTask && taTask.status === 'ACTIVE' && taTask.progress < taTask.targetProgress
-        let malamRerollCount = run.malamRerollCount ?? 0
-        if (run.cycle === 16 && run.phase === 'Malam') {
-          malamRerollCount = 0
-          if (isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
-            if (rng() < 0.10) {
-              const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
-              const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-              const replacedCard = hand[replaceIdx]
-              drawPile = [replacedCard, ...drawPile]
-              hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
-            }
           }
         }
 
@@ -482,10 +480,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
         const hadBhumiAdapt = run.characterId === 'CHR-07' && sanitized.hand.includes('TEK_36')
+        const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
+        const shouldPreserveSks = run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24')
 
-        const cleanHand = sanitized.hand.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        const cleanDraw = sanitized.drawPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
-        let cleanDiscard = sanitized.discardPile.filter((id) => !['TEK_36', 'TEK_37'].includes(id))
+        const cleanHand = sanitized.hand.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
+        const cleanDraw = sanitized.drawPile.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
+        let cleanDiscard = sanitized.discardPile.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
 
         const currentRerollTotal = cleanDraw.length + cleanDiscard.length + cleanHand.length
         if (currentRerollTotal < handSize && sanitized.deck && sanitized.deck.length > 0) {
@@ -507,16 +507,28 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         const isCycle16Malam = run.cycle === 16 && run.phase === 'Malam'
         const nextMalamRerollCount = isCycle16Malam ? (run.malamRerollCount ?? 0) + 1 : (run.malamRerollCount ?? 0)
-        const isNotCelyn = run.characterId !== 'CHR-03'
-        const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-        const isTaActiveAndUnfinished = taTask && taTask.status === 'ACTIVE' && taTask.progress < taTask.targetProgress
 
-        if (isCycle16Malam && isNotCelyn && isTaActiveAndUnfinished && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
-          const sksChance = nextMalamRerollCount === 1 ? 0.15 : 0.20
-          const sksRng = createRng(run.seed + run.cycle * 91 + nextMalamRerollCount * 37 + run.rerollsLeft * 11)
-          if (sksRng() < sksChance) {
-            drawPile = [hand[hand.length - 1], ...drawPile]
-            hand = [...hand.slice(0, hand.length - 1), 'TEK_24']
+        if (run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
+          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
+          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
+          const replacedCard = hand[replaceIdx]
+          drawPile = [replacedCard, ...drawPile]
+          hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
+        }
+
+        // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
+        if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
+          const drawIdx = drawPile.indexOf('TEK_05')
+          const discardIdx = discardPile.indexOf('TEK_05')
+          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37' && id !== 'TEK_24')
+          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
+          const replacedCard = hand[replaceIdx]
+          if (drawIdx !== -1) {
+            drawPile = [...drawPile.slice(0, drawIdx), replacedCard, ...drawPile.slice(drawIdx + 1)]
+            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
+          } else if (discardIdx !== -1) {
+            discardPile = [...discardPile.slice(0, discardIdx), replacedCard, ...discardPile.slice(discardIdx + 1)]
+            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
           }
         }
 
@@ -824,49 +836,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       },
 
       resolveFinalRun: () => {
-        const run = get().currentRun
-        if (!run) return
-        const { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades } = computeRunResolution(run)
+        const nextState = resolveFinalRunState(get())
+        if (nextState) set(nextState)
+      },
+
+      togglePinRun: (runId) => {
         const stateTree = get()
-        const nextTrainingArchive = { ...(stateTree.trainingArchive ?? {}) }
-
-        if (run.trainingSession?.runNumber === 1 && summary.maps15) {
-          const grp = run.trainingSession.groupCode
-          const m = summary.maps15
-          const weakest = [
-            { k: 'initiation' as const, s: m.initiation.score, ifC: 'Tugas baru diterima dari dosen', thenA: 'Langsung kerjakan minimal 1 babak di hari yang sama' },
-            { k: 'timeManagement' as const, s: m.timeManagement.score, ifC: 'Beban pikiran mendekati batas aman (>= 6)', thenA: 'Pecah tugas dengan Task Chunking atau susun prioritas' },
-            { k: 'focusPersistence' as const, s: m.focusPersistence.score, ifC: 'Muncul ajakan nongkrong atau dilema kampus mendadak', thenA: 'Pasang kartu komitmen/perisai fokus dan tolak jalan pintas merugikan' },
-          ].sort((a, b) => a.s - b.s)[0]
-          const defaultPlan: RunCommitmentPlan = nextTrainingArchive[grp]?.plan ?? {
-            focusDimension: weakest.k, ifCondition: weakest.ifC, thenAction: weakest.thenA, committedCardIds: ['TEK_31', 'TEK_02', 'TEK_01'],
-          }
-          summary.commitmentPlan = defaultPlan
-          nextTrainingArchive[grp] = {
-            groupCode: grp, characterId: run.characterId, endingId, finalGpa: gpa, finalScore,
-            finalStress: run.stats.stress, completedTasksCount: summary.completedTasksCount,
-            initiationScore: m.initiation.score, timeScore: m.timeManagement.score, focusScore: m.focusPersistence.score,
-            overallScore: m.overallSelfRegulation, archetypeShortCode: m.archetype.shortCode, indicators: m.indicators, plan: defaultPlan,
-          }
+        const res = toggleArchivePin(stateTree.archive?.completedRuns ?? [], runId)
+        if (res.status !== 'LIMIT_REACHED') {
+          set({ archive: { ...stateTree.archive, completedRuns: res.runs } })
         }
-
-        const nextGroupLocks = { ...(stateTree.groupCharacterLocks ?? {}) }
-        if (run.trainingSession?.groupCode && !run.trainingSession.isAdmin) {
-          nextGroupLocks[run.trainingSession.groupCode] = run.characterId
-        }
-
-        set({
-          currentRun: {
-            ...run, activeTasks: gradedTasks, finalEndingId: endingId, finalGpa: gpa, finalScore, courseGrades,
-            gameState: isVictory ? 'STATE_RUN_COMPLETE' : 'STATE_GAME_OVER',
-          },
-          archive: {
-            unlockedEndings: Array.from(new Set([...stateTree.archive.unlockedEndings, endingId])),
-            completedRuns: [summary, ...stateTree.archive.completedRuns],
-          },
-          trainingArchive: nextTrainingArchive,
-          groupCharacterLocks: nextGroupLocks,
-        })
+        return res.status
       },
 
       setActiveTrainingSession: (session) =>
@@ -965,6 +945,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
             state.currentRun = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
           }
+        }
+        if (state?.archive?.completedRuns?.length) {
+          state.archive = { ...state.archive, completedRuns: pruneArchiveRuns(state.archive.completedRuns) }
         }
       },
       partialize: (state) => ({

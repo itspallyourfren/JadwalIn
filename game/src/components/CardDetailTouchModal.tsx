@@ -14,6 +14,7 @@ export interface CardDetailTouchModalProps {
   isOpen: boolean;
   isPlayable: boolean;
   disabledReason?: string | null;
+  isFree?: boolean;
   onPlaceOnTable: (cardId: TechniqueId) => void;
   onClose: () => void;
 }
@@ -23,6 +24,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
   isOpen,
   isPlayable,
   disabledReason,
+  isFree,
   onPlaceOnTable,
   onClose,
 }) => {
@@ -111,7 +113,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 <div className="p-2 rounded-xl bg-[#5170FF]/10 border border-[#5170FF]/30 text-center">
                   <span className="block text-[10px] text-[#5170FF] font-black uppercase">ENERGI</span>
                   <span className="text-base text-[#5170FF]">
-                    {card.energy > 0 ? `+${card.energy}` : card.energy}
+                    {isFree ? 'GRATIS (0⚡)' : card.energy > 0 ? `+${card.energy}` : card.energy}
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#F0E714]/15 border border-[#F0E714]/40 text-center">

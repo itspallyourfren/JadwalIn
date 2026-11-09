@@ -81,7 +81,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
         </div>
 
         {/* Grid 12 Opsi Istirahat */}
-        <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-2 md:grid-cols-3 gap-3.5 h-full max-h-[640px]">
+        <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-2 md:grid-cols-3 gap-3.5 h-full max-h-[640px] content-start auto-rows-max">
           {filteredRests.map((item) => {
             const isSelected = activeRest.id === item.id;
             const synergy = getTimeSynergyBadge(item.id);
@@ -90,7 +90,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
               <div
                 key={item.id}
                 onClick={() => setSelectedRestId(item.id)}
-                className={`border-2 rounded-2xl p-3.5 flex flex-col justify-between transition-all cursor-pointer shadow-xs ${
+                className={`border-2 rounded-2xl p-3.5 flex flex-col justify-between transition-all cursor-pointer shadow-xs h-fit ${
                   isSelected
                     ? 'border-[#8C6D53] bg-[#EADBCE] ring-1 ring-[#8C6D53]'
                     : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'

@@ -20,6 +20,7 @@ import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
+import { checkIsPreviousActionStudy } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
@@ -83,15 +84,24 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isCriticalDanger = isApathyCritical || isBurnoutCritical;
 
   const hasTa = Boolean(run?.activeTasks?.some((t) => t.scale === 'Tugas Akhir'));
+  const isStudyPrevAction = Boolean(run && checkIsPreviousActionStudy(run));
+  const hasAnyLowProgressTask = Boolean(
+    run?.activeTasks?.some((t) => t.status === 'ACTIVE' && t.targetProgress > 0 && t.progress / t.targetProgress < 0.25)
+  );
   const hasPlayableCard = useMemo(() => {
     if (!run?.hand) return false;
     const allTek = teknikJson as TechniqueData[];
     const allowed = isTutorialMode ? 'TEK_01' : null;
     return run.hand.some((id) => {
       const c = allTek.find((t) => t.id === id);
-      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed) : false;
+      const isFree =
+        (id === 'TEK_32' && isStudyPrevAction) ||
+        (id === 'TEK_31' && hasAnyLowProgressTask) ||
+        (run.characterId === 'CHR-09' && id === 'TEK_38') ||
+        id === 'TEK_36';
+      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree) : false;
     });
-  }, [run?.hand, run?.stats.energy, run?.phase, hasTa, isTutorialMode]);
+  }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask]);
 
   useEffect(() => {
     setSelectedCardId(null);
@@ -193,6 +203,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, []);
 
   const targetTask = selectedTaskId && run ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE') : undefined;
+  const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
+  const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
   const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
@@ -304,15 +316,36 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   // Preview Deltas for TopBar StatGauges (Memoized)
   const previewDeltas = useMemo(() => {
     if (selectedCard) {
+      if (selectedCard.id === 'TEK_32' && isStudyPrevAction) {
+        return { energy: 2, joy: 2, stress: -3 };
+      }
+      if (selectedCard.id === 'TEK_31' && hasAnyLowProgressTask) {
+        return {
+          energy: 0,
+          joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
+          stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
+        };
+      }
+      if (selectedCard.id === 'TEK_33') {
+        if (run?.phase === 'Pagi') return { joy: 5 };
+        if (run?.phase === 'Sore') return { energy: 6, stress: -4 };
+        if (run?.phase === 'Malam') return { energy: 6, joy: -5, stress: -10 };
+        return undefined;
+      }
       return {
         energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
         joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
         stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
       };
     }
-    if (isRestSelected && run) return { energy: Math.min(3, 10 - run.stats.energy), stress: -2 };
+    if (isRestSelected && run) {
+      let restEng = 3;
+      if (run.activeConditions?.some((c) => c.key === 'buff_135_rule')) restEng = 6;
+      else if (run.activeConditions?.some((c) => c.key === 'buff_time_blocking')) restEng = 2;
+      return { energy: Math.min(restEng, 10 - run.stats.energy), stress: -2 };
+    }
     return undefined;
-  }, [selectedCard, isRestSelected, run?.stats.energy]);
+  }, [selectedCard, isRestSelected, run?.stats.energy, run?.activeConditions, run?.phase, isStudyPrevAction, hasAnyLowProgressTask]);
 
   const triggerFloatingNotification = useCallback((newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
     const batchId = `b-${Date.now()}`;
@@ -505,22 +538,60 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         return;
       }
 
-      const items: Omit<FloatingItem, 'id'>[] = [
-        card.progress > 0 && { text: `+${card.progress} Progres`, type: 'progress' as const },
-        card.understanding > 0 && { text: `+${card.understanding} Pemahaman`, type: 'gain' as const },
-        card.energy !== 0 && { text: `${card.energy > 0 ? '+' : ''}${card.energy} Energi`, type: card.energy > 0 ? 'gain' as const : 'loss' as const },
-        card.joy !== 0 && { text: `${card.joy > 0 ? '+' : ''}${card.joy} Joy`, type: card.joy > 0 ? 'gain' as const : 'loss' as const },
-        card.stress !== 0 && { text: `${card.stress > 0 ? '+' : ''}${card.stress} Stres`, type: 'stress' as const },
-      ].filter(Boolean) as Omit<FloatingItem, 'id'>[];
-      if (items.length > 0) triggerFloatingNotification(items);
-
       executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+      const updatedRun = useGameStore.getState().currentRun;
+      const cardLog = updatedRun?.actionHistory?.find((l) => l.type === 'CARD' && l.techniqueId === s.selectedCardId);
+      if (cardLog) {
+        const items: Omit<FloatingItem, 'id'>[] = [];
+        cardLog.deltaProgress?.forEach((p) => {
+          const suffix = (cardLog.deltaProgress?.length ?? 0) > 1 ? ` (${p.taskName.slice(0, 10)})` : '';
+          items.push({ text: `+${p.delta} Progres${suffix}`, type: 'progress' as const });
+        });
+        cardLog.deltaUnderstanding?.forEach((u) => {
+          items.push({ text: `${u.delta > 0 ? '+' : ''}${u.delta} Pemahaman`, type: 'gain' as const });
+        });
+        const ds = cardLog.deltaStats;
+        if (ds?.energy && ds.energy !== 0) {
+          items.push({
+            text: `${ds.energy > 0 ? '+' : ''}${ds.energy} Energi`,
+            type: ds.energy > 0 ? 'gain' as const : 'loss' as const,
+          });
+        }
+        if (ds?.joy && ds.joy !== 0) {
+          items.push({
+            text: `${ds.joy > 0 ? '+' : ''}${ds.joy} Joy`,
+            type: ds.joy > 0 ? 'gain' as const : 'loss' as const,
+          });
+        }
+        if (ds?.stress && ds.stress !== 0) {
+          items.push({
+            text: `${ds.stress > 0 ? '+' : ''}${ds.stress} Stres`,
+            type: 'stress' as const,
+          });
+        }
+        if (items.length > 0) triggerFloatingNotification(items);
+      }
       triggerAiFloatingFeedback();
       setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
     } else if (s.isRestSelected) {
       soundManager.playCue('sleep');
-      triggerFloatingNotification([{ text: '+3 Energi', type: 'gain' }, { text: '-2 Stres', type: 'gain' }]);
       executeQuickRest();
+      const updatedRun = useGameStore.getState().currentRun;
+      const restLog = updatedRun?.actionHistory?.find((l) => l.type === 'REST');
+      if (restLog) {
+        const items: Omit<FloatingItem, 'id'>[] = [];
+        const ds = restLog.deltaStats;
+        if (ds?.energy && ds.energy !== 0) {
+          items.push({ text: `${ds.energy > 0 ? '+' : ''}${ds.energy} Energi`, type: 'gain' });
+        }
+        if (ds?.stress && ds.stress !== 0) {
+          items.push({ text: `${ds.stress > 0 ? '+' : ''}${ds.stress} Stres`, type: ds.stress < 0 ? 'gain' : 'stress' });
+        }
+        if (ds?.joy && ds.joy !== 0) {
+          items.push({ text: `${ds.joy > 0 ? '+' : ''}${ds.joy} Joy`, type: ds.joy > 0 ? 'gain' : 'loss' });
+        }
+        if (items.length > 0) triggerFloatingNotification(items);
+      }
       triggerAiFloatingFeedback();
       setIsRestSelected(false); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null);
     } else {
@@ -636,6 +707,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               hand={run.hand} selectedCardId={selectedCardId} hoveredCardId={hoveredCardId}
               selectedCardIndex={selectedCardIndex} hoveredCardIndex={hoveredCardIndex}
               currentEnergy={run.stats.energy} currentPhase={run.phase} characterId={run.characterId} isCodeBlue={run.isCodeBlue}
+              isStudyPrevAction={isStudyPrevAction}
+              isTargetTaskLowProgress={isTek31Free}
               allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
               hasActiveFinalProject={run.activeTasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')}
               onPlayCard={handleCardPlayInitiate} onCancelCard={handleCancelCard}
@@ -664,6 +737,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               key="active-inspected-card"
               card={inspectedCard}
               isLocked={selectedCardId === inspectedCard.id}
+              isFree={(inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'}
             />
           )}
         </AnimatePresence>

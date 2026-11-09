@@ -103,7 +103,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
             'Kebal terhadap kekalahan Burnout selama fase Code Blue berlangsung (Stres diizinkan melampaui 10).',
           ],
           recommendedAction:
-            'Nyalakan kartu Revival (TEK_37) begitu muncul di tangan untuk resusitasi dan melompat langsung ke Pagi cycle berikutnya!',
+            'Nyalakan kartu Revival begitu muncul di tangan untuk resusitasi dan melompat langsung ke Pagi cycle berikutnya!',
           confirmButtonText: 'Lanjutkan Penanganan Medis',
         }
 
@@ -125,8 +125,8 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
             { label: 'Joy Maksimal', value: '≤ 1', colorClass: 'text-amber-700' },
           ],
           rulePoints: [
-            'Kartu eksklusif Adapt (TEK_36) TERKUNCI dan tidak dapat dimainkan selama 1 cycle penuh.',
-            'Seluruh tabungan energi cadangan (energyReserve) hangus seketika dan di-reset menjadi 0.',
+            'Kartu eksklusif Adapt TERKUNCI dan tidak dapat dimainkan selama 1 cycle penuh.',
+            'Seluruh tabungan energi cadangan hangus seketika dan di-reset menjadi 0.',
             'Perolehan Poin Pemahaman dan Progres pengerjaan tugas dipotong sebesar -50%.',
           ],
           recommendedAction:

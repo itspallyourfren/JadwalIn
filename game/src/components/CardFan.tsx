@@ -19,6 +19,8 @@ export type CardFanProps = {
   allowedCardId?: TechniqueId | null;
   characterId?: string;
   isCodeBlue?: boolean;
+  isStudyPrevAction?: boolean;
+  isTargetTaskLowProgress?: boolean;
   onPlayCard: (id: TechniqueId, handIndex?: number) => void;
   onCancelCard: () => void;
   onHoverCard?: (id: TechniqueId | null, handIndex?: number | null) => void;
@@ -56,6 +58,8 @@ export const CardFan: React.FC<CardFanProps> = ({
   allowedCardId,
   characterId,
   isCodeBlue,
+  isStudyPrevAction,
+  isTargetTaskLowProgress,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -69,6 +73,7 @@ export const CardFan: React.FC<CardFanProps> = ({
     handIndex: number;
     isPlayable: boolean;
     disabledReason: string | null;
+    isFree?: boolean;
   } | null>(null);
   const allTeknik = teknikJson as TechniqueData[];
 
@@ -158,13 +163,19 @@ export const CardFan: React.FC<CardFanProps> = ({
             ? handIndex === selectedCardIndex
             : cardId === selectedCardId;
         const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
+        const isFree =
+          (card.id === 'TEK_32' && isStudyPrevAction) ||
+          (card.id === 'TEK_31' && isTargetTaskLowProgress) ||
+          (characterId === 'CHR-09' && card.id === 'TEK_38') ||
+          card.id === 'TEK_36';
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,
           currentPhase ?? 'Pagi',
           !!hasActiveFinalProject,
           allowedCardId,
-          characterId
+          characterId,
+          isFree
         );
         const disabledReason = !isPlayable
           ? getTechniqueDisabledReason(
@@ -173,7 +184,8 @@ export const CardFan: React.FC<CardFanProps> = ({
               currentPhase ?? 'Pagi',
               !!hasActiveFinalProject,
               allowedCardId,
-              characterId
+              characterId,
+              isFree
             )
           : null;
         const isHovered =
@@ -246,7 +258,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   onPlayCard(cardId, handIndex);
                 } else {
                   // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
-                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason });
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree });
                 }
               }}
               onMouseEnter={() => {
@@ -337,6 +349,7 @@ export const CardFan: React.FC<CardFanProps> = ({
         card={touchInspectCard?.card ?? null}
         isPlayable={touchInspectCard?.isPlayable ?? false}
         disabledReason={touchInspectCard?.disabledReason}
+        isFree={touchInspectCard?.isFree}
         onPlaceOnTable={(id) => {
           if (touchInspectCard) {
             onPlayCard(id, touchInspectCard.handIndex);

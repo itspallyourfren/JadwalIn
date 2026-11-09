@@ -192,8 +192,6 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       <div className="flex items-start justify-between gap-2 pb-3 border-b border-[var(--color-coffee-roast)]/20">
                         <div>
                           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-leather-cedar)] mb-0.5">
-                            <span>{selectedCard.id}</span>
-                            <span>·</span>
                             <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
                               {getCardTier(selectedCard.rarity)}
                             </span>

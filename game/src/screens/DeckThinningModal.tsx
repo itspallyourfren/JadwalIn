@@ -321,8 +321,6 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                     {/* Header Kartu */}
                     <div>
                       <div className="flex items-center gap-2 text-sm font-bold text-[var(--color-leather-cedar)] mb-1">
-                        <span>{selectedCard.id}</span>
-                        <span>·</span>
                         <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
                           {getCardTier(selectedCard.rarity)}
                         </span>

@@ -69,9 +69,11 @@ export const applyTechniqueToRun = (
   const res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
   if (isFreeEnergy) res.energyCost = 0
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  const targetTask = techniqueId === 'TEK_24' && taTask ? taTask
-    : run.activeTasks.find((t) => t.id === effectiveTargetTaskId && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId)) ??
-      (run.characterId === 'CHR-10' ? (run.pinnedTaskIds?.[0] ? run.activeTasks.find((t) => t.id === run.pinnedTaskIds?.[0]) : undefined) : run.activeTasks.find((t) => t.status === 'ACTIVE'))
+  const targetTask =
+    effectiveTargetTaskId
+      ? (run.activeTasks.find((t) => t.id === effectiveTargetTaskId && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId)) ??
+         (run.characterId === 'CHR-10' ? (run.pinnedTaskIds?.[0] ? run.activeTasks.find((t) => t.id === run.pinnedTaskIds?.[0]) : undefined) : run.activeTasks.find((t) => t.status === 'ACTIVE')))
+      : (techniqueId === 'TEK_24' && taTask ? taTask : run.activeTasks.find((t) => t.status === 'ACTIVE'))
 
   // --- Expert Character Technique Adjustments ---
   if (run.characterId === 'CHR-08') {
@@ -187,9 +189,21 @@ export const applyTechniqueToRun = (
           newProg = Math.min(nindyaCap, newProg)
         }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
-        if (techniqueId === 'TEK_24' && t.scale === 'Tugas Akhir' && nindyaCap === null) {
-          const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
-          if (isClutchValid || newProg >= t.targetProgress) {
+        if (techniqueId === 'TEK_24' && nindyaCap === null) {
+          if (t.scale === 'Tugas Akhir') {
+            const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
+            if (isClutchValid || newProg >= t.targetProgress) {
+              return {
+                ...t,
+                progress: newProg,
+                status: 'COMPLETED' as const,
+                submittedProgress: newProg,
+                submittedUnderstanding: run.courseUnderstanding[t.course] ?? 0,
+                isSubmittedInvalid: false,
+                firstTouchedDelayBabak: touchedDelay,
+              }
+            }
+          } else {
             return {
               ...t,
               progress: newProg,
@@ -288,6 +302,9 @@ export const applyTechniqueToRun = (
   }
   if (res.consumeIvyLee) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_ivy_lee')
   if (res.consumeInterleaving) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_interleaving')
+  if (!combinedConditions.some((c) => c.key === 'buff_interleaving')) {
+    combinedConditions = combinedConditions.filter((c) => c.key !== 'interleaving_switch_count')
+  }
   if (res.nextJoy < 9) combinedConditions = combinedConditions.filter((c) => c.key !== 'theZone')
   else if (!combinedConditions.some((c) => c.key === 'theZone')) combinedConditions.push({ key: 'theZone', name: 'The Zone (+4 Progres, -1 Biaya Energi)', durationTurns: -1 })
 
@@ -313,6 +330,8 @@ export const applyTechniqueToRun = (
     if (nextProg >= targetTask.targetProgress) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT LENGKAP 100%!⚡)`
     else if (isClutchValid) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT via Kumpul Darurat (85%)!⚡)`
     else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
+  } else if (techniqueId === 'TEK_24' && targetTask) {
+    desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT PAKSA (${targetTask.progress + res.progressGain}/${targetTask.targetProgress})!⚡)`
   }
 
   const deltaProgress: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number; remainingBabak?: number }> = []
@@ -327,16 +346,25 @@ export const applyTechniqueToRun = (
       if (orig && upd && gain !== 0) deltaProgress.push({ taskName: orig.name, delta: gain, prevProgress: orig.progress, newProgress: upd.progress, targetProgress: orig.targetProgress, remainingBabak: orig.remainingBabak })
     })
   }
-  if (emperorSplashInfo) {
-    updatedTasks.forEach((t) => {
-      const orig = run.activeTasks.find((o) => o.id === t.id)
-      if (orig && t.progress > orig.progress) {
-        const ex = deltaProgress.find((d) => d.taskName === t.name)
-        if (ex) { ex.newProgress = t.progress; ex.delta = t.progress - ex.prevProgress }
-        else deltaProgress.push({ taskName: t.name, delta: t.progress - orig.progress, prevProgress: orig.progress, newProgress: t.progress, targetProgress: t.targetProgress, remainingBabak: t.remainingBabak })
+  updatedTasks.forEach((t) => {
+    const orig = run.activeTasks.find((o) => o.id === t.id)
+    if (orig && t.progress > orig.progress) {
+      const ex = deltaProgress.find((d) => d.taskName === t.name)
+      if (ex) {
+        ex.newProgress = t.progress
+        ex.delta = t.progress - ex.prevProgress
+      } else {
+        deltaProgress.push({
+          taskName: t.name,
+          delta: t.progress - orig.progress,
+          prevProgress: orig.progress,
+          newProgress: t.progress,
+          targetProgress: t.targetProgress,
+          remainingBabak: t.remainingBabak,
+        })
       }
-    })
-  }
+    }
+  })
 
   const deltaUnderstanding = []
   if (res.extraUnderstanding !== 0) deltaUnderstanding.push({ course: res.course, delta: res.extraUnderstanding, prevUnderstanding: curUnd, newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding) })
@@ -353,18 +381,17 @@ export const applyTechniqueToRun = (
   if (res.skipNextPhase) specialEffects.push('Begadang / Kelelahan: Melewati 1 babak berikutnya')
   if (res.consumeIvyLee) specialEffects.push('Diskon Ivy Lee: Biaya energi dipotong 50%')
   if (res.consumeInterleaving) specialEffects.push('Interleaving: Konsumsi buff rotasi mata kuliah')
-  for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name} (${nc.durationTurns} babak)`)
+  for (const nc of res.newConditions) specialEffects.push(`+ Kondisi: ${nc.name}${nc.durationTurns > 0 ? ` (${nc.durationTurns} babak)` : ''}`)
   const condFlags: [string, string][] = [
     ['buff_woop', 'WOOP: Kenaikan stres diredam menjadi +1'], ['buff_flow_state', 'Flow State: Kenaikan stres dibatalkan'],
-    ['buff_eisenhower', 'Eisenhower: Bonus flat +4 progres'], ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
-    ['buff_time_blocking', 'Time Blocking: Pengganda progres +35% & diskon -1⚡ aktif'], ['buff_premortem', 'Pre-Mortem: Pengganda progres +50% aktif, stres terkunci di 9'],
+    ['buff_eisenhower', 'Eisenhower: Bonus flat +8 progres'], ['buff_mind_mapping', 'Mind Mapping: Pengganda progres +33% aktif'],
+    ['buff_time_blocking', 'Time Blocking: Pengganda progres +25% & diskon -1⚡ aktif'], ['buff_premortem', 'Pre-Mortem: Pengganda progres +75% aktif, stres terkunci di 9'],
     ['in_a_mood', 'In A Mood Nirmala: Suasana hati pas memicu bonus +15% Progres & Pemahaman'], ['debuff_doomscrolling', 'Doomscrolling: Efektivitas pemahaman materi berkurang -20%'],
     ['debuff_late_hangout', 'Nongkrong Kemaleman: Konsumsi energi kartu berlipat 2x'], ['debuff_binge_watch', 'Binge Watch: Konsumsi energi kartu bertambah +1⚡'],
     ['debuff_food_coma', 'Food Coma: Efisiensi progres pengerjaan turun -15%'],
   ]
   for (const [k, msg] of condFlags) if (run.activeConditions?.some((c) => c.key === k)) specialEffects.push(msg)
-  if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +20% aktif')
-  if (run.activeConditions?.some((c) => c.key === 'buff_leitner') && res.extraUnderstanding > 0) specialEffects.push('Sistem Leitner: Bonus pemahaman +15% aktif')
+  if (run.activeConditions?.some((c) => c.key === 'buff_feynman') && res.extraUnderstanding > 0) specialEffects.push('Teknik Feynman: Bonus pemahaman +25% aktif')
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') specialEffects.push('Sinergi Malam Nirmala: Progres & Pemahaman 1.75x (+75%)')
   if (run.characterId === 'CHR-02' && run.phase === 'Siang') specialEffects.push('Kelesuan Siang Nirmala: Pemahaman materi siang -10%')
   if (run.characterId === 'CHR-01' && run.phase === 'Malam') specialEffects.push('Kelelahan Malam Raden: Konsumsi energi kartu bertambah +1⚡')
@@ -532,7 +559,7 @@ export const applyRestToRun = (
   const is135 = run.activeConditions?.some((c) => c.key === 'buff_135_rule')
   const isDeepSleep = run.activeConditions?.some((c) => c.key === 'buff_deep_sleep')
   let deltaEnergy = is135 ? roll.deltaEnergy * 2 : roll.deltaEnergy
-  let deltaStress = is135 ? roll.deltaStress * 2 : roll.deltaStress
+  let deltaStress = roll.deltaStress
   if (isDeepSleep) {
     if (deltaEnergy > 0) deltaEnergy = Math.round(deltaEnergy * 1.5)
     if (deltaStress < 0) deltaStress = Math.round(deltaStress * 1.5)
@@ -588,9 +615,9 @@ export const applyRestToRun = (
   }
 
   if (isTimeBlocking) {
-    if (deltaEnergy > 0) deltaEnergy = Math.max(1, Math.round(deltaEnergy * 0.5))
-    if (deltaJoy > 0) deltaJoy = Math.round(deltaJoy * 0.5)
-    if (deltaStress < 0) deltaStress = Math.round(deltaStress * 0.5)
+    if (deltaEnergy > 0) deltaEnergy = Math.max(1, Math.round(deltaEnergy * 0.75))
+    if (deltaJoy > 0) deltaJoy = Math.round(deltaJoy * 0.75)
+    if (deltaStress < 0) deltaStress = Math.round(deltaStress * 0.75)
   }
 
   const nextJoy = roll.rest.id === 'IST_06' && run.stats.joy < 5 && !isTimeBlocking
@@ -641,9 +668,9 @@ export const applyRestToRun = (
   const specialEffects: string[] = []
   const restEffects: [boolean, string][] = [
     [isTaskFreeze, 'Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)'],
-    [isTimeBlocking, 'Time Blocking: Efisiensi pemulihan istirahat -50%'],
+    [isTimeBlocking, 'Time Blocking: Efisiensi pemulihan istirahat berkurang 25% (75% normal)'],
     [studiedAtSiang, 'Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.'],
-    [is135, 'Metode 1-3-5: Pemulihan energi & stres digandakan 2x (Buff dikonsumsi)'],
+    [is135, 'Metode 1-3-5: Pemulihan energi digandakan 2x (Buff dikonsumsi)'],
     [isDeepSleep, 'Tidur Nyenyak: Efek pemulihan dikalikan 1.5x lipat'],
     [roll.rest.id === 'IST_02' && run.phase === 'Malam', '+ Kondisi: Tidur Nyenyak (Pemulihan 1.5x selama 5 babak)'],
     [roll.rest.id === 'IST_08', '+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)'],
@@ -792,6 +819,7 @@ export const evaluatePhaseConditions = (
   }
 
   if (stats.stress >= 8) result = result.filter((c) => c.key !== 'leChatelierEquilibrium')
+  if (!result.some((c) => c.key === 'buff_interleaving')) result = result.filter((c) => c.key !== 'interleaving_switch_count')
 
   return result
 }

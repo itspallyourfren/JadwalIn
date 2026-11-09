@@ -236,5 +236,57 @@ describe('Ending & Return to Main Menu Flow', () => {
     expect(saved.plan?.focusDimension).toBe('timeManagement')
     expect(saved.plan?.committedCardIds).toEqual(['TEK_02', 'TEK_25', 'TEK_12'])
   })
+
+  it('archives full run data (finalDeck, actionHistory, avgCardDecisionMs, topCards, courseGrades) and supports togglePinRun', () => {
+    useGameStore.getState().initRun('CHR-01', 9999)
+    const run = useGameStore.getState().currentRun!
+    useGameStore.setState({
+      currentRun: {
+        ...run,
+        deck: ['TEK_01', 'TEK_02', 'TEK_05'],
+        actionHistory: [
+          {
+            id: 'act-1',
+            cycle: 1,
+            phase: 'Pagi',
+            type: 'CARD',
+            techniqueId: 'TEK_01',
+            title: 'Pomodoro',
+            description: 'Belajar fokus',
+            decisionTimeMs: 4400,
+          },
+          {
+            id: 'act-2',
+            cycle: 1,
+            phase: 'Siang',
+            type: 'REST',
+            title: 'Istirahat Sejenak',
+            description: 'Rehat',
+            decisionTimeMs: 2200,
+          },
+        ],
+      },
+    })
+
+    useGameStore.getState().resolveFinalRun()
+    const summary = useGameStore.getState().archive.completedRuns[0]
+
+    expect(summary.isBestRun).toBe(true)
+    expect(summary.finalDeck).toEqual(['TEK_01', 'TEK_02', 'TEK_05'])
+    expect(summary.actionHistory).toHaveLength(2)
+    expect(summary.avgCardDecisionMs).toBe(4400)
+    expect(summary.avgRestDecisionMs).toBe(2200)
+    expect(summary.maps15?.topCards[0]).toEqual({ id: 'TEK_01', count: 1 })
+    expect(summary.courseGrades).toBeDefined()
+    expect(summary.activeTasks?.length).toBeGreaterThan(0)
+
+    const pinRes = useGameStore.getState().togglePinRun(summary.runId)
+    expect(pinRes).toBe('PINNED')
+    expect(useGameStore.getState().archive.completedRuns[0].isPinned).toBe(true)
+
+    const unpinRes = useGameStore.getState().togglePinRun(summary.runId)
+    expect(unpinRes).toBe('UNPINNED')
+    expect(useGameStore.getState().archive.completedRuns[0].isPinned).toBe(false)
+  })
 })
 

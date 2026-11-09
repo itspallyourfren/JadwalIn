@@ -53,6 +53,10 @@ const CornerBrass: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> = ({ positi
 };
 
 interface MenuActionButtonProps {
+  tabLabel: string;
+  tabColor: string;
+  tabTextColor?: string;
+  badgeCount?: string;
   title: string;
   subtitle: string;
   icon: React.ReactNode;
@@ -60,10 +64,15 @@ interface MenuActionButtonProps {
   cardBg?: string;
   hoverBorder?: string;
   accessory?: 'paperclip' | 'ribbon';
+  baseRotation?: number;
   onClick: () => void;
 }
 
 const MenuActionButton: React.FC<MenuActionButtonProps> = ({
+  tabLabel,
+  tabColor,
+  tabTextColor = '#FAF6EE',
+  badgeCount,
   title,
   subtitle,
   icon,
@@ -71,51 +80,114 @@ const MenuActionButton: React.FC<MenuActionButtonProps> = ({
   cardBg = 'bg-[#FAF6EE]',
   hoverBorder = 'hover:border-[#8C6D53]',
   accessory,
+  baseRotation = 0,
   onClick,
 }) => (
-  <div className="relative group w-full">
-    <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
-    {accessory === 'paperclip' && <Paperclip className="absolute -top-3.5 right-10 z-20" color="#5C3D28" />}
-    {accessory === 'ribbon' && <BookmarkRibbon className="absolute -top-1.5 right-8 z-20" color="#B45309" />}
+  <motion.div
+    initial={{ rotate: baseRotation }}
+    whileHover={{ y: -6, rotate: 0, scale: 1.015, zIndex: 30 }}
+    whileTap={{ scale: 0.97, y: 0, rotate: 0 }}
+    transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+    className="relative group w-full pt-3"
+  >
+    {/* Physical Paper Shadow Backing underneath */}
+    <div className="absolute inset-0 top-3 translate-x-1.5 translate-y-1.5 bg-[#D4C3A3]/90 rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2.5 transition-transform duration-150" />
+
+    {/* Protruding Colored Index Tab (Tab Indeks Binder) */}
+    <div
+      className="absolute top-0 left-6 px-3.5 py-1 rounded-t-xl text-xs font-black uppercase tracking-wider shadow-2xs z-20 border-t-2 border-x-2 border-[#D4C3A3] select-none pointer-events-none flex items-center gap-1.5"
+      style={{ backgroundColor: tabColor, color: tabTextColor }}
+    >
+      <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
+      <span>{tabLabel}</span>
+      {badgeCount && (
+        <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs bg-black/25 text-white font-black">
+          {badgeCount}
+        </span>
+      )}
+    </div>
+
+    {/* Stationery Accessories: Paperclip or Hanging Ribbon */}
+    {accessory === 'paperclip' && (
+      <Paperclip className="absolute -top-1.5 right-10 z-30" color="#5C3D28" />
+    )}
+    {accessory === 'ribbon' && (
+      <BookmarkRibbon className="absolute top-0 right-8 z-30" color="#B45309" />
+    )}
+
+    {/* Interactive Card Button */}
     <button
       type="button"
-      onClick={() => { soundManager.playSfx('click'); onClick(); }}
-      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4.5 px-5 transition-all duration-150 shadow-xs hover:shadow-md will-change-transform flat-sheen w-full h-[112px] flex items-center gap-3.5`}
+      onClick={() => {
+        soundManager.playSfx('click');
+        onClick();
+      }}
+      className={`relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl ${cardBg} border-2 border-[#D4C3A3] ${hoverBorder} p-4 px-5 transition-colors duration-150 shadow-xs hover:shadow-md flat-sheen w-full min-h-[114px] flex items-center gap-3.5`}
     >
       <BinderPunchHoles count={3} />
       <div className="flex-1 flex items-center justify-between min-w-0 pr-1">
-        <div className="min-w-0 pr-3">
-          <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-tight">
+        <div className="min-w-0 pr-2">
+          <h4 className="font-black text-xl text-[#3D2614] group-hover:text-[#5C3D28] transition-colors leading-snug">
             {title}
           </h4>
           <p className="text-sm font-bold text-[#6F5643] mt-1.5 truncate">
             {subtitle}
           </p>
         </div>
-        <div className={`shrink-0 w-12 h-12 rounded-xl border flex items-center justify-center transition-transform group-hover:scale-110 duration-150 shadow-2xs ${iconContainerStyle}`}>
+        <div
+          className={`shrink-0 w-12 h-12 rounded-xl border flex items-center justify-center transition-transform group-hover:scale-110 duration-150 shadow-2xs ${iconContainerStyle}`}
+        >
           {icon}
         </div>
       </div>
     </button>
-  </div>
+  </motion.div>
 );
 
-// Ambient Partikel Daun Gugur di Halaman Kampus (Ringan & 60fps)
-const LEAF_ITEMS = [
-  { id: 1, left: '12%', delay: '0s', duration: '9.5s', size: 14, color: '#86efac' }, { id: 2, left: '26%', delay: '3.2s', duration: '11s', size: 16, color: '#fde047' },
-  { id: 3, left: '40%', delay: '1.5s', duration: '10s', size: 13, color: '#a7f3d0' }, { id: 4, left: '55%', delay: '5.4s', duration: '12.5s', size: 15, color: '#fdba74' },
-  { id: 5, left: '68%', delay: '2.1s', duration: '8.8s', size: 13, color: '#86efac' }, { id: 6, left: '82%', delay: '6.5s', duration: '13s', size: 16, color: '#fde047' },
-  { id: 7, left: '32%', delay: '7.8s', duration: '10.5s', size: 14, color: '#fdba74' }, { id: 8, left: '92%', delay: '4.3s', duration: '9.2s', size: 12, color: '#a7f3d0' },
+// CodePen / Aaron Griffin (@uurrnn) Falling Leaves Effect (Organic Skewed Leaves & Multi-Path Drift)
+interface LeafConfig {
+  id: number;
+  left: string;
+  width: number;
+  height: number;
+  bg: string;
+  animation: string;
+  duration: string;
+  delay: string;
+}
+
+const LEAF_CONFIGS: LeafConfig[] = [
+  { id: 1, left: '6%', width: 26, height: 18, bg: 'linear-gradient(to bottom right, #4ade80, #15803d)', animation: 'leafFalling1', duration: '9s', delay: '0s' },
+  { id: 2, left: '18%', width: 32, height: 22, bg: 'linear-gradient(to bottom right, #facc15, #b45309)', animation: 'leafFalling2', duration: '11.5s', delay: '2.5s' },
+  { id: 3, left: '30%', width: 24, height: 16, bg: 'linear-gradient(to bottom right, #a7f3d0, #059669)', animation: 'leafFalling3', duration: '10s', delay: '1s' },
+  { id: 4, left: '42%', width: 30, height: 20, bg: 'linear-gradient(to bottom right, #fb923c, #c2410c)', animation: 'leafFalling1', duration: '12s', delay: '4.5s' },
+  { id: 5, left: '55%', width: 28, height: 19, bg: 'linear-gradient(to bottom right, #84cc16, #4d7c0f)', animation: 'leafFalling2', duration: '8.5s', delay: '1.8s' },
+  { id: 6, left: '67%', width: 34, height: 24, bg: 'linear-gradient(to bottom right, #fde047, #d97706)', animation: 'leafFalling3', duration: '13s', delay: '5.5s' },
+  { id: 7, left: '79%', width: 25, height: 17, bg: 'linear-gradient(to bottom right, #86efac, #16a34a)', animation: 'leafFalling1', duration: '9.8s', delay: '3.2s' },
+  { id: 8, left: '12%', width: 28, height: 20, bg: 'linear-gradient(to bottom right, #fed7aa, #ea580c)', animation: 'leafFalling2', duration: '10.5s', delay: '6.8s' },
+  { id: 9, left: '36%', width: 24, height: 16, bg: 'linear-gradient(to bottom right, #fef08a, #ca8a04)', animation: 'leafFalling3', duration: '11s', delay: '7.5s' },
+  { id: 10, left: '60%', width: 30, height: 22, bg: 'linear-gradient(to bottom right, #86efac, #15803d)', animation: 'leafFalling1', duration: '12.5s', delay: '8.2s' },
+  { id: 11, left: '85%', width: 26, height: 18, bg: 'linear-gradient(to bottom right, #facc15, #b45309)', animation: 'leafFalling2', duration: '9.2s', delay: '3.8s' },
+  { id: 12, left: '94%', width: 32, height: 22, bg: 'linear-gradient(to bottom right, #a7f3d0, #047857)', animation: 'leafFalling3', duration: '14s', delay: '9s' },
 ];
 
 const CampusFallingLeaves: React.FC = () => (
-  <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
-    {LEAF_ITEMS.map((l) => (
-      <div key={l.id} className="campus-leaf" style={{ left: l.left, animationDelay: l.delay, animationDuration: l.duration }}>
-        <svg width={l.size} height={l.size} viewBox="0 0 24 24" fill={l.color} className="opacity-75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
-          <path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4C8 19 10 16 12 12c2 4 4 7 5.5 8.4 2.7-1.8 4.5-4.9 4.5-8.4 0-5.5-4.5-10-10-10z" />
-        </svg>
-      </div>
+  <div id="leaves" aria-hidden="true">
+    {LEAF_CONFIGS.map((leaf) => (
+      <i
+        key={leaf.id}
+        style={{
+          left: leaf.left,
+          width: `${leaf.width}px`,
+          height: `${leaf.height}px`,
+          background: leaf.bg,
+          animationName: leaf.animation,
+          animationDuration: leaf.duration,
+          animationDelay: leaf.delay,
+          animationTimingFunction: 'linear',
+          animationIterationCount: 'infinite',
+        }}
+      />
     ))}
   </div>
 );
@@ -197,6 +269,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const [isDialogueVisible, setIsDialogueVisible] = useState(false);
   const [customDialogue, setCustomDialogue] = useState<{ text: string; translation?: string; pose: AnnaPose } | null>(null);
+  const [prevMascotSrc, setPrevMascotSrc] = useState<string>(ANNA_SPRITES.default);
   const mascotControls = useAnimationControls();
 
   const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -252,30 +325,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       };
     }
 
-    const initialPose: AnnaPose = initialGreeting?.pose || 'default';
-    // Preload HANYA sprite pose awal untuk menghemat kuota sinyal HP saat pertama kali buka
-    if (ANNA_SPRITES[initialPose]) {
-      const img = new Image();
-      img.src = ANNA_SPRITES[initialPose];
-    }
-
-    // Pose sekunder dimuat bertahap (idle loading) saat browser santai
-    const idleLoader = typeof window !== 'undefined' && 'requestIdleCallback' in window
-      ? (window as unknown as { requestIdleCallback: (cb: () => void) => number }).requestIdleCallback
-      : (cb: () => void) => setTimeout(cb, 4000);
-
-    idleLoader(() => {
-      const secondarySprites = Object.values(ANNA_SPRITES).filter((s) => s !== ANNA_SPRITES[initialPose]);
-      let delay = 0;
-      secondarySprites.forEach((src) => {
-        if (src) {
-          setTimeout(() => {
-            const img = new Image();
-            img.src = src;
-          }, delay);
-          delay += 1200; // bertahap 1.2 detik per sprite agar tidak mencekik sinyal HP
-        }
-      });
+    // Preload seluruh sprite Anna secara instan agar tidak terjadi blink/lag saat pose berganti
+    Object.values(ANNA_SPRITES).forEach((src) => {
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
     });
 
     if (initialGreeting) {
@@ -353,13 +408,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       return;
     }
 
-    // Opsi 2: Surprise Hop (Lompat Kecil / Hiccup) halus & natural saat diklik normal
+    // Tactile surprise hop / hiccup bounce on regular click (uniform scale, zero distortion)
     mascotControls.stop();
     mascotControls.start({
-      y: [0, -14, 2, 0],
-      scaleX: [1, 0.98, 1.015, 0.995, 1],
-      scaleY: [1, 1.03, 0.985, 1.005, 1],
-      transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+      scale: [1, 0.968, 1.018, 0.995, 1],
+      y: [0, 4, -9, 2, 0],
+      transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
     });
 
     // Klik normal: maju ke dialog berikutnya
@@ -385,6 +439,15 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   const mascotImageSrc = ANNA_SPRITES[activePose] || ANNA_SPRITES.default;
 
+  useEffect(() => {
+    if (!mascotImageSrc) return;
+    const img = new Image();
+    img.src = mascotImageSrc;
+    img.onload = () => {
+      setPrevMascotSrc(mascotImageSrc);
+    };
+  }, [mascotImageSrc]);
+
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#1A0F0A]">
       {/* LAYER 0: Backdrop */}
@@ -401,12 +464,19 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             style={{ transformOrigin: 'bottom center' }}
             className="relative h-full flex items-end"
           >
-            {/* Single Image Element tanpa key: Browser buffer-swap instan tanpa blink, tanpa dobel/nimpa */}
+            {/* Double-buffered zero-blink mascot rendering: old pose stays underneath while new pose decodes */}
+            {prevMascotSrc && prevMascotSrc !== mascotImageSrc && (
+              <img
+                src={prevMascotSrc}
+                alt=""
+                className="h-full object-contain pointer-events-none select-none absolute inset-0 z-0"
+              />
+            )}
             <img
               src={mascotImageSrc}
               alt="Duta Kampus Anna"
-              decoding="async"
-              className="h-full object-contain pointer-events-none select-none"
+              className="h-full object-contain pointer-events-none select-none relative z-10"
+              onLoad={() => setPrevMascotSrc(mascotImageSrc)}
             />
           </motion.div>
         </div>
@@ -462,8 +532,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
-      <div className="absolute right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 w-[760px] select-none">
+      <div className="absolute right-6 md:right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
+        <div className="relative z-20 flex flex-col gap-3.5 sm:gap-4 w-[min(94vw,740px)] select-none">
           {/* Game Logo with Gentle Float */}
           <div className="flex justify-center items-center pb-2 select-none pointer-events-none logo-floating">
             <img
@@ -474,8 +544,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
           </div>
 
-          {/* BARIS 1: Tombol Utama (Persegi Panjang Penuh / Master Academic Planner) */}
-          <div className="relative group w-full select-none">
+          {/* BARIS 1: Tombol Utama (Buku Agenda Kulit Tebal / Master Academic Planner) */}
+          <motion.div
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.98, y: 0 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+            className="relative group w-full select-none"
+          >
             {/* Stacked Leather Planner Backing underneath */}
             <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#26150B] rounded-2xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-150" />
 
@@ -492,7 +567,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   onStartNewRun();
                 }
               }}
-              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[116px]"
+              className="relative text-left select-none cursor-pointer focus:outline-none block overflow-hidden rounded-2xl bg-[#3D2614] hover:bg-[#4F321B] border-2 border-[#8C6D53] hover:border-[#D4AF37] p-4.5 px-5 transition-all duration-150 shadow-md hover:shadow-lg flat-sheen w-full h-[120px]"
             >
               {/* 4 Corner Brass Protectors */}
               <CornerBrass position="tl" />
@@ -509,7 +584,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <BinderPunchHoles count={3} className="border-r border-dashed border-[#8C6D53]/60" />
 
                   <div className="flex flex-col justify-center">
-                    <h3 className="font-black text-3xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <span className="px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider bg-[#B45309] text-[#FAF6EE] border border-[#D4AF37]/50">
+                        {hasActiveRun ? 'SEMESTER AKTIF' : 'REGISTRASI KRS'}
+                      </span>
+                    </div>
+                    <h3 className="font-black text-2xl lg:text-3xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
                       {hasActiveRun ? 'LANJUTKAN SEMESTER' : 'MULAI SEMESTER BARU'}
                     </h3>
                     <p className="text-sm text-[#D4C3A3] font-bold mt-1">
@@ -534,7 +614,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 </div>
               </div>
             </button>
-          </div>
+          </motion.div>
 
           {hasActiveRun && (
             <div className="flex justify-end -mt-1.5 pr-2">
@@ -544,31 +624,37 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   soundManager.playSfx('click');
                   setShowResetConfirm(true);
                 }}
-                className="text-[11px] font-bold text-[#D4C3A3] hover:text-rose-400 transition-colors underline cursor-pointer select-none py-0.5"
+                className="text-xs font-bold text-[#D4C3A3] hover:text-rose-400 transition-colors underline cursor-pointer select-none py-0.5"
               >
                 Mulai Semester Baru (Reset)
               </button>
             </div>
           )}
 
-          {/* BARIS 2: Histori Permainan & Galeri Permainan */}
-          <div className="grid grid-cols-2 gap-3.5">
+          {/* BARIS 2: Histori Permainan & Galeri Permainan (Tab Indeks Binder Bertumpuk) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <MenuActionButton
+              tabLabel="KHS & ARSIP"
+              tabColor="#2563EB"
+              baseRotation={-0.8}
               title="HISTORI PERMAINAN"
               subtitle="Riwayat & Transkrip KHS"
-              icon={<BookMarked size={24} className="text-[#5C3D28]" />}
-              iconContainerStyle="bg-[#EADBCE]/70 border-[#CBB59D]"
+              icon={<BookMarked size={24} className="text-[#1D4ED8]" />}
+              iconContainerStyle="bg-[#DBEAFE] border-[#BFDBFE]"
               cardBg="bg-[#FAF6EE]"
-              hoverBorder="hover:border-[#5C3D28]"
+              hoverBorder="hover:border-[#1D4ED8]"
               accessory="paperclip"
               onClick={() => setShowGallery(true)}
             />
 
             <MenuActionButton
+              tabLabel="PUSTAKA TEKNIK"
+              tabColor="#B45309"
+              baseRotation={0.6}
               title="GALERI PERMAINAN"
               subtitle="Teknik, Istirahat, dan Dilema"
               icon={<Layers size={24} className="text-[#8B5235]" />}
-              iconContainerStyle="bg-[#EADBCE]/70 border-[#CBB59D]"
+              iconContainerStyle="bg-[#FEF3C7] border-[#FDE68A]"
               cardBg="bg-[#F5EFE6]"
               hoverBorder="hover:border-[#8B5235]"
               accessory="ribbon"
@@ -579,9 +665,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
           </div>
 
-          {/* BARIS 3: Tutorial & Pengaturan */}
-          <div className="grid grid-cols-2 gap-3.5">
+          {/* BARIS 3: Tutorial & Pengaturan (Tab Indeks Binder Bertumpuk) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <MenuActionButton
+              tabLabel="PEDOMAN KAMPUS"
+              tabColor="#2D6A4F"
+              baseRotation={-0.5}
               title="TUTORIAL"
               subtitle="Pedoman & Simulasi Praktik"
               icon={<HelpCircle size={24} className="text-[#2D6A4F]" />}
@@ -592,6 +681,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
 
             <MenuActionButton
+              tabLabel="AUDIO & RADIO FM"
+              tabColor="#7C3AED"
+              baseRotation={0.7}
               title="PENGATURAN"
               subtitle="Audio & Suasana Belajar"
               icon={<Settings size={24} className="text-[#6B21A8]" />}

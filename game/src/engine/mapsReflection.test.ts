@@ -1,7 +1,13 @@
 // src/engine/mapsReflection.test.ts - Unit Tests for MAPS-15 Evaluation & Telemetry
 import { describe, expect, it } from 'vitest'
-import type { ActiveRunState, TaskRunState } from '../data/types'
-import { evaluateMaps15, generateTelemetryCode } from './mapsReflection'
+import type { ActiveRunState, RunSummary, TaskRunState } from '../data/types'
+import {
+  calcRunActionTiming,
+  evaluateMaps15,
+  generateTelemetryCode,
+  pruneArchiveRuns,
+  toggleArchivePin,
+} from './mapsReflection'
 
 const createMockRun = (overrides?: Partial<ActiveRunState>): ActiveRunState => ({
   seed: 12345,
@@ -518,5 +524,84 @@ describe('evaluateMaps15 & Telemetry', () => {
     const evalData = evaluateMaps15(run)
     expect(evalData.indicators.distractionRate).toBe(0.5)
     expect(evalData.focusPersistence.secondaryFact).toContain('1 dilema kampus')
+  })
+
+  it('calculates separate average card and rest decision times via calcRunActionTiming', () => {
+    const timing = calcRunActionTiming([
+      { id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', title: 'C1', description: '', decisionTimeMs: 3000 },
+      { id: '2', cycle: 1, phase: 'Siang', type: 'CARD', title: 'C2', description: '', decisionTimeMs: 5000 },
+      { id: '3', cycle: 1, phase: 'Sore', type: 'REST', title: 'R1', description: '', decisionTimeMs: 2000 },
+      { id: '4', cycle: 1, phase: 'Malam', type: 'NIGHT', title: 'N1', description: '', decisionTimeMs: 9000 },
+    ])
+    expect(timing.avgCardDecisionMs).toBe(4000)
+    expect(timing.avgRestDecisionMs).toBe(2000)
+  })
+
+  it('prunes archive runs keeping 1 Best Run, up to 5 Pinned Runs, and 15 Recent Log Runs with full data', () => {
+    const makeSummary = (idx: number, score: number, isPinned = false): RunSummary => ({
+      runId: `RUN-${idx}`,
+      characterId: 'CHR-01',
+      endingId: 'END_01',
+      finalGpa: 3.5,
+      finalScore: score,
+      completedTasksCount: 5,
+      date: '10/11/2026',
+      isPinned,
+      finalDeck: ['TEK_01', 'TEK_02'],
+      actionHistory: [{ id: `a-${idx}`, cycle: 1, phase: 'Pagi', type: 'CARD', title: 'Card', description: 'Desc' }],
+    })
+
+    // Create 25 runs (newest first: index 25 down to 1)
+    // Run-2 has the highest score ever (9999) -> should be auto-saved as isBestRun
+    // Run-1, Run-3, Run-4, Run-5, Run-6 are pinned (5 runs)
+    const rawRuns: RunSummary[] = []
+    for (let i = 25; i >= 1; i--) {
+      const score = i === 2 ? 9999 : 1000 + i
+      const pinned = [1, 3, 4, 5, 6].includes(i)
+      rawRuns.push(makeSummary(i, score, pinned))
+    }
+
+    const pruned = pruneArchiveRuns(rawRuns)
+    // Should keep: 15 recent unpinned/non-best (RUN-25..RUN-11) + 5 pinned (RUN-6,5,4,3,1) + 1 best (RUN-2) = 21 runs
+    expect(pruned.length).toBe(21)
+    const best = pruned.find((r) => r.isBestRun)
+    expect(best?.runId).toBe('RUN-2')
+    expect(best?.actionHistory?.length).toBe(1)
+    expect(best?.finalDeck).toEqual(['TEK_01', 'TEK_02'])
+
+    // Old unpinned non-best runs (RUN-10, RUN-9, RUN-8, RUN-7) should be evicted
+    expect(pruned.some((r) => r.runId === 'RUN-10')).toBe(false)
+    expect(pruned.some((r) => r.runId === 'RUN-7')).toBe(false)
+    // Pinned old runs and Best Run remain
+    expect(pruned.some((r) => r.runId === 'RUN-1')).toBe(true)
+    expect(pruned.some((r) => r.runId === 'RUN-2')).toBe(true)
+  })
+
+  it('enforces max 5 pinned runs in toggleArchivePin and allows unpinning', () => {
+    const runs: RunSummary[] = [1, 2, 3, 4, 5, 6].map((i) => ({
+      runId: `RUN-${i}`,
+      characterId: 'CHR-01',
+      endingId: 'END_01',
+      finalGpa: 3.5,
+      finalScore: 1000 + i,
+      completedTasksCount: 4,
+      date: '10/11/2026',
+      isPinned: i <= 5,
+    }))
+
+    // Attempting to pin 6th run fails with LIMIT_REACHED
+    const resLimit = toggleArchivePin(runs, 'RUN-6')
+    expect(resLimit.status).toBe('LIMIT_REACHED')
+    expect(resLimit.runs.filter((r) => r.isPinned).length).toBe(5)
+
+    // Unpinning RUN-1 succeeds
+    const resUnpin = toggleArchivePin(runs, 'RUN-1')
+    expect(resUnpin.status).toBe('UNPINNED')
+    expect(resUnpin.runs.find((r) => r.runId === 'RUN-1')?.isPinned).toBe(false)
+
+    // Now pinning RUN-6 succeeds
+    const resPin = toggleArchivePin(resUnpin.runs, 'RUN-6')
+    expect(resPin.status).toBe('PINNED')
+    expect(resPin.runs.find((r) => r.runId === 'RUN-6')?.isPinned).toBe(true)
   })
 })

@@ -42,6 +42,20 @@ describe('deck engine', () => {
     expect(unique.size).toBe(8)
   })
 
+  it('generateStarterDeck and generateDraftOptions strictly exclude TEK_06 for Celyn and Mahika', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const celynDeck = generateStarterDeck('CHR-03', createRng(seed))
+      const mahikaDeck = generateStarterDeck('CHR-08', createRng(seed))
+      expect(celynDeck).not.toContain('TEK_06')
+      expect(mahikaDeck).not.toContain('TEK_06')
+
+      const celynDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-03')
+      const mahikaDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-08')
+      expect(celynDraft.map((c) => c.id)).not.toContain('TEK_06')
+      expect(mahikaDraft.map((c) => c.id)).not.toContain('TEK_06')
+    }
+  })
+
   it('generateStarterDeck generates varied decks with different seeds', () => {
     const deck1 = generateStarterDeck('CHR-01', createRng(111))
     const deck2 = generateStarterDeck('CHR-01', createRng(999))
@@ -180,14 +194,29 @@ describe('deck engine', () => {
     expect(isTechniquePlayable(tek07, 3, 'Malam')).toBe(true)
     expect(isTechniquePlayable(tek07, 3, 'Siang')).toBe(false)
 
-    // TEK_24: Sprint Skripsi (requires active TA)
-    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'Sprint', timeRequirement: 'Bebas' as const, energy: -4, rarity: 'Sangat Rendah' as const, understanding: 10, progress: 25, joy: -2, stress: 3, specialEffect: '', description: '' }
-    expect(isTechniquePlayable(tek24, 4, 'Sore', false)).toBe(false)
-    expect(isTechniquePlayable(tek24, 4, 'Sore', true)).toBe(true)
+    // TEK_24: SKS (playable in any phase, rejected for Celyn and Mahika)
+    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'SKS', timeRequirement: 'Bebas' as const, energy: -9, rarity: 'Sangat Rendah' as const, understanding: 0, progress: 39, joy: -6, stress: 6, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-01')).toBe(true)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-03')).toBe(false)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-08')).toBe(false)
 
     // allowedCardId (Tutorial constraint)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_01')).toBe(true)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_02')).toBe(false)
+
+    // TEK_33: Biological Prime Time costs 0 energy in all phases
+    const tek33 = { id: 'TEK_33' as TechniqueId, name: 'BPT', timeRequirement: 'Bebas' as const, energy: 0, rarity: 'Rendah' as const, understanding: 0, progress: 0, joy: 0, stress: 0, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek33, 0, 'Pagi')).toBe(true)
+
+    // TEK_32: Rubber Duck free when isFree is true
+    const tek32 = { id: 'TEK_32' as TechniqueId, name: 'Rubber Duck', timeRequirement: 'Bebas' as const, energy: -4, rarity: 'Rendah' as const, understanding: 8, progress: 8, joy: 1, stress: 0, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek32, 0, 'Siang', false, null, undefined, true)).toBe(true)
+    expect(isTechniquePlayable(tek32, 0, 'Siang', false, null, undefined, false)).toBe(false)
+
+    // TEK_31: 5-Second Rule free when isFree is true (< 25% target progress)
+    const tek31 = { id: 'TEK_31' as TechniqueId, name: '5-Second Rule', timeRequirement: 'Bebas' as const, energy: -3, rarity: 'Sedang' as const, understanding: 1, progress: 10, joy: -2, stress: 3, specialEffect: '', description: '' }
+    expect(isTechniquePlayable(tek31, 0, 'Pagi', false, null, undefined, true)).toBe(true)
+    expect(isTechniquePlayable(tek31, 0, 'Pagi', false, null, undefined, false)).toBe(false)
   })
 
   it('maps sheet spawn rarity into player-friendly card tiers (Biasa, Langka, Epik, Paripurna)', () => {

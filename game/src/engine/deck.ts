@@ -82,8 +82,12 @@ export const generateStarterDeck = (
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
+  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId)
   const pool = allCards.filter(
-    (t) => !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) && (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+    (t) =>
+      !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (!isCelynOrMahika || t.id !== 'TEK_06')
   )
 
   const chosen: TechniqueId[] = []
@@ -133,11 +137,13 @@ export const generateDraftOptions = (
   characterId?: string
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
+  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId || '')
   const pool = allCards.filter(
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
       !existingDeck.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (!isCelynOrMahika || t.id !== 'TEK_06')
   )
 
   const selected: TechniqueData[] = []
@@ -186,9 +192,12 @@ export const isCardEligibleForPhase = (cardId: TechniqueId, phase?: Phase): bool
   return card.timeRequirement === 'Bebas' || card.timeRequirement === phase
 }
 
-export const getTechniqueRequiredEnergy = (card: TechniqueData, phase?: Phase): number => {
-  if (card.id === 'TEK_17') return 4
-  if (card.id === 'TEK_33') return phase === 'Pagi' ? 2 : 0
+export const getTechniqueRequiredEnergy = (
+  card: TechniqueData,
+  _phase?: Phase,
+  isFree?: boolean
+): number => {
+  if (isFree) return 0
   return card.energy < 0 ? Math.abs(card.energy) : 0
 }
 
@@ -196,28 +205,33 @@ export const isTechniquePlayable = (
   card: TechniqueData,
   currentEnergy: number,
   phase: Phase,
-  hasActiveFinalProject: boolean = false,
+  _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
-  characterId?: string
+  characterId?: string,
+  isFree?: boolean
 ): boolean => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
+  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
-  const isTaMatch = card.id !== 'TEK_24' || hasActiveFinalProject
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
-  return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch && isTaMatch
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
+  return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch
 }
 
 export const getTechniqueDisabledReason = (
   card: TechniqueData,
   currentEnergy: number,
   phase: Phase,
-  hasActiveFinalProject: boolean = false,
+  _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
-  characterId?: string
+  characterId?: string,
+  isFree?: boolean
 ): string | null => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') {
     return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+  }
+  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) {
+    return 'Ditolak Karakter'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     return 'Terkunci Tutorial'
@@ -225,12 +239,9 @@ export const getTechniqueDisabledReason = (
   if (card.timeRequirement !== 'Bebas' && card.timeRequirement !== phase) {
     return `Wajib Babak ${card.timeRequirement}`
   }
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase)
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
   if (currentEnergy < reqEnergy) {
     return `Energi Kurang (${currentEnergy}/${reqEnergy})`
-  }
-  if (card.id === 'TEK_24' && !hasActiveFinalProject) {
-    return 'Khusus Skripsi'
   }
   return null
 }

@@ -42,6 +42,8 @@ export const CLUTCH_SUBMIT_THRESHOLD = 85
 export const ABSENCE_TOLERANCE = 1
 export const BURNOUT_STREAK = 3
 export const APATHY_STREAK = 4
+export const ARCHIVE_RECENT_LIMIT = 15
+export const ARCHIVE_PINNED_LIMIT = 5
 
 export const GRADE_POINT_MAP: Record<Grade, number> = {
   A: 4.0,

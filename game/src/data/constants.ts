@@ -123,6 +123,7 @@ export const RASHEED_AI_HALLUCINATION_STRESS_PENALTY = 1 // +1 stress
 export const RASHEED_AI_OUT_OF_CONTEXT_CHANCE = 0.10 // 10%
 export const RASHEED_AI_OUT_OF_CONTEXT_DURATION_PHASES = 2
 export const RASHEED_AI_CRASH_CHANCE = 0.05 // 5%
+export const RASHEED_AI_PROGRESS_CAP_RATIO = 0.75 // Autonomous AI can only progress up to 75%
 export const RASHEED_SUDOKU_MAX_HINTS = 3
 export const RASHEED_SUDOKU_4X4_MIN_BLANKS = 4
 export const RASHEED_SUDOKU_4X4_MAX_BLANKS = 6

@@ -14,7 +14,7 @@ import {
   NINDYA_STUDIO_HANGOVER_MAX_ENERGY, NINDYA_STUDIO_HANGOVER_MAX_JOY, NINDYA_STUDIO_HANGOVER_MIN_STRESS,
   RASHEED_AI_CRASH_CHANCE, RASHEED_AI_DRIFT_RISK_PER_PHASE,
   RASHEED_AI_HALLUCINATION_CHANCE, RASHEED_AI_HALLUCINATION_PROGRESS_LOSS, RASHEED_AI_HALLUCINATION_STRESS_PENALTY,
-  RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
+  RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_CAP_RATIO, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
   RASHEED_AI_UNDERSTANDING_ACTIVE_MAX, RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX, RASHEED_AI_UNDERSTANDING_IDLE_MIN,
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
   RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED,
@@ -432,6 +432,33 @@ export const calcRasheedSplashProgress = (parentTarget: number, rng: () => numbe
 }
 
 export const calcAiSplashProgress = calcRasheedSplashProgress
+
+export const calcRasheedAiCappedProgress = (
+  currentProgress: number,
+  targetProgress: number,
+  progGain: number,
+  isFinalProject: boolean = true
+): { nextProgress: number; actualGain: number; isCapped: boolean } => {
+  if (!isFinalProject) {
+    const nextProgress = Math.min(targetProgress, currentProgress + progGain)
+    return { nextProgress, actualGain: nextProgress - currentProgress, isCapped: nextProgress >= targetProgress }
+  }
+
+  const maxAiProgress = Math.floor(targetProgress * RASHEED_AI_PROGRESS_CAP_RATIO)
+  if (currentProgress >= maxAiProgress) {
+    return { nextProgress: currentProgress, actualGain: 0, isCapped: true }
+  }
+  const actualGain = Math.max(0, Math.min(progGain, maxAiProgress - currentProgress))
+  const nextProgress = currentProgress + actualGain
+  return { nextProgress, actualGain, isCapped: nextProgress >= maxAiProgress }
+}
+
+export const checkRasheedAiCrash = (driftRisk: number, roll: number): boolean => {
+  if (driftRisk >= 100) return true
+  if (driftRisk < 40) return false
+  const crashChance = ((driftRisk - 35) / 100) * 0.35
+  return roll < crashChance
+}
 
 export const isRasheedEventImmune = (eventId: string): boolean => eventId === 'EVT_01' || eventId === 'EVT_04'
 

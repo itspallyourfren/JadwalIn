@@ -17,9 +17,9 @@ import type {
 import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, applyNindyaStudioClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
-  calcRasheedAiAutonomousProgress, calcRasheedAiContinuousUnderstanding, calcRasheedDriftReduction,
+  calcRasheedAiAutonomousProgress, calcRasheedAiCappedProgress, calcRasheedAiContinuousUnderstanding, calcRasheedDriftReduction,
   calcRendraEmperorSplash, calcTriageProgressBonus,
-  checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkTheCourtTrigger, clampCourseUnderstanding,
+  checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkRasheedAiCrash, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, distributeEmperorSplash, executeRevival, isNindyaScaleLocked,
   rollAdaptGacha, rollDevilEffect, rollLecturerAssistance,
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
@@ -566,7 +566,7 @@ export const expertTickAiTurn = (set: ExpertStoreSet, get: ExpertStoreGet): void
   const rng = createRng(run.seed + run.cycle * 83 + run.stats.energy * 7)
   const driftDelta = RASHEED_AI_DRIFT_MIN_PER_PHASE + Math.floor(rng() * (RASHEED_AI_DRIFT_MAX_PER_PHASE - RASHEED_AI_DRIFT_MIN_PER_PHASE + 1))
   const newDriftRisk = Math.min(100, (run.aiDriftRisk ?? 0) + driftDelta)
-  const isBroken = newDriftRisk >= 100 || (rng() < (newDriftRisk / 100))
+  const isBroken = checkRasheedAiCrash(newDriftRisk, rng())
 
   const updatedTasks = [...run.activeTasks]
   const currentTask = { ...updatedTasks[taskIndex] }
@@ -595,26 +595,32 @@ export const expertTickAiTurn = (set: ExpertStoreSet, get: ExpertStoreGet): void
       deltaStats: { stress: 1 },
     }
   } else {
-    const prog = calcRasheedAiAutonomousProgress(rng)
-    currentTask.progress = Math.min(currentTask.targetProgress, currentTask.progress + prog)
+    const rawProg = calcRasheedAiAutonomousProgress(rng)
+    const { nextProgress, actualGain, isCapped } = calcRasheedAiCappedProgress(
+      prevProg, currentTask.targetProgress, rawProg, currentTask.scale === 'Tugas Akhir'
+    )
+    currentTask.progress = nextProgress
     updatedTasks[taskIndex] = currentTask
 
+    const cappedMsg = isCapped ? ' 🛑 Batas AI 75% tercapai! Sisa 25% wajib dikerjakan manual di Slot 1.' : ''
     aiLogEntry = {
       id: `ai-turn-${Date.now()}`,
       cycle: run.cycle,
       phase: run.phase,
       type: 'CARD',
-      title: '🤖 AI Co-Pilot: Progres Otonom',
-      description: `AI berhasil memproses sub-modul "${currentTask.name}" secara otonom (+${prog} Progres). Drift Risk bertambah (+${driftDelta}%).`,
-      deltaProgress: [{
+      title: isCapped && actualGain === 0 ? '🤖 AI Co-Pilot: Batas 75% Tercapai' : '🤖 AI Co-Pilot: Progres Otonom',
+      description: actualGain > 0
+        ? `AI berhasil memproses sub-modul "${currentTask.name}" secara otonom (+${actualGain} Progres). Drift Risk bertambah (+${driftDelta}%).${cappedMsg}`
+        : `Tugas "${currentTask.name}" telah mencapai batas kemampuan AI (75%). Selesaikan sisa 25% secara manual di Meja Utama.`,
+      deltaProgress: actualGain > 0 ? [{
         taskId: currentTask.id,
         taskName: currentTask.name,
-        delta: prog,
+        delta: actualGain,
         prevProgress: prevProg,
         newProgress: currentTask.progress,
         targetProgress: currentTask.targetProgress,
         remainingBabak: currentTask.remainingBabak,
-      }],
+      }] : undefined,
     }
   }
 
@@ -927,7 +933,7 @@ export const processRasheedAiAutonomousTurn = (
       const tIdx = updatedTasks.findIndex((t) => t.id === activeAiTask.id)
       const driftDelta = RASHEED_AI_DRIFT_MIN_PER_PHASE + Math.floor(aiRng() * (RASHEED_AI_DRIFT_MAX_PER_PHASE - RASHEED_AI_DRIFT_MIN_PER_PHASE + 1))
       nextDriftRisk = Math.min(100, (run.aiDriftRisk ?? 0) + driftDelta)
-      const isBroken = nextDriftRisk >= 100 || (aiRng() < (nextDriftRisk / 100))
+      const isBroken = checkRasheedAiCrash(nextDriftRisk, aiRng())
 
       if (isBroken) {
         nextIsCrash = true
@@ -944,30 +950,36 @@ export const processRasheedAiAutonomousTurn = (
           deltaStats: { stress: 1 },
         }
       } else {
-        const aProg = calcRasheedAiAutonomousProgress(aiRng)
         const curAiTask = { ...updatedTasks[tIdx] }
         const prevAiProg = curAiTask.progress
-        curAiTask.progress = Math.min(curAiTask.targetProgress, curAiTask.progress + aProg)
+        const rawProg = calcRasheedAiAutonomousProgress(aiRng)
+        const { nextProgress, actualGain, isCapped } = calcRasheedAiCappedProgress(
+          prevAiProg, curAiTask.targetProgress, rawProg, curAiTask.scale === 'Tugas Akhir'
+        )
+        curAiTask.progress = nextProgress
         updatedTasks = [...updatedTasks]
         updatedTasks[tIdx] = curAiTask
 
         const isReadyMsg = curAiTask.progress >= curAiTask.targetProgress ? ' ✨ Target 100% tercapai! Siap dikumpulkan.' : ''
+        const cappedMsg = isCapped && curAiTask.progress < curAiTask.targetProgress ? ' 🛑 Batas AI 75% tercapai! Sisa 25% wajib dikerjakan manual di Meja Utama (Slot 1).' : ''
         aiLogEntry = {
           id: `ai-turn-${Date.now()}`,
           cycle: run.cycle,
           phase: run.phase,
           type: 'CARD',
-          title: '🤖 AI Co-Pilot: Progres Otonom & Riset',
-          description: `AI memproses "${curAiTask.name}" (+${aProg} Progres). Riset AI: +${uGain} Pemahaman ${targetCourse}.${isReadyMsg}`,
-          deltaProgress: [{
+          title: isCapped && actualGain === 0 ? '🤖 AI Co-Pilot: Batas 75% Tercapai' : '🤖 AI Co-Pilot: Progres Otonom & Riset',
+          description: actualGain > 0
+            ? `AI memproses "${curAiTask.name}" (+${actualGain} Progres). Riset AI: +${uGain} Pemahaman ${targetCourse}.${isReadyMsg}${cappedMsg}`
+            : `Tugas "${curAiTask.name}" telah mencapai batas kemampuan AI (75%). Riset AI: +${uGain} Pemahaman ${targetCourse}. Lanjutkan sisa 25% secara manual di Meja Utama.`,
+          deltaProgress: actualGain > 0 ? [{
             taskId: curAiTask.id,
             taskName: curAiTask.name,
-            delta: aProg,
+            delta: actualGain,
             prevProgress: prevAiProg,
             newProgress: curAiTask.progress,
             targetProgress: curAiTask.targetProgress,
             remainingBabak: curAiTask.remainingBabak,
-          }],
+          }] : undefined,
           deltaUnderstanding: targetCourse ? [{
             course: targetCourse,
             delta: uGain,

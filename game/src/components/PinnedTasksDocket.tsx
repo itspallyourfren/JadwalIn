@@ -176,6 +176,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           const deadlineInfo = calcTaskDeadlineInfo(task, run.cycle, run.phase);
           const driftRisk = run.aiDriftRisk ?? 0;
           const triageInfo = isMahika ? getMahikaTaskTriageInfo(rem, task.lifespanBabak || 28) : null;
+          const isAiCappedAt75 = Boolean(
+            isRasheed && isAiSlot && task.scale === 'Tugas Akhir' && task.progress >= Math.floor(task.targetProgress * 0.75) && task.progress < task.targetProgress
+          );
 
           return (
             <motion.div
@@ -225,13 +228,17 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   className={`absolute -top-2.5 left-4 z-20 px-2 py-0.5 rounded-t-md text-xs font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-t-2 border-x-2 ${
                     run.isAiCatastrophicCrash
                       ? 'bg-rose-100 border-rose-500 text-rose-800'
+                      : isAiCappedAt75
+                      ? 'bg-amber-100 border-amber-500 text-amber-900'
                       : 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
                   }`}
                 >
-                  <Bot size={13} className={run.isAiCatastrophicCrash ? 'text-rose-600' : 'text-[#0284C7]'} />
+                  <Bot size={13} className={run.isAiCatastrophicCrash ? 'text-rose-600' : isAiCappedAt75 ? 'text-amber-700' : 'text-[#0284C7]'} />
                   <span>
                     {run.isAiCatastrophicCrash
                       ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
+                      : isAiCappedAt75
+                      ? 'SLOT 2 · BATAS AI 75% (LANJUTKAN MANUAL DI SLOT 1)'
                       : (run.activeAiIssues && run.activeAiIssues.length > 0)
                       ? `SLOT 2 · AI PERLU DEBUG (${run.activeAiIssues.length} ISU)`
                       : 'SLOT 2 · AI CO-PILOT (AKTIF)'}
@@ -316,6 +323,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       MANUAL
                     </span>
                   ) : null}
+                  {isAiCappedAt75 && (
+                    <span className="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-400 text-amber-900 text-xs font-black">
+                      MAX AI 75%
+                    </span>
+                  )}
                   {task.isAccApproved && (
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-400 text-emerald-800 text-xs font-black">
                       ACC
@@ -481,15 +493,21 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       <span>Progres Pengerjaan</span>
                     </span>
                     <span
-                      className={progressPercent >= 100 ? 'text-emerald-700 font-black' : isNindyaLockedAt70 ? 'text-amber-800 font-black' : 'text-[#C026D3] font-black'}
+                      className={
+                        progressPercent >= 100
+                          ? 'text-emerald-700 font-black'
+                          : isNindyaLockedAt70 || isAiCappedAt75
+                          ? 'text-amber-800 font-black'
+                          : 'text-[#C026D3] font-black'
+                      }
                     >
-                      {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}) {progressPercent >= 100 && '✓'}
+                      {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {progressPercent >= 100 && '✓'}
                     </span>
                   </div>
                   <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all rounded-full ${
-                        progressPercent >= 100 ? 'bg-emerald-600' : isNindyaLockedAt70 ? 'bg-amber-500' : 'bg-[#FF73FE]'
+                        progressPercent >= 100 ? 'bg-emerald-600' : isNindyaLockedAt70 || isAiCappedAt75 ? 'bg-amber-500' : 'bg-[#FF73FE]'
                       }`}
                       style={{ width: `${Math.min(100, progressPercent)}%` }}
                     />

@@ -6,7 +6,10 @@ import {
   calcSudokuBlanks,
   AI_ISSUES_META,
   checkPrerequisitesMet,
+  checkRasheedAiCrash,
+  calcRasheedAiCappedProgress,
 } from './expertMechanics'
+import { RASHEED_AI_PROGRESS_CAP_RATIO } from '../data/constants'
 import { getCourseUnderstandingCap, calcMentalBurden } from './formula'
 import { createRng } from './rng'
 import { useGameStore } from '../store/useGameStore'
@@ -355,5 +358,109 @@ describe('Rasheed (CHR-10) AI Continuous Understanding, Target Rebalance & Slot 
     expect(runAfterResolve.phase).toBe('Sore') // Advances 2 phases (Pagi -> Sore)
     expect(runAfterResolve.stats.stress).toBe(5) // -2 Stress
     expect(runAfterResolve.stats.joy).toBe(6) // +1 Joy
+  })
+
+  it('14. verifies Skripsi Rasheed TSK-1026 has targetProgress calibrated to 520 (+200% scale)', () => {
+    const rasheedTasks = (tugasJson as any[]).filter((t) => t.id.startsWith('TSK-10'))
+    const tsk1026 = rasheedTasks.find((t) => t.id === 'TSK-1026')
+    expect(tsk1026).toBeDefined()
+    expect(tsk1026?.targetProgress).toBe(520)
+    expect(tsk1026?.targetUnderstanding).toBe(138)
+    expect(tsk1026?.isAiCompatible).toBe(true)
+  })
+
+  it('15. verifies checkRasheedAiCrash safe zone (<40% drift = 0% crash) and 100% crash at >=100% drift', () => {
+    // 1. Safe zone: Any drift under 40% NEVER crashes regardless of roll
+    for (let d = 0; d < 40; d += 5) {
+      expect(checkRasheedAiCrash(d, 0.0001)).toBe(false)
+      expect(checkRasheedAiCrash(d, 0.5)).toBe(false)
+      expect(checkRasheedAiCrash(d, 0.999)).toBe(false)
+    }
+
+    // 2. Scaled moderate zone: 40% to 99% has reduced moderate crash odds
+    // At drift 50%: crashChance is ((50-35)/100)*0.35 = 0.0525 (5.25%)
+    expect(checkRasheedAiCrash(50, 0.05)).toBe(true)
+    expect(checkRasheedAiCrash(50, 0.06)).toBe(false)
+
+    // At drift 80%: crashChance is ((80-35)/100)*0.35 = 0.1575 (15.75%)
+    expect(checkRasheedAiCrash(80, 0.15)).toBe(true)
+    expect(checkRasheedAiCrash(80, 0.16)).toBe(false)
+
+    // 3. Guaranteed crash at 100% or above
+    expect(checkRasheedAiCrash(100, 0.9999)).toBe(true)
+    expect(checkRasheedAiCrash(120, 0.9999)).toBe(true)
+  })
+
+  it('16. verifies calcRasheedAiCappedProgress strictly caps AI task progress at 75%', () => {
+    expect(RASHEED_AI_PROGRESS_CAP_RATIO).toBe(0.75)
+
+    // Example with Skripsi: targetProgress = 520, 75% cap = 390
+    const target = 520
+    const cap = Math.floor(target * 0.75) // 390
+
+    // Below cap: gains normal progress
+    const res1 = calcRasheedAiCappedProgress(350, target, 15)
+    expect(res1.nextProgress).toBe(365)
+    expect(res1.actualGain).toBe(15)
+    expect(res1.isCapped).toBe(false)
+
+    // Approaching cap: gains up to 390 and isCapped becomes true
+    const res2 = calcRasheedAiCappedProgress(385, target, 15)
+    expect(res2.nextProgress).toBe(390)
+    expect(res2.actualGain).toBe(5)
+    expect(res2.isCapped).toBe(true)
+
+    // At or above cap: gains 0 progress and remains capped
+    const res3 = calcRasheedAiCappedProgress(390, target, 15)
+    expect(res3.nextProgress).toBe(390)
+    expect(res3.actualGain).toBe(0)
+    expect(res3.isCapped).toBe(true)
+
+    const res4 = calcRasheedAiCappedProgress(400, target, 10)
+    expect(res4.nextProgress).toBe(400)
+    expect(res4.actualGain).toBe(0)
+    expect(res4.isCapped).toBe(true)
+  })
+
+  it('17. verifies advancePhase() with Rasheed AI task respects 75% progress ceiling', () => {
+    useGameStore.getState().initRun('CHR-10', 999)
+    const run = useGameStore.getState().currentRun!
+
+    const skripsiTask: TaskRunState = {
+      ...run.activeTasks[0],
+      id: 'TSK-1026',
+      name: 'Skripsi: Deep Reinforcement Learning Robotika',
+      scale: 'Tugas Akhir',
+      progress: 388, // Near 75% cap (390 of 520)
+      targetProgress: 520,
+      targetUnderstanding: 138,
+      status: 'ACTIVE',
+      isAiCompatible: true,
+    }
+
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 10,
+        phase: 'Pagi',
+        activeTasks: [skripsiTask],
+        aiSlotTaskId: 'TSK-1026',
+        aiDriftRisk: 10, // Safe zone, no crash
+      } : null,
+    }))
+
+    // Advance Pagi -> Siang: AI processes autonomous progress
+    useGameStore.getState().advancePhase()
+    const stateAfter1 = useGameStore.getState().currentRun!
+    const taskAfter1 = stateAfter1.activeTasks.find((t) => t.id === 'TSK-1026')!
+
+    // Must be capped at exactly 390 (75% of 520)
+    expect(taskAfter1.progress).toBe(390)
+
+    // Advance Siang -> Sore: AI should NOT increase progress beyond 390
+    useGameStore.getState().advancePhase()
+    const stateAfter2 = useGameStore.getState().currentRun!
+    const taskAfter2 = stateAfter2.activeTasks.find((t) => t.id === 'TSK-1026')!
+    expect(taskAfter2.progress).toBe(390)
   })
 })

@@ -206,13 +206,17 @@
 - [x] 23.4 Integrasi Layar & Pre-Run State Machine di `App.tsx`: Hubungkan navigasi `char_briefing` antara `CharacterSelectScreen` dan `initRun(charId)` menuju Visual Novel Prolog.
 - [x] 23.5 Quality Gate & Verification: `npx tsc --noEmit` zero error, `npx vitest run` 100% pass (631 tests), dan audit batas file TS/TSX < 750 baris terjaga.
 
-## [Fase 24: Sistem Capaian Prestasi Mahasiswa (Achievement System - 31 Capaian)]
+## [Fase 24: Sistem Capaian Prestasi Mahasiswa (Achievement System - Target Minimal 120 Capaian)]
 
-- [ ] 24.1 Kontrak Data & Definisi Naming (`types.ts`, `02-naming-glossary.md`, `achievementsData.ts`): Daftarkan 31 Capaian Prestasi Mahasiswa (Pilar A-D, IPK 4.00 vs Tier S terpisah, variasi teknik, 6 expert, 12 karakter lengkap, mekanik Mahika/Rendra/Rasheed/Pia).
-- [ ] 24.2 Logika Evaluator Murni & TDD Vitest (`achievement.ts`, `achievement.test.ts`): Implementasikan `evaluateRuntimeAchievements`, `evaluateRunEndAchievements`, dan `reconcileRetroactiveAchievements` beserta 31 skenario uji Vitest.
-- [ ] 24.3 Integrasi Zustand Store & Audio Cue (`useGameStore.ts`, `runResolution.ts`, `expertActionsHelper.ts`): Hubungkan penyimpanan persistensi `unlockedAchievements`, event hooks aksi runtime, rekonsiliasi run lama, dan audio cue `soundManager.playCue('achievement')`.
+> [!NOTE]
+> **Status Rencana (On Hold / Penundaan untuk Pengayaan Konten)**:
+> Fitur ini ditahan untuk ditingkatkan (di-improve) terlebih dahulu sebelum dieksekusi. Rencana saat rilis fitur ini nanti adalah menampung **minimal 120 capaian (achievements)** yang dapat diraih pemain untuk mencapai **100% gameplay completion** (mengembangkan draft awal 31 capaian menjadi komprehensif di seluruh aspek permainan).
+
+- [ ] 24.1 Kontrak Data & Definisi Naming (`types.ts`, `02-naming-glossary.md`, `achievementsData.ts`): Rancang taksonomi minimal 120 Capaian Prestasi Mahasiswa untuk 100% gameplay completion (Pilar Eksplorasi Teknik, Krisis & Regulasi, Akademik/IPK/KHS, 12 Karakter Reguler & Expert, Event, Ending, serta Easter Eggs).
+- [ ] 24.2 Logika Evaluator Murni & TDD Vitest (`achievement.ts`, `achievement.test.ts`): Implementasikan evaluator runtime, evaluator run-end, dan rekonsiliasi riwayat run lama dengan suite uji Vitest.
+- [ ] 24.3 Integrasi Zustand Store & Audio Cue (`useGameStore.ts`, `runResolution.ts`, `expertActionsHelper.ts`): Hubungkan persistensi `unlockedAchievements`, event hooks, audio cue `soundManager.playCue('achievement')`.
 - [ ] 24.4 Komponen In-Game Toast Notifikasi (`AchievementToast.tsx`): Buat banner notifikasi capaian mengambang flat paper sheet saat pemain meraih capaian di tengah permainan.
-- [ ] 24.5 Modal Ensiklopedia Capaian (`AchievementModal.tsx`): Buat modal buku piagam catatan prestasi mahasiswa dengan tab filter, progress bar, dan status terbuka/terkunci (petunjuk motivasi non-spoiler).
+- [ ] 24.5 Modal Ensiklopedia Capaian (`AchievementModal.tsx`): Buat modal buku piagam catatan prestasi mahasiswa dengan tab kategori, progress bar persentase (menuju 100%), dan status terbuka/terkunci (petunjuk motivasi).
 - [ ] 24.6 Integrasi Entry Point Navigasi: Pasang tombol pintasan capaian di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
 - [ ] 24.7 Quality Gate & Definition of Done: Verifikasi `npx tsc --noEmit` zero error, `npm test -- --run` lulus 100%, verifikasi layout laptop (~0.667x scale) dan kepatuhan aturan konstitusi.
 
@@ -226,6 +230,14 @@
 - [x] 25.6 UI Refactor Sudoku 4x4 (`SudokuDebugModal.tsx`): Desain ulang board dari 6x6 ke 4x4 (angka 1-4, subgrid 2x2), hilangkan tombol close/dismiss, keypad angka 1-4, copywriting ramah non-gamer & peringatan 2 babak + bolos kuliah.
 - [x] 25.7 UI Badge & Status Visual (`GameplayScreen.tsx`, `ConditionTray.tsx`): Izinkan tombol istirahat saat studio Nindya, tampilkan badge status Studio Charrette & Studio Hangover, tampilkan status drift & beban mental Rasheed.
 - [x] 25.8 Automated Test Suite & Definition of Done (`revisiFinalRasheedNindya.test.ts`, `npm test`, `npm run build`): Validasi 100% tes lewat (672 tests lulus), verifikasi batas file < 1.000 baris, zero TypeScript error.
+
+## [Fase 26: Rebalance Scale Lock Nindya & Isolasi Service Worker Dev Caching]
+
+- [x] 26.1 Rebalance Scale Lock Nindya 3 Tugas Kecil (`expertMechanics.ts`, `tugas_karakter.json`): Ubah syarat awal dari 4 menjadi 3 tugas kecil studio (`TSK-1101` 30U/48P, `TSK-1102` 30U/54P, `TSK-1103` 24U/54P; target +20%), pindahkan `TSK-1104` ke Cycle 5–8 sebagai tugas non-syarat awal.
+- [x] 26.2 Pembaruan UI Briefing Karakter 3 Halaman (`CharacterBriefingScreen.tsx`, `characterBriefingData.ts`): Sinkronkan narasi profil, cara kerja gerbang studio, saran mahasiswa, dan bagan alur kelulusan Scale Lock 3 Tahap di Tab 3.
+- [x] 26.3 Sinkronisasi Badge & Indikator Laci Tugas (`TaskSidebarItem.tsx`, `ConditionTray.tsx`): Perbarui label status menjadi `BUTUH: 3 TUGAS KECIL` dan deskripsi debuff baki kondisi.
+- [x] 26.4 Isolasi Service Worker Localhost Dev (`main.tsx`, `sw.js`): Nonaktifkan dan unregister otomatis Service Worker di mode `import.meta.env.DEV`, bersihkan cache browser, bypass request `localhost`/`127.0.0.1` di `sw.js`, dan naikkan versi cache ke `jadwalin-cache-v2` agar toggle `isComingSoon: false` di `expertCharacters.ts` instan tanpa stale cache trap.
+- [x] 26.5 Quality Gate & Verifikasi Dokumentasi (`npm test`, `npm run build`, `docs/PRD.md`, `.agents/rules/01-architecture.md`): Seluruh 48 test file lulus 100% (680 tests pass), build Vite bersih 0 error, dan PRD ter-update lengkap.
 
 
 

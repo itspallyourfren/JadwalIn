@@ -72,8 +72,9 @@ Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest`, `tsx` (menjalankan 
 - Pengujian Vitest juga diizinkan pada `store/` (state machine, alur kuliah/bolos, tutorial, karakter expert) dan `components/` (tes render SSR `renderToString` & ketahanan modal).
 - **Definition of Done (DoD)**: Setiap perubahan wajib lulus `npm run build` (`tsc -b && vite build`) dan `npm test -- --run` tanpa error sebelum di-commit.
 
-## Larangan Over-Engineering
-Tidak ada: event bus, plugin system, ECS, abstract base, generic "manager", config loader, feature flag, logger custom, error boundary berlapis, service worker, SSR, monorepo.
+## Larangan Over-Engineering & Kebijakan Service Worker
+- **Larangan Over-Engineering**: Tidak ada event bus, plugin system, ECS, abstract base, generic "manager", config loader, feature flag, logger custom, error boundary berlapis, SSR, monorepo.
+- **Service Worker (`public/sw.js`)**: Hanya beroperasi pada mode produksi (live PWA / mobile offline asset caching). Pada lingkungan pengembangan lokal (`localhost` / `127.0.0.1`), Service Worker wajib selalu di-bypass dan otomatis di-unregister di `src/main.tsx` beserta pembersihan cache browser. Hal ini menjamin SOP pengujian developer (seperti toggle status buka/kunci karakter `isComingSoon: false` di `src/data/expertCharacters.ts` atau HMR komponen) selalu instan tanpa tersandera stale script cache browser.
 
 ## Git Branching, Remote & Commit Hygiene Guardrails
 - **Branch `development` (Active Working Branch)**: Seluruh proses koding, refactor, dan penambahan fitur wajib berada di branch `development`. Setiap perubahan yang di-commit **wajib langsung di-push ke remote** (`git push origin development`) sebagai cadangan/backup otomatis.

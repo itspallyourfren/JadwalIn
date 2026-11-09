@@ -1,4 +1,4 @@
-// src/components/TeaserVideoWidget.tsx - School Utility & Student Notebook Campus Bulletin Modal (Warta Kampus v2.0)
+// src/components/CampusBulletinModal.tsx - School Utility & Student Notebook Campus Bulletin Modal (Warta Kampus v2.0)
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {

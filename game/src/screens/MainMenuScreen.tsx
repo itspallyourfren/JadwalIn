@@ -14,7 +14,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { CampusBulletinButton, CampusBulletinModal } from '../components/TeaserVideoWidget';
+import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
 
 interface MainMenuScreenProps {
   onStartNewRun: () => void;

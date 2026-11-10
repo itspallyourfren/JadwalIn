@@ -4,8 +4,7 @@ import { ArrowLeft, Sliders, Eye, Layers, Sparkles, RefreshCw } from 'lucide-rea
 import type { TechniqueData, TechniqueId } from '../../data/types';
 import teknikJson from '../../data/teknik.json';
 import { getCardTier, CHARACTER_EXCLUSIVE_TECHNIQUE_IDS } from '../../engine/deck';
-import { ProceduralCard } from './ProceduralCard';
-import { HybridCanvaCard } from './HybridCanvaCard';
+import { FigmaCardView } from './FigmaCardView';
 import { AnimeCardView } from '../../components/AnimeCardView';
 
 interface CardLabScreenProps {
@@ -13,14 +12,14 @@ interface CardLabScreenProps {
 }
 
 type TierFilter = 'ALL' | 'Biasa' | 'Langka' | 'Epik' | 'Paripurna';
-type ViewMode = 'HYBRID' | 'SIDE_BY_SIDE' | 'ALL_THREE';
+type ViewMode = 'FIGMA_MASTER' | 'SIDE_BY_SIDE' | 'ALL_TEMPLATES';
 
 export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
   const cards = teknikJson as TechniqueData[];
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId>('TEK_01');
   const [tierFilter, setTierFilter] = useState<TierFilter>('ALL');
-  const [viewMode, setViewMode] = useState<ViewMode>('SIDE_BY_SIDE');
-  const [cardWidth, setCardWidth] = useState<number>(300);
+  const [viewMode, setViewMode] = useState<ViewMode>('FIGMA_MASTER');
+  const [cardWidth, setCardWidth] = useState<number>(320);
 
   // Live stat tweaking state for testing
   const selectedCard = cards.find((c) => c.id === selectedCardId) || cards[0];
@@ -30,6 +29,8 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
   const [tweakedJoy, setTweakedJoy] = useState<number>(selectedCard.joy);
   const [tweakedStress, setTweakedStress] = useState<number>(selectedCard.stress);
   const [tweakedTime, setTweakedTime] = useState<string>(selectedCard.timeRequirement);
+  const [tweakedName, setTweakedName] = useState<string>(selectedCard.name);
+  const [tweakedDesc, setTweakedDesc] = useState<string>(selectedCard.description);
 
   // Sync tweaking when card selection changes
   const handleSelectCard = (card: TechniqueData) => {
@@ -40,6 +41,8 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
     setTweakedJoy(card.joy);
     setTweakedStress(card.stress);
     setTweakedTime(card.timeRequirement);
+    setTweakedName(card.name);
+    setTweakedDesc(card.description);
   };
 
   const handleResetTweaking = () => {
@@ -49,6 +52,8 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
     setTweakedJoy(selectedCard.joy);
     setTweakedStress(selectedCard.stress);
     setTweakedTime(selectedCard.timeRequirement);
+    setTweakedName(selectedCard.name);
+    setTweakedDesc(selectedCard.description);
   };
 
   // Filter cards
@@ -75,16 +80,26 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
           <div>
             <h1 className="text-base font-black text-amber-400 flex items-center gap-2">
               <Sparkles size={18} />
-              <span>LAB VISUAL KARTU · UJI SISTEM KODE MURNI</span>
+              <span>LAB VISUAL KARTU · TEMPLATE RESMI FIGMA</span>
             </h1>
             <p className="text-[11px] text-stone-400">
-              Pemisahan Frame & Teks Otomatis dari JSON vs Gambar Mentah Canva
+              Frame Template Figma Asli + Slot Ilustrasi 811x811 + Font & Stat Dinamis
             </p>
           </div>
         </div>
 
         {/* View Mode Switcher */}
         <div className="flex items-center gap-2 bg-stone-900 p-1 rounded-xl border border-stone-700">
+          <button
+            onClick={() => setViewMode('FIGMA_MASTER')}
+            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+              viewMode === 'FIGMA_MASTER'
+                ? 'bg-amber-500 text-stone-950 shadow'
+                : 'text-stone-400 hover:text-white'
+            }`}
+          >
+            ✨ Hasil Figma (Template + Art + Teks + Stat)
+          </button>
           <button
             onClick={() => setViewMode('SIDE_BY_SIDE')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
@@ -93,27 +108,17 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
                 : 'text-stone-400 hover:text-white'
             }`}
           >
-            Bandingkan: Hybrid Canva vs Raw Canva
+            Bandingkan: Figma vs Gambar Lama
           </button>
           <button
-            onClick={() => setViewMode('HYBRID')}
+            onClick={() => setViewMode('ALL_TEMPLATES')}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-              viewMode === 'HYBRID'
+              viewMode === 'ALL_TEMPLATES'
                 ? 'bg-amber-500 text-stone-950 shadow'
                 : 'text-stone-400 hover:text-white'
             }`}
           >
-            Hanya Hybrid Canva
-          </button>
-          <button
-            onClick={() => setViewMode('ALL_THREE')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-              viewMode === 'ALL_THREE'
-                ? 'bg-amber-500 text-stone-950 shadow'
-                : 'text-stone-400 hover:text-white'
-            }`}
-          >
-            Bandingkan 3 Versi
+            Lihat 6 Template Figma
           </button>
         </div>
       </header>
@@ -144,6 +149,28 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
 
             {/* Slider Controls */}
             <div className="space-y-3.5">
+              {/* Card Title Input */}
+              <div className="bg-stone-900/80 p-2.5 rounded-xl border border-stone-800">
+                <span className="text-xs font-bold text-amber-300 block mb-1">Judul Kartu (Indie Flower)</span>
+                <input
+                  type="text"
+                  value={tweakedName}
+                  onChange={(e) => setTweakedName(e.target.value)}
+                  className="w-full bg-stone-950 px-2.5 py-1 rounded-lg border border-stone-700 text-xs font-bold text-white focus:outline-none focus:border-amber-400"
+                />
+              </div>
+
+              {/* Card Description Input */}
+              <div className="bg-stone-900/80 p-2.5 rounded-xl border border-stone-800">
+                <span className="text-xs font-bold text-amber-300 block mb-1">Teks Kutipan / Efek (Indie Flower)</span>
+                <textarea
+                  rows={2}
+                  value={tweakedDesc}
+                  onChange={(e) => setTweakedDesc(e.target.value)}
+                  className="w-full bg-stone-950 p-2 rounded-lg border border-stone-700 text-[11px] font-medium text-stone-200 focus:outline-none focus:border-amber-400 resize-none"
+                />
+              </div>
+
               {/* Energy */}
               <div className="bg-stone-900/80 p-2.5 rounded-xl border border-stone-800">
                 <div className="flex justify-between text-xs font-bold mb-1">
@@ -281,20 +308,20 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
         {/* Center: Hero Card View (Side-by-side or Single) */}
         <main className="flex-1 bg-[#141417] p-6 flex flex-col justify-between overflow-hidden">
           {/* Card Comparison Stage */}
-          <div className="flex-1 flex items-center justify-center gap-8 overflow-y-auto">
-            {/* 1. Hybrid Canva Card (RECOMMENDED: Original Canva Art + Live Dynamic Code Sockets) */}
-            {(viewMode === 'SIDE_BY_SIDE' || viewMode === 'HYBRID' || viewMode === 'ALL_THREE') && (
-              <div className="flex flex-col items-center">
+          <div className="flex-1 flex items-center justify-center gap-8 overflow-x-auto overflow-y-auto px-4">
+            {/* 1. Figma Card View (NEW: Exact 1:1 Template from Figma!) */}
+            {(viewMode === 'FIGMA_MASTER' || viewMode === 'SIDE_BY_SIDE') && (
+              <div className="flex flex-col items-center shrink-0">
                 <div className="mb-2 text-center">
-                  <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5">
                     <Sparkles size={13} />
-                    Sistem Hybrid: Art Canva Asli + Angka Dinamis
+                    Sistem Baru: Ekstrak Figma 1:1
                   </span>
                   <p className="text-[11px] text-stone-400 mt-1">
-                    Visual Canva 100% utuh (washi tape, mistar, roset) · Angka live dari kode!
+                    Frame Asli Figma + Slot Ilustrasi 811x811 + Font Comfortaa & Indie Flower!
                   </p>
                 </div>
-                <HybridCanvaCard
+                <FigmaCardView
                   card={selectedCard}
                   width={cardWidth}
                   isPlayable={true}
@@ -304,14 +331,16 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
                     understanding: tweakedUnderstanding,
                     joy: tweakedJoy,
                     stress: tweakedStress,
+                    name: tweakedName,
+                    description: tweakedDesc,
                   }}
                 />
               </div>
             )}
 
             {/* 2. Raw Canva Card (OLD: Hardcoded Baked Image) */}
-            {(viewMode === 'SIDE_BY_SIDE' || viewMode === 'ALL_THREE') && (
-              <div className="flex flex-col items-center">
+            {viewMode === 'SIDE_BY_SIDE' && (
+              <div className="flex flex-col items-center shrink-0">
                 <div className="mb-2 text-center">
                   <span className="px-3 py-1 rounded-full bg-stone-700 text-stone-300 border border-stone-600 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5">
                     <Layers size={13} />
@@ -333,29 +362,38 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
               </div>
             )}
 
-            {/* 3. Pure Procedural Card (HTML / CSS Boxes) */}
-            {viewMode === 'ALL_THREE' && (
-              <div className="flex flex-col items-center opacity-70 hover:opacity-100 transition-opacity">
-                <div className="mb-2 text-center">
-                  <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5">
-                    Full Code (Div Boxes)
-                  </span>
-                  <p className="text-[11px] text-stone-400 mt-1">
-                    Terlalu kaku & kehilangan jiwa anime notebook
-                  </p>
-                </div>
-                <ProceduralCard
-                  card={selectedCard}
-                  width={cardWidth}
-                  tweakedStats={{
-                    energy: tweakedEnergy,
-                    progress: tweakedProgress,
-                    understanding: tweakedUnderstanding,
-                    joy: tweakedJoy,
-                    stress: tweakedStress,
-                    timeRequirement: tweakedTime,
-                  }}
-                />
+            {/* 3. Showcase of ALL 6 Figma Templates */}
+            {viewMode === 'ALL_TEMPLATES' && (
+              <div className="flex items-start gap-6 overflow-x-auto py-2">
+                {[
+                  { id: 'TEK_01', label: '1. Template Standar (Pomodoro)', sub: 'Comfortaa + Indie Flower' },
+                  { id: 'TEK_23', label: '2. Template Fabian (Side Hustle)', sub: 'Jockey One' },
+                  { id: 'TEK_38', label: '3. Template Rendra (Devil Himself)', sub: 'New Rocker' },
+                  { id: 'TEK_36', label: '4. Template Bhumi (Adapt)', sub: 'Mrs Saint Delafield + Niconne' },
+                  { id: 'TEK_37', label: '5. Template Mahika (Revival)', sub: 'Ephesis' },
+                  { id: 'FAL_01', label: '6. Template Logical Fallacy', sub: 'Jolly Lodger' },
+                ].map((item) => {
+                  const cardItem = cards.find((c) => c.id === item.id) || {
+                    id: item.id as TechniqueId,
+                    name: item.id === 'FAL_01' ? 'Logical Fallacy' : 'Sample Card',
+                    description: 'Kekeliruan logika berpikir yang menjebak argumen akademismu.',
+                    energy: -3,
+                    joy: 0,
+                    stress: 2,
+                    understanding: 4,
+                    progress: 8,
+                    specialEffect: 'Efek khusus kartu logika berpikir.',
+                    timeRequirement: 'Bebas' as const,
+                    rarity: 'Tinggi' as const,
+                  };
+                  return (
+                    <div key={item.id} className="flex flex-col items-center shrink-0">
+                      <span className="text-xs font-black text-amber-400 mb-0.5">{item.label}</span>
+                      <span className="text-[10px] text-stone-400 mb-2">{item.sub}</span>
+                      <FigmaCardView card={cardItem} width={240} isPlayable={true} />
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>

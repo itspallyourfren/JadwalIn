@@ -267,7 +267,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     const isLocalHost =
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.1.0';
+    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.1.1';
     const br = isLocalHost && typeof __GIT_BRANCH__ !== 'undefined' ? __GIT_BRANCH__ : 'main';
     return { version: ver, branch: br };
   });

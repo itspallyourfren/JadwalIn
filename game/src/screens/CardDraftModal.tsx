@@ -5,7 +5,7 @@ import { Sparkles, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
-import { getCardAsset } from '../data/assetMap';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import type { TechniqueData, TechniqueId } from '../data/types';
 import { generateDraftOptions, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getChapter } from '../engine/formula';
@@ -111,7 +111,6 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
             <div className="col-span-7 flex flex-col justify-between gap-3">
               <div className="grid grid-cols-3 gap-3.5 h-full items-stretch">
                 {draftOptions.map((card) => {
-                  const cardImg = getCardAsset(card.id);
                   const isSelected = selectedCardId === card.id;
 
                   return (
@@ -130,11 +129,10 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         <div className="absolute top-0 inset-x-0 h-1.5 bg-[var(--color-accent-amber)]" />
                       )}
 
-                      <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 border border-[var(--color-coffee-roast)]/20 bg-white">
-                        <img
-                          src={cardImg}
-                          alt={card.name}
-                          className="w-full h-full object-contain"
+                      <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 border border-[var(--color-coffee-roast)]/20 bg-white flex items-center justify-center pointer-events-none">
+                        <FigmaCardView
+                          card={card}
+                          width={210}
                         />
                       </div>
 

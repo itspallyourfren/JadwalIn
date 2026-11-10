@@ -1,7 +1,8 @@
 // src/components/CardInspectorPanel.tsx - Glassy Anime Asymmetric Geometric Card Inspector
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, Sparkles, Pin } from 'lucide-react';
+import { Clock, Sparkles, Pin, AlertTriangle } from 'lucide-react';
+import { isFallacyCard } from '../data/fallacyCards';
 import type { TechniqueData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../engine/technique';
@@ -22,6 +23,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   effectiveStats,
 }) => {
   const isDisguisedDevil = card.id === 'TEK_38';
+  const isFallacy = isFallacyCard(card.id) || card.isPlayable === false;
   const cardTier = getCardTier(card.rarity);
 
   const effEnergy = effectiveStats?.energy ?? (effectiveEnergy !== undefined ? effectiveEnergy : (isFree ? 0 : card.energy));
@@ -84,12 +86,14 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             {isLocked && <Pin size={16} className="text-[var(--color-accent-amber)]" />}
             <span
               className={`px-2 py-0.5 rounded border text-sm font-black uppercase ${
-                isDisguisedDevil
+                isFallacy
+                  ? 'border-rose-500 bg-rose-100 text-rose-900'
+                  : isDisguisedDevil
                   ? 'border-purple-400 bg-purple-100 text-purple-900'
                   : getCardTierBadgeStyle(cardTier)
               }`}
             >
-              {isDisguisedDevil ? '???' : cardTier}
+              {isFallacy ? 'Kesesatan Logika' : isDisguisedDevil ? '???' : cardTier}
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
@@ -98,13 +102,30 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
         </div>
 
         <div className="shrink-0 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 px-3 py-1.5 rounded-lg mt-0.5">
-          <Clock size={16} className="text-[var(--color-leather-cedar)]" />
-          <span>{isDisguisedDevil ? 'Bebas' : card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+          {isFallacy ? (
+            <>
+              <AlertTriangle size={16} className="text-rose-700" />
+              <span className="text-rose-800 font-black">Pasif di Tangan</span>
+            </>
+          ) : (
+            <>
+              <Clock size={16} className="text-[var(--color-leather-cedar)]" />
+              <span>{isDisguisedDevil ? 'Bebas' : card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
-      <div id="tutorial-inspector-vitals" className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
+      {isFallacy ? (
+        <div className="py-3 border-b border-[var(--color-coffee-roast)]/20">
+          <div className="rounded-xl bg-rose-50/90 border border-rose-300 px-4 py-3 text-base font-bold italic text-rose-950 leading-relaxed">
+            "{card.description}"
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
+          <div id="tutorial-inspector-vitals" className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
         <div
           className="border rounded-xl p-2.5 text-center transition-colors duration-150"
           style={{
@@ -200,6 +221,8 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           </span>
         </div>
       </div>
+        </>
+      )}
 
       {/* Special Effect & Mechanics Footer */}
       <div id="tutorial-inspector-footer" className="py-3">

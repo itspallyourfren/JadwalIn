@@ -1,0 +1,515 @@
+// src/engine/techniqueStats.ts - Deterministic 5-Stat WYSIWYG & Visual State Calculator
+import type { ActiveRunState, TaskId, TechniqueData, TechniqueId } from '../data/types'
+import { applyEventTechniqueModifiers } from './campusEvent'
+import { calcHandFallacyModifiers } from './fallacy'
+import { isFallacyCard } from '../data/fallacyCards'
+import { calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
+import { checkIsPreviousActionStudy } from './technique'
+
+export const getEnergyColor = (baseEnergy: number, currentEnergy: number): string => {
+  // Positive energy gain (when base was non-positive) -> Green
+  if (currentEnergy > 0 && baseEnergy <= 0) return '#16a34a'
+
+  const baseCost = baseEnergy < 0 ? Math.abs(baseEnergy) : 0
+  const currentCost = currentEnergy < 0 ? Math.abs(currentEnergy) : 0
+
+  // Cost reduced / cheaper (diskon energi) -> Green (#16a34a)
+  if (currentCost < baseCost) return '#16a34a'
+
+  // Cost increased / more expensive (penalti energi) -> Red (#ff3600)
+  if (currentCost > baseCost) return '#ff3600'
+
+  // Standard unaltered cost -> Blue (#5170ff)
+  return '#5170ff'
+}
+
+export type StatOutcomeStatus = 'buff' | 'debuff' | 'neutral'
+
+export interface EffectiveCardStats {
+  energy: number
+  joy: number
+  stress: number
+  understanding: number
+  progress: number
+  status: {
+    energy: StatOutcomeStatus
+    joy: StatOutcomeStatus
+    stress: StatOutcomeStatus
+    understanding: StatOutcomeStatus
+    progress: StatOutcomeStatus
+  }
+}
+
+export const getStatColor = (
+  statType: 'energy' | 'joy' | 'stress' | 'understanding' | 'progress',
+  status: StatOutcomeStatus
+): string => {
+  if (status === 'buff') return '#16a34a'
+  if (status === 'debuff') return '#ff3600'
+  switch (statType) {
+    case 'energy': return '#5170ff'
+    case 'joy': return '#f0e714'
+    case 'stress': return '#ff3600'
+    case 'understanding': return '#ff976a'
+    case 'progress': return '#ff73fe'
+  }
+}
+
+export const calcEffectiveCardEnergy = (
+  card: TechniqueData,
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory'> & { hand?: TechniqueId[] },
+  targetTaskId?: TaskId | null,
+  isFree?: boolean
+): number => {
+  if (isFree || card.id === 'TEK_36') return 0
+
+  let energyCost = card.energy
+  const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key)
+
+  // 1. General character & condition modifications
+  if (run.characterId === 'CHR-01' && run.phase === 'Malam') energyCost -= 1
+  if (hasBuff('debuff_binge_watch') && energyCost < 0) energyCost -= 1
+  if (hasBuff('debuff_late_hangout') && energyCost < 0) energyCost = energyCost * 2
+  if (hasBuff('theZone') && energyCost < 0) energyCost += 1
+  if (run.characterId === 'CHR-06' && hasBuff('theZone') && energyCost < 0) energyCost += 2
+  if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1
+
+  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee') && energyCost < 0) {
+    energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+  }
+
+  // 2. Specific card overrides
+  const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
+    run.activeTasks?.find((t) => t.status === 'ACTIVE')
+
+  if (card.id === 'TEK_31') {
+    const curProg = targetTask?.progress ?? 0
+    const targetProg = targetTask?.targetProgress ?? 100
+    if (targetProg > 0 && curProg / targetProg < 0.25) {
+      energyCost = 0
+    }
+  }
+
+  if (card.id === 'TEK_32' && checkIsPreviousActionStudy(run as ActiveRunState)) {
+    energyCost = 2 // +2 energy refund
+  }
+
+  if (card.id === 'TEK_33') {
+    if (run.phase === 'Sore' || run.phase === 'Malam') {
+      energyCost = 6
+    } else {
+      energyCost = 0
+    }
+  }
+
+  // 3. Event technique modifiers
+  if (run.activeConditions && run.stats) {
+    const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, run.stats, {
+      progressGain: card.progress,
+      extraUnderstanding: card.understanding,
+      energyCost,
+      nextJoy: run.stats.joy,
+      nextStress: run.stats.stress,
+    })
+    energyCost = evtMod.energyCost
+  }
+  if (!isFallacyCard(card.id)) {
+    energyCost -= calcHandFallacyModifiers(run.hand).extraEnergyCost
+  }
+  return energyCost
+}
+
+export const calcEffectiveCardStats = (
+  card: TechniqueData,
+  run?: ActiveRunState | null,
+  targetTaskId?: TaskId | null,
+  isFree?: boolean
+): EffectiveCardStats => {
+  if (!run) {
+    return {
+      energy: card.energy,
+      joy: card.joy,
+      stress: card.stress,
+      understanding: card.understanding,
+      progress: card.progress,
+      status: {
+        energy: 'neutral',
+        joy: 'neutral',
+        stress: 'neutral',
+        understanding: 'neutral',
+        progress: 'neutral',
+      },
+    }
+  }
+
+  // 1. Effective Energy
+  const effEnergy = calcEffectiveCardEnergy(card, run, targetTaskId, isFree)
+
+  // 2. Target task determination
+  const taTask = run.activeTasks?.find((t) => t.scale === 'Tugas Akhir')
+  const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
+    (card.id === 'TEK_24' && taTask
+      ? taTask
+      : run.activeTasks?.find((t) => (run.pinnedTaskIds ?? []).includes(t.id)) ??
+        run.activeTasks?.find((t) => t.status === 'ACTIVE'))
+
+  const course = targetTask?.course ?? 'Umum'
+  const curUnderstanding = run.courseUnderstanding?.[course] ?? 0
+  const curProgress = targetTask?.progress ?? 0
+  const targetProgress = targetTask?.targetProgress ?? 100
+
+  const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key) ?? false
+
+  // 3. Multiplier calculation for Progress
+  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
+  let bonusMult = 0
+
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
+  if (hasBuff('in_a_mood')) bonusMult += 0.15
+  if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
+  if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
+  if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
+  if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
+  if (hasBuff('buff_time_blocking')) bonusMult += 0.25
+  if (hasBuff('buff_premortem')) bonusMult += 0.75
+  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+  if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
+  if (hasBuff('sleep_inertia')) bonusMult -= 0.30
+  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5
+  if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
+
+  const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
+  let effProgress = card.id === 'TEK_24' ? 39 : Math.round(card.progress * mult)
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
+    effProgress = Math.round(effProgress * 0.95)
+  }
+
+  // The Zone: Universal +4 flat progres pengerjaan
+  if (hasBuff('theZone') && card.id !== 'TEK_24') {
+    effProgress += 4
+  }
+
+  // Meja Bersih (+3 Progress)
+  if (hasBuff('meja_bersih') && card.id !== 'TEK_24') {
+    effProgress += 3
+  }
+
+  // 4. Base Understanding calculation
+  let effUnderstanding = card.understanding
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') effUnderstanding = Math.round(effUnderstanding * 1.75)
+  if (hasBuff('in_a_mood')) effUnderstanding = Math.round(effUnderstanding * 1.15)
+  if (run.characterId === 'CHR-02' && run.phase === 'Siang') effUnderstanding = Math.round(effUnderstanding * 0.9)
+  if (hasBuff('buff_feynman')) effUnderstanding = Math.round(effUnderstanding * 1.25)
+  if (hasBuff('buff_novel_reading')) effUnderstanding = Math.round(effUnderstanding * 1.1)
+  if (hasBuff('debuff_doomscrolling') && effUnderstanding > 0) effUnderstanding = Math.round(effUnderstanding * 0.8)
+  if (hasBuff('buff_premortem')) effUnderstanding = Math.round(effUnderstanding * 1.75)
+  if (hasBuff('nsdr_alertness')) effUnderstanding = Math.round(effUnderstanding * 1.20)
+  if (hasBuff('tahu_celah')) effUnderstanding = Math.round(effUnderstanding * 1.25)
+  if (hasBuff('jam_terbang')) effUnderstanding = Math.round(effUnderstanding * 1.10)
+
+  // 5. Base Joy and Stress
+  let effJoy = card.joy
+  if (hasBuff('buff_temptation_bundling') && effJoy < 0) {
+    effJoy = 0
+  }
+
+  let effStress = card.stress
+  if (run.characterId === 'CHR-03' && card.progress > 10) effStress += 1
+  if (hasBuff('buff_woop') && effStress > 1) effStress = 1
+  if (hasBuff('buff_flow_state') && effStress > 0) effStress = 0
+  if (hasBuff('buff_premortem')) effStress = 9 - (run.stats?.stress ?? 0)
+  if (hasBuff('meja_bersih')) effStress = Math.max(0, effStress - 1)
+
+  // Eisenhower flat progress bonus
+  if (hasBuff('buff_eisenhower') && effProgress > 0 && card.id !== 'TEK_24') {
+    effProgress += 8
+  }
+
+  // Ivy Lee morning flat progress bonus
+  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
+    effProgress += 10
+  }
+
+  // 6. Card-specific deterministic modifications
+  switch (card.id) {
+    case 'TEK_01': // Pomodoro
+      effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
+      break
+    case 'TEK_04': // Zeigarnik Effect
+      if (curUnderstanding < 30) effUnderstanding += 20
+      break
+    case 'TEK_05': { // Seinfeld Strategy
+      const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
+      const match = streakCond?.name.match(/x(\d+)/)
+      const streak = match ? parseInt(match[1], 10) + 1 : 1
+      if (streak >= 2) {
+        effProgress += streak * 2
+      }
+      break
+    }
+    case 'TEK_06': { // 85% Rule
+      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+      if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
+        effProgress = Math.max(effProgress, targetProgress - curProgress)
+      }
+      break
+    }
+    case 'TEK_09': { // Eat That Frog
+      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+      if (ratio < 0.25) {
+        effProgress += 12
+        effStress -= 2
+      } else if (ratio < 0.60) {
+        effProgress += 6
+      } else {
+        effProgress += 2
+      }
+      break
+    }
+    case 'TEK_10': // Pareto 80/20
+      if (curUnderstanding < 80) effUnderstanding += Math.min(25, Math.round(curUnderstanding * 0.5))
+      break
+    case 'TEK_13': { // WOOP
+      const stressToConvert = Math.min(3, run.stats?.stress ?? 0)
+      effStress -= stressToConvert
+      effJoy += stressToConvert
+      break
+    }
+    case 'TEK_14': // Premortem
+      effStress = 9 - (run.stats?.stress ?? 0)
+      break
+    case 'TEK_16': // Active Recall
+      effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.17))
+      break
+    case 'TEK_20': { // Leitner System
+      const leitnerCond = run.activeConditions?.find((c) => c.key === 'leitner_box_count')
+      const match = leitnerCond?.name.match(/Kotak (\d+)/)
+      const currentBox = match ? parseInt(match[1], 10) : 0
+      const nextBox = Math.min(3, currentBox + 1)
+      if (nextBox === 1) {
+        effUnderstanding = 10
+      } else if (nextBox === 2) {
+        effUnderstanding = 15
+        effJoy += 1
+      } else {
+        effUnderstanding = 20
+        effJoy += 2
+        effStress -= 1
+      }
+      break
+    }
+    case 'TEK_26': // Structured Procrastination
+      effJoy += 2
+      effStress -= 1
+      break
+    case 'TEK_27': // Action Method Sprint
+      if ((run.stats?.energy ?? 0) >= 8) effProgress += 10
+      effUnderstanding = 0
+      break
+    case 'TEK_29': // Flow State Sprint
+      if ((run.stats?.stress ?? 0) < 4) {
+        effProgress += 10
+      }
+      break
+    case 'TEK_30': { // Kanban Focus
+      const activeCount = run.activeTasks?.filter((t) => t.status === 'ACTIVE').length ?? 1
+      effProgress += activeCount * 6
+      break
+    }
+    case 'TEK_31': { // 5-Second Rule
+      if (targetProgress > 0 && curProgress / targetProgress < 0.25) {
+        effProgress *= 2
+      }
+      break
+    }
+    case 'TEK_32': { // Rubber Duck Debugging
+      if (checkIsPreviousActionStudy(run)) {
+        effUnderstanding *= 2
+        effStress -= 3
+        effJoy += 2
+      }
+      break
+    }
+    case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
+      if (run.phase === 'Pagi') {
+        effJoy = 5
+        effUnderstanding = 15
+        effProgress = 0
+        effStress = 0
+      } else if (run.phase === 'Siang') {
+        effJoy = 0
+        effStress = 0
+        effProgress = 15
+        effUnderstanding = 20
+      } else if (run.phase === 'Sore') {
+        effJoy = 0
+        effStress = -4
+        effProgress = 0
+        effUnderstanding = 0
+      } else if (run.phase === 'Malam') {
+        effJoy = -5
+        effStress = -10
+        effProgress = 0
+        effUnderstanding = 0
+      }
+      break
+    }
+    case 'TEK_34': { // Hukum Parkinson
+      const effRemaining = targetTask ? getTaskEffectiveRemainingBabak(targetTask, run.cycle, run.phase) : Infinity
+      if (targetTask && effRemaining <= 8) {
+        effProgress += 12
+        effStress += 4
+      }
+      break
+    }
+    case 'TEK_35': { // Habit Stacking
+      const habitCond = run.activeConditions?.find((c) => c.key === 'habit_stacking_count')
+      const count = habitCond ? parseInt(habitCond.name.match(/\d+/)?.[0] ?? '0', 10) : 0
+      const nextCount = count + 1
+      if (nextCount >= 2) {
+        effProgress += (nextCount - 1) * 6
+      }
+      break
+    }
+    // Card V2 Cases (TEK_39 .. TEK_58)
+    case 'TEK_42': { // Nature Break
+      if (checkIsPreviousActionStudy(run)) {
+        effJoy = 4
+        effStress = -5
+      } else {
+        effJoy = 3
+        effStress = -3
+      }
+      break
+    }
+    case 'TEK_43': { // Peer Teaching
+      const isSameCourse = run.lastStudiedCourse && course && run.lastStudiedCourse === course
+      if (isSameCourse) {
+        effUnderstanding = 18
+        effStress = 2
+      } else {
+        effUnderstanding = 6
+        effStress = 4
+      }
+      break
+    }
+    case 'TEK_46': { // Error Log
+      const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+      const missingTenPercents = Math.max(0, Math.floor((100 - poolPercent) / 10))
+      const lowPoolBonus = Math.min(8, missingTenPercents)
+      effUnderstanding = 4 + lowPoolBonus
+      effProgress = 3
+      break
+    }
+    case 'TEK_51': { // Cornell Notes
+      const isSoreOrMalam = run.phase === 'Sore' || run.phase === 'Malam'
+      const studiedToday = run.lastStudiedCourse && course && run.lastStudiedCourse === course
+      if (isSoreOrMalam && studiedToday) {
+        effUnderstanding = 11
+      } else {
+        effUnderstanding = 7
+      }
+      effProgress = 8
+      break
+    }
+    case 'TEK_52': { // Freewriting Sprint
+      if (curProgress === 0) {
+        effProgress += Math.round(card.progress * 0.5)
+      }
+      effUnderstanding = 0
+      break
+    }
+    case 'TEK_54': { // Spaced Echo
+      const currentStages = run.echoStages || {}
+      const stage = currentStages['TEK_54'] ?? 1
+      effUnderstanding = 9 + (stage - 1) * 3
+      effProgress = 3
+      break
+    }
+    case 'TEK_55': { // Desirable Difficulty
+      const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+      if (poolPercent >= 20 && poolPercent <= 70) {
+        effUnderstanding = 18
+      } else if (poolPercent > 70) {
+        effUnderstanding = 4
+      } else {
+        effUnderstanding = 10
+      }
+      effProgress = 2
+      break
+    }
+    case 'TEK_58': { // Deliberate Practice
+      const hasRecentOfficeHours =
+        run.recentOfficeHoursCycle !== undefined &&
+        run.recentOfficeHoursCycle !== null &&
+        Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
+      if (hasRecentOfficeHours) {
+        effUnderstanding = 33
+        effProgress = Math.round(effProgress * 1.5)
+      } else {
+        effUnderstanding = 22
+      }
+      break
+    }
+  }
+
+  // 7. Event modifiers
+  if (run.activeConditions && run.stats) {
+    const curStats = run.stats
+    const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, curStats, {
+      progressGain: effProgress,
+      extraUnderstanding: effUnderstanding,
+      energyCost: effEnergy,
+      nextJoy: curStats.joy + effJoy,
+      nextStress: curStats.stress + effStress,
+    })
+    effProgress = evtMod.progressGain
+    effUnderstanding = evtMod.extraUnderstanding
+    effJoy = evtMod.nextJoy - curStats.joy
+    effStress = evtMod.nextStress - curStats.stress
+  }
+
+  const fMods = calcHandFallacyModifiers(run.hand)
+  if (fMods.hasAnyFallacy && !isFallacyCard(card.id)) {
+    effUnderstanding = fMods.zeroUnderstanding ? 0 : effUnderstanding
+    effProgress = Math.floor(effProgress * fMods.progressMultiplier)
+    effStress += fMods.extraStressCost
+    effJoy -= fMods.extraJoyDrain
+  }
+  // 8. Calculate status: 'buff' | 'debuff' | 'neutral'
+  const energyStatus: StatOutcomeStatus = (() => {
+    if (effEnergy > 0 && card.energy <= 0) return 'buff'
+    const baseCost = card.energy < 0 ? Math.abs(card.energy) : 0
+    const effCost = effEnergy < 0 ? Math.abs(effEnergy) : 0
+    if (effCost < baseCost) return 'buff'
+    if (effCost > baseCost) return 'debuff'
+    return 'neutral'
+  })()
+
+  const joyStatus: StatOutcomeStatus =
+    effJoy > card.joy ? 'buff' : effJoy < card.joy ? 'debuff' : 'neutral'
+
+  const stressStatus: StatOutcomeStatus =
+    effStress < card.stress ? 'buff' : effStress > card.stress ? 'debuff' : 'neutral'
+
+  const understandingStatus: StatOutcomeStatus =
+    effUnderstanding > card.understanding ? 'buff' : effUnderstanding < card.understanding ? 'debuff' : 'neutral'
+
+  const progressStatus: StatOutcomeStatus =
+    effProgress > card.progress ? 'buff' : effProgress < card.progress ? 'debuff' : 'neutral'
+
+  return {
+    energy: effEnergy,
+    joy: effJoy,
+    stress: effStress,
+    understanding: effUnderstanding,
+    progress: effProgress,
+    status: {
+      energy: energyStatus,
+      joy: joyStatus,
+      stress: stressStatus,
+      understanding: understandingStatus,
+      progress: progressStatus,
+    },
+  }
+}

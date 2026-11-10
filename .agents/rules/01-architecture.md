@@ -31,9 +31,14 @@ d:\JadwalIn\
 Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
 
 ## Batas Ukuran & Prinsip YAGNI
-- File kode: **maksimal 1.000 baris** (termasuk import). Batasan ini **hanya berlaku untuk file codingan** (TypeScript/TSX/CSS). File data non-kode (JSON), file khusus copywriting/narasi teks, dokumentasi, dan folder `src/prototype/` dikecualikan.
-- **Izin Kompleksitas Sistem (> 1.000 Baris):** Melewati 1.000 baris diizinkan atas persetujuan user apabila modul memang kompleks dan kohesif secara arsitektural (pengecualian resmi yang diizinkan saat ini: `src/store/expertActionsHelper.ts`).
+- File kode produksi: **maksimal 1.000 baris** (termasuk import). Batasan ini **hanya berlaku untuk file kode produksi** (`.ts`, `.tsx`, `.css`).
+- **Daftar Pengecualian Batas Baris:**
+  - File pengujian otomatis (`*.test.ts`, `*.test.tsx`, `*TestHarness.ts`) — dikecualikan sepenuhnya agar cakupan tes tidak dibatasi.
+  - File data non-kode (`.json`), file copywriting/narasi teks, dokumentasi, dan sandbox eksperimen di `src/prototype/`.
+  - **Izin Kompleksitas Sistem (> 1.000 Baris):** Modul kohesif yang diizinkan melewati batas karena kompleksitas sistem: `src/store/expertActionsHelper.ts`, `src/components/ConditionTray.tsx`, `src/engine/cardEffects.ts`, dan `src/components/ArchiveRunDetailModal.tsx`.
+- **Aturan `src/prototype/card_lab/FigmaCardView.tsx`:** Meskipun berada di dalam `src/prototype/`, komponen `FigmaCardView.tsx` dipakai langsung oleh layar produksi (`GameplayScreen` / `CardFan`). Oleh karena itu, perubahan pada `FigmaCardView.tsx` wajib mematuhi standar stabilitas produksi dan Hukum #16.
 - **Hindari Over-Splitting & Anti-Gaming Batas Baris:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul. Sebaliknya, **dilarang keras** memadatkan import atau menumpuk banyak statement ke dalam satu baris semata-mata demi mengakali angka batas baris.
+- **Kebersihan Pohon `src/`:** Dilarang meninggalkan file backup atau sementara (`*.bak`, `*.tmp`, `*.old`) di dalam `game/src/`.
 - Komponen: 1 komponen layar/utama per file. Sub-komponen pendukung yang hanya dipakai di file tersebut boleh tetap dalam satu file yang sama jika belum melebihi 1.000 baris.
 - Fungsi: tulis fungsi yang ramping, langsung menyelesaikan masalah (early return / guard clauses), tanpa membungkus logika standar platform.
 - **Verifikasi Skala Visual 16:9 & Laptop (~0.667x):** Seluruh komponen UI game wajib teruji pada stage kanonik 1920×1080 yang di-scale down ke layar laptop target (~0.667x). Bebas dari teks terpotong (overflow/clipping), teks mikro tak terbaca pada komponen baru, dan tabrakan posisi antar komponen tetangga (zero collision).
@@ -62,10 +67,14 @@ Runtime: `react`, `react-dom`, `zustand`, `framer-motion`, `tailwindcss` (+ plug
 Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest`, `tsx` (menjalankan `scripts/`).
 **Dilarang** tanpa izin: router, UI kit (shadcn, MUI, Chakra, DaisyUI), lodash, axios, react-query, immer, CSS-in-JS, i18n lib, animasi lain (GSAP, react-spring).
 
-## Data Pipeline
-- `scripts/sync-sheet.ts` mengubah teks sheet menjadi tipe bersih saat sync (mis. `"Plus 10"` → `10`, `"Minus 4"` → `-4`).
-- `src/data/*.json` **tidak diedit manual** — selalu regenerate dari sheet.
-- Semua angka balancing ada di `src/data/constants.ts`. **Tanpa magic number** di engine/komponen.
+## Data Pipeline & Proteksi Kurasi V2
+- `scripts/sync-sheet.ts` mengekstrak data dasar dari `sheet.xlsx`.
+- **Larangan Overwrite Buta (`src/data/*.json`)**: Banyak file JSON di `src/data/` (`teknik.json`, `teknik_realita.json`, `storyDialogue.json`, `storyDialogueExpert.json`, `tugas_karakter.json`) telah mengalami kurasi narasi 1 kalimat, penambahan kartu V2 (`TEK_39`–`TEK_58`), dan penyesuaian bahasa ramah non-gamer. **Dilarang keras** menjalankan script sync yang menimpa/mereset kurasi manual tersebut tanpa memproteksi field yang sudah dikurasi.
+- Semua angka balancing global ada di `src/data/constants.ts`. **Tanpa magic number** di engine/komponen.
+
+## Integritas Telemetri Riset (`src/engine/researchSync.ts` & MAPS-15)
+- **Skema Payload Terkunci**: Struktur objek telemetri riset psikologi (skor dimensi MAPS-15, metrik latensi keputusan `decisionTimeMs`, kode backup run, dan payload pengiriman ke Google Sheets peneliti) **dilarang diubah nama key/kolomnya** tanpa instruksi eksplisit user agar data responden riset tetap konsisten.
+- **100% Fail-Safe & Non-Blocking**: Pengiriman data ke endpoint eksternal wajib menggunakan timeout ketat dan *graceful fallback*. Kegagalan jaringan/offline **tidak boleh** membuat UI game macet (*hang*), gagal menyelesaikan run, atau memunculkan error mentah ke pemain.
 
 ## Testing & Definition of Done
 - Setiap fungsi `engine/` yang memuat formula dari sheet wajib punya tes Vitest (`*.test.ts` di sebelahnya).

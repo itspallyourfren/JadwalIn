@@ -253,6 +253,13 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     icon: Moon,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
   },
+  buff_sleep_clarity: {
+    title: 'Pikiran Jernih (Konsolidasi Tidur)',
+    desc: 'Otak segar sehabis tidur nyenyak berkualitas: Total Beban Mental dikunci menjadi 1 berapapun banyaknya tugas aktif di mejamu.',
+    type: 'BUFF',
+    icon: Moon,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
   buff_novel_reading: {
     title: 'Pikiran Segar (Sehabis Baca Novel)',
     desc: 'Imajinasi dan fokus kembali rileks: Perolehan Poin Pemahaman dari kartu belajar meningkat +10%.',

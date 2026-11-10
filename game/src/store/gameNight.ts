@@ -1,6 +1,7 @@
 // src/store/gameNight.ts - Night-to-Morning Transition Helper
 import { ABSENCE_TOLERANCE, APATHY_STREAK, MAHIKA_CRITICAL_MAX_STACKS, MENTAL_BURDEN_THRESHOLD } from '../data/constants'
 import type { ActionLogEntry, ActiveRunState, Phase, TaskRunState } from '../data/types'
+import { evaluateNightFallacyInflow } from '../engine/fallacy'
 import { calcDailyTransition, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
 import { checkLectureScheduled } from './gameTurn'
 
@@ -129,6 +130,11 @@ export const advanceNightTransition = (
     specialEffects.push('Sleep Debt: Begadang 3 malam berturut-turut! Karakter terlambat bangun dan melewatkan babak Pagi.')
   }
 
+  const inflowResult = evaluateNightFallacyInflow(run, updatedTasks, nextStats, tookSleepRest)
+  if (inflowResult.addedFallacy) {
+    specialEffects.push(`Kesesatan Logika menyusup ke Catatan: ${inflowResult.addedFallacy.name}`)
+  }
+
   const nightLogEntry: ActionLogEntry = {
     id: `night-${nextCycle}-${Date.now()}`,
     cycle: run.cycle,
@@ -190,6 +196,8 @@ export const advanceNightTransition = (
   return {
     nextRun: {
       ...run,
+      deck: inflowResult.run.deck,
+      discardPile: inflowResult.run.discardPile,
       cycle: nextCycle,
       phase: targetPhase,
       absenceCount: nextAbsenceCount,

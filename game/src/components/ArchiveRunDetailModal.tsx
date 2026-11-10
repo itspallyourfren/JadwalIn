@@ -23,6 +23,7 @@ import {
 import { ModalBackdrop } from './ModalBackdrop';
 import { soundManager } from './AudioPlayer';
 import { ArchiveRunActionLog } from './ArchiveRunActionLog';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { getCardAsset, getCharacterAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
@@ -447,12 +448,21 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                             className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 flex items-center gap-4 hover:border-[#8C6D53] transition-all shadow-xs"
                           >
                             {/* Card Illustration Thumbnail */}
-                            <div className="w-24 sm:w-26 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] shrink-0 shadow-inner">
-                              <img
-                                src={getCardAsset(cardId)}
-                                alt={card?.name ?? cardId}
-                                className="w-full h-full object-contain"
-                              />
+                            <div className="w-24 sm:w-26 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] shrink-0 shadow-inner flex items-center justify-center">
+                              {card ? (
+                                <div className="pointer-events-none flex items-center justify-center">
+                                  <FigmaCardView
+                                    card={card}
+                                    width={104}
+                                  />
+                                </div>
+                              ) : (
+                                <img
+                                  src={getCardAsset(cardId)}
+                                  alt={cardId}
+                                  className="w-full h-full object-contain"
+                                />
+                              )}
                             </div>
 
                             {/* Card Content & Stats */}
@@ -550,12 +560,21 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                             >
                               #{idx + 1} · {item.count}x Pakai
                             </span>
-                            <div className="w-28 sm:w-32 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] shadow-sm">
-                              <img
-                                src={getCardAsset(item.id)}
-                                alt={item.data?.name ?? item.id}
-                                className="w-full h-full object-contain"
-                              />
+                            <div className="w-28 sm:w-32 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] shadow-sm flex items-center justify-center">
+                              {item.data ? (
+                                <div className="pointer-events-none flex items-center justify-center">
+                                  <FigmaCardView
+                                    card={item.data}
+                                    width={128}
+                                  />
+                                </div>
+                              ) : (
+                                <img
+                                  src={getCardAsset(item.id)}
+                                  alt={item.id}
+                                  className="w-full h-full object-contain"
+                                />
+                              )}
                             </div>
                             <h5 className="text-base font-black text-[#3D2614] leading-snug line-clamp-2">
                               {item.data?.name ?? 'Kartu Teknik'}

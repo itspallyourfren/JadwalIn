@@ -1,7 +1,8 @@
 // src/engine/deck.ts - Deterministic Deck Cycle & Card Mechanics
 import { DRAFT_OPTION_COUNT, HAND_SIZE, STARTER_DECK_SIZE } from '../data/constants'
+import { isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
-import type { CardTier, CharacterId, Phase, Rarity, TechniqueData, TechniqueId } from '../data/types'
+import type { CardTier, CharacterId, Phase, Rarity, TaskScale, TechniqueData, TechniqueId } from '../data/types'
 
 export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
   Tinggi: 'Biasa',
@@ -67,6 +68,9 @@ export const canThinTechnique = (
   cardId: TechniqueId,
   currentDeck: TechniqueId[]
 ): { canThin: boolean; reason?: string } => {
+  if (isFallacyCard(cardId)) {
+    return { canThin: true }
+  }
   if (currentDeck.length <= 3) {
     return { canThin: false, reason: 'Catatan minimal memiliki 3 kartu.' }
   }
@@ -203,6 +207,11 @@ export const getTechniqueRequiredEnergy = (
   return eff < 0 ? Math.abs(eff) : 0
 }
 
+export type PlayableContext = {
+  targetTaskScale?: TaskScale
+  targetCourseUnderstanding?: number
+}
+
 export const isTechniquePlayable = (
   card: TechniqueData,
   currentEnergy: number,
@@ -211,10 +220,14 @@ export const isTechniquePlayable = (
   allowedCardId?: string | null,
   characterId?: string,
   isFree?: boolean,
-  effectiveEnergy?: number
+  effectiveEnergy?: number,
+  context?: PlayableContext
 ): boolean => {
+  if (card.isPlayable === false || isFallacyCard(card.id)) return false
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) return false
+  if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') return false
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
   const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
@@ -229,13 +242,23 @@ export const getTechniqueDisabledReason = (
   allowedCardId?: string | null,
   characterId?: string,
   isFree?: boolean,
-  effectiveEnergy?: number
+  effectiveEnergy?: number,
+  context?: PlayableContext
 ): string | null => {
+  if (card.isPlayable === false || isFallacyCard(card.id)) {
+    return 'Kesesatan Logika (Tidak Dapat Dimainkan)'
+  }
   if (characterId === 'CHR-11' && card.id === 'TEK_02') {
     return 'Dilarang Dosen (Wajib Asistensi Penuh)'
   }
   if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) {
     return 'Ditolak Karakter'
+  }
+  if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') {
+    return 'Wajib Tugas Sedang, Besar, atau TA'
+  }
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) {
+    return 'Wajib Pemahaman Matkul ≥ 60%'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     return 'Terkunci Tutorial'
@@ -325,20 +348,42 @@ export const rerollHand = (
   return drawHand(drawPile, nextDiscard, count, rng, phase)
 }
 
+export const isNonCyclingCard = (cardId: TechniqueId | string): boolean => {
+  return ['TEK_24', 'TEK_36', 'TEK_37', 'TEK_39', 'TEK_54', 'TEK_58'].includes(cardId as string)
+}
+
 export const resolveCardPlayed = (
   cardId: TechniqueId,
   discardPile: TechniqueId[],
-  exhaustPile: TechniqueId[]
-): { discardPile: TechniqueId[]; exhaustPile: TechniqueId[] } => {
-  if (cardId === 'TEK_24') {
+  exhaustPile: TechniqueId[],
+  longTermMemoryPile: TechniqueId[] = []
+): { discardPile: TechniqueId[]; exhaustPile: TechniqueId[]; longTermMemoryPile: TechniqueId[] } => {
+  if (cardId === 'TEK_24' || cardId === 'TEK_58') {
     return {
       discardPile,
-      exhaustPile: [...exhaustPile, cardId],
+      exhaustPile: exhaustPile.includes(cardId) ? exhaustPile : [...exhaustPile, cardId],
+      longTermMemoryPile,
+    }
+  }
+  if (cardId === 'TEK_39') {
+    return {
+      discardPile,
+      exhaustPile,
+      longTermMemoryPile: longTermMemoryPile.includes(cardId) ? longTermMemoryPile : [...longTermMemoryPile, cardId],
+    }
+  }
+  if (cardId === 'TEK_54') {
+    // Spaced echo is handled via deferredReturnCards, not immediately into discard
+    return {
+      discardPile,
+      exhaustPile,
+      longTermMemoryPile,
     }
   }
   return {
     discardPile: [...discardPile, cardId],
     exhaustPile,
+    longTermMemoryPile,
   }
 }
 
@@ -356,7 +401,9 @@ export const sanitizeDeckPiles = (
   discardPile: TechniqueId[],
   exhaustPile: TechniqueId[] = [],
   characterId?: string,
-  isCourtActive?: boolean
+  isCourtActive?: boolean,
+  longTermMemoryPile: TechniqueId[] = [],
+  deferredReturnPile: TechniqueId[] = []
 ): SanitizedPilesResult => {
   const isRendraCourt = characterId === 'CHR-09' && isCourtActive
 
@@ -376,7 +423,7 @@ export const sanitizeDeckPiles = (
 
   // If hand lost duplicate cards, replenish hand up to previous length with unique cards from pool
   if (cleanHand.length < (hand || []).length && poolCards.length > 0) {
-    const held = new Set([...cleanHand, ...exhaustPile])
+    const held = new Set([...cleanHand, ...exhaustPile, ...(longTermMemoryPile || []), ...(deferredReturnPile || [])])
     for (const c of poolCards) {
       if (cleanHand.length >= (hand || []).length) break
       if (!held.has(c)) {
@@ -386,7 +433,7 @@ export const sanitizeDeckPiles = (
     }
   }
 
-  const alreadyInPlay = new Set([...cleanHand, ...exhaustPile])
+  const alreadyInPlay = new Set([...cleanHand, ...exhaustPile, ...(longTermMemoryPile || []), ...(deferredReturnPile || [])])
   const cleanDraw: TechniqueId[] = []
   for (const c of drawPile || []) {
     if (isRendraCourt && c === 'TEK_38') {

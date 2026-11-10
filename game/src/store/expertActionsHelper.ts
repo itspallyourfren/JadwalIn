@@ -1,11 +1,8 @@
 // src/store/expertActionsHelper.ts - Modular Action Handlers for Expert Characters (CHR-07 .. CHR-12)
 import {
-  BHUMI_ADAPT_DRAW_CHANCE,
   BHUMI_OVERWHELMED_DURATION_CYCLES,
-  HAND_SIZE,
   MAHIKA_CRITICAL_MAX_STACKS,
   NINDYA_ASSISTANCE_PROGRESS_THRESHOLD,
-  RENDRA_DEVIL_REAL_CHANCE,
   RASHEED_AI_DRIFT_MIN_PER_PHASE,
   RASHEED_AI_DRIFT_MAX_PER_PHASE,
 } from '../data/constants'
@@ -19,11 +16,11 @@ import {
   applyStudioHangoverClamps, applyNindyaStudioClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
   calcRasheedAiAutonomousProgress, calcRasheedAiCappedProgress, calcRasheedAiContinuousUnderstanding, calcRasheedDriftReduction,
   calcRendraEmperorSplash, calcTriageProgressBonus,
-  checkDevilDisguise, checkOverwhelmedTrigger, checkPrerequisitesMet, checkRasheedAiCrash, checkTheCourtTrigger, clampCourseUnderstanding,
+  checkOverwhelmedTrigger, checkPrerequisitesMet, checkRasheedAiCrash, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, distributeEmperorSplash, executeRevival, isNindyaScaleLocked,
-  rollAdaptGacha, rollDevilEffect, rollLecturerAssistance,
+  rollAdaptGacha, rollLecturerAssistance,
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
-  synthesizePiaReagents, validateRasheedSlotAssignment, type DevilEffect, type ReagentType,
+  synthesizePiaReagents, validateRasheedSlotAssignment, type ReagentType,
 } from '../engine/expertMechanics'
 import { clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
 import { checkLectureScheduled } from './gameTurn'
@@ -87,123 +84,18 @@ export const expertCanPinTask = (run: ActiveRunState, taskId: TaskId): boolean =
 
 export const expertCanClutchSubmit = (run: ActiveRunState): boolean => run.characterId !== 'CHR-08'
 
-export type ModifiedDrawnHandResult = {
-  hand: TechniqueId[]
-  disguise: {
-    slotIndex: number
-    originalTechniqueId: TechniqueId
-    isRealDevil: boolean
-    devilEffect: DevilEffect | null
-  } | null
-}
+import {
+  applyDevilDisguiseToHand,
+  applyJokerDisguiseToHand,
+  expertModifyDrawnHand,
+  type ModifiedDrawnHandResult,
+} from '../engine/handPipeline'
 
-export const applyDevilDisguiseToHand = (
-  hand: readonly TechniqueId[],
-  rng: () => number,
-  deckCards?: readonly TechniqueId[]
-): {
-  hand: TechniqueId[]
-  disguise: {
-    slotIndex: number
-    originalTechniqueId: TechniqueId
-    isRealDevil: boolean
-    devilEffect: DevilEffect | null
-  } | null
-} => {
-  if (hand.length === 0) return { hand: [...hand], disguise: null }
-  const nextHand = [...hand]
-  const firstDevilIdx = nextHand.indexOf('TEK_38')
-
-  // Rule: Outside The Court, at most ONE (1) The Devil can exist in hand!
-  if (firstDevilIdx >= 0) {
-    // If multiple TEK_38 exist (e.g. from corrupt state or past leak), sanitize them
-    for (let i = 0; i < nextHand.length; i++) {
-      if (i !== firstDevilIdx && nextHand[i] === 'TEK_38') {
-        const replacement = deckCards?.find((c) => c !== 'TEK_38') ?? 'TEK_01'
-        nextHand[i] = replacement
-      }
-    }
-
-    const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
-    const candidates = deckCards?.filter((c) => c !== 'TEK_38') ?? ['TEK_01', 'TEK_03', 'TEK_04']
-    const originalTechniqueId = candidates[Math.floor(rng() * candidates.length)] ?? 'TEK_01'
-
-    return {
-      hand: nextHand,
-      disguise: {
-        slotIndex: firstDevilIdx,
-        originalTechniqueId,
-        isRealDevil,
-        devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null,
-      },
-    }
-  }
-
-  // If hand does NOT contain TEK_38, roll 30% disguise chance
-  if (!checkDevilDisguise(rng)) {
-    return { hand: nextHand, disguise: null }
-  }
-
-  const disguisedSlot = Math.floor(rng() * nextHand.length)
-  const isRealDevil = rng() < RENDRA_DEVIL_REAL_CHANCE
-  const originalTechniqueId = nextHand[disguisedSlot]
-  nextHand[disguisedSlot] = 'TEK_38'
-
-  return {
-    hand: nextHand,
-    disguise: {
-      slotIndex: disguisedSlot,
-      originalTechniqueId,
-      isRealDevil,
-      devilEffect: isRealDevil ? rollDevilEffect(false, rng) : null,
-    },
-  }
-}
-export const applyJokerDisguiseToHand = (hand: readonly TechniqueId[], rng: () => number, deckCards?: readonly TechniqueId[]): TechniqueId[] => {
-  return applyDevilDisguiseToHand(hand, rng, deckCards).hand
-}
-
-export const expertModifyDrawnHand = (
-  run: ActiveRunState,
-  hand: TechniqueId[],
-  rng: () => number,
-  isReroll: boolean = false
-): ModifiedDrawnHandResult => {
-  let nextHand = [...hand]
-  let disguise: ModifiedDrawnHandResult['disguise'] = null
-
-  if (run.characterId === 'CHR-08' && run.isCodeBlue) {
-    const isGuaranteedRevival = (run.codeBluePhasesCount ?? 0) >= 1
-    nextHand = (isGuaranteedRevival || rollRevivalDraw(rng)) ? ['TEK_37'] : []
-  }
-  if (
-    run.characterId === 'CHR-07' &&
-    !run.isOverwhelmed &&
-    !run.adaptUsedThisCycle &&
-    !run.actionHistory?.some((l) => l.cycle === run.cycle && l.techniqueId === 'TEK_36') &&
-    !nextHand.includes('TEK_36') &&
-    !isReroll
-  ) {
-    if (rng() < BHUMI_ADAPT_DRAW_CHANCE) {
-      if (nextHand.length > HAND_SIZE) {
-        nextHand = nextHand.slice(0, HAND_SIZE)
-      }
-      nextHand = [...nextHand, 'TEK_36']
-    }
-  }
-  if (run.characterId === 'CHR-11') {
-    nextHand = nextHand.filter((id) => id !== 'TEK_02')
-  }
-  if (run.characterId === 'CHR-09') {
-    if (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) {
-      nextHand = ['TEK_38', 'TEK_38', 'TEK_38', 'TEK_38', 'TEK_38']
-    } else if (nextHand.length > 0) {
-      const res = applyDevilDisguiseToHand(nextHand, rng, run.deck)
-      nextHand = res.hand
-      disguise = res.disguise
-    }
-  }
-  return { hand: nextHand, disguise }
+export {
+  applyDevilDisguiseToHand,
+  applyJokerDisguiseToHand,
+  expertModifyDrawnHand,
+  type ModifiedDrawnHandResult,
 }
 
 // --- CHR-07 Bhumi Actions ---
@@ -259,7 +151,7 @@ export const expertPlayAdaptCard = (set: ExpertStoreSet, get: ExpertStoreGet): v
     phase: run.phase,
     type: 'CARD',
     techniqueId: 'TEK_36',
-    title: 'Adapt (TEK_36)',
+    title: 'Adapt',
     description: `Konversi ${run.stats.stress} Stres:\n• Stres: ${run.stats.stress} → ${gacha.finalStress}🔥\n• Energi: ${energy > run.stats.energy ? `+${energy - run.stats.energy}⚡` : '0⚡'}${reserveGained > 0 ? ` (+${reserveGained} Cadangan)` : ''}\n• Joy: ${joy > run.stats.joy ? `+${joy - run.stats.joy}😊` : '0😊'}\n• Beban Mental: +${gacha.burdenAdded} Stack`,
     deltaStats: {
       energy: energy - run.stats.energy,

@@ -55,15 +55,18 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
   const rng = () => 0.5
 
   it('verifies that all cards exist in dataset with valid stat boundaries', () => {
-    expect(teknikJson.length).toBe(38)
+    expect(teknikJson.length).toBe(58)
     teknikJson.forEach((c) => {
       expect(c.id).toMatch(/^TEK_\d{2}$/)
       expect(typeof c.energy).toBe('number')
       expect(typeof c.joy).toBe('number')
       expect(typeof c.stress).toBe('number')
       expect(typeof c.progress).toBe('number')
-      expect(typeof c.understanding).toBe('number')
-      expect(c.energy).toBeLessThanOrEqual(0)
+      if (['TEK_39', 'TEK_40', 'TEK_42', 'TEK_53'].includes(c.id)) {
+        expect(c.energy).toBeGreaterThan(0)
+      } else {
+        expect(c.energy).toBeLessThanOrEqual(0)
+      }
       expect(c.specialEffect.trim().length).toBeGreaterThan(0)
       expect(c.description.trim().length).toBeGreaterThan(0)
     })

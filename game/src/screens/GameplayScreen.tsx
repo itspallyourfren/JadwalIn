@@ -16,6 +16,7 @@ import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
+import { getFallacyCard } from '../data/fallacyCards';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
@@ -99,7 +100,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         (id === 'TEK_31' && hasAnyLowProgressTask) ||
         (run.characterId === 'CHR-09' && id === 'TEK_38') ||
         id === 'TEK_36';
-      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree) : false;
+      const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE');
+      const targetCourseUnderstanding = selectedTask ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
+      const cardContext = {
+        targetTaskScale: selectedTask?.scale,
+        targetCourseUnderstanding,
+      };
+      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree, undefined, cardContext) : false;
     });
   }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask]);
 
@@ -206,7 +213,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
   const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
-  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
+  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
@@ -217,7 +224,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
   const validSelectedCardId = !isOverlayOpen && selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
   const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode && !isOverlayOpen ? 'TEK_01' : null);
-  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
+  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');

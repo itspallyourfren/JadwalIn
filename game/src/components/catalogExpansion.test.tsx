@@ -94,13 +94,13 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
     it('accurately distinguishes 33 real-world techniques from 5 character cards without technical ID or Nyata/Fiksi badges', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
-      expect(teknikJson).toHaveLength(38);
+      expect(teknikJson).toHaveLength(58);
       expect(EXCLUSIVE_TECHNIQUE_IDS).toHaveLength(5);
 
-      // Category filter buttons
-      expect(html).toContain('Semua Kartu (38)');
-      expect(html).toContain('Teknik Ilmiah (33)');
-      expect(html).toContain('Kartu Karakter & Mekanik (5)');
+      // Category filter buttons (clean labels without total card counts)
+      expect(html).toContain('Semua Kartu');
+      expect(html).toContain('Teknik Ilmiah');
+      expect(html).toContain('Kartu Karakter & Mekanik');
 
       // Section Dividers in default 'ALL' view
       expect(html).toContain('Teknik Belajar Ilmiah & Manajemen Waktu');
@@ -121,6 +121,17 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       expect(html).toContain('Adapt');
       expect(html).toContain('Revival');
       expect(html).toContain('The Devil Himself');
+    });
+
+    it('renders all 5 logical fallacy cards and the Kesesatan Logika filter tab in the gallery', () => {
+      const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
+
+      expect(html).toContain('Kesesatan Logika');
+      expect(html).toContain('Ad Hominem (Menyerang Pribadi)');
+      expect(html).toContain('Straw Man (Mendistorsi Masalah)');
+      expect(html).toContain('Survivorship Bias (Bias Kesintasan)');
+      expect(html).toContain('Appeal to Authority (Menelan Otoritas Mentah)');
+      expect(html).toContain('False Dilemma (Dilema Hitam-Putih)');
     });
   });
 
@@ -184,7 +195,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
         )
       );
 
-      expect(htmlCatalog).toContain('Katalog 38 Kartu Teknik (Metode Nyata & Fiksi Karakter)');
+      expect(htmlCatalog).toContain('Galeri Kartu');
       expect(htmlCatalog).toContain('The Devil Himself');
       expect(htmlCatalog).toContain('tek_38_the_devil_himself');
     });

@@ -49,13 +49,6 @@ export function getDefaultFigmaCardCopy(card: TechniqueData): { name: string; de
       description: 'Revival',
     };
   }
-  if (card.id.startsWith('FAL_') || card.id.includes('fallacy')) {
-    return {
-      name: 'Lorem Ipsum',
-      description:
-        'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    };
-  }
   return {
     name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
     description: card.description,
@@ -139,7 +132,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           ? 'ring-4 ring-amber-400 shadow-2xl scale-[1.03]'
           : isHovered
           ? 'shadow-2xl -translate-y-2 scale-[1.02]'
-          : isPlayable
+          : isPlayable || templateType === 'logical_fallacy'
           ? 'shadow-xl'
           : 'opacity-70 grayscale-[25%]'
       }`}
@@ -575,7 +568,9 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <>
             {/* Title (center: 548px, 909.5px, drop-shadow 4px 2px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[548px] not-italic text-[96px] text-black text-center top-[909.5px] w-[750px] overflow-visible"
+              className={`-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[548px] not-italic ${
+                name.length > 16 ? 'text-[76px]' : 'text-[96px]'
+              } text-black text-center top-[909.5px] w-[750px] overflow-visible`}
               style={{
                 fontFamily: "'Jolly Lodger', cursive",
                 filter: 'drop-shadow(4px 2px 0px rgba(0,0,0,0.37))',
@@ -602,8 +597,8 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         )}
       </div>
 
-      {/* Disabled Scrim Overlay if not playable */}
-      {!isPlayable && !isPlayed && (
+      {/* Disabled Scrim Overlay if not playable (excluded for Logical Fallacy cards per design) */}
+      {!isPlayable && !isPlayed && templateType !== 'logical_fallacy' && (
         <div className="absolute inset-0 bg-stone-950/85 rounded-2xl flex flex-col items-center justify-center p-3 text-center pointer-events-none z-30">
           <span className="text-xs font-black text-rose-300 leading-tight px-3 py-1 bg-black/90 border border-rose-500/40 rounded-lg shadow-md">
             {disabledReason ?? 'Energi Tidak Cukup'}

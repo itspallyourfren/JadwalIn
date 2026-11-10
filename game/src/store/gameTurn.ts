@@ -4,6 +4,7 @@ import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
 import { resolveCardPlayed } from '../engine/deck'
+import { resolveCardEffects, type CardEffectOutcome } from '../engine/cardEffects'
 import {
   applyOverwhelmedStatClamps,
   calcBhumiBuffMultipliers,
@@ -21,7 +22,7 @@ import {
 import { calcMentalBurden, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
-import { calculateTechniqueEffect, getTechniqueData } from '../engine/technique'
+import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
 
 export const checkLectureScheduled = (characterId: CharacterId, cycle: number, phase: Phase) => {
   const match = (jadwalJson as Array<{ characterId: string; course: string; activeCycles: string; phase: string; sessionType: string }>).find(
@@ -56,7 +57,7 @@ export const applyTechniqueToRun = (
   techniqueId: TechniqueId,
   targetTaskId: TaskId | null,
   isFreeEnergy?: boolean,
-  options?: { skipDevilStack?: boolean; skipHandRemoval?: boolean; handIndex?: number }
+  options?: { skipDevilStack?: boolean; skipHandRemoval?: boolean; handIndex?: number; choiceOptionId?: string }
 ): { nextRun: ActiveRunState; skipNextPhase: boolean } => {
   const tek = getTechniqueData(techniqueId)
   if (!tek) return { nextRun: run, skipNextPhase: false }
@@ -66,8 +67,52 @@ export const applyTechniqueToRun = (
     run.characterId === 'CHR-10'
       ? (run.pinnedTaskIds?.[0] ?? null)
       : (targetTaskId && targetTaskId === run.aiSlotTaskId ? run.pinnedTaskIds?.[0] ?? null : targetTaskId)
-  const res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
-  if (isFreeEnergy) res.energyCost = 0
+
+  const tekNum = parseInt(techniqueId.replace('TEK_', ''), 10)
+  const isV2 = tekNum >= 39
+  let v2Run = run
+  let v2Outcome: CardEffectOutcome | null = null
+  let res: TechniqueResolution
+
+  const primaryTask = effectiveTargetTaskId
+    ? run.activeTasks.find((t) => t.id === effectiveTargetTaskId)
+    : run.activeTasks.find((t) => t.status === 'ACTIVE')
+  const course = primaryTask?.course ?? (Object.keys(run.courseUnderstanding)[0] || 'Kognisi')
+
+  if (techniqueId === 'TEK_56' && primaryTask?.scale === 'Kecil') {
+    return { nextRun: run, skipNextPhase: false }
+  }
+  if (techniqueId === 'TEK_58' && (run.courseUnderstanding[course] ?? 0) < 72) {
+    return { nextRun: run, skipNextPhase: false }
+  }
+
+  if (isV2) {
+    v2Outcome = resolveCardEffects(run, techniqueId, {
+      targetTaskId: effectiveTargetTaskId ?? undefined,
+      choiceOptionId: options?.choiceOptionId,
+      rng,
+    })
+    v2Run = v2Outcome.run
+
+    res = {
+      energyCost: isFreeEnergy ? 0 : v2Outcome.deltaStats.energy,
+      nextJoy: clampStat(run.stats.joy + v2Outcome.deltaStats.joy),
+      nextStress: clampStat(run.stats.stress + v2Outcome.deltaStats.stress),
+      progressGain: v2Outcome.deltaProgress,
+      extraUnderstanding: v2Outcome.deltaUnderstanding,
+      course,
+      newConditions: v2Run.activeConditions || [],
+      splashCourse: v2Outcome.secondaryTaskProgress
+        ? { course: v2Outcome.secondaryTaskProgress.courseName, amount: v2Outcome.secondaryTaskProgress.understanding }
+        : undefined,
+      otherTasksBonus: v2Outcome.secondaryTaskProgress
+        ? [{ taskId: v2Outcome.secondaryTaskProgress.taskId, progressDelta: v2Outcome.secondaryTaskProgress.progress }]
+        : undefined,
+    }
+  } else {
+    res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
+    if (isFreeEnergy) res.energyCost = 0
+  }
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask =
     effectiveTargetTaskId
@@ -294,11 +339,18 @@ export const applyTechniqueToRun = (
     }
   }
 
-  const { discardPile, exhaustPile } = resolveCardPlayed(techniqueId, run.discardPile, run.exhaustPile)
-  let combinedConditions = [...(run.activeConditions ?? [])]
-  for (const nc of res.newConditions) {
-    const idx = combinedConditions.findIndex((c) => c.key === nc.key)
-    idx >= 0 ? (combinedConditions[idx] = nc) : combinedConditions.push(nc)
+  const { discardPile, exhaustPile, longTermMemoryPile } = resolveCardPlayed(
+    techniqueId,
+    v2Run.discardPile,
+    v2Run.exhaustPile,
+    v2Run.longTermMemoryPile
+  )
+  let combinedConditions = isV2 ? [...(v2Run.activeConditions ?? [])] : [...(run.activeConditions ?? [])]
+  if (!isV2) {
+    for (const nc of res.newConditions) {
+      const idx = combinedConditions.findIndex((c) => c.key === nc.key)
+      idx >= 0 ? (combinedConditions[idx] = nc) : combinedConditions.push(nc)
+    }
   }
   if (res.consumeIvyLee) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_ivy_lee')
   if (res.consumeInterleaving) combinedConditions = combinedConditions.filter((c) => c.key !== 'buff_interleaving')
@@ -321,7 +373,9 @@ export const applyTechniqueToRun = (
 
   const undStr = res.extraUnderstanding >= 0 ? `+${res.extraUnderstanding}` : `${res.extraUnderstanding}`
   const engStr = res.energyCost > 0 ? `+${res.energyCost}` : `${res.energyCost}`
-  let desc = res.chunkedTasks
+  let desc = v2Outcome?.logMessage
+    ? v2Outcome.logMessage
+    : res.chunkedTasks
     ? `Memecah ${targetTask?.name} menjadi 3 sub-tugas [Chunk-1..3]`
     : `Target: ${targetTask?.name ?? 'Tugas'} (+${res.progressGain} Progres, ${undStr} Paham, ${engStr}⚡)`
   if (techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir') {
@@ -485,7 +539,7 @@ export const applyTechniqueToRun = (
 
   return {
     nextRun: {
-      ...run,
+      ...v2Run,
       stats: { energy: effectiveEnergy, joy: res.nextJoy, stress: finalStress },
       energyReserve: nextReserve,
       rerollsLeft: (run.rerollsLeft ?? 0) + piaGrignardRerolls,
@@ -520,6 +574,7 @@ export const applyTechniqueToRun = (
       })(),
       discardPile,
       exhaustPile,
+      longTermMemoryPile,
       isClutchSubmitted: run.isClutchSubmitted || isClutchSubmittedNow,
       lastRestResult: null,
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
@@ -823,3 +878,4 @@ export const evaluatePhaseConditions = (
 
   return result
 }
+

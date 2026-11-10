@@ -1,6 +1,7 @@
 // src/prototype/card_lab/CardLabScreen.tsx - Interactive Visual Card Lab & Live Stat Tweaker
 import React, { useState } from 'react';
 import { ArrowLeft, Sliders, Eye, Layers, Sparkles, RefreshCw } from 'lucide-react';
+import { FALLACY_CARDS } from '../../data/fallacyCards';
 import type { TechniqueData, TechniqueId } from '../../data/types';
 import teknikJson from '../../data/teknik.json';
 import { getCardTier, CHARACTER_EXCLUSIVE_TECHNIQUE_IDS } from '../../engine/deck';
@@ -13,79 +14,6 @@ interface CardLabScreenProps {
 
 type TierFilter = 'ALL' | 'Biasa' | 'Langka' | 'Epik' | 'Paripurna' | 'Fallacy';
 type ViewMode = 'FIGMA_MASTER' | 'SIDE_BY_SIDE' | 'ALL_TEMPLATES';
-
-const FALLACY_CARDS: TechniqueData[] = [
-  {
-    id: 'FAL_01' as TechniqueId,
-    name: 'Lorem Ipsum (Ad Hominem)',
-    description:
-      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    energy: -2,
-    joy: 0,
-    stress: 2,
-    understanding: 0,
-    progress: 0,
-    specialEffect: 'Lorem ipsum dolor sit amet.',
-    timeRequirement: 'Bebas',
-    rarity: 'Sedang',
-  },
-  {
-    id: 'FAL_02' as TechniqueId,
-    name: 'Lorem Ipsum (Straw Man)',
-    description:
-      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    energy: -2,
-    joy: 0,
-    stress: 2,
-    understanding: 0,
-    progress: 0,
-    specialEffect: 'Lorem ipsum dolor sit amet.',
-    timeRequirement: 'Bebas',
-    rarity: 'Sedang',
-  },
-  {
-    id: 'FAL_03' as TechniqueId,
-    name: 'Lorem Ipsum (Slippery Slope)',
-    description:
-      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    energy: -2,
-    joy: 0,
-    stress: 2,
-    understanding: 0,
-    progress: 0,
-    specialEffect: 'Lorem ipsum dolor sit amet.',
-    timeRequirement: 'Bebas',
-    rarity: 'Sedang',
-  },
-  {
-    id: 'FAL_04' as TechniqueId,
-    name: 'Lorem Ipsum (False Dilemma)',
-    description:
-      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    energy: -2,
-    joy: 0,
-    stress: 2,
-    understanding: 0,
-    progress: 0,
-    specialEffect: 'Lorem ipsum dolor sit amet.',
-    timeRequirement: 'Bebas',
-    rarity: 'Sedang',
-  },
-  {
-    id: 'FAL_05' as TechniqueId,
-    name: 'Lorem Ipsum (Circular Logic)',
-    description:
-      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
-    energy: -2,
-    joy: 0,
-    stress: 2,
-    understanding: 0,
-    progress: 0,
-    specialEffect: 'Lorem ipsum dolor sit amet.',
-    timeRequirement: 'Bebas',
-    rarity: 'Sedang',
-  },
-];
 
 export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
   const cards = [...(teknikJson as TechniqueData[]), ...FALLACY_CARDS];

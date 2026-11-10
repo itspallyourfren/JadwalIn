@@ -44,9 +44,10 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
   - Warna Stat (Wajib Presisi): `--color-energy` (`#5170FF`), `--color-joy` (`#F0E714`), `--color-stress` (`#FF3600`), `--color-understanding` (`#FF976A`), `--color-progress` (`#FF73FE`), `--color-stat-complete` (`#16A34A`), `--color-burden` (`#6B21A8`).
   - Rarity: `--color-rarity-sangat-rendah` … `--color-rarity-tinggi`.
 
-## Motion (Framer Motion)
+## Motion & Performa Laptop Standar / Mobile Browser
 - Preset animasi bersama didefinisikan sekali dan dipakai ulang.
 - Durasi UI 150–350 ms; transisi layar halus horizontal slide-fade.
+- **Efisiensi GPU & Anti Re-Render Loop**: Animasi berulang (*infinite loop* seperti *Soft Breathing Pulse* 1.8s) wajib menggunakan transisi CSS atau properti Framer Motion yang tidak memicu *re-render* React state setiap frame, dan hanya boleh berjalan pada elemen yang sedang ter-mount/terlihat di layar.
 - Hormati `prefers-reduced-motion`: matikan gerakan getar, pertahankan perubahan state.
 
 ## Aksesibilitas Minimum
@@ -81,6 +82,7 @@ Stage game terkunci pada resolusi kanonik **1920×1080 (16:9)** dan di-scale oto
 ### 3. Kebijakan Transisi Teks Mikro (Freeze Layout Lama + Larangan Total di Kode Baru)
 - **Komponen & Fitur Baru**: Dilarang keras memakai `text-[8px]`, `text-[9px]`, `text-[10px]`, atau `text-[11px]`. Seluruh komponen baru wajib mematuhi Matriks Ukuran Font Minimum di atas.
 - **File Lama yang Sudah Stabil**: Untuk komponen/modal lama yang masih memuat ukuran mikro namun sudah berjalan baik dan memiliki tata letak rapat yang presisi, **jangan mengubah ukuran font-nya secara sepihak** saat melakukan bugfix atau revisi lain agar layout tidak bergeser/pecah—hanya lakukan upscaling pada file lama tersebut jika diminta secara eksplisit oleh user.
+- **Penyisipan Sub-Elemen di Dalam Container Lama**: Jika menyisipkan badge/indikator kecil ke dalam container komponen lama yang belum di-upscale, ukuran teks sub-elemen tersebut diizinkan menyesuaikan proporsi container induknya agar tidak memicu *overflow* atau merusak tata letak sekitarnya.
 
 ---
 

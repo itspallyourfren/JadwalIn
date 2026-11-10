@@ -16,6 +16,9 @@ import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
 import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
 
+declare const __APP_VERSION__: string | undefined;
+declare const __GIT_BRANCH__: string | undefined;
+
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
@@ -260,8 +263,36 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showBulletinModal, setShowBulletinModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
 
+  const [buildMeta, setBuildMeta] = useState<{ version: string; branch: string }>(() => {
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.1.0';
+    const br = isLocalHost && typeof __GIT_BRANCH__ !== 'undefined' ? __GIT_BRANCH__ : 'main';
+    return { version: ver, branch: br };
+  });
+
   useEffect(() => {
     return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const syncGitMeta = () => {
+      fetch('/__git_meta')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { version?: string; branch?: string } | null) => {
+          if (data?.version && data?.branch) {
+            setBuildMeta({ version: data.version, branch: data.branch });
+          }
+        })
+        .catch(() => {
+          // ignore offline/static
+        });
+    };
+    syncGitMeta();
+    window.addEventListener('focus', syncGitMeta);
+    return () => window.removeEventListener('focus', syncGitMeta);
   }, []);
 
   // State Interaktivitas Maskot Anna
@@ -528,6 +559,37 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {/* LAYER 1.5: Papan Mading Kampus - Warta Pembaruan, Mobile & Teaser (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto">
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
+      </div>
+
+      {/* Pojok Kanan Atas: Info Versi & Branch Aktif */}
+      <div className="absolute right-12 top-7 z-30 pointer-events-auto group select-none">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click');
+            setShowBulletinModal(true);
+          }}
+          title="Klik untuk membuka Warta & Catatan Versi"
+          className="relative flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs font-bold text-[#5C3D28] cursor-pointer transition-all shadow-xs flat-sheen"
+        >
+          <span className="font-black text-[#3D2614] tracking-wide">
+            v{buildMeta.version}
+          </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#CBB59D]" />
+          <span className="text-xs font-bold text-[#7A583A]">Branch:</span>
+          <span
+            className={`px-2 py-0.5 rounded border text-xs font-black tracking-wide ${
+              buildMeta.branch === 'prototype'
+                ? 'bg-[#FEF3C7] text-[#B45309] border-[#F59E0B]'
+                : buildMeta.branch === 'development'
+                ? 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD]'
+                : 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
+            }`}
+          >
+            {buildMeta.branch}
+          </span>
+        </button>
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}

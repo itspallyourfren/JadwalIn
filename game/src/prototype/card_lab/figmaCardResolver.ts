@@ -10,42 +10,46 @@ export interface CardResolvedAssets {
 }
 
 export function resolveCardTemplateAndArt(cardId: TechniqueId | string): CardResolvedAssets {
-  // 1. Exclusive Characters
+  // 1. Exclusive Characters (Fixed 1:1 image allocation per user directive)
+  // Fabian <- Mahika (8.png), Bhumi <- Rendra (9.png), Mahika <- Fabian (10.png), Rendra <- Bhumi (7.png)
   if (cardId === 'TEK_23') {
     return {
       templateType: 'fabian',
       frameSrc: '/assets/cards/templates/frame_fabian.png',
-      illustrationSrc: '/assets/cards/illustrations/exclusive/10.png',
+      illustrationSrc: '/assets/cards/illustrations/exclusive/8.png',
     };
   }
   if (cardId === 'TEK_36') {
     return {
       templateType: 'bhumi',
       frameSrc: '/assets/cards/templates/frame_bhumi.png',
-      illustrationSrc: '/assets/cards/illustrations/exclusive/7.png',
+      illustrationSrc: '/assets/cards/illustrations/exclusive/9.png',
     };
   }
   if (cardId === 'TEK_37') {
     return {
       templateType: 'mahika',
       frameSrc: '/assets/cards/templates/frame_mahika.png',
-      illustrationSrc: '/assets/cards/illustrations/exclusive/8.png',
+      illustrationSrc: '/assets/cards/illustrations/exclusive/10.png',
     };
   }
   if (cardId === 'TEK_38') {
     return {
       templateType: 'rendra',
       frameSrc: '/assets/cards/templates/frame_rendra.png',
-      illustrationSrc: '/assets/cards/illustrations/exclusive/9.png',
+      illustrationSrc: '/assets/cards/illustrations/exclusive/7.png',
     };
   }
 
-  // 2. Logical Fallacies (if any)
+  // 2. Logical Fallacies (FAL_01..FAL_05 mapping to tek (40)..tek (44))
   if (cardId.startsWith('FAL_') || cardId.includes('fallacy')) {
+    const numMatch = cardId.match(/\d+/);
+    const fallacyIdx = numMatch ? parseInt(numMatch[0], 10) : 1;
+    const fileNum = 39 + (((fallacyIdx - 1) % 5) + 1); // 40..44
     return {
       templateType: 'logical_fallacy',
       frameSrc: '/assets/cards/templates/frame_logical_fallacy.png',
-      illustrationSrc: '/assets/cards/illustrations/fallacy/tek (40).jpg',
+      illustrationSrc: `/assets/cards/illustrations/fallacy/tek (${fileNum}).jpg`,
     };
   }
 

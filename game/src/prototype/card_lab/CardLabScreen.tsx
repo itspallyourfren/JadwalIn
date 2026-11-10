@@ -11,12 +11,85 @@ interface CardLabScreenProps {
   onBack: () => void;
 }
 
-type TierFilter = 'ALL' | 'Biasa' | 'Langka' | 'Epik' | 'Paripurna';
+type TierFilter = 'ALL' | 'Biasa' | 'Langka' | 'Epik' | 'Paripurna' | 'Fallacy';
 type ViewMode = 'FIGMA_MASTER' | 'SIDE_BY_SIDE' | 'ALL_TEMPLATES';
 
+const FALLACY_CARDS: TechniqueData[] = [
+  {
+    id: 'FAL_01' as TechniqueId,
+    name: 'Lorem Ipsum (Ad Hominem)',
+    description:
+      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    energy: -2,
+    joy: 0,
+    stress: 2,
+    understanding: 0,
+    progress: 0,
+    specialEffect: 'Lorem ipsum dolor sit amet.',
+    timeRequirement: 'Bebas',
+    rarity: 'Sedang',
+  },
+  {
+    id: 'FAL_02' as TechniqueId,
+    name: 'Lorem Ipsum (Straw Man)',
+    description:
+      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    energy: -2,
+    joy: 0,
+    stress: 2,
+    understanding: 0,
+    progress: 0,
+    specialEffect: 'Lorem ipsum dolor sit amet.',
+    timeRequirement: 'Bebas',
+    rarity: 'Sedang',
+  },
+  {
+    id: 'FAL_03' as TechniqueId,
+    name: 'Lorem Ipsum (Slippery Slope)',
+    description:
+      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    energy: -2,
+    joy: 0,
+    stress: 2,
+    understanding: 0,
+    progress: 0,
+    specialEffect: 'Lorem ipsum dolor sit amet.',
+    timeRequirement: 'Bebas',
+    rarity: 'Sedang',
+  },
+  {
+    id: 'FAL_04' as TechniqueId,
+    name: 'Lorem Ipsum (False Dilemma)',
+    description:
+      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    energy: -2,
+    joy: 0,
+    stress: 2,
+    understanding: 0,
+    progress: 0,
+    specialEffect: 'Lorem ipsum dolor sit amet.',
+    timeRequirement: 'Bebas',
+    rarity: 'Sedang',
+  },
+  {
+    id: 'FAL_05' as TechniqueId,
+    name: 'Lorem Ipsum (Circular Logic)',
+    description:
+      'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    energy: -2,
+    joy: 0,
+    stress: 2,
+    understanding: 0,
+    progress: 0,
+    specialEffect: 'Lorem ipsum dolor sit amet.',
+    timeRequirement: 'Bebas',
+    rarity: 'Sedang',
+  },
+];
+
 export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
-  const cards = teknikJson as TechniqueData[];
-  const [selectedCardId, setSelectedCardId] = useState<TechniqueId>('TEK_01');
+  const cards = [...(teknikJson as TechniqueData[]), ...FALLACY_CARDS];
+  const [selectedCardId, setSelectedCardId] = useState<TechniqueId | string>('TEK_01');
   const [tierFilter, setTierFilter] = useState<TierFilter>('ALL');
   const [viewMode, setViewMode] = useState<ViewMode>('FIGMA_MASTER');
   const [cardWidth, setCardWidth] = useState<number>(320);
@@ -62,9 +135,11 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
   // Filter cards
   const filteredCards = cards.filter((c) => {
     const isExclusive = (CHARACTER_EXCLUSIVE_TECHNIQUE_IDS as readonly string[]).includes(c.id);
+    const isFallacy = c.id.startsWith('FAL_');
+    if (tierFilter === 'Fallacy') return isFallacy;
     if (tierFilter === 'Paripurna') return isExclusive;
     if (tierFilter === 'ALL') return true;
-    if (isExclusive) return false;
+    if (isExclusive || isFallacy) return false;
     return getCardTier(c.rarity) === tierFilter;
   });
 
@@ -411,7 +486,7 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
               </span>
 
               <div className="flex items-center gap-1 text-xs">
-                {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as TierFilter[]).map((tab) => (
+                {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna', 'Fallacy'] as TierFilter[]).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setTierFilter(tab)}
@@ -421,7 +496,7 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
                         : 'text-stone-400 hover:text-white bg-stone-800'
                     }`}
                   >
-                    {tab === 'Paripurna' ? 'Eksklusif' : tab}
+                    {tab === 'Paripurna' ? 'Eksklusif' : tab === 'Fallacy' ? 'Logical Fallacy' : tab}
                   </button>
                 ))}
               </div>
@@ -457,12 +532,18 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
                       <span className="text-[#5170FF] font-black">{c.energy} En</span>
                       <span
                         className={`px-1 rounded text-[9px] font-bold ${
-                          isExclusive
+                          c.id.startsWith('FAL_')
+                            ? 'bg-rose-900/80 text-rose-300 border border-rose-500/30'
+                            : isExclusive
                             ? 'bg-amber-500 text-stone-950'
                             : 'bg-stone-800 text-stone-300'
                         }`}
                       >
-                        {isExclusive ? 'Eksklusif' : getCardTier(c.rarity)}
+                        {c.id.startsWith('FAL_')
+                          ? 'Fallacy'
+                          : isExclusive
+                          ? 'Eksklusif'
+                          : getCardTier(c.rarity)}
                       </span>
                     </div>
                   </button>

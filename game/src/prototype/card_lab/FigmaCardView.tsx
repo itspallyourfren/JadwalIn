@@ -46,6 +46,13 @@ export function getDefaultFigmaCardCopy(card: TechniqueData): { name: string; de
       description: 'Revival',
     };
   }
+  if (card.id.startsWith('FAL_') || card.id.includes('fallacy')) {
+    return {
+      name: 'Lorem Ipsum',
+      description:
+        'Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet',
+    };
+  }
   return {
     name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
     description: card.description,
@@ -78,6 +85,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   const baseHeight = 1456;
   const scale = width / baseWidth;
   const height = width * (baseHeight / baseWidth);
+
+  // Responsive title font size to prevent overflow clipping
+  const getStandardTitleFontSize = (str: string) => {
+    if (str.length > 24) return '52px';
+    if (str.length > 18) return '60px';
+    return '68px';
+  };
 
   return (
     <div
@@ -138,7 +152,6 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
 
         {/* ========================================================= */}
         {/* 2. THE HIGH-RESOLUTION FIGMA FRAME TEMPLATE COVER         */}
-        {/* Exact Bleed and Dimensions from Figma Desktop Node Spec   */}
         {/* ========================================================= */}
         {templateType === 'standar' && (
           <div className="absolute left-0 top-0 w-[1089px] h-[1457px] pointer-events-none">
@@ -173,69 +186,76 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
 
         {/* ========================================================= */}
         {/* 3. DYNAMIC TEXT & STAT NUMBERS PER TEMPLATE               */}
+        {/* Zero Clipping · Pure Stroke & Shadow Effects from Figma   */}
         {/* ========================================================= */}
 
         {/* --- A. STANDARD TEMPLATE (Template-Kartu-Standar) --- */}
         {templateType === 'standar' && (
           <>
-            {/* Joy */}
+            {/* Joy (Middle circle) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p className="leading-[1.08]">{joy >= 0 ? `+${joy}` : joy}</p>
+              <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Energy */}
+            {/* Energy (Left circle) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p className="leading-[1.08]">{energy}</p>
+              <p>{energy}</p>
             </div>
 
-            {/* Stress */}
+            {/* Stress (Right circle) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p className="leading-[1.08]">{stress >= 0 ? `+${stress}` : stress}</p>
+              <p>{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
 
             {/* Progress (Bottom-Right Rosette) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[134px] justify-center leading-[0] left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[134px] justify-center leading-none left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p className="leading-[1.08]">+{progress}</p>
+              <p>+{progress}</p>
             </div>
 
             {/* Understanding (Bottom-Left Rosette) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[134px] justify-center leading-[0] left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[134px] justify-center leading-none left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p className="leading-[1.08]">+{understanding}</p>
+              <p>+{understanding}</p>
             </div>
 
-            {/* Title (Handwritten Indie Flower) */}
+            {/* Title (Centered in Notebook Header Bar above the Red Line, No Clipping) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[50px] justify-center leading-[0] left-[541px] not-italic text-[#1a1817] text-[72px] text-center top-[1018px] w-[784px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[541px] text-[#1a1817] text-center top-[996px] w-[784px] overflow-visible"
               style={{
                 fontFamily: "'Indie Flower', cursive",
+                fontSize: getStandardTitleFontSize(name),
                 textShadow: '2px 2px 0px rgba(0,0,0,0.37)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-[normal] truncate">{name}</p>
+              <span className="whitespace-normal px-2">{name}</span>
             </div>
 
-            {/* Description (TOP-ALIGNED at top-[1043px], matching Figma notebook lines) */}
-            <p
-              className="-translate-x-1/2 [word-break:break-word] absolute h-[289px] leading-[1.08] left-[537.5px] not-italic text-[40px] text-black text-center top-[1043px] tracking-[-1.2px] w-[785px] overflow-hidden"
-              style={{ fontFamily: "'Indie Flower', cursive" }}
+            {/* Description (Topped on First Rule Line below Red Line, left: 544px, w: 772px per Figma tweak) */}
+            <div
+              className="-translate-x-1/2 absolute left-[544px] text-black text-center top-[1048px] tracking-[-1.2px] w-[772px] overflow-visible"
+              style={{
+                fontFamily: "'Indie Flower', cursive",
+                fontSize: '40px',
+                lineHeight: 1.15,
+              }}
             >
-              {description}
-            </p>
+              <p>{description}</p>
+            </div>
           </>
         )}
 
@@ -244,126 +264,146 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <>
             {/* Joy */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p className="leading-[1.08]">{joy >= 0 ? `+${joy}` : joy}</p>
+              <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
             {/* Energy */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p className="leading-[1.08]">{energy}</p>
+              <p>{energy}</p>
             </div>
 
             {/* Stress */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p className="leading-[1.08]">{stress >= 0 ? `+${stress}` : stress}</p>
+              <p>{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
 
             {/* Progress */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p className="leading-[1.08]">+{progress}</p>
+              <p>+{progress}</p>
             </div>
 
             {/* Understanding */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p className="leading-[1.08]">+{understanding}</p>
+              <p>+{understanding}</p>
             </div>
 
             {/* Title */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[64px] justify-center leading-[0] left-[545px] not-italic text-[#ff5a23] text-[96px] text-center top-[1009px] w-[784px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[545px] not-italic text-[#ff5a23] text-[96px] text-center top-[1009px] w-[784px] overflow-visible"
               style={{
                 fontFamily: "'Jockey One', sans-serif",
                 textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-[normal] truncate">{name}</p>
+              <span>{name}</span>
             </div>
 
-            {/* Description (Topped at top-[1049px]) */}
-            <p
-              className="-translate-x-1/2 [word-break:break-word] absolute h-[289px] leading-[1.1] left-[541.5px] not-italic text-[#e96033] text-[36px] text-center top-[1049px] w-[785px] overflow-hidden"
-              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            {/* Description (Topped at top-[1055px], warm orange) */}
+            <div
+              className="-translate-x-1/2 absolute left-[541.5px] not-italic text-[#e96033] text-[36px] text-center top-[1055px] w-[785px] overflow-visible"
+              style={{
+                fontFamily: "'Jockey One', sans-serif",
+                lineHeight: 1.18,
+                textShadow: '1px 1px 0px rgba(0,0,0,0.15)',
+              }}
             >
-              {description}
-            </p>
+              <p>{description}</p>
+            </div>
           </>
         )}
 
         {/* --- C. RENDRA TEMPLATE (Template-Rendra - The Devil Himself) --- */}
         {templateType === 'rendra' && (
           <>
-            {/* Center Demon Orb */}
+            {/* Center Demon Orb (Deep Black with Bright Red Stroke & Dual Shadow) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[257px] justify-center leading-[0] left-[543.5px] not-italic text-[256px] text-black text-center top-[893.5px] w-[225px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543.5px] not-italic text-[256px] text-center top-[893.5px] w-[225px] overflow-visible"
               style={{
                 fontFamily: "'New Rocker', cursive",
-                textShadow: '9px 4px 0px rgba(255,0,0,0.2), -9px 4px 0px rgba(0,0,0,0.5)',
+                color: '#000000',
+                WebkitTextStroke: '6px #ff0000',
+                paintOrder: 'stroke fill',
+                textShadow: '9px 4px 0px rgba(255,0,0,0.45), -9px 4px 0px rgba(0,0,0,0.8)',
+                lineHeight: 1,
               }}
             >
-              <p className="leading-[1.08]">{energy}</p>
+              <span>{energy}</span>
             </div>
 
-            {/* Title */}
+            {/* Title (Black with Red Outline Stroke & Shadow, Clean Unclipped) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[68px] justify-center leading-[0] left-[543px] not-italic text-[96px] text-black text-center top-[1049px] w-[760px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543px] not-italic text-[92px] text-center top-[1040px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'New Rocker', cursive",
-                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+                color: '#000000',
+                WebkitTextStroke: '2.5px #ff0000',
+                paintOrder: 'stroke fill',
+                textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-[1.08] truncate">{name}</p>
+              <span>{name}</span>
             </div>
 
-            {/* Description / Quote */}
-            <p
-              className="-translate-x-1/2 [word-break:break-word] absolute h-[240px] leading-[1.17] left-[543px] not-italic text-[36px] text-black text-center top-[1106px] w-[760px] overflow-hidden"
+            {/* Description / Quote (Topped cleanly on Parchment Lines) */}
+            <div
+              className="-translate-x-1/2 absolute left-[543px] not-italic text-[36px] text-stone-900 text-center top-[1112px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'New Rocker', cursive",
-                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+                lineHeight: 1.18,
+                textShadow: '4px 1px 0px rgba(0,0,0,0.2)',
               }}
             >
-              {description}
-            </p>
+              <p>{description}</p>
+            </div>
           </>
         )}
 
         {/* --- D. BHUMI TEMPLATE (Template-Bhumi - Adapt) --- */}
         {templateType === 'bhumi' && (
           <>
-            {/* Center Emerald Gem */}
+            {/* Center Emerald Gem (Lime Green with Dark Forest Green Stroke) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[99px] justify-center leading-[0] left-[536.5px] not-italic text-[#6bd12f] text-[256px] text-center top-[944.5px] w-[225px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[536.5px] not-italic text-[#6bd12f] text-[256px] text-center top-[940px] w-[225px] overflow-visible"
               style={{
                 fontFamily: "'Mrs Saint Delafield', cursive",
+                WebkitTextStroke: '4px #084708',
+                paintOrder: 'stroke fill',
                 textShadow: '8px 4px 0px rgba(8,71,8,0.56)',
+                lineHeight: 1,
               }}
             >
-              <p className="leading-none">{energy}</p>
+              <span>{energy}</span>
             </div>
 
-            {/* Quote ("Membumilah.") */}
+            {/* Quote ("Membumilah." with Dark Forest Green Stroke & Shadow) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[311px] justify-center leading-[0] left-[544px] not-italic text-[#6bd12f] text-[96px] text-center top-[1136.5px] w-[760px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[544px] not-italic text-[#6bd12f] text-[96px] text-center top-[1136.5px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'Niconne', cursive",
+                WebkitTextStroke: '2.5px #084708',
+                paintOrder: 'stroke fill',
                 textShadow: '2px 3px 0px rgba(8,71,8,0.56)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-none">{description || 'Membumilah.'}</p>
+              <span>{description || 'Membumilah.'}</span>
             </div>
           </>
         )}
@@ -371,26 +411,32 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- E. MAHIKA TEMPLATE (Template-Mahika - Revival) --- */}
         {templateType === 'mahika' && (
           <>
-            {/* Center Medical Orb */}
+            {/* Center Medical Orb (White/Cyan with Deep Navy Stroke) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[166px] justify-center leading-[0] left-[543.5px] not-italic text-[#e6fbfe] text-[256px] text-center top-[884px] w-[225px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543.5px] not-italic text-[#e6fbfe] text-[256px] text-center top-[884px] w-[225px] overflow-visible"
               style={{
                 fontFamily: "'Ephesis', cursive",
-                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+                WebkitTextStroke: '4px #0d3862',
+                paintOrder: 'stroke fill',
+                textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
+                lineHeight: 1,
               }}
             >
-              <p className="leading-[1.17]">{energy}</p>
+              <span>{energy}</span>
             </div>
 
-            {/* Title ("Revival") */}
+            {/* Title ("Revival" with Deep Navy Stroke) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[338px] justify-center leading-[0] left-[544px] not-italic text-[#e6fbfe] text-[128px] text-center top-[1145px] w-[760px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[544px] not-italic text-[#e6fbfe] text-[128px] text-center top-[1145px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'Ephesis', cursive",
-                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+                WebkitTextStroke: '3.5px #0d3862',
+                paintOrder: 'stroke fill',
+                textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-[1.17] truncate">{name || 'Revival'}</p>
+              <span>{name || 'Revival'}</span>
             </div>
           </>
         )}
@@ -400,25 +446,27 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <>
             {/* Title */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[75px] justify-center leading-[0] left-[548px] not-italic text-[96px] text-black text-center top-[909.5px] w-[750px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[548px] not-italic text-[96px] text-black text-center top-[900px] w-[750px] overflow-visible"
               style={{
                 fontFamily: "'Jolly Lodger', cursive",
                 textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
+                lineHeight: 1.1,
               }}
             >
-              <p className="leading-[normal] truncate">{name}</p>
+              <span>{name}</span>
             </div>
 
-            {/* Description (Topped at top-[953px]) */}
-            <p
-              className="-translate-x-1/2 [word-break:break-word] absolute h-[329px] leading-[1.08] left-[548px] not-italic text-[40px] text-black text-center top-[953px] w-[750px] overflow-hidden"
+            {/* Description (Topped at top-[960px]) */}
+            <div
+              className="-translate-x-1/2 absolute left-[548px] not-italic text-[40px] text-black text-center top-[960px] w-[750px] overflow-visible"
               style={{
                 fontFamily: "'Jolly Lodger', cursive",
+                lineHeight: 1.12,
                 textShadow: '4px 4px 0px rgba(0,0,0,0.24)',
               }}
             >
-              {description}
-            </p>
+              <p>{description}</p>
+            </div>
           </>
         )}
       </div>

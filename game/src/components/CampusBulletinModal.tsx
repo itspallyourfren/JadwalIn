@@ -1,11 +1,12 @@
-// src/components/CampusBulletinModal.tsx - Interactive Campus Newspaper & Corkboard Bulletin Modal (Warta Kampus v2.1)
+// src/components/CampusBulletinModal.tsx - Interactive Campus Newspaper & Corkboard Bulletin Modal (Warta Kampus v2.2)
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, Sparkles, Smartphone, ChevronLeft, ChevronRight,
+  X, Sparkles, ChevronLeft, ChevronRight,
   Newspaper, ClipboardList, ExternalLink, Layers, ArrowRight,
   CheckCircle2, TrendingUp, SlidersHorizontal, Search, Pin,
-  Radio, GraduationCap, Flame, Compass, Zap, AlertTriangle, BookOpen,
+  Radio, GraduationCap, Trophy,
+  Flame, Compass, Zap, AlertTriangle, BookOpen,
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
@@ -13,15 +14,16 @@ import {
   CARD_PATCH_NOTES,
   EXPERT_SPOTLIGHTS,
   V21_NEW_CARDS,
-  MOBILE_SHOWCASE_FEATURES,
+  ACHIEVEMENT_BULLETIN_HIGHLIGHTS,
   type CardPatchNote,
   type ExpertSpotlight,
   type V21CardGroup,
   type V21NewCardNote,
+  type AchievementBulletinHighlight,
 } from '../data/patchNotesData';
 
-export type BulletinTab = 'v21' | 'release' | 'cards' | 'mobile' | 'app';
-export type { CardPatchNote, ExpertSpotlight, V21NewCardNote };
+export type BulletinTab = 'v22' | 'v21' | 'release' | 'cards' | 'app';
+export type { CardPatchNote, ExpertSpotlight, V21NewCardNote, AchievementBulletinHighlight };
 
 // =========================================================================
 // 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar — Bergaya Kliping Koran Mini Ber-Pin)
@@ -62,11 +64,11 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
               HARIAN KAMPUS
             </span>
             <span className="px-2 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
-              EDISI 2.1
+              EDISI 2.2
             </span>
           </div>
           <span className="text-xs font-bold text-[#7A583A] border-t border-dashed border-[#CBB59D] pt-0.5 mt-0.5">
-            20 Kartu Baru, Fallacy &amp; Wajah Kartu →
+            158 Piagam Prestasi Mahasiswa →
           </span>
         </div>
       </button>
@@ -86,19 +88,18 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<BulletinTab>('v21');
+  const [activeTab, setActiveTab] = useState<BulletinTab>('v22');
   const [v21Filter, setV21Filter] = useState<'ALL' | V21CardGroup>('ALL');
   const [v21Search, setV21Search] = useState('');
   const [patchFilter, setPatchFilter] = useState<'ALL' | 'BUFF' | 'ADJUST' | 'REWORK'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExpertIdx, setSelectedExpertIdx] = useState(0);
-  const [mobileShowcaseIdx, setMobileShowcaseIdx] = useState(0);
 
   const tabs: { id: BulletinTab; page: string; label: string; sub: string; icon: React.ReactNode }[] = [
-    { id: 'v21', page: 'HAL. 01', label: 'Edisi 2.1 Baru', sub: '20 Kartu V2 & Fallacy', icon: <BookOpen size={16} /> },
-    { id: 'release', page: 'HAL. 02', label: 'Headline 2.0', sub: '6 Mahasiswa Mahir', icon: <Sparkles size={16} /> },
-    { id: 'cards', page: 'HAL. 03', label: 'Suplemen Kartu', sub: '32 Catatan Balancing', icon: <Layers size={16} /> },
-    { id: 'mobile', page: 'HAL. 04', label: 'Lensa Mobile', sub: 'Layar Sentuh 16:9', icon: <Smartphone size={16} /> },
+    { id: 'v22', page: 'HAL. 01', label: 'Edisi 2.2 Baru', sub: '158 Piagam Capaian', icon: <Trophy size={16} /> },
+    { id: 'v21', page: 'HAL. 02', label: 'Pustaka V2.1', sub: '20 Kartu & Fallacy', icon: <BookOpen size={16} /> },
+    { id: 'release', page: 'HAL. 03', label: 'Headline 2.0', sub: '6 Mahasiswa Mahir', icon: <Sparkles size={16} /> },
+    { id: 'cards', page: 'HAL. 04', label: 'Suplemen Kartu', sub: '32 Catatan Balancing', icon: <Layers size={16} /> },
     { id: 'app', page: 'HAL. 05', label: 'Kupon Aplikasi', sub: 'app.jadwalin.xyz', icon: <ClipboardList size={16} /> },
   ];
 
@@ -169,7 +170,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   if (!isOpen) return null;
 
   const activeExpert = EXPERT_SPOTLIGHTS[selectedExpertIdx] ?? EXPERT_SPOTLIGHTS[0];
-  const mobileFeatures = MOBILE_SHOWCASE_FEATURES;
 
   return (
     <ModalBackdrop zIndex="z-[105]" onClose={onClose}>
@@ -211,7 +211,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       ★ SUARA MAHASISWA · HARIAN JADWAL-IN! ★
                     </span>
                     <span className="text-xs font-bold text-[#7A583A]">
-                      | VOL. II · NO. 21 · EDISI EKSPANSI KARTU V2.1
+                      | VOL. II · NO. 22 · EDISI PIAGAM PRESTASI MAHASISWA V2.2
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
@@ -229,7 +229,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   className="hidden md:flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
                 >
                   <span className="text-xs font-black uppercase tracking-widest leading-none">TERBIT RESMI</span>
-                  <span className="text-xs font-extrabold leading-tight">VERSI 2.1 AKTIF</span>
+                  <span className="text-xs font-extrabold leading-tight">VERSI 2.2 AKTIF</span>
                 </motion.div>
 
                 <div className="flex items-center gap-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-1">
@@ -315,6 +315,115 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
           {/* NEWSPAPER PAGE SHEET BODY */}
           <div className="flex-1 min-h-0 overflow-hidden">
             <AnimatePresence mode="wait">
+              {/* =============================================================== */}
+              {/* HAL. 01: EDISI 2.2 - 158 PIAGAM CAPAIAN PRESTASI MAHASISWA */}
+              {/* =============================================================== */}
+              {activeTab === 'v22' && (
+                <motion.div
+                  key="page-v22"
+                  initial={{ opacity: 0, x: 18, rotate: 0.4 }}
+                  animate={{ opacity: 1, x: 0, rotate: 0 }}
+                  exit={{ opacity: 0, x: -18, rotate: -0.4 }}
+                  transition={{ duration: 0.2 }}
+                  className="h-full grid grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden pr-1 custom-scrollbar"
+                >
+                  <div className="col-span-12 lg:col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-md overflow-y-auto custom-scrollbar">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] border border-[#FCD34D] text-xs font-black uppercase tracking-wider flex items-center gap-1">
+                          <Trophy size={13} /> EDISI 2.2 RESMI
+                        </span>
+                        <span className="text-xs font-black text-[#7A583A] uppercase">
+                          Buku Prestasi Mahasiswa
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-black text-[#3D2614] leading-tight">
+                        158 Piagam Prestasi Mahasiswa Resmi Disahkan Rektorat!
+                      </h3>
+                      <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
+                        Setiap keringat dan perjuanganmu mencicil tugas kini punya catatan resminya. Mulai dari kebiasaan kecil sebelum malam hingga rekor IPK 4.00, seluruh langkahmu dihargai setimpal.
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="bg-[#FFFBEB] border-2 border-[#D4C3A3] rounded-xl p-2.5 space-y-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#B45309] flex items-center gap-1.5">
+                          <Sparkles size={13} /> 01 · 4 KASTA TIER PIAGAM
+                        </span>
+                        <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+                          Terbagi rapi atas <strong>Perunggu (38)</strong>, <strong>Perak (52)</strong>, <strong>Emas (44)</strong>, dan <strong>Paripurna (24)</strong> untuk 100% kepuasan pemain.
+                        </p>
+                      </div>
+
+                      <div className="bg-[#EFF6FF] border-2 border-[#93C5FD] rounded-xl p-2.5 space-y-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#1D4ED8] flex items-center gap-1.5">
+                          <Zap size={13} /> 02 · NOTIFIKASI SEKETIKA (TOAST)
+                        </span>
+                        <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+                          Spanduk piagam melayang otomatis di layar saat aksi belajarmu memenuhi syarat tanpa memotong alur konsentrasi bermainmu.
+                        </p>
+                      </div>
+
+                      <div className="bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-xl p-2.5 space-y-0.5">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#166534] flex items-center gap-1.5">
+                          <CheckCircle2 size={13} /> 03 · REKONSILIASI MASA LALU OTOMATIS
+                        </span>
+                        <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+                          Seluruh lembar KHS semester lampau langsung dipindai otomatis begitu game dibuka untuk memberikan piagam yang sudah berhak kamu miliki!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-span-12 lg:col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3 shadow-md overflow-hidden">
+                    <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2 shrink-0">
+                      <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">
+                        <Trophy size={15} className="text-[#B45309]" />
+                        <span>SOROTAN 4 KASTA TIER PIAGAM:</span>
+                      </span>
+                      <span className="text-xs font-black text-[#7A583A]">
+                        138 DISKRIT + 20 BERTINGKAT
+                      </span>
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2.5">
+                      {ACHIEVEMENT_BULLETIN_HIGHLIGHTS.map((hl) => (
+                        <div
+                          key={hl.tier}
+                          className="rounded-2xl border-2 border-[#D4C3A3] bg-[#F5EFE6] p-3 flex flex-col gap-1.5 hover:border-[#8C6D53] transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2.5 py-0.5 rounded-lg border text-xs font-black uppercase tracking-wider ${hl.badgeBg} ${hl.badgeText} ${hl.badgeBorder}`}>
+                                {hl.tier} ({hl.count})
+                              </span>
+                              <h5 className="text-base font-black text-[#3D2614]">{hl.title}</h5>
+                            </div>
+                          </div>
+                          <p className="text-xs sm:text-sm font-semibold text-[#5C3D24] leading-relaxed">
+                            {hl.desc}
+                          </p>
+                          <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                            <span className="text-xs font-bold text-[#8C6D53]">Contoh:</span>
+                            {hl.examples.map((ex) => (
+                              <span key={ex} className="px-2 py-0.5 rounded-md bg-[#FAF6EE] border border-[#CBB59D] text-xs font-bold text-[#3D2614]">
+                                {ex}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="bg-[#FAF6EE] border-2 border-dashed border-[#8C6D53] rounded-xl p-2.5 flex items-center justify-between gap-3 shrink-0">
+                      <p className="text-xs font-bold text-[#3D2614]">
+                        <strong>Akses Penuh:</strong> Buka <em>Galeri Arsip</em> di Menu Utama untuk melihat Buku Piagam 158 Capaian lengkap beserta progresmu!
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
               {activeTab === 'v21' && (
                 <motion.div
                   key="page-v21"
@@ -755,99 +864,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               )}
 
               {/* =============================================================== */}
-              {/* HAL. 04: LENSA MOBILE (INTERACTIVE POCKET DEVICE SHOWCASE)      */}
-              {/* =============================================================== */}
-              {activeTab === 'mobile' && (
-                <motion.div
-                  key="page-mobile"
-                  initial={{ opacity: 0, x: 18, rotate: 0.4 }}
-                  animate={{ opacity: 1, x: 0, rotate: 0 }}
-                  exit={{ opacity: 0, x: -18, rotate: -0.4 }}
-                  transition={{ duration: 0.2 }}
-                  className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 grid grid-cols-12 gap-5 shadow-md overflow-y-auto custom-scrollbar"
-                >
-                  <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3">
-                    <div className="space-y-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] text-xs font-black uppercase tracking-wider">
-                        <Smartphone size={14} />
-                        <span>EDISI POCKET · MOBILE &amp; TABLET</span>
-                      </span>
-                      <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
-                        Meja Belajar Kini Muat di Saku Celanamu!
-                      </h3>
-                      <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
-                        Klik salah satu keunggulan di bawah untuk melihat bagaimana antarmuka Jadwal-In beradaptasi di layar sentuh:
-                      </p>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {mobileFeatures.map((feat, idx) => {
-                        const isSelected = mobileShowcaseIdx === idx;
-                        return (
-                          <button
-                            key={feat.title}
-                            type="button"
-                            onClick={() => {
-                              soundManager.playSfx('click');
-                              setMobileShowcaseIdx(idx);
-                            }}
-                            className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                              isSelected
-                                ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-sm'
-                                : 'bg-[#F5EFE6] text-[#3D2614] border-[#D4C3A3] hover:bg-[#EADBCE]'
-                            }`}
-                          >
-                            <div className="space-y-0.5">
-                              <span className={`block text-xs font-black uppercase tracking-wider ${isSelected ? 'text-[#FCD34D]' : 'text-[#8C6D53]'}`}>
-                                0{idx + 1} · {feat.badge}
-                              </span>
-                              <strong className="block text-base font-black">{feat.title}</strong>
-                            </div>
-                            <ArrowRight size={18} className="shrink-0" />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="col-span-12 lg:col-span-7 flex items-center justify-center">
-                    <div className="w-full bg-[#241711] border-4 border-[#5C3D24] rounded-3xl p-4 sm:p-5 shadow-xl relative">
-                      <div className="hidden sm:block absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-16 rounded-full bg-[#3D2614]" />
-                      <div className="bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 sm:p-6 space-y-4">
-                        <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-3">
-                          <span className="px-3 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
-                            SIMULASI LAYAR LANDSCAPE 16:9
-                          </span>
-                          <span className="text-xs font-black text-[#166534] flex items-center gap-1">
-                            <CheckCircle2 size={14} /> 60 FPS Touch Ready
-                          </span>
-                        </div>
-
-                        <div className="space-y-2">
-                          <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
-                            {mobileFeatures[mobileShowcaseIdx].badge}
-                          </span>
-                          <h4 className="text-xl sm:text-2xl font-black text-[#3D2614]">
-                            {mobileFeatures[mobileShowcaseIdx].title}
-                          </h4>
-                          <p className="text-base font-semibold text-[#5C3D24] leading-relaxed">
-                            {mobileFeatures[mobileShowcaseIdx].desc}
-                          </p>
-                        </div>
-
-                        <div className="bg-[#FAF6EE] border-2 border-dashed border-[#8C6D53] rounded-xl p-3.5 flex items-center gap-3">
-                          <Zap size={20} className="text-[#B45309] shrink-0" />
-                          <p className="text-sm font-bold text-[#3D2614]">
-                            <strong>Tips Mahasiswa:</strong> {mobileFeatures[mobileShowcaseIdx].tip}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* =============================================================== */}
               {/* HAL. 05: KUPON APLIKASI NYATA (app.jadwalin.xyz TEAR-OFF FLYER) */}
               {/* =============================================================== */}
               {activeTab === 'app' && (
@@ -951,14 +967,14 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 INFO KAMPUS
               </span>
               <p className="text-xs sm:text-sm font-bold text-[#F5EFE6] truncate">
-                {activeTab === 'v21'
+                {activeTab === 'v22'
+                  ? '🏆 Buka Galeri Permainan di Menu Utama untuk menelusuri 158 Piagam Capaian Prestasi Mahasiswa!'
+                  : activeTab === 'v21'
                   ? '✨ Buka Galeri Permainan di Menu Utama untuk mencoba Binder Kolektor 63 Kartu Teknik & Logical Fallacy!'
                   : activeTab === 'release'
                   ? '📢 Selesaikan semester dengan mahasiswa Reguler untuk membuka tantangan 6 mahasiswa Mode Mahir!'
                   : activeTab === 'cards'
                   ? '🃏 Tips Deck: Gunakan fitur Cari di kanan atas untuk menemukan perubahan kartu andalanmu secara cepat!'
-                  : activeTab === 'mobile'
-                  ? '📱 Tips Mobile: Putar layar ponselmu ke posisi mendatar (Landscape) agar meja belajar tampil utuh!'
                   : '🚀 Kunjungi app.jadwalin.xyz kapan saja untuk menyusun jadwal kuliah dan mencicil tugas harianmu!'}
               </p>
             </div>
@@ -979,16 +995,3 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
     </ModalBackdrop>
   );
 };
-
-export const CampusBulletinWidget: React.FC<{ onOpenModal?: () => void; isModalOpen?: boolean }> = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <CampusBulletinButton onClick={() => setIsOpen(true)} />
-      <CampusBulletinModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
-    </>
-  );
-};
-
-export const TeaserVideoWidget = CampusBulletinWidget;
-export const TeaserVideoModal: React.FC<{ isOpen?: boolean; onClose?: () => void }> = () => null;

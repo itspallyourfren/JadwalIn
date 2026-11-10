@@ -588,3 +588,115 @@ export const MOBILE_SHOWCASE_FEATURES = [
     tip: 'Aman dimainkan sembari menunggu dosen masuk kelas atau di kereta komuter.',
   },
 ] as const;
+
+export interface AchievementBulletinHighlight {
+  tier: 'Perunggu' | 'Perak' | 'Emas' | 'Paripurna';
+  count: number;
+  badgeBg: string;
+  badgeText: string;
+  badgeBorder: string;
+  title: string;
+  desc: string;
+  examples: string[];
+}
+
+export const ACHIEVEMENT_BULLETIN_HIGHLIGHTS: AchievementBulletinHighlight[] = [
+  {
+    tier: 'Perunggu',
+    count: 38,
+    badgeBg: 'bg-[#FEF3C7]',
+    badgeText: 'text-[#B45309]',
+    badgeBorder: 'border-[#FCD34D]',
+    title: 'Langkah Awal & Fondasi Belajar',
+    desc: 'Diberikan saat kamu mulai membentuk kebiasaan belajar sehat: mencoba teknik baru, mencicil tugas sebelum malam, dan istirahat tepat waktu.',
+    examples: ['Langkah Pertama di Kampus', 'Mencicil Sebelum Panik', 'Rehat Sejenak'],
+  },
+  {
+    tier: 'Perak',
+    count: 52,
+    badgeBg: 'bg-[#F1F5F9]',
+    badgeText: 'text-[#475569]',
+    badgeBorder: 'border-[#CBD5E1]',
+    title: 'Konsistensi & Manajemen Waktu',
+    desc: 'Apresiasi bagi yang berhasil mengikat komitmen: memadukan kombo teknik belajar, menjaga semangat (Joy) tetap stabil, dan bebas prokrastinasi.',
+    examples: ['Ahli Ritme Belajar', 'Komitmen Ditepati', 'Tangkas Atasi Distraksi'],
+  },
+  {
+    tier: 'Emas',
+    count: 44,
+    badgeBg: 'bg-[#FEF9C3]',
+    badgeText: 'text-[#854D0E]',
+    badgeBorder: 'border-[#FACC15]',
+    title: 'Ketahanan Mental & Prestasi Unggul',
+    desc: 'Gelar kehormatan akademik tinggi: IPK 4.00 bulat, presensi sempurna tanpa bolos, serta ketahanan mental keluar dari zona stres tinggi.',
+    examples: ['Transkrip Idaman (IPK 4.00)', 'Presensi Paripurna', 'Lolos dari Jurang Burnout'],
+  },
+  {
+    tier: 'Paripurna',
+    count: 24,
+    badgeBg: 'bg-[#F3E8FF]',
+    badgeText: 'text-[#6B21A8]',
+    badgeBorder: 'border-[#D8B4FE]',
+    title: 'Legenda Kampus & Aksi 12 Mahasiswa',
+    desc: 'Tantangan puncak mahasiswa mahir: Mahika keluar dari Code Blue, Rendra menang di sidang The Court, Rasheed tuntaskan Sudoku, dan 10 Ending tamat.',
+    examples: ['Bintang Meja Hijau', 'Dokter Tanggap Darurat', 'Penemu Algoritma', 'Sejarawan Kampus'],
+  },
+];
+
+export interface AchievementSampleItem {
+  title: string;
+  tier: 'Perunggu' | 'Perak' | 'Emas' | 'Paripurna';
+  category: string;
+  desc: string;
+}
+
+export const ACHIEVEMENT_SAMPLE_ITEMS: AchievementSampleItem[] = [
+  {
+    title: 'Transkrip Idaman',
+    tier: 'Emas',
+    category: 'Rekor Akademik',
+    desc: 'Meraih IPK 4.00 bulat sempurna dengan seluruh mata kuliah semester bernilai A.',
+  },
+  {
+    title: 'Presensi Paripurna',
+    tier: 'Emas',
+    category: 'Kedisiplinan',
+    desc: 'Menuntaskan seluruh 16 hari kuliah tanpa pernah bolos sekalipun (0 Absen).',
+  },
+  {
+    title: 'Dokter Tanggap Darurat',
+    tier: 'Paripurna',
+    category: 'Karakter Mahir',
+    desc: 'Berhasil membawa Mahika keluar dari kondisi kritis Code Blue tanpa mengalami kegagalan.',
+  },
+  {
+    title: 'Bintang Meja Hijau',
+    tier: 'Paripurna',
+    category: 'Karakter Mahir',
+    desc: 'Menuntaskan sidang malam The Court bersama Rendra dan memenangkan seluruh putusan.',
+  },
+  {
+    title: 'Ahli Ritme Belajar',
+    tier: 'Perak',
+    category: 'Masteri Teknik',
+    desc: 'Memanfaatkan teknik Pomodoro minimal 5 kali dalam satu semester.',
+  },
+  {
+    title: 'Langkah Pertama di Kampus',
+    tier: 'Perunggu',
+    category: 'Orientasi',
+    desc: 'Memulai semester baru dan mengeksekusi kartu teknik belajar pertama di meja.',
+  },
+  {
+    title: 'Sejarawan Kampus',
+    tier: 'Paripurna',
+    category: 'Eksplorasi',
+    desc: 'Membuka seluruh 10 ragam catatan akhir cerita semester (Ending 1 s.d. 10).',
+  },
+  {
+    title: 'Rehat Sejenak',
+    tier: 'Perunggu',
+    category: 'Kesehatan Diri',
+    desc: 'Mengambil waktu istirahat sejenak saat energi menipis sebelum memaksakan belajar.',
+  },
+];

@@ -1,9 +1,26 @@
 import jadwalJson from '../data/jadwal_kuliah.json'
-import type { ActiveRunState, EndingId, GameStoreState, Grade, RunCommitmentPlan, RunSummary, TaskRunState } from '../data/types'
+import type {
+  AchievementId,
+  ActiveRunState,
+  EndingId,
+  GameStoreState,
+  Grade,
+  RestId,
+  RunCommitmentPlan,
+  RunSummary,
+  TaskRunState,
+  TechniqueId,
+  TierRank,
+} from '../data/types'
 import { resolveEnding } from '../engine/ending'
 import { calcFinalScore, evaluateCourseGradesAndGpa, calcPartialGrade, rollGrade } from '../engine/grade'
 import { calcRunActionTiming, evaluateMaps15, pruneArchiveRuns } from '../engine/mapsReflection'
 import { createRng } from '../engine/rng'
+import {
+  evaluateRunEndAchievements,
+  reconcileRetroactiveAchievements,
+} from '../engine/achievement'
+import { getAchievementById } from '../data/achievementsData'
 
 export const computeRunResolution = (
   run: ActiveRunState
@@ -80,7 +97,7 @@ export const computeRunResolution = (
   )
 
   const maps15 = evaluateMaps15({ ...run, activeTasks: gradedTasks })
-  const timing = calcRunActionTiming(run.actionHistory ?? [])
+  const timing = calcRunActionTiming(run.actionHistory ?? [], run.runStartedAt, Date.now(), maps15)
 
   const summary: RunSummary = {
     runId: `RUN-${Date.now()}`,
@@ -100,6 +117,7 @@ export const computeRunResolution = (
     finalDeck: [...(run.deck ?? [])],
     avgCardDecisionMs: timing.avgCardDecisionMs,
     avgRestDecisionMs: timing.avgRestDecisionMs,
+    runDurationMs: timing.runDurationMs,
     courseGrades: { ...courseGrades },
     courseUnderstanding: { ...(run.courseUnderstanding ?? {}) },
     activeTasks: gradedTasks,
@@ -159,6 +177,121 @@ export const resolveFinalRunState = (stateTree: GameStoreState): Partial<GameSto
 
   const prunedRuns = pruneArchiveRuns([summary, ...(stateTree.archive.completedRuns ?? [])])
 
+  // --- Integrasi Capaian Akhir Semester (Run-End Achievements) ---
+  const endingTierMap: Record<EndingId, TierRank> = {
+    END_01: 'S',
+    END_02: 'A',
+    END_03: 'A',
+    END_04: 'B',
+    END_05: 'B',
+    END_06: 'C',
+    END_07: 'F',
+    END_08: 'F',
+    END_09: 'F',
+    END_10: 'F',
+  }
+  const tierRank: TierRank = endingTierMap[endingId] ?? (gpa >= 3.75 ? 'S' : gpa >= 3.5 ? 'A' : gpa >= 3.0 ? 'B' : gpa >= 2.0 ? 'C' : 'F')
+
+  const completedCount = gradedTasks.filter((t) => t.status === 'COMPLETED').length
+  const completedRatio = gradedTasks.length > 0 ? completedCount / gradedTasks.length : 0
+
+  const nextTierSStreak = tierRank === 'S' ? (stateTree.archive.consecutiveTierSStreak ?? 0) + 1 : 0
+  const nextZeroAbsenceStreak = run.absenceCount === 0 ? (stateTree.archive.consecutiveZeroAbsenceStreak ?? 0) + 1 : 0
+
+  const lifetimeTechs = Array.from(
+    new Set([
+      ...(stateTree.archive.lifetimeTechniquesUsed ?? []),
+      ...(run.deck ?? []),
+      ...(Object.keys(run.techniqueUsageCount ?? {}) as TechniqueId[]),
+    ])
+  )
+  const lifetimeRests = Array.from(
+    new Set([
+      ...(stateTree.archive.lifetimeUniqueRestsUsed ?? []),
+      ...(Object.keys(run.restUsageCount ?? {}) as RestId[]),
+    ])
+  )
+  const lifetimeFallacies = Array.from(
+    new Set([
+      ...(stateTree.archive.lifetimeUniqueFallaciesExperienced ?? []),
+      ...((run.deck ?? []).filter((id) => id.startsWith('FAL_')) as TechniqueId[]),
+      ...(run.thinnedUniqueFallacies ?? []),
+    ])
+  )
+
+  const currentUnlockedSet = new Set<AchievementId>(stateTree.archive.unlockedAchievements ?? [])
+  const newlyUnlockedEnd = evaluateRunEndAchievements(
+    {
+      characterId: run.characterId,
+      endingId,
+      finalGpa: gpa,
+      tierRank,
+      absenceCount: run.absenceCount,
+      isVictory,
+      completedTasksRatio: completedRatio,
+      courseGrades,
+      courseUnderstanding: run.courseUnderstanding,
+      maps15: summary.maps15,
+      runDurationMs: summary.runDurationMs,
+      isClutchSubmitted: !!run.isClutchSubmitted,
+      rerollsUsedInRun: Math.max(0, 32 - (run.rerollsLeft ?? 0)),
+      fallaciesInflowCount: run.fallaciesInflowCount ?? 0,
+      deckContainsFallacy: (run.deck ?? []).some((id) => id.startsWith('FAL_')),
+      survivedStress9Streak: run.survivedStress9Streak ?? 0,
+      absenceInFirstHalf: run.absenceInFirstHalf ?? 0,
+      hadCourseUnder30InMid: run.courseHadUnder30InMid ?? false,
+      nindyaAllLockedDone: run.nindyaAllLockedDone ?? false,
+      radenSocialRestTotal: run.radenSocialRestCount ?? 0,
+      radenNightStudyTotal: run.radenNightStudyCount ?? 0,
+      totalUnderstandingSum: Object.values(run.courseUnderstanding ?? {}).reduce((a, b) => a + b, 0),
+      completedRunsArchive: stateTree.archive.completedRuns ?? [],
+      consecutiveTierSStreak: nextTierSStreak,
+      consecutiveZeroAbsenceStreak: nextZeroAbsenceStreak,
+      bhumiStressConvertedToZero: run.bhumiStressConvertedToZero ?? false,
+    },
+    currentUnlockedSet
+  )
+
+  const allUnlockedAchievements = Array.from(
+    new Set([...(stateTree.archive.unlockedAchievements ?? []), ...newlyUnlockedEnd])
+  )
+  const achievementDates = { ...(stateTree.archive.achievementUnlockDates ?? {}) }
+  const nowIso = new Date().toISOString()
+  for (const id of newlyUnlockedEnd) {
+    if (!achievementDates[id]) achievementDates[id] = nowIso
+  }
+
+  const nextArchive = {
+    unlockedEndings: Array.from(new Set([...(stateTree.archive.unlockedEndings ?? []), endingId])),
+    completedRuns: prunedRuns,
+    unlockedAchievements: allUnlockedAchievements,
+    achievementUnlockDates: achievementDates,
+    lifetimeTechniquesUsed: lifetimeTechs,
+    lifetimeUniqueRestsUsed: lifetimeRests,
+    lifetimeUniqueFallaciesExperienced: lifetimeFallacies,
+    consecutiveTierSStreak: nextTierSStreak,
+    consecutiveZeroAbsenceStreak: nextZeroAbsenceStreak,
+    hasEarnedLegendaryStatus: stateTree.archive.hasEarnedLegendaryStatus,
+  }
+
+  const retroUnlocked = reconcileRetroactiveAchievements(nextArchive)
+  for (const id of retroUnlocked) {
+    if (!allUnlockedAchievements.includes(id)) {
+      allUnlockedAchievements.push(id)
+      achievementDates[id] = nowIso
+      newlyUnlockedEnd.push(id)
+    }
+  }
+
+  if (allUnlockedAchievements.includes('ACH_100')) {
+    nextArchive.hasEarnedLegendaryStatus = true
+  }
+
+  nextArchive.unlockedAchievements = allUnlockedAchievements
+  nextArchive.achievementUnlockDates = achievementDates
+
+  const toastItem = newlyUnlockedEnd.length > 0 ? getAchievementById(newlyUnlockedEnd[0]) ?? null : null
+
   return {
     currentRun: {
       ...run,
@@ -169,10 +302,8 @@ export const resolveFinalRunState = (stateTree: GameStoreState): Partial<GameSto
       courseGrades,
       gameState: isVictory ? 'STATE_RUN_COMPLETE' : 'STATE_GAME_OVER',
     },
-    archive: {
-      unlockedEndings: Array.from(new Set([...(stateTree.archive.unlockedEndings ?? []), endingId])),
-      completedRuns: prunedRuns,
-    },
+    archive: nextArchive,
+    activeAchievementToast: toastItem,
     trainingArchive: nextTrainingArchive,
     groupCharacterLocks: nextGroupLocks,
   }

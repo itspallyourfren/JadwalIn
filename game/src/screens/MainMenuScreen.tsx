@@ -1,15 +1,13 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, Maximize, Minimize } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
-import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
 import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
-import { DeckViewerModal } from '../components/DeckViewerModal';
-import { EndingGalleryModal } from '../components/EndingGalleryModal';
+import { DeckViewerModal, type TabType } from '../components/DeckViewerModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { resendArchivedTrainingRuns } from '../engine/researchSync';
@@ -254,27 +252,21 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
-  const [showEndingGallery, setShowEndingGallery] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
-  const [catalogInitialTab, setCatalogInitialTab] = useState<'CATALOG' | 'REAL_WORLD'>('CATALOG');
+  const [catalogInitialTab, setCatalogInitialTab] = useState<TabType>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showBulletinModal, setShowBulletinModal] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
 
   const [buildMeta, setBuildMeta] = useState<{ version: string; branch: string }>(() => {
     const isLocalHost =
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.1.1';
+    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.2.0';
     const br = isLocalHost && typeof __GIT_BRANCH__ !== 'undefined' ? __GIT_BRANCH__ : 'main';
     return { version: ver, branch: br };
   });
-
-  useEffect(() => {
-    return addFullscreenChangeListener((active) => setIsFullscreen(active));
-  }, []);
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -561,30 +553,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
       </div>
 
-      {/* Pojok Kanan Atas: Tombol Layar Penuh (Fullscreen) */}
-      <div className="absolute right-12 top-7 z-30 pointer-events-auto group">
-        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-        <button
-          type="button"
-          onClick={async () => {
-            soundManager.playSfx('click');
-            await toggleFullscreen();
-          }}
-          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
-          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
-        >
-          {isFullscreen ? (
-            <Minimize size={16} className="text-[#B45309]" />
-          ) : (
-            <Maximize size={16} className="text-[#B45309]" />
-          )}
-          <span>Layar Penuh:</span>
-          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
-          </span>
-        </button>
-      </div>
-
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-6 md:right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
         <div className="relative z-20 flex flex-col gap-3.5 sm:gap-4 w-[min(94vw,740px)] select-none">
@@ -778,7 +746,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           type="button"
           onClick={() => {
             soundManager.playSfx('click');
-            setShowEndingGallery(true);
+            setCatalogInitialTab('ENDING_CATALOG');
+            setShowCatalogModal(true);
           }}
           className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
           title="Buka Ensiklopedia 10 Ending Mahasiswa"
@@ -792,7 +761,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </div>
 
       {/* Modals Galeri, Arsip, & Panduan */}
-      <EndingGalleryModal isOpen={showEndingGallery} onClose={() => setShowEndingGallery(false)} />
       <ArchiveGalleryModal isOpen={showGallery} onClose={() => setShowGallery(false)} />
       <DeckViewerModal
         isOpen={showCatalogModal}

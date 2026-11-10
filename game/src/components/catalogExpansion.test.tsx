@@ -222,5 +222,62 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       expect(htmlDeck).toContain('Task Chunking');
       expect(htmlDeck).toContain('Temptation Bundling');
     });
+
+    it('supports ENDING_CATALOG and ACHIEVEMENT_CATALOG tabs with dedicated bookmarks', () => {
+      // 1. ENDING_CATALOG tab
+      const htmlEnding = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: [],
+            drawPile: [],
+            hand: [],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'ENDING_CATALOG',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlEnding).toContain('Galeri 10 Ending');
+      expect(htmlEnding).toContain('ENSIKLOPEDIA 10 ENDING MAHASISWA');
+      expect(htmlEnding).toContain('Galeri 10 Ending (0/10)');
+      expect(htmlEnding).toContain('SYARAT KETENTUAN KELULUSAN');
+
+      // 2. ACHIEVEMENT_CATALOG tab
+      const htmlAchievement = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: [],
+            drawPile: [],
+            hand: [],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'ACHIEVEMENT_CATALOG',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      expect(htmlAchievement).toContain('Piagam Prestasi');
+      expect(htmlAchievement).toContain('PIAGAM PRESTASI & PENGHARGAAN MAHASISWA');
+      expect(htmlAchievement).toContain('Piagam Prestasi (0/158)');
+      expect(htmlAchievement).toContain('Total Koleksi Prestasi');
+      expect(htmlAchievement).toContain('Regulasi Diri');
+
+      // Verifies 4 Interactive RPG Medal cards in top bar
+      expect(htmlAchievement).toContain('Perunggu');
+      expect(htmlAchievement).toContain('Perak');
+      expect(htmlAchievement).toContain('Emas');
+      expect(htmlAchievement).toContain('Paripurna');
+
+      // Verifies default collapsible state: 3-column full-width grid and hidden inspector
+      expect(htmlAchievement).toContain('grid-cols-3');
+      expect(htmlAchievement).not.toContain('Kisah & Makna Capaian');
+    });
   });
 });

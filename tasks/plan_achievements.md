@@ -1,14 +1,15 @@
 # Task Plan: Sistem Capaian Prestasi Mahasiswa (Achievement System)
 
 **Dokumen Spesifikasi:** `docs/SPEC_ACHIEVEMENT_SYSTEM.md`  
-**Status Rencana:** ON HOLD & UNDER IMPROVEMENT (Menunggu perancangan ekspansi katalog)  
-**Target Rilis:** **Minimal 120 Capaian Prestasi Mahasiswa** untuk mencapai **100% Gameplay Completion**  
+**Master Dataset:** `docs/ACHIEVEMENT_120_JADWALIN.xlsx` & `docs/achievements_120.json`  
+**Status Rencana:** SIAP IMPLEMENTASI ENGINE (Katalog 158 Capaian Telah Selesai Dirancang & Disetujui)  
+**Target Rilis:** **158 Capaian Prestasi Mahasiswa** (138 Diskrit + 20 Bertingkat) untuk **100% Gameplay Completion**  
 **Prinsip Desain:** Vertical Slices, TDD Red-Green (Engine First), Zero Web UI, Ponytail YAGNI.  
 **Batas File:** Maksimal 1.000 baris per file codingan.  
 
 > [!IMPORTANT]
 > **Catatan Pengarah Desain**:
-> Draft awal 31 capaian ditangguhkan untuk di-improve terlebih dahulu. Saat rilis nanti, sistem capaian wajib menyediakan minimal 120 achievement yang mencakup seluruh spektrum kedalaman gameplay (12 karakter, kartu teknik, event kampus, krisis, ending, dan easter eggs) agar pemain dapat mengejar target 100% completion.
+> Katalog master 158 capaian telah selesai dirancang secara penuh dalam file Excel [`docs/ACHIEVEMENT_120_JADWALIN.xlsx`](file:///d:/JadwalIn/docs/ACHIEVEMENT_120_JADWALIN.xlsx) dan file JSON [`docs/achievements_120.json`](file:///d:/JadwalIn/docs/achievements_120.json). Katalog ini memuat 138 capaian diskrit (mencakup 5 Fallacy, 20 kartu V2, pilihan interaktif, delayed payouts) dan 20 capaian bertingkat rasional (15m, 10m, 7m, 5m).
 
 ---
 
@@ -17,12 +18,12 @@
 ```mermaid
 flowchart TD
     subgraph Slice1 [Slice 1: Data Contracts & Glossary]
-        T1[1.1 Update 02-naming-glossary.md & types.ts] --> T2[1.2 Master Data 31 Capaian achievementsData.ts]
+        T1[1.1 Update 02-naming-glossary.md & types.ts] --> T2[1.2 Master Data 120 Capaian achievementsData.ts]
     end
 
     subgraph Slice2 [Slice 2: Pure Engine & TDD Vitest]
         T2 --> T3[2.1 Engine Evaluator achievement.ts]
-        T3 --> T4[2.2 Vitest Suite achievement.test.ts 31 Kasus Uji]
+        T3 --> T4[2.2 Vitest Suite achievement.test.ts 120 Kasus Uji]
     end
 
     subgraph Slice3 [Slice 3: Zustand Store Integration & Audio]
@@ -55,9 +56,10 @@ flowchart TD
   - Daftarkan fungsi kanonik engine di glossary: `evaluateRuntimeAchievements`, `evaluateRunEndAchievements`, `reconcileRetroactiveAchievements`.
   - *Kriteria Verifikasi:* `npx tsc --noEmit` bebas dari type error.
 
-- **Task 1.2: Pembuatan Data Master 31 Capaian Mahasiswa**
+- **Task 1.2: Pembuatan Data Master 158 Capaian Mahasiswa**
   - File target: `game/src/data/achievementsData.ts`.
-  - Daftarkan 31 entri capaian lengkap dengan judul ramah awam, kategori, tier (Perunggu, Perak, Emas, Paripurna), deskripsi dampak nyata, petunjuk saat terkunci (*"Petunjuk: ..."*), dan nama ikon Lucide.
+  - Daftarkan 158 entri capaian lengkap (138 diskrit + 20 continuous) dengan judul ramah awam, kategori, tier (Perunggu, Perak, Emas, Paripurna), deskripsi dampak nyata, petunjuk saat terkunci (*"Petunjuk: ..."*), dan nama ikon Lucide.
+  - Sumber: `docs/achievements_120.json` & `docs/ACHIEVEMENT_120_JADWALIN.xlsx`.
   - *Kriteria Verifikasi:* Export bersih `ACHIEVEMENTS_DATA: AchievementData[]`.
 
 ---

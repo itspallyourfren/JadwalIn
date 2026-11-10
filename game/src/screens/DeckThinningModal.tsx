@@ -12,6 +12,9 @@ import type { ActiveRunState, TechniqueData, TechniqueId } from '../data/types';
 import { canThinTechnique, drawCards, getCardTier, getCardTierBadgeStyle, isCharacterExclusiveTechnique } from '../engine/deck';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
+import { evaluateRuntimeAchievements } from '../engine/achievement';
+import { triggerAchievementUnlock } from '../store/achievementActionsHelper';
+import type { AchievementId } from '../data/types';
 
 type DeckThinningModalProps = {
   isOpen: boolean;
@@ -95,17 +98,39 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
         }
       }
 
+      const isFallacy = cardId.startsWith('FAL_');
+      const nextThinnedCount = (s.currentRun.thinnedFallacyCount ?? 0) + (isFallacy ? 1 : 0);
+      const nextThinnedUnique = isFallacy
+        ? Array.from(new Set([...(s.currentRun.thinnedUniqueFallacies ?? []), cardId]))
+        : (s.currentRun.thinnedUniqueFallacies ?? []);
+
+      const nextRunState = {
+        ...s.currentRun,
+        rngState: nextRngState,
+        deck: nextDeck,
+        drawPile: nextDraw,
+        discardPile: nextDiscard,
+        hand: nextHand,
+        thinningUsed: true,
+        thinnedFallacyCount: nextThinnedCount,
+        thinnedUniqueFallacies: nextThinnedUnique,
+        decisionStartedAt: Date.now(),
+      };
+
+      const unlockedSet = new Set<AchievementId>(s.archive.unlockedAchievements ?? []);
+      const newlyUnlocked = evaluateRuntimeAchievements(nextRunState, unlockedSet, {
+        actionType: 'THINNING',
+        thinnedFallacyId: cardId,
+      });
+
+      if (newlyUnlocked.length > 0) {
+        setTimeout(() => {
+          triggerAchievementUnlock(newlyUnlocked, useGameStore.getState, useGameStore.setState);
+        }, 100);
+      }
+
       return {
-        currentRun: {
-          ...s.currentRun,
-          rngState: nextRngState,
-          deck: nextDeck,
-          drawPile: nextDraw,
-          discardPile: nextDiscard,
-          hand: nextHand,
-          thinningUsed: true,
-          decisionStartedAt: Date.now(),
-        },
+        currentRun: nextRunState,
       };
     });
 

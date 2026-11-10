@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
   ActiveModalType, ActiveRunState, CampusEventChoice, CharacterId, GameStoreState,
-  Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
+  Phase, RestId, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { sanitizeDeckPiles } from '../engine/deck'
 import { resolvePhaseHand, resolveRerollHand } from '../engine/handPipeline'
@@ -35,6 +35,14 @@ import { finishTutorialState, startTutorialState } from './gameTutorial'
 import { useSettingsStore } from './useSettingsStore'
 import type { ExpertActions } from './expertActionsHelper'
 import * as expert from './expertActionsHelper'
+import {
+  trackCardPlayAchievements,
+  trackChoiceAchievements,
+  trackRestAchievements,
+  trackTaskTurnInAchievements,
+  triggerAchievementUnlock,
+} from './achievementActionsHelper'
+import { reconcileRetroactiveAchievements } from '../engine/achievement'
 
 const isFastSkipEnabled = (): boolean => {
   try {
@@ -83,13 +91,27 @@ export type GameActions = {
   unlockGroupCharacterByFacilitator: (groupCode: string) => void
   saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
   restoreRun1Backup: (backup: TrainingRunBackup) => void
+  dismissAchievementToast: () => void
 } & ExpertActions
 
 export const useGameStore = create<GameStoreState & GameActions>()(
   persist(
     (set, get) => ({
       currentRun: null,
-      archive: { unlockedEndings: [], completedRuns: [] },
+      archive: {
+        unlockedEndings: [],
+        completedRuns: [],
+        unlockedAchievements: [],
+        achievementUnlockDates: {},
+        lifetimeTechniquesUsed: [],
+        lifetimeUniqueRestsUsed: [],
+        lifetimeUniqueFallaciesExperienced: [],
+        consecutiveTierSStreak: 0,
+        consecutiveZeroAbsenceStreak: 0,
+        hasEarnedLegendaryStatus: false,
+      },
+      activeAchievementToast: null,
+      dismissAchievementToast: () => set({ activeAchievementToast: null }),
       trainingArchive: {},
       groupCharacterLocks: {},
       activeTrainingSession: null,
@@ -108,6 +130,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
         set({ currentRun: initialRun })
         get().drawPhaseHand()
+        // Cek rekonsiliasi retroaktif capaian
+        const retro = reconcileRetroactiveAchievements(get().archive)
+        if (retro.length > 0) {
+          triggerAchievementUnlock(retro, get, set)
+        }
         if (!isFastSkipEnabled()) {
           const rng = createRng(initialRun.seed)
           const prolStoryId = resolvePrologueStoryId(characterId, rng)
@@ -326,7 +353,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           return
         }
         const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId, false, { handIndex: handIndex ?? undefined })
-        set({ currentRun: nextRun })
+        const { nextRun: achievementRun, newlyUnlocked } = trackCardPlayAchievements(nextRun, techniqueId, get().archive)
+        set({ currentRun: achievementRun })
+        if (newlyUnlocked.length > 0) {
+          triggerAchievementUnlock(newlyUnlocked, get, set)
+        }
         get().advancePhase(false, skipNextPhase)
       },
 
@@ -341,9 +372,22 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           false,
           { handIndex: choice.handIndex, choiceOptionId }
         )
-        const nextModalQueue = (nextRun.modalQueue ?? []).filter((m) => m !== 'TECHNIQUE_CHOICE')
+        const { nextRun: achievementRun, newlyUnlocked: cardUnlocked } = trackCardPlayAchievements(nextRun, choice.techniqueId, get().archive)
+        const choiceUnlocked = trackChoiceAchievements(achievementRun, get().archive, {
+          practiceTestHardSuccess: achievementRun.practiceTestHardSuccess,
+          judgmentAccurate: (achievementRun.judgmentOfLearningAccurateCount ?? 0) > (run.judgmentOfLearningAccurateCount ?? 0),
+          ifThenFulfilled: (achievementRun.ifThenPlanFulfilledCount ?? 0) > (run.ifThenPlanFulfilledCount ?? 0),
+          freewritingClearedFreeze: achievementRun.freewritingBrokeTaskFreeze,
+          selfCompassionUsed: achievementRun.selfCompassionUsedAfterStall,
+          deliberateRaisedLowest: achievementRun.deliberatePracticeRaisedLowestCourse,
+        })
+        const allUnlocked = Array.from(new Set([...cardUnlocked, ...choiceUnlocked]))
+        if (allUnlocked.length > 0) {
+          triggerAchievementUnlock(allUnlocked, get, set)
+        }
+        const nextModalQueue = (achievementRun.modalQueue ?? []).filter((m) => m !== 'TECHNIQUE_CHOICE')
 
-        const choiceLog = nextRun.actionHistory?.[0]
+        const choiceLog = achievementRun.actionHistory?.[0]
         const choiceFloatingItems: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
         if (choiceLog) {
           choiceLog.deltaProgress?.forEach((p) => {
@@ -373,9 +417,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         set({
           currentRun: {
-            ...nextRun,
+            ...achievementRun,
             pendingFloatingAlerts: [
-              ...(nextRun.pendingFloatingAlerts ?? []),
+              ...(achievementRun.pendingFloatingAlerts ?? []),
               ...choiceFloatingItems,
             ],
             activeTechniqueChoice: null,
@@ -402,7 +446,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const run = get().currentRun
         if (!run || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
-        set({ currentRun: nextRun })
+        const restId = (nextRun.lastRestResult?.id ?? 'IST_01') as RestId
+        const { nextRun: achievementRun, newlyUnlocked } = trackRestAchievements(nextRun, restId, get().archive)
+        set({ currentRun: achievementRun })
+        if (newlyUnlocked.length > 0) {
+          triggerAchievementUnlock(newlyUnlocked, get, set)
+        }
         get().advancePhase(tookSleepRest, skipNextPhase, true)
       },
 
@@ -719,7 +768,14 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       turnInTask: (taskId) => {
         const run = get().currentRun
-        if (run) set({ currentRun: applyTurnInTask(run, taskId) })
+        if (run) {
+          const nextRun = applyTurnInTask(run, taskId)
+          set({ currentRun: nextRun })
+          const newlyUnlocked = trackTaskTurnInAchievements(nextRun, taskId, get().archive)
+          if (newlyUnlocked.length > 0) {
+            triggerAchievementUnlock(newlyUnlocked, get, set)
+          }
+        }
       },
 
       dropTask: (taskId) => {

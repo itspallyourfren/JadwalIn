@@ -10,6 +10,7 @@ import { CharacterBriefingScreen } from './screens/CharacterBriefingScreen'
 import { GameplayScreen } from './screens/GameplayScreen'
 import { EndingScreen } from './screens/EndingScreen'
 import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
+import { AchievementToast } from './components/AchievementToast'
 import { useGameStore } from './store/useGameStore'
 
 // Lazy-loaded dev prototype screens
@@ -394,6 +395,7 @@ export function App() {
           )}
         </AnimatePresence>
       </Suspense>
+      <AchievementToast />
     </ErrorBoundary>
     </StageContainer>
   )

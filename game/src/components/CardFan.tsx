@@ -4,6 +4,8 @@ import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
 import { CardDetailTouchModal } from './CardDetailTouchModal';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
+import { calcEffectiveCardEnergy } from '../engine/technique';
+import { useGameStore } from '../store/useGameStore';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 
@@ -74,7 +76,9 @@ export const CardFan: React.FC<CardFanProps> = ({
     isPlayable: boolean;
     disabledReason: string | null;
     isFree?: boolean;
+    effectiveEnergy?: number;
   } | null>(null);
+  const run = useGameStore((s) => s.currentRun);
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
@@ -168,6 +172,9 @@ export const CardFan: React.FC<CardFanProps> = ({
           (card.id === 'TEK_31' && isTargetTaskLowProgress) ||
           (characterId === 'CHR-09' && card.id === 'TEK_38') ||
           card.id === 'TEK_36';
+        const effectiveEnergy = run
+          ? calcEffectiveCardEnergy(card, run, run.selectedTaskId, isFree)
+          : (isFree ? 0 : card.energy);
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,
@@ -175,7 +182,8 @@ export const CardFan: React.FC<CardFanProps> = ({
           !!hasActiveFinalProject,
           allowedCardId,
           characterId,
-          isFree
+          isFree,
+          effectiveEnergy
         );
         const disabledReason = !isPlayable
           ? getTechniqueDisabledReason(
@@ -185,7 +193,8 @@ export const CardFan: React.FC<CardFanProps> = ({
               !!hasActiveFinalProject,
               allowedCardId,
               characterId,
-              isFree
+              isFree,
+              effectiveEnergy
             )
           : null;
         const isHovered =
@@ -258,7 +267,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   onPlayCard(cardId, handIndex);
                 } else {
                   // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
-                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree });
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree, effectiveEnergy });
                 }
               }}
               onMouseEnter={() => {
@@ -298,6 +307,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                 isHovered={isHovered}
                 width={cardWidth}
                 disabledReason={disabledReason}
+                effectiveEnergy={effectiveEnergy}
               />
             </motion.div>
 
@@ -350,6 +360,7 @@ export const CardFan: React.FC<CardFanProps> = ({
         isPlayable={touchInspectCard?.isPlayable ?? false}
         disabledReason={touchInspectCard?.disabledReason}
         isFree={touchInspectCard?.isFree}
+        effectiveEnergy={touchInspectCard?.effectiveEnergy}
         onPlaceOnTable={(id) => {
           if (touchInspectCard) {
             onPlayCard(id, touchInspectCard.handIndex);

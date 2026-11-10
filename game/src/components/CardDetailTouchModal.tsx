@@ -15,6 +15,7 @@ export interface CardDetailTouchModalProps {
   isPlayable: boolean;
   disabledReason?: string | null;
   isFree?: boolean;
+  effectiveEnergy?: number;
   onPlaceOnTable: (cardId: TechniqueId) => void;
   onClose: () => void;
 }
@@ -25,6 +26,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
   isPlayable,
   disabledReason,
   isFree,
+  effectiveEnergy,
   onPlaceOnTable,
   onClose,
 }) => {
@@ -94,6 +96,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 isHovered={false}
                 width={170}
                 disabledReason={disabledReason}
+                effectiveEnergy={effectiveEnergy}
               />
             </div>
 

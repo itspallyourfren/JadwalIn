@@ -195,10 +195,12 @@ export const isCardEligibleForPhase = (cardId: TechniqueId, phase?: Phase): bool
 export const getTechniqueRequiredEnergy = (
   card: TechniqueData,
   _phase?: Phase,
-  isFree?: boolean
+  isFree?: boolean,
+  effectiveEnergy?: number
 ): number => {
   if (isFree) return 0
-  return card.energy < 0 ? Math.abs(card.energy) : 0
+  const eff = effectiveEnergy !== undefined ? effectiveEnergy : card.energy
+  return eff < 0 ? Math.abs(eff) : 0
 }
 
 export const isTechniquePlayable = (
@@ -208,13 +210,14 @@ export const isTechniquePlayable = (
   _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
   characterId?: string,
-  isFree?: boolean
+  isFree?: boolean,
+  effectiveEnergy?: number
 ): boolean => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
   return isCardAllowed && currentEnergy >= reqEnergy && isTimeMatch
 }
 
@@ -225,7 +228,8 @@ export const getTechniqueDisabledReason = (
   _hasActiveFinalProject: boolean = false,
   allowedCardId?: string | null,
   characterId?: string,
-  isFree?: boolean
+  isFree?: boolean,
+  effectiveEnergy?: number
 ): string | null => {
   if (characterId === 'CHR-11' && card.id === 'TEK_02') {
     return 'Dilarang Dosen (Wajib Asistensi Penuh)'
@@ -239,7 +243,7 @@ export const getTechniqueDisabledReason = (
   if (card.timeRequirement !== 'Bebas' && card.timeRequirement !== phase) {
     return `Wajib Babak ${card.timeRequirement}`
   }
-  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree)
+  const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
   if (currentEnergy < reqEnergy) {
     return `Energi Kurang (${currentEnergy}/${reqEnergy})`
   }

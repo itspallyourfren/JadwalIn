@@ -4,20 +4,25 @@ import { motion } from 'framer-motion';
 import { Clock, Sparkles, Pin } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
+import { getEnergyColor } from '../engine/technique';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
   isLocked: boolean;
   isFree?: boolean;
+  effectiveEnergy?: number;
 }
 
 export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   card,
   isLocked,
   isFree,
+  effectiveEnergy,
 }) => {
   const isDisguisedDevil = card.id === 'TEK_38';
   const cardTier = getCardTier(card.rarity);
+  const effEnergy = effectiveEnergy !== undefined ? effectiveEnergy : (isFree ? 0 : card.energy);
+  const energyColor = isDisguisedDevil ? '#5170FF' : getEnergyColor(card.energy, effEnergy);
 
   return (
     <motion.div
@@ -66,10 +71,16 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
 
       {/* Vital Stats Mini Badge Stamps: Energy, Joy, Stress */}
       <div id="tutorial-inspector-vitals" className="grid grid-cols-3 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
-        <div className="bg-[#5170FF]/10 border border-[#5170FF]/40 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-[#5170FF] mb-0.5">ENERGI</span>
-          <span className="text-2xl font-black text-[#5170FF]">
-            {isDisguisedDevil ? '0⚡' : isFree ? 'GRATIS (0⚡)' : card.energy > 0 ? `+${card.energy}` : card.energy}
+        <div
+          className="border rounded-xl p-2.5 text-center transition-colors duration-150"
+          style={{
+            backgroundColor: `${energyColor}18`,
+            borderColor: `${energyColor}66`,
+          }}
+        >
+          <span className="block text-sm font-black mb-0.5" style={{ color: energyColor }}>ENERGI</span>
+          <span className="text-2xl font-black" style={{ color: energyColor }}>
+            {isDisguisedDevil ? '0⚡' : isFree ? 'GRATIS (0⚡)' : effEnergy > 0 ? `+${effEnergy}` : effEnergy}
           </span>
         </div>
         <div className="bg-[#F0E714]/15 border border-[#F0E714]/50 rounded-xl p-2.5 text-center">

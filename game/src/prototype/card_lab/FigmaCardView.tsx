@@ -1,6 +1,7 @@
 // src/prototype/card_lab/FigmaCardView.tsx - 1:1 Pixel-Perfect Modular Card from Figma Templates
 import React from 'react';
 import type { TechniqueData } from '../../data/types';
+import { getEnergyColor } from '../../engine/technique';
 import { resolveCardTemplateAndArt } from './figmaCardResolver';
 
 export interface FigmaCardViewProps {
@@ -10,6 +11,7 @@ export interface FigmaCardViewProps {
   isPlayed?: boolean;
   isHovered?: boolean;
   disabledReason?: string | null;
+  effectiveEnergy?: number;
   tweakedStats?: {
     energy?: number;
     progress?: number;
@@ -66,13 +68,15 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   isPlayed = false,
   isHovered = false,
   disabledReason,
+  effectiveEnergy,
   tweakedStats,
 }) => {
   const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id);
   const defaultCopy = getDefaultFigmaCardCopy(card);
 
   // Dynamic values
-  const energy = tweakedStats?.energy !== undefined ? tweakedStats.energy : card.energy;
+  const energy = tweakedStats?.energy !== undefined ? tweakedStats.energy : (effectiveEnergy !== undefined ? effectiveEnergy : card.energy);
+  const energyColor = getEnergyColor(card.energy, energy);
   const joy = tweakedStats?.joy !== undefined ? tweakedStats.joy : card.joy;
   const stress = tweakedStats?.stress !== undefined ? tweakedStats.stress : card.stress;
   const understanding = tweakedStats?.understanding !== undefined ? tweakedStats.understanding : card.understanding;
@@ -200,10 +204,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Energy (Left circle: exact Figma center: 342.5px, 873px) */}
+            {/* Energy (Left circle: exact Figma center: 342.5px, 873px, dynamic modified color) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
-              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[342.5px] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              style={{
+                fontFamily: "'Comfortaa', cursive, sans-serif",
+                color: energyColor,
+              }}
             >
               <p>{energy}</p>
             </div>
@@ -271,10 +278,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Energy (exact Figma center: 342.5px, 868px) */}
+            {/* Energy (exact Figma center: 342.5px, 868px, dynamic modified color) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
-              style={{ fontFamily: "'Jockey One', sans-serif" }}
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[342.5px] not-italic text-[96px] text-center top-[868px] w-[131px]"
+              style={{
+                fontFamily: "'Jockey One', sans-serif",
+                color: energyColor,
+              }}
             >
               <p>{energy}</p>
             </div>

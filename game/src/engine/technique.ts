@@ -46,6 +46,85 @@ export const checkIsPreviousActionStudy = (run: ActiveRunState): boolean => {
   return run.activeConditions?.some((c) => c.key === 'last_action_study') ?? false
 }
 
+export const getEnergyColor = (baseEnergy: number, currentEnergy: number): string => {
+  // Positive energy gain (when base was non-positive) -> Green
+  if (currentEnergy > 0 && baseEnergy <= 0) return '#16a34a'
+
+  const baseCost = baseEnergy < 0 ? Math.abs(baseEnergy) : 0
+  const currentCost = currentEnergy < 0 ? Math.abs(currentEnergy) : 0
+
+  // Cost reduced / cheaper (diskon energi) -> Green (#16a34a)
+  if (currentCost < baseCost) return '#16a34a'
+
+  // Cost increased / more expensive (penalti energi) -> Red (#ff3600)
+  if (currentCost > baseCost) return '#ff3600'
+
+  // Standard unaltered cost -> Blue (#5170ff)
+  return '#5170ff'
+}
+
+export const calcEffectiveCardEnergy = (
+  card: TechniqueData,
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory'>,
+  targetTaskId?: TaskId | null,
+  isFree?: boolean
+): number => {
+  if (isFree || card.id === 'TEK_36') return 0
+
+  let energyCost = card.energy
+  const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key)
+
+  // 1. General character & condition modifications
+  if (run.characterId === 'CHR-01' && run.phase === 'Malam') energyCost -= 1
+  if (hasBuff('debuff_binge_watch') && energyCost < 0) energyCost -= 1
+  if (hasBuff('debuff_late_hangout') && energyCost < 0) energyCost = energyCost * 2
+  if (hasBuff('theZone') && energyCost < 0) energyCost += 1
+  if (run.characterId === 'CHR-06' && hasBuff('theZone') && energyCost < 0) energyCost += 2
+  if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1
+
+  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee') && energyCost < 0) {
+    energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+  }
+
+  // 2. Specific card overrides
+  const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
+    run.activeTasks?.find((t) => t.status === 'ACTIVE')
+
+  if (card.id === 'TEK_31') {
+    const curProg = targetTask?.progress ?? 0
+    const targetProg = targetTask?.targetProgress ?? 100
+    if (targetProg > 0 && curProg / targetProg < 0.25) {
+      energyCost = 0
+    }
+  }
+
+  if (card.id === 'TEK_32' && checkIsPreviousActionStudy(run as ActiveRunState)) {
+    energyCost = 2 // +2 energy refund
+  }
+
+  if (card.id === 'TEK_33') {
+    if (run.phase === 'Sore' || run.phase === 'Malam') {
+      energyCost = 6
+    } else {
+      energyCost = 0
+    }
+  }
+
+  // 3. Event technique modifiers
+  if (run.activeConditions && run.stats) {
+    const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, run.stats, {
+      progressGain: card.progress,
+      extraUnderstanding: card.understanding,
+      energyCost,
+      nextJoy: run.stats.joy,
+      nextStress: run.stats.stress,
+    })
+    energyCost = evtMod.energyCost
+  }
+
+  return energyCost
+}
+
 export const calculateTechniqueEffect = (
   run: ActiveRunState,
   techniqueId: TechniqueId,

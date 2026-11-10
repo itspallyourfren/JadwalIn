@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateTechniqueEffect } from './technique'
+import { calculateTechniqueEffect, calcEffectiveCardEnergy, getEnergyColor, getTechniqueData } from './technique'
 import { evaluatePhaseConditions } from '../store/gameTurn'
 import type { ActiveRunState, TaskRunState } from '../data/types'
 
@@ -601,6 +601,56 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     tasks[0].remainingBabak = 4
     const conds = evaluatePhaseConditions({ energy: 5, joy: 5, stress: 5 }, 'Malam', tasks, [])
     expect(conds.some((c) => c.key === 'adrenalineRush' && c.durationTurns === 1)).toBe(true)
+  })
+
+  describe('calcEffectiveCardEnergy and getEnergyColor dynamic mechanics', () => {
+    const tek01 = getTechniqueData('TEK_01')! // base energy: -3
+
+    it('calculates base energy cost with no modifiers', () => {
+      const run = createMockRun({ phase: 'Siang', characterId: 'CHR-02' })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-3)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#5170ff') // standard blue
+    })
+
+    it('applies Raden Malam energy cost penalty (cost increases, color turns red)', () => {
+      const run = createMockRun({ phase: 'Malam', characterId: 'CHR-01' })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-4) // -3 - 1 = -4 (costs 4 energy)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#ff3600') // penalty red
+    })
+
+    it('applies Ivy Lee Pagi 50% discount (cost decreases, color turns green)', () => {
+      const run = createMockRun({ phase: 'Pagi', activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 1 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-1) // -floor(3 * 0.5) = -1
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // discount green
+    })
+
+    it('applies The Zone cost refund (cost decreases, color turns green)', () => {
+      const run = createMockRun({ activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 1 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-2) // -3 + 1 = -2
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // discount green
+    })
+
+    it('applies debuff_binge_watch cost penalty (cost increases, color turns red)', () => {
+      const run = createMockRun({ activeConditions: [{ key: 'debuff_binge_watch', name: 'Binge Watch', durationTurns: 2 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-4)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#ff3600') // penalty red
+    })
+
+    it('applies isFree flag making energy 0 and green', () => {
+      const run = createMockRun()
+      const cost = calcEffectiveCardEnergy(tek01, run, null, true)
+      expect(cost).toBe(0)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // free green
+    })
+
+    it('evaluates positive energy gain as green', () => {
+      expect(getEnergyColor(0, 6)).toBe('#16a34a')
+    })
   })
 })
 

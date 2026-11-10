@@ -20,7 +20,7 @@ import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
-import { checkIsPreviousActionStudy } from '../engine/technique';
+import { calcEffectiveCardEnergy, checkIsPreviousActionStudy } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
@@ -738,6 +738,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               card={inspectedCard}
               isLocked={selectedCardId === inspectedCard.id}
               isFree={(inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'}
+              effectiveEnergy={calcEffectiveCardEnergy(
+                inspectedCard,
+                run,
+                run.selectedTaskId,
+                (inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'
+              )}
             />
           )}
         </AnimatePresence>

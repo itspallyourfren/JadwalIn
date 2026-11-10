@@ -1,12 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
+
 function readGitBranch(): string {
   try {
-    const headPath = path.resolve(__dirname, '../.git/HEAD')
+    const headPath = path.resolve(rootDir, '../.git/HEAD')
     const headContent = fs.readFileSync(headPath, 'utf-8').trim()
     if (headContent.startsWith('ref: refs/heads/')) {
       return headContent.replace('ref: refs/heads/', '').trim()
@@ -19,7 +22,7 @@ function readGitBranch(): string {
 
 function readPackageVersion(): string {
   try {
-    const pkgPath = path.resolve(__dirname, './package.json')
+    const pkgPath = path.resolve(rootDir, './package.json')
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as { version?: string }
     return pkg.version || '2.1.0'
   } catch {

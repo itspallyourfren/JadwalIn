@@ -561,33 +561,26 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
       </div>
 
-      {/* Pojok Kanan Atas: Info Versi & Branch Aktif */}
-      <div className="absolute right-12 top-7 z-30 pointer-events-auto group select-none">
+      {/* Pojok Kanan Atas: Tombol Layar Penuh (Fullscreen) */}
+      <div className="absolute right-12 top-7 z-30 pointer-events-auto group">
         <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
         <button
           type="button"
-          onClick={() => {
+          onClick={async () => {
             soundManager.playSfx('click');
-            setShowBulletinModal(true);
+            await toggleFullscreen();
           }}
-          title="Klik untuk membuka Warta & Catatan Versi"
-          className="relative flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs font-bold text-[#5C3D28] cursor-pointer transition-all shadow-xs flat-sheen"
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
         >
-          <span className="font-black text-[#3D2614] tracking-wide">
-            v{buildMeta.version}
-          </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#CBB59D]" />
-          <span className="text-xs font-bold text-[#7A583A]">Branch:</span>
-          <span
-            className={`px-2 py-0.5 rounded border text-xs font-black tracking-wide ${
-              buildMeta.branch === 'prototype'
-                ? 'bg-[#FEF3C7] text-[#B45309] border-[#F59E0B]'
-                : buildMeta.branch === 'development'
-                ? 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD]'
-                : 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
-            }`}
-          >
-            {buildMeta.branch}
+          {isFullscreen ? (
+            <Minimize size={16} className="text-[#B45309]" />
+          ) : (
+            <Maximize size={16} className="text-[#B45309]" />
+          )}
+          <span>Layar Penuh:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
           </span>
         </button>
       </div>
@@ -771,28 +764,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
-      {/* Pojok Bawah Kiri: Tombol Layar Penuh (Fullscreen) */}
-      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
-        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-        <button
-          type="button"
-          onClick={async () => {
-            soundManager.playSfx('click');
-            await toggleFullscreen();
-          }}
-          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
-          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
-        >
-          {isFullscreen ? (
-            <Minimize size={16} className="text-[#B45309]" />
-          ) : (
-            <Maximize size={16} className="text-[#B45309]" />
-          )}
-          <span>Layar Penuh:</span>
-          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
-          </span>
-        </button>
+      {/* Pojok Bawah Kiri: Teks Info Branch & Versi */}
+      <div className="absolute left-8 bottom-6 z-30 pointer-events-none select-none">
+        <span className="text-sm font-black tracking-wide text-[#FAF6EE]/90 drop-shadow-[0_2px_4px_rgba(26,15,10,0.95)]">
+          {buildMeta.branch}: v{buildMeta.version}
+        </span>
       </div>
 
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}

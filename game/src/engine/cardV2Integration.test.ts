@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { useGameStore } from '../store/useGameStore'
 import { createInitialRunState } from '../store/gameInit'
 import { applyTechniqueToRun } from '../store/gameTurn'
+import { advanceNightTransition } from '../store/gameNight'
 import { resolveDelayedEffectsForPhase, resolveChapterTransitionEffects } from './cardEffects'
 import { isTechniquePlayable, getTechniqueDisabledReason } from './deck'
 import { calcEffectiveCardStats } from './techniqueStats'
@@ -96,6 +97,9 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
     const finalRun = useGameStore.getState().currentRun!
     expect(finalRun.activeTechniqueChoice).toBeNull()
     expect(finalRun.modalQueue).not.toContain('TECHNIQUE_CHOICE')
+    expect(finalRun.pendingFloatingAlerts?.length).toBeGreaterThan(0)
+    useGameStore.getState().clearPendingFloatingAlerts()
+    expect(useGameStore.getState().currentRun?.pendingFloatingAlerts).toHaveLength(0)
   })
 
   it('TEK_48 Judgment of Learning: opens choice modal and resolves guess', () => {
@@ -251,6 +255,36 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
       expect(CARD_ASSETS[id]).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
       expect(getCardAsset(id)).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
     }
+  })
+
+  it('triggers floating badge alerts for Logical Fallacy inflow and delayed effects', () => {
+    const run = useGameStore.getState().currentRun!
+    run.stats.energy = 1 // will trigger FAL_04 on night transition without sleep
+
+    // 1. Advance night transition
+    const { nextRun } = advanceNightTransition(run, run.activeTasks, false, 'Pagi', false)
+
+    expect(nextRun.deck).toContain('FAL_04')
+    expect(nextRun.pendingFloatingAlerts?.some((a: any) => a.text.includes('Kesesatan Logika Masuk') && a.text.includes('Appeal to Authority'))).toBe(true)
+
+    // 2. Delayed effect alerts (Sleep Consolidation)
+    const morningDelayed = resolveDelayedEffectsForPhase({
+      ...nextRun,
+      pendingEffects: [
+        {
+          id: 'test-delayed',
+          dueAtCycle: nextRun.cycle,
+          dueAtPhase: 'Pagi',
+          sourceTechniqueId: 'TEK_39',
+          type: 'sleepConsolidation',
+          createdAtCycle: nextRun.cycle - 1,
+          createdAtPhase: 'Malam',
+          payload: { targetCourse: Object.keys(nextRun.courseUnderstanding)[0], studyActionsToday: 1 },
+        },
+      ],
+    })
+    expect(morningDelayed.run.pendingFloatingAlerts?.some((a) => a.text.includes('Konsolidasi Tidur'))).toBe(true)
+    expect(morningDelayed.run.pendingFloatingAlerts?.some((a) => a.text.includes('Pikiran Jernih'))).toBe(true)
   })
 })
 

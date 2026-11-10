@@ -50,6 +50,13 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - **Efisiensi GPU & Anti Re-Render Loop**: Animasi berulang (*infinite loop* seperti *Soft Breathing Pulse* 1.8s) wajib menggunakan transisi CSS atau properti Framer Motion yang tidak memicu *re-render* React state setiap frame, dan hanya boleh berjalan pada elemen yang sedang ter-mount/terlihat di layar.
 - Hormati `prefers-reduced-motion`: matikan gerakan getar, pertahankan perubahan state.
 
+## Umpan Balik Visual Float Badge Wajib (`FloatingNumbersFx`)
+Setiap peristiwa gameplay yang memodifikasi state secara signifikan **WAJIB** memunculkan umpan balik visual instan di stage berupa **Float Badge** bergaya anime game RPG:
+1. **Kesesatan Logika (Logical Fallacy / LF Masuk Deck)**: Saat kartu LF menyusup di malam hari, wajib memunculkan badge merah peringatan (`bg-[#FEF2F2] border-[#EF4444] text-[#991B1B]` dengan ikon `AlertTriangle`), mis. `⚠️ Kesesatan Logika Masuk: Ad Hominem`.
+2. **Pilihan Pop-up Interaktif Kartu (`TechniqueChoiceModal`)**: Hasil dari pilihan pemain (seperti tingkat kesulitan `Practice Test`, tebakan `Judgment of Learning`, atau janji `If-Then Plan`) wajib langsung menembakkan badge stat (Progres, Pemahaman, Energi, Joy, Stres) dan badge status khusus (`🎯 Tebakan Akurat`, `📝 Janji Komitmen Diikat`).
+3. **Pencairan Efek Tertunda (*Delayed Phase Payouts*)**: Bonus belajar yang baru cair di babak berikutnya (seperti Pemahaman tertunda `Sleep Consolidation` di Pagi hari atau progres `If-Then Plan` yang ditepati) wajib memunculkan float badge saat babak tersebut dimulai.
+4. **Penyaluran Non-Blocking**: Event asinkron / tertunda ditampung sementara melalui `pendingFloatingAlerts` pada `ActiveRunState` dan langsung dikonsumsi secara reaktif oleh `GameplayScreen`.
+
 ## Aksesibilitas Minimum
 - Teks kontras WCAG AA terhadap latarnya.
 - Shortcut: `Tab` = sidebar akademik, `Esc` = pause. Semua tombol dapat difokus.

@@ -933,6 +933,14 @@ export function resolveDelayedEffectsForPhase(
           `Sleep Consolidation Berbuah Hasil: Pemahaman ${targetCourse} bertambah +${gain} setelah tidur nyenyak!`
         )
       }
+
+      nextRun.pendingFloatingAlerts = [
+        ...(nextRun.pendingFloatingAlerts ?? []),
+        ...(targetCourse && gain > 0
+          ? [{ text: `✨ Konsolidasi Tidur: +${gain} Pemahaman (${targetCourse})`, type: 'gain' as const }]
+          : []),
+        { text: '🧠 Pikiran Jernih: Beban Mental = 1', type: 'gain' as const },
+      ]
     }
 
     if (effect.type === 'ifThenCheck') {
@@ -949,6 +957,11 @@ export function resolveDelayedEffectsForPhase(
             ...nextRun.stats,
             stress: clampStat(nextRun.stats.stress - 1),
           }
+          nextRun.pendingFloatingAlerts = [
+            ...(nextRun.pendingFloatingAlerts ?? []),
+            { text: `🎯 Komitmen Ditepati: +12 Progres`, type: 'progress' as const },
+            { text: '-1 Stres', type: 'gain' as const },
+          ]
           logMessages.push(`If-Then Plan Terpenuhi: Komitmen ditepati! Tugas ${task.name} bertambah +12 Progres gratis.`)
         }
       }

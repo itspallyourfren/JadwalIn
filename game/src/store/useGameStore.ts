@@ -52,6 +52,7 @@ export type GameActions = {
   dismissTechniqueChoice: () => void
   executeQuickRest: () => void
   clearLastRestResult: () => void
+  clearPendingFloatingAlerts: () => void
   rerollHandAction: () => void
   handleLectureAction: (attended: boolean) => void
   resolveCampusEvent: (choice: CampusEventChoice, eventTitle: string) => void
@@ -341,9 +342,42 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           { handIndex: choice.handIndex, choiceOptionId }
         )
         const nextModalQueue = (nextRun.modalQueue ?? []).filter((m) => m !== 'TECHNIQUE_CHOICE')
+
+        const choiceLog = nextRun.actionHistory?.[0]
+        const choiceFloatingItems: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+        if (choiceLog) {
+          choiceLog.deltaProgress?.forEach((p) => {
+            choiceFloatingItems.push({ text: `+${p.delta} Progres`, type: 'progress' })
+          })
+          choiceLog.deltaUnderstanding?.forEach((u) => {
+            choiceFloatingItems.push({ text: `${u.delta > 0 ? '+' : ''}${u.delta} Pemahaman`, type: 'gain' })
+          })
+          const ds = choiceLog.deltaStats
+          if (ds?.energy && ds.energy !== 0) {
+            choiceFloatingItems.push({ text: `${ds.energy > 0 ? '+' : ''}${ds.energy} Energi`, type: ds.energy > 0 ? 'gain' : 'loss' })
+          }
+          if (ds?.joy && ds.joy !== 0) {
+            choiceFloatingItems.push({ text: `${ds.joy > 0 ? '+' : ''}${ds.joy} Joy`, type: ds.joy > 0 ? 'gain' : 'loss' })
+          }
+          if (ds?.stress && ds.stress !== 0) {
+            choiceFloatingItems.push({ text: `${ds.stress > 0 ? '+' : ''}${ds.stress} Stres`, type: ds.stress < 0 ? 'gain' : 'stress' })
+          }
+          if (choiceLog.description?.includes('Tebakan Akurat')) {
+            choiceFloatingItems.push({ text: '🎯 Tebakan Akurat (+1 Cari Ide Lain)', type: 'gain' })
+          } else if (choiceLog.description?.includes('Terlalu Percaya Diri')) {
+            choiceFloatingItems.push({ text: '⚠️ Tebakan Meleset (Terlalu Percaya Diri)', type: 'loss' })
+          } else if (choiceLog.description?.includes('Komitmen Diikat')) {
+            choiceFloatingItems.push({ text: '📝 Janji Komitmen Diikat', type: 'info' })
+          }
+        }
+
         set({
           currentRun: {
             ...nextRun,
+            pendingFloatingAlerts: [
+              ...(nextRun.pendingFloatingAlerts ?? []),
+              ...choiceFloatingItems,
+            ],
             activeTechniqueChoice: null,
             modalQueue: nextModalQueue,
           },
@@ -375,6 +409,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       clearLastRestResult: () => {
         const run = get().currentRun
         if (run) set({ currentRun: { ...run, lastRestResult: null, decisionStartedAt: Date.now() } })
+      },
+
+      clearPendingFloatingAlerts: () => {
+        const run = get().currentRun
+        if (run) set({ currentRun: { ...run, pendingFloatingAlerts: [] } })
       },
 
       rerollHandAction: () => {

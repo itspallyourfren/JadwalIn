@@ -1,7 +1,7 @@
 // src/components/FloatingNumbersFx.tsx - Anime Combat-Style Floating Action Text & Numbers
 import React, { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, BookOpen, Zap, Smile, Flame, CheckCircle2, Clock } from 'lucide-react';
+import { Sparkles, BookOpen, Zap, Smile, Flame, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
 
 export interface FloatingItem {
   id: string;
@@ -25,6 +25,44 @@ interface RenderBatch {
 
 function getBadgeConfig(item: FloatingItem) {
   const text = item.text;
+
+  // 0. Kesesatan Logika / Logical Fallacy (LF) (🔴 Merah Bahaya Keras: Solid Red Paper + Maroon Ink)
+  if (
+    text.includes('Kesesatan Logika') ||
+    text.includes('Logical Fallacy') ||
+    text.includes('Ad Hominem') ||
+    text.includes('Straw Man') ||
+    text.includes('Survivorship Bias') ||
+    text.includes('Appeal to Authority') ||
+    text.includes('False Dilemma')
+  ) {
+    return {
+      bg: 'bg-[#FEF2F2]',
+      border: 'border-[#EF4444]',
+      text: 'text-[#991B1B]',
+      icon: <AlertTriangle size={14} className="text-[#DC2626] shrink-0" />,
+    };
+  }
+
+  // 0b. Janji Komitmen & Niat Implementasi (🔵 Biru Langit: Solid Sky Paper + Cyan Ink)
+  if (text.includes('Komitmen') || text.includes('Janji')) {
+    return {
+      bg: 'bg-[#F0F9FF]',
+      border: 'border-[#38BDF8]',
+      text: 'text-[#0369A1]',
+      icon: <BookOpen size={14} className="text-[#0284C7] shrink-0" />,
+    };
+  }
+
+  // 0c. Tebakan Metakognisi & Cari Ide (🟡 Kuning Emas: Solid Butter Paper + Golden Ink)
+  if (text.includes('Tebakan') || text.includes('Cari Ide')) {
+    return {
+      bg: 'bg-[#FEFCE8]',
+      border: 'border-[#FACC15]',
+      text: 'text-[#854D0E]',
+      icon: <Sparkles size={14} className="text-[#CA8A04] shrink-0" />,
+    };
+  }
 
   // 1. Progres Tugas (🟣 Pink Magenta: Solid Pastel Paper + Deep Plum Ink)
   if (text.includes('Progres') || item.type === 'progress') {

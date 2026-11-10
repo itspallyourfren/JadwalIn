@@ -6,6 +6,7 @@ import { canThinTechnique, isCardEligibleForPhase, isTechniquePlayable, rerollHa
 import { addFallacyToDeck, calcHandFallacyModifiers, evaluateNightFallacyInflow } from './fallacy'
 import { createRng } from './rng'
 import { calcEffectiveCardEnergy, calcEffectiveCardStats, calculateTechniqueEffect, getTechniqueData } from './technique'
+import { applyTechniqueToRun } from '../store/gameTurn'
 
 const createMockTask = (overrides: Partial<TaskRunState> = {}): TaskRunState => ({
   id: 'TSK-0101',
@@ -203,5 +204,117 @@ describe('Logical Fallacy Series (FAL_01 to FAL_05)', () => {
     // Adding same fallacy again does not duplicate
     const dupRun = addFallacyToDeck(nextRun, 'FAL_04')
     expect(dupRun.deck.filter((id) => id === 'FAL_04')).toHaveLength(1)
+  })
+
+  describe('Logical Fallacy Enforcement in applyTechniqueToRun (V1 & V2 Cards)', () => {
+    it('guarantees FAL_02 Straw Man zeroes out understanding on V2 cards (e.g. TEK_43 Peer Teaching)', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_43', 'TEK_01', 'TEK_02'],
+        courseUnderstanding: { 'Komunikasi Massa': 20 },
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_43', 'FAL_02', 'TEK_02'],
+        courseUnderstanding: { 'Komunikasi Massa': 20 },
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_43', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_43', 'TSK-0101')
+
+      // Normal execution gains understanding
+      expect(nextNormal.courseUnderstanding['Komunikasi Massa']).toBeGreaterThan(20)
+      expect(nextNormal.actionHistory[0]?.deltaUnderstanding?.[0]?.delta).toBeGreaterThan(0)
+
+      // Fallacy execution with Straw Man in hand gains 0 understanding
+      expect(nextFallacy.courseUnderstanding['Komunikasi Massa']).toBe(20)
+      expect(nextFallacy.actionHistory[0]?.deltaUnderstanding ?? []).toHaveLength(0)
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('Straw Man'))).toBe(true)
+    })
+
+    it('guarantees FAL_02 Straw Man zeroes out understanding on V2 choice cards (e.g. TEK_58 Deliberate Practice)', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_58', 'TEK_01', 'TEK_02'],
+        courseUnderstanding: { 'Komunikasi Massa': 75 },
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_58', 'FAL_02', 'TEK_02'],
+        courseUnderstanding: { 'Komunikasi Massa': 75 },
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_58', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_58', 'TSK-0101')
+
+      expect(nextNormal.courseUnderstanding['Komunikasi Massa']).toBeGreaterThan(75)
+      expect(nextFallacy.courseUnderstanding['Komunikasi Massa']).toBe(75)
+      expect(nextFallacy.actionHistory[0]?.deltaUnderstanding ?? []).toHaveLength(0)
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('Straw Man'))).toBe(true)
+    })
+
+    it('guarantees FAL_01 Ad Hominem adds +2 Stress when playing V2 cards', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_42', 'TEK_01', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_42', 'FAL_01', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_42', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_42', 'TSK-0101')
+
+      expect(nextFallacy.stats.stress).toBe(nextNormal.stats.stress + 2)
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('Ad Hominem'))).toBe(true)
+    })
+
+    it('guarantees FAL_03 Survivorship Bias halves progress on V2 cards', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_51', 'TEK_01', 'TEK_02'],
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_51', 'FAL_03', 'TEK_02'],
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_51', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_51', 'TSK-0101')
+
+      const normalProgDelta = nextNormal.actionHistory[0]?.deltaProgress?.[0]?.delta ?? 0
+      const fallacyProgDelta = nextFallacy.actionHistory[0]?.deltaProgress?.[0]?.delta ?? 0
+      expect(fallacyProgDelta).toBe(Math.floor(normalProgDelta * 0.5))
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('Survivorship Bias'))).toBe(true)
+    })
+
+    it('guarantees FAL_04 Appeal to Authority penalizes energy by +2 on V2 cards', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_43', 'TEK_01', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_43', 'FAL_04', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_43', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_43', 'TSK-0101')
+
+      expect(nextFallacy.stats.energy).toBe(nextNormal.stats.energy - 2)
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('Appeal to Authority'))).toBe(true)
+    })
+
+    it('guarantees FAL_05 False Dilemma drains Joy by -2 on V2 cards', () => {
+      const normalRun = createMockRun({
+        hand: ['TEK_43', 'TEK_01', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+      const fallacyRun = createMockRun({
+        hand: ['TEK_43', 'FAL_05', 'TEK_02'],
+        stats: { energy: 8, joy: 5, stress: 3 },
+      })
+
+      const { nextRun: nextNormal } = applyTechniqueToRun(normalRun, 'TEK_43', 'TSK-0101')
+      const { nextRun: nextFallacy } = applyTechniqueToRun(fallacyRun, 'TEK_43', 'TSK-0101')
+
+      expect(nextFallacy.stats.joy).toBe(nextNormal.stats.joy - 2)
+      expect(nextFallacy.pendingFloatingAlerts?.some((a) => a.text.includes('False Dilemma'))).toBe(true)
+    })
   })
 })

@@ -207,6 +207,7 @@ export type ActiveRunState = {
   malamRerollCount?: number
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
+  pendingFloatingAlerts?: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }>
   nirmalaInAMoodCycleTriggered?: number
   fabianRestsThisCycle?: number
   fabianJokiUsed?: boolean

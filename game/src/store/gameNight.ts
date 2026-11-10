@@ -193,11 +193,20 @@ export const advanceNightTransition = (
     }
   }
 
+  const nextPendingAlerts = [...(run.pendingFloatingAlerts ?? [])]
+  if (inflowResult.addedFallacy) {
+    nextPendingAlerts.push({
+      text: `⚠️ Kesesatan Logika Masuk: ${inflowResult.addedFallacy.name}`,
+      type: 'loss',
+    })
+  }
+
   return {
     nextRun: {
       ...run,
       deck: inflowResult.run.deck,
       discardPile: inflowResult.run.discardPile,
+      pendingFloatingAlerts: nextPendingAlerts,
       cycle: nextCycle,
       phase: targetPhase,
       absenceCount: nextAbsenceCount,

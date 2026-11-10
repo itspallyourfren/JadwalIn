@@ -30,6 +30,7 @@ Detail aturan ada di `.agents/rules/`:
 15. **Driver.js & Tutorial Modal Guardrail**: Target spotlight Driver.js wajib memiliki `onClick`, `cursor-pointer`, dan `pointer-events-auto` langsung pada elemen ber-ID, serta ditangani via *capturing listener* (`window.addEventListener(..., true)`).
 16. **Protokol Kartu Teknik Fisik (Maks 1 Kalimat & WYSIWYG 5-Stat)**: Deskripsi pada `FigmaCardView` wajib **maksimal 1 kalimat** bebas rumus matematika (detail teknis hanya di `CardInspectorPanel`). Angka 5-stat wajib murni WYSIWYG (`calcEffectiveCardStats`) dengan *Soft Breathing Pulse* (1.8s).
 17. **Integritas Telemetri Riset (`researchSync.ts` & MAPS-15)**: Skema payload telemetri riset psikologi terkunci (dilarang mengubah key/kolom tanpa izin). Pengiriman telemetri wajib **100% fail-safe & non-blocking** saat pemain offline atau timeout.
+18. **Umpan Balik Visual Float Badge Wajib (`FloatingNumbersFx`)**: Setiap modifikasi state gameplay (kartu Kesesatan Logika/LF menyusup ke deck, hasil interaktif pop-up pilihan kartu, pencairan efek tertunda di babak baru, dan perubahan kondisi penting) WAJIB memicu notifikasi visual berupa **Float Badge** (`FloatingNumbersFx`) di stage permainan.
 
 ## Bahasa
 - Identifier kode: **English camelCase** (lihat glossary).

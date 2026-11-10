@@ -389,6 +389,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     prevPhaseTrackRef.current = current;
   }, [run?.cycle, run?.phase, run?.seed, triggerFloatingNotification]);
 
+  // Consume pending floating alerts (Logical Fallacy deck inflow, pop-up choices, delayed phase payouts)
+  useEffect(() => {
+    const alerts = run?.pendingFloatingAlerts;
+    if (alerts && alerts.length > 0) {
+      triggerFloatingNotification(alerts);
+      useGameStore.getState().clearPendingFloatingAlerts();
+    }
+  }, [run?.pendingFloatingAlerts, triggerFloatingNotification]);
+
   const triggerAiFloatingFeedback = useCallback(() => {
     const nextRun = useGameStore.getState().currentRun;
     if (nextRun?.characterId !== 'CHR-10') return;

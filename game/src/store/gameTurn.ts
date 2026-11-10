@@ -5,6 +5,8 @@ import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, Cours
 import { applyEventRestModifiers } from '../engine/campusEvent'
 import { resolveCardPlayed } from '../engine/deck'
 import { resolveCardEffects, type CardEffectOutcome } from '../engine/cardEffects'
+import { calcHandFallacyModifiers } from '../engine/fallacy'
+import { isFallacyCard } from '../data/fallacyCards'
 import {
   applyOverwhelmedStatClamps,
   calcBhumiBuffMultipliers,
@@ -109,6 +111,18 @@ export const applyTechniqueToRun = (
         ? [{ taskId: v2Outcome.secondaryTaskProgress.taskId, progressDelta: v2Outcome.secondaryTaskProgress.progress }]
         : undefined,
     }
+
+    const fMods = calcHandFallacyModifiers(run.hand)
+    if (fMods.hasAnyFallacy && !isFallacyCard(techniqueId)) {
+      if (!isFreeEnergy) res.energyCost -= fMods.extraEnergyCost
+      if (fMods.zeroUnderstanding) {
+        res.extraUnderstanding = 0
+        res.splashCourse = undefined
+      }
+      res.progressGain = Math.floor(res.progressGain * fMods.progressMultiplier)
+      res.nextStress = clampStat(res.nextStress + fMods.extraStressCost)
+      res.nextJoy = clampStat(res.nextJoy - fMods.extraJoyDrain)
+    }
   } else {
     res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
     if (isFreeEnergy) res.energyCost = 0
@@ -207,6 +221,14 @@ export const applyTechniqueToRun = (
     }
   }
 
+  const handFallacyMods = calcHandFallacyModifiers(run.hand)
+  if (handFallacyMods.hasAnyFallacy && !isFallacyCard(techniqueId)) {
+    if (handFallacyMods.zeroUnderstanding) {
+      res.extraUnderstanding = 0
+      res.splashCourse = undefined
+    }
+  }
+
   const bonusMap = res.otherTasksBonus
     ? new Map(res.otherTasksBonus.map((b) => [b.taskId, b.progressDelta]))
     : null
@@ -292,7 +314,9 @@ export const applyTechniqueToRun = (
       res.nextStress = clampStat(res.nextStress + 1)
     } else if (run.piaActiveReaction === 'grignardReagentSynthesis') {
       piaGrignardRerolls = 1
-      nextUnderstanding[targetTask!.course] = Math.min(curCap, (nextUnderstanding[targetTask!.course] ?? 0) + 15)
+      if (!handFallacyMods.zeroUnderstanding) {
+        nextUnderstanding[targetTask!.course] = Math.min(curCap, (nextUnderstanding[targetTask!.course] ?? 0) + 15)
+      }
     }
   }
 
@@ -472,6 +496,33 @@ export const applyTechniqueToRun = (
     specialEffects.push(`🎉 Tugas Rampung: ${targetTask.name} mencapai target 100%!`)
   }
 
+  if (handFallacyMods.hasAnyFallacy && !isFallacyCard(techniqueId)) {
+    if (handFallacyMods.zeroUnderstanding) specialEffects.push('⚠️ Straw Man: Seluruh perolehan Pemahaman dipotong menjadi 0')
+    if (handFallacyMods.progressMultiplier < 1) specialEffects.push('⚠️ Survivorship Bias: Perolehan Progres tugas dipotong 50%')
+    if (handFallacyMods.extraStressCost > 0) specialEffects.push('⚠️ Ad Hominem: Penambahan Stres membengkak +2')
+    if (handFallacyMods.extraEnergyCost > 0) specialEffects.push('⚠️ Appeal to Authority: Biaya Energi kartu membengkak +2⚡')
+    if (handFallacyMods.extraJoyDrain > 0) specialEffects.push('⚠️ False Dilemma: Joy anjlok -2')
+  }
+
+  const fallacyFloatingAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (handFallacyMods.hasAnyFallacy && !isFallacyCard(techniqueId)) {
+    if (handFallacyMods.zeroUnderstanding) {
+      fallacyFloatingAlerts.push({ text: '⚠️ Pemahaman Nol (Straw Man)', type: 'loss' })
+    }
+    if (handFallacyMods.progressMultiplier < 1) {
+      fallacyFloatingAlerts.push({ text: '⚠️ Progres -50% (Survivorship Bias)', type: 'loss' })
+    }
+    if (handFallacyMods.extraStressCost > 0) {
+      fallacyFloatingAlerts.push({ text: '⚠️ +2 Stres (Ad Hominem)', type: 'stress' })
+    }
+    if (handFallacyMods.extraEnergyCost > 0) {
+      fallacyFloatingAlerts.push({ text: '⚠️ +2 Biaya Energi (Appeal to Authority)', type: 'loss' })
+    }
+    if (handFallacyMods.extraJoyDrain > 0) {
+      fallacyFloatingAlerts.push({ text: '⚠️ -2 Joy (False Dilemma)', type: 'loss' })
+    }
+  }
+
   let newlyLockedNindyaTask: TaskRunState | undefined
   if (run.characterId === 'CHR-11') {
     newlyLockedNindyaTask = updatedTasks.find((t) => {
@@ -580,6 +631,10 @@ export const applyTechniqueToRun = (
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
       fabianJokiUsed: run.fabianJokiUsed || fabianJokiTriggered,
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+      pendingFloatingAlerts: [
+        ...(v2Run.pendingFloatingAlerts ?? run.pendingFloatingAlerts ?? []),
+        ...fallacyFloatingAlerts,
+      ],
     },
     skipNextPhase: !!res.skipNextPhase,
   }

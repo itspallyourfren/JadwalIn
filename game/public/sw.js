@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   '/index.html',
   '/assets/bg/bg_main_menu.webp',
   '/assets/logo/logo_jadwalin.webp',
+  '/assets/logo/logo_1x1.webp',
   '/assets/char/mascot_anna.webp',
   '/assets/bg/tabletop_game.webp',
 ];

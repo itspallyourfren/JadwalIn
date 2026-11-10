@@ -19,9 +19,6 @@ const GameplayPrototypeScreen = lazy(() =>
 const StoryPrototypeScreen = lazy(() =>
   import('./prototype/StoryPrototypeScreen').then((m) => ({ default: m.StoryPrototypeScreen }))
 )
-const CardLabScreen = lazy(() =>
-  import('./prototype/card_lab/CardLabScreen').then((m) => ({ default: m.CardLabScreen }))
-)
 
 const screenTransitionVariants: Variants = {
   initial: { opacity: 0 },
@@ -130,13 +127,6 @@ export function App() {
       return false
     }
   })
-  const [isCardLab, setIsCardLab] = useState(() => {
-    try {
-      return typeof window !== 'undefined' && (window.location.search.includes('preview=cards') || window.location.search.includes('preview=card') || window.location.search.includes('preview=cardlab'))
-    } catch {
-      return false
-    }
-  })
 
   // Idle prefetching for smoother initial card/board render
   useEffect(() => {
@@ -216,13 +206,10 @@ export function App() {
     setIsCharSelect(false)
     setIsPrototype(false)
     setIsStoryPrototype(false)
-    setIsCardLab(false)
     setIsMainMenu(true)
   }
 
   const getScreenKey = () => {
-    if (isCardLab) return 'card_lab'
-    if (typeof window !== 'undefined' && (window.location.search.includes('preview=cards') || window.location.search.includes('preview=card') || window.location.search.includes('preview=cardlab'))) return 'card_lab'
     if (isStoryPrototype) return 'story_prototype'
     if (typeof window !== 'undefined' && window.location.search.includes('preview=story')) return 'story_prototype'
     if (isPrototype) return 'prototype'
@@ -361,20 +348,6 @@ export function App() {
             </motion.div>
           )}
 
-          {screenKey === 'card_lab' && (
-            <motion.div
-              key="card_lab"
-              variants={screenTransitionVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
-            >
-              <CardLabScreen onBack={handleReturnToMainMenu} />
-            </motion.div>
-          )}
-
           {screenKey === 'prototype' && (
             <motion.div
               key="prototype"
@@ -422,19 +395,6 @@ export function App() {
         </AnimatePresence>
       </Suspense>
     </ErrorBoundary>
-      {import.meta.env.DEV && screenKey === 'main_menu' && (
-        <div className="absolute bottom-6 left-6 z-[9999] pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => setIsCardLab(true)}
-            className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs shadow-xl flex items-center gap-2 transition-all hover:scale-105 cursor-pointer border-2 border-amber-300"
-            title="Buka Lab Eksperimen Visual Kartu"
-          >
-            <span>🧪</span>
-            <span>Uji Visual Kartu (Code Lab)</span>
-          </button>
-        </div>
-      )}
     </StageContainer>
   )
 }

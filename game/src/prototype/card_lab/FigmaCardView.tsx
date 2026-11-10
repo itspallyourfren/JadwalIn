@@ -86,11 +86,11 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   const scale = width / baseWidth;
   const height = width * (baseHeight / baseWidth);
 
-  // Responsive title font size to prevent overflow clipping
+  // Responsive title font size to prevent overflow clipping (Figma base: 72px)
   const getStandardTitleFontSize = (str: string) => {
-    if (str.length > 24) return '52px';
-    if (str.length > 18) return '60px';
-    return '68px';
+    if (str.length > 26) return '52px';
+    if (str.length > 18) return '62px';
+    return '72px';
   };
 
   return (
@@ -186,58 +186,59 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
 
         {/* ========================================================= */}
         {/* 3. DYNAMIC TEXT & STAT NUMBERS PER TEMPLATE               */}
-        {/* Zero Clipping · Pure Stroke & Shadow Effects from Figma   */}
+        {/* Verified 1:1 Pixel-Perfect Coordinates, Strokes & Shadows */}
         {/* ========================================================= */}
 
         {/* --- A. STANDARD TEMPLATE (Template-Kartu-Standar) --- */}
         {templateType === 'standar' && (
           <>
-            {/* Joy (Middle circle) */}
+            {/* Joy (Middle circle: exact Figma center: 545.5px, 873px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
               <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Energy (Left circle) */}
+            {/* Energy (Left circle: exact Figma center: 342.5px, 873px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
               <p>{energy}</p>
             </div>
 
-            {/* Stress (Right circle) */}
+            {/* Stress (Right circle: exact Figma center: 747.5px, 873px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[130px] justify-center leading-none left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
               <p>{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
 
-            {/* Progress (Bottom-Right Rosette) */}
+            {/* Progress (Bottom-Right Rosette: exact Figma center: 917.5px, 1277px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[134px] justify-center leading-none left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
               <p>+{progress}</p>
             </div>
 
-            {/* Understanding (Bottom-Left Rosette) */}
+            {/* Understanding (Bottom-Left Rosette: exact Figma center: 181px, 1277px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-normal h-[134px] justify-center leading-none left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
               <p>+{understanding}</p>
             </div>
 
-            {/* Title (Centered in Notebook Header Bar above the Red Line, No Clipping) */}
+            {/* Title (Positioned right on the red line at top: 1026px, zero gap, drop-shadow) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[541px] text-[#1a1817] text-center top-[996px] w-[784px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[541px] text-[#1a1817] text-center top-[1026px] w-[784px] overflow-visible"
               style={{
                 fontFamily: "'Indie Flower', cursive",
                 fontSize: getStandardTitleFontSize(name),
+                filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.37))',
                 textShadow: '2px 2px 0px rgba(0,0,0,0.37)',
                 lineHeight: 1.1,
               }}
@@ -245,13 +246,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span className="whitespace-normal px-2">{name}</span>
             </div>
 
-            {/* Description (Topped on First Rule Line below Red Line, left: 544px, w: 772px per Figma tweak) */}
+            {/* Description (Topped at top-[1045px], left: 544px, width: 772px on notebook lines) */}
             <div
-              className="-translate-x-1/2 absolute left-[544px] text-black text-center top-[1048px] tracking-[-1.2px] w-[772px] overflow-visible"
+              className="-translate-x-1/2 absolute left-[544px] text-black text-center top-[1045px] tracking-[-1.2px] w-[772px] overflow-visible"
               style={{
                 fontFamily: "'Indie Flower', cursive",
                 fontSize: '40px',
-                lineHeight: 1.15,
+                lineHeight: 1.08,
               }}
             >
               <p>{description}</p>
@@ -262,51 +263,52 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- B. FABIAN TEMPLATE (Template-Fabian - Side Hustle) --- */}
         {templateType === 'fabian' && (
           <>
-            {/* Joy */}
+            {/* Joy (exact Figma center: 545.5px, 868px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
               <p>{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Energy */}
+            {/* Energy (exact Figma center: 342.5px, 868px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
               <p>{energy}</p>
             </div>
 
-            {/* Stress */}
+            {/* Stress (exact Figma center: 747.5px, 868px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
               <p>{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
 
-            {/* Progress */}
+            {/* Progress (exact Figma center: 918.5px, 1273px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
               <p>+{progress}</p>
             </div>
 
-            {/* Understanding */}
+            {/* Understanding (exact Figma center: 176.5px, 1273px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-none left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
               <p>+{understanding}</p>
             </div>
 
-            {/* Title */}
+            {/* Title (Vibrant orange with drop-shadow, center: 545px, 1009px) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[545px] not-italic text-[#ff5a23] text-[96px] text-center top-[1009px] w-[784px] overflow-visible"
               style={{
                 fontFamily: "'Jockey One', sans-serif",
+                filter: 'drop-shadow(4px 2px 0px rgba(0,0,0,0.37))',
                 textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
                 lineHeight: 1.1,
               }}
@@ -314,12 +316,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span>{name}</span>
             </div>
 
-            {/* Description (Topped at top-[1055px], warm orange) */}
+            {/* Description (Topped at top-[1049px], warm orange, left: 541.5px) */}
             <div
-              className="-translate-x-1/2 absolute left-[541.5px] not-italic text-[#e96033] text-[36px] text-center top-[1055px] w-[785px] overflow-visible"
+              className="-translate-x-1/2 absolute left-[541.5px] not-italic text-[#e96033] text-[36px] text-center top-[1049px] w-[785px] overflow-visible"
               style={{
                 fontFamily: "'Jockey One', sans-serif",
-                lineHeight: 1.18,
+                lineHeight: 1.1,
+                filter: 'drop-shadow(1px 1px 0px rgba(0,0,0,0.15))',
                 textShadow: '1px 1px 0px rgba(0,0,0,0.15)',
               }}
             >
@@ -331,7 +334,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- C. RENDRA TEMPLATE (Template-Rendra - The Devil Himself) --- */}
         {templateType === 'rendra' && (
           <>
-            {/* Center Demon Orb (Deep Black with Bright Red Stroke & Dual Shadow) */}
+            {/* Center Demon Orb (Deep Black with 6px Bright Red Stroke & Dual Shadow, center: 543.5px, 893.5px) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543.5px] not-italic text-[256px] text-center top-[893.5px] w-[225px] overflow-visible"
               style={{
@@ -339,21 +342,22 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
                 color: '#000000',
                 WebkitTextStroke: '6px #ff0000',
                 paintOrder: 'stroke fill',
-                textShadow: '9px 4px 0px rgba(255,0,0,0.45), -9px 4px 0px rgba(0,0,0,0.8)',
+                filter: 'drop-shadow(9px 4px 0px rgba(255,0,0,0.45)) drop-shadow(-9px 4px 0px rgba(0,0,0,0.8))',
                 lineHeight: 1,
               }}
             >
               <span>{energy}</span>
             </div>
 
-            {/* Title (Black with Red Outline Stroke & Shadow, Clean Unclipped) */}
+            {/* Title (Black with 3px Red Stroke & Drop Shadow, center: 543px, 1049px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543px] not-italic text-[92px] text-center top-[1040px] w-[760px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543px] not-italic text-[96px] text-center top-[1049px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'New Rocker', cursive",
                 color: '#000000',
-                WebkitTextStroke: '2.5px #ff0000',
+                WebkitTextStroke: '3px #ff0000',
                 paintOrder: 'stroke fill',
+                filter: 'drop-shadow(6px 1px 0px rgba(0,0,0,0.25))',
                 textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
                 lineHeight: 1.1,
               }}
@@ -361,13 +365,16 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span>{name}</span>
             </div>
 
-            {/* Description / Quote (Topped cleanly on Parchment Lines) */}
+            {/* Description / Quote (Black with 1.5px Red Stroke & Drop Shadow, top: 1106px) */}
             <div
-              className="-translate-x-1/2 absolute left-[543px] not-italic text-[36px] text-stone-900 text-center top-[1112px] w-[760px] overflow-visible"
+              className="-translate-x-1/2 absolute left-[543px] not-italic text-[36px] text-black text-center top-[1106px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'New Rocker', cursive",
-                lineHeight: 1.18,
-                textShadow: '4px 1px 0px rgba(0,0,0,0.2)',
+                lineHeight: 1.17,
+                WebkitTextStroke: '1.5px #ff0000',
+                paintOrder: 'stroke fill',
+                filter: 'drop-shadow(6px 1px 0px rgba(0,0,0,0.18))',
+                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
               }}
             >
               <p>{description}</p>
@@ -378,13 +385,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- D. BHUMI TEMPLATE (Template-Bhumi - Adapt) --- */}
         {templateType === 'bhumi' && (
           <>
-            {/* Center Emerald Gem (Lime Green with Dark Forest Green Stroke) */}
+            {/* Center Emerald Gem (Lime Green with 4.5px Dark Forest Green Stroke, center: 536.5px, 925px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[536.5px] not-italic text-[#6bd12f] text-[256px] text-center top-[940px] w-[225px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[536.5px] not-italic text-[#6bd12f] text-[256px] text-center top-[925px] w-[225px] overflow-visible"
               style={{
                 fontFamily: "'Mrs Saint Delafield', cursive",
-                WebkitTextStroke: '4px #084708',
+                WebkitTextStroke: '4.5px #084708',
                 paintOrder: 'stroke fill',
+                filter: 'drop-shadow(8px 4px 0px rgba(8,71,8,0.56))',
                 textShadow: '8px 4px 0px rgba(8,71,8,0.56)',
                 lineHeight: 1,
               }}
@@ -392,13 +400,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span>{energy}</span>
             </div>
 
-            {/* Quote ("Membumilah." with Dark Forest Green Stroke & Shadow) */}
+            {/* Quote ("Membumilah." with 3px Dark Forest Green Stroke & Drop Shadow, top: 1136.5px) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[544px] not-italic text-[#6bd12f] text-[96px] text-center top-[1136.5px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'Niconne', cursive",
-                WebkitTextStroke: '2.5px #084708',
+                WebkitTextStroke: '3px #084708',
                 paintOrder: 'stroke fill',
+                filter: 'drop-shadow(2px 3px 0px rgba(8,71,8,0.56))',
                 textShadow: '2px 3px 0px rgba(8,71,8,0.56)',
                 lineHeight: 1.1,
               }}
@@ -411,13 +420,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- E. MAHIKA TEMPLATE (Template-Mahika - Revival) --- */}
         {templateType === 'mahika' && (
           <>
-            {/* Center Medical Orb (White/Cyan with Deep Navy Stroke) */}
+            {/* Center Medical Orb (White/Cyan with 4.5px Deep Navy Stroke, center: 543.5px, 882px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543.5px] not-italic text-[#e6fbfe] text-[256px] text-center top-[884px] w-[225px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[543.5px] not-italic text-[#e6fbfe] text-[256px] text-center top-[882px] w-[225px] overflow-visible"
               style={{
                 fontFamily: "'Ephesis', cursive",
-                WebkitTextStroke: '4px #0d3862',
+                WebkitTextStroke: '4.5px #0d3862',
                 paintOrder: 'stroke fill',
+                filter: 'drop-shadow(6px 1px 0px rgba(0,0,0,0.25))',
                 textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
                 lineHeight: 1,
               }}
@@ -425,13 +435,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span>{energy}</span>
             </div>
 
-            {/* Title ("Revival" with Deep Navy Stroke) */}
+            {/* Title ("Revival" with 3.5px Deep Navy Stroke & Drop Shadow, top: 1145px) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[544px] not-italic text-[#e6fbfe] text-[128px] text-center top-[1145px] w-[760px] overflow-visible"
               style={{
                 fontFamily: "'Ephesis', cursive",
                 WebkitTextStroke: '3.5px #0d3862',
                 paintOrder: 'stroke fill',
+                filter: 'drop-shadow(6px 1px 0px rgba(0,0,0,0.25))',
                 textShadow: '6px 1px 0px rgba(0,0,0,0.25)',
                 lineHeight: 1.1,
               }}
@@ -444,11 +455,12 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         {/* --- F. LOGICAL FALLACY TEMPLATE (Template-Logical-Fallacy) --- */}
         {templateType === 'logical_fallacy' && (
           <>
-            {/* Title */}
+            {/* Title (center: 548px, 909.5px, drop-shadow 4px 2px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[548px] not-italic text-[96px] text-black text-center top-[900px] w-[750px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[548px] not-italic text-[96px] text-black text-center top-[909.5px] w-[750px] overflow-visible"
               style={{
                 fontFamily: "'Jolly Lodger', cursive",
+                filter: 'drop-shadow(4px 2px 0px rgba(0,0,0,0.37))',
                 textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
                 lineHeight: 1.1,
               }}
@@ -456,12 +468,13 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               <span>{name}</span>
             </div>
 
-            {/* Description (Topped at top-[960px]) */}
+            {/* Description (Topped at top-[953px], drop-shadow 4px 4px) */}
             <div
-              className="-translate-x-1/2 absolute left-[548px] not-italic text-[40px] text-black text-center top-[960px] w-[750px] overflow-visible"
+              className="-translate-x-1/2 absolute left-[548px] not-italic text-[40px] text-black text-center top-[953px] w-[750px] overflow-visible"
               style={{
                 fontFamily: "'Jolly Lodger', cursive",
-                lineHeight: 1.12,
+                lineHeight: 1.08,
+                filter: 'drop-shadow(4px 4px 0px rgba(0,0,0,0.24))',
                 textShadow: '4px 4px 0px rgba(0,0,0,0.24)',
               }}
             >

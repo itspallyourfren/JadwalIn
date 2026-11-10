@@ -1,226 +1,89 @@
 # SPEC — Sistem Capaian Prestasi Mahasiswa (Achievement System) Jadwal-In!
 
-**Versi:** 2.1.0 (Draft Ekspansi: Target Minimal 120 Capaian untuk 100% Completion)  
-**Status:** ON HOLD & UNDER IMPROVEMENT (Menunggu perluasan katalog)  
-**Role:** The Architect (Principal Software Architect & Technical Product Lead)  
-**Prinsip Desain:** Student Notebook & School Utility Aesthetic, Ponytail YAGNI, Ramah Non-Gamer, Deterministic Engine.
-
-> [!IMPORTANT]
-> **Catatan Pengarah Desain & Roadmap**:
-> Sesuai arahan, implementasi fitur ini ditahan sementara untuk ditingkatkan terlebih dahulu. Rencana saat rilis nanti **tidak hanya menyediakan 31 capaian**, melainkan **minimal 120 capaian (achievements)** yang terdistribusi ke seluruh aspek gameplay agar pemain dapat mengejar progres **100% gameplay completion**. Katalog 31 capaian di bawah ini berfungsi sebagai draft dasar fondasi pilar A–D yang akan diekspansi lebih lanjut.
+**Versi:** 3.1.0 (Master Catalog 158 Capaian Mahasiswa — 138 Diskrit + 20 Bertingkat)  
+**Status:** READY FOR ENGINE IMPLEMENTATION  
+**Role:** The Architect (Principal Software Architect & Technical Product Lead) & The Writer (Chief Wordsmith)  
+**Prinsip Desain:** Student Notebook & School Utility Aesthetic, Ponytail YAGNI, Ramah Non-Gamer, Deterministic Engine.  
+**Basis Data Master:**  
+- Spreadsheet Resmi: [`docs/ACHIEVEMENT_120_JADWALIN.xlsx`](file:///d:/JadwalIn/docs/ACHIEVEMENT_120_JADWALIN.xlsx) *(158 Baris Tabel Lengkap)*  
+- Salinan Downloads: [`C:/Users/itspallyourfren/Downloads/ACHIEVEMENT_120_JADWALIN.xlsx`](file:///C:/Users/itspallyourfren/Downloads/ACHIEVEMENT_120_JADWALIN.xlsx)  
+- Structured JSON Data: [`docs/achievements_120.json`](file:///d:/JadwalIn/docs/achievements_120.json)
 
 ---
 
 ## 1. Executive Summary & Objective
 
 Fitur **Sistem Capaian Prestasi Mahasiswa (Achievement System)** dirancang untuk memperkuat dampak intervensi psikologis game *Jadwal-In!* dalam mengatasi prokrastinasi akademik. Melalui pemberian umpan balik positif (*positive reinforcement*), sistem ini memotivasi mahasiswa dan khalayak umum (usia 17–25 tahun, mayoritas non-gamer) untuk:
-1. Mempraktikkan variasi teknik manajemen waktu dan strategi kognitif (Pomodoro, Task Chunking, Feynman, Active Recall, Timeboxing).
-2. Menghindari kebiasaan Sistem Kebut Semalam (SKS) dan menyeimbangkan vitalitas (Energi, Joy, Stres).
-3. Mengapresiasi keunggulan akademik nyata dengan memisahkan predikat **Tier S (Lulusan Terbaik)** dengan **IPK 4.00 Sempurna**.
-4. Mengarungi kedalaman seluruh 12 karakter mahasiswa (6 Reguler, 6 Expert, dan ke-12 alumni kampus).
-5. Menguasai momen-momen kritis dan keunikan mekanik studi tingkat mahir (Penyintas *Code Blue* Mahika, Pengadilan *Tarot The Court* Rendra, Debugging *Sudoku 6x6* Rasheed, Sintesis Laboratorium Pia).
+1. Mempraktikkan variasi teknik manajemen waktu dan strategi kognitif (39 Teknik Klasik + 20 Teknik Kontemporer V2 `TEK_39` s.d. `TEK_58`).
+2. Mengenali dan mengatasi 5 Kesesatan Logika (*Logical Fallacy* `FAL_01` s.d. `FAL_05`: Ad Hominem, Straw Man, Survivorship Bias, Appeal to Authority, False Dilemma).
+3. Menguasai pilihan interaktif pop-up (*Practice Test*, *Judgment of Learning*, *If-Then Plan*) dan pencairan efek tertunda (*Sleep Consolidation* di pagi hari).
+4. Menghindari kebiasaan Sistem Kebut Semalam (SKS) dan menyeimbangkan vitalitas (Energi, Joy, Stres).
+5. Mengapresiasi keunggulan akademik nyata dengan memisahkan predikat **Tier S (Lulusan Terbaik)** dengan **IPK 4.00 Sempurna**.
+6. Mengarungi kedalaman seluruh 12 karakter mahasiswa (6 Reguler, 6 Expert, dan ke-12 alumni kampus).
+7. Menguasai momen-momen kritis dan keunikan mekanik studi tingkat mahir (Penyintas *Code Blue* Mahika, Pengadilan *Tarot The Court* Rendra, Debugging *Sudoku 4x4* Rasheed, Sintesis Laboratorium Pia).
+8. Menyediakan 20 capaian progres berkelanjutan (*continuous*) dengan kurva rasional berbasis waktu nyata dan jam terbang akademik.
 
 ---
 
-## 2. Success Metrics & Acceptance Criteria
+## 2. Struktur Taksonomi 158 Capaian Mahasiswa
 
-1. **Non-Gamer Friendly Copywriting**: Tidak ada istilah teknis gamer seperti "Achievement Unlocked", "Trophy Hunter", atau simbol kode internal (`ACH_01`). Semua disebut dengan istilah kehidupan kampus: *"Piagam Capaian Mahasiswa"*, *"Catatan Prestasi"*, *"Buku Rekor Mahasiswa"*.
-2. **Deterministic & Isolated Engine Logic**: Seluruh evaluasi syarat capaian dihitung oleh fungsi murni di `src/engine/achievement.ts` tanpa side-effect, didukung pengujian Vitest unit test 100% lulus.
-3. **Dual Trigger Mechanism**:
-   - **Runtime Triggers**: Capaian yang tercapai langsung saat aksi tertentu dieksekusi di tengah semester (misal: masuk kondisi *The Zone*, selamat dari *Code Blue*, memecahkan *Sudoku*, atau variasi teknik belajar). Menampilkan *toast notification* non-intrusif dengan audio cue `soundManager.playCue('achievement')`.
-   - **Run-End Triggers**: Capaian yang dievaluasi saat semester berakhir di KHS (misal: Lulusan Tier S, IPK 4.00 Bulat, 0 bolos presensi, seluruh matkul tuntas minimal B+, 6 Reguler, 6 Expert, 12 Karakter Lengkap).
-4. **Persistent & Backward-Compatible Storage**: Tersimpan pada `archive.unlockedAchievements` di `useGameStore` (Zustand persist key `jadwalin-run`). Sistem secara otomatis melakukan rekonsiliasi (*retroactive unlock*) membaca `completedRuns` untuk capaian yang sudah sah diraih oleh pemain lama.
-5. **Zero Web Dashboard UI**: Tampilan antarmuka mengikuti gaya *Student Notebook* & *Flat Paper Sheet* solid (`#FAF6EE`, `#F5EFE6`, `#3D2614`, `#D4C3A3`), tanpa glassmorphism/blur, tanpa neon glow, dan fit dalam panggung kanonik 16:9 (1920×1080) yang diskalakan ke layar laptop (~0.667x).
-6. **Zero New External Dependencies**: Menggunakan tumpukan yang sudah ada (`lucide-react`, `framer-motion`, `zustand`, `uisfx`/`soundManager`).
+Katalog master memuat **158 Capaian**, yang terbagi secara presisi menjadi **138 Capaian Diskrit (Milestone)** dan **20 Capaian Bertingkat (Continuous Progression)**:
 
----
-
-## 3. Desain Taksonomi & Master Katalog 31 Capaian Mahasiswa
-
-Total **31 Capaian Mahasiswa** dikelompokkan ke dalam 4 pilar intervensi:
-
-### Pilar A: Regulasi Diri & Variasi Teknik Belajar (Self-Regulation & Study Mastery)
-1. **`ACH_01` — Langkah Pertama Terencana**  
-   *Kategori:* Regulasi Diri | *Tier:* Perunggu  
-   *Deskripsi:* Menyelesaikan dan mengumpulkan tugas kuliah pertama di semester aktif.  
-   *Petunjuk:* Ambil satu tugas dari laci dan tuntaskan progresnya sampai 100%.
-2. **`ACH_02` — Ritme Fokus Pomodoro**  
-   *Kategori:* Regulasi Diri | *Tier:* Perak  
-   *Deskripsi:* Menggunakan kartu teknik Pomodoro minimal 5 kali dalam satu semester.  
-   *Petunjuk:* Biasakan belajar dengan interval fokus teratur dan jeda singkat.
-3. **`ACH_03` — Pemecah Beban (Task Chunking)**  
-   *Kategori:* Regulasi Diri | *Tier:* Perak  
-   *Deskripsi:* Memainkan kartu teknik Task Chunking minimal 3 kali untuk memecah tugas skala besar.  
-   *Petunjuk:* Urai tugas raksasa menjadi potongan-potongan kecil yang mudah dikerjakan.
-4. **`ACH_04` — Prinsip Pemahaman Feynman**  
-   *Kategori:* Regulasi Diri | *Tier:* Perak  
-   *Deskripsi:* Memainkan kartu teknik Feynman minimal 3 kali untuk memperdalam pemahaman materi.  
-   *Petunjuk:* Jelaskan materi perkuliahan dengan bahasa sederhana seolah mengajarkannya pada orang lain.
-5. **`ACH_05` — Uji Mandiri Active Recall**  
-   *Kategori:* Regulasi Diri | *Tier:* Perak  
-   *Deskripsi:* Memainkan kartu teknik Active Recall minimal 3 kali untuk menguji daya ingat aktif.  
-   *Petunjuk:* Uji ingatanmu secara berkala tanpa langsung menyontek buku teks.
-6. **`ACH_06` — Kendali Waktu Timeboxing**  
-   *Kategori:* Regulasi Diri | *Tier:* Perak  
-   *Deskripsi:* Memainkan kartu teknik Timeboxing minimal 3 kali untuk mengunci jadwal belajar.  
-   *Petunjuk:* Beri batas waktu yang tegas untuk setiap sesi pengerjaan tugas.
-7. **`ACH_07` — Bebas Sistem Kebut Semalam**  
-   *Kategori:* Regulasi Diri | *Tier:* Emas  
-   *Deskripsi:* Menyelesaikan tugas skala Besar atau Tugas Akhir sebelum Cycle 14 tanpa membiarkan progres tertunda.  
-   *Petunjuk:* Cicil tugas besar sejak awal semester, jangan menumpuk di hari-hari terakhir.
-8. **`ACH_08` — Keseimbangan Hidup Kampus**  
-   *Kategori:* Regulasi Diri | *Tier:* Emas  
-   *Deskripsi:* Menuntaskan satu semester penuh tanpa pernah mengalami Burnout Total (Stres ≥ 10) atau Apatis (Joy = 0).  
-   *Petunjuk:* Jaga suasana hati dan tingkat ketegangan pikiran tetap dalam rentang sehat.
-9. **`ACH_09` — Master Regulasi Diri (MAPS-15)**  
-   *Kategori:* Regulasi Diri | *Tier:* Paripurna  
-   *Deskripsi:* Meraih evaluasi regulasi diri kategori 'Tinggi / Mandiri' pada lembar evaluasi akhir MAPS-15.  
-   *Petunjuk:* Tunjukkan keseimbangan antara penetapan target, pengelolaan waktu, dan pencarian bantuan.
+| No | Pilar Kategori Utama | Tipe Capaian | Kuota | Rentang ID | Deskripsi Fokus & Integrasi Fitur Baru |
+|---|---|---|---|---|---|
+| 1 | **Regulasi Diri & Strategi Belajar** | Milestone (Diskrit) | **36** | `ACH_001` – `ACH_020`<br>`ACH_129` – `ACH_134`<br>`ACH_140` – `ACH_141`<br>`ACH_143` – `ACH_153`<br>`ACH_156` – `ACH_157` | 39 teknik klasik + teknik V2 (If-Then Plan, Judgment of Learning, Practice Test, Cornell, Freewriting, Spaced Echo, Deliberate Practice), LTM slot, dan kapasitas tangan 5 kartu. |
+| 2 | **Kesehatan Mental & Dinamika Kampus** | Milestone (Diskrit) | **34** | `ACH_021` – `ACH_040`<br>`ACH_121` – `ACH_127`<br>`ACH_135` – `ACH_139`<br>`ACH_147`, `ACH_154` | Manajemen stres, The Zone, 8 ragam istirahat, penakluk 5 Kesesatan Logika (Ad Hominem, Straw Man, Survivorship Bias, Appeal to Authority, False Dilemma), Sleep Consolidation, NSDR, Nature Break, Self-Compassion. |
+| 3 | **Prestasi Akademik & Transkrip Nilai** | Milestone (Diskrit) | **22** | `ACH_041` – `ACH_060`<br>`ACH_142`, `ACH_158` | IPK 4.00, Tier S kelulusan, 0 absensi, pemahaman 120 cap, ketuntasan 100% tugas, panen 400 pemahaman, Office Hours, dan Wisudawan Nalar Murni. |
+| 4 | **Eksplorasi 12 Karakter & Mekanik Unik** | Milestone (Diskrit) | **24** | `ACH_061` – `ACH_084` | 12 kelulusan mahasiswa (6 reguler + 6 expert) dan 12 feat mekanik unik (Raden Social, Fabian Joki, Divan Reflektif, Bhumi Konversi Stres, Mahika Revival, Rendra Carpe Diem, Rasheed Sudoku 4x4, Pia 5 Reaksi, Nindya). |
+| 5 | **Koleksi, Arsip & Momen Unik Kampus** | Milestone (Diskrit) | **22** | `ACH_085` – `ACH_100`<br>`ACH_128`, `ACH_155` | 10 Ending, 58 kartu buku catatan lengkap, ensiklopedia 5 kesesatan logika, 8 ragam istirahat, perpustakaan, tanpa reroll, dan Mahasiswa Legendaris Kampus. |
+| 6 | **Prestasi Bertingkat & Ketahanan Berkelanjutan** | Bertingkat (Continuous) | **20** | `ACH_101` – `ACH_120` | 5 seri continuous: Speedrun Umum, Speedrun Tier S, Jam Terbang, Streak Tier S, Streak Presensi. |
+| **TOTAL** | **6 Pilar Lengkap & Teruji** | **Komprehensif** | **158** | `ACH_001` – `ACH_158` | **Target 100% Gameplay Completionist.** |
 
 ---
 
-### Pilar B: Ketahanan Mental & Momen Kritis Kampus (Mental Health & Tactics)
-10. **`ACH_10` — Bangkit dari Krisis**  
-    *Kategori:* Ketahanan Mental | *Tier:* Perak  
-    *Deskripsi:* Berhasil menurunkan Stres dari level berbahaya (≥ 8) kembali ke zona tenang (≤ 3).  
-    *Petunjuk:* Ketika beban pikiran memuncak, prioritaskan rehat dan teknik relaksasi.
-11. **`ACH_11` — Zona Aliran Pikiran (The Zone)**  
-    *Kategori:* Ketahanan Mental | *Tier:* Perak  
-    *Deskripsi:* Mengaktifkan dan menikmati kondisi konsentrasi mendalam *The Zone* selama babak belajar.  
-    *Petunjuk:* Raih sinergi energi dan ketenangan batin yang optimal saat mengeksekusi kartu.
-12. **`ACH_12` — Rehat Penuh Kesadaran**  
-    *Kategori:* Ketahanan Mental | *Tier:* Perunggu  
-    *Deskripsi:* Memanfaatkan 4 variasi jenis istirahat yang berbeda dalam satu semester.  
-    *Petunjuk:* Tubuh dan pikiran butuh variasi pemulihan: dari tidur siang, jalan santai, hingga ngobrol.
-13. **`ACH_13` — Keberanian Aturan 85%**  
-    *Kategori:* Ketahanan Mental | *Tier:* Perak  
-    *Deskripsi:* Berhasil meluluskan Tugas Akhir menggunakan mekanisme Aturan 85% (Kumpul Nekat).  
-    *Petunjuk:* Kadang 'selesai lebih baik daripada sempurna' saat deadline telah di depan mata.
-14. **`ACH_14` — Tangguh Mengatasi Dilema**  
-    *Kategori:* Ketahanan Mental | *Tier:* Perunggu  
-    *Deskripsi:* Mengambil keputusan pada 3 Event Kampus tak terduga dan tetap mempertahankan semester stabil.  
-    *Petunjuk:* Hadapi dinamika sosial dan kejutan kehidupan kampus dengan kepala dingin.
-15. **`ACH_15` — Penyintas Darurat Medis (Code Blue)**  
-    *Kategori:* Ketahanan Mental | *Tier:* Emas  
-    *Deskripsi:* Mengalami fase darurat medis Code Blue bersama Mahika (CHR-08) dan berhasil selamat menggunakan protokol Revival.  
-    *Petunjuk:* Bangkitlah dari ambang kolaps fisik dengan protokol resusitasi tepat waktu.
-16. **`ACH_16` — Hakim Takdir Pengadilan (The Court)**  
-    *Kategori:* Ketahanan Mental | *Tier:* Emas  
-    *Deskripsi:* Menghadapi sidang kartu malam The Court bersama Rendra (CHR-09) dan berhasil memenangkan pertaruhan nasib.  
-    *Petunjuk:* Taklukkan varian kartu Tarot misterius di malam hari tanpa dijatuhi hukuman peradilan.
-17. **`ACH_17` — Master Perbaikan Debugging AI**  
-    *Kategori:* Ketahanan Mental | *Tier:* Emas  
-    *Deskripsi:* Menyelesaikan puzzle Sudoku 6x6 untuk membersihkan seluruh galat dan drift AI bersama Rasheed (CHR-10).  
-    *Petunjuk:* Pulihkan performa asisten kecerdasan buatanmu lewat pemecahan kode logika.
-18. **`ACH_18` — Alkemis Formula Laboratorium**  
-    *Kategori:* Ketahanan Mental | *Tier:* Emas  
-    *Deskripsi:* Berhasil melakukan sintesis ramuan kimia tingkat tinggi di laboratorium bersama Pia (CHR-12).  
-    *Petunjuk:* Racik reagen kimia dengan presisi demi menghasilkan formula penguat konsentrasi.
+## 3. Rasionale Desain 20 Capaian Bertingkat (Continuous)
+
+Pemain non-gamer dan mahasiswa memerlukan kurva progres bertingkat yang menantang namun tetap **berpijak pada akal sehat (rasional)**. Di Jadwal-In!, satu semester berlangsung selama **16 Cycle (Hari)** dengan **4 Babak per Hari (Pagi, Siang, Sore, Malam)**, sehingga terdapat total **64 Babak Aksi**.
+
+### A. Analisis Matematika Waktu Permainan (Speedrun Feasibility)
+- **15 Menit (900 detik)**: ~14.0 detik per babak. Tempo terarah dan nyaman bagi pemain yang sudah mengenal efek kartu.
+- **10 Menit (600 detik)**: ~9.3 detik per babak. Tempo gesit, kartu dimainkan cepat tanpa membaca ulang deskripsi.
+- **7 Menit (420 detik)**: ~6.5 detik per babak. Reflek terlatih, keputusan intuitif, transisi babak langsung dieksekusi.
+- **5 Menit (300 detik)**: ~4.6 detik per babak. Batas bawah kemampuan motorik dan kognitif manusia yang rasional pada stage UI berbasis animasi. Dengan durasi transisi UI ~1.5 detik, pemain memiliki ~3 detik per babak untuk memilih dan mengeksekusi kartu.
+- **Mengapa di bawah 3 menit atau 30 detik tidak masuk akal?**
+  Animasi transisi pergantian hari (16 kali) dan dialog KHS membutuhkan waktu statis minimal ~90–120 detik. Angka seperti "30 detik" tidak mungkin dicapai secara sah oleh manusia tanpa merusak atau meretas alur permainan. Oleh karena itu, ambang batas tercepat dipatok pada **5 menit**.
+
+### B. Matriks 5 Seri Capaian Bertingkat (5 Seri x 4 Tingkat = 20 Capaian)
+
+| Seri Kontinu | Perunggu (Biasa) | Perak (Langka) | Emas (Epik) | Paripurna (Paripurna) |
+|---|---|---|---|---|
+| **1. Efisiensi Waktu Kelulusan** | $\le$ 15 Menit (`ACH_101`) | $\le$ 10 Menit (`ACH_102`) | $\le$ 7 Menit (`ACH_103`) | $\le$ 5 Menit (`ACH_104`) |
+| **2. Cepat & Gemilang (Tier S)** | Tier S $\le$ 15 Menit (`ACH_105`) | Tier S $\le$ 10 Menit (`ACH_106`) | Tier S $\le$ 7 Menit (`ACH_107`) | Tier S $\le$ 5 Menit (`ACH_108`) |
+| **3. Jam Terbang Akademik** | 5 Semester Lulus (`ACH_109`) | 15 Semester Lulus (`ACH_110`) | 30 Semester Lulus (`ACH_111`) | 50 Semester Lulus (`ACH_112`) |
+| **4. Konsistensi Kelulusan Terbaik** | Streak 2 Tier S (`ACH_113`) | Streak 3 Tier S (`ACH_114`) | Streak 4 Tier S (`ACH_115`) | Streak 5 Tier S (`ACH_116`) |
+| **5. Presensi Teladan Berkelanjutan** | Streak 2 Sem. 0 Absen (`ACH_117`) | Streak 3 Sem. 0 Absen (`ACH_118`) | Streak 4 Sem. 0 Absen (`ACH_119`) | Streak 5 Sem. 0 Absen (`ACH_120`) |
 
 ---
 
-### Pilar C: Prestasi Akademik & Keunggulan Kuliah (Academic Excellence)
-19. **`ACH_19` — Presensi Paripurna (100% Hadir)**  
-    *Kategori:* Prestasi Akademik | *Tier:* Perak  
-    *Deskripsi:* Menghadiri seluruh sesi perkuliahan aktif tanpa pernah bolos sekalipun (0 absensi).  
-    *Petunjuk:* Jangan pernah lewatkan jadwal kelas tatap muka sepanjang 16 hari semester.
-20. **`ACH_20` — Pemahaman Menyeluruh**  
-    *Kategori:* Prestasi Akademik | *Tier:* Perak  
-    *Deskripsi:* Mencapai batas maksimal 120 Poin Pemahaman pada salah satu mata kuliah.  
-    *Petunjuk:* Dalami materi kuliah melampaui standar minimal ujian.
-21. **`ACH_21` — Transkrip Idaman (Serba B+)**  
-    *Kategori:* Prestasi Akademik | *Tier:* Emas  
-    *Deskripsi:* Meraih nilai akhir minimal B+ di seluruh mata kuliah semester tanpa ada nilai C, D, atau E.  
-    *Petunjuk:* Pertahankan kualitas pengumpulan tugas dan pemahaman konsep di semua kelas.
-22. **`ACH_22` — Lulusan Terbaik (Predikat Tier S)**  
-    *Kategori:* Prestasi Akademik | *Tier:* Emas  
-    *Deskripsi:* Menyelesaikan semester dengan meraih Gelar Kelulusan Tertinggi Tier S (Ending 1, 2, atau 3).  
-    *Petunjuk:* Buktikan kapasitas kepemimpinan dan dedikasi belajar tingkat tinggi di kampus.
-23. **`ACH_23` — Kesempurnaan Mutlak (IPK 4.00)**  
-    *Kategori:* Prestasi Akademik | *Tier:* Paripurna  
-    *Deskripsi:* Meraih Indeks Prestasi Kumulatif sempurna 4.00 bulat tanpa satupun nilai di bawah A.  
-    *Petunjuk:* Standar keunggulan tanpa celah: semua tugas dan ujian dituntaskan dengan predikat A mutlak.
-24. **`ACH_24` — Juara Bertahan Beban Berat**  
-    *Kategori:* Prestasi Akademik | *Tier:* Emas  
-    *Deskripsi:* Menyelesaikan seluruh tugas perkuliahan aktif (100% tugas terselesaikan) dalam satu semester.  
-    *Petunjuk:* Jangan biarkan satu pun berkas tugas tertinggal di laci tanpa dikumpulkan.
+## 4. Tiga Lapisan Pemicu Evaluasi (Trigger Architecture)
+
+Untuk memastikan performa engine tetap ringan dan bebas lag:
+
+1. **`Runtime (In-Game)` (76 Capaian)**:
+   - Dievaluasi langsung saat aksi dieksekusi di `useGameStore` (`applyTechnique`, `applyRest`, `completeTask`, `expertActionsHelper`, pilihan `TechniqueChoiceModal`, dan pembersihan *deck thinning*).
+   - Menampilkan notifikasi melayang (*Achievement Toast*) di **sudut kanan bawah panggung** (`bottom-8 right-8 z-[120]`) berdurasi 3.5 detik dengan audio SFX `soundManager.playSFX('levelup')`.
+2. **`Run-End (KHS)` (70 Capaian)**:
+   - Dievaluasi saat semester tuntas di `runResolution.ts` saat KHS diumumkan.
+   - Contoh: IPK 4.00, Tier S kelulusan, 0 bolos presensi, speedrun 15/10/7/5 menit, kelulusan per karakter, wisudawan nalar murni zero fallacy.
+3. **`Arsip Global` (12 Capaian)**:
+   - Dievaluasi terhadap riwayat akumulasi akun di `archive` (`useGameStore`).
+   - Contoh: Membuka 10 Ending, memainkan 58 teknik belajar, mengoleksi 5 fallacy, menyelesaikan 5/15/30/50 semester, meraih gelar mahasiswa legendaris.
 
 ---
 
-### Pilar D: Eksplorasi Karakter & Sejarah Kampus (Character Mastery & Archival)
-25. **`ACH_25` — Langkah Awal Sarjana**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Perunggu  
-    *Deskripsi:* Menuntaskan satu semester penuh hingga pengumuman KHS dengan karakter siapa pun.  
-    *Petunjuk:* Tempuh perjalanan 16 hari dari orientasi hingga babak sidang akhir.
-26. **`ACH_26` — Sahabat Enam Mahasiswa (Reguler)**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Emas  
-    *Deskripsi:* Menyelesaikan semester kelulusan dengan ke-6 karakter mahasiswa reguler (Raden, Nirmala, Celyn, Fabian, Divan, Sheva).  
-    *Petunjuk:* Rasakan perspektif dan tantangan belajar dari berbagai jurusan kampus.
-27. **`ACH_27` — Penakluk Jalur Mahir**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Perak  
-    *Deskripsi:* Berhasil menyelesaikan semester kelulusan dengan salah satu karakter tingkat Mahir/Expert.  
-    *Petunjuk:* Taklukkan keunikan mekanik studi khusus pada mahasiswa tingkat atas.
-28. **`ACH_28` — Kolektif Mahasiswa Tingkat Atas (Expert)**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Emas  
-    *Deskripsi:* Menyelesaikan semester kelulusan dengan ke-6 karakter tingkat Mahir/Expert (Bhumi, Mahika, Rendra, Rasheed, Nindya, Pia).  
-    *Petunjuk:* Buktikan ketangguhanmu menaklukkan seluruh spesialisasi akademik tingkat lanjut.
-29. **`ACH_29` — Alumni Paripurna Kampus (12 Karakter)**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Paripurna  
-    *Deskripsi:* Menuntaskan semester kelulusan dengan seluruh 12 mahasiswa Jadwal-In! tanpa terkecuali.  
-    *Petunjuk:* Raih pengakuan tertinggi sebagai saksi seluruh perjalanan mahasiswa kampus.
-30. **`ACH_30` — Penjelajah Koleksi Catatan**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Perak  
-    *Deskripsi:* Pernah mencoba memainkan minimal 25 variasi kartu teknik belajar yang berbeda.  
-    *Petunjuk:* Perluas wawasan teknik belajarmu di setiap sesi penyusunan catatan (drafting).
-31. **`ACH_31` — Sejarawan Kelulusan (10 Ending)**  
-    *Kategori:* Eksplorasi Kampus | *Tier:* Paripurna  
-    *Deskripsi:* Membuka seluruh 10 kartu variasi Ending di Ensiklopedia Capaian Mahasiswa.  
-    *Petunjuk:* Telusuri setiap kemungkinan akhir cerita: dari kelulusan gilang-gemilang hingga pelajaran hidup saat gagal.
+## 5. File Referensi Lengkap
 
----
-
-## 4. Alur Integrasi State & Trigger Mekanik
-
-### A. Runtime State Tracking di `ActiveRunState`
-Untuk mendukung evaluasi performan yang instan dan ringan:
-```ts
-// Field pendukung pada ActiveRunState
-techniqueUsageCount?: Record<TechniqueId, number> // Untuk variasi teknik Pomodoro, Feynman, Active Recall, Timeboxing, Chunking
-usedRestIds?: RestId[]                           // Untuk Rehat Penuh Kesadaran (4 jenis berbeda)
-peakStress?: number                              // Untuk Bangkit dari Krisis (>=8 ke <=3)
-completedEventCount?: number                     // Untuk Tangguh Mengatasi Dilema (3 event)
-survivedCodeBlue?: boolean                       // Untuk Mahika Code Blue via Revival
-wonTheCourt?: boolean                            // Untuk Rendra The Court
-solvedSudoku?: boolean                           // Untuk Rasheed Sudoku Debug
-synthesizedPotion?: boolean                      // Untuk Pia Chemistry
-```
-
-### B. Evaluasi Run-End pada `computeRunResolution`
-Saat KHS selesai dihitung:
-- Pisahkan evaluasi `tierRank === 'S'` (Gelar Lulusan Terbaik) dengan `finalGpa >= 4.00` (Kesempurnaan Mutlak).
-- Cek `absenceCount === 0` (Presensi Paripurna).
-- Cek seluruh grade dalam `courseGrades` adalah `'A' | 'A-' | 'B+'` (Transkrip Idaman).
-- Cek kelulusan 6 Reguler, 6 Expert, dan 12 Karakter dari gabungan `archive.completedRuns` + run saat ini.
-- Cek 10 Ending dari `archive.unlockedEndings`.
-
----
-
-## 5. Rencana Kerja Bertahap (Vertical Slices)
-
-1. **Slice 1: Kontrak Data & Glossary**  
-   - Update `02-naming-glossary.md` & `src/data/types.ts`.  
-   - Buat `src/data/achievementsData.ts` memuat data master 31 capaian lengkap.
-2. **Slice 2: Pure Engine Evaluator & TDD Vitest**  
-   - Buat `src/engine/achievement.ts` (`evaluateRuntimeAchievements`, `evaluateRunEndAchievements`, `reconcileRetroactiveAchievements`).  
-   - Buat `src/engine/achievement.test.ts` (100% pass unit tests mencakup seluruh 31 capaian).
-3. **Slice 3: Zustand Store Integration & Audio Cue**  
-   - Integrasikan `unlockedAchievements` ke `archive` pada `useGameStore.ts`.  
-   - Kaitkan ke `applyTechnique`, `applyRest`, `completeTask`, `expertActionsHelper.ts`, dan `runResolution.ts`.  
-   - Picu `soundManager.playCue('achievement')` saat capaian baru terbuka.
-4. **Slice 4: UI Komponen Flat Paper Sheet**  
-   - Buat `AchievementToast.tsx` (notifikasi mengambang atas panggung 16:9).  
-   - Buat `AchievementModal.tsx` (Buku piagam prestasi dengan tab filter kategori, progress bar, & status gembok petunjuk non-spoiler).  
-   - Pasang tombol akses di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
-5. **Slice 5: Verification & Quality Gate**  
-   - Jalankan `npx tsc --noEmit` & `npm test -- --run`.  
-   - Verifikasi scaling laptop (~0.667x) bebas clipping dan tabrakan layout.
+- Data tabel selengkapnya untuk seluruh 158 baris dengan formula logika dan petunjuk terkunci tersedia pada file Excel:  
+  **`d:\JadwalIn\docs\ACHIEVEMENT_120_JADWALIN.xlsx`** *(dan di folder Downloads)*
+- File data JSON terstruktur untuk diekstrak langsung ke TypeScript:  
+  **`d:\JadwalIn\docs\achievements_120.json`**

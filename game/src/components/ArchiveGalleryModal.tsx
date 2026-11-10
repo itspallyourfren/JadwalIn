@@ -8,16 +8,16 @@ import {
   Pin,
   Layers,
   Timer,
+  Clock,
   ScrollText,
   Eye,
   Sparkles,
 } from 'lucide-react';
 import { ModalBackdrop } from './ModalBackdrop';
-import { EndingGalleryModal } from './EndingGalleryModal';
 import { ArchiveRunDetailModal } from './ArchiveRunDetailModal';
 import { soundManager } from './AudioPlayer';
 import { ARCHIVE_PINNED_LIMIT, ARCHIVE_RECENT_LIMIT } from '../data/constants';
-import { calcRunActionTiming, pruneArchiveRuns } from '../engine/mapsReflection';
+import { calcRunActionTiming, formatRunDuration, pruneArchiveRuns } from '../engine/mapsReflection';
 import { useGameStore } from '../store/useGameStore';
 import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
@@ -60,7 +60,6 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
   const togglePinRun = useGameStore((s) => s.togglePinRun);
 
   const [confirmReset, setConfirmReset] = useState(false);
-  const [showEndingGallery, setShowEndingGallery] = useState(false);
   const [activeCategory, setActiveCategory] = useState<ArchiveCategoryTab>('ALL');
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
   const [pinNotice, setPinNotice] = useState<string | null>(null);
@@ -151,20 +150,6 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
           {/* Action Buttons & Category Tabs Top Bar */}
           <div className="flex items-center justify-between gap-3 my-3.5 flex-wrap shrink-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => {
-                  soundManager.playSfx('click');
-                  setShowEndingGallery(true);
-                }}
-                className="flat-sheen px-4 py-2.5 rounded-xl text-xs font-black tracking-wider bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] flex items-center gap-2 transition-colors cursor-pointer shadow-sm border border-[#8C6D53]"
-              >
-                <Trophy size={16} />
-                <span>GALERI 10 ENDING</span>
-              </button>
-
-              <div className="h-6 w-px bg-[#D4C3A3] mx-1" />
-
               {(
                 [
                   { id: 'ALL', label: `Semua Tersimpan (${completedRunsCount})` },
@@ -246,8 +231,9 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                 const charInfo = charMap[r.characterId];
                 const endingInfo = endingMap[r.endingId];
                 const tier = endingInfo ? TIER_BADGES[endingInfo.tierRank] : undefined;
-                const timing = calcRunActionTiming(r.actionHistory ?? []);
+                const timing = calcRunActionTiming(r.actionHistory ?? [], undefined, undefined, r.maps15);
                 const avgCardMs = r.avgCardDecisionMs ?? timing.avgCardDecisionMs;
+                const runDurationMs = r.runDurationMs ?? timing.runDurationMs;
                 const avgCardSec =
                   avgCardMs > 0
                     ? (avgCardMs / 1000).toFixed(1)
@@ -315,6 +301,15 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                         <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3]">
                           Tugas Selesai: <strong className="text-[#3D2614]">{r.completedTasksCount}</strong>
                         </span>
+
+                        {runDurationMs > 0 && (
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
+                            <Clock size={13} className="text-[#075985]" />
+                            <span>
+                              Durasi Run: <strong className="text-[#3D2614]">{formatRunDuration(runDurationMs)}</strong>
+                            </span>
+                          </span>
+                        )}
 
                         {avgCardSec && (
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
@@ -422,11 +417,6 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
           </div>
         </div>
       </ModalBackdrop>
-
-      <EndingGalleryModal
-        isOpen={showEndingGallery}
-        onClose={() => setShowEndingGallery(false)}
-      />
 
       <ArchiveRunDetailModal
         run={selectedRun}

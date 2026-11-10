@@ -497,8 +497,11 @@ export const generateTelemetryCode = (
 }
 
 export const calcRunActionTiming = (
-  actionHistory: ActionLogEntry[] = []
-): { avgCardDecisionMs: number; avgRestDecisionMs: number } => {
+  actionHistory: ActionLogEntry[] = [],
+  runStartedAt?: number,
+  nowMs?: number,
+  maps15?: Maps15Evaluation
+): { avgCardDecisionMs: number; avgRestDecisionMs: number; runDurationMs: number } => {
   const cardEntries = actionHistory.filter(
     (e) => e.type === 'CARD' && typeof e.decisionTimeMs === 'number' && e.decisionTimeMs > 0
   )
@@ -516,7 +519,45 @@ export const calcRunActionTiming = (
       ? Math.round(restEntries.reduce((sum, e) => sum + (e.decisionTimeMs ?? 0), 0) / restEntries.length)
       : 0
 
-  return { avgCardDecisionMs, avgRestDecisionMs }
+  const timedEntries = actionHistory.filter(
+    (e) => e.type !== 'NIGHT' && typeof e.decisionTimeMs === 'number' && e.decisionTimeMs > 0
+  )
+  let sumDecisionMs = timedEntries.reduce(
+    (sum, e) => sum + Math.min(300_000, e.decisionTimeMs ?? 0),
+    0
+  )
+
+  if (sumDecisionMs === 0 && maps15) {
+    const totalActions =
+      (maps15.actionCounts?.card ?? 0) +
+      (maps15.actionCounts?.rest ?? 0) +
+      (maps15.actionCounts?.lecture ?? 0)
+    sumDecisionMs = Math.round((maps15.latency?.avgDecisionSeconds ?? 0) * 1000 * totalActions)
+  }
+
+  let runDurationMs = sumDecisionMs
+  if (typeof runStartedAt === 'number' && runStartedAt > 0 && typeof nowMs === 'number' && nowMs > runStartedAt) {
+    const wallClockMs = nowMs - runStartedAt
+    if (wallClockMs >= sumDecisionMs && wallClockMs <= sumDecisionMs + 15 * 60 * 1000) {
+      runDurationMs = wallClockMs
+    }
+  }
+
+  return { avgCardDecisionMs, avgRestDecisionMs, runDurationMs }
+}
+
+export const formatRunDuration = (durationMs?: number): string => {
+  if (!durationMs || durationMs <= 0) return '-'
+  const totalSec = Math.max(1, Math.round(durationMs / 1000))
+  if (totalSec < 60) return `${totalSec} dtk`
+  if (totalSec < 3600) {
+    const mins = Math.floor(totalSec / 60)
+    const secs = totalSec % 60
+    return secs > 0 ? `${mins} mnt ${secs} dtk` : `${mins} mnt`
+  }
+  const hrs = Math.floor(totalSec / 3600)
+  const mins = Math.floor((totalSec % 3600) / 60)
+  return mins > 0 ? `${hrs} jam ${mins} mnt` : `${hrs} jam`
 }
 
 export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {

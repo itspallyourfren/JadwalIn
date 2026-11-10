@@ -39,6 +39,34 @@ export type EventId = `EVT_${string}`
 export type EndingId = `END_${string}`
 export type CourseName = string
 
+export type AchievementId = `ACH_${string}`
+export type AchievementTier = 'Perunggu' | 'Perak' | 'Emas' | 'Paripurna'
+export type AchievementCategory =
+  | 'Regulasi Diri & Strategi Belajar'
+  | 'Kesehatan Mental & Dinamika Kampus'
+  | 'Prestasi Akademik & Transkrip Nilai'
+  | 'Eksplorasi 12 Karakter & Mekanik Unik'
+  | 'Koleksi, Arsip & Momen Unik Kampus'
+  | 'Prestasi Bertingkat & Ketahanan Berkelanjutan'
+export type AchievementType = 'Milestone (Diskrit)' | 'Bertingkat (Continuous)'
+export type AchievementTrigger = 'Runtime (In-Game)' | 'Run-End (KHS)' | 'Arsip Global'
+
+export interface AchievementData {
+  no: number
+  id: AchievementId
+  name: string
+  category: AchievementCategory
+  sub_category: string
+  type: AchievementType
+  series: string
+  tier: AchievementTier
+  rarity: string
+  desc: string
+  hint: string
+  logic: string
+  trigger: AchievementTrigger
+}
+
 export type GameState =
   | 'STATE_MAIN_MENU' | 'STATE_CHAR_SELECT' | 'STATE_SEMESTER_INIT' | 'STATE_CYCLE_START'
   | 'STATE_PHASE_DRAW' | 'STATE_HAND_REROLL' | 'STATE_ACTION_SELECT' | 'STATE_ACTION_RESOLVE'
@@ -212,6 +240,7 @@ export type ActiveRunState = {
   fabianRestsThisCycle?: number
   fabianJokiUsed?: boolean
   decisionStartedAt?: number
+  runStartedAt?: number
   activeStoryId?: string | null
   trainingSession?: TrainingSessionState | null
 
@@ -284,6 +313,45 @@ export type ActiveRunState = {
   studyActionsToday?: number
   recentOfficeHoursCycle?: number | null
   activeTechniqueChoice?: TechniqueChoiceState | null
+
+  // --- Achievement Tracking State ---
+  techniqueUsageCount?: Record<TechniqueId, number>
+  morningFrogPlayedCount?: Record<TechniqueId, number>
+  restUsageCount?: Record<RestId, number>
+  peakStress?: number
+  consecutivePhaseTechniques?: [TechniqueId, TechniqueId] | null
+  consecutiveStudyStreakWithoutRest?: number
+  consecutiveJoy10Streak?: number
+  eventsResolvedCount?: number
+  consecutiveZeroStressEvents?: number
+  runDurationMs?: number
+  thinnedFallacyCount?: number
+  thinnedUniqueFallacies?: TechniqueId[]
+  ifThenPlanFulfilledCount?: number
+  failedIfThenCount?: number
+  judgmentOfLearningAccurateCount?: number
+  practiceTestHardSuccess?: boolean
+  sleepConsolidationPayoutReceived?: number
+  freewritingBrokeTaskFreeze?: boolean
+  selfCompassionUsedAfterStall?: boolean
+  spacedEchoPlayedAcrossChapters?: boolean
+  incubationEurekaTriggered?: boolean
+  deliberatePracticeRaisedLowestCourse?: boolean
+  hasPlayedBrainFitnessTrio?: boolean
+  radenSocialRestCount?: number
+  radenNightStudyCount?: number
+  fabianSideHustleJokiSuccess?: boolean
+  divanEducativeRestCount?: number
+  bhumiStressConvertedToZero?: boolean
+  rendraDrewCarpeDiem?: boolean
+  rasheedSolvedSudoku4x4WithoutHint?: boolean
+  piaUniqueReactionsSynthesized?: number
+  courseHadUnder30InMid?: boolean
+  lastTechniquePlayedId?: TechniqueId
+  fallaciesInflowCount?: number
+  survivedStress9Streak?: number
+  absenceInFirstHalf?: number
+  nindyaAllLockedDone?: boolean
 }
 
 export type Maps15DimensionKey = 'initiation' | 'timeManagement' | 'focusPersistence'
@@ -396,6 +464,7 @@ export type RunSummary = {
   finalDeck?: TechniqueId[]
   avgCardDecisionMs?: number
   avgRestDecisionMs?: number
+  runDurationMs?: number
   courseGrades?: Record<CourseName, Grade>
   courseUnderstanding?: Record<CourseName, number>
   activeTasks?: TaskRunState[]
@@ -411,7 +480,17 @@ export type GameStoreState = {
   archive: {
     unlockedEndings: EndingId[]
     completedRuns: RunSummary[]
+    unlockedAchievements?: AchievementId[]
+    achievementUnlockDates?: Record<AchievementId, string>
+    lifetimeTechniquesUsed?: TechniqueId[]
+    lifetimeUniqueRestsUsed?: RestId[]
+    lifetimeUniqueFallaciesExperienced?: TechniqueId[]
+    consecutiveTierSStreak?: number
+    consecutiveZeroAbsenceStreak?: number
+    hasEarnedLegendaryStatus?: boolean
   }
+  activeAchievementToast?: AchievementData | null
+  dismissAchievementToast?: () => void
   trainingArchive: Record<string, TrainingRunBackup>
   groupCharacterLocks?: Record<string, CharacterId>
   activeTrainingSession: TrainingSessionState | null

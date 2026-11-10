@@ -3,7 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Zap, Sparkles, BookOpen, User, ArrowUpRight, Filter,
-  ShieldAlert, Maximize2, AlertTriangle, Search, X,
+  ShieldAlert, Maximize2, AlertTriangle, X,
   ChevronLeft, ChevronRight, Clock, Heart, Layers,
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
@@ -35,39 +35,31 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
 
   const [kindFilter, setKindFilter] = useState<TechniqueKindFilter>('ALL');
   const [tierFilter, setTierFilter] = useState<CardTier | 'ALL'>('ALL');
-  const [searchQuery, setSearchQuery] = useState('');
   const [inspectedCardId, setInspectedCardId] = useState<TechniqueId | null>(null);
 
   const isFictionalCard = (id: TechniqueId): boolean => {
     return EXCLUSIVE_TECHNIQUE_IDS.includes(id);
   };
 
-  const matchesSearchAndTier = (card: TechniqueData): boolean => {
+  const matchesTier = (card: TechniqueData): boolean => {
     if (tierFilter !== 'ALL') {
       if (isFallacyCard(card.id)) return false;
       if (getCardTier(card.rarity) !== tierFilter) return false;
     }
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      card.name.toLowerCase().includes(q) ||
-      card.description.toLowerCase().includes(q) ||
-      (card.specialEffect && card.specialEffect.toLowerCase().includes(q)) ||
-      card.timeRequirement.toLowerCase().includes(q)
-    );
+    return true;
   };
 
   const realWorldCards = useMemo(
-    () => allTeknik.filter((t) => !isFictionalCard(t.id) && matchesSearchAndTier(t)),
-    [allTeknik, tierFilter, searchQuery]
+    () => allTeknik.filter((t) => !isFictionalCard(t.id) && matchesTier(t)),
+    [allTeknik, tierFilter]
   );
   const fictionalCards = useMemo(
-    () => allTeknik.filter((t) => isFictionalCard(t.id) && matchesSearchAndTier(t)),
-    [allTeknik, tierFilter, searchQuery]
+    () => allTeknik.filter((t) => isFictionalCard(t.id) && matchesTier(t)),
+    [allTeknik, tierFilter]
   );
   const fallacyCards = useMemo(
-    () => FALLACY_CARDS.filter((t) => matchesSearchAndTier(t)),
-    [tierFilter, searchQuery]
+    () => FALLACY_CARDS.filter((t) => matchesTier(t)),
+    [tierFilter]
   );
 
   // Flat list of currently visible cards for Prev/Next navigation inside the Spotlight Inspector
@@ -255,52 +247,28 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
           })}
         </div>
 
-        {/* Right Controls: Tier Pills + Search Box */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-          {/* Tier Filter Pills */}
-          {kindFilter !== 'FALLACY' && (
-            <div className="flex items-center gap-1 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl p-1 overflow-x-auto no-scrollbar">
-              {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((tier) => (
-                <button
-                  key={tier}
-                  type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    setTierFilter(tier);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase transition-colors cursor-pointer shrink-0 ${
-                    tierFilter === tier
-                      ? 'bg-[#5C3D24] text-[#FAF6EE]'
-                      : 'text-[#7A583A] hover:bg-[#EADBCE] hover:text-[#3D2614]'
-                  }`}
-                >
-                  {tier === 'ALL' ? 'Semua Tingkat' : tier}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Quick Search Input */}
-          <div className="relative flex items-center flex-1 sm:w-56">
-            <Search size={15} className="absolute left-3 text-[#7A583A] pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari kartu atau waktu..."
-              className="w-full pl-9 pr-7 py-1.5 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] focus:border-[#3D2614] text-sm font-bold text-[#3D2614] placeholder:text-[#A38262] outline-none"
-            />
-            {searchQuery && (
+        {/* Right Controls: Tier Filter Pills (Spacious, No Search Crowding) */}
+        {kindFilter !== 'FALLACY' && (
+          <div className="flex items-center gap-1 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl p-1 overflow-x-auto no-scrollbar shrink-0">
+            {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((tier) => (
               <button
+                key={tier}
                 type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 text-xs font-black text-[#7A583A] hover:text-[#3D2614] cursor-pointer"
+                onClick={() => {
+                  soundManager.playSfx('click');
+                  setTierFilter(tier);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase transition-colors cursor-pointer shrink-0 ${
+                  tierFilter === tier
+                    ? 'bg-[#5C3D24] text-[#FAF6EE]'
+                    : 'text-[#7A583A] hover:bg-[#EADBCE] hover:text-[#3D2614]'
+                }`}
               >
-                ✕
+                {tier === 'ALL' ? 'Semua Tingkat' : tier}
               </button>
-            )}
+            ))}
           </div>
-        </div>
+        )}
       </div>
 
       {/* =================================================================== */}

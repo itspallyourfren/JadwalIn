@@ -4,6 +4,7 @@ import type { ActiveRunState, RunSummary, TaskRunState } from '../data/types'
 import {
   calcRunActionTiming,
   evaluateMaps15,
+  formatRunDuration,
   generateTelemetryCode,
   pruneArchiveRuns,
   toggleArchivePin,
@@ -526,7 +527,7 @@ describe('evaluateMaps15 & Telemetry', () => {
     expect(evalData.focusPersistence.secondaryFact).toContain('1 dilema kampus')
   })
 
-  it('calculates separate average card and rest decision times via calcRunActionTiming', () => {
+  it('calculates separate average card and rest decision times and total runDurationMs via calcRunActionTiming', () => {
     const timing = calcRunActionTiming([
       { id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', title: 'C1', description: '', decisionTimeMs: 3000 },
       { id: '2', cycle: 1, phase: 'Siang', type: 'CARD', title: 'C2', description: '', decisionTimeMs: 5000 },
@@ -535,6 +536,20 @@ describe('evaluateMaps15 & Telemetry', () => {
     ])
     expect(timing.avgCardDecisionMs).toBe(4000)
     expect(timing.avgRestDecisionMs).toBe(2000)
+    expect(timing.runDurationMs).toBe(10000)
+
+    // Wall-clock continuous session duration takes precedence when within active session window
+    const sessionTiming = calcRunActionTiming(
+      [{ id: '1', cycle: 1, phase: 'Pagi', type: 'CARD', title: 'C1', description: '', decisionTimeMs: 4000 }],
+      100000,
+      125000
+    )
+    expect(sessionTiming.runDurationMs).toBe(25000)
+
+    // Formats duration in human-readable Indonesian
+    expect(formatRunDuration(45000)).toBe('45 dtk')
+    expect(formatRunDuration(384000)).toBe('6 mnt 24 dtk')
+    expect(formatRunDuration(3900000)).toBe('1 jam 5 mnt')
   })
 
   it('prunes archive runs keeping 1 Best Run, up to 5 Pinned Runs, and 15 Recent Log Runs with full data', () => {

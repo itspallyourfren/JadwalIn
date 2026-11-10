@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import {
   Layers, X, Zap, Sparkles, BookOpen, Coffee, Landmark, ArrowUpRight, User,
-  ChevronLeft, ChevronRight, Maximize2, Bookmark, Paperclip,
+  ChevronLeft, ChevronRight, Maximize2, Bookmark, Paperclip, Trophy, Award,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ModalBackdrop } from './ModalBackdrop';
@@ -10,6 +10,8 @@ import { RealWorldDetailModal } from './RealWorldDetailModal';
 import { RestCatalogView } from './RestCatalogView';
 import { CampusEventCatalogView } from './CampusEventCatalogView';
 import { TechniqueCatalogView } from './TechniqueCatalogView';
+import { EndingCatalogView } from './EndingCatalogView';
+import { AchievementGalleryView } from './AchievementGalleryView';
 import { getCardAsset } from '../data/assetMap';
 import { FALLACY_REAL_WORLD_ENTRIES, getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
@@ -19,6 +21,7 @@ import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
 import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory, CampusEventData, RestData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
+import { useGameStore } from '../store/useGameStore';
 
 export type TabType =
   | 'ALL'
@@ -29,7 +32,9 @@ export type TabType =
   | 'CATALOG'
   | 'REST_CATALOG'
   | 'EVENT_CATALOG'
-  | 'REAL_WORLD';
+  | 'REAL_WORLD'
+  | 'ENDING_CATALOG'
+  | 'ACHIEVEMENT_CATALOG';
 
 interface DeckViewerModalProps {
   isOpen: boolean;
@@ -60,6 +65,12 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const [selectedRealWorldCardId, setSelectedRealWorldCardId] = useState<TechniqueId | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
   const [fullCardViewId, setFullCardViewId] = useState<TechniqueId | null>(null);
+
+  const archive = useGameStore((s) => s.archive);
+  const unlockedEndingsCount = (archive?.completedRuns ?? []).length > 0
+    ? new Set((archive?.completedRuns ?? []).map((r) => r.endingId)).size
+    : 0;
+  const unlockedAchievementsCount = archive?.unlockedAchievements?.length ?? 0;
 
   React.useEffect(() => {
     if (isOpen) {
@@ -147,6 +158,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
         return 'STUDI LITERATUR & SAINS PSIKOLOGI';
       case 'CATALOG':
         return 'ARSIP LENGKAP KARTU TEKNIK';
+      case 'ENDING_CATALOG':
+        return 'ENSIKLOPEDIA 10 ENDING MAHASISWA';
+      case 'ACHIEVEMENT_CATALOG':
+        return 'PIAGAM PRESTASI & PENGHARGAAN MAHASISWA';
       default:
         return 'DEK BELAJAR AKTIF PEMAIN';
     }
@@ -162,6 +177,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
         return 'Ensiklopedia Teknik Belajar';
       case 'CATALOG':
         return 'Galeri Kartu';
+      case 'ENDING_CATALOG':
+        return `Galeri 10 Ending Semester (${unlockedEndingsCount}/10 Terbuka)`;
+      case 'ACHIEVEMENT_CATALOG':
+        return `Piagam Prestasi Mahasiswa (${unlockedAchievementsCount}/158 Terbuka)`;
       default:
         return `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`;
     }
@@ -239,6 +258,30 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           },
         ]
       : []),
+    {
+      id: 'ENDING_CATALOG' as TabType,
+      title: 'Galeri 10 Ending',
+      subtitle: 'Kilas Balik Semester',
+      count: `${unlockedEndingsCount}/10`,
+      isActive: activeTab === 'ENDING_CATALOG',
+      bg: 'bg-[#C2410C]',
+      hoverBg: 'hover:bg-[#9A3412]',
+      border: 'border-[#9A3412]',
+      badgeBg: 'bg-[#9A3412]',
+      icon: Trophy,
+    },
+    {
+      id: 'ACHIEVEMENT_CATALOG' as TabType,
+      title: 'Piagam Prestasi',
+      subtitle: 'Capaian & Rekor Kampus',
+      count: `${unlockedAchievementsCount}/158`,
+      isActive: activeTab === 'ACHIEVEMENT_CATALOG',
+      bg: 'bg-[#4338CA]',
+      hoverBg: 'hover:bg-[#3730A3]',
+      border: 'border-[#3730A3]',
+      badgeBg: 'bg-[#3730A3]',
+      icon: Award,
+    },
   ];
 
   return (
@@ -268,7 +311,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           {/* Colorful Physical Bookmark Strips (Siluet Pita Pembatas Panah Chevron Fisik dengan Jahitan & Keling Kuningan) */}
           {bookmarkItems.map((bm) => {
             const IconComp = bm.icon;
-            const expandedWidth = 284;
+            const expandedWidth = 296;
             const collapsedWidth = bm.isActive ? 104 : 96;
 
             return (
@@ -355,7 +398,21 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           {/* Header (Clean without Sekat Button) */}
           <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-4 shrink-0">
             <div className="flex items-center gap-3">
-              <Layers size={26} className="text-[#5C3D28]" />
+              {activeTab === 'ENDING_CATALOG' ? (
+                <Trophy size={26} className="text-[#C2410C]" />
+              ) : activeTab === 'ACHIEVEMENT_CATALOG' ? (
+                <Award size={26} className="text-[#4338CA]" />
+              ) : activeTab === 'REST_CATALOG' ? (
+                <Coffee size={26} className="text-[#B45309]" />
+              ) : activeTab === 'EVENT_CATALOG' ? (
+                <Landmark size={26} className="text-[#6B21A8]" />
+              ) : activeTab === 'REAL_WORLD' ? (
+                <BookOpen size={26} className="text-[#1D4ED8]" />
+              ) : activeTab === 'CATALOG' ? (
+                <Sparkles size={26} className="text-[#2D6A4F]" />
+              ) : (
+                <Layers size={26} className="text-[#5C3D28]" />
+              )}
               <div>
                 <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase">
                   {getHeaderCategoryTag()}
@@ -390,6 +447,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   }}
                   onViewCardImage={(id) => setFullCardViewId(id)}
                 />
+              ) : activeTab === 'ENDING_CATALOG' ? (
+                <EndingCatalogView />
+              ) : activeTab === 'ACHIEVEMENT_CATALOG' ? (
+                <AchievementGalleryView />
               ) : activeTab === 'REAL_WORLD' ? (
                 /* REAL_WORLD Tab View */
                 <div className="flex-1 overflow-hidden flex flex-col gap-3.5">

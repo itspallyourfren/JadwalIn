@@ -27,7 +27,7 @@ import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { getCardAsset, getCharacterAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
-import { calcRunActionTiming } from '../engine/mapsReflection';
+import { calcRunActionTiming, formatRunDuration } from '../engine/mapsReflection';
 import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
@@ -87,10 +87,13 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
   const history = useMemo(() => run?.actionHistory ?? [], [run]);
 
   const timingStats = useMemo(() => {
-    if (!run) return { avgCardSec: '0.0', avgRestSec: '0.0', overallSec: '0.0', fastestSec: '0.0', slowestSec: '0.0' };
-    const computed = calcRunActionTiming(history);
+    if (!run) {
+      return { avgCardSec: '0.0', avgRestSec: '0.0', overallSec: '0.0', fastestSec: '0.0', slowestSec: '0.0', durationText: '-' };
+    }
+    const computed = calcRunActionTiming(history, undefined, undefined, run.maps15);
     const cardMs = run.avgCardDecisionMs ?? computed.avgCardDecisionMs;
     const restMs = run.avgRestDecisionMs ?? computed.avgRestDecisionMs;
+    const durationMs = run.runDurationMs ?? computed.runDurationMs;
     const overallSec = run.maps15?.latency?.avgDecisionSeconds ?? (cardMs > 0 ? cardMs / 1000 : 0);
 
     const timed = history
@@ -105,6 +108,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
       overallSec: overallSec.toFixed(1),
       fastestSec: (fastestMs / 1000).toFixed(1),
       slowestSec: (slowestMs / 1000).toFixed(1),
+      durationText: formatRunDuration(durationMs),
     };
   }, [run, history]);
 
@@ -236,6 +240,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 </span>
                 <span className="text-sm font-bold text-[#7A583A]">
                   {run.date} {run.finalCycle ? `· Hari ke-${run.finalCycle} (${run.finalPhase ?? 'Malam'})` : ''}
+                  {timingStats.durationText !== '-' ? ` · Durasi Run: ${timingStats.durationText}` : ''}
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#3D2614] tracking-tight mt-1 truncate">
@@ -609,13 +614,22 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                       </span>
                     </div>
 
-                    {/* 3 Metric Cards */}
-                    <div className="grid grid-cols-3 gap-3">
+                    {/* 4 Metric Cards */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
+                        <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
+                          Total Durasi Run
+                        </span>
+                        <strong className="text-xl sm:text-2xl font-black text-[#075985]">
+                          {timingStats.durationText}
+                        </strong>
+                      </div>
+
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
                           Rata-rata Pilih Kartu
                         </span>
-                        <strong className="text-2xl sm:text-3xl font-black text-[#3D2614]">
+                        <strong className="text-xl sm:text-2xl font-black text-[#3D2614]">
                           {timingStats.avgCardSec} <span className="text-sm font-bold">dtk</span>
                         </strong>
                       </div>
@@ -624,7 +638,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
                           Rata-rata Rehat
                         </span>
-                        <strong className="text-2xl sm:text-3xl font-black text-[#B45309]">
+                        <strong className="text-xl sm:text-2xl font-black text-[#B45309]">
                           {timingStats.avgRestSec} <span className="text-sm font-bold">dtk</span>
                         </strong>
                       </div>
@@ -633,7 +647,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
                           Rata-rata Semua Aksi
                         </span>
-                        <strong className="text-2xl sm:text-3xl font-black text-[#2D6A4F]">
+                        <strong className="text-xl sm:text-2xl font-black text-[#2D6A4F]">
                           {timingStats.overallSec} <span className="text-sm font-bold">dtk</span>
                         </strong>
                       </div>

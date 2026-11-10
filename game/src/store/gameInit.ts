@@ -83,6 +83,7 @@ export const createInitialRunState = (
     fabianRestsThisCycle: 0,
     fabianJokiUsed: false,
     decisionStartedAt: Date.now(),
+    runStartedAt: Date.now(),
 
     // --- CHR-07 Bhumi ---
     energyReserve: 0,

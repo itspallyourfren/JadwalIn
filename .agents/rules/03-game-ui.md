@@ -28,8 +28,12 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - **Satu Font Tunggal**: Seluruh tipografi antarmuka (judul, angka, label, body) HANYA menggunakan **Plus Jakarta Sans**. Dilarang font display kedua atau font-mono.
 - **Micro-Interactions (Clean Flat Sheet Button)**: Tombol interaktif menggunakan warna solid kontras tinggi dengan feedback scale halus, dan efek kilas cahaya flat putih ber-opacity rendah (`.flat-sheen`) saat hover tanpa glow/bayangan offset.
 - **Tinta Akademik Terukur**: Identitas visual stat in-game wajib presisi seragam dengan cetakan angka pada ilustrasi kartu fisik: Energi (`#5170FF` Biru), Joy (`#F0E714` Kuning), Stres (`#FF3600` Merah), Pemahaman (`#FF976A` Oranye Salmón saat < 100%, hijau `#16A34A` saat 100%), Progres (`#FF73FE` Pink Magenta saat < 100%, hijau `#16A34A` saat 100%), dan Beban Mental (`#6B21A8` Ungu).
-- **Kartu Teknik Fisik Berilustrasi Utuh**: Menggunakan langsung gambar kartu asli dari `public/assets/cards/` tanpa frame HTML buatan, hover lift + tilt responsif, redup jika tidak dapat dimainkan.
-- **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
+- **Kartu Teknik Fisik Modular & Sistem WYSIWYG 5-Stat**:
+  - Menggunakan template resolusi tinggi (`FigmaCardView`) dengan ilustrasi kartu ber-slot dinamis, hover lift responsif, dan redup jika tidak dapat dimainkan.
+  - Teks narasi kartu pada lembar memo fisik **wajib maksimal 1 kalimat** dan **bebas rumus matematika** (rincian formula ditaruh di `CardInspectorPanel`).
+  - Koordinat 5 stat kanonik: Joy (lingkaran tengah atas), Energi (lingkaran kiri atas), Stres (lingkaran kanan atas), Pemahaman (roset kiri bawah), Progres (roset kanan bawah).
+  - Feedback visual **Soft Breathing Pulse (1.8s)**: Angka stat yang mengalami *buff* berosilasi lembut ke Hijau (`#16A34A`), sedangkan *debuff* berosilasi ke Merah (`#FF3600`).
+- **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi di Card Inspector diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
 
 ## Design Tokens & Palet Warna Hex
 - Token utama (warna, font, radius, shadow) didefinisikan di `src/index.css` (`@theme`).

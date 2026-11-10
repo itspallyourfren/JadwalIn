@@ -116,7 +116,7 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `calcEffectiveCardStats` · `calcEffectiveCardEnergy` · `getStatColor` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 
@@ -183,3 +183,8 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
      - `Pia`: `Ia` / `Ya`
      - `Nindya`: `Nin` / `Dy`
   8. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.
+  9. **Protokol Copywriting Kartu Fisik vs Card Inspector Panel (Wajib)**:
+     - **Teks Kartu Fisik (`description`)**: Wajib **maksimal 1 kalimat** ringkas berbahasa Indonesia santai khas mahasiswa yang menggambarkan tindakan/aktivitas nyata ("Menggambar diagram pohon warna-warni di kertas gambar lebar untuk melihat bagaimana satu bab kuliah terhubung dengan bab lainnya").
+     - **Larangan Rumus di Kartu Fisik**: Dilarang keras menuliskan formula matematika, aljabar, atau rincian mekanik teknis di bodi kartu fisik (mis. dilarang menuliskan `+15% Poin`, `2x Lipat`, `Jika tenggat <= 8 babak`, dll.).
+     - **Wadah Efek & Rumus Khusus**: Rincian formula, syarat pemicu, durasi babak, dan efek khusus kartu HANYA boleh dicantumkan pada panel pendamping **`CardInspectorPanel`** (`specialEffect`).
+     - **WYSIWYG 5-Stat Dinamis**: Kelima angka pada kartu fisik (Energi, Joy, Stres, Pemahaman, Progres) dihitung secara deterministik dan reaktif oleh engine (`calcEffectiveCardStats`) berdasarkan tugas yang sedang dipilih pemain di meja (`selectedTaskId`). Pemain langsung melihat hasil akhir yang akan diterima tanpa perlu menghitung persentase di kepala.

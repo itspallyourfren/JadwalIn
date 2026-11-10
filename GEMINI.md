@@ -11,7 +11,7 @@ Detail aturan ada di `.agents/rules/`:
 - `02-naming-glossary.md` — nama variabel, ID, tipe, konstanta, aturan bahasa ramah awam.
 - `03-game-ui.md` — guardrail visual anime game UI & student notebook aesthetic.
 
-## 15 Hukum Tidak Bisa Ditawar
+## 16 Hukum Tidak Bisa Ditawar
 
 1. **Sumber kebenaran = Google Sheets** (12 sheet). Jangan mengarang angka/mekanik. Ambigu atau kontradiktif → TANYA user, jangan menebak.
 2. **Batas file kode maks 1.000 baris (YAGNI).** Hindari over-splitting atau membuat belasan file kecil prematur; pecah file hanya jika mendekati batas 1.000 baris atau memiliki tanggung jawab arsitektur berbeda. Melewati 1.000 baris wajib seizin user karena kompleksitas sistem (pengecualian resmi saat ini: `expertActionsHelper.ts`). Dilarang keras memadatkan import/kode secara paksa hanya demi mengakali angka baris. Batas ini hanya berlaku untuk file codingan (TS/TSX/CSS); file data (JSON), copywriting/narasi, dan dokumentasi dikecualikan.
@@ -32,6 +32,7 @@ Detail aturan ada di `.agents/rules/`:
 13. **Larangan Simbol Kode & Ending Teknis**: Dilarang keras memunculkan kode teknis database/sistem (seperti `END_01`, `END_07`, `TSK-0101`, `CHR-01`) atau menyebut istilah "Ending" di dalam narasi cerita, dialog, kartu, kondisi, dan gameplay pemain. Di menu Galeri Ending, sebutan wajib ramah awam: **`Ending 1`**, **`Ending 2`**, s.d. **`Ending 10`** (bukan simbol `END_xx`).
 14. **Standar Tipografi & Dimensi Anti-Kecil (Skala Laptop ~0.667x)**: Dilarang keras memakai teks mikro (`text-[8px]`, `text-[9px]`, `text-[10px]`, `text-[11px]`) pada komponen atau fitur baru (bodi/efek minimal `text-base` atau `text-sm` sekunder; badge minimal `text-xs font-black`; judul minimal `text-lg`–`text-xl`; vitalitas minimal `text-xl font-black`). **Aturan Transisi (Freeze Layout Lama)**: Untuk file lama yang sudah berjalan stabil, jangan mengubah ukuran font-nya secara sepihak saat bugfix agar layout tidak bergeser—hanya ubah jika diminta user. Komponen yang di-upscale wajib menyesuaikan koordinat/offset tetangganya agar bebas tabrakan (*zero collision*).
 15. **Driver.js & Tutorial Modal Guardrail**: Semua modal atau kartu pop-up yang menjadi target spotlight Driver.js wajib memiliki `onClick`, `cursor-pointer`, dan `pointer-events-auto` langsung pada elemen ID yang ditargetkan. Event listener interaktif tutorial wajib menggunakan capturing listener (`window.addEventListener(..., true)`) agar klik tidak ditelan oleh overlay Driver.js, dan selektor ID wajib sinkron persis dengan ID elemen DOM.
+16. **Protokol Kartu Teknik Fisik (Maksimal 1 Kalimat & Anti-Rumus WYSIWYG)**: Teks deskripsi kartu pada ilustrasi/kartu fisik (`FigmaCardView`) **wajib maksimal 1 kalimat** naratif kehidupan kampus dan **dilarang keras mencantumkan rumus aljabar, persentase hitungan, atau formula matematika**. Seluruh detail teknis dan efek khusus hanya dicantumkan di panel pendamping `CardInspectorPanel` (`specialEffect`). Angka 5-stat pada kartu fisik wajib murni WYSIWYG real-time (`calcEffectiveCardStats`) yang reaktif mengikuti tugas yang sedang dipilih di meja (`selectedTaskId`), disertai feedback visual *Soft Breathing Pulse* (1.8s) hijau (*buff*) atau merah (*debuff*).
 
 ## Bahasa
 - Identifier kode: **English camelCase** (lihat glossary).

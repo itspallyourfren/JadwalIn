@@ -4,7 +4,7 @@ import { ArrowLeft, Sliders, Eye, Layers, Sparkles, RefreshCw } from 'lucide-rea
 import type { TechniqueData, TechniqueId } from '../../data/types';
 import teknikJson from '../../data/teknik.json';
 import { getCardTier, CHARACTER_EXCLUSIVE_TECHNIQUE_IDS } from '../../engine/deck';
-import { FigmaCardView } from './FigmaCardView';
+import { FigmaCardView, getDefaultFigmaCardCopy } from './FigmaCardView';
 import { AnimeCardView } from '../../components/AnimeCardView';
 
 interface CardLabScreenProps {
@@ -23,17 +23,19 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
 
   // Live stat tweaking state for testing
   const selectedCard = cards.find((c) => c.id === selectedCardId) || cards[0];
+  const defaultCopy = getDefaultFigmaCardCopy(selectedCard);
   const [tweakedEnergy, setTweakedEnergy] = useState<number>(selectedCard.energy);
   const [tweakedProgress, setTweakedProgress] = useState<number>(selectedCard.progress);
   const [tweakedUnderstanding, setTweakedUnderstanding] = useState<number>(selectedCard.understanding);
   const [tweakedJoy, setTweakedJoy] = useState<number>(selectedCard.joy);
   const [tweakedStress, setTweakedStress] = useState<number>(selectedCard.stress);
   const [tweakedTime, setTweakedTime] = useState<string>(selectedCard.timeRequirement);
-  const [tweakedName, setTweakedName] = useState<string>(selectedCard.name);
-  const [tweakedDesc, setTweakedDesc] = useState<string>(selectedCard.description);
+  const [tweakedName, setTweakedName] = useState<string>(defaultCopy.name);
+  const [tweakedDesc, setTweakedDesc] = useState<string>(defaultCopy.description);
 
   // Sync tweaking when card selection changes
   const handleSelectCard = (card: TechniqueData) => {
+    const copy = getDefaultFigmaCardCopy(card);
     setSelectedCardId(card.id as TechniqueId);
     setTweakedEnergy(card.energy);
     setTweakedProgress(card.progress);
@@ -41,19 +43,20 @@ export const CardLabScreen: React.FC<CardLabScreenProps> = ({ onBack }) => {
     setTweakedJoy(card.joy);
     setTweakedStress(card.stress);
     setTweakedTime(card.timeRequirement);
-    setTweakedName(card.name);
-    setTweakedDesc(card.description);
+    setTweakedName(copy.name);
+    setTweakedDesc(copy.description);
   };
 
   const handleResetTweaking = () => {
+    const copy = getDefaultFigmaCardCopy(selectedCard);
     setTweakedEnergy(selectedCard.energy);
     setTweakedProgress(selectedCard.progress);
     setTweakedUnderstanding(selectedCard.understanding);
     setTweakedJoy(selectedCard.joy);
     setTweakedStress(selectedCard.stress);
     setTweakedTime(selectedCard.timeRequirement);
-    setTweakedName(selectedCard.name);
-    setTweakedDesc(selectedCard.description);
+    setTweakedName(copy.name);
+    setTweakedDesc(copy.description);
   };
 
   // Filter cards

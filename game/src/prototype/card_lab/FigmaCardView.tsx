@@ -21,6 +21,37 @@ export interface FigmaCardViewProps {
   };
 }
 
+export function getDefaultFigmaCardCopy(card: TechniqueData): { name: string; description: string } {
+  if (card.id === 'TEK_23') {
+    return {
+      name: 'Side Hustle',
+      description: 'Refreshing produktif ngerjain proyek sampingan yang asyik buat balikin mood.',
+    };
+  }
+  if (card.id === 'TEK_38') {
+    return {
+      name: 'The Devil Himself',
+      description: 'The Star, the Sun, the Moon, it is I, who conquer The World.',
+    };
+  }
+  if (card.id === 'TEK_36') {
+    return {
+      name: 'Adapt',
+      description: 'Membumilah.',
+    };
+  }
+  if (card.id === 'TEK_37') {
+    return {
+      name: 'Revival',
+      description: 'Revival',
+    };
+  }
+  return {
+    name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+    description: card.description,
+  };
+}
+
 export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   card,
   width = 300,
@@ -31,6 +62,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   tweakedStats,
 }) => {
   const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id);
+  const defaultCopy = getDefaultFigmaCardCopy(card);
 
   // Dynamic values
   const energy = tweakedStats?.energy !== undefined ? tweakedStats.energy : card.energy;
@@ -38,8 +70,8 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   const stress = tweakedStats?.stress !== undefined ? tweakedStats.stress : card.stress;
   const understanding = tweakedStats?.understanding !== undefined ? tweakedStats.understanding : card.understanding;
   const progress = tweakedStats?.progress !== undefined ? tweakedStats.progress : card.progress;
-  const name = tweakedStats?.name !== undefined ? tweakedStats.name : card.name;
-  const description = tweakedStats?.description !== undefined ? tweakedStats.description : card.description;
+  const name = tweakedStats?.name !== undefined ? tweakedStats.name : defaultCopy.name;
+  const description = tweakedStats?.description !== undefined ? tweakedStats.description : defaultCopy.description;
 
   // Scale calculation from Figma base size (1088 x 1456)
   const baseWidth = 1088;
@@ -68,7 +100,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           transform: `scale(${scale})`,
           transformOrigin: 'top left',
         }}
-        className="relative bg-transparent"
+        className="relative bg-transparent overflow-hidden"
       >
         {/* ========================================================= */}
         {/* 1. AUTO-SLOTTED CARD ILLUSTRATION (Underneath the Frame) */}
@@ -106,146 +138,287 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
 
         {/* ========================================================= */}
         {/* 2. THE HIGH-RESOLUTION FIGMA FRAME TEMPLATE COVER         */}
+        {/* Exact Bleed and Dimensions from Figma Desktop Node Spec   */}
         {/* ========================================================= */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none">
-          <img src={frameSrc} alt="Card Frame" className="w-full h-full object-contain pointer-events-none" draggable={false} />
-        </div>
+        {templateType === 'standar' && (
+          <div className="absolute left-0 top-0 w-[1089px] h-[1457px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'fabian' && (
+          <div className="absolute left-[-64px] top-[-87px] w-[1216px] h-[1629px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'rendra' && (
+          <div className="absolute left-[-49px] top-[-38px] w-[1185px] h-[1588px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'bhumi' && (
+          <div className="absolute left-[-37px] top-[-28px] w-[1162px] h-[1556px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'mahika' && (
+          <div className="absolute left-[-41px] top-[-55px] w-[1169px] h-[1566px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'logical_fallacy' && (
+          <div className="absolute left-0 top-0 w-[1088px] h-[1451px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
 
         {/* ========================================================= */}
         {/* 3. DYNAMIC TEXT & STAT NUMBERS PER TEMPLATE               */}
         {/* ========================================================= */}
 
-        {/* --- A. STANDARD TEMPLATE --- */}
+        {/* --- A. STANDARD TEMPLATE (Template-Kartu-Standar) --- */}
         {templateType === 'standar' && (
           <>
-            {/* Energy (Blue) */}
-            <div className="absolute left-[277px] top-[808px] w-[131px] h-[130px] flex items-center justify-center font-['Comfortaa'] font-bold text-[#5170FF] text-[84px] tracking-[-8px]">
-              <span className="tabular-nums">{energy}</span>
+            {/* Joy */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+            >
+              <p className="leading-[1.08]">{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
 
-            {/* Joy (Yellow) */}
-            <div className="absolute left-[480px] top-[808px] w-[131px] h-[130px] flex items-center justify-center font-['Comfortaa'] font-bold text-[#F0E714] text-[84px] tracking-[-8px]">
-              <span className="tabular-nums">{joy >= 0 ? `+${joy}` : joy}</span>
+            {/* Energy */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[342.5px] text-[#5170ff] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+            >
+              <p className="leading-[1.08]">{energy}</p>
             </div>
 
-            {/* Stress (Red) */}
-            <div className="absolute left-[682px] top-[808px] w-[131px] h-[130px] flex items-center justify-center font-['Comfortaa'] font-bold text-[#FF3600] text-[84px] tracking-[-8px]">
-              <span className="tabular-nums">{stress >= 0 ? `+${stress}` : stress}</span>
-            </div>
-
-            {/* Understanding (Bottom-Left Rosette) */}
-            <div className="absolute left-[110px] top-[1210px] w-[142px] h-[134px] flex items-center justify-center font-['Comfortaa'] font-bold text-[#FF976A] text-[84px] tracking-[-8px]">
-              <span className="tabular-nums">+{understanding}</span>
+            {/* Stress */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[130px] justify-center leading-[0] left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+            >
+              <p className="leading-[1.08]">{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
 
             {/* Progress (Bottom-Right Rosette) */}
-            <div className="absolute left-[847px] top-[1210px] w-[141px] h-[134px] flex items-center justify-center font-['Comfortaa'] font-bold text-[#FF73FE] text-[84px] tracking-[-8px]">
-              <span className="tabular-nums">+{progress}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[134px] justify-center leading-[0] left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+            >
+              <p className="leading-[1.08]">+{progress}</p>
+            </div>
+
+            {/* Understanding (Bottom-Left Rosette) */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-normal h-[134px] justify-center leading-[0] left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
+            >
+              <p className="leading-[1.08]">+{understanding}</p>
             </div>
 
             {/* Title (Handwritten Indie Flower) */}
-            <div className="absolute left-[149px] top-[980px] w-[784px] h-[64px] flex items-center justify-center font-['Indie_Flower'] text-[#1A1817] text-[72px] text-center" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.37)' }}>
-              <span className="truncate">{name}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[50px] justify-center leading-[0] left-[541px] not-italic text-[#1a1817] text-[72px] text-center top-[1018px] w-[784px]"
+              style={{
+                fontFamily: "'Indie Flower', cursive",
+                textShadow: '2px 2px 0px rgba(0,0,0,0.37)',
+              }}
+            >
+              <p className="leading-[normal] truncate">{name}</p>
             </div>
 
-            {/* Description (Notebook handwriting) */}
-            <div className="absolute left-[145px] top-[1048px] w-[785px] h-[280px] flex items-center justify-center text-center font-['Indie_Flower'] text-[38px] text-stone-900 leading-[1.18] px-6">
-              <p className="line-clamp-4 italic">"{description}"</p>
-            </div>
+            {/* Description (TOP-ALIGNED at top-[1043px], matching Figma notebook lines) */}
+            <p
+              className="-translate-x-1/2 [word-break:break-word] absolute h-[289px] leading-[1.08] left-[537.5px] not-italic text-[40px] text-black text-center top-[1043px] tracking-[-1.2px] w-[785px] overflow-hidden"
+              style={{ fontFamily: "'Indie Flower', cursive" }}
+            >
+              {description}
+            </p>
           </>
         )}
 
-        {/* --- B. FABIAN TEMPLATE (Side Hustle) --- */}
+        {/* --- B. FABIAN TEMPLATE (Template-Fabian - Side Hustle) --- */}
         {templateType === 'fabian' && (
           <>
-            {/* Energy */}
-            <div className="absolute left-[277px] top-[803px] w-[131px] h-[130px] flex items-center justify-center font-['Jockey_One'] text-[#5170FF] text-[96px]">
-              <span className="tabular-nums">{energy}</span>
-            </div>
             {/* Joy */}
-            <div className="absolute left-[480px] top-[803px] w-[131px] h-[130px] flex items-center justify-center font-['Jockey_One'] text-[#F0E714] text-[96px]">
-              <span className="tabular-nums">{joy >= 0 ? `+${joy}` : joy}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              <p className="leading-[1.08]">{joy >= 0 ? `+${joy}` : joy}</p>
             </div>
+
+            {/* Energy */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[342.5px] not-italic text-[#5170ff] text-[96px] text-center top-[868px] w-[131px]"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              <p className="leading-[1.08]">{energy}</p>
+            </div>
+
             {/* Stress */}
-            <div className="absolute left-[682px] top-[803px] w-[131px] h-[130px] flex items-center justify-center font-['Jockey_One'] text-[#FF3600] text-[96px]">
-              <span className="tabular-nums">{stress >= 0 ? `+${stress}` : stress}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              <p className="leading-[1.08]">{stress >= 0 ? `+${stress}` : stress}</p>
             </div>
-            {/* Understanding */}
-            <div className="absolute left-[114px] top-[1208px] w-[125px] h-[130px] flex items-center justify-center font-['Jockey_One'] text-[#FF976A] text-[96px]">
-              <span className="tabular-nums">+{understanding}</span>
-            </div>
+
             {/* Progress */}
-            <div className="absolute left-[856px] top-[1208px] w-[125px] h-[130px] flex items-center justify-center font-['Jockey_One'] text-[#FF73FE] text-[96px]">
-              <span className="tabular-nums">+{progress}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              <p className="leading-[1.08]">+{progress}</p>
             </div>
+
+            {/* Understanding */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[130px] justify-center leading-[0] left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              <p className="leading-[1.08]">+{understanding}</p>
+            </div>
+
             {/* Title */}
-            <div className="absolute left-[153px] top-[977px] w-[784px] h-[64px] flex items-center justify-center font-['Jockey_One'] text-[#FF5A23] text-[96px] text-center" style={{ textShadow: '4px 2px 0px rgba(0,0,0,0.37)' }}>
-              <span className="truncate">{name}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[64px] justify-center leading-[0] left-[545px] not-italic text-[#ff5a23] text-[96px] text-center top-[1009px] w-[784px]"
+              style={{
+                fontFamily: "'Jockey One', sans-serif",
+                textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
+              }}
+            >
+              <p className="leading-[normal] truncate">{name}</p>
             </div>
-            {/* Description */}
-            <div className="absolute left-[149px] top-[1049px] w-[785px] h-[289px] flex items-center justify-center text-center font-['Jockey_One'] text-[#E96033] text-[36px] leading-[1.2] px-6">
-              <p className="line-clamp-4">"{description}"</p>
-            </div>
+
+            {/* Description (Topped at top-[1049px]) */}
+            <p
+              className="-translate-x-1/2 [word-break:break-word] absolute h-[289px] leading-[1.1] left-[541.5px] not-italic text-[#e96033] text-[36px] text-center top-[1049px] w-[785px] overflow-hidden"
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
+            >
+              {description}
+            </p>
           </>
         )}
 
-        {/* --- C. RENDRA TEMPLATE (The Devil Himself) --- */}
+        {/* --- C. RENDRA TEMPLATE (Template-Rendra - The Devil Himself) --- */}
         {templateType === 'rendra' && (
           <>
             {/* Center Demon Orb */}
-            <div className="absolute left-[431px] top-[765px] w-[225px] h-[257px] flex items-center justify-center font-['New_Rocker'] text-[240px] text-black" style={{ textShadow: '9px 4px 0px rgba(255,0,0,0.3), -9px 4px 0px rgba(0,0,0,0.6)' }}>
-              <span className="tabular-nums">{energy}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[257px] justify-center leading-[0] left-[543.5px] not-italic text-[256px] text-black text-center top-[893.5px] w-[225px]"
+              style={{
+                fontFamily: "'New Rocker', cursive",
+                textShadow: '9px 4px 0px rgba(255,0,0,0.2), -9px 4px 0px rgba(0,0,0,0.5)',
+              }}
+            >
+              <p className="leading-[1.08]">{energy}</p>
             </div>
+
             {/* Title */}
-            <div className="absolute left-[163px] top-[1015px] w-[760px] h-[68px] flex items-center justify-center font-['New_Rocker'] text-[92px] text-black text-center" style={{ textShadow: '6px 1px 0px rgba(0,0,0,0.2)' }}>
-              <span className="truncate">{name}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[68px] justify-center leading-[0] left-[543px] not-italic text-[96px] text-black text-center top-[1049px] w-[760px]"
+              style={{
+                fontFamily: "'New Rocker', cursive",
+                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+              }}
+            >
+              <p className="leading-[1.08] truncate">{name}</p>
             </div>
-            {/* Description */}
-            <div className="absolute left-[163px] top-[1106px] w-[760px] h-[240px] flex items-center justify-center text-center font-['New_Rocker'] text-[34px] text-stone-900 leading-[1.2] px-6" style={{ textShadow: '4px 1px 0px rgba(0,0,0,0.15)' }}>
-              <p className="line-clamp-4">"{description}"</p>
-            </div>
+
+            {/* Description / Quote */}
+            <p
+              className="-translate-x-1/2 [word-break:break-word] absolute h-[240px] leading-[1.17] left-[543px] not-italic text-[36px] text-black text-center top-[1106px] w-[760px] overflow-hidden"
+              style={{
+                fontFamily: "'New Rocker', cursive",
+                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+              }}
+            >
+              {description}
+            </p>
           </>
         )}
 
-        {/* --- D. BHUMI TEMPLATE (Adapt) --- */}
+        {/* --- D. BHUMI TEMPLATE (Template-Bhumi - Adapt) --- */}
         {templateType === 'bhumi' && (
           <>
             {/* Center Emerald Gem */}
-            <div className="absolute left-[424px] top-[865px] w-[225px] h-[160px] flex items-center justify-center font-['Mrs_Saint_Delafield'] text-[240px] text-[#6BD12F]" style={{ textShadow: '8px 4px 0px rgba(8,71,8,0.56)' }}>
-              <span className="tabular-nums">{energy}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[99px] justify-center leading-[0] left-[536.5px] not-italic text-[#6bd12f] text-[256px] text-center top-[944.5px] w-[225px]"
+              style={{
+                fontFamily: "'Mrs Saint Delafield', cursive",
+                textShadow: '8px 4px 0px rgba(8,71,8,0.56)',
+              }}
+            >
+              <p className="leading-none">{energy}</p>
             </div>
-            {/* Description / Quotes */}
-            <div className="absolute left-[164px] top-[981px] w-[760px] h-[311px] flex items-center justify-center text-center font-['Niconne'] text-[84px] text-[#6BD12F] leading-snug px-6" style={{ textShadow: '2px 3px 0px rgba(8,71,8,0.56)' }}>
-              <p className="line-clamp-3">"{description}"</p>
+
+            {/* Quote ("Membumilah.") */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[311px] justify-center leading-[0] left-[544px] not-italic text-[#6bd12f] text-[96px] text-center top-[1136.5px] w-[760px]"
+              style={{
+                fontFamily: "'Niconne', cursive",
+                textShadow: '2px 3px 0px rgba(8,71,8,0.56)',
+              }}
+            >
+              <p className="leading-none">{description || 'Membumilah.'}</p>
             </div>
           </>
         )}
 
-        {/* --- E. MAHIKA TEMPLATE (Revival) --- */}
+        {/* --- E. MAHIKA TEMPLATE (Template-Mahika - Revival) --- */}
         {templateType === 'mahika' && (
           <>
             {/* Center Medical Orb */}
-            <div className="absolute left-[431px] top-[801px] w-[225px] h-[166px] flex items-center justify-center font-['Ephesis'] text-[240px] text-[#E6FBFE]" style={{ textShadow: '6px 1px 0px rgba(0,0,0,0.3)' }}>
-              <span className="tabular-nums">{energy}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[166px] justify-center leading-[0] left-[543.5px] not-italic text-[#e6fbfe] text-[256px] text-center top-[884px] w-[225px]"
+              style={{
+                fontFamily: "'Ephesis', cursive",
+                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+              }}
+            >
+              <p className="leading-[1.17]">{energy}</p>
             </div>
-            {/* Title / Description */}
-            <div className="absolute left-[164px] top-[976px] w-[760px] h-[338px] flex items-center justify-center text-center font-['Ephesis'] text-[120px] text-[#E6FBFE] leading-tight px-6" style={{ textShadow: '6px 1px 0px rgba(0,0,0,0.3)' }}>
-              <p className="line-clamp-2">{name}</p>
+
+            {/* Title ("Revival") */}
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[338px] justify-center leading-[0] left-[544px] not-italic text-[#e6fbfe] text-[128px] text-center top-[1145px] w-[760px]"
+              style={{
+                fontFamily: "'Ephesis', cursive",
+                textShadow: '6px 1px 0px rgba(0,0,0,0.18)',
+              }}
+            >
+              <p className="leading-[1.17] truncate">{name || 'Revival'}</p>
             </div>
           </>
         )}
 
-        {/* --- F. LOGICAL FALLACY TEMPLATE --- */}
+        {/* --- F. LOGICAL FALLACY TEMPLATE (Template-Logical-Fallacy) --- */}
         {templateType === 'logical_fallacy' && (
           <>
             {/* Title */}
-            <div className="absolute left-[173px] top-[872px] w-[750px] h-[75px] flex items-center justify-center font-['Jolly_Lodger'] text-black text-[96px] text-center" style={{ textShadow: '4px 2px 0px rgba(0,0,0,0.37)' }}>
-              <span className="truncate">{name}</span>
+            <div
+              className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col h-[75px] justify-center leading-[0] left-[548px] not-italic text-[96px] text-black text-center top-[909.5px] w-[750px]"
+              style={{
+                fontFamily: "'Jolly Lodger', cursive",
+                textShadow: '4px 2px 0px rgba(0,0,0,0.37)',
+              }}
+            >
+              <p className="leading-[normal] truncate">{name}</p>
             </div>
-            {/* Description */}
-            <div className="absolute left-[173px] top-[953px] w-[750px] h-[329px] flex items-center justify-center text-center font-['Jolly_Lodger'] text-[40px] text-stone-900 leading-[1.1] px-6" style={{ textShadow: '4px 4px 0px rgba(0,0,0,0.2)' }}>
-              <p className="line-clamp-5">"{description}"</p>
-            </div>
+
+            {/* Description (Topped at top-[953px]) */}
+            <p
+              className="-translate-x-1/2 [word-break:break-word] absolute h-[329px] leading-[1.08] left-[548px] not-italic text-[40px] text-black text-center top-[953px] w-[750px] overflow-hidden"
+              style={{
+                fontFamily: "'Jolly Lodger', cursive",
+                textShadow: '4px 4px 0px rgba(0,0,0,0.24)',
+              }}
+            >
+              {description}
+            </p>
           </>
         )}
       </div>

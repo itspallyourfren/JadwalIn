@@ -28,12 +28,12 @@ export type CardFanProps = {
 
 type PileTransform = { rotate: number; x: number; y: number };
 
-const cardWidth = 285;
+const cardWidth = 330;
 const hoverLift = 80;
-const pileLift = -270;
+const pileLift = -255;
 const playThresholdY = -80;
 const playThresholdVelocity = -500;
-const fanSpacing = 180;
+const fanSpacing = 210;
 
 function randomBetween(min: number, max: number) {
   return min + Math.random() * (max - min);
@@ -41,9 +41,9 @@ function randomBetween(min: number, max: number) {
 
 function fanTransform(index: number, count: number, spacing: number) {
   const offset = index - (count - 1) / 2;
-  const stepDeg = count > 1 ? 12 : 0;
+  const stepDeg = count > 1 ? 4 : 0;
   const rotate = offset * stepDeg;
-  return { rotate, x: offset * spacing, y: Math.abs(rotate) * 2.2 };
+  return { rotate, x: offset * spacing, y: Math.abs(rotate) * 1.25 };
 }
 
 export const CardFan: React.FC<CardFanProps> = ({
@@ -206,7 +206,7 @@ export const CardFan: React.FC<CardFanProps> = ({
           const hoveredIdx = activeHoveredIndex !== null ? activeHoveredIndex : hand.indexOf(activeHoveredId as TechniqueId);
           const neighborShift =
             hoveredIdx !== -1 && !isHovered
-              ? (Math.sign(handIndex - hoveredIdx) * 20) /
+              ? (Math.sign(handIndex - hoveredIdx) * 24) /
                 Math.max(1, Math.abs(handIndex - hoveredIdx))
               : 0;
 

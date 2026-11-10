@@ -6,6 +6,7 @@ import { AnimeCardView } from './AnimeCardView';
 import { ModalBackdrop } from './ModalBackdrop';
 import { modalVariants } from './motion';
 import type { TechniqueData, TechniqueId } from '../data/types';
+import type { EffectiveCardStats } from '../engine/technique';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { soundManager } from './AudioPlayer';
 
@@ -16,6 +17,7 @@ export interface CardDetailTouchModalProps {
   disabledReason?: string | null;
   isFree?: boolean;
   effectiveEnergy?: number;
+  effectiveStats?: EffectiveCardStats;
   onPlaceOnTable: (cardId: TechniqueId) => void;
   onClose: () => void;
 }
@@ -27,6 +29,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
   disabledReason,
   isFree,
   effectiveEnergy,
+  effectiveStats,
   onPlaceOnTable,
   onClose,
 }) => {
@@ -97,6 +100,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 width={170}
                 disabledReason={disabledReason}
                 effectiveEnergy={effectiveEnergy}
+                effectiveStats={effectiveStats}
               />
             </div>
 

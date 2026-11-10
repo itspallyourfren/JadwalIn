@@ -1,6 +1,7 @@
 // src/components/AnimeCardView.tsx - 1:1 Modular Figma Anime Card View
 import React from 'react';
 import type { TechniqueData } from '../data/types';
+import type { EffectiveCardStats } from '../engine/technique';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 
 export interface AnimeCardViewProps {
@@ -11,6 +12,7 @@ export interface AnimeCardViewProps {
   width?: number;
   disabledReason?: string | null;
   effectiveEnergy?: number;
+  effectiveStats?: EffectiveCardStats;
 }
 
 const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
@@ -21,6 +23,7 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
   width = 246,
   disabledReason,
   effectiveEnergy,
+  effectiveStats,
 }) => {
   return (
     <FigmaCardView
@@ -31,6 +34,7 @@ const AnimeCardViewComponent: React.FC<AnimeCardViewProps> = ({
       isHovered={isHovered}
       disabledReason={disabledReason}
       effectiveEnergy={effectiveEnergy}
+      effectiveStats={effectiveStats}
     />
   );
 };

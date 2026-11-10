@@ -1,7 +1,7 @@
 // src/prototype/card_lab/FigmaCardView.tsx - 1:1 Pixel-Perfect Modular Card from Figma Templates
 import React from 'react';
 import type { TechniqueData } from '../../data/types';
-import { getEnergyColor } from '../../engine/technique';
+import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../../engine/technique';
 import { resolveCardTemplateAndArt } from './figmaCardResolver';
 
 export interface FigmaCardViewProps {
@@ -12,6 +12,7 @@ export interface FigmaCardViewProps {
   isHovered?: boolean;
   disabledReason?: string | null;
   effectiveEnergy?: number;
+  effectiveStats?: EffectiveCardStats;
   tweakedStats?: {
     energy?: number;
     progress?: number;
@@ -69,20 +70,53 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   isHovered = false,
   disabledReason,
   effectiveEnergy,
+  effectiveStats,
   tweakedStats,
 }) => {
   const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id);
   const defaultCopy = getDefaultFigmaCardCopy(card);
 
   // Dynamic values
-  const energy = tweakedStats?.energy !== undefined ? tweakedStats.energy : (effectiveEnergy !== undefined ? effectiveEnergy : card.energy);
-  const energyColor = getEnergyColor(card.energy, energy);
-  const joy = tweakedStats?.joy !== undefined ? tweakedStats.joy : card.joy;
-  const stress = tweakedStats?.stress !== undefined ? tweakedStats.stress : card.stress;
-  const understanding = tweakedStats?.understanding !== undefined ? tweakedStats.understanding : card.understanding;
-  const progress = tweakedStats?.progress !== undefined ? tweakedStats.progress : card.progress;
+  const energy = tweakedStats?.energy !== undefined
+    ? tweakedStats.energy
+    : (effectiveStats?.energy !== undefined ? effectiveStats.energy : (effectiveEnergy !== undefined ? effectiveEnergy : card.energy));
+  const joy = tweakedStats?.joy !== undefined
+    ? tweakedStats.joy
+    : (effectiveStats?.joy !== undefined ? effectiveStats.joy : card.joy);
+  const stress = tweakedStats?.stress !== undefined
+    ? tweakedStats.stress
+    : (effectiveStats?.stress !== undefined ? effectiveStats.stress : card.stress);
+  const understanding = tweakedStats?.understanding !== undefined
+    ? tweakedStats.understanding
+    : (effectiveStats?.understanding !== undefined ? effectiveStats.understanding : card.understanding);
+  const progress = tweakedStats?.progress !== undefined
+    ? tweakedStats.progress
+    : (effectiveStats?.progress !== undefined ? effectiveStats.progress : card.progress);
   const name = tweakedStats?.name !== undefined ? tweakedStats.name : defaultCopy.name;
   const description = tweakedStats?.description !== undefined ? tweakedStats.description : defaultCopy.description;
+
+  // Status flags for dynamic visual coloring & soft breathing pulse
+  const energyStatus: StatOutcomeStatus = effectiveStats?.status.energy ?? (
+    energy !== card.energy ? (energy > card.energy ? 'buff' : 'debuff') : 'neutral'
+  );
+  const joyStatus: StatOutcomeStatus = effectiveStats?.status.joy ?? (
+    joy !== card.joy ? (joy > card.joy ? 'buff' : 'debuff') : 'neutral'
+  );
+  const stressStatus: StatOutcomeStatus = effectiveStats?.status.stress ?? (
+    stress !== card.stress ? (stress < card.stress ? 'buff' : 'debuff') : 'neutral'
+  );
+  const understandingStatus: StatOutcomeStatus = effectiveStats?.status.understanding ?? (
+    understanding !== card.understanding ? (understanding > card.understanding ? 'buff' : 'debuff') : 'neutral'
+  );
+  const progressStatus: StatOutcomeStatus = effectiveStats?.status.progress ?? (
+    progress !== card.progress ? (progress > card.progress ? 'buff' : 'debuff') : 'neutral'
+  );
+
+  const getPulseClass = (status: StatOutcomeStatus) => {
+    if (status === 'buff') return 'stat-pulse-buff';
+    if (status === 'debuff') return 'stat-pulse-debuff';
+    return '';
+  };
 
   // Scale calculation from Figma base size (1088 x 1456)
   const baseWidth = 1088;
@@ -198,45 +232,82 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <>
             {/* Joy (Middle circle: exact Figma center: 545.5px, 873px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[545.5px] text-[#f0e714] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[545.5px] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p>{joy >= 0 ? `+${joy}` : joy}</p>
+              <p
+                className={getPulseClass(joyStatus)}
+                style={{
+                  color: getStatColor('joy', joyStatus),
+                  ['--stat-base-color' as any]: '#f0e714',
+                }}
+              >
+                {joy >= 0 ? `+${joy}` : joy}
+              </p>
             </div>
 
             {/* Energy (Left circle: exact Figma center: 342.5px, 873px, dynamic modified color) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[342.5px] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
-              style={{
-                fontFamily: "'Comfortaa', cursive, sans-serif",
-                color: energyColor,
-              }}
+              style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p>{energy}</p>
+              <p
+                className={getPulseClass(energyStatus)}
+                style={{
+                  color: getStatColor('energy', energyStatus),
+                  ['--stat-base-color' as any]: '#5170ff',
+                }}
+              >
+                {energy}
+              </p>
             </div>
 
             {/* Stress (Right circle: exact Figma center: 747.5px, 873px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[747.5px] text-[#ff3600] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[130px] justify-center leading-[1.08] left-[747.5px] text-[84px] text-center top-[873px] tracking-[-8.4px] w-[131px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p>{stress >= 0 ? `+${stress}` : stress}</p>
+              <p
+                className={getPulseClass(stressStatus)}
+                style={{
+                  color: getStatColor('stress', stressStatus),
+                  ['--stat-base-color' as any]: '#ff3600',
+                }}
+              >
+                {stress >= 0 ? `+${stress}` : stress}
+              </p>
             </div>
 
             {/* Progress (Bottom-Right Rosette: exact Figma center: 917.5px, 1277px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[917.5px] text-[#ff73fe] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[917.5px] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[141px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p>+{progress}</p>
+              <p
+                className={getPulseClass(progressStatus)}
+                style={{
+                  color: getStatColor('progress', progressStatus),
+                  ['--stat-base-color' as any]: '#ff73fe',
+                }}
+              >
+                +{progress}
+              </p>
             </div>
 
             {/* Understanding (Bottom-Left Rosette: exact Figma center: 181px, 1277px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[181px] text-[#ff976a] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col font-bold h-[134px] justify-center leading-[1.08] left-[181px] text-[84px] text-center top-[1277px] tracking-[-8.4px] w-[142px]"
               style={{ fontFamily: "'Comfortaa', cursive, sans-serif" }}
             >
-              <p>+{understanding}</p>
+              <p
+                className={getPulseClass(understandingStatus)}
+                style={{
+                  color: getStatColor('understanding', understandingStatus),
+                  ['--stat-base-color' as any]: '#ff976a',
+                }}
+              >
+                +{understanding}
+              </p>
             </div>
 
             {/* Title (Positioned right on the red line at top: 1026px, zero gap, drop-shadow) */}
@@ -272,45 +343,82 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <>
             {/* Joy (exact Figma center: 545.5px, 868px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[545.5px] not-italic text-[#f0e714] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[545.5px] not-italic text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p>{joy >= 0 ? `+${joy}` : joy}</p>
+              <p
+                className={getPulseClass(joyStatus)}
+                style={{
+                  color: getStatColor('joy', joyStatus),
+                  ['--stat-base-color' as any]: '#f0e714',
+                }}
+              >
+                {joy >= 0 ? `+${joy}` : joy}
+              </p>
             </div>
 
             {/* Energy (exact Figma center: 342.5px, 868px, dynamic modified color) */}
             <div
               className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[342.5px] not-italic text-[96px] text-center top-[868px] w-[131px]"
-              style={{
-                fontFamily: "'Jockey One', sans-serif",
-                color: energyColor,
-              }}
+              style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p>{energy}</p>
+              <p
+                className={getPulseClass(energyStatus)}
+                style={{
+                  color: getStatColor('energy', energyStatus),
+                  ['--stat-base-color' as any]: '#5170ff',
+                }}
+              >
+                {energy}
+              </p>
             </div>
 
             {/* Stress (exact Figma center: 747.5px, 868px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[747.5px] not-italic text-[#ff3600] text-[96px] text-center top-[868px] w-[131px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[747.5px] not-italic text-[96px] text-center top-[868px] w-[131px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p>{stress >= 0 ? `+${stress}` : stress}</p>
+              <p
+                className={getPulseClass(stressStatus)}
+                style={{
+                  color: getStatColor('stress', stressStatus),
+                  ['--stat-base-color' as any]: '#ff3600',
+                }}
+              >
+                {stress >= 0 ? `+${stress}` : stress}
+              </p>
             </div>
 
             {/* Progress (exact Figma center: 918.5px, 1273px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[918.5px] not-italic text-[#ff73fe] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[918.5px] not-italic text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p>+{progress}</p>
+              <p
+                className={getPulseClass(progressStatus)}
+                style={{
+                  color: getStatColor('progress', progressStatus),
+                  ['--stat-base-color' as any]: '#ff73fe',
+                }}
+              >
+                +{progress}
+              </p>
             </div>
 
             {/* Understanding (exact Figma center: 176.5px, 1273px) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[176.5px] not-italic text-[#ff976a] text-[96px] text-center top-[1273px] w-[125px]"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col h-[130px] justify-center leading-[1.08] left-[176.5px] not-italic text-[96px] text-center top-[1273px] w-[125px]"
               style={{ fontFamily: "'Jockey One', sans-serif" }}
             >
-              <p>+{understanding}</p>
+              <p
+                className={getPulseClass(understandingStatus)}
+                style={{
+                  color: getStatColor('understanding', understandingStatus),
+                  ['--stat-base-color' as any]: '#ff976a',
+                }}
+              >
+                +{understanding}
+              </p>
             </div>
 
             {/* Title (Vibrant orange with drop-shadow, center: 545px, 1009px) */}

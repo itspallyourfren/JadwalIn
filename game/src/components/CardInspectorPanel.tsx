@@ -4,13 +4,14 @@ import { motion } from 'framer-motion';
 import { Clock, Sparkles, Pin } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
-import { getEnergyColor } from '../engine/technique';
+import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../engine/technique';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
   isLocked: boolean;
   isFree?: boolean;
   effectiveEnergy?: number;
+  effectiveStats?: EffectiveCardStats;
 }
 
 export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
@@ -18,11 +19,44 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
   isLocked,
   isFree,
   effectiveEnergy,
+  effectiveStats,
 }) => {
   const isDisguisedDevil = card.id === 'TEK_38';
   const cardTier = getCardTier(card.rarity);
-  const effEnergy = effectiveEnergy !== undefined ? effectiveEnergy : (isFree ? 0 : card.energy);
-  const energyColor = isDisguisedDevil ? '#5170FF' : getEnergyColor(card.energy, effEnergy);
+
+  const effEnergy = effectiveStats?.energy ?? (effectiveEnergy !== undefined ? effectiveEnergy : (isFree ? 0 : card.energy));
+  const effJoy = effectiveStats?.joy ?? card.joy;
+  const effStress = effectiveStats?.stress ?? card.stress;
+  const effUnd = effectiveStats?.understanding ?? card.understanding;
+  const effProg = effectiveStats?.progress ?? card.progress;
+
+  const energyStatus: StatOutcomeStatus = effectiveStats?.status.energy ?? (
+    effEnergy !== card.energy ? (effEnergy > card.energy ? 'buff' : 'debuff') : 'neutral'
+  );
+  const joyStatus: StatOutcomeStatus = effectiveStats?.status.joy ?? (
+    effJoy !== card.joy ? (effJoy > card.joy ? 'buff' : 'debuff') : 'neutral'
+  );
+  const stressStatus: StatOutcomeStatus = effectiveStats?.status.stress ?? (
+    effStress !== card.stress ? (effStress < card.stress ? 'buff' : 'debuff') : 'neutral'
+  );
+  const undStatus: StatOutcomeStatus = effectiveStats?.status.understanding ?? (
+    effUnd !== card.understanding ? (effUnd > card.understanding ? 'buff' : 'debuff') : 'neutral'
+  );
+  const progStatus: StatOutcomeStatus = effectiveStats?.status.progress ?? (
+    effProg !== card.progress ? (effProg > card.progress ? 'buff' : 'debuff') : 'neutral'
+  );
+
+  const getPulseClass = (status: StatOutcomeStatus) => {
+    if (status === 'buff') return 'stat-pulse-buff';
+    if (status === 'debuff') return 'stat-pulse-debuff';
+    return '';
+  };
+
+  const energyColor = isDisguisedDevil ? '#5170FF' : getStatColor('energy', energyStatus);
+  const joyColor = isDisguisedDevil ? '#854D0E' : (joyStatus === 'buff' ? '#16a34a' : (joyStatus === 'debuff' ? '#ff3600' : '#854D0E'));
+  const stressColor = isDisguisedDevil ? '#FF3600' : (stressStatus === 'buff' ? '#16a34a' : (stressStatus === 'debuff' ? '#ff3600' : '#FF3600'));
+  const undColor = isDisguisedDevil ? '#EA580C' : (undStatus === 'buff' ? '#16a34a' : (undStatus === 'debuff' ? '#ff3600' : '#EA580C'));
+  const progColor = isDisguisedDevil ? '#C026D3' : (progStatus === 'buff' ? '#16a34a' : (progStatus === 'debuff' ? '#ff3600' : '#C026D3'));
 
   return (
     <motion.div
@@ -79,36 +113,90 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           }}
         >
           <span className="block text-sm font-black mb-0.5" style={{ color: energyColor }}>ENERGI</span>
-          <span className="text-2xl font-black" style={{ color: energyColor }}>
+          <span
+            className={`text-2xl font-black ${getPulseClass(energyStatus)}`}
+            style={{
+              color: energyColor,
+              ['--stat-base-color' as any]: '#5170FF',
+            }}
+          >
             {isDisguisedDevil ? '0⚡' : isFree ? 'GRATIS (0⚡)' : effEnergy > 0 ? `+${effEnergy}` : effEnergy}
           </span>
         </div>
-        <div className="bg-[#F0E714]/15 border border-[#F0E714]/50 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-[#854D0E] mb-0.5">JOY</span>
-          <span className="text-2xl font-black text-[#854D0E]">
-            {isDisguisedDevil ? '???' : card.joy > 0 ? `+${card.joy}` : card.joy}
+        <div
+          className="border rounded-xl p-2.5 text-center transition-colors duration-150"
+          style={{
+            backgroundColor: joyStatus === 'buff' ? '#16a34a18' : joyStatus === 'debuff' ? '#ff360018' : '#F0E71420',
+            borderColor: joyStatus === 'buff' ? '#16a34a66' : joyStatus === 'debuff' ? '#ff360066' : '#F0E71480',
+          }}
+        >
+          <span className="block text-sm font-black mb-0.5" style={{ color: joyColor }}>JOY</span>
+          <span
+            className={`text-2xl font-black ${getPulseClass(joyStatus)}`}
+            style={{
+              color: joyColor,
+              ['--stat-base-color' as any]: '#854D0E',
+            }}
+          >
+            {isDisguisedDevil ? '???' : effJoy > 0 ? `+${effJoy}` : effJoy}
           </span>
         </div>
-        <div className="bg-[#FF3600]/10 border border-[#FF3600]/40 rounded-xl p-2.5 text-center">
-          <span className="block text-sm font-black text-[#FF3600] mb-0.5">STRES</span>
-          <span className="text-2xl font-black text-[#FF3600]">
-            {isDisguisedDevil ? '???' : card.stress > 0 ? `+${card.stress}` : card.stress}
+        <div
+          className="border rounded-xl p-2.5 text-center transition-colors duration-150"
+          style={{
+            backgroundColor: stressStatus === 'buff' ? '#16a34a18' : stressStatus === 'debuff' ? '#ff360018' : '#FF360015',
+            borderColor: stressStatus === 'buff' ? '#16a34a66' : stressStatus === 'debuff' ? '#ff360066' : '#FF360060',
+          }}
+        >
+          <span className="block text-sm font-black mb-0.5" style={{ color: stressColor }}>STRES</span>
+          <span
+            className={`text-2xl font-black ${getPulseClass(stressStatus)}`}
+            style={{
+              color: stressColor,
+              ['--stat-base-color' as any]: '#FF3600',
+            }}
+          >
+            {isDisguisedDevil ? '???' : effStress > 0 ? `+${effStress}` : effStress}
           </span>
         </div>
       </div>
 
       {/* Output Points Row: Pemahaman & Progres */}
       <div id="tutorial-inspector-output" className="grid grid-cols-2 gap-3 py-3 border-b border-[var(--color-coffee-roast)]/20">
-        <div className="bg-[#FF976A]/10 border border-[#FF976A]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
+        <div
+          className="border rounded-xl px-4 py-2.5 flex items-center justify-between transition-colors duration-150"
+          style={{
+            backgroundColor: undStatus === 'buff' ? '#16a34a18' : undStatus === 'debuff' ? '#ff360018' : '#FF976A18',
+            borderColor: undStatus === 'buff' ? '#16a34a66' : undStatus === 'debuff' ? '#ff360066' : '#FF976A66',
+          }}
+        >
           <span className="text-base font-bold text-[#9A3412]">Pemahaman</span>
-          <span className="text-xl font-black text-[#EA580C]">
-            {isDisguisedDevil ? '??? pt' : `+${card.understanding} pt`}
+          <span
+            className={`text-xl font-black ${getPulseClass(undStatus)}`}
+            style={{
+              color: undColor,
+              ['--stat-base-color' as any]: '#EA580C',
+            }}
+          >
+            {isDisguisedDevil ? '??? pt' : `+${effUnd} pt`}
           </span>
         </div>
-        <div className="bg-[#FF73FE]/10 border border-[#FF73FE]/40 rounded-xl px-4 py-2.5 flex items-center justify-between">
+        <div
+          className="border rounded-xl px-4 py-2.5 flex items-center justify-between transition-colors duration-150"
+          style={{
+            backgroundColor: progStatus === 'buff' ? '#16a34a18' : progStatus === 'debuff' ? '#ff360018' : '#FF73FE18',
+            borderColor: progStatus === 'buff' ? '#16a34a66' : progStatus === 'debuff' ? '#ff360066' : '#FF73FE66',
+          }}
+        >
           <span className="text-base font-bold text-[#86198F]">Progres</span>
-          <span className="text-xl font-black text-[#C026D3]">
-            {isDisguisedDevil ? '??? pt' : `+${card.progress} pt`}
+          <span
+            className={`text-xl font-black ${getPulseClass(progStatus)}`}
+            style={{
+              color: progColor,
+              ['--stat-base-color' as any]: '#C026D3',
+            }}
+          >
+            {isDisguisedDevil ? '??? pt' : `+${effProg} pt`}
           </span>
         </div>
       </div>

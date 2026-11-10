@@ -432,4 +432,50 @@ html, body {
   }
 }
 
+/* ========================================================= */
+/* Dynamic Stat Breathing Pulse (WYSIWYG Feedback)          */
+/* 1.8s soft oscillation between identity color and buff/debuff */
+/* ========================================================= */
+@keyframes stat-pulse-buff {
+  0%, 100% {
+    color: #16a34a;
+    transform: scale(1);
+  }
+  50% {
+    color: var(--stat-base-color, #16a34a);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes stat-pulse-debuff {
+  0%, 100% {
+    color: #ff3600;
+    transform: scale(1);
+  }
+  50% {
+    color: var(--stat-base-color, #ff3600);
+    transform: scale(0.94);
+  }
+}
+
+.stat-pulse-buff {
+  animation: stat-pulse-buff 1.8s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform, color;
+}
+
+.stat-pulse-debuff {
+  animation: stat-pulse-debuff 1.8s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform, color;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-pulse-buff,
+  .stat-pulse-debuff {
+    animation: none !important;
+  }
+}
+
+
 

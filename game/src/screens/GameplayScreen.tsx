@@ -20,7 +20,7 @@ import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
-import { calcEffectiveCardEnergy, checkIsPreviousActionStudy } from '../engine/technique';
+import { calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
@@ -732,20 +732,23 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
       <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">
         <AnimatePresence>
-          {inspectedCard && (
-            <CardInspectorPanel
-              key="active-inspected-card"
-              card={inspectedCard}
-              isLocked={selectedCardId === inspectedCard.id}
-              isFree={(inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'}
-              effectiveEnergy={calcEffectiveCardEnergy(
-                inspectedCard,
-                run,
-                run.selectedTaskId,
-                (inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'
-              )}
-            />
-          )}
+          {inspectedCard && (() => {
+            const isFree = (inspectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+              (inspectedCard.id === 'TEK_31' && isTek31Free) ||
+              (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') ||
+              inspectedCard.id === 'TEK_36';
+            const effectiveStats = calcEffectiveCardStats(inspectedCard, run, run.selectedTaskId, isFree);
+            return (
+              <CardInspectorPanel
+                key="active-inspected-card"
+                card={inspectedCard}
+                isLocked={selectedCardId === inspectedCard.id}
+                isFree={isFree}
+                effectiveEnergy={effectiveStats.energy}
+                effectiveStats={effectiveStats}
+              />
+            );
+          })()}
         </AnimatePresence>
       </div>
 

@@ -28,8 +28,12 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
 - **Satu Font Tunggal**: Seluruh tipografi antarmuka (judul, angka, label, body) HANYA menggunakan **Plus Jakarta Sans**. Dilarang font display kedua atau font-mono.
 - **Micro-Interactions (Clean Flat Sheet Button)**: Tombol interaktif menggunakan warna solid kontras tinggi dengan feedback scale halus, dan efek kilas cahaya flat putih ber-opacity rendah (`.flat-sheen`) saat hover tanpa glow/bayangan offset.
 - **Tinta Akademik Terukur**: Identitas visual stat in-game wajib presisi seragam dengan cetakan angka pada ilustrasi kartu fisik: Energi (`#5170FF` Biru), Joy (`#F0E714` Kuning), Stres (`#FF3600` Merah), Pemahaman (`#FF976A` Oranye Salmón saat < 100%, hijau `#16A34A` saat 100%), Progres (`#FF73FE` Pink Magenta saat < 100%, hijau `#16A34A` saat 100%), dan Beban Mental (`#6B21A8` Ungu).
-- **Kartu Teknik Fisik Berilustrasi Utuh**: Menggunakan langsung gambar kartu asli dari `public/assets/cards/` tanpa frame HTML buatan, hover lift + tilt responsif, redup jika tidak dapat dimainkan.
-- **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
+- **Kartu Teknik Fisik Modular & Sistem WYSIWYG 5-Stat**:
+  - Menggunakan template resolusi tinggi (`FigmaCardView`) dengan ilustrasi kartu ber-slot dinamis, hover lift responsif, dan redup jika tidak dapat dimainkan.
+  - Teks narasi kartu pada lembar memo fisik **wajib maksimal 1 kalimat** dan **bebas rumus matematika** (rincian formula ditaruh di `CardInspectorPanel`).
+  - Koordinat 5 stat kanonik: Joy (lingkaran tengah atas), Energi (lingkaran kiri atas), Stres (lingkaran kanan atas), Pemahaman (roset kiri bawah), Progres (roset kanan bawah).
+  - Feedback visual **Soft Breathing Pulse (1.8s)**: Angka stat yang mengalami *buff* berosilasi lembut ke Hijau (`#16A34A`), sedangkan *debuff* berosilasi ke Merah (`#FF3600`).
+- **Penulisan Teknis Padat (To-The-Point)**: Seluruh deskripsi efek kartu, istirahat, dan kondisi di Card Inspector diringkaskan secara padat dan langsung menyebutkan dampak angka stat.
 
 ## Design Tokens & Palet Warna Hex
 - Token utama (warna, font, radius, shadow) didefinisikan di `src/index.css` (`@theme`).
@@ -40,10 +44,18 @@ Pemain harus merasa sedang memainkan game simulasi RPG mahasiswa di atas meja be
   - Warna Stat (Wajib Presisi): `--color-energy` (`#5170FF`), `--color-joy` (`#F0E714`), `--color-stress` (`#FF3600`), `--color-understanding` (`#FF976A`), `--color-progress` (`#FF73FE`), `--color-stat-complete` (`#16A34A`), `--color-burden` (`#6B21A8`).
   - Rarity: `--color-rarity-sangat-rendah` … `--color-rarity-tinggi`.
 
-## Motion (Framer Motion)
+## Motion & Performa Laptop Standar / Mobile Browser
 - Preset animasi bersama didefinisikan sekali dan dipakai ulang.
 - Durasi UI 150–350 ms; transisi layar halus horizontal slide-fade.
+- **Efisiensi GPU & Anti Re-Render Loop**: Animasi berulang (*infinite loop* seperti *Soft Breathing Pulse* 1.8s) wajib menggunakan transisi CSS atau properti Framer Motion yang tidak memicu *re-render* React state setiap frame, dan hanya boleh berjalan pada elemen yang sedang ter-mount/terlihat di layar.
 - Hormati `prefers-reduced-motion`: matikan gerakan getar, pertahankan perubahan state.
+
+## Umpan Balik Visual Float Badge Wajib (`FloatingNumbersFx`)
+Setiap peristiwa gameplay yang memodifikasi state secara signifikan **WAJIB** memunculkan umpan balik visual instan di stage berupa **Float Badge** bergaya anime game RPG:
+1. **Kesesatan Logika (Logical Fallacy / LF Masuk Deck)**: Saat kartu LF menyusup di malam hari, wajib memunculkan badge merah peringatan (`bg-[#FEF2F2] border-[#EF4444] text-[#991B1B]` dengan ikon `AlertTriangle`), mis. `⚠️ Kesesatan Logika Masuk: Ad Hominem`.
+2. **Pilihan Pop-up Interaktif Kartu (`TechniqueChoiceModal`)**: Hasil dari pilihan pemain (seperti tingkat kesulitan `Practice Test`, tebakan `Judgment of Learning`, atau janji `If-Then Plan`) wajib langsung menembakkan badge stat (Progres, Pemahaman, Energi, Joy, Stres) dan badge status khusus (`🎯 Tebakan Akurat`, `📝 Janji Komitmen Diikat`).
+3. **Pencairan Efek Tertunda (*Delayed Phase Payouts*)**: Bonus belajar yang baru cair di babak berikutnya (seperti Pemahaman tertunda `Sleep Consolidation` di Pagi hari atau progres `If-Then Plan` yang ditepati) wajib memunculkan float badge saat babak tersebut dimulai.
+4. **Penyaluran Non-Blocking**: Event asinkron / tertunda ditampung sementara melalui `pendingFloatingAlerts` pada `ActiveRunState` dan langsung dikonsumsi secara reaktif oleh `GameplayScreen`.
 
 ## Aksesibilitas Minimum
 - Teks kontras WCAG AA terhadap latarnya.
@@ -77,6 +89,7 @@ Stage game terkunci pada resolusi kanonik **1920×1080 (16:9)** dan di-scale oto
 ### 3. Kebijakan Transisi Teks Mikro (Freeze Layout Lama + Larangan Total di Kode Baru)
 - **Komponen & Fitur Baru**: Dilarang keras memakai `text-[8px]`, `text-[9px]`, `text-[10px]`, atau `text-[11px]`. Seluruh komponen baru wajib mematuhi Matriks Ukuran Font Minimum di atas.
 - **File Lama yang Sudah Stabil**: Untuk komponen/modal lama yang masih memuat ukuran mikro namun sudah berjalan baik dan memiliki tata letak rapat yang presisi, **jangan mengubah ukuran font-nya secara sepihak** saat melakukan bugfix atau revisi lain agar layout tidak bergeser/pecah—hanya lakukan upscaling pada file lama tersebut jika diminta secara eksplisit oleh user.
+- **Penyisipan Sub-Elemen di Dalam Container Lama**: Jika menyisipkan badge/indikator kecil ke dalam container komponen lama yang belum di-upscale, ukuran teks sub-elemen tersebut diizinkan menyesuaikan proporsi container induknya agar tidak memicu *overflow* atau merusak tata letak sekitarnya.
 
 ---
 

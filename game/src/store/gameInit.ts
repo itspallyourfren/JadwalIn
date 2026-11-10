@@ -117,5 +117,17 @@ export const createInitialRunState = (
     // --- CHR-12 Pia ---
     piaActiveReaction: null,
     piaActiveChapter: 1,
+
+    // --- Card V2 System ---
+    pendingEffects: [],
+    longTermMemoryPile: [],
+    pendingHandMods: null,
+    reservedHandCards: [],
+    riskFailStreak: 0,
+    deferredReturnCards: [],
+    echoStages: {},
+    studyActionsToday: 0,
+    recentOfficeHoursCycle: null,
+    activeTechniqueChoice: null,
   }
 }

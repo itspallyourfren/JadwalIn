@@ -18,6 +18,7 @@ import {
 import { ActionLogModal } from './ActionLogModal';
 import { soundManager } from './AudioPlayer';
 import { MapsCommitmentPage3 } from './MapsCommitmentPage3';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { getCardAsset } from '../data/assetMap';
 import teknikJson from '../data/teknik.json';
 import type {
@@ -520,11 +521,10 @@ export const MapsReflectionPanel: React.FC<MapsReflectionPanelProps> = ({ curren
                 {/* Detail Kartu Terpilih/Hover */}
                 {activeFavCard && (
                   <div className="p-3.5 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl flex items-center gap-3.5">
-                    <div className="w-16 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs">
-                      <img
-                        src={getCardAsset(activeFavCard.id)}
-                        alt={activeFavCard.name}
-                        className="w-full h-full object-contain"
+                    <div className="w-16 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs flex items-center justify-center pointer-events-none">
+                      <FigmaCardView
+                        card={activeFavCard}
+                        width={64}
                       />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1">

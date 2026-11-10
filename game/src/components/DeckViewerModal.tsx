@@ -11,6 +11,8 @@ import { RestCatalogView } from './RestCatalogView';
 import { CampusEventCatalogView } from './CampusEventCatalogView';
 import { TechniqueCatalogView } from './TechniqueCatalogView';
 import { getCardAsset } from '../data/assetMap';
+import { FALLACY_REAL_WORLD_ENTRIES, getFallacyCard, isFallacyCard } from '../data/fallacyCards';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import eventJson from '../data/event_kampus.json';
 import istirahatJson from '../data/istirahat.json';
 import teknikJson from '../data/teknik.json';
@@ -84,7 +86,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   if (!isOpen) return null;
 
   const allTeknik = teknikJson as TechniqueData[];
-  const allRealWorld = teknikRealitaJson as RealWorldTechnique[];
+  const allRealWorld: RealWorldTechnique[] = [
+    ...(teknikRealitaJson as RealWorldTechnique[]),
+    ...FALLACY_REAL_WORLD_ENTRIES,
+  ];
   const allCampusEvents = eventJson as unknown as CampusEventData[];
   const allRests = istirahatJson as RestData[];
 
@@ -125,7 +130,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
   const currentCards = getCardList();
   const activeDetailCard = selectedCardId
-    ? allTeknik.find((t) => t.id === selectedCardId)
+    ? allTeknik.find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? null
     : null;
 
   const realWorldSelectedCard = selectedRealWorldCardId
@@ -156,7 +161,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
       case 'REAL_WORLD':
         return 'Ensiklopedia Teknik Belajar';
       case 'CATALOG':
-        return `Katalog ${allTeknik.length} Kartu Teknik (Metode Nyata & Fiksi Karakter)`;
+        return 'Galeri Kartu';
       default:
         return `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`;
     }
@@ -184,7 +189,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
       : []),
     {
       id: 'CATALOG' as TabType,
-      title: 'Katalog Kartu Teknik',
+      title: 'Galeri Kartu',
       subtitle: 'Metode & Kartu Karakter',
       count: allTeknik.length,
       isActive: activeTab === 'CATALOG',
@@ -413,10 +418,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 h-full max-h-[640px] content-start auto-rows-max">
                     {filteredRealWorld.map((item) => {
                       const cardImg = getCardAsset(item.id);
+                      const fallacyCard = getFallacyCard(item.id);
+                      const cardData = allTeknik.find((t) => t.id === item.id) ?? fallacyCard;
 
                       return (
                         <div
                           key={item.id}
+                          data-card-asset={cardImg}
                           onClick={() => setSelectedRealWorldCardId(item.id)}
                           className="group bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3.5 flex flex-col transition-colors cursor-pointer shadow-xs hover:bg-[#F5EFE6] h-fit"
                         >
@@ -427,13 +435,22 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                 setFullCardViewId(item.id);
                               }}
                               title="Klik untuk memperbesar gambar kartu"
-                              className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3] cursor-zoom-in group"
+                              className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3] cursor-zoom-in group flex items-center justify-center"
                             >
-                              <img
-                                src={cardImg}
-                                alt={item.name}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                              />
+                              {cardData ? (
+                                <div className="pointer-events-none flex items-center justify-center w-full h-full">
+                                  <FigmaCardView
+                                    card={cardData}
+                                    width={158}
+                                  />
+                                </div>
+                              ) : (
+                                <img
+                                  src={cardImg}
+                                  alt={item.name}
+                                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                                />
+                              )}
                               <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                 <span className="p-1.5 rounded-full bg-black/60 text-white shadow-sm">
                                   <Maximize2 size={16} />
@@ -502,14 +519,16 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                         </div>
                       ) : (
                         currentCards.map((cardId, index) => {
-                          const card = allTeknik.find((t) => t.id === cardId);
+                          const card = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
                           if (!card) return null;
+                          const isFallacy = isFallacyCard(card.id);
                           const cardImg = getCardAsset(card.id);
                           const isSelected = selectedCardId === card.id;
 
                           return (
                             <div
                               key={`${cardId}-${index}`}
+                              data-card-asset={cardImg}
                               onClick={() => setSelectedCardId(card.id)}
                               className={`border-2 rounded-2xl p-3 flex flex-col transition-colors cursor-pointer shadow-xs h-fit ${
                                 isSelected
@@ -524,13 +543,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                   setFullCardViewId(card.id);
                                 }}
                                 title="Klik untuk melihat gambar kartu ukuran penuh"
-                                className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] border border-[#D4C3A3] cursor-zoom-in group relative"
+                                className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] border border-[#D4C3A3] cursor-zoom-in group relative flex items-center justify-center"
                               >
-                                <img
-                                  src={cardImg}
-                                  alt={card.name}
-                                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                                />
+                                <div className="pointer-events-none flex items-center justify-center w-full h-full">
+                                  <FigmaCardView
+                                    card={card}
+                                    width={158}
+                                  />
+                                </div>
                                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                   <span className="p-1.5 rounded-full bg-black/60 text-white shadow-sm">
                                     <Maximize2 size={16} />
@@ -542,11 +562,15 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                 {card.name}
                               </h4>
                               <div className="flex justify-between items-center text-xs font-black mt-2 pt-2 border-t border-[#D4C3A3]/60">
-                                <span className="flex items-center gap-1 text-[#1D4ED8]">
-                                  <Zap size={13} /> {card.energy} Energi
-                                </span>
-                                <span className={`text-xs font-black px-2 py-0.5 rounded border ${getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
-                                  {getCardTier(card.rarity)}
+                                {isFallacy ? (
+                                  <span className="text-[#991B1B] font-black">Pasif di Tangan</span>
+                                ) : (
+                                  <span className="flex items-center gap-1 text-[#1D4ED8]">
+                                    <Zap size={13} /> {card.energy} Energi
+                                  </span>
+                                )}
+                                <span className={`text-xs font-black px-2 py-0.5 rounded border ${isFallacy ? 'bg-red-50 text-red-900 border-red-200' : getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
+                                  {isFallacy ? 'Kesesatan Logika' : getCardTier(card.rarity)}
                                 </span>
                               </div>
                             </div>
@@ -562,13 +586,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                           <div
                             onClick={() => setFullCardViewId(activeDetailCard.id)}
                             title="Klik untuk melihat gambar kartu ukuran penuh"
-                            className="w-36 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3] cursor-zoom-in group relative hover:border-[#8C6D53] transition-all"
+                            className="w-36 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3] cursor-zoom-in group relative hover:border-[#8C6D53] transition-all flex items-center justify-center"
                           >
-                            <img
-                              src={getCardAsset(activeDetailCard.id)}
-                              alt={activeDetailCard.name}
-                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                            />
+                            <div className="pointer-events-none flex items-center justify-center w-full h-full">
+                              <FigmaCardView
+                                card={activeDetailCard}
+                                width={142}
+                              />
+                            </div>
                             <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-black pointer-events-none">
                               <Maximize2 size={16} />
                               <span>Perbesar</span>
@@ -577,25 +602,33 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
                           <div className="text-center">
                             <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-                              Syarat Waktu: {activeDetailCard.timeRequirement}
+                              {isFallacyCard(activeDetailCard.id)
+                                ? 'Kesesatan Logika (Pasif di Tangan)'
+                                : `Syarat Waktu: ${activeDetailCard.timeRequirement}`}
                             </span>
                             <h3 className="font-black text-xl text-[#3D2614] mt-0.5">
                               {activeDetailCard.name}
                             </h3>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2 text-sm font-black p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
-                            <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
-                            <span className="text-[#B45309]">★ {getCardTier(activeDetailCard.rarity)}</span>
-                            <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
-                            <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
-                          </div>
+                          {isFallacyCard(activeDetailCard.id) ? (
+                            <div className="p-3 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] text-sm font-bold text-[#991B1B]">
+                              "{activeDetailCard.description}"
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-2 gap-2 text-sm font-black p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
+                              <span className="text-[#1D4ED8]">⚡ Energi: {activeDetailCard.energy}</span>
+                              <span className="text-[#B45309]">★ {getCardTier(activeDetailCard.rarity)}</span>
+                              <span className="text-[#D97706]">📈 Progres: +{activeDetailCard.progress}</span>
+                              <span className="text-[#2D6A4F]">📖 Paham: +{activeDetailCard.understanding}</span>
+                            </div>
+                          )}
 
                           {activeDetailCard.specialEffect && activeDetailCard.specialEffect !== 'Tidak Ada' ? (
                             <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl shadow-xs">
                               <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
                                 <Sparkles size={15} className="text-[#B45309]" />
-                                <span>Efek Khusus Kartu</span>
+                                <span>{isFallacyCard(activeDetailCard.id) ? 'Dampak Pasif di Tangan' : 'Efek Khusus Kartu'}</span>
                               </div>
                               <p className="text-sm text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
                                 {activeDetailCard.specialEffect}
@@ -657,14 +690,33 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                 <X size={22} />
               </button>
 
-              {/* Pure Card Asset Image - NO Frame, Full Display */}
-              <img
-                src={getCardAsset(fullCardViewId)}
-                alt={fullCardViewId}
-                onClick={() => setFullCardViewId(null)}
-                title="Klik gambar untuk menutup"
-                className="h-[780px] max-h-[84vh] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
-              />
+              {/* Full FigmaCardView for all cards */}
+              {(() => {
+                const zoomCard = allTeknik.find((t) => t.id === fullCardViewId) ?? getFallacyCard(fullCardViewId);
+                if (zoomCard) {
+                  return (
+                    <div
+                      onClick={() => setFullCardViewId(null)}
+                      title="Klik kartu untuk menutup"
+                      className="cursor-zoom-out select-none flex items-center justify-center"
+                    >
+                      <FigmaCardView
+                        card={zoomCard}
+                        width={560}
+                      />
+                    </div>
+                  );
+                }
+                return (
+                  <img
+                    src={getCardAsset(fullCardViewId)}
+                    alt={fullCardViewId}
+                    onClick={() => setFullCardViewId(null)}
+                    title="Klik gambar untuk menutup"
+                    className="h-[780px] max-h-[84vh] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
+                  />
+                );
+              })()}
 
               {/* Minimal Hint Underneath */}
               <span className="mt-3 text-xs font-bold text-white/85 tracking-wide bg-black/60 px-3.5 py-1 rounded-full border border-white/15 shadow-sm">

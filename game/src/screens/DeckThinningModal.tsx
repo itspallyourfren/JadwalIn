@@ -5,7 +5,8 @@ import { Trash2, X, Clock, Sparkles, AlertTriangle, ArrowRight, RotateCcw, Lock 
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
-import { getCardAsset } from '../data/assetMap';
+import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, TechniqueData, TechniqueId } from '../data/types';
 import { canThinTechnique, drawCards, getCardTier, getCardTierBadgeStyle, isCharacterExclusiveTechnique } from '../engine/deck';
@@ -28,7 +29,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
   const deckCards = useMemo(() => {
     if (!currentRun?.deck) return [];
     return currentRun.deck
-      .map((id) => (teknikJson as TechniqueData[]).find((t) => t && t.id === id))
+      .map((id) => (teknikJson as TechniqueData[]).find((t) => t && t.id === id) ?? getFallacyCard(id))
       .filter((c): c is TechniqueData => Boolean(c));
   }, [currentRun?.deck]);
 
@@ -170,8 +171,8 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
             <div className="flex-1 min-h-0 overflow-y-auto pr-2 rounded-xl border border-[var(--color-coffee-roast)]/20 bg-[var(--color-paper-card)]/40 p-4">
               <div className="grid grid-cols-4 gap-4">
                 {deckCards.map((card, idx) => {
-                  const cardImg = getCardAsset(card.id);
                   const isExclusive = isCharacterExclusiveTechnique(card.id);
+                  const isFallacy = isFallacyCard(card.id);
 
                   return (
                     <motion.div
@@ -182,35 +183,37 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       className={`p-3.5 rounded-2xl flex flex-col justify-between transition-all cursor-pointer border-2 shadow-xs relative overflow-hidden flat-sheen select-none ${
                         isExclusive
                           ? 'bg-[var(--color-paper-cream)] border-amber-400/80 hover:border-amber-500'
+                          : isFallacy
+                          ? 'bg-[#FEF2F2] border-red-400 hover:border-red-600'
                           : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)] hover:bg-[var(--color-paper-white)]'
                       }`}
                     >
                       <div>
                         {/* Badge Eksklusif Karakter jika Terkunci */}
                         {isExclusive && (
-                          <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-black px-2 py-0.5 rounded-md shadow-xs">
+                          <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black px-2 py-0.5 rounded-md shadow-xs">
                             <Lock size={10} className="text-amber-800" />
                             <span>EKSKLUSIF</span>
                           </div>
                         )}
 
                         {/* Gambar Fisik Kartu Tegak 3:4 */}
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 border border-[var(--color-coffee-roast)]/20 bg-white">
-                          <img
-                            src={cardImg}
-                            alt={card.name}
-                            className="w-full h-full object-contain"
-                            loading="lazy"
-                          />
+                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 border border-[var(--color-coffee-roast)]/20 bg-white flex items-center justify-center">
+                          <div className="pointer-events-none flex items-center justify-center">
+                            <FigmaCardView
+                              card={card}
+                              width={236}
+                            />
+                          </div>
                         </div>
 
                         {/* Rarity & Biaya Energi */}
                         <div className="flex items-center justify-between gap-1 mb-1.5">
-                          <span className={`text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border ${getCardTierBadgeStyle(card.rarity)}`}>
-                            {getCardTier(card.rarity)}
+                          <span className={`text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border ${isFallacy ? 'bg-red-100 text-red-900 border-red-300' : getCardTierBadgeStyle(card.rarity)}`}>
+                            {isFallacy ? 'Kesesatan Logika' : getCardTier(card.rarity)}
                           </span>
-                          <span className="text-xs font-black text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
-                            ⚡ {card.energy}
+                          <span className={`text-xs font-black px-2 py-0.5 rounded border ${isFallacy ? 'text-red-900 bg-red-50 border-red-200' : 'text-blue-900 bg-blue-50 border-blue-200'}`}>
+                            {isFallacy ? 'Pasif' : `⚡ ${card.energy}`}
                           </span>
                         </div>
 
@@ -302,12 +305,13 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               <div className="grid grid-cols-12 gap-8 items-stretch">
                 {/* Kolom Kiri: Kartu Fisik Utuh Jauh Lebih Besar */}
                 <div className="col-span-5 flex flex-col items-center justify-center py-1">
-                  <div className="w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/30 bg-white shadow-lg">
-                    <img
-                      src={getCardAsset(selectedCard.id)}
-                      alt={selectedCard.name}
-                      className="w-full h-full object-contain"
-                    />
+                  <div className="w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/30 bg-white shadow-lg flex items-center justify-center">
+                    <div className="pointer-events-none flex items-center justify-center">
+                      <FigmaCardView
+                        card={selectedCard}
+                        width={336}
+                      />
+                    </div>
                   </div>
                   <div className="mt-3.5 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 py-1.5 px-4 rounded-xl">
                     <Clock size={15} className="text-[var(--color-leather-cedar)]" />

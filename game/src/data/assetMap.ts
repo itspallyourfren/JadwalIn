@@ -175,6 +175,31 @@ export const CARD_ASSETS: Record<TechniqueId, string> = {
   TEK_36: '/assets/cards/tek_36_adapt.webp',
   TEK_37: '/assets/cards/tek_37_revival.webp',
   TEK_38: '/assets/cards/tek_38_the_devil_himself.webp',
+  TEK_39: '/assets/cards/illustrations/tek (39).jpg',
+  TEK_40: '/assets/cards/illustrations/tek (40).jpg',
+  TEK_41: '/assets/cards/illustrations/tek (41).jpg',
+  TEK_42: '/assets/cards/illustrations/tek (42).jpg',
+  TEK_43: '/assets/cards/illustrations/tek (43).jpg',
+  TEK_44: '/assets/cards/illustrations/tek (44).jpg',
+  TEK_45: '/assets/cards/illustrations/tek (45).jpg',
+  TEK_46: '/assets/cards/illustrations/tek (46).jpg',
+  TEK_47: '/assets/cards/illustrations/tek (47).jpg',
+  TEK_48: '/assets/cards/illustrations/tek (48).jpg',
+  TEK_49: '/assets/cards/illustrations/tek (49).jpg',
+  TEK_50: '/assets/cards/illustrations/tek (50).jpg',
+  TEK_51: '/assets/cards/illustrations/tek (51).jpg',
+  TEK_52: '/assets/cards/illustrations/tek (52).jpg',
+  TEK_53: '/assets/cards/illustrations/tek (53).jpg',
+  TEK_54: '/assets/cards/illustrations/tek (54).jpg',
+  TEK_55: '/assets/cards/illustrations/tek (55).jpg',
+  TEK_56: '/assets/cards/illustrations/tek (56).jpg',
+  TEK_57: '/assets/cards/illustrations/tek (57).jpg',
+  TEK_58: '/assets/cards/illustrations/tek (58).jpg',
+  FAL_01: '/assets/cards/illustrations/fallacy/tek (40).jpg',
+  FAL_02: '/assets/cards/illustrations/fallacy/tek (41).jpg',
+  FAL_03: '/assets/cards/illustrations/fallacy/tek (42).jpg',
+  FAL_04: '/assets/cards/illustrations/fallacy/tek (43).jpg',
+  FAL_05: '/assets/cards/illustrations/fallacy/tek (44).jpg',
 }
 
 export function getCharacterAsset(id: CharacterId) {
@@ -182,7 +207,13 @@ export function getCharacterAsset(id: CharacterId) {
 }
 
 export function getCardAsset(id: TechniqueId): string {
-  return CARD_ASSETS[id] ?? '/assets/cards/tek_01_pomodoro.webp'
+  if (CARD_ASSETS[id]) return CARD_ASSETS[id]
+  const match = id.match(/^TEK_(\d+)$/)
+  if (match) {
+    const num = parseInt(match[1], 10)
+    return `/assets/cards/illustrations/tek (${num}).jpg`
+  }
+  return '/assets/cards/tek_01_pomodoro.webp'
 }
 
 export function getEndingAsset(endingId: string) {

@@ -4,7 +4,10 @@ import { X, ChevronLeft, ChevronRight, BookOpen, Brain, GraduationCap, Gamepad2,
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { getCardAsset } from '../data/assetMap';
-import type { RealWorldTechnique } from '../data/types';
+import { getFallacyCard } from '../data/fallacyCards';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
+import teknikJson from '../data/teknik.json';
+import type { RealWorldTechnique, TechniqueData } from '../data/types';
 
 interface RealWorldDetailModalProps {
   isOpen: boolean;
@@ -45,6 +48,8 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
   if (!isOpen || !technique) return null;
 
   const cardImg = getCardAsset(technique.id);
+  const fallacyCard = getFallacyCard(technique.id);
+  const fullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard;
 
   return (
     <ModalBackdrop zIndex="z-[140]" onClose={onClose}>
@@ -64,7 +69,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
-                    {technique.category}
+                    {fallacyCard ? 'Kesesatan Logika (Pasif di Tangan)' : technique.category}
                   </span>
                 </div>
                 <h2 className="text-3xl font-black text-[var(--color-coffee-roast)] mt-1">
@@ -114,12 +119,21 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
           <div className="flex-1 overflow-hidden flex gap-6">
             {/* Left Column: Visual Card & Origin Card */}
             <div className="w-[320px] shrink-0 flex flex-col gap-3.5">
-              <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-umber)]/25 bg-white relative">
-                <img
-                  src={cardImg}
-                  alt={technique.name}
-                  className="w-full h-full object-contain"
-                />
+              <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-umber)]/25 bg-white relative flex items-center justify-center">
+                {fullCard ? (
+                  <div className="pointer-events-none flex items-center justify-center w-full h-full">
+                    <FigmaCardView
+                      card={fullCard}
+                      width={316}
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={cardImg}
+                    alt={technique.name}
+                    className="w-full h-full object-contain"
+                  />
+                )}
               </div>
 
               {/* Creator & Literature Box */}

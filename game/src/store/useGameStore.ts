@@ -3,12 +3,15 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
-  ActiveModalType, CampusEventChoice, CharacterId, GameStoreState,
+  ActiveModalType, ActiveRunState, CampusEventChoice, CharacterId, GameStoreState,
   Phase, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
-import { drawHand, rerollHand, sanitizeDeckPiles } from '../engine/deck'
+import { sanitizeDeckPiles } from '../engine/deck'
+import { resolvePhaseHand, resolveRerollHand } from '../engine/handPipeline'
+import { resolveDelayedEffectsForPhase, resolveChapterTransitionEffects } from '../engine/cardEffects'
+import { createTechniqueChoiceState } from '../engine/techniqueChoice'
 import { calcSemesterRemainingBabak, calcMentalBurden, checkBurnoutTrigger, clampStat, getChapter } from '../engine/formula'
-import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect, applyNindyaStudioClamps } from '../engine/expertMechanics'
+import { clampCourseUnderstanding, isRasheedEventImmune, rollDevilEffect } from '../engine/expertMechanics'
 import { getTechniqueData } from '../engine/technique'
 import { createRng } from '../engine/rng'
 import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
@@ -24,7 +27,7 @@ import { advanceNightTransition } from './gameNight'
 import { rollCampusEvent } from '../engine/campusEvent'
 import {
   applyRestToRun, applyTechniqueToRun, checkLectureScheduled,
-  decrementConditionsCountdown, decrementTasksCountdown, evaluatePhaseConditions, getHandSizeForPhase,
+  decrementConditionsCountdown, decrementTasksCountdown, evaluatePhaseConditions,
 } from './gameTurn'
 import { resolveFinalRunState } from './runResolution'
 import { pruneArchiveRuns, toggleArchivePin } from '../engine/mapsReflection'
@@ -45,8 +48,11 @@ export type GameActions = {
   initRun: (characterId: CharacterId, seed?: number) => void
   drawPhaseHand: () => void
   executePlayCard: (techniqueId: TechniqueId, targetTaskId?: TaskId, handIndex?: number) => void
+  resolveTechniqueChoice: (choiceOptionId: string) => void
+  dismissTechniqueChoice: () => void
   executeQuickRest: () => void
   clearLastRestResult: () => void
+  clearPendingFloatingAlerts: () => void
   rerollHandAction: () => void
   handleLectureAction: (attended: boolean) => void
   resolveCampusEvent: (choice: CampusEventChoice, eventTitle: string) => void
@@ -115,161 +121,25 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const run = get().currentRun
         if (!run) return
 
-        // Nindya CHR-11 Studio Charrette:
-        if (run.characterId === 'CHR-11' && run.isStudioCharrette) {
-          if (run.phase !== 'Pagi') {
-            // Babak Siang, Sore, Malam: TIDAK draw kartu baru, pertahankan 5 kartu terpilih!
-            return
-          }
-          // Pagi: Draw 5 kartu unik dari deck
-          const rng = createRng(run.seed + run.cycle * 100 + 42)
-          const uniqueDeck = Array.from(new Set(run.deck || []))
-          const shuffled = [...uniqueDeck]
-          for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(rng() * (i + 1))
-            const temp = shuffled[i]
-            shuffled[i] = shuffled[j]
-            shuffled[j] = temp
-          }
-          const studioHand = shuffled.slice(0, 5)
-          const studioDrawPile = shuffled.slice(5)
-          set({
-            currentRun: {
-              ...run,
-              hand: studioHand,
-              drawPile: studioDrawPile,
-              discardPile: [],
-              rerollsLeft: 0,
-              stats: applyNindyaStudioClamps(run.stats),
-            },
-          })
-          return
-        }
-
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
-        const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
-        const isRendra = run.characterId === 'CHR-09'
-        const isCourtActive = Boolean(isRendra && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0)))
+        const phaseHandRes = resolvePhaseHand(run, get().isTutorialMode, rng)
+        const nextRunState = phaseHandRes.run
 
-        const sanitized = sanitizeDeckPiles(
-          run.deck,
-          run.hand,
-          run.drawPile,
-          run.discardPile,
-          run.exhaustPile,
-          run.characterId,
-          isCourtActive
-        )
-
-        const handToDiscard = isCourtActive
-          ? []
-          : sanitized.hand.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
-
-        let cleanDiscard = [
-          ...sanitized.discardPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id)),
-          ...handToDiscard,
-        ]
-        let cleanDrawPile = sanitized.drawPile.filter((id) => !['TEK_24', 'TEK_36', 'TEK_37'].includes(id))
-
-        if (isRendra) {
-          let devilSeen = false
-          cleanDiscard = cleanDiscard.filter((id) => {
-            if (id === 'TEK_38') {
-              if (devilSeen) return false
-              devilSeen = true
-              return true
-            }
-            return true
-          })
-          cleanDrawPile = cleanDrawPile.filter((id) => {
-            if (id === 'TEK_38') {
-              if (devilSeen) return false
-              devilSeen = true
-              return true
-            }
-            return true
-          })
-        }
-
-        const currentTotal = cleanDrawPile.length + cleanDiscard.length
-        if (currentTotal < handSize && sanitized.deck && sanitized.deck.length > 0) {
-          const allDeck = [...sanitized.deck]
-          const currentDeck = [...cleanDrawPile, ...cleanDiscard]
-          for (const c of allDeck) {
-            const countInCurrent = currentDeck.filter((x) => x === c).length
-            const countInDeck = allDeck.filter((x) => x === c).length
-            if (countInCurrent < countInDeck) {
-              cleanDiscard.push(c)
-              currentDeck.push(c)
-            }
-          }
-        }
-
-        let { hand, drawPile, discardPile } = drawHand(cleanDrawPile, cleanDiscard, handSize, rng, run.phase)
-
-        if (isCourtActive) {
-          discardPile = [...discardPile, ...hand.filter((id) => id !== 'TEK_38')]
-        }
-
-        const modified = expert.expertModifyDrawnHand(run, hand, rng, false)
-        hand = modified.hand
-        const disguise = modified.disguise
-
-        // Exhaust SKS (TEK_24): Guaranteed in Cycle 16 (Day 16) for non-Celyn & non-Mahika as long as not exhausted
-        const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
-        let malamRerollCount = run.malamRerollCount ?? 0
-        if (run.cycle === 16 && run.phase === 'Malam') {
-          malamRerollCount = 0
-        }
-        if (run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
-          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
-          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-          const replacedCard = hand[replaceIdx]
-          drawPile = [replacedCard, ...drawPile]
-          hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
-        }
-
-        // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
-        if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
-          const drawIdx = drawPile.indexOf('TEK_05')
-          const discardIdx = discardPile.indexOf('TEK_05')
-          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37' && id !== 'TEK_24')
-          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-          const replacedCard = hand[replaceIdx]
-          if (drawIdx !== -1) {
-            drawPile = [...drawPile.slice(0, drawIdx), replacedCard, ...drawPile.slice(drawIdx + 1)]
-            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
-          } else if (discardIdx !== -1) {
-            discardPile = [...discardPile.slice(0, discardIdx), replacedCard, ...discardPile.slice(discardIdx + 1)]
-            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
-          }
-        }
-
-        if (get().isTutorialMode && !hand.includes('TEK_01') && hand.length > 0) {
-          hand = ['TEK_01', ...hand.slice(1)]
-        }
-
-        // Invariant guard for CHR-07 Bhumi: hand must NEVER exceed standard handSize unless TEK_36 (Adapt) is present
-        if (run.characterId === 'CHR-07') {
-          if (!hand.includes('TEK_36') && hand.length > handSize) {
-            const excess = hand.slice(handSize)
-            hand = hand.slice(0, handSize)
-            discardPile = [...discardPile, ...excess]
-          }
-        }
-
-        let activeConditions = [...(run.activeConditions ?? [])]
-        let nirmalaCycleTriggered = run.nirmalaInAMoodCycleTriggered
-        if (run.characterId === 'CHR-02' && nirmalaCycleTriggered !== run.cycle && rng() < 0.15) {
-          nirmalaCycleTriggered = run.cycle
+        let activeConditions = [...(nextRunState.activeConditions ?? [])]
+        let nirmalaCycleTriggered = nextRunState.nirmalaInAMoodCycleTriggered
+        if (nextRunState.characterId === 'CHR-02' && nirmalaCycleTriggered !== nextRunState.cycle && rng() < 0.15) {
+          nirmalaCycleTriggered = nextRunState.cycle
           activeConditions = [
             ...activeConditions.filter((c) => c.key !== 'in_a_mood'),
             { key: 'in_a_mood', name: 'In A Mood (+15% Progres & Pemahaman)', durationTurns: 1 },
           ]
         }
 
-        const forcedLectureCheck = checkForcedLectureSkip(run, get().isTutorialMode)
+        const forcedLectureCheck = checkForcedLectureSkip(
+          { ...nextRunState, activeConditions, nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered },
+          get().isTutorialMode
+        )
         if (forcedLectureCheck.isForcedSkip) {
           set({ currentRun: forcedLectureCheck.nextRun })
           if (forcedLectureCheck.isGameOver) get().resolveFinalRun()
@@ -279,17 +149,14 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         const { isScheduled, course } = get().isTutorialMode
           ? { isScheduled: false, course: undefined }
-          : checkLectureScheduled(run.characterId, run.cycle, run.phase)
+          : checkLectureScheduled(nextRunState.characterId, nextRunState.cycle, nextRunState.phase)
 
         set({
           currentRun: {
-            ...run,
-            hand,
-            drawPile,
-            discardPile,
+            ...nextRunState,
             activeConditions,
-            malamRerollCount,
-            devilDisguise: disguise,
+            malamRerollCount: phaseHandRes.malamRerollCount,
+            devilDisguise: phaseHandRes.disguise,
             nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
             lectureActive: isScheduled,
             scheduledLectureCourse: isScheduled ? (course ?? null) : null,
@@ -444,9 +311,91 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           get().advancePhase()
           return
         }
+        if (['TEK_47', 'TEK_48', 'TEK_49', 'TEK_55', 'TEK_57'].includes(techniqueId)) {
+          const choiceState = createTechniqueChoiceState(techniqueId, run, targetTaskId ?? run.selectedTaskId, handIndex)
+          const currentQueue = run.modalQueue ?? []
+          set({
+            currentRun: {
+              ...run,
+              activeTechniqueChoice: choiceState,
+              modalQueue: currentQueue.includes('TECHNIQUE_CHOICE')
+                ? currentQueue
+                : [...currentQueue, 'TECHNIQUE_CHOICE'],
+            },
+          })
+          return
+        }
         const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId, false, { handIndex: handIndex ?? undefined })
         set({ currentRun: nextRun })
         get().advancePhase(false, skipNextPhase)
+      },
+
+      resolveTechniqueChoice: (choiceOptionId: string) => {
+        const run = get().currentRun
+        if (!run || !run.activeTechniqueChoice) return
+        const choice = run.activeTechniqueChoice
+        const { nextRun, skipNextPhase } = applyTechniqueToRun(
+          run,
+          choice.techniqueId,
+          choice.targetTaskId,
+          false,
+          { handIndex: choice.handIndex, choiceOptionId }
+        )
+        const nextModalQueue = (nextRun.modalQueue ?? []).filter((m) => m !== 'TECHNIQUE_CHOICE')
+
+        const choiceLog = nextRun.actionHistory?.[0]
+        const choiceFloatingItems: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+        if (choiceLog) {
+          choiceLog.deltaProgress?.forEach((p) => {
+            choiceFloatingItems.push({ text: `+${p.delta} Progres`, type: 'progress' })
+          })
+          choiceLog.deltaUnderstanding?.forEach((u) => {
+            choiceFloatingItems.push({ text: `${u.delta > 0 ? '+' : ''}${u.delta} Pemahaman`, type: 'gain' })
+          })
+          const ds = choiceLog.deltaStats
+          if (ds?.energy && ds.energy !== 0) {
+            choiceFloatingItems.push({ text: `${ds.energy > 0 ? '+' : ''}${ds.energy} Energi`, type: ds.energy > 0 ? 'gain' : 'loss' })
+          }
+          if (ds?.joy && ds.joy !== 0) {
+            choiceFloatingItems.push({ text: `${ds.joy > 0 ? '+' : ''}${ds.joy} Joy`, type: ds.joy > 0 ? 'gain' : 'loss' })
+          }
+          if (ds?.stress && ds.stress !== 0) {
+            choiceFloatingItems.push({ text: `${ds.stress > 0 ? '+' : ''}${ds.stress} Stres`, type: ds.stress < 0 ? 'gain' : 'stress' })
+          }
+          if (choiceLog.description?.includes('Tebakan Akurat')) {
+            choiceFloatingItems.push({ text: '🎯 Tebakan Akurat (+1 Cari Ide Lain)', type: 'gain' })
+          } else if (choiceLog.description?.includes('Terlalu Percaya Diri')) {
+            choiceFloatingItems.push({ text: '⚠️ Tebakan Meleset (Terlalu Percaya Diri)', type: 'loss' })
+          } else if (choiceLog.description?.includes('Komitmen Diikat')) {
+            choiceFloatingItems.push({ text: '📝 Janji Komitmen Diikat', type: 'info' })
+          }
+        }
+
+        set({
+          currentRun: {
+            ...nextRun,
+            pendingFloatingAlerts: [
+              ...(nextRun.pendingFloatingAlerts ?? []),
+              ...choiceFloatingItems,
+            ],
+            activeTechniqueChoice: null,
+            modalQueue: nextModalQueue,
+          },
+        })
+        get().advancePhase(false, skipNextPhase)
+      },
+
+      dismissTechniqueChoice: () => {
+        const run = get().currentRun
+        if (!run) return
+        const nextModalQueue = (run.modalQueue ?? []).filter((m) => m !== 'TECHNIQUE_CHOICE')
+        set({
+          currentRun: {
+            ...run,
+            activeTechniqueChoice: null,
+            modalQueue: nextModalQueue,
+          },
+        })
       },
 
       executeQuickRest: () => {
@@ -462,99 +411,22 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         if (run) set({ currentRun: { ...run, lastRestResult: null, decisionStartedAt: Date.now() } })
       },
 
+      clearPendingFloatingAlerts: () => {
+        const run = get().currentRun
+        if (run) set({ currentRun: { ...run, pendingFloatingAlerts: [] } })
+      },
+
       rerollHandAction: () => {
         const run = get().currentRun
         if (!run || run.isStudioCharrette || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
-        const handSize = getHandSizeForPhase(run.characterId, run.phase, run)
-
-        const sanitized = sanitizeDeckPiles(
-          run.deck,
-          run.hand,
-          run.drawPile,
-          run.discardPile,
-          run.exhaustPile,
-          run.characterId,
-          false
-        )
-
-        // Bhumi CHR-07: Adapt card TEK_36 is preserved in hand and NEVER discarded
-        const hadBhumiAdapt = run.characterId === 'CHR-07' && sanitized.hand.includes('TEK_36')
-        const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
-        const shouldPreserveSks = run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24')
-
-        const cleanHand = sanitized.hand.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
-        const cleanDraw = sanitized.drawPile.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
-        let cleanDiscard = sanitized.discardPile.filter((id) => !(shouldPreserveSks && id === 'TEK_24') && !['TEK_36', 'TEK_37'].includes(id))
-
-        const currentRerollTotal = cleanDraw.length + cleanDiscard.length + cleanHand.length
-        if (currentRerollTotal < handSize && sanitized.deck && sanitized.deck.length > 0) {
-          const allDeck = [...sanitized.deck]
-          const currentDeck = [...cleanDraw, ...cleanDiscard, ...cleanHand]
-          for (const c of allDeck) {
-            const countInCurrent = currentDeck.filter((x) => x === c).length
-            const countInDeck = allDeck.filter((x) => x === c).length
-            if (countInCurrent < countInDeck) {
-              cleanDiscard.push(c)
-              currentDeck.push(c)
-            }
-          }
-        }
-
-        let { hand, drawPile, discardPile } = rerollHand(
-          cleanHand, cleanDraw, cleanDiscard, handSize, rng, run.phase
-        )
-
-        const isCycle16Malam = run.cycle === 16 && run.phase === 'Malam'
-        const nextMalamRerollCount = isCycle16Malam ? (run.malamRerollCount ?? 0) + 1 : (run.malamRerollCount ?? 0)
-
-        if (run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24') && !hand.includes('TEK_24') && hand.length > 0) {
-          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37')
-          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-          const replacedCard = hand[replaceIdx]
-          drawPile = [replacedCard, ...drawPile]
-          hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
-        }
-
-        // Seinfeld Strategy (TEK_05): 100% chance to appear in hand if streak is active
-        if (run.activeConditions?.some((c) => c.key === 'seinfeld_streak') && !hand.includes('TEK_05') && hand.length > 0) {
-          const drawIdx = drawPile.indexOf('TEK_05')
-          const discardIdx = discardPile.indexOf('TEK_05')
-          const replaceCandidateIdx = hand.findIndex((id) => id !== 'TEK_36' && id !== 'TEK_37' && id !== 'TEK_24')
-          const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-          const replacedCard = hand[replaceIdx]
-          if (drawIdx !== -1) {
-            drawPile = [...drawPile.slice(0, drawIdx), replacedCard, ...drawPile.slice(drawIdx + 1)]
-            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
-          } else if (discardIdx !== -1) {
-            discardPile = [...discardPile.slice(0, discardIdx), replacedCard, ...discardPile.slice(discardIdx + 1)]
-            hand = [...hand.slice(0, replaceIdx), 'TEK_05', ...hand.slice(replaceIdx + 1)]
-          }
-        }
-
-        const modified = expert.expertModifyDrawnHand(run, hand, rng, true)
-        hand = modified.hand
-        const disguise = modified.disguise
-
-        if (run.characterId === 'CHR-07') {
-          if (hadBhumiAdapt && !hand.includes('TEK_36')) {
-            hand = [...hand.slice(0, handSize), 'TEK_36']
-          } else if (!hadBhumiAdapt) {
-            hand = hand.filter((id) => id !== 'TEK_36')
-            if (hand.length > handSize) {
-              const excess = hand.slice(handSize)
-              hand = hand.slice(0, handSize)
-              discardPile = [...discardPile, ...excess]
-            }
-          }
-        }
-
+        const rerollRes = resolveRerollHand(run, rng)
         set({
           currentRun: {
-            ...run, hand, drawPile, discardPile,
-            devilDisguise: disguise,
-            rerollsLeft: run.rerollsLeft - 1,
-            malamRerollCount: nextMalamRerollCount,
+            ...rerollRes.run,
+            devilDisguise: rerollRes.disguise,
+            rerollsLeft: Math.max(0, run.rerollsLeft - 1),
+            malamRerollCount: rerollRes.nextMalamRerollCount,
           },
         })
       },
@@ -646,20 +518,34 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             }
           }
 
+          let v2NightState: ActiveRunState = {
+            ...nextRun,
+            pinnedTaskIds: cleanedPins,
+            aiSlotTaskId: cleanedAiSlot,
+            selectedTaskId: cleanedSelected,
+            cycle: nextRun.cycle,
+            activeTasks: expNightTasks,
+            courseUnderstanding: expNight.courseUnderstanding ?? nextRun.courseUnderstanding,
+            stats: expNight.stats ?? nextRun.stats,
+            studyActionsToday: 0,
+            longTermMemoryPile: nextRun.longTermMemoryPile ?? run.longTermMemoryPile,
+            pendingEffects: nextRun.pendingEffects ?? run.pendingEffects,
+            deferredReturnCards: nextRun.deferredReturnCards ?? run.deferredReturnCards,
+            echoStages: nextRun.echoStages ?? run.echoStages,
+          }
+          if (isNewChapter) {
+            v2NightState = resolveChapterTransitionEffects(v2NightState).run
+          }
+          const delayedNight = resolveDelayedEffectsForPhase(v2NightState)
+          v2NightState = delayedNight.run
+
           set({
             currentRun: {
-              ...nextRun,
-              pinnedTaskIds: cleanedPins,
-              aiSlotTaskId: cleanedAiSlot,
-              selectedTaskId: cleanedSelected,
-              cycle: nextRun.cycle,
-              activeTasks: expNightTasks,
-              courseUnderstanding: expNight.courseUnderstanding ?? nextRun.courseUnderstanding,
-              stats: expNight.stats ?? nextRun.stats,
+              ...v2NightState,
               aiDriftRisk: expNight.aiDriftRisk ?? nextRun.aiDriftRisk,
               isAiCatastrophicCrash: expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash,
               isSudokuDebugOpen: (expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash) || (expNight.modalQueue?.includes('SUDOKU_DEBUG') ?? false),
-              actionHistory: expNight.aiLogEntry ? [expNight.aiLogEntry, ...(nextRun.actionHistory ?? [])] : nextRun.actionHistory,
+              actionHistory: expNight.aiLogEntry ? [expNight.aiLogEntry, ...(v2NightState.actionHistory ?? [])] : v2NightState.actionHistory,
               activeConditions: expNight.conditions,
               modalQueue: expNight.modalQueue,
               energyReserve: expNight.energyReserve,
@@ -746,12 +632,18 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             return
           }
 
+          const dayPreDelayed = {
+            ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+            pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
+            courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
+          }
+          const delayedDay = resolveDelayedEffectsForPhase(dayPreDelayed)
+          const finalDayRun = delayedDay.run
+
           set({
             currentRun: {
-              ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
-              pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
-              courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
-              actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(run.actionHistory ?? [])] : run.actionHistory,
+              ...finalDayRun,
+              actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(finalDayRun.actionHistory ?? [])] : finalDayRun.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
               isSudokuDebugOpen: nextIsCrash || (currentModalQueue?.includes('SUDOKU_DEBUG') ?? false),
               currentAiIssue: expTurn.currentAiIssue ?? run.currentAiIssue,
@@ -922,13 +814,38 @@ export const useGameStore = create<GameStoreState & GameActions>()(
     }),
     {
       name: 'jadwalin-run',
-      version: 2,
+      version: 3,
       migrate: (persistedState: unknown) => {
         const s = (persistedState as Partial<GameStoreState>) ?? {}
         let cur = s.currentRun ?? null
         if (cur && cur.characterId !== 'CHR-09') {
-          const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
+          const sanitized = sanitizeDeckPiles(
+            cur.deck,
+            cur.hand,
+            cur.drawPile,
+            cur.discardPile,
+            cur.exhaustPile,
+            cur.characterId,
+            false,
+            cur.longTermMemoryPile,
+            (cur.deferredReturnCards || []).map((d) => d.techniqueId)
+          )
           cur = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+        }
+        if (cur) {
+          cur = {
+            ...cur,
+            pendingEffects: cur.pendingEffects ?? [],
+            longTermMemoryPile: cur.longTermMemoryPile ?? [],
+            pendingHandMods: cur.pendingHandMods ?? null,
+            reservedHandCards: cur.reservedHandCards ?? [],
+            riskFailStreak: cur.riskFailStreak ?? 0,
+            deferredReturnCards: cur.deferredReturnCards ?? [],
+            echoStages: cur.echoStages ?? {},
+            studyActionsToday: cur.studyActionsToday ?? 0,
+            recentOfficeHoursCycle: cur.recentOfficeHoursCycle ?? null,
+            activeTechniqueChoice: cur.activeTechniqueChoice ?? null,
+          }
         }
         return {
           currentRun: cur,

@@ -25,7 +25,13 @@ export type CharacterId =
   | 'CHR-11'
   | 'CHR-12'
 export type TaskId = `TSK-${string}`
-export type TechniqueId = `TEK_${string}`
+export type TechniqueId = `TEK_${string}` | `FAL_${string}`
+export type FallacyType =
+  | 'AD_HOMINEM'
+  | 'STRAW_MAN'
+  | 'SURVIVORSHIP_BIAS'
+  | 'APPEAL_TO_AUTHORITY'
+  | 'FALSE_DILEMMA'
 export type RestId = `IST_${string}`
 export type ActionId = 'ACT_01' | 'ACT_02'
 export type AiIssueType = 'HALLUCINATION' | 'API_ERROR' | 'LOW_PERFORM' | 'DISCONNECT'
@@ -159,6 +165,7 @@ export type ActiveModalType =
   | 'PIA_REAGENT'
   | 'COURT'
   | 'LECTURER_ASSISTANCE'
+  | 'TECHNIQUE_CHOICE'
 
 export type ActiveRunState = {
   seed: number
@@ -200,6 +207,7 @@ export type ActiveRunState = {
   malamRerollCount?: number
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
+  pendingFloatingAlerts?: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }>
   nirmalaInAMoodCycleTriggered?: number
   fabianRestsThisCycle?: number
   fabianJokiUsed?: boolean
@@ -264,6 +272,18 @@ export type ActiveRunState = {
     badge?: string
     severity?: string
   } | null
+
+  // --- Card V2 Hand & Effect Extensions ---
+  pendingEffects?: PendingDelayedEffect[]
+  longTermMemoryPile?: TechniqueId[]
+  pendingHandMods?: PendingHandMods | null
+  reservedHandCards?: TechniqueId[]
+  riskFailStreak?: number
+  deferredReturnCards?: Array<{ techniqueId: TechniqueId; returnAtCycle: number; returnAtPhase: Phase; echoStage?: number }>
+  echoStages?: Record<TechniqueId, number>
+  studyActionsToday?: number
+  recentOfficeHoursCycle?: number | null
+  activeTechniqueChoice?: TechniqueChoiceState | null
 }
 
 export type Maps15DimensionKey = 'initiation' | 'timeManagement' | 'focusPersistence'
@@ -400,6 +420,82 @@ export type GameStoreState = {
   backupRun: ActiveRunState | null
 }
 
+export type TechniqueCategory =
+  | 'Manajemen Waktu'
+  | 'Strategi Eksekusi & Fokus'
+  | 'Regulasi Diri & Psikologi'
+  | 'Metode Belajar Kognitif'
+  | 'Kesehatan & Pemulihan'
+  | 'Belajar Bersama & Bantuan'
+  | 'Metakognisi & Refleksi'
+
+export type CardExhaustMode = 'permanent' | 'untilChapter' | 'nextCycle'
+
+export type CardEffect =
+  | { kind: 'pullTutor'; category?: TechniqueCategory | TechniqueCategory[] }
+  | { kind: 'pullEcho'; filterStudy?: boolean }
+  | { kind: 'pullExtra'; amount: number }
+  | { kind: 'discardForGain'; bonusMult?: number; lowPoolBonus?: boolean }
+  | { kind: 'discardAllRedraw' }
+  | { kind: 'discardCondition'; target?: 'whitelistedDebuff' }
+  | { kind: 'exhaust'; mode: CardExhaustMode }
+  | { kind: 'delayed'; dueIn: 'nextPhase' | 'nextCycle' | 'nextPagi'; type: string; payload?: Record<string, unknown> }
+  | { kind: 'popup'; type: 'calibration' | 'ifThen' | 'why' | 'difficulty' }
+  | { kind: 'roll'; type: 'retrieval' | 'insight' | 'studyGroup' | 'powerNap' }
+  | { kind: 'requires'; type: 'sameCourseStudy' | 'poolMin'; threshold?: number }
+  | { kind: 'environment'; durationTurns: number }
+  | { kind: 'spacedEcho' }
+
+export type PendingDelayedEffect = {
+  id: string
+  dueAtCycle: number
+  dueAtPhase: Phase
+  sourceTechniqueId: TechniqueId
+  type: string
+  payload?: Record<string, any>
+  createdAtCycle: number
+  createdAtPhase: Phase
+}
+
+export type PendingHandMods = {
+  handSizeBonus?: number
+  freeRerolls?: number
+  reservedCategory?: TechniqueCategory[]
+  reservedFromDiscard?: number
+  reservedStudyCard?: boolean
+  focusCap?: number
+  understandingMult?: number
+  expiresInPhases: number
+}
+
+export type HandLockReason =
+  | 'STUDIO_CHARRETTE'
+  | 'THE_COURT'
+  | 'CODE_BLUE'
+  | 'PIA_NIGHT'
+  | 'TUTORIAL'
+
+export type TechniqueChoiceOption = {
+  id: string
+  label: string
+  title?: string
+  description?: string
+  riskLabel?: string
+  riskProfile?: 'Aman' | 'Seimbang' | 'Taruhan' | 'Paripurna'
+  isSafe?: boolean
+}
+
+export type TechniqueChoiceState = {
+  techniqueId: TechniqueId
+  title?: string
+  prompt?: string
+  type?: 'calibration' | 'ifThen' | 'why' | 'difficulty'
+  targetTaskId: TaskId | null
+  courseName?: CourseName | null
+  handIndex?: number
+  options: TechniqueChoiceOption[]
+}
+
 export type TechniqueData = {
   id: TechniqueId
   name: string
@@ -412,6 +508,12 @@ export type TechniqueData = {
   stress: number
   specialEffect: string
   description: string
+  category?: TechniqueCategory
+  effects?: CardEffect[]
+  riskProfile?: 'Aman' | 'Seimbang' | 'Taruhan' | 'Paripurna'
+  exhaustMode?: CardExhaustMode
+  isPlayable?: boolean
+  fallacyType?: FallacyType
 }
 
 export type RestData = {
@@ -494,11 +596,7 @@ export type EndingData = {
   reflection: string
 }
 
-export type RealWorldCategory =
-  | 'Manajemen Waktu'
-  | 'Metode Belajar Kognitif'
-  | 'Regulasi Diri & Psikologi'
-  | 'Strategi Eksekusi & Fokus'
+export type RealWorldCategory = TechniqueCategory
 
 export type RealWorldTechnique = {
   id: TechniqueId

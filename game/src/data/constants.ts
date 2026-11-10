@@ -11,6 +11,7 @@ export const UNDERSTANDING_CAP = 120
 
 export const STARTER_DECK_SIZE = 7
 export const HAND_SIZE = 3
+export const HAND_SIZE_CAP = 5
 export const REROLLS_PER_CYCLE = 2
 export const DRAFT_OPTION_COUNT = 3
 export const THINNING_PER_CHAPTER = 1

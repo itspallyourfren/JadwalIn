@@ -5,8 +5,9 @@ trigger: always_on
 # 02 — Naming Glossary (Anti-Miscode)
 
 Aturan: **identifier = English camelCase**, **nilai data = verbatim sheet**, **ID = format sheet persis**.
-Nama yang tidak ada di sini → tambahkan ke file ini DULU (dengan persetujuan user), baru dipakai di kode.
-Sinonim dilarang: satu konsep = satu nama. (mis. jangan campur `understanding` / `comprehension` / `knowledge`).
+- **Cakupan Kunci Glossary (Strict Lock):** Seluruh **Domain Identifiers (Bagian 2)**, **Format ID (Bagian 1)**, **Union Types (Bagian 3)**, **Konstanta (Bagian 4)**, dan **Field State Store** terkunci ketat. Nama domain baru wajib ditambahkan ke file ini lebih dulu.
+- **Fleksibilitas Helper Lokal & Sub-Komponen:** Nama fungsi helper internal, variabel lokal di dalam fungsi, atau sub-komponen UI pendukung boleh langsung memakai konvensi standar (`camelCase` / `PascalCase`) tanpa memblokir jalannya implementasi, selama tidak memakai sinonim dari konsep domain yang sudah ada.
+- **Sinonim Dilarang:** Satu konsep = satu nama (mis. jangan campur `understanding` / `comprehension` / `knowledge`, atau `stress` / `stres`).
 
 ## 1. Format ID (verbatim — perhatikan `-` vs `_`)
 
@@ -14,7 +15,7 @@ Sinonim dilarang: satu konsep = satu nama. (mis. jangan campur `understanding` /
 |---|---|---|---|
 | Karakter | `CharacterId` | `CHR-nn` (strip) | `CHR-01` … `CHR-12` (`CHR-01`–`06` Reguler, `CHR-07`–`12` Expert) |
 | Tugas_Karakter | `TaskId` | `TSK-cctt` (strip) | `TSK-0101` … `TSK-1208` |
-| Teknik (kartu) | `TechniqueId` | `TEK_nn` (underscore) | `TEK_01` … `TEK_39` |
+| Teknik (kartu) | `TechniqueId` | `TEK_nn` / `FAL_nn` | `TEK_01` … `TEK_58`, `FAL_01` … `FAL_05` |
 | Istirahat | `RestId` | `IST_nn` | `IST_01` … `IST_12` |
 | Aksi_Dasar | `ActionId` | `ACT_nn` | `ACT_01` Belajar, `ACT_02` Istirahat |
 | Event_Kampus | `EventId` | `EVT_nn` | `EVT_01` |
@@ -111,12 +112,13 @@ Tipe Evaluasi & Telemetri (`src/data/types.ts`):
 | `APATHY_STREAK` | 4 | Joy = 0 empat babak → `END_08` |
 | `ARCHIVE_RECENT_LIMIT` | 15 | Kuota log arsip terbaru |
 | `ARCHIVE_PINNED_LIMIT` | 5 | Kuota run disematkan |
+| `HAND_SIZE_CAP` | 5 | Batas atas ukuran tangan kartu V2 |
 
 Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — **jangan diketik ulang**.
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `calcEffectiveCardStats` · `calcEffectiveCardEnergy` · `getStatColor` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween` · `resolveCardEffects` · `resolvePhaseHand` · `calcHandSize` · `getHandLock` · `isNonCyclingCard` · `calcHandFallacyModifiers` · `isFallacyCard` · `getFallacyCard` · `addFallacyToDeck` · `evaluateNightFallacyInflow`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 
@@ -137,8 +139,8 @@ Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — *
 | PG-10 | `PauseMenu.tsx` |
 | PG-11 | `EndingScreen.tsx` |
 
-Komponen UI & Modal Mekanik (`src/components/`):
-`GlassPanel` · `CrystalBackdrop` · `MapsReflectionPanel` · `MapsCommitmentPage3` · `ArchiveRunDetailModal` · `CampusBulletinModal` · `GameplayTopBar` · `GameplayBottomControls` · `PinnedTasksDocket` · `CardFan` · `CardInspectorPanel` · `GameplayModals` · `RestOutcomeModal` · `TutorialGuide` · `StoryDialoguePlayer` · `PiaReagentModal` · `CourtModal` · `SudokuDebugModal` · `LecturerAssistanceModal` · `CriticalConditionNoticeModal` · tipe `GlassShape`
+Komponen UI & Modal Mekanik (`src/components/` & `FigmaCardView`):
+`GlassPanel` · `CrystalBackdrop` · `ConditionTray` · `DeckViewerModal` · `TechniqueCatalogView` · `TechniqueChoiceModal` · `RealWorldDetailModal` · `ActionLogModal` · `ArchiveGalleryModal` · `ArchiveRunDetailModal` · `ArchiveRunActionLog` · `MapsReflectionPanel` · `MapsCommitmentPage3` · `CampusBulletinModal` · `GameplayTopBar` · `GameplayBottomControls` · `PinnedTasksDocket` · `CardFan` · `CardInspectorPanel` · `FigmaCardView` · `StatGauge` · `TaskSidebarItem` · `GameplayModals` · `RestOutcomeModal` · `QuickRestModal` · `TurnInModal` · `TaskArrivalModal` · `TaskReadyPopup` · `PinReplaceModal` · `TutorialGuide` · `TutorialModal` · `StoryDialoguePlayer` · `PiaReagentModal` · `CourtModal` · `SudokuDebugModal` · `LecturerAssistanceModal` · `CriticalConditionNoticeModal` · tipe `GlassShape`
 
 Konvensi: komponen `PascalCase.tsx`; engine `camelCase.ts`; store `useXxxStore.ts`; boolean diawali `is`/`has`/`can`; handler `onXxx` (props) / `handleXxx` (lokal).
 
@@ -183,3 +185,8 @@ Settings (`useSettingsStore`): `masterVolume` (0.8) · `bgmVolume` (0.75) · `sf
      - `Pia`: `Ia` / `Ya`
      - `Nindya`: `Nin` / `Dy`
   8. **Nama Kartu (Terkunci)**: Tetap memakai nama utama bahasa Inggris asli (`Pomodoro Technique`, `Task Chunking`, dll.) tanpa dwibahasa.
+  9. **Protokol Copywriting Kartu Fisik vs Card Inspector Panel (Wajib)**:
+     - **Teks Kartu Fisik (`description`)**: Wajib **maksimal 1 kalimat** ringkas berbahasa Indonesia santai khas mahasiswa yang menggambarkan tindakan/aktivitas nyata ("Menggambar diagram pohon warna-warni di kertas gambar lebar untuk melihat bagaimana satu bab kuliah terhubung dengan bab lainnya").
+     - **Larangan Rumus di Kartu Fisik**: Dilarang keras menuliskan formula matematika, aljabar, atau rincian mekanik teknis di bodi kartu fisik (mis. dilarang menuliskan `+15% Poin`, `2x Lipat`, `Jika tenggat <= 8 babak`, dll.).
+     - **Wadah Efek & Rumus Khusus**: Rincian formula, syarat pemicu, durasi babak, dan efek khusus kartu HANYA boleh dicantumkan pada panel pendamping **`CardInspectorPanel`** (`specialEffect`).
+     - **WYSIWYG 5-Stat Dinamis**: Kelima angka pada kartu fisik (Energi, Joy, Stres, Pemahaman, Progres) dihitung secara deterministik dan reaktif oleh engine (`calcEffectiveCardStats`) berdasarkan tugas yang sedang dipilih pemain di meja (`selectedTaskId`). Pemain langsung melihat hasil akhir yang akan diterima tanpa perlu menghitung persentase di kepala.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateTechniqueEffect } from './technique'
+import { calculateTechniqueEffect, calcEffectiveCardEnergy, calcEffectiveCardStats, getEnergyColor, getStatColor, getTechniqueData } from './technique'
 import { evaluatePhaseConditions } from '../store/gameTurn'
 import type { ActiveRunState, TaskRunState } from '../data/types'
 
@@ -601,6 +601,191 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     tasks[0].remainingBabak = 4
     const conds = evaluatePhaseConditions({ energy: 5, joy: 5, stress: 5 }, 'Malam', tasks, [])
     expect(conds.some((c) => c.key === 'adrenalineRush' && c.durationTurns === 1)).toBe(true)
+  })
+
+  describe('calcEffectiveCardEnergy and getEnergyColor dynamic mechanics', () => {
+    const tek01 = getTechniqueData('TEK_01')! // base energy: -3
+
+    it('calculates base energy cost with no modifiers', () => {
+      const run = createMockRun({ phase: 'Siang', characterId: 'CHR-02' })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-3)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#5170ff') // standard blue
+    })
+
+    it('applies Raden Malam energy cost penalty (cost increases, color turns red)', () => {
+      const run = createMockRun({ phase: 'Malam', characterId: 'CHR-01' })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-4) // -3 - 1 = -4 (costs 4 energy)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#ff3600') // penalty red
+    })
+
+    it('applies Ivy Lee Pagi 50% discount (cost decreases, color turns green)', () => {
+      const run = createMockRun({ phase: 'Pagi', activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 1 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-1) // -floor(3 * 0.5) = -1
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // discount green
+    })
+
+    it('applies The Zone cost refund (cost decreases, color turns green)', () => {
+      const run = createMockRun({ activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 1 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-2) // -3 + 1 = -2
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // discount green
+    })
+
+    it('applies debuff_binge_watch cost penalty (cost increases, color turns red)', () => {
+      const run = createMockRun({ activeConditions: [{ key: 'debuff_binge_watch', name: 'Binge Watch', durationTurns: 2 }] })
+      const cost = calcEffectiveCardEnergy(tek01, run)
+      expect(cost).toBe(-4)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#ff3600') // penalty red
+    })
+
+    it('applies isFree flag making energy 0 and green', () => {
+      const run = createMockRun()
+      const cost = calcEffectiveCardEnergy(tek01, run, null, true)
+      expect(cost).toBe(0)
+      expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // free green
+    })
+
+    it('evaluates positive energy gain as green', () => {
+      expect(getEnergyColor(0, 6)).toBe('#16a34a')
+    })
+  })
+
+  describe('calcEffectiveCardStats - 5-Stat Dynamic WYSIWYG & Outcome Status', () => {
+    it('returns default stats with neutral status when run is undefined', () => {
+      const tek01 = getTechniqueData('TEK_01')!
+      const stats = calcEffectiveCardStats(tek01, null)
+      expect(stats.energy).toBe(tek01.energy)
+      expect(stats.joy).toBe(tek01.joy)
+      expect(stats.stress).toBe(tek01.stress)
+      expect(stats.understanding).toBe(tek01.understanding)
+      expect(stats.progress).toBe(tek01.progress)
+      expect(stats.status.energy).toBe('neutral')
+      expect(stats.status.joy).toBe('neutral')
+      expect(stats.status.stress).toBe('neutral')
+      expect(stats.status.understanding).toBe('neutral')
+      expect(stats.status.progress).toBe('neutral')
+    })
+
+    it('evaluates TEK_33 Biological Prime Time in all 4 circadian phases', () => {
+      const tek33 = getTechniqueData('TEK_33')!
+
+      // Pagi: Joy +5 (buff), Und +15 (buff), Energy 0 (neutral), Prog 0 (neutral), Stress 0 (neutral)
+      const runPagi = createMockRun({ phase: 'Pagi' })
+      const pagiStats = calcEffectiveCardStats(tek33, runPagi)
+      expect(pagiStats.energy).toBe(0)
+      expect(pagiStats.joy).toBe(5)
+      expect(pagiStats.understanding).toBe(15)
+      expect(pagiStats.progress).toBe(0)
+      expect(pagiStats.status.joy).toBe('buff')
+      expect(pagiStats.status.understanding).toBe('buff')
+
+      // Siang: Prog +15 (buff), Und +20 (buff), Joy 0 (neutral), Stress 0 (neutral)
+      const runSiang = createMockRun({ phase: 'Siang' })
+      const siangStats = calcEffectiveCardStats(tek33, runSiang)
+      expect(siangStats.progress).toBe(15)
+      expect(siangStats.understanding).toBe(20)
+      expect(siangStats.status.progress).toBe('buff')
+      expect(siangStats.status.understanding).toBe('buff')
+
+      // Sore: Energy +6 (buff), Stress -4 (buff)
+      const runSore = createMockRun({ phase: 'Sore' })
+      const soreStats = calcEffectiveCardStats(tek33, runSore)
+      expect(soreStats.energy).toBe(6)
+      expect(soreStats.stress).toBe(-4)
+      expect(soreStats.status.energy).toBe('buff')
+      expect(soreStats.status.stress).toBe('buff')
+
+      // Malam: Energy +6 (buff), Stress -10 (buff), Joy -5 (debuff)
+      const runMalam = createMockRun({ phase: 'Malam' })
+      const malamStats = calcEffectiveCardStats(tek33, runMalam)
+      expect(malamStats.energy).toBe(6)
+      expect(malamStats.stress).toBe(-10)
+      expect(malamStats.joy).toBe(-5)
+      expect(malamStats.status.energy).toBe('buff')
+      expect(malamStats.status.stress).toBe('buff')
+      expect(malamStats.status.joy).toBe('debuff')
+    })
+
+    it('evaluates TEK_34 Hukum Parkinson deadline boost when remaining <= 8 babak', () => {
+      const tek34 = getTechniqueData('TEK_34')!
+      // In createMockRun, mockTask has remainingBabak = 8 -> triggers Parkinson bonus (+12 prog, +4 stress)
+      const run = createMockRun()
+      const stats = calcEffectiveCardStats(tek34, run, 'TSK-0101')
+      expect(stats.progress).toBeGreaterThan(tek34.progress)
+      expect(stats.status.progress).toBe('buff')
+      expect(stats.stress).toBe(tek34.stress + 4)
+      expect(stats.status.stress).toBe('debuff')
+    })
+
+    it('evaluates TEK_31 5-Second Rule with 2x progress and 0 energy when progress < 25%', () => {
+      const tek31 = getTechniqueData('TEK_31')!
+      const run = createMockRun()
+      run.activeTasks[0].progress = 5
+      run.activeTasks[0].targetProgress = 40 // 5/40 = 12.5% < 25%
+      const stats = calcEffectiveCardStats(tek31, run, 'TSK-0101')
+      expect(stats.energy).toBe(0)
+      expect(stats.status.energy).toBe('buff')
+      expect(stats.status.progress).toBe('buff')
+    })
+
+    it('evaluates TEK_32 Rubber Duck when last action was study', () => {
+      const tek32 = getTechniqueData('TEK_32')!
+      const run = createMockRun({
+        actionHistory: [{
+          id: 'act-1',
+          type: 'LECTURE',
+          cycle: 1,
+          phase: 'Pagi',
+          title: 'Kuliah',
+          description: 'Hadir kuliah',
+          energyCost: 0,
+          timestamp: Date.now(),
+        }],
+      })
+      const stats = calcEffectiveCardStats(tek32, run)
+      expect(stats.energy).toBe(2) // +2 energy refund
+      expect(stats.status.energy).toBe('buff')
+      expect(stats.status.understanding).toBe('buff')
+      expect(stats.status.stress).toBe('buff') // -3 stress
+      expect(stats.status.joy).toBe('buff') // +2 joy
+    })
+
+    it('evaluates The Zone flat +4 progress and energy discount across cards', () => {
+      const tek01 = getTechniqueData('TEK_01')!
+      const run = createMockRun({
+        activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 2 }],
+      })
+      const stats = calcEffectiveCardStats(tek01, run)
+      expect(stats.energy).toBe(tek01.energy + 1) // costs 1 less energy
+      expect(stats.status.energy).toBe('buff')
+      expect(stats.progress).toBeGreaterThanOrEqual(4)
+      expect(stats.status.progress).toBe('buff')
+    })
+
+    it('returns correct colors via getStatColor for all 5 stats', () => {
+      expect(getStatColor('energy', 'buff')).toBe('#16a34a')
+      expect(getStatColor('energy', 'debuff')).toBe('#ff3600')
+      expect(getStatColor('energy', 'neutral')).toBe('#5170ff')
+
+      expect(getStatColor('joy', 'buff')).toBe('#16a34a')
+      expect(getStatColor('joy', 'debuff')).toBe('#ff3600')
+      expect(getStatColor('joy', 'neutral')).toBe('#f0e714')
+
+      expect(getStatColor('stress', 'buff')).toBe('#16a34a')
+      expect(getStatColor('stress', 'debuff')).toBe('#ff3600')
+      expect(getStatColor('stress', 'neutral')).toBe('#ff3600')
+
+      expect(getStatColor('understanding', 'buff')).toBe('#16a34a')
+      expect(getStatColor('understanding', 'debuff')).toBe('#ff3600')
+      expect(getStatColor('understanding', 'neutral')).toBe('#ff976a')
+
+      expect(getStatColor('progress', 'buff')).toBe('#16a34a')
+      expect(getStatColor('progress', 'debuff')).toBe('#ff3600')
+      expect(getStatColor('progress', 'neutral')).toBe('#ff73fe')
+    })
   })
 })
 

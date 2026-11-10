@@ -2,8 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
+import { soundManager } from './AudioPlayer';
 import { CardDetailTouchModal } from './CardDetailTouchModal';
+import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
+import { calcEffectiveCardEnergy, calcEffectiveCardStats, type EffectiveCardStats } from '../engine/technique';
+import { useGameStore } from '../store/useGameStore';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 
@@ -28,12 +32,12 @@ export type CardFanProps = {
 
 type PileTransform = { rotate: number; x: number; y: number };
 
-const cardWidth = 285;
+const cardWidth = 330;
 const hoverLift = 80;
-const pileLift = -270;
+const pileLift = -255;
 const playThresholdY = -80;
 const playThresholdVelocity = -500;
-const fanSpacing = 180;
+const fanSpacing = 210;
 
 function randomBetween(min: number, max: number) {
   return min + Math.random() * (max - min);
@@ -41,9 +45,9 @@ function randomBetween(min: number, max: number) {
 
 function fanTransform(index: number, count: number, spacing: number) {
   const offset = index - (count - 1) / 2;
-  const stepDeg = count > 1 ? 12 : 0;
+  const stepDeg = count > 1 ? 4 : 0;
   const rotate = offset * stepDeg;
-  return { rotate, x: offset * spacing, y: Math.abs(rotate) * 2.2 };
+  return { rotate, x: offset * spacing, y: Math.abs(rotate) * 1.25 };
 }
 
 export const CardFan: React.FC<CardFanProps> = ({
@@ -68,13 +72,17 @@ export const CardFan: React.FC<CardFanProps> = ({
   const pileTransforms = useRef(new Map<string, PileTransform>());
   const [internalHoveredId, setInternalHoveredId] = useState<TechniqueId | null>(null);
   const [internalHoveredIndex, setInternalHoveredIndex] = useState<number | null>(null);
+  const [bumpingIndex, setBumpingIndex] = useState<number | null>(null);
   const [touchInspectCard, setTouchInspectCard] = useState<{
     card: TechniqueData;
     handIndex: number;
     isPlayable: boolean;
     disabledReason: string | null;
     isFree?: boolean;
+    effectiveEnergy?: number;
+    effectiveStats?: EffectiveCardStats;
   } | null>(null);
+  const run = useGameStore((s) => s.currentRun);
   const allTeknik = teknikJson as TechniqueData[];
 
   const activeHoveredId = hoveredCardId !== undefined ? hoveredCardId : internalHoveredId;
@@ -155,8 +163,9 @@ export const CardFan: React.FC<CardFanProps> = ({
         </div>
       )}
       {hand.map((cardId, handIndex) => {
-        const card = allTeknik.find((t) => t.id === cardId);
+        const card = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
         if (!card) return null;
+        const isFallacy = isFallacyCard(cardId) || card.isPlayable === false;
 
         const isPlayed =
           selectedCardIndex !== undefined && selectedCardIndex !== null
@@ -168,6 +177,18 @@ export const CardFan: React.FC<CardFanProps> = ({
           (card.id === 'TEK_31' && isTargetTaskLowProgress) ||
           (characterId === 'CHR-09' && card.id === 'TEK_38') ||
           card.id === 'TEK_36';
+        const effectiveStats = run
+          ? calcEffectiveCardStats(card, run, run.selectedTaskId, isFree)
+          : undefined;
+        const effectiveEnergy = effectiveStats?.energy ?? (run
+          ? calcEffectiveCardEnergy(card, run, run.selectedTaskId, isFree)
+          : (isFree ? 0 : card.energy));
+        const selectedTask = run?.activeTasks?.find((t) => t.id === run.selectedTaskId) ?? run?.activeTasks?.find((t) => t.status === 'ACTIVE');
+        const targetCourseUnderstanding = selectedTask && run ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
+        const cardContext = {
+          targetTaskScale: selectedTask?.scale,
+          targetCourseUnderstanding,
+        };
         const isPlayable = isTechniquePlayable(
           card,
           currentEnergy,
@@ -175,7 +196,9 @@ export const CardFan: React.FC<CardFanProps> = ({
           !!hasActiveFinalProject,
           allowedCardId,
           characterId,
-          isFree
+          isFree,
+          effectiveEnergy,
+          cardContext
         );
         const disabledReason = !isPlayable
           ? getTechniqueDisabledReason(
@@ -185,7 +208,9 @@ export const CardFan: React.FC<CardFanProps> = ({
               !!hasActiveFinalProject,
               allowedCardId,
               characterId,
-              isFree
+              isFree,
+              effectiveEnergy,
+              cardContext
             )
           : null;
         const isHovered =
@@ -206,7 +231,7 @@ export const CardFan: React.FC<CardFanProps> = ({
           const hoveredIdx = activeHoveredIndex !== null ? activeHoveredIndex : hand.indexOf(activeHoveredId as TechniqueId);
           const neighborShift =
             hoveredIdx !== -1 && !isHovered
-              ? (Math.sign(handIndex - hoveredIdx) * 20) /
+              ? (Math.sign(handIndex - hoveredIdx) * 24) /
                 Math.max(1, Math.abs(handIndex - hoveredIdx))
               : 0;
 
@@ -235,21 +260,36 @@ export const CardFan: React.FC<CardFanProps> = ({
             className={`absolute left-1/2 transform-gpu ${!isCardAllowed && !isPlayed ? 'opacity-30 pointer-events-none' : ''}`}
           >
             <motion.div
-              drag={isPlayed || !isPlayable ? false : 'y'}
+              drag={isPlayed || !isPlayable || isFallacy ? false : 'y'}
               dragConstraints={{ bottom: 0, top: -380 }}
               dragElastic={0.15}
               dragSnapToOrigin
+              animate={
+                bumpingIndex === handIndex
+                  ? { x: [0, -10, 10, -7, 7, -3, 3, 0], rotate: [0, -2.5, 2.5, -1.5, 1.5, 0] }
+                  : { x: 0, rotate: 0 }
+              }
+              transition={bumpingIndex === handIndex ? { duration: 0.34, ease: 'easeInOut' } : undefined}
               style={{ willChange: isPlayed ? 'auto' : 'transform' }}
               onDragEnd={(_e, info) => {
                 updateHover(null);
                 if (
-                  info.offset.y < playThresholdY ||
-                  info.velocity.y < playThresholdVelocity
+                  !isFallacy &&
+                  (info.offset.y < playThresholdY || info.velocity.y < playThresholdVelocity)
                 ) {
                   onPlayCard(cardId, handIndex);
                 }
               }}
               onTap={() => {
+                if (isFallacy) {
+                  soundManager.playCue('close');
+                  setBumpingIndex(handIndex);
+                  setTimeout(() => {
+                    setBumpingIndex((prev) => (prev === handIndex ? null : prev));
+                  }, 360);
+                  updateHover(cardId, handIndex);
+                  return;
+                }
                 updateHover(null);
                 if (isPlayed) {
                   onCancelCard();
@@ -258,7 +298,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   onPlayCard(cardId, handIndex);
                 } else {
                   // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
-                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree });
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree, effectiveEnergy, effectiveStats });
                 }
               }}
               onMouseEnter={() => {
@@ -298,6 +338,8 @@ export const CardFan: React.FC<CardFanProps> = ({
                 isHovered={isHovered}
                 width={cardWidth}
                 disabledReason={disabledReason}
+                effectiveEnergy={effectiveEnergy}
+                effectiveStats={effectiveStats}
               />
             </motion.div>
 
@@ -350,6 +392,8 @@ export const CardFan: React.FC<CardFanProps> = ({
         isPlayable={touchInspectCard?.isPlayable ?? false}
         disabledReason={touchInspectCard?.disabledReason}
         isFree={touchInspectCard?.isFree}
+        effectiveEnergy={touchInspectCard?.effectiveEnergy}
+        effectiveStats={touchInspectCard?.effectiveStats}
         onPlaceOnTable={(id) => {
           if (touchInspectCard) {
             onPlayCard(id, touchInspectCard.handIndex);

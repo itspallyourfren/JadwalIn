@@ -16,11 +16,12 @@ import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
+import { getFallacyCard } from '../data/fallacyCards';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
-import { checkIsPreviousActionStudy } from '../engine/technique';
+import { calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
@@ -99,7 +100,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         (id === 'TEK_31' && hasAnyLowProgressTask) ||
         (run.characterId === 'CHR-09' && id === 'TEK_38') ||
         id === 'TEK_36';
-      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree) : false;
+      const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE');
+      const targetCourseUnderstanding = selectedTask ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
+      const cardContext = {
+        targetTaskScale: selectedTask?.scale,
+        targetCourseUnderstanding,
+      };
+      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree, undefined, cardContext) : false;
     });
   }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask]);
 
@@ -206,7 +213,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
   const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
-  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? null;
+  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
@@ -217,7 +224,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
   const validSelectedCardId = !isOverlayOpen && selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
   const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode && !isOverlayOpen ? 'TEK_01' : null);
-  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? null;
+  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');
@@ -381,6 +388,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
     prevPhaseTrackRef.current = current;
   }, [run?.cycle, run?.phase, run?.seed, triggerFloatingNotification]);
+
+  // Consume pending floating alerts (Logical Fallacy deck inflow, pop-up choices, delayed phase payouts)
+  useEffect(() => {
+    const alerts = run?.pendingFloatingAlerts;
+    if (alerts && alerts.length > 0) {
+      triggerFloatingNotification(alerts);
+      useGameStore.getState().clearPendingFloatingAlerts();
+    }
+  }, [run?.pendingFloatingAlerts, triggerFloatingNotification]);
 
   const triggerAiFloatingFeedback = useCallback(() => {
     const nextRun = useGameStore.getState().currentRun;
@@ -732,14 +748,23 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 5. Companion Index Note: Floating beside hand cards in tabletop study area */}
       <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">
         <AnimatePresence>
-          {inspectedCard && (
-            <CardInspectorPanel
-              key="active-inspected-card"
-              card={inspectedCard}
-              isLocked={selectedCardId === inspectedCard.id}
-              isFree={(inspectedCard.id === 'TEK_32' && isStudyPrevAction) || (inspectedCard.id === 'TEK_31' && isTek31Free) || (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') || inspectedCard.id === 'TEK_36'}
-            />
-          )}
+          {inspectedCard && (() => {
+            const isFree = (inspectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+              (inspectedCard.id === 'TEK_31' && isTek31Free) ||
+              (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') ||
+              inspectedCard.id === 'TEK_36';
+            const effectiveStats = calcEffectiveCardStats(inspectedCard, run, run.selectedTaskId, isFree);
+            return (
+              <CardInspectorPanel
+                key="active-inspected-card"
+                card={inspectedCard}
+                isLocked={selectedCardId === inspectedCard.id}
+                isFree={isFree}
+                effectiveEnergy={effectiveStats.energy}
+                effectiveStats={effectiveStats}
+              />
+            );
+          })()}
         </AnimatePresence>
       </div>
 

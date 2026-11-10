@@ -117,7 +117,11 @@ export const calcMentalBurden = (
       return acc + scaleBurden + initiationBurden
     }, 0)
   const discount = conditions?.some((c) => c.key === 'buff_side_hustle') ? 1 : 0
-  return Math.max(0, base - discount + (extraBurden ?? 0))
+  const rawBurden = Math.max(0, base - discount + (extraBurden ?? 0))
+  if (conditions?.some((c) => c.key === 'buff_sleep_clarity')) {
+    return Math.min(1, rawBurden)
+  }
+  return rawBurden
 }
 
 export const calcProgressMultiplier = (

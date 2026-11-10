@@ -1,23 +1,27 @@
-// src/components/CampusBulletinModal.tsx - Interactive Campus Newspaper & Corkboard Bulletin Modal (Warta Kampus v2.0)
+// src/components/CampusBulletinModal.tsx - Interactive Campus Newspaper & Corkboard Bulletin Modal (Warta Kampus v2.1)
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, Sparkles, Smartphone, ChevronLeft, ChevronRight,
   Newspaper, ClipboardList, ExternalLink, Layers, ArrowRight,
   CheckCircle2, TrendingUp, SlidersHorizontal, Search, Pin,
-  Radio, GraduationCap, Flame, Compass, Zap,
+  Radio, GraduationCap, Flame, Compass, Zap, AlertTriangle, BookOpen,
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import {
   CARD_PATCH_NOTES,
   EXPERT_SPOTLIGHTS,
+  V21_NEW_CARDS,
+  MOBILE_SHOWCASE_FEATURES,
   type CardPatchNote,
   type ExpertSpotlight,
+  type V21CardGroup,
+  type V21NewCardNote,
 } from '../data/patchNotesData';
 
-export type BulletinTab = 'release' | 'cards' | 'mobile' | 'app';
-export type { CardPatchNote, ExpertSpotlight };
+export type BulletinTab = 'v21' | 'release' | 'cards' | 'mobile' | 'app';
+export type { CardPatchNote, ExpertSpotlight, V21NewCardNote };
 
 // =========================================================================
 // 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar — Bergaya Kliping Koran Mini Ber-Pin)
@@ -58,11 +62,11 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
               HARIAN KAMPUS
             </span>
             <span className="px-2 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
-              EDISI 2.0
+              EDISI 2.1
             </span>
           </div>
           <span className="text-xs font-bold text-[#7A583A] border-t border-dashed border-[#CBB59D] pt-0.5 mt-0.5">
-            Kliping Rilis &amp; 32 Kartu Baru →
+            20 Kartu Baru, Fallacy &amp; Wajah Kartu →
           </span>
         </div>
       </button>
@@ -71,7 +75,7 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
 };
 
 // =========================================================================
-// 1B. FULL POP-UP MODAL (Papan Mading Gabus & Koran Suara Mahasiswa v2.0)
+// 1B. FULL POP-UP MODAL (Papan Mading Gabus & Koran Suara Mahasiswa v2.1)
 // =========================================================================
 export interface CampusBulletinModalProps {
   isOpen: boolean;
@@ -82,17 +86,20 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<BulletinTab>('release');
+  const [activeTab, setActiveTab] = useState<BulletinTab>('v21');
+  const [v21Filter, setV21Filter] = useState<'ALL' | V21CardGroup>('ALL');
+  const [v21Search, setV21Search] = useState('');
   const [patchFilter, setPatchFilter] = useState<'ALL' | 'BUFF' | 'ADJUST' | 'REWORK'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExpertIdx, setSelectedExpertIdx] = useState(0);
   const [mobileShowcaseIdx, setMobileShowcaseIdx] = useState(0);
 
   const tabs: { id: BulletinTab; page: string; label: string; sub: string; icon: React.ReactNode }[] = [
-    { id: 'release', page: 'HAL. 01', label: 'Headline Utama', sub: 'Rilis 2.0 & 6 Mahir', icon: <Sparkles size={16} /> },
-    { id: 'cards', page: 'HAL. 02', label: 'Suplemen Kartu', sub: '32 Catatan Balancing', icon: <Layers size={16} /> },
-    { id: 'mobile', page: 'HAL. 03', label: 'Lensa Mobile', sub: 'Layar Sentuh 16:9', icon: <Smartphone size={16} /> },
-    { id: 'app', page: 'HAL. 04', label: 'Kupon Aplikasi', sub: 'app.jadwalin.xyz', icon: <ClipboardList size={16} /> },
+    { id: 'v21', page: 'HAL. 01', label: 'Edisi 2.1 Baru', sub: '20 Kartu V2 & Fallacy', icon: <BookOpen size={16} /> },
+    { id: 'release', page: 'HAL. 02', label: 'Headline 2.0', sub: '6 Mahasiswa Mahir', icon: <Sparkles size={16} /> },
+    { id: 'cards', page: 'HAL. 03', label: 'Suplemen Kartu', sub: '32 Catatan Balancing', icon: <Layers size={16} /> },
+    { id: 'mobile', page: 'HAL. 04', label: 'Lensa Mobile', sub: 'Layar Sentuh 16:9', icon: <Smartphone size={16} /> },
+    { id: 'app', page: 'HAL. 05', label: 'Kupon Aplikasi', sub: 'app.jadwalin.xyz', icon: <ClipboardList size={16} /> },
   ];
 
   const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
@@ -115,6 +122,27 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
     soundManager.playSfx('click');
     setActiveTab(tab);
   };
+
+  const v21Counts = useMemo(() => ({
+    ALL: V21_NEW_CARDS.length,
+    RECOVERY: V21_NEW_CARDS.filter((c) => c.group === 'RECOVERY').length,
+    COGNITIVE: V21_NEW_CARDS.filter((c) => c.group === 'COGNITIVE').length,
+    EXEC_SOCIAL: V21_NEW_CARDS.filter((c) => c.group === 'EXEC_SOCIAL').length,
+    FALLACY: V21_NEW_CARDS.filter((c) => c.group === 'FALLACY').length,
+  }), []);
+
+  const filteredV21Cards = useMemo(() => {
+    return V21_NEW_CARDS.filter((card) => {
+      const matchGroup = v21Filter === 'ALL' || card.group === v21Filter;
+      const q = v21Search.trim().toLowerCase();
+      const matchSearch =
+        !q ||
+        card.name.toLowerCase().includes(q) ||
+        card.categoryLabel.toLowerCase().includes(q) ||
+        card.desc.toLowerCase().includes(q);
+      return matchGroup && matchSearch;
+    });
+  }, [v21Filter, v21Search]);
 
   const patchCounts = useMemo(() => {
     return {
@@ -141,27 +169,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   if (!isOpen) return null;
 
   const activeExpert = EXPERT_SPOTLIGHTS[selectedExpertIdx] ?? EXPERT_SPOTLIGHTS[0];
-
-  const mobileFeatures = [
-    {
-      title: '1-Tap Card Throw (Sekali Sentuh)',
-      badge: 'KONTROL RESPONSIF',
-      desc: 'Tidak perlu drag-and-drop yang rumit di layar kecil. Cukup ketuk kartu teknik belajar untuk melihat inspektor, lalu ketuk tombol eksekusi untuk langsung melempar kartu ke meja belajar!',
-      tip: 'Mendukung pembatalan pilihan kartu cukup dengan mengetuk area kosong.',
-    },
-    {
-      title: 'Kanvas 16:9 Otomatis & Anti-Gepeng',
-      badge: 'PROPORSI PRESISI',
-      desc: 'Seluruh tata letak meja belajar, papan tugas aktif, dan laci akademik terkunci secara proporsional di mode landscape ponsel maupun tablet tanpa ada teks yang terpotong.',
-      tip: 'Gunakan fitur Layar Penuh (Fullscreen) di menu Pengaturan untuk pengalaman maksimal.',
-    },
-    {
-      title: 'Mode Hemat Kuota & Penyimpanan Lokal',
-      badge: 'RINGAN & CEPAT',
-      desc: 'Seluruh ilustrasi kartu dan aset kampus telah dikompresi ke format WebP ringan. Progres semester otomatis tersimpan di perangkatmu setiap pergantian babak.',
-      tip: 'Aman dimainkan sembari menunggu dosen masuk kelas atau di kereta komuter.',
-    },
-  ];
+  const mobileFeatures = MOBILE_SHOWCASE_FEATURES;
 
   return (
     <ModalBackdrop zIndex="z-[105]" onClose={onClose}>
@@ -183,11 +191,8 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
 
         {/* Corkboard Surface Container */}
         <div className="flex-1 bg-[#D8C1A3] border-2 border-[#5C3D24] rounded-2xl p-3 sm:p-4 flex flex-col gap-3 overflow-hidden relative">
-          {/* =================================================================== */}
-          {/* NEWSPAPER MASTHEAD BANNER (Koran Suara Mahasiswa)                   */}
-          {/* =================================================================== */}
+          {/* NEWSPAPER MASTHEAD BANNER */}
           <div className="relative bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl px-5 py-3 shadow-md shrink-0">
-            {/* Corner Washi Tape */}
             <div
               className="absolute -top-2.5 left-6 px-3 py-0.5 bg-[#EADBCE] border border-[#8C6D53] text-xs font-black uppercase tracking-widest text-[#5C3D28] -rotate-2 pointer-events-none"
               style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}
@@ -206,7 +211,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       ★ SUARA MAHASISWA · HARIAN JADWAL-IN! ★
                     </span>
                     <span className="text-xs font-bold text-[#7A583A]">
-                      | VOL. II · NO. 16 · EDISI SEMESTER BARU
+                      | VOL. II · NO. 21 · EDISI EKSPANSI KARTU V2.1
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
@@ -215,9 +220,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 </div>
               </div>
 
-              {/* Right Stamp & Close Button */}
               <div className="flex items-center gap-3 self-end sm:self-center">
-                {/* Animated Red Rubber Stamp */}
                 <motion.div
                   key={activeTab}
                   initial={{ scale: 1.35, rotate: -12, opacity: 0 }}
@@ -225,15 +228,10 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                   className="hidden md:flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
                 >
-                  <span className="text-xs font-black uppercase tracking-widest leading-none">
-                    TERBIT RESMI
-                  </span>
-                  <span className="text-xs font-extrabold leading-tight">
-                    VERSI 2.0 AKTIF
-                  </span>
+                  <span className="text-xs font-black uppercase tracking-widest leading-none">TERBIT RESMI</span>
+                  <span className="text-xs font-extrabold leading-tight">VERSI 2.1 AKTIF</span>
                 </motion.div>
 
-                {/* Prev / Next Page Flipper */}
                 <div className="flex items-center gap-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-1">
                   <button
                     type="button"
@@ -244,7 +242,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     <ChevronLeft size={18} />
                   </button>
                   <span className="px-2 text-xs font-black text-[#3D2614]">
-                    {currentTabIdx + 1}/4
+                    {currentTabIdx + 1}/{tabs.length}
                   </span>
                   <button
                     type="button"
@@ -270,8 +268,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               </div>
             </div>
 
-            {/* Sub-header Newspaper Info Strip & Rubrik Folder Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2.5">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -279,13 +276,12 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => selectTab(tab.id)}
-                    className={`relative flex items-center gap-2.5 px-3.5 py-2 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                    className={`relative flex items-center gap-2.5 px-3 py-2 rounded-xl border-2 text-left transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-sm -translate-y-0.5'
                         : 'bg-[#F5EFE6] text-[#3D2614] border-[#D4C3A3] hover:bg-[#EADBCE]'
                     }`}
                   >
-                    {/* Moving Pushpin Indicator on Active Tab */}
                     {isActive && (
                       <motion.div
                         layoutId="warta-active-pin"
@@ -293,7 +289,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                         transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                       />
                     )}
-
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
                         isActive
@@ -304,11 +299,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       {tab.icon}
                     </div>
                     <div className="min-w-0">
-                      <span
-                        className={`block text-xs font-black uppercase tracking-wider leading-none ${
-                          isActive ? 'text-[#FCD34D]' : 'text-[#8C6D53]'
-                        }`}
-                      >
+                      <span className={`block text-xs font-black uppercase tracking-wider leading-none ${isActive ? 'text-[#FCD34D]' : 'text-[#8C6D53]'}`}>
                         {tab.page}
                       </span>
                       <span className="block text-sm font-black truncate leading-tight mt-0.5">
@@ -321,14 +312,160 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
             </div>
           </div>
 
-          {/* =================================================================== */}
-          {/* NEWSPAPER PAGE SHEET BODY (Animated Flip per Rubrik)                */}
-          {/* =================================================================== */}
+          {/* NEWSPAPER PAGE SHEET BODY */}
           <div className="flex-1 min-h-0 overflow-hidden">
             <AnimatePresence mode="wait">
-              {/* =============================================================== */}
-              {/* HAL. 01: HEADLINE RILIS 2.0 & SPOTLIGHT 6 MAHASISWA EXPERT      */}
-              {/* =============================================================== */}
+              {activeTab === 'v21' && (
+                <motion.div
+                  key="page-v21"
+                  initial={{ opacity: 0, x: 18, rotate: 0.4 }}
+                  animate={{ opacity: 1, x: 0, rotate: 0 }}
+                  exit={{ opacity: 0, x: -18, rotate: -0.4 }}
+                  transition={{ duration: 0.2 }}
+                  className="h-full grid grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden pr-1 custom-scrollbar"
+                >
+                  <div className="col-span-12 lg:col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-md overflow-y-auto custom-scrollbar">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5] text-xs font-black uppercase tracking-wider">
+                          TERBARU · EDISI 2.1
+                        </span>
+                        <span className="text-xs font-black text-[#7A583A] uppercase">
+                          Ekspansi Pustaka Teknik
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-black text-[#3D2614] leading-tight">
+                        20 Kartu Teknik V2, 5 Logical Fallacy &amp; Wajah Kartu 5-Stat Real-Time!
+                      </h3>
+                      <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
+                        Meja belajar kini dilengkapi 20 metode belajar ilmiah baru, ancaman 5 kartu pasif <em>Kesesatan Logika</em> saat stres malam hari memuncak, serta bingkai kartu fisik baru yang langsung menampilkan angka hasil akhir secara otomatis!
+                      </p>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <div className="bg-[#FFFBEB] border-2 border-[#D4C3A3] rounded-xl p-3 space-y-1">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#B45309] flex items-center gap-1.5">
+                          <Sparkles size={14} /> 01 · MEKANIK TANGAN &amp; PILIHAN V2
+                        </span>
+                        <p className="text-sm font-semibold text-[#3D2614] leading-snug">
+                          Tangan kartu kini bisa meluas hingga <strong>5 kartu</strong>, dilengkapi fitur <em>Memori Jangka Panjang</em> per Bab, kartu <em>Spaced Echo</em> yang terus menguat tiap pagi, dan kuis refleksi interaktif!
+                        </p>
+                      </div>
+
+                      <div className="bg-[#FEF2F2] border-2 border-[#FCA5A5] rounded-xl p-3 space-y-1">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#B91C1C] flex items-center gap-1.5">
+                          <AlertTriangle size={14} /> 02 · WASPADA 5 KARTU LOGICAL FALLACY
+                        </span>
+                        <p className="text-sm font-semibold text-[#3D2614] leading-snug">
+                          Begadang dengan Stres tinggi berisiko menyusupkan kartu <em>Kesesatan Logika</em> ke dekmu. Kartu ini tidak bisa dimainkan, memberi penalti pasif selama di tangan, dan hanya bisa dibuang lewat <strong>Rapikan Catatan Belajar</strong>!
+                        </p>
+                      </div>
+
+                      <div className="bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-xl p-3 space-y-1">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#166534] flex items-center gap-1.5">
+                          <Layers size={14} /> 03 · KARTU FISIK 5-STAT OTOMATIS &amp; BINDER
+                        </span>
+                        <p className="text-sm font-semibold text-[#3D2614] leading-snug">
+                          Kelima angka pada kartu fisik kini langsung berubah (berdenyut hijau/merah) mengikuti tugas yang kamu pilih di meja, dengan deskripsi 1 kalimat ringkas bebas rumus!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-span-12 lg:col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3 shadow-md overflow-hidden">
+                    <div className="flex flex-col gap-2.5 border-b-2 border-[#D4C3A3] pb-2.5 shrink-0">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">
+                          <BookOpen size={15} className="text-[#B45309]" />
+                          <span>KATALOG 25 KARTU BARU V2.1:</span>
+                        </span>
+                        <div className="relative flex items-center min-w-[210px]">
+                          <Search size={14} className="absolute left-2.5 text-[#7A583A] pointer-events-none" />
+                          <input
+                            type="text"
+                            value={v21Search}
+                            onChange={(e) => setV21Search(e.target.value)}
+                            placeholder="Cari kartu V2 / Fallacy..."
+                            className="w-full pl-8 pr-7 py-1 rounded-xl bg-[#F5EFE6] border-2 border-[#D4C3A3] focus:border-[#3D2614] text-xs font-bold text-[#3D2614] placeholder:text-[#A38262] outline-none"
+                          />
+                          {v21Search && (
+                            <button
+                              type="button"
+                              onClick={() => setV21Search('')}
+                              className="absolute right-2 text-xs font-black text-[#7A583A] hover:text-[#3D2614] cursor-pointer"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {(
+                          [
+                            { id: 'ALL', label: `Semua (${v21Counts.ALL})` },
+                            { id: 'RECOVERY', label: `Pemulihan (${v21Counts.RECOVERY})` },
+                            { id: 'COGNITIVE', label: `Kognitif & Metakognisi (${v21Counts.COGNITIVE})` },
+                            { id: 'EXEC_SOCIAL', label: `Eksekusi & Sosial (${v21Counts.EXEC_SOCIAL})` },
+                            { id: 'FALLACY', label: `Logical Fallacy (${v21Counts.FALLACY})` },
+                          ] as const
+                        ).map((f) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            onClick={() => {
+                              soundManager.playSfx('click');
+                              setV21Filter(f.id);
+                            }}
+                            className={`px-2.5 py-1 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer border-2 transition-all ${
+                              v21Filter === f.id
+                                ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711]'
+                                : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
+                            }`}
+                          >
+                            {f.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2.5">
+                      {filteredV21Cards.map((card) => {
+                        const isFallacy = card.group === 'FALLACY';
+                        return (
+                          <div
+                            key={card.name}
+                            className={`rounded-2xl border-2 p-3 flex flex-col gap-1.5 transition-colors ${
+                              isFallacy ? 'bg-[#FEF2F2] border-[#FCA5A5]' : 'bg-[#F5EFE6] border-[#D4C3A3] hover:border-[#8C6D53]'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2 flex-wrap">
+                              <div>
+                                <h5 className="text-base font-black text-[#3D2614] leading-snug">{card.name}</h5>
+                                <span className="text-xs font-bold text-[#7A583A]">{card.categoryLabel} · Waktu: {card.time}</span>
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <span className="px-2 py-0.5 rounded-lg bg-[#FAF6EE] border border-[#CBB59D] text-xs font-black text-[#3D2614]">
+                                  {card.statsSummary}
+                                </span>
+                                <span
+                                  className={`px-2 py-0.5 rounded-lg border text-xs font-black uppercase ${
+                                    isFallacy ? 'bg-[#B91C1C] text-[#FAF6EE] border-[#991B1B]' : 'bg-[#EADBCE] text-[#3D2614] border-[#8C6D53]'
+                                  }`}
+                                >
+                                  {card.tierLabel}
+                                </span>
+                              </div>
+                            </div>
+                            <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">{card.desc}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
               {activeTab === 'release' && (
                 <motion.div
                   key="page-release"
@@ -425,7 +562,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
 
                   {/* RIGHT 5 COLS: 3 Pinned Corkboard Memo Notes */}
                   <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3 overflow-y-auto custom-scrollbar">
-                    {/* Pinned Note 1: Card Balancing */}
                     <div className="relative bg-[#FFFBEB] border-2 border-[#3D2614] rounded-2xl p-4 shadow-md hover:-rotate-1 transition-transform">
                       <div className="absolute -top-2 right-5 w-4 h-4 rounded-full bg-[#DC2626] border-2 border-[#3D2614]" />
                       <div className="flex items-start gap-3">
@@ -433,11 +569,9 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                           <Layers size={20} />
                         </div>
                         <div className="space-y-1.5 flex-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-black uppercase tracking-wider text-[#166534]">
-                              KLIPING #1 · STRATEGI DECK
-                            </span>
-                          </div>
+                          <span className="text-xs font-black uppercase tracking-wider text-[#166534]">
+                            KLIPING #1 · STRATEGI DECK
+                          </span>
                           <h4 className="text-base font-black text-[#3D2614]">
                             Penyeimbangan 32 Kartu Teknik Belajar
                           </h4>
@@ -449,14 +583,13 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                             onClick={() => selectTab('cards')}
                             className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black uppercase tracking-wider cursor-pointer transition-colors"
                           >
-                            <span>Buka Suplemen Kartu (Hal. 02)</span>
+                            <span>Buka Suplemen Kartu (Hal. 03)</span>
                             <ArrowRight size={14} />
                           </button>
                         </div>
                       </div>
                     </div>
 
-                    {/* Pinned Note 2: Vintage FM Radio */}
                     <div className="relative bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 shadow-md hover:rotate-1 transition-transform">
                       <div className="absolute -top-2 left-5 w-4 h-4 rounded-full bg-[#2563EB] border-2 border-[#3D2614]" />
                       <div className="flex items-start gap-3">
@@ -477,7 +610,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       </div>
                     </div>
 
-                    {/* Pinned Note 3: Archive & Pin Run */}
                     <div className="relative bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 shadow-md hover:-rotate-1 transition-transform">
                       <div className="absolute -top-2 right-8 w-4 h-4 rounded-full bg-[#16A34A] border-2 border-[#3D2614]" />
                       <div className="flex items-start gap-3">
@@ -502,7 +634,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               )}
 
               {/* =============================================================== */}
-              {/* HAL. 02: SUPLEMEN KARTU (KATALOG 32 PATCH NOTES INTERAKTIF)     */}
+              {/* HAL. 03: SUPLEMEN KARTU (KATALOG 32 PATCH NOTES INTERAKTIF)     */}
               {/* =============================================================== */}
               {activeTab === 'cards' && (
                 <motion.div
@@ -513,9 +645,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   transition={{ duration: 0.2 }}
                   className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-md overflow-hidden"
                 >
-                  {/* Filter & Search Bar */}
                   <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 border-b-2 border-[#D4C3A3] pb-3 shrink-0">
-                    {/* Category Filter Buttons with Counts */}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-black uppercase tracking-wider text-[#7A583A] flex items-center gap-1 mr-1">
                         <SlidersHorizontal size={14} /> Filter:
@@ -546,7 +676,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       ))}
                     </div>
 
-                    {/* Quick Search Input */}
                     <div className="relative flex items-center min-w-[240px]">
                       <Search size={16} className="absolute left-3 text-[#7A583A] pointer-events-none" />
                       <input
@@ -568,7 +697,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     </div>
                   </div>
 
-                  {/* 2-Column Card Clipping Grid */}
                   {filteredPatchNotes.length === 0 ? (
                     <div className="flex-1 flex items-center justify-center text-center p-8">
                       <p className="text-base font-bold text-[#7A583A]">
@@ -591,7 +719,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                             className="bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 transition-colors shadow-2xs"
                           >
                             <div className="space-y-2">
-                              {/* Top Header of Card Note */}
                               <div className="flex items-start justify-between gap-2">
                                 <div>
                                   <h5 className="text-base font-black text-[#3D2614] leading-snug">
@@ -601,18 +728,13 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                                     Aspek: {note.param}
                                   </span>
                                 </div>
-                                <span
-                                  className={`px-2.5 py-0.5 rounded-lg border text-xs font-black uppercase shrink-0 ${badgeStyle}`}
-                                >
+                                <span className={`px-2.5 py-0.5 rounded-lg border text-xs font-black uppercase shrink-0 ${badgeStyle}`}>
                                   {note.type}
                                 </span>
                               </div>
 
-                              {/* Before -> After Comparison Box */}
                               <div className="bg-[#FAF6EE] border border-[#CBB59D] rounded-xl p-2.5 flex items-center gap-2 flex-wrap text-sm font-black">
-                                <span className="text-[#991B1B] line-through">
-                                  {note.before}
-                                </span>
+                                <span className="text-[#991B1B] line-through">{note.before}</span>
                                 <ArrowRight size={15} className="text-[#8C6D53] shrink-0" />
                                 <span className="text-[#166534] flex items-center gap-1">
                                   <TrendingUp size={15} className="shrink-0" />
@@ -621,7 +743,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                               </div>
                             </div>
 
-                            {/* Reason Footer */}
                             <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed border-t border-dashed border-[#D4C3A3] pt-2">
                               {note.reason}
                             </p>
@@ -634,7 +755,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               )}
 
               {/* =============================================================== */}
-              {/* HAL. 03: LENSA MOBILE (INTERACTIVE POCKET DEVICE SHOWCASE)      */}
+              {/* HAL. 04: LENSA MOBILE (INTERACTIVE POCKET DEVICE SHOWCASE)      */}
               {/* =============================================================== */}
               {activeTab === 'mobile' && (
                 <motion.div
@@ -645,7 +766,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   transition={{ duration: 0.2 }}
                   className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 grid grid-cols-12 gap-5 shadow-md overflow-y-auto custom-scrollbar"
                 >
-                  {/* Left 5 Cols: Interactive Feature Selector */}
                   <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3">
                     <div className="space-y-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] text-xs font-black uppercase tracking-wider">
@@ -678,16 +798,10 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                             }`}
                           >
                             <div className="space-y-0.5">
-                              <span
-                                className={`block text-xs font-black uppercase tracking-wider ${
-                                  isSelected ? 'text-[#FCD34D]' : 'text-[#8C6D53]'
-                                }`}
-                              >
+                              <span className={`block text-xs font-black uppercase tracking-wider ${isSelected ? 'text-[#FCD34D]' : 'text-[#8C6D53]'}`}>
                                 0{idx + 1} · {feat.badge}
                               </span>
-                              <strong className="block text-base font-black">
-                                {feat.title}
-                              </strong>
+                              <strong className="block text-base font-black">{feat.title}</strong>
                             </div>
                             <ArrowRight size={18} className="shrink-0" />
                           </button>
@@ -696,13 +810,9 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Right 7 Cols: Simulated Handheld Landscape Screen Frame */}
                   <div className="col-span-12 lg:col-span-7 flex items-center justify-center">
                     <div className="w-full bg-[#241711] border-4 border-[#5C3D24] rounded-3xl p-4 sm:p-5 shadow-xl relative">
-                      {/* Simulated Phone Speaker / Camera Notch on Left */}
                       <div className="hidden sm:block absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-16 rounded-full bg-[#3D2614]" />
-
-                      {/* Phone Inner Screen */}
                       <div className="bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 sm:p-6 space-y-4">
                         <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-3">
                           <span className="px-3 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
@@ -738,7 +848,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               )}
 
               {/* =============================================================== */}
-              {/* HAL. 04: KUPON APLIKASI NYATA (app.jadwalin.xyz TEAR-OFF FLYER) */}
+              {/* HAL. 05: KUPON APLIKASI NYATA (app.jadwalin.xyz TEAR-OFF FLYER) */}
               {/* =============================================================== */}
               {activeTab === 'app' && (
                 <motion.div
@@ -749,7 +859,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   transition={{ duration: 0.2 }}
                   className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 grid grid-cols-12 gap-5 shadow-md overflow-y-auto custom-scrollbar"
                 >
-                  {/* Left 7 Cols: Flyer Utama */}
                   <div className="col-span-12 lg:col-span-7 flex flex-col justify-between gap-4">
                     <div className="space-y-3">
                       <div className="flex items-center gap-2">
@@ -796,16 +905,13 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Right 5 Cols: Perforated Tear-Off Coupon Ticket */}
                   <div className="col-span-12 lg:col-span-5 flex items-center">
                     <div className="w-full bg-[#FFFBEB] border-2 border-[#3D2614] border-l-4 border-l-dashed rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-md relative">
                       <div className="space-y-2 text-center">
                         <span className="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-xs font-black uppercase tracking-widest text-[#B45309]">
                           ✂ KUPON AKSES MAHASISWA ✂
                         </span>
-                        <h4 className="text-2xl font-black text-[#3D2614]">
-                          app.jadwalin.xyz
-                        </h4>
+                        <h4 className="text-2xl font-black text-[#3D2614]">app.jadwalin.xyz</h4>
                         <p className="text-sm font-semibold text-[#5C3D24]">
                           Buka langsung lewat browser ponsel atau laptopmu tanpa perlu instalasi rumit.
                         </p>
@@ -839,16 +945,15 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* =================================================================== */}
-          {/* BOTTOM LIVE CAMPUS TICKER + CLOSE ACTION                            */}
-          {/* =================================================================== */}
           <div className="bg-[#3D2614] text-[#FAF6EE] border-2 border-[#241711] rounded-2xl px-4 py-2 flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
               <span className="px-2.5 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider shrink-0">
                 INFO KAMPUS
               </span>
               <p className="text-xs sm:text-sm font-bold text-[#F5EFE6] truncate">
-                {activeTab === 'release'
+                {activeTab === 'v21'
+                  ? '✨ Buka Galeri Permainan di Menu Utama untuk mencoba Binder Kolektor 63 Kartu Teknik & Logical Fallacy!'
+                  : activeTab === 'release'
                   ? '📢 Selesaikan semester dengan mahasiswa Reguler untuk membuka tantangan 6 mahasiswa Mode Mahir!'
                   : activeTab === 'cards'
                   ? '🃏 Tips Deck: Gunakan fitur Cari di kanan atas untuk menemukan perubahan kartu andalanmu secara cepat!'
@@ -875,7 +980,6 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   );
 };
 
-// Backward-compatible alias for existing imports
 export const CampusBulletinWidget: React.FC<{ onOpenModal?: () => void; isModalOpen?: boolean }> = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
@@ -887,6 +991,4 @@ export const CampusBulletinWidget: React.FC<{ onOpenModal?: () => void; isModalO
 };
 
 export const TeaserVideoWidget = CampusBulletinWidget;
-
-// Deprecated no-op placeholder for TeaserVideoModal to avoid any breaking imports
 export const TeaserVideoModal: React.FC<{ isOpen?: boolean; onClose?: () => void }> = () => null;

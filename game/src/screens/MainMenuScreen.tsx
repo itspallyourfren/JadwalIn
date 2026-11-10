@@ -16,6 +16,9 @@ import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
 import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
 
+declare const __APP_VERSION__: string | undefined;
+declare const __GIT_BRANCH__: string | undefined;
+
 interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
@@ -260,8 +263,36 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showBulletinModal, setShowBulletinModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
 
+  const [buildMeta, setBuildMeta] = useState<{ version: string; branch: string }>(() => {
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.1.1';
+    const br = isLocalHost && typeof __GIT_BRANCH__ !== 'undefined' ? __GIT_BRANCH__ : 'main';
+    return { version: ver, branch: br };
+  });
+
   useEffect(() => {
     return addFullscreenChangeListener((active) => setIsFullscreen(active));
+  }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const syncGitMeta = () => {
+      fetch('/__git_meta')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { version?: string; branch?: string } | null) => {
+          if (data?.version && data?.branch) {
+            setBuildMeta({ version: data.version, branch: data.branch });
+          }
+        })
+        .catch(() => {
+          // ignore offline/static
+        });
+    };
+    syncGitMeta();
+    window.addEventListener('focus', syncGitMeta);
+    return () => window.removeEventListener('focus', syncGitMeta);
   }, []);
 
   // State Interaktivitas Maskot Anna
@@ -530,6 +561,30 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
       </div>
 
+      {/* Pojok Kanan Atas: Tombol Layar Penuh (Fullscreen) */}
+      <div className="absolute right-12 top-7 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={async () => {
+            soundManager.playSfx('click');
+            await toggleFullscreen();
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
+        >
+          {isFullscreen ? (
+            <Minimize size={16} className="text-[#B45309]" />
+          ) : (
+            <Maximize size={16} className="text-[#B45309]" />
+          )}
+          <span>Layar Penuh:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
+          </span>
+        </button>
+      </div>
+
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-6 md:right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
         <div className="relative z-20 flex flex-col gap-3.5 sm:gap-4 w-[min(94vw,740px)] select-none">
@@ -709,28 +764,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </div>
       </div>
 
-      {/* Pojok Bawah Kiri: Tombol Layar Penuh (Fullscreen) */}
-      <div className="absolute left-12 bottom-6 z-30 pointer-events-auto group">
-        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-        <button
-          type="button"
-          onClick={async () => {
-            soundManager.playSfx('click');
-            await toggleFullscreen();
-          }}
-          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
-          title={isFullscreen ? 'Keluar dari Layar Penuh' : 'Masuk ke Layar Penuh'}
-        >
-          {isFullscreen ? (
-            <Minimize size={16} className="text-[#B45309]" />
-          ) : (
-            <Maximize size={16} className="text-[#B45309]" />
-          )}
-          <span>Layar Penuh:</span>
-          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-            {isFullscreen ? 'AKTIF' : 'NONAKTIF'}
-          </span>
-        </button>
+      {/* Pojok Bawah Kiri: Teks Info Branch & Versi */}
+      <div className="absolute left-8 bottom-6 z-30 pointer-events-none select-none">
+        <span className="text-sm font-black tracking-wide text-[#FAF6EE]/90 drop-shadow-[0_2px_4px_rgba(26,15,10,0.95)]">
+          {buildMeta.branch}: v{buildMeta.version}
+        </span>
       </div>
 
       {/* Pojok Bawah Kanan: Info Ending Terbuka */}

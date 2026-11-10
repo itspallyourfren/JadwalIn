@@ -1,7 +1,9 @@
 // src/engine/technique.ts - Pure Calculation for Card Techniques TEK_01 to TEK_35
+import { getFallacyCard, isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
 import { applyEventTechniqueModifiers } from './campusEvent'
+import { calcHandFallacyModifiers } from './fallacy'
 import { clampStat, calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
 
 export type FabianSideHustleResult =
@@ -31,7 +33,7 @@ export type TechniqueResolution = {
 }
 
 export const getTechniqueData = (id: TechniqueId): TechniqueData | undefined => {
-  return (teknikJson as TechniqueData[]).find((t) => t.id === id)
+  return (teknikJson as TechniqueData[]).find((t) => t.id === id) ?? getFallacyCard(id)
 }
 
 export const checkIsPreviousActionStudy = (run: ActiveRunState): boolean => {
@@ -45,6 +47,16 @@ export const checkIsPreviousActionStudy = (run: ActiveRunState): boolean => {
   }
   return run.activeConditions?.some((c) => c.key === 'last_action_study') ?? false
 }
+
+export {
+  getEnergyColor,
+  type StatOutcomeStatus,
+  type EffectiveCardStats,
+  getStatColor,
+  calcEffectiveCardEnergy,
+  calcEffectiveCardStats,
+} from './techniqueStats'
+
 
 export const calculateTechniqueEffect = (
   run: ActiveRunState,
@@ -539,6 +551,14 @@ export const calculateTechniqueEffect = (
   nextJoy = evtMod.nextJoy
   nextStress = evtMod.nextStress
 
+  const fMods = calcHandFallacyModifiers(run.hand)
+  if (fMods.hasAnyFallacy && !isFallacyCard(techniqueId)) {
+    energyCost -= fMods.extraEnergyCost
+    if (fMods.zeroUnderstanding) { extraUnderstanding = 0; splashCourse = undefined }
+    progressGain = Math.floor(progressGain * fMods.progressMultiplier)
+    nextStress = clampStat(nextStress + fMods.extraStressCost)
+    nextJoy = clampStat(nextJoy - fMods.extraJoyDrain)
+  }
   // Enforce Priority Effect Locks & Finisher Guarantee
   if (targetCompletedInstant) {
     progressGain = Math.max(progressGain, targetProgress - curProgress)

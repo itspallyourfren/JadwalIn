@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, CheckCircle2, XCircle, CloudUpload, RefreshCw } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
-import { getCardAsset } from '../data/assetMap';
+import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { buildResearchPayload, sendResearchDataToWebhook } from '../engine/researchSync';
 import teknikJson from '../data/teknik.json';
 import type {
@@ -393,11 +393,10 @@ export const MapsCommitmentPage3: React.FC<MapsCommitmentPage3Props> = ({
                             : 'bg-[#F5EFE6] border-[#D4C3A3] shadow-2xs'
                         }`}
                       >
-                        <div className="w-14 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs">
-                          <img
-                            src={getCardAsset(card.id)}
-                            alt={card.name}
-                            className="w-full h-full object-contain"
+                        <div className="w-14 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 shadow-2xs flex items-center justify-center pointer-events-none">
+                          <FigmaCardView
+                            card={card}
+                            width={56}
                           />
                         </div>
                         <div className="flex-1 min-w-0 space-y-0.5">

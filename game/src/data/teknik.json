@@ -87,7 +87,7 @@
     "energy": -6,
     "joy": -4,
     "stress": 4,
-    "specialEffect": "Komitmen malam tanpa kompromi (Hanya Malam): Seluruh Kemajuan Tugas yang kamu hasilkan di babak Malam ini dilipatgandakan 2.5x lipat (+150% lebih cepat).",
+    "specialEffect": "Komitmen malam tanpa kompromi: Seluruh Kemajuan Tugas yang kamu hasilkan di babak Malam ini dilipatgandakan 2.5x lipat (+150% lebih cepat).",
     "description": "Menjauhkan HP ke dalam lemari, mematikan Wi-Fi yang tidak perlu, dan mengunci diri di meja kamar kos agar tidak ada celah untuk membuka media sosial."
   },
   {
@@ -113,7 +113,7 @@
     "energy": -5,
     "joy": -3,
     "stress": 3,
-    "specialEffect": "Selesaikan yang tersulit di pagi hari (Hanya Pagi):\n• Tugas baru (< 25%): +12 Kemajuan Tugas & -2 Stres (beban terberat tuntas awal).\n• Tugas separuh jalan (25–59%): +6 Kemajuan Tugas.\n• Tugas hampir beres (≥ 60%): +2 Kemajuan Tugas.",
+    "specialEffect": "Selesaikan yang tersulit di pagi hari:\n• Tugas baru (< 25%): +12 Kemajuan Tugas & -2 Stres (beban terberat tuntas awal).\n• Tugas separuh jalan (25–59%): +6 Kemajuan Tugas.\n• Tugas hampir beres (≥ 60%): +2 Kemajuan Tugas.",
     "description": "Membuka tugas kuliah yang paling bikin pusing tepat setelah bangun tidur. Begitu materi terberat beres, sisa harimu terasa sangat enteng."
   },
   {
@@ -139,7 +139,7 @@
     "energy": -3,
     "joy": -1,
     "stress": 2,
-    "specialEffect": "Skala prioritas harian (Hanya Pagi):\n• Memberi bonus +7 Kemajuan Tugas ke 2 tugas aktif lainnya di mejamu.\n• Efek Istirahat berikutnya melipatgandakan pemulihan Energi 2x lipat.",
+    "specialEffect": "Skala prioritas harian:\n• Memberi bonus +7 Kemajuan Tugas ke 2 tugas aktif lainnya di mejamu.\n• Efek Istirahat berikutnya melipatgandakan pemulihan Energi 2x lipat.",
     "description": "Menuliskan target harian di kertas sticky note: 1 tugas utama yang besar, 3 tugas sedang, dan 5 urusan kecil sebelum memulai hari."
   },
   {
@@ -217,7 +217,7 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Bedah materi mendalam di malam hari (Hanya Malam): Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +18 Kemajuan Tugas.",
+    "specialEffect": "Bedah materi mendalam di malam hari: Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +18 Kemajuan Tugas.",
     "description": "Duduk tenang di malam hari membaca daftar isi (Survey), membuat daftar pertanyaan (Question), membaca teliti (Read), mengulang isi (Recite), dan meninjau ulang (Review)."
   },
   {
@@ -308,7 +308,7 @@
     "energy": -9,
     "joy": -6,
     "stress": 6,
-    "specialEffect": "Sistem Kebut Semalam (Sekali Pakai per Semester / Exhaust): Mengerahkan seluruh sisa tenaga di Day 16 untuk menuntaskan tugas. Memberikan lonjakan +39 Kemajuan Tugas. Jika dipakai ke Tugas Akhir dan mencapai ≥ 85%, memicu Aturan 85% (Kumpul Nekat) dan terkumpul otomatis. Jika dipakai ke tugas lain, langsung terkumpul paksa berapapun persentasenya.",
+    "specialEffect": "Mengerahkan seluruh sisa tenaga di Day 16 untuk menuntaskan tugas. Hanya dapat digunakan 1 kali seumur semester (kartu hangus setelah dipakai). Memberikan lonjakan +39 Kemajuan Tugas. Jika dipakai ke Tugas Akhir dan mencapai ≥ 85%, memicu Aturan 85% (Kumpul Nekat) dan terkumpul otomatis. Jika dipakai ke tugas lain, langsung terkumpul paksa berapapun persentasenya.",
     "description": "Menenggak minuman berenergi dan memasang playlist tempo tinggi untuk menyelesaikan tumpukan tugas dalam semalam suntuk sebelum matahari terbit."
   },
   {
@@ -321,7 +321,7 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Pilah tugas penting vs mendesak (Hanya Pagi, 3 Babak): Setiap kali kamu mengerjakan tugas di 3 babak ke depan, kamu mendapatkan tambahan flat +8 Kemajuan Tugas.",
+    "specialEffect": "Pilah tugas penting vs mendesak (Berlaku 3 Babak ke depan): Setiap kali kamu mengerjakan tugas di 3 babak ke depan, kamu mendapatkan tambahan flat +8 Kemajuan Tugas.",
     "description": "Membagi selembar kertas menjadi 4 kotak: Segera Kerjakan, Jadwalkan, Delegasikan, dan Abaikan agar kamu tidak membuang waktu pada hal sepele."
   },
   {
@@ -360,7 +360,7 @@
     "energy": 0,
     "joy": 2,
     "stress": -2,
-    "specialEffect": "Perencanaan 6 prioritas malam (Hanya Malam): Aksi belajar di babak Pagi esok hari mendapat diskon -50% Energi, DAN tugas aktif di mejamu otomatis langsung menerima suntikan +10 Kemajuan Tugas.",
+    "specialEffect": "Perencanaan 6 prioritas malam: Aksi belajar di babak Pagi esok hari mendapat diskon -50% Energi, DAN tugas aktif di mejamu otomatis langsung menerima suntikan +10 Kemajuan Tugas.",
     "description": "Menuliskan 6 hal terpenting yang harus kamu tuntaskan besok tepat sebelum mematikan lampu kamar kos untuk tidur malam."
   },
   {
@@ -492,5 +492,449 @@
     "stress": 0,
     "specialEffect": "Taruhan Nasib & Sidang Malam (Eksklusif Rendra, Biaya 0⚡):\n• Babak Reguler: 30% peluang kartu di tangan tersamar menjadi Devil (50% kartu teknik asli berbiaya 0⚡ vs 50% Devil sebenarnya dengan 1 dari 28 efek acak: 33% Positif, 33% Netral, 33% Negatif).\n• Tiap teknik biasa yang dimainkan menambah +1 stack Devil (+1.5% peluang Sidang Malam The Court di babak Malam).\n• Sidang Malam The Court: Menarik 5 kartu Devil dalam 7 varian Tarot (The Fool, The High Priestess, Wheel of Fortune, Justice, The Hanged Man, The Hermit, Death) dengan pengali efek 1x s.d. 4x serta memicu buff Carpe Diem atau debuff Judgement.",
     "description": "The Star, The Sun, The Moon, is I, who conquer The World. Taruhan retorika berisiko tinggi yang dapat membalikkan keadaan dalam sekejap."
+  },
+  {
+    "id": "TEK_39",
+    "name": "Sleep Consolidation",
+    "timeRequirement": "Malam",
+    "rarity": "Sangat Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": 3,
+    "joy": 1,
+    "stress": -3,
+    "category": "Kesehatan & Pemulihan",
+    "riskProfile": "Paripurna",
+    "description": "Tidur pulas di kamar kos setelah seharian membaca buku tebal agar semua materi yang dipelajari mengendap tenang di dalam ingatan.",
+    "specialEffect": "Konsolidasi Memori Tidur:\n• Memberikan +3 Energi, +1 Joy, dan -3 Stres seketika serta menghapus kondisi Beban Pikiran Sleep Debt jika aktif.\n• Pikiran Jernih: Selama 1 Siklus penuh (4 Babak di hari berikutnya), total Beban Mental di mejamu dikunci menjadi 1.\n• Efek Tertunda: Di babak Pagi berikutnya, kamu memperoleh Pemahaman di mata kuliah yang paling sering dipelajari hari ini (6 + 4 per sesi belajar hari ini, maks 18). Jika Stres >= 8 saat tidur, Pemahaman tertunda berkurang menjadi separuhnya.\n• Hanya dapat digunakan 1 kali per Bab (kartu baru kembali di awal Bab berikutnya setiap 4 hari).",
+    "effects": [
+      {
+        "kind": "delayed",
+        "dueIn": "nextPagi",
+        "type": "sleepConsolidation"
+      },
+      {
+        "kind": "exhaust",
+        "mode": "untilChapter"
+      }
+    ]
+  },
+  {
+    "id": "TEK_40",
+    "name": "Power Nap (NSDR)",
+    "timeRequirement": "Siang",
+    "rarity": "Sedang",
+    "understanding": 2,
+    "progress": 0,
+    "energy": 4,
+    "joy": 0,
+    "stress": -2,
+    "category": "Kesehatan & Pemulihan",
+    "riskProfile": "Seimbang",
+    "description": "Memasang penutup mata dan menyalakan alarm 20 menit di bangku perpustakaan untuk mengistirahatkan saraf otak sebelum kelas siang.",
+    "specialEffect": "Rehat Singkat Siang Hari:\n• Memulihkan +4 Energi dan -2 Stres seketika (jika Energi >= 8, pemulihan hanya +1 Energi).\n• Aksi belajar berikutnya memperoleh bonus +20% Poin Pemahaman (x1.2).\n• Peluang 25% bangun pusing (Sleep Inertia): Progres pada aksi berikutnya terdiskon menjadi 70% (x0.7).",
+    "effects": [
+      {
+        "kind": "roll",
+        "type": "powerNap"
+      },
+      {
+        "kind": "delayed",
+        "dueIn": "nextPhase",
+        "type": "powerNapBonus"
+      }
+    ]
+  },
+  {
+    "id": "TEK_41",
+    "name": "Exercise Snack",
+    "timeRequirement": "Bebas",
+    "rarity": "Tinggi",
+    "understanding": 1,
+    "progress": 0,
+    "energy": -1,
+    "joy": 2,
+    "stress": -3,
+    "category": "Kesehatan & Pemulihan",
+    "riskProfile": "Aman",
+    "description": "Melompat tali dan melakukan peregangan ringan sepuluh menit di samping meja belajar untuk memompa kembali aliran darah ke kepala.",
+    "specialEffect": "Aktivasi Jasmani Singkat:\n• Memberikan +1 Pemahaman, +2 Joy, -3 Stres, dan -1 Energi.\n• Antrian Babak Berikutnya: Tanganmu bertambah +1 kartu (maksimal 5 kartu di tangan) dan aksi pertama di babak tersebut mendapatkan bonus +10% Progres (x1.1). Tidak berlaku untuk Bhumi.",
+    "effects": [
+      {
+        "kind": "pullExtra",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "TEK_42",
+    "name": "Nature Break",
+    "timeRequirement": "Bebas",
+    "rarity": "Tinggi",
+    "understanding": 0,
+    "progress": 0,
+    "energy": 1,
+    "joy": 3,
+    "stress": -3,
+    "category": "Kesehatan & Pemulihan",
+    "riskProfile": "Aman",
+    "description": "Membuka jendela kamar kos lebar-lebar sambil menyeruput teh hangat dan memandangi rindangnya pepohonan kampus yang hijau.",
+    "specialEffect": "Restorasi Atensi Alami:\n• Memberikan +1 Energi, +3 Joy, dan -3 Stres seketika.\n• Jika aksi sebelumnya adalah Belajar: Memberikan ketenangan ekstra sehingga Stres menjadi -5 dan Joy menjadi +4.\n• Antrian Babak Berikutnya: Memperoleh 1 kali Cari Ide Lain [R] gratis tanpa mengurangi kuota siklus.",
+    "effects": [
+      {
+        "kind": "discardAllRedraw"
+      }
+    ]
+  },
+  {
+    "id": "TEK_43",
+    "name": "Peer Teaching",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 12,
+    "progress": 5,
+    "energy": -5,
+    "joy": 2,
+    "stress": 2,
+    "category": "Belajar Bersama & Bantuan",
+    "riskProfile": "Taruhan",
+    "description": "Menjelaskan konsep materi yang rumit di papan tulis kecil kepada teman sekelas sampai mereka benar-benar paham alurnya.",
+    "specialEffect": "Metode Mengajar Teman:\n• Jika aksi sebelumnya adalah Belajar pada mata kuliah yang SAMA: Pemahaman melonjak +50% menjadi 18 poin (x1.5).\n• Jika belum belajar materi tersebut sebelumnya: Pemahaman hanya separuh (6 poin), Stres bertambah +2 tambahan, tetapi kamu mendapatkan wawasan Tahu Celah (+25% Pemahaman pada aksi belajar berikutnya).",
+    "effects": [
+      {
+        "kind": "requires",
+        "type": "sameCourseStudy"
+      }
+    ]
+  },
+  {
+    "id": "TEK_44",
+    "name": "Study Group",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 7,
+    "progress": 12,
+    "energy": -4,
+    "joy": 3,
+    "stress": -1,
+    "category": "Belajar Bersama & Bantuan",
+    "riskProfile": "Taruhan",
+    "description": "Duduk melingkar bersama teman-teman kelompok di kafe kampus dengan segelas es teh dan catatan kuliah yang saling bertukar.",
+    "specialEffect": "Kelompok Belajar Kolaboratif:\n• Jika belajar efektif: Tugas pilihanmu bertambah +12 Progres dan 1 tugas aktif di mata kuliah lain ikut maju +6 Progres serta +4 Pemahaman.\n• Peluang Ngobrol Saja (20% pada tugas Kecil/Sedang, 35% pada tugas Besar/Tugas Akhir): Tugas pilihan mendapat 0 Progres, Pemahaman menjadi 4 poin, tetapi kamu mendapatkan +3 Joy tambahan.",
+    "effects": [
+      {
+        "kind": "roll",
+        "type": "studyGroup"
+      }
+    ]
+  },
+  {
+    "id": "TEK_45",
+    "name": "Office Hours",
+    "timeRequirement": "Siang",
+    "rarity": "Sedang",
+    "understanding": 5,
+    "progress": 6,
+    "energy": -3,
+    "joy": 1,
+    "stress": -2,
+    "category": "Belajar Bersama & Bantuan",
+    "riskProfile": "Seimbang",
+    "description": "Memberanikan diri mengetuk pintu ruang dosen pengampu saat jam kerja siang untuk meminta penjelasan materi kuliah yang membingungkan.",
+    "specialEffect": "Konsultasi Dosen:\n• Memberikan +5 Pemahaman, +6 Progres, +1 Joy, -2 Stres, dan -3 Energi.\n• Antrian Babak Berikutnya: Menjamin 1 kartu dari kategori Metode Belajar Kognitif atau Metakognisi & Refleksi muncul di tangan.\n• Peluang 15% Dosen Sedang Rapat: Jaminan kartu hilang dan biaya hanya memakan -1 Energi.\n• Konsultasi ini membuka sinergi pengali untuk kartu Deliberate Practice.",
+    "effects": [
+      {
+        "kind": "pullTutor",
+        "category": [
+          "Metode Belajar Kognitif",
+          "Metakognisi & Refleksi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TEK_46",
+    "name": "Error Log",
+    "timeRequirement": "Bebas",
+    "rarity": "Sedang",
+    "understanding": 4,
+    "progress": 3,
+    "energy": -3,
+    "joy": -1,
+    "stress": 0,
+    "category": "Metakognisi & Refleksi",
+    "riskProfile": "Seimbang",
+    "description": "Mencatat dengan teliti soal latihan yang salah dikerjakan menggunakan tinta merah dan mencari letak kekeliruan rumusnya.",
+    "specialEffect": "Buku Catatan Kesalahan:\n• Memberikan +4 Pemahaman dan +3 Progres, ditambah bonus instan +1 Pemahaman tiap 10% kekurangan pemahaman mata kuliah (maksimal +8 Pemahaman).\n• Antrian Babak Berikutnya (Fokus Satu Kesalahan): Tanganmu dikunci hanya menarik 1 kartu belajar (Pemahaman > 0), tetapi seluruh perolehan Pemahaman dari kartu tersebut dilipatgandakan x1.5 (Rendra menarik 2 kartu).",
+    "effects": [
+      {
+        "kind": "discardForGain",
+        "bonusMult": 1.5,
+        "lowPoolBonus": true
+      }
+    ]
+  },
+  {
+    "id": "TEK_47",
+    "name": "Practice Test",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": -5,
+    "joy": -2,
+    "stress": 2,
+    "category": "Metakognisi & Refleksi",
+    "riskProfile": "Taruhan",
+    "description": "Menutup semua buku catatan lalu mengerjakan lembar simulasi ujian bertenggat waktu tanpa melihat kunci jawaban.",
+    "specialEffect": "Simulasi Uji Mandiri:\nPilih tingkat kesulitan soal:\n• Mudah (Peluang lulus dasar 85%): Lulus = +8 Pemahaman & +4 Progres; Gagal = +3 Pemahaman.\n• Sedang (Peluang lulus dasar 60%): Lulus = +14 Pemahaman & +6 Progres; Gagal = +6 Pemahaman.\n• Sulit (Peluang lulus dasar 35%): Lulus = +22 Pemahaman, +8 Progres, & +1 Joy; Gagal = +8 Pemahaman & +2 Stres.\nPeluang lulus meningkat seiring Pemahaman matkul (+1% per 10% pool), berkurang -15% jika Stres >= 8. Jaring Pengaman aktif bila 2x gagal.",
+    "effects": [
+      {
+        "kind": "popup",
+        "type": "difficulty"
+      },
+      {
+        "kind": "roll",
+        "type": "retrieval"
+      }
+    ]
+  },
+  {
+    "id": "TEK_48",
+    "name": "Judgment of Learning",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 4,
+    "progress": 0,
+    "energy": -3,
+    "joy": 0,
+    "stress": 1,
+    "category": "Metakognisi & Refleksi",
+    "riskProfile": "Seimbang",
+    "description": "Merenung sejenak sebelum belajar untuk menaksir secara jujur sejauh mana kamu benar-benar menguasai materi bab ini.",
+    "specialEffect": "Kalibrasi Metakognisi:\nTebak tingkat penguasaanmu sebelum angka asli dibuka:\n• Pilihan: Sudah Yakin (>=60%), Masih Ragu (30–59%), atau Belum Paham (<30%).\n• Tebakan Akurat: +10 Pemahaman, +6 Progres, +2 Joy, dan 1 Cari Ide Lain gratis di babak berikutnya.\n• Tebakan Meleset: +4 Pemahaman dan angka asli dibuka.\n• Terlalu Percaya Diri (Pilih Yakin padahal <60%): Tambahan +2 Stres karena tersadar kenyataan.",
+    "effects": [
+      {
+        "kind": "popup",
+        "type": "calibration"
+      }
+    ]
+  },
+  {
+    "id": "TEK_49",
+    "name": "If-Then Plan",
+    "timeRequirement": "Pagi",
+    "rarity": "Rendah",
+    "understanding": 0,
+    "progress": 4,
+    "energy": -2,
+    "joy": 0,
+    "stress": -1,
+    "category": "Strategi Eksekusi & Fokus",
+    "riskProfile": "Seimbang",
+    "description": "Menempelkan memo janji di papan gabus meja belajar untuk langsung bertindak begitu pemicu situasi tertentu terjadi.",
+    "specialEffect": "Niat Implementasi:\nPilih 1 komitmen belajar dalam 2 Siklus ke depan:\n1. Selesai kuliah, langsung kerjakan tugas\n2. Begitu malam tiba, buka Laci Tugas\n3. Saat mager melanda, paksa belajar 10 menit\nJika komitmen terpenuhi tepat waktu: Tugas pilihanmu langsung bertambah +12 Progres gratis dan -1 Stres. Jika gagal ditepati dalam 2 Siklus: -2 Joy karena rasa bersalah.",
+    "effects": [
+      {
+        "kind": "popup",
+        "type": "ifThen"
+      },
+      {
+        "kind": "delayed",
+        "dueIn": "nextCycle",
+        "type": "ifThenCheck"
+      }
+    ]
+  },
+  {
+    "id": "TEK_50",
+    "name": "Environment Design",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": -2,
+    "joy": 1,
+    "stress": -1,
+    "category": "Strategi Eksekusi & Fokus",
+    "riskProfile": "Aman",
+    "description": "Membersihkan permukaan meja belajar dan mengunci ponsel pintar di dalam kotak kayu agar tidak tergiur mengecek notifikasi.",
+    "specialEffect": "Kondisi Lingkungan Prima:\n• Memasang kondisi Meja Bersih selama 3 Babak ke depan.\n• Selama aktif: Setiap kartu belajar yang dimainkan memberikan bonus +3 Progres tugas, dan setiap penambahan Stres dari kartu dikurangi -1.",
+    "effects": [
+      {
+        "kind": "environment",
+        "durationTurns": 3
+      }
+    ]
+  },
+  {
+    "id": "TEK_51",
+    "name": "Cornell Notes",
+    "timeRequirement": "Bebas",
+    "rarity": "Sedang",
+    "understanding": 7,
+    "progress": 8,
+    "energy": -4,
+    "joy": -1,
+    "stress": 1,
+    "category": "Metode Belajar Kognitif",
+    "riskProfile": "Aman",
+    "description": "Membagi lembar binder menjadi kolom kata kunci, catatan utama, dan ringkasan ringkas di bagian bawah halaman.",
+    "specialEffect": "Format Catatan Cornell:\n• Memberikan +7 Pemahaman, +8 Progres, -4 Energi, dan +1 Stres.\n• Bonus Waktu: Jika dimainkan di babak Sore atau Malam pada mata kuliah yang sudah dipelajari hari ini, Pemahaman bertambah +4 (menjadi 11 poin).\n• Antrian Babak Berikutnya: Menjamin 1 kartu belajar (Pemahaman > 0) ditarik dari tumpukan buangan ke tangan.",
+    "effects": [
+      {
+        "kind": "pullEcho",
+        "filterStudy": true
+      }
+    ]
+  },
+  {
+    "id": "TEK_52",
+    "name": "Freewriting Sprint",
+    "timeRequirement": "Bebas",
+    "rarity": "Tinggi",
+    "understanding": 0,
+    "progress": 14,
+    "energy": -4,
+    "joy": 1,
+    "stress": -2,
+    "category": "Strategi Eksekusi & Fokus",
+    "riskProfile": "Aman",
+    "description": "Menuliskan apa pun ide yang terlintas di kepala ke atas kertas tanpa henti dan tanpa memedulikan ejaan atau tata bahasa.",
+    "specialEffect": "Semburan Menulis Bebas:\n• Memberikan lonjakan +14 Progres tugas, +1 Joy, -2 Stres, dan -4 Energi.\n• Penakluk Kertas Kosong: Jika tugas yang dipilih masih memiliki Progres 0%, hasil pengerjaan melonjak x1.5 menjadi +21 Progres.",
+    "effects": []
+  },
+  {
+    "id": "TEK_53",
+    "name": "Self-Compassion Break",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 0,
+    "progress": 0,
+    "energy": 1,
+    "joy": 2,
+    "stress": -5,
+    "category": "Regulasi Diri & Psikologi",
+    "riskProfile": "Aman",
+    "description": "Menyeduh teh kamomil hangat dan menenangkan diri bahwa berbuat salah dalam belajar adalah hal yang sangat manusiawi.",
+    "specialEffect": "Pelepas Beban Batin:\n• Hanya dapat digunakan 1 kali per Bab (kartu baru kembali di awal Bab berikutnya setiap 4 hari).\n• Memulihkan +1 Energi, +2 Joy, dan meredakan drastis -5 Stres seketika.\n• Menghapus seketika 1 kondisi Beban Pikiran aktif dari daftar: Task Freeze, Stres Tinggi, atau Sleep Debt (Burnout Kronis dan Panik Presensi tidak dapat dihapus).",
+    "effects": [
+      {
+        "kind": "discardCondition",
+        "target": "whitelistedDebuff"
+      }
+    ]
+  },
+  {
+    "id": "TEK_54",
+    "name": "Spaced Echo",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 9,
+    "progress": 3,
+    "energy": -3,
+    "joy": -1,
+    "stress": 1,
+    "category": "Metode Belajar Kognitif",
+    "riskProfile": "Seimbang",
+    "description": "Menyusun kembali kartu belajar ke dalam kotak jeda waktu berulang untuk melatih daya ingat jangka panjang.",
+    "specialEffect": "Pengulangan Berjarak Dinamis:\n• Memberikan +9 Pemahaman (+3 Pemahaman tambahan tiap kali kembali) dan +3 Progres.\n• Antrian Babak Berikutnya: Menjamin 1 kartu dari tumpukan buangan ditarik kembali ke tangan.\n• Siklus Berkala: Kartu Spaced Echo menghilang dan kembali ke tumpukan di awal Pagi siklus berikutnya. Setelah kembali 3 kali, kartu hangus permanen dan memberikan +5 Penguasaan Materi (Mastery) pada mata kuliah terakhir.",
+    "effects": [
+      {
+        "kind": "spacedEcho"
+      },
+      {
+        "kind": "pullEcho"
+      }
+    ]
+  },
+  {
+    "id": "TEK_55",
+    "name": "Desirable Difficulty",
+    "timeRequirement": "Bebas",
+    "rarity": "Rendah",
+    "understanding": 0,
+    "progress": 2,
+    "energy": -6,
+    "joy": -3,
+    "stress": 3,
+    "category": "Metode Belajar Kognitif",
+    "riskProfile": "Taruhan",
+    "description": "Memilih variasi latihan soal yang menantang pemikiran kritis demi membentuk pemahaman konsep yang mendalam.",
+    "specialEffect": "Tantangan Kognitif Terarah:\nPilih mata kuliah yang ingin kamu tantang:\n• Zona Pas (Pemahaman 20%–70%): Pemahaman melonjak +18 poin dan +2 Progres!\n• Terlalu Mudah (Pemahaman >70%): Hanya memperoleh +4 Pemahaman.\n• Terlalu Sulit (Pemahaman <20%): Peluang 40% Kewalahan (+5 Pemahaman & +2 Stres tambahan); jika lolos memperoleh +10 Pemahaman.",
+    "effects": [
+      {
+        "kind": "popup",
+        "type": "difficulty"
+      }
+    ]
+  },
+  {
+    "id": "TEK_56",
+    "name": "Incubation Walk",
+    "timeRequirement": "Sore",
+    "rarity": "Rendah",
+    "understanding": 2,
+    "progress": 4,
+    "energy": -2,
+    "joy": 2,
+    "stress": -2,
+    "category": "Kesehatan & Pemulihan",
+    "riskProfile": "Taruhan",
+    "description": "Berjalan santai mengelilingi taman kampus di kala sore hari saat pikiran terasa buntu memikirkan tugas besar.",
+    "specialEffect": "Inkubasi Ide Sore:\n• Khusus untuk tugas berskala Sedang, Besar, atau Tugas Akhir.\n• Peluang Ide Cemerlang dasar 30% (bertambah +30% jika aksi sebelumnya Istirahat, dan +15% jika Joy >= 7, maksimal 75%).\n• Berhasil (Ide Cemerlang): Tugas langsung melonjak +25 Progres dan +6 Pemahaman!\n• Gagal: Tetap menikmati jalan sore dengan +4 Progres, +2 Pemahaman, dan -2 Stres.",
+    "effects": [
+      {
+        "kind": "roll",
+        "type": "insight"
+      }
+    ]
+  },
+  {
+    "id": "TEK_57",
+    "name": "Elaborative Interrogation",
+    "timeRequirement": "Bebas",
+    "rarity": "Sedang",
+    "understanding": 7,
+    "progress": 0,
+    "energy": -4,
+    "joy": -2,
+    "stress": 2,
+    "category": "Metode Belajar Kognitif",
+    "riskProfile": "Seimbang",
+    "description": "Mencatat pertanyaan kritis mengapa di buku catatan lalu menelusuri penjelasannya sampai ke akar teori.",
+    "specialEffect": "Interogasi Elaboratif:\nPilih 1 pertanyaan pendalaman materi:\n1. Mengapa fakta ini benar?: +10 Pemahaman (Aman & stabil).\n2. Apa bedanya dengan materi lain?: +7 Pemahaman (bertambah menjadi +11 Pemahaman jika hari ini kamu sempat mempelajari mata kuliah lain).\n3. Kapan prinsip ini tidak berlaku?: Pemahaman melonjak +14 poin, tetapi membebani pikiran dengan +3 Stres tambahan.",
+    "effects": [
+      {
+        "kind": "popup",
+        "type": "why"
+      }
+    ]
+  },
+  {
+    "id": "TEK_58",
+    "name": "Deliberate Practice",
+    "timeRequirement": "Bebas",
+    "rarity": "Sangat Rendah",
+    "understanding": 22,
+    "progress": 10,
+    "energy": -8,
+    "joy": -4,
+    "stress": 4,
+    "category": "Metode Belajar Kognitif",
+    "riskProfile": "Paripurna",
+    "description": "Mengerjakan draf bab skripsi dan laporan riset dengan ketelitian mikroskopis pada batas kemampuan tertinggi.",
+    "specialEffect": "Latihan Terarah Tingkat Tinggi:\n• Syarat Mutlak: Poin Pemahaman dari mata kuliah tugas yang dipilih minimal sudah mencapai 60%.\n• Memberikan +22 Pemahaman, +10 Progres, -8 Energi, -4 Joy, dan +4 Stres.\n• Sinergi Konsultasi Dosen: Jika dalam 1 Siklus terakhir kamu sempat menggunakan Office Hours, seluruh hasil Pemahaman dan Progres dilipatgandakan x1.5 (menjadi +33 Pemahaman & +15 Progres), serta memperoleh kondisi Jam Terbang (+10% Pemahaman dari seluruh aksi sampai akhir semester).\n• Hanya dapat digunakan 1 kali seumur semester (kartu hangus permanen setelah dipakai).",
+    "effects": [
+      {
+        "kind": "requires",
+        "type": "poolMin",
+        "threshold": 0.6
+      },
+      {
+        "kind": "exhaust",
+        "mode": "permanent"
+      }
+    ]
   }
 ]

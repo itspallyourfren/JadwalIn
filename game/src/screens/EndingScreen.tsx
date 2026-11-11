@@ -255,148 +255,148 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               </div>
             </div>
 
-            {/* Content Stage 1: Heroic Stage Centerpiece (Splash Tengah + Sayap Kiri/Kanan + Jurnal Bawah) */}
-            <div className="relative flex-1 flex flex-col justify-between my-2 overflow-hidden">
-              {/* CENTERPIECE HERO SPLASH: Karakter Berdiri Megah di Tengah Panggung */}
-              <div className="absolute inset-0 flex flex-col items-center justify-end pb-36 pointer-events-none z-10">
+            {/* Content Stage 1: Heroic Centerpiece (Splash Besar di Belakang + Narasi di Atas + Podium di Tengah Bawah) */}
+            <div className="relative flex-1 flex flex-col justify-between my-2 overflow-hidden select-none">
+              {/* LAYER 0: HERO SPLASH MASIF DI BELAKANG KOMPONEN */}
+              <div className="absolute inset-0 flex flex-col items-center justify-end pb-8 pointer-events-none z-0">
                 {/* Oval Floor Stage Disc */}
-                <div className="w-[520px] h-[48px] rounded-[100%] bg-[#3D2614]/35 border-t-2 border-[#8C6D53]/60 mb-[-24px] z-0" />
-                {/* Splash Art Character */}
+                <div className="w-[580px] h-[52px] rounded-[100%] bg-[#3D2614]/30 border-t-2 border-[#8C6D53]/50 mb-[-26px] z-0" />
+                {/* Splash Art Character Masif (Tinggi 800px) */}
                 <motion.img
                   src={charAsset.splash}
                   alt={charData?.name ?? 'Mahasiswa'}
-                  initial={{ opacity: 0, y: 25, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 35, scale: 0.94 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="h-[620px] max-h-full w-auto aspect-square object-contain z-10 drop-shadow-md"
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  className="h-[780px] sm:h-[820px] max-h-none w-auto aspect-square object-contain z-0 drop-shadow-xl"
                 />
               </div>
 
-              {/* BARIS ATAS: Sayap Kiri (Profil & Judul Ending) vs Sayap Kanan (Stempel Predikat Raksasa & IPK) */}
+              {/* LAYER 20: BARIS ATAS (Kiri Atas: Kilas Balik Cerita | Kanan Atas: Refleksi Mahasiswa) */}
               <div className="relative z-20 flex items-start justify-between gap-6 px-1">
-                {/* Sayap Kiri: Kartu Identitas & Judul Ending */}
+                {/* Kiri Atas: Kilas Balik Cerita */}
                 <motion.div
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -25 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-[460px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-3"
+                  transition={{ duration: 0.35 }}
+                  className="w-[460px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-2"
                 >
-                  <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-2">
-                    <div>
-                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
-                        PROFIL MAHASISWA
-                      </span>
-                      <h3 className="text-xl font-black text-[#3D2614] leading-tight">
-                        {charData?.name}
-                      </h3>
-                      <p className="text-xs text-[#6F5643] font-bold">
-                        {charData?.faculty} — {charData?.major}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
-                        BEBAN SKS
-                      </span>
-                      <span className="text-sm font-black text-[#5C3D28]">
-                        {charData?.totalSks ?? 20} SKS
-                      </span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
-                      CAPAIAN AKHIR SEMESTER
+                  <div className="flex items-center gap-2 text-[#5C3D28] border-b-2 border-[#EADBCE] pb-2">
+                    <BookOpen size={16} />
+                    <span className="text-xs font-black tracking-wider uppercase">
+                      KILAS BALIK AKHIR SEMESTER
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-[#3D2614] tracking-tight leading-snug mt-0.5">
-                      {ending.title}
-                    </h2>
                   </div>
+                  <p className="text-sm font-semibold text-[#3D2614] leading-relaxed italic max-h-36 overflow-y-auto custom-scrollbar pr-1">
+                    "{ending.epilogue}"
+                  </p>
                 </motion.div>
 
-                {/* Sayap Kanan: Stempel Predikat Raksasa & Box IPK / Skor */}
+                {/* Kanan Atas: Refleksi Mahasiswa */}
                 <motion.div
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 0, x: 25 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md flex items-center gap-5"
+                  transition={{ duration: 0.35 }}
+                  className="w-[440px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-2"
                 >
-                  {/* Stempel Segel Predikat Raksasa (High-Impact Visual) */}
-                  <div
-                    className={`w-28 h-28 rounded-2xl border-4 flex flex-col items-center justify-center shrink-0 shadow-sm ${
-                      ending.tierRank === 'S' || ending.tierRank === 'A'
-                        ? 'bg-[#2D6A4F] border-[#81C784] text-[#FAF6EE]'
-                        : ending.tierRank === 'B'
-                        ? 'bg-[#1D4ED8] border-[#93C5FD] text-[#FAF6EE]'
-                        : ending.tierRank === 'C'
-                        ? 'bg-[#B45309] border-[#FCD34D] text-[#FAF6EE]'
-                        : 'bg-[#991B1B] border-[#FCA5A5] text-[#FAF6EE]'
-                    }`}
-                  >
-                    <span className="text-5xl font-black leading-none tracking-tight">
-                      {ending.tierRank}
-                    </span>
-                    <span className="text-[10px] font-black tracking-widest uppercase mt-1 opacity-90">
-                      PREDIKAT
+                  <div className="flex items-center gap-2 text-[#5C3D28] border-b-2 border-[#EADBCE] pb-2">
+                    <Sparkles size={16} className="text-[#B45309]" />
+                    <span className="text-xs font-black tracking-wider uppercase">
+                      REFLEKSI REGULASI DIRI
                     </span>
                   </div>
-
-                  {/* Nilai IPK & Skor */}
-                  <div className="space-y-2.5 min-w-[200px]">
-                    <div className="p-2.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                        INDEKS PRESTASI (IPK)
-                      </span>
-                      <span className="text-2xl font-black text-[#2D6A4F]">
-                        {displayRun.finalGpa.toFixed(2)}{' '}
-                        <span className="text-xs text-[#8C6D53] font-bold">/ 4.00</span>
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                        SKOR AKADEMIK
-                      </span>
-                      <span className="text-2xl font-black text-[#B45309]">
-                        {displayRun.finalScore}{' '}
-                        <span className="text-xs text-[#8C6D53] font-bold">pts</span>
-                      </span>
-                    </div>
+                  <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl">
+                    <p className="text-xs font-semibold text-[#4A321F] leading-relaxed">
+                      {ending.reflection}
+                    </p>
                   </div>
                 </motion.div>
               </div>
 
-              {/* BARIS BAWAH: Jurnal Memo Kilas Balik & Action Buttons */}
-              <div className="relative z-20 w-full flex flex-col gap-3.5 mt-auto">
-                {/* Jurnal Memo Horisontal */}
-                <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md grid grid-cols-12 gap-4 items-center">
-                  {/* Kilas Balik Cerita (Cols 8) */}
-                  <div className="col-span-8 border-r-2 border-[#D4C3A3] pr-4">
-                    <div className="flex items-center gap-2 text-[#5C3D28] mb-1">
-                      <BookOpen size={16} />
-                      <span className="text-xs font-black tracking-wider uppercase">
-                        KILAS BALIK AKHIR SEMESTER
-                      </span>
+              {/* LAYER 20: BARIS BAWAH (Podium Tengah Bawah + Tombol Aksi) */}
+              <div className="relative z-20 w-full flex flex-col gap-3 mt-auto">
+                {/* PODIUM TENGAH BAWAH: Identitas Karakter, Capaian Ending & Predikat */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="w-[840px] max-w-full mx-auto bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-xl flex items-center justify-between gap-6"
+                >
+                  {/* Sisi Kiri: Profil Mahasiswa & Capaian Akhir Semester */}
+                  <div className="flex-1 min-w-0 space-y-2 border-r-2 border-[#D4C3A3] pr-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                          PROFIL MAHASISWA
+                        </span>
+                        <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
+                          {charData?.name}
+                        </h3>
+                        <p className="text-xs text-[#6F5643] font-bold">
+                          {charData?.faculty} — {charData?.major} · {charData?.totalSks ?? 20} SKS
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-sm font-semibold text-[#3D2614] leading-relaxed italic">
-                      "{ending.epilogue}"
-                    </p>
+
+                    <div className="pt-1 border-t border-[#EADBCE]">
+                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                        CAPAIAN AKHIR SEMESTER
+                      </span>
+                      <h2 className="text-lg sm:text-xl font-black text-[#5C3D24] tracking-tight leading-snug truncate">
+                        {ending.title}
+                      </h2>
+                    </div>
                   </div>
 
-                  {/* Refleksi Semester (Cols 4) */}
-                  <div className="col-span-4 pl-1">
-                    <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-1">
-                      <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider block">
-                        💡 Refleksi Semester:
+                  {/* Sisi Kanan: Stempel Segel Predikat & Nilai IPK / Skor */}
+                  <div className="flex items-center gap-4 shrink-0">
+                    {/* Stempel Segel Predikat Raksasa */}
+                    <div
+                      className={`w-24 h-24 rounded-2xl border-4 flex flex-col items-center justify-center shrink-0 shadow-sm ${
+                        ending.tierRank === 'S' || ending.tierRank === 'A'
+                          ? 'bg-[#2D6A4F] border-[#81C784] text-[#FAF6EE]'
+                          : ending.tierRank === 'B'
+                          ? 'bg-[#1D4ED8] border-[#93C5FD] text-[#FAF6EE]'
+                          : ending.tierRank === 'C'
+                          ? 'bg-[#B45309] border-[#FCD34D] text-[#FAF6EE]'
+                          : 'bg-[#991B1B] border-[#FCA5A5] text-[#FAF6EE]'
+                      }`}
+                    >
+                      <span className="text-5xl font-black leading-none tracking-tight">
+                        {ending.tierRank}
                       </span>
-                      <p className="text-xs font-semibold text-[#4A321F] leading-relaxed">
-                        {ending.reflection}
-                      </p>
+                      <span className="text-[9px] font-black tracking-widest uppercase mt-1 opacity-90">
+                        PREDIKAT
+                      </span>
+                    </div>
+
+                    {/* Nilai IPK & Skor */}
+                    <div className="space-y-2 min-w-[170px]">
+                      <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                        <span className="text-[10px] font-black text-[#6F5643] uppercase tracking-wider">
+                          IPK AKHIR
+                        </span>
+                        <span className="text-xl font-black text-[#2D6A4F]">
+                          {displayRun.finalGpa.toFixed(2)}{' '}
+                          <span className="text-[10px] text-[#8C6D53] font-bold">/ 4.00</span>
+                        </span>
+                      </div>
+
+                      <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                        <span className="text-[10px] font-black text-[#6F5643] uppercase tracking-wider">
+                          SKOR
+                        </span>
+                        <span className="text-xl font-black text-[#B45309]">
+                          {displayRun.finalScore}{' '}
+                          <span className="text-[10px] text-[#8C6D53] font-bold">pts</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Bottom Action Bar */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between px-1">
                   <button
                     type="button"
                     onClick={() => {

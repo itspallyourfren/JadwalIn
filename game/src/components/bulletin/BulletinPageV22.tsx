@@ -38,7 +38,7 @@ export const BulletinPageV22: React.FC = () => {
               <Sparkles size={13} /> 01 · 4 KASTA TIER PIAGAM
             </span>
             <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
-              Terbagi rapi atas <strong>Perunggu (38)</strong>, <strong>Perak (52)</strong>, <strong>Emas (44)</strong>, dan <strong>Paripurna (24)</strong> untuk 100% kepuasan pemain.
+              Terbagi rapi atas <strong>Perunggu (31)</strong>, <strong>Perak (74)</strong>, <strong>Emas (38)</strong>, dan <strong>Paripurna (15)</strong> untuk 100% kepuasan pemain.
             </p>
           </div>
 

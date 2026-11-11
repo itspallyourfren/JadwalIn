@@ -1,31 +1,30 @@
 // src/components/EndingFinalDeckPanel.tsx - Final Deck Composition Viewer for Ending Screen
 import React, { useState, useMemo } from 'react';
-import { Layers, Star, Archive } from 'lucide-react';
+import { Layers, Star, Archive, AlertTriangle } from 'lucide-react';
 import type {
   ActiveRunState,
   RunSummary,
-  TechniqueData,
   TechniqueId,
   CardTier,
 } from '../data/types';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { getCardAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
-import teknikJson from '../data/teknik.json';
+import { getTechniqueData } from '../engine/technique';
+import { isFallacyCard } from '../data/fallacyCards';
 
 interface EndingFinalDeckPanelProps {
   currentRun: ActiveRunState;
   summary: RunSummary;
 }
 
-const allTeknik = teknikJson as TechniqueData[];
-const teknikMap: Record<string, TechniqueData> = Object.fromEntries(allTeknik.map((t) => [t.id, t]));
+type DeckFilterType = 'ALL' | CardTier | 'FALLACY';
 
 export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
   currentRun,
   summary,
 }) => {
-  const [tierFilter, setTierFilter] = useState<'ALL' | CardTier>('ALL');
+  const [filter, setFilter] = useState<DeckFilterType>('ALL');
 
   const history = useMemo(() => {
     return summary.actionHistory ?? currentRun.actionHistory ?? [];
@@ -54,108 +53,165 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
     return summary.finalDeck ?? currentRun.deck ?? [];
   }, [summary.finalDeck, currentRun.deck]);
 
+  const hasFallacyInDeck = useMemo(() => {
+    return finalDeck.some((id) => isFallacyCard(id));
+  }, [finalDeck]);
+
   const filteredFinalDeck = useMemo(() => {
     return finalDeck.filter((cardId) => {
-      if (tierFilter === 'ALL') return true;
-      const card = teknikMap[cardId];
+      if (filter === 'ALL') return true;
+      const isFallacy = isFallacyCard(cardId);
+      if (filter === 'FALLACY') return isFallacy;
+      if (isFallacy) return false;
+
+      const card = getTechniqueData(cardId as TechniqueId);
       const tier = card ? getCardTier(card.rarity) : 'Biasa';
-      return tier === tierFilter;
+      return tier === filter;
     });
-  }, [finalDeck, tierFilter]);
+  }, [finalDeck, filter]);
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 my-2 select-none text-[#3D2614] shadow-sm">
+    <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 my-2 select-none text-[#3D2614] shadow-sm">
       {/* Sub-Header & Controls */}
-      <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3] shrink-0 gap-3">
+      <div className="flex items-center justify-between pb-3.5 border-b-2 border-[#D4C3A3] shrink-0 gap-4">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Layers size={18} className="text-[#5C3D28]" />
-            <h4 className="text-base font-black text-[#3D2614] uppercase tracking-wide">
-              SUSUNAN DEK AKHIR ({finalDeck.length} Kartu)
+            <Layers size={20} className="text-[#5C3D28]" />
+            <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide">
+              SUSUNAN DEK AKHIR ({finalDeck.length} KARTU)
             </h4>
           </div>
 
-          <div className="flex items-center gap-1.5 ml-3 border-l-2 border-[#D4C3A3] pl-3">
+          <div className="flex items-center gap-2 ml-4 border-l-2 border-[#D4C3A3] pl-4">
             <span className="text-xs font-black text-[#7A583A] uppercase tracking-wider">
-              Tingkat:
+              Filter:
             </span>
-            {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((tier) => (
+            {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((t) => (
               <button
-                key={tier}
+                key={t}
                 type="button"
-                onClick={() => setTierFilter(tier)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase transition-colors cursor-pointer border ${
-                  tierFilter === tier
-                    ? 'bg-[#5C3D24] text-[#FAF6EE] border-[#5C3D24]'
+                onClick={() => setFilter(t)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors cursor-pointer border-2 ${
+                  filter === t
+                    ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
                     : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:bg-[#EADBCE]'
                 }`}
               >
-                {tier === 'ALL' ? 'Semua' : tier}
+                {t === 'ALL' ? 'Semua' : t}
               </button>
             ))}
+
+            {hasFallacyInDeck && (
+              <button
+                type="button"
+                onClick={() => setFilter('FALLACY')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors cursor-pointer border-2 flex items-center gap-1.5 ${
+                  filter === 'FALLACY'
+                    ? 'bg-[#B91C1C] text-[#FAF6EE] border-[#B91C1C]'
+                    : 'bg-[#FEE2E2] text-[#991B1B] border-[#F87171] hover:bg-[#FCA5A5]'
+                }`}
+              >
+                <AlertTriangle size={13} />
+                <span>Kesesatan Logika</span>
+              </button>
+            )}
           </div>
         </div>
 
         {/* Notice Info: Tersimpan di Arsip */}
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold shadow-2xs">
-          <Archive size={14} className="text-[#B45309] shrink-0" />
+        <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold shadow-2xs">
+          <Archive size={15} className="text-[#B45309] shrink-0" />
           <span>
             Seluruh laporan ini tersimpan otomatis &amp; bisa dilihat kembali di menu <strong>Arsip Galeri</strong>.
           </span>
         </div>
       </div>
 
-      {/* Cards Grid */}
-      <div className="flex-1 overflow-y-auto pr-1 pt-3.5 custom-scrollbar">
+      {/* Cards Grid: 2 Kolom Luas & Berisi */}
+      <div className="flex-1 overflow-y-auto pr-1.5 pt-4 custom-scrollbar">
         {filteredFinalDeck.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center p-8 text-[#8C6D53]">
-            <Layers size={36} className="mb-2 opacity-50" />
-            <p className="text-sm font-bold">Tidak ada kartu pada filter tingkat ini.</p>
+          <div className="h-full flex flex-col items-center justify-center text-center p-12 text-[#8C6D53]">
+            <Layers size={44} className="mb-3 opacity-40" />
+            <p className="text-base font-bold">Tidak ada kartu pada filter kategori ini.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             {filteredFinalDeck.map((cardId, index) => {
-              const card = teknikMap[cardId];
-              const tier = card ? getCardTier(card.rarity) : 'Biasa';
-              const tierStyle = getCardTierBadgeStyle(tier);
+              const card = getTechniqueData(cardId as TechniqueId);
+              const isFallacy = isFallacyCard(cardId);
+              const tier = isFallacy ? 'Kesesatan Logika' : card ? getCardTier(card.rarity) : 'Biasa';
+              const tierStyle = isFallacy
+                ? 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]'
+                : getCardTierBadgeStyle(tier as CardTier);
               const topInfo = top3Map.get(cardId);
+
+              // Ambil nama dan deskripsi bersih tanpa kode sistem
+              const cardName = card?.name ?? (isFallacy ? 'Kesesatan Logika' : 'Kartu Belajar');
+              const cardDesc =
+                card?.specialEffect ||
+                card?.description ||
+                (isFallacy
+                  ? 'Pikiran keliru yang mendistorsi fokus belajarmu.'
+                  : 'Kartu metode belajar mahasiswa.');
 
               return (
                 <div
                   key={`${cardId}-${index}`}
-                  className="bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-3 flex items-center gap-3 shadow-2xs hover:border-[#8C6D53] transition-colors"
+                  className={`bg-[#F5EFE6] border-2 rounded-2xl p-4 flex items-center gap-4.5 shadow-xs transition-all hover:border-[#8C6D53] ${
+                    isFallacy ? 'border-[#FCA5A5] bg-[#FFF5F5]' : 'border-[#D4C3A3]'
+                  }`}
                 >
-                  <div className="w-18 aspect-[3/4] rounded-lg overflow-hidden border border-[#D4C3A3] bg-[#FAF6EE] shrink-0 flex items-center justify-center">
+                  {/* Visual Card (Proporsional & Jelas) */}
+                  <div className="w-28 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#FAF6EE] shrink-0 flex items-center justify-center shadow-2xs">
                     {card ? (
-                      <div className="pointer-events-none scale-75 origin-center">
-                        <FigmaCardView card={card} width={85} />
+                      <div className="pointer-events-none scale-100 origin-center">
+                        <FigmaCardView card={card} width={112} />
                       </div>
                     ) : (
                       <img
                         src={getCardAsset(cardId as TechniqueId)}
-                        alt={cardId}
+                        alt={cardName}
                         className="w-full h-full object-contain"
                       />
                     )}
                   </div>
-                  <div className="flex-1 min-w-0 space-y-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${tierStyle}`}>
+
+                  {/* Card Info Column */}
+                  <div className="flex-1 min-w-0 space-y-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className={`px-2.5 py-0.5 rounded-md text-xs font-black uppercase tracking-wider border ${tierStyle}`}>
                         {tier}
                       </span>
                       {topInfo && (
-                        <span className="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-[10px] font-black flex items-center gap-1">
-                          <Star size={11} className="fill-[#F59E0B]" />
-                          <span>#{topInfo.rank} Favorit</span>
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-xs font-black flex items-center gap-1">
+                          <Star size={12} className="fill-[#F59E0B]" />
+                          <span>#{topInfo.rank} Andalan ({topInfo.count}x)</span>
                         </span>
                       )}
                     </div>
-                    <h5 className="text-xs font-black text-[#3D2614] truncate">
-                      {card?.name ?? 'Kartu Teknik'}
+
+                    <h5 className="text-base font-black text-[#3D2614] tracking-tight leading-snug">
+                      {cardName}
                     </h5>
-                    <p className="text-[11px] font-medium text-[#5C3D24] line-clamp-2 leading-tight">
-                      {card?.specialEffect || card?.description || '-'}
+
+                    <p className="text-sm font-semibold text-[#5C3D24] line-clamp-3 leading-relaxed">
+                      {cardDesc}
                     </p>
+
+                    {/* Quick Stats Pill */}
+                    {card && !isFallacy && (
+                      <div className="flex items-center gap-2 pt-1 border-t border-[#D4C3A3]/60 text-xs font-bold text-[#7A583A]">
+                        <span>⚡ {card.energy} Energi</span>
+                        <span>•</span>
+                        <span>✨ +{card.understanding} Pemahaman</span>
+                        {card.progress > 0 && (
+                          <>
+                            <span>•</span>
+                            <span>🎯 +{card.progress} Progres</span>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               );

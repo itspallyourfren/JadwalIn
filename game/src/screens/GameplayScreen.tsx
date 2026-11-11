@@ -10,6 +10,7 @@ import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
 import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
 import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
+import { AnnaAdvisorMemo } from '../components/AnnaAdvisorMemo';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
@@ -733,7 +734,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           </div>
 
           {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
-          <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
+          <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center relative">
             <GameplayBottomControls
               rerollsLeft={isCourtActive ? 0 : run.rerollsLeft} isTutorialMode={isTutorialMode}
               selectedCard={selectedCard} selectedCardId={selectedCardId} isRestSelected={isRestSelected}
@@ -741,6 +742,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               hasPlayableCard={hasPlayableCard} isRestDisabled={isCourtActive}
               onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
             />
+            {!isTutorialMode && (
+              <div className="absolute left-6 bottom-4 z-30">
+                <AnnaAdvisorMemo />
+              </div>
+            )}
           </div>
         </div>
       )}

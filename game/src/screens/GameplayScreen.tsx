@@ -12,6 +12,7 @@ import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
+import { AnnaFloatingCompanion } from '../components/AnnaFloatingCompanion';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
@@ -700,6 +701,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         run={run} isTutorialMode={isTutorialMode} onSelectTaskId={handleSelectTask}
         onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
       />
+
+      {/* 3. Anna Reactive Companion Bubble in Upper Right */}
+      {!isTutorialMode && <AnnaFloatingCompanion />}
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
       {!isPiaLabActive && (

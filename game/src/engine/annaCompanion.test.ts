@@ -1,0 +1,76 @@
+// src/engine/annaCompanion.test.ts
+import { describe, it, expect } from 'vitest';
+import { evaluateAnnaCompanionSpeech, getBabakDifference } from './annaCompanion';
+import { ANNA_CHARACTER_TIPS } from '../data/annaCompanionData';
+import type { ActiveRunState } from '../data/types';
+
+describe('Anna Companion Speech Evaluator', () => {
+  const createMockRun = (overrides: Partial<ActiveRunState> = {}): ActiveRunState => {
+    return {
+      characterId: 'CHR-01',
+      cycle: 2,
+      phase: 'Siang',
+      stats: { energy: 7, joy: 7, stress: 3 },
+      absenceCount: 0,
+      activeTasks: [],
+      ...overrides,
+    } as unknown as ActiveRunState;
+  };
+
+  it('calculates babak difference correctly', () => {
+    // Cycle 1 Pagi (0) to Cycle 1 Malam (3) = 3
+    expect(getBabakDifference(1, 'Pagi', 1, 'Malam')).toBe(3);
+    // Cycle 1 Pagi (0) to Cycle 2 Pagi (4) = 4
+    expect(getBabakDifference(1, 'Pagi', 2, 'Pagi')).toBe(4);
+  });
+
+  it('enforces 3-babak cooldown during regular conditions', () => {
+    const run = createMockRun({ cycle: 2, phase: 'Siang', stats: { energy: 1, joy: 7, stress: 3 } });
+    // Baru saja bicara di Cycle 2 Pagi (jarak 1 babak) -> harus return null (cooldown)
+    const result = evaluateAnnaCompanionSpeech(run, { cycle: 2, phase: 'Pagi' });
+    expect(result).toBeNull();
+
+    // Jika jaraknya 3 babak (mis. Cycle 1 Siang) -> boleh bicara
+    const resultReady = evaluateAnnaCompanionSpeech(run, { cycle: 1, phase: 'Siang' });
+    expect(resultReady).not.toBeNull();
+    expect(resultReady?.category).toBe('exhausted');
+  });
+
+  it('triggers critical burnout speech if stress >= 9', () => {
+    const run = createMockRun({ stats: { energy: 8, joy: 8, stress: 9 } });
+    const result = evaluateAnnaCompanionSpeech(run, null);
+    expect(result?.category).toBe('burnout');
+    expect(result?.pose).toBe('hmm');
+  });
+
+  it('triggers chapter eve reminder at Cycle 4, 8, 12 Malam', () => {
+    const run = createMockRun({ cycle: 4, phase: 'Malam' });
+    const result = evaluateAnnaCompanionSpeech(run, null);
+    expect(result?.category).toBe('chapter_eve');
+    expect(result?.title).toContain('Chapter');
+  });
+
+  it('provides character tips on Cycle 1 without repeating', () => {
+    const run = createMockRun({ cycle: 1, phase: 'Pagi', characterId: 'CHR-01' });
+    const result = evaluateAnnaCompanionSpeech(run, null);
+    expect(result?.category).toBe('character_tip');
+    expect(result?.title).toContain('Raden');
+
+    // Jika sudah pernah tertrigger, tidak mengulang lagi
+    const alreadyTriggered = new Set([result!.id]);
+    const secondCall = evaluateAnnaCompanionSpeech(run, null, alreadyTriggered);
+    expect(secondCall).toBeNull();
+  });
+
+  it('strictly adheres to Rule 13: NO code symbols (CHR-nn, END_nn, TEK_nn) or word Ending in speech messages', () => {
+    const codeIdRegex = /\b(TEK_\d+|FAL_\d+|CHR-\d+|END_\d+|TSK-\d+|ACH_\d+|IST_\d+|ACT_\d+|EVT_\d+)\b/i;
+    const endingWordRegex = /\bending\b/i;
+
+    for (const [charId, tip] of Object.entries(ANNA_CHARACTER_TIPS)) {
+      expect(tip.title).not.toMatch(codeIdRegex);
+      expect(tip.message).not.toMatch(codeIdRegex);
+      expect(tip.title).not.toMatch(endingWordRegex);
+      expect(tip.message).not.toMatch(endingWordRegex);
+    }
+  });
+});

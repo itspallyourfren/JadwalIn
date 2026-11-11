@@ -13,6 +13,8 @@ import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
+import { PlayStyleCard } from '../components/PlayStyleCard';
+import { evaluatePlayStyle } from '../engine/playStyle';
 import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { getCharacterAsset } from '../data/assetMap';
 import { createRng } from '../engine/rng';
@@ -92,7 +94,10 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
     }
     return 'STORY_UNIV';
   });
-  const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'REFLECTION'>('TRANSCRIPT');
+  const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'PLAY_STYLE' | 'REFLECTION'>('TRANSCRIPT');
+  const playStyleProfile = React.useMemo(() => {
+    return evaluatePlayStyle(displayRun as any);
+  }, [displayRun]);
   const ending =
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
   const charAsset = getCharacterAsset(displayRun.characterId);
@@ -404,24 +409,39 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
               </div>
 
-              {/* Tab Switcher (Khusus Mode Pelatihan; Mode Reguler hanya KHS) */}
-              {isTrainingRun ? (
-                <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setActiveTab('TRANSCRIPT');
-                    }}
-                    className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeTab === 'TRANSCRIPT'
-                        ? 'bg-[#3D2614] text-[#FAF6EE]'
-                        : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
-                    }`}
-                  >
-                    <Award size={15} />
-                    <span>KHS & NILAI TUGAS</span>
-                  </button>
+              {/* Tab Switcher (Mode Pelatihan & Reguler: KHS, Rapor Gaya Main, Refleksi) */}
+              <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('TRANSCRIPT');
+                  }}
+                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                    activeTab === 'TRANSCRIPT'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                  }`}
+                >
+                  <Award size={15} />
+                  <span>KHS &amp; NILAI TUGAS</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('PLAY_STYLE');
+                  }}
+                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                    activeTab === 'PLAY_STYLE'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                  }`}
+                >
+                  <Sparkles size={15} />
+                  <span>RAPOR GAYA MAIN</span>
+                </button>
+                {isTrainingRun && (
                   <button
                     type="button"
                     onClick={() => {
@@ -437,13 +457,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     <Compass size={15} />
                     <span>CERMIN REGULASI DIRI</span>
                   </button>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] text-xs font-black tracking-wider">
-                  <Award size={15} className="text-[#5C3D28]" />
-                  <span>KARTU HASIL STUDI &amp; NILAI TUGAS</span>
-                </div>
-              )}
+                )}
+              </div>
 
               {/* Quick Summary Chips: High-Contrast IPK & Rank */}
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
@@ -462,8 +477,12 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             </div>
 
             {/* Main Content Area based on Tab */}
-            {!isTrainingRun || activeTab === 'TRANSCRIPT' ? (
+            {activeTab === 'TRANSCRIPT' ? (
               <AcademicTranscriptPanel currentRun={displayRun} />
+            ) : activeTab === 'PLAY_STYLE' ? (
+              <div className="flex-1 overflow-y-auto pr-1 my-2">
+                <PlayStyleCard profile={playStyleProfile} />
+              </div>
             ) : (
               <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
             )}

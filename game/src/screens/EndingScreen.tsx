@@ -6,11 +6,16 @@ import {
   ArrowRight,
   ArrowLeft,
   Award,
+  Layers,
+  Timer,
+  ScrollText,
   Compass,
   Sparkles,
 } from 'lucide-react';
 import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
-import { EndingFullReportPanel } from '../components/EndingFullReportPanel';
+import { EndingFinalDeckPanel } from '../components/EndingFinalDeckPanel';
+import { EndingDecisionTimingPanel } from '../components/EndingDecisionTimingPanel';
+import { ArchiveRunActionLog } from '../components/ArchiveRunActionLog';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
@@ -104,17 +109,34 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const isTrainingRun = Boolean(displayRun.trainingSession);
 
   // Navigasi Multi-Halaman Hasil Akhir:
-  // Mode Reguler: TRANSCRIPT (Halaman 1) -> FULL_REPORT (Halaman 2 / Akhir)
-  // Mode Pelatihan: TRANSCRIPT (Hal 1) -> FULL_REPORT (Hal 2) -> REFLECTION (Hal 3 / Akhir)
-  const reportPages: Array<'TRANSCRIPT' | 'FULL_REPORT' | 'REFLECTION'> = React.useMemo(() => {
+  // Mode Reguler: TRANSCRIPT (Hal 1) -> FINAL_DECK (Hal 2) -> DECISION_TIMING (Hal 3) -> ACTION_LOG (Hal 4)
+  // Mode Pelatihan: Menambahkan REFLECTION (Hal 5) di akhir
+  type ReportTab = 'TRANSCRIPT' | 'FINAL_DECK' | 'DECISION_TIMING' | 'ACTION_LOG' | 'REFLECTION';
+
+  const reportPages: ReportTab[] = React.useMemo(() => {
     return isTrainingRun
-      ? ['TRANSCRIPT', 'FULL_REPORT', 'REFLECTION']
-      : ['TRANSCRIPT', 'FULL_REPORT'];
+      ? ['TRANSCRIPT', 'FINAL_DECK', 'DECISION_TIMING', 'ACTION_LOG', 'REFLECTION']
+      : ['TRANSCRIPT', 'FINAL_DECK', 'DECISION_TIMING', 'ACTION_LOG'];
   }, [isTrainingRun]);
 
-  const [activeTab, setActiveTab] = useState<'TRANSCRIPT' | 'FULL_REPORT' | 'REFLECTION'>('TRANSCRIPT');
+  const [activeTab, setActiveTab] = useState<ReportTab>('TRANSCRIPT');
   const currentPageIndex = reportPages.indexOf(activeTab);
   const isFinalPage = currentPageIndex === reportPages.length - 1;
+
+  const getTabTitle = (tab: ReportTab) => {
+    switch (tab) {
+      case 'TRANSCRIPT':
+        return 'KHS & NILAI TUGAS';
+      case 'FINAL_DECK':
+        return 'DEK AKHIR';
+      case 'DECISION_TIMING':
+        return 'TEMPO KEPUTUSAN';
+      case 'ACTION_LOG':
+        return 'CATATAN BABAK';
+      case 'REFLECTION':
+        return 'CERMIN REGULASI DIRI';
+    }
+  };
 
   const currentSummary = React.useMemo(() => {
     // Ambil summary dari archive jika sudah tersimpan
@@ -442,7 +464,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
               </div>
 
-              {/* Tab Switcher (Mode Pelatihan & Reguler: KHS, Berkas Lengkap, Refleksi) */}
+              {/* Tab Switcher (Navigasi Page: KHS, Dek Akhir, Tempo, Catatan Babak, Refleksi) */}
               <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
                 <button
                   type="button"
@@ -450,29 +472,59 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     soundManager.playSfx('click');
                     setActiveTab('TRANSCRIPT');
                   }}
-                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
                     activeTab === 'TRANSCRIPT'
                       ? 'bg-[#3D2614] text-[#FAF6EE]'
                       : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
                   }`}
                 >
-                  <Award size={15} />
+                  <Award size={14} />
                   <span>KHS &amp; NILAI TUGAS</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     soundManager.playSfx('click');
-                    setActiveTab('FULL_REPORT');
+                    setActiveTab('FINAL_DECK');
                   }}
-                  className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
-                    activeTab === 'FULL_REPORT'
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    activeTab === 'FINAL_DECK'
                       ? 'bg-[#3D2614] text-[#FAF6EE]'
                       : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
                   }`}
                 >
-                  <BookOpen size={15} />
-                  <span>BERKAS LENGKAP SEMESTER</span>
+                  <Layers size={14} />
+                  <span>DEK AKHIR ({displayRun.deck?.length ?? 0})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('DECISION_TIMING');
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    activeTab === 'DECISION_TIMING'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                  }`}
+                >
+                  <Timer size={14} />
+                  <span>TEMPO KEPUTUSAN</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click');
+                    setActiveTab('ACTION_LOG');
+                  }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    activeTab === 'ACTION_LOG'
+                      ? 'bg-[#3D2614] text-[#FAF6EE]'
+                      : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
+                  }`}
+                >
+                  <ScrollText size={14} />
+                  <span>CATATAN BABAK ({displayRun.actionHistory?.length ?? 0})</span>
                 </button>
                 {isTrainingRun && (
                   <button
@@ -481,13 +533,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       soundManager.playSfx('click');
                       setActiveTab('REFLECTION');
                     }}
-                    className={`px-4 py-2 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
                       activeTab === 'REFLECTION'
                         ? 'bg-[#3D2614] text-[#FAF6EE]'
                         : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
                     }`}
                   >
-                    <Compass size={15} />
+                    <Compass size={14} />
                     <span>CERMIN REGULASI DIRI</span>
                   </button>
                 )}
@@ -510,11 +562,21 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             </div>
 
             {/* Main Content Area based on Tab */}
-            {activeTab === 'TRANSCRIPT' ? (
+            {activeTab === 'TRANSCRIPT' && (
               <AcademicTranscriptPanel currentRun={displayRun} />
-            ) : activeTab === 'FULL_REPORT' ? (
-              <EndingFullReportPanel currentRun={displayRun} summary={currentSummary} />
-            ) : (
+            )}
+            {activeTab === 'FINAL_DECK' && (
+              <EndingFinalDeckPanel currentRun={displayRun} summary={currentSummary} />
+            )}
+            {activeTab === 'DECISION_TIMING' && (
+              <EndingDecisionTimingPanel currentRun={displayRun} summary={currentSummary} />
+            )}
+            {activeTab === 'ACTION_LOG' && (
+              <div className="flex-1 flex flex-col overflow-hidden my-2 select-none">
+                <ArchiveRunActionLog history={currentSummary.actionHistory ?? displayRun.actionHistory ?? []} />
+              </div>
+            )}
+            {activeTab === 'REFLECTION' && (
               <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
             )}
 
@@ -537,7 +599,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <ArrowLeft size={16} />
                 <span>
                   {currentPageIndex > 0
-                    ? `KEMBALI KE ${reportPages[currentPageIndex - 1] === 'TRANSCRIPT' ? 'KHS & NILAI TUGAS' : 'BERKAS LENGKAP'}`
+                    ? `KEMBALI KE ${getTabTitle(reportPages[currentPageIndex - 1])}`
                     : 'LIHAT KILAS BALIK CERITA'}
                 </span>
               </motion.button>
@@ -567,11 +629,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 >
                   <span>
                     {!isFinalPage
-                      ? `LANJUT: ${
-                          reportPages[currentPageIndex + 1] === 'FULL_REPORT'
-                            ? 'BERKAS LENGKAP SEMESTER'
-                            : 'CERMIN REGULASI DIRI'
-                        }`
+                      ? `LANJUT: ${getTabTitle(reportPages[currentPageIndex + 1])}`
                       : 'KEMBALI KE MENU UTAMA'}
                   </span>
                   <ArrowRight size={16} />

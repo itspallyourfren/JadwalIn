@@ -255,38 +255,46 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               </div>
             </div>
 
-            {/* Content Stage 1: Hero Splash (Kiri) vs Narrative Climax Console (Kanan) */}
-            <div className="grid grid-cols-12 gap-8 my-auto h-[580px] items-stretch">
-              {/* KOLOM KIRI: Masif Hero Splash Art (Cols 5) */}
-              <div className="col-span-5 relative flex flex-col justify-end items-center h-full">
-                {/* Floor Stage Disc (Flat warm tone) */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[380px] h-[36px] rounded-[100%] border-t-2 border-[#8C6D53]/40 bg-[#3D2614]/30 pointer-events-none z-10" />
+            {/* Content Stage 1: Heroic Stage Centerpiece (Splash Tengah + Sayap Kiri/Kanan + Jurnal Bawah) */}
+            <div className="relative flex-1 flex flex-col justify-between my-2 overflow-hidden">
+              {/* CENTERPIECE HERO SPLASH: Karakter Berdiri Megah di Tengah Panggung */}
+              <div className="absolute inset-0 flex flex-col items-center justify-end pb-36 pointer-events-none z-10">
+                {/* Oval Floor Stage Disc */}
+                <div className="w-[520px] h-[48px] rounded-[100%] bg-[#3D2614]/35 border-t-2 border-[#8C6D53]/60 mb-[-24px] z-0" />
+                {/* Splash Art Character */}
+                <motion.img
+                  src={charAsset.splash}
+                  alt={charData?.name ?? 'Mahasiswa'}
+                  initial={{ opacity: 0, y: 25, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                  className="h-[620px] max-h-full w-auto aspect-square object-contain z-10 drop-shadow-md"
+                />
+              </div>
 
-                {/* Splash Art: Selalu tampilkan Visual Karakter */}
-                <div className="absolute inset-x-0 bottom-4 top-0 flex items-center justify-center pointer-events-none z-10">
-                  <motion.img
-                    src={charAsset.splash}
-                    alt={charData?.name ?? 'Mahasiswa'}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="h-[560px] max-h-full w-auto aspect-square object-contain"
-                  />
-                </div>
-
-                {/* Character Info Card at Bottom */}
-                <div className="relative z-20 w-full mb-1">
-                  <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-xl p-3.5 flex items-center justify-between shadow-sm">
+              {/* BARIS ATAS: Sayap Kiri (Profil & Judul Ending) vs Sayap Kanan (Stempel Predikat Raksasa & IPK) */}
+              <div className="relative z-20 flex items-start justify-between gap-6 px-1">
+                {/* Sayap Kiri: Kartu Identitas & Judul Ending */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="w-[460px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-3"
+                >
+                  <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-2">
                     <div>
-                      <h3 className="text-lg font-black text-[#3D2614] leading-none">
+                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                        PROFIL MAHASISWA
+                      </span>
+                      <h3 className="text-xl font-black text-[#3D2614] leading-tight">
                         {charData?.name}
                       </h3>
-                      <p className="text-xs text-[#6F5643] font-bold mt-1">
+                      <p className="text-xs text-[#6F5643] font-bold">
                         {charData?.faculty} — {charData?.major}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs text-[#8C6D53] font-black block uppercase tracking-wider">
+                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
                         BEBAN SKS
                       </span>
                       <span className="text-sm font-black text-[#5C3D28]">
@@ -294,117 +302,130 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       </span>
                     </div>
                   </div>
-                </div>
+
+                  <div>
+                    <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                      CAPAIAN AKHIR SEMESTER
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-black text-[#3D2614] tracking-tight leading-snug mt-0.5">
+                      {ending.title}
+                    </h2>
+                  </div>
+                </motion.div>
+
+                {/* Sayap Kanan: Stempel Predikat Raksasa & Box IPK / Skor */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md flex items-center gap-5"
+                >
+                  {/* Stempel Segel Predikat Raksasa (High-Impact Visual) */}
+                  <div
+                    className={`w-28 h-28 rounded-2xl border-4 flex flex-col items-center justify-center shrink-0 shadow-sm ${
+                      ending.tierRank === 'S' || ending.tierRank === 'A'
+                        ? 'bg-[#2D6A4F] border-[#81C784] text-[#FAF6EE]'
+                        : ending.tierRank === 'B'
+                        ? 'bg-[#1D4ED8] border-[#93C5FD] text-[#FAF6EE]'
+                        : ending.tierRank === 'C'
+                        ? 'bg-[#B45309] border-[#FCD34D] text-[#FAF6EE]'
+                        : 'bg-[#991B1B] border-[#FCA5A5] text-[#FAF6EE]'
+                    }`}
+                  >
+                    <span className="text-5xl font-black leading-none tracking-tight">
+                      {ending.tierRank}
+                    </span>
+                    <span className="text-[10px] font-black tracking-widest uppercase mt-1 opacity-90">
+                      PREDIKAT
+                    </span>
+                  </div>
+
+                  {/* Nilai IPK & Skor */}
+                  <div className="space-y-2.5 min-w-[200px]">
+                    <div className="p-2.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
+                        INDEKS PRESTASI (IPK)
+                      </span>
+                      <span className="text-2xl font-black text-[#2D6A4F]">
+                        {displayRun.finalGpa.toFixed(2)}{' '}
+                        <span className="text-xs text-[#8C6D53] font-bold">/ 4.00</span>
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
+                      <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
+                        SKOR AKADEMIK
+                      </span>
+                      <span className="text-2xl font-black text-[#B45309]">
+                        {displayRun.finalScore}{' '}
+                        <span className="text-xs text-[#8C6D53] font-bold">pts</span>
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
 
-              {/* KOLOM KANAN: Narrative Climax Console & CTA (Cols 7) */}
-              <div className="col-span-7 flex flex-col justify-between h-full">
-                <div className="w-full h-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-6 flex flex-col justify-between shadow-md">
-                  <div className="space-y-4">
-                    {/* Header: Ending Title & Tier Rank Stamp */}
-                    <div className="flex items-start justify-between gap-4 border-b-2 border-[#EADBCE] pb-4">
-                      <div className="space-y-1">
-                        <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
-                          PREDIKAT CAPAIAN AKADEMIK
-                        </span>
-                        <h2 className="text-2xl font-black text-[#3D2614] tracking-tight leading-tight">
-                          {ending.title}
-                        </h2>
-                      </div>
-
-                      <motion.div
-                        initial={{ scale: 0.8, rotate: -4, opacity: 0 }}
-                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                        transition={{ type: 'spring', stiffness: 350, damping: 20 }}
-                        className="w-20 h-20 bg-[#3D2614] border-2 border-[#8C6D53] rounded-xl flex flex-col items-center justify-center shrink-0 shadow-sm"
-                      >
-                        <span className="text-3xl font-black text-[#FAF6EE] leading-none">
-                          {ending.tierRank}
-                        </span>
-                        <span className="text-xs font-black tracking-widest uppercase text-[#D4C3A3] mt-0.5">
-                          PREDIKAT
-                        </span>
-                      </motion.div>
+              {/* BARIS BAWAH: Jurnal Memo Kilas Balik & Action Buttons */}
+              <div className="relative z-20 w-full flex flex-col gap-3.5 mt-auto">
+                {/* Jurnal Memo Horisontal */}
+                <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md grid grid-cols-12 gap-4 items-center">
+                  {/* Kilas Balik Cerita (Cols 8) */}
+                  <div className="col-span-8 border-r-2 border-[#D4C3A3] pr-4">
+                    <div className="flex items-center gap-2 text-[#5C3D28] mb-1">
+                      <BookOpen size={16} />
+                      <span className="text-xs font-black tracking-wider uppercase">
+                        KILAS BALIK AKHIR SEMESTER
+                      </span>
                     </div>
+                    <p className="text-sm font-semibold text-[#3D2614] leading-relaxed italic">
+                      "{ending.epilogue}"
+                    </p>
+                  </div>
 
-                    {/* Narrative Epilogue */}
-                    <div className="p-4 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl max-h-56 overflow-y-auto">
-                      <div className="flex items-center gap-2 text-[#5C3D28] mb-1.5">
-                        <BookOpen size={16} />
-                        <span className="text-xs font-black tracking-wider uppercase">
-                          KILAS BALIK AKHIR SEMESTER
-                        </span>
-                      </div>
-                      <p className="text-sm text-[#3D2614] leading-relaxed font-semibold">
-                        "{ending.epilogue}"
-                      </p>
-                    </div>
-
-                    {/* Reflection Callout */}
-                    <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl">
-                      <p className="text-xs text-[#4A321F] leading-relaxed">
-                        <strong className="text-[#3D2614] mr-1.5 font-black">
-                          Refleksi Semester:
-                        </strong>
+                  {/* Refleksi Semester (Cols 4) */}
+                  <div className="col-span-4 pl-1">
+                    <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl space-y-1">
+                      <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider block">
+                        💡 Refleksi Semester:
+                      </span>
+                      <p className="text-xs font-semibold text-[#4A321F] leading-relaxed">
                         {ending.reflection}
                       </p>
                     </div>
-
-                    {/* Sneak Peek Metrics */}
-                    <div className="grid grid-cols-2 gap-3 pt-1">
-                      <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                          INDEKS PRESTASI (IPK)
-                        </span>
-                        <span className="text-xl font-black text-[#2D6A4F]">
-                          {displayRun.finalGpa.toFixed(2)}{' '}
-                          <span className="text-xs text-[#8C6D53] font-bold">/ 4.00</span>
-                        </span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                          SKOR AKADEMIK
-                        </span>
-                        <span className="text-xl font-black text-[#B45309]">
-                          {displayRun.finalScore}{' '}
-                          <span className="text-xs text-[#8C6D53] font-bold">pts</span>
-                        </span>
-                      </div>
-                    </div>
                   </div>
+                </div>
 
-                  {/* Primary CTA Button to Stage 2 & Replay VN Scene */}
-                  <div className="pt-4 border-t-2 border-[#EADBCE] flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundManager.playSfx('click');
-                        setStage('STORY_UNIV');
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#5C3D28] border border-[#D4C3A3] text-xs font-black uppercase tracking-wider transition-all cursor-pointer"
-                    >
-                      Tonton Cerita Ending
-                    </button>
+                {/* Bottom Action Bar */}
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setStage('STORY_UNIV');
+                    }}
+                    className="px-5 py-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D28] border-2 border-[#D4C3A3] text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+                  >
+                    Tonton Ulang Cerita Ending
+                  </button>
 
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => {
-                        soundManager.playSfx('click');
-                        setActiveTab('TRANSCRIPT');
-                        setStage('REPORT');
-                      }}
-                      className="flat-sheen px-8 py-3.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-3 text-sm font-black tracking-wider transition-colors cursor-pointer shadow-sm"
-                    >
-                      <span>
-                        {isTrainingRun
-                          ? 'BUKA RAPOR AKADEMIK & REFLEKSI'
-                          : 'BUKA KARTU HASIL STUDI (KHS)'}
-                      </span>
-                      <ArrowRight size={18} />
-                    </motion.button>
-                  </div>
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => {
+                      soundManager.playSfx('click');
+                      setActiveTab('TRANSCRIPT');
+                      setStage('REPORT');
+                    }}
+                    className="flat-sheen px-10 py-3.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-3 text-sm font-black tracking-wider transition-colors cursor-pointer shadow-md"
+                  >
+                    <span>
+                      {isTrainingRun
+                        ? 'BUKA RAPOR AKADEMIK & REFLEKSI'
+                        : 'BUKA KARTU HASIL STUDI (KHS)'}
+                    </span>
+                    <ArrowRight size={18} />
+                  </motion.button>
                 </div>
               </div>
             </div>

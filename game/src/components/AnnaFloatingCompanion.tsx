@@ -1,7 +1,6 @@
 // src/components/AnnaFloatingCompanion.tsx - Reactive Auto-Popup Companion Bubble
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, MessageSquareHeart } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { evaluateAnnaCompanionSpeech } from '../engine/annaCompanion';
 import {
@@ -9,6 +8,91 @@ import {
   type AnnaSpeechEntry,
 } from '../data/annaCompanionData';
 import { soundManager } from './AudioPlayer';
+
+/**
+ * Format teks dialog Anna dengan highlight warna kanonik game untuk istilah stat/mekanik:
+ * - Stres: #FF3600 (Merah)
+ * - Joy: #EAB308 / #CA8A04 (Kuning Emas pekat agar kontras di latar kertas)
+ * - Energi: #3B82F6 (Biru)
+ * - Pemahaman: #EA580C (Oranye)
+ * - Progres / Tugas: #DB2777 (Pink Magenta)
+ * - Beban Mental: #7C3AED (Ungu)
+ */
+const renderHighlightedMessage = (text: string) => {
+  // Regex mencari kata kunci stat & mekanik
+  const regex =
+    /(stres(?:mu)?|joy(?:mu)?|energi(?:mu)?|pemahaman(?:nya)?|progres(?:nya)?|beban mental(?:mu)?|tugas(?:mu)?|aturan 85%|chapter|rehat|istirahat|presensi|bolos)/gi;
+
+  const parts = text.split(regex);
+
+  return parts.map((part, i) => {
+    const lower = part.toLowerCase();
+    if (lower.startsWith('stres')) {
+      return (
+        <span key={i} className="text-[#FF3600] font-black underline decoration-[#FF3600]/40">
+          {part}
+        </span>
+      );
+    }
+    if (lower.startsWith('joy')) {
+      return (
+        <span key={i} className="text-[#B45309] font-black underline decoration-[#B45309]/40">
+          {part}
+        </span>
+      );
+    }
+    if (lower.startsWith('energi')) {
+      return (
+        <span key={i} className="text-[#2563EB] font-black underline decoration-[#2563EB]/40">
+          {part}
+        </span>
+      );
+    }
+    if (lower.startsWith('pemahaman')) {
+      return (
+        <span key={i} className="text-[#EA580C] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.startsWith('progres') || lower.startsWith('tugas')) {
+      return (
+        <span key={i} className="text-[#DB2777] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.includes('beban')) {
+      return (
+        <span key={i} className="text-[#7C3AED] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.includes('aturan 85%') || lower.includes('chapter')) {
+      return (
+        <span key={i} className="text-[#B45309] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.includes('presensi') || lower.includes('bolos')) {
+      return (
+        <span key={i} className="text-[#DC2626] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.includes('rehat') || lower.includes('istirahat')) {
+      return (
+        <span key={i} className="text-[#059669] font-black">
+          {part}
+        </span>
+      );
+    }
+    return part;
+  });
+};
 
 export const AnnaFloatingCompanion: React.FC = () => {
   const currentRun = useGameStore((s) => s.currentRun);
@@ -37,10 +121,10 @@ export const AnnaFloatingCompanion: React.FC = () => {
 
       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
 
-      // Tampil selama 9.5 detik agar pemain nyaman membaca tanpa buru-buru
+      // Tampil selama 9 detik lalu menghilang halus
       dismissTimerRef.current = setTimeout(() => {
         setCurrentSpeech(null);
-      }, 9500);
+      }, 9000);
     }
   }, [
     currentRun?.cycle,
@@ -58,54 +142,47 @@ export const AnnaFloatingCompanion: React.FC = () => {
   }, []);
 
   return (
-    <div className="absolute right-8 top-[138px] z-35 pointer-events-none select-none flex items-start gap-3.5">
+    <div className="absolute right-8 top-[140px] z-35 pointer-events-none select-none flex items-start gap-3.5">
       <AnimatePresence mode="wait">
         {currentSpeech && (
           <motion.div
             key={currentSpeech.id}
-            initial={{ opacity: 0, y: -10, scale: 0.94 }}
+            initial={{ opacity: 0, y: -8, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={{
               type: 'spring',
-              stiffness: 380,
-              damping: 24,
+              stiffness: 350,
+              damping: 26,
             }}
             className="flex items-start gap-3.5"
           >
-            {/* Visual Manga/Anime Speech Bubble */}
-            <div className="relative w-80 rounded-2xl bg-[#FFFDF9] border-[2.5px] border-[#3D2614] shadow-[0_6px_0_rgba(61,38,20,0.9)] p-4 text-[#3D2614]">
-              {/* Pin Aksesori Kertas di Kiri Atas */}
-              <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded-full bg-[#EADBCE] border-1.5 border-[#8C6D53] text-[10px] font-black uppercase tracking-wider text-[#3D2614] shadow-xs flex items-center gap-1">
-                <Sparkles size={11} className="text-amber-600" />
-                <span>CATATAN ANNA</span>
+            {/* Visual Manga/Anime Speech Bubble (Natural paper warmth with subtle shadow) */}
+            <div className="relative w-80 rounded-2xl bg-[#FFFDF9] border-2 border-[#8C6D53] shadow-[0_4px_12px_rgba(36,23,17,0.18)] p-3.5 text-[#3D2614]">
+              {/* Speaker Header: Just 'Anna' like someone actually speaking */}
+              <div className="flex items-center gap-1.5 pb-1 mb-1.5 border-b border-[#D4C3A3]/50">
+                <span className="text-sm font-black text-[#8C6D53] tracking-wide">
+                  Anna
+                </span>
               </div>
 
-              {/* Title Header */}
-              <div className="flex items-center gap-1.5 pt-1 mb-1.5">
-                <MessageSquareHeart size={15} className="text-amber-800 shrink-0" />
-                <h5 className="text-sm font-black text-[#241711] tracking-wide leading-tight">
-                  {currentSpeech.title}
-                </h5>
-              </div>
-
-              {/* Speech Message Body */}
-              <p className="text-xs font-bold text-[#5C3D24] leading-relaxed bg-[#FAF6EE] p-2.5 rounded-xl border border-[#D4C3A3]/70">
-                {currentSpeech.message}
+              {/* Speech Message Body with Colored Stat Highlights */}
+              <p className="text-sm font-bold text-[#3D2614] leading-relaxed">
+                {renderHighlightedMessage(currentSpeech.message)}
               </p>
 
-              {/* Manga Dialogue Tail / Pointer Notch pointing right to Anna's circle */}
-              <div className="absolute top-6 -right-[11px] w-0 h-0 border-solid border-l-[11px] border-l-[#3D2614] border-y-[8px] border-y-transparent" />
-              <div className="absolute top-6 -right-[7px] w-0 h-0 border-solid border-l-[9px] border-l-[#FFFDF9] border-y-[6px] border-y-transparent" />
+              {/* Speech Bubble Tail pointing right to Anna's circle */}
+              <div className="absolute top-5 -right-2 w-0 h-0 border-solid border-l-8 border-l-[#8C6D53] border-y-6 border-y-transparent" />
+              <div className="absolute top-5 -right-[6px] w-0 h-0 border-solid border-l-7 border-l-[#FFFDF9] border-y-5 border-y-transparent" />
             </div>
 
-            {/* 1:1 Circle Mascot Avatar (Ukuran lebih besar: w-20 h-20 / 80px) */}
+            {/* 1:1 Circle Mascot Avatar (80px, Natural Warm Border & Subtle Shadow) */}
             <motion.div
-              initial={{ scale: 0.75, rotate: -6 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0.75, rotate: 6 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-              className="relative w-20 h-20 rounded-full overflow-hidden border-[3px] border-[#3D2614] bg-[#FAF6EE] shadow-[0_6px_0_rgba(61,38,20,0.85)] shrink-0 ring-4 ring-[#EADBCE]"
+              initial={{ scale: 0.85 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.85 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+              className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#8C6D53] bg-[#FAF6EE] shadow-[0_4px_12px_rgba(36,23,17,0.18)] shrink-0 ring-2 ring-[#EADBCE]/80"
             >
               <img
                 src={ANNA_SQUARE_SPRITES[currentSpeech.pose] || ANNA_SQUARE_SPRITES.biasa}

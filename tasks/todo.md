@@ -271,13 +271,16 @@
 
 ---
 
-## [Fase 29–32: Paket QoL & Fitur v2.3 (docs/SPEC_QOL_V23.md)]
+## [Fase 29–31: Paket QoL & Fitur v2.3 (docs/SPEC_QOL_V23.md)]
 
 - [x] 29.0 Slice 0: Ekstrak AnnaPose/ANNA_SPRITES ke src/data/annaSprites.ts; verifikasi & koreksi hitungan tier piagam di Warta v2.2
-- [x] 29.1 Slice A: Proyeksi Nilai & IPK Sementara (gradeProjection.ts + tes, komponen di AcademicSidebar)
-- [x] 30.1 Slice B: Memo Anna (annaAdviceData.ts, annaAdvice.ts + tes, AnnaAdvisorMemo.tsx di GameplayScreen)
-- [x] 31.1 Slice C: Rapor Gaya Main (playStyle.ts + tes, PlayStyleCard di EndingScreen tab RAPOR GAYA MAIN)
-- [x] 32.1 Slice D1: Data & engine item meja (deskItemsData.ts, deskItems.ts + tes)
-- [x] 32.2 Slice D2: Modal Koleksi Meja (DeskCollectionModal.tsx) + pengaturan pajangan meja di useSettingsStore
-- [x] 32.3 Slice D3: Overlay item di meja (DeskOverlay.tsx di GameplayScreen)
-- [x] 32.4 Slice D4: Integrasi tombol Pajangan Meja di Main Menu & verifikasi build bersih 100% lulus
+- [x] 29.1 Slice A (Fitur #3): Proyeksi Nilai & IPK Sementara (gradeProjection.ts + tes, komponen di AcademicSidebar)
+- [x] 30.1 Slice B (Fitur #1): Memo Anna (annaAdviceData.ts, annaAdvice.ts + tes, AnnaAdvisorMemo.tsx di GameplayScreen)
+- [x] 31.1 Slice C (Fitur #5): Rapor Gaya Main (playStyle.ts + tes, PlayStyleCard di EndingScreen tab RAPOR GAYA MAIN)
+
+## [Fase 32: Koleksi Pernak-Pernik Meja & Gantungan Kunci (Fitur #7) — DITUNDA / ON-HOLD (Menunggu Aset Gambar)]
+
+- [ ] 32.1 Slice D1: Data & engine item meja (deskItemsData.ts, deskItems.ts + tes berbasis ilustrasi gambar)
+- [ ] 32.2 Slice D2: Modal Koleksi Meja (DeskCollectionModal.tsx) + pengaturan pajangan meja di useSettingsStore
+- [ ] 32.3 Slice D3: Overlay item di meja (DeskOverlay.tsx di GameplayScreen)
+- [ ] 32.4 Slice D4: Integrasi tombol Pajangan Meja di Main Menu & verifikasi aset visual selesai dibuat

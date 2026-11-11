@@ -16,7 +16,6 @@ export type SettingsState = {
   isStoryEnabled: boolean
   textSpeed: TextSpeed
   autoPlaySpeed: AutoPlaySpeed
-  equippedDeskItems: string[]
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
   setSfxVolume: (val: number) => void
@@ -27,8 +26,6 @@ export type SettingsState = {
   setStoryEnabled: (val: boolean) => void
   setTextSpeed: (speed: TextSpeed) => void
   setAutoPlaySpeed: (speed: AutoPlaySpeed) => void
-  equipDeskItem: (id: string) => void
-  unequipDeskItem: (id: string) => void
   resetToDefaults: () => void
 }
 
@@ -42,7 +39,6 @@ const DEFAULT_SETTINGS = {
   isStoryEnabled: true,
   textSpeed: 'Normal' as TextSpeed,
   autoPlaySpeed: 'Normal' as AutoPlaySpeed,
-  equippedDeskItems: [] as string[],
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -75,19 +71,6 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setTextSpeed: (speed) => set({ textSpeed: speed }),
       setAutoPlaySpeed: (speed) => set({ autoPlaySpeed: speed }),
-      equipDeskItem: (id) =>
-        set((state) => {
-          if (state.equippedDeskItems.includes(id)) return state
-          if (state.equippedDeskItems.length >= 3) {
-            // Maksimal 3 pajangan meja sekaligus
-            return { equippedDeskItems: [...state.equippedDeskItems.slice(1), id] }
-          }
-          return { equippedDeskItems: [...state.equippedDeskItems, id] }
-        }),
-      unequipDeskItem: (id) =>
-        set((state) => ({
-          equippedDeskItems: state.equippedDeskItems.filter((x) => x !== id),
-        })),
       resetToDefaults: () => {
         try {
           if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {

@@ -7,7 +7,6 @@ import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
 import { TutorialChoiceModal } from '../components/TutorialChoiceModal';
 import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
-import { DeskCollectionModal } from '../components/DeskCollectionModal';
 import { DeckViewerModal, type TabType } from '../components/DeckViewerModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
@@ -243,7 +242,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
-  const [showDeskCollection, setShowDeskCollection] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
@@ -731,48 +729,29 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </span>
       </div>
 
-      {/* Pojok Bawah Kanan: Info Ending Terbuka & Koleksi Meja */}
-      <div className="absolute right-12 bottom-6 z-30 pointer-events-auto flex items-center gap-3">
-        <div className="relative group">
-          <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              setShowDeskCollection(true);
-            }}
-            className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
-            title="Koleksi Pernak-Pernik Meja & Gantungan Kunci"
-          >
-            <Trophy size={16} className="text-amber-800" />
-            <span>Pajangan Meja</span>
-          </button>
-        </div>
-
-        <div className="relative group">
-          <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              setCatalogInitialTab('ENDING_CATALOG');
-              setShowCatalogModal(true);
-            }}
-            className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
-            title="Buka Ensiklopedia 10 Ending Mahasiswa"
-          >
-            <Trophy size={16} className="text-[#B45309]" />
-            <span>Ending Terbuka:</span>
-            <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-              {archive?.unlockedEndings?.length ?? 0} / 10
-            </span>
-          </button>
-        </div>
+      {/* Pojok Bawah Kanan: Info Ending Terbuka */}
+      <div className="absolute right-12 bottom-6 z-30 pointer-events-auto group">
+        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+        <button
+          type="button"
+          onClick={() => {
+            soundManager.playSfx('click');
+            setCatalogInitialTab('ENDING_CATALOG');
+            setShowCatalogModal(true);
+          }}
+          className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-xs text-[#5C3D28] font-bold cursor-pointer transition-all shadow-xs flat-sheen"
+          title="Buka Ensiklopedia 10 Ending Mahasiswa"
+        >
+          <Trophy size={16} className="text-[#B45309]" />
+          <span>Ending Terbuka:</span>
+          <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {archive?.unlockedEndings?.length ?? 0} / 10
+          </span>
+        </button>
       </div>
 
       {/* Modals Galeri, Arsip, & Panduan */}
       <ArchiveGalleryModal isOpen={showGallery} onClose={() => setShowGallery(false)} />
-      <DeskCollectionModal isOpen={showDeskCollection} onClose={() => setShowDeskCollection(false)} />
       <DeckViewerModal
         isOpen={showCatalogModal}
         onClose={() => setShowCatalogModal(false)}

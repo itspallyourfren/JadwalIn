@@ -11,7 +11,6 @@ import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumb
 import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
 import { AnnaAdvisorMemo } from '../components/AnnaAdvisorMemo';
-import { DeskOverlay } from '../components/DeskOverlay';
 import { GameplayModals } from '../components/GameplayModals';
 import { GameplayTopBar } from '../components/GameplayTopBar';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
@@ -744,14 +743,9 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
               onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
             />
             {!isTutorialMode && (
-              <>
-                <div className="absolute left-6 bottom-4 z-30">
-                  <AnnaAdvisorMemo />
-                </div>
-                <div className="absolute right-6 bottom-4 z-20">
-                  <DeskOverlay />
-                </div>
-              </>
+              <div className="absolute left-6 bottom-4 z-30">
+                <AnnaAdvisorMemo />
+              </div>
             )}
           </div>
         </div>

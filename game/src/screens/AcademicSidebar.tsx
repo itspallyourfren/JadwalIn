@@ -12,6 +12,7 @@ import karakterJson from '../data/karakter.json';
 import type { TaskId, TaskRunState, TaskScale } from '../data/types';
 import { calcMentalBurden } from '../engine/formula';
 import { getProjectedGrade } from '../engine/grade';
+import { getPointsToNextGrade, getProjectedGpaRange } from '../engine/gradeProjection';
 import { useGameStore } from '../store/useGameStore';
 
 export interface AcademicSidebarProps {
@@ -98,17 +99,34 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
           tasksForCourse.length,
           tasksForCourse[0]?.targetUnderstanding
         );
+      const nextGradeInfo = getPointsToNextGrade(
+        val,
+        isPassive,
+        tasksForCourse.length,
+        tasksForCourse[0]?.targetUnderstanding
+      );
       return {
         name: courseName,
         sks,
         understanding: val,
         projectedGrade: grade,
+        pointsToNextGrade: nextGradeInfo?.pointsNeeded ?? null,
+        nextGrade: nextGradeInfo?.nextGrade ?? null,
         isPassive,
         taskCount: tasksForCourse.length,
         completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
       };
     });
   }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
+
+  const projectedGpaRange = useMemo(() => {
+    if (!currentRun) return { minGpa: 0, projectedGpa: 0, maxGpa: 4.0 };
+    return getProjectedGpaRange(
+      characterCourses,
+      currentRun.courseUnderstanding,
+      currentRun.activeTasks
+    );
+  }, [characterCourses, currentRun?.courseUnderstanding, currentRun?.activeTasks]);
 
   if (!currentRun) return null;
   const rasheedExtraBurden = (currentRun.characterId === 'CHR-10' && !currentRun.isAiCatastrophicCrash)
@@ -219,9 +237,17 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     <GraduationCap size={19} />
                     <span>MATA KULIAH ({characterCourses.length}) · PROGRES PEMAHAMAN</span>
                   </span>
-                  <span className="text-sm text-[var(--color-ink-muted)] font-bold">
-                    Target Nilai Akhir
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center gap-1.5 shadow-2xs">
+                      <span>ESTIMASI IPK:</span>
+                      <span className="text-amber-800 text-sm font-black">
+                        {projectedGpaRange.projectedGpa.toFixed(2)}
+                      </span>
+                      <span className="text-[var(--color-ink-muted)] text-[11px] font-bold">
+                        ({projectedGpaRange.minGpa.toFixed(2)}–{projectedGpaRange.maxGpa.toFixed(2)})
+                      </span>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3.5">
@@ -258,10 +284,21 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             </div>
                           </div>
 
-                          <span className={`px-2.5 py-1 border rounded text-sm font-black uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${gradeStyle}`}>
-                            <Award size={16} />
-                            <span>{course.projectedGrade}</span>
-                          </span>
+                          <div className="flex flex-col items-end gap-1 shrink-0">
+                            <span className={`px-2.5 py-1 border rounded text-sm font-black uppercase tracking-wider flex items-center gap-1.5 ${gradeStyle}`}>
+                              <Award size={16} />
+                              <span>{course.projectedGrade}</span>
+                            </span>
+                            {course.pointsToNextGrade !== null ? (
+                              <span className="text-[11px] font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
+                                +{course.pointsToNextGrade} pt ke {course.nextGrade}
+                              </span>
+                            ) : (
+                              <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
+                                Target Max ★
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         {/* Bottom: Mini Gauge */}

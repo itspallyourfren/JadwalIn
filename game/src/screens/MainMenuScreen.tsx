@@ -545,7 +545,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
       <div className="absolute right-6 md:right-12 top-0 bottom-0 z-30 flex flex-col justify-center items-end pointer-events-auto">
-        <div className="relative z-20 flex flex-col gap-3.5 sm:gap-4 w-[min(94vw,740px)] select-none">
+        <div className="relative z-20 flex flex-col gap-3.5 sm:gap-4 w-[740px] max-w-[95%] select-none">
           {/* Game Logo with Gentle Float */}
           <div className="flex justify-center items-center pb-2 select-none pointer-events-none logo-floating">
             <img

@@ -12,9 +12,9 @@ export const BulletinPageApp: React.FC = () => {
       animate={{ opacity: 1, x: 0, rotate: 0 }}
       exit={{ opacity: 0, x: -18, rotate: -0.4 }}
       transition={{ duration: 0.2 }}
-      className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 grid grid-cols-12 gap-5 shadow-md overflow-y-auto custom-scrollbar"
+      className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 grid grid-cols-12 gap-5 shadow-md overflow-hidden"
     >
-      <div className="col-span-12 lg:col-span-7 flex flex-col justify-between gap-4">
+      <div className="col-span-7 flex flex-col justify-between gap-4">
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 rounded-lg bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
@@ -26,7 +26,7 @@ export const BulletinPageApp: React.FC = () => {
             </span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-black text-[#3D2614] leading-tight">
+          <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
             Dari Meja Game ke Kampus Nyata: Aplikasi Perencana Jadwal-In!
           </h3>
 
@@ -35,7 +35,7 @@ export const BulletinPageApp: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <div className="bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-3.5 space-y-1">
             <span className="text-xs font-black uppercase text-[#1D4ED8]">01 · KALENDER SKS</span>
             <h5 className="text-base font-black text-[#3D2614]">Pantau Tenggat</h5>
@@ -60,7 +60,7 @@ export const BulletinPageApp: React.FC = () => {
         </div>
       </div>
 
-      <div className="col-span-12 lg:col-span-5 flex items-center">
+      <div className="col-span-5 flex items-center">
         <div className="w-full bg-[#FFFBEB] border-2 border-[#3D2614] border-l-4 border-l-dashed rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-md relative">
           <div className="space-y-2 text-center">
             <span className="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-xs font-black uppercase tracking-widest text-[#B45309]">

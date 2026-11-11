@@ -206,7 +206,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
     <ModalBackdrop zIndex="z-[110]" onClose={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-[1440px] max-w-[96vw] h-[920px] max-h-[94vh] bg-[#FAF6EE] border-4 border-[#3D2614] rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between shadow-2xl overflow-hidden text-[#3D2614]"
+        className="w-[1440px] max-w-[96%] h-[920px] max-h-[920px] bg-[#FAF6EE] border-4 border-[#3D2614] rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between shadow-2xl overflow-hidden text-[#3D2614]"
       >
         {/* ===================================================================== */}
         {/* TOP HEADER: Identity, Status, Vitalities, GPA, Score, Actions        */}

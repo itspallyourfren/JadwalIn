@@ -126,7 +126,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
       <ModalBackdrop zIndex="z-50" onClose={onClose}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="w-[1260px] max-w-[95%] h-[860px] max-h-[90vh] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-8 flex flex-col justify-between shadow-lg"
+          className="w-[1260px] max-w-[95%] h-[860px] max-h-[860px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-8 flex flex-col justify-between shadow-lg"
         >
           {/* Header */}
           <div className="flex justify-between items-center border-b-2 border-[#EADBCE] pb-4 shrink-0">

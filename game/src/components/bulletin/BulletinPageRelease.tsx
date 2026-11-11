@@ -21,10 +21,10 @@ export const BulletinPageRelease: React.FC<BulletinPageReleaseProps> = ({ onSele
       animate={{ opacity: 1, x: 0, rotate: 0 }}
       exit={{ opacity: 0, x: -18, rotate: -0.4 }}
       transition={{ duration: 0.2 }}
-      className="h-full grid grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden pr-1 custom-scrollbar"
+      className="h-full grid grid-cols-12 gap-4 pr-1 overflow-hidden"
     >
       {/* LEFT 7 COLS: Broadsheet Newspaper Headline + Interactive Expert Roster */}
-      <div className="col-span-12 lg:col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-md overflow-y-auto custom-scrollbar">
+      <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-md overflow-hidden">
         <div className="space-y-3">
           <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
             <span className="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] text-xs font-black uppercase tracking-wider">
@@ -35,11 +35,11 @@ export const BulletinPageRelease: React.FC<BulletinPageReleaseProps> = ({ onSele
             </span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-black text-[#3D2614] leading-tight">
+          <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
             Semester Baru Dibuka! 6 Mahasiswa Mode Mahir &amp; Wajah Baru Kampus Resmi Hadir!
           </h3>
 
-          <p className="text-sm sm:text-base font-semibold text-[#5C3D24] leading-relaxed">
+          <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
             <span className="float-left text-4xl font-black text-[#3D2614] bg-[#EADBCE] border-2 border-[#3D2614] rounded-xl px-3 py-1 mr-3 mt-0.5 leading-none">
               S
             </span>
@@ -60,7 +60,7 @@ export const BulletinPageRelease: React.FC<BulletinPageReleaseProps> = ({ onSele
           </div>
 
           {/* 6 Character Selector Pills */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+          <div className="grid grid-cols-6 gap-1.5">
             {EXPERT_SPOTLIGHTS.map((exp, idx) => {
               const isSelected = idx === selectedExpertIdx;
               return (
@@ -108,7 +108,7 @@ export const BulletinPageRelease: React.FC<BulletinPageReleaseProps> = ({ onSele
       </div>
 
       {/* RIGHT 5 COLS: 3 Pinned Corkboard Memo Notes */}
-      <div className="col-span-12 lg:col-span-5 flex flex-col justify-between gap-3 overflow-y-auto custom-scrollbar">
+      <div className="col-span-5 flex flex-col justify-between gap-3 overflow-hidden">
         <div className="relative bg-[#FFFBEB] border-2 border-[#3D2614] rounded-2xl p-4 shadow-md hover:-rotate-1 transition-transform">
           <div className="absolute -top-2 right-5 w-4 h-4 rounded-full bg-[#DC2626] border-2 border-[#3D2614]" />
           <div className="flex items-start gap-3">

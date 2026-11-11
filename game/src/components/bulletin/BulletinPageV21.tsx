@@ -37,9 +37,9 @@ export const BulletinPageV21: React.FC = () => {
       animate={{ opacity: 1, x: 0, rotate: 0 }}
       exit={{ opacity: 0, x: -18, rotate: -0.4 }}
       transition={{ duration: 0.2 }}
-      className="h-full grid grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden pr-1 custom-scrollbar"
+      className="h-full grid grid-cols-12 gap-4 pr-1 overflow-hidden"
     >
-      <div className="col-span-12 lg:col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-md overflow-y-auto custom-scrollbar">
+      <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md overflow-hidden">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
             <span className="px-2.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5] text-xs font-black uppercase tracking-wider">
@@ -87,7 +87,7 @@ export const BulletinPageV21: React.FC = () => {
         </div>
       </div>
 
-      <div className="col-span-12 lg:col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3 shadow-md overflow-hidden">
+      <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3 shadow-md overflow-hidden">
         <div className="flex flex-col gap-2.5 border-b-2 border-[#D4C3A3] pb-2.5 shrink-0">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">

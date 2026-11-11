@@ -128,7 +128,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
         exit={{ opacity: 0, scale: 0.93, y: 14 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-[1140px] max-w-[96vw] h-[790px] max-h-[93vh] bg-[#3D2614] border-4 border-[#241711] rounded-3xl p-3 sm:p-4 shadow-2xl z-10 flex flex-col select-none"
+        className="relative w-[1220px] max-w-[96%] h-[860px] max-h-[890px] bg-[#3D2614] border-4 border-[#241711] rounded-3xl p-4 shadow-2xl z-10 flex flex-col select-none"
       >
         {/* Top Metal Binder Clips on Wooden Frame */}
         <div className="absolute -top-3.5 left-16 z-30 w-12 h-5 rounded-t-lg bg-[#241711] border-2 border-[#8C6D53] flex items-center justify-center pointer-events-none">
@@ -139,7 +139,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
         </div>
 
         {/* Corkboard Surface Container */}
-        <div className="flex-1 bg-[#D8C1A3] border-2 border-[#5C3D24] rounded-2xl p-3 sm:p-4 flex flex-col gap-3 overflow-hidden relative">
+        <div className="flex-1 bg-[#D8C1A3] border-2 border-[#5C3D24] rounded-2xl p-4 flex flex-col gap-3 overflow-hidden relative">
           {/* NEWSPAPER MASTHEAD BANNER */}
           <div className="relative bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl px-5 py-3 shadow-md shrink-0">
             <div
@@ -149,7 +149,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               MADING RESMI BEM &amp; REKTORAT
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b-4 border-double border-[#3D2614] pb-2.5">
+            <div className="flex items-center justify-between gap-3 border-b-4 border-double border-[#3D2614] pb-2.5">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-[#3D2614] text-[#FAF6EE] border-2 border-[#8C6D53] flex items-center justify-center shrink-0 shadow-xs">
                   <Newspaper size={26} />
@@ -163,23 +163,17 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                       | VOL. II · NO. 22 · EDISI PIAGAM PRESTASI MAHASISWA V2.2
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
+                  <h2 className="text-2xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
                     WARTA &amp; PEMBARUAN KAMPUS
                   </h2>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 self-end sm:self-center">
-                <motion.div
-                  key={activeTab}
-                  initial={{ scale: 1.35, rotate: -12, opacity: 0 }}
-                  animate={{ scale: 1, rotate: -4, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                  className="hidden md:flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
-                >
+              <div className="flex items-center gap-3">
+                <div className="flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C] shrink-0">
                   <span className="text-xs font-black uppercase tracking-widest leading-none">TERBIT RESMI</span>
                   <span className="text-xs font-extrabold leading-tight">VERSI 2.2 AKTIF</span>
-                </motion.div>
+                </div>
 
                 <div className="flex items-center gap-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-1">
                   <button
@@ -217,7 +211,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2.5">
+            <div className="grid grid-cols-5 gap-2 pt-2.5">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (

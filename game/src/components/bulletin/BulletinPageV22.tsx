@@ -12,9 +12,9 @@ export const BulletinPageV22: React.FC = () => {
       animate={{ opacity: 1, x: 0, rotate: 0 }}
       exit={{ opacity: 0, x: -18, rotate: -0.4 }}
       transition={{ duration: 0.2 }}
-      className="h-full grid grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden pr-1 custom-scrollbar"
+      className="h-full grid grid-cols-12 gap-4 pr-1 overflow-hidden"
     >
-      <div className="col-span-12 lg:col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-md overflow-y-auto custom-scrollbar">
+      <div className="col-span-5 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4.5 flex flex-col justify-between gap-3 shadow-md overflow-hidden">
         <div className="space-y-2">
           <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
             <span className="px-2.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] border border-[#FCD34D] text-xs font-black uppercase tracking-wider flex items-center gap-1">
@@ -24,7 +24,7 @@ export const BulletinPageV22: React.FC = () => {
               Buku Prestasi Mahasiswa
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#3D2614] leading-tight">
+          <h3 className="text-xl font-black text-[#3D2614] leading-tight">
             158 Piagam Prestasi Mahasiswa Resmi Disahkan Rektorat!
           </h3>
           <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
@@ -32,37 +32,37 @@ export const BulletinPageV22: React.FC = () => {
           </p>
         </div>
 
-        <div className="space-y-2">
-          <div className="bg-[#FFFBEB] border-2 border-[#D4C3A3] rounded-xl p-2.5 space-y-0.5">
+        <div className="space-y-2.5">
+          <div className="bg-[#FFFBEB] border-2 border-[#D4C3A3] rounded-xl p-3 space-y-0.5">
             <span className="text-xs font-black uppercase tracking-wider text-[#B45309] flex items-center gap-1.5">
               <Sparkles size={13} /> 01 · 4 KASTA TIER PIAGAM
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+            <p className="text-xs font-semibold text-[#3D2614] leading-snug">
               Terbagi rapi atas <strong>Perunggu (31)</strong>, <strong>Perak (74)</strong>, <strong>Emas (38)</strong>, dan <strong>Paripurna (15)</strong> untuk 100% kepuasan pemain.
             </p>
           </div>
 
-          <div className="bg-[#EFF6FF] border-2 border-[#93C5FD] rounded-xl p-2.5 space-y-0.5">
+          <div className="bg-[#EFF6FF] border-2 border-[#93C5FD] rounded-xl p-3 space-y-0.5">
             <span className="text-xs font-black uppercase tracking-wider text-[#1D4ED8] flex items-center gap-1.5">
               <Zap size={13} /> 02 · NOTIFIKASI SEKETIKA (TOAST)
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+            <p className="text-xs font-semibold text-[#3D2614] leading-snug">
               Spanduk piagam melayang otomatis di layar saat aksi belajarmu memenuhi syarat tanpa memotong alur konsentrasi bermainmu.
             </p>
           </div>
 
-          <div className="bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-xl p-2.5 space-y-0.5">
+          <div className="bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-xl p-3 space-y-0.5">
             <span className="text-xs font-black uppercase tracking-wider text-[#166534] flex items-center gap-1.5">
               <CheckCircle2 size={13} /> 03 · REKONSILIASI MASA LALU OTOMATIS
             </span>
-            <p className="text-xs sm:text-sm font-semibold text-[#3D2614] leading-snug">
+            <p className="text-xs font-semibold text-[#3D2614] leading-snug">
               Seluruh lembar KHS semester lampau langsung dipindai otomatis begitu game dibuka untuk memberikan piagam yang sudah berhak kamu miliki!
             </p>
           </div>
         </div>
       </div>
 
-      <div className="col-span-12 lg:col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3 shadow-md overflow-hidden">
+      <div className="col-span-7 bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4.5 flex flex-col gap-3 shadow-md overflow-hidden">
         <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2 shrink-0">
           <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">
             <Trophy size={15} className="text-[#B45309]" />

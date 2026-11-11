@@ -36,9 +36,9 @@ export const BulletinPageCards: React.FC = () => {
       animate={{ opacity: 1, x: 0, rotate: 0 }}
       exit={{ opacity: 0, x: -18, rotate: -0.4 }}
       transition={{ duration: 0.2 }}
-      className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-md overflow-hidden"
+      className="h-full bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl p-4 flex flex-col gap-3.5 shadow-md overflow-hidden"
     >
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 border-b-2 border-[#D4C3A3] pb-3 shrink-0">
+      <div className="flex items-center justify-between gap-3 border-b-2 border-[#D4C3A3] pb-3 shrink-0">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-black uppercase tracking-wider text-[#7A583A] flex items-center gap-1 mr-1">
             <SlidersHorizontal size={14} /> Filter:
@@ -97,7 +97,7 @@ export const BulletinPageCards: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto pr-1.5 custom-scrollbar grid grid-cols-1 md:grid-cols-2 gap-3 content-start">
+        <div className="flex-1 overflow-y-auto pr-1.5 custom-scrollbar grid grid-cols-2 gap-3 content-start">
           {filteredPatchNotes.map((note) => {
             const badgeStyle =
               note.type === 'BUFF'

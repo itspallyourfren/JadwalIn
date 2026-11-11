@@ -738,7 +738,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="relative flex flex-col items-center max-h-[92vh] max-w-[92vw]"
+              className="relative flex flex-col items-center max-h-[960px] max-w-[96%]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Floating Close Button Top Right */}
@@ -774,7 +774,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     alt={fullCardViewId}
                     onClick={() => setFullCardViewId(null)}
                     title="Klik gambar untuk menutup"
-                    className="h-[780px] max-h-[84vh] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
+                    className="h-[780px] max-h-[840px] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
                   />
                 );
               })()}

@@ -603,7 +603,7 @@ export interface AchievementBulletinHighlight {
 export const ACHIEVEMENT_BULLETIN_HIGHLIGHTS: AchievementBulletinHighlight[] = [
   {
     tier: 'Perunggu',
-    count: 38,
+    count: 31,
     badgeBg: 'bg-[#FEF3C7]',
     badgeText: 'text-[#B45309]',
     badgeBorder: 'border-[#FCD34D]',
@@ -613,7 +613,7 @@ export const ACHIEVEMENT_BULLETIN_HIGHLIGHTS: AchievementBulletinHighlight[] = [
   },
   {
     tier: 'Perak',
-    count: 52,
+    count: 74,
     badgeBg: 'bg-[#F1F5F9]',
     badgeText: 'text-[#475569]',
     badgeBorder: 'border-[#CBD5E1]',
@@ -623,7 +623,7 @@ export const ACHIEVEMENT_BULLETIN_HIGHLIGHTS: AchievementBulletinHighlight[] = [
   },
   {
     tier: 'Emas',
-    count: 44,
+    count: 38,
     badgeBg: 'bg-[#FEF9C3]',
     badgeText: 'text-[#854D0E]',
     badgeBorder: 'border-[#FACC15]',
@@ -633,7 +633,7 @@ export const ACHIEVEMENT_BULLETIN_HIGHLIGHTS: AchievementBulletinHighlight[] = [
   },
   {
     tier: 'Paripurna',
-    count: 24,
+    count: 15,
     badgeBg: 'bg-[#F3E8FF]',
     badgeText: 'text-[#6B21A8]',
     badgeBorder: 'border-[#D8B4FE]',

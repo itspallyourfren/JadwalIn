@@ -119,7 +119,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       whileHover={{ scale: 1.02, y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleSelectCard(card.id)}
-                      className={`rounded-2xl p-3 flex flex-col justify-between cursor-pointer transition-all border-2 select-none relative overflow-hidden flat-sheen ${
+                      className={`rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer transition-all border-2 select-none relative overflow-hidden flat-sheen ${
                         isSelected
                           ? 'bg-[var(--color-paper-white)] border-[var(--color-accent-amber)] shadow-lg ring-2 ring-[var(--color-accent-amber)]/30'
                           : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 hover:border-[var(--color-coffee-roast)]'
@@ -129,14 +129,14 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         <div className="absolute top-0 inset-x-0 h-1.5 bg-[var(--color-accent-amber)]" />
                       )}
 
-                      <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2 border border-[var(--color-coffee-roast)]/20 bg-white flex items-center justify-center pointer-events-none">
+                      <div className="w-full flex items-center justify-center mb-1.5 pointer-events-none overflow-visible">
                         <FigmaCardView
                           card={card}
-                          width={210}
+                          width={192}
                         />
                       </div>
 
-                      <div className="text-center mt-1">
+                      <div className="text-center mt-0.5">
                         <span className={`inline-block text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border mb-0.5 ${getCardTierBadgeStyle(card.rarity)}`}>
                           {getCardTier(card.rarity)}
                         </span>
@@ -145,7 +145,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         </h4>
                       </div>
 
-                      <div className="mt-2 pt-2 border-t border-[var(--color-coffee-roast)]/15 flex items-center justify-center">
+                      <div className="mt-1.5 pt-1.5 border-t border-[var(--color-coffee-roast)]/15 flex items-center justify-center">
                         <span
                           className={`text-xs font-black uppercase tracking-wider py-1 px-3 rounded-lg w-full text-center transition-colors ${
                             isSelected

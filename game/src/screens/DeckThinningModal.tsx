@@ -222,14 +222,12 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                           </div>
                         )}
 
-                        {/* Gambar Fisik Kartu Tegak 3:4 */}
-                        <div className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-3 border border-[var(--color-coffee-roast)]/20 bg-white flex items-center justify-center">
-                          <div className="pointer-events-none flex items-center justify-center">
-                            <FigmaCardView
-                              card={card}
-                              width={236}
-                            />
-                          </div>
+                        {/* Gambar Fisik Kartu Tegak (Uncropped) */}
+                        <div className="w-full flex items-center justify-center mb-2.5 pointer-events-none overflow-visible">
+                          <FigmaCardView
+                            card={card}
+                            width={216}
+                          />
                         </div>
 
                         {/* Rarity & Biaya Energi */}
@@ -330,13 +328,11 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               <div className="grid grid-cols-12 gap-8 items-stretch">
                 {/* Kolom Kiri: Kartu Fisik Utuh Jauh Lebih Besar */}
                 <div className="col-span-5 flex flex-col items-center justify-center py-1">
-                  <div className="w-full max-w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[var(--color-coffee-roast)]/30 bg-white shadow-lg flex items-center justify-center">
-                    <div className="pointer-events-none flex items-center justify-center">
-                      <FigmaCardView
-                        card={selectedCard}
-                        width={336}
-                      />
-                    </div>
+                  <div className="w-full max-w-[340px] flex items-center justify-center pointer-events-none overflow-visible">
+                    <FigmaCardView
+                      card={selectedCard}
+                      width={320}
+                    />
                   </div>
                   <div className="mt-3.5 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 py-1.5 px-4 rounded-xl">
                     <Clock size={15} className="text-[var(--color-leather-cedar)]" />

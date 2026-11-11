@@ -332,3 +332,11 @@ flowchart TD
 
 
 
+
+
+---
+
+## [Fase 29–32: Paket QoL & Fitur v2.3 — DRAFT]
+
+Urutan: 29 (Proyeksi Nilai) → 30 (Memo Anna) → 31 (Gaya Main) → 32 (Koleksi Meja). Detail, risiko, dan keputusan terbuka: docs/SPEC_QOL_V23.md.
+Setiap slice = 1 commit atomik di branch prototype; logika baru wajib di file terpisah (GameplayScreen 866 baris, jangan ditambah lebih dari ±10 baris).

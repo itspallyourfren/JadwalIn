@@ -247,12 +247,13 @@
 - [ ] 27.4 UI Modal Pilihan, Animasi Transisi Deck, & Indikator Bar Pemahaman (`EndOfSemesterChoiceModal.tsx`, `PinnedTasksDocket.tsx`, `TaskSidebarItem.tsx`, `AcademicSidebar.tsx`, `GameplayTopBar.tsx`, `GameplayScreen.tsx`): Buat modal pilihan End vs Continue + animasi pergantian deck 20 kartu, tampilkan bar tunggal Pemahaman (`X / 120`) pada tugas matkul di meja/laci, ubah watermark/TopBar ke `"AKHIR SEMESTER"`, matikan modal Draft/Thinning, dan sediakan latar meja khusus Akhir Semester.
 - [ ] 27.5 Pengujian Otomatis Vitest & Verifikasi DoD (`endOfSemester.test.ts`, `npm test`, `npm run build`): Uji seluruh skenario End vs Continue, netralisasi 12 karakter, pemotongan -25% pemahaman kartu vs 100% kuliah, kartu *Life Quality* Exhaust, dan pastikan build bersih 0 error.
 
-## [Fase 28: Efek Visual Personal Kartu Eksklusif In-Game (`docs/SPEC_EFEK_AURA_KARTU_EKSKLUSIF.md`) — DITUNDA / ON-HOLD (PLANNING SAVED)]
+## [Fase 28: Efek Visual Personal Kartu Eksklusif In-Game (`docs/SPEC_EFEK_AURA_KARTU_EKSKLUSIF.md`)]
 
-- [ ] 28.1 Keyframe CSS GPU-Composited Hardware-Accelerated (`src/index.css`): Definisikan animasi `@keyframes` api & aura menggunakan `transform: translate3d` dan `opacity` (tanpa CPU tick loop).
-- [ ] 28.2 Komponen Aura Ringan `CardAuraEffect.tsx` (`src/components/CardAuraEffect.tsx`): Buat komponen partikel aura deterministik ultra-ringan (`pointer-events-none`, intensitas naik saat `isHovered`/`isPlayed`, return null jika bukan kartu eksklusif).
-- [ ] 28.3 Integrasi In-Game Hand Terisolasi (`src/components/AnimeCardView.tsx`): Pasang `CardAuraEffect` di `AnimeCardView` agar HANYA aktif pada kartu di tangan pemain (`CardFan`) dan tetap 100% mati di album katalog, deck viewer, arsip, dan modal lain.
-- [ ] 28.4 Unit Test & Verifikasi Performa (`src/components/CardAuraEffect.test.tsx`, `npm test`, `npm run build`): Validasi isolasi kartu non-eksklusif, render aura, dukungan `prefers-reduced-motion`, dan zero performance drop (tetap stabil 60 FPS).
+- [x] 28.1 Keyframe CSS GPU-Composited Hardware-Accelerated (`src/index.css`): Definisikan animasi `@keyframes emberRadialDrift`, `demonBacklightPulse`, `leafFloatDrift`, `emeraldBacklightPulse`, `cyanSheenSweep`, `twinkleCyanStar`, `goldSheenSweep`, `twinkleGoldStar`, `goldBacklightPulse` menggunakan `transform: translate3d` dan `opacity` (tanpa CPU tick loop).
+- [x] 28.2 Komponen Visual Eksklusif Multi-Layer `CardAuraEffect.tsx` (`src/components/CardAuraEffect.tsx`): Buat komponen dual-layer (`back` & `front`) deterministik ultra-ringan: Rendra (20 debu bara abu melayang dari belakang secara seimbang), Bhumi (daun berlapis depan & belakang paralaks 3D), Mahika (layer depan berkilau kristal biru-putih `✦`), Fabian (layer depan beneran emas `★` metallic luster).
+- [x] 28.3 Integrasi In-Game Hand Terisolasi (`src/components/AnimeCardView.tsx`): Pasang `CardAuraEffect` (`layer="back"` dan `layer="front"`) di `AnimeCardView` agar HANYA aktif pada kartu di tangan pemain (`CardFan`) dan tetap 100% mati di album katalog, deck viewer, arsip, dan modal lain.
+- [x] 28.4 Unit Test & Verifikasi Performa (`src/components/CardAuraEffect.test.tsx`, `npm test`, `npm run build`): Validasi isolasi kartu non-eksklusif (return null), verifikasi dual-layer untuk 4 kartu eksklusif, dukungan `prefers-reduced-motion`, 58 test files lulus 100% (813 tests), dan zero performance drop (tetap stabil 60 FPS).
+
 
 
 

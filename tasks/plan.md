@@ -300,7 +300,7 @@ flowchart TD
 
 ---
 
-## [Spesifikasi Fitur Baru: Efek Visual Personal Kartu Eksklusif In-Game (SPEC_EFEK_AURA_KARTU_EKSKLUSIF) — DITUNDA / ON-HOLD (PLANNING SAVED)]
+## [Spesifikasi Fitur Baru: Efek Visual Personal Kartu Eksklusif In-Game (SPEC_EFEK_AURA_KARTU_EKSKLUSIF) — SELESAI / IMPLEMENTED]
 
 **Tujuan:** Menghadirkan efek aura dan partikel visual personal untuk kartu eksklusif karakter (khususnya Rendra `TEK_38` dengan api hitam-merah membara dan partikel bara api melayang) secara khusus di in-game (`CardFan`), dengan garansi zero-performance penalty (pure CSS GPU hardware compositing, tanpa WebGL/Canvas loop, tanpa React re-renders).
 

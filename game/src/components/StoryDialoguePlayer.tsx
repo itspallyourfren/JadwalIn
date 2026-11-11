@@ -523,7 +523,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             </div>
 
             {currentLine?.Ekspresi_Sprite && currentLine.Ekspresi_Sprite !== 'Biasa' && (
-              <span className="px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#5C3D28] text-[10px] font-black uppercase tracking-wider border border-[#CBB59D]">
+              <span className="px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#5C3D28] text-xs font-black uppercase tracking-wider border border-[#CBB59D]">
                 {currentLine.Ekspresi_Sprite}
               </span>
             )}
@@ -539,7 +539,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
           {/* Footer Bar Dialog: Bersih, hanya petunjuk lanjut */}
           <div className="flex items-center justify-end pt-2 mt-1 text-xs">
-            <span className="text-[11px] font-black text-[#8C6D53] animate-bounce">
+            <span className="text-xs font-black text-[#8C6D53] animate-bounce">
               Klik / Spasi untuk Lanjut ▼
             </span>
           </div>
@@ -688,7 +688,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                     />
                     <div className="flex flex-col">
                       <span className="text-xs font-black text-[#3D2614]">Lewati Otomatis Cerita ke Depan</span>
-                      <span className="text-[10px] text-[#7A583A]">Langsung masuk babak bermain tanpa membuka jendela cerita.</span>
+                      <span className="text-xs text-[#7A583A]">Langsung masuk babak bermain tanpa membuka jendela cerita.</span>
                     </div>
                   </label>
                 </div>
@@ -744,11 +744,11 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                     className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex flex-col gap-1"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded-md bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wide">
                         {line.Nama_Pembicara}
                       </span>
                       {line.Ekspresi_Sprite && line.Ekspresi_Sprite !== 'Biasa' && (
-                        <span className="text-[10px] font-bold text-[#7A583A] uppercase tracking-wider">
+                        <span className="text-xs font-bold text-[#7A583A] uppercase tracking-wider">
                           ({line.Ekspresi_Sprite})
                         </span>
                       )}

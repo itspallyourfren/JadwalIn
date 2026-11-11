@@ -98,10 +98,10 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1.5">
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
                       Aksi #{allRests.findIndex((r) => r.id === item.id) + 1}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${getRarityBadgeStyle(item.rarity)}`}>
+                    <span className={`text-xs font-black px-2 py-0.5 rounded-full border ${getRarityBadgeStyle(item.rarity)}`}>
                       {item.rarity}
                     </span>
                   </div>
@@ -110,20 +110,20 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
                     {item.name}
                   </h4>
 
-                  <p className="text-[11px] text-[#6F5643] italic line-clamp-1 mb-2">
+                  <p className="text-xs text-[#6F5643] italic line-clamp-1 mb-2">
                     "{item.description}"
                   </p>
                 </div>
 
                 <div>
                   {synergy && (
-                    <div className={`text-[10px] font-black px-2 py-0.5 rounded-md border mb-2 truncate ${synergy.tone}`}>
+                    <div className={`text-xs font-black px-2 py-0.5 rounded-md border mb-2 truncate ${synergy.tone}`}>
                       {synergy.label}
                     </div>
                   )}
 
                   {/* Stat Impact Badges */}
-                  <div className="grid grid-cols-3 gap-1 pt-2 border-t border-[#D4C3A3]/60 text-[11px] font-black">
+                  <div className="grid grid-cols-3 gap-1 pt-2 border-t border-[#D4C3A3]/60 text-xs font-black">
                     <span className={`flex items-center gap-1 ${item.energy >= 0 ? 'text-[#1D4ED8]' : 'text-[#B91C1C]'}`}>
                       <Zap size={11} /> {item.energy > 0 ? `+${item.energy}` : item.energy}
                     </span>
@@ -150,7 +150,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
               <span className="p-1.5 rounded-lg bg-[#3D2614] text-[#FAF6EE]">
                 <Coffee size={16} />
               </span>
-              <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider">
+              <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
                 AKSI ISTIRAHAT SEJENAK
               </span>
             </div>
@@ -173,7 +173,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
 
           {/* Stat Impact Grid */}
           <div>
-            <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider block mb-2">
+            <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-2">
               Dampak Terhadap Vitalitas
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs font-black">
@@ -232,7 +232,7 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
           {getTimeSynergyBadge(activeRest.id) && (
             <div className="p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3] flex items-start gap-2">
               <AlertCircle size={15} className="text-[#B45309] shrink-0 mt-0.5" />
-              <p className="text-[11px] text-[#6F5643] font-medium leading-normal">
+              <p className="text-xs text-[#6F5643] font-medium leading-normal">
                 {activeRest.id === 'IST_01' && 'Paling efektif diambil saat babak Siang untuk memulihkan total +9 Energi dan mengurangi -5 Stres.'}
                 {activeRest.id === 'IST_02' && 'Paling efektif diambil pada babak Malam untuk pemulihan 1.5x lipat (+15 Energi, -9 Stres) dan mencegah penalti begadang.'}
                 {activeRest.id === 'IST_03' && 'Hati-hati: Tidur kebablasan memberikan energi tinggi tapi memicu panik (+5 Stres) dan membuatmu terlambat 1 babak.'}

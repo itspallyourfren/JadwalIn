@@ -144,7 +144,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                    <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
                       STUDIO ASISTENSI DOSEN
                     </span>
                     <span className="text-xs text-[#7A583A] font-bold">
@@ -154,7 +154,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                   <h2 className="text-lg sm:text-xl font-black text-[#3D2614] tracking-wide mt-0.5">
                     {targetTask.name}
                   </h2>
-                  <span className="text-[11px] font-bold text-[#7A583A]">
+                  <span className="text-xs font-bold text-[#7A583A]">
                     {targetTask.course} · Syarat Progres Minimal: {NINDYA_ASSISTANCE_PROGRESS_THRESHOLD}%
                   </span>
                 </div>
@@ -194,7 +194,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     />
                   </div>
                   {!isEligible && !targetTask.isAccApproved && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-rose-700 pt-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700 pt-1">
                       <AlertTriangle size={14} className="shrink-0" />
                       <span>
                         Dosen menolak melihat gambar yang belum tuntas 70%. Kerjakan kartu teknik belajar terlebih dahulu!
@@ -202,7 +202,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     </div>
                   )}
                   {targetTask.isAccApproved && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 pt-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 pt-1">
                       <CheckCircle2 size={14} className="shrink-0" />
                       <span>
                         Tugas ini sudah resmi mendapat stempel ACC Dosen! Kamu bisa melanjutkannya hingga 100%.
@@ -225,13 +225,13 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
-                      <span className="text-[10px] font-bold text-[#7A583A] block">
+                      <span className="text-xs font-bold text-[#7A583A] block">
                         Peluang Dasar (Base Line)
                       </span>
                       <span className="text-sm font-black text-[#3D2614]">40% Pasti</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
-                      <span className="text-[10px] font-bold text-[#7A583A] block">
+                      <span className="text-xs font-bold text-[#7A583A] block">
                         Bonus Pemahaman Matkul
                       </span>
                       <span className="text-sm font-black text-emerald-700">
@@ -240,7 +240,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-[#7A583A] font-semibold italic">
+                  <div className="text-xs text-[#7A583A] font-semibold italic">
                     Catatan: Peluang ACC meningkat seiring tingginya Poin Pemahaman (maksimal 95%). Semakin tinggi pemahaman mata kuliah, semakin minim risiko coret merah!
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                       <CheckCircle2 size={14} />
                       Jika ACC Dosen:
                     </span>
-                    <span className="text-[11px] text-emerald-900 font-semibold leading-relaxed">
+                    <span className="text-xs text-emerald-900 font-semibold leading-relaxed">
                       Desain disetujui! Tugas dinyatakan lolos dan diizinkan dilanjutkan hingga tuntas 100%.
                     </span>
                   </div>
@@ -261,7 +261,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                       <XCircle size={14} />
                       Jika Coret Merah:
                     </span>
-                    <span className="text-[11px] text-rose-900 font-semibold leading-relaxed">
+                    <span className="text-xs text-rose-900 font-semibold leading-relaxed">
                       Revisi mayor! Progres dipotong <strong>-20%</strong> dan Nindya mendapat penalti <strong>+2 Stres</strong>.
                     </span>
                   </div>
@@ -356,11 +356,11 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
 
                     <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
                       <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 text-center">
-                        <span className="text-[10px] font-bold text-rose-700 block">Dampak Progres</span>
+                        <span className="text-xs font-bold text-rose-700 block">Dampak Progres</span>
                         <span className="text-base font-black text-rose-800">-20% Progres</span>
                       </div>
                       <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 text-center">
-                        <span className="text-[10px] font-bold text-rose-700 block">Dampak Vitalitas</span>
+                        <span className="text-xs font-bold text-rose-700 block">Dampak Vitalitas</span>
                         <span className="text-base font-black text-rose-800">+2 Stres</span>
                       </div>
                     </div>

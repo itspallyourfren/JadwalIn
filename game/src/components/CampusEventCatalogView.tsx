@@ -81,7 +81,7 @@ export const CampusEventCatalogView: React.FC = () => {
         <div className="relative z-10 space-y-2.5">
           {/* Option Title */}
           <div className="border-b border-[#D4C3A3]/40 pb-2">
-            <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+            <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
               PILIHAN {optionLetter}
             </span>
             <h4 className="font-black text-sm text-[#3D2614] leading-snug mt-0.5">
@@ -104,10 +104,10 @@ export const CampusEventCatalogView: React.FC = () => {
 
           {/* Stat Matrix Grid */}
           <div>
-            <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
               Dampak Terhadap Karakter & Tugas:
             </span>
-            <div className="grid grid-cols-2 gap-1.5 text-[11px] font-black">
+            <div className="grid grid-cols-2 gap-1.5 text-xs font-black">
               <span
                 className={`flex items-center gap-1 p-1.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] ${
                   choice.energy >= 0 ? 'text-[#1D4ED8]' : 'text-[#B91C1C]'
@@ -142,7 +142,7 @@ export const CampusEventCatalogView: React.FC = () => {
             </div>
 
             {/* Progres Tugas */}
-            <div className="mt-1.5 flex items-center justify-between text-[11px] font-black p-1.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
+            <div className="mt-1.5 flex items-center justify-between text-xs font-black p-1.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
               <span className="text-[#6F5643] flex items-center gap-1">
                 <TrendingUp size={11} className="text-[#A21CAF]" /> Progres Tugas
               </span>
@@ -153,7 +153,7 @@ export const CampusEventCatalogView: React.FC = () => {
 
             {/* Target Scope */}
             {choice.targetScope && choice.targetScope !== 'Tidak Ada' && (
-              <div className="mt-1.5 flex items-center gap-1 text-[10px] text-[#5C3D28] font-bold p-1 rounded-md bg-[#EADBCE]/50 border border-[#D4C3A3]">
+              <div className="mt-1.5 flex items-center gap-1 text-xs text-[#5C3D28] font-bold p-1 rounded-md bg-[#EADBCE]/50 border border-[#D4C3A3]">
                 <Target size={11} className="text-[#8C6D53] shrink-0" />
                 <span className="truncate">Sasaran: {choice.targetScope}</span>
               </div>
@@ -165,8 +165,8 @@ export const CampusEventCatalogView: React.FC = () => {
             const cond = parseSpecialStatus(choice.specialStatus, 1);
             const condDisplay = cond ? EVENT_CONDITION_DISPLAY[cond.key] : undefined;
             return (
-              <div className="p-2.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl text-[11px] leading-relaxed">
-                <div className="flex items-center justify-between gap-1 text-[#5C3D28] font-black uppercase text-[10px] mb-1">
+              <div className="p-2.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl text-xs leading-relaxed">
+                <div className="flex items-center justify-between gap-1 text-[#5C3D28] font-black uppercase text-xs mb-1">
                   <span className="flex items-center gap-1">
                     <Sparkles size={12} className="text-[#B45309]" />
                     <span>Efek Kondisi & Status: {condDisplay?.title ?? cond?.name ?? ''}</span>
@@ -212,7 +212,7 @@ export const CampusEventCatalogView: React.FC = () => {
                 key={waktu}
                 type="button"
                 onClick={() => setWaktuFilter(waktu)}
-                className={`flat-sheen px-2.5 py-0.5 rounded-lg text-[11px] font-black tracking-wide transition-colors cursor-pointer whitespace-nowrap border ${
+                className={`flat-sheen px-2.5 py-0.5 rounded-lg text-xs font-black tracking-wide transition-colors cursor-pointer whitespace-nowrap border ${
                   waktuFilter === waktu
                     ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
                     : 'bg-[#FAF6EE] text-[#6F5643] border-[#D4C3A3] hover:border-[#8C6D53]'
@@ -246,11 +246,11 @@ export const CampusEventCatalogView: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
                       Dilema #{eventIndex}
                     </span>
-                    <span className="text-[10px] font-bold text-[#8C6D53] flex items-center gap-0.5">
-                      <Clock size={10} /> {item.waktuPemicu}
+                    <span className="text-xs font-bold text-[#8C6D53] flex items-center gap-0.5">
+                      <Clock size={12} /> {item.waktuPemicu}
                     </span>
                   </div>
 
@@ -271,7 +271,7 @@ export const CampusEventCatalogView: React.FC = () => {
           <div className="border-b-2 border-[#EADBCE] pb-3 flex items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#8C6D53]/20 text-[#5C3D28] uppercase tracking-wider">
+                <span className="text-xs font-black px-2 py-0.5 rounded bg-[#8C6D53]/20 text-[#5C3D28] uppercase tracking-wider">
                   DILEMA KAMPUS
                 </span>
                 <span className="text-xs text-[#8C6D53]">·</span>
@@ -293,7 +293,7 @@ export const CampusEventCatalogView: React.FC = () => {
 
           {/* Narasi Cerita Situasi Kampus */}
           <div className="p-3.5 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3]">
-            <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
               Catatan Situasi Lapangan:
             </span>
             <p className="text-xs text-[#3D2614] font-medium italic leading-relaxed">
@@ -307,7 +307,7 @@ export const CampusEventCatalogView: React.FC = () => {
               <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
                 Perbandingan Konsekuensi Pilihan Keputusan
               </span>
-              <span className="text-[11px] text-[#6F5643] font-semibold italic">
+              <span className="text-xs text-[#6F5643] font-semibold italic">
                 Pilih dengan bijak sesuai kondisi vitalitasmu
               </span>
             </div>

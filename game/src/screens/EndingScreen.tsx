@@ -226,7 +226,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-[#8C6D53] font-black block uppercase tracking-wider">
+                      <span className="text-xs text-[#8C6D53] font-black block uppercase tracking-wider">
                         BEBAN SKS
                       </span>
                       <span className="text-sm font-black text-[#5C3D28]">
@@ -244,7 +244,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     {/* Header: Ending Title & Tier Rank Stamp */}
                     <div className="flex items-start justify-between gap-4 border-b-2 border-[#EADBCE] pb-4">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider">
+                        <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
                           PREDIKAT CAPAIAN AKADEMIK
                         </span>
                         <h2 className="text-2xl font-black text-[#3D2614] tracking-tight leading-tight">
@@ -261,7 +261,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                         <span className="text-3xl font-black text-[#FAF6EE] leading-none">
                           {ending.tierRank}
                         </span>
-                        <span className="text-[9px] font-black tracking-widest uppercase text-[#D4C3A3] mt-0.5">
+                        <span className="text-xs font-black tracking-widest uppercase text-[#D4C3A3] mt-0.5">
                           PREDIKAT
                         </span>
                       </motion.div>
@@ -293,7 +293,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     {/* Sneak Peek Metrics */}
                     <div className="grid grid-cols-2 gap-3 pt-1">
                       <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-[11px] font-black text-[#6F5643] uppercase tracking-wider">
+                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
                           INDEKS PRESTASI (IPK)
                         </span>
                         <span className="text-xl font-black text-[#2D6A4F]">
@@ -302,7 +302,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                         </span>
                       </div>
                       <div className="p-3 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-[11px] font-black text-[#6F5643] uppercase tracking-wider">
+                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
                           SKOR AKADEMIK
                         </span>
                         <span className="text-xl font-black text-[#B45309]">
@@ -388,13 +388,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider">
+                    <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
                       {!isTrainingRun || activeTab === 'TRANSCRIPT'
                         ? 'RAPOR AKADEMIK · KHS'
                         : 'EVALUASI DIRI · REFLEKSI'}
                     </span>
                     <span className="text-[#C5B294]">|</span>
-                    <span className="text-[10px] font-black text-[#5C3D28]">
+                    <span className="text-xs font-black text-[#5C3D28]">
                       {ending.title}
                     </span>
                   </div>
@@ -448,7 +448,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               {/* Quick Summary Chips: High-Contrast IPK & Rank */}
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
                 <div className="text-right">
-                  <span className="text-[#6F5643] text-[10px] font-black tracking-wider block uppercase">
+                  <span className="text-[#6F5643] text-xs font-black tracking-wider block uppercase">
                     IPK AKHIR
                   </span>
                   <span className="text-2xl font-black text-[#2D6A4F] leading-none">

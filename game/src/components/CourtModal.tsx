@@ -129,10 +129,10 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black tracking-widest text-[#B45309] uppercase">
+                <span className="text-xs font-black tracking-widest text-[#B45309] uppercase">
                   SIDANG PERADILAN MALAM · THE COURT
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#2E2018] border border-[#8C6D53] text-[#FAF6EE]">
+                <span className="text-xs font-black px-2 py-0.5 rounded bg-[#2E2018] border border-[#8C6D53] text-[#FAF6EE]">
                   CYCLE {run.cycle} · MALAM
                 </span>
               </div>
@@ -164,7 +164,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
                 <h3 className="text-base font-black text-[#F59E0B] tracking-wide">
                   VARIAN AKTIF: {variantInfo.label}
                 </h3>
-                <span className="text-[11px] font-black px-2 py-0.5 rounded bg-[#1C130E] border border-[#B45309] text-[#FAF6EE]">
+                <span className="text-xs font-black px-2 py-0.5 rounded bg-[#1C130E] border border-[#B45309] text-[#FAF6EE]">
                   {variantInfo.multiplierText}
                 </span>
               </div>
@@ -172,7 +172,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
             </div>
           </div>
 
-          <div className="text-right text-[11px] text-[#A89078] font-bold">
+          <div className="text-right text-xs text-[#A89078] font-bold">
             <div>Dilarang Istirahat · Biaya 0⚡ (Gratis)</div>
             <div className="text-[#F59E0B] font-black">Wajib Memilih Tepat 1 Kartu</div>
           </div>
@@ -198,7 +198,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
                 }`}
               >
                 {/* Top Badge: Card Number */}
-                <div className="flex items-center justify-between text-[10px] font-black tracking-wider uppercase">
+                <div className="flex items-center justify-between text-xs font-black tracking-wider uppercase">
                   <span className="px-1.5 py-0.5 rounded bg-[#1C130E] border border-[#8C6D53] text-[#FAF6EE]">
                     BERKAS #{idx + 1}
                   </span>
@@ -235,7 +235,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
                           : 'DEVIL KOSONG'
                         : 'THE DEVIL HIMSELF'}
                     </span>
-                    <span className="text-[10px] text-[#A89078] font-bold block">
+                    <span className="text-xs text-[#A89078] font-bold block">
                       {isRevealed && isSelected
                         ? `Pengali ${card.multiplier}× Lipat`
                         : 'Identitas Terselubung'}
@@ -244,7 +244,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
                 </div>
 
                 {/* Bottom Mystery Stat Tickers */}
-                <div className="border-t border-[#8C6D53]/40 pt-2 flex items-center justify-between text-[10px] font-black text-[#D4C3A3]">
+                <div className="border-t border-[#8C6D53]/40 pt-2 flex items-center justify-between text-xs font-black text-[#D4C3A3]">
                   <span>VITALITAS: ???</span>
                   <span className="text-[#F59E0B]">{isSelected ? '✓ TERPILIH' : 'PILIH'}</span>
                 </div>

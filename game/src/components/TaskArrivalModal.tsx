@@ -71,7 +71,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
             {/* Stacked 2-Line Badge: Skala Tugas (Atas) & Beban Pikiran (Bawah) */}
             <div className="flex flex-col items-end gap-1 shrink-0">
               <TaskScaleBadge scale={task.scale} />
-              <span className="flex items-center gap-1 text-[11px] font-bold text-[#6B21A8] bg-[#F3E8FF] border border-[#D8B4FE] px-2 py-0.5 rounded shadow-2xs">
+              <span className="flex items-center gap-1 text-xs font-bold text-[#6B21A8] bg-[#F3E8FF] border border-[#D8B4FE] px-2.5 py-0.5 rounded shadow-2xs">
                 <Brain size={13} className="text-[#6B21A8]" />
                 <span>+{burden} Beban Pikiran</span>
               </span>
@@ -101,7 +101,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <span className="text-2xl font-black text-[#C026D3]">
                 {task.targetProgress} <span className="text-sm font-bold text-[#C026D3]">pt</span>
               </span>
-              <span className="text-[11px] text-[#5C3D24] font-bold">Progres pengerjaan</span>
+              <span className="text-xs text-[#5C3D24] font-bold">Progres pengerjaan</span>
             </div>
 
             {/* Syarat Paham (🟠 Oranye Salmón: #FF976A) */}
@@ -112,7 +112,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <span className="text-2xl font-black text-[#C2410C]">
                 {task.targetUnderstanding} <span className="text-sm font-bold text-[#C2410C]">pt</span>
               </span>
-              <span className="text-[11px] text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
+              <span className="text-xs text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
             </div>
 
             {/* Batas Waktu dengan Hari & Babak */}
@@ -123,7 +123,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               <span className="text-lg font-black text-[#B45309] leading-tight">
                 {deadlineInfo.label}
               </span>
-              <span className="text-[11px] text-[#5C3D24] font-bold">
+              <span className="text-xs text-[#5C3D24] font-bold">
                 Tenggat: Sisa {deadlineInfo.effectiveRemainingBabak} Babak
               </span>
             </div>
@@ -141,7 +141,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                   <Pin size={17} className="shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">TARUH DI MEJA BELAJAR</span>
-                    <span className="text-[11px] text-white/90 font-bold">Langsung siap dikerjakan</span>
+                    <span className="text-xs text-white/90 font-bold">Langsung siap dikerjakan</span>
                   </div>
                 </button>
 
@@ -153,7 +153,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                   <FolderOpen size={17} className="text-[#4A3325] shrink-0" />
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-black tracking-wider uppercase">SIMPAN DI LACI TUGAS</span>
-                    <span className="text-[11px] text-[#5C3D24] font-bold">Pasang nanti via [TAB]</span>
+                    <span className="text-xs text-[#5C3D24] font-bold">Pasang nanti via [TAB]</span>
                   </div>
                 </button>
               </div>
@@ -167,12 +167,12 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                     <FolderOpen size={20} className="shrink-0" />
                     <div className="flex flex-col text-left">
                       <span className="text-xs font-black tracking-wider uppercase">SIMPAN KE LACI TUGAS [TAB]</span>
-                      <span className="text-[11px] text-white/90 font-bold">
+                      <span className="text-xs text-white/90 font-bold">
                         Slot meja belajar penuh (3/3). Tugas disimpan aman di laci.
                       </span>
                     </div>
                   </div>
-                  <span className="text-[11px] font-black bg-white/20 px-2.5 py-1 rounded">TERIMA ↗</span>
+                  <span className="text-xs font-black bg-white/20 px-2.5 py-1 rounded">TERIMA ↗</span>
                 </button>
               </div>
             )}

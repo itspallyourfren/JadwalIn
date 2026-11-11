@@ -13,6 +13,8 @@ import { TaskScaleBadge } from './TaskScaleBadge';
 export interface PinnedTasksDocketProps {
   run: ActiveRunState;
   isTutorialMode?: boolean;
+  previewUnderstandingDelta?: number;
+  previewProgressDelta?: number;
   onSelectTaskId: (taskId: TaskId) => void;
   onOpenSidebar: () => void;
   onTurnInClick?: (task: TaskRunState) => void;
@@ -21,6 +23,8 @@ export interface PinnedTasksDocketProps {
 export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   run,
   isTutorialMode = false,
+  previewUnderstandingDelta,
+  previewProgressDelta,
   onSelectTaskId,
   onOpenSidebar,
   onTurnInClick,
@@ -450,69 +454,125 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Dual Objectives: Pemahaman Matkul & Progres Tugas */}
               <div className="space-y-1.5">
                 {/* 1. Pemahaman Matkul */}
-                <div className="space-y-0.5">
-                  <div className="flex justify-between items-center text-xs font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)] truncate max-w-[200px] flex items-center gap-1">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
-                        }`}
-                      />
-                      <span>Paham {task.course}</span>
-                    </span>
-                    <span
-                      className={
-                        isUnderstandingMet
-                          ? 'text-emerald-700 font-black flex items-center gap-0.5'
-                          : 'text-[#C2410C] font-black'
-                      }
-                    >
-                      {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%)
-                      {isUnderstandingMet && <CheckCircle2 size={12} className="text-emerald-600 inline" />}
-                    </span>
-                  </div>
-                  <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all rounded-full ${
-                        isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
-                      }`}
-                      style={{ width: `${understandingPercent}%` }}
-                    />
-                  </div>
-                </div>
+                {(() => {
+                  const hasUndDelta = isSelected && !isAiSlot && previewUnderstandingDelta !== undefined && previewUnderstandingDelta > 0;
+                  const projectedUnd = hasUndDelta ? Math.min(120, currentUnderstanding + previewUnderstandingDelta) : currentUnderstanding;
+                  const projectedUndPercent = Math.min(100, Math.round((projectedUnd / reqUnderstanding) * 100));
+
+                  return (
+                    <div className="space-y-0.5">
+                      <div className="flex justify-between items-center text-xs font-bold leading-none">
+                        <span className="text-[var(--color-ink-muted)] truncate max-w-[200px] flex items-center gap-1">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
+                            }`}
+                          />
+                          <span>Paham {task.course}</span>
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <span
+                            className={
+                              isUnderstandingMet
+                                ? 'text-emerald-700 font-black flex items-center gap-0.5'
+                                : 'text-[#C2410C] font-black'
+                            }
+                          >
+                            {currentUnderstanding}/{task.targetUnderstanding} pt ({understandingPercent}%)
+                            {isUnderstandingMet && <CheckCircle2 size={12} className="text-emerald-600 inline" />}
+                          </span>
+                          {hasUndDelta && (
+                            <motion.span
+                              animate={{ opacity: [0.6, 1, 0.6] }}
+                              transition={{ repeat: Infinity, duration: 1.2 }}
+                              className="text-[10px] font-black px-1.5 py-0.2 rounded border bg-emerald-100 text-emerald-800 border-emerald-300 shadow-2xs leading-none"
+                            >
+                              +{previewUnderstandingDelta} pt
+                            </motion.span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden relative">
+                        <div
+                          className={`h-full transition-all rounded-full ${
+                            isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
+                          }`}
+                          style={{ width: `${understandingPercent}%` }}
+                        />
+                        {hasUndDelta && projectedUndPercent > understandingPercent && (
+                          <div
+                            className="absolute top-0 bottom-0 bg-emerald-500/50 border border-emerald-400 animate-pulse rounded-full"
+                            style={{
+                              left: `${understandingPercent}%`,
+                              width: `${projectedUndPercent - understandingPercent}%`,
+                            }}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* 2. Progres Tugas */}
-                <div className="space-y-0.5">
-                  <div className="flex justify-between items-center text-xs font-bold leading-none">
-                    <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
-                        }`}
-                      />
-                      <span>Progres Pengerjaan</span>
-                    </span>
-                    <span
-                      className={
-                        progressPercent >= 100
-                          ? 'text-emerald-700 font-black'
-                          : isNindyaLockedAt70 || isAiCappedAt75
-                          ? 'text-amber-800 font-black'
-                          : 'text-[#C026D3] font-black'
-                      }
-                    >
-                      {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {progressPercent >= 100 && '✓'}
-                    </span>
-                  </div>
-                  <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all rounded-full ${
-                        progressPercent >= 100 ? 'bg-emerald-600' : isNindyaLockedAt70 || isAiCappedAt75 ? 'bg-amber-500' : 'bg-[#FF73FE]'
-                      }`}
-                      style={{ width: `${Math.min(100, progressPercent)}%` }}
-                    />
-                  </div>
-                </div>
+                {(() => {
+                  const hasProgDelta = isSelected && !isAiSlot && previewProgressDelta !== undefined && previewProgressDelta > 0;
+                  const projectedProg = hasProgDelta ? Math.min(task.targetProgress, task.progress + previewProgressDelta) : task.progress;
+                  const projectedProgPercent = Math.min(100, Math.round((projectedProg / task.targetProgress) * 100));
+
+                  return (
+                    <div className="space-y-0.5">
+                      <div className="flex justify-between items-center text-xs font-bold leading-none">
+                        <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
+                            }`}
+                          />
+                          <span>Progres Pengerjaan</span>
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <span
+                            className={
+                              progressPercent >= 100
+                                ? 'text-emerald-700 font-black'
+                                : isNindyaLockedAt70 || isAiCappedAt75
+                                ? 'text-amber-800 font-black'
+                                : 'text-[#C026D3] font-black'
+                            }
+                          >
+                            {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {progressPercent >= 100 && '✓'}
+                          </span>
+                          {hasProgDelta && (
+                            <motion.span
+                              animate={{ opacity: [0.6, 1, 0.6] }}
+                              transition={{ repeat: Infinity, duration: 1.2 }}
+                              className="text-[10px] font-black px-1.5 py-0.2 rounded border bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300 shadow-2xs leading-none"
+                            >
+                              +{previewProgressDelta} pt
+                            </motion.span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden relative">
+                        <div
+                          className={`h-full transition-all rounded-full ${
+                            progressPercent >= 100 ? 'bg-emerald-600' : isNindyaLockedAt70 || isAiCappedAt75 ? 'bg-amber-500' : 'bg-[#FF73FE]'
+                          }`}
+                          style={{ width: `${Math.min(100, progressPercent)}%` }}
+                        />
+                        {hasProgDelta && projectedProgPercent > progressPercent && (
+                          <div
+                            className="absolute top-0 bottom-0 bg-fuchsia-500/50 border border-fuchsia-400 animate-pulse rounded-full"
+                            style={{
+                              left: `${Math.min(100, progressPercent)}%`,
+                              width: `${projectedProgPercent - Math.min(100, progressPercent)}%`,
+                            }}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Nindya Asistensi Dosen Action Chip */}

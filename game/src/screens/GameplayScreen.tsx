@@ -24,6 +24,7 @@ import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetwe
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
 import { calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
 
 export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
   onQuit,
@@ -169,35 +170,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, [run?.hand, run?.deck, run?.characterId]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (isTutorialMode) return;
-      if (e.key === 'Tab' || e.key === 'm' || e.key === 'M') { e.preventDefault(); setSidebarOpen((v) => !v); }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        const s = stateRef.current;
-        if (s.run?.lastRestResult) { useGameStore.getState().clearLastRestResult(); return; }
-        if (s.selectedCardId !== null || s.isRestSelected) {
-          soundManager.playSfx('click');
-          setSelectedCardId(null); setHoveredCardId(null); setIsRestSelected(false);
-          return;
-        }
-        if (hoveredCardId !== null) { setHoveredCardId(null); return; }
-        if (s.isSidebarOpen) return setSidebarOpen(false);
-        if (s.isDeckOpen) return setDeckOpen(false);
-        if (s.isLogOpen) return setLogOpen(false);
-        if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
-        if (s.turnInTaskTarget !== null) return setTurnInTaskTarget(null);
-        setPauseOpen((v) => !v);
-      }
-      if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDeckInitialTab('ALL'); setDeckOpen((v) => !v); }
-      if (e.key === 'l' || e.key === 'L') { e.preventDefault(); setLogOpen((v) => !v); }
-      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); startGameplayHelpTour(); }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isTutorialMode]);
-
-  useEffect(() => {
     const handleBlur = () => setHoveredCardId(null);
     const handleDocMouseLeave = (e: MouseEvent) => {
       if (!e.relatedTarget && !(e as { toElement?: Element }).toElement) setHoveredCardId(null);
@@ -321,7 +293,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setHoveredCardId(null);
   }, []);
 
-  // Preview Deltas for TopBar StatGauges (Memoized)
+  // Preview Task Objectives (Understanding & Progress) for PinnedTasksDocket
+  const previewTaskDeltas = useMemo(() => {
+    if (!selectedCard || !run) return { understanding: undefined, progress: undefined };
+    const isFree = (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+      (selectedCard.id === 'TEK_31' && isTek31Free) ||
+      (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
+      selectedCard.id === 'TEK_36';
+    const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFree);
+    return {
+      understanding: effective.understanding > 0 ? effective.understanding : undefined,
+      progress: effective.progress > 0 ? effective.progress : undefined,
+    };
+  }, [selectedCard, run, isStudyPrevAction, isTek31Free]);
   const previewDeltas = useMemo(() => {
     if (selectedCard) {
       if (selectedCard.id === 'TEK_32' && isStudyPrevAction) {
@@ -620,6 +604,114 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     }
   }, [advancePhase, executePlayCard, executeQuickRest, hasPlayableCard, isTutorialMode, triggerAiFloatingFeedback]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't capture keys if user is typing in an input/textarea
+      const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+      if (targetTag === 'input' || targetTag === 'textarea') return;
+
+      if (isTutorialMode) return;
+
+      const keys = useSettingsStore.getState().keyBindings;
+      const lowerKey = e.key.toLowerCase();
+
+      // Helper matcher
+      const matchKey = (bound: string) => {
+        if (!bound) return false;
+        if (bound.toLowerCase() === lowerKey) return true;
+        if (bound.toLowerCase() === e.code.toLowerCase()) return true;
+        return false;
+      };
+
+      if (matchKey(keys.openDossier) || e.key === 'Tab' || e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        setSidebarOpen((v) => !v);
+        return;
+      }
+
+      if (matchKey(keys.cancelOrPause) || e.key === 'Escape') {
+        e.preventDefault();
+        const s = stateRef.current;
+        if (s.run?.lastRestResult) { useGameStore.getState().clearLastRestResult(); return; }
+        if (s.selectedCardId !== null || s.isRestSelected) {
+          soundManager.playSfx('click');
+          setSelectedCardId(null); setHoveredCardId(null); setIsRestSelected(false);
+          return;
+        }
+        if (hoveredCardId !== null) { setHoveredCardId(null); return; }
+        if (s.isSidebarOpen) return setSidebarOpen(false);
+        if (s.isDeckOpen) return setDeckOpen(false);
+        if (s.isLogOpen) return setLogOpen(false);
+        if (s.isTargetModalOpen) { setTargetModalOpen(false); setPendingCardIdToPlay(null); return; }
+        if (s.turnInTaskTarget !== null) return setTurnInTaskTarget(null);
+        setPauseOpen((v) => !v);
+        return;
+      }
+
+      // Shortcut: Pilih Kartu Tangan (1, 2, 3)
+      if (matchKey(keys.selectCard1) || e.key === '1') {
+        e.preventDefault();
+        const currentHand = stateRef.current.run?.hand ?? [];
+        if (currentHand[0]) handleCardPlayInitiate(currentHand[0], 0);
+        return;
+      }
+      if (matchKey(keys.selectCard2) || e.key === '2') {
+        e.preventDefault();
+        const currentHand = stateRef.current.run?.hand ?? [];
+        if (currentHand[1]) handleCardPlayInitiate(currentHand[1], 1);
+        return;
+      }
+      if (matchKey(keys.selectCard3) || e.key === '3') {
+        e.preventDefault();
+        const currentHand = stateRef.current.run?.hand ?? [];
+        if (currentHand[2]) handleCardPlayInitiate(currentHand[2], 2);
+        return;
+      }
+
+      // Shortcut: Eksekusi Aksi (Enter / Spasi jika aksi terpilih)
+      if (matchKey(keys.executeAction) || e.key === 'Enter') {
+        e.preventDefault();
+        handleExecute();
+        return;
+      }
+
+      // Shortcut: Cari Ide Lain / Reroll (R)
+      if (matchKey(keys.rerollHand) || e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        handleReroll();
+        return;
+      }
+
+      // Shortcut: Rehat Sejenak (E)
+      if (matchKey(keys.toggleRest) || e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        handleToggleRest();
+        return;
+      }
+
+      if (matchKey(keys.openDeck) || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        setDeckInitialTab('ALL');
+        setDeckOpen((v) => !v);
+        return;
+      }
+
+      if (matchKey(keys.openLog) || e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        setLogOpen((v) => !v);
+        return;
+      }
+
+      if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        startGameplayHelpTour();
+        return;
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isTutorialMode, handleCardPlayInitiate, handleExecute, handleReroll, handleToggleRest, hoveredCardId]);
+
   const isCourtActive = Boolean(
     run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0) || run.activeConditions?.some((c) => c.key === 'the_court'))
   );
@@ -698,7 +790,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       />
 
       <PinnedTasksDocket
-        run={run} isTutorialMode={isTutorialMode} onSelectTaskId={handleSelectTask}
+        run={run} isTutorialMode={isTutorialMode}
+        previewUnderstandingDelta={previewTaskDeltas.understanding}
+        previewProgressDelta={previewTaskDeltas.progress}
+        onSelectTaskId={handleSelectTask}
         onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
       />
 

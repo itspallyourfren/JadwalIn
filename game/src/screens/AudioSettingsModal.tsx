@@ -89,6 +89,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     isStoryEnabled,
     textSpeed,
     autoPlaySpeed,
+    reducedMotion,
+    highContrast,
+    textScale,
+    keyBindings,
     setMasterVolume,
     setBgmVolume,
     setSfxVolume,
@@ -98,12 +102,33 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     toggleStoryEnabled,
     setTextSpeed,
     setAutoPlaySpeed,
+    toggleReducedMotion,
+    toggleHighContrast,
+    setTextScale,
+    setKeyBinding,
+    resetKeyBindings,
     resetToDefaults,
   } = useSettingsStore();
 
   const [activeTab, setActiveTab] = useState<SettingsTab>('AUDIO');
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
   const [typingPreviewKey, setTypingPreviewKey] = useState(0);
+  const [listeningAction, setListeningAction] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!listeningAction) return;
+    const handleCaptureKey = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      let key = e.key;
+      if (key === ' ') key = 'Space';
+      soundManager.playCue('select');
+      setKeyBinding(listeningAction as any, key);
+      setListeningAction(null);
+    };
+    window.addEventListener('keydown', handleCaptureKey, true);
+    return () => window.removeEventListener('keydown', handleCaptureKey, true);
+  }, [listeningAction, setKeyBinding]);
 
   const currentStation = AMBIENCE_LIST.find((item) => item.id === ambiencePreset) ?? AMBIENCE_LIST[0];
   const StationIcon = currentStation.icon;
@@ -736,40 +761,189 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   </button>
                 </div>
 
-                {/* Keyboard Shortcuts Reference Guide */}
-                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                {/* Accessibility Options: Motion, Contrast & Text Scale */}
+                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-4">
                   <div className="flex items-center gap-2 border-b border-[#D4C3A3]/60 pb-2">
-                    <Keyboard size={18} className="text-[#8C6D53]" />
+                    <Sliders size={18} className="text-[#8C6D53]" />
                     <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                      Panduan Pintasan Tombol Keyboard (Shortcuts)
+                      Aksesibilitas &amp; Kenyamanan Layar
                     </span>
                   </div>
 
+                  {/* 1. Kurangi Gerakan (Reduced Motion) */}
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] block">
+                        Kurangi Gerakan (Reduced Motion)
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
+                        Mematikan osilasi denyut visual, partikel aura kartu, dan animasi gerak agar mata tidak cepat lelah.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playCue(reducedMotion ? 'toggle-off' : 'toggle-on');
+                        toggleReducedMotion();
+                      }}
+                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shrink-0 ${
+                        reducedMotion
+                          ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                          : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                      }`}
+                    >
+                      {reducedMotion ? 'Aktif' : 'Mati'}
+                    </button>
+                  </div>
+
+                  {/* 2. Kontras Tinggi (High Contrast) */}
+                  <div className="flex items-center justify-between gap-4 pt-3 border-t border-[#D4C3A3]/50">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] block">
+                        Mode Kontras Tinggi (High Contrast)
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
+                        Meningkatkan kontras dan ketajaman teks/garis lembar catatan untuk kenyamanan membaca di luar ruangan atau layar redup.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playCue(highContrast ? 'toggle-off' : 'toggle-on');
+                        toggleHighContrast();
+                      }}
+                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shrink-0 ${
+                        highContrast
+                          ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                          : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                      }`}
+                    >
+                      {highContrast ? 'Aktif' : 'Mati'}
+                    </button>
+                  </div>
+
+                  {/* 3. Skala Ukuran Teks (Text Scale Segmented Bar) */}
+                  <div className="pt-3 border-t border-[#D4C3A3]/50 space-y-2">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <span className="text-sm font-black text-[#3D2614] block">
+                          Skala Ukuran Teks (Ukuran Font UI)
+                        </span>
+                        <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
+                          Menyesuaikan proporsi bodi teks agar lebih nyaman dibaca pada layar laptop (~0.667x scale).
+                        </span>
+                      </div>
+                      <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] uppercase tracking-wider shrink-0">
+                        {textScale === 'Normal' ? 'Normal (100%)' : textScale === 'Kecil' ? 'Kecil (92%)' : textScale === 'Besar' ? 'Besar (108%)' : 'Ekstra (116%)'}
+                      </span>
+                    </div>
+
+                    {/* Styled Student Notebook Segmented Slider */}
+                    <div className="p-1 rounded-2xl bg-[#EADBCE] border border-[#CBB59D] grid grid-cols-4 gap-1.5 select-none">
+                      {(
+                        [
+                          { id: 'Kecil' as const, label: 'Kecil', pct: '92%' },
+                          { id: 'Normal' as const, label: 'Normal', pct: '100%' },
+                          { id: 'Besar' as const, label: 'Besar', pct: '108%' },
+                          { id: 'Ekstra' as const, label: 'Ekstra', pct: '116%' },
+                        ]
+                      ).map((item) => {
+                        const isSelected = textScale === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              soundManager.playCue('select');
+                              setTextScale(item.id);
+                            }}
+                            className={`py-2 px-1 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer border ${
+                              isSelected
+                                ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53] shadow-inner font-black'
+                                : 'bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53] font-bold shadow-2xs'
+                            }`}
+                          >
+                            <span className="text-xs font-black uppercase tracking-wider leading-tight">
+                              {item.label}
+                            </span>
+                            <span
+                              className={`text-[10px] font-bold leading-tight mt-0.5 ${
+                                isSelected ? 'text-[#FDE68A]' : 'text-[#8C6D53]'
+                              }`}
+                            >
+                              {item.pct}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Interactive Key Bindings & Shortcuts Editor */}
+                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#D4C3A3]/60 pb-2">
+                    <div className="flex items-center gap-2">
+                      <Keyboard size={18} className="text-[#8C6D53]" />
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                        Pengaturan Tombol Keyboard (Key Bindings)
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playCue('undo');
+                        resetKeyBindings();
+                      }}
+                      className="text-xs font-black text-[#8C6D53] hover:text-[#3D2614] underline cursor-pointer"
+                    >
+                      Reset Tombol
+                    </button>
+                  </div>
+
+                  <p className="text-xs font-semibold text-[#6F5643] leading-relaxed">
+                    Game dapat dimainkan sepenuhnya menggunakan keyboard! Klik salah satu tombol di bawah lalu tekan tombol baru di keyboardmu untuk menggantinya.
+                  </p>
+
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="font-semibold text-[#6F5643]">Buka/Tutup Laci Tugas:</span>
-                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
-                        Tab
-                      </kbd>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="font-semibold text-[#6F5643]">Cari Ide Lain (Reroll):</span>
-                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
-                        R
-                      </kbd>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="font-semibold text-[#6F5643]">Menu Jeda / Batal:</span>
-                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
-                        Esc
-                      </kbd>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                      <span className="font-semibold text-[#6F5643]">Lanjut Dialog Cerita:</span>
-                      <kbd className="px-2 py-0.5 rounded-md bg-[#EADBCE] font-black text-[#3D2614] border border-[#CBB59D] shadow-2xs">
-                        Spasi / Klik
-                      </kbd>
-                    </div>
+                    {[
+                      { action: 'selectCard1' as const, label: 'Pilih Kartu 1' },
+                      { action: 'selectCard2' as const, label: 'Pilih Kartu 2' },
+                      { action: 'selectCard3' as const, label: 'Pilih Kartu 3' },
+                      { action: 'executeAction' as const, label: 'Eksekusi Aksi Terpilih' },
+                      { action: 'rerollHand' as const, label: 'Cari Ide Lain (Reroll)' },
+                      { action: 'toggleRest' as const, label: 'Istirahat Sejenak' },
+                      { action: 'openDossier' as const, label: 'Buka/Tutup Laci Tugas' },
+                      { action: 'openDeck' as const, label: 'Buka Ensiklopedia Deck' },
+                      { action: 'openLog' as const, label: 'Buka Log Riwayat Aksi' },
+                      { action: 'cancelOrPause' as const, label: 'Batal Pilih / Menu Jeda' },
+                    ].map(({ action, label }) => {
+                      const isListening = listeningAction === action;
+                      const boundKey = keyBindings[action] || '';
+                      return (
+                        <div
+                          key={action}
+                          className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between gap-2"
+                        >
+                          <span className="font-semibold text-[#6F5643] truncate">{label}:</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              soundManager.playCue('select');
+                              setListeningAction(isListening ? null : action);
+                            }}
+                            className={`px-2.5 py-1 rounded-md text-xs font-black uppercase transition-all cursor-pointer shadow-2xs border ${
+                              isListening
+                                ? 'bg-amber-100 text-amber-900 border-amber-500 animate-pulse'
+                                : 'bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] border-[#CBB59D]'
+                            }`}
+                            title="Klik untuk mengganti tombol"
+                          >
+                            {isListening ? 'Tekan Tombol...' : boundKey.toUpperCase()}
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

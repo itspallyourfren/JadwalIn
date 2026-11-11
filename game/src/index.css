@@ -486,6 +486,47 @@ html, body {
   }
 }
 
+/* User Setting: Reduced Motion override (Mematikan animasi CSS & partikel aura) */
+html.reduced-motion .stat-pulse-buff,
+html.reduced-motion .stat-pulse-debuff,
+html.reduced-motion .ember-radial,
+html.reduced-motion .demon-backlight,
+html.reduced-motion .campus-leaf-shape,
+html.reduced-motion .emerald-backlight,
+html.reduced-motion .cyan-sheen,
+html.reduced-motion .cyan-twinkle,
+html.reduced-motion .gold-sheen,
+html.reduced-motion .gold-twinkle,
+html.reduced-motion .gold-backlight,
+html.reduced-motion .animate-pulse,
+html.reduced-motion .animate-bounce,
+html.reduced-motion .animate-ping {
+  animation: none !important;
+}
+
+html.reduced-motion * {
+  transition-duration: 0.05s !important;
+}
+
+/* User Setting: High Contrast Mode */
+html.high-contrast {
+  filter: contrast(1.18) saturate(1.1);
+}
+
+/* User Setting: Text Scale 4-Tier (Kecil: 92%, Normal: 100%, Besar: 108%, Ekstra: 116%) */
+html.text-scale-small {
+  font-size: 92%;
+}
+html.text-scale-normal {
+  font-size: 100%;
+}
+html.text-scale-large {
+  font-size: 108%;
+}
+html.text-scale-extra {
+  font-size: 116%;
+}
+
 /* ======================================================== */
 /* In-Game Exclusive Card Visual Auras & Particles (GPU)   */
 /* Pure CSS hardware-composited, zero CPU tick/re-renders   */

@@ -5,6 +5,33 @@ import type { AmbiencePreset } from '../data/types'
 
 export type TextSpeed = 'Normal' | 'Cepat' | 'Instan'
 export type AutoPlaySpeed = 'Santai' | 'Normal' | 'Cepat'
+export type TextScale = 'Kecil' | 'Normal' | 'Besar' | 'Ekstra'
+
+export type KeyBindings = {
+  selectCard1: string
+  selectCard2: string
+  selectCard3: string
+  executeAction: string
+  rerollHand: string
+  toggleRest: string
+  openDossier: string
+  openDeck: string
+  openLog: string
+  cancelOrPause: string
+}
+
+export const DEFAULT_KEY_BINDINGS: KeyBindings = {
+  selectCard1: '1',
+  selectCard2: '2',
+  selectCard3: '3',
+  executeAction: 'Enter',
+  rerollHand: 'r',
+  toggleRest: 'e',
+  openDossier: 'Tab',
+  openDeck: 'd',
+  openLog: 'l',
+  cancelOrPause: 'Escape',
+}
 
 export type SettingsState = {
   masterVolume: number
@@ -16,6 +43,10 @@ export type SettingsState = {
   isStoryEnabled: boolean
   textSpeed: TextSpeed
   autoPlaySpeed: AutoPlaySpeed
+  reducedMotion: boolean
+  highContrast: boolean
+  textScale: TextScale
+  keyBindings: KeyBindings
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
   setSfxVolume: (val: number) => void
@@ -26,6 +57,13 @@ export type SettingsState = {
   setStoryEnabled: (val: boolean) => void
   setTextSpeed: (speed: TextSpeed) => void
   setAutoPlaySpeed: (speed: AutoPlaySpeed) => void
+  toggleReducedMotion: () => void
+  setReducedMotion: (val: boolean) => void
+  toggleHighContrast: () => void
+  setHighContrast: (val: boolean) => void
+  setTextScale: (scale: TextScale) => void
+  setKeyBinding: (action: keyof KeyBindings, key: string) => void
+  resetKeyBindings: () => void
   resetToDefaults: () => void
 }
 
@@ -39,6 +77,10 @@ const DEFAULT_SETTINGS = {
   isStoryEnabled: true,
   textSpeed: 'Normal' as TextSpeed,
   autoPlaySpeed: 'Normal' as AutoPlaySpeed,
+  reducedMotion: false,
+  highContrast: false,
+  textScale: 'Normal' as TextScale,
+  keyBindings: { ...DEFAULT_KEY_BINDINGS },
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -71,6 +113,19 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setTextSpeed: (speed) => set({ textSpeed: speed }),
       setAutoPlaySpeed: (speed) => set({ autoPlaySpeed: speed }),
+      toggleReducedMotion: () => set((state) => ({ reducedMotion: !state.reducedMotion })),
+      setReducedMotion: (val) => set({ reducedMotion: val }),
+      toggleHighContrast: () => set((state) => ({ highContrast: !state.highContrast })),
+      setHighContrast: (val) => set({ highContrast: val }),
+      setTextScale: (scale) => set({ textScale: scale }),
+      setKeyBinding: (action, key) =>
+        set((state) => ({
+          keyBindings: {
+            ...state.keyBindings,
+            [action]: key,
+          },
+        })),
+      resetKeyBindings: () => set({ keyBindings: { ...DEFAULT_KEY_BINDINGS } }),
       resetToDefaults: () => {
         try {
           if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {

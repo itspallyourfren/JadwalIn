@@ -1,5 +1,5 @@
 import { Component, ErrorInfo, ReactNode, Suspense, lazy, useEffect, useState } from 'react'
-import { AnimatePresence, motion, type Variants } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig, type Variants } from 'framer-motion'
 import { AudioPlayer } from './components/AudioPlayer'
 import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
@@ -12,6 +12,7 @@ import { EndingScreen } from './screens/EndingScreen'
 import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { AchievementToast } from './components/AchievementToast'
 import { useGameStore } from './store/useGameStore'
+import { useSettingsStore } from './store/useSettingsStore'
 
 // Lazy-loaded dev prototype screens
 const GameplayPrototypeScreen = lazy(() =>
@@ -101,6 +102,26 @@ export function App() {
   const isTutorialMode = useGameStore((s) => s.isTutorialMode)
   const initRun = useGameStore((s) => s.initRun)
   const quitToMainMenu = useGameStore((s) => s.quitToMainMenu)
+
+  const reducedMotion = useSettingsStore((s) => s.reducedMotion)
+  const highContrast = useSettingsStore((s) => s.highContrast)
+  const textScale = useSettingsStore((s) => s.textScale)
+
+  // Sync accessibility classes to <html>
+  useEffect(() => {
+    const root = document.documentElement
+    if (reducedMotion) root.classList.add('reduced-motion')
+    else root.classList.remove('reduced-motion')
+
+    if (highContrast) root.classList.add('high-contrast')
+    else root.classList.remove('high-contrast')
+
+    root.classList.remove('text-scale-small', 'text-scale-normal', 'text-scale-large', 'text-scale-extra')
+    if (textScale === 'Kecil') root.classList.add('text-scale-small')
+    else if (textScale === 'Besar') root.classList.add('text-scale-large')
+    else if (textScale === 'Ekstra') root.classList.add('text-scale-extra')
+    else root.classList.add('text-scale-normal')
+  }, [reducedMotion, highContrast, textScale])
 
   const [isInitialLoading, setIsInitialLoading] = useState(() => {
     try {
@@ -246,7 +267,8 @@ export function App() {
       : 'menu'
 
   return (
-    <StageContainer>
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
+      <StageContainer>
       <AnimatePresence>
         {isInitialLoading && (
           <InitialPreloader
@@ -398,6 +420,7 @@ export function App() {
       <AchievementToast />
     </ErrorBoundary>
     </StageContainer>
+    </MotionConfig>
   )
 }
 

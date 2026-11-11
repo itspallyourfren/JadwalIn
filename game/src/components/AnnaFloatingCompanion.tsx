@@ -135,6 +135,15 @@ export const AnnaFloatingCompanion: React.FC = () => {
     currentRun?.absenceCount,
   ]);
 
+  const handleDismiss = () => {
+    if (dismissTimerRef.current) {
+      clearTimeout(dismissTimerRef.current);
+      dismissTimerRef.current = null;
+    }
+    soundManager.playSfx('click');
+    setCurrentSpeech(null);
+  };
+
   useEffect(() => {
     return () => {
       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
@@ -155,14 +164,21 @@ export const AnnaFloatingCompanion: React.FC = () => {
               stiffness: 350,
               damping: 26,
             }}
-            className="flex items-start gap-3.5"
+            onClick={handleDismiss}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.98 }}
+            className="flex items-start gap-3.5 pointer-events-auto cursor-pointer group"
+            title="Klik untuk menutup pesan Anna"
           >
             {/* Visual Manga/Anime Speech Bubble (Natural paper warmth with subtle shadow) */}
-            <div className="relative w-80 rounded-2xl bg-[#FFFDF9] border-2 border-[#8C6D53] shadow-[0_4px_12px_rgba(36,23,17,0.18)] p-3.5 text-[#3D2614]">
+            <div className="relative w-80 rounded-2xl bg-[#FFFDF9] border-2 border-[#8C6D53] shadow-[0_4px_12px_rgba(36,23,17,0.18)] p-3.5 text-[#3D2614] group-hover:border-[#5C3D28] transition-colors">
               {/* Speaker Header: Just 'Anna' like someone actually speaking */}
-              <div className="flex items-center gap-1.5 pb-1 mb-1.5 border-b border-[#D4C3A3]/50">
+              <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-[#D4C3A3]/50">
                 <span className="text-sm font-black text-[#8C6D53] tracking-wide">
                   Anna
+                </span>
+                <span className="text-[10px] font-bold text-[#A38262] opacity-70 group-hover:opacity-100 transition-opacity">
+                  Klik untuk tutup ✕
                 </span>
               </div>
 
@@ -182,7 +198,7 @@ export const AnnaFloatingCompanion: React.FC = () => {
               animate={{ scale: 1 }}
               exit={{ scale: 0.85 }}
               transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-              className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#8C6D53] bg-[#FAF6EE] shadow-[0_4px_12px_rgba(36,23,17,0.18)] shrink-0 ring-2 ring-[#EADBCE]/80"
+              className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#8C6D53] bg-[#FAF6EE] shadow-[0_4px_12px_rgba(36,23,17,0.18)] shrink-0 ring-2 ring-[#EADBCE]/80 group-hover:ring-[#8C6D53]/60 transition-all"
             >
               <img
                 src={ANNA_SQUARE_SPRITES[currentSpeech.pose] || ANNA_SQUARE_SPRITES.biasa}

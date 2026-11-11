@@ -212,13 +212,13 @@
 > **Status Rencana (On Hold / Penundaan untuk Pengayaan Konten)**:
 > Fitur ini ditahan untuk ditingkatkan (di-improve) terlebih dahulu sebelum dieksekusi. Rencana saat rilis fitur ini nanti adalah menampung **minimal 120 capaian (achievements)** yang dapat diraih pemain untuk mencapai **100% gameplay completion** (mengembangkan draft awal 31 capaian menjadi komprehensif di seluruh aspek permainan).
 
-- [ ] 24.1 Kontrak Data & Definisi Naming (`types.ts`, `02-naming-glossary.md`, `achievementsData.ts`): Rancang taksonomi minimal 120 Capaian Prestasi Mahasiswa untuk 100% gameplay completion (Pilar Eksplorasi Teknik, Krisis & Regulasi, Akademik/IPK/KHS, 12 Karakter Reguler & Expert, Event, Ending, serta Easter Eggs).
-- [ ] 24.2 Logika Evaluator Murni & TDD Vitest (`achievement.ts`, `achievement.test.ts`): Implementasikan evaluator runtime, evaluator run-end, dan rekonsiliasi riwayat run lama dengan suite uji Vitest.
-- [ ] 24.3 Integrasi Zustand Store & Audio Cue (`useGameStore.ts`, `runResolution.ts`, `expertActionsHelper.ts`): Hubungkan persistensi `unlockedAchievements`, event hooks, audio cue `soundManager.playCue('achievement')`.
-- [ ] 24.4 Komponen In-Game Toast Notifikasi (`AchievementToast.tsx`): Buat banner notifikasi capaian mengambang flat paper sheet saat pemain meraih capaian di tengah permainan.
-- [ ] 24.5 Modal Ensiklopedia Capaian (`AchievementModal.tsx`): Buat modal buku piagam catatan prestasi mahasiswa dengan tab kategori, progress bar persentase (menuju 100%), dan status terbuka/terkunci (petunjuk motivasi).
-- [ ] 24.6 Integrasi Entry Point Navigasi: Pasang tombol pintasan capaian di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
-- [ ] 24.7 Quality Gate & Definition of Done: Verifikasi `npx tsc --noEmit` zero error, `npm test -- --run` lulus 100%, verifikasi layout laptop (~0.667x scale) dan kepatuhan aturan konstitusi.
+- [x] 24.1 Kontrak Data & Definisi Naming (`types.ts`, `02-naming-glossary.md`, `achievementsData.ts`): Rancang taksonomi minimal 120 Capaian Prestasi Mahasiswa untuk 100% gameplay completion (Pilar Eksplorasi Teknik, Krisis & Regulasi, Akademik/IPK/KHS, 12 Karakter Reguler & Expert, Event, Ending, serta Easter Eggs).
+- [x] 24.2 Logika Evaluator Murni & TDD Vitest (`achievement.ts`, `achievement.test.ts`): Implementasikan evaluator runtime, evaluator run-end, dan rekonsiliasi riwayat run lama dengan suite uji Vitest.
+- [x] 24.3 Integrasi Zustand Store & Audio Cue (`useGameStore.ts`, `runResolution.ts`, `expertActionsHelper.ts`): Hubungkan persistensi `unlockedAchievements`, event hooks, audio cue `soundManager.playCue('achievement')`.
+- [x] 24.4 Komponen In-Game Toast Notifikasi (`AchievementToast.tsx`): Buat banner notifikasi capaian mengambang flat paper sheet saat pemain meraih capaian di tengah permainan.
+- [x] 24.5 Modal Ensiklopedia Capaian (`AchievementModal.tsx`): Buat modal buku piagam catatan prestasi mahasiswa dengan tab kategori, progress bar persentase (menuju 100%), dan status terbuka/terkunci (petunjuk motivasi).
+- [x] 24.6 Integrasi Entry Point Navigasi: Pasang tombol pintasan capaian di `MainMenuScreen.tsx`, tab di `ArchiveGalleryModal.tsx`, dan tautan di `PauseMenu.tsx`.
+- [x] 24.7 Quality Gate & Definition of Done: Verifikasi `npx tsc --noEmit` zero error, `npm test -- --run` lulus 100%, verifikasi layout laptop (~0.667x scale) dan kepatuhan aturan konstitusi.
 
 ## [Fase 25: Revisi Final Karakter Rasheed (CHR-10) & Nindya (CHR-11)]
 
@@ -238,6 +238,25 @@
 - [x] 26.3 Sinkronisasi Badge & Indikator Laci Tugas (`TaskSidebarItem.tsx`, `ConditionTray.tsx`): Perbarui label status menjadi `BUTUH: 3 TUGAS KECIL` dan deskripsi debuff baki kondisi.
 - [x] 26.4 Isolasi Service Worker Localhost Dev (`main.tsx`, `sw.js`): Nonaktifkan dan unregister otomatis Service Worker di mode `import.meta.env.DEV`, bersihkan cache browser, bypass request `localhost`/`127.0.0.1` di `sw.js`, dan naikkan versi cache ke `jadwalin-cache-v2` agar toggle `isComingSoon: false` di `expertCharacters.ts` instan tanpa stale cache trap.
 - [x] 26.5 Quality Gate & Verifikasi Dokumentasi (`npm test`, `npm run build`, `docs/PRD.md`, `.agents/rules/01-architecture.md`): Seluruh 48 test file lulus 100% (680 tests pass), build Vite bersih 0 error, dan PRD ter-update lengkap.
+
+## [Fase 27: Sistem Fase "AKHIR SEMESTER" (End vs Continue Mode — `docs/SPEC_AKHIR_SEMESTER.md`) — DITUNDA / ON-HOLD]
+
+- [ ] 27.1 Data, Tipe, & 10 Kartu Baru *Life Quality* (`types.ts`, `constants.ts`, `teknik.json`, `teknik_realita.json`, `assetMap.ts`): Daftarkan `TEK_59`..`TEK_68` (semua bersifat *Exhaust* / 1x pakai), konstanta `EARLY_FINISH_BABAK_BONUS = 925`, `END_OF_SEMESTER_UNDERSTANDING_MULT = 0.75`, daftar 20 kartu `END_OF_SEMESTER_DECK`, serta field `isCourseStudyTask` & `isEndOfSemesterPhase`.
+- [ ] 27.2 Engine Netralisasi Karakter & Kalkulasi Akhir Semester (`formula.ts`, `technique.ts`, `cardEffects.ts`, `handPipeline.ts`, `grade.ts`, `FigmaCardView.tsx`): Netralkan seluruh kemampuan positif/negatif 12 karakter saat `isEndOfSemesterPhase === true`, terapkan progres = 0 (hangus) & pemahaman kartu -25% (WYSIWYG), jaga pemahaman hadir kuliah tetap 100%, dan tambahkan bonus skor `+925 × remainingBabak` saat tutup semester dini.
+- [ ] 27.3 Store State Machine & Transisi Fase (`gameActionsHelper.ts`, `gameTurn.ts`, `useGameStore.ts`, `runResolution.ts`): Deteksi selesai seluruh tugas wajib (termasuk TA) untuk memicu `pendingEndOfSemesterPrompt`, implementasikan action `finishSemesterEarly()` dan `enterEndOfSemesterPhase()` (reset state khusus karakter, suntikkan tugas `"Lanjut mempelajari [Matkul]"` untuk matkul non-pasif dengan pemahaman < 120, ganti deck ke 20 kartu, auto-complete matkul saat pemahaman mencapai 120).
+- [ ] 27.4 UI Modal Pilihan, Animasi Transisi Deck, & Indikator Bar Pemahaman (`EndOfSemesterChoiceModal.tsx`, `PinnedTasksDocket.tsx`, `TaskSidebarItem.tsx`, `AcademicSidebar.tsx`, `GameplayTopBar.tsx`, `GameplayScreen.tsx`): Buat modal pilihan End vs Continue + animasi pergantian deck 20 kartu, tampilkan bar tunggal Pemahaman (`X / 120`) pada tugas matkul di meja/laci, ubah watermark/TopBar ke `"AKHIR SEMESTER"`, matikan modal Draft/Thinning, dan sediakan latar meja khusus Akhir Semester.
+- [ ] 27.5 Pengujian Otomatis Vitest & Verifikasi DoD (`endOfSemester.test.ts`, `npm test`, `npm run build`): Uji seluruh skenario End vs Continue, netralisasi 12 karakter, pemotongan -25% pemahaman kartu vs 100% kuliah, kartu *Life Quality* Exhaust, dan pastikan build bersih 0 error.
+
+## [Fase 28: Efek Visual Personal Kartu Eksklusif In-Game (`docs/SPEC_EFEK_AURA_KARTU_EKSKLUSIF.md`) — DITUNDA / ON-HOLD (PLANNING SAVED)]
+
+- [ ] 28.1 Keyframe CSS GPU-Composited Hardware-Accelerated (`src/index.css`): Definisikan animasi `@keyframes` api & aura menggunakan `transform: translate3d` dan `opacity` (tanpa CPU tick loop).
+- [ ] 28.2 Komponen Aura Ringan `CardAuraEffect.tsx` (`src/components/CardAuraEffect.tsx`): Buat komponen partikel aura deterministik ultra-ringan (`pointer-events-none`, intensitas naik saat `isHovered`/`isPlayed`, return null jika bukan kartu eksklusif).
+- [ ] 28.3 Integrasi In-Game Hand Terisolasi (`src/components/AnimeCardView.tsx`): Pasang `CardAuraEffect` di `AnimeCardView` agar HANYA aktif pada kartu di tangan pemain (`CardFan`) dan tetap 100% mati di album katalog, deck viewer, arsip, dan modal lain.
+- [ ] 28.4 Unit Test & Verifikasi Performa (`src/components/CardAuraEffect.test.tsx`, `npm test`, `npm run build`): Validasi isolasi kartu non-eksklusif, render aura, dukungan `prefers-reduced-motion`, dan zero performance drop (tetap stabil 60 FPS).
+
+
+
+
 
 
 

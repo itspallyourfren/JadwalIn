@@ -259,6 +259,74 @@ flowchart TD
 3. **UI Components**: `SudokuDebugModal.tsx` diubah ke 4x4 (keypad 1-4, no close button), tombol istirahat diaktifkan di studio pada `GameplayScreen.tsx`, indikator status drift & studio.
 4. **Testing**: Test suite komprehensif Vitest `revisiFinalRasheedNindya.test.ts` & build pass.
 
+---
+
+## [Fase 27: Sistem Fase "AKHIR SEMESTER" (End vs Continue Mode — `docs/SPEC_AKHIR_SEMESTER.md`)]
+
+### Tujuan & Ruang Lingkup
+1. **Pop-up Keputusan Pasca-Tuntas Tugas (`EndOfSemesterChoiceModal`)**: Ketika seluruh tugas aktif & antrean (termasuk Tugas Akhir) selesai dikumpulkan sebelum Siklus 16 Malam, pemain diberi 2 pilihan strategis:
+   - **Tutup Semester Lebih Awal (`END`)**: Langsung menuju evaluasi KHS dengan bonus skor **`+925 poin` per sisa babak**.
+   - **Lanjut Bab Akhir Semester (`CONTINUE`)**: Masuk ke fase `"AKHIR SEMESTER"` untuk mendalami mata kuliah dan memulihkan kondisi mental.
+2. **Netralisasi 100% Kemampuan Khusus Karakter**: Seluruh 12 karakter (`CHR-01` s.d. `CHR-12`) dinormalisasi menjadi flat (tanpa trait positif/negatif maupun mekanik krisis Expert di Akhir Semester).
+3. **Tugas Mata Kuliah di Laci (`"Lanjut mempelajari [Nama Mata Kuliah]"`)**: Hanya untuk mata kuliah aktif/mandiri (bukan pasif interpolasi) dengan Pemahaman $< 120$. Menampilkan 1 indikator bar tunggal (`Pemahaman: X / 120`), beban mental 0, tanpa tenggat.
+4. **Aturan Pemahaman -25% & Progres Hangus (0)**: Semua kartu belajar di meja menghasilkan 0 progres (hangus) dan pemahamannya dipotong 25% (tampil WYSIWYG di kartu fisik). Panggilan kuliah harian & event kampus tetap berjalan normal, dan pemahaman dari hadir kuliah tetap 100% (tidak dipotong 25%).
+5. **Deck Tetap 20 Kartu (10 Teknik Belajar + 10 Kartu Baru *Life Quality* Exhaust) & Animasi Transisi Deck**: Mengganti seluruh deck pemain menjadi 20 kartu tetap dengan animasi transisi kartu di atas meja, serta mematikan *Drafting* & *Thinning* di sisa semester.
+6. **Visual Meja & Label Bab `"AKHIR SEMESTER"`**: Mengganti teks chapter di HUD/Watermark menjadi `"AKHIR SEMESTER"` dan mengganti latar meja (`CrystalBackdrop`), sementara VN transisi chapter tetap berjalan normal 100%.
+
+### Urutan Implementasi Atomik (Vertical Slices)
+1. **Slice 1 — Data & Kontrak Tipe (`src/data/types.ts`, `src/data/constants.ts`, `src/data/teknik.json`, `src/data/teknik_realita.json`, `src/data/assetMap.ts`)**:
+   - Tambahkan 10 kartu baru *Life Quality* (`TEK_59` s.d. `TEK_68`) berstatus *Exhaust* (1x pakai) beserta entri katalog & asset mapping.
+   - Tambahkan konstanta `EARLY_FINISH_BABAK_BONUS = 925`, `END_OF_SEMESTER_UNDERSTANDING_MULT = 0.75`, dan daftar 20 kartu `END_OF_SEMESTER_DECK`.
+   - Perluas `TaskRunState` (`isCourseStudyTask?: boolean`) dan `ActiveRunState` (`isEndOfSemesterPhase?: boolean`, `pendingEndOfSemesterPrompt?: boolean`, `earlyExitBabakRemaining?: number`).
+2. **Slice 2 — Engine Kalkulasi, Netralisasi Karakter, & Skor Akhir (`src/engine/formula.ts`, `src/engine/technique.ts`, `src/engine/cardEffects.ts`, `src/engine/handPipeline.ts`, `src/engine/grade.ts`, `src/prototype/card_lab/FigmaCardView.tsx`)**:
+   - Buat helper netralisasi karakter saat `run.isEndOfSemesterPhase === true` sehingga seluruh perhitungan energi, joy, stres, ukuran tangan (3 kartu), dan istirahat menjadi 100% flat untuk semua karakter.
+   - Terapkan pemangkasan -25% pemahaman dan 0 progres pada `calculateTechniqueEffect`, `resolveCardEffects`, dan `calcEffectiveCardStats` (WYSIWYG pada kartu fisik).
+   - Pastikan `attendLecture` tidak terkena potongan -25% pemahaman.
+   - Update `calcFinalScore` dan `evaluateCourseGradesAndGpa` di `src/engine/grade.ts` untuk mendukung bonus `+925 × remainingBabak` serta mengabaikan item `isCourseStudyTask` dari perhitungan jumlah tugas fisik.
+3. **Slice 3 — Store State Machine & Transisi Fase (`src/store/gameActionsHelper.ts`, `src/store/gameTurn.ts`, `src/store/useGameStore.ts`, `src/store/runResolution.ts`)**:
+   - Deteksi otomatis saat seluruh tugas wajib (termasuk Tugas Akhir) selesai $\rightarrow$ set `pendingEndOfSemesterPrompt: true`.
+   - Tambahkan store actions:
+     - `finishSemesterEarly()`: Menyimpan `earlyExitBabakRemaining` dan langsung memicu `resolveFinalRun()`.
+     - `enterEndOfSemesterPhase()`: Mengaktifkan `isEndOfSemesterPhase: true`, mereset seluruh state khusus karakter (Code Blue, The Court, AI Drift, Studio, Reagen, dll.), menyuntikkan tugas `"Lanjut mempelajari [Nama Matkul]"` ke `activeTasks`, mengganti deck dengan 20 kartu Akhir Semester, dan menarik 3 kartu tangan awal.
+   - Auto-complete tugas `"Lanjut mempelajari [Nama Matkul]"` begitu pemahaman mata kuliahnya menyentuh 120.
+4. **Slice 4 — Komponen UI, Animasi Transisi Deck, & Visual Meja (`src/components/EndOfSemesterChoiceModal.tsx`, `src/components/PinnedTasksDocket.tsx`, `src/components/TaskSidebarItem.tsx`, `src/screens/AcademicSidebar.tsx`, `src/components/GameplayTopBar.tsx`, `src/screens/GameplayScreen.tsx`)**:
+   - Buat `EndOfSemesterChoiceModal.tsx` (Pop-up pilihan End `+925/babak` vs Continue + animasi sinematik pergantian deck 20 kartu).
+   - Update `PinnedTasksDocket.tsx` & `TaskSidebarItem.tsx`: Untuk tugas `isCourseStudyTask`, sembunyikan bar Progres dan tampilkan hanya **1 Bar Pemahaman (`X / 120`)** tanpa tenggat waktu.
+   - Tambahkan tombol akses cepat **"Tutup Semester Sekarang"** di meja saat `isEndOfSemesterPhase` aktif.
+   - Update `GameplayScreen.tsx` & `GameplayTopBar.tsx`: Ganti teks `CHAPTER X` menjadi **`AKHIR SEMESTER`**, matikan trigger `CardDraftModal` / `DeckThinningModal`, dan arahkan latar meja ke `/assets/bg/tabletop_akhir_semester.webp` (fallback aman).
+5. **Slice 5 — Pengujian Otomatis Vitest & Verifikasi DoD**:
+   - Buat unit & integration test `src/engine/endOfSemester.test.ts` yang menguji: trigger pop-up, skor `+925/babak`, netralisasi 12 karakter, pemotongan -25% pemahaman kartu (dan 100% saat kuliah), 10 kartu *Life Quality* Exhaust, serta auto-complete matkul di 120 pemahaman.
+   - Jalankan `npm test -- --run` (100% pass) dan `npm run build` (0 error, semua file patuh batas baris).
+
+---
+
+## [Spesifikasi Fitur Baru: Efek Visual Personal Kartu Eksklusif In-Game (SPEC_EFEK_AURA_KARTU_EKSKLUSIF) — DITUNDA / ON-HOLD (PLANNING SAVED)]
+
+**Tujuan:** Menghadirkan efek aura dan partikel visual personal untuk kartu eksklusif karakter (khususnya Rendra `TEK_38` dengan api hitam-merah membara dan partikel bara api melayang) secara khusus di in-game (`CardFan`), dengan garansi zero-performance penalty (pure CSS GPU hardware compositing, tanpa WebGL/Canvas loop, tanpa React re-renders).
+
+### Urutan Implementasi Atomik (Vertical Slices):
+1. **Slice 1 — Spesifikasi Desain & CSS Keyframes Hardware-Accelerated (`docs/SPEC_EFEK_AURA_KARTU_EKSKLUSIF.md`, `src/index.css`)**:
+   - Buat file spesifikasi lengkap arsitektur dan guardrail performa.
+   - Tambahkan keyframe CSS ringan (`transform: translate3d`, `opacity`, `will-change`) di `src/index.css` untuk:
+     - Rendra (`TEK_38`): Api hitam-merah membara (`dark-flame-burn`) & partikel bara api melayang (`dark-ember-rise`).
+     - Fabian (`TEK_23`): Aura kilau emas & partikel cuan (`gold-sparkle-float`).
+     - Bhumi (`TEK_36`): Resonansi zamrud hijau & partikel kristal stoik (`emerald-geo-pulse`).
+     - Mahika (`TEK_37`): Denyut nadi vitalitas cyan medis (`cyan-vital-pulse`).
+     - SKS (`TEK_24`): Percikan adrenalin bahaya kuning-merah (`danger-spark-flare`).
+2. **Slice 2 — Komponen Efek Ringan `CardAuraEffect.tsx` (`src/components/CardAuraEffect.tsx`)**:
+   - Buat komponen murni mandiri `CardAuraEffect` dengan `pointer-events-none`.
+   - Menghasilkan 6–8 partikel CSS deterministik berbasis indeks/delay CSS tanpa JavaScript timers.
+   - Merespons status `isHovered` dan `isPlayed` (intensitas scale dan opacity naik saat disentuh/dimainkan).
+3. **Slice 3 — Integrasi Terisolasi In-Game di `AnimeCardView.tsx` (`src/components/AnimeCardView.tsx`)**:
+   - Pasang `CardAuraEffect` membungkus `FigmaCardView` di `AnimeCardView.tsx`.
+   - Memastikan 100% terisolasi: hanya kartu di tangan pemain (`CardFan`) yang menampilkan efek aura ini; modal catalog, deck viewer, dan arsip luar tetap bersih tanpa beban komputasi.
+4. **Slice 4 — Verifikasi Performa, Reduced Motion, & Vitest (`src/components/CardAuraEffect.test.tsx`, DoD)**:
+   - Tes unit komponen memastikan isolasi kartu non-eksklusif (return null) dan perenderan tepat untuk kartu eksklusif.
+   - Verifikasi `@media (prefers-reduced-motion)` dan kestabilan 60 FPS di laptop.
+   - Jalankan `npm test -- --run` dan `npm run build`.
+
+
+
 
 
 

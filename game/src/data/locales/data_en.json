@@ -2186,694 +2186,694 @@
       "hint": "Exhibit balance across independent goal setting, stress management, and tactical reflection."
     },
     "ACH_021": {
-      "name": "Mindset: Bangkit dari Krisis Stres",
-      "desc": "Berhasil meredakan kondisi Stres Tinggi (dari level genting >= 8 kembali ke zona tenang <= 3) sebelum terkena Burnout Total.",
-      "hint": "Saat beban pikiran mendekati batas ambang, prioritaskan istirahat dan redam ketegangan."
+      "name": "Stress Crisis Averted",
+      "desc": "Successfully lower High Stress from a critical level (>= 8) back to the safe zone (<= 3) before suffering Total Burnout.",
+      "hint": "When mental strain nears the breaking point, prioritize rest and de-escalate tension immediately."
     },
     "ACH_022": {
-      "name": "Mindset: Hanyut dalam Konsentrasi (The Zone)",
-      "desc": "Mengaktifkan dan menikmati kondisi fokus mendalam The Zone selama babak belajar.",
-      "hint": "Padukan energi prima dan ketenangan batin untuk mencapai konsentrasi tanpa distraksi."
+      "name": "Flow State: The Zone",
+      "desc": "Activate and experience the deep concentration state 'The Zone' during a study phase.",
+      "hint": "Pair high energy with mental tranquility to achieve distraction-free flow."
     },
     "ACH_023": {
-      "name": "Mindset: Rehat Penuh Kesadaran",
-      "desc": "Memanfaatkan 4 variasi jenis istirahat yang berbeda dalam satu semester (Power Nap, Tidur Nyenyak, Podcast, Nongkrong, Novel Ringan, dll).",
-      "hint": "Pikiran butuh pemulihan beragam: dari rehat singkat, tidur nyenyak, hingga menikmati hiburan."
+      "name": "Mindful Recovery",
+      "desc": "Utilize 4 different types of rest in a single semester (Power Nap, Deep Sleep, Podcast, Socializing, Light Novel, etc.).",
+      "hint": "The mind needs diverse recovery: micro-breaks, restorative sleep, and relaxing entertainment."
     },
     "ACH_024": {
-      "name": "Mindset: Keberanian Aturan 85% (Kumpul Nekat)",
-      "desc": "Berhasil meluluskan Tugas Akhir menggunakan mekanisme Aturan 85% (Kumpul Nekat).",
-      "hint": "Terkadang selesai lebih baik daripada sempurna saat tenggat waktu telah mengetuk pintu."
+      "name": "The 85% Clutch",
+      "desc": "Successfully pass the Final Project (Thesis) using the 85% Clutch Rule mechanism.",
+      "hint": "Sometimes done is better than perfect when the deadline is knocking on the door."
     },
     "ACH_025": {
-      "name": "Mindset: Tangguh Hadapi Dinamika Kampus",
-      "desc": "Mengambil keputusan pada 3 Event Kampus tak terduga dan menjaga semester tetap aman.",
-      "hint": "Hadapi kejutan pergaulan, kegiatan himpunan, dan dinamika kampus dengan kepala dingin."
+      "name": "Campus Veteran",
+      "desc": "Make sound choices during 3 unexpected Campus Events while keeping the semester safe.",
+      "hint": "Handle social surprises, club duties, and campus twists with a level head."
     },
     "ACH_026": {
-      "name": "Mindset: Keseimbangan Hidup Semester",
-      "desc": "Menuntaskan satu semester tanpa pernah terkena Burnout Total (Stres ≥ 10) atau Apatis (Joy = 0).",
-      "hint": "Jaga suasana hati dan tingkat ketegangan pikiran tetap dalam rentang stabil sepanjang waktu."
+      "name": "Semester Life Balance",
+      "desc": "Complete a full semester without ever hitting Total Burnout (Stress >= 10) or Apathy (Joy = 0).",
+      "hint": "Keep your mood and mental tension within a healthy, stable range from start to finish."
     },
     "ACH_027": {
-      "name": "Mindset: Relaksasi Sore Hari yang Teduh",
-      "desc": "Mengambil waktu istirahat di babak Sore pada 3 cycle yang berbeda.",
-      "hint": "Luangkan waktu sejenak di senja hari untuk memulihkan tenaga sebelum sesi malam tiba."
+      "name": "Peaceful Twilight Break",
+      "desc": "Take a restful break during the Afternoon phase across 3 different cycles.",
+      "hint": "Set aside a moment in the golden hour to recharge before evening study kicks in."
     },
     "ACH_028": {
-      "name": "Mindset: Tidur Berkualitas Tanpa Beban",
-      "desc": "Menggunakan aksi Istirahat Tidur Cukup saat Beban Mental bernilai 0.",
-      "hint": "Rasakan tidur paling nyenyak saat seluruh tugas di meja telah selesai dikumpulkan."
+      "name": "Sound Sleep, Zero Burden",
+      "desc": "Use the Adequate Sleep rest action while Mental Burden is exactly 0.",
+      "hint": "Experience the deepest, most restorative sleep when your desk has zero pending assignments."
     },
     "ACH_029": {
-      "name": "Mindset: Pereda Kepanikan Menjelang Ujian",
-      "desc": "Memanfaatkan teknik relaksasi saat Stres bernilai 7 untuk mencegah ambang bahaya Stres 8.",
-      "hint": "Kenali tanda peringatan dini kecemasan sebelum pikiran masuk fase panik akut."
+      "name": "Pre-Exam Calming",
+      "desc": "Use a relaxation technique when Stress hits 7 to prevent crossing into the danger zone of 8.",
+      "hint": "Spot early anxiety warning signs before panic spirals out of control."
     },
     "ACH_030": {
-      "name": "Mindset: Pelindung Semangat Belajar (Joy Guard)",
-      "desc": "Menaikkan nilai Joy dari level kritis (≤ 2) kembali ke zona ceria (≥ 7).",
-      "hint": "Temukan kembali kebahagiaan belajar lewat hobi dan interaksi suportif dengan kawan."
+      "name": "Joy Guard",
+      "desc": "Raise Joy from a critical slump (<= 2) back up to the high-spirits zone (>= 7).",
+      "hint": "Rediscover the joy of learning through favorite hobbies and uplifting social time."
     },
     "ACH_031": {
-      "name": "Mindset: Tidur Siang Penyegar Pikiran (Power Nap)",
-      "desc": "Mengambil istirahat tidur siang singkat di babak Siang sebanyak 3 kali.",
-      "hint": "Rehat 15–20 menit di tengah hari mampu menyegarkan kembali daya serap otak."
+      "name": "Power Nap Reboot",
+      "desc": "Take a short Power Nap during the Noon phase 3 times across the semester.",
+      "hint": "Shake off afternoon fatigue quickly to maintain sharp focus for the rest of the day."
     },
     "ACH_032": {
-      "name": "Mindset: Obrolan Suportif Teman Kos",
-      "desc": "Menggunakan aksi istirahat ngobrol santai minimal 3 kali dalam satu semester.",
-      "hint": "Jangan pendam beban sendirian; berbagi tawa sejenak dengan teman bisa mengusir jenuh."
+      "name": "Dorm Banter",
+      "desc": "Use the casual social chat rest action at least 3 times in a single semester.",
+      "hint": "Don't bottle up stress: venting and joking with dorm mates lightens the soul."
     },
     "ACH_033": {
-      "name": "Mindset: Menikmati Cerita Fiksi (Membaca Novel Ringan)",
-      "desc": "Menggunakan aksi istirahat Membaca Novel Ringan minimal 3 kali dalam satu semester untuk memulihkan Joy dan memicu bonus pemahaman materi.",
-      "hint": "Luangkan waktu menyelami bacaan fiksi ringan untuk mengembalikan kesegaran pikiran."
+      "name": "Light Novel Escapism",
+      "desc": "Use the Read Light Novel rest action at least 3 times to restore Joy and unlock comprehension bonuses.",
+      "hint": "Immerse yourself in fiction to relax a tired mind and spark lateral thinking."
     },
     "ACH_034": {
-      "name": "Mindset: Penyelesai Lima Event Kampus",
-      "desc": "Menyelesaikan dan mengambil keputusan bijak pada minimal 5 Event Kampus tak terduga dalam satu semester.",
-      "hint": "Hadapi dinamika kehidupan pergaulan kampus dan tuntaskan 5 kejutan yang datang."
+      "name": "Campus Event Finisher",
+      "desc": "Successfully resolve and make wise choices in at least 5 random Campus Events in one term.",
+      "hint": "Campus life is full of surprises: balance flexibility with your academic routine."
     },
     "ACH_035": {
-      "name": "Mindset: Keputusan Bebas Stres",
-      "desc": "Menyelesaikan 3 Event Kampus secara berturut-turut tanpa pernah memicu kenaikan poin Stres.",
-      "hint": "Pilih solusi paling berkepala dingin di setiap kejutan acara himpunan dan dinamika teman."
+      "name": "Stress-Free Choices",
+      "desc": "Resolve 3 consecutive Campus Events without gaining a single point of Stress.",
+      "hint": "Assess situations calmly and choose sensible options that avoid unnecessary strain."
     },
     "ACH_036": {
-      "name": "Mindset: Ketenangan di Tengah Badai Ujian",
-      "desc": "Menjaga nilai Stres tetap di bawah 5 sepanjang Chapter 4 (Cycle 13 s.d. 16).",
-      "hint": "Tetap berkepala dingin di pekan penutupan semester yang penuh deadline tugas."
+      "name": "Calm Amid Finals",
+      "desc": "Keep Stress below 5 throughout the entire Chapter 4 (Cycles 13 through 16).",
+      "hint": "Finish coursework early and rest regularly to face finals with complete peace of mind."
     },
     "ACH_037": {
-      "name": "Mindset: Pemulihan Energi Penuh (Max Energy)",
-      "desc": "Memulihkan Energi hingga mencapai batas maksimal 10 poin.",
-      "hint": "Istirahat yang tepat dan pola tidur teratur akan mengembalikan energimu ke puncaknya."
+      "name": "Max Energy Recharge",
+      "desc": "Restore Energy all the way to its maximum capacity of 10 points.",
+      "hint": "Rest deeply to top off your tank and tackle demanding coursework head-on."
     },
     "ACH_038": {
-      "name": "Mindset: Semangat Belajar Membara (Joy 10 Streak)",
-      "desc": "Mempertahankan nilai Joy maksimal 10 poin selama minimal 3 babak berturut-turut di tengah semester.",
-      "hint": "Jaga antusiasme belajarmu tetap menyala di puncak kegembiraan tanpa padam."
+      "name": "Blazing Motivation Streak",
+      "desc": "Maintain maximum Joy (10 points) for at least 3 consecutive phases during the semester.",
+      "hint": "Tap into the genuine thrill of learning and ride the wave of sustained enthusiasm."
     },
     "ACH_039": {
-      "name": "Mindset: Pikiran Sejernih Embun (Zero Stress)",
-      "desc": "Mencapai nilai Stres tepat 0 poin setelah menyelesaikan sesi istirahat.",
-      "hint": "Hapus seluruh beban pikiran dan nikmati ketenangan tanpa rasa cemas sedikit pun."
+      "name": "Pristine Mind (Zero Stress)",
+      "desc": "Reach exactly 0 Stress points after completing a restful recovery session.",
+      "hint": "Let go of all worries and experience the absolute clarity of an unburdened mind."
     },
     "ACH_040": {
-      "name": "Mindset: Penyintas Tekanan Semester",
-      "desc": "Menyelesaikan semester setelah sempat mengalami Stres 9 selama 2 babak berturut-turut.",
-      "hint": "Buktikan bahwa situasi yang nyaris membakar semangat tetap bisa kamu balikkan."
+      "name": "Semester Survivor",
+      "desc": "Successfully complete the semester after enduring near-fatal Stress 9 for 2 consecutive phases.",
+      "hint": "Demonstrate grit on the edge of the abyss and master the art of crisis recovery."
     },
     "ACH_041": {
-      "name": "Academic: Presensi Paripurna (100% Hadir)",
-      "desc": "Menghadiri seluruh sesi perkuliahan tanpa pernah bolos sekalipun (0 absensi).",
-      "hint": "Disiplin hadir di kelas tatap muka sepanjang 16 hari kalender perkuliahan."
+      "name": "Perfect Attendance",
+      "desc": "Attend every single lecture session this semester without a single absence (0 skips).",
+      "hint": "Maintain disciplined daily routines and treat scheduled classes as a top priority."
     },
     "ACH_042": {
-      "name": "Academic: Pemahaman Menyeluruh (Cap 120)",
-      "desc": "Mencapai batas maksimal 120 Poin Pemahaman pada salah satu mata kuliah.",
-      "hint": "Dalami materi kuliah melampaui tuntutan standar ujian hingga memahami konsep dasarnya."
+      "name": "Complete Mastery (Cap 120)",
+      "desc": "Reach the maximum cap of 120 Comprehension Points in any single course.",
+      "hint": "Review rigorously and master every foundational concept of the subject."
     },
     "ACH_043": {
-      "name": "Academic: Transkrip Idaman (Minimal Serba B+)",
-      "desc": "Meraih nilai akhir minimal B+ di seluruh mata kuliah tanpa ada nilai C, D, atau E.",
-      "hint": "Pertahankan kualitas pengerjaan tugas dan penguasaan materi merata di setiap kelas."
+      "name": "Dean's List (All B+ or Above)",
+      "desc": "Earn a final grade of at least B+ across all courses with zero C's, D's, or E's.",
+      "hint": "Balance your study time across all subjects so no single course lags behind."
     },
     "ACH_044": {
-      "name": "Academic: Lulusan Terbaik (Predikat Tier S)",
-      "desc": "Menyelesaikan semester dengan meraih Gelar Kelulusan Tertinggi Tier S.",
-      "hint": "Tunjukkan dedikasi terbaik lewat IPK tinggi, minim absensi, dan tugas terselesaikan."
+      "name": "Top Honors (Tier S)",
+      "desc": "Complete the semester achieving the highest graduation rank: Tier S.",
+      "hint": "Combine a stellar GPA, completed tasks, and zero skips to reach the summit."
     },
     "ACH_045": {
-      "name": "Academic: Kesempurnaan Mutlak (IPK 4.00 Bulat)",
-      "desc": "Meraih Indeks Prestasi Kumulatif sempurna 4.00 bulat tanpa satu pun nilai di bawah A.",
-      "hint": "Raih nilai A mutlak di seluruh mata kuliah semester aktif tanpa celah."
+      "name": "Absolute Perfection (GPA 4.00)",
+      "desc": "Earn a flawless, flat 4.00 GPA with not a single grade below straight A.",
+      "hint": "Leave no room for compromise: maximize course comprehension across the board."
     },
     "ACH_046": {
-      "name": "Academic: Juara Bertahan Beban Berat (100% Tugas)",
-      "desc": "Menyelesaikan seluruh tugas perkuliahan aktif tanpa meninggalkan satu pun di laci tugas.",
-      "hint": "Kumpulkan seluruh tugas kuliah dari skala kecil hingga tugas akhir tepat pada waktunya."
+      "name": "Heavy Lifter (100% Tasks)",
+      "desc": "Complete and submit every single active assignment without leaving any in the drawer.",
+      "hint": "Conquer procrastination and systematically clear your desk docket before time runs out."
     },
     "ACH_047": {
-      "name": "Academic: Master Mata Kuliah Pertama",
-      "desc": "Mencapai nilai akhir A pada mata kuliah dengan bobot SKS terbesar di semester aktif.",
-      "hint": "Prioritaskan pemahaman pada mata kuliah penentu bobot indeks prestasimu."
+      "name": "Core Subject Ace",
+      "desc": "Earn a final grade of A in the course carrying the highest credit weight (SKS).",
+      "hint": "Focus your strongest study resources on the flagship course that anchors your semester."
     },
     "ACH_048": {
-      "name": "Academic: Lulusan Sangat Memuaskan (Tier A)",
-      "desc": "Menyelesaikan semester dengan meraih predikat kelulusan Tier A.",
-      "hint": "Jaga stabilitas nilai dan kehadiran kuliah untuk memastikan kelulusan memuaskan."
+      "name": "High Honors (Tier A)",
+      "desc": "Complete the semester achieving the distinguished graduation rank: Tier A.",
+      "hint": "Sustain steady study momentum to secure a strong GPA and high task completion."
     },
     "ACH_049": {
-      "name": "Academic: Penuntas Sidang Tugas Akhir",
-      "desc": "Menuntaskan Tugas Akhir hingga progres 100% dan mengumpulkannya secara sah.",
-      "hint": "Buktikan hasil riset dan tulisan tugas akhirmu tuntas sempurna sebelum sidang akhir."
+      "name": "Thesis Defense Victor",
+      "desc": "Complete the Final Project (Thesis) to 100% progress and submit it officially.",
+      "hint": "Break the massive project into bite-sized milestones and push steadily to the finish line."
     },
     "ACH_050": {
-      "name": "Academic: Pemahaman Rata Menyeluruh",
-      "desc": "Mencapai minimal 80 Poin Pemahaman di seluruh mata kuliah yang diambil.",
-      "hint": "Jangan hanya unggul di satu kelas favorit; bagikan waktu belajar secara berimbang."
+      "name": "Balanced Comprehension",
+      "desc": "Reach at least 80 Comprehension Points across all enrolled courses.",
+      "hint": "Avoid neglecting difficult subjects and elevate every class above a solid benchmark."
     },
     "ACH_051": {
-      "name": "Academic: Pembalik Keadaan Ujian",
-      "desc": "Meraih nilai akhir minimal B pada mata kuliah yang sempat berada di bawah 30 Poin Pemahaman di paruh awal semester (Chapter 1-2).",
-      "hint": "Bangkitkan pemahaman mata kuliah yang sempat tertinggal sebelum ujian semester tiba."
+      "name": "Finals Turnaround",
+      "desc": "Earn at least a final grade of B in a course that lagged below 30 Comprehension in Chapters 1-2.",
+      "hint": "Never give up after a slow start: focused second-half studying can turn any grade around."
     },
     "ACH_052": {
-      "name": "Academic: Disiplin Tatap Muka Semester Awal",
-      "desc": "Menghadiri seluruh sesi perkuliahan aktif di Chapter 1 & 2 (8 hari pertama) tanpa pernah menggunakan hak bolos satu kali pun.",
-      "hint": "Bangun komitmen hadir di kelas sejak awal semester tanpa pernah sekali pun bolos."
+      "name": "Early Term Discipline",
+      "desc": "Attend every scheduled lecture in Chapters 1 & 2 (the first 8 days) without using a single skip.",
+      "hint": "Build strong attendance habits right from the starting gate to anchor your semester."
     },
     "ACH_053": {
-      "name": "Academic: Penuntas Tugas Skala Sedang",
-      "desc": "Menyelesaikan minimal 3 tugas skala Sedang dalam satu semester.",
-      "hint": "Selesaikan laporan praktikum dan makalah semesteran tepat pada waktunya."
+      "name": "Mid-Scale Task Master",
+      "desc": "Complete and turn in at least 3 Medium-scale assignments in a single semester.",
+      "hint": "Master the steady cadence required to draft and polish mid-sized coursework."
     },
     "ACH_054": {
-      "name": "Academic: Pakar Proyek Skala Besar",
-      "desc": "Menyelesaikan 2 tugas kuliah skala Besar dengan progres 100% penuh.",
-      "hint": "Tuntaskan proyek besar dengan perencanaan matang tanpa tergesa-gesa."
+      "name": "Major Project Specialist",
+      "desc": "Complete 2 Large-scale assignments to 100% progress and submit them.",
+      "hint": "Tackle intimidating projects smoothly by applying chunking and time-boxing."
     },
     "ACH_055": {
-      "name": "Academic: Kelulusan Bebas Remedial",
-      "desc": "Menuntaskan semester tanpa satupun nilai akhir C, D, atau E.",
-      "hint": "Pastikan semua mata kuliah lulus bersih tanpa perlu ujian perbaikan semester."
+      "name": "Remedial-Free Graduation",
+      "desc": "Complete the semester without a single C, D, or E grade on your transcript.",
+      "hint": "Elevate your weakest subjects so every course safely clears the pass line."
     },
     "ACH_056": {
-      "name": "Academic: Koleksi Empat Nilai A",
-      "desc": "Meraih nilai A mutlak pada minimal 4 mata kuliah dalam satu transkrip semester.",
-      "hint": "Dominasi transkrip nilaimu dengan capaian huruf A terbanyak."
+      "name": "Four A's Sweep",
+      "desc": "Earn an absolute grade of A in at least 4 courses on a single transcript.",
+      "hint": "Demonstrate scholarly excellence by pushing comprehension to the top across multiple classes."
     },
     "ACH_057": {
-      "name": "Academic: Ketuntasan Mandiri Tugas Kecil",
-      "desc": "Menyelesaikan seluruh tugas skala Kecil yang tersedia dalam semester aktif.",
-      "hint": "Tuntaskan latihan mingguan dan kuis kecil agar tidak menjadi beban di akhir."
+      "name": "Minor Task Cleaner",
+      "desc": "Complete and submit all available Small-scale assignments during the semester.",
+      "hint": "Never let quick chores pile up: knock small tasks out swiftly as they arrive."
     },
     "ACH_058": {
-      "name": "Academic: Strategi Belajar Tepat Sasaran",
-      "desc": "Mencapai IPK minimal 3.75 dengan total waktu bermain kurang dari 12 menit.",
-      "hint": "Buktikan pemahaman taktik belajar efektif tanpa bertele-tele dalam mengambil keputusan."
+      "name": "Speedy Academic",
+      "desc": "Achieve a GPA of at least 3.75 with a total real-time gameplay duration under 12 minutes.",
+      "hint": "Combine rapid decision-making with sharp resource planning to breeze through the term."
     },
     "ACH_059": {
-      "name": "Academic: Panen Pemahaman Kampus",
-      "desc": "Mengumpulkan total akumulasi minimal 400 Poin Pemahaman di seluruh mata kuliah semester aktif.",
-      "hint": "Perdalam pemahaman konsep di semua mata kuliah hingga akumulasi nilaimu melimpah."
+      "name": "Campus Wisdom Harvest",
+      "desc": "Accumulate a combined total of at least 400 Comprehension Points across all semester courses.",
+      "hint": "Study voraciously and absorb every ounce of knowledge the university has to offer."
     },
     "ACH_060": {
-      "name": "Academic: Wisudawan Teladan Kampus",
-      "desc": "Meraih kombinasi Tier S, IPK 4.00, 0 Absensi, dan 100% Tugas terselesaikan dalam satu semester.",
-      "hint": "Standar kelulusan tanpa tanding: hadir penuh, tugas bersih, dan nilai sempurna di semua lini."
+      "name": "Model Scholar",
+      "desc": "Achieve the quad-crown of Tier S, GPA 4.00, 0 Skips, and 100% Tasks completed in a single semester.",
+      "hint": "Mastery of studies, iron discipline, and flawless self-regulation: the pinnacle of campus achievement."
     },
     "ACH_061": {
-      "name": "Chronicle: Langkah Awal Raden",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Raden.",
-      "hint": "Bimbing mahasiswa teknik yang rajin ini melewati semester pertamanya."
+      "name": "Raden's First Step",
+      "desc": "Complete a full semester and successfully graduate with Raden.",
+      "hint": "Guide the friendly PR student Raden to balance campus socialization with study routines."
     },
     "ACH_062": {
-      "name": "Chronicle: Dedikasi Nirmala",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Nirmala.",
-      "hint": "Temani mahasiswi sastra yang perfeksionis ini meraih hasil akademik terbaiknya."
+      "name": "Nirmala's Devotion",
+      "desc": "Complete a full semester and successfully graduate with Nirmala.",
+      "hint": "Channel Nirmala's literary perfectionism into impeccably researched course essays."
     },
     "ACH_063": {
-      "name": "Chronicle: Keceriaan Celyn",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Celyn.",
-      "hint": "Bantu mahasiswi seni yang ceria ini menjaga motivasi belajar tetap menyala."
+      "name": "Celyn's Cheer",
+      "desc": "Complete a full semester and successfully graduate with Celyn.",
+      "hint": "Nurture Celyn's bright artistic spirits and turn her creative sparks into finished work."
     },
     "ACH_064": {
-      "name": "Chronicle: Ketangguhan Fabian",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Fabian.",
-      "hint": "Bimbing aktivis organisasi kampus ini menyeimbangkan rapat dan tugas kuliah."
+      "name": "Fabian's Grit",
+      "desc": "Complete a full semester and successfully graduate with Fabian.",
+      "hint": "Leverage Fabian's pragmatic business acumen to knock out projects cost-effectively."
     },
     "ACH_065": {
-      "name": "Chronicle: Kerja Keras Divan",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Divan.",
-      "hint": "Dukung mahasiswa pekerja paruh waktu ini menggapai mimpi sarjananya."
+      "name": "Divan's Labor",
+      "desc": "Complete a full semester and successfully graduate with Divan.",
+      "hint": "Combine Divan's thoughtful reflection with steady effort to conquer technical coursework."
     },
     "ACH_066": {
-      "name": "Chronicle: Kreativitas Sheva",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Sheva.",
-      "hint": "Arahkan rasa ingin tahu mahasiswi riset ini menjadi karya akademik yang solid."
+      "name": "Sheva's Spark",
+      "desc": "Complete a full semester and successfully graduate with Sheva.",
+      "hint": "Harness Sheva's boundless curiosity and test diverse study combos on your desk."
     },
     "ACH_067": {
-      "name": "Chronicle: Ketenangan Bhumi",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Bhumi di jalur tingkat Mahir.",
-      "hint": "Taklukkan dinamika emosional dan stabilitas belajar bersama mahasiswa senior ini."
+      "name": "Bhumi's Serenity",
+      "desc": "Complete a full semester and graduate with Bhumi on the Expert route.",
+      "hint": "Master Bhumi's adaptive ability to convert accumulated Stress directly into energy reserves."
     },
     "ACH_068": {
-      "name": "Chronicle: Resusitasi Mahika",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Mahika di jalur tingkat Mahir.",
-      "hint": "Bimbing mahasiswi kedokteran ini melewati shift jaga malam dan ujian klinis."
+      "name": "Mahika's Resuscitation",
+      "desc": "Complete a full semester and graduate with nursing student Mahika on the Expert route.",
+      "hint": "Manage the critical Code Blue emergency protocol and survive high-stakes nursing shifts."
     },
     "ACH_069": {
-      "name": "Chronicle: Sidang Malam Rendra",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Rendra di jalur tingkat Mahir.",
-      "hint": "Hadapi pengadilan nasib kartu Tarot bersama mahasiswa filsafat ini."
+      "name": "Rendra's Night Trial",
+      "desc": "Complete a full semester and graduate with law student Rendra on the Expert route.",
+      "hint": "Command the psychological Tarot card battles inside the nocturnal mock tribunal 'The Court'."
     },
     "ACH_070": {
-      "name": "Chronicle: Algoritma Rasheed",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Rasheed di jalur tingkat Mahir.",
-      "hint": "Kendalikan drift kecerdasan buatan dan raih kelulusan bersama mahasiswa informatika ini."
+      "name": "Rasheed's Algorithm",
+      "desc": "Complete a full semester and graduate with AI student Rasheed on the Expert route.",
+      "hint": "Correct AI drift by solving 4x4 Sudoku puzzles and unleash massive computational progress."
     },
     "ACH_071": {
-      "name": "Chronicle: Audit Ketat Nindya",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Nindya di jalur tingkat Mahir.",
-      "hint": "Kelola skala tugas terkunci dan tuntaskan semester akuntansi tanpa selisih."
+      "name": "Nindya's Strict Audit",
+      "desc": "Complete a full semester and graduate with accounting student Nindya on the Expert route.",
+      "hint": "Respect her locked task scale order and turn in every single ledger assignment cleanly."
     },
     "ACH_072": {
-      "name": "Chronicle: Sintesis Presisi Pia",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Pia di jalur tingkat Mahir.",
-      "hint": "Racik formula reagen kimia di laboratorium dan antarkan Pia meraih gelar sarjananya."
+      "name": "Pia's Formula Synthesis",
+      "desc": "Complete a full semester and graduate with pharmacy student Pia on the Expert route.",
+      "hint": "Synthesize laboratory reagents at the start of each chapter to brew potent study potions."
     },
     "ACH_073": {
-      "name": "Chronicle: Jiwa Sosial Raden",
-      "desc": "Memanfaatkan istirahat sosial (kantin/main game) minimal 4 kali dan menyelesaikan semester tanpa pernah memaksakan belajar di babak Malam bersama Raden.",
-      "hint": "Manfaatkan keramahan Raden di siang hari dan hindari begadang sendirian yang menguras staminanya."
+      "name": "Raden's Social Soul",
+      "desc": "Use social rest (cafeteria/gaming) 4+ times and graduate with Raden without nocturnal cramming.",
+      "hint": "Avoid night burnout by enjoying daytime friendships that fuel your academic drive."
     },
     "ACH_074": {
-      "name": "Chronicle: Sentuhan Sempurna Nirmala",
-      "desc": "Menuntaskan tugas skala Besar bersama Nirmala dengan pemahaman tepat 100%.",
-      "hint": "Terapkan ketelitian ekstra Nirmala agar mutu laporanmu tidak memiliki cela."
+      "name": "Nirmala's Masterpiece",
+      "desc": "Submit a Large-scale assignment with Nirmala with course comprehension at exactly 100%.",
+      "hint": "Hone every argument and citation to deliver an unblemished academic report."
     },
     "ACH_075": {
-      "name": "Chronicle: Sorak Semangat Celyn",
-      "desc": "Mempertahankan nilai Joy minimal 8 selama 4 cycle berturut-turut bersama Celyn.",
-      "hint": "Sebarkan aura positif Celyn untuk menjaga suasana hati selalu ceria."
+      "name": "Celyn's Cheer Spirit",
+      "desc": "Maintain a Joy score of at least 8 for 4 consecutive cycles while playing as Celyn.",
+      "hint": "Spread Celyn's radiant positivity to keep enthusiasm soaring continuously."
     },
     "ACH_076": {
-      "name": "Chronicle: Orderan Sampingan (Joki Fabian)",
-      "desc": "Memainkan kartu eksklusif Side Hustle bersama Fabian dan berhasil mendapatkan pesanan joki/proyek sampingan untuk mendongkrak keuntungan dan menurunkan Beban Mental.",
-      "hint": "Manfaatkan naluri bisnis taktis Fabian untuk mencari proyek sampingan di sela-sela jadwal kuliah."
+      "name": "Fabian's Side Hustle",
+      "desc": "Play Fabian's exclusive Side Hustle card, land freelance gigs, and reduce Mental Burden.",
+      "hint": "Harness his entrepreneurial spirit to complete side projects and ease academic anxiety."
     },
     "ACH_077": {
-      "name": "Chronicle: Refleksi Edukatif Divan",
-      "desc": "Memaksimalkan trait Reflective Learner dengan mengambil istirahat edukatif (baca buku/nonton dokumenter) untuk meraup lonjakan pemahaman materi (+150%) minimal 3 kali.",
-      "hint": "Istirahat bukan berarti berhenti belajar; resapi bacaan dan tontonan edukatif bersama Divan."
+      "name": "Divan's Reflective Study",
+      "desc": "Maximize Divan's Reflective Learner trait with educational rest (books/docs) to trigger 3 huge surges (+150%).",
+      "hint": "Resting is learning: absorb deep insights from thoughtful reading and documentaries."
     },
     "ACH_078": {
-      "name": "Chronicle: Eksperimen Tak Terduga Sheva",
-      "desc": "Memainkan 4 variasi kartu teknik berbeda dalam 2 cycle bersama Sheva.",
-      "hint": "Biarkan rasa ingin tahu Sheva mencoba berbagai strategi baru di meja belajar."
+      "name": "Sheva's Wild Experiment",
+      "desc": "Play 4 completely different technique cards within 2 cycles while playing as Sheva.",
+      "hint": "Defy rigid routines and rapidly test out unconventional study methodologies on your desk."
     },
     "ACH_079": {
-      "name": "Chronicle: Konversi Stres Mutlak Bhumi",
-      "desc": "Memanfaatkan kemampuan adaptasi Bhumi untuk mengonversi seluruh Stres yang ada menjadi tepat 0 poin dan menyimpannya ke tabungan energi cadangan.",
-      "hint": "Ubah beban tekanan akademik menjadi kekuatan fisik murni bersama Bhumi."
+      "name": "Bhumi's Absolute Zen",
+      "desc": "Use Bhumi's adaptive skill to convert all active Stress directly to 0 and deposit it into energy reserves.",
+      "hint": "Alchemize suffocating tension into pristine momentum, storing it for future challenges."
     },
     "ACH_080": {
-      "name": "Chronicle: Penyintas Darurat Medis (Code Blue)",
-      "desc": "Mengalami fase darurat medis Code Blue bersama Mahika dan selamat memakai protokol Revival.",
-      "hint": "Bangkit dari ambang kolaps fisik dengan protokol resusitasi tepat waktu."
+      "name": "Code Blue Survivor",
+      "desc": "Experience the critical medical emergency phase Code Blue with Mahika and survive using Revival.",
+      "hint": "Keep a steady hand during peak clinical crisis and execute the emergency revival protocol."
     },
     "ACH_081": {
-      "name": "Chronicle: Kemenangan Carpe Diem Rendra",
-      "desc": "Menghadapi sidang kartu malam The Court bersama Rendra dan berhasil menarik kartu Tarot keberuntungan Carpe Diem.",
-      "hint": "Petik keberuntungan tertinggi di pengadilan malam kartu Tarot bersama Rendra."
+      "name": "Rendra's Carpe Diem",
+      "desc": "Face the midnight tribunal 'The Court' with Rendra and successfully draw the lucky Tarot card Carpe Diem.",
+      "hint": "Step into the nightly courtroom boldly and turn fortune's wheel in your favor."
     },
     "ACH_082": {
-      "name": "Chronicle: Master Debugging AI (Sudoku 4x4)",
-      "desc": "Menyelesaikan puzzle Sudoku 4x4 untuk membersihkan galat dan drift AI bersama Rasheed tanpa menggunakan bantuan hint sekalipun.",
-      "hint": "Pecahkan kode logika Sudoku 4x4 secara murni dan mandiri demi memulihkan asisten AI."
+      "name": "AI Debugging Wizard (Sudoku 4x4)",
+      "desc": "Solve the 4x4 Sudoku puzzle to correct AI drift with Rasheed without using a single hint.",
+      "hint": "Engage pure deductive logic and patch algorithmic drift in record time."
     },
     "ACH_083": {
-      "name": "Chronicle: Disiplin Pembukuan Nindya",
-      "desc": "Menuntaskan seluruh tugas skala terkunci Nindya tanpa membiarkan ada tugas yang gugur.",
-      "hint": "Kunci urutan pengerjaan tugas akuntansi dan selesaikan satu demi satu secara tertib."
+      "name": "Nindya's Tight Ledger",
+      "desc": "Complete all of Nindya's scale-locked assignments without letting a single task drop or fail.",
+      "hint": "Adhere to strict accounting discipline and clear every audit ledger flawlessly."
     },
     "ACH_084": {
-      "name": "Chronicle: Alkemis Formula Laboratorium (5 Reaksi)",
-      "desc": "Berhasil meracik dan mengeksekusi total 5 variasi reaksi kimia laboratorium yang berbeda bersama Pia.",
-      "hint": "Eksplorasi variasi racikan asam, basa, dan katalis demi menghasilkan 5 formula laboratorium berbeda."
+      "name": "Lab Alchemist (5 Reactions)",
+      "desc": "Successfully concoct and execute a total of 5 different laboratory chemical reactions with Pia.",
+      "hint": "Master reagent chemistry formulas and synthesize game-changing concoctions in the lab."
     },
     "ACH_085": {
-      "name": "Archive: Sahabat Enam Mahasiswa (Reguler)",
-      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter mahasiswa reguler.",
-      "hint": "Luluskan Raden, Nirmala, Celyn, Fabian, Divan, dan Sheva ke gerbang sarjana."
+      "name": "The Regular Six",
+      "desc": "Complete a graduation semester with all 6 regular undergraduate students.",
+      "hint": "Leverage each character's unique strengths and guide the core squad across the stage."
     },
     "ACH_086": {
-      "name": "Archive: Kolektif Mahasiswa Tingkat Atas (Expert)",
-      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter tingkat Mahir/Expert.",
-      "hint": "Buktikan ketangguhanmu menuntaskan semester bersama Bhumi, Mahika, Rendra, Rasheed, Nindya, dan Pia."
+      "name": "The Expert Six",
+      "desc": "Complete a graduation semester with all 6 advanced Expert characters.",
+      "hint": "Master intricate domain mechanics and steer every expert scholar to graduation."
     },
     "ACH_087": {
-      "name": "Archive: Alumni Paripurna Kampus (12 Karakter)",
-      "desc": "Menuntaskan semester kelulusan dengan seluruh 12 mahasiswa Jadwal-In! tanpa terkecuali.",
-      "hint": "Raih pengakuan tertinggi sebagai saksi perjalanan seluruh mahasiswa kampus."
+      "name": "Campus Alumni Network (All 12)",
+      "desc": "Complete a graduation semester with all 12 Jadwal-In! students without exception.",
+      "hint": "Walk every academic path and lead the entire student roster across the graduation stage."
     },
     "ACH_088": {
-      "name": "Archive: Penjelajah Koleksi Catatan (25 Teknik)",
-      "desc": "Pernah memainkan minimal 25 variasi kartu teknik belajar yang berbeda di arsip pemain.",
-      "hint": "Perluas wawasan teknik belajarmu di setiap sesi penyusunan catatan baru."
+      "name": "Technique Explorer (25 Cards)",
+      "desc": "Play at least 25 different study technique cards across your lifetime player profile.",
+      "hint": "Branch out beyond go-to staples and experiment with diverse learning theories."
     },
     "ACH_089": {
-      "name": "Archive: Pustakawan Catatan Lengkap (39 Teknik)",
-      "desc": "Membuka dan pernah memainkan seluruh 39 variasi kartu teknik belajar di Jadwal-In!.",
-      "hint": "Lengkapi buku catatan belajarmu hingga seluruh kartu teknik berhasil kamu mainkan."
+      "name": "Grand Librarian (39 Cards)",
+      "desc": "Unlock and play all 39 classic study technique cards featured in Jadwal-In!.",
+      "hint": "Master every approach from time management to deep cognitive psychology."
     },
     "ACH_090": {
-      "name": "Archive: Sejarawan Kelulusan (10 Ending)",
-      "desc": "Membuka seluruh 10 kartu variasi Ending di Galeri Capaian Mahasiswa.",
-      "hint": "Telusuri setiap kemungkinan akhir semester: dari kelulusan gilang-gemilang hingga pelajaran hidup saat gagal."
+      "name": "Graduation Chronicler (10 Endings)",
+      "desc": "Unlock all 10 distinct Ending cards in the Student Achievement Gallery.",
+      "hint": "Experience both triumphant milestones and hard lessons to document every possible conclusion."
     },
     "ACH_091": {
-      "name": "Archive: Kolektor Ending Kemenangan",
-      "desc": "Membuka seluruh Ending kategori Kemenangan (Ending 1 s.d. Ending 6).",
-      "hint": "Raih berbagai spektrum kelulusan sarjana dari yang sempurna hingga lulus bersyarat."
+      "name": "Victory Collector",
+      "desc": "Unlock every single ending in the Victory category (Ending 1 through Ending 6).",
+      "hint": "Adopt varied playstyles to achieve every shade of academic and personal triumph."
     },
     "ACH_092": {
-      "name": "Archive: Pemetik Hikmah Kegagalan",
-      "desc": "Pernah mengalami dan merefleksikan setidaknya satu Ending kegagalan semester.",
-      "hint": "Kegagalan adalah guru terbaik; pelajari sebabnya dan bangkit kembali di semester baru."
+      "name": "Wisdom from Defeat",
+      "desc": "Experience and reflect upon at least one semester defeat ending.",
+      "hint": "Failure is the greatest teacher: analyze what went wrong to emerge stronger next time."
     },
     "ACH_093": {
-      "name": "Archive: Anak Kalong Kampus",
-      "desc": "Mengeksekusi aksi belajar di babak Malam sebanyak 5 cycle berturut-turut.",
-      "hint": "Biasakan menyalakan lampu meja belajar saat keheningan malam menyelimuti kosan."
+      "name": "Night Owl Scholar",
+      "desc": "Execute study actions during the Night phase across 5 consecutive cycles.",
+      "hint": "Nighttime offers quiet focus, but beware the hidden toll of sleep debt and stress."
     },
     "ACH_094": {
-      "name": "Archive: Eksplorasi Gaya Rehat (8 Ragam Istirahat)",
-      "desc": "Pernah mencoba seluruh 8 variasi aksi istirahat yang tersedia di Jadwal-In! dalam riwayat bermain.",
-      "hint": "Cobalah berbagai cara melepas lelah dari Power Nap, Tidur Nyenyak, Podcast, Nongkrong, hingga Novel Ringan."
+      "name": "Rest Connoisseur (All 8 Rests)",
+      "desc": "Try all 8 distinct rest actions available in Jadwal-In! across your player career.",
+      "hint": "Optimal recovery depends on context: explore every tool to recharge body and mind."
     },
     "ACH_095": {
-      "name": "Archive: Koleksi Jam Krusial (Deadline Cycle 16)",
-      "desc": "Mengumpulkan Tugas Akhir tepat di hari terakhir perkuliahan (Cycle 16) sebelum semester berakhir.",
-      "hint": "Tuntaskan dan serahkan berkas tugas akhirmu tepat di penghujung hari penutupan semester."
+      "name": "Crucial Deadline (Cycle 16)",
+      "desc": "Submit your Final Project on the very last day of classes (Cycle 16) before the semester ends.",
+      "hint": "Hold your ground to the wire and deliver your magnum opus in the final moments."
     },
     "ACH_096": {
-      "name": "Archive: Tugas Akhir Paripurna",
-      "desc": "Menyelesaikan Tugas Akhir hingga mencapai progres tepat 100% dan pemahaman materi 100% murni tanpa menggunakan Aturan 85% (Kumpul Nekat).",
-      "hint": "Kumpulkan tugas akhir dalam kondisi sempurna tanpa kompromi kumpul nekat."
+      "name": "Pure Thesis (No Clutch)",
+      "desc": "Complete the Thesis to exactly 100% progress and 100% comprehension without using the 85% Clutch Rule.",
+      "hint": "Demonstrate uncompromising scholarship by polishing your capstone project to absolute completion."
     },
     "ACH_097": {
-      "name": "Archive: Penghuni Tetap Perpustakaan",
-      "desc": "Melakukan aksi belajar mandiri selama 4 babak berturut-turut tanpa sekalipun mengambil istirahat dan tetap menjaga Stres di bawah 7.",
-      "hint": "Tunjukkan ketahanan fokus di sudut perpustakaan tanpa membiarkan pikiranmu dilanda stres."
+      "name": "Library Resident",
+      "desc": "Study for 4 consecutive phases without taking a break while keeping Stress strictly below 7.",
+      "hint": "Combine efficient study cards to sustain marathon learning without letting anxiety spike."
     },
     "ACH_098": {
-      "name": "Archive: Pemberani Pilihan Acak (Reroll Master)",
-      "desc": "Menggunakan fasilitas Cari Ide Lain [R] hingga kuota habis dalam satu cycle.",
-      "hint": "Jangan ragu merombak kartu tanganmu saat mencari ide belajar yang lebih pas."
+      "name": "Reroll Master",
+      "desc": "Exhaust your full quota of Seek New Ideas [R] rerolls in a single cycle.",
+      "hint": "Don't settle for mediocre options: refresh your hand aggressively to find ideal cards."
     },
     "ACH_099": {
-      "name": "Archive: Lulusan Tanpa Reroll (Tangan Murni)",
-      "desc": "Menyelesaikan satu semester penuh hingga lulus tanpa pernah menekan tombol Cari Ide Lain [R] sekalipun (menerima kartu apa adanya).",
-      "hint": "Beradaptasilah dengan apa pun kartu catatan yang kamu miliki di tangan tanpa pernah merombaknya."
+      "name": "Pure Hand Graduation",
+      "desc": "Complete a full semester and graduate without ever pressing the Seek New Ideas [R] reroll button.",
+      "hint": "Play the cards you are dealt: the ultimate test of tactical flexibility and adaptation."
     },
     "ACH_100": {
-      "name": "Archive: Mahasiswa Legendaris Kampus",
-      "desc": "Membuka seluruh capaian prestasi yang tersedia di Jadwal-In! (Tercatat permanen di arsip pemain dan tetap aktif sekalipun ada penambahan capaian baru di masa depan).",
-      "hint": "Jelajahi setiap sudut kampus, teknik belajar, dan perjalanan mahasiswa hingga tuntas."
+      "name": "Campus Living Legend",
+      "desc": "Unlock every single achievement available in Jadwal-In! (Permanently inscribed in archive).",
+      "hint": "The absolute zenith of university mastery. Your name is etched forever in campus lore."
     },
     "ACH_101": {
-      "name": "Mastery: Kelulusan Sigap (15 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 15 menit.",
-      "hint": "Tuntaskan 16 cycle kuliah dengan tempo terarah tanpa berlama-lama di setiap babak."
+      "name": "Swift Scholar (15 Min)",
+      "desc": "Complete a full semester and graduate within a real-world duration of 15 minutes.",
+      "hint": "Maintain clean, swift decision-making to coast through the semester at pace."
     },
     "ACH_102": {
-      "name": "Mastery: Kelulusan Gesit (10 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 10 menit.",
-      "hint": "Hafalkan sinergi kartu belajarmu dan tentukan aksi dengan cekatan (~9 detik per babak)."
+      "name": "Brisk Scholar (10 Min)",
+      "desc": "Complete a full semester and graduate within a real-world duration of 10 minutes.",
+      "hint": "Know your deck instinctively to chain actions with rapid, fluid tempo."
     },
     "ACH_103": {
-      "name": "Mastery: Kelulusan Kilat (7 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 7 menit.",
-      "hint": "Ambil keputusan intuitif tanpa ragu di setiap transisi babak (~6.5 detik per babak)."
+      "name": "Flash Scholar (7 Min)",
+      "desc": "Complete a full semester and graduate within a real-world duration of 7 minutes.",
+      "hint": "Zero hesitation: trust your instincts and dash through all 16 cycles at breakneck speed."
     },
     "ACH_104": {
-      "name": "Mastery: Kelulusan Secepat Kilat (5 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 5 menit.",
-      "hint": "Batas ketangkasan reflek kognitif manusia: eksekusi kartu secara presisi dalam tempo puncak (~4.6 detik per babak)."
+      "name": "Lightning Scholar (5 Min)",
+      "desc": "Complete a full semester and graduate within a real-world duration of 5 minutes.",
+      "hint": "Superhuman speedrun pace: shave every millisecond and execute flawlessly on pure muscle memory."
     },
     "ACH_105": {
-      "name": "Mastery: Lulusan Terbaik Sigap (Tier S - 15 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 15 menit.",
-      "hint": "Raih kelulusan predikat puncak dengan manajemen waktu yang terencana dan efektif."
+      "name": "Swift Valedictorian (Tier S 15m)",
+      "desc": "Achieve the highest honors rank Tier S within a real-world duration of 15 minutes.",
+      "hint": "Pair swift play with rigorous study execution to claim top honors at high speed."
     },
     "ACH_106": {
-      "name": "Mastery: Lulusan Terbaik Gesit (Tier S - 10 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 10 menit.",
-      "hint": "Kombinasikan penguasaan materi tinggi dan kecepatan pengambilan keputusan di meja belajar."
+      "name": "Brisk Valedictorian (Tier S 10m)",
+      "desc": "Achieve the highest honors rank Tier S within a real-world duration of 10 minutes.",
+      "hint": "Plot the optimal academic path and build a lean, potent deck to secure Tier S quickly."
     },
     "ACH_107": {
-      "name": "Mastery: Lulusan Terbaik Kilat (Tier S - 7 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 7 menit.",
-      "hint": "Ciptakan transkrip nilai sempurna dalam ritme permainan cepat tanpa kesalahan taktik."
+      "name": "Flash Valedictorian (Tier S 7m)",
+      "desc": "Achieve the highest honors rank Tier S within a real-world duration of 7 minutes.",
+      "hint": "Zero margin for error: combine rapid-fire reflexes with airtight academic calculation."
     },
     "ACH_108": {
-      "name": "Mastery: Lulusan Terbaik Sempurna Kilat (Tier S - 5 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 5 menit.",
-      "hint": "Karya agung pemain mahir: nilai gemilang dan kecepatan eksekusi di batas kemampuan rasional."
+      "name": "Lightning Valedictorian (Tier S 5m)",
+      "desc": "Achieve the highest honors rank Tier S within an astonishing real-world duration of 5 minutes.",
+      "hint": "Legendary territory: master the entire game with absolute precision at hyper-speed."
     },
     "ACH_109": {
-      "name": "Mastery: Mahasiswa Berpengalaman (5 Semester)",
-      "desc": "Menyelesaikan total 5 semester kelulusan di riwayat akun pemain.",
-      "hint": "Terus latih kemampuan regulasi dirimu melewati 5 perjalanan kuliah berbeda."
+      "name": "Seasoned Student (5 Semesters)",
+      "desc": "Complete a total of 5 graduated semesters across your player career history.",
+      "hint": "Scholarship is built over time: leverage your experience to conquer new runs."
     },
     "ACH_110": {
-      "name": "Mastery: Sarjana Senior Kampus (15 Semester)",
-      "desc": "Menyelesaikan total 15 semester kelulusan di riwayat akun pemain.",
-      "hint": "Buktikan dedikasi belajar konsisten melintasi berbagai semester dan karakter."
+      "name": "Campus Veteran (15 Semesters)",
+      "desc": "Complete a total of 15 graduated semesters across your player career history.",
+      "hint": "A true master of university life: no turn of events can rattle your composure."
     },
     "ACH_111": {
-      "name": "Mastery: Tokoh Akademik Teladan (30 Semester)",
-      "desc": "Menyelesaikan total 30 semester kelulusan di riwayat akun pemain.",
-      "hint": "Bangun reputasi keunggulan manajemen waktu di kampus dengan 30 semester gemilang."
+      "name": "Academic Pillar (30 Semesters)",
+      "desc": "Complete a total of 30 graduated semesters across your player career history.",
+      "hint": "A monumental journey: your steadfast scholarship has become part of campus lore."
     },
     "ACH_112": {
-      "name": "Mastery: Legenda Hidup Sivitas Akademika (50 Semester)",
-      "desc": "Menyelesaikan total 50 semester kelulusan di riwayat akun pemain.",
-      "hint": "Puncak ketekunan sejati: 50 kali mengarungi dinamika perkuliahan dari awal hingga wisuda."
+      "name": "Living Legend (50 Semesters)",
+      "desc": "Complete an astonishing total of 50 graduated semesters across your player career.",
+      "hint": "An immortal monument of dedication: you have mastered every facet of academic life."
     },
     "ACH_113": {
-      "name": "Mastery: Predikat Unggul Ganda (Streak 2 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 2 semester secara berturut-turut.",
-      "hint": "Buktikan bahwa capaian lulusan terbaikmu bukan sekadar keberuntungan satu kali."
+      "name": "Back-to-Back Valedictorian (2x Tier S)",
+      "desc": "Achieve the highest honors rank Tier S in 2 consecutive semesters.",
+      "hint": "Prove that your greatness is no fluke through rock-solid academic consistency."
     },
     "ACH_114": {
-      "name": "Mastery: Trisula Lulusan Terbaik (Streak 3 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 3 semester secara berturut-turut.",
-      "hint": "Pertahankan mutu transkrip nilai puncak melewati tiga pergantian semester berturut-turut."
+      "name": "Triple Crown Scholar (3x Tier S)",
+      "desc": "Achieve the highest honors rank Tier S in 3 consecutive semesters.",
+      "hint": "Prove that you can reach the academic summit with any character or deck."
     },
     "ACH_115": {
-      "name": "Mastery: Kuartet Prestasi Emas (Streak 4 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 4 semester secara berturut-turut.",
-      "hint": "Tunjukkan konsistensi kepemimpinan akademik tingkat tinggi tanpa pernah terpeleset."
+      "name": "Golden Quartet (4x Tier S)",
+      "desc": "Achieve the highest honors rank Tier S in 4 consecutive semesters.",
+      "hint": "Perfect harmony between time management, study rigor, and emotional mastery."
     },
     "ACH_116": {
-      "name": "Mastery: Dinasti Keunggulan Abadi (Streak 5 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 5 semester secara berturut-turut.",
-      "hint": "Dominasi mutlak: 5 kali berturut-turut dinobatkan sebagai lulusan terbaik kampus."
+      "name": "Eternal Dynasty (5x Tier S)",
+      "desc": "Achieve the highest honors rank Tier S in 5 consecutive semesters.",
+      "hint": "Establish an unbreakable dynasty of scholarly perfection atop the university."
     },
     "ACH_117": {
-      "name": "Mastery: Presensi Disiplin Ganda (Streak 2 Semester)",
-      "desc": "Menuntaskan 2 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Jaga bangku kelasmu tidak pernah kosong selama 2 periode perkuliahan berturut-turut."
+      "name": "Double Perfect Attendance",
+      "desc": "Complete 2 consecutive semesters with 100% lecture attendance (0 skips).",
+      "hint": "Maintain disciplined habits across back-to-back semesters without skipping a single class."
     },
     "ACH_118": {
-      "name": "Mastery: Teladan Kehadiran Kampus (Streak 3 Semester)",
-      "desc": "Menuntaskan 3 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Buktikan komitmen tinggi menghadiri tatap muka dosen dalam 3 semester tanpa absen."
+      "name": "Attendance Role Model (3 Terms)",
+      "desc": "Complete 3 consecutive semesters with 100% lecture attendance (0 skips).",
+      "hint": "A paragon of daily discipline: prioritize your scheduled classes through thick and thin."
     },
     "ACH_119": {
-      "name": "Mastery: Benteng Disiplin Sivitas (Streak 4 Semester)",
-      "desc": "Menuntaskan 4 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Disiplin baja mahasiswa teladan: 64 pertemuan kuliah berturut-turut selalu hadir di kelas."
+      "name": "Discipline Bastion (4 Terms)",
+      "desc": "Complete 4 consecutive semesters with 100% lecture attendance (0 skips).",
+      "hint": "An unshakeable lifestyle fortress: impeccable health and unwavering routine."
     },
     "ACH_120": {
-      "name": "Mastery: Integritas Presensi Paripurna (Streak 5 Semester)",
-      "desc": "Menuntaskan 5 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Rekor tertinggi integritas kehadiran mahasiswa: 80 sesi kuliah hadir tanpa pernah terlewat sekalipun."
+      "name": "Flawless Integrity (5 Terms)",
+      "desc": "Complete 5 consecutive semesters with 100% lecture attendance (0 skips).",
+      "hint": "The gold standard of academic integrity: admired by professors across the faculty."
     },
     "ACH_121": {
-      "name": "Strategy: Pikiran Kritis Bebas Distorsi",
-      "desc": "Menuntaskan satu semester penuh tanpa membiarkan satu pun kartu Kesesatan Logika menyusup ke catatan belajarmu.",
-      "hint": "Jaga kesehatan mental dan jangan biarkan tugas kuliah terlantar berhari-hari agar prasangka buruk tidak merayapi pikiran."
+      "name": "Critical Thinker (Zero Fallacies)",
+      "desc": "Complete a full semester without letting a single Logical Fallacy card infiltrate your deck.",
+      "hint": "Ward off cognitive distortions caused by fatigue and stress through sound critical thinking."
     },
     "ACH_122": {
-      "name": "Strategy: Pembersih Racun Pikiran",
-      "desc": "Berhasil membuang kartu Kesesatan Logika dari catatan belajar melalui sesi Rapikan Catatan Belajar (Deck Thinning).",
-      "hint": "Evaluasi pola pikirmu di akhir chapter dan buang alasan-alasan yang menghambat belajarmu."
+      "name": "Mental Detox",
+      "desc": "Successfully purge a Logical Fallacy card from your deck during a Deck Thinning session.",
+      "hint": "Recognize cognitive blind spots and cleanse mental distortions from your study routine."
     },
     "ACH_123": {
-      "name": "Strategy: Tangguh Melawan Ad Hominem",
-      "desc": "Berhasil menyelesaikan dan mengumpulkan tugas kuliah saat kartu Ad Hominem sedang bercokol di tanganmu.",
-      "hint": "Jangan biarkan rasa kesal pada dosen membuatmu berhenti menyelesaikan kewajiban akademik."
+      "name": "Unshaken by Ad Hominem",
+      "desc": "Successfully complete and submit an assignment while the Ad Hominem fallacy card sits in your hand.",
+      "hint": "Tune out self-doubt and personal attacks: focus steadfastly on the work at hand."
     },
     "ACH_124": {
-      "name": "Strategy: Kebal Bias Kesintasan",
-      "desc": "Berhasil menuntaskan progres tugas hingga 100% saat kartu Survivorship Bias aktif memotong progres belajarmu.",
-      "hint": "Abaikan cerita kawan yang mengaku tidak belajar tapi tetap dapat nilai bagus; fokus selesaikan bagianmu."
+      "name": "Survivorship Immunity",
+      "desc": "Reach 100% progress on an assignment while the Survivorship Bias fallacy actively cuts your progress.",
+      "hint": "Look past sensational outlier success stories and grind out real progress with steady discipline."
     },
     "ACH_125": {
-      "name": "Strategy: Penakluk Dilema Hitam-Putih",
-      "desc": "Mempertahankan nilai Joy minimal 6 poin saat kartu False Dilemma berada di tangan belajar.",
-      "hint": "Hidup perkuliahan tidak selalu soal 'sempurna atau gagal total'; rawat suasana hatimu di tengah ketidakpastian."
+      "name": "False Dilemma Conqueror",
+      "desc": "Maintain a Joy score of at least 6 points while the False Dilemma fallacy card is in your hand.",
+      "hint": "Escape toxic all-or-nothing thinking and preserve genuine emotional resilience."
     },
     "ACH_126": {
-      "name": "Strategy: Detoks Nalar Ganda",
-      "desc": "Berhasil membersihkan minimal 2 kartu Kesesatan Logika yang berbeda dalam satu semester yang sama.",
-      "hint": "Jangan simpan prasangka dan pembenaran semu; rapikan berkas catatanmu di setiap kesempatan thinning."
+      "name": "Double Detox",
+      "desc": "Successfully purge at least 2 different Logical Fallacy cards from your deck in the same semester.",
+      "hint": "Identify multiple cognitive blind spots and cleanse your thinking through active reflection."
     },
     "ACH_127": {
-      "name": "Strategy: Kemenangan Melawan Keraguan",
-      "desc": "Meraih predikat kelulusan minimal Tier A meskipun masih ada minimal 1 kartu Kesesatan Logika tersisa di dalam deck akhir.",
-      "hint": "Buktikan bahwa kamu tetap bisa lulus dengan gemilang meski sempat diganggu bisikan pesimis di kepala."
+      "name": "Triumph Over Doubt",
+      "desc": "Achieve a graduation rank of at least Tier A even with at least 1 Logical Fallacy card remaining in your deck.",
+      "hint": "Prove that imperfect conditions cannot stop disciplined, relentless execution."
     },
     "ACH_128": {
-      "name": "Strategy: Ensiklopedia Kesesatan Berpikir",
-      "desc": "Pernah mengalami dan merefleksikan seluruh 5 jenis kartu Kesesatan Logika sepanjang riwayat akun bermain.",
-      "hint": "Kenali seluruh jebakan pikiran mahasiswa: dari menyalahkan orang lain, menyederhanakan masalah, hingga bias sukses semu."
+      "name": "Fallacy Compendium",
+      "desc": "Experience and reflect upon all 5 distinct Logical Fallacy cards across your player history.",
+      "hint": "Understanding every cognitive trap is the foundation of sharp, unshakeable critical thinking."
     },
     "ACH_129": {
-      "name": "Strategy: Janji Komitmen Ditepati",
-      "desc": "Mengikat janji belajar di babak Pagi lewat kartu If-Then Plan dan sukses menepatinya di babak yang ditentukan.",
-      "hint": "Buat rencana konkret: 'Jika waktu belajar tiba, maka aku akan langsung membuka berkas tugas tanpa menunda.'"
+      "name": "Pact Kept",
+      "desc": "Set an implementation intention in the Morning with If-Then Plan and fulfill it in the target phase.",
+      "hint": "Pre-committing to 'if X happens, then I will do Y' is the ultimate behavioral shield against procrastination."
     },
     "ACH_130": {
-      "name": "Strategy: Integritas Janji Tiga Babak",
-      "desc": "Berhasil menepati janji komitmen If-Then Plan sebanyak 3 kali dalam satu semester tanpa pernah ingkar.",
-      "hint": "Jadikan niat implementasi sebagai kebiasaan baku; apa yang kamu rencanakan di pagi hari, tuntaskan saat itu juga."
+      "name": "Three-Cycle Integrity",
+      "desc": "Successfully fulfill If-Then Plan commitments 3 times in a single semester without failing once.",
+      "hint": "Honoring commitments to yourself builds formidable self-efficacy and unshakeable discipline."
     },
     "ACH_131": {
-      "name": "Strategy: Metakognisi Tepat Sasaran",
-      "desc": "Berhasil menebak prediksi pemahaman materi secara akurat pada pop-up interaktif kartu Judgment of Learning.",
-      "hint": "Ukur kapasitas pemahamanmu dengan jujur; jangan terlalu percaya diri dan jangan terlalu meremehkan diri."
+      "name": "Targeted Metacognition",
+      "desc": "Accurately predict your course comprehension in the Judgment of Learning interactive prompt.",
+      "hint": "Master self-assessment: calibrate your understanding objectively without false overconfidence."
     },
     "ACH_132": {
-      "name": "Strategy: Pakar Kalibrasi Diri",
-      "desc": "Meraih hasil prediksi akurat pada kartu Judgment of Learning sebanyak 3 kali dalam satu semester.",
-      "hint": "Ketepatan menilai kemampuan diri adalah tanda kematangan seorang pembelajar mandiri."
+      "name": "Self-Calibration Master",
+      "desc": "Achieve accurate predictions on the Judgment of Learning card 3 times in a single semester.",
+      "hint": "Scholars who accurately assess their own knowledge learn with surgical efficiency."
     },
     "ACH_133": {
-      "name": "Strategy: Penakluk Uji Mandiri Sulit",
-      "desc": "Memilih tingkat kesulitan 'Tinggi / Sulit' pada kartu Practice Test dan berhasil menjawab seluruh soal kuis.",
-      "hint": "Tantang dirimu dengan simulasi ujian terberat untuk melatih kesiapan mental menghadapi ujian sesungguhnya."
+      "name": "Hard Test Conqueror",
+      "desc": "Select the 'High / Hard' difficulty on the Practice Test card and answer every quiz problem.",
+      "hint": "Training under demanding test conditions makes real exams feel effortless."
     },
     "ACH_134": {
-      "name": "Strategy: Simulasi Mandiri Beruntun",
-      "desc": "Memainkan kartu Practice Test minimal 3 kali dalam satu semester untuk menguji kesiapan materi.",
-      "hint": "Biasakan menguji pemahaman lewat simulasi soal sebelum duduk di ruang ujian kampus."
+      "name": "Serial Mock Exam",
+      "desc": "Play the Practice Test card at least 3 times in a single semester to test exam readiness.",
+      "hint": "Active retrieval practice through frequent quizzing outperforms passive reading every time."
     },
     "ACH_135": {
-      "name": "Strategy: Konsolidasi Memori Malam",
-      "desc": "Memainkan kartu Sleep Consolidation di babak Malam dan menikmati pencairan bonus pemahaman di pagi hari.",
-      "hint": "Tidur cukup setelah belajar membantu otak mengendapkan dan merapikan materi kuliah ke memori permanen."
+      "name": "Night Sleep Consolidation",
+      "desc": "Play Sleep Consolidation during the Night phase and cash in your comprehension bonus the following morning.",
+      "hint": "Sleep is active cognitive work: the brain replays and cements daytime learning into long-term memory."
     },
     "ACH_136": {
-      "name": "Strategy: Panen Pagi Terencana",
-      "desc": "Berhasil mencairkan bonus pemahaman tertunda dari Sleep Consolidation sebanyak 3 kali dalam satu semester.",
-      "hint": "Bangun pagi dengan rasa tenang karena materi belajar semalam telah tertanam kokoh di ingatan."
+      "name": "Planned Morning Harvest",
+      "desc": "Collect the delayed comprehension payout from Sleep Consolidation 3 times in a single semester.",
+      "hint": "Turn quality night sleep into a compounding intellectual dividend every morning."
     },
     "ACH_137": {
-      "name": "Strategy: Segar Tanpa Lembam (NSDR)",
-      "desc": "Memainkan kartu Power Nap (NSDR) di babak Siang dan bangun segar tanpa mengalami kelembaman fisik (sleep inertia).",
-      "hint": "Istirahat tanpa tidur lelap selama 20 menit di tengah hari mampu mengembalikan fokus tanpa rasa pusing."
+      "name": "Alert Wakefulness (NSDR)",
+      "desc": "Play Power Nap (NSDR) during the Noon phase and wake up crisp with zero sleep inertia.",
+      "hint": "Non-Sleep Deep Rest (NSDR) restores cognitive baseline rapidly without lingering grogginess."
     },
     "ACH_138": {
-      "name": "Strategy: Gerak Singkat Pengusir Kantuk",
-      "desc": "Memainkan kartu Exercise Snack minimal 3 kali untuk memulihkan stamina di sela-sela waktu belajar.",
-      "hint": "Regangkan tubuh dan lakukan jalan cepat beberapa menit untuk melancarkan aliran darah ke kepala."
+      "name": "Wake-Up Exercise Snack",
+      "desc": "Play the Exercise Snack card at least 3 times to restore stamina between intense study bouts.",
+      "hint": "Brief movement bursts flush fresh oxygen to the prefrontal cortex and vanish fatigue."
     },
     "ACH_139": {
-      "name": "Strategy: Udara Segar Penenang Pikiran",
-      "desc": "Memainkan kartu Nature Break saat Stres berada di atas 6 dan berhasil meredakannya kembali ke zona aman.",
-      "hint": "Berjalanlah di taman kampus atau tatap pepohonan hijau untuk menurunkan ketegangan saraf belajarmu."
+      "name": "Nature's Calm",
+      "desc": "Play Nature Break when Stress is above 6 and successfully calm it back into the safe zone.",
+      "hint": "Strolling through campus greenery downregulates sympathetic arousal and restores mental clarity."
     },
     "ACH_140": {
-      "name": "Strategy: Tutor Sebaya Kampus",
-      "desc": "Memainkan kartu Peer Teaching minimal 3 kali untuk menguji penguasaan konsep lewat mengajari teman.",
-      "hint": "Cara terbaik menguji pemahaman sendiri adalah dengan mengajarkannya kepada kawan kuliahmu."
+      "name": "Peer Tutor",
+      "desc": "Play the Peer Teaching card at least 3 times to test and deepen conceptual mastery by teaching a peer.",
+      "hint": "Teaching is the highest form of learning: wherever your explanation stumbles marks a gap to close."
     },
     "ACH_141": {
-      "name": "Strategy: Belajar Kelompok Produktif",
-      "desc": "Memainkan kartu Study Group dan berhasil memicu sesi belajar produktif tanpa tergelincir menjadi acara gosip.",
-      "hint": "Satukan fokus kelompok belajarmu agar tugas kuliah selesai bersama tanpa membuang waktu percuma."
+      "name": "Productive Study Group",
+      "desc": "Play the Study Group card and trigger a productive collaborative session without slipping into idle gossip.",
+      "hint": "Clear agendas and mutual accountability transform study groups into peer-powered catalysts."
     },
     "ACH_142": {
-      "name": "Strategy: Pemanfaat Jam Kantor Dosen",
-      "desc": "Memainkan kartu Office Hours di babak Siang minimal 2 kali untuk berkonsultasi langsung dengan dosen pengampu.",
-      "hint": "Manfaatkan jam konsultasi resmi dosen untuk meluruskan materi perkuliahan yang masih membingungkan."
+      "name": "Office Hours Regular",
+      "desc": "Play the Office Hours card during the Noon phase at least 2 times to consult directly with professors.",
+      "hint": "Knocking on the professor's door resolves lingering confusion in minutes rather than days."
     },
     "ACH_143": {
-      "name": "Strategy: Buku Catatan Kesalahan (Error Log)",
-      "desc": "Memainkan kartu Error Log minimal 3 kali untuk mencatat dan mengevaluasi kekeliruan pengerjaan tugas.",
-      "hint": "Jangan buang tugas lamamu yang salah; catat bagian yang keliru agar tidak terulang pada ujian berikutnya."
+      "name": "Error Log Keeper",
+      "desc": "Play the Error Log card at least 3 times to systematically record and diagnose mistakes in your work.",
+      "hint": "Cataloging your mistakes ensures you never stumble into the same conceptual ditch twice."
     },
     "ACH_144": {
-      "name": "Strategy: Arsitek Meja Belajar",
-      "desc": "Memainkan kartu Environment Design untuk menyingkirkan benda-benda pengganggu dari meja belajarmu.",
-      "hint": "Singkirkan notifikasi ponsel dan tumpukan barang yang tidak perlu agar konsentrasimu tidak terbelah."
+      "name": "Desk Architect",
+      "desc": "Play the Environment Design card to purge all friction and distracting clutter from your study desk.",
+      "hint": "Never rely purely on willpower: design a physical space where concentration is the path of least resistance."
     },
     "ACH_145": {
-      "name": "Strategy: Sistem Catatan Rapi Cornell",
-      "desc": "Memainkan kartu Cornell Notes minimal 3 kali untuk merapikan catatan kuliah menjadi kolom kata kunci dan rangkuman.",
-      "hint": "Bagi kertas catatanmu menjadi area kata kunci, catatan utama, dan ringkasan ringkas di bagian bawah."
+      "name": "Cornell Notes System",
+      "desc": "Play the Cornell Notes card at least 3 times to structure lectures into cue columns and summaries.",
+      "hint": "Dividing notes into cues, details, and summaries supercharges subsequent review efficiency."
     },
     "ACH_146": {
-      "name": "Strategy: Pendobrak Buntu Pikir (Freewriting)",
-      "desc": "Memainkan kartu Freewriting Sprint untuk mendobrak kebuntuan saat tugas kuliahmu sedang membeku (Task Freeze).",
-      "hint": "Ketik apa saja yang ada di kepalamu tanpa mengoreksi tata bahasa untuk meruntuhkan tembok kebuntuan ide."
+      "name": "Freewriting Breakthrough",
+      "desc": "Play the Freewriting Sprint card to shatter creative block while an assignment is in Task Freeze.",
+      "hint": "Write without censoring yourself: momentum on the page thaws mental paralysis instantly."
     },
     "ACH_147": {
-      "name": "Strategy: Welas Asih pada Diri Sendiri",
-      "desc": "Memainkan kartu Self-Compassion Break saat merasa bersalah akibat menunda-nunda pengerjaan tugas.",
-      "hint": "Memaafkan diri sendiri atas penundaan yang lalu adalah langkah pertama untuk kembali mulai bekerja hari ini."
+      "name": "Self-Compassion Respite",
+      "desc": "Play Self-Compassion Break when feeling guilty about procrastinating and let go of self-blame.",
+      "hint": "Harsh self-criticism only deepens procrastination: self-kindness restores the emotional fuel to begin again."
     },
     "ACH_148": {
-      "name": "Strategy: Gema Belajar Berulang (Spaced Echo)",
-      "desc": "Memainkan kartu Spaced Echo pada chapter yang berbeda untuk mengulang kembali materi yang pernah dipelajari.",
-      "hint": "Ulangi materi kuliah dengan jeda beberapa hari agar ingatanmu tidak lapuk dimakan waktu."
+      "name": "Spaced Echo Recall",
+      "desc": "Play the Spaced Echo card across different chapters to review past course concepts along the forgetting curve.",
+      "hint": "Spacing out retrieval over time makes learning slightly harder, but far more durable."
     },
     "ACH_149": {
-      "name": "Strategy: Rintangan Berbuah Manis",
-      "desc": "Memainkan kartu Desirable Difficulty dan sukses menyelesaikan tugas kuliah tanpa bantuan jalan pintas.",
-      "hint": "Memilih metode belajar yang sengaja menuntut kerja keras otak akan menghasilkan pemahaman yang jauh lebih kokoh."
+      "name": "Desirable Difficulty Overcome",
+      "desc": "Play Desirable Difficulty and successfully complete coursework without resorting to easy shortcuts.",
+      "hint": "Easy learning leaves weak traces: embracing productive friction cements concepts deep in memory."
     },
     "ACH_150": {
-      "name": "Strategy: Ilham Berjalan Senja (Incubation)",
-      "desc": "Memainkan kartu Incubation Walk di babak Sore dan berhasil memicu lonjakan ide mendadak (Eureka Insight).",
-      "hint": "Saat pikiran mentok mencari solusi tugas, tinggalkan mejamu dan berjalanlah santai di sore hari."
+      "name": "Incubation Walk Insight",
+      "desc": "Play Incubation Walk during the Afternoon phase and trigger a sudden breakthrough Eureka Insight.",
+      "hint": "When stuck, step away and walk: your default mode network works on problems when you let go."
     },
     "ACH_151": {
-      "name": "Strategy: Penelusuran Akar Mengapa",
-      "desc": "Memainkan kartu Elaborative Interrogation minimal 3 kali untuk membedah alasan mendasar dari konsep kuliah.",
-      "hint": "Jangan hanya menghafal definisi; tanyakan 'mengapa fakta ini benar' hingga ke akar-akarnya."
+      "name": "Root Cause Inquirer",
+      "desc": "Play the Elaborative Interrogation card at least 3 times to probe the underlying 'why' of course ideas.",
+      "hint": "Asking 'why does this make sense?' links isolated facts into a resilient mental network."
     },
     "ACH_152": {
-      "name": "Strategy: Latihan Terarah Titik Lemah",
-      "desc": "Memainkan kartu Deliberate Practice pada mata kuliah yang memiliki Poin Pemahaman terendah hingga nilainya naik.",
-      "hint": "Pusatkan latihanmu pada bab kuliah yang paling kamu hindari sampai kamu benar-benar menguasainya."
+      "name": "Deliberate Practice Focus",
+      "desc": "Play Deliberate Practice on the course with the lowest Comprehension points until its grade improves.",
+      "hint": "True growth never happens in comfort zones: target your exact weaknesses with laser focus."
     },
     "ACH_153": {
-      "name": "Strategy: Lingkaran Belajar Kolaboratif",
-      "desc": "Memainkan kartu Peer Teaching dan Study Group dalam satu semester yang sama.",
-      "hint": "Kombinasikan belajar mandiri dengan diskusi aktif bersama teman kelompok untuk saling menguatkan."
+      "name": "Collaborative Learning Circle",
+      "desc": "Play both Peer Teaching and Study Group within the span of the same semester.",
+      "hint": "Studying in supportive community turns isolating coursework into vibrant collaborative progress."
     },
     "ACH_154": {
-      "name": "Strategy: Tritunggal Kebugaran Otak",
-      "desc": "Memainkan Exercise Snack, Nature Break, dan Incubation Walk dalam satu semester.",
-      "hint": "Jaga kebugaran jasmani dan kesejukan pikiran sebagai fondasi utama ketahanan belajar jangka panjang."
+      "name": "Brain Fitness Trinity",
+      "desc": "Play Exercise Snack, Nature Break, and Incubation Walk within a single semester.",
+      "hint": "Physical movement, green nature, and mental wandering: the scientifically proven trinity of brain health."
     },
     "ACH_155": {
-      "name": "Strategy: Koleksi Catatan Paripurna (58 Kartu)",
-      "desc": "Membuka dan pernah mencoba memainkan seluruh 58 variasi kartu teknik belajar yang ada di buku catatan Jadwal-In!.",
-      "hint": "Jelajahi seluruh perbendaharaan strategi manajemen waktu: dari Pomodoro klasik hingga Deliberate Practice."
+      "name": "Master Card Compendium (58 Cards)",
+      "desc": "Unlock and play every single one of the 58 study technique cards in the Jadwal-In! notebook.",
+      "hint": "The ultimate compendium of human learning methodology: there is no study strategy unknown to you."
     },
     "ACH_156": {
-      "name": "Strategy: Kapasitas Tangan Penuh (5 Kartu)",
-      "desc": "Memiliki dan memegang 5 kartu teknik belajar di tangan secara bersamaan di tengah babak perkuliahan.",
-      "hint": "Perluas kapasitas pilihan strategimu hingga meja belajarmu dipenuhi variasi catatan lengkap."
+      "name": "Full Hand Capacity (5 Cards)",
+      "desc": "Hold a full hand of 5 study technique cards simultaneously during a lecture phase.",
+      "hint": "Expand your hand size cap and wield a massive arsenal of tactical learning options at once."
     },
     "ACH_157": {
-      "name": "Strategy: Penyimpan Memori Jangka Panjang",
-      "desc": "Berhasil memindahkan minimal 2 kartu teknik ke dalam slot Long-Term Memory (LTM) agar tidak ikut terbuang ke discard pile.",
-      "hint": "Amankan strategi belajar andalanmu ke tempat khusus agar selalu siap digunakan kapan pun dibutuhkan."
+      "name": "Long-Term Memory Vault",
+      "desc": "Successfully store at least 2 technique cards in the Long-Term Memory (LTM) slot to prevent discard.",
+      "hint": "Anchor your most critical strategies in long-term memory, ready for deployment at any moment."
     },
     "ACH_158": {
-      "name": "Strategy: Wisudawan Nalar Murni",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dengan catatan 100% bebas dari segala bentuk Kesesatan Logika sepanjang 16 cycle.",
-      "hint": "Puncak integritas berpikir: lulus dengan prestasi tertinggi tanpa sekalipun membiarkan pikiran disesatkan alasan semu."
+      "name": "Pure Reason Scholar",
+      "desc": "Achieve the top Tier S honors while remaining 100% free from any Logical Fallacies across all 16 cycles.",
+      "hint": "Flawless critical thinking, iron self-regulation, and academic brilliance: the pinnacle of Jadwal-In!."
     }
   }
 }

@@ -2186,694 +2186,694 @@
       "hint": "展现自主目标制定、压力管理与深刻反思的全面平衡。"
     },
     "ACH_021": {
-      "name": "心智：Bangkit dari Krisis Stres",
-      "desc": "Berhasil meredakan kondisi Stres Tinggi (dari level genting >= 8 kembali ke zona tenang <= 3) sebelum terkena Burnout Total.",
-      "hint": "Saat beban pikiran mendekati batas ambang, prioritaskan istirahat dan redam ketegangan."
+      "name": "化解压力危机",
+      "desc": "在濒临彻底崩溃（压力≥10）之前，成功将极度紧绷的压力（≥8）平复至平静状态（≤3）。",
+      "hint": "当心理负荷逼近临界点时，请果断放下手头工作，优先通过休息舒缓紧绷神经。"
     },
     "ACH_022": {
-      "name": "心智：Hanyut dalam Konsentrasi (The Zone)",
-      "desc": "Mengaktifkan dan menikmati kondisi fokus mendalam The Zone selama babak belajar.",
-      "hint": "Padukan energi prima dan ketenangan batin untuk mencapai konsentrasi tanpa distraksi."
+      "name": "深度沉浸：心流领域",
+      "desc": "在学习回合中激活并享受「The Zone（心流状态）」带来的高效专注增益。",
+      "hint": "维持充足体能与平稳心境，进入排除一切外界干扰的超专注学习境界。"
     },
     "ACH_023": {
-      "name": "心智：Rehat Penuh Kesadaran",
-      "desc": "Memanfaatkan 4 variasi jenis istirahat yang berbeda dalam satu semester (Power Nap, Tidur Nyenyak, Podcast, Nongkrong, Novel Ringan, dll).",
-      "hint": "Pikiran butuh pemulihan beragam: dari rehat singkat, tidur nyenyak, hingga menikmati hiburan."
+      "name": "正念休憩",
+      "desc": "在单学期内尝试至少4种不同类型的休息方式（高效小憩、深睡、播客、闲聊、轻小说等）。",
+      "hint": "大脑需要多样化的舒缓方式：从微间歇小憩、深度充足睡眠到轻松娱乐交流应有尽有。"
     },
     "ACH_024": {
-      "name": "心智：Keberanian Aturan 85% (Kumpul Nekat)",
-      "desc": "Berhasil meluluskan Tugas Akhir menggunakan mekanisme Aturan 85% (Kumpul Nekat).",
-      "hint": "Terkadang selesai lebih baik daripada sempurna saat tenggat waktu telah mengetuk pintu."
+      "name": "85%法则的破釜沉舟",
+      "desc": "通过「85%法则（果断压哨交付）」特殊机制，成功通过毕业设计/论文答辩。",
+      "hint": "死线临头之际，完成往往比盲目追求不切实际的完美更重要。"
     },
     "ACH_025": {
-      "name": "心智：Tangguh Hadapi Dinamika Kampus",
-      "desc": "Mengambil keputusan pada 3 Event Kampus tak terduga dan menjaga semester tetap aman.",
-      "hint": "Hadapi kejutan pergaulan, kegiatan himpunan, dan dinamika kampus dengan kepala dingin."
+      "name": "从容应对校园动态",
+      "desc": "在3次突发校园随机事件中作出明智抉择，确保学期平稳渡过。",
+      "hint": "以冷静从容的头脑化解人际往来、社团活动与校园突发奇想带来的扰动。"
     },
     "ACH_026": {
-      "name": "心智：Keseimbangan Hidup Semester",
-      "desc": "Menuntaskan satu semester tanpa pernah terkena Burnout Total (Stres ≥ 10) atau Apatis (Joy = 0).",
-      "hint": "Jaga suasana hati dan tingkat ketegangan pikiran tetap dalam rentang stabil sepanjang waktu."
+      "name": "学期身心平衡",
+      "desc": "整学期中从未触发彻底崩溃（压力≥10）或心灰意冷（心态=0），顺利完成学期。",
+      "hint": "时刻注意调节心境活力与压力紧绷度，让身心指标全程处于稳健健康的区间。"
     },
     "ACH_027": {
-      "name": "心智：Relaksasi Sore Hari yang Teduh",
-      "desc": "Mengambil waktu istirahat di babak Sore pada 3 cycle yang berbeda.",
-      "hint": "Luangkan waktu sejenak di senja hari untuk memulihkan tenaga sebelum sesi malam tiba."
+      "name": "暮色黄昏小憩",
+      "desc": "在3个不同日程日的「黄昏」时段安排并享受休息。",
+      "hint": "在暮色降临、迎接晚自习之前，给自己留出片刻喘息时间来恢复体能。"
     },
     "ACH_028": {
-      "name": "心智：Tidur Berkualitas Tanpa Beban",
-      "desc": "Menggunakan aksi Istirahat Tidur Cukup saat Beban Mental bernilai 0.",
-      "hint": "Rasakan tidur paling nyenyak saat seluruh tugas di meja telah selesai dikumpulkan."
+      "name": "安然入梦（无负担睡眠）",
+      "desc": "在心理负担（Mental Burden）精确为0时，执行「充足睡眠」休息行动。",
+      "hint": "感受所有待办课业均已交付后，毫无牵挂与焦躁的深沉香甜睡眠。"
     },
     "ACH_029": {
-      "name": "心智：Pereda Kepanikan Menjelang Ujian",
-      "desc": "Memanfaatkan teknik relaksasi saat Stres bernilai 7 untuk mencegah ambang bahaya Stres 8.",
-      "hint": "Kenali tanda peringatan dini kecemasan sebelum pikiran masuk fase panik akut."
+      "name": "考前慌乱镇静剂",
+      "desc": "在压力值达到临界警戒线前夕（正好为7）运用舒缓技巧，阻止压力突破至高度焦虑（8）。",
+      "hint": "及早敏锐察觉焦虑信号，在大脑陷入急性恐慌前果断采取平复措施。"
     },
     "ACH_030": {
-      "name": "心智：Pelindung Semangat Belajar (Joy Guard)",
-      "desc": "Menaikkan nilai Joy dari level kritis (≤ 2) kembali ke zona ceria (≥ 7).",
-      "hint": "Temukan kembali kebahagiaan belajar lewat hobi dan interaksi suportif dengan kawan."
+      "name": "活力护卫",
+      "desc": "将跌入冰点危局（≤2）的心态活力（Joy）重新拉回欢快饱满的舒适区（≥7）。",
+      "hint": "通过充实的心灵爱好与互助同窗的暖意交流，重新点燃对求知与生活的热忱。"
     },
     "ACH_031": {
-      "name": "心智：Tidur Siang Penyegar Pikiran (Power Nap)",
-      "desc": "Mengambil istirahat tidur siang singkat di babak Siang sebanyak 3 kali.",
-      "hint": "Rehat 15–20 menit di tengah hari mampu menyegarkan kembali daya serap otak."
+      "name": "提神小憩（Power Nap）",
+      "desc": "在「午间」时段累计进行3次高效短暂的提神小憩休息。",
+      "hint": "用短促科学的午后小憩扫清困意，为后续的高强度自习注满充沛活力。"
     },
     "ACH_032": {
-      "name": "心智：Obrolan Suportif Teman Kos",
-      "desc": "Menggunakan aksi istirahat ngobrol santai minimal 3 kali dalam satu semester.",
-      "hint": "Jangan pendam beban sendirian; berbagi tawa sejenak dengan teman bisa mengusir jenuh."
+      "name": "寝室暖心长谈",
+      "desc": "在单学期内使用舍友闲聊交流类休息行动至少3次。",
+      "hint": "无需独自承受压力，与身边的同窗聊聊日常琐事与烦恼，心情便能迅速阴转晴。"
     },
     "ACH_033": {
-      "name": "心智：Menikmati Cerita Fiksi (Membaca Novel Ringan)",
-      "desc": "Menggunakan aksi istirahat Membaca Novel Ringan minimal 3 kali dalam satu semester untuk memulihkan Joy dan memicu bonus pemahaman materi.",
-      "hint": "Luangkan waktu menyelami bacaan fiksi ringan untuk mengembalikan kesegaran pikiran."
+      "name": "轻小说治愈时光",
+      "desc": "使用「翻阅轻小说」休息行动至少3次，在恢复心态（Joy）的同时激发理解力加成。",
+      "hint": "沉浸在生动有趣的幻想叙事中，让紧绷的大脑在放松中重获灵感启发。"
     },
     "ACH_034": {
-      "name": "心智：Penyelesai Lima Event Kampus",
-      "desc": "Menyelesaikan dan mengambil keputusan bijak pada minimal 5 Event Kampus tak terduga dalam satu semester.",
-      "hint": "Hadapi dinamika kehidupan pergaulan kampus dan tuntaskan 5 kejutan yang datang."
+      "name": "校园见闻历练者",
+      "desc": "在单学期内成功经历并妥善决断至少5次突发校园随机事件。",
+      "hint": "大学生活处处有意外插曲，学会灵活权衡自律安排与突发社交事务。"
     },
     "ACH_035": {
-      "name": "心智：Keputusan Bebas Stres",
-      "desc": "Menyelesaikan 3 Event Kampus secara berturut-turut tanpa pernah memicu kenaikan poin Stres.",
-      "hint": "Pilih solusi paling berkepala dingin di setiap kejutan acara himpunan dan dinamika teman."
+      "name": "零压力明智决断",
+      "desc": "连续圆满解决3次突发校园事件，且每一次均未产生任何额外压力增长。",
+      "hint": "沉着洞察事态走势，选择既能妥善交涉又无需透支心力的平和方案。"
     },
     "ACH_036": {
-      "name": "心智：Ketenangan di Tengah Badai Ujian",
-      "desc": "Menjaga nilai Stres tetap di bawah 5 sepanjang Chapter 4 (Cycle 13 s.d. 16).",
-      "hint": "Tetap berkepala dingin di pekan penutupan semester yang penuh deadline tugas."
+      "name": "期末风暴中的从容",
+      "desc": "在第4章（日程日13至16天）的期末决战期间，全程将压力控制在5点以下。",
+      "hint": "提前清空课业进度并养成规律休息习惯，以平心静气的最佳状态迎接大考。"
     },
     "ACH_037": {
-      "name": "心智：Pemulihan Energi Penuh (Max Energy)",
-      "desc": "Memulihkan Energi hingga mencapai batas maksimal 10 poin.",
-      "hint": "Istirahat yang tepat dan pola tidur teratur akan mengembalikan energimu ke puncaknya."
+      "name": "精力充沛（上限10点）",
+      "desc": "将体能精力（Energy）彻底补充至上限满分10点。",
+      "hint": "该休息时彻底放下重担，为下一阶段的攻坚大考储备百分百饱满的充沛体力。"
     },
     "ACH_038": {
-      "name": "心智：Semangat Belajar Membara (Joy 10 Streak)",
-      "desc": "Mempertahankan nilai Joy maksimal 10 poin selama minimal 3 babak berturut-turut di tengah semester.",
-      "hint": "Jaga antusiasme belajarmu tetap menyala di puncak kegembiraan tanpa padam."
+      "name": "持续高涨的求知欲",
+      "desc": "在学期中段连续至少3个行动回合始终保持心态活力（Joy）满格10分。",
+      "hint": "感受发现新知识的纯粹快乐，乘着高昂激越的自驱力乘风破浪。"
     },
     "ACH_039": {
-      "name": "心智：Pikiran Sejernih Embun (Zero Stress)",
-      "desc": "Mencapai nilai Stres tepat 0 poin setelah menyelesaikan sesi istirahat.",
-      "hint": "Hapus seluruh beban pikiran dan nikmati ketenangan tanpa rasa cemas sedikit pun."
+      "name": "心如明镜（压力清零）",
+      "desc": "在完成一次深入彻底的休息行动后，使压力值精准归零（Stress = 0）。",
+      "hint": "卸下一切顾虑与紧绷，让心神沉浸于无波无澜、全然澄澈的宁静心境。"
     },
     "ACH_040": {
-      "name": "心智：Penyintas Tekanan Semester",
-      "desc": "Menyelesaikan semester setelah sempat mengalami Stres 9 selama 2 babak berturut-turut.",
-      "hint": "Buktikan bahwa situasi yang nyaris membakar semangat tetap bisa kamu balikkan."
+      "name": "学期生还者",
+      "desc": "在连续2个回合承受濒临崩溃的极度高压（压力=9）后绝境逢生，最终顺利完成学期。",
+      "hint": "在风暴边缘磨练不折不挠的坚韧意志，学会化险为夷的抗挫力与心理复原力。"
     },
     "ACH_041": {
-      "name": "学业：Presensi Paripurna (100% Hadir)",
-      "desc": "Menghadiri seluruh sesi perkuliahan tanpa pernah bolos sekalipun (0 absensi).",
-      "hint": "Disiplin hadir di kelas tatap muka sepanjang 16 hari kalender perkuliahan."
+      "name": "全勤标兵（零缺席）",
+      "desc": "出席本学期全部必修与选修课堂，全程从未旷课或缺席（缺勤=0）。",
+      "hint": "保持严谨有序的作息规律，无论风雨始终坚守求学课堂前线。"
     },
     "ACH_042": {
-      "name": "学业：Pemahaman Menyeluruh (Cap 120)",
-      "desc": "Mencapai batas maksimal 120 Poin Pemahaman pada salah satu mata kuliah.",
-      "hint": "Dalami materi kuliah melampaui tuntutan standar ujian hingga memahami konsep dasarnya."
+      "name": "通晓贯通（满分120点）",
+      "desc": "在任一门课程上将其理解度积分提升至上限满分120点。",
+      "hint": "通过反复咀嚼核心考点与深入研读，将该门学科的底层逻辑吃透扎牢。"
     },
     "ACH_043": {
-      "name": "学业：Transkrip Idaman (Minimal Serba B+)",
-      "desc": "Meraih nilai akhir minimal B+ di seluruh mata kuliah tanpa ada nilai C, D, atau E.",
-      "hint": "Pertahankan kualitas pengerjaan tugas dan penguasaan materi merata di setiap kelas."
+      "name": "梦幻成绩单（全科B+以上）",
+      "desc": "在修读的全部课程中最终综合评级均不低于B+，无任何C、D或E等低分。",
+      "hint": "合理均衡精力分配，切莫偏科，重点查漏补缺帮扶薄弱课程。"
     },
     "ACH_044": {
-      "name": "学业：Lulusan Terbaik (Predikat Tier S)",
-      "desc": "Menyelesaikan semester dengan meraih Gelar Kelulusan Tertinggi Tier S.",
-      "hint": "Tunjukkan dedikasi terbaik lewat IPK tinggi, minim absensi, dan tugas terselesaikan."
+      "name": "最高荣誉毕业生（Tier S）",
+      "desc": "在学期终审评价中荣获殿堂级最高毕业桂冠「Tier S」。",
+      "hint": "在绩点、课业完成率与出勤表现等维度上全面精进，摘得至高学业桂冠。"
     },
     "ACH_045": {
-      "name": "学业：Kesempurnaan Mutlak (IPK 4.00 Bulat)",
-      "desc": "Meraih Indeks Prestasi Kumulatif sempurna 4.00 bulat tanpa satu pun nilai di bawah A.",
-      "hint": "Raih nilai A mutlak di seluruh mata kuliah semester aktif tanpa celah."
+      "name": "绝美满绩（GPA 4.00满分）",
+      "desc": "在全门课程中斩获满堂红全A佳绩，斩获不可思议的满绩GPA 4.00。",
+      "hint": "在各门课的理解度考查与课题交付上精益求精，不留哪怕半点瑕疵。"
     },
     "ACH_046": {
-      "name": "学业：Juara Bertahan Beban Berat (100% Tugas)",
-      "desc": "Menyelesaikan seluruh tugas perkuliahan aktif tanpa meninggalkan satu pun di laci tugas.",
-      "hint": "Kumpulkan seluruh tugas kuliah dari skala kecil hingga tugas akhir tepat pada waktunya."
+      "name": "重担征服者（课题100%达成）",
+      "desc": "清空课业抽屉中的全部活动课题，无一遗漏地全数完成并正式交付。",
+      "hint": "告别拖延症，按部就班地将抽屉里的每份报告与大作业逐一攻坚收尾。"
     },
     "ACH_047": {
-      "name": "学业：Master Mata Kuliah Pertama",
-      "desc": "Mencapai nilai akhir A pada mata kuliah dengan bobot SKS terbesar di semester aktif.",
-      "hint": "Prioritaskan pemahaman pada mata kuliah penentu bobot indeks prestasimu."
+      "name": "核心必修课首席",
+      "desc": "在本学期学分权重大最高的基石核心课程中摘取最终评级A。",
+      "hint": "在最影响整体学业评定的重头课程上倾注全力，稳固学业基本盘。"
     },
     "ACH_048": {
-      "name": "学业：Lulusan Sangat Memuaskan (Tier A)",
-      "desc": "Menyelesaikan semester dengan meraih predikat kelulusan Tier A.",
-      "hint": "Jaga stabilitas nilai dan kehadiran kuliah untuk memastikan kelulusan memuaskan."
+      "name": "优秀毕业生（Tier A）",
+      "desc": "在学期终审评定中斩获令人赞叹的优秀毕业称号「Tier A」。",
+      "hint": "依靠平稳踏实的日常节奏，保持高水平的绩点与课业完成率。"
     },
     "ACH_049": {
-      "name": "学业：Penuntas Sidang Tugas Akhir",
-      "desc": "Menuntaskan Tugas Akhir hingga progres 100% dan mengumpulkannya secara sah.",
-      "hint": "Buktikan hasil riset dan tulisan tugas akhirmu tuntas sempurna sebelum sidang akhir."
+      "name": "毕业答辩通关",
+      "desc": "将毕业设计/论文（Tugas Akhir）进度推至100%圆满完成并正式交付。",
+      "hint": "将看似庞大的大体量毕业任务逐步拆解，持之以恒推进至终点线。"
     },
     "ACH_050": {
-      "name": "学业：Pemahaman Rata Menyeluruh",
-      "desc": "Mencapai minimal 80 Poin Pemahaman di seluruh mata kuliah yang diambil.",
-      "hint": "Jangan hanya unggul di satu kelas favorit; bagikan waktu belajar secara berimbang."
+      "name": "全科均衡领悟",
+      "desc": "在修读的全部课程中，每一门课的理解度积分均达到至少80点。",
+      "hint": "全方位均衡兼顾，确保没有一门学科在及格线边缘挣扎。"
     },
     "ACH_051": {
-      "name": "学业：Pembalik Keadaan Ujian",
-      "desc": "Meraih nilai akhir minimal B pada mata kuliah yang sempat berada di bawah 30 Poin Pemahaman di paruh awal semester (Chapter 1-2).",
-      "hint": "Bangkitkan pemahaman mata kuliah yang sempat tertinggal sebelum ujian semester tiba."
+      "name": "绝境逆转之战",
+      "desc": "在前半程（第1-2章）曾落后至30分以下的薄弱课程，最终成功逆袭并取得B及以上评级。",
+      "hint": "即便开局不利也切莫灰心，在学期中后程精准发力实现学业翻盘。"
     },
     "ACH_052": {
-      "name": "学业：Disiplin Tatap Muka Semester Awal",
-      "desc": "Menghadiri seluruh sesi perkuliahan aktif di Chapter 1 & 2 (8 hari pertama) tanpa pernah menggunakan hak bolos satu kali pun.",
-      "hint": "Bangun komitmen hadir di kelas sejak awal semester tanpa pernah sekali pun bolos."
+      "name": "期初自律全勤",
+      "desc": "在第1与第2章（开学前8天）的全部课程中全勤出勤，未曾动用过哪怕一次翘课权利。",
+      "hint": "在学期伊始打牢出勤纪律基础，养成坚挺不懈的良好作息习惯。"
     },
     "ACH_053": {
-      "name": "学业：Penuntas Tugas Skala Sedang",
-      "desc": "Menyelesaikan minimal 3 tugas skala Sedang dalam satu semester.",
-      "hint": "Selesaikan laporan praktikum dan makalah semesteran tepat pada waktunya."
+      "name": "中型课题攻坚手",
+      "desc": "在单学期内圆满完成并提交至少3份中等规模（Sedang）的课程作业。",
+      "hint": "掌握攻克适度体量学术报告的稳定节奏，稳步积攒学分积分。"
     },
     "ACH_054": {
-      "name": "学业：Pakar Proyek Skala Besar",
-      "desc": "Menyelesaikan 2 tugas kuliah skala Besar dengan progres 100% penuh.",
-      "hint": "Tuntaskan proyek besar dengan perencanaan matang tanpa tergesa-gesa."
+      "name": "大型项目专家",
+      "desc": "以100%全额进度彻底攻克并交付2项大型（Besar）大学团队或综合课题。",
+      "hint": "面对庞杂的综合项目不急不躁，巧用分段拆解与时间阻断逐个击破。"
     },
     "ACH_055": {
-      "name": "学业：Kelulusan Bebas Remedial",
-      "desc": "Menuntaskan semester tanpa satupun nilai akhir C, D, atau E.",
-      "hint": "Pastikan semua mata kuliah lulus bersih tanpa perlu ujian perbaikan semester."
+      "name": "零补考荣誉毕业",
+      "desc": "顺利结课且成绩单上没有任何一门课程落入C、D或E等边缘评级。",
+      "hint": "不让任何薄弱环节拖后腿，平稳坚实地筑牢全科安全防线。"
     },
     "ACH_056": {
-      "name": "学业：Koleksi Empat Nilai A",
-      "desc": "Meraih nilai A mutlak pada minimal 4 mata kuliah dalam satu transkrip semester.",
-      "hint": "Dominasi transkrip nilaimu dengan capaian huruf A terbanyak."
+      "name": "四科全A大满贯",
+      "desc": "在单学期成绩单中至少在4门不同课程上斩获无可挑剔的顶级A评级。",
+      "hint": "在多门学科中深耕细作，展现卓越且广博的专业课程驾驭水准。"
     },
     "ACH_057": {
-      "name": "学业：Ketuntasan Mandiri Tugas Kecil",
-      "desc": "Menyelesaikan seluruh tugas skala Kecil yang tersedia dalam semester aktif.",
-      "hint": "Tuntaskan latihan mingguan dan kuis kecil agar tidak menjadi beban di akhir."
+      "name": "独立完成微课题",
+      "desc": "清空并提交本学期内出现的所有微小型（Kecil）课业任务。",
+      "hint": "切莫轻视随堂作业，养成见缝插针、及时交付的敏捷好习惯。"
     },
     "ACH_058": {
-      "name": "学业：Strategi Belajar Tepat Sasaran",
-      "desc": "Mencapai IPK minimal 3.75 dengan total waktu bermain kurang dari 12 menit.",
-      "hint": "Buktikan pemahaman taktik belajar efektif tanpa bertele-tele dalam mengambil keputusan."
+      "name": "高能速成学霸（短时高GPA）",
+      "desc": "在真实游玩时间不足12分钟的前提下，以GPA≥3.75的高分傲然毕业。",
+      "hint": "凭借行云流水的敏捷决断与零冗余资源调配，闪电式通关学期大考。"
     },
     "ACH_059": {
-      "name": "学业：Panen Pemahaman Kampus",
-      "desc": "Mengumpulkan total akumulasi minimal 400 Poin Pemahaman di seluruh mata kuliah semester aktif.",
-      "hint": "Perdalam pemahaman konsep di semua mata kuliah hingga akumulasi nilaimu melimpah."
+      "name": "校园学识大丰收",
+      "desc": "在全门课程中累积获得的总理解度积分突破400点大关。",
+      "hint": "以海纳百川的求索精神，将课堂与延伸阅读的知识融会贯通。"
     },
     "ACH_060": {
-      "name": "学业：Wisudawan Teladan Kampus",
-      "desc": "Meraih kombinasi Tier S, IPK 4.00, 0 Absensi, dan 100% Tugas terselesaikan dalam satu semester.",
-      "hint": "Standar kelulusan tanpa tanding: hadir penuh, tugas bersih, dan nilai sempurna di semua lini."
+      "name": "模范毕业生",
+      "desc": "在同一学期内同时达成「Tier S最高评级」「GPA 4.00满分」「零缺勤全勤」「课业100%全交付」四大巅峰大满贯。",
+      "hint": "集无懈可击的学业、铁一般的自律与极致的身心管理于一身，铸就学术殿堂不朽传奇。"
     },
     "ACH_061": {
-      "name": "纪事：Langkah Awal Raden",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Raden.",
-      "hint": "Bimbing mahasiswa teknik yang rajin ini melewati semester pertamanya."
+      "name": "拉登的起跑线",
+      "desc": "与公关专业的拉登并肩奋斗整学期，顺利完成学业毕业。",
+      "hint": "陪伴善解人意的拉登平衡日常社交与学业，走出稳健的大学之路。"
     },
     "ACH_062": {
-      "name": "纪事：Dedikasi Nirmala",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Nirmala.",
-      "hint": "Temani mahasiswi sastra yang perfeksionis ini meraih hasil akademik terbaiknya."
+      "name": "尼尔玛拉的笃行",
+      "desc": "与文学专业的尼尔玛拉同甘共苦整学期，顺利完成学业毕业。",
+      "hint": "发挥尼尔玛拉一丝不苟的严谨求索特质，打造字斟句酌的高水准报告。"
     },
     "ACH_063": {
-      "name": "纪事：Keceriaan Celyn",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Celyn.",
-      "hint": "Bantu mahasiswi seni yang ceria ini menjaga motivasi belajar tetap menyala."
+      "name": "塞琳的笑靥",
+      "desc": "与艺术专业的塞琳并肩跨越整个学期，顺利完成学业毕业。",
+      "hint": "呵护塞琳开朗乐观的求知热情，将无限创意注入每一份大学作品中。"
     },
     "ACH_064": {
-      "name": "纪事：Ketangguhan Fabian",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Fabian.",
-      "hint": "Bimbing aktivis organisasi kampus ini menyeimbangkan rapat dan tugas kuliah."
+      "name": "法比安的韧劲",
+      "desc": "与商学专业的法比安一路并肩同行，顺利完成学业毕业。",
+      "hint": "借助法比安精明干练的商业洞察力，高效率推进各项务实课题。"
     },
     "ACH_065": {
-      "name": "纪事：Kerja Keras Divan",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Divan.",
-      "hint": "Dukung mahasiswa pekerja paruh waktu ini menggapai mimpi sarjananya."
+      "name": "迪凡的躬行",
+      "desc": "与工科专业的迪凡勤勉深耕一整个学期，顺利完成学业毕业。",
+      "hint": "依托迪凡踏实沉稳的反思自律品格，稳扎稳打攻克每一道工科学术难题。"
     },
     "ACH_066": {
-      "name": "纪事：Kreativitas Sheva",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Sheva.",
-      "hint": "Arahkan rasa ingin tahu mahasiswi riset ini menjadi karya akademik yang solid."
+      "name": "谢瓦的灵动",
+      "desc": "与计算机科学专业的谢瓦一同探索整学期，顺利完成学业毕业。",
+      "hint": "追随谢瓦好奇心爆棚的探索欲，在书桌上灵活尝试各种新颖前沿的学习策略。"
     },
     "ACH_067": {
-      "name": "纪事：Ketenangan Bhumi",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Bhumi di jalur tingkat Mahir.",
-      "hint": "Taklukkan dinamika emosional dan stabilitas belajar bersama mahasiswa senior ini."
+      "name": "布米的泰然",
+      "desc": "在专家高阶（Expert）难度下，与布米并肩奋斗完成学期顺利毕业。",
+      "hint": "熟练运用布米将压力化为备用能量的专属自适应机制，化危机为转机。"
     },
     "ACH_068": {
-      "name": "纪事：Resusitasi Mahika",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Mahika di jalur tingkat Mahir.",
-      "hint": "Bimbing mahasiswi kedokteran ini melewati shift jaga malam dan ujian klinis."
+      "name": "玛希卡的苏生",
+      "desc": "在专家高阶（Expert）难度下，与护理专业的玛希卡并肩完成学业毕业。",
+      "hint": "严密监控危重救治机制「Code Blue」，在生死时速中精准实施急救复苏方案。"
     },
     "ACH_069": {
-      "name": "纪事：Sidang Malam Rendra",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Rendra di jalur tingkat Mahir.",
-      "hint": "Hadapi pengadilan nasib kartu Tarot bersama mahasiswa filsafat ini."
+      "name": "伦德拉的夜半庭审",
+      "desc": "在专家高阶（Expert）难度下，与法学专业的伦德拉一同征战庭审顺利毕业。",
+      "hint": "在深夜模拟法庭「The Court」的塔罗博弈中运筹帷幄，决胜法袍之下。"
     },
     "ACH_070": {
-      "name": "纪事：Algoritma Rasheed",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Rasheed di jalur tingkat Mahir.",
-      "hint": "Kendalikan drift kecerdasan buatan dan raih kelulusan bersama mahasiswa informatika ini."
+      "name": "拉希德的算法",
+      "desc": "在专家高阶（Expert）难度下，与人工智能专业的拉希德一同完成学期顺利毕业。",
+      "hint": "通过数独微谜题修正AI漂移与逻辑溢出，引爆全方位的算法科研推进力。"
     },
     "ACH_071": {
-      "name": "纪事：Audit Ketat Nindya",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Nindya di jalur tingkat Mahir.",
-      "hint": "Kelola skala tugas terkunci dan tuntaskan semester akuntansi tanpa selisih."
+      "name": "宁迪亚的严苛审计",
+      "desc": "在专家高阶（Expert）难度下，与会计专业的宁迪亚携手完成学期顺利毕业。",
+      "hint": "严格遵循尺度锁定的课题交付次序，以零坏账的铁面标准攻坚每一份报表。"
     },
     "ACH_072": {
-      "name": "纪事：Sintesis Presisi Pia",
-      "desc": "Menyelesaikan satu semester kelulusan bersama Pia di jalur tingkat Mahir.",
-      "hint": "Racik formula reagen kimia di laboratorium dan antarkan Pia meraih gelar sarjananya."
+      "name": "皮娅的精密化合",
+      "desc": "在专家高阶（Expert）难度下，与药学专业的皮娅一同炼制试剂顺利毕业。",
+      "hint": "在各章初始阶段精密调配化学试剂，合成效力非凡的专属实验室药剂增益。"
     },
     "ACH_073": {
-      "name": "纪事：Jiwa Sosial Raden",
-      "desc": "Memanfaatkan istirahat sosial (kantin/main game) minimal 4 kali dan menyelesaikan semester tanpa pernah memaksakan belajar di babak Malam bersama Raden.",
-      "hint": "Manfaatkan keramahan Raden di siang hari dan hindari begadang sendirian yang menguras staminanya."
+      "name": "拉登的社交达人",
+      "desc": "与拉登同行时至少享受4次社交类休息（食堂/联机），且全程未曾在深夜强行挑灯夜战。",
+      "hint": "避开深夜疲劳死磕，在白日的欢声笑语中积聚充沛的社交治愈能量。"
     },
     "ACH_074": {
-      "name": "纪事：Sentuhan Sempurna Nirmala",
-      "desc": "Menuntaskan tugas skala Besar bersama Nirmala dengan pemahaman tepat 100%.",
-      "hint": "Terapkan ketelitian ekstra Nirmala agar mutu laporanmu tidak memiliki cela."
+      "name": "尼尔玛拉的极度精准",
+      "desc": "与尼尔玛拉一同在学科理解度恰好达到100%的完美刻度时，交付大型（Besar）研究报告。",
+      "hint": "秉持对学术论据的终极敬畏，打造毫无漏洞的无瑕论文大作。"
     },
     "ACH_075": {
-      "name": "纪事：Sorak Semangat Celyn",
-      "desc": "Mempertahankan nilai Joy minimal 8 selama 4 cycle berturut-turut bersama Celyn.",
-      "hint": "Sebarkan aura positif Celyn untuk menjaga suasana hati selalu ceria."
+      "name": "塞琳的元气助威",
+      "desc": "与塞琳共同奋战时，连续4个日程日保持心态活力（Joy）始终不低于8点。",
+      "hint": "扩散塞琳天性中感染力极强的元气气场，让明媚愉悦的心情点亮求学日常。"
     },
     "ACH_076": {
-      "name": "纪事：Orderan Sampingan (Joki Fabian)",
-      "desc": "Memainkan kartu eksklusif Side Hustle bersama Fabian dan berhasil mendapatkan pesanan joki/proyek sampingan untuk mendongkrak keuntungan dan menurunkan Beban Mental.",
-      "hint": "Manfaatkan naluri bisnis taktis Fabian untuk mencari proyek sampingan di sela-sela jadwal kuliah."
+      "name": "法比安的课外副业",
+      "desc": "在法比安身上打出专属卡牌「Side Hustle」，成功接单副业兼职，增加收益并削减心理负担。",
+      "hint": "善用敏锐的商业嗅觉，在课业之余巧妙接洽外部小项目，以充实感冲淡学业焦虑。"
     },
     "ACH_077": {
-      "name": "纪事：Refleksi Edukatif Divan",
-      "desc": "Memaksimalkan trait Reflective Learner dengan mengambil istirahat edukatif (baca buku/nonton dokumenter) untuk meraup lonjakan pemahaman materi (+150%) minimal 3 kali.",
-      "hint": "Istirahat bukan berarti berhenti belajar; resapi bacaan dan tontonan edukatif bersama Divan."
+      "name": "迪凡的反思治学",
+      "desc": "发挥迪凡「Reflective Learner」反思学者特质，借助教养类休息（阅卷/观影）触发3次理解度暴涨（+150%）。",
+      "hint": "休息非停止求知，通过品读深邃学术读物与纪录片汲取厚积薄发的顿悟灵感。"
     },
     "ACH_078": {
-      "name": "纪事：Eksperimen Tak Terduga Sheva",
-      "desc": "Memainkan 4 variasi kartu teknik berbeda dalam 2 cycle bersama Sheva.",
-      "hint": "Biarkan rasa ingin tahu Sheva mencoba berbagai strategi baru di meja belajar."
+      "name": "谢瓦的脑洞实验",
+      "desc": "与谢瓦同行时，在短短2个日程日内高频打出4张完全不同的技巧卡牌。",
+      "hint": "跳出传统死板套路，像科学狂人一般在书桌上频繁试验形形色色的奇妙解题法。"
     },
     "ACH_079": {
-      "name": "纪事：Konversi Stres Mutlak Bhumi",
-      "desc": "Memanfaatkan kemampuan adaptasi Bhumi untuk mengonversi seluruh Stres yang ada menjadi tepat 0 poin dan menyimpannya ke tabungan energi cadangan.",
-      "hint": "Ubah beban tekanan akademik menjadi kekuatan fisik murni bersama Bhumi."
+      "name": "布米的终极减压转化",
+      "desc": "运用布米独特的顺应转化机制，将累积的全部压力一次性精准归零，并全额注入备用能量库。",
+      "hint": "将令人窒息的焦虑逆转为前进的澎湃动能，上演转危为安的心理奇迹。"
     },
     "ACH_080": {
-      "name": "纪事：Penyintas Darurat Medis (Code Blue)",
-      "desc": "Mengalami fase darurat medis Code Blue bersama Mahika dan selamat memakai protokol Revival.",
-      "hint": "Bangkit dari ambang kolaps fisik dengan protokol resusitasi tepat waktu."
+      "name": "Code Blue绝处逢生",
+      "desc": "与玛希卡一同身陷重症监护医疗紧急阶段「Code Blue」，并凭借Revival苏生方案化险为夷。",
+      "hint": "在生命体征跌至悬崖边的极端高压下，稳住心绪执行严苛的医学急救方案。"
     },
     "ACH_081": {
-      "name": "纪事：Kemenangan Carpe Diem Rendra",
-      "desc": "Menghadapi sidang kartu malam The Court bersama Rendra dan berhasil menarik kartu Tarot keberuntungan Carpe Diem.",
-      "hint": "Petik keberuntungan tertinggi di pengadilan malam kartu Tarot bersama Rendra."
+      "name": "伦德拉的及时行乐",
+      "desc": "在伦德拉深夜模拟法庭「The Court」的命运审判中，成功抽中带来绝处逢生奇迹的塔罗牌「Carpe Diem」。",
+      "hint": "直面幽夜法庭的严苛质询，将命运塔罗的幸运之光化为通关王牌。"
     },
     "ACH_082": {
-      "name": "纪事：Master Debugging AI (Sudoku 4x4)",
-      "desc": "Menyelesaikan puzzle Sudoku 4x4 untuk membersihkan galat dan drift AI bersama Rasheed tanpa menggunakan bantuan hint sekalipun.",
-      "hint": "Pecahkan kode logika Sudoku 4x4 secara murni dan mandiri demi memulihkan asisten AI."
+      "name": "AI纠错宗师（数独4x4）",
+      "desc": "在拉希德的AI纠偏环节中，在不使用任何提示的前提下亲手解开4x4数独谜题。",
+      "hint": "全速运转数理逻辑神经元，以纯手工算法瞬间肃清人工智能模型中的逻辑漏洞。"
     },
     "ACH_083": {
-      "name": "纪事：Disiplin Pembukuan Nindya",
-      "desc": "Menuntaskan seluruh tugas skala terkunci Nindya tanpa membiarkan ada tugas yang gugur.",
-      "hint": "Kunci urutan pengerjaan tugas akuntansi dan selesaikan satu demi satu secara tertib."
+      "name": "宁迪亚的铁面账本",
+      "desc": "攻克宁迪亚全部处于尺度锁定状态的系列课业，且全程未使任何一份课题逾期遗弃。",
+      "hint": "严格遵循会计账目式的精密自律，像核算资产负债表一样精准处理课业账目。"
     },
     "ACH_084": {
-      "name": "纪事：Alkemis Formula Laboratorium (5 Reaksi)",
-      "desc": "Berhasil meracik dan mengeksekusi total 5 variasi reaksi kimia laboratorium yang berbeda bersama Pia.",
-      "hint": "Eksplorasi variasi racikan asam, basa, dan katalis demi menghasilkan 5 formula laboratorium berbeda."
+      "name": "实验室炼金师（5种反应）",
+      "desc": "与皮娅密切协作，成功调配并触发总计5种截然不同的化验合成反应。",
+      "hint": "深入研读试剂配比秘方，在药物实验台前激荡出千变万化的协同化学增益。"
     },
     "ACH_085": {
-      "name": "档案：Sahabat Enam Mahasiswa (Reguler)",
-      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter mahasiswa reguler.",
-      "hint": "Luluskan Raden, Nirmala, Celyn, Fabian, Divan, dan Sheva ke gerbang sarjana."
+      "name": "本科六人同窗情",
+      "desc": "分别使用6名本科常规大学生（拉登、尼尔玛拉、塞琳、法比安、迪凡、谢瓦）全员顺利通关毕业。",
+      "hint": "因材施教活用每位角色的专属个性优势，带领本科六君子逐一加冕学士帽。"
     },
     "ACH_086": {
-      "name": "档案：Kolektif Mahasiswa Tingkat Atas (Expert)",
-      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter tingkat Mahir/Expert.",
-      "hint": "Buktikan ketangguhanmu menuntaskan semester bersama Bhumi, Mahika, Rendra, Rasheed, Nindya, dan Pia."
+      "name": "高研六杰同门谊",
+      "desc": "分别使用6名专家高阶角色（布米、玛希卡、伦德拉、拉希德、宁迪亚、皮娅）全员顺利通关毕业。",
+      "hint": "攻克深度硬核的专属复杂机制，运筹帷幄带领高研六杰全员摘星夺冠。"
     },
     "ACH_087": {
-      "name": "档案：Alumni Paripurna Kampus (12 Karakter)",
-      "desc": "Menuntaskan semester kelulusan dengan seluruh 12 mahasiswa Jadwal-In! tanpa terkecuali.",
-      "hint": "Raih pengakuan tertinggi sebagai saksi perjalanan seluruh mahasiswa kampus."
+      "name": "校园十二子圆满贯",
+      "desc": "使用Jadwal-In!中的全部12位学生角色全员完成学期毕业，达成完全同窗大圆满。",
+      "hint": "走遍校园里的每一条治学之路，成为运筹帷幄、引领众人的大学传奇大师。"
     },
     "ACH_088": {
-      "name": "档案：Penjelajah Koleksi Catatan (25 Teknik)",
-      "desc": "Pernah memainkan minimal 25 variasi kartu teknik belajar yang berbeda di arsip pemain.",
-      "hint": "Perluas wawasan teknik belajarmu di setiap sesi penyusunan catatan baru."
+      "name": "读书笔记学者（25种技巧）",
+      "desc": "在玩家游玩档案中，实际打出并体验过至少25种截然不同的学习技术卡牌。",
+      "hint": "莫要局限于少数惯用套路，博采众家之长拓宽认知学习策略库。"
     },
     "ACH_089": {
-      "name": "档案：Pustakawan Catatan Lengkap (39 Teknik)",
-      "desc": "Membuka dan pernah memainkan seluruh 39 variasi kartu teknik belajar di Jadwal-In!.",
-      "hint": "Lengkapi buku catatan belajarmu hingga seluruh kartu teknik berhasil kamu mainkan."
+      "name": "大典藏家（39种全技巧）",
+      "desc": "解锁并打出过Jadwal-In!中全部39种经典学习技巧卡牌，达成全技巧博览大通关。",
+      "hint": "从时间管理到高维认知心理学，熟练掌握并践行人类所有的求知精妙法则。"
     },
     "ACH_090": {
-      "name": "档案：Sejarawan Kelulusan (10 Ending)",
-      "desc": "Membuka seluruh 10 kartu variasi Ending di Galeri Capaian Mahasiswa.",
-      "hint": "Telusuri setiap kemungkinan akhir semester: dari kelulusan gilang-gemilang hingga pelajaran hidup saat gagal."
+      "name": "毕业演义家（全10种结局）",
+      "desc": "在学生成就档案馆中解锁收录全部10种不同结局卡牌（Ending 1 至 10）。",
+      "hint": "亲历所有的凯旋荣耀与深刻挫折教训，记录大学旅程的全景百态人生。"
     },
     "ACH_091": {
-      "name": "档案：Kolektor Ending Kemenangan",
-      "desc": "Membuka seluruh Ending kategori Kemenangan (Ending 1 s.d. Ending 6).",
-      "hint": "Raih berbagai spektrum kelulusan sarjana dari yang sempurna hingga lulus bersyarat."
+      "name": "凯旋藏家（胜利结局全收）",
+      "desc": "解锁归档全部属于胜利类别的终章结局（Ending 1 至 Ending 6）。",
+      "hint": "以多元化的通关策略摘得满堂彩，集齐大学生涯的所有荣光篇章。"
     },
     "ACH_092": {
-      "name": "档案：Pemetik Hikmah Kegagalan",
-      "desc": "Pernah mengalami dan merefleksikan setidaknya satu Ending kegagalan semester.",
-      "hint": "Kegagalan adalah guru terbaik; pelajari sebabnya dan bangkit kembali di semester baru."
+      "name": "挫折反思者",
+      "desc": "亲历过至少一种学期挫折类失败结局，并在复盘反思中汲取经验教训。",
+      "hint": "失利乃求索之常情。看清跌倒之处，方能磨练出百折不挠的坚实心智。"
     },
     "ACH_093": {
-      "name": "档案：Anak Kalong Kampus",
-      "desc": "Mengeksekusi aksi belajar di babak Malam sebanyak 5 cycle berturut-turut.",
-      "hint": "Biasakan menyalakan lampu meja belajar saat keheningan malam menyelimuti kosan."
+      "name": "挑灯夜战猫头鹰",
+      "desc": "连续5个日程日始终在「晚间」时段执行课业自习学习行动。",
+      "hint": "深夜虽静谧易于专注，亦须时刻警惕身心透支与次日疲劳反噬风险。"
     },
     "ACH_094": {
-      "name": "档案：Eksplorasi Gaya Rehat (8 Ragam Istirahat)",
-      "desc": "Pernah mencoba seluruh 8 variasi aksi istirahat yang tersedia di Jadwal-In! dalam riwayat bermain.",
-      "hint": "Cobalah berbagai cara melepas lelah dari Power Nap, Tidur Nyenyak, Podcast, Nongkrong, hingga Novel Ringan."
+      "name": "休整大师（全8种休息）",
+      "desc": "在账号历次游玩生涯中，尝试过Jadwal-In!中全部8种不同的休息调养行动。",
+      "hint": "最佳的精力重置因时因境而异，全面掌握身心调适的各类法门。"
     },
     "ACH_095": {
-      "name": "档案：Koleksi Jam Krusial (Deadline Cycle 16)",
-      "desc": "Mengumpulkan Tugas Akhir tepat di hari terakhir perkuliahan (Cycle 16) sebelum semester berakhir.",
-      "hint": "Tuntaskan dan serahkan berkas tugas akhirmu tepat di penghujung hari penutupan semester."
+      "name": "生死时速（第16天递交）",
+      "desc": "在整个学期的最终决战日（日程日第16天），压哨交上毕业设计/论文。",
+      "hint": "坚持奋战至最后一刻，在死线前夕一气呵成锁定毕业名额。"
     },
     "ACH_096": {
-      "name": "档案：Tugas Akhir Paripurna",
-      "desc": "Menyelesaikan Tugas Akhir hingga mencapai progres tepat 100% dan pemahaman materi 100% murni tanpa menggunakan Aturan 85% (Kumpul Nekat).",
-      "hint": "Kumpulkan tugas akhir dalam kondisi sempurna tanpa kompromi kumpul nekat."
+      "name": "完美毕设（无需85%法则）",
+      "desc": "完全不依赖「85%法则（果断压哨交付）」妥协，以纯正的进度100%与学科理解度100%完美通关毕设。",
+      "hint": "以毫不妥协的严谨治学风范，雕琢出经得起任何推敲的完美学术论文。"
     },
     "ACH_097": {
-      "name": "档案：Penghuni Tetap Perpustakaan",
-      "desc": "Melakukan aksi belajar mandiri selama 4 babak berturut-turut tanpa sekalipun mengambil istirahat dan tetap menjaga Stres di bawah 7.",
-      "hint": "Tunjukkan ketahanan fokus di sudut perpustakaan tanpa membiarkan pikiranmu dilanda stres."
+      "name": "图书馆常驻客",
+      "desc": "连续4个行动回合始终进行独立自主学习，且全程将压力值牢牢控制在7点安全线下。",
+      "hint": "依靠高明的学习技巧组合化解疲劳，在免受压力反噬的前提下实现长时间高效苦读。"
     },
     "ACH_098": {
-      "name": "档案：Pemberani Pilihan Acak (Reroll Master)",
-      "desc": "Menggunakan fasilitas Cari Ide Lain [R] hingga kuota habis dalam satu cycle.",
-      "hint": "Jangan ragu merombak kartu tanganmu saat mencari ide belajar yang lebih pas."
+      "name": "灵感重骰大师",
+      "desc": "在单一日程日内将「寻找新灵感 [R]」重置配额全数用尽。",
+      "hint": "不困于当前平庸手牌，勇于重置牌池，探寻契合当下局势的绝佳解法。"
     },
     "ACH_099": {
-      "name": "档案：Lulusan Tanpa Reroll (Tangan Murni)",
-      "desc": "Menyelesaikan satu semester penuh hingga lulus tanpa pernah menekan tombol Cari Ide Lain [R] sekalipun (menerima kartu apa adanya).",
-      "hint": "Beradaptasilah dengan apa pun kartu catatan yang kamu miliki di tangan tanpa pernah merombaknya."
+      "name": "素手通关（零重骰毕业）",
+      "desc": "全程一次也不点击「寻找新灵感 [R]」按钮，以原始牌运从容完成整学期并顺利毕业。",
+      "hint": "随遇而安，无论发牌姬赐予何种手牌皆能化腐朽为神奇，彰显顶级大师变通力。"
     },
     "ACH_100": {
-      "name": "档案：Mahasiswa Legendaris Kampus",
-      "desc": "Membuka seluruh capaian prestasi yang tersedia di Jadwal-In! (Tercatat permanen di arsip pemain dan tetap aktif sekalipun ada penambahan capaian baru di masa depan).",
-      "hint": "Jelajahi setiap sudut kampus, teknik belajar, dan perjalanan mahasiswa hingga tuntas."
+      "name": "校园不朽传奇",
+      "desc": "解锁并点亮Jadwal-In!中全部学生荣誉成就（永久记录于档案馆，未来追加亦不剥夺）。",
+      "hint": "登峰造极踏遍校园学术百态，你的治学传奇已永载校史馆最璀璨的殿堂。"
     },
     "ACH_101": {
-      "name": "极速：Kelulusan Sigap (15 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 15 menit.",
-      "hint": "Tuntaskan 16 cycle kuliah dengan tempo terarah tanpa berlama-lama di setiap babak."
+      "name": "疾步毕业生（15分钟）",
+      "desc": "在现实游玩时间不超过15分钟内，利落地完成整学期并达成毕业。",
+      "hint": "胸有成竹精简决策，以迅捷的反应力流畅通关大学学期。"
     },
     "ACH_102": {
-      "name": "极速：Kelulusan Gesit (10 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 10 menit.",
-      "hint": "Hafalkan sinergi kartu belajarmu dan tentukan aksi dengan cekatan (~9 detik per babak)."
+      "name": "敏捷毕业生（10分钟）",
+      "desc": "在现实游玩时间不超过10分钟内，敏捷地攻克全学期并达成毕业。",
+      "hint": "对各类手牌效果烂熟于心，行云流水推进日常阶段。"
     },
     "ACH_103": {
-      "name": "极速：Kelulusan Kilat (7 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 7 menit.",
-      "hint": "Ambil keputusan intuitif tanpa ragu di setiap transisi babak (~6.5 detik per babak)."
+      "name": "闪电毕业生（7分钟）",
+      "desc": "在现实游玩时间不超过7分钟内，以闪电之姿冲过学期终点线并毕业。",
+      "hint": "将直觉与对局经验磨砺至极，毫不犹豫地在极速中达成结课。"
     },
     "ACH_104": {
-      "name": "极速：Kelulusan Secepat Kilat (5 Menit)",
-      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 5 menit.",
-      "hint": "Batas ketangkasan reflek kognitif manusia: eksekusi kartu secara presisi dalam tempo puncak (~4.6 detik per babak)."
+      "name": "光速毕业生（5分钟）",
+      "desc": "在现实游玩时间仅仅5分钟之内，不可思议地全速通关并毕业。",
+      "hint": "触碰人类反应极限的巅峰手速，分秒必争以超神节律完成全盘决断。"
     },
     "ACH_105": {
-      "name": "极速：Lulusan Terbaik Sigap (Tier S - 15 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 15 menit.",
-      "hint": "Raih kelulusan predikat puncak dengan manajemen waktu yang terencana dan efektif."
+      "name": "疾步首席（Tier S 15分）",
+      "desc": "在15分钟现实时长内，以最高学业评级「Tier S」傲视群雄顺利毕业。",
+      "hint": "不仅手速奇快，更能兼顾课题全胜与顶尖绩点，展现全能水准。"
     },
     "ACH_106": {
-      "name": "极速：Lulusan Terbaik Gesit (Tier S - 10 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 10 menit.",
-      "hint": "Kombinasikan penguasaan materi tinggi dan kecepatan pengambilan keputusan di meja belajar."
+      "name": "敏捷首席（Tier S 10分）",
+      "desc": "在10分钟现实时长内，以最高学业评级「Tier S」傲视群雄顺利毕业。",
+      "hint": "凭借精炼纯熟的牌组规划与最优治学路径，在疾风迅雷中问鼎巅峰。"
     },
     "ACH_107": {
-      "name": "极速：Lulusan Terbaik Kilat (Tier S - 7 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 7 menit.",
-      "hint": "Ciptakan transkrip nilai sempurna dalam ritme permainan cepat tanpa kesalahan taktik."
+      "name": "闪电首席（Tier S 7分）",
+      "desc": "在仅仅7分钟现实时长内，以最高学业评级「Tier S」傲视群雄顺利毕业。",
+      "hint": "在极致高速的连续决断中实现零失误，登临唯有大宗师方能触及的高峰。"
     },
     "ACH_108": {
-      "name": "极速：Lulusan Terbaik Sempurna Kilat (Tier S - 5 Menit)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 5 menit.",
-      "hint": "Karya agung pemain mahir: nilai gemilang dan kecepatan eksekusi di batas kemampuan rasional."
+      "name": "光速首席（Tier S 5分）",
+      "desc": "在骇人听闻的5分钟现实时长内，强势摘得最高学业评级「Tier S」光速毕业。",
+      "hint": "载入史册的神迹对局。无一丝一毫多余动作，以神级直觉主宰大学棋局。"
     },
     "ACH_109": {
-      "name": "极速：Mahasiswa Berpengalaman (5 Semester)",
-      "desc": "Menyelesaikan total 5 semester kelulusan di riwayat akun pemain.",
-      "hint": "Terus latih kemampuan regulasi dirimu melewati 5 perjalanan kuliah berbeda."
+      "name": "学贯五期老生（5学期）",
+      "desc": "在玩家账号终身总战绩中，累计攻克并完成5个毕业学期。",
+      "hint": "治学之道非一日之功，将积累的实战心得化为迈向更高学府阶梯的底气。"
     },
     "ACH_110": {
-      "name": "极速：Sarjana Senior Kampus (15 Semester)",
-      "desc": "Menyelesaikan total 15 semester kelulusan di riwayat akun pemain.",
-      "hint": "Buktikan dedikasi belajar konsisten melintasi berbagai semester dan karakter."
+      "name": "资深学长（15学期）",
+      "desc": "在玩家账号终身总战绩中，累计攻克并完成15个毕业学期。",
+      "hint": "熟稔校园万象风云的老练学者，无论面对何种学期变故皆能处变不惊。"
     },
     "ACH_111": {
-      "name": "极速：Tokoh Akademik Teladan (30 Semester)",
-      "desc": "Menyelesaikan total 30 semester kelulusan di riwayat akun pemain.",
-      "hint": "Bangun reputasi keunggulan manajemen waktu di kampus dengan 30 semester gemilang."
+      "name": "学术泰斗（30学期）",
+      "desc": "在玩家账号终身总战绩中，累计攻克并完成30个毕业学期。",
+      "hint": "踏平坎坷成大道，你的求索身姿已成为学堂中最受敬仰的治学丰碑。"
     },
     "ACH_112": {
-      "name": "极速：Legenda Hidup Sivitas Akademika (50 Semester)",
-      "desc": "Menyelesaikan total 50 semester kelulusan di riwayat akun pemain.",
-      "hint": "Puncak ketekunan sejati: 50 kali mengarungi dinamika perkuliahan dari awal hingga wisuda."
+      "name": "学府活化石（50学期）",
+      "desc": "在玩家账号终身总战绩中，累计攻克并完成不可思议的50个毕业学期。",
+      "hint": "前无古人的求学金字塔顶峰，将人类智力求索推向极致境界的永恒贤者。"
     },
     "ACH_113": {
-      "name": "极速：Predikat Unggul Ganda (Streak 2 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 2 semester secara berturut-turut.",
-      "hint": "Buktikan bahwa capaian lulusan terbaikmu bukan sekadar keberuntungan satu kali."
+      "name": "连捷首席（连续2期Tier S）",
+      "desc": "连续2个学期斩获最高学业毕业荣誉「Tier S」。",
+      "hint": "绝非侥幸偶然，以高度稳定的卓越发挥证明真正学霸的硬核实力。"
     },
     "ACH_114": {
-      "name": "极速：Trisula Lulusan Terbaik (Streak 3 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 3 semester secara berturut-turut.",
-      "hint": "Pertahankan mutu transkrip nilai puncak melewati tiga pergantian semester berturut-turut."
+      "name": "三元及第（连续3期Tier S）",
+      "desc": "连续3个学期斩获最高学业毕业荣誉「Tier S」。",
+      "hint": "无论执掌何种角色抑或牌组，皆能稳如泰山摘取最高桂冠。"
     },
     "ACH_115": {
-      "name": "极速：Kuartet Prestasi Emas (Streak 4 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 4 semester secara berturut-turut.",
-      "hint": "Tunjukkan konsistensi kepemimpinan akademik tingkat tinggi tanpa pernah terpeleset."
+      "name": "金牌四连冠（连续4期Tier S）",
+      "desc": "连续4个学期斩获最高学业毕业荣誉「Tier S」。",
+      "hint": "学业精进、时间规划与心境调谐达致水乳交融、浑然天成的至高化境。"
     },
     "ACH_116": {
-      "name": "极速：Dinasti Keunggulan Abadi (Streak 5 Tier S)",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 5 semester secara berturut-turut.",
-      "hint": "Dominasi mutlak: 5 kali berturut-turut dinobatkan sebagai lulusan terbaik kampus."
+      "name": "不灭王朝（连续5期Tier S）",
+      "desc": "连续5个学期斩获最高学业毕业荣誉「Tier S」，开创不朽学霸王朝。",
+      "hint": "雄踞学术殿堂顶峰傲视同侪，独孤求败的绝对学术霸权统治力。"
     },
     "ACH_117": {
-      "name": "极速：Presensi Disiplin Ganda (Streak 2 Semester)",
-      "desc": "Menuntaskan 2 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Jaga bangku kelasmu tidak pernah kosong selama 2 periode perkuliahan berturut-turut."
+      "name": "两度全勤",
+      "desc": "连续2个学期保持课堂出勤率100%全满（零缺勤零旷课）。",
+      "hint": "时刻坚守自我约束纪律，在每一个开课的清晨与午后准时踏入课堂。"
     },
     "ACH_118": {
-      "name": "极速：Teladan Kehadiran Kampus (Streak 3 Semester)",
-      "desc": "Menuntaskan 3 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Buktikan komitmen tinggi menghadiri tatap muka dosen dalam 3 semester tanpa absen."
+      "name": "模范全勤生（3期）",
+      "desc": "连续3个学期保持课堂出勤率100%全满（零缺勤零旷课）。",
+      "hint": "无论遇何等外界烦扰皆能坚守纪律，展现榜样级别的学风典范。"
     },
     "ACH_119": {
-      "name": "极速：Benteng Disiplin Sivitas (Streak 4 Semester)",
-      "desc": "Menuntaskan 4 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Disiplin baja mahasiswa teladan: 64 pertemuan kuliah berturut-turut selalu hadir di kelas."
+      "name": "铁壁自律纪律（4期）",
+      "desc": "连续4个学期保持课堂出勤率100%全满（零缺勤零旷课）。",
+      "hint": "牢不可破的体魄调养与健康作息，唯有底盘稳健方能成就铁壁全勤。"
     },
     "ACH_120": {
-      "name": "极速：Integritas Presensi Paripurna (Streak 5 Semester)",
-      "desc": "Menuntaskan 5 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
-      "hint": "Rekor tertinggi integritas kehadiran mahasiswa: 80 sesi kuliah hadir tanpa pernah terlewat sekalipun."
+      "name": "圆满全勤长青树（5期）",
+      "desc": "连续5个学期保持课堂出勤率100%全满（零缺勤零旷课），达成全勤五连冠。",
+      "hint": "对知识殿堂怀揣至诚敬意，以令人惊叹的极度自控力征服全院教职员工。"
     },
     "ACH_121": {
-      "name": "策略：Pikiran Kritis Bebas Distorsi",
-      "desc": "Menuntaskan satu semester penuh tanpa membiarkan satu pun kartu Kesesatan Logika menyusup ke catatan belajarmu.",
-      "hint": "Jaga kesehatan mental dan jangan biarkan tugas kuliah terlantar berhari-hari agar prasangka buruk tidak merayapi pikiran."
+      "name": "明辨是非（无谬误通关）",
+      "desc": "在整整一学期内，从未让哪怕一张「逻辑谬误（Kesesatan Logika）」卡牌渗入学习手牌。",
+      "hint": "避免深夜过度透支与急性压力滋生认知偏差，时刻维系清明透彻的批判性审辨思维。"
     },
     "ACH_122": {
-      "name": "策略：Pembersih Racun Pikiran",
-      "desc": "Berhasil membuang kartu Kesesatan Logika dari catatan belajar melalui sesi Rapikan Catatan Belajar (Deck Thinning).",
-      "hint": "Evaluasi pola pikirmu di akhir chapter dan buang alasan-alasan yang menghambat belajarmu."
+      "name": "思维排毒",
+      "desc": "在章节过渡期的「精简笔记（Deck Thinning）」环节中，成功将逻辑谬误卡牌自牌库中剔除净化。",
+      "hint": "敏锐识别思维中的偏狭认知，在反思整理中扫清羁绊求知脚步的心理毒素。"
     },
     "ACH_123": {
-      "name": "策略：Tangguh Melawan Ad Hominem",
-      "desc": "Berhasil menyelesaikan dan mengumpulkan tugas kuliah saat kartu Ad Hominem sedang bercokol di tanganmu.",
-      "hint": "Jangan biarkan rasa kesal pada dosen membuatmu berhenti menyelesaikan kewajiban akademik."
+      "name": "无惧人身攻击",
+      "desc": "在手牌被逻辑谬误「对人不对事（Ad Hominem）」恶性占据的前提下，成功攻克并交付大学课业。",
+      "hint": "不受外界评头论足或自我贬损杂音干扰，专注当下具体任务以实力回击质疑。"
     },
     "ACH_124": {
-      "name": "策略：Kebal Bias Kesintasan",
-      "desc": "Berhasil menuntaskan progres tugas hingga 100% saat kartu Survivorship Bias aktif memotong progres belajarmu.",
-      "hint": "Abaikan cerita kawan yang mengaku tidak belajar tapi tetap dapat nilai bagus; fokus selesaikan bagianmu."
+      "name": "幸存者偏差免疫",
+      "desc": "在手牌受逻辑谬误「幸存者偏差（Survivorship Bias）」削减进度干扰下，将课题进度扎实推至100%。",
+      "hint": "不盲从极少数侥幸成功的非典型个案，脚踏实地按科学规划稳步推进课题。"
     },
     "ACH_125": {
-      "name": "策略：Penakluk Dilema Hitam-Putih",
-      "desc": "Mempertahankan nilai Joy minimal 6 poin saat kartu False Dilemma berada di tangan belajar.",
-      "hint": "Hidup perkuliahan tidak selalu soal 'sempurna atau gagal total'; rawat suasana hatimu di tengah ketidakpastian."
+      "name": "非黑即白陷阱破除",
+      "desc": "在逻辑谬误「非黑即白（False Dilemma）」卡牌盘踞手牌之际，依然保持心态活力（Joy）不低于6点。",
+      "hint": "挣脱「非此即彼、非成即败」的极端二元对立牢笼，在包容从容中维系乐观开朗心境。"
     },
     "ACH_126": {
-      "name": "策略：Detoks Nalar Ganda",
-      "desc": "Berhasil membersihkan minimal 2 kartu Kesesatan Logika yang berbeda dalam satu semester yang sama.",
-      "hint": "Jangan simpan prasangka dan pembenaran semu; rapikan berkas catatanmu di setiap kesempatan thinning."
+      "name": "双重逻辑排毒",
+      "desc": "在同一学期内，成功自学习牌库中彻底清理剔除至少2张截然不同的逻辑谬误卡牌。",
+      "hint": "连续精准排查多重认知偏差漏洞，以高度自觉的理性思维涤荡求知笔记。"
     },
     "ACH_127": {
-      "name": "策略：Kemenangan Melawan Keraguan",
-      "desc": "Meraih predikat kelulusan minimal Tier A meskipun masih ada minimal 1 kartu Kesesatan Logika tersisa di dalam deck akhir.",
-      "hint": "Buktikan bahwa kamu tetap bisa lulus dengan gemilang meski sempat diganggu bisikan pesimis di kepala."
+      "name": "破除疑云凯旋",
+      "desc": "在最终终审牌库中仍残留至少1张逻辑谬误卡牌的逆境下，强势斩获不低于Tier A的优异毕业评级。",
+      "hint": "即便心智偶有执拗杂念缠扰，亦能凭借强大的行动力与真才实学力挽狂澜。"
     },
     "ACH_128": {
-      "name": "策略：Ensiklopedia Kesesatan Berpikir",
-      "desc": "Pernah mengalami dan merefleksikan seluruh 5 jenis kartu Kesesatan Logika sepanjang riwayat akun bermain.",
-      "hint": "Kenali seluruh jebakan pikiran mahasiswa: dari menyalahkan orang lain, menyederhanakan masalah, hingga bias sukses semu."
+      "name": "思维谬误大百科",
+      "desc": "在账号历次对局生涯中，亲历、觉察并反思过全部5种不同的逻辑谬误卡牌。",
+      "hint": "熟知人类思维中所有的认知暗礁，在识破陷阱中蜕变出大智若愚的通透理性。"
     },
     "ACH_129": {
-      "name": "策略：Janji Komitmen Ditepati",
-      "desc": "Mengikat janji belajar di babak Pagi lewat kartu If-Then Plan dan sukses menepatinya di babak yang ditentukan.",
-      "hint": "Buat rencana konkret: 'Jika waktu belajar tiba, maka aku akan langsung membuka berkas tugas tanpa menunda.'"
+      "name": "信守执行承诺",
+      "desc": "在清晨打出「If-Then Plan（执行意图）」卡牌订立求学契约，并在指定时段守约兑现。",
+      "hint": "「如果……那么……」的事前情境化承诺，是粉碎拖延犹豫最具实效的心理学武器。"
     },
     "ACH_130": {
-      "name": "策略：Integritas Janji Tiga Babak",
-      "desc": "Berhasil menepati janji komitmen If-Then Plan sebanyak 3 kali dalam satu semester tanpa pernah ingkar.",
-      "hint": "Jadikan niat implementasi sebagai kebiasaan baku; apa yang kamu rencanakan di pagi hari, tuntaskan saat itu juga."
+      "name": "一诺千金三回合",
+      "desc": "在单学期内通过「If-Then Plan」订立3次学习承诺，且全程无一失信履约全通。",
+      "hint": "持之以恒践行对自我的承诺，在每一次言出必行中筑就固若金汤的强大自我效能感。"
     },
     "ACH_131": {
-      "name": "策略：Metakognisi Tepat Sasaran",
-      "desc": "Berhasil menebak prediksi pemahaman materi secara akurat pada pop-up interaktif kartu Judgment of Learning.",
-      "hint": "Ukur kapasitas pemahamanmu dengan jujur; jangan terlalu percaya diri dan jangan terlalu meremehkan diri."
+      "name": "元认知神准预测",
+      "desc": "在「Judgment of Learning（学习判断）」交互弹窗中，极其精准地命中自己当前的理解度预判。",
+      "hint": "既不盲目自满亦不妄自菲薄，客观测度自身认知盲区的大师级元认知校准能力。"
     },
     "ACH_132": {
-      "name": "策略：Pakar Kalibrasi Diri",
-      "desc": "Meraih hasil prediksi akurat pada kartu Judgment of Learning sebanyak 3 kali dalam satu semester.",
-      "hint": "Ketepatan menilai kemampuan diri adalah tanda kematangan seorang pembelajar mandiri."
+      "name": "自我认知大师",
+      "desc": "在单学期内累计3次精准命中「Judgment of Learning」卡牌的理解度预测评判。",
+      "hint": "能够如X光透视般洞悉自身知识掌握盲区，在备考路上永远精准锁定关键短板。"
     },
     "ACH_133": {
-      "name": "策略：Penakluk Uji Mandiri Sulit",
-      "desc": "Memilih tingkat kesulitan 'Tinggi / Sulit' pada kartu Practice Test dan berhasil menjawab seluruh soal kuis.",
-      "hint": "Tantang dirimu dengan simulasi ujian terberat untuk melatih kesiapan mental menghadapi ujian sesungguhnya."
+      "name": "硬核自测征服者",
+      "desc": "在「Practice Test（自测模拟）」卡牌中主动选择「高难/硬核」梯度，并斩获测试全对圆满通关。",
+      "hint": "在日常自测中勇于直面严酷考验，方能在真正的期末考场上游刃有余、降维打击。"
     },
     "ACH_134": {
-      "name": "策略：Simulasi Mandiri Beruntun",
-      "desc": "Memainkan kartu Practice Test minimal 3 kali dalam satu semester untuk menguji kesiapan materi.",
-      "hint": "Biasakan menguji pemahaman lewat simulasi soal sebelum duduk di ruang ujian kampus."
+      "name": "连环模拟大考",
+      "desc": "在单学期内打出「Practice Test」卡牌至少3次，高频自我校验实战战力。",
+      "hint": "拒绝被动翻书假装努力，通过高频主动提取测试筑牢坚不可摧的记忆护城河。"
     },
     "ACH_135": {
-      "name": "策略：Konsolidasi Memori Malam",
-      "desc": "Memainkan kartu Sleep Consolidation di babak Malam dan menikmati pencairan bonus pemahaman di pagi hari.",
-      "hint": "Tidur cukup setelah belajar membantu otak mengendapkan dan merapikan materi kuliah ke memori permanen."
+      "name": "夜间记忆巩固",
+      "desc": "在「晚间」时段打出「Sleep Consolidation（睡眠巩固）」卡牌，并在次日清晨迎来理解度收益到账。",
+      "hint": "睡眠绝非消极偷懒，更是大脑海马体将白日短期认知整理固化为长期记忆的黄金时期。"
     },
     "ACH_136": {
-      "name": "策略：Panen Pagi Terencana",
-      "desc": "Berhasil mencairkan bonus pemahaman tertunda dari Sleep Consolidation sebanyak 3 kali dalam satu semester.",
-      "hint": "Bangun pagi dengan rasa tenang karena materi belajar semalam telah tertanam kokoh di ingatan."
+      "name": "晨光收获之约",
+      "desc": "在单学期内累计3次成功结算「Sleep Consolidation」带来的延时清晨理解力红利。",
+      "hint": "将每晚充足睡眠与次日知识沉淀兑现形成良性闭环，让认知如滚雪球般实现复利增长。"
     },
     "ACH_137": {
-      "name": "策略：Segar Tanpa Lembam (NSDR)",
-      "desc": "Memainkan kartu Power Nap (NSDR) di babak Siang dan bangun segar tanpa mengalami kelembaman fisik (sleep inertia).",
-      "hint": "Istirahat tanpa tidur lelap selama 20 menit di tengah hari mampu mengembalikan fokus tanpa rasa pusing."
+      "name": "清醒苏醒（NSDR）",
+      "desc": "在「午间」时段打出「Power Nap (NSDR)」无眠深层放松卡牌，无任何肢体困顿倦怠地满血复活。",
+      "hint": "借力前沿NSDR神经重置科学，在浅息平躺中快速重置多巴胺通路与大脑脑电波。"
     },
     "ACH_138": {
-      "name": "策略：Gerak Singkat Pengusir Kantuk",
-      "desc": "Memainkan kartu Exercise Snack minimal 3 kali untuk memulihkan stamina di sela-sela waktu belajar.",
-      "hint": "Regangkan tubuh dan lakukan jalan cepat beberapa menit untuk melancarkan aliran darah ke kepala."
+      "name": "驱散困意微运动",
+      "desc": "打出「Exercise Snack（碎片微运动）」卡牌至少3次，在苦读间隙激发肌体体能回血。",
+      "hint": "短暂的高抬腿或拉伸能极速泵送含氧血液至前额叶皮层，以纯物理方式驱散睡意。"
     },
     "ACH_139": {
-      "name": "策略：Udara Segar Penenang Pikiran",
-      "desc": "Memainkan kartu Nature Break saat Stres berada di atas 6 dan berhasil meredakannya kembali ke zona aman.",
-      "hint": "Berjalanlah di taman kampus atau tatap pepohonan hijau untuk menurunkan ketegangan saraf belajarmu."
+      "name": "绿意森呼吸",
+      "desc": "在压力值攀升至危险线（>6）时打出「Nature Break（亲近自然）」卡牌，成功平复回安全区间。",
+      "hint": "漫步校园绿树成荫的林道，让天然植物芬多精与自然风景迅速安抚过载紧绷的神经系统。"
     },
     "ACH_140": {
-      "name": "策略：Tutor Sebaya Kampus",
-      "desc": "Memainkan kartu Peer Teaching minimal 3 kali untuk menguji penguasaan konsep lewat mengajari teman.",
-      "hint": "Cara terbaik menguji pemahaman sendiri adalah dengan mengajarkannya kepada kawan kuliahmu."
+      "name": "同伴辅导员",
+      "desc": "打出「Peer Teaching（同伴互助授课）」卡牌至少3次，在辅导同窗中验证自我概念掌握度。",
+      "hint": "教导他人是检验真知最直观的试金石，凡是言说受阻之处皆是亟待查漏补缺的知识薄弱点。"
     },
     "ACH_141": {
-      "name": "策略：Belajar Kelompok Produktif",
-      "desc": "Memainkan kartu Study Group dan berhasil memicu sesi belajar produktif tanpa tergelincir menjadi acara gosip.",
-      "hint": "Satukan fokus kelompok belajarmu agar tugas kuliah selesai bersama tanpa membuang waktu percuma."
+      "name": "高效自习小组",
+      "desc": "打出「Study Group（研讨小组）」卡牌，成功触发高产研讨，避免沦为茶余八卦摸鱼茶话会。",
+      "hint": "带着清晰的目标共同研读，同侪并肩前行的督促力将成为彼此最具效力的自律加速器。"
     },
     "ACH_142": {
-      "name": "策略：Pemanfaat Jam Kantor Dosen",
-      "desc": "Memainkan kartu Office Hours di babak Siang minimal 2 kali untuk berkonsultasi langsung dengan dosen pengampu.",
-      "hint": "Manfaatkan jam konsultasi resmi dosen untuk meluruskan materi perkuliahan yang masih membingungkan."
+      "name": "常客答疑时间",
+      "desc": "在「午间」时段打出「Office Hours（答疑时间）」卡牌至少2次，与授课教授当面深度研讨答疑。",
+      "hint": "勇于敲响导师办公室大门，教授的画龙点睛之语能瞬间荡平盘踞多日的学术迷雾。"
     },
     "ACH_143": {
-      "name": "策略：Buku Catatan Kesalahan (Error Log)",
-      "desc": "Memainkan kartu Error Log minimal 3 kali untuk mencatat dan mengevaluasi kekeliruan pengerjaan tugas.",
-      "hint": "Jangan buang tugas lamamu yang salah; catat bagian yang keliru agar tidak terulang pada ujian berikutnya."
+      "name": "错题本记录者",
+      "desc": "打出「Error Log（错题档案）」卡牌至少3次，系统归纳整理并深度复盘作业中的疏漏。",
+      "hint": "杜绝在同一块石头上反复绊倒，错题本是把每一次失败转化为提分跳板的终极利器。"
     },
     "ACH_144": {
-      "name": "策略：Arsitek Meja Belajar",
-      "desc": "Memainkan kartu Environment Design untuk menyingkirkan benda-benda pengganggu dari meja belajarmu.",
-      "hint": "Singkirkan notifikasi ponsel dan tumpukan barang yang tidak perlu agar konsentrasimu tidak terbelah."
+      "name": "书桌环境规划师",
+      "desc": "打出「Environment Design（环境设计）」卡牌，彻底清除桌面一切诱惑杂物与注意力干扰源。",
+      "hint": "与其徒劳依赖有限的心智意志力死撑，不如构建一个注定只能专心致志的物理自律空间。"
     },
     "ACH_145": {
-      "name": "策略：Sistem Catatan Rapi Cornell",
-      "desc": "Memainkan kartu Cornell Notes minimal 3 kali untuk merapikan catatan kuliah menjadi kolom kata kunci dan rangkuman.",
-      "hint": "Bagi kertas catatanmu menjadi area kata kunci, catatan utama, dan ringkasan ringkas di bagian bawah."
+      "name": "康奈尔笔记法",
+      "desc": "打出「Cornell Notes（康奈尔笔记）」卡牌至少3次，将讲义内容结构化为线索栏与凝练摘要栏。",
+      "hint": "线索、笔记、总结三维一体，结构化的版面排布让课后知识回顾效率成倍飙升。"
     },
     "ACH_146": {
-      "name": "策略：Pendobrak Buntu Pikir (Freewriting)",
-      "desc": "Memainkan kartu Freewriting Sprint untuk mendobrak kebuntuan saat tugas kuliahmu sedang membeku (Task Freeze).",
-      "hint": "Ketik apa saja yang ada di kepalamu tanpa mengoreksi tata bahasa untuk meruntuhkan tembok kebuntuan ide."
+      "name": "自由写作破局",
+      "desc": "在课题身陷思维卡顿冰封（Task Freeze）僵局时，打出「Freewriting Sprint」强行冲破阻滞堵塞。",
+      "hint": "无需顾虑文辞修饰，只管落笔疾书，用源源不断的思维流倾泻融化拖延与思路冻结。"
     },
     "ACH_147": {
-      "name": "策略：Welas Asih pada Diri Sendiri",
-      "desc": "Memainkan kartu Self-Compassion Break saat merasa bersalah akibat menunda-nunda pengerjaan tugas.",
-      "hint": "Memaafkan diri sendiri atas penundaan yang lalu adalah langkah pertama untuk kembali mulai bekerja hari ini."
+      "name": "自我关怀停歇",
+      "desc": "在因拖延课业而陷入内疚自责泥潭之际，打出「Self-Compassion Break（自我关怀）」与自己和解。",
+      "hint": "苛责与内疚只会进一步加剧拖延，唯有给予自己宽容与温柔，方能汲取重新出发的勇气。"
     },
     "ACH_148": {
-      "name": "策略：Gema Belajar Berulang (Spaced Echo)",
-      "desc": "Memainkan kartu Spaced Echo pada chapter yang berbeda untuk mengulang kembali materi yang pernah dipelajari.",
-      "hint": "Ulangi materi kuliah dengan jeda beberapa hari agar ingatanmu tidak lapuk dimakan waktu."
+      "name": "间隔重复回响",
+      "desc": "在不同的章节（Chapter）跨度中打出「Spaced Echo（间隔回响）」卡牌，对抗遗忘曲线温故知新。",
+      "hint": "顺应艾宾浩斯记忆遗忘规律，有策略地拉开复习间隔，在主动提取中让考点刻骨铭心。"
     },
     "ACH_149": {
-      "name": "策略：Rintangan Berbuah Manis",
-      "desc": "Memainkan kartu Desirable Difficulty dan sukses menyelesaikan tugas kuliah tanpa bantuan jalan pintas.",
-      "hint": "Memilih metode belajar yang sengaja menuntut kerja keras otak akan menghasilkan pemahaman yang jauh lebih kokoh."
+      "name": "有益难度克服",
+      "desc": "打出「Desirable Difficulty（有益难度）」卡牌，拒绝速成取巧，以硬核钻研成功拿下课业任务。",
+      "hint": "太容易吸收的内容往往遗忘得最快，主动迎接富有挑战的阻力才能激发出最深层的认知韧性。"
     },
     "ACH_150": {
-      "name": "策略：Ilham Berjalan Senja (Incubation)",
-      "desc": "Memainkan kartu Incubation Walk di babak Sore dan berhasil memicu lonjakan ide mendadak (Eureka Insight).",
-      "hint": "Saat pikiran mentok mencari solusi tugas, tinggalkan mejamu dan berjalanlah santai di sore hari."
+      "name": "漫步酝酿灵感",
+      "desc": "在「黄昏」时段打出「Incubation Walk（酝酿漫步）」卡牌，成功触发灵光乍现的「Eureka」顿悟跃迁。",
+      "hint": "百思不得其解时不妨起身出门散步，潜意识网络会在思维放空时为你暗中拼齐解题拼图。"
     },
     "ACH_151": {
-      "name": "策略：Penelusuran Akar Mengapa",
-      "desc": "Memainkan kartu Elaborative Interrogation minimal 3 kali untuk membedah alasan mendasar dari konsep kuliah.",
-      "hint": "Jangan hanya menghafal definisi; tanyakan 'mengapa fakta ini benar' hingga ke akar-akarnya."
+      "name": "刨根问底寻源",
+      "desc": "打出「Elaborative Interrogation（精细质询）」卡牌至少3次，层层深挖概念背后的根本底层逻辑。",
+      "hint": "不断追问「为什么是这样？」，在追根溯源中将零散的知识碎片缝合为坚固的网状知识图谱。"
     },
     "ACH_152": {
-      "name": "策略：Latihan Terarah Titik Lemah",
-      "desc": "Memainkan kartu Deliberate Practice pada mata kuliah yang memiliki Poin Pemahaman terendah hingga nilainya naik.",
-      "hint": "Pusatkan latihanmu pada bab kuliah yang paling kamu hindari sampai kamu benar-benar menguasainya."
+      "name": "刻意练习突破",
+      "desc": "将「Deliberate Practice（刻意练习）」卡牌精准倾注于理解度垫底的最薄弱课程，拉升学科学业评级。",
+      "hint": "真正的精进绝非机械重复舒适圈内的熟活，唯有咬紧牙关直面最痛的短板方能实现质的飞跃。"
     },
     "ACH_153": {
-      "name": "策略：Lingkaran Belajar Kolaboratif",
-      "desc": "Memainkan kartu Peer Teaching dan Study Group dalam satu semester yang sama.",
-      "hint": "Kombinasikan belajar mandiri dengan diskusi aktif bersama teman kelompok untuk saling menguatkan."
+      "name": "合作研学互助圈",
+      "desc": "在同一学期内同时打出并体验过「Peer Teaching（同伴互助）」与「Study Group（研习小组）」。",
+      "hint": "独学而无友则孤陋而寡闻，与志同道合的同窗结成研学同盟，让求索之路倍添温度与活力。"
     },
     "ACH_154": {
-      "name": "策略：Tritunggal Kebugaran Otak",
-      "desc": "Memainkan Exercise Snack, Nature Break, dan Incubation Walk dalam satu semester.",
-      "hint": "Jaga kebugaran jasmani dan kesejukan pikiran sebagai fondasi utama ketahanan belajar jangka panjang."
+      "name": "健脑健身三合一",
+      "desc": "在单学期内齐集打出「Exercise Snack」「Nature Break」与「Incubation Walk」三大神经元健脑卡牌。",
+      "hint": "微量运动、拥抱自然与漫步沉思，集齐神经科学公认的三大健脑利器，筑牢神采奕奕的脑力基石。"
     },
     "ACH_155": {
-      "name": "策略：Koleksi Catatan Paripurna (58 Kartu)",
-      "desc": "Membuka dan pernah mencoba memainkan seluruh 58 variasi kartu teknik belajar yang ada di buku catatan Jadwal-In!.",
-      "hint": "Jelajahi seluruh perbendaharaan strategi manajemen waktu: dari Pomodoro klasik hingga Deliberate Practice."
+      "name": "笔记大圆满（全58张）",
+      "desc": "解锁并亲自在书桌上打出过Jadwal-In!全新学习全书中的全部58张学习技巧卡牌。",
+      "hint": "融汇人类所有求索认知方法论之集大成者，书桌之上再无任何未曾阅历的治学奥秘。"
     },
     "ACH_156": {
-      "name": "策略：Kapasitas Tangan Penuh (5 Kartu)",
-      "desc": "Memiliki dan memegang 5 kartu teknik belajar di tangan secara bersamaan di tengah babak perkuliahan.",
-      "hint": "Perluas kapasitas pilihan strategimu hingga meja belajarmu dipenuhi variasi catatan lengkap."
+      "name": "满手策论（手持5张）",
+      "desc": "在学期课程行动期间，使手牌上限与即时持有量同时充盈至满额5张技巧卡牌。",
+      "hint": "巧妙激活手牌拓展与手牌留存增益，以浩瀚如海的策略选择从容主宰书桌战局。"
     },
     "ACH_157": {
-      "name": "策略：Penyimpan Memori Jangka Panjang",
-      "desc": "Berhasil memindahkan minimal 2 kartu teknik ke dalam slot Long-Term Memory (LTM) agar tidak ikut terbuang ke discard pile.",
-      "hint": "Amankan strategi belajar andalanmu ke tempat khusus agar selalu siap digunakan kapan pun dibutuhkan."
+      "name": "长期记忆（LTM）典藏",
+      "desc": "成功将至少2张关键技巧卡牌存驻进「长期记忆（LTM）」保护槽位，豁免其被丢入弃牌堆。",
+      "hint": "将王牌核心卡牌永久锁留在长期记忆记忆库中，随时随地随心所欲调取调用。"
     },
     "ACH_158": {
-      "name": "策略：Wisudawan Nalar Murni",
-      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dengan catatan 100% bebas dari segala bentuk Kesesatan Logika sepanjang 16 cycle.",
-      "hint": "Puncak integritas berpikir: lulus dengan prestasi tertinggi tanpa sekalipun membiarkan pikiran disesatkan alasan semu."
+      "name": "纯粹理性毕业生",
+      "desc": "在漫漫16个日程日里全程做到100%零逻辑谬误沾染，以至臻至善的巅峰「Tier S」荣耀毕业。",
+      "hint": "无懈可击的纯粹理性、磐石般的自律作息与无可挑剔的顶级答卷，人类心智至高境界的冠冕。"
     }
   }
 }

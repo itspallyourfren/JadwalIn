@@ -14,6 +14,10 @@ import realWorldEn from '../data/locales/real_world_en.json';
 import realWorldJa from '../data/locales/real_world_ja.json';
 import realWorldZh from '../data/locales/real_world_zh.json';
 import realWorldEs from '../data/locales/real_world_es.json';
+import {
+  tAchievementCategory,
+  tAchievementSubCategory,
+} from '../data/locales/achievementCategories';
 import type {
   LocaleId,
   TranslationKey,
@@ -57,7 +61,19 @@ const dataOverlays: Partial<Record<LocaleId, LocaleDataOverlay>> = {
 };
 
 export function registerDataOverlay(locale: LocaleId, overlay: LocaleDataOverlay): void {
-  dataOverlays[locale] = overlay;
+  const current = dataOverlays[locale];
+  dataOverlays[locale] = {
+    ...current,
+    ...overlay,
+    techniques: { ...current?.techniques, ...overlay.techniques },
+    characters: { ...current?.characters, ...overlay.characters },
+    courses: { ...current?.courses, ...overlay.courses },
+    tasks: { ...current?.tasks, ...overlay.tasks },
+    rests: { ...current?.rests, ...overlay.rests },
+    events: { ...current?.events, ...overlay.events },
+    endings: { ...current?.endings, ...overlay.endings },
+    achievements: { ...current?.achievements, ...overlay.achievements },
+  };
 }
 
 export function getDataOverlay(locale: LocaleId): LocaleDataOverlay | undefined {
@@ -139,7 +155,10 @@ export function tTier(tier: CardTier, locale: LocaleId = activeLocale): string {
   return t(`tiers.${tier}`, undefined, locale);
 }
 
-export function tRarity(rarity: Rarity, locale: LocaleId = activeLocale): string {
+export function tRarity(rarity: Rarity | string, locale: LocaleId = activeLocale): string {
+  if (rarity === 'Biasa' || rarity === 'Langka' || rarity === 'Epik' || rarity === 'Paripurna') {
+    return tTier(rarity as CardTier, locale);
+  }
   return t(`rarities.${rarity}`, undefined, locale);
 }
 
@@ -370,6 +389,8 @@ export function localizeCharacter<T extends {
   };
 }
 
+export { tAchievementCategory, tAchievementSubCategory };
+
 export function localizeAchievement<T extends {
   id: string;
   name: string;
@@ -380,14 +401,13 @@ export function localizeAchievement<T extends {
 }>(ach: T, locale: LocaleId = activeLocale): T {
   if (locale === 'id') return ach;
   const overlay = dataOverlays[locale]?.achievements?.[ach.id];
-  if (!overlay) return ach;
   return {
     ...ach,
-    name: overlay.name ?? ach.name,
-    desc: overlay.desc ?? ach.desc,
-    hint: overlay.hint ?? ach.hint,
-    category: overlay.category ?? ach.category,
-    sub_category: overlay.sub_category ?? ach.sub_category,
+    name: overlay?.name ?? ach.name,
+    desc: overlay?.desc ?? ach.desc,
+    hint: overlay?.hint ?? ach.hint,
+    category: tAchievementCategory(ach.category, locale),
+    sub_category: tAchievementSubCategory(ach.sub_category, locale),
   };
 }
 

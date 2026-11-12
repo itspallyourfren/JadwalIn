@@ -8,6 +8,9 @@ import {
   tRarity,
   tCourse,
   localizeRealWorldTechnique,
+  localizeAchievement,
+  tAchievementCategory,
+  tAchievementSubCategory,
   registerDataOverlay,
   interpolate,
 } from './i18n';
@@ -63,7 +66,8 @@ describe('Pure i18n Engine', () => {
     });
 
     expect(tCourse('Komunikasi Massa', 'en')).toBe('Mass Communication');
-    expect(tCourse('Metodologi Penelitian', 'en')).toBe('Metodologi Penelitian'); // unmapped fallback
+    expect(tCourse('Metodologi Penelitian', 'en')).toBe('Research Methodology');
+    expect(tCourse('Mata Kuliah Belum Terdaftar', 'en')).toBe('Mata Kuliah Belum Terdaftar'); // unmapped fallback
   });
 
   it('localizes real-world scientific techniques and categories across locales', () => {
@@ -106,5 +110,66 @@ describe('Pure i18n Engine', () => {
     const esRes = localizeRealWorldTechnique(rawTechnique, 'es-MX');
     expect(esRes.category).toBe('Gestión del Tiempo');
     expect(esRes.realDefinition).toContain('temporizador físico');
+  });
+
+  it('localizes achievements and prevents rarities.Langka fallback', () => {
+    // tRarity should cleanly fall back to tTier when given a CardTier value
+    expect(tRarity('Langka' as any, 'ja')).toBe('レア');
+    expect(tRarity('Langka' as any, 'en')).toBe('Rare');
+    expect(tRarity('Langka' as any, 'zh')).toBe('进阶');
+    expect(tRarity('Langka' as any, 'id')).toBe('Langka');
+
+    const sampleAch = {
+      id: 'ACH_026',
+      name: 'Keseimbangan Hidup Semester',
+      desc: 'Menuntaskan satu semester tanpa pernah terkena Burnout Total (Stres ≥ 10) atau Apatis (Joy = 0).',
+      hint: 'Jaga suasana hati dan tingkat ketegangan pikiran tetap dalam rentang stabil sepanjang waktu.',
+      category: 'Kesehatan Mental & Dinamika Kampus',
+      sub_category: 'Keseimbangan Vitalitas',
+    };
+
+    // Japanese localization
+    const jaAch = localizeAchievement(sampleAch, 'ja');
+    expect(jaAch.name).toBe('セメスター・ライフバランス');
+    expect(jaAch.desc).toContain('バーンアウト');
+    expect(jaAch.hint).toContain('モチベーション');
+    expect(jaAch.category).toBe('メンタルヘルス＆キャンパスライフ');
+    expect(jaAch.sub_category).toBe('バイタリティ・バランス');
+
+    // English localization
+    const enAch = localizeAchievement(sampleAch, 'en');
+    expect(enAch.name).toBe('Semester Life Balance');
+    expect(enAch.desc).toContain('Total Burnout');
+    expect(enAch.category).toBe('Mental Health & Campus Dynamics');
+    expect(enAch.sub_category).toBe('Vitality Balance');
+
+    // Chinese localization
+    const zhAch = localizeAchievement(sampleAch, 'zh');
+    expect(zhAch.name).toBe('学期身心平衡');
+    expect(zhAch.desc).toContain('彻底崩溃');
+    expect(zhAch.category).toBe('心理健康与校园动态');
+    expect(zhAch.sub_category).toBe('活力身心平衡');
+
+    // Spanish localization
+    const esAch = localizeAchievement(sampleAch, 'es-MX');
+    expect(esAch.name).toBe('Equilibrio de Vida Semestral');
+    expect(esAch.desc).toContain('Burnout Total');
+    expect(esAch.category).toBe('Salud Mental y Dinámica Universitaria');
+    expect(esAch.sub_category).toBe('Balance de Vitalidad');
+
+    // Test ACH_075 (Celyn's achievement from screenshot)
+    const celynAch = {
+      id: 'ACH_075',
+      name: 'Sorak Semangat Celyn',
+      desc: 'Mempertahankan nilai Joy minimal 8 selama 4 cycle berturut-turut bersama Celyn.',
+      hint: 'Sebarkan aura positif Celyn untuk menjaga suasana hati selalu ceria.',
+      category: 'Eksplorasi 12 Karakter & Mekanik Unik',
+      sub_category: 'Feat Eksklusif',
+    };
+    const jaCelyn = localizeAchievement(celynAch, 'ja');
+    expect(jaCelyn.name).toBe('セリンのチアスピリット');
+    expect(jaCelyn.desc).toContain('ジョイ値8以上');
+    expect(jaCelyn.category).toBe('12名の仲間たち＆固有ギミック');
+    expect(jaCelyn.sub_category).toBe('固有偉業');
   });
 });

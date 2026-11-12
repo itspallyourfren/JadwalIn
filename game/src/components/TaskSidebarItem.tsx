@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tCourse, localizeTask } from '../engine/i18n';
+import { t, tCourse, localizeTask, tPhase } from '../engine/i18n';
 import tugasJson from '../data/tugas_karakter.json';
 
 interface TaskSidebarItemProps {
@@ -224,7 +224,16 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         </div>
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs text-xs">
           <Clock size={12} />
-          <span>{deadlineInfo.label} · {remainingBabak} babak</span>
+          <span>
+            {(() => {
+              const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
+              if (locale === 'zh') return `第${deadlineInfo.deadlineCycle}天 (${deadlinePhaseTranslated}) · ${remainingBabak}回合`;
+              if (locale === 'ja') return `${deadlineInfo.deadlineCycle}日目 (${deadlinePhaseTranslated}) · ${remainingBabak}フェーズ`;
+              if (locale === 'es-MX') return `Día ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} fases`;
+              if (locale === 'en' || locale === 'en-slang') return `Day ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} phases`;
+              return `${deadlineInfo.label} · ${remainingBabak} babak`;
+            })()}
+          </span>
         </span>
       </div>
 

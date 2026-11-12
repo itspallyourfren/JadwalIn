@@ -124,8 +124,9 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
 
   // Responsive title font size to prevent overflow clipping (Figma base: 72px)
   const getStandardTitleFontSize = (str: string) => {
-    if (str.length > 26) return '52px';
-    if (str.length > 18) return '62px';
+    if (str.length > 28) return '46px';
+    if (str.length > 22) return '54px';
+    if (str.length > 16) return '62px';
     return '72px';
   };
 
@@ -308,9 +309,9 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
               </p>
             </div>
 
-            {/* Title (Positioned right on the red line at top: 1026px, zero gap, drop-shadow) */}
+            {/* Title (Positioned on the notebook title line at top: 1018px, whitespace-nowrap) */}
             <div
-              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[541px] text-[#1a1817] text-center top-[1026px] w-[784px] overflow-visible"
+              className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[541px] text-[#1a1817] text-center top-[1018px] w-[784px] overflow-visible"
               style={{
                 fontFamily: "'Indie Flower', cursive",
                 fontSize: getStandardTitleFontSize(name),
@@ -319,16 +320,16 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
                 lineHeight: 1.1,
               }}
             >
-              <span className="whitespace-normal px-2">{name}</span>
+              <span className="whitespace-nowrap px-2">{name}</span>
             </div>
 
-            {/* Description (Topped at top-[1045px], left: 544px, width: 772px on notebook lines) */}
+            {/* Description (Topped at top-[1060px], left: 544px, width: 772px on notebook lines) */}
             <div
-              className="-translate-x-1/2 absolute left-[544px] text-black text-center top-[1045px] tracking-[-1.2px] w-[772px] overflow-visible"
+              className="-translate-x-1/2 absolute left-[544px] text-black text-center top-[1060px] tracking-[-1.2px] w-[772px] overflow-visible"
               style={{
                 fontFamily: "'Indie Flower', cursive",
-                fontSize: '40px',
-                lineHeight: 1.08,
+                fontSize: '38px',
+                lineHeight: 1.12,
               }}
             >
               <p>{description}</p>

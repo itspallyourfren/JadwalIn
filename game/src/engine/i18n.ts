@@ -173,47 +173,139 @@ export function localizeTechnique<T extends { id: string; name: string; descript
 
   return {
     ...technique,
-    name: overlay.name ?? technique.name,
+    // Name stays original English as mandated: "untuk nama kartu tetep apke inggris aja as usual, yang berubah hanya penjelasannya aja"
+    name: technique.name,
     description: overlay.description ?? technique.description,
     specialEffect: overlay.specialEffect ?? technique.specialEffect,
   };
 }
 
-export function localizeTask<T extends { id: string; name?: string; title?: string; course: string }>(
+export function localizeTask<T extends { id?: string; name?: string; title?: string; description?: string; course?: string }>(
   task: T,
   locale: LocaleId = activeLocale
-): T & { name: string; title: string } {
-  const defaultVal = task.name ?? task.title ?? '';
+): T & { title: string; name: string } {
   if (locale === 'id') {
     return {
       ...task,
-      name: defaultVal,
-      title: defaultVal,
+      name: task.name ?? task.title ?? '',
+      title: task.title ?? task.name ?? '',
     };
   }
-  const overlay = dataOverlays[locale]?.tasks?.[task.id];
-  const translatedCourse = tCourse(task.course, locale);
-  const localizedVal = overlay?.title ?? defaultVal;
-
+  const overlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
+  const course = (task as any).course ? tCourse((task as any).course, locale) : undefined;
   return {
     ...task,
-    name: localizedVal,
-    title: localizedVal,
-    course: overlay?.course ?? translatedCourse,
+    name: overlay?.title ?? task.name ?? task.title ?? '',
+    title: overlay?.title ?? task.title ?? task.name ?? '',
+    description: (overlay as any)?.description ?? task.description,
+    ...(course ? { course } : {}),
   };
 }
 
-export function localizeRest<T extends { id?: string; name: string; description?: string }>(
+const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = {
+  IST_01: {
+    en: 'If triggered during the Noon phase, restores an extra +4 Stamina and lowers Stress by an extra -2. If triggered during any other phase, grants the standard vital changes.',
+    'en-slang': 'If triggered during the Noon phase, restores an extra +4 Stamina and lowers Stress by an extra -2. If triggered during any other phase, grants the standard vital changes.',
+    ja: '昼フェーズに発動した場合、追加で体力+4を回復し、ストレスをさらに-2軽減します。それ以外のフェーズでは表記通りの通常効果となります。',
+    zh: '若在中午回合触发，额外恢复+4精力并多消除-2压力。若在其他回合触发，则获得标准的数值变动。',
+    'es-MX': 'Si ocurre en la fase del Mediodía, recupera +4 de Energía extra y reduce -2 de Estrés adicional. En cualquier otra fase, aplica los valores estándar.',
+  },
+  IST_02: {
+    en: 'If triggered during the Night phase, all Stamina recovery and Stress reduction effects are boosted by 1.5x throughout the next cycle.',
+    'en-slang': 'If triggered during the Night phase, all Stamina recovery and Stress reduction effects are boosted by 1.5x throughout the next cycle.',
+    ja: '夜フェーズに発動した場合、翌サイクルの間、すべての体力回復およびストレス軽減効果が1.5倍に強化されます。',
+    zh: '若在夜晚回合触发，次日整天内所有精力恢复与压力降低效果均提升至1.5倍。',
+    'es-MX': 'Si ocurre en la fase de la Noche, toda recuperación de Energía y reducción de Estrés aumenta 1.5x durante el siguiente ciclo.',
+  },
+  IST_03: {
+    en: 'Wake up in total panic; instantly skips the next phase due to running late (PRIORITY EFFECT).',
+    'en-slang': 'Wake up in total panic; instantly skips the next phase due to running late (PRIORITY EFFECT).',
+    ja: 'パニック状態で目を覚まします。遅刻により次の1フェーズが即座にスキップされます（優先発動）。',
+    zh: '惊慌中醒来；因迟到而直接跳过接下来的1个回合（优先级效果）。',
+    'es-MX': 'Despiertas en pánico absoluto; se salta la siguiente fase de inmediato por llegar tarde (EFECTO PRIORITARIO).',
+  },
+  IST_04: {
+    en: 'Comprehension points allocated to a random course. Grants an extra +5 bonus points if that course comprehension is currently below 40.',
+    'en-slang': 'Comprehension points allocated to a random course. Grants an extra +5 bonus points if that course comprehension is currently below 40.',
+    ja: 'ランダムな1科目に理解度が付与されます。その科目の理解度が現在40未満の場合、さらに+5のボーナス理解度を獲得。',
+    zh: '随机为1门课程分配理解度。若该课程当前的理解度低于40点，额外赠送+5点随机理解度加成。',
+    'es-MX': 'Otorga puntos de Comprensión a una materia al azar. Da un bono extra de +5 si la comprensión de esa materia está por debajo de 40.',
+  },
+  IST_05: {
+    en: 'Reduces Comprehension point effectiveness by 20% on study actions for the next 2 phases.',
+    'en-slang': 'Reduces Comprehension point effectiveness by 20% on study actions for the next 2 phases.',
+    ja: '今後2フェーズの間、学習アクションによる理解度獲得効率が20%低下します。',
+    zh: '接下来2个回合内的学习行动中，理解度获得效率降低20%。',
+    'es-MX': 'Reduce la efectividad de los puntos de Comprensión en un 20% en las acciones de estudio durante las siguientes 2 fases.',
+  },
+  IST_06: {
+    en: 'If Vibes are currently below 5, instantly boosts Vibes up to exactly 8.',
+    'en-slang': 'If Vibes are currently below 5, instantly boosts Vibes up to exactly 8.',
+    ja: '現在のやる気(Joy)が5未満の場合、即座に8まで一気に引き上げます。',
+    zh: '若当前心情(Joy)低于5点，立即将心情直接补满至8点。',
+    'es-MX': 'Si el Joy actual está por debajo de 5, lo sube de inmediato a exactamente 8.',
+  },
+  IST_07: {
+    en: 'Can only trigger in Night phases. Grants huge Vibes (+8), but actions in the next phase cost 2x Stamina due to staying up late.',
+    'en-slang': 'Can only trigger in Night phases. Grants huge Vibes (+8), but actions in the next phase cost 2x Stamina due to staying up late.',
+    ja: '夜フェーズ限定。大量のやる気(+8)を得られますが、夜更かしの代償として次フェーズのアクション消費エネルギーが2倍になります。',
+    zh: '仅在夜晚回合出现。提供丰厚的心情(+8)，但因熬夜导致次日首个行动需要消耗2倍精力。',
+    'es-MX': 'Solo puede ocurrir en la Noche. Da mucho Joy (+8), pero las acciones de la siguiente fase costarán el doble de Energía por desvelarte.',
+  },
+  IST_08: {
+    en: 'Comprehension allocated to 1 random course. Increases Comprehension gains by +10% on your next study action.',
+    'en-slang': 'Comprehension allocated to 1 random course. Increases Comprehension gains by +10% on your next study action.',
+    ja: 'ランダムな1科目に理解度を付与。次フェーズの学習アクションによる理解度獲得量が10%アップします。',
+    zh: '随机为1门课程分配理解度。下个回合的学习行动获得的理解度提升10%。',
+    'es-MX': 'Otorga Comprensión a una materia al azar. Aumenta la ganancia de Comprensión en un 10% para la siguiente acción de estudio.',
+  },
+  IST_09: {
+    en: 'Commonly appears at Noon. If you have active assignments on your desk, adds +1 extra Stress.',
+    'en-slang': 'Commonly appears at Noon. If you have active assignments on your desk, adds +1 extra Stress.',
+    ja: '昼フェーズに頻出。机の上に進行中の課題がある場合、ストレスが追加で+1蓄積します。',
+    zh: '高发于中午时段。若书桌上有进行中的作业，额外增加+1压力。',
+    'es-MX': 'Frecuente al Mediodía. Si tienes tareas activas en la mesa, suma +1 de Estrés adicional.',
+  },
+  IST_10: {
+    en: 'Commonly appears at Night. Increases Stamina cost of your next study action by +1.',
+    'en-slang': 'Commonly appears at Night. Increases Stamina cost of your next study action by +1.',
+    ja: '夜フェーズに頻出。次フェーズの学習アクションに必要な消費エネルギーが+1増加します。',
+    zh: '高发于夜晚时段。次日首个学习行动的精力消耗增加+1点。',
+    'es-MX': 'Frecuente en la Noche. El costo de Energía de tu siguiente acción de estudio aumentará en +1.',
+  },
+  IST_11: {
+    en: 'Food coma drowsiness: Progress efficiency on your next study action drops by 15%.',
+    'en-slang': 'Food coma drowsiness: Progress efficiency on your next study action drops by 15%.',
+    ja: '満腹による強烈な眠気：次フェーズの課題進捗効率が15%低下します。',
+    zh: '饱餐后的困意昏沉：下个回合的学习行动进度效率降低15%。',
+    'es-MX': 'Somnolencia por el mal del puerco: La eficiencia de progreso en la siguiente acción de estudio baja 15%.',
+  },
+  IST_12: {
+    en: 'Productive procrastination: Stamina is burned organizing the dorm room instead of tackling assignments.',
+    'en-slang': 'Productive procrastination: Stamina is burned organizing the dorm room instead of tackling assignments.',
+    ja: '生産的な先延ばし：課題に向き合う代わりに部屋の掃除で体力を消費してしまいます。',
+    zh: '富有成效的拖延：精力都花在了整理房间上，而非真正动手写作业。',
+    'es-MX': 'Procrastinación productiva: Gastas energía limpiando el cuarto en vez de ponerte a hacer la tarea.',
+  },
+};
+
+export function tRestSpecialEffect(restId: string, locale: LocaleId = activeLocale): string | undefined {
+  if (locale === 'id') return undefined;
+  return REST_SPECIAL_EFFECTS[restId]?.[locale];
+}
+
+export function localizeRest<T extends { id?: string; name: string; description?: string; specialEffect?: string }>(
   rest: T,
   locale: LocaleId = activeLocale
 ): T {
   if (locale === 'id' || !rest.id) return rest;
   const overlay = dataOverlays[locale]?.rests?.[rest.id];
-  if (!overlay) return rest;
+  const translatedSpecial = tRestSpecialEffect(rest.id, locale);
   return {
     ...rest,
-    name: overlay.name ?? rest.name,
-    description: overlay.description ?? rest.description,
+    name: overlay?.name ?? rest.name,
+    description: overlay?.description ?? rest.description,
+    specialEffect: translatedSpecial ?? (overlay as any)?.specialEffect ?? rest.specialEffect,
   };
 }
 
@@ -343,5 +435,112 @@ export function localizeEnding<T extends { id: string; title: string }>(
     description: overlay.description ?? (ending as any).description,
     conditionDescription: overlay.conditionDescription ?? (ending as any).conditionDescription,
   };
+}
+
+const STORY_EXPRESSIONS: Record<string, Partial<Record<LocaleId, string>>> = {
+  Biasa: { en: 'Calm', 'en-slang': 'Chill', zh: '平常', ja: '平常', 'es-MX': 'Tranquilo' },
+  Fokus: { en: 'Focused', 'en-slang': 'Locked In', zh: '专注', ja: '集中', 'es-MX': 'Enfocado' },
+  Senang: { en: 'Happy', 'en-slang': 'Hyped', zh: '开心', ja: '喜悦', 'es-MX': 'Feliz' },
+  Panik: { en: 'Panicked', 'en-slang': 'Freaking Out', zh: '慌张', ja: 'パニック', 'es-MX': 'En Pánico' },
+  Lelah: { en: 'Tired', 'en-slang': 'Exhausted', zh: '疲惫', ja: '疲弊', 'es-MX': 'Agotado' },
+  Hangat: { en: 'Warm', 'en-slang': 'Wholesome', zh: '温和', ja: '温和', 'es-MX': 'Cálido' },
+  Cemas: { en: 'Anxious', 'en-slang': 'Stressed', zh: '焦虑', ja: '不安', 'es-MX': 'Ansioso' },
+  Bangga: { en: 'Proud', 'en-slang': 'Flexing', zh: '自豪', ja: '誇り', 'es-MX': 'Orgulloso' },
+  Sinis: { en: 'Cynical', 'en-slang': 'Salty', zh: '讽刺', ja: '皮肉', 'es-MX': 'Cínico' },
+  Malu: { en: 'Embarrassed', 'en-slang': 'Shy', zh: '害羞', ja: '照れ', 'es-MX': 'Apenado' },
+  Getir: { en: 'Bitter', 'en-slang': 'Down Bad', zh: '苦涩', ja: '苦笑', 'es-MX': 'Agridulce' },
+  Code_Blue: { en: 'Code Blue', 'en-slang': 'Emergency', zh: '紧急代号', ja: '緊急警報', 'es-MX': 'Código Azul' },
+  Tertekan: { en: 'Under Pressure', 'en-slang': 'Cooked', zh: '压力', ja: '圧迫感', 'es-MX': 'Agobiado' },
+  Kaget: { en: 'Shocked', 'en-slang': 'Shook', zh: '吃惊', ja: '驚愕', 'es-MX': 'Sorprendido' },
+  Semangat: { en: 'Fired Up', 'en-slang': 'Pumped', zh: '干劲', ja: '気合', 'es-MX': 'Con Todo' },
+  Khawatir: { en: 'Worried', 'en-slang': 'Concerned', zh: '担忧', ja: '心配', 'es-MX': 'Preocupado' },
+  Sedih: { en: 'Sad', 'en-slang': 'Down', zh: '难过', ja: '悲哀', 'es-MX': 'Triste' },
+};
+
+export function tStoryExpression(expr: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return expr;
+  return STORY_EXPRESSIONS[expr]?.[locale] ?? expr;
+}
+
+const CARD_CATEGORIES: Record<string, Partial<Record<LocaleId, string>>> = {
+  Semua: { en: 'All', 'en-slang': 'All', zh: '全部', ja: 'すべて', 'es-MX': 'Todos' },
+  'Manajemen Waktu': { en: 'Time Management', 'en-slang': 'Time Management', zh: '时间管理', ja: '時間管理', 'es-MX': 'Gestión del Tiempo' },
+  'Metode Belajar Kognitif': { en: 'Cognitive Learning', 'en-slang': 'Cognitive Learning', zh: '认知学习法', ja: '認知学習法', 'es-MX': 'Aprendizaje Cognitivo' },
+  'Regulasi Diri & Psikologi': { en: 'Self-Regulation & Psychology', 'en-slang': 'Self-Regulation & Psychology', zh: '自我调节与心理', ja: '自己調整・心理', 'es-MX': 'Autorregulación y Psicología' },
+  'Strategi Eksekusi & Fokus': { en: 'Execution & Focus', 'en-slang': 'Execution & Focus', zh: '执行策略与专注', ja: '実行戦略・集中', 'es-MX': 'Ejecución y Enfoque' },
+};
+
+export function tCardCategory(cat: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return cat;
+  return CARD_CATEGORIES[cat]?.[locale] ?? cat;
+}
+
+export function tAchievementTrigger(trigger: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return trigger;
+  if (trigger === 'Runtime (In-Game)') {
+    if (locale === 'ja') return 'プレイ中（リアルタイム）';
+    if (locale === 'zh') return '游戏进行中 (实时)';
+    if (locale === 'es-MX') return 'En Partida (En Vivo)';
+    return 'Runtime (In-Game)';
+  }
+  if (trigger === 'Run-End Evaluation') {
+    if (locale === 'ja') return '学期末評価時';
+    if (locale === 'zh') return '学期结束结算';
+    if (locale === 'es-MX') return 'Evaluación de Fin de Semestre';
+    return 'Run-End Evaluation';
+  }
+  return trigger;
+}
+
+export function tDuration(seconds: number | string, locale: LocaleId = activeLocale): string {
+  const num = typeof seconds === 'number' ? seconds : parseFloat(seconds);
+  const formatted = isNaN(num) ? String(seconds) : num.toFixed(1);
+  if (locale === 'id') return `${formatted} dtk`;
+  if (locale === 'ja' || locale === 'zh') return `${formatted}秒`;
+  return `${formatted}s`;
+}
+
+export function tSpeedOption(spd: 'Normal' | 'Cepat' | 'Instan', locale: LocaleId = activeLocale): string {
+  if (locale === 'id') {
+    return spd === 'Normal' ? 'Normal (40ms)' : spd === 'Cepat' ? 'Cepat (15ms)' : 'Instan (Tanpa Jeda)';
+  }
+  if (locale === 'ja') {
+    return spd === 'Normal' ? '標準 (40ms)' : spd === 'Cepat' ? '高速 (15ms)' : '瞬間 (待機なし)';
+  }
+  if (locale === 'zh') {
+    return spd === 'Normal' ? '标准 (40ms)' : spd === 'Cepat' ? '快速 (15ms)' : '瞬间 (无等待)';
+  }
+  if (locale === 'es-MX') {
+    return spd === 'Normal' ? 'Normal (40ms)' : spd === 'Cepat' ? 'Rápido (15ms)' : 'Instantáneo (Sin Pausa)';
+  }
+  return spd === 'Normal' ? 'Normal (40ms)' : spd === 'Cepat' ? 'Fast (15ms)' : 'Instant (No Delay)';
+}
+
+export function tAutoPlayDelayOption(spd: 'Santai' | 'Normal' | 'Cepat', locale: LocaleId = activeLocale): string {
+  if (locale === 'id') {
+    return spd === 'Santai' ? 'Santai (3 Detik)' : spd === 'Normal' ? 'Normal (2 Detik)' : 'Cepat (1 Detik)';
+  }
+  if (locale === 'ja') {
+    return spd === 'Santai' ? 'ゆっくり (3秒)' : spd === 'Normal' ? '標準 (2秒)' : '高速 (1秒)';
+  }
+  if (locale === 'zh') {
+    return spd === 'Santai' ? '悠闲 (3秒)' : spd === 'Normal' ? '标准 (2秒)' : '快速 (1秒)';
+  }
+  if (locale === 'es-MX') {
+    return spd === 'Santai' ? 'Relajado (3s)' : spd === 'Normal' ? 'Normal (2s)' : 'Rápido (1s)';
+  }
+  return spd === 'Santai' ? 'Relaxed (3s)' : spd === 'Normal' ? 'Normal (2s)' : 'Fast (1s)';
+}
+
+export function tTextScaleOption(scale: 'Kecil' | 'Normal' | 'Besar' | 'Ekstra', locale: LocaleId = activeLocale): string {
+  const pctMap = { Kecil: '92%', Normal: '100%', Besar: '108%', Ekstra: '116%' };
+  const labelMap: Record<string, Partial<Record<LocaleId, string>>> = {
+    Kecil: { en: 'Small', 'en-slang': 'Small', zh: '小', ja: '小', 'es-MX': 'Pequeño' },
+    Normal: { en: 'Normal', 'en-slang': 'Normal', zh: '标准', ja: '標準', 'es-MX': 'Normal' },
+    Besar: { en: 'Large', 'en-slang': 'Large', zh: '大', ja: '大', 'es-MX': 'Grande' },
+    Ekstra: { en: 'Extra', 'en-slang': 'Extra', zh: '特大', ja: '特大', 'es-MX': 'Extra' },
+  };
+  const label = locale === 'id' ? scale : (labelMap[scale]?.[locale] ?? scale);
+  return `${label} (${pctMap[scale]})`;
 }
 

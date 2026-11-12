@@ -9,7 +9,7 @@ import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/
 import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTask, tCourse } from '../engine/i18n';
+import { t, localizeTask, tCourse, tPhase } from '../engine/i18n';
 import { TaskScaleBadge } from './TaskScaleBadge';
 
 export interface PinnedTasksDocketProps {
@@ -32,11 +32,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   onTurnInClick,
 }) => {
   let locale = 'id' as any;
-  const isHookContext = !!(React as any)?.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?.ReactCurrentDispatcher?.current;
-  if (isHookContext) {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+  try {
     locale = useSettingsStore((s) => s.locale);
-  } else {
+  } catch {
     locale = useSettingsStore.getState?.()?.locale ?? 'id';
   }
   const isRasheed = run.characterId === 'CHR-10';
@@ -356,18 +354,53 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span
-                    title={`Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`}
-                    className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-black shrink-0 ${
-                      rem <= 2
-                        ? 'bg-rose-100 text-rose-700 border border-rose-300'
-                        : rem <= 4
-                        ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                        : 'text-[#5C3D24] bg-[#FAF6EE] border border-[#D4C3A3]'
-                    }`}
-                  >
-                    <Clock size={12} /> {deadlineInfo.shortLabel} · {rem}b
-                  </span>
+                  {(() => {
+                    const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
+                    const localizedShortDeadline =
+                      locale === 'zh'
+                        ? `第${deadlineInfo.deadlineCycle}天 ${deadlinePhaseTranslated}`
+                        : locale === 'ja'
+                        ? `${deadlineInfo.deadlineCycle}日目 ${deadlinePhaseTranslated}`
+                        : locale === 'es-MX'
+                        ? `D${deadlineInfo.deadlineCycle} ${deadlinePhaseTranslated}`
+                        : locale === 'en' || locale === 'en-slang'
+                        ? `D${deadlineInfo.deadlineCycle} ${deadlinePhaseTranslated}`
+                        : deadlineInfo.shortLabel;
+                    const localizedRemainingBabak =
+                      locale === 'zh'
+                        ? `${rem}回合`
+                        : locale === 'ja'
+                        ? `${rem}F`
+                        : locale === 'es-MX'
+                        ? `${rem}f`
+                        : locale === 'en' || locale === 'en-slang'
+                        ? `${rem}p`
+                        : `${rem}b`;
+                    const deadlineTooltip =
+                      locale === 'zh'
+                        ? `截止时间: 第${deadlineInfo.deadlineCycle}天 (${deadlinePhaseTranslated}) (剩余 ${rem} 回合)`
+                        : locale === 'ja'
+                        ? `締切: ${deadlineInfo.deadlineCycle}日目 (${deadlinePhaseTranslated}) (残り ${rem} フェーズ)`
+                        : locale === 'es-MX'
+                        ? `Entrega: Día ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) (${rem} fases restantes)`
+                        : locale === 'en' || locale === 'en-slang'
+                        ? `Deadline: Day ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) (${rem} phases remaining)`
+                        : `Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`;
+                    return (
+                      <span
+                        title={deadlineTooltip}
+                        className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-black shrink-0 ${
+                          rem <= 2
+                            ? 'bg-rose-100 text-rose-700 border border-rose-300'
+                            : rem <= 4
+                            ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                            : 'text-[#5C3D24] bg-[#FAF6EE] border border-[#D4C3A3]'
+                        }`}
+                      >
+                        <Clock size={12} /> {localizedShortDeadline} · {localizedRemainingBabak}
+                      </span>
+                    );
+                  })()}
                   {!isTutorialMode && (
                     <button
                       onClick={(e) => {

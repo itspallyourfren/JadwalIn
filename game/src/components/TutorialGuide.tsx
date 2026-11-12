@@ -278,7 +278,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       document.body.classList.remove('driver-active', 'driver-fade', 'driver-simple', 'driver-no-scroll')
       document.querySelectorAll('.driver-overlay, .driver-popover').forEach((el) => el.remove())
     }
-  }, [applyModalView])
+  }, [applyModalView, locale])
 
   const getStepDefinition = (): StepDef | null => {
     switch (currentStep) {
@@ -437,7 +437,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     const delay = isSidebarOpen && currentStep === 'PRACTICE_PIN_TASK' ? 350 : 100
     const timer = setTimeout(highlightStep, delay)
     return () => { clearTimeout(timer); if (retryTimer) clearTimeout(retryTimer) }
-  }, [tourCompleted, currentStep, isSidebarOpen])
+  }, [tourCompleted, currentStep, isSidebarOpen, locale])
 
   const exitTour = (action: () => void) => {
     window.scrollTo(0, 0)

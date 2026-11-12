@@ -98,35 +98,35 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
     {
       id: 'v22',
       page: locale === 'id' ? 'HAL. 01' : 'P. 01',
-      label: locale === 'id' ? 'Edisi 2.2 Baru' : 'New Edition 2.2',
-      sub: locale === 'id' ? '158 Piagam Capaian' : '158 Achievements',
+      label: locale === 'id' ? 'Edisi 2.2 Baru' : locale === 'ja' ? '新版 2.2' : locale === 'zh' ? '新版 2.2' : locale === 'es-MX' ? 'Nueva Edición 2.2' : 'New Edition 2.2',
+      sub: locale === 'id' ? '158 Piagam Capaian' : locale === 'ja' ? '158の実績表彰' : locale === 'zh' ? '158项成就表彰' : locale === 'es-MX' ? '158 Logros' : '158 Achievements',
       icon: <Trophy size={16} />,
     },
     {
       id: 'v21',
       page: locale === 'id' ? 'HAL. 02' : 'P. 02',
-      label: locale === 'id' ? 'Pustaka V2.1' : 'Library V2.1',
-      sub: locale === 'id' ? '20 Kartu & Fallacy' : '20 Cards & Fallacies',
+      label: locale === 'id' ? 'Pustaka V2.1' : locale === 'ja' ? 'ライブラリ V2.1' : locale === 'zh' ? '牌库 V2.1' : locale === 'es-MX' ? 'Biblioteca V2.1' : 'Library V2.1',
+      sub: locale === 'id' ? '20 Kartu & Fallacy' : locale === 'ja' ? '20枚の新カード＆誤謬' : locale === 'zh' ? '20张新卡与谬误' : locale === 'es-MX' ? '20 Cartas y Falacias' : '20 Cards & Fallacies',
       icon: <BookOpen size={16} />,
     },
     {
       id: 'release',
       page: locale === 'id' ? 'HAL. 03' : 'P. 03',
-      label: locale === 'id' ? 'Headline 2.0' : 'Headline 2.0',
-      sub: locale === 'id' ? '6 Mahasiswa Mahir' : '6 Expert Students',
+      label: locale === 'id' ? 'Headline 2.0' : locale === 'ja' ? 'ヘッドライン 2.0' : locale === 'zh' ? '头条 2.0' : locale === 'es-MX' ? 'Titulares 2.0' : 'Headline 2.0',
+      sub: locale === 'id' ? '6 Mahasiswa Mahir' : locale === 'ja' ? '6名のエキスパート学生' : locale === 'zh' ? '6位进阶专家生' : locale === 'es-MX' ? '6 Estudiantes Expertos' : '6 Expert Students',
       icon: <Sparkles size={16} />,
     },
     {
       id: 'cards',
       page: locale === 'id' ? 'HAL. 04' : 'P. 04',
-      label: locale === 'id' ? 'Suplemen Kartu' : 'Card Balance',
-      sub: locale === 'id' ? '32 Catatan Balancing' : '32 Balance Notes',
+      label: locale === 'id' ? 'Suplemen Kartu' : locale === 'ja' ? 'カード調整' : locale === 'zh' ? '卡牌平衡' : locale === 'es-MX' ? 'Balance de Cartas' : 'Card Balance',
+      sub: locale === 'id' ? '32 Catatan Balancing' : locale === 'ja' ? '32件のバランス調整' : locale === 'zh' ? '32条平衡性说明' : locale === 'es-MX' ? '32 Notas de Balance' : '32 Balance Notes',
       icon: <Layers size={16} />,
     },
     {
       id: 'app',
       page: locale === 'id' ? 'HAL. 05' : 'P. 05',
-      label: locale === 'id' ? 'Kupon Aplikasi' : 'App Coupons',
+      label: locale === 'id' ? 'Kupon Aplikasi' : locale === 'ja' ? 'アプリアクセス' : locale === 'zh' ? '应用兑换' : locale === 'es-MX' ? 'Cupones de App' : 'App Coupons',
       sub: 'app.jadwalin.xyz',
       icon: <ClipboardList size={16} />,
     },
@@ -181,7 +181,11 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               className="absolute -top-2.5 left-6 px-3 py-0.5 bg-[#EADBCE] border border-[#8C6D53] text-xs font-black uppercase tracking-widest text-[#5C3D28] -rotate-2 pointer-events-none"
               style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}
             >
-              MADING RESMI BEM &amp; REKTORAT
+              {locale === 'id' ? 'MADING RESMI BEM & REKTORAT' :
+               locale === 'ja' ? '学長・学生会公認掲示板' :
+               locale === 'zh' ? '校务处与学生会官方公告栏' :
+               locale === 'es-MX' ? 'TABLÓN OFICIAL DE RECTORÍA Y ALUMNOS' :
+               'OFFICIAL RECTORATE & STUDENT COUNCIL BULLETIN'}
             </div>
 
             <div className="flex items-center justify-between gap-3 border-b-4 border-double border-[#3D2614] pb-2.5">
@@ -192,10 +196,18 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-black uppercase tracking-widest text-[#B45309]">
-                      ★ SUARA MAHASISWA · HARIAN JADWAL-IN! ★
+                      {locale === 'id' ? '★ SUARA MAHASISWA · HARIAN JADWAL-IN! ★' :
+                       locale === 'ja' ? '★ 学生の声 · 日刊 JADWAL-IN! ★' :
+                       locale === 'zh' ? '★ 学子之声 · JADWAL-IN! 日报 ★' :
+                       locale === 'es-MX' ? '★ VOZ ESTUDIANTIL · DIARIO JADWAL-IN! ★' :
+                       '★ STUDENT VOICE · DAILY JADWAL-IN! ★'}
                     </span>
                     <span className="text-xs font-bold text-[#7A583A]">
-                      | VOL. II · NO. 22 · EDISI PIAGAM PRESTASI MAHASISWA V2.2
+                      {locale === 'id' ? '| VOL. II · NO. 22 · EDISI PIAGAM PRESTASI MAHASISWA V2.2' :
+                       locale === 'ja' ? '| 第II巻 · 第22号 · 学生表彰状エディション V2.2' :
+                       locale === 'zh' ? '| 第II卷 · 第22期 · 学生荣誉表彰特刊 V2.2' :
+                       locale === 'es-MX' ? '| VOL. II · NO. 22 · EDICIÓN DE LOGROS ESTUDIANTILES V2.2' :
+                       '| VOL. II · NO. 22 · STUDENT ACHIEVEMENTS EDITION V2.2'}
                     </span>
                   </div>
                   <h2 className="text-2xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">

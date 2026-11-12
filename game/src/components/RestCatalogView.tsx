@@ -50,11 +50,46 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
   };
 
   const getTimeSynergyBadge = (id: RestId) => {
-    if (id === 'IST_01') return { label: locale === 'id' ? '☀️ Bonus Siang (+4 ⚡, -2 💥)' : '☀️ Noon Bonus (+4 ⚡, -2 💥)', tone: 'bg-[#F59E0B]/15 text-[#B45309] border-[#F59E0B]/30' };
-    if (id === 'IST_02') return { label: locale === 'id' ? '🌙 Efek 1.5x Malam (+15 ⚡, -9 💥)' : '🌙 1.5x Night (+15 ⚡, -9 💥)', tone: 'bg-[#6366F1]/15 text-[#4338CA] border-[#6366F1]/30' };
-    if (id === 'IST_03') return { label: locale === 'id' ? '⚠️ Risiko: Skip 1 Babak Instan' : '⚠️ Risk: Skips 1 Phase', tone: 'bg-[#EF4444]/15 text-[#B91C1C] border-[#EF4444]/30' };
-    if (id === 'IST_07') return { label: locale === 'id' ? '🌙 Wajib Babak Malam' : '🌙 Night Phase Only', tone: 'bg-[#6366F1]/15 text-[#4338CA] border-[#6366F1]/30' };
-    if (id === 'IST_08') return { label: locale === 'id' ? '⚡ Kebal Efek Begadang 1 Hari' : '⚡ All-Nighter Immunity 1 Day', tone: 'bg-[#10B981]/15 text-[#047857] border-[#10B981]/30' };
+    if (id === 'IST_01') {
+      const label = locale === 'id' ? '☀️ Bonus Siang (+4 ⚡, -2 💥)' :
+                    locale === 'ja' ? '☀️ 昼ボーナス (+4 ⚡, -2 💥)' :
+                    locale === 'zh' ? '☀️ 中午加成 (+4 ⚡, -2 💥)' :
+                    locale === 'es-MX' ? '☀️ Bono Mediodía (+4 ⚡, -2 💥)' :
+                    '☀️ Noon Bonus (+4 ⚡, -2 💥)';
+      return { label, tone: 'bg-[#F59E0B]/15 text-[#B45309] border-[#F59E0B]/30' };
+    }
+    if (id === 'IST_02') {
+      const label = locale === 'id' ? '🌙 Efek 1.5x Malam (+15 ⚡, -9 💥)' :
+                    locale === 'ja' ? '🌙 夜1.5倍効果 (+15 ⚡, -9 💥)' :
+                    locale === 'zh' ? '🌙 夜晚1.5倍效果 (+15 ⚡, -9 💥)' :
+                    locale === 'es-MX' ? '🌙 Efecto 1.5x Noche (+15 ⚡, -9 💥)' :
+                    '🌙 1.5x Night (+15 ⚡, -9 💥)';
+      return { label, tone: 'bg-[#6366F1]/15 text-[#4338CA] border-[#6366F1]/30' };
+    }
+    if (id === 'IST_03') {
+      const label = locale === 'id' ? '⚠️ Risiko: Skip 1 Babak Instan' :
+                    locale === 'ja' ? '⚠️ リスク: 1フェーズスキップ' :
+                    locale === 'zh' ? '⚠️ 风险: 跳过1个回合' :
+                    locale === 'es-MX' ? '⚠️ Riesgo: Salta 1 Fase' :
+                    '⚠️ Risk: Skips 1 Phase';
+      return { label, tone: 'bg-[#EF4444]/15 text-[#B91C1C] border-[#EF4444]/30' };
+    }
+    if (id === 'IST_07') {
+      const label = locale === 'id' ? '🌙 Wajib Babak Malam' :
+                    locale === 'ja' ? '🌙 夜フェーズ限定' :
+                    locale === 'zh' ? '🌙 仅限夜晚回合' :
+                    locale === 'es-MX' ? '🌙 Solo Fase Nocturna' :
+                    '🌙 Night Phase Only';
+      return { label, tone: 'bg-[#6366F1]/15 text-[#4338CA] border-[#6366F1]/30' };
+    }
+    if (id === 'IST_08') {
+      const label = locale === 'id' ? '⚡ Kebal Efek Begadang 1 Hari' :
+                    locale === 'ja' ? '⚡ 夜更かし無効化 1日' :
+                    locale === 'zh' ? '⚡ 熬夜负面免疫 1天' :
+                    locale === 'es-MX' ? '⚡ Inmunidad a Desvelos 1 Día' :
+                    '⚡ All-Nighter Immunity 1 Day';
+      return { label, tone: 'bg-[#10B981]/15 text-[#047857] border-[#10B981]/30' };
+    }
     return null;
   };
 
@@ -238,18 +273,52 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
             <div className="p-3 bg-[#FAF6EE] rounded-xl border border-[#D4C3A3] flex items-start gap-2">
               <AlertCircle size={15} className="text-[#B45309] shrink-0 mt-0.5" />
               <p className="text-xs text-[#6F5643] font-medium leading-normal">
-                {activeRest.id === 'IST_01' && (locale === 'id' ? 'Paling efektif diambil saat babak Siang untuk memulihkan total +9 Energi dan mengurangi -5 Stres.' : 'Most effective during Noon to recover +9 Energy and reduce -5 Stress.')}
-                {activeRest.id === 'IST_02' && (locale === 'id' ? 'Paling efektif diambil pada babak Malam untuk pemulihan 1.5x lipat (+15 Energi, -9 Stres) dan mencegah penalti begadang.' : 'Most effective during Night for 1.5x recovery (+15 Energy, -9 Stress).')}
-                {activeRest.id === 'IST_03' && (locale === 'id' ? 'Hati-hati: Tidur kebablasan memberikan energi tinggi tapi memicu panik (+5 Stres) dan membuatmu terlambat 1 babak.' : 'Caution: Oversleeping grants big energy but causes panic (+5 Stress) and skips 1 phase.')}
-                {activeRest.id === 'IST_07' && (locale === 'id' ? 'Hanya bisa diperoleh atau terjadi jika kamu beristirahat di babak Malam.' : 'Can only be triggered when resting during Night phase.')}
-                {activeRest.id === 'IST_08' && (locale === 'id' ? 'Sangat berharga untuk menangkal debuff kelelahan begadang pada cycle berikutnya.' : 'Crucial to ward off sleep debt debuffs for the next cycle.')}
+                {activeRest.id === 'IST_01' && (
+                  locale === 'id' ? 'Paling efektif diambil saat babak Siang untuk memulihkan total +9 Energi dan mengurangi -5 Stres.' :
+                  locale === 'ja' ? '昼フェーズに取得するのが最も効果的で、合計+9の体力回復と-5のストレス軽減が得られます。' :
+                  locale === 'zh' ? '在中午回合选择最有效，可累计恢复+9精力并消除-5压力。' :
+                  locale === 'es-MX' ? 'Más efectivo al Mediodía para recuperar +9 de Energía en total y reducir -5 de Estrés.' :
+                  'Most effective during Noon to recover +9 Energy and reduce -5 Stress.'
+                )}
+                {activeRest.id === 'IST_02' && (
+                  locale === 'id' ? 'Paling efektif diambil pada babak Malam untuk pemulihan 1.5x lipat (+15 Energi, -9 Stres) dan mencegah penalti begadang.' :
+                  locale === 'ja' ? '夜フェーズに選ぶと1.5倍の回復量 (+15体力、-9ストレス) となり、夜更かしペナルティを防げます。' :
+                  locale === 'zh' ? '在夜晚回合选择最划算，可享受1.5倍恢复 (+15精力、-9压力) 并彻底免疫熬夜惩罚。' :
+                  locale === 'es-MX' ? 'Más efectivo en la Noche para 1.5x de recuperación (+15 Energía, -9 Estrés) y evitar desvelos.' :
+                  'Most effective during Night for 1.5x recovery (+15 Energy, -9 Stress) and preventing sleep debt.'
+                )}
+                {activeRest.id === 'IST_03' && (
+                  locale === 'id' ? 'Hati-hati: Tidur kebablasan memberikan energi tinggi tapi memicu panik (+5 Stres) dan membuatmu terlambat 1 babak.' :
+                  locale === 'ja' ? '注意：寝坊は体力を大幅回復しますが、パニック (+5ストレス) を引き起こし1フェーズ遅刻スキップします。' :
+                  locale === 'zh' ? '注意：睡过头虽给高精力，但会引发慌乱 (+5压力) 并因迟到跳过接下来1个回合。' :
+                  locale === 'es-MX' ? 'Cuidado: Quedarse dormido da mucha energía pero causa pánico (+5 Estrés) y te salta 1 fase.' :
+                  'Caution: Oversleeping grants big energy but causes panic (+5 Stress) and skips 1 phase.'
+                )}
+                {activeRest.id === 'IST_07' && (
+                  locale === 'id' ? 'Hanya bisa diperoleh atau terjadi jika kamu beristirahat di babak Malam.' :
+                  locale === 'ja' ? '夜フェーズでの休息時のみ発動・発生する特別な選択肢です。' :
+                  locale === 'zh' ? '仅有在夜晚回合选择休息时才会出现或生效。' :
+                  locale === 'es-MX' ? 'Solo puede activarse o salir si descansas durante la fase de la Noche.' :
+                  'Can only be triggered when resting during Night phase.'
+                )}
+                {activeRest.id === 'IST_08' && (
+                  locale === 'id' ? 'Sangat berharga untuk menangkal debuff kelelahan begadang pada cycle berikutnya.' :
+                  locale === 'ja' ? '次サイクルの夜更かし疲労デバフを打ち消すために非常に頼もしい選択肢です。' :
+                  locale === 'zh' ? '用来抵消次日因熬夜产生的疲劳负面状态的绝佳选择。' :
+                  locale === 'es-MX' ? 'Muy valioso para neutralizar los debuffs de desvelo en el siguiente ciclo.' :
+                  'Crucial to ward off sleep debt debuffs for the next cycle.'
+                )}
               </p>
             </div>
           )}
         </div>
 
         <div className="pt-3 text-center text-xs text-[#8C6D53] border-t-2 border-[#EADBCE] mt-4 font-semibold">
-          {locale === 'id' ? 'Hasil istirahat diundi secara adil saat kamu menekan tombol "Istirahat Sejenak".' : 'Rest outcomes are rolled fairly when selecting "Quick Rest".'}
+          {locale === 'id' ? 'Hasil istirahat diundi secara adil saat kamu menekan tombol "Istirahat Sejenak".' :
+           locale === 'ja' ? '「ひと休み」ボタンを押すと、休息の結果が公平に抽選されます。' :
+           locale === 'zh' ? '点击“休息一下”按钮时将公平抽取休息结果。' :
+           locale === 'es-MX' ? 'Los resultados de descanso se eligen justamente al presionar "Tomar Descanso".' :
+           'Rest outcomes are rolled fairly when selecting "Quick Rest".'}
         </div>
       </div>
     </div>

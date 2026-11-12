@@ -537,7 +537,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
                 <div className="text-right">
                   <span className="text-[#6F5643] text-xs font-black tracking-wider block uppercase">
-                    {locale === 'id' ? 'IPK AKHIR' : 'FINAL GPA'}
+                    {locale === 'zh' ? '最终绩点' : locale === 'ja' ? '最終GPA' : locale === 'es-MX' ? 'GPA FINAL' : locale === 'id' ? 'IPK AKHIR' : 'FINAL GPA'}
                   </span>
                   <span className="text-2xl font-black text-[#2D6A4F] leading-none">
                     {displayRun.finalGpa.toFixed(2)}
@@ -585,13 +585,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <span>
                   {currentPageIndex > 0
                     ? `${t('common.back', undefined, locale).toUpperCase()} ${getTabTitle(reportPages[currentPageIndex - 1])}`
-                    : (locale === 'id' ? 'LIHAT KILAS BALIK CERITA' : 'VIEW STORY FLASHBACK')}
+                    : (locale === 'zh' ? '查看故事剧情回顾' : locale === 'ja' ? 'ストーリーの回想を見る' : locale === 'es-MX' ? 'VER RETROSPECTIVA DE HISTORIA' : locale === 'id' ? 'LIHAT KILAS BALIK CERITA' : 'VIEW STORY FLASHBACK')}
                 </span>
               </motion.button>
 
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold text-[#8C6D53]">
-                  {locale === 'id' ? `Halaman ${currentPageIndex + 1} dari ${reportPages.length}` : `Page ${currentPageIndex + 1} of ${reportPages.length}`}
+                  {locale === 'zh' ? `第 ${currentPageIndex + 1} 页，共 ${reportPages.length} 页` : locale === 'ja' ? `${currentPageIndex + 1} / ${reportPages.length} ページ` : locale === 'es-MX' ? `Página ${currentPageIndex + 1} de ${reportPages.length}` : locale === 'id' ? `Halaman ${currentPageIndex + 1} dari ${reportPages.length}` : `Page ${currentPageIndex + 1} of ${reportPages.length}`}
                 </span>
 
                 <motion.button

@@ -23,7 +23,7 @@ import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory,
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTechnique, tTier, tPhase } from '../engine/i18n';
+import { t, localizeTechnique, tTier, tPhase, tCardCategory } from '../engine/i18n';
 
 export type TabType =
   | 'ALL'
@@ -500,7 +500,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   {/* Category Filter Chips */}
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
                     <span className="text-sm font-black text-[#8C6D53] uppercase tracking-wider mr-1">
-                      Kategori:
+                      {locale === 'zh' ? '分类:' : locale === 'ja' ? 'カテゴリー:' : locale === 'es-MX' ? 'Categoría:' : (locale === 'en' || locale === 'en-slang') ? 'Category:' : 'Kategori:'}
                     </span>
                     {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus'] as const).map((cat) => (
                       <button
@@ -513,7 +513,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                             : 'bg-[#FAF6EE] text-[#6F5643] border-[#D4C3A3] hover:border-[#8C6D53] hover:text-[#3D2614]'
                         }`}
                       >
-                        {cat} {cat === 'Semua' ? `(${allRealWorld.length})` : ''}
+                        {tCardCategory(cat, locale)} {cat === 'Semua' ? `(${allRealWorld.length})` : ''}
                       </button>
                     ))}
                   </div>
@@ -573,7 +573,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                           </div>
 
                           <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#5C3D28] font-black">
-                            <span className="truncate max-w-[140px]">{item.category}</span>
+                            <span className="truncate max-w-[140px]">{tCardCategory(item.category, locale)}</span>
                             <ArrowUpRight size={15} />
                           </div>
                         </div>

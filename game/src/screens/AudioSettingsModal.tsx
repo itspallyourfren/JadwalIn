@@ -14,7 +14,7 @@ import { useSettingsStore, type TextSpeed, type AutoPlaySpeed } from '../store/u
 import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
 import { LanguageConfirmModal } from '../components/LanguageConfirmModal';
 import { AMBIENCE_LIST, AMBIENCE_SUBTITLES, KEYBIND_LABELS } from '../data/settingsConstants';
-import { t } from '../engine/i18n';
+import { t, tSpeedOption, tAutoPlayDelayOption, tTextScaleOption } from '../engine/i18n';
 
 interface AudioSettingsModalProps {
   onClose: () => void;
@@ -540,7 +540,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                       </span>
                     </div>
                     <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
-                      {textSpeed}
+                      {tSpeedOption(textSpeed, locale)}
                     </span>
                   </div>
 
@@ -557,7 +557,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
                         }`}
                       >
-                        {spd} {spd === 'Normal' ? '(40ms)' : spd === 'Cepat' ? '(15ms)' : '(Tanpa Jeda)'}
+                        {tSpeedOption(spd, locale)}
                       </button>
                     ))}
                   </div>
@@ -588,7 +588,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                       </span>
                     </div>
                     <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
-                      {autoPlaySpeed}
+                      {tAutoPlayDelayOption(autoPlaySpeed, locale)}
                     </span>
                   </div>
 
@@ -607,7 +607,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
                         }`}
                       >
-                        {spd} {spd === 'Santai' ? '(3 Detik)' : spd === 'Normal' ? '(2 Detik)' : '(1 Detik)'}
+                        {tAutoPlayDelayOption(spd, locale)}
                       </button>
                     ))}
                   </div>
@@ -786,7 +786,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                         </span>
                       </div>
                       <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] uppercase tracking-wider shrink-0">
-                        {textScale === 'Normal' ? 'Normal (100%)' : textScale === 'Kecil' ? 'Kecil (92%)' : textScale === 'Besar' ? 'Besar (108%)' : 'Ekstra (116%)'}
+                        {tTextScaleOption(textScale, locale)}
                       </span>
                     </div>
 
@@ -794,13 +794,14 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     <div className="p-1 rounded-2xl bg-[#EADBCE] border border-[#CBB59D] grid grid-cols-4 gap-1.5 select-none">
                       {(
                         [
-                          { id: 'Kecil' as const, label: 'Kecil', pct: '92%' },
-                          { id: 'Normal' as const, label: 'Normal', pct: '100%' },
-                          { id: 'Besar' as const, label: 'Besar', pct: '108%' },
-                          { id: 'Ekstra' as const, label: 'Ekstra', pct: '116%' },
+                          { id: 'Kecil' as const, pct: '92%' },
+                          { id: 'Normal' as const, pct: '100%' },
+                          { id: 'Besar' as const, pct: '108%' },
+                          { id: 'Ekstra' as const, pct: '116%' },
                         ]
                       ).map((item) => {
                         const isSelected = textScale === item.id;
+                        const label = tTextScaleOption(item.id, locale).split(' (')[0];
                         return (
                           <button
                             key={item.id}
@@ -816,7 +817,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             }`}
                           >
                             <span className="text-xs font-black uppercase tracking-wider leading-tight">
-                              {item.label}
+                              {label}
                             </span>
                             <span
                               className={`text-[10px] font-bold leading-tight mt-0.5 ${

@@ -743,7 +743,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const phaseWatermarkText = useMemo(() => {
     if (!run) return '';
-    if (isPiaLabActive) return locale === 'id' ? 'LABORATORIUM' : 'LABORATORY';
+    if (isPiaLabActive) return locale === 'zh' ? '实验室' : locale === 'ja' ? '研究室' : locale === 'es-MX' ? 'LABORATORIO' : locale === 'id' ? 'LABORATORIUM' : 'LABORATORY';
     if (isCourtActive) return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
     if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) return 'CODE BLUE';
     if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) return 'STUDIO CHARRETTE';
@@ -784,7 +784,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
-          {isPiaLabActive ? (locale === 'id' ? 'FASE EKSPERIMEN' : 'LAB EXPERIMENT') : `${t('common.cycle', { cycle: run.cycle }, locale).toUpperCase()}/16`}
+          {isPiaLabActive ? (locale === 'zh' ? '实验阶段' : locale === 'ja' ? '実験フェーズ' : locale === 'es-MX' ? 'FASE EXPERIMENTAL' : locale === 'id' ? 'FASE EKSPERIMEN' : 'LAB EXPERIMENT') : `${t('common.cycle', { cycle: run.cycle }, locale).toUpperCase()}/16`}
         </span>
         <span
           className={`${

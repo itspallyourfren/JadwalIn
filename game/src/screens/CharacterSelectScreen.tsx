@@ -9,7 +9,7 @@ import karakterJson from '../data/karakter.json';
 import type { CharacterData, CharacterId } from '../data/types';
 import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeCharacter } from '../engine/i18n';
+import { t, localizeCharacter, localizeBriefing } from '../engine/i18n';
 
 // Flat Stationery Accessories (School Utility & Student Notebook)
 const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className = '', color = '#8C6D53' }) => (
@@ -18,7 +18,7 @@ const Paperclip: React.FC<{ className?: string; color?: string }> = ({ className
   </svg>
 );
 
-import { CHARACTER_THEMES } from '../data/characterBriefingData';
+import { CHARACTER_THEMES, CHARACTER_BRIEFINGS } from '../data/characterBriefingData';
 
 interface CharacterSelectScreenProps {
   onProceedToBriefing: (charId: CharacterId) => void;
@@ -49,6 +49,8 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
 
   const current = characters[selectedIdx] ?? characters[0];
   const localizedCurrent = localizeCharacter(current, locale);
+  const rawBrief = CHARACTER_BRIEFINGS[current.id];
+  const currentBrief = rawBrief ? localizeBriefing(rawBrief, locale) : undefined;
   const currentAsset = getCharacterAsset(current.id);
   const currentTheme = CHARACTER_THEMES[current.id];
 
@@ -270,14 +272,14 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-tight leading-tight flex items-center gap-1.5">
                     <Sparkles size={18} style={{ color: currentTheme.primary }} className="shrink-0" />
-                    <span className="truncate">{localizedCurrent.traitName}</span>
+                    <span className="break-words">{currentBrief?.laymanSkill?.skillName ?? localizedCurrent.traitName}</span>
                   </h3>
                 </div>
 
                 <div className="space-y-2.5 text-xs leading-relaxed max-h-[520px] overflow-y-auto pr-1">
                   {[
-                    { title: t('characterSelect.positiveTrait', undefined, locale), icon: Check, desc: localizedCurrent.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', titleCol: 'text-[#166534]', textCol: 'text-[#14532D]' },
-                    { title: t('characterSelect.negativeTrait', undefined, locale), icon: ShieldAlert, desc: localizedCurrent.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', titleCol: 'text-[#991B1B]', textCol: 'text-[#7F1D1D]' },
+                    { title: t('characterSelect.positiveTrait', undefined, locale), icon: Check, desc: currentBrief?.laymanSkill?.coreMechanicDesc ?? currentBrief?.laymanSkill?.summary ?? localizedCurrent.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', titleCol: 'text-[#166534]', textCol: 'text-[#14532D]' },
+                    { title: t('characterSelect.negativeTrait', undefined, locale), icon: ShieldAlert, desc: currentBrief?.laymanSkill?.challengeDesc ?? localizedCurrent.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', titleCol: 'text-[#991B1B]', textCol: 'text-[#7F1D1D]' },
                     { title: t('characterSelect.finalProjectReq', undefined, locale), icon: Award, desc: localizedCurrent.finalProjectSpawn, bg: 'bg-[#FFFBEB]', border: 'border-[#FDE68A]', titleCol: 'text-[#92400E]', textCol: 'text-[#78350F]' },
                   ].map((tr) => (
                     <div key={tr.title} className={`p-2.5 ${tr.bg} border ${tr.border} rounded-xl`}>

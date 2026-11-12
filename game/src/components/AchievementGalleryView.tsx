@@ -7,7 +7,7 @@ import type { AchievementCategory, AchievementTier } from '../data/types'
 import { useGameStore } from '../store/useGameStore'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { soundManager } from './AudioPlayer'
-import { localizeAchievement, t } from '../engine/i18n'
+import { localizeAchievement, t, tRarity, tAchievementTrigger } from '../engine/i18n'
 import type { LocaleId } from '../data/locales/types'
 
 const getCategoryTabs = (locale: LocaleId): Array<{ label: string; value: 'ALL' | AchievementCategory }> => [
@@ -457,7 +457,7 @@ export const AchievementGalleryView: React.FC = () => {
                             : 'bg-[#E4DACD]/70 text-[#7A583A] border border-[#D9CBB9]'
                         }`}
                       >
-                        {item.rarity}
+                        {tRarity(item.rarity as any, locale)}
                       </span>
                     </div>
                   </button>
@@ -521,7 +521,7 @@ export const AchievementGalleryView: React.FC = () => {
                           {getLocalizedTier(selectedAchievement.tier)}
                         </span>
                         <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#EADBCE] text-[#5C3D24] border border-[#D4C3A3]">
-                          {selectedAchievement.rarity}
+                          {tRarity(selectedAchievement.rarity as any, locale)}
                         </span>
                         {isSelectedUnlocked && (
                           <span className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-black bg-[#DCFCE7] text-[#15803D] border border-[#86EFAC]">
@@ -572,7 +572,7 @@ export const AchievementGalleryView: React.FC = () => {
                   <div className="mt-3.5 p-3.5 rounded-xl bg-[#FAF6EE] border border-[#EADBCE] text-xs space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[#7A583A] font-medium">{t('achievementGallery.triggerTime', undefined, locale)}</span>
-                      <span className="font-bold text-[#241711]">{selectedAchievement.trigger}</span>
+                      <span className="font-bold text-[#241711]">{tAchievementTrigger(selectedAchievement.trigger, locale)}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-[#7A583A] font-medium">{t('achievementGallery.accountStatus', undefined, locale)}</span>

@@ -9,10 +9,11 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { StatGauge } from './StatGauge';
 import { getCharacterAsset } from '../data/assetMap';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
+import { CHARACTER_BRIEFINGS } from '../data/characterBriefingData';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, TaskId, TaskRunState } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeCharacter } from '../engine/i18n';
+import { t, localizeCharacter, localizeBriefing } from '../engine/i18n';
 
 export interface GameplayTopBarProps {
   run: ActiveRunState;
@@ -45,6 +46,8 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   const allChars = [...(karakterJson as CharacterData[]), ...EXPERT_CHARACTERS];
   const rawChar = allChars.find((c) => c.id === run.characterId);
   const charData = rawChar ? localizeCharacter(rawChar, locale) : undefined;
+  const rawBrief = run.characterId ? CHARACTER_BRIEFINGS[run.characterId] : undefined;
+  const localizedBrief = rawBrief ? localizeBriefing(rawBrief, locale) : undefined;
 
   React.useEffect(() => {
     const handler = (e: Event) => {
@@ -181,12 +184,12 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 <div className="flex items-center gap-3.5">
                   <img
                     src={charAsset.avatar}
-                    alt={charAsset.name}
+                    alt={charData?.name ?? charAsset.name}
                     className="w-16 h-16 rounded-xl border-2 border-[var(--color-coffee-roast)] object-cover shadow-xs"
                   />
                   <div>
                     <h3 className="font-black text-2xl text-[var(--color-ink)]">
-                      {charAsset.name} ({charData?.mbti})
+                      {charData?.name ?? charAsset.name} ({charData?.mbti})
                     </h3>
                     <p className="text-base text-[var(--color-leather-cedar)] font-black mt-0.5">
                       {charData?.faculty} — {charData?.major}
@@ -208,19 +211,23 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               <div className="space-y-3.5 text-base">
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
                   <span className="font-black text-sm text-emerald-800 flex items-center gap-1.5 uppercase tracking-wide">
-                    <Sparkles size={16} /> {t('topBar.positiveTrait', undefined, locale)}
+                    <Sparkles size={16} /> {localizedBrief?.laymanSkill?.skillName ? `${t('topBar.positiveTrait', undefined, locale)}: ${localizedBrief.laymanSkill.skillName}` : t('topBar.positiveTrait', undefined, locale)}
                   </span>
-                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.positiveTrait}</p>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm leading-relaxed">
+                    {localizedBrief?.laymanSkill?.coreMechanicDesc ?? localizedBrief?.laymanSkill?.summary ?? charData?.positiveTrait}
+                  </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300">
                   <span className="font-black text-sm text-rose-800 uppercase tracking-wide">{t('topBar.negativeTrait', undefined, locale)}</span>
-                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.negativeTrait}</p>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm leading-relaxed">
+                    {localizedBrief?.laymanSkill?.challengeDesc ?? charData?.negativeTrait}
+                  </p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300">
                   <span className="font-black text-sm text-amber-800 uppercase tracking-wide">
                     {t('topBar.thesisSpawn', undefined, locale)}
                   </span>
-                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.finalProjectSpawn}</p>
+                  <p className="text-[var(--color-ink)] mt-1 font-bold text-sm leading-relaxed">{charData?.finalProjectSpawn}</p>
                 </div>
               </div>
 

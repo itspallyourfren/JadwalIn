@@ -239,13 +239,13 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 {run.isBestRun && (
                   <span className="px-3 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E] border-2 border-[#F59E0B] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                     <Trophy size={14} />
-                    <span>{locale === 'id' ? 'REKOR TERBAIK' : 'BEST RUN'}</span>
+                    <span>{locale === 'zh' ? '最佳记录' : locale === 'ja' ? 'ベストラン' : locale === 'es-MX' ? 'MEJOR PARTIDA' : locale === 'id' ? 'REKOR TERBAIK' : 'BEST RUN'}</span>
                   </span>
                 )}
                 {run.isPinned && (
                   <span className="px-3 py-1 rounded-lg bg-[#E0F2FE] text-[#075985] border-2 border-[#38BDF8] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                     <Pin size={14} />
-                    <span>{locale === 'id' ? 'DISEMATKAN' : 'PINNED'}</span>
+                    <span>{locale === 'zh' ? '已置顶' : locale === 'ja' ? 'ピン留め済み' : locale === 'es-MX' ? 'FIJADO' : locale === 'id' ? 'DISEMATKAN' : 'PINNED'}</span>
                   </span>
                 )}
                 <span className="px-3 py-1 rounded-lg bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] text-xs font-black uppercase tracking-wider">
@@ -253,11 +253,11 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 </span>
                 <span className="text-sm font-bold text-[#7A583A]">
                   {run.date} {run.finalCycle ? `· ${t('common.cycle', { cycle: run.finalCycle }, locale)} (${tPhase((run.finalPhase ?? 'Malam') as any, locale)})` : ''}
-                  {timingStats.durationText !== '-' ? ` · ${locale === 'id' ? 'Durasi Run' : 'Duration'}: ${timingStats.durationText}` : ''}
+                  {timingStats.durationText !== '-' ? ` · ${locale === 'zh' ? '通关用时' : locale === 'ja' ? 'プレイ時間' : locale === 'es-MX' ? 'Duración' : locale === 'id' ? 'Durasi Run' : 'Duration'}: ${timingStats.durationText}` : ''}
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#3D2614] tracking-tight mt-1 truncate">
-                {endingInfo ? `Ending ${endingNumber}: ${localizeEnding({ id: run.endingId, title: endingInfo.title } as any, locale).title}` : (locale === 'id' ? 'Berkas Lengkap Semester' : 'Full Semester Record')}
+                {endingInfo ? `Ending ${endingNumber}: ${localizeEnding({ id: run.endingId, title: endingInfo.title } as any, locale).title}` : (locale === 'zh' ? '完整学期记录' : locale === 'ja' ? '完全学期記録' : locale === 'es-MX' ? 'Expediente Completo del Semestre' : locale === 'id' ? 'Berkas Lengkap Semester' : 'Full Semester Record')}
               </h3>
             </div>
           </div>
@@ -280,7 +280,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
               </div>
               {typeof run.absenceCount === 'number' && (
                 <div className="px-2 py-1 rounded-xl bg-[#FAF6EE] text-[#5C3D24] border border-[#D4C3A3] text-xs font-black">
-                  {locale === 'id' ? 'Bolos' : 'Absence'}: {run.absenceCount}x
+                  {locale === 'zh' ? '缺勤' : locale === 'ja' ? '欠席' : locale === 'es-MX' ? 'Faltas' : locale === 'id' ? 'Bolos' : 'Absence'}: {run.absenceCount}x
                 </div>
               )}
             </div>
@@ -288,12 +288,12 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
             {/* GPA & Final Score */}
             <div className="flex items-center gap-4 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl px-4 py-2">
               <div className="text-right">
-                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'id' ? 'IPK Akhir' : 'Final GPA'}</span>
+                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'zh' ? '最终绩点' : locale === 'ja' ? '最終GPA' : locale === 'es-MX' ? 'GPA Final' : locale === 'id' ? 'IPK Akhir' : 'Final GPA'}</span>
                 <strong className="text-2xl font-black text-[#2D6A4F]">{run.finalGpa.toFixed(2)}</strong>
               </div>
               <div className="w-px h-8 bg-[#D4C3A3]" />
               <div className="text-right">
-                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'id' ? 'Skor Akhir' : 'Final Score'}</span>
+                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'zh' ? '总评分' : locale === 'ja' ? '最終スコア' : locale === 'es-MX' ? 'Puntaje Final' : locale === 'id' ? 'Skor Akhir' : 'Final Score'}</span>
                 <strong className="text-2xl font-black text-[#B45309]">{run.finalScore}</strong>
               </div>
             </div>
@@ -312,7 +312,11 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
               }`}
             >
               <Pin size={16} />
-              <span className="hidden sm:inline">{run.isPinned ? (locale === 'id' ? 'Lepas Sematan' : 'Unpin') : (locale === 'id' ? 'Sematkan Run' : 'Pin Run')}</span>
+              <span className="hidden sm:inline">
+                {run.isPinned
+                  ? (locale === 'zh' ? '取消置顶' : locale === 'ja' ? 'ピン留め解除' : locale === 'es-MX' ? 'Desfijar' : locale === 'id' ? 'Lepas Sematan' : 'Unpin')
+                  : (locale === 'zh' ? '置顶记录' : locale === 'ja' ? 'ピン留めする' : locale === 'es-MX' ? 'Fijar Partida' : locale === 'id' ? 'Sematkan Run' : 'Pin Run')}
+              </span>
             </button>
 
             {/* Close Button */}
@@ -494,7 +498,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                                     {tTier(tier, locale)}
                                   </span>
                                   <span className="text-xs font-bold text-[#7A583A] bg-[#EADBCE] px-2 py-0.5 rounded-md border border-[#CBB59D]">
-                                    {locale === 'id' ? 'Waktu' : 'Time'}: {card?.timeRequirement === 'Bebas' ? (locale === 'id' ? 'Bebas' : 'Anytime') : tPhase((card?.timeRequirement ?? 'Bebas') as any, locale)}
+                                    {locale === 'zh' ? '时段' : locale === 'ja' ? '時間帯' : locale === 'es-MX' ? 'Tiempo' : locale === 'id' ? 'Waktu' : 'Time'}: {card?.timeRequirement === 'Bebas' ? (locale === 'zh' ? '任意' : locale === 'ja' ? '自由' : locale === 'es-MX' ? 'Libre' : locale === 'id' ? 'Bebas' : 'Anytime') : tPhase((card?.timeRequirement ?? 'Bebas') as any, locale)}
                                   </span>
                                 </div>
                                 {topInfo && (
@@ -507,7 +511,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
 
                               {/* Card Title */}
                               <h5 className="text-lg font-black text-[#3D2614] truncate">
-                                {card?.name ?? (locale === 'id' ? 'Kartu Catatan Belajar' : 'Study Card')}
+                                {card?.name ?? (locale === 'zh' ? '学习卡牌' : locale === 'ja' ? '学習カード' : locale === 'es-MX' ? 'Carta de Estudio' : locale === 'id' ? 'Kartu Catatan Belajar' : 'Study Card')}
                               </h5>
 
                               {/* Card Effect Description (Full & Readable, Rule 14 compliant) */}

@@ -105,8 +105,16 @@ const getUnderstandingTier = (val: number, loc: string = 'id'): { label: string;
 const formatItemTitle = (item: ActionLogEntry, loc: string) => {
   if (loc === 'id') return item.title;
   if (item.type === 'LECTURE') {
-    const rawCourse = item.title.replace(/^Hadir Kuliah:\s*/i, '').replace(/^Kuliah:\s*/i, '');
+    const rawCourse = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
+    const isBolos = item.title.toLowerCase().includes('bolos');
     const translatedCourse = tCourse(rawCourse, loc as any);
+    if (isBolos) {
+      if (loc === 'zh') return `缺勤讲义: ${translatedCourse}`;
+      if (loc === 'ja') return `講義欠席: ${translatedCourse}`;
+      if (loc === 'es-MX') return `Falta a Clase: ${translatedCourse}`;
+      if (loc === 'en-slang') return `Skipped Class: ${translatedCourse}`;
+      return `Missed Lecture: ${translatedCourse}`;
+    }
     if (loc === 'zh') return `出席讲义: ${translatedCourse}`;
     if (loc === 'ja') return `講義出席: ${translatedCourse}`;
     if (loc === 'es-MX') return `Asistencia a Clase: ${translatedCourse}`;
@@ -119,18 +127,26 @@ const formatItemTitle = (item: ActionLogEntry, loc: string) => {
 const formatItemDescription = (item: ActionLogEntry, loc: string) => {
   if (loc === 'id') return item.description;
   if (item.type === 'LECTURE') {
-    const match = item.description.match(/Hadir perkuliahan\s+(.*?)\s*\(\+?(\d+)\s*Paham,\s*(-?\d+⚡),\s*(\+?\d+⚠)\)/i);
-    if (match) {
-      const course = tCourse(match[1].trim(), loc as any);
-      const points = match[2];
-      const energy = match[3];
-      const stress = match[4];
-      if (loc === 'zh') return `出席讲义 ${course} (+${points} 理解度, ${energy}, ${stress})`;
-      if (loc === 'ja') return `${course} の講義に出席 (+${points} 理解度, ${energy}, ${stress})`;
-      if (loc === 'es-MX') return `Asististe a la clase de ${course} (+${points} Comprensión, ${energy}, ${stress})`;
-      if (loc === 'en-slang') return `Attended lecture in ${course} (+${points} Brain Juice, ${energy}, ${stress})`;
-      return `Attended lecture in ${course} (+${points} Comprehension, ${energy}, ${stress})`;
+    const courseRaw = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
+    const course = tCourse(courseRaw, loc as any);
+    const points = item.deltaUnderstanding?.[0]?.delta ?? 20;
+    const energy = item.deltaStats?.energy ?? -3;
+    const stress = item.deltaStats?.stress ?? 1;
+    const isBolos = item.title.toLowerCase().includes('bolos');
+
+    if (isBolos) {
+      if (loc === 'zh') return `缺席讲义 ${course}（已记录缺勤）`;
+      if (loc === 'ja') return `${course} の講義を欠席（欠席回数にカウント）`;
+      if (loc === 'es-MX') return `Faltaste a la clase de ${course} (Falta registrada)`;
+      if (loc === 'en-slang') return `Skipped ${course} lecture (Absence racked up)`;
+      return `Skipped ${course} lecture (Absence recorded)`;
     }
+
+    if (loc === 'zh') return `出席讲义 ${course} (+${points} 理解度, ${energy} 体力, +${stress} 压力)`;
+    if (loc === 'ja') return `${course} の講義に出席 (+${points} 理解度, ${energy} 体力, +${stress} ストレス)`;
+    if (loc === 'es-MX') return `Asististe a la clase de ${course} (+${points} Comprensión, ${energy} Energía, +${stress} Estrés)`;
+    if (loc === 'en-slang') return `Attended lecture in ${course} (+${points} Brain Juice, ${energy} Stamina, +${stress} Panic)`;
+    return `Attended lecture in ${course} (+${points} Comprehension, ${energy} Stamina, +${stress} Stress)`;
   }
   return item.description;
 };
@@ -138,11 +154,18 @@ const formatItemDescription = (item: ActionLogEntry, loc: string) => {
 const formatSpecialEffect = (eff: string, loc: string) => {
   if (loc === 'id') return eff;
   if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {
-    if (loc === 'zh') return '出勤已验证 (课程出勤率正常)';
+    if (loc === 'zh') return '出勤已验证 (课程出勤记录安全)';
     if (loc === 'ja') return '出席確認完了 (講義出席記録良好)';
     if (loc === 'es-MX') return 'Asistencia verificada (Expediente de asistencia seguro)';
     if (loc === 'en-slang') return 'Attendance verified (Class standing safe)';
     return 'Attendance verified (No absence recorded)';
+  }
+  if (eff.includes('Peringatan Absensi') || eff.includes('Bolos ke-')) {
+    if (loc === 'zh') return '缺勤警告：缺席次数累积中';
+    if (loc === 'ja') return '出席警告：欠席回数が加算されました';
+    if (loc === 'es-MX') return 'Alerta de Asistencia: Falta acumulada';
+    if (loc === 'en-slang') return 'Absence Warning: Skip count increased';
+    return 'Attendance Warning: Absence recorded';
   }
   if (eff.includes('Bonus Celyn')) {
     if (loc === 'en-slang') return "Celyn's Perk: +5 Extra Brain Juice";
@@ -403,7 +426,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <Zap size={15} fill="currentColor" />
                             <span>
-                              {item.deltaStats.energy > 0 ? `+${item.deltaStats.energy}` : item.deltaStats.energy} {t('common.energy')}
+                              {item.deltaStats.energy > 0 ? `+${item.deltaStats.energy}` : item.deltaStats.energy} {t('common.energy', undefined, locale)}
                             </span>
                           </span>
                         )}
@@ -414,7 +437,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <Heart size={15} fill="currentColor" />
                             <span>
-                              {item.deltaStats.joy > 0 ? `+${item.deltaStats.joy}` : item.deltaStats.joy} {t('common.joy')}
+                              {item.deltaStats.joy > 0 ? `+${item.deltaStats.joy}` : item.deltaStats.joy} {t('common.joy', undefined, locale)}
                             </span>
                           </span>
                         )}
@@ -425,7 +448,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <AlertTriangle size={15} />
                             <span>
-                              {item.deltaStats.stress > 0 ? `+${item.deltaStats.stress}` : item.deltaStats.stress} {t('common.stress')}
+                              {item.deltaStats.stress > 0 ? `+${item.deltaStats.stress}` : item.deltaStats.stress} {t('common.stress', undefined, locale)}
                             </span>
                           </span>
                         )}

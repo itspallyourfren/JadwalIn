@@ -13,7 +13,174 @@ import {
   type ReagentType, type ChemicalReactionResult,
 } from '../engine/expertMechanics'
 import { useGameStore } from '../store/useGameStore'
+import { useSettingsStore } from '../store/useSettingsStore'
 import { PIA_LAB_ASSETS } from '../data/assetMap'
+
+const REACTION_I18N: Record<string, {
+  pos: Record<string, string>
+  neg: Record<string, string>
+}> = {
+  piranhaSolution: {
+    pos: {
+      en: '+60% Progress on all study technique cards',
+      'en-slang': '+60% Progress on all study technique cards',
+      zh: '所有学习卡牌进度推进 +60%',
+      ja: '全勉強テクニックカードの進捗 +60%',
+      'es-MX': '+60% de Progreso en todas las cartas de estudio',
+    },
+    neg: {
+      en: '+2 Stress whenever playing a study technique card',
+      'en-slang': '+2 Stress whenever playing a study technique card',
+      zh: '每次打出学习卡牌时压力 +2',
+      ja: '勉強テクニック使用時にストレス +2',
+      'es-MX': '+2 de Estrés al jugar una carta de técnica de estudio',
+    },
+  },
+  phosphateBufferedSaline: {
+    pos: {
+      en: 'Stress cannot exceed 5; resting recovery +50%',
+      'en-slang': 'Stress cannot exceed 5; resting recovery +50%',
+      zh: '压力不会超过 5 点；休息恢复效果 +50%',
+      ja: 'ストレスが5を超えない；休息回復量 +50%',
+      'es-MX': 'El estrés no puede superar 5; recuperación al descansar +50%',
+    },
+    neg: {
+      en: 'Progress penalized by -30%',
+      'en-slang': 'Progress penalized by -30%',
+      zh: '任务进度削减 -30%',
+      ja: '課題進捗が -30% 減少',
+      'es-MX': 'Progreso penalizado con -30%',
+    },
+  },
+  zieglerNattaPolymerization: {
+    pos: {
+      en: 'Always draw 4 cards per phase; +50% Understanding across all courses; +2 Joy',
+      'en-slang': 'Always draw 4 cards per phase; +50% Understanding across all courses; +2 Joy',
+      zh: '每阶段固定抽取 4 张手牌；所有课程理解度 +50%；心情 +2',
+      ja: '毎フェーズ手札4枚ドロー；全科目理解度 +50%；やる気 +2',
+      'es-MX': 'Roba 4 cartas por fase; +50% de Comprensión en todas las materias; +2 de Ánimo',
+    },
+    neg: {
+      en: 'All technique cards cost +1 Energy',
+      'en-slang': 'All technique cards cost +1 Energy',
+      zh: '所有卡牌费用增加 +1 能量',
+      ja: '全テクニックカードの消費エネルギー +1',
+      'es-MX': 'Todas las cartas cuestan +1 de Energía',
+    },
+  },
+  acidicTitrationCurve: {
+    pos: {
+      en: '+35% Progress and -1 Energy cost during Morning & Afternoon',
+      'en-slang': '+35% Progress and -1 Energy cost during Morning & Afternoon',
+      zh: '早晨与下午阶段获得 +35% 进度并降低 -1 能量费用',
+      ja: '朝・昼フェーズで進捗 +35% かつ消費エネルギー -1',
+      'es-MX': '+35% de Progreso y -1 de Energía en Mañana y Tarde',
+    },
+    neg: {
+      en: '-2 Joy every Night phase',
+      'en-slang': '-2 Joy every Night phase',
+      zh: '夜间阶段心情 -2',
+      ja: '夜フェーズごとにやる気 -2',
+      'es-MX': '-2 de Ánimo cada Noche',
+    },
+  },
+  fischerEsterification: {
+    pos: {
+      en: 'Task completion surplus progress splashes +30% across all tasks on desk',
+      'en-slang': 'Task completion surplus progress splashes +30% across all tasks on desk',
+      zh: '任务完成时的溢出进度溅射 +30% 到书桌上所有任务',
+      ja: '完了課題の余剰進捗が机上の全課題に +30% 波及',
+      'es-MX': 'El exceso de progreso al terminar tareas salpica un +30% a todas las tareas activas',
+    },
+    neg: {
+      en: '+1 Stress whenever splash triggers',
+      'en-slang': '+1 Stress whenever splash triggers',
+      zh: '每次触发溅射时压力 +1',
+      ja: '波及発生ごとにストレス +1',
+      'es-MX': '+1 de Estrés cada vez que salpique',
+    },
+  },
+  alkalineBufferSalt: {
+    pos: {
+      en: 'Technique card Energy cost never exceeds 1 Energy (cap 1 E)',
+      'en-slang': 'Technique card Energy cost never exceeds 1 Energy (cap 1 E)',
+      zh: '技巧卡牌能量消耗绝不突破 1 点（能量上限 1 点）',
+      ja: 'テクニックカードのエネルギー消費が1以下に固定',
+      'es-MX': 'El costo de cartas nunca supera 1 de Energía (tope 1 E)',
+    },
+    neg: {
+      en: 'Max Understanding is capped and locked at 70 per course',
+      'en-slang': 'Max Understanding is capped and locked at 70 per course',
+      zh: '各科理解度上限锁定为 70 点',
+      ja: '各科目の最大理解度が70で上限固定',
+      'es-MX': 'La Comprensión máxima queda limitada y bloqueada en 70 por materia',
+    },
+  },
+  hydroxideFlocculation: {
+    pos: {
+      en: 'Rest actions recover 2x stats (+100%) and reduce -3 Stress',
+      'en-slang': 'Rest actions recover 2x stats (+100%) and reduce -3 Stress',
+      zh: '休息行动恢复效果翻倍（+100%）并减少 -3 压力',
+      ja: '休息の回復量が2倍（+100%）かつストレス -3',
+      'es-MX': 'El descanso recupera el doble (+100%) y reduce -3 de Estrés',
+    },
+    neg: {
+      en: 'Hand size is restricted to only 2 cards',
+      'en-slang': 'Hand size is restricted to only 2 cards',
+      zh: '手牌上限严格限制为 2 张',
+      ja: '手札枚数が2枚に制限',
+      'es-MX': 'La mano queda limitada a solo 2 cartas',
+    },
+  },
+  grignardReagentSynthesis: {
+    pos: {
+      en: 'Each finished task grants +1 permanent Reroll & +15 random Understanding',
+      'en-slang': 'Each finished task grants +1 permanent Reroll & +15 random Understanding',
+      zh: '每完成一项任务提供永久 +1 次重掷与 +15 随机理解度',
+      ja: '課題完了ごとに恒久リロール +1 とランダム理解度 +15',
+      'es-MX': 'Cada tarea terminada da +1 Reroll permanente y +15 de Comprensión aleatoria',
+    },
+    neg: {
+      en: 'If any deadline <= 4 phases, Joy is locked at 1',
+      'en-slang': 'If any deadline <= 4 phases, Joy is locked at 1',
+      zh: '若存在截止期 <= 4 阶段的任务，心情锁定为 1',
+      ja: '締め切りが4フェーズ以内の課題がある場合、やる気が1に固定',
+      'es-MX': 'Si hay un plazo <= 4 fases, el Ánimo se bloquea en 1',
+    },
+  },
+  fractionalCrystallization: {
+    pos: {
+      en: 'Whenever Understanding increases, automatically grants +10 free Progress to related task',
+      'en-slang': 'Whenever Understanding increases, automatically grants +10 free Progress to related task',
+      zh: '理解度上升时自动为关联任务增加 +10 免费进度',
+      ja: '理解度上昇時、関連課題に自動で進捗 +10 付与',
+      'es-MX': 'Cada vez que sube la Comprensión, añade automáticamente +10 de Progreso a la tarea',
+    },
+    neg: {
+      en: 'Cannot play technique cards during Night phases',
+      'en-slang': 'Cannot play technique cards during Night phases',
+      zh: '夜间阶段无法打出技巧卡牌',
+      ja: '夜フェーズにテクニックカードを使用不可',
+      'es-MX': 'No se pueden jugar cartas en la fase de Noche',
+    },
+  },
+  leChatelierEquilibrium: {
+    pos: {
+      en: '+15% Progress, +15% Understanding, and +1 Energy Reserve each Morning',
+      'en-slang': '+15% Progress, +15% Understanding, and +1 Energy Reserve each Morning',
+      zh: '每天清晨获得 +15% 进度、+15% 理解度与 +1 能量储备',
+      ja: '毎朝、進捗 +15%、理解度 +15%、予備エネルギー +1 獲得',
+      'es-MX': '+15% de Progreso, +15% de Comprensión y +1 de Reserva de Energía cada Mañana',
+    },
+    neg: {
+      en: 'If Stress reaches 8, all buffs extinguish for the rest of the Chapter',
+      'en-slang': 'If Stress reaches 8, all buffs extinguish for the rest of the Chapter',
+      zh: '若压力触及 8 点，本章剩余阶段内所有增益全部熄灭',
+      ja: 'ストレスが8に達した場合、その章の終了まで全バフが消失',
+      'es-MX': 'Si el Estrés llega a 8, se pierden todos los beneficios por el resto del Capítulo',
+    },
+  },
+}
 
 export interface PiaReagentModalProps {
   isOpen: boolean
@@ -59,6 +226,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
   onClose,
 }) => {
   const shouldReduceMotion = useReducedMotion()
+  const locale = useSettingsStore((s) => s.locale)
   const [selectedCardIndices, setSelectedCardIndices] = useState<number[]>([])
   const [hoveredHandIndex, setHoveredHandIndex] = useState<number | null>(null)
   const [showCodex, setShowCodex] = useState(false)
@@ -183,14 +351,14 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
                 <div className="px-3.5 py-2.5 rounded-xl border-2 border-[#16A34A] bg-[#16A34A]/10 flex items-center gap-2.5">
                   <CheckCircle2 size={18} className="text-[#16A34A] shrink-0" />
                   <p className="text-sm font-black text-[#14532D] leading-snug">
-                    {activeReaction.positiveEffect}
+                    {REACTION_I18N[activeReaction.key]?.pos[locale] ?? activeReaction.positiveEffect}
                   </p>
                 </div>
 
                 <div className="px-3.5 py-2.5 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-center gap-2.5">
                   <AlertCircle size={18} className="text-rose-600 shrink-0" />
                   <p className="text-sm font-black text-rose-900 leading-snug">
-                    {activeReaction.negativeEffect}
+                    {REACTION_I18N[activeReaction.key]?.neg[locale] ?? activeReaction.negativeEffect}
                   </p>
                 </div>
               </div>
@@ -354,7 +522,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
                 ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'
                 : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
             }`}
-            title="Kembalikan semua kartu reagen ke tangan"
+            title={locale === 'id' ? 'Kembalikan semua kartu reagen ke tangan' : 'Return all reagent cards to hand'}
           >
             <RotateCcw size={30} className="text-[var(--color-coffee-roast)]" />
           </motion.button>
@@ -362,7 +530,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
             Reset
           </span>
           <span className="text-sm font-extrabold text-[var(--color-peanut-light)] leading-none mt-1">
-            {selectedCardIndices.length}/3 Slot
+            {selectedCardIndices.length}/3 {locale === 'zh' ? '槽位' : locale === 'ja' ? 'スロット' : locale === 'es-MX' ? 'Ranuras' : (locale === 'en' || locale === 'en-slang') ? 'Slots' : 'Slot'}
           </span>
         </div>
 
@@ -387,10 +555,12 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
             >
               {activeReaction
                 ? activeReaction.name.toUpperCase()
-                : `LEMPAR 3 REAGEN (${selectedCardIndices.length}/3)`}
+                : (locale === 'zh' ? `放入 3 张试剂 (${selectedCardIndices.length}/3)` : locale === 'ja' ? `試薬3枚をセット (${selectedCardIndices.length}/3)` : locale === 'es-MX' ? `COLOCA 3 REACTIVOS (${selectedCardIndices.length}/3)` : (locale === 'en' || locale === 'en-slang') ? `DEPLOY 3 REAGENTS (${selectedCardIndices.length}/3)` : `LEMPAR 3 REAGEN (${selectedCardIndices.length}/3)`)}
             </span>
             <span className="font-black text-xl text-[var(--color-paper-cream)] leading-tight mt-0.5">
-              {isSynthesizing ? 'Menyintesis Reagen...' : 'Sintesis Reagen & Mulai Babak'}
+              {isSynthesizing
+                ? (locale === 'zh' ? '正在合成试剂...' : locale === 'ja' ? '試薬を合成中...' : locale === 'es-MX' ? 'Sintetizando Reactivos...' : (locale === 'en' || locale === 'en-slang') ? 'Synthesizing Reagents...' : 'Menyintesis Reagen...')
+                : (locale === 'zh' ? '合成试剂并开始阶段' : locale === 'ja' ? '試薬を合成してフェーズ開始' : locale === 'es-MX' ? 'Sintetizar Reactivos e Iniciar Fase' : (locale === 'en' || locale === 'en-slang') ? 'Synthesize & Start Phase' : 'Sintesis Reagen & Mulai Babak')}
             </span>
             <div
               className={`absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border flex items-center justify-center ${
@@ -424,7 +594,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
                 ? 'bg-[var(--color-peanut-tan)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)]'
                 : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)]'
             }`}
-            title="Buka Catatan 10 Formula Reaksi Stoikiometri"
+            title={locale === 'id' ? 'Buka Catatan 10 Formula Reaksi Stoikiometri' : 'Open 10 Stoichiometric Reaction Formulas'}
           >
             <BookOpen
               size={30}
@@ -432,10 +602,10 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
             />
           </motion.button>
           <span className="text-base font-black uppercase tracking-wider text-[var(--color-paper-cream)] mt-1.5 leading-none">
-            10 Formula
+            {locale === 'zh' ? '10 种配方' : locale === 'ja' ? '10の調合式' : locale === 'es-MX' ? '10 Fórmulas' : (locale === 'en' || locale === 'en-slang') ? '10 Formulas' : '10 Formula'}
           </span>
           <span className="text-sm font-extrabold text-[var(--color-peanut-light)] leading-none mt-1">
-            Buku Resep
+            {locale === 'zh' ? '实验手册' : locale === 'ja' ? 'レシピ集' : locale === 'es-MX' ? 'Recetario' : (locale === 'en' || locale === 'en-slang') ? 'Recipe Book' : 'Buku Resep'}
           </span>
         </div>
       </div>
@@ -456,7 +626,7 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
               <div>
                 <h3 className="text-lg font-black text-[#241711] uppercase tracking-wide flex items-center gap-2">
                   <BookOpen size={20} className="text-[#B45309]" />
-                  10 Formula Stoikiometri
+                  {locale === 'zh' ? '10 种化学配方手册' : locale === 'ja' ? '10種の化学調合レシピ' : locale === 'es-MX' ? '10 Fórmulas de Reacción' : (locale === 'en' || locale === 'en-slang') ? '10 Stoichiometric Formulas' : '10 Formula Stoikiometri'}
                 </h3>
               </div>
               <button
@@ -493,13 +663,13 @@ export const PiaReagentModal: React.FC<PiaReagentModalProps> = ({
                         onClick={() => handleQuickFill(reagents)}
                         className="px-3 py-1.5 rounded-lg border-2 border-[#362217] bg-[#FAF6EE] hover:bg-[#362217] hover:text-[#FAF6EE] text-xs font-black uppercase transition-all cursor-pointer shrink-0"
                       >
-                        Pasang
+                        {locale === 'zh' ? '装配' : locale === 'ja' ? 'セット' : locale === 'es-MX' ? 'Cargar' : (locale === 'en' || locale === 'en-slang') ? 'Equip' : 'Pasang'}
                       </button>
                     </div>
 
                     <div className="text-sm font-bold leading-snug mt-0.5">
-                      <span className="text-[#16A34A] block">✓ {def.positiveEffect}</span>
-                      <span className="text-rose-700 block mt-0.5">⚠️ {def.negativeEffect}</span>
+                      <span className="text-[#16A34A] block">✓ {REACTION_I18N[def.key]?.pos[locale] ?? def.positiveEffect}</span>
+                      <span className="text-rose-700 block mt-0.5">⚠️ {REACTION_I18N[def.key]?.neg[locale] ?? def.negativeEffect}</span>
                     </div>
                   </div>
                 )

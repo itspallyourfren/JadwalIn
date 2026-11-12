@@ -30,6 +30,9 @@ function getBadgeConfig(item: FloatingItem) {
   if (
     text.includes('Kesesatan Logika') ||
     text.includes('Logical Fallacy') ||
+    text.includes('逻辑谬误') ||
+    text.includes('誤謬') ||
+    text.includes('Falacia') ||
     text.includes('Ad Hominem') ||
     text.includes('Straw Man') ||
     text.includes('Survivorship Bias') ||
@@ -45,7 +48,15 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 0b. Janji Komitmen & Niat Implementasi (🔵 Biru Langit: Solid Sky Paper + Cyan Ink)
-  if (text.includes('Komitmen') || text.includes('Janji')) {
+  if (
+    text.includes('Komitmen') ||
+    text.includes('Janji') ||
+    text.includes('Commitment') ||
+    text.includes('Promise') ||
+    text.includes('承诺') ||
+    text.includes('約束') ||
+    text.includes('Compromiso')
+  ) {
     return {
       bg: 'bg-[#F0F9FF]',
       border: 'border-[#38BDF8]',
@@ -55,7 +66,15 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 0c. Tebakan Metakognisi & Cari Ide (🟡 Kuning Emas: Solid Butter Paper + Golden Ink)
-  if (text.includes('Tebakan') || text.includes('Cari Ide')) {
+  if (
+    text.includes('Tebakan') ||
+    text.includes('Cari Ide') ||
+    text.includes('Guess') ||
+    text.includes('Prediction') ||
+    text.includes('Reroll') ||
+    text.includes('重掷') ||
+    text.includes('リロール')
+  ) {
     return {
       bg: 'bg-[#FEFCE8]',
       border: 'border-[#FACC15]',
@@ -65,7 +84,14 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 1. Progres Tugas (🟣 Pink Magenta: Solid Pastel Paper + Deep Plum Ink)
-  if (text.includes('Progres') || item.type === 'progress') {
+  if (
+    text.includes('Progres') ||
+    text.includes('Progress') ||
+    text.includes('进度') ||
+    text.includes('進捗') ||
+    text.includes('Progreso') ||
+    item.type === 'progress'
+  ) {
     return {
       bg: 'bg-[#FDF4FF]',
       border: 'border-[#E879F9]',
@@ -75,7 +101,12 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 2. Pemahaman Matkul (🟠 Oranye Salmón: Solid Apricot Paper + Terracotta Ink)
-  if (text.includes('Pemahaman')) {
+  if (
+    text.includes('Pemahaman') ||
+    text.includes('Understanding') ||
+    text.includes('理解度') ||
+    text.includes('Comprensión')
+  ) {
     return {
       bg: 'bg-[#FFF7ED]',
       border: 'border-[#FB923C]',
@@ -85,7 +116,14 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 3. Stres (🔴 Merah Bahaya vs 🟢 Hijau Lega: Solid Paper + High Contrast)
-  if (text.includes('Stres') || item.type === 'stress') {
+  if (
+    text.includes('Stres') ||
+    text.includes('Stress') ||
+    text.includes('压力') ||
+    text.includes('ストレス') ||
+    text.includes('Estrés') ||
+    item.type === 'stress'
+  ) {
     const isRelief = text.startsWith('-');
     if (isRelief) {
       return {
@@ -104,7 +142,13 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 4. Energi (🔵 Biru: Solid Sky Paper + Deep Navy Ink)
-  if (text.includes('Energi')) {
+  if (
+    text.includes('Energi') ||
+    text.includes('Energy') ||
+    text.includes('能量') ||
+    text.includes('エネルギー') ||
+    text.includes('Energía')
+  ) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     if (isGain) {
       return {
@@ -124,7 +168,12 @@ function getBadgeConfig(item: FloatingItem) {
 
   // 5. Joy (🟡 Kuning Emas Harmonis: Solid Butter Cream Paper + Golden Amber Ink)
   // Menghindari neon-kuning flat yang silau/kontras rendah sesuai prinsip ergonomis UX
-  if (text.includes('Joy')) {
+  if (
+    text.includes('Joy') ||
+    text.includes('心情') ||
+    text.includes('やる気') ||
+    text.includes('Ánimo')
+  ) {
     const isGain = text.startsWith('+') || item.type === 'gain';
     if (isGain) {
       return {
@@ -143,7 +192,13 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 6. Cadangan Energi (🔵 Biru Muda / Sky: Solid Paper + Cyan Ink)
-  if (text.includes('Cadangan')) {
+  if (
+    text.includes('Cadangan') ||
+    text.includes('Reserve') ||
+    text.includes('储备') ||
+    text.includes('予備') ||
+    text.includes('Reserva')
+  ) {
     return {
       bg: 'bg-[#F0F9FF]',
       border: 'border-[#38BDF8]',
@@ -153,7 +208,13 @@ function getBadgeConfig(item: FloatingItem) {
   }
 
   // 7. Beban Mental / Adaptasi (🟣 Ungu: Solid Paper + Purple Ink)
-  if (text.includes('Beban')) {
+  if (
+    text.includes('Beban') ||
+    text.includes('Burden') ||
+    text.includes('负担') ||
+    text.includes('負担') ||
+    text.includes('Carga')
+  ) {
     return {
       bg: 'bg-[#FAF5FF]',
       border: 'border-[#C084FC]',

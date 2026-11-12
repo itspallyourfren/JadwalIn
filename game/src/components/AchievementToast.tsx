@@ -3,6 +3,8 @@ import React, { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Award, X, Sparkles } from 'lucide-react'
 import { useGameStore } from '../store/useGameStore'
+import { useSettingsStore } from '../store/useSettingsStore'
+import { localizeAchievement } from '../engine/i18n'
 import { soundManager } from './AudioPlayer'
 import type { AchievementTier } from '../data/types'
 
@@ -49,6 +51,7 @@ const getTierColor = (tier: AchievementTier) => {
 export const AchievementToast: React.FC = () => {
   const activeToast = useGameStore((s) => s.activeAchievementToast)
   const dismissToast = useGameStore((s) => s.dismissAchievementToast)
+  const locale = useSettingsStore((s) => s.locale)
 
   useEffect(() => {
     if (activeToast) {
@@ -62,7 +65,34 @@ export const AchievementToast: React.FC = () => {
 
   if (!activeToast) return null
 
+  const locToast = localizeAchievement(activeToast, locale)
   const tierStyles = getTierColor(activeToast.tier)
+
+  const getHeaderTag = () => {
+    switch (locale) {
+      case 'zh': return '成就已解锁！'
+      case 'ja': return '実績解除！'
+      case 'es-MX': return '¡Logro Desbloqueado!'
+      case 'en':
+      case 'en-slang': return 'Achievement Unlocked!'
+      default: return 'Capaian Terbuka!'
+    }
+  }
+
+  const getLocalizedTier = (tier: AchievementTier) => {
+    switch (tier) {
+      case 'Perunggu':
+        return locale === 'zh' ? '铜牌' : locale === 'ja' ? 'ブロンズ' : locale === 'es-MX' ? 'Bronce' : (locale === 'en' || locale === 'en-slang') ? 'Bronze' : 'Perunggu'
+      case 'Perak':
+        return locale === 'zh' ? '银牌' : locale === 'ja' ? 'シルバー' : locale === 'es-MX' ? 'Plata' : (locale === 'en' || locale === 'en-slang') ? 'Silver' : 'Perak'
+      case 'Emas':
+        return locale === 'zh' ? '金牌' : locale === 'ja' ? 'ゴールド' : locale === 'es-MX' ? 'Oro' : (locale === 'en' || locale === 'en-slang') ? 'Gold' : 'Emas'
+      case 'Paripurna':
+        return locale === 'zh' ? '殿堂' : locale === 'ja' ? 'マスター' : locale === 'es-MX' ? 'Maestro' : (locale === 'en' || locale === 'en-slang') ? 'Master' : 'Paripurna'
+      default:
+        return tier
+    }
+  }
 
   return (
     <AnimatePresence>
@@ -80,18 +110,18 @@ export const AchievementToast: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-black tracking-wider uppercase bg-[#3D2614] text-[#FAF6EE]">
                 <Sparkles size={11} className="text-[#F0E714]" />
-                Capaian Terbuka!
+                {getHeaderTag()}
               </span>
               <span
                 className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${tierStyles.badgeBg} ${tierStyles.badgeText} ${tierStyles.badgeBorder}`}
               >
-                {activeToast.tier}
+                {getLocalizedTier(activeToast.tier)}
               </span>
             </div>
 
             <button
               onClick={() => dismissToast?.()}
-              aria-label="Tutup Notifikasi"
+              aria-label={locale === 'id' ? 'Tutup Notifikasi' : 'Close notification'}
               className="p-1 rounded-full text-[#7A583A] hover:text-[#3D2614] hover:bg-[#F0E6D8] transition-colors cursor-pointer"
             >
               <X size={16} />
@@ -106,10 +136,10 @@ export const AchievementToast: React.FC = () => {
 
             <div className="flex-1 min-w-0 pr-1">
               <h4 className="text-base font-black text-[#3D2614] leading-snug line-clamp-1">
-                {activeToast.name}
+                {locToast.name}
               </h4>
               <p className="text-xs font-medium text-[#7A583A] leading-relaxed line-clamp-2 mt-1">
-                {activeToast.desc}
+                {locToast.desc}
               </p>
             </div>
           </div>

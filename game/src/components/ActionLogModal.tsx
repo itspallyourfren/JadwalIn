@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
+import { useSettingsStore } from '../store/useSettingsStore';
 import type { ActionLogEntry } from '../data/types';
 
 type ActionLogModalProps = {
@@ -98,6 +99,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 }) => {
   const [filter, setFilter] = useState<FilterCategory>('ALL');
   const [selectedCycle, setSelectedCycle] = useState<number | 'ALL'>('ALL');
+  const locale = useSettingsStore((s) => s.locale);
 
   if (!isOpen) return null;
 
@@ -112,6 +114,53 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
     if (filter === 'TASK') return item.type === 'TASK' || item.type === 'TURN_IN';
     return item.type === filter;
   });
+
+  const getHeaderTag = () => {
+    switch (locale) {
+      case 'zh': return '学生学期日志';
+      case 'ja': return '学生学術ジャーナル';
+      case 'es-MX': return 'DIARIO ACADÉMICO ESTUDIANTIL';
+      case 'en':
+      case 'en-slang': return 'STUDENT ACADEMIC JOURNAL';
+      default: return 'JURNAL AKADEMIK MAHASISWA';
+    }
+  };
+
+  const getHeaderTitle = () => {
+    switch (locale) {
+      case 'zh': return `学期历史记录 (${actionHistory.length} 条记录)`;
+      case 'ja': return `学期履歴 (${actionHistory.length} 件の記録)`;
+      case 'es-MX': return `Historial del Semestre (${actionHistory.length} Registros)`;
+      case 'en':
+      case 'en-slang': return `Semester History (${actionHistory.length} Entries)`;
+      default: return `Riwayat Semester (${actionHistory.length} Catatan)`;
+    }
+  };
+
+  const getTabName = (id: FilterCategory) => {
+    switch (id) {
+      case 'ALL': return locale === 'zh' ? '全部' : locale === 'ja' ? 'すべて' : locale === 'es-MX' ? 'Todo' : (locale === 'en' || locale === 'en-slang') ? 'All' : 'Semua';
+      case 'CARD': return locale === 'zh' ? '卡牌' : locale === 'ja' ? 'カード' : locale === 'es-MX' ? 'Cartas' : (locale === 'en' || locale === 'en-slang') ? 'Cards' : 'Kartu';
+      case 'REST': return locale === 'zh' ? '休息' : locale === 'ja' ? '休息' : locale === 'es-MX' ? 'Descanso' : (locale === 'en' || locale === 'en-slang') ? 'Rest' : 'Istirahat';
+      case 'LECTURE': return locale === 'zh' ? '课程' : locale === 'ja' ? '講義' : locale === 'es-MX' ? 'Clases' : (locale === 'en' || locale === 'en-slang') ? 'Lecture' : 'Kuliah';
+      case 'TASK': return locale === 'zh' ? '作业' : locale === 'ja' ? '課題' : locale === 'es-MX' ? 'Tareas' : (locale === 'en' || locale === 'en-slang') ? 'Tasks' : 'Tugas';
+      case 'EVENT': return locale === 'zh' ? '事件' : locale === 'ja' ? 'イベント' : locale === 'es-MX' ? 'Eventos' : (locale === 'en' || locale === 'en-slang') ? 'Events' : 'Event';
+      case 'NIGHT': return locale === 'zh' ? '夜晚' : locale === 'ja' ? '夜' : locale === 'es-MX' ? 'Noche' : (locale === 'en' || locale === 'en-slang') ? 'Night' : 'Malam';
+    }
+  };
+
+  const getTypeLabel = (type: string) => {
+    switch (type) {
+      case 'CARD': return locale === 'zh' ? '技巧卡牌' : locale === 'ja' ? 'テクニックカード' : locale === 'es-MX' ? 'CARTA DE TÉCNICA' : (locale === 'en' || locale === 'en-slang') ? 'TECHNIQUE CARD' : 'KARTU TEKNIK';
+      case 'REST': return locale === 'zh' ? '日常休息' : locale === 'ja' ? '休息アクション' : locale === 'es-MX' ? 'DESCANSO' : (locale === 'en' || locale === 'en-slang') ? 'REST ACTION' : 'ISTIRAHAT';
+      case 'LECTURE': return locale === 'zh' ? '讲义出席' : locale === 'ja' ? '講義出席' : locale === 'es-MX' ? 'CLASE' : (locale === 'en' || locale === 'en-slang') ? 'LECTURE' : 'KULIAH';
+      case 'TASK': return locale === 'zh' ? '新任务下达' : locale === 'ja' ? '新課題提示' : locale === 'es-MX' ? 'NUEVA TAREA' : (locale === 'en' || locale === 'en-slang') ? 'TASK ARRIVAL' : 'TUGAS MASUK';
+      case 'TURN_IN': return locale === 'zh' ? '作业交付' : locale === 'ja' ? '課題提出' : locale === 'es-MX' ? 'ENTREGA DE TAREA' : (locale === 'en' || locale === 'en-slang') ? 'TASK TURN-IN' : 'KUMPUL TUGAS';
+      case 'EVENT': return locale === 'zh' ? '校园事件' : locale === 'ja' ? 'キャンパスイベント' : locale === 'es-MX' ? 'EVENTO DEL CAMPUS' : (locale === 'en' || locale === 'en-slang') ? 'CAMPUS EVENT' : 'EVENT KAMPUS';
+      case 'NIGHT': return locale === 'zh' ? '夜间结算' : locale === 'ja' ? '夜間フェーズ' : locale === 'es-MX' ? 'TRANSICIÓN NOCTURNA' : (locale === 'en' || locale === 'en-slang') ? 'NIGHT TRANSITION' : 'TRANSISI MALAM';
+      default: return TYPE_CONFIG[type]?.label ?? type;
+    }
+  };
 
   return (
     <ModalBackdrop zIndex="z-[120]" onClose={onClose}>
@@ -130,10 +179,10 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
-                  JURNAL AKADEMIK MAHASISWA
+                  {getHeaderTag()}
                 </span>
                 <h2 className="text-3xl font-black text-[var(--color-coffee-roast)] mt-0.5">
-                  Riwayat Semester ({actionHistory.length} Catatan)
+                  {getHeaderTitle()}
                 </h2>
               </div>
             </div>
@@ -141,7 +190,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
             <button
               onClick={onClose}
               className="w-10 h-10 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 border border-[var(--color-coffee-umber)]/20 text-[var(--color-coffee-umber)] flex items-center justify-center cursor-pointer transition-colors"
-              title="Tutup (Esc)"
+              title={locale === 'id' ? 'Tutup (Esc)' : 'Close (Esc)'}
             >
               <X size={20} />
             </button>
@@ -153,14 +202,14 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
             <div className="flex gap-1.5 overflow-x-auto pb-1">
               {(
                 [
-                  { id: 'ALL', label: `Semua (${cycleHistory.length})` },
-                  { id: 'CARD', label: `Kartu (${cycleHistory.filter((i) => i.type === 'CARD').length})` },
-                  { id: 'REST', label: `Istirahat (${cycleHistory.filter((i) => i.type === 'REST').length})` },
-                  { id: 'LECTURE', label: `Kuliah (${cycleHistory.filter((i) => i.type === 'LECTURE').length})` },
-                  { id: 'TASK', label: `Tugas (${cycleHistory.filter((i) => i.type === 'TASK' || i.type === 'TURN_IN').length})` },
-                  { id: 'EVENT', label: `Event (${cycleHistory.filter((i) => i.type === 'EVENT').length})` },
-                  { id: 'NIGHT', label: `Malam (${cycleHistory.filter((i) => i.type === 'NIGHT').length})` },
-                ] as const
+                  { id: 'ALL' as const, count: cycleHistory.length },
+                  { id: 'CARD' as const, count: cycleHistory.filter((i) => i.type === 'CARD').length },
+                  { id: 'REST' as const, count: cycleHistory.filter((i) => i.type === 'REST').length },
+                  { id: 'LECTURE' as const, count: cycleHistory.filter((i) => i.type === 'LECTURE').length },
+                  { id: 'TASK' as const, count: cycleHistory.filter((i) => i.type === 'TASK' || i.type === 'TURN_IN').length },
+                  { id: 'EVENT' as const, count: cycleHistory.filter((i) => i.type === 'EVENT').length },
+                  { id: 'NIGHT' as const, count: cycleHistory.filter((i) => i.type === 'NIGHT').length },
+                ]
               ).map((tab) => (
                 <button
                   key={tab.id}
@@ -171,7 +220,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                       : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/20 text-[var(--color-coffee-umber)] hover:border-[var(--color-coffee-roast)]'
                   }`}
                 >
-                  {tab.label}
+                  {getTabName(tab.id)} ({tab.count})
                 </button>
               ))}
             </div>
@@ -187,7 +236,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   if (idx > 0) setSelectedCycle(availableCycles[idx - 1]);
                 }}
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-base font-black transition-colors cursor-pointer"
-                title="Hari Sebelumnya"
+                title={locale === 'id' ? 'Hari Sebelumnya' : 'Previous Day'}
               >
                 ‹
               </button>
@@ -198,10 +247,12 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   onChange={(e) => setSelectedCycle(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value))}
                   className="bg-transparent text-[var(--color-coffee-roast)] font-black text-sm outline-none cursor-pointer"
                 >
-                  <option value="ALL" className="bg-[var(--color-paper-cream)] text-[var(--color-coffee-roast)]">Semua Hari</option>
+                  <option value="ALL" className="bg-[var(--color-paper-cream)] text-[var(--color-coffee-roast)]">
+                    {locale === 'zh' ? '全部日程' : locale === 'ja' ? '全日程' : locale === 'es-MX' ? 'Todos los Días' : (locale === 'en' || locale === 'en-slang') ? 'All Days' : 'Semua Hari'}
+                  </option>
                   {availableCycles.map((c) => (
                     <option key={c} value={c} className="bg-[var(--color-paper-cream)] text-[var(--color-coffee-roast)]">
-                      Hari {c} ({actionHistory.filter((i) => i.cycle === c).length} Aksi)
+                      {locale === 'zh' ? `第 ${c} 天` : locale === 'ja' ? `第 ${c} 日` : locale === 'es-MX' ? `Día ${c}` : (locale === 'en' || locale === 'en-slang') ? `Day ${c}` : `Hari ${c}`} ({actionHistory.filter((i) => i.cycle === c).length})
                     </option>
                   ))}
                 </select>
@@ -218,7 +269,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                   if (idx < availableCycles.length - 1) setSelectedCycle(availableCycles[idx + 1]);
                 }}
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--color-coffee-roast)] disabled:opacity-25 disabled:cursor-not-allowed hover:bg-[var(--color-peanut-tan)]/30 text-base font-black transition-colors cursor-pointer"
-                title="Hari Berikutnya"
+                title={locale === 'id' ? 'Hari Berikutnya' : 'Next Day'}
               >
                 ›
               </button>
@@ -232,16 +283,17 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                 <ScrollText size={32} className="opacity-40 text-[var(--color-coffee-umber)]" />
                 <span>
                   {selectedCycle !== 'ALL'
-                    ? `Belum ada tindakan pada Hari ${selectedCycle} untuk kategori ini.`
-                    : 'Belum ada tindakan dalam kategori ini pada semester aktif.'}
+                    ? (locale === 'zh' ? `第 ${selectedCycle} 天暂无此类活动记录。` : locale === 'ja' ? `第 ${selectedCycle} 日の記録はありません。` : locale === 'es-MX' ? `Sin acciones registradas para el Día ${selectedCycle} en esta categoría.` : (locale === 'en' || locale === 'en-slang') ? `No actions recorded on Day ${selectedCycle} for this category.` : `Belum ada tindakan pada Hari ${selectedCycle} untuk kategori ini.`)
+                    : (locale === 'zh' ? '当前学期暂无此类活动记录。' : locale === 'ja' ? '今学期の活動記録はありません。' : locale === 'es-MX' ? 'Sin acciones en esta categoría para el semestre actual.' : (locale === 'en' || locale === 'en-slang') ? 'No actions in this category for the active semester.' : 'Belum ada tindakan dalam kategori ini pada semester aktif.')}
                 </span>
               </div>
             ) : (
               filteredHistory.map((item) => {
                 const isAiEntry = item.title.includes('AI Co-Pilot');
+                const baseConfig = TYPE_CONFIG[item.type] ?? TYPE_CONFIG.CARD;
                 const config = isAiEntry
                   ? { label: 'AI CO-PILOT', text: 'text-[#0369A1]', bg: 'bg-[#E0F2FE]', border: 'border-[#0284C7]', icon: Bot }
-                  : (TYPE_CONFIG[item.type] ?? TYPE_CONFIG.CARD);
+                  : { ...baseConfig, label: getTypeLabel(item.type) };
                 const IconComponent = config.icon;
 
                 return (

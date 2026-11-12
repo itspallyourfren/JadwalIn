@@ -15,9 +15,25 @@ const CRITICAL_ASSETS = [
 ]
 
 export function InitialPreloader({ onComplete, freeze = false }: InitialPreloaderProps) {
+  const locale = getActiveLocale()
+  const isEn = locale === 'en' || locale === 'en-slang'
+  const isZh = locale === 'zh'
+  const isJa = locale === 'ja'
+  const isEs = locale === 'es-MX'
+
+  const getLoadingString = (step: number) => {
+    if (step < 40) {
+      return isZh ? '正在初始化新学期...' : isJa ? '新学期を初期化中...' : isEs ? 'Inicializando Semestre...' : isEn ? 'Initializing Semester...' : 'Menginisialisasi Semester...'
+    } else if (step < 80) {
+      return isZh ? '正在准备学习书桌...' : isJa ? '勉強机を準備中...' : isEs ? 'Preparando Escritorio de Estudio...' : isEn ? 'Setting Up Study Desk...' : 'Menyiapkan Meja Belajar...'
+    } else {
+      return isZh ? '准备就绪，开始上课！' : isJa ? '講義開始の準備が整いました！' : isEs ? '¡Listo para Comenzar las Clases!' : isEn ? 'Ready for Classes!' : 'Siap Memulai Perkuliahan!'
+    }
+  }
+
   const [progress, setProgress] = useState(freeze ? 68 : 0)
   const [statusText, setStatusText] = useState(
-    freeze ? 'Menyiapkan Meja Belajar...' : 'Menginisialisasi Semester...'
+    getLoadingString(freeze ? 68 : 0)
   )
 
   useEffect(() => {
@@ -43,14 +59,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
       const currentPct = Math.floor(eased * 100)
 
       setProgress(currentPct)
-
-      if (currentPct < 40) {
-        setStatusText('Menginisialisasi Semester...')
-      } else if (currentPct < 80) {
-        setStatusText('Menyiapkan Meja Belajar...')
-      } else {
-        setStatusText('Siap Memulai Perkuliahan!')
-      }
+      setStatusText(getLoadingString(currentPct))
 
       if (ratio < 1) {
         frameId = requestAnimationFrame(tick)
@@ -132,8 +141,12 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
 
           {/* Subtitle / Tip */}
           <div className="flex items-center justify-between text-[11px] text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
-            <span>{getActiveLocale() === 'id' ? 'Deckbuilding · Roguelike RPG Mahasiswa' : 'College Deckbuilding Roguelike RPG'}</span>
-            <span>{getActiveLocale() === 'id' ? 'Memuat Aset v2.0' : 'Loading Assets v2.0'}</span>
+            <span>
+              {isZh ? '牌组构建 · 大学生肉鸽 RPG' : isJa ? 'デッキ構築 · 大学生ローグライク RPG' : isEs ? 'Deckbuilding · RPG Roguelike Estudiantil' : isEn ? 'College Deckbuilding Roguelike RPG' : 'Deckbuilding · Roguelike RPG Mahasiswa'}
+            </span>
+            <span>
+              {isZh ? '正在加载资源 v2.2' : isJa ? 'アセット読込中 v2.2' : isEs ? 'Cargando Recursos v2.2' : isEn ? 'Loading Assets v2.2' : 'Memuat Aset v2.2'}
+            </span>
           </div>
         </div>
       </div>

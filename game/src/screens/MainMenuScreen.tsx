@@ -1,5 +1,5 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
 import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
@@ -13,6 +13,11 @@ import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
 import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
 import { type AnnaPose, ANNA_SPRITES } from '../data/annaSprites';
+import {
+  getAnnaDialogues,
+  getAnnaAnnoyedLines,
+  getAnnaInitialGreeting,
+} from '../data/annaMainMenuDialogues';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
 import { LanguageConfirmModal } from '../components/LanguageConfirmModal';
@@ -199,42 +204,6 @@ const CampusFallingLeaves: React.FC = () => (
 
 
 
-interface MascotDialogue {
-  id: string;
-  text: string;
-  translation?: string;
-  pose: AnnaPose;
-}
-
-const ANNA_DIALOGUES: MascotDialogue[] = [
-  { id: 'salam-id-1', text: 'Halo! Selamat datang di kampus! Aku Anna, siap nemenin semestermu.', pose: 'menyapa' },
-  { id: 'tips-chunking', text: 'Tugas besar jangan dilihat utuh ya, potong kecil-kecil biar nggak bikin panik!', pose: 'berpikir' },
-  { id: 'tips-pede', text: 'Tenang aja! Kunci IPK tinggi itu konsisten cicil pemahaman materi tiap babak kuliah.', pose: 'percaya_diri' },
-  { id: 'relate-mahasiswa', text: 'Hehehe, tahu nggak? Ngerjain tugas H-1 jam itu bukan rajin, tapi uji nyali adrenalin!', pose: 'ketawa' },
-  { id: 'tips-prokrastinasi', text: 'Hmph! Menunda tugas itu kayak numpuk bunga utang! Nanti pas deadline baru kelabakan!', pose: 'marah' },
-  { id: 'apresiasi-pemain', text: 'A-ano... makasih ya udah rajin mampir. Jangan lupa jaga kesehatan selama ujian nanti...', pose: 'malu' },
-  { id: 'tips-istirahat', text: 'Hoaaam... kalau mata udah sepet, mending rehat sejenak 15 menit daripada maksain baca jurnal.', pose: 'ngantuk' },
-  { id: 'kaget-semangat', text: 'Lho, beneran mau mulai sekarang?! Wah, semangat belajarmu hari ini nular banget ke aku!', pose: 'kaget_lucu' },
-  { id: 'ingatkan-jadwal', text: 'Di semester ini ada 16 hari kuliah. Setiap hari dibagi 4 waktu: Pagi, Siang, Sore, dan Malam.', pose: 'menjelaskan' },
-  { id: 'salam-su', text: 'Wilujeng sumping di kampus! Semangat kuliahna dinten ieu, sing lancar sagala urusan nya!', translation: 'Selamat datang di kampus! Semangat kuliahnya hari ini, semoga lancar segalanya ya!', pose: 'menyapa' },
-  { id: 'salam-en', text: 'Welcome to campus! Ready to conquer this semester together? You can do this!', translation: 'Selamat datang di kampus! Siap menaklukkan semester ini bersama? Kamu pasti bisa!', pose: 'semangat' },
-  { id: 'salam-jv', text: 'Sugeng rawuh ing kampus! Mugi lancar sedaya kuliah lan tugase dinten niki nggih.', translation: 'Selamat datang di kampus! Semoga lancar semua kuliah dan tugasnya hari ini ya.', pose: 'default' },
-  { id: 'salam-ja', text: 'Konnichiwa! (こんにちは!) Selamat datang di kampus. Semangat belajarnya hari ini ya!', translation: 'Halo! Selamat datang di kampus. Semangat belajarnya hari ini ya!', pose: 'menyapa' },
-  { id: 'salam-ko', text: 'Annyeonghaseyo! (안녕하세요!) Jangan lupa minum air dan tetap fokus kuliah ya, fighting!', translation: 'Halo! Jangan lupa minum air dan tetap fokus kuliah ya, semangat!', pose: 'semangat' },
-  { id: 'teaser-trailer', text: 'Psst! Ada kabar seru, 6 mahasiswa baru bakal segera datang ke kampus! Tonton cuplikannya di papan mading itu ya!', pose: 'semangat' },
-  { id: 'colek-gemas', text: 'Eh?! Ada apa? Mau mulai semester baru bareng aku sekarang? Yuk langsung klik Mulai!', pose: 'kaget' },
-];
-
-const ANNA_ANNOYED_LINES: { text: string; pose: AnnaPose }[] = [
-  { text: 'A-aduh, geli tahu! Jangan dicolek terus-terusan dong!', pose: 'kaget_lucu' },
-  { text: 'E-eh?! Aku ini Duta Kampus lho, bukan boneka pajangan!', pose: 'malu' },
-  { text: 'Waaa! Nanti catatan jadwal kuliah yang kubawa bisa berceceran!', pose: 'kaget' },
-  { text: 'Hey, stop it! Aku beneran keganggu tahu! Berhenti colek-colek!', pose: 'marah' },
-  { text: 'Dibilangin berhenti juga! Jangan jahil deh, ayo fokus kuliah!', pose: 'marah' },
-  { text: 'Heeey! Tanganku sampai tremor nih gara-gara kamu usilin terus!', pose: 'kaget' },
-  { text: 'Pokoknya aku mogok ngomong hal lain sebelum kamu berhenti colek!', pose: 'marah_serius' },
-];
-
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
@@ -295,6 +264,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const lastClickTimeRef = useRef(0);
   const isAnnoyedRef = useRef(false);
 
+  const annaDialogues = useMemo(() => getAnnaDialogues(locale), [locale]);
+  const annaAnnoyedLines = useMemo(() => getAnnaAnnoyedLines(locale), [locale]);
+
   const hasActiveRun =
     currentRun &&
     currentRun.gameState !== 'STATE_RUN_COMPLETE' &&
@@ -305,7 +277,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     // Dialog mandiri hanya muncul setelah jeda hening 24 detik saat pemain tidak berinteraksi
     idleTimerRef.current = setTimeout(() => {
       setCustomDialogue(null);
-      setDialogueIndex((prev) => (prev + 1) % ANNA_DIALOGUES.length);
+      setDialogueIndex((prev) => (prev + 1) % annaDialogues.length);
       setIsDialogueVisible(true);
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
       hideTimerRef.current = setTimeout(() => {
@@ -313,29 +285,17 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         scheduleNextIdleDialogue();
       }, 5500);
     }, 24000);
-  }, []);
+  }, [annaDialogues.length]);
 
-  // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
+  // Sapaan Cerdas Berbasis Waktu Nyata Laptop, Bahasa Terpilih & Status Save Pemain
   useEffect(() => {
     const hour = new Date().getHours();
-    let initialGreeting: { text: string; pose: AnnaPose } | null = null;
-
-    if (hasActiveRun) {
-      initialGreeting = {
-        text: `Catatan semestermu di Hari ke-${currentRun.cycle} masih menunggumu di meja belajar lho!`,
-        pose: 'percaya_diri',
-      };
-    } else if (hour >= 22 || hour < 5) {
-      initialGreeting = {
-        text: 'Hoaaam... Udah larut malam nih. Jangan forsir belajarmu ya, istirahat cukup biar nggak kena Sleep Debt!',
-        pose: 'ngantuk',
-      };
-    } else if (hour >= 5 && hour < 11) {
-      initialGreeting = {
-        text: 'Selamat pagi! Udah sarapan belum? Yuk kita cek jadwal kuliah hari ini bareng-bareng!',
-        pose: 'semangat',
-      };
-    }
+    const initialGreeting = getAnnaInitialGreeting(
+      locale,
+      Boolean(hasActiveRun),
+      currentRun?.cycle ?? 1,
+      hour
+    );
 
     // Preload seluruh sprite Anna secara instan agar tidak terjadi blink/lag saat pose berganti
     Object.values(ANNA_SPRITES).forEach((src) => {
@@ -346,7 +306,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
     });
 
     if (initialGreeting) {
-      setCustomDialogue({ text: initialGreeting.text, pose: initialGreeting.pose });
+      setCustomDialogue({
+        text: initialGreeting.text,
+        translation: initialGreeting.translation,
+        pose: initialGreeting.pose,
+      });
     }
 
     const welcomeTimer = setTimeout(() => {
@@ -362,7 +326,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
-  }, [hasActiveRun, currentRun?.cycle, scheduleNextIdleDialogue]);
+  }, [hasActiveRun, currentRun?.cycle, locale, scheduleNextIdleDialogue]);
 
   // Click Handler dengan Reaksi Berjenjang / Spam Click Easter Egg & Annoyed Loop
   const handleMascotClick = () => {
@@ -383,19 +347,23 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       clickCountRef.current = 1;
     }
 
-    // Spam click >= 3x: Anna salah tingkah / kesal / suruh berhenti (Hey stop!)
+    // Spam click >= 3x: Anna salah tingkah / kesal / suruh berhenti
     if (clickCountRef.current >= 3) {
       isAnnoyedRef.current = true;
 
       // Cek apakah sudah mencapai tahap puncak marah (klik ke-9 atau lebih)
-      const maxAnnoyedIdx = ANNA_ANNOYED_LINES.length - 1; // index 6 (baris ke-7)
+      const maxAnnoyedIdx = annaAnnoyedLines.length - 1;
       const currentAnnoyedIdx = clickCountRef.current - 3;
       const isLockedPeak = currentAnnoyedIdx >= maxAnnoyedIdx;
 
       if (isLockedPeak) {
         // Puncak Mogok Bicara: Pose & Teks terkunci di marah_serius, TIDAK BUMP lagi (tahan kaku)
-        const lockedLine = ANNA_ANNOYED_LINES[maxAnnoyedIdx];
-        setCustomDialogue({ text: lockedLine.text, pose: lockedLine.pose });
+        const lockedLine = annaAnnoyedLines[maxAnnoyedIdx];
+        setCustomDialogue({
+          text: lockedLine.text,
+          translation: lockedLine.translation,
+          pose: lockedLine.pose,
+        });
       } else {
         // Tahap eskalasi (klik 3 s.d. 8): Getar badan kesal & dialog bertahap
         mascotControls.stop();
@@ -406,8 +374,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           transition: { duration: 0.32, ease: 'easeOut' },
         });
 
-        const picked = ANNA_ANNOYED_LINES[currentAnnoyedIdx];
-        setCustomDialogue({ text: picked.text, pose: picked.pose });
+        const picked = annaAnnoyedLines[currentAnnoyedIdx];
+        setCustomDialogue({
+          text: picked.text,
+          translation: picked.translation,
+          pose: picked.pose,
+        });
       }
 
       setIsDialogueVisible(true);
@@ -430,7 +402,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
     // Klik normal: maju ke dialog berikutnya
     setCustomDialogue(null);
-    const nextIdx = (dialogueIndex + 1) % ANNA_DIALOGUES.length;
+    const nextIdx = (dialogueIndex + 1) % annaDialogues.length;
     setDialogueIndex(nextIdx);
 
     setIsDialogueVisible(true);
@@ -441,8 +413,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   };
 
   const currentDialogue = customDialogue
-    ? { id: 'custom', text: customDialogue.text, translation: customDialogue.translation, pose: customDialogue.pose }
-    : ANNA_DIALOGUES[dialogueIndex];
+    ? {
+        id: 'custom',
+        text: customDialogue.text,
+        translation: customDialogue.translation,
+        pose: customDialogue.pose,
+      }
+    : (annaDialogues[dialogueIndex % annaDialogues.length] || annaDialogues[0]);
 
   // Saat ada dialog, tampilkan pose ekspresi sesuai dialog. Saat idle/dialog hilang, kembali ke pose normal.
   const activePose: AnnaPose = isDialogueVisible

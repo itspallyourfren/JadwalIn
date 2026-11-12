@@ -27,163 +27,157 @@ export interface AnnaSpeechEntry {
 }
 
 /**
- * Tips karakter dalam Bahasa Indonesia ragam santai mahasiswa lokal
- * dengan sentuhan dialek daerah yang hangat (Sunda, Jawa, gaul kampus) tanpa serapan asing kaku.
+ * Tips karakter dalam game: Bahasa umum yang jelas, ramah, dan mudah dipahami oleh pemain awam
  */
 export const ANNA_CHARACTER_TIPS: Record<string, { pose: AnnaCompanionPose; title: string; message: string }> = {
   'CHR-01': {
     pose: 'biasa',
     title: 'Tips untuk Raden',
-    message: 'Kang Raden, kopi hitam tubruk sama kartu Pomodoro ngebantu banget nyicil tugas sebelum stres numpuk, atuh!',
+    message: 'Sebagai Raden, kopi hitam dan kartu Pomodoro membantumu mencicil tugas sebelum stres menumpuk.',
   },
   'CHR-02': {
     pose: 'biasa',
     title: 'Tips untuk Nirmala',
-    message: 'Mbak Nirmala orangnya telaten banget. Selesaikan tugasnya berurutan satu-satu nggih, biar pikiran dan energimu nggak ambyar terbelah.',
+    message: 'Nirmala punya ketelitian tinggi. Selesaikan tugas berurutan agar energimu tidak terpecah.',
   },
   'CHR-03': {
     pose: 'thumb',
     title: 'Tips untuk Celyn',
-    message: 'Jadwal manggung Celyn padat banget! Jangan sampai Joy kamu ludes gara-gara lupa rehat santai di sela-sela latihan ya.',
+    message: 'Jadwal manggung Celyn padat! Jangan sampai Joy habis karena lupa rehat di sela-sela latihan.',
   },
   'CHR-04': {
     pose: 'ngomong',
     title: 'Tips untuk Fabian',
-    message: 'Bidikan kamera Fabian tajem banget! Sikat kartu berbiaya enteng biar tugas kelar cepet tanpa tekor tenaga.',
+    message: 'Fokus bidikan kamera Fabian tajam. Manfaatkan kartu berbiaya ringan untuk menyelesaikan tugas cepat.',
   },
   'CHR-05': {
     pose: 'thumb',
     title: 'Tips untuk Divan',
-    message: 'Semangat mabar Divan emang gacor, tapi kalau begadang berlebihan ntar tenaga di babak pagi jebol total!',
+    message: 'Adrenalin gaming Divan tinggi, tapi begadang berlebih bikin energi babak pagi jebol.',
   },
   'CHR-06': {
     pose: 'biasa',
     title: 'Tips untuk Sheva',
-    message: 'Kalkulasi rumus kodingan Sheva presisi banget. Pantau terus target pemahaman matkul biar IPK kamu tetep stabil di puncak.',
+    message: 'Kalkulasi rumus Sheva presisi. Perhatikan target pemahaman matkul agar IPK tetap stabil di puncak.',
   },
   'CHR-07': {
     pose: 'thumb',
     title: 'Tips untuk Bhumi',
-    message: 'Stamina Mas Bhumi pancen jos tenan! Simpen cadangan tenaga nggih, ntar butuh banget pas babak praktikum lapangan.',
+    message: 'Stamina Bhumi luar biasa kuat! Simpan cadangan tenaga untuk babak-babak praktikum lapangan.',
   },
   'CHR-08': {
     pose: 'ngomong',
     title: 'Tips untuk Mahika',
-    message: 'Tuntutan kuliah kedokteran Mahika berat banget. Beresin tugas gawat darurat dulu sebelum beban pikiran bikin kepala mau pecah.',
+    message: 'Tuntutan kedokteran Mahika berat. Utamakan tugas darurat sebelum beban mental menekan pikiran.',
   },
   'CHR-09': {
     pose: 'hmm',
     title: 'Tips untuk Rendra',
-    message: 'Firasat kartu tarot Rendra misterius abis. Pasang mata awas pas malam tiba biar langkah belajarmu nggak meleset.',
+    message: 'Intuisi kartu tarot Rendra misterius. Waspada saat malam tiba agar langkah belajarmu tidak meleset.',
   },
   'CHR-10': {
     pose: 'ngomong',
     title: 'Tips untuk Rasheed',
-    message: 'Bantuan asisten AI Rasheed emang ngebut pol, tapi dijaga ya jangan sampai model AI kamu mogok di tengah babak!',
+    message: 'Bantuan AI Rasheed sangat cepat, tapi jangan sampai model AI mengalami mogok di tengah babak.',
   },
   'CHR-11': {
     pose: 'biasa',
     title: 'Tips untuk Nindya',
-    message: 'Desain arsitektur Nindya butuh fokus tingkat tinggi. Beresin draf tugas kecil dulu biar lembar kalkir A0 bisa kebesut rapi.',
+    message: 'Desain arsitektur Nindya butuh fokus. Selesaikan draf tugas kecil agar skala terkunci terbuka rapi.',
   },
   'CHR-12': {
     pose: 'celebrate',
     title: 'Tips untuk Pia',
-    message: 'Eksperimen racikan reagen Pia seru banget! Ramu formula di awal bab baru ya, biar dapet suntikan bonus belajar maksimal!',
+    message: 'Eksperimen sintesis reagen Pia seru banget! Racik ramuan di awal bab baru untuk bonus belajar optimal.',
   },
 };
 
 /**
- * Lokalisasi multi-bahasa tips karakter Anna dengan dialek kampus / bahasa gaul autentik setempat:
- * - en: Warm collegiate advice
- * - en-slang: Authentic American collegiate slang (no cap, grind, locked in, cooked)
- * - zh: Chinese university student campus banter (爆肝, 刷绩点, DDL, 摸鱼, 冲就完事了, 杠杠的)
- * - ja: Japanese university student colloquial banter with Kansai-ben / kouhai flavor
- * - es-MX: Mexican student collegiate slang (no manches, tirar paro, ponerse las pilas, cañón, en fa)
+ * Lokalisasi tips in-game Anna: Bahasa umum dan jelas agar mudah dipahami di setiap bahasa
  */
 export const ANNA_CHARACTER_TIPS_I18N: Record<string, Record<string, { title: string; message: string }>> = {
   'CHR-01': {
-    en: { title: 'Tips for Raden', message: 'As Raden, black drip coffee and Pomodoro cards keep your tasks chipped away before stress accumulates.' },
-    'en-slang': { title: 'Tips for Raden', message: 'Yo Raden, black coffee and Pomodoro cards carry hard. Chip away at tasks before stress starts stacking up, no cap!' },
-    zh: { title: '给拉登的建议', message: '拉登同学！黑咖啡配上番茄钟，趁压力还没叠满前赶紧把任务切块推进，冲就完事了！' },
-    ja: { title: 'ラーデンへのヒント', message: 'ラーデン先輩！ブラックコーヒーとポモドーロで、ストレスが溜まる前にコツコツ課題を片付けちゃいましょう！' },
-    'es-MX': { title: 'Consejo para Raden', message: '¡Qué onda, Raden! Un café negro bien cargado y la técnica Pomodoro te tiran un súper paro para avanzar tareas antes de que el estrés te coma vivo.' },
+    en: { title: 'Tips for Raden', message: 'As Raden, black coffee and Pomodoro cards keep your tasks chipped away before stress accumulates.' },
+    'en-slang': { title: 'Tips for Raden', message: 'As Raden, black coffee and Pomodoro cards keep your tasks chipped away before stress stacks up.' },
+    zh: { title: '给拉登的建议', message: '作为拉登，黑咖啡与番茄钟卡牌能助你在压力堆积之前稳扎稳打分步推进任务。' },
+    ja: { title: 'ラーデンへのヒント', message: 'ラーデンとして、ブラックコーヒーとポモドーロを活用し、ストレスが溜まる前に少しずつ課題を片付けましょう。' },
+    'es-MX': { title: 'Consejo para Raden', message: 'Como Raden, el café negro y las cartas de Pomodoro te ayudan a avanzar antes de que el estrés se acumule.' },
   },
   'CHR-02': {
-    en: { title: 'Tips for Nirmala', message: 'Nirmala has exceptional precision. Finish tasks sequentially so your energy and focus do not scatter.' },
-    'en-slang': { title: 'Tips for Nirmala', message: "Nirmala's locked in with crazy precision. Knock out tasks one by one so your energy doesn't scatter." },
-    zh: { title: '给尼尔玛拉的建议', message: '尼尔玛拉的心思真是太细致温婉了。按部就班一件件做，别把自己的精力和心思给拆散了呀。' },
-    ja: { title: 'ニルマラへのヒント', message: 'ニルマラ先輩はすごく几帳面どすな。エネルギーが散らからんよう、課題は一つずつ順番にお片付けやす。' },
-    'es-MX': { title: 'Consejo para Nirmala', message: 'Nirmala tiene un detalle bárbaro. Termina una tarea a la vez con calma para que no se te disperse toda la pila.' },
+    en: { title: 'Tips for Nirmala', message: 'Nirmala has exceptional precision. Finish tasks sequentially so your energy does not scatter.' },
+    'en-slang': { title: 'Tips for Nirmala', message: 'Nirmala has crazy precision. Knock out tasks in order so your energy stays locked in.' },
+    zh: { title: '给尼尔玛拉的建议', message: '尼尔玛拉思维极度缜密。按部就班逐一完成任务，避免精力分散。' },
+    ja: { title: 'ニルマラへのヒント', message: 'ニルマラは極めて緻密です。エネルギーが分散しないよう、課題を一つずつ順番に片付けましょう。' },
+    'es-MX': { title: 'Consejo para Nirmala', message: 'Nirmala es muy meticulosa. Termina las tareas en orden para no dispersar tu energía.' },
   },
   'CHR-03': {
     en: { title: 'Tips for Celyn', message: 'Celyn has a packed gig schedule! Do not let Joy drop to zero by skipping breaks between rehearsals.' },
-    'en-slang': { title: 'Tips for Celyn', message: "Celyn's gig schedule is packed to the brim! Don't let Joy hit zero by ghosting breaks between band rehearsals." },
-    zh: { title: '给塞琳的建议', message: '塞琳这演出排期也太满了吧！排练间隙赶紧摸会儿鱼回回血，心情要是彻底见底可就真要摆烂了！' },
-    ja: { title: 'セリンへのヒント', message: 'セリン、ライブ予定ギチギチじゃん！リハの合間にチルしないと、やる気ゲージ一瞬で溶けちゃうよ！' },
-    'es-MX': { title: 'Consejo para Celyn', message: '¡Celyn anda con toquines a morir! No dejes que el Ánimo se te vaya al suelo por no echar la hueva un ratito entre ensayos.' },
+    'en-slang': { title: 'Tips for Celyn', message: "Celyn's gig schedule is packed! Don't let Joy hit zero by skipping breaks between rehearsals." },
+    zh: { title: '给塞琳的建议', message: '塞琳的演出日程排得满满当当！排练间隙务必适度休息，别让心情彻底见底。' },
+    ja: { title: 'セリンへのヒント', message: 'セリンのスケジュールは過密です！練習の合間に息抜きを忘れず、やる気を切らさないようにしましょう。' },
+    'es-MX': { title: 'Consejo para Celyn', message: '¡La agenda de Celyn está llena! No dejes que el Ánimo caiga a cero olvidando descansar entre ensayos.' },
   },
   'CHR-04': {
-    en: { title: 'Tips for Fabian', message: 'Fabian has a sharp lens focus. Leverage low-cost cards to clear tasks swiftly without draining stamina.' },
-    'en-slang': { title: 'Tips for Fabian', message: "Fabian's lens focus is razor-sharp. Spam low-cost cards to speedrun tasks without bleeding energy." },
-    zh: { title: '给法比安的建议', message: '法比安这镜头感绝了！多打几张低费轻量卡牌，把碎任务光速速通掉，省时又省力！' },
-    ja: { title: 'ファビアンへのヒント', message: 'ファビアンの集中力キレッキレ！低コスト技を連打して、サクッと課題をスピードランしちゃお！' },
-    'es-MX': { title: 'Consejo para Fabian', message: 'Fabian tiene el tiro bien medido. Usa cartas de bajo costo para despachar tareas en fa y sin tanto rollo.' },
+    en: { title: 'Tips for Fabian', message: 'Fabian has a sharp lens focus. Leverage low-cost cards to clear tasks swiftly.' },
+    'en-slang': { title: 'Tips for Fabian', message: "Fabian's lens focus is super sharp. Leverage low-cost cards to speedrun tasks." },
+    zh: { title: '给法比安的建议', message: '法比安的镜头聚焦十分敏锐。善用低费用卡牌高效迅速地完成任务。' },
+    ja: { title: 'ファビアンへのヒント', message: 'ファビアンの集中力は鋭利です。低コストのカードを活用して素早く課題を片付けましょう。' },
+    'es-MX': { title: 'Consejo para Fabian', message: 'El enfoque de Fabian es muy certero. Aprovecha cartas de bajo costo para despejar tareas rápido.' },
   },
   'CHR-05': {
-    en: { title: 'Tips for Divan', message: 'Divan has high gaming adrenaline, but excessive late-night grinding ruins your morning energy.' },
-    'en-slang': { title: 'Tips for Divan', message: "Divan's gamer adrenaline is wild, but late-night grinding will leave your morning energy completely cooked!" },
-    zh: { title: '给迪万的建议', message: '迪万这通宵开黑的劲头太猛了，但连夜爆肝早八直接人机分离，早课体能直接扣光哦！' },
-    ja: { title: 'ディヴァンへのヒント', message: 'ディヴァンのゲーム熱ガチ勢すぎるけど、夜更かしランクマで翌朝のエネルギー溶かしたら即死だよ！' },
-    'es-MX': { title: 'Consejo para Divan', message: 'La adrenalina gamer de Divan está cañona, pero si te la pasas desvelándote en el ranked, en la mañana vas a andar como zombi.' },
+    en: { title: 'Tips for Divan', message: 'Divan has high gaming adrenaline, but excessive late-night gaming ruins morning energy.' },
+    'en-slang': { title: 'Tips for Divan', message: 'Divan has wild gamer adrenaline, but excessive late-night grinding wrecks morning energy.' },
+    zh: { title: '给迪万的建议', message: '迪万的游戏肾上腺素很高，但过度熬夜通宵会重创早晨的体能。' },
+    ja: { title: 'ディヴァンへのヒント', message: 'ディヴァンのゲーム熱は高いですが、夜更かしのしすぎは翌朝のエネルギーを壊滅させます。' },
+    'es-MX': { title: 'Consejo para Divan', message: 'La adrenalina gamer de Divan es alta, pero desvelarse demasiado arruinará tu energía por la mañana.' },
   },
   'CHR-06': {
-    en: { title: 'Tips for Sheva', message: 'Sheva has precise formula calculations. Watch course Understanding goals to keep your GPA steady at the top.' },
-    'en-slang': { title: 'Tips for Sheva', message: "Sheva's code logic is cracked. Keep your eyes on course Understanding to keep your GPA peak." },
-    zh: { title: '给谢瓦的建议', message: '谢瓦这代码推演简直算无遗策！死盯各门课程理解度目标，这学期绩点第一非你莫属！' },
-    ja: { title: 'シェヴァへのヒント', message: 'シェヴァの計算マジで精密すぎ！GPA首席をキープするために、科目理解度のノルマもきっちり追ってこ！' },
-    'es-MX': { title: 'Consejo para Sheva', message: 'Sheva le sabe macizo a los números. Vigila las metas de Comprensión para que tu promedio siga en el mero top.' },
+    en: { title: 'Tips for Sheva', message: 'Sheva has precise formula calculations. Watch course Understanding goals to keep your GPA at the top.' },
+    'en-slang': { title: 'Tips for Sheva', message: 'Sheva has laser-sharp calculations. Watch course Understanding goals to keep your GPA peak.' },
+    zh: { title: '给谢瓦的建议', message: '谢瓦的公式推演极度精准。时刻关注课程理解度目标，以确保 GPA 稳居榜首。' },
+    ja: { title: 'シェヴァへのヒント', message: 'シェヴァの計算は正確無比です。GPAをトップに保つため、各科目の理解度目標に目を配りましょう。' },
+    'es-MX': { title: 'Consejo para Sheva', message: 'Los cálculos de Sheva son exactos. Cuida la Comprensión de las materias para mantener tu promedio en la cima.' },
   },
   'CHR-07': {
     en: { title: 'Tips for Bhumi', message: 'Bhumi has immense stamina! Save energy reserves for grueling fieldwork and lab phases.' },
-    'en-slang': { title: 'Tips for Bhumi', message: "Bhumi's stamina is absolute beast mode! Bank your energy reserves for heavy fieldwork phases." },
-    zh: { title: '给布米的建议', message: '布米老哥这身体素质简直杠杠的！留足备用体力哈，野外大实习的时候可全指望它呢！' },
-    ja: { title: 'ブミへのヒント', message: 'ブミのアニキ、体力めっちゃタフやん！過酷な野外実習に向けて、予備のスタミナしっかり温存しときや！' },
-    'es-MX': { title: 'Consejo para Bhumi', message: '¡Nombre, compa Bhumi, traes una pila bárbara! Guarda reservas de energía, que para el trabajo de campo pesado se va a ocupar macizo.' },
+    'en-slang': { title: 'Tips for Bhumi', message: 'Bhumi has insane stamina! Bank energy reserves for heavy fieldwork phases.' },
+    zh: { title: '给布米的建议', message: '布米的耐力极其强韧！为野外田野调查与繁重的实验阶段储存好备用体力。' },
+    ja: { title: 'ブミへのヒント', message: 'ブミの体力は驚異的です！過酷な野外実習や実験フェーズに備えて予備体力を温存しましょう。' },
+    'es-MX': { title: 'Consejo para Bhumi', message: '¡La resistencia de Bhumi es increíble! Guarda reservas de energía para las prácticas de campo.' },
   },
   'CHR-08': {
     en: { title: 'Tips for Mahika', message: 'Mahika faces heavy medical demands. Prioritize urgent tasks before mental burden crushes your mind.' },
-    'en-slang': { title: 'Tips for Mahika', message: "Mahika's med grind is brutal. Clear emergency tasks first before mental burden crushes your brain." },
-    zh: { title: '给玛希卡的建议', message: '玛希卡这医学生课业简直是人间地狱！在心理负担把脑子压爆之前，赶紧先把紧急任务清了！' },
-    ja: { title: 'マヒカへのヒント', message: 'マヒカの医学部課題、鬼畜すぎ！メンタルやられる前に、緊急カルテから優先して終わらせよ！' },
-    'es-MX': { title: 'Consejo para Mahika', message: 'La chinga de medicina de Mahika está pesadísima. Saca las tareas de urgencias antes de que la carga mental te haga tronar.' },
+    'en-slang': { title: 'Tips for Mahika', message: 'Mahika faces brutal med school demands. Prioritize urgent tasks before mental burden crushes you.' },
+    zh: { title: '给玛希卡的建议', message: '玛希卡的医学课业极为沉重。在心理负担压垮思绪之前，优先处理紧急任务。' },
+    ja: { title: 'マヒカへのヒント', message: 'マヒカの医学部の課題は過酷です。精神的負担に押しつぶされる前に緊急課題を優先しましょう。' },
+    'es-MX': { title: 'Consejo para Mahika', message: 'La exigencia médica de Mahika es pesada. Prioriza las tareas urgentes antes de que la carga mental te abrume.' },
   },
   'CHR-09': {
     en: { title: 'Tips for Rendra', message: 'Rendra has mysterious tarot intuition. Stay cautious when night falls so your study steps do not falter.' },
-    'en-slang': { title: 'Tips for Rendra', message: "Rendra's tarot intuition is mad mysterious. Stay sharp once night drops so your study plays don't slip up." },
-    zh: { title: '给伦德拉的建议', message: '伦德拉这塔罗牌直觉神神叨叨的。晚上千万留个心眼，免得关键一步直接踩雷翻车！' },
-    ja: { title: 'レンドラへのヒント', message: 'レンドラのタロット直感、マジで底知れないね。夜が来たら慎重に動いて、学業の手筋を踏み外さないでよ？' },
-    'es-MX': { title: 'Consejo para Rendra', message: 'La vibra del tarot de Rendra está misteriosa. Ándate con ojo en la noche para no meter la pata en tus jugadas.' },
+    'en-slang': { title: 'Tips for Rendra', message: "Rendra's tarot intuition is super mysterious. Stay alert at night so your grind doesn't slip." },
+    zh: { title: '给伦德拉的建议', message: '伦德拉的塔罗直觉神秘莫测。夜幕降临时务必谨慎，以免学习步调出现差错。' },
+    ja: { title: 'レンドラへのヒント', message: 'レンドラのタロットの直感は謎に満ちています。夜が訪れたら慎重に立ち回り、足元をすくわれないように。' },
+    'es-MX': { title: 'Consejo para Rendra', message: 'La intuición del tarot de Rendra es un misterio. Ten cuidado al caer la noche para no dar pasos en falso.' },
   },
   'CHR-10': {
-    en: { title: 'Tips for Rasheed', message: 'Rasheed has blazing fast AI assistance, but do not let your AI model stall or crash mid-phase.' },
-    'en-slang': { title: 'Tips for Rasheed', message: "Rasheed's AI co-pilot is blazing fast, but make sure your model doesn't crash out mid-phase!" },
-    zh: { title: '给拉希德的建议', message: '拉希德的AI辅助简直起飞，但盯紧点别让大模型在阶段中途直接死机蓝屏了！' },
-    ja: { title: 'ラシードへのヒント', message: 'ラシードのAIチート級に爆速だけど、フェーズの途中でモデルが熱暴走して落ちないようにね！' },
-    'es-MX': { title: 'Consejo para Rasheed', message: 'La IA de Rasheed vuela, pero ponte trucha para que el modelo no se te crashee en plena sesión.' },
+    en: { title: 'Tips for Rasheed', message: 'Rasheed has blazing fast AI assistance, but do not let your AI model stall mid-phase.' },
+    'en-slang': { title: 'Tips for Rasheed', message: "Rasheed's AI co-pilot is blazing fast, but don't let your AI model crash mid-phase." },
+    zh: { title: '给拉希德的建议', message: '拉希德的 AI 辅助迅疾如风，但千万不要让 AI 模型在阶段中途出现故障。' },
+    ja: { title: 'ラシードへのヒント', message: 'ラシードのAIアシストは超高速ですが、フェーズの途中でAIモデルが停止しないよう注意を。' },
+    'es-MX': { title: 'Consejo para Rasheed', message: 'La asistencia de IA de Rasheed es veloz, pero no dejes que el modelo de IA se detenga a mitad de fase.' },
   },
   'CHR-11': {
-    en: { title: 'Tips for Nindya', message: 'Nindya requires deep architectural focus. Finish small draft tasks to neatly unlock large A0 drafting sheets.' },
-    'en-slang': { title: 'Tips for Nindya', message: 'Nindya needs laser architecture focus. Knock out small drafts to bust open the big A0 sheet locks.' },
-    zh: { title: '给宁迪雅的建议', message: '宁迪雅做建筑通宵画图最吃专注力了！先把小型草图作业通了，大号A0描图纸自然就解开了！' },
-    ja: { title: 'ニンディヤへのヒント', message: 'ニンディヤの図面設計は集中力が命！小さな下書きをサクッと潰して、大判A0製図のロックを解除しよ！' },
-    'es-MX': { title: 'Consejo para Nindya', message: 'Nindya ocupa un foco bien clavado para la maqueta. Saca los borradores chicos para desbloquear los planos grandes de volada.' },
+    en: { title: 'Tips for Nindya', message: 'Nindya requires deep architectural focus. Finish small draft tasks to neatly unlock scale locks.' },
+    'en-slang': { title: 'Tips for Nindya', message: 'Nindya needs deep architecture focus. Clear small drafts to crack open scale locks.' },
+    zh: { title: '给宁迪雅的建议', message: '宁迪雅的建筑设计需要高度专注。先完成小型草图任务，以利落解锁被限制的大型图纸。' },
+    ja: { title: 'ニンディヤへのヒント', message: 'ニンディヤの建築設計には深い集中が必要です。小規模な下書き課題を片付けてスケールロックを解除しましょう。' },
+    'es-MX': { title: 'Consejo para Nindya', message: 'El diseño arquitectónico de Nindya exige concentración. Termina borradores pequeños para desbloquear escalas.' },
   },
   'CHR-12': {
-    en: { title: 'Tips for Pia', message: 'Pia has exhilarating reagent synthesis! Mix lab formulas at the start of a new chapter for optimal study boosts.' },
-    'en-slang': { title: 'Tips for Pia', message: "Pia's reagent brewing is so hyped! Mix up formulas at the start of the chapter for massive study buffs." },
-    zh: { title: '给皮亚的建议', message: '皮亚这化学调配也太上头了！新章节刚开赶紧把药剂配齐，把学习增益全拉满！' },
-    ja: { title: 'ピアへのヒント', message: 'ピアの試薬調合、超テンション上がる〜！章の初めにバフ薬を錬成して、勉強効率ガン上げしちゃお！' },
-    'es-MX': { title: 'Consejo para Pia', message: '¡La química de Pia está bien chida! Mezcla fórmulas al mero inicio del capítulo para sacar bonos bien potentes.' },
+    en: { title: 'Tips for Pia', message: 'Pia has exhilarating reagent synthesis! Mix lab formulas at chapter starts for optimal study boosts.' },
+    'en-slang': { title: 'Tips for Pia', message: "Pia's reagent synthesis is so wild! Brew formulas at chapter starts for maximum study buffs." },
+    zh: { title: '给皮亚的建议', message: '皮亚的化学试剂合成趣味十足！在章节伊始调配实验配方，获取最理想的学习增益。' },
+    ja: { title: 'ピアへのヒント', message: 'ピアの試薬合成実験は最高に刺激的！章の始まりに調合を行い、最適な勉強ボーナスを獲得しましょう。' },
+    'es-MX': { title: 'Consejo para Pia', message: '¡La síntesis de reactivos de Pia es emocionante! Prepara fórmulas al inicio del capítulo para un impulso óptimo.' },
   },
 };

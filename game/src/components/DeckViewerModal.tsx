@@ -154,38 +154,78 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const getHeaderCategoryTag = () => {
     switch (activeTab) {
       case 'REST_CATALOG':
-        return 'ENSIKLOPEDIA REHAT & PEMULIHAN';
+        return locale === 'id' ? 'ENSIKLOPEDIA REHAT & PEMULIHAN' : locale === 'zh' ? '休息与恢复百科' : locale === 'ja' ? '休息＆回復百科' : locale === 'es-MX' ? 'ENCICLOPEDIA DE DESCANSO Y RECUPERACIÓN' : 'REST & RECHARGE COMPENDIUM';
       case 'EVENT_CATALOG':
-        return 'KOMPENDIUM DILEMA KAMPUS';
+        return locale === 'id' ? 'KOMPENDIUM DILEMA KAMPUS' : locale === 'zh' ? '校园两难总编' : locale === 'ja' ? '学内ジレンマ・コンペンディウム' : locale === 'es-MX' ? 'COMPENDIO DE DILEMAS DEL CAMPUS' : 'CAMPUS DILEMMAS COMPENDIUM';
       case 'REAL_WORLD':
-        return 'STUDI LITERATUR & SAINS PSIKOLOGI';
+        return locale === 'id' ? 'STUDI LITERATUR & SAINS PSIKOLOGI' : locale === 'zh' ? '文献研究与心理科学' : locale === 'ja' ? '文献研究＆心理科学' : locale === 'es-MX' ? 'ESTUDIO DE LITERATURA Y CIENCIA' : 'LITERATURE STUDY & PSYCH SCIENCE';
       case 'CATALOG':
-        return 'ARSIP LENGKAP KARTU TEKNIK';
+        return locale === 'id' ? 'ARSIP LENGKAP KARTU TEKNIK' : locale === 'zh' ? '学习技巧卡全档案' : locale === 'ja' ? '学習テクニック全カード記録' : locale === 'es-MX' ? 'ARCHIVO COMPLETO DE TÉCNICAS' : 'STUDY TECHNIQUE ARCHIVES';
       case 'ENDING_CATALOG':
-        return 'ENSIKLOPEDIA 10 ENDING MAHASISWA';
+        return locale === 'id' ? 'ENSIKLOPEDIA 10 ENDING MAHASISWA' : locale === 'zh' ? '十大学期结局百科' : locale === 'ja' ? '学期10大エンディング百科' : locale === 'es-MX' ? 'ENCICLOPEDIA DE 10 FINALES' : 'ALL 10 SEMESTER ENDINGS';
       case 'ACHIEVEMENT_CATALOG':
-        return 'PIAGAM PRESTASI & PENGHARGAAN MAHASISWA';
+        return locale === 'id' ? 'PIAGAM PRESTASI & PENGHARGAAN MAHASISWA' : locale === 'zh' ? '学生成就与荣誉展厅' : locale === 'ja' ? '学生実績＆栄誉殿堂' : locale === 'es-MX' ? 'REGISTRO DE LOGROS ACADÉMICOS' : 'HALL OF ACHIEVEMENTS';
       default:
-        return 'DEK BELAJAR AKTIF PEMAIN';
+        return locale === 'id' ? 'DEK BELAJAR AKTIF PEMAIN' : locale === 'zh' ? '当前有效研习卡组' : locale === 'ja' ? '現在の学習デッキ' : locale === 'es-MX' ? 'MAZO DE ESTUDIO ACTIVO' : 'ACTIVE STUDY DECK';
     }
   };
 
   const getHeaderTitle = () => {
     switch (activeTab) {
       case 'REST_CATALOG':
-        return `Katalog Ragam Istirahat (${allRests.length} Opsi & Efek Vitalitas)`;
+        return locale === 'id'
+          ? `Katalog Ragam Istirahat (${allRests.length} Opsi & Efek Vitalitas)`
+          : locale === 'zh'
+          ? `休息方式目录 (${allRests.length} 个选项及恢复效果)`
+          : locale === 'ja'
+          ? `休息カタログ (${allRests.length} 種の選択肢＆回復効果)`
+          : locale === 'es-MX'
+          ? `Catálogo de Descanso (${allRests.length} Opciones y Efectos)`
+          : `Rest & Chill Compendium (${allRests.length} Options & Vitals)`;
       case 'EVENT_CATALOG':
-        return `Katalog Dilema Event Kampus (${allCampusEvents.length} Event & Pilihan A vs B)`;
+        return locale === 'id'
+          ? `Katalog Dilema Event Kampus (${allCampusEvents.length} Event & Pilihan A vs B)`
+          : locale === 'zh'
+          ? `校园事件两难目录 (${allCampusEvents.length} 个事件与 A/B 抉择)`
+          : locale === 'ja'
+          ? `学内イベント・ジレンマ (${allCampusEvents.length} 事件＆A/B選択)`
+          : locale === 'es-MX'
+          ? `Catálogo de Dilemas del Campus (${allCampusEvents.length} Eventos y Decisiones A vs B)`
+          : `Campus Dilemmas Catalog (${allCampusEvents.length} Events & A vs B Choices)`;
       case 'REAL_WORLD':
-        return 'Ensiklopedia Teknik Belajar';
+        return locale === 'id' ? 'Ensiklopedia Teknik Belajar' : locale === 'zh' ? '学习技巧百科' : locale === 'ja' ? '学習テクニック百科' : locale === 'es-MX' ? 'Enciclopedia de Técnicas de Estudio' : 'Evidence-Based Study Strategies';
       case 'CATALOG':
-        return 'Galeri Kartu';
+        return locale === 'id' ? 'Galeri Kartu' : locale === 'zh' ? '卡牌全集' : locale === 'ja' ? 'カード全集' : locale === 'es-MX' ? 'Galería de Cartas' : 'Card Compendium';
       case 'ENDING_CATALOG':
-        return `Galeri 10 Ending Semester (${unlockedEndingsCount}/10 Terbuka)`;
+        return locale === 'id'
+          ? `Galeri 10 Ending Semester (${unlockedEndingsCount}/10 Terbuka)`
+          : locale === 'zh'
+          ? `十大学期结局图鉴 (已解锁 ${unlockedEndingsCount}/10)`
+          : locale === 'ja'
+          ? `学期10大エンディング図鑑 (${unlockedEndingsCount}/10 解放済)`
+          : locale === 'es-MX'
+          ? `Galería de 10 Finales (${unlockedEndingsCount}/10 Desbloqueados)`
+          : `All 10 Semester Endings (${unlockedEndingsCount}/10 Unlocked)`;
       case 'ACHIEVEMENT_CATALOG':
-        return `Piagam Prestasi Mahasiswa (${unlockedAchievementsCount}/158 Terbuka)`;
+        return locale === 'id'
+          ? `Piagam Prestasi Mahasiswa (${unlockedAchievementsCount}/158 Terbuka)`
+          : locale === 'zh'
+          ? `学生荣誉成就奖章 (已解锁 ${unlockedAchievementsCount}/158)`
+          : locale === 'ja'
+          ? `学生実績アチーブメント (${unlockedAchievementsCount}/158 解放済)`
+          : locale === 'es-MX'
+          ? `Registro de Logros Académicos (${unlockedAchievementsCount}/158 Desbloqueados)`
+          : `Student Hall of Fame (${unlockedAchievementsCount}/158 Unlocked)`;
       default:
-        return `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`;
+        return locale === 'id'
+          ? `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`
+          : locale === 'zh'
+          ? `研习笔记清单 (${deck.length} 张活动卡)`
+          : locale === 'ja'
+          ? `学習ノートリスト (${deck.length} 枚の活動中カード)`
+          : locale === 'es-MX'
+          ? `Lista de Apuntes de Estudio (${deck.length} Cartas Activas)`
+          : `Active Study Notebook (${deck.length} Cards in Play)`;
     }
   };
 
@@ -236,7 +276,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
     {
       id: 'EVENT_CATALOG' as TabType,
       title: t('deckViewer.tabEvent', undefined, locale),
-      subtitle: t('campusEvent.title', undefined, locale),
+      subtitle: locale === 'zh' ? '校园两难' : locale === 'ja' ? '学内ジレンマ' : locale === 'es-MX' ? 'Dilemas del Campus' : (locale === 'en' || locale === 'en-slang') ? 'A vs B Dilemmas' : 'Dilema Kampus',
       count: allCampusEvents.length,
       isActive: activeTab === 'EVENT_CATALOG',
       bg: 'bg-[#6B21A8]',

@@ -212,6 +212,8 @@ export const EVENT_CONDITION_DISPLAY: Record<string, EventConditionDisplayInfo> 
   },
 }
 
+export { getEventConditionDisplay } from '../data/eventConditionTranslations';
+
 export const applyEventTechniqueModifiers = (
   conditions: ConditionState[] | undefined,
   phase: Phase,

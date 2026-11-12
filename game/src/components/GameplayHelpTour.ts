@@ -358,3 +358,421 @@ export const startGameplayHelpTour = (onClose?: () => void, locale: LocaleId = g
   driverObj.drive();
   return driverObj;
 };
+
+export interface PracticeStepText {
+  title: string;
+  description: string;
+  badge?: string;
+  bannerTitle?: string;
+  instruction?: string;
+  tip?: string;
+}
+
+export function getInteractivePracticeStepText(
+  stepKey: string,
+  variant: 'drawer' | 'slot' | 'normal' = 'normal',
+  locale: LocaleId = getActiveLocale()
+): PracticeStepText {
+  const isEnSlang = locale === 'en-slang';
+  const isEn = locale === 'en' || isEnSlang;
+  const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
+  const isEs = locale === 'es-MX';
+
+  switch (stepKey) {
+    case 'PRACTICE_PIN_TASK':
+      if (variant === 'drawer') {
+        return {
+          title: isZh ? '实训 1/7: 将任务置于书桌' :
+                 isJa ? '実践 1/7: 課題をデスクに配置' :
+                 isEs ? 'Práctica 1/7: Poner Tarea en la Mesa' :
+                 isEnSlang ? 'Practice 1/7: Pin an Assignment' :
+                 isEn ? 'Practice 1/7: Dock Task to Desk' :
+                 'Praktik 1/7: Taruh Tugas ke Meja',
+          description: isZh ? '在作业抽屉中点击“数字受众研究”任务的 [+ 置于书桌] 按钮，将其固定在桌面卡槽！' :
+                       isJa ? '課題引き出しの「デジタル読者層リサーチ」で [+ デスクに置く] を押してスロットにセット！' :
+                       isEs ? '¡Pícale a [+ PONER EN MESA] en la tarea Investigación de Audiencia Digital para fijarla en tu escritorio!' :
+                       isEnSlang ? 'Smack that [+ PIN TO DESK] button on Digital Audience Research to lock it into your desk slot!' :
+                       isEn ? 'Click [+ DOCK TO DESK] on Digital Audience Research to pin it into your active desk slot!' :
+                       'Klik tombol [+ TARUH DI MEJA] pada tugas Riset Audiens Digital agar tugas ini dipasang di slot mejamu!',
+          badge: isZh ? '实训 1/7 · 放置任务' :
+                 isJa ? '実践 1/7 · 課題配置' :
+                 isEs ? 'PRÁCTICA 1/7 · PONER TAREA' :
+                 isEnSlang ? 'PRACTICE 1/7 · PIN TASK' :
+                 isEn ? 'PRACTICE 1/7 · DOCK TASK' :
+                 'PRAKTIK 1/7 · TARUH TUGAS',
+          bannerTitle: isZh ? '将任务放入桌面槽位' :
+                       isJa ? '課題をスロットにセット' :
+                       isEs ? 'Fijar Tarea en el Escritorio' :
+                       isEnSlang ? 'Lock Task onto Your Desk' :
+                       isEn ? 'Place Task in Desk Slot' :
+                       'Taruh Tugas ke Slot Meja',
+          instruction: isZh ? '在抽屉中点击“数字受众研究”的 [+ 置于书桌] 按钮。' :
+                       isJa ? '引き出しで「デジタル読者層リサーチ」の [+ デスクに置く] をクリック。' :
+                       isEs ? 'Pícale a [+ PONER EN MESA] en Investigación de Audiencia Digital dentro del Cajón.' :
+                       isEnSlang ? 'Tap [+ PIN TO DESK] on Digital Audience Research inside your Homework Drawer.' :
+                       isEn ? 'Click [+ DOCK TO DESK] on Digital Audience Research in the Homework Drawer.' :
+                       'Klik [+ TARUH DI MEJA] pada tugas Riset Audiens Digital di Laci Tugas.',
+          tip: isZh ? '桌面最多同时放置3项任务，以免分散注意力。' :
+               isJa ? '集中力を保つため、デスクには最大3つの課題まで同時に置けます。' :
+               isEs ? 'Tu mesa aguanta hasta 3 tareas activas para no sobrecargar tu mente.' :
+               isEnSlang ? 'Your desk maxes out at 3 active tasks so your brain doesn\'t completely fry.' :
+               isEn ? 'Your desk holds up to 3 active assignments at once to keep your study focus sharp.' :
+               'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
+        };
+      }
+      return {
+        title: isZh ? '实训 1/7: 认领新作业' :
+               isJa ? '実践 1/7: 新しい課題を置く' :
+               isEs ? 'Práctica 1/7: Elige Nueva Tarea' :
+               isEnSlang ? 'Practice 1/7: Grab a New Task' :
+               isEn ? 'Practice 1/7: Pick a New Task' :
+               'Praktik 1/7: Taruh Tugas Baru',
+        description: isZh ? '你的书桌有3个卡槽，第3个槽位目前空置！点击 [+ 认领任务] 或打开任务抽屉 [TAB] 选择作业。' :
+                     isJa ? 'デスクには3つのスロットがあり、3つ目が空いています！[+ 課題を取る] または引き出し [TAB] で選択しましょう。' :
+                     isEs ? 'Tu mesa tiene 3 ranuras y la 3ra está vacía. Pícale a [+ AGARRAR TAREA] o abre el Cajón [TAB].' :
+                     isEnSlang ? 'Your study desk has 3 slots, and the 3rd one is wide open! Hit [+ GRAB TASK] or open the Drawer [TAB].' :
+                     isEn ? 'Your desk has 3 assignment slots, and the 3rd is empty! Click [+ PICK TASK] or open the Drawer [TAB].' :
+                     'Meja belajarmu memiliki 3 slot tugas, dan slot ke-3 masih kosong! Klik slot [+ AMBIL TUGAS] atau buka LACI TUGAS [TAB] untuk memilih tugas.',
+        badge: isZh ? '实训 1/7 · 放置任务' :
+               isJa ? '実践 1/7 · 課題配置' :
+               isEs ? 'PRÁCTICA 1/7 · PONER TAREA' :
+               isEnSlang ? 'PRACTICE 1/7 · PIN TASK' :
+               isEn ? 'PRACTICE 1/7 · DOCK TASK' :
+               'PRAKTIK 1/7 · TARUH TUGAS',
+        bannerTitle: isZh ? '将任务放入桌面槽位' :
+                     isJa ? '課題をスロットにセット' :
+                     isEs ? 'Fijar Tarea en el Escritorio' :
+                     isEnSlang ? 'Lock Task onto Your Desk' :
+                     isEn ? 'Place Task in Desk Slot' :
+                     'Taruh Tugas ke Slot Meja',
+        instruction: isZh ? '点击空卡槽 [+ 认领任务 [3]] 或打开作业抽屉。' :
+                     isJa ? '空きスロット [+ 課題を取る [3]] または引き出しを開く。' :
+                     isEs ? 'Pícale al espacio vacío [+ AGARRAR TAREA [3]] o abre el Cajón de Tareas.' :
+                     isEnSlang ? 'Tap the empty slot [+ GRAB TASK [3]] or pull open the Drawer.' :
+                     isEn ? 'Click empty slot [+ PICK TASK [3]] or open the Homework Drawer.' :
+                     'Klik slot kosong [+ AMBIL TUGAS [3]] atau buka Laci Tugas.',
+        tip: isZh ? '桌面最多同时放置3项任务，以免分散注意力。' :
+             isJa ? '集中力を保つため、デスクには最大3つの課題まで同時に置けます。' :
+             isEs ? 'Tu mesa aguanta hasta 3 tareas activas para no sobrecargar tu mente.' :
+             isEnSlang ? 'Your desk maxes out at 3 active tasks so your brain doesn\'t completely fry.' :
+             isEn ? 'Your desk holds up to 3 active assignments at once to keep your study focus sharp.' :
+             'Meja dapat menampung maksimal 3 tugas aktif sekaligus agar fokus pikiranmu tidak terpecah.',
+      };
+
+    case 'PRACTICE_ACTIVATE_TASK':
+      return {
+        title: isZh ? '实训 2/7: 锁定目标作业' :
+               isJa ? '実践 2/7: 目標課題をアクティブ化' :
+               isEs ? 'Práctica 2/7: Enfocar Tarea Objetivo' :
+               isEnSlang ? 'Practice 2/7: Lock In Your Target Task' :
+               isEn ? 'Practice 2/7: Focus Target Assignment' :
+               'Praktik 2/7: Aktifkan Tugas sebagai Target',
+        description: isZh ? '点击书桌上的“期刊综述”任务卡，将其设为当前学习目标（带有铜色边框与 [正在攻关] 便签）。' :
+                     isJa ? '机の上の「ジャーナルレビュー」課題をクリックして学習対象に指定（銅枠と [取り組み中] 付箋が目印）。' :
+                     isEs ? 'Pícale a la tarjeta de Reseña de Artículo en tu mesa para convertirla en tu objetivo activo (marcada con borde cobrizo y nota [TRABAJANDO]).' :
+                     isEnSlang ? 'Tap that Journal Review card on your desk to lock it as your active study target (marked by a copper glow and a [WORKING ON IT] sticky note).' :
+                     isEn ? 'Click the Journal Review task card on your desk to set it as your active study target (highlighted with a copper border and a [WORKING ON IT] sticky note).' :
+                     'Klik kartu tugas Review Jurnal di meja belajar untuk menjadikannya sasaran aksi belajarmu (ditandai border tembaga dan sticky note [SEDANG DIKERJAKAN]).',
+        badge: isZh ? '实训 2/7 · 目标任务' :
+               isJa ? '実践 2/7 · 目標課題' :
+               isEs ? 'PRÁCTICA 2/7 · TAREA OBJETIVO' :
+               isEnSlang ? 'PRACTICE 2/7 · LOCK IN TASK' :
+               isEn ? 'PRACTICE 2/7 · TARGET TASK' :
+               'PRAKTIK 2/7 · TARGET TUGAS',
+        bannerTitle: isZh ? '激活并锁定目标作业' :
+                     isJa ? '課題の指定と確認' :
+                     isEs ? 'Enfocar Tarea de Estudio' :
+                     isEnSlang ? 'Lock Down Your Study Target' :
+                     isEn ? 'Target & Focus Assignment' :
+                     'Tanda & Cara Aktifkan Tugas',
+        instruction: isZh ? '点击书桌上的“期刊综述”任务卡。' :
+                     isJa ? '机の上の「ジャーナルレビュー」課題をクリック。' :
+                     isEs ? 'Toca la tarjeta Reseña de Artículo en tu escritorio.' :
+                     isEnSlang ? 'Tap the Journal Review card on your desk.' :
+                     isEn ? 'Click the Journal Review task card on your desk.' :
+                     'Klik kartu tugas Review Jurnal di meja belajar.',
+        tip: isZh ? '当前激活的任务会显示铜色高亮边框和 [正在攻关] 标签。' :
+             isJa ? '選択中の課題は銅色の枠と [取り組み中] 付箋で強調されます。' :
+             isEs ? 'La tarea activa se resalta con un borde cobrizo y la nota [TRABAJANDO].' :
+             isEnSlang ? 'Target tasks get a slick copper border plus a [WORKING ON IT] sticky note.' :
+             isEn ? 'Active tasks are highlighted by a copper border and a [WORKING ON IT] sticky note.' :
+             'Tugas yang aktif ditandai border tembaga serta sticky note [SEDANG DIKERJAKAN].',
+      };
+
+    case 'PRACTICE_REROLL':
+      return {
+        title: isZh ? '实训 3/7: 重抽卡牌寻新思路 [R]' :
+               isJa ? '実践 3/7: 別のアイデアを探す [R]' :
+               isEs ? 'Práctica 3/7: Buscar Otras Ideas [R]' :
+               isEnSlang ? 'Practice 3/7: Cook Up New Ideas [R]' :
+               isEn ? 'Practice 3/7: Reroll Cards [R]' :
+               'Praktik 3/7: Cari Ide Lain [R]',
+        description: isZh ? '如果手牌不太合适或消耗过大，每天有2次免费重手机会！立刻点击“重构思路 [R]”。' :
+                     isJa ? '手札のカードが合わない場合や消費が大きい時は、1日2回まで引き直せます！「アイデア変更 [R]」を押してみましょう。' :
+                     isEs ? 'Si las cartas de tu mano no te convencen o gastan mucha energía, ¡tienes 2 cambios al día! Presiona Buscar Ideas [R].' :
+                     isEnSlang ? 'If your cards suck or cost too much stamina, you got 2 rerolls a day to switch \'em up! Hit Cook Up Ideas [R] right now.' :
+                     isEn ? 'If your hand cards don\'t fit or cost too much stamina, you get 2 rerolls per day to find better ideas! Click Reroll Cards [R] now.' :
+                     'Jika kartu di tanganmu kurang cocok atau biaya energinya berat, kamu punya kuota 2x sehari untuk mencari ide lain! Klik tombol Cari Ide Lain [R] sekarang.',
+        badge: isZh ? '实训 3/7 · 重构思路' :
+               isJa ? '実践 3/7 · アイデア変更' :
+               isEs ? 'PRÁCTICA 3/7 · CAMBIAR IDEAS' :
+               isEnSlang ? 'PRACTICE 3/7 · COOK UP IDEAS' :
+               isEn ? 'PRACTICE 3/7 · REROLL CARDS' :
+               'PRAKTIK 3/7 · CARI IDE LAIN',
+        bannerTitle: isZh ? '刷新手牌库' :
+                     isJa ? '手札のリロール' :
+                     isEs ? 'Barajar Mano de Cartas' :
+                     isEnSlang ? 'Redraw Hand Cards' :
+                     isEn ? 'Shuffle Hand Cards' :
+                     'Kocok Ulang Kartu di Tangan',
+        instruction: isZh ? '点击手牌下方的“重构思路 [R]”按钮。' :
+                     isJa ? '手札の下にある「アイデア変更 [R]」ボタンをクリック。' :
+                     isEs ? 'Pícale al botón Buscar Ideas [R] abajo de tus cartas.' :
+                     isEnSlang ? 'Tap Cook Up Ideas [R] right below your card hand.' :
+                     isEn ? 'Click the Reroll Cards [R] button below your hand.' :
+                     'Klik tombol Cari Ide Lain [R] di bawah tangan kartu.',
+        tip: isZh ? '每天早晨都会自动补满2次重抽手牌额度。' :
+             isJa ? '1日2回のリロール枠は、毎朝自動で全快します。' :
+             isEs ? 'Tus 2 cambios de cartas diarios se recargan cada Mañana.' :
+             isEnSlang ? 'Your 2 free rerolls reload automatically every Morning shift.' :
+             isEn ? 'Your 2 daily rerolls refresh automatically every Morning.' :
+             'Kuota 2x Cari Ide Lain diisi ulang otomatis setiap awal waktu Pagi.',
+      };
+
+    case 'PRACTICE_REST':
+      return {
+        title: isZh ? '实训 4/7: 选择小憩休息' :
+               isJa ? '実践 4/7: ちょっと休憩を選択' :
+               isEs ? 'Práctica 4/7: Tomar un Descanso Corto' :
+               isEnSlang ? 'Practice 4/7: Take a Coffee Break' :
+               isEn ? 'Practice 4/7: Choose Quick Rest' :
+               'Praktik 4/7: Pilih Istirahat Sejenak',
+        description: isZh ? '不打手牌的放松行动：回复 +3 精力并缓解 -2 压力。点击中央执行按钮旁的咖啡小憩按钮！' :
+                     isJa ? 'カードを使わない息抜きアクション：スタミナ+3回復＆ストレス-2軽減。実行ボタン横のコーヒーを押してください！' :
+                     isEs ? 'Pausa sin gastar cartas: recupera +3 de Energía y alivia -2 de Estrés. ¡Pícale a la taza de Café junto al botón central!' :
+                     isEnSlang ? 'Card-free chill session: restores +3 Stamina and dumps -2 Panic. Hit the Coffee Cup next to the main execute button!' :
+                     isEn ? 'A card-free breather: restores +3 Stamina and calms -2 Stress. Click the Coffee Cup rest button next to the execute button!' :
+                     'Aksi jeda santai tanpa kartu: memulihkan +3 Energi dan meredakan -2 Stres. Klik tombol Istirahat Sejenak di sebelah tombol eksekusi!',
+        badge: isZh ? '实训 4/7 · 咖啡小憩' :
+               isJa ? '実践 4/7 · ひと息休憩' :
+               isEs ? 'PRÁCTICA 4/7 · DESCANSO CORTO' :
+               isEnSlang ? 'PRACTICE 4/7 · CHILL OUT' :
+               isEn ? 'PRACTICE 4/7 · QUICK REST' :
+               'PRAKTIK 4/7 · ISTIRAHAT SEJENAK',
+        bannerTitle: isZh ? '体能恢复与降压' :
+                     isJa ? 'スタミナ回復とストレス緩和' :
+                     isEs ? 'Recuperar Energía y Bajar Estrés' :
+                     isEnSlang ? 'Stamina Boost & Chill Out' :
+                     isEn ? 'Stamina Recovery & Stress Relief' :
+                     'Pemulihan Energi & Meredakan Stres',
+        instruction: isZh ? '点击中央执行按钮旁的咖啡小憩按钮。' :
+                     isJa ? '実行ボタンの横にあるコーヒー休憩ボタンをクリック。' :
+                     isEs ? 'Presiona el botón de la taza de Café junto al botón central.' :
+                     isEnSlang ? 'Tap the Chill Out coffee button next to the middle button.' :
+                     isEn ? 'Click the Coffee Cup rest button next to the center button.' :
+                     'Pilih tombol Istirahat Sejenak di sebelah tombol eksekusi.',
+        tip: isZh ? '小憩一杯咖啡能恢复+3精力，并减少-2压力。' :
+             isJa ? 'ちょっと休むだけでスタミナが+3回復し、ストレスが-2減ります。' :
+             isEs ? 'Un café rápido recupera +3 de Energía y quita -2 de Estrés.' :
+             isEnSlang ? 'Chilling out restores +3 Stamina and knocks off -2 Panic.' :
+             isEn ? 'Taking a quick rest recovers +3 Stamina and relieves -2 Stress.' :
+             'Istirahat sejenak memulihkan +3 Energi dan membuang -2 Stres.',
+      };
+
+    case 'PRACTICE_EXECUTE_REST':
+      return {
+        title: isZh ? '实训 4/7: 执行小憩行动' :
+               isJa ? '実践 4/7: 休憩を実行' :
+               isEs ? 'Práctica 4/7: Ejecutar el Descanso' :
+               isEnSlang ? 'Practice 4/7: Lock In the Chill Session' :
+               isEn ? 'Practice 4/7: Execute Quick Rest' :
+               'Praktik 4/7: Jalankan Istirahat Sejenak',
+        description: isZh ? '中央按钮已切换为“小憩休息”！点击享受片刻宁静，查看大学生的轻松故事。' :
+                     isJa ? '中央ボタンが「ひと息休憩」に変化！押して休息を取り、日常の一コマを楽しみましょう。' :
+                     isEs ? '¡El botón central ahora dice TOMAR UN RESPIRO! Pícale para descansar y ver la anécdota de tu estudiante.' :
+                     isEnSlang ? 'The middle button is now CHILL OUT! Click it to kick back and peep your character\'s chill notes.' :
+                     isEn ? 'The center button has changed to TAKE A BREAK! Click it to enjoy your rest and check out your student vignette.' :
+                     'Tombol tengah kini berubah menjadi ISTIRAHAT SEJENAK! Klik untuk menikmati istirahat dan melihat catatan santai karaktermu.',
+        badge: isZh ? '实训 4/7 · 执行休息' :
+               isJa ? '実践 4/7 · 休憩実行' :
+               isEs ? 'PRÁCTICA 4/7 · TOMAR RESPIRO' :
+               isEnSlang ? 'PRACTICE 4/7 · CHILL OUT' :
+               isEn ? 'PRACTICE 4/7 · EXECUTE REST' :
+               'PRAKTIK 4/7 · ISTIRAHAT SEJENAK',
+        bannerTitle: isZh ? '立即执行小憩' :
+                     isJa ? 'ひと息休憩の実行' :
+                     isEs ? 'Disfrutar del Descanso' :
+                     isEnSlang ? 'Hit That Break' :
+                     isEn ? 'Take Your Quick Rest' :
+                     'Jalankan Istirahat Sejenak',
+        instruction: isZh ? '点击桌面正中央的“小憩休息”按钮。' :
+                     isJa ? '机の中央にある「ひと息休憩」ボタンを押す。' :
+                     isEs ? 'Presiona el botón TOMAR UN RESPIRO en el centro.' :
+                     isEnSlang ? 'Smack the CHILL OUT button right in the middle.' :
+                     isEn ? 'Hit the TAKE A BREAK button in the center.' :
+                     'Tekan tombol ISTIRAHAT SEJENAK di tengah meja.',
+        tip: isZh ? '适度休息是防止学期中途过劳崩溃的核心秘诀。' :
+             isJa ? 'こまめな休息こそが、途中で燃え尽きない（バーンアウト防止の）秘訣です。' :
+             isEs ? 'Descansar a tiempo evita que te dé un colapso por estrés a mitad de semestre.' :
+             isEnSlang ? 'Pacing yourself is literally how you stay alive and dodge burnout.' :
+             isEn ? 'Resting properly is the secret to avoiding severe student burnout.' :
+             'Istirahat yang cukup adalah kunci agar kamu tidak tumbang (burnout) di tengah jalan.',
+      };
+
+    case 'PRACTICE_REST_OUTCOME':
+      return {
+        title: isZh ? '实训 5/7: 休息成果随笔' :
+               isJa ? '実践 5/7: 休息の成果メモ' :
+               isEs ? 'Práctica 5/7: Notas del Descanso' :
+               isEnSlang ? 'Practice 5/7: Break Recap & Chill Lore' :
+               isEn ? 'Practice 5/7: Rest Activity Notes' :
+               'Praktik 5/7: Catatan Hasil Istirahat',
+        description: isZh ? '这是休息成果弹窗！每次休息恢复体能的同时，还会触发轻松有趣的校园日常故事。点击弹窗（或按 ESC）关闭。' :
+                     isJa ? 'これが休憩リザルトです！体力回復とともに学生生活の楽しい日常エピソードが発生します。ポップアップ（またはESC）で閉じましょう。' :
+                     isEs ? '¡Aquí está el resultado de tu descanso! Cada pausa recupera energía y cuenta una historia de la vida universitaria. Pícale (o presiona ESC) para cerrarlo.' :
+                     isEnSlang ? 'Here\'s your chill recap! Taking breaks refills your stamina and drops fun campus stories. Click the card (or tap ESC) to close it.' :
+                     isEn ? 'Here is your rest recap! Each break restores Stamina while triggering a slice-of-life campus story. Click this popup (or press ESC) to dismiss.' :
+                     'Inilah pop-up hasil istirahatmu! Setiap istirahat memulihkan Energi sekaligus memicu cerita santai ringan khas mahasiswa. Klik pop-up ini (atau tekan ESC) untuk menutupnya.',
+        badge: isZh ? '实训 5/7 · 休息成果' :
+               isJa ? '実践 5/7 · 休息成果' :
+               isEs ? 'PRÁCTICA 5/7 · RESUMEN DESCANSO' :
+               isEnSlang ? 'PRACTICE 5/7 · CHILL RECAP' :
+               isEn ? 'PRACTICE 5/7 · REST RECAP' :
+               'PRAKTIK 5/7 · HASIL ISTIRAHAT',
+        bannerTitle: isZh ? '查看休息记录' :
+                     isJa ? '休憩リザルトの確認' :
+                     isEs ? 'Resumen de tu Descanso' :
+                     isEnSlang ? 'Chill Session Notes' :
+                     isEn ? 'Rest Activity Summary' :
+                     'Catatan Hasil Istirahat',
+        instruction: isZh ? '点击成果弹窗或按 [ESC] 键关闭。' :
+                     isJa ? 'ポップアップをクリックするか [ESC] を押して閉じる。' :
+                     isEs ? 'Toca la tarjeta o presiona [ESC] para cerrar.' :
+                     isEnSlang ? 'Click the chill popup or press [ESC] to dismiss.' :
+                     isEn ? 'Click the rest recap popup or press [ESC] to close.' :
+                     'Klik pop-up hasil istirahat atau tekan [ESC] untuk menutup.',
+        tip: isZh ? '精力已充沛就绪，随时可以开启下一轮高效作业！' :
+             isJa ? 'スタミナが回復し、次の課題に取り組む準備が整いました。' :
+             isEs ? 'Tu pila está cargada y lista para la siguiente sesión de tareas.' :
+             isEnSlang ? 'Your stamina bar is juiced up and ready for the next grind.' :
+             isEn ? 'Your stamina is topped up and ready for your next study grind.' :
+             'Energimu kini sudah terisi kembali untuk sesi nugas berikutnya.',
+      };
+
+    case 'SELECT_POMODORO':
+      return {
+        title: isZh ? '实训 6/7: 选择番茄工作法卡牌' :
+               isJa ? '実践 6/7: ポモドーロ・テクニックを選択' :
+               isEs ? 'Práctica 6/7: Elige la Técnica Pomodoro' :
+               isEnSlang ? 'Practice 6/7: Pick the Pomodoro Card' :
+               isEn ? 'Practice 6/7: Select Pomodoro Card' :
+               'Praktik 6/7: Pilih Kartu Pomodoro',
+        description: isZh ? '开始攻坚！点击手牌中的“番茄工作法”卡牌，将其锁定在桌面上作为本回合的学习计划。' :
+                     isJa ? '課題開始！手札の「ポモドーロ・テクニック」をクリックして、今ターンの学習プランとしてセットしましょう。' :
+                     isEs ? '¡Hora de estudiar! Toca la tarjeta Técnica Pomodoro en tu mano para fijarla en el escritorio como tu plan de este turno.' :
+                     isEnSlang ? 'Time to lock in! Tap the Pomodoro Technique card in your hand to drop it onto your study desk for this round.' :
+                     isEn ? 'Time to grind! Click the Pomodoro Technique card in your hand to lock it on your desk as this round\'s study plan.' :
+                     'Saatnya nugas! Klik kartu Pomodoro Technique di tanganmu untuk menguncinya di meja belajar sebagai rencana aksi giliran ini.',
+        badge: isZh ? '实训 6/7 · 选择卡牌' :
+               isJa ? '実践 6/7 · カード選択' :
+               isEs ? 'PRÁCTICA 6/7 · ELEGIR CARTA' :
+               isEnSlang ? 'PRACTICE 6/7 · PICK CARD' :
+               isEn ? 'PRACTICE 6/7 · SELECT CARD' :
+               'PRAKTIK 6/7 · PILIH KARTU',
+        bannerTitle: isZh ? '首项攻坚: 番茄专注法' :
+                     isJa ? '最初の挑戦: ポモドーロ集中' :
+                     isEs ? 'Primer Reto: Enfoque Pomodoro' :
+                     isEnSlang ? 'First Grind: Pomodoro Focus' :
+                     isEn ? 'First Assignment: Pomodoro Focus' :
+                     'Tugas Pertama: Fokus Pomodoro',
+        instruction: isZh ? '选择手牌中的“番茄工作法”卡牌。' :
+                     isJa ? '手札の「ポモドーロ・テクニック」カードを選択。' :
+                     isEs ? 'Elige la Técnica Pomodoro de tu mano inferior.' :
+                     isEnSlang ? 'Select the Pomodoro Technique card from your hand.' :
+                     isEn ? 'Choose the Pomodoro Technique card in your bottom hand.' :
+                     'Pilih kartu Pomodoro Technique di tangan bawah.',
+        tip: isZh ? '课程理解度储备越高，作业进度的增长速度就越快！' :
+             isJa ? '講義の理解度が高いほど、課題の進捗率がグングン伸びます！' :
+             isEs ? '¡Entre más alta tu comprensión de la materia, más rápido avanza tu tarea!' :
+             isEnSlang ? 'The more course understanding you stack, the faster your homework progress spikes!' :
+             isEn ? 'The higher your course understanding bank, the faster your task progress fills up!' :
+             'Makin tinggi tabungan pemahaman materimu, makin cepat persentase tugasmu merayap naik!',
+      };
+
+    case 'EXECUTE_POMODORO':
+      return {
+        title: isZh ? '实训 6/7: 执行学习行动' :
+               isJa ? '実践 6/7: 学習プランを実行' :
+               isEs ? 'Práctica 6/7: Ejecutar Plan de Estudio' :
+               isEnSlang ? 'Practice 6/7: Hit the Books!' :
+               isEn ? 'Practice 6/7: Execute Study Action' :
+               'Praktik 6/7: Jalankan Rencana Belajar',
+        description: isZh ? '点击正中亮起的执行按钮，将番茄法应用于“期刊综述”任务，一口气将其进度推满至 100%！' :
+                     isJa ? '光っている中央ボタンを押して、「ジャーナルレビュー」にポモドーロを適用し、進捗を一気に100%まで完了させましょう！' :
+                     isEs ? '¡Presiona el botón brillante del centro para aplicar Pomodoro a la Reseña de Artículo y llevar su progreso al 100%!' :
+                     isEnSlang ? 'Smack the glowing center button to drop Pomodoro on that Journal Review task and send the progress straight to 100%!' :
+                     isEn ? 'Click the glowing center button to apply Pomodoro to your Journal Review task and push its progress straight to 100%!' :
+                     'Klik tombol jalankan rencana yang kini menyala untuk menerapkan Pomodoro ke tugas Review Jurnal dan menuntaskan progresnya hingga 100%!',
+        badge: isZh ? '实训 6/7 · 执行计划' :
+               isJa ? '実践 6/7 · プラン実行' :
+               isEs ? 'PRÁCTICA 6/7 · EJECUTAR PLAN' :
+               isEnSlang ? 'PRACTICE 6/7 · HIT THE BOOKS' :
+               isEn ? 'PRACTICE 6/7 · EXECUTE PLAN' :
+               'PRAKTIK 6/7 · JALANKAN RENCANA',
+        bannerTitle: isZh ? '执行学习计划' :
+                     isJa ? '学習プランの実行' :
+                     isEs ? 'Ejecutar Plan de Estudio' :
+                     isEnSlang ? 'Lock in the Study Plan' :
+                     isEn ? 'Execute Study Plan' :
+                     'Jalankan Rencana Belajar',
+        instruction: isZh ? '点击桌面中央的“执行计划”按钮。' :
+                     isJa ? '机の中央にある「プラン実行」ボタンを押す。' :
+                     isEs ? 'Presiona EJECUTAR PLAN en el centro de la mesa.' :
+                     isEnSlang ? 'Hit the HIT THE BOOKS button in the center.' :
+                     isEn ? 'Press the EXECUTE PLAN button in the center.' :
+                     'Tekan tombol JALANKAN RENCANA di tengah meja.',
+        tip: isZh ? '该行动将直接把“期刊综述”作业进度拉满至100%，准备提交。' :
+             isJa ? 'このアクションで「ジャーナルレビュー」の課題進捗が100%になり提出準備完了です。' :
+             isEs ? 'Esta acción llevará tu Reseña de Artículo directo al 100% lista para entregar.' :
+             isEnSlang ? 'This finishes the Journal Review right up to 100% so it\'s ready to turn in.' :
+             isEn ? 'This action will max out Journal Review progress to 100%, ready for submission.' :
+             'Aksi ini langsung menuntaskan progres tugas Review Jurnal hingga 100% tuntas siap kumpul.',
+      };
+
+    case 'CLICK_TURN_IN':
+      return {
+        title: isZh ? '实训 7/7: 提交100%完成的作业！' :
+               isJa ? '実践 7/7: 100%完了した課題を提出！' :
+               isEs ? 'Práctica 7/7: ¡Entrega la Tarea al 100%!' :
+               isEnSlang ? 'Practice 7/7: Turn In That 100% Assignment!' :
+               isEn ? 'Practice 7/7: Submit 100% Finished Task!' :
+               'Praktik 7/7: Kumpulkan Tugas 100%!',
+        description: isZh ? '“期刊综述”进度已达100%！点击右上角通知横幅中的“立即提交！”将其上交授课导师。' :
+                     isJa ? '「ジャーナルレビュー」の進捗が100%になりました！右上の通知バナーにある「今すぐ提出！」をクリックして教授に提出しましょう。' :
+                     isEs ? '¡La Reseña de Artículo ya está al 100%! Pícale a "¡Entregar Ahora!" en la notificación arriba a la derecha para mandársela al profe.' :
+                     isEnSlang ? 'Journal Review just hit 100%! Tap "Turn In Now!" on the top-right notification toast to hand it over to the professor.' :
+                     isEn ? 'Journal Review has hit 100% progress! Click "Turn In Now!" on the top-right notification banner to submit it to your professor.' :
+                     'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang!" pada notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
+      };
+
+    case 'CONFIRM_TURN_IN':
+      return {
+        title: isZh ? '实训 7/7: 锁定课程成绩与理解度' :
+               isJa ? '実践 7/7: 成績と理解度を確定' :
+               isEs ? 'Práctica 7/7: Asegurar Calificación y Liberar Carga' :
+               isEnSlang ? 'Practice 7/7: Lock in Your Grade & Mental Space' :
+               isEn ? 'Practice 7/7: Lock In Grades & Understanding' :
+               'Praktik 7/7: Kunci Nilai & Pemahaman',
+        description: isZh ? '提交后，课程理解度将被锁定用于评定最终字母等级 (A–E)，同时该任务的精神负担将立即从书桌上移除。点击“立即提交！”！' :
+                     isJa ? '提出すると講義の理解度ポイントが確定して成績（A〜E）に反映され、精神的負担も解消されます。「今すぐ提出！」を押してください！' :
+                     isEs ? 'Al entregar, los puntos de comprensión se fijan para tu calificación (A–E) y la carga mental desaparece de tu mesa. ¡Pícale a "¡Entregar Ahora!"!' :
+                     isEnSlang ? 'Turning in locks your course understanding for your letter grade (A–E) and instantly clears that mental baggage off your desk. Hit "Turn In Now!"!' :
+                     isEn ? 'When turned in, course comprehension points are locked to secure your Letter Grade (A–E), and mental burden is immediately lifted from your desk. Click "Turn In Now!"!' :
+                     'Saat dikumpulkan, poin pemahaman mata kuliah akan dikunci untuk penentuan Nilai Huruf (A–E) dan beban pikiran tugas ini langsung terangkat dari mejamu. Klik "Kumpulkan Sekarang!"!',
+      };
+
+    default:
+      return { title: '', description: '' };
+  }
+}

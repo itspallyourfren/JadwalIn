@@ -22,7 +22,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t } from '../engine/i18n';
 import type { ActiveRunState, ConditionState } from '../data/types';
-import { EVENT_CONDITION_DISPLAY } from '../engine/campusEvent';
+import { EVENT_CONDITION_DISPLAY, getEventConditionDisplay } from '../engine/campusEvent';
 import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
 
 interface ConditionTrayProps {
@@ -285,7 +285,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
 };
 
-export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; badgeCount: number } => {
+export const resolveConditionMeta = (c: ConditionState, locale: string = 'id'): { meta: ConditionMeta; badgeCount: number } => {
   if (c.key === 'habit_stacking_count') {
     const count = Math.max(1, parseInt(c.name.match(/\d+/)?.[0] ?? '1', 10));
     const currentBonus = count >= 2 ? (count - 1) * 6 : 0;
@@ -354,11 +354,11 @@ export const resolveConditionMeta = (c: ConditionState): { meta: ConditionMeta; 
   }
 
   if (EVENT_CONDITION_DISPLAY[c.key]) {
-    const evt = EVENT_CONDITION_DISPLAY[c.key];
+    const evt = getEventConditionDisplay(c.key, locale);
     return {
       badgeCount: c.durationTurns > 0 ? c.durationTurns : 0,
       meta: {
-        title: `Efek Kejadian Kampus: ${evt.title}`,
+        title: locale === 'id' ? `Efek Kejadian Kampus: ${evt.title}` : `Campus Event: ${evt.title}`,
         desc: evt.desc,
         type: evt.type,
         icon: evt.type === 'DEBUFF' ? AlertTriangle : evt.type === 'SPECIAL' ? Clock : Sparkles,
@@ -414,7 +414,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
 
   const items = [
     ...conditions.map((c) => {
-      const { meta, badgeCount } = resolveConditionMeta(c);
+      const { meta, badgeCount } = resolveConditionMeta(c, locale);
       const titleKey = `conditions.${c.key}Title`;
       const descKey = `conditions.${c.key}Desc`;
       const locTitle = t(titleKey as any, undefined, locale);

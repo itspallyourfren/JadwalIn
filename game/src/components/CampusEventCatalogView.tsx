@@ -16,9 +16,28 @@ import {
 } from 'lucide-react';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventData, EventId, CampusEventChoice } from '../data/types';
-import { EVENT_CONDITION_DISPLAY, parseSpecialStatus } from '../engine/campusEvent';
+import { getEventConditionDisplay, parseSpecialStatus } from '../engine/campusEvent';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tPhase, localizeEvent } from '../engine/i18n';
+
+const formatTargetScope = (scope: string, loc: string) => {
+  if (loc === 'id') return scope;
+  if (scope.includes('Acak') || scope.includes('Semua Tugas Aktif')) {
+    if (loc === 'zh') return '随机 (所有进行中任务)';
+    if (loc === 'ja') return 'ランダム (机の全課題)';
+    if (loc === 'es-MX') return 'Aleatorio (Todas las Tareas)';
+    if (loc === 'en-slang') return 'Random (All Desk Tasks)';
+    return 'Random (All Active Tasks)';
+  }
+  if (scope.includes('Tugas Aktif')) {
+    if (loc === 'zh') return '选定任务';
+    if (loc === 'ja') return '選択中の課題';
+    if (loc === 'es-MX') return 'Tarea Activa Seleccionada';
+    if (loc === 'en-slang') return 'Selected Desk Task';
+    return 'Targeted Active Task';
+  }
+  return scope;
+};
 
 export const CampusEventCatalogView: React.FC = () => {
   const locale = useSettingsStore((s) => s.locale);
@@ -162,7 +181,7 @@ export const CampusEventCatalogView: React.FC = () => {
             {choice.targetScope && choice.targetScope !== 'Tidak Ada' && (
               <div className="mt-1.5 flex items-center gap-1 text-xs text-[#5C3D28] font-bold p-1 rounded-md bg-[#EADBCE]/50 border border-[#D4C3A3]">
                 <Target size={11} className="text-[#8C6D53] shrink-0" />
-                <span className="truncate">{locale === 'id' ? 'Sasaran' : 'Target'}: {choice.targetScope}</span>
+                <span className="truncate">{locale === 'id' ? 'Sasaran' : 'Target'}: {formatTargetScope(choice.targetScope, locale)}</span>
               </div>
             )}
           </div>
@@ -170,7 +189,7 @@ export const CampusEventCatalogView: React.FC = () => {
           {/* Buff / Debuff Status Box */}
           {choice.specialStatus && choice.specialStatus !== 'Tidak Ada' && (() => {
             const cond = parseSpecialStatus(choice.specialStatus, 1);
-            const condDisplay = cond ? EVENT_CONDITION_DISPLAY[cond.key] : undefined;
+            const condDisplay = cond ? getEventConditionDisplay(cond.key, locale) : undefined;
             return (
               <div className="p-2.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl text-xs leading-relaxed">
                 <div className="flex items-center justify-between gap-1 text-[#5C3D28] font-black uppercase text-xs mb-1">
@@ -180,7 +199,7 @@ export const CampusEventCatalogView: React.FC = () => {
                   </span>
                   {cond && (
                     <span className="px-1.5 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
-                      {cond.durationTurns} {locale === 'id' ? 'Babak' : 'Phases'}
+                      {cond.durationTurns} {locale === 'id' ? 'Babak' : (locale === 'zh' ? '回合' : locale === 'ja' ? 'ターン' : 'Phases')}
                     </span>
                   )}
                 </div>

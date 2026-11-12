@@ -46,7 +46,7 @@
       "specialEffect": "Morning boss clear: Fresh task (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6. Endgame: +2."
     },
     "TEK_10": {
-      "name": "Pareto Principle",
+      "name": "Prinsip Pareto",
       "description": "Locking in on the 20% high-yield concepts that make up 80% of your test score.",
       "specialEffect": "High-yield focus: If course understanding is under 80 pts, snags +50% of current points (max +25)."
     },
@@ -71,12 +71,12 @@
       "specialEffect": "Defense drill: Shields your next paper submission from harsh grade deductions."
     },
     "TEK_15": {
-      "name": "Feynman Technique",
+      "name": "Metode Feynman",
       "description": "Breaking down complex college topics in simple terms as if explaining them to a freshman.",
       "specialEffect": "Core mastery flip: Turns 50% of active task progress directly into permanent course comprehension."
     },
     "TEK_16": {
-      "name": "Active Recall & Flashcards",
+      "name": "Active Recall & Flashcard",
       "description": "Flipping closed your notes and testing your memory with flashcards without cheating.",
       "specialEffect": "Memory drill: Drills subject retention for +15 Comprehension (+5 bonus if Energy > 5)."
     },
@@ -111,17 +111,17 @@
       "specialEffect": "Visual receipts: Grants +8 Comprehension and +6 Progress to creative/lab courses."
     },
     "TEK_23": {
-      "name": "Productive Procrastination",
+      "name": "Side Hustle",
       "description": "Taking a chill side quest to reset your vibes while still staying productive.",
       "specialEffect": "Fabian Exclusive: Turns spare Energy into +4 Joy and financial peace, erasing broke student stress."
     },
     "TEK_24": {
-      "name": "All-Nighter Cramming",
+      "name": "Sistem Kebut Semalam",
       "description": "Pulling an all-nighter powered by coffee and energy drinks to beat the morning deadline.",
       "specialEffect": "Desperation mode: Drops a colossal +25 Progress on target, but gives you +4 Stress and hangover next day."
     },
     "TEK_25": {
-      "name": "Eisenhower Matrix",
+      "name": "Matriks Eisenhower",
       "description": "Sorting tasks into four quadrants: what needs doing now versus what can be put off.",
       "specialEffect": "Triage hit: Clears your head, gifting +10 Progress to top priority and dumping stress."
     },
@@ -166,7 +166,7 @@
       "specialEffect": "Circadian buff: Doubles card numbers if played during your character's peak hours."
     },
     "TEK_34": {
-      "name": "Parkinson's Law",
+      "name": "Hukum Parkinson",
       "description": "Setting fake early deadlines so you don't spend all day dragging your feet.",
       "specialEffect": "Deadline panic: If deadline is <= 2 days, gives +20 Progress at the cost of +3 Stress."
     },
@@ -659,1279 +659,1279 @@
   },
   "tasks": {
     "TSK-0101": {
-      "title": "Journal Review: Media Massa",
-      "name": "Journal Review: Media Massa",
-      "course": "Komunikasi Massa"
+      "title": "Mass Media Journal Teardown",
+      "name": "Mass Media Journal Teardown",
+      "course": "Mass Communication"
     },
     "TSK-0102": {
-      "title": "Framing Analysis: Berita TV",
-      "name": "Framing Analysis: Berita TV",
-      "course": "Komunikasi Massa"
+      "title": "TV News Framing Teardown",
+      "name": "TV News Framing Teardown",
+      "course": "Mass Communication"
     },
     "TSK-0103": {
-      "title": "Monitoring Agenda Setting Digital",
-      "name": "Monitoring Agenda Setting Digital",
-      "course": "Komunikasi Massa"
+      "title": "Digital Trend Agenda Tracker",
+      "name": "Digital Trend Agenda Tracker",
+      "course": "Mass Communication"
     },
     "TSK-0104": {
-      "title": "Simulasi Press Release:",
-      "name": "Simulasi Press Release:",
-      "course": "Manajemen PR & Krisis"
+      "title": "Crisis Press Release Draft",
+      "name": "Crisis Press Release Draft",
+      "course": "PR & Crisis Management"
     },
     "TSK-0105": {
-      "title": "Rancangan Kampanye Mitigasi Isu",
-      "name": "Rancangan Kampanye Mitigasi Isu",
-      "course": "Manajemen PR & Krisis"
+      "title": "PR Firefighting Campaign Plan",
+      "name": "PR Firefighting Campaign Plan",
+      "course": "PR & Crisis Management"
     },
     "TSK-0106": {
-      "title": "Audit Citra Korporat & Sentimen Publik",
-      "name": "Audit Citra Korporat & Sentimen Publik",
-      "course": "Manajemen PR & Krisis"
+      "title": "Brand Sentiment Deep Dive",
+      "name": "Brand Sentiment Deep Dive",
+      "course": "PR & Crisis Management"
     },
     "TSK-0107": {
-      "title": "Penyusunan Kuesioner Survei",
-      "name": "Penyusunan Kuesioner Survei",
-      "course": "Riset Komunikasi"
+      "title": "Public Poll Questionnaire Craft",
+      "name": "Public Poll Questionnaire Craft",
+      "course": "Communication Research Methods"
     },
     "TSK-0108": {
-      "title": "Uji Reliabilitas Indeks Opini Publik",
-      "name": "Uji Reliabilitas Indeks Opini Publik",
-      "course": "Riset Komunikasi"
+      "title": "Polling Index Reliability Check",
+      "name": "Polling Index Reliability Check",
+      "course": "Communication Research Methods"
     },
     "TSK-0109": {
-      "title": "Pitching Deck Produk Mahasiswa",
-      "name": "Pitching Deck Produk Mahasiswa",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "Startup Pitch Deck Showcase",
+      "name": "Startup Pitch Deck Showcase",
+      "course": "Presentation & Negotiation Skills"
     },
     "TSK-0110": {
-      "title": "Roleplay Negosiasi B2B Sponsorship",
-      "name": "Roleplay Negosiasi B2B Sponsorship",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "B2B Brand Deal Negotiation",
+      "name": "B2B Brand Deal Negotiation",
+      "course": "Presentation & Negotiation Skills"
     },
     "TSK-0111": {
-      "title": "Simulasi Mediasi Sengketa Stakeholder",
-      "name": "Simulasi Mediasi Sengketa Stakeholder",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "Clashing Stakeholders Mediation",
+      "name": "Clashing Stakeholders Mediation",
+      "course": "Presentation & Negotiation Skills"
     },
     "TSK-0112": {
-      "title": "Studi Kasus Sengketa ITE",
-      "name": "Studi Kasus Sengketa ITE",
-      "course": "Etika & Hukum Pers"
+      "title": "Cyber Defamation Case Teardown",
+      "name": "Cyber Defamation Case Teardown",
+      "course": "Press Ethics & Media Law"
     },
     "TSK-0113": {
-      "title": "Analisis Pelanggaran Kode Etik Jurnalistik",
-      "name": "Analisis Pelanggaran Kode Etik Jurnalistik",
-      "course": "Etika & Hukum Pers"
+      "title": "Journalism Ethics Roast",
+      "name": "Journalism Ethics Roast",
+      "course": "Press Ethics & Media Law"
     },
     "TSK-0114": {
-      "title": "Observasi Etnografi Komunitas",
-      "name": "Observasi Etnografi Komunitas",
-      "course": "Komunikasi Antarbudaya"
+      "title": "Street Culture Field Study",
+      "name": "Street Culture Field Study",
+      "course": "Intercultural Communication"
     },
     "TSK-0115": {
-      "title": "Mini Dokumenter Sosio-Budaya",
-      "name": "Mini Dokumenter Sosio-Budaya",
-      "course": "Komunikasi Antarbudaya"
+      "title": "Indie Cultural Doc Short",
+      "name": "Indie Cultural Doc Short",
+      "course": "Intercultural Communication"
     },
     "TSK-0116": {
-      "title": "Studi Diplomasi Budaya Komparatif",
-      "name": "Studi Diplomasi Budaya Komparatif",
-      "course": "Komunikasi Antarbudaya"
+      "title": "Global Soft Power Diplomacy Brief",
+      "name": "Global Soft Power Diplomacy Brief",
+      "course": "Intercultural Communication"
     },
     "TSK-0117": {
-      "title": "FGD Persepsi Brand Komunitas Lokal",
-      "name": "FGD Persepsi Brand Komunitas Lokal",
-      "course": "Riset Komunikasi"
+      "title": "Focus Group Brand Vibe Check",
+      "name": "Focus Group Brand Vibe Check",
+      "course": "Communication Research Methods"
     },
     "TSK-0118": {
-      "title": "Konferensi Pers Tanggap Darurat Bencana",
-      "name": "Konferensi Pers Tanggap Darurat Bencana",
-      "course": "Manajemen PR & Krisis"
+      "title": "Disaster Crisis Press Briefing",
+      "name": "Disaster Crisis Press Briefing",
+      "course": "PR & Crisis Management"
     },
     "TSK-0119": {
-      "title": "Laporan Riset Persepsi Publik (Standar)",
-      "name": "Laporan Riset Persepsi Publik (Standar)",
-      "course": "Riset Komunikasi"
+      "title": "Full-Scale Perception Intelligence Dossier",
+      "name": "Full-Scale Perception Intelligence Dossier",
+      "course": "Communication Research Methods"
     },
     "TSK-0120": {
-      "title": "Strategi Komunikasi Krisis Multinasional Komprehensif",
-      "name": "Strategi Komunikasi Krisis Multinasional Komprehensif",
-      "course": "Riset Komunikasi"
+      "title": "Global Crisis PR War Room Strategy",
+      "name": "Global Crisis PR War Room Strategy",
+      "course": "Communication Research Methods"
     },
     "TSK-0121": {
-      "title": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
-      "name": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
-      "course": "Riset Komunikasi"
+      "title": "Senior Thesis: Global Brand Defense & Public Advocacy",
+      "name": "Senior Thesis: Global Brand Defense & Public Advocacy",
+      "course": "Communication Research Methods"
     },
     "TSK-0201": {
-      "title": "Review of Puisi Angkatan 45",
-      "name": "Review of Puisi Angkatan 45",
-      "course": "Teori Kritik Sastra"
+      "title": "War-Era Poetry Anthology Roast",
+      "name": "War-Era Poetry Anthology Roast",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0202": {
-      "title": "Essay on Komparasi Kritik Strukturalis",
-      "name": "Essay on Komparasi Kritik Strukturalis",
-      "course": "Teori Kritik Sastra"
+      "title": "Structuralist Theory Smackdown",
+      "name": "Structuralist Theory Smackdown",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0203": {
-      "title": "Transkripsi Aksara Kuno",
-      "name": "Transkripsi Aksara Kuno",
-      "course": "Filologi Nusantara"
+      "title": "Ancient Palm Script Decryption",
+      "name": "Ancient Palm Script Decryption",
+      "course": "Archipelago Philology"
     },
     "TSK-0204": {
-      "title": "Aparatus Kritik Naskah Melayu",
-      "name": "Aparatus Kritik Naskah Melayu",
-      "course": "Filologi Nusantara"
+      "title": "Ancient Malay Text Apparatus",
+      "name": "Ancient Malay Text Apparatus",
+      "course": "Archipelago Philology"
     },
     "TSK-0205": {
-      "title": "Kodikologi & Restorasi Manuskrip Daun Lontar",
-      "name": "Kodikologi & Restorasi Manuskrip Daun Lontar",
-      "course": "Filologi Nusantara"
+      "title": "Palm Leaf Manuscript Lab Restoration",
+      "name": "Palm Leaf Manuscript Lab Restoration",
+      "course": "Archipelago Philology"
     },
     "TSK-0206": {
-      "title": "Katalogisasi Ragam Gaul Remaja",
-      "name": "Katalogisasi Ragam Gaul Remaja",
-      "course": "Sosiolinguistik"
+      "title": "Gen-Z Campus Slang Dictionary",
+      "name": "Gen-Z Campus Slang Dictionary",
+      "course": "Sociolinguistics"
     },
     "TSK-0207": {
-      "title": "Analisis Alih Kode di Media Sosial",
-      "name": "Analisis Alih Kode di Media Sosial",
-      "course": "Sosiolinguistik"
+      "title": "Twitter Code-Switching Teardown",
+      "name": "Twitter Code-Switching Teardown",
+      "course": "Sociolinguistics"
     },
     "TSK-0208": {
-      "title": "Pemetaan Dialektologi Komunitas Urban",
-      "name": "Pemetaan Dialektologi Komunitas Urban",
-      "course": "Sosiolinguistik"
+      "title": "City Slang Dialect Cartography",
+      "name": "City Slang Dialect Cartography",
+      "course": "Sociolinguistics"
     },
     "TSK-0209": {
-      "title": "Drafting Karakter & Premis",
-      "name": "Drafting Karakter & Premis",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "Protagonist Arc & Core Hook Pitch",
+      "name": "Protagonist Arc & Core Hook Pitch",
+      "course": "Creative Prose Writing"
     },
     "TSK-0210": {
-      "title": "Antologi Cerpen Tematik",
-      "name": "Antologi Cerpen Tematik",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "Indie Short Story Collection",
+      "name": "Indie Short Story Collection",
+      "course": "Creative Prose Writing"
     },
     "TSK-0211": {
-      "title": "Eksplorasi Metafora Realisme Magis",
-      "name": "Eksplorasi Metafora Realisme Magis",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "Trippy Magical Realism Metaphors",
+      "name": "Trippy Magical Realism Metaphors",
+      "course": "Creative Prose Writing"
     },
     "TSK-0212": {
-      "title": "Essay on Refleksi Peninggalan Arkeologis",
-      "name": "Essay on Refleksi Peninggalan Arkeologis",
-      "course": "Sejarah Kebudayaan Indonesia"
+      "title": "Ancient Temple Ruins Reflection",
+      "name": "Ancient Temple Ruins Reflection",
+      "course": "Indonesian Cultural History"
     },
     "TSK-0213": {
-      "title": "Historiografi Sastra Pujangga Baru",
-      "name": "Historiografi Sastra Pujangga Baru",
-      "course": "Sejarah Kebudayaan Indonesia"
+      "title": "Literary Renaissance Movement History",
+      "name": "Literary Renaissance Movement History",
+      "course": "Indonesian Cultural History"
     },
     "TSK-0214": {
-      "title": "Analisis Implikatur Tuturan Politisi",
-      "name": "Analisis Implikatur Tuturan Politisi",
-      "course": "Semantik & Pragmatik"
+      "title": "Politician Doublespeak Deconstruction",
+      "name": "Politician Doublespeak Deconstruction",
+      "course": "Semantics & Pragmatics"
     },
     "TSK-0215": {
-      "title": "Laporan Dekonstruksi Wacana",
-      "name": "Laporan Dekonstruksi Wacana",
-      "course": "Semantik & Pragmatik"
+      "title": "Propaganda Discourse Teardown",
+      "name": "Propaganda Discourse Teardown",
+      "course": "Semantics & Pragmatics"
     },
     "TSK-0216": {
-      "title": "Analisis Kohesi & Koherensi Kolom Opini",
-      "name": "Analisis Kohesi & Koherensi Kolom Opini",
-      "course": "Semantik & Pragmatik"
+      "title": "Newspaper Column Logic Breakdown",
+      "name": "Newspaper Column Logic Breakdown",
+      "course": "Semantics & Pragmatics"
     },
     "TSK-0217": {
-      "title": "Telaah Psikoanalisis Tokoh Fiksi",
-      "name": "Telaah Psikoanalisis Tokoh Fiksi",
-      "course": "Teori Kritik Sastra"
+      "title": "Freudian Character Psychoanalysis",
+      "name": "Freudian Character Psychoanalysis",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0218": {
-      "title": "Naskah Drama Teater Kontemporer",
-      "name": "Naskah Drama Teater Kontemporer",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "Indie Stage Play Screenplay",
+      "name": "Indie Stage Play Screenplay",
+      "course": "Creative Prose Writing"
     },
     "TSK-0219": {
-      "title": "Monograf Critical Study of Poskolonial (Standar)",
-      "name": "Monograf Critical Study of Poskolonial (Standar)",
-      "course": "Teori Kritik Sastra"
+      "title": "Postcolonial Literary Theory Monograph",
+      "name": "Postcolonial Literary Theory Monograph",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0220": {
-      "title": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
-      "name": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
-      "course": "Teori Kritik Sastra"
+      "title": "Ancient Island Epic Reconstruction",
+      "name": "Ancient Island Epic Reconstruction",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0221": {
-      "title": "Masterpiece Critical Study of Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
-      "name": "Masterpiece Critical Study of Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
-      "course": "Teori Kritik Sastra"
+      "title": "Senior Thesis: Transcontinental Comparative Literature",
+      "name": "Senior Thesis: Transcontinental Comparative Literature",
+      "course": "Literary Criticism Theory"
     },
     "TSK-0301": {
-      "title": "Moodboard & Brainstorming & Brainstorming Logo",
-      "name": "Moodboard & Brainstorming & Brainstorming Logo",
-      "course": "Desain Identitas Visual"
+      "title": "Logo Moodboard & Concept Dump",
+      "name": "Logo Moodboard & Concept Dump",
+      "course": "Visual Identity Design"
     },
     "TSK-0302": {
-      "title": "Eksplorasi Vector Sketch Exploration",
-      "name": "Eksplorasi Vector Sketch Exploration",
-      "course": "Desain Identitas Visual"
+      "title": "Vector Bezier Curve Exploration",
+      "name": "Vector Bezier Curve Exploration",
+      "course": "Visual Identity Design"
     },
     "TSK-0303": {
-      "title": "Redesain Visual Packaging UMKM",
-      "name": "Redesain Visual Packaging UMKM",
-      "course": "Desain Identitas Visual"
+      "title": "SME Packaging Makeover",
+      "name": "SME Packaging Makeover",
+      "course": "Visual Identity Design"
     },
     "TSK-0304": {
-      "title": "Eksperimen Hand-Lettering Poster",
-      "name": "Eksperimen Hand-Lettering Poster",
-      "course": "Tipografi Aplikatif"
+      "title": "Hand-Drawn Indie Gig Poster",
+      "name": "Hand-Drawn Indie Gig Poster",
+      "course": "Applied Typography"
     },
     "TSK-0305": {
-      "title": "Spesimen Font Khusus Identitas",
-      "name": "Spesimen Font Khusus Identitas",
-      "course": "Tipografi Aplikatif"
+      "title": "Custom Display Font Specimen Sheet",
+      "name": "Custom Display Font Specimen Sheet",
+      "course": "Applied Typography"
     },
     "TSK-0306": {
-      "title": "Eksplorasi Tipografi Kinetik Digital",
-      "name": "Eksplorasi Tipografi Kinetik Digital",
-      "course": "Tipografi Aplikatif"
+      "title": "Kinetic Type Motion Reel",
+      "name": "Kinetic Type Motion Reel",
+      "course": "Applied Typography"
     },
     "TSK-0307": {
-      "title": "Studi Anatomi & Pencahayaan Dasar",
-      "name": "Studi Anatomi & Pencahayaan Dasar",
-      "course": "Ilustrasi Digital"
+      "title": "Form, Shading & Lighting Grinds",
+      "name": "Form, Shading & Lighting Grinds",
+      "course": "Digital Illustration"
     },
     "TSK-0308": {
-      "title": "Karakter Concept Art Sheet",
-      "name": "Karakter Concept Art Sheet",
-      "course": "Ilustrasi Digital"
+      "title": "Character Turnaround Reference Sheet",
+      "name": "Character Turnaround Reference Sheet",
+      "course": "Digital Illustration"
     },
     "TSK-0309": {
-      "title": "Desain Enviroment & Matte Painting",
-      "name": "Desain Enviroment & Matte Painting",
-      "course": "Ilustrasi Digital"
+      "title": "Sci-Fi World Matte Painting",
+      "name": "Sci-Fi World Matte Painting",
+      "course": "Digital Illustration"
     },
     "TSK-0310": {
-      "title": "Teknik Lighting Produk Studio",
-      "name": "Teknik Lighting Produk Studio",
-      "course": "Fotografi Komersial"
+      "title": "Product Photo Studio Light Setup",
+      "name": "Product Photo Studio Light Setup",
+      "course": "Commercial Photography"
     },
     "TSK-0311": {
-      "title": "Lookbook Katalog Fesyen",
-      "name": "Lookbook Katalog Fesyen",
-      "course": "Fotografi Komersial"
+      "title": "Streetwear Fashion Lookbook",
+      "name": "Streetwear Fashion Lookbook",
+      "course": "Commercial Photography"
     },
     "TSK-0312": {
-      "title": "Seri Foto Editorial Cerita Konseptual",
-      "name": "Seri Foto Editorial Cerita Konseptual",
-      "course": "Fotografi Komersial"
+      "title": "Conceptual Storytelling Photo Essay",
+      "name": "Conceptual Storytelling Photo Essay",
+      "course": "Commercial Photography"
     },
     "TSK-0313": {
-      "title": "User Flow & Wireframing Aplikasi",
-      "name": "User Flow & Wireframing Aplikasi",
-      "course": "UI/UX Dasar"
+      "title": "App Wireframing & User Flow",
+      "name": "App Wireframing & User Flow",
+      "course": "Foundations of UI/UX"
     },
     "TSK-0314": {
-      "title": "Prototype Interaktif Hi-Fi Aplikasi",
-      "name": "Prototype Interaktif Hi-Fi Aplikasi",
-      "course": "UI/UX Dasar"
+      "title": "Figma Hi-Fi Interactive Prototype",
+      "name": "Figma Hi-Fi Interactive Prototype",
+      "course": "Foundations of UI/UX"
     },
     "TSK-0315": {
-      "title": "Usability Testing & Audit Heuristik UX",
-      "name": "Usability Testing & Audit Heuristik UX",
-      "course": "UI/UX Dasar"
+      "title": "UX Heuristic Audit & User Roast",
+      "name": "UX Heuristic Audit & User Roast",
+      "course": "Foundations of UI/UX"
     },
     "TSK-0316": {
-      "title": "Essay on Komparasi Surealisme & Pop Art",
-      "name": "Essay on Komparasi Surealisme & Pop Art",
-      "course": "Sejarah Seni Rupa Modern"
+      "title": "Surrealism vs Pop Art Showdown",
+      "name": "Surrealism vs Pop Art Showdown",
+      "course": "Modern Art History"
     },
     "TSK-0317": {
-      "title": "Kurasi Mini Pameran Virtual Seni Rupa",
-      "name": "Kurasi Mini Pameran Virtual Seni Rupa",
-      "course": "Sejarah Seni Rupa Modern"
+      "title": "VR Art Gallery Metaverse Showcase",
+      "name": "VR Art Gallery Metaverse Showcase",
+      "course": "Modern Art History"
     },
     "TSK-0318": {
-      "title": "Video Bumper Motion Graphic Logo",
-      "name": "Video Bumper Motion Graphic Logo",
-      "course": "Desain Identitas Visual"
+      "title": "Logo Motion Bumper Stinger",
+      "name": "Logo Motion Bumper Stinger",
+      "course": "Visual Identity Design"
     },
     "TSK-0319": {
-      "title": "Brand Guideline Manual Lengkap (Standar)",
-      "name": "Brand Guideline Manual Lengkap (Standar)",
-      "course": "Desain Identitas Visual"
+      "title": "Airtight 80-Page Brand Guidelines",
+      "name": "Airtight 80-Page Brand Guidelines",
+      "course": "Visual Identity Design"
     },
     "TSK-0320": {
-      "title": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
-      "name": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
-      "course": "Desain Identitas Visual"
+      "title": "Omni-Channel Mega Corporate Rebrand",
+      "name": "Omni-Channel Mega Corporate Rebrand",
+      "course": "Visual Identity Design"
     },
     "TSK-0321": {
-      "title": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
-      "name": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
-      "course": "Desain Identitas Visual"
+      "title": "Senior Thesis: Smart City Wayfinding & Interactive Design System",
+      "name": "Senior Thesis: Smart City Wayfinding & Interactive Design System",
+      "course": "Visual Identity Design"
     },
     "TSK-0401": {
-      "title": "Ratio Calculation: Likuiditas",
-      "name": "Ratio Calculation: Likuiditas",
-      "course": "Analisis Laporan Keuangan"
+      "title": "Quick & Current Ratio Math",
+      "name": "Quick & Current Ratio Math",
+      "course": "Financial Statement Analysis"
     },
     "TSK-0402": {
-      "title": "Performance Audit: Saham Bluechip 5 Tahun",
-      "name": "Performance Audit: Saham Bluechip 5 Tahun",
-      "course": "Analisis Laporan Keuangan"
+      "title": "5-Year Bluechip Stock Teardown",
+      "name": "5-Year Bluechip Stock Teardown",
+      "course": "Financial Statement Analysis"
     },
     "TSK-0403": {
-      "title": "Stress-Testing Rasio Solvabilitas Korporasi",
-      "name": "Stress-Testing Rasio Solvabilitas Korporasi",
-      "course": "Analisis Laporan Keuangan"
+      "title": "Bankruptcy Solvency Stress-Test",
+      "name": "Bankruptcy Solvency Stress-Test",
+      "course": "Financial Statement Analysis"
     },
     "TSK-0404": {
-      "title": "Audit Campaign Medsos Brand F&B",
-      "name": "Audit Campaign Medsos Brand F&B",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "Food Brand Social Campaign Audit",
+      "name": "Food Brand Social Campaign Audit",
+      "course": "Advanced Marketing Management"
     },
     "TSK-0405": {
-      "title": "Penyusunan GTM (Go-To-Market) Strategy",
-      "name": "Penyusunan GTM (Go-To-Market) Strategy",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "Startup GTM Playbook",
+      "name": "Startup GTM Playbook",
+      "course": "Advanced Marketing Management"
     },
     "TSK-0406": {
-      "title": "Analisis CAC & LTV Akuisisi Pelanggan",
-      "name": "Analisis CAC & LTV Akuisisi Pelanggan",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "CAC vs LTV Unit Economics Model",
+      "name": "CAC vs LTV Unit Economics Model",
+      "course": "Advanced Marketing Management"
     },
     "TSK-0407": {
-      "title": "Riset Pasar & Validasi Masalah",
-      "name": "Riset Pasar & Validasi Masalah",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "Customer Pain-Point Market Validation",
+      "name": "Customer Pain-Point Market Validation",
+      "course": "Business Feasibility Study"
     },
     "TSK-0408": {
-      "title": "Proyeksi Cash Flow & Sensitivity Analysis",
-      "name": "Proyeksi Cash Flow & Sensitivity Analysis",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "Discounted Cash Flow Excel Model",
+      "name": "Discounted Cash Flow Excel Model",
+      "course": "Business Feasibility Study"
     },
     "TSK-0409": {
-      "title": "Simulasi Portofolio Trading Harian",
-      "name": "Simulasi Portofolio Trading Harian",
-      "course": "Pasar Modal & Investasi"
+      "title": "Day Trading Terminal Simulation",
+      "name": "Day Trading Terminal Simulation",
+      "course": "Capital Markets & Investment"
     },
     "TSK-0410": {
-      "title": "Valuasi Saham Sektor Perbankan",
-      "name": "Valuasi Saham Sektor Perbankan",
-      "course": "Pasar Modal & Investasi"
+      "title": "Bank Stock DCF Valuation Model",
+      "name": "Bank Stock DCF Valuation Model",
+      "course": "Capital Markets & Investment"
     },
     "TSK-0411": {
-      "title": "Strategi Lindung Nilai Derivatif Opsi",
-      "name": "Strategi Lindung Nilai Derivatif Opsi",
-      "course": "Pasar Modal & Investasi"
+      "title": "Options Volatility Hedging Strategy",
+      "name": "Options Volatility Hedging Strategy",
+      "course": "Capital Markets & Investment"
     },
     "TSK-0412": {
-      "title": "Rekonsiliasi Fiskal & SPT Badan",
-      "name": "Rekonsiliasi Fiskal & SPT Badan",
-      "course": "Perpajakan Perusahaan"
+      "title": "Corporate Income Tax Reconciliation",
+      "name": "Corporate Income Tax Reconciliation",
+      "course": "Corporate Taxation"
     },
     "TSK-0413": {
-      "title": "Perhitungan PPh 21/23 & Tax Planning",
-      "name": "Perhitungan PPh 21/23 & Tax Planning",
-      "course": "Perpajakan Perusahaan"
+      "title": "Tax Loophole Planning & Payroll",
+      "name": "Tax Loophole Planning & Payroll",
+      "course": "Corporate Taxation"
     },
     "TSK-0414": {
-      "title": "Studi Elastisitas Permintaan",
-      "name": "Studi Elastisitas Permintaan",
-      "course": "Ekonomi Manajerial"
+      "title": "Demand Curve Elasticity Modeling",
+      "name": "Demand Curve Elasticity Modeling",
+      "course": "Managerial Economics"
     },
     "TSK-0415": {
-      "title": "Model Penetapan Harga Oligopoli Pasar",
-      "name": "Model Penetapan Harga Oligopoli Pasar",
-      "course": "Ekonomi Manajerial"
+      "title": "Nash Equilibrium Pricing War Model",
+      "name": "Nash Equilibrium Pricing War Model",
+      "course": "Managerial Economics"
     },
     "TSK-0416": {
-      "title": "Simulasi Resolusi Konflik Serikat Buruh",
-      "name": "Simulasi Resolusi Konflik Serikat Buruh",
-      "course": "Kepemimpinan & Negosiasi Bisnis"
+      "title": "Labor Strike Wage Negotiation Drill",
+      "name": "Labor Strike Wage Negotiation Drill",
+      "course": "Business Leadership & Negotiation"
     },
     "TSK-0417": {
-      "title": "Analisis Gaya Kepemimpinan C-Level",
-      "name": "Analisis Gaya Kepemimpinan C-Level",
-      "course": "Kepemimpinan & Negosiasi Bisnis"
+      "title": "Tech CEO Leadership Audit",
+      "name": "Tech CEO Leadership Audit",
+      "course": "Business Leadership & Negotiation"
     },
     "TSK-0418": {
-      "title": "Pitch Deck Investor & Critical Study of Risiko ESG",
-      "name": "Pitch Deck Investor & Critical Study of Risiko ESG",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "VC Investor Pitch & ESG Due Diligence",
+      "name": "VC Investor Pitch & ESG Due Diligence",
+      "course": "Business Feasibility Study"
     },
     "TSK-0419": {
-      "title": "Comprehensive Pitch & Business Plan (Standar)",
-      "name": "Comprehensive Pitch & Business Plan (Standar)",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "Venture Capital Ready Business Plan",
+      "name": "Venture Capital Ready Business Plan",
+      "course": "Business Feasibility Study"
     },
     "TSK-0420": {
-      "title": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
-      "name": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "Unicorn Tech M&A Buyout Model",
+      "name": "Unicorn Tech M&A Buyout Model",
+      "course": "Business Feasibility Study"
     },
     "TSK-0421": {
-      "title": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
-      "name": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "Senior Thesis: Conglomerate IPO & Global Market Prospectus",
+      "name": "Senior Thesis: Conglomerate IPO & Global Market Prospectus",
+      "course": "Business Feasibility Study"
     },
     "TSK-0501": {
-      "title": "Penyusunan Modul Ajar Kurikulum",
-      "name": "Penyusunan Modul Ajar Kurikulum",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "Curriculum Lesson Module Blueprint",
+      "name": "Curriculum Lesson Module Blueprint",
+      "course": "Lesson Planning & Curriculum"
     },
     "TSK-0502": {
-      "title": "Integrasi Media Interaktif Lesson Plan",
-      "name": "Integrasi Media Interaktif Lesson Plan",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "Interactive Multimedia Lesson Plan",
+      "name": "Interactive Multimedia Lesson Plan",
+      "course": "Lesson Planning & Curriculum"
     },
     "TSK-0503": {
-      "title": "Pemetaan Capaian Pembelajaran Diferensiasi",
-      "name": "Pemetaan Capaian Pembelajaran Diferensiasi",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "Differentiated Classroom Learning Map",
+      "name": "Differentiated Classroom Learning Map",
+      "course": "Lesson Planning & Curriculum"
     },
     "TSK-0504": {
-      "title": "Rancangan Skenario Praktik Mengajar",
-      "name": "Rancangan Skenario Praktik Mengajar",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "Classroom Roleplay Scenario Script",
+      "name": "Classroom Roleplay Scenario Script",
+      "course": "Microteaching Practicum"
     },
     "TSK-0505": {
-      "title": "Praktik Rekaman Mengajar Terbimbing",
-      "name": "Praktik Rekaman Mengajar Terbimbing",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "Live Microteaching Classroom Practicum",
+      "name": "Live Microteaching Classroom Practicum",
+      "course": "Microteaching Practicum"
     },
     "TSK-0506": {
-      "title": "Peer Assessment & Simulasi Manajemen Kelas",
-      "name": "Peer Assessment & Simulasi Manajemen Kelas",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "Classroom Chaos Management Drill",
+      "name": "Classroom Chaos Management Drill",
+      "course": "Microteaching Practicum"
     },
     "TSK-0507": {
-      "title": "Pembuatan Bank Soal HOTS",
-      "name": "Pembuatan Bank Soal HOTS",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "Big-Brain HOTS Exam Question Bank",
+      "name": "Big-Brain HOTS Exam Question Bank",
+      "course": "Language Learning Assessment"
     },
     "TSK-0508": {
-      "title": "Uji Validitas & Reliabilitas Butir Soal",
-      "name": "Uji Validitas & Reliabilitas Butir Soal",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "Exam Item Difficulty & Reliability Math",
+      "name": "Exam Item Difficulty & Reliability Math",
+      "course": "Language Learning Assessment"
     },
     "TSK-0509": {
-      "title": "Desain Rubrik Asesmen Diagnostik Siswa",
-      "name": "Desain Rubrik Asesmen Diagnostik Siswa",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "Student Diagnostic Grading Rubric",
+      "name": "Student Diagnostic Grading Rubric",
+      "course": "Language Learning Assessment"
     },
     "TSK-0510": {
-      "title": "Studi Kasus Kesulitan Belajar Anak",
-      "name": "Studi Kasus Kesulitan Belajar Anak",
-      "course": "Psikologi Perkembangan Peserta Didik"
+      "title": "ADHD & Dyslexia Student Case Study",
+      "name": "ADHD & Dyslexia Student Case Study",
+      "course": "Developmental Educational Psychology"
     },
     "TSK-0511": {
-      "title": "Program Intervensi Bimbingan Inklusif",
-      "name": "Program Intervensi Bimbingan Inklusif",
-      "course": "Psikologi Perkembangan Peserta Didik"
+      "title": "Inclusive Education Support Plan",
+      "name": "Inclusive Education Support Plan",
+      "course": "Developmental Educational Psychology"
     },
     "TSK-0512": {
-      "title": "Storyboard Gamifikasi Kuis",
-      "name": "Storyboard Gamifikasi Kuis",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "Kahoot-Style Gamified Quiz Storyboard",
+      "name": "Kahoot-Style Gamified Quiz Storyboard",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0513": {
-      "title": "Modul Pembelajaran Audio-Visual Interaktif",
-      "name": "Modul Pembelajaran Audio-Visual Interaktif",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "Interactive Video Study Module",
+      "name": "Interactive Video Study Module",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0514": {
-      "title": "Aplikasi Gamifikasi Pembelajaran Kosakata",
-      "name": "Aplikasi Gamifikasi Pembelajaran Kosakata",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "Duolingo-Style Vocab Game Prototype",
+      "name": "Duolingo-Style Vocab Game Prototype",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0515": {
-      "title": "Analisis Ketimpangan Akses Belajar 3T",
-      "name": "Analisis Ketimpangan Akses Belajar 3T",
-      "course": "Sosiologi Pendidikan"
+      "title": "Rural Education Digital Divide Study",
+      "name": "Rural Education Digital Divide Study",
+      "course": "Sociology of Education"
     },
     "TSK-0516": {
-      "title": "Essay on Kebijakan Zonasi & Pemerataan Sekolah",
-      "name": "Essay on Kebijakan Zonasi & Pemerataan Sekolah",
-      "course": "Sosiologi Pendidikan"
+      "title": "Public School Zoning Debate Essay",
+      "name": "Public School Zoning Debate Essay",
+      "course": "Sociology of Education"
     },
     "TSK-0517": {
-      "title": "Survei Partisipasi Orang Tua Komunitas Marjinal",
-      "name": "Survei Partisipasi Orang Tua Komunitas Marjinal",
-      "course": "Sosiologi Pendidikan"
+      "title": "Low-Income Community Parent Polling",
+      "name": "Low-Income Community Parent Polling",
+      "course": "Sociology of Education"
     },
     "TSK-0518": {
-      "title": "Workshop Model Project-Based Learning (PjBL)",
-      "name": "Workshop Model Project-Based Learning (PjBL)",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "Hands-On PjBL Classroom Workshop",
+      "name": "Hands-On PjBL Classroom Workshop",
+      "course": "Lesson Planning & Curriculum"
     },
     "TSK-0519": {
-      "title": "Platform E-Learning Modul Interaktif (Standar)",
-      "name": "Platform E-Learning Modul Interaktif (Standar)",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "Full-Stack E-Learning Platform Course",
+      "name": "Full-Stack E-Learning Platform Course",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0520": {
-      "title": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
-      "name": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "AI-Powered Rural Adaptive Learning Engine",
+      "name": "AI-Powered Rural Adaptive Learning Engine",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0521": {
-      "title": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
-      "name": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "Senior Thesis: Nationwide Immersive VR Language Pedagogy",
+      "name": "Senior Thesis: Nationwide Immersive VR Language Pedagogy",
+      "course": "Digital Instructional Materials"
     },
     "TSK-0601": {
-      "title": "Algorithm Implementation: Graf Dijkstra",
-      "name": "Algorithm Implementation: Graf Dijkstra",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "Dijkstra Shortest Path in C++",
+      "name": "Dijkstra Shortest Path in C++",
+      "course": "Advanced Algorithms & Data Structures"
     },
     "TSK-0602": {
-      "title": "Performance Benchmark: Kompleksitas Waktu & Memori",
-      "name": "Performance Benchmark: Kompleksitas Waktu & Memori",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "Big-O Latency & Memory Profiling",
+      "name": "Big-O Latency & Memory Profiling",
+      "course": "Advanced Algorithms & Data Structures"
     },
     "TSK-0603": {
-      "title": "Optimasi Algoritma Kompresi Huffman Tree",
-      "name": "Optimasi Algoritma Kompresi Huffman Tree",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "Huffman Tree Bit-Level Compression",
+      "name": "Huffman Tree Bit-Level Compression",
+      "course": "Advanced Algorithms & Data Structures"
     },
     "TSK-0604": {
-      "title": "Refactoring Desain Pola MVC",
-      "name": "Refactoring Desain Pola MVC",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "MVC Clean Code Spaghetti Refactoring",
+      "name": "MVC Clean Code Spaghetti Refactoring",
+      "course": "Object-Oriented Programming (OOP)"
     },
     "TSK-0605": {
-      "title": "Aplikasi Desktop Manajemen Gudang",
-      "name": "Aplikasi Desktop Manajemen Gudang",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "CRUD Desktop App with SQLite",
+      "name": "CRUD Desktop App with SQLite",
+      "course": "Object-Oriented Programming (OOP)"
     },
     "TSK-0606": {
-      "title": "Unit Testing & Arsitektur Microservices Mock",
-      "name": "Unit Testing & Arsitektur Microservices Mock",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "Mocked Microservices & Jest Unit Tests",
+      "name": "Mocked Microservices & Jest Unit Tests",
+      "course": "Object-Oriented Programming (OOP)"
     },
     "TSK-0607": {
-      "title": "Aproksimasi Akar Persamaan Non-Linier",
-      "name": "Aproksimasi Akar Persamaan Non-Linier",
-      "course": "Metode Numerik & Optimasi"
+      "title": "Newton-Raphson Numerical Root Finder",
+      "name": "Newton-Raphson Numerical Root Finder",
+      "course": "Numerical Methods & Optimization"
     },
     "TSK-0608": {
-      "title": "Solusi Komputasi Matriks Multivariat",
-      "name": "Solusi Komputasi Matriks Multivariat",
-      "course": "Metode Numerik & Optimasi"
+      "title": "Fast Linear Algebra Matrix Solver",
+      "name": "Fast Linear Algebra Matrix Solver",
+      "course": "Numerical Methods & Optimization"
     },
     "TSK-0609": {
-      "title": "Simulasi Persamaan Diferensial Runge-Kutta",
-      "name": "Simulasi Persamaan Diferensial Runge-Kutta",
-      "course": "Metode Numerik & Optimasi"
+      "title": "RK4 Physics Differential Simulator",
+      "name": "RK4 Physics Differential Simulator",
+      "course": "Numerical Methods & Optimization"
     },
     "TSK-0610": {
-      "title": "Normalisasi ERD & Skema Sharding",
-      "name": "Normalisasi ERD & Skema Sharding",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "3NF Database Normalization & Sharding",
+      "name": "3NF Database Normalization & Sharding",
+      "course": "Distributed Database Systems"
     },
     "TSK-0611": {
-      "title": "Replika Cluster Database & Query Profiling",
-      "name": "Replika Cluster Database & Query Profiling",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Postgres Cluster Replication & Query Optimization",
+      "name": "Postgres Cluster Replication & Query Optimization",
+      "course": "Distributed Database Systems"
     },
     "TSK-0612": {
-      "title": "Implementasi Protokol Konsensus Raft",
-      "name": "Implementasi Protokol Konsensus Raft",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Raft Distributed Consensus in Go",
+      "name": "Raft Distributed Consensus in Go",
+      "course": "Distributed Database Systems"
     },
     "TSK-0613": {
-      "title": "Implementasi Feedforward Neural Network",
-      "name": "Implementasi Feedforward Neural Network",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "Numpy Neural Net from Scratch",
+      "name": "Numpy Neural Net from Scratch",
+      "course": "Computational Intelligence Foundations"
     },
     "TSK-0614": {
-      "title": "Klasifikasi Dataset Menggunakan Algoritma SVM",
-      "name": "Klasifikasi Dataset Menggunakan Algoritma SVM",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "Support Vector Machine High-D Classifier",
+      "name": "Support Vector Machine High-D Classifier",
+      "course": "Computational Intelligence Foundations"
     },
     "TSK-0615": {
-      "title": "Model Convolutional Neural Network (CNN) Citra",
-      "name": "Model Convolutional Neural Network (CNN) Citra",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "PyTorch CNN Computer Vision Model",
+      "name": "PyTorch CNN Computer Vision Model",
+      "course": "Computational Intelligence Foundations"
     },
     "TSK-0616": {
-      "title": "Pemodelan Markov Chain & Regresi Monte Carlo",
-      "name": "Pemodelan Markov Chain & Regresi Monte Carlo",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "MCMC Monte Carlo Probabilistic Simulation",
+      "name": "MCMC Monte Carlo Probabilistic Simulation",
+      "course": "Advanced Probability & Statistics"
     },
     "TSK-0617": {
-      "title": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
-      "name": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "Multivariate Statistics ANOVA & Chi-Square",
+      "name": "Multivariate Statistics ANOVA & Chi-Square",
+      "course": "Advanced Probability & Statistics"
     },
     "TSK-0618": {
-      "title": "Estimasi Parameter Bayesian Inference",
-      "name": "Estimasi Parameter Bayesian Inference",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "Bayesian MCMC Parameter Estimation",
+      "name": "Bayesian MCMC Parameter Estimation",
+      "course": "Advanced Probability & Statistics"
     },
     "TSK-0619": {
-      "title": "Sistem Basis Data Terintegrasi Realtime (Standar)",
-      "name": "Sistem Basis Data Terintegrasi Realtime (Standar)",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Production Real-Time Web Service Stack",
+      "name": "Production Real-Time Web Service Stack",
+      "course": "Distributed Database Systems"
     },
     "TSK-0620": {
-      "title": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
-      "name": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Zero-Downtime Distributed Cluster Architecture",
+      "name": "Zero-Downtime Distributed Cluster Architecture",
+      "course": "Distributed Database Systems"
     },
     "TSK-0621": {
-      "title": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
-      "name": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Senior Thesis: Enterprise Distributed Realtime Streaming Engine",
+      "name": "Senior Thesis: Enterprise Distributed Realtime Streaming Engine",
+      "course": "Distributed Database Systems"
     },
     "TSK-0701": {
-      "title": "Refleksi Wawancara Konseling Suportif",
-      "name": "Refleksi Wawancara Konseling Suportif",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Active Listening Therapy Reflection Notes",
+      "name": "Active Listening Therapy Reflection Notes",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0702": {
-      "title": "Analisis Kasus Gangguan Kecemasan Umum",
-      "name": "Analisis Kasus Gangguan Kecemasan Umum",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Severe Anxiety Disorder Case Analysis",
+      "name": "Severe Anxiety Disorder Case Analysis",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0703": {
-      "title": "Panduan Pertolongan Pertama Psikologis",
-      "name": "Panduan Pertolongan Pertama Psikologis",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Emergency Psych First Aid Field Guide",
+      "name": "Emergency Psych First Aid Field Guide",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0704": {
-      "title": "Penyusunan Aitem Skala Regulasi Emosi",
-      "name": "Penyusunan Aitem Skala Regulasi Emosi",
-      "course": "Psikometri & Alat Ukur"
+      "title": "Self-Regulation Survey Item Construction",
+      "name": "Self-Regulation Survey Item Construction",
+      "course": "Psychometrics & Measurement Tools"
     },
     "TSK-0705": {
-      "title": "Uji Validitas & Reliabilitas Alpha",
-      "name": "Uji Validitas & Reliabilitas Alpha",
-      "course": "Psikometri & Alat Ukur"
+      "title": "Cronbach's Alpha Scale Reliability Run",
+      "name": "Cronbach's Alpha Scale Reliability Run",
+      "course": "Psychometrics & Measurement Tools"
     },
     "TSK-0706": {
-      "title": "Analisis Diskriminasi Aitem Karakteristik",
-      "name": "Analisis Diskriminasi Aitem Karakteristik",
-      "course": "Psikometri & Alat Ukur"
+      "title": "Psych Item Discrimination Curve Math",
+      "name": "Psych Item Discrimination Curve Math",
+      "course": "Psychometrics & Measurement Tools"
     },
     "TSK-0707": {
-      "title": "Eksperimen Persepsi Visual Stroop Effect",
-      "name": "Eksperimen Persepsi Visual Stroop Effect",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "Stroop Effect Reaction Time Experiment",
+      "name": "Stroop Effect Reaction Time Experiment",
+      "course": "Cognitive Psychology & Neuroscience"
     },
     "TSK-0708": {
-      "title": "Makalah Arsitektur Memori Kerja",
-      "name": "Makalah Arsitektur Memori Kerja",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "Baddeley Working Memory Model Teardown",
+      "name": "Baddeley Working Memory Model Teardown",
+      "course": "Cognitive Psychology & Neuroscience"
     },
     "TSK-0709": {
-      "title": "Journal Review: Neuroplastisitas Otak",
-      "name": "Journal Review: Neuroplastisitas Otak",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "Neuroplasticity Brain Science Review",
+      "name": "Neuroplasticity Brain Science Review",
+      "course": "Cognitive Psychology & Neuroscience"
     },
     "TSK-0710": {
-      "title": "Lembar Pemantauan Pikiran Negatif",
-      "name": "Lembar Pemantauan Pikiran Negatif",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "Cognitive Distortion Journal Log",
+      "name": "Cognitive Distortion Journal Log",
+      "course": "Behavior Modification & CBT"
     },
     "TSK-0711": {
-      "title": "Modul Intervensi Desensitisasi Sistematis",
-      "name": "Modul Intervensi Desensitisasi Sistematis",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "Phobia Desensitization Therapy Manual",
+      "name": "Phobia Desensitization Therapy Manual",
+      "course": "Behavior Modification & CBT"
     },
     "TSK-0712": {
-      "title": "Laporan Pembiasaan Operan Belajar",
-      "name": "Laporan Pembiasaan Operan Belajar",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "Skinner Box Operant Habit Conditioning Report",
+      "name": "Skinner Box Operant Habit Conditioning Report",
+      "course": "Behavior Modification & CBT"
     },
     "TSK-0713": {
-      "title": "Eksperimen Lapangan Konformitas",
-      "name": "Eksperimen Lapangan Konformitas",
-      "course": "Psikologi Sosial Eksperimen"
+      "title": "Asch Social Conformity Campus Prank-Experiment",
+      "name": "Asch Social Conformity Campus Prank-Experiment",
+      "course": "Experimental Social Psychology"
     },
     "TSK-0714": {
-      "title": "Laporan Bystander Effect di Kampus",
-      "name": "Laporan Bystander Effect di Kampus",
-      "course": "Psikologi Sosial Eksperimen"
+      "title": "Campus Bystander Apathy Field Study",
+      "name": "Campus Bystander Apathy Field Study",
+      "course": "Experimental Social Psychology"
     },
     "TSK-0715": {
-      "title": "Dilema Etika Kerahasiaan Klien",
-      "name": "Dilema Etika Kerahasiaan Klien",
-      "course": "Kode Etik Psikologi"
+      "title": "Psych Patient Confidentiality Dilemma Brief",
+      "name": "Psych Patient Confidentiality Dilemma Brief",
+      "course": "Psychological Ethics Code"
     },
     "TSK-0716": {
-      "title": "Komparasi Informed Consent Riset Digital",
-      "name": "Komparasi Informed Consent Riset Digital",
-      "course": "Kode Etik Psikologi"
+      "title": "Online Experiment Informed Consent Legal Review",
+      "name": "Online Experiment Informed Consent Legal Review",
+      "course": "Psychological Ethics Code"
     },
     "TSK-0717": {
-      "title": "Komparasi Humanistik vs Eksistensial",
-      "name": "Komparasi Humanistik vs Eksistensial",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Rogers vs Frankl Existential Therapy Faceoff",
+      "name": "Rogers vs Frankl Existential Therapy Faceoff",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0718": {
-      "title": "Standarisasi Norma Tes Bakat Minat",
-      "name": "Standarisasi Norma Tes Bakat Minat",
-      "course": "Psikometri & Alat Ukur"
+      "title": "Personality & Career Aptitude Test Norming",
+      "name": "Personality & Career Aptitude Test Norming",
+      "course": "Psychometrics & Measurement Tools"
     },
     "TSK-0719": {
-      "title": "Laporan Asesmen Kasus Nyata (Standar)",
-      "name": "Laporan Asesmen Kasus Nyata (Standar)",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Complete Diagnostic Clinical Psychological Profile",
+      "name": "Complete Diagnostic Clinical Psychological Profile",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0720": {
-      "title": "Alat Ukur Skala Regulasi Akademik",
-      "name": "Alat Ukur Skala Regulasi Akademik",
-      "course": "Psikometri & Alat Ukur"
+      "title": "Procrastination Psych Scale Validation",
+      "name": "Procrastination Psych Scale Validation",
+      "course": "Psychometrics & Measurement Tools"
     },
     "TSK-0721": {
-      "title": "Thesis: CBT Penurunan Burnout",
-      "name": "Thesis: CBT Penurunan Burnout",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "Senior Thesis: Cognitive Behavioral Therapy to Cure Student Burnout",
+      "name": "Senior Thesis: Cognitive Behavioral Therapy to Cure Student Burnout",
+      "course": "Clinical Psychology & Basic Counseling"
     },
     "TSK-0801": {
-      "title": "Hapalan Nervus Kranialis & Kadav",
-      "name": "Hapalan Nervus Kranialis & Kadav",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "12 Cranial Nerves Cadaver Speed-Drill",
+      "name": "12 Cranial Nerves Cadaver Speed-Drill",
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0802": {
-      "title": "Laporan Diseksi Sistem Jantung",
-      "name": "Laporan Diseksi Sistem Jantung",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "Open Heart Dissection Anatomy Lab Report",
+      "name": "Open Heart Dissection Anatomy Lab Report",
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0803": {
-      "title": "Jalur Neuromuskular Ekstremitas",
-      "name": "Jalur Neuromuskular Ekstremitas",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "Arm & Leg Neuromuscular Plexus Mapping",
+      "name": "Arm & Leg Neuromuscular Plexus Mapping",
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0804": {
-      "title": "Identifikasi Sediaan Darah Tepi",
-      "name": "Identifikasi Sediaan Darah Tepi",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "Blood Smear Microscope Cell Counting",
+      "name": "Blood Smear Microscope Cell Counting",
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0805": {
-      "title": "Kimia Darah & Elektrolit Pasien Syok",
-      "name": "Kimia Darah & Elektrolit Pasien Syok",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "ICU Septic Shock Blood Gas & Electrolyte Panel",
+      "name": "ICU Septic Shock Blood Gas & Electrolyte Panel",
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0806": {
-      "title": "Siklus Hidup Vektor Plasmodium",
-      "name": "Siklus Hidup Vektor Plasmodium",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "Malaria Parasite Life Cycle Diagram",
+      "name": "Malaria Parasite Life Cycle Diagram",
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0807": {
-      "title": "Kalkulasi Dosis Terapi Pediatrik",
-      "name": "Kalkulasi Dosis Terapi Pediatrik",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "Pediatric Drug Dosage Safety Calculations",
+      "name": "Pediatric Drug Dosage Safety Calculations",
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0808": {
-      "title": "Mekanisme Kerja Antibiotik Beta-Laktam",
-      "name": "Mekanisme Kerja Antibiotik Beta-Laktam",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "Penicillin & Beta-Lactam Attack Mechanism",
+      "name": "Penicillin & Beta-Lactam Attack Mechanism",
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0809": {
-      "title": "Studi Interaksi Obat Antihipertensi",
-      "name": "Studi Interaksi Obat Antihipertensi",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "Blood Pressure Meds Dangerous Cross-Reactions",
+      "name": "Blood Pressure Meds Dangerous Cross-Reactions",
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0810": {
-      "title": "Pemasangan Kateter & Jalur Infus",
-      "name": "Pemasangan Kateter & Jalur Infus",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "IV Needle Cannula Insertion Drill",
+      "name": "IV Needle Cannula Insertion Drill",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0811": {
-      "title": "Jahit Luka Interrupted Suture",
-      "name": "Jahit Luka Interrupted Suture",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Wound Stitching & Knot Tying Drill",
+      "name": "Wound Stitching & Knot Tying Drill",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0812": {
-      "title": "Portofolio Resusitasi Jantung Paru",
-      "name": "Portofolio Resusitasi Jantung Paru",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Code Blue CPR & Defibrillator Portfolio",
+      "name": "Code Blue CPR & Defibrillator Portfolio",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0813": {
-      "title": "Dilema Etik Do Not Resuscitate",
-      "name": "Dilema Etik Do Not Resuscitate",
-      "course": "Bioetika Humaniora Kedokteran"
+      "title": "Terminal Patient DNR Bioethics Dilemma",
+      "name": "Terminal Patient DNR Bioethics Dilemma",
+      "course": "Medical Bioethics & Humanities"
     },
     "TSK-0814": {
-      "title": "Empati Dokter-Pasien di Ruang Darurat",
-      "name": "Empati Dokter-Pasien di Ruang Darurat",
-      "course": "Bioetika Humaniora Kedokteran"
+      "title": "Emergency Room De-escalation & Empathy Notes",
+      "name": "Emergency Room De-escalation & Empathy Notes",
+      "course": "Medical Bioethics & Humanities"
     },
     "TSK-0815": {
-      "title": "Penyelidikan KLB Demam Berdarah",
-      "name": "Penyelidikan KLB Demam Berdarah",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "Dengue Outbreak Contact Tracing Field Report",
+      "name": "Dengue Outbreak Contact Tracing Field Report",
+      "course": "Public Health & Epidemiology"
     },
     "TSK-0816": {
-      "title": "Skrining Sindrom Metabolik Puskesmas",
-      "name": "Skrining Sindrom Metabolik Puskesmas",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "Diabetes & Hypertension Free Clinic Screening",
+      "name": "Diabetes & Hypertension Free Clinic Screening",
+      "course": "Public Health & Epidemiology"
     },
     "TSK-0817": {
-      "title": "Kasus Polineuropati Degeneratif",
-      "name": "Kasus Polineuropati Degeneratif",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "ALS & Degenerative Nerve Disease Case Workup",
+      "name": "ALS & Degenerative Nerve Disease Case Workup",
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0818": {
-      "title": "Panduan Terapi Onkologi Molekuler",
-      "name": "Panduan Terapi Onkologi Molekuler",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "Targeted Chemo & Immunotherapy Playbook",
+      "name": "Targeted Chemo & Immunotherapy Playbook",
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0819": {
-      "title": "Audit Rekam Medis Infeksi Nosokomial ICU",
-      "name": "Audit Rekam Medis Infeksi Nosokomial ICU",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "ICU Superbug Cross-Infection Audit",
+      "name": "ICU Superbug Cross-Infection Audit",
+      "course": "Public Health & Epidemiology"
     },
     "TSK-0820": {
-      "title": "Protokol Penanganan Syok Anafilaksis",
-      "name": "Protokol Penanganan Syok Anafilaksis",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Emergency Epinephrine Anaphylaxis Protocol",
+      "name": "Emergency Epinephrine Anaphylaxis Protocol",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0821": {
-      "title": "Manajemen Trauma Tumpul Abdomen",
-      "name": "Manajemen Trauma Tumpul Abdomen",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Emergency Liver & Spleen Rupture Trauma Workup",
+      "name": "Emergency Liver & Spleen Rupture Trauma Workup",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0822": {
-      "title": "Portofolio Stase Bedah & Rawat Inap",
-      "name": "Portofolio Stase Bedah & Rawat Inap",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Surgical Wards Inpatient Clerkship Log",
+      "name": "Surgical Wards Inpatient Clerkship Log",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0823": {
-      "title": "Audit Penyakit Tropis & Resistensi Multidrug",
-      "name": "Audit Penyakit Tropis & Resistensi Multidrug",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "Superbug Tropical Disease Antibiotic Audit",
+      "name": "Superbug Tropical Disease Antibiotic Audit",
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0824": {
-      "title": "Ujian Keterampilan Klinis (OSCE Nasional)",
-      "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "Medical Licensing OSCE Clinical Board Exam",
+      "name": "Medical Licensing OSCE Clinical Board Exam",
+      "course": "Clinical Skills & Minor Surgery"
     },
     "TSK-0901": {
-      "title": "Resume BAP Saksi Pidana",
-      "name": "Resume BAP Saksi Pidana",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "Witness Statement Teardown",
+      "name": "Witness Statement Teardown",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-0902": {
-      "title": "Surat Dakwaan Alternatif Pidana",
-      "name": "Surat Dakwaan Alternatif Pidana",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "Alternative Indictment Trap Drafting",
+      "name": "Alternative Indictment Trap Drafting",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-0903": {
-      "title": "Eksepsi Kewenangan Mengadili",
-      "name": "Eksepsi Kewenangan Mengadili",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "Court Jurisdiction Throwout Objection",
+      "name": "Court Jurisdiction Throwout Objection",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-0904": {
-      "title": "Klausul Baku Kontrak Digital",
-      "name": "Klausul Baku Kontrak Digital",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "Digital TOS Fine Print Clauses",
+      "name": "Digital TOS Fine Print Clauses",
+      "course": "Law of Obligations & Business Contracts"
     },
     "TSK-0905": {
-      "title": "Audit Wanprestasi Pengadaan",
-      "name": "Audit Wanprestasi Pengadaan",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "Vendor Contract Default Audit",
+      "name": "Vendor Contract Default Audit",
+      "course": "Law of Obligations & Business Contracts"
     },
     "TSK-0906": {
-      "title": "Perjanjian Kerahasiaan (NDA)",
-      "name": "Perjanjian Kerahasiaan (NDA)",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "Airtight NDA Contract Drafting",
+      "name": "Airtight NDA Contract Drafting",
+      "course": "Law of Obligations & Business Contracts"
     },
     "TSK-0907": {
-      "title": "Anotasi Putusan MK Uji Materi",
-      "name": "Anotasi Putusan MK Uji Materi",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "Constitutional Court Precedent Annotation",
+      "name": "Constitutional Court Precedent Annotation",
+      "course": "Constitutional & State Administrative Law"
     },
     "TSK-0908": {
-      "title": "Makalah Sengketa Lembaga Negara",
-      "name": "Makalah Sengketa Lembaga Negara",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "Government Branch Powers Turf War Paper",
+      "name": "Government Branch Powers Turf War Paper",
+      "course": "Constitutional & State Administrative Law"
     },
     "TSK-0909": {
-      "title": "Komparasi Sistem Pemilu Terbuka",
-      "name": "Komparasi Sistem Pemilu Terbuka",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "Open-List Voting Law Showdown",
+      "name": "Open-List Voting Law Showdown",
+      "course": "Constitutional & State Administrative Law"
     },
     "TSK-0910": {
-      "title": "Pledoi Pembelaan Sidang Semu",
-      "name": "Pledoi Pembelaan Sidang Semu",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "Moot Court Closing Defense Argument",
+      "name": "Moot Court Closing Defense Argument",
+      "course": "Moot Court Practicum"
     },
     "TSK-0911": {
-      "title": "Simulasi Pemeriksaan Silang",
-      "name": "Simulasi Pemeriksaan Silang",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "Hostile Witness Cross-Exam Grilling",
+      "name": "Hostile Witness Cross-Exam Grilling",
+      "course": "Moot Court Practicum"
     },
     "TSK-0912": {
-      "title": "Putusan Hakim Vonnis Lengkap",
-      "name": "Putusan Hakim Vonnis Lengkap",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "Full Bench Judicial Ruling Drafting",
+      "name": "Full Bench Judicial Ruling Drafting",
+      "course": "Moot Court Practicum"
     },
     "TSK-0913": {
-      "title": "Keadilan Distributif John Rawls",
-      "name": "Keadilan Distributif John Rawls",
-      "course": "Filsafat Hukum & Logika Yuridis"
+      "title": "Rawls Veil of Ignorance Justice Essay",
+      "name": "Rawls Veil of Ignorance Justice Essay",
+      "course": "Philosophy of Law & Juridical Logic"
     },
     "TSK-0914": {
-      "title": "Kritik Positivisme Hans Kelsen",
-      "name": "Kritik Positivisme Hans Kelsen",
-      "course": "Filsafat Hukum & Logika Yuridis"
+      "title": "Kelsen Legal Positivism Teardown",
+      "name": "Kelsen Legal Positivism Teardown",
+      "course": "Philosophy of Law & Juridical Logic"
     },
     "TSK-0915": {
-      "title": "Pendaftaran Merek Dagang UKM",
-      "name": "Pendaftaran Merek Dagang UKM",
-      "course": "Hukum Kekayaan Intelektual"
+      "title": "Startup Trademark Legal Filing",
+      "name": "Startup Trademark Legal Filing",
+      "course": "Intellectual Property Rights"
     },
     "TSK-0916": {
-      "title": "Hak Cipta Karya Seni Berbasis AI",
-      "name": "Hak Cipta Karya Seni Berbasis AI",
-      "course": "Hukum Kekayaan Intelektual"
+      "title": "AI Art Copyright Lawsuit Defense Brief",
+      "name": "AI Art Copyright Lawsuit Defense Brief",
+      "course": "Intellectual Property Rights"
     },
     "TSK-0917": {
-      "title": "Peninjauan Kembali Novum Baru",
-      "name": "Peninjauan Kembali Novum Baru",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "Fresh Novum Murder Case Appeal",
+      "name": "Fresh Novum Murder Case Appeal",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-0918": {
-      "title": "Restrukturisasi Utang & Kepailitan",
-      "name": "Restrukturisasi Utang & Kepailitan",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "Chapter 11 Bankruptcy Restructuring",
+      "name": "Chapter 11 Bankruptcy Restructuring",
+      "course": "Law of Obligations & Business Contracts"
     },
     "TSK-0919": {
-      "title": "Berkas Memori Banding Tipikor",
-      "name": "Berkas Memori Banding Tipikor",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "High-Stakes Corruption Appeal Memorial",
+      "name": "High-Stakes Corruption Appeal Memorial",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-0920": {
-      "title": "Legal Opinion Akuisisi Korporasi",
-      "name": "Legal Opinion Akuisisi Korporasi",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "Hostile Takeover M&A Legal Opinion Memo",
+      "name": "Hostile Takeover M&A Legal Opinion Memo",
+      "course": "Law of Obligations & Business Contracts"
     },
     "TSK-0921": {
-      "title": "Thesis: Regulasi Digital Assets",
-      "name": "Thesis: Regulasi Digital Assets",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "Senior Thesis: Cryptocurrency & Smart Contract Law",
+      "name": "Senior Thesis: Cryptocurrency & Smart Contract Law",
+      "course": "Criminal & Civil Procedural Law"
     },
     "TSK-1001": {
-      "title": "Dataset Preprocessing Pipeline Dataset Citra [Bot Slot]",
-      "name": "Dataset Preprocessing Pipeline Dataset Citra [Bot Slot]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "Image Dataset Data Augmentation [AI]",
+      "name": "Image Dataset Data Augmentation [AI]",
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1002": {
-      "title": "Model Fine-Tuning Model ResNet Transfer Learning [Bot Slot]",
-      "name": "Model Fine-Tuning Model ResNet Transfer Learning [Bot Slot]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "ResNet-50 Fine-Tuning Run [AI]",
+      "name": "ResNet-50 Fine-Tuning Run [AI]",
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1003": {
-      "title": "Analisis Matriks Konfusi & F1-Score [Bot Slot]",
-      "name": "Analisis Matriks Konfusi & F1-Score [Bot Slot]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "Confusion Matrix & F1-Score Breakdown [AI]",
+      "name": "Confusion Matrix & F1-Score Breakdown [AI]",
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1004": {
-      "title": "Simulasi Gerak Invers Kinematika Robot [Bot Slot]",
-      "name": "Simulasi Gerak Invers Kinematika Robot [Bot Slot]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "6-DOF Inverse Kinematics Physics Sim [AI]",
+      "name": "6-DOF Inverse Kinematics Physics Sim [AI]",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1005": {
-      "title": "Kalibrasi Odometri Sensor Fusion Kalman Filter [Bot Slot]",
-      "name": "Kalibrasi Odometri Sensor Fusion Kalman Filter [Bot Slot]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "EKF IMU & Odometry Sensor Fusion [AI]",
+      "name": "EKF IMU & Odometry Sensor Fusion [AI]",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1006": {
-      "title": "Implementasi Path Planning Algoritma A* [Bot Slot]",
-      "name": "Implementasi Path Planning Algoritma A* [Bot Slot]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "A* Star Autonomous Navigation Pathfinding [AI]",
+      "name": "A* Star Autonomous Navigation Pathfinding [AI]",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1007": {
-      "title": "Segmentasi Objek Realtime YOLOv8 [Bot Slot]",
-      "name": "Segmentasi Objek Realtime YOLOv8 [Bot Slot]",
+      "title": "YOLOv8 Real-Time Object Detection [AI]",
+      "name": "YOLOv8 Real-Time Object Detection [AI]",
       "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1008": {
-      "title": "Estimasi Kedalaman Stereo Vision [Bot Slot]",
-      "name": "Estimasi Kedalaman Stereo Vision [Bot Slot]",
+      "title": "Dual Stereo Camera 3D Depth Map [AI]",
+      "name": "Dual Stereo Camera 3D Depth Map [AI]",
       "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1009": {
-      "title": "Optimasi Edge Inference Model Quantization [Bot Slot]",
-      "name": "Optimasi Edge Inference Model Quantization [Bot Slot]",
+      "title": "TensorRT Edge Model INT8 Quantization [AI]",
+      "name": "TensorRT Edge Model INT8 Quantization [AI]",
       "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1010": {
-      "title": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
-      "name": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "C Bare-Metal CAN Bus RTOS Driver [No-AI]",
+      "name": "C Bare-Metal CAN Bus RTOS Driver [No-AI]",
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1011": {
-      "title": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
-      "name": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "Soldering Heavy MOSFET Motor Drivers [No-AI]",
+      "name": "Soldering Heavy MOSFET Motor Drivers [No-AI]",
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1012": {
-      "title": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
-      "name": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "KiCad 4-Layer SMD PCB Layout [No-AI]",
+      "name": "KiCad 4-Layer SMD PCB Layout [No-AI]",
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1013": {
-      "title": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
-      "name": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "Soldering 3D LiDAR & LiPo Battery Pack [No-AI]",
+      "name": "Soldering 3D LiDAR & LiPo Battery Pack [No-AI]",
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1014": {
-      "title": "Tokenisasi & Embedding Transformer Model [Bot Slot]",
-      "name": "Tokenisasi & Embedding Transformer Model [Bot Slot]",
-      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+      "title": "LLM Transformer Tokenizer & Vector Embeds [AI]",
+      "name": "LLM Transformer Tokenizer & Vector Embeds [AI]",
+      "course": "Advanced Natural Language Processing"
     },
     "TSK-1015": {
-      "title": "Audit Bias Algoritmik Model AI [Bot Slot]",
-      "name": "Audit Bias Algoritmik Model AI [Bot Slot]",
-      "course": "Etika Komputasi & Keamanan AI"
+      "title": "AI Model Demographic Bias Audit [AI]",
+      "name": "AI Model Demographic Bias Audit [AI]",
+      "course": "Computing Ethics & AI Safety"
     },
     "TSK-1016": {
-      "title": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
-      "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
-      "course": "Etika Komputasi & Keamanan AI"
+      "title": "AI Ethics & Copyright Campus Hearing [No-AI]",
+      "name": "AI Ethics & Copyright Campus Hearing [No-AI]",
+      "course": "Computing Ethics & AI Safety"
     },
     "TSK-1017": {
-      "title": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
-      "name": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "Outdoor Autonomous Buggy Crash Test [No-AI]",
+      "name": "Outdoor Autonomous Buggy Crash Test [No-AI]",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1018": {
-      "title": "Deploy Sistem Telemetri Swarm Robotics [Bot Slot]",
-      "name": "Deploy Sistem Telemetri Swarm Robotics [Bot Slot]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "Multi-Robot Swarm Mesh Telemetry Network [AI]",
+      "name": "Multi-Robot Swarm Mesh Telemetry Network [AI]",
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1019": {
-      "title": "Eksperimen Reinforcement Learning Navigasi [Bot Slot]",
-      "name": "Eksperimen Reinforcement Learning Navigasi [Bot Slot]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "PPO Reinforcement Learning Robot Navigation [AI]",
+      "name": "PPO Reinforcement Learning Robot Navigation [AI]",
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1020": {
-      "title": "Performance Benchmark: Latensi Model AI Tertanam [Bot Slot]",
-      "name": "Performance Benchmark: Latensi Model AI Tertanam [Bot Slot]",
+      "title": "Nvidia Jetson Inference Latency Benchmark [AI]",
+      "name": "Nvidia Jetson Inference Latency Benchmark [AI]",
       "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1021": {
-      "title": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
-      "name": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "Linux Kernel I2C Panic Debugging [No-AI]",
+      "name": "Linux Kernel I2C Panic Debugging [No-AI]",
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1022": {
-      "title": "Platform Robot Patroli Gudang Otonom [No-AI]",
-      "name": "Platform Robot Patroli Gudang Otonom [No-AI]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "Factory AMR Warehouse Autonomous Robot [No-AI]",
+      "name": "Factory AMR Warehouse Autonomous Robot [No-AI]",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1023": {
-      "title": "Arsitektur Agen Multi-Modal LLM Robotik [Bot Slot]",
-      "name": "Arsitektur Agen Multi-Modal LLM Robotik [Bot Slot]",
-      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+      "title": "Vision-Language Robot Agent System [AI]",
+      "name": "Vision-Language Robot Agent System [AI]",
+      "course": "Advanced Natural Language Processing"
     },
     "TSK-1024": {
-      "title": "Prototipe Lengan Robot AI Otonom 6-DOF",
-      "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "AI Computer-Vision 6-DOF Robotic Arm",
+      "name": "AI Computer-Vision 6-DOF Robotic Arm",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1025": {
-      "title": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
-      "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "SLAM LiDAR Self-Driving RC Car Navigation",
+      "name": "SLAM LiDAR Self-Driving RC Car Navigation",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1026": {
-      "title": "Thesis: Deep Reinforcement Learning Robotika",
-      "name": "Thesis: Deep Reinforcement Learning Robotika",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "Senior Thesis: Deep Reinforcement Learning in Agile Robotics",
+      "name": "Senior Thesis: Deep Reinforcement Learning in Agile Robotics",
+      "course": "Autonomous Robot Kinematics"
     },
     "TSK-1101": {
-      "title": "Typology Study: Ruang Komunal Hunian [Early Lock]",
-      "name": "Typology Study: Ruang Komunal Hunian [Early Lock]",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Communal Housing Space Typology [Early Phase]",
+      "name": "Communal Housing Space Typology [Early Phase]",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1102": {
-      "title": "Analisis Tapak & Mikroklimat Tropis [Early Lock]",
-      "name": "Analisis Tapak & Mikroklimat Tropis [Early Lock]",
-      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+      "title": "Sun Path & Wind Tropical Site Study [Early Phase]",
+      "name": "Sun Path & Wind Tropical Site Study [Early Phase]",
+      "course": "Building Science & Tropical Green Architecture"
     },
     "TSK-1103": {
-      "title": "Detail Sambungan Baja & Fasad Kaca [Early Lock]",
-      "name": "Detail Sambungan Baja & Fasad Kaca [Early Lock]",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "Curtain Wall & Steel Truss Detail [Early Phase]",
+      "name": "Curtain Wall & Steel Truss Detail [Early Phase]",
+      "course": "Wide-Span Structures & Construction"
     },
     "TSK-1104": {
-      "title": "Critical Study of Pencahayaan Alami & Shading Fasad",
-      "name": "Critical Study of Pencahayaan Alami & Shading Fasad",
-      "course": "Teknologi Bahan & Detail Arsitektur"
+      "title": "Daylighting & Passive Louver Solar Study",
+      "name": "Daylighting & Passive Louver Solar Study",
+      "course": "Material Technology & Architectural Detailing"
     },
     "TSK-1105": {
-      "title": "Transformasi Konsep Massa & Gubahan Bentuk",
-      "name": "Transformasi Konsep Massa & Gubahan Bentuk",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Concept Massing Iterations & Model Pulls",
+      "name": "Concept Massing Iterations & Model Pulls",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1106": {
-      "title": "Modelling Komputasional Energi Bangunan",
-      "name": "Modelling Komputasional Energi Bangunan",
-      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+      "title": "Green Building Energy Modeling Simulation",
+      "name": "Green Building Energy Modeling Simulation",
+      "course": "Building Science & Tropical Green Architecture"
     },
     "TSK-1107": {
-      "title": "Rancangan Denah & Tata Ruang Fasilitas Publik",
-      "name": "Rancangan Denah & Tata Ruang Fasilitas Publik",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Civic Cultural Center Blueprint Floorplans",
+      "name": "Civic Cultural Center Blueprint Floorplans",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1108": {
-      "title": "Maket Fasad & Struktur Cangkang Bentang Lebar",
-      "name": "Maket Fasad & Struktur Cangkang Bentang Lebar",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "Concrete Shell Structure Scale Model",
+      "name": "Concrete Shell Structure Scale Model",
+      "course": "Wide-Span Structures & Construction"
     },
     "TSK-1109": {
-      "title": "Detail Engineering Design (DED) Gedung 5 Lantai",
-      "name": "Detail Engineering Design (DED) Gedung 5 Lantai",
-      "course": "Teknologi Bahan & Detail Arsitektur"
+      "title": "Full 5-Story DED Construction Blueprint Set",
+      "name": "Full 5-Story DED Construction Blueprint Set",
+      "course": "Material Technology & Architectural Detailing"
     },
     "TSK-1110": {
-      "title": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
-      "name": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Cultural Arts Campus Complex Blueprint",
+      "name": "Cultural Arts Campus Complex Blueprint",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1111": {
-      "title": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
-      "name": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "Laser-Cut Acrylic Skybridge Truss Model",
+      "name": "Laser-Cut Acrylic Skybridge Truss Model",
+      "course": "Wide-Span Structures & Construction"
     },
     "TSK-1112": {
-      "title": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
-      "name": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
-      "course": "Teori & Kritik Arsitektur Kontemporer"
+      "title": "Subway TOD Station Mixed-Use Masterplan",
+      "name": "Subway TOD Station Mixed-Use Masterplan",
+      "course": "Contemporary Architectural Theory"
     },
     "TSK-1113": {
-      "title": "Portofolio Komprehensif Studio Sayembara Arsitektur",
-      "name": "Portofolio Komprehensif Studio Sayembara Arsitektur",
-      "course": "Kode Etik Arsitek & Manajemen Properti"
+      "title": "Winning Arch Competition Portfolio Spread",
+      "name": "Winning Arch Competition Portfolio Spread",
+      "course": "Architectural Professional Ethics"
     },
     "TSK-1114": {
-      "title": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
-      "name": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Net-Zero Green Airport Terminal Blueprint",
+      "name": "Net-Zero Green Airport Terminal Blueprint",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1115": {
-      "title": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
-      "name": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Offshore Floating Marine Research Station",
+      "name": "Offshore Floating Marine Research Station",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1116": {
-      "title": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
-      "name": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "Senior Thesis: 1:100 Historic Harbor Waterfront Renewal",
+      "name": "Senior Thesis: 1:100 Historic Harbor Waterfront Renewal",
+      "course": "Advanced Architectural Design Studio"
     },
     "TSK-1201": {
-      "title": "Determinasi Spektrofotometri UV-Vis Logam Berat",
-      "name": "Determinasi Spektrofotometri UV-Vis Logam Berat",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "UV-Vis Lead & Mercury Spectrophotometry Lab",
+      "name": "UV-Vis Lead & Mercury Spectrophotometry Lab",
+      "course": "Analytical Chemistry & Spectroscopy"
     },
     "TSK-1202": {
-      "title": "Compound Synthesis: Kompleks Koordinasi Kobalt",
-      "name": "Compound Synthesis: Kompleks Koordinasi Kobalt",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "Cobalt Crystal Coordination Chemistry Lab",
+      "name": "Cobalt Crystal Coordination Chemistry Lab",
+      "course": "Inorganic Chemistry & Crystal Structures"
     },
     "TSK-1203": {
-      "title": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
-      "name": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "Herbal TLC Plate Chromatography Run",
+      "name": "Herbal TLC Plate Chromatography Run",
+      "course": "Analytical Chemistry & Spectroscopy"
     },
     "TSK-1204": {
-      "title": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
-      "name": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "Ester Hydrolysis Reaction Kinetics Math",
+      "name": "Ester Hydrolysis Reaction Kinetics Math",
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1205": {
-      "title": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
-      "name": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "Green Leaf Bioactive Alkaloid Extractions",
+      "name": "Green Leaf Bioactive Alkaloid Extractions",
+      "course": "Organic Synthesis & Reaction Mechanisms"
     },
     "TSK-1206": {
-      "title": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
-      "name": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "FTIR Infrared Functional Group Spectroscopy",
+      "name": "FTIR Infrared Functional Group Spectroscopy",
+      "course": "Analytical Chemistry & Spectroscopy"
     },
     "TSK-1207": {
-      "title": "Analisis Kalorimetri Bom Entalpi Pembakaran",
-      "name": "Analisis Kalorimetri Bom Entalpi Pembakaran",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "Bomb Calorimeter Explosion Enthalpy Lab",
+      "name": "Bomb Calorimeter Explosion Enthalpy Lab",
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1208": {
-      "title": "Pemodelan Komputasional Kimia Kuantum DFT",
-      "name": "Pemodelan Komputasional Kimia Kuantum DFT",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "Quantum Chemistry DFT Orbital Calculations",
+      "name": "Quantum Chemistry DFT Orbital Calculations",
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1209": {
-      "title": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
-      "name": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "Cyclic Voltammetry Electrochemistry Redox Curve",
+      "name": "Cyclic Voltammetry Electrochemistry Redox Curve",
+      "course": "Analytical Chemistry & Spectroscopy"
     },
     "TSK-1210": {
-      "title": "Analisis Kinetika Enzim Model Michaelis-Menten",
-      "name": "Analisis Kinetika Enzim Model Michaelis-Menten",
-      "course": "Biokimia Struktur & Kinetika Enzim"
+      "title": "Enzyme Vmax & Km Michaelis-Menten Kinetics",
+      "name": "Enzyme Vmax & Km Michaelis-Menten Kinetics",
+      "course": "Structural Biochemistry & Enzyme Kinetics"
     },
     "TSK-1211": {
-      "title": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
-      "name": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
-      "course": "Biokimia Struktur & Kinetika Enzim"
+      "title": "SDS-PAGE Protein Gel Electrophoresis Run",
+      "name": "SDS-PAGE Protein Gel Electrophoresis Run",
+      "course": "Structural Biochemistry & Enzyme Kinetics"
     },
     "TSK-1212": {
-      "title": "Compound Synthesis: Turunan Kalkon Ramah Lingkungan",
-      "name": "Compound Synthesis: Turunan Kalkon Ramah Lingkungan",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "Green Organic Chemistry Chalcone Synthesis",
+      "name": "Green Organic Chemistry Chalcone Synthesis",
+      "course": "Organic Synthesis & Reaction Mechanisms"
     },
     "TSK-1213": {
-      "title": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
-      "name": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "ZnO Nanoparticle Crystal XRD Analysis",
+      "name": "ZnO Nanoparticle Crystal XRD Analysis",
+      "course": "Inorganic Chemistry & Crystal Structures"
     },
     "TSK-1214": {
-      "title": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
-      "name": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "2D-NMR COSY & NOESY Molecular Structure Puzzle",
+      "name": "2D-NMR COSY & NOESY Molecular Structure Puzzle",
+      "course": "Analytical Chemistry & Spectroscopy"
     },
     "TSK-1215": {
-      "title": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
-      "name": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
-      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+      "title": "GC-MS Gas Chromatography Mass Spec Run",
+      "name": "GC-MS Gas Chromatography Mass Spec Run",
+      "course": "Chemical Research Methods & Hazardous Lab Safety"
     },
     "TSK-1216": {
-      "title": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
-      "name": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "Green Mesoporous Zeolite Nano-Catalyst Lab",
+      "name": "Green Mesoporous Zeolite Nano-Catalyst Lab",
+      "course": "Inorganic Chemistry & Crystal Structures"
     },
     "TSK-1217": {
-      "title": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
-      "name": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "Solar Cell Dye Photovoltaic Efficiency Test",
+      "name": "Solar Cell Dye Photovoltaic Efficiency Test",
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1218": {
-      "title": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
-      "name": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
-      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+      "title": "Non-Enzyme Blood Sugar Electrochemical Biosensor",
+      "name": "Non-Enzyme Blood Sugar Electrochemical Biosensor",
+      "course": "Chemical Research Methods & Hazardous Lab Safety"
     },
     "TSK-1219": {
-      "title": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
-      "name": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "Rare Rainforest Antimalarial Compound Extractions",
+      "name": "Rare Rainforest Antimalarial Compound Extractions",
+      "course": "Organic Synthesis & Reaction Mechanisms"
     },
     "TSK-1220": {
-      "title": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
-      "name": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "Nanocatalyst Water Toxic Waste Decontamination",
+      "name": "Nanocatalyst Water Toxic Waste Decontamination",
+      "course": "Organic Synthesis & Reaction Mechanisms"
     },
     "TSK-1221": {
-      "title": "Thesis: Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
-      "name": "Thesis: Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "Senior Thesis: Total Chemical Synthesis of Anti-Cancer Flavonoid",
+      "name": "Senior Thesis: Total Chemical Synthesis of Anti-Cancer Flavonoid",
+      "course": "Organic Synthesis & Reaction Mechanisms"
     }
   },
   "events": {
@@ -1939,73 +1939,97 @@
       "title": "AI Prompt Speedrun vs Solo Research",
       "description": "Your thesis chapter is completely stalled. A generative AI tool can cook up a whole chapter in five seconds, but if the prof quizzes your logic during presentation, you might get cooked.",
       "optionA": "Spam AI Prompts!",
-      "optionB": "Type Every Word Solo!"
+      "thoughtA": "If I use AI, the draft finishes in minutes and the chapter is done, but if the examiner grills my arguments, my brain will be fried.",
+      "optionB": "Type Every Word Solo!",
+      "thoughtB": "Combing through papers one by one eats up my whole day, but the theory will be rock solid for defense day."
     },
     "EVT_02": {
-      "title": "Late Night Squad Invite vs Catching Sleep",
-      "description": "Your roommate pulls up with extra controllers. The boys need a fourth player for ranked matches, but you were literally about to pass out.",
-      "optionA": "Run It Up With The Squad!",
-      "optionB": "Hit The Bed Early!"
+      "title": "Catching Sleep vs All-Nighter Grind",
+      "description": "It is 11 PM and the massive deadline is breathing down your neck. Pulling an all-nighter might hit the target before sunrise, but tomorrow morning you will feel like a zombie.",
+      "optionA": "Grind Till Sunrise!",
+      "thoughtA": "If I power through tonight, the big project is basically rescued before morning, but I will be completely fried tomorrow.",
+      "optionB": "Hit the Hay, Sleep First!",
+      "thoughtB": "Going to bed now gives me crisp brain cells for tomorrow, even if tomorrow-me has to face the deadline backlog."
     },
     "EVT_03": {
-      "title": "Sudden Club Crisis vs Desk Lock-In",
-      "description": "Student council just dropped an emergency ping in Discord. Your afternoon study block is about to get nuked by event logistics.",
-      "optionA": "Pull Up & Lead The Meeting!",
-      "optionB": "Mute Discord & Grind Tasks!"
+      "title": "Sweaty Extra Credit Hustle",
+      "description": "The prof drops an optional extra credit task for tryhards wanting to clutch an A. But claiming it packs yet another heavy assignment onto your desk.",
+      "optionA": "Grab That Extra Credit!",
+      "thoughtA": "Snatching this locks down an A on my transcript and buffs my knowledge, assuming I do not collapse under the workload.",
+      "optionB": "Hard Pass, Stick to Core Work!",
+      "thoughtB": "Passing keeps my stamina intact so I can polish my main project without side-quest distraction."
     },
     "EVT_04": {
-      "title": "War Perpus vs Jebol Dompet",
-      "description": "Buku babon rujukan utama ujian hanya tersisa satu cetak di perpustakaan dan sedang dipinjam mahasiswa lain. Pilihannya membeli buku asli seharga uang makan sepekan, atau sabar menunggu giliran pengembalian.",
-      "optionA": "Beli Buku Ori!",
-      "optionB": "Masuk Waiting List Perpus Aja!"
+      "title": "Library Book War vs Empty Wallet",
+      "description": "The sacred exam textbook only has one copy in the library and someone snagged it. Either drop a full week of food money on a brand new copy, or pray on the library waitlist.",
+      "optionA": "Buy the Book Right Now!",
+      "thoughtA": "Buying it puts the book right on my desk 24/7, but my food wallet for the week is officially obliterated.",
+      "optionB": "Camp the Library Waitlist!",
+      "thoughtB": "Waiting keeps my bank account breathing, even if I have to scramble to read it once it is returned."
     },
     "EVT_05": {
-      "title": "Kafe Hits Hore vs Pertapaan Kos",
-      "description": "Teman sekelompok mengajak kumpul nugas di kafe yang ramai playlist musik kencang. Suasananya seru untuk nongkrong dan melepas penat, tetapi terlalu bising untuk fokus analisis rumit.",
-      "optionA": "OTW Kafe Bareng!",
-      "optionB": "Bertapa di Kamar Kos!"
+      "title": "Hyped Café Vibe vs Dorm Hermit Grind",
+      "description": "The squad invites you to study at a hyped café blasting loud indie beats. Great for vibes and killing burnout, but horrible for actual brain-melting analytical work.",
+      "optionA": "Roll to the Café With Squad!",
+      "thoughtA": "Café study with the crew brings massive positive vibes, even if people chatting splits my focus in half.",
+      "optionB": "Hermit Mode in the Dorm Room!",
+      "thoughtB": "Locking myself in my room lets me crack deep theory at 100% focus, even if it gets lonely fast."
     },
     "EVT_06": {
-      "title": "Beban Free-Rider Menghilang",
-      "description": "H-1 pengumpulan proyek besar, rekan sekelompokmu tiba-tiba menghilang tanpa kabar dengan alasan klise \"laptop rusak di kampung\". Bagian tugasnya masih kosong melompong padahal nilaimu ikut dipertaruhkan!",
-      "optionA": "Gendong Sendiri Sampe Tuntas!",
-      "optionB": "Adukan ke Dosen & Kerjakan Bagian Sendiri!"
+      "title": "Free-Rider Goes Ghost",
+      "description": "24 hours before a massive project is due, your slacker groupmate drops off the face of the earth with the \"laptop broke\" excuse. Their slide is empty and your GPA is on the line!",
+      "optionA": "1v9 Carry the Entire Thing!",
+      "thoughtA": "Solo-carrying the blank section guarantees the project gets submitted, but my body will be thoroughly wrecked tonight.",
+      "optionB": "Snitch to Prof & Polish My Part!",
+      "thoughtB": "Reporting the slacker to the prof keeps my workload fair, even if the group chat goes nuclear."
     },
     "EVT_07": {
-      "title": "Ajakan Ngopi Santai Saat Deadline Mengintai",
-      "description": "Grup sirkel pertemanan mendadak mengajak ngopi malam ini karena kawan lama sedang pulang ke kota. Di meja belajarmu, tumpukan kuis mingguan dan bahan bacaan kuliah besok pagi belum tersentuh sama sekali.",
-      "optionA": "Gas Nongkrong Dulu!",
-      "optionB": "Bertahan di Kamar! (Tahan Godaan Tongkrongan)"
+      "title": "Homie Coffee Invite vs Looming Deadline",
+      "description": "The homies call an emergency midnight coffee meetup because a buddy is back in town. Meanwhile, weekly quizzes and tomorrow morning prep are sitting untouched on your desk.",
+      "optionA": "Pull Up to the Hangout!",
+      "thoughtA": "Seeing old friends clears the mental clutter and restores morale, but tomorrow morning quiz will definitely test my luck.",
+      "optionB": "Lock the Door and Grind!",
+      "thoughtB": "Staying put gets all my prep and quizzes wrapped up, even if seeing their stories on Instagram gives me FOMO."
     },
     "EVT_08": {
-      "title": "BSOD Menjelang Dateline!",
-      "description": "Layar laptop mendadak memunculkan Blue Screen of Death (BSOD) tepat di tengah proses render proyek akhir yang belum sempat dicadangkan ke cloud. Suara kipas pendingin meraung keras sebelum mesin padam total.",
-      "optionA": "Oprek Mandiri Sampe Nyala!",
-      "optionB": "Lempar ke Tukang Servis & Melipir ke Lab!"
+      "title": "BSOD Crash Right Before Deadline!",
+      "description": "Your screen turns completely blue with the dreaded BSOD right while rendering your final project with zero cloud backup. The fan screams like a jet engine and dies.",
+      "optionA": "DIY Hardware Surgery!",
+      "thoughtA": "Taking the machine apart myself saves cash and boosts technical chops, but if the motherboard is fried, I just wasted three hours.",
+      "optionB": "Hand to Tech & Camp Campus Lab!",
+      "thoughtB": "Dropping it with the repair guy keeps my machine safe, even if camping the campus desktop lab is a major pain."
     },
     "EVT_09": {
-      "title": "Alarm Darurat Lambung!",
-      "description": "Tubuhmu menggigil dan pandangan berkunang-kunang hebat saat terbangun setelah berhari-hari begadang ditemani mi instan. Memaksakan diri ke kampus bisa berujung pingsan, tetapi istirahat total akan menunda agenda harian.",
-      "optionA": "Bedrest Total & Minum Obat!",
-      "optionB": "Telan Obat Warung, Gas Kuliah!!"
+      "title": "Body Shuts Down / Flu Emergency!",
+      "description": "You wake up shivering with fever after three days of ramen-fueled all-nighters. Going to campus might make you pass out, but staying in bed pauses your whole grind.",
+      "optionA": "Full Bedrest & Chug Medicine!",
+      "thoughtA": "Staying in bed all day heals my body and resets my stamina, even if my attendance and task queues take a hit.",
+      "optionB": "Pop Pills and Drag Myself to Class!",
+      "thoughtB": "Dragging myself to lecture protects my attendance record, but my feverish body might collapse in the hallway."
     },
     "EVT_10": {
-      "title": "Cuan Lembur vs Solidaritas Kelompok",
-      "description": "Supervisor kedai kopi tempatmu bekerja part-time menawarkan shift darurat malam ini dengan upah lembur dua kali lipat. Namun, kelompok tugas besarmu sudah mengunci jadwal rapat pleno krusial pada jam yang sama.",
-      "optionA": "Ambil Cuan Lembur!",
-      "optionB": "Hadir Rapat Kelompok!"
+      "title": "Overtime Cash Bag vs Group Work",
+      "description": "Your boss at your part-time barista gig offers emergency double-pay overtime tonight. But your course project group has their most critical strategy meeting at that exact hour.",
+      "optionA": "Secure the Overtime Bag!",
+      "thoughtA": "Taking the shift injects fat cash into my wallet for rent, but I will have to catch up on group decisions afterwards.",
+      "optionB": "Show Up to Group Meeting!",
+      "thoughtB": "Showing up makes sure the project workload is split cleanly and done fast, even if forfeiting the extra pay hurts."
     },
     "EVT_11": {
-      "title": "Krisis Sampel Skripsi Macet",
-      "description": "Tautan kuesioner penelitian sudah berhari-hari disebar ke ratusan grup percakapan, namun jumlah responden masih jauh dari batas sampel minimum. Tanggal seminar hasil kian mendekat dan olah data belum bisa berjalan.",
-      "optionA": "Bikin Giveaway E-Wallet!",
-      "optionB": "Turun ke Lapangan!"
+      "title": "Thesis Survey Data Stalled",
+      "description": "Your thesis survey link has been spamming group chats for a week, but you are nowhere near the sample quota. Seminar deadline is creeping closer and you cannot crunch numbers.",
+      "optionA": "Bribe Respondents with Gift Cards!",
+      "thoughtA": "Throwing gift cards at people fills the survey quota overnight so I can crunch data, even if half of them clicked randomly.",
+      "optionB": "Pound the Pavement Solo!",
+      "thoughtB": "Interviewing people in person gives pristine, airtight data, but walking up to strangers all day burns tons of energy."
     },
     "EVT_12": {
-      "title": "Magang Idaman MSIB vs Jalur Cepat Sarjana",
-      "description": "Kamu dinyatakan lolos seleksi magang prestisius di top tech company, namun birokrasi prodi menolak konversi penuh 20 SKS. Menerimanya menuntutmu menjalani peran ganda: profesional di siang hari, dan pejuang skripsi di malam hari.",
-      "optionA": "Sikat Magang Idaman!",
-      "optionB": "Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!"
+      "title": "Dream Internship vs Cap & Gown Speedrun",
+      "description": "You got an offer at a massive tech company, but academic advising refuses to count it for course credits. Taking it means being a 9-to-5 corporate drone by day and a thesis goblin by night.",
+      "optionA": "Take the Dream Internship Offer!",
+      "thoughtA": "Taking the offer puts a gold stamp on my resume, but balancing thesis grind after 5 PM is going to be brutal.",
+      "optionB": "Decline and Speedrun Graduation!",
+      "thoughtB": "Focusing 100% on the thesis locks in my degree on time with high honors, even if passing on the corporate bag hurts."
     }
   },
   "endings": {

@@ -46,7 +46,7 @@
       "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
     },
     "TEK_10": {
-      "name": "Pareto Principle",
+      "name": "Prinsip Pareto",
       "description": "試験の8割を占める最も重要な2割の核心部分に絞って効率よく学ぶ。",
       "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
     },
@@ -71,12 +71,12 @@
       "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
     },
     "TEK_15": {
-      "name": "Feynman Technique",
+      "name": "Metode Feynman",
       "description": "難しい専門用語を使わず、後輩に教えるような平易な言葉で説明し直す。",
       "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
     },
     "TEK_16": {
-      "name": "Active Recall & Flashcards",
+      "name": "Active Recall & Flashcard",
       "description": "ノートを閉じて単語カードをめくり、答えを覗き見ずに記憶だけを頼りにテストする。",
       "specialEffect": "Memory drill: Immediately tests course retention for +15 Comprehension, with bonus +5 if Energy > 5."
     },
@@ -111,17 +111,17 @@
       "specialEffect": "Visual anchor: Adds +8 Comprehension and +6 Progress simultaneously to visual or lab courses."
     },
     "TEK_23": {
-      "name": "Productive Procrastination",
+      "name": "Side Hustle",
       "description": "気分転換に楽しいサイドプロジェクトを進めて、モチベーションを取り戻す。",
       "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
     },
     "TEK_24": {
-      "name": "All-Nighter Cramming",
+      "name": "Sistem Kebut Semalam",
       "description": "夜通しエナジードリンクとインスタント麺で凌ぎ、明け方の提出リミットに滑り込む。",
       "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
     },
     "TEK_25": {
-      "name": "Eisenhower Matrix",
+      "name": "Matriks Eisenhower",
       "description": "課題を「緊急度」と「重要度」の4象限に分類し、本当に必要なタスクから着手する。",
       "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
     },
@@ -166,7 +166,7 @@
       "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
     },
     "TEK_34": {
-      "name": "Parkinson's Law",
+      "name": "Hukum Parkinson",
       "description": "あえて厳しい前倒し締め切りを自分に課し、作業時間が無駄に伸びるのを防ぐ。",
       "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
     },
@@ -659,1353 +659,1377 @@
   },
   "tasks": {
     "TSK-0101": {
-      "title": "論文レビュー： Media Massa",
-      "name": "論文レビュー： Media Massa",
-      "course": "Komunikasi Massa"
+      "title": "マスメディア学術論文レビュー",
+      "name": "マスメディア学術論文レビュー",
+      "course": "マス・コミュニケーション論"
     },
     "TSK-0102": {
-      "title": "フレーミング分析： Berita TV",
-      "name": "フレーミング分析： Berita TV",
-      "course": "Komunikasi Massa"
+      "title": "テレビニュースのフレーミング分析",
+      "name": "テレビニュースのフレーミング分析",
+      "course": "マス・コミュニケーション論"
     },
     "TSK-0103": {
-      "title": "Monitoring Agenda Setting Digital",
-      "name": "Monitoring Agenda Setting Digital",
-      "course": "Komunikasi Massa"
+      "title": "デジタルアジェンダ設定の追跡",
+      "name": "デジタルアジェンダ設定の追跡",
+      "course": "マス・コミュニケーション論"
     },
     "TSK-0104": {
-      "title": "Simulasi プレスリリース：",
-      "name": "Simulasi プレスリリース：",
-      "course": "Manajemen PR & Krisis"
+      "title": "プレスリリース作成シミュレーション",
+      "name": "プレスリリース作成シミュレーション",
+      "course": "PR＆危機管理マネジメント"
     },
     "TSK-0105": {
-      "title": "Rancangan Kampanye Mitigasi Isu",
-      "name": "Rancangan Kampanye Mitigasi Isu",
-      "course": "Manajemen PR & Krisis"
+      "title": "危機対応キャンペーン企画",
+      "name": "危機対応キャンペーン企画",
+      "course": "PR＆危機管理マネジメント"
     },
     "TSK-0106": {
-      "title": "Audit Citra Korporat & Sentimen Publik",
-      "name": "Audit Citra Korporat & Sentimen Publik",
-      "course": "Manajemen PR & Krisis"
+      "title": "企業イメージ＆世論監査",
+      "name": "企業イメージ＆世論監査",
+      "course": "PR＆危機管理マネジメント"
     },
     "TSK-0107": {
-      "title": "Penyusunan Kuesioner Survei",
-      "name": "Penyusunan Kuesioner Survei",
-      "course": "Riset Komunikasi"
+      "title": "調査アンケート設計",
+      "name": "調査アンケート設計",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0108": {
-      "title": "Uji Reliabilitas Indeks Opini Publik",
-      "name": "Uji Reliabilitas Indeks Opini Publik",
-      "course": "Riset Komunikasi"
+      "title": "世論指標の信頼性テスト",
+      "name": "世論指標の信頼性テスト",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0109": {
-      "title": "Pitching Deck Produk Mahasiswa",
-      "name": "Pitching Deck Produk Mahasiswa",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "プレゼン用ピッチデッキ作成",
+      "name": "プレゼン用ピッチデッキ作成",
+      "course": "プレゼンテーション＆交渉技法"
     },
     "TSK-0110": {
-      "title": "Roleplay Negosiasi B2B Sponsorship",
-      "name": "Roleplay Negosiasi B2B Sponsorship",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "B2Bスポンサー交渉ロールプレイ",
+      "name": "B2Bスポンサー交渉ロールプレイ",
+      "course": "プレゼンテーション＆交渉技法"
     },
     "TSK-0111": {
-      "title": "Simulasi Mediasi Sengketa Stakeholder",
-      "name": "Simulasi Mediasi Sengketa Stakeholder",
-      "course": "Teknik Presentasi & Negosiasi"
+      "title": "ステークホルダー紛争調停訓練",
+      "name": "ステークホルダー紛争調停訓練",
+      "course": "プレゼンテーション＆交渉技法"
     },
     "TSK-0112": {
-      "title": "Studi Kasus Sengketa ITE",
-      "name": "Studi Kasus Sengketa ITE",
-      "course": "Etika & Hukum Pers"
+      "title": "サイバー法判例ケーススタディ",
+      "name": "サイバー法判例ケーススタディ",
+      "course": "メディア法＆報道倫理"
     },
     "TSK-0113": {
-      "title": "Analisis Pelanggaran Kode Etik Jurnalistik",
-      "name": "Analisis Pelanggaran Kode Etik Jurnalistik",
-      "course": "Etika & Hukum Pers"
+      "title": "ジャーナリズム倫理違反分析",
+      "name": "ジャーナリズム倫理違反分析",
+      "course": "メディア法＆報道倫理"
     },
     "TSK-0114": {
-      "title": "Observasi Etnografi Komunitas",
-      "name": "Observasi Etnografi Komunitas",
-      "course": "Komunikasi Antarbudaya"
+      "title": "コミュニティ民族誌フィールド調査",
+      "name": "コミュニティ民族誌フィールド調査",
+      "course": "異文化間コミュニケーション"
     },
     "TSK-0115": {
-      "title": "Mini Dokumenter Sosio-Budaya",
-      "name": "Mini Dokumenter Sosio-Budaya",
-      "course": "Komunikasi Antarbudaya"
+      "title": "社会文化ミニドキュメンタリー",
+      "name": "社会文化ミニドキュメンタリー",
+      "course": "異文化間コミュニケーション"
     },
     "TSK-0116": {
-      "title": "Studi Diplomasi Budaya Komparatif",
-      "name": "Studi Diplomasi Budaya Komparatif",
-      "course": "Komunikasi Antarbudaya"
+      "title": "比較文化外交ブリーフィング",
+      "name": "比較文化外交ブリーフィング",
+      "course": "異文化間コミュニケーション"
     },
     "TSK-0117": {
-      "title": "FGD Persepsi Brand Komunitas Lokal",
-      "name": "FGD Persepsi Brand Komunitas Lokal",
-      "course": "Riset Komunikasi"
+      "title": "地元ブランド認知FGD調査",
+      "name": "地元ブランド認知FGD調査",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0118": {
-      "title": "Konferensi Pers Tanggap Darurat Bencana",
-      "name": "Konferensi Pers Tanggap Darurat Bencana",
-      "course": "Manajemen PR & Krisis"
+      "title": "緊急災害対応記者会見演習",
+      "name": "緊急災害対応記者会見演習",
+      "course": "PR＆危機管理マネジメント"
     },
     "TSK-0119": {
-      "title": "Laporan Riset Persepsi Publik (Standar)",
-      "name": "Laporan Riset Persepsi Publik (Standar)",
-      "course": "Riset Komunikasi"
+      "title": "世論調査総合報告書 (標準)",
+      "name": "世論調査総合報告書 (標準)",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0120": {
-      "title": "Strategi Komunikasi Krisis Multinasional Komprehensif",
-      "name": "Strategi Komunikasi Krisis Multinasional Komprehensif",
-      "course": "Riset Komunikasi"
+      "title": "多国籍企業危機管理広報戦略",
+      "name": "多国籍企業危機管理広報戦略",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0121": {
-      "title": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
-      "name": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
-      "course": "Riset Komunikasi"
+      "title": "卒業論文: 国際評価監査と政策アドボカシー",
+      "name": "卒業論文: 国際評価監査と政策アドボカシー",
+      "course": "コミュニケーション調査・実証研究"
     },
     "TSK-0201": {
-      "title": "書評： Puisi Angkatan 45",
-      "name": "書評： Puisi Angkatan 45",
-      "course": "Teori Kritik Sastra"
+      "title": "45年代詩選集レビュー",
+      "name": "45年代詩選集レビュー",
+      "course": "文学批評理論"
     },
     "TSK-0202": {
-      "title": "小論文： Komparasi Kritik Strukturalis",
-      "name": "小論文： Komparasi Kritik Strukturalis",
-      "course": "Teori Kritik Sastra"
+      "title": "構造主義比較批評エッセイ",
+      "name": "構造主義比較批評エッセイ",
+      "course": "文学批評理論"
     },
     "TSK-0203": {
-      "title": "Transkripsi Aksara Kuno",
-      "name": "Transkripsi Aksara Kuno",
-      "course": "Filologi Nusantara"
+      "title": "古文書文字解読・転写",
+      "name": "古文書文字解読・転写",
+      "course": "群島文献学・古典解読"
     },
     "TSK-0204": {
-      "title": "Aparatus Kritik Naskah Melayu",
-      "name": "Aparatus Kritik Naskah Melayu",
-      "course": "Filologi Nusantara"
+      "title": "古典マレー語写本校訂注記",
+      "name": "古典マレー語写本校訂注記",
+      "course": "群島文献学・古典解読"
     },
     "TSK-0205": {
-      "title": "Kodikologi & Restorasi Manuskrip Daun Lontar",
-      "name": "Kodikologi & Restorasi Manuskrip Daun Lontar",
-      "course": "Filologi Nusantara"
+      "title": "ロンタル椰子写本の古文書学修復",
+      "name": "ロンタル椰子写本の古文書学修復",
+      "course": "群島文献学・古典解読"
     },
     "TSK-0206": {
-      "title": "Katalogisasi Ragam Gaul Remaja",
-      "name": "Katalogisasi Ragam Gaul Remaja",
-      "course": "Sosiolinguistik"
+      "title": "若者スラング＆社会言語学語彙集",
+      "name": "若者スラング＆社会言語学語彙集",
+      "course": "社会言語学"
     },
     "TSK-0207": {
-      "title": "Analisis Alih Kode di Media Sosial",
-      "name": "Analisis Alih Kode di Media Sosial",
-      "course": "Sosiolinguistik"
+      "title": "SNSコードスイッチング言語分析",
+      "name": "SNSコードスイッチング言語分析",
+      "course": "社会言語学"
     },
     "TSK-0208": {
-      "title": "Pemetaan Dialektologi Komunitas Urban",
-      "name": "Pemetaan Dialektologi Komunitas Urban",
-      "course": "Sosiolinguistik"
+      "title": "都市方言学マッピング調査",
+      "name": "都市方言学マッピング調査",
+      "course": "社会言語学"
     },
     "TSK-0209": {
-      "title": "Drafting Karakter & Premis",
-      "name": "Drafting Karakter & Premis",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "小説キャラクター設定＆プロット草案",
+      "name": "小説キャラクター設定＆プロット草案",
+      "course": "創作散文・クリエイティブライティング"
     },
     "TSK-0210": {
-      "title": "Antologi Cerpen Tematik",
-      "name": "Antologi Cerpen Tematik",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "テーマ短編小説アンソロジー",
+      "name": "テーマ短編小説アンソロジー",
+      "course": "創作散文・クリエイティブライティング"
     },
     "TSK-0211": {
-      "title": "Eksplorasi Metafora Realisme Magis",
-      "name": "Eksplorasi Metafora Realisme Magis",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "魔術的リアリズム隠喩表現探究",
+      "name": "魔術的リアリズム隠喩表現探究",
+      "course": "創作散文・クリエイティブライティング"
     },
     "TSK-0212": {
-      "title": "小論文： Refleksi Peninggalan Arkeologis",
-      "name": "小論文： Refleksi Peninggalan Arkeologis",
-      "course": "Sejarah Kebudayaan Indonesia"
+      "title": "考古学遺産探訪リフレクション",
+      "name": "考古学遺産探訪リフレクション",
+      "course": "インドネシア文化史"
     },
     "TSK-0213": {
-      "title": "Historiografi Sastra Pujangga Baru",
-      "name": "Historiografi Sastra Pujangga Baru",
-      "course": "Sejarah Kebudayaan Indonesia"
+      "title": "文芸復興運動文学史編纂",
+      "name": "文芸復興運動文学史編纂",
+      "course": "インドネシア文化史"
     },
     "TSK-0214": {
-      "title": "Analisis Implikatur Tuturan Politisi",
-      "name": "Analisis Implikatur Tuturan Politisi",
-      "course": "Semantik & Pragmatik"
+      "title": "政治家演説の会話含意分析",
+      "name": "政治家演説の会話含意分析",
+      "course": "意味論＆語用論"
     },
     "TSK-0215": {
-      "title": "Laporan Dekonstruksi Wacana",
-      "name": "Laporan Dekonstruksi Wacana",
-      "course": "Semantik & Pragmatik"
+      "title": "批判的言説脱構築レポート",
+      "name": "批判的言説脱構築レポート",
+      "course": "意味論＆語用論"
     },
     "TSK-0216": {
-      "title": "Analisis Kohesi & Koherensi Kolom Opini",
-      "name": "Analisis Kohesi & Koherensi Kolom Opini",
-      "course": "Semantik & Pragmatik"
+      "title": "論説コラムの結束性＆首尾一貫性分析",
+      "name": "論説コラムの結束性＆首尾一貫性分析",
+      "course": "意味論＆語用論"
     },
     "TSK-0217": {
-      "title": "Telaah Psikoanalisis Tokoh Fiksi",
-      "name": "Telaah Psikoanalisis Tokoh Fiksi",
-      "course": "Teori Kritik Sastra"
+      "title": "文学登場人物の精神分析批評",
+      "name": "文学登場人物の精神分析批評",
+      "course": "文学批評理論"
     },
     "TSK-0218": {
-      "title": "Naskah Drama Teater Kontemporer",
-      "name": "Naskah Drama Teater Kontemporer",
-      "course": "Penulisan Prosa Kreatif"
+      "title": "現代前衛演劇ステージ脚本",
+      "name": "現代前衛演劇ステージ脚本",
+      "course": "創作散文・クリエイティブライティング"
     },
     "TSK-0219": {
-      "title": "Monograf 批評研究： Poskolonial (Standar)",
-      "name": "Monograf 批評研究： Poskolonial (Standar)",
-      "course": "Teori Kritik Sastra"
+      "title": "ポストコロニアル文学批判モノグラフ (標準)",
+      "name": "ポストコロニアル文学批判モノグラフ (標準)",
+      "course": "文学批評理論"
     },
     "TSK-0220": {
-      "title": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
-      "name": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
-      "course": "Teori Kritik Sastra"
+      "title": "古典文学叙事詩再構築＆解釈学探求",
+      "name": "古典文学叙事詩再構築＆解釈学探求",
+      "course": "文学批評理論"
     },
     "TSK-0221": {
-      "title": "Masterpiece 批評研究： Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
-      "name": "Masterpiece 批評研究： Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
-      "course": "Teori Kritik Sastra"
+      "title": "卒業論文: 大陸横断比較文学大作＆査読論文",
+      "name": "卒業論文: 大陸横断比較文学大作＆査読論文",
+      "course": "文学批評理論"
     },
     "TSK-0301": {
-      "title": "ムードボード・アイデア出し & Brainstorming Logo",
-      "name": "ムードボード・アイデア出し & Brainstorming Logo",
-      "course": "Desain Identitas Visual"
+      "title": "ロゴのムードボード＆発想ブレスト",
+      "name": "ロゴのムードボード＆発想ブレスト",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0302": {
-      "title": "Eksplorasi ベクタースケッチ検証",
-      "name": "Eksplorasi ベクタースケッチ検証",
-      "course": "Desain Identitas Visual"
+      "title": "ベクタースケッチ＆幾何学探究",
+      "name": "ベクタースケッチ＆幾何学探究",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0303": {
-      "title": "Redesain Visual Packaging UMKM",
-      "name": "Redesain Visual Packaging UMKM",
-      "course": "Desain Identitas Visual"
+      "title": "地域企業パッケージのリデザイン",
+      "name": "地域企業パッケージのリデザイン",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0304": {
-      "title": "Eksperimen Hand-Lettering Poster",
-      "name": "Eksperimen Hand-Lettering Poster",
-      "course": "Tipografi Aplikatif"
+      "title": "手描きレタリングポスター実験",
+      "name": "手描きレタリングポスター実験",
+      "course": "応用タイポグラフィ設計"
     },
     "TSK-0305": {
-      "title": "Spesimen Font Khusus Identitas",
-      "name": "Spesimen Font Khusus Identitas",
-      "course": "Tipografi Aplikatif"
+      "title": "ブランド専用フォント見本帳作成",
+      "name": "ブランド専用フォント見本帳作成",
+      "course": "応用タイポグラフィ設計"
     },
     "TSK-0306": {
-      "title": "Eksplorasi Tipografi Kinetik Digital",
-      "name": "Eksplorasi Tipografi Kinetik Digital",
-      "course": "Tipografi Aplikatif"
+      "title": "デジタルキネティックタイポグラフィ",
+      "name": "デジタルキネティックタイポグラフィ",
+      "course": "応用タイポグラフィ設計"
     },
     "TSK-0307": {
-      "title": "Studi Anatomi & Pencahayaan Dasar",
-      "name": "Studi Anatomi & Pencahayaan Dasar",
-      "course": "Ilustrasi Digital"
+      "title": "美術解剖学＆基礎ライティング習作",
+      "name": "美術解剖学＆基礎ライティング習作",
+      "course": "デジタルイラストレーション"
     },
     "TSK-0308": {
-      "title": "Karakter Concept Art Sheet",
-      "name": "Karakter Concept Art Sheet",
-      "course": "Ilustrasi Digital"
+      "title": "キャラクターコンセプト三面図",
+      "name": "キャラクターコンセプト三面図",
+      "course": "デジタルイラストレーション"
     },
     "TSK-0309": {
-      "title": "Desain Enviroment & Matte Painting",
-      "name": "Desain Enviroment & Matte Painting",
-      "course": "Ilustrasi Digital"
+      "title": "背景コンセプトアート＆マットペイント",
+      "name": "背景コンセプトアート＆マットペイント",
+      "course": "デジタルイラストレーション"
     },
     "TSK-0310": {
-      "title": "Teknik Lighting Produk Studio",
-      "name": "Teknik Lighting Produk Studio",
-      "course": "Fotografi Komersial"
+      "title": "スタジオ製品撮影ライティング演習",
+      "name": "スタジオ製品撮影ライティング演習",
+      "course": "商業広告写真演習"
     },
     "TSK-0311": {
-      "title": "Lookbook Katalog Fesyen",
-      "name": "Lookbook Katalog Fesyen",
-      "course": "Fotografi Komersial"
+      "title": "ファッションルックブック編集レイアウト",
+      "name": "ファッションルックブック編集レイアウト",
+      "course": "商業広告写真演習"
     },
     "TSK-0312": {
-      "title": "Seri Foto Editorial Cerita Konseptual",
-      "name": "Seri Foto Editorial Cerita Konseptual",
-      "course": "Fotografi Komersial"
+      "title": "コンセプチュアルフォト連作シリーズ",
+      "name": "コンセプチュアルフォト連作シリーズ",
+      "course": "商業広告写真演習"
     },
     "TSK-0313": {
-      "title": "User Flow & Wireframing Aplikasi",
-      "name": "User Flow & Wireframing Aplikasi",
-      "course": "UI/UX Dasar"
+      "title": "アプリのユーザーフロー＆ワイヤーフレーム",
+      "name": "アプリのユーザーフロー＆ワイヤーフレーム",
+      "course": "UI/UX基礎・ユーザー体験設計"
     },
     "TSK-0314": {
-      "title": "Prototype Interaktif Hi-Fi Aplikasi",
-      "name": "Prototype Interaktif Hi-Fi Aplikasi",
-      "course": "UI/UX Dasar"
+      "title": "高精度インタラクティブプロトタイプ",
+      "name": "高精度インタラクティブプロトタイプ",
+      "course": "UI/UX基礎・ユーザー体験設計"
     },
     "TSK-0315": {
-      "title": "Usability Testing & Audit Heuristik UX",
-      "name": "Usability Testing & Audit Heuristik UX",
-      "course": "UI/UX Dasar"
+      "title": "ユーザビリティテスト＆ヒューリスティック診断",
+      "name": "ユーザビリティテスト＆ヒューリスティック診断",
+      "course": "UI/UX基礎・ユーザー体験設計"
     },
     "TSK-0316": {
-      "title": "小論文： Komparasi Surealisme & Pop Art",
-      "name": "小論文： Komparasi Surealisme & Pop Art",
-      "course": "Sejarah Seni Rupa Modern"
+      "title": "シュルレアリスムvsポップアート比較論考",
+      "name": "シュルレアリスムvsポップアート比較論考",
+      "course": "近代美術史"
     },
     "TSK-0317": {
-      "title": "Kurasi Mini Pameran Virtual Seni Rupa",
-      "name": "Kurasi Mini Pameran Virtual Seni Rupa",
-      "course": "Sejarah Seni Rupa Modern"
+      "title": "バーチャル美術館企画展キュレーション",
+      "name": "バーチャル美術館企画展キュレーション",
+      "course": "近代美術史"
     },
     "TSK-0318": {
-      "title": "Video Bumper Motion Graphic Logo",
-      "name": "Video Bumper Motion Graphic Logo",
-      "course": "Desain Identitas Visual"
+      "title": "ロゴモーショングラフィックス映像",
+      "name": "ロゴモーショングラフィックス映像",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0319": {
-      "title": "Brand Guideline Manual Lengkap (Standar)",
-      "name": "Brand Guideline Manual Lengkap (Standar)",
-      "course": "Desain Identitas Visual"
+      "title": "完全版ブランドアイデンティティ規定書 (標準)",
+      "name": "完全版ブランドアイデンティティ規定書 (標準)",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0320": {
-      "title": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
-      "name": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
-      "course": "Desain Identitas Visual"
+      "title": "オムニチャネル企業ブランド再構築設計",
+      "name": "オムニチャネル企業ブランド再構築設計",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0321": {
-      "title": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
-      "name": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
-      "course": "Desain Identitas Visual"
+      "title": "卒業制作: スマートシティ景観サイン＆都市UI設計",
+      "name": "卒業制作: スマートシティ景観サイン＆都市UI設計",
+      "course": "ヴィジュアル・アイデンティティ設計"
     },
     "TSK-0401": {
-      "title": "財務指標算定： Likuiditas",
-      "name": "財務指標算定： Likuiditas",
-      "course": "Analisis Laporan Keuangan"
+      "title": "流動性比率の計算＆財務健全性分析",
+      "name": "流動性比率の計算＆財務健全性分析",
+      "course": "財務諸表分析論"
     },
     "TSK-0402": {
-      "title": "実績監査： Saham Bluechip 5 Tahun",
-      "name": "実績監査： Saham Bluechip 5 Tahun",
-      "course": "Analisis Laporan Keuangan"
+      "title": "優良銘柄5年間パフォーマンス監査",
+      "name": "優良銘柄5年間パフォーマンス監査",
+      "course": "財務諸表分析論"
     },
     "TSK-0403": {
-      "title": "Stress-Testing Rasio Solvabilitas Korporasi",
-      "name": "Stress-Testing Rasio Solvabilitas Korporasi",
-      "course": "Analisis Laporan Keuangan"
+      "title": "企業ソルベンシー・ストレステスト",
+      "name": "企業ソルベンシー・ストレステスト",
+      "course": "財務諸表分析論"
     },
     "TSK-0404": {
-      "title": "Audit Campaign Medsos Brand F&B",
-      "name": "Audit Campaign Medsos Brand F&B",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "飲食チェーンSNSキャンペーン監査",
+      "name": "飲食チェーンSNSキャンペーン監査",
+      "course": "アドバンスド・マーケティングマネジメント"
     },
     "TSK-0405": {
-      "title": "Penyusunan GTM (Go-To-Market) Strategy",
-      "name": "Penyusunan GTM (Go-To-Market) Strategy",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "GTM (市場投入) 戦略ブループリント",
+      "name": "GTM (市場投入) 戦略ブループリント",
+      "course": "アドバンスド・マーケティングマネジメント"
     },
     "TSK-0406": {
-      "title": "Analisis CAC & LTV Akuisisi Pelanggan",
-      "name": "Analisis CAC & LTV Akuisisi Pelanggan",
-      "course": "Manajemen Pemasaran Lanjutan"
+      "title": "顧客獲得単価(CAC)＆LTV収益分析モデル",
+      "name": "顧客獲得単価(CAC)＆LTV収益分析モデル",
+      "course": "アドバンスド・マーケティングマネジメント"
     },
     "TSK-0407": {
-      "title": "Riset Pasar & Validasi Masalah",
-      "name": "Riset Pasar & Validasi Masalah",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "市場調査＆ペインポイント検証",
+      "name": "市場調査＆ペインポイント検証",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0408": {
-      "title": "Proyeksi Cash Flow & Sensitivity Analysis",
-      "name": "Proyeksi Cash Flow & Sensitivity Analysis",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "DCFキャッシュフロー予測＆感応度分析",
+      "name": "DCFキャッシュフロー予測＆感応度分析",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0409": {
-      "title": "Simulasi Portofolio Trading Harian",
-      "name": "Simulasi Portofolio Trading Harian",
-      "course": "Pasar Modal & Investasi"
+      "title": "デイトレード仮想ポートフォリオ運用",
+      "name": "デイトレード仮想ポートフォリオ運用",
+      "course": "資本市場論＆投資戦略"
     },
     "TSK-0410": {
-      "title": "Valuasi Saham Sektor Perbankan",
-      "name": "Valuasi Saham Sektor Perbankan",
-      "course": "Pasar Modal & Investasi"
+      "title": "銀行セクター株式バリュエーション",
+      "name": "銀行セクター株式バリュエーション",
+      "course": "資本市場論＆投資戦略"
     },
     "TSK-0411": {
-      "title": "Strategi Lindung Nilai Derivatif Opsi",
-      "name": "Strategi Lindung Nilai Derivatif Opsi",
-      "course": "Pasar Modal & Investasi"
+      "title": "金融派生商品オプションヘッジ戦略",
+      "name": "金融派生商品オプションヘッジ戦略",
+      "course": "資本市場論＆投資戦略"
     },
     "TSK-0412": {
-      "title": "Rekonsiliasi Fiskal & SPT Badan",
-      "name": "Rekonsiliasi Fiskal & SPT Badan",
-      "course": "Perpajakan Perusahaan"
+      "title": "法人税申告調整＆税務会計照合",
+      "name": "法人税申告調整＆税務会計照合",
+      "course": "企業租税法＆税務会計"
     },
     "TSK-0413": {
-      "title": "Perhitungan PPh 21/23 & Tax Planning",
-      "name": "Perhitungan PPh 21/23 & Tax Planning",
-      "course": "Perpajakan Perusahaan"
+      "title": "源泉徴収税計算＆戦略的節税プラン",
+      "name": "源泉徴収税計算＆戦略的節税プラン",
+      "course": "企業租税法＆税務会計"
     },
     "TSK-0414": {
-      "title": "Studi Elastisitas Permintaan",
-      "name": "Studi Elastisitas Permintaan",
-      "course": "Ekonomi Manajerial"
+      "title": "価格弾力性計量経済モデル分析",
+      "name": "価格弾力性計量経済モデル分析",
+      "course": "マネジリアル・エコノミクス"
     },
     "TSK-0415": {
-      "title": "Model Penetapan Harga Oligopoli Pasar",
-      "name": "Model Penetapan Harga Oligopoli Pasar",
-      "course": "Ekonomi Manajerial"
+      "title": "寡占市場ゲーム理論価格設定モデル",
+      "name": "寡占市場ゲーム理論価格設定モデル",
+      "course": "マネジリアル・エコノミクス"
     },
     "TSK-0416": {
-      "title": "Simulasi Resolusi Konflik Serikat Buruh",
-      "name": "Simulasi Resolusi Konflik Serikat Buruh",
-      "course": "Kepemimpinan & Negosiasi Bisnis"
+      "title": "労働争議調停＆労使交渉シミュレーション",
+      "name": "労働争議調停＆労使交渉シミュレーション",
+      "course": "ビジネスリーダーシップ＆交渉戦略"
     },
     "TSK-0417": {
-      "title": "Analisis Gaya Kepemimpinan C-Level",
-      "name": "Analisis Gaya Kepemimpinan C-Level",
-      "course": "Kepemimpinan & Negosiasi Bisnis"
+      "title": "経営幹部 (C-Level) リーダーシップ監査",
+      "name": "経営幹部 (C-Level) リーダーシップ監査",
+      "course": "ビジネスリーダーシップ＆交渉戦略"
     },
     "TSK-0418": {
-      "title": "Pitch Deck Investor & 批評研究： Risiko ESG",
-      "name": "Pitch Deck Investor & 批評研究： Risiko ESG",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "投資家向けピッチ＆ESGリスク評価",
+      "name": "投資家向けピッチ＆ESGリスク評価",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0419": {
-      "title": "Comprehensive Pitch & Business Plan (Standar)",
-      "name": "Comprehensive Pitch & Business Plan (Standar)",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "総合ビジネスプラン＆事業計画書 (標準)",
+      "name": "総合ビジネスプラン＆事業計画書 (標準)",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0420": {
-      "title": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
-      "name": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "ユニコーン企業M&A評価＆債務再編",
+      "name": "ユニコーン企業M&A評価＆債務再編",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0421": {
-      "title": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
-      "name": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
-      "course": "Studi Kelayakan Bisnis"
+      "title": "卒業論文: 巨大財閥IPO上場目論見書＆グローバル展開",
+      "name": "卒業論文: 巨大財閥IPO上場目論見書＆グローバル展開",
+      "course": "ビジネス実行可能性調査 (FS)"
     },
     "TSK-0501": {
-      "title": "Penyusunan Modul Ajar Kurikulum",
-      "name": "Penyusunan Modul Ajar Kurikulum",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "カリキュラム学習指導案モジュール設計",
+      "name": "カリキュラム学習指導案モジュール設計",
+      "course": "授業指導案・カリキュラム設計 (RPP)"
     },
     "TSK-0502": {
-      "title": "Integrasi Media Interaktif Lesson Plan",
-      "name": "Integrasi Media Interaktif Lesson Plan",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "インタラクティブ教材指導案の統合",
+      "name": "インタラクティブ教材指導案の統合",
+      "course": "授業指導案・カリキュラム設計 (RPP)"
     },
     "TSK-0503": {
-      "title": "Pemetaan Capaian Pembelajaran Diferensiasi",
-      "name": "Pemetaan Capaian Pembelajaran Diferensiasi",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "習熟度別学習到達度マッピング",
+      "name": "習熟度別学習到達度マッピング",
+      "course": "授業指導案・カリキュラム設計 (RPP)"
     },
     "TSK-0504": {
-      "title": "Rancangan Skenario Praktik Mengajar",
-      "name": "Rancangan Skenario Praktik Mengajar",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "模擬授業実践シナリオ立案",
+      "name": "模擬授業実践シナリオ立案",
+      "course": "マイクロティーチング実習"
     },
     "TSK-0505": {
-      "title": "Praktik Rekaman Mengajar Terbimbing",
-      "name": "Praktik Rekaman Mengajar Terbimbing",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "指導付き録画マイクロティーチング実習",
+      "name": "指導付き録画マイクロティーチング実習",
+      "course": "マイクロティーチング実習"
     },
     "TSK-0506": {
-      "title": "Peer Assessment & Simulasi Manajemen Kelas",
-      "name": "Peer Assessment & Simulasi Manajemen Kelas",
-      "course": "Pengajaran Mikro (Microteaching)"
+      "title": "相互評価＆学級経営シミュレーション",
+      "name": "相互評価＆学級経営シミュレーション",
+      "course": "マイクロティーチング実習"
     },
     "TSK-0507": {
-      "title": "Pembuatan Bank Soal HOTS",
-      "name": "Pembuatan Bank Soal HOTS",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "高次思考力 (HOTS) 評価問題バンク作成",
+      "name": "高次思考力 (HOTS) 評価問題バンク作成",
+      "course": "言語教育評価・テスト論"
     },
     "TSK-0508": {
-      "title": "Uji Validitas & Reliabilitas Butir Soal",
-      "name": "Uji Validitas & Reliabilitas Butir Soal",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "テスト項目の妥当性＆信頼性分析",
+      "name": "テスト項目の妥当性＆信頼性分析",
+      "course": "言語教育評価・テスト論"
     },
     "TSK-0509": {
-      "title": "Desain Rubrik Asesmen Diagnostik Siswa",
-      "name": "Desain Rubrik Asesmen Diagnostik Siswa",
-      "course": "Evaluasi Pembelajaran Bahasa"
+      "title": "学習診断ルーブリック評価基準策定",
+      "name": "学習診断ルーブリック評価基準策定",
+      "course": "言語教育評価・テスト論"
     },
     "TSK-0510": {
-      "title": "Studi Kasus Kesulitan Belajar Anak",
-      "name": "Studi Kasus Kesulitan Belajar Anak",
-      "course": "Psikologi Perkembangan Peserta Didik"
+      "title": "学習障害児の臨床事例ケーススタディ",
+      "name": "学習障害児の臨床事例ケーススタディ",
+      "course": "発達心理学・学習者理解"
     },
     "TSK-0511": {
-      "title": "Program Intervensi Bimbingan Inklusif",
-      "name": "Program Intervensi Bimbingan Inklusif",
-      "course": "Psikologi Perkembangan Peserta Didik"
+      "title": "インクルーシブ教育個別支援計画",
+      "name": "インクルーシブ教育個別支援計画",
+      "course": "発達心理学・学習者理解"
     },
     "TSK-0512": {
-      "title": "Storyboard Gamifikasi Kuis",
-      "name": "Storyboard Gamifikasi Kuis",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "ゲーミフィケーション小テスト絵コンテ",
+      "name": "ゲーミフィケーション小テスト絵コンテ",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0513": {
-      "title": "Modul Pembelajaran Audio-Visual Interaktif",
-      "name": "Modul Pembelajaran Audio-Visual Interaktif",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "視聴覚インタラクティブ学習モジュール",
+      "name": "視聴覚インタラクティブ学習モジュール",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0514": {
-      "title": "Aplikasi Gamifikasi Pembelajaran Kosakata",
-      "name": "Aplikasi Gamifikasi Pembelajaran Kosakata",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "語彙学習ゲーミフィケーション試作",
+      "name": "語彙学習ゲーミフィケーション試作",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0515": {
-      "title": "Analisis Ketimpangan Akses Belajar 3T",
-      "name": "Analisis Ketimpangan Akses Belajar 3T",
-      "course": "Sosiologi Pendidikan"
+      "title": "過疎地・へき地教育格差の社会学的調査",
+      "name": "過疎地・へき地教育格差の社会学的調査",
+      "course": "教育社会学"
     },
     "TSK-0516": {
-      "title": "小論文： Kebijakan Zonasi & Pemerataan Sekolah",
-      "name": "小論文： Kebijakan Zonasi & Pemerataan Sekolah",
-      "course": "Sosiologi Pendidikan"
+      "title": "学校区制度＆教育格差是正政策論考",
+      "name": "学校区制度＆教育格差是正政策論考",
+      "course": "教育社会学"
     },
     "TSK-0517": {
-      "title": "Survei Partisipasi Orang Tua Komunitas Marjinal",
-      "name": "Survei Partisipasi Orang Tua Komunitas Marjinal",
-      "course": "Sosiologi Pendidikan"
+      "title": "困窮家庭・保護者教育参加実態調査",
+      "name": "困窮家庭・保護者教育参加実態調査",
+      "course": "教育社会学"
     },
     "TSK-0518": {
-      "title": "Workshop Model Project-Based Learning (PjBL)",
-      "name": "Workshop Model Project-Based Learning (PjBL)",
-      "course": "Perencanaan Pembelajaran (RPP)"
+      "title": "PBL (課題解決型学習) ワークショップ企画",
+      "name": "PBL (課題解決型学習) ワークショップ企画",
+      "course": "授業指導案・カリキュラム設計 (RPP)"
     },
     "TSK-0519": {
-      "title": "Platform E-Learning Modul Interaktif (Standar)",
-      "name": "Platform E-Learning Modul Interaktif (Standar)",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "オンライン対話型学習プラットフォーム (標準)",
+      "name": "オンライン対話型学習プラットフォーム (標準)",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0520": {
-      "title": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
-      "name": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "へき地向けAI適応型学習エコシステム",
+      "name": "へき地向けAI適応型学習エコシステム",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0521": {
-      "title": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
-      "name": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
-      "course": "Pengembangan Bahan Ajar Digital"
+      "title": "卒業論文: 全国規模VR言語習得プラットフォーム構築",
+      "name": "卒業論文: 全国規模VR言語習得プラットフォーム構築",
+      "course": "デジタル教材開発演習"
     },
     "TSK-0601": {
-      "title": "アルゴリズム実装： Graf Dijkstra",
-      "name": "アルゴリズム実装： Graf Dijkstra",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "ダイクストラ最短経路アルゴリズム実装",
+      "name": "ダイクストラ最短経路アルゴリズム実装",
+      "course": "高度アルゴリズム＆データ構造"
     },
     "TSK-0602": {
-      "title": "ベンチマーク測定： Kompleksitas Waktu & Memori",
-      "name": "ベンチマーク測定： Kompleksitas Waktu & Memori",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "計算量 (Big-O)＆メモリベンチマーク",
+      "name": "計算量 (Big-O)＆メモリベンチマーク",
+      "course": "高度アルゴリズム＆データ構造"
     },
     "TSK-0603": {
-      "title": "Optimasi Algoritma Kompresi Huffman Tree",
-      "name": "Optimasi Algoritma Kompresi Huffman Tree",
-      "course": "Algoritma & Struktur Data Lanjutan"
+      "title": "ハフマン符号化木構造データ圧縮最適化",
+      "name": "ハフマン符号化木構造データ圧縮最適化",
+      "course": "高度アルゴリズム＆データ構造"
     },
     "TSK-0604": {
-      "title": "Refactoring Desain Pola MVC",
-      "name": "Refactoring Desain Pola MVC",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "MVCデザインパターン構造リファクタリング",
+      "name": "MVCデザインパターン構造リファクタリング",
+      "course": "オブジェクト指向プログラミング (OOP)"
     },
     "TSK-0605": {
-      "title": "Aplikasi Desktop Manajemen Gudang",
-      "name": "Aplikasi Desktop Manajemen Gudang",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "在庫管理デスクトップアプリケーション開発",
+      "name": "在庫管理デスクトップアプリケーション開発",
+      "course": "オブジェクト指向プログラミング (OOP)"
     },
     "TSK-0606": {
-      "title": "Unit Testing & Arsitektur Microservices Mock",
-      "name": "Unit Testing & Arsitektur Microservices Mock",
-      "course": "Pemrograman Berorientasi Objek"
+      "title": "マイクロサービスモック設計＆単体テスト",
+      "name": "マイクロサービスモック設計＆単体テスト",
+      "course": "オブジェクト指向プログラミング (OOP)"
     },
     "TSK-0607": {
-      "title": "Aproksimasi Akar Persamaan Non-Linier",
-      "name": "Aproksimasi Akar Persamaan Non-Linier",
-      "course": "Metode Numerik & Optimasi"
+      "title": "非線形方程式の数値解析求根アルゴリズム",
+      "name": "非線形方程式の数値解析求根アルゴリズム",
+      "course": "数値計算法＆最適化理論"
     },
     "TSK-0608": {
-      "title": "Solusi Komputasi Matriks Multivariat",
-      "name": "Solusi Komputasi Matriks Multivariat",
-      "course": "Metode Numerik & Optimasi"
+      "title": "多変量行列計算大規模数値ソルバー",
+      "name": "多変量行列計算大規模数値ソルバー",
+      "course": "数値計算法＆最適化理論"
     },
     "TSK-0609": {
-      "title": "Simulasi Persamaan Diferensial Runge-Kutta",
-      "name": "Simulasi Persamaan Diferensial Runge-Kutta",
-      "course": "Metode Numerik & Optimasi"
+      "title": "ルンゲ＝クッタ法による微分方程式シミュレーション",
+      "name": "ルンゲ＝クッタ法による微分方程式シミュレーション",
+      "course": "数値計算法＆最適化理論"
     },
     "TSK-0610": {
-      "title": "Normalisasi ERD & Skema Sharding",
-      "name": "Normalisasi ERD & Skema Sharding",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "ERD正規化＆シャーディングスキーマ設計",
+      "name": "ERD正規化＆シャーディングスキーマ設計",
+      "course": "分散型データベースシステム"
     },
     "TSK-0611": {
-      "title": "Replika Cluster Database & Query Profiling",
-      "name": "Replika Cluster Database & Query Profiling",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "DBレプリケーション＆クエリプロファイリング",
+      "name": "DBレプリケーション＆クエリプロファイリング",
+      "course": "分散型データベースシステム"
     },
     "TSK-0612": {
-      "title": "Implementasi Protokol Konsensus Raft",
-      "name": "Implementasi Protokol Konsensus Raft",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "Raft分散合意プロトコルエンジン実装",
+      "name": "Raft分散合意プロトコルエンジン実装",
+      "course": "分散型データベースシステム"
     },
     "TSK-0613": {
-      "title": "Implementasi Feedforward Neural Network",
-      "name": "Implementasi Feedforward Neural Network",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "スクラッチ実装の順伝播ニューラルネット",
+      "name": "スクラッチ実装の順伝播ニューラルネット",
+      "course": "計算知能概論"
     },
     "TSK-0614": {
-      "title": "Klasifikasi Dataset Menggunakan Algoritma SVM",
-      "name": "Klasifikasi Dataset Menggunakan Algoritma SVM",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "サポートベクターマシン (SVM) 高次元分類",
+      "name": "サポートベクターマシン (SVM) 高次元分類",
+      "course": "計算知能概論"
     },
     "TSK-0615": {
-      "title": "Model Convolutional Neural Network (CNN) Citra",
-      "name": "Model Convolutional Neural Network (CNN) Citra",
-      "course": "Kecerdasan Komputasional Dasar"
+      "title": "CNN画像認識ディープラーニングモデル",
+      "name": "CNN画像認識ディープラーニングモデル",
+      "course": "計算知能概論"
     },
     "TSK-0616": {
-      "title": "Pemodelan Markov Chain & Regresi Monte Carlo",
-      "name": "Pemodelan Markov Chain & Regresi Monte Carlo",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "マルコフ連鎖モンテカルロ (MCMC) 解析モデル",
+      "name": "マルコフ連鎖モンテカルロ (MCMC) 解析モデル",
+      "course": "高度確率論＆数理統計"
     },
     "TSK-0617": {
-      "title": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
-      "name": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "多変量分散分析 (ANOVA)＆カイ二乗検定",
+      "name": "多変量分散分析 (ANOVA)＆カイ二乗検定",
+      "course": "高度確率論＆数理統計"
     },
     "TSK-0618": {
-      "title": "Estimasi Parameter Bayesian Inference",
-      "name": "Estimasi Parameter Bayesian Inference",
-      "course": "Statistika Probabilitas Lanjut"
+      "title": "ベイズ推論による確率パラメータ推定",
+      "name": "ベイズ推論による確率パラメータ推定",
+      "course": "高度確率論＆数理統計"
     },
     "TSK-0619": {
-      "title": "Sistem Basis Data Terintegrasi Realtime (Standar)",
-      "name": "Sistem Basis Data Terintegrasi Realtime (Standar)",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "リアルタイム統合データベース基盤 (標準)",
+      "name": "リアルタイム統合データベース基盤 (標準)",
+      "course": "分散型データベースシステム"
     },
     "TSK-0620": {
-      "title": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
-      "name": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "超高スループット耐障害性分散クラスタ",
+      "name": "超高スループット耐障害性分散クラスタ",
+      "course": "分散型データベースシステム"
     },
     "TSK-0621": {
-      "title": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
-      "name": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
-      "course": "Sistem Basis Data Terdistribusi"
+      "title": "卒業研究: エンタープライズ向け自律分散ストリーム解析基盤",
+      "name": "卒業研究: エンタープライズ向け自律分散ストリーム解析基盤",
+      "course": "分散型データベースシステム"
     },
     "TSK-0701": {
-      "title": "Refleksi Wawancara Konseling Suportif",
-      "name": "Refleksi Wawancara Konseling Suportif",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "支持的カウンセリング面接内省録",
+      "name": "支持的カウンセリング面接内省録",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0702": {
-      "title": "Analisis Kasus Gangguan Kecemasan Umum",
-      "name": "Analisis Kasus Gangguan Kecemasan Umum",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "全般性不安障害 (GAD) 臨床症例分析",
+      "name": "全般性不安障害 (GAD) 臨床症例分析",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0703": {
-      "title": "Panduan Pertolongan Pertama Psikologis",
-      "name": "Panduan Pertolongan Pertama Psikologis",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "心理的応急処置 (PFA) 現場対応ガイドライン",
+      "name": "心理的応急処置 (PFA) 現場対応ガイドライン",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0704": {
-      "title": "Penyusunan Aitem Skala Regulasi Emosi",
-      "name": "Penyusunan Aitem Skala Regulasi Emosi",
-      "course": "Psikometri & Alat Ukur"
+      "title": "感情調節尺度テスト項目作成",
+      "name": "感情調節尺度テスト項目作成",
+      "course": "心理測定論・テスト尺設計"
     },
     "TSK-0705": {
-      "title": "Uji Validitas & Reliabilitas Alpha",
-      "name": "Uji Validitas & Reliabilitas Alpha",
-      "course": "Psikometri & Alat Ukur"
+      "title": "クロンバックのα係数＆心理統計信頼性検定",
+      "name": "クロンバックのα係数＆心理統計信頼性検定",
+      "course": "心理測定論・テスト尺設計"
     },
     "TSK-0706": {
-      "title": "Analisis Diskriminasi Aitem Karakteristik",
-      "name": "Analisis Diskriminasi Aitem Karakteristik",
-      "course": "Psikometri & Alat Ukur"
+      "title": "項目弁別力＆特性曲線分析",
+      "name": "項目弁別力＆特性曲線分析",
+      "course": "心理測定論・テスト尺設計"
     },
     "TSK-0707": {
-      "title": "Eksperimen Persepsi Visual Stroop Effect",
-      "name": "Eksperimen Persepsi Visual Stroop Effect",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "ストループ効果認知干渉心理実験",
+      "name": "ストループ効果認知干渉心理実験",
+      "course": "認知心理学＆神経科学"
     },
     "TSK-0708": {
-      "title": "Makalah Arsitektur Memori Kerja",
-      "name": "Makalah Arsitektur Memori Kerja",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "ワーキングメモリ構造認知心理学論文",
+      "name": "ワーキングメモリ構造認知心理学論文",
+      "course": "認知心理学＆神経科学"
     },
     "TSK-0709": {
-      "title": "論文レビュー： Neuroplastisitas Otak",
-      "name": "論文レビュー： Neuroplastisitas Otak",
-      "course": "Psikologi Kognitif & Neurosains"
+      "title": "神経可塑性＆脳適応学術レビュー",
+      "name": "神経可塑性＆脳適応学術レビュー",
+      "course": "認知心理学＆神経科学"
     },
     "TSK-0710": {
-      "title": "Lembar Pemantauan Pikiran Negatif",
-      "name": "Lembar Pemantauan Pikiran Negatif",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "自動思考記録表 (コラム法ワークシート)",
+      "name": "自動思考記録表 (コラム法ワークシート)",
+      "course": "行動修正法＆認知行動療法 (CBT)"
     },
     "TSK-0711": {
-      "title": "Modul Intervensi Desensitisasi Sistematis",
-      "name": "Modul Intervensi Desensitisasi Sistematis",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "系統的脱感作療法臨床マニュアル",
+      "name": "系統的脱感作療法臨床マニュアル",
+      "course": "行動修正法＆認知行動療法 (CBT)"
     },
     "TSK-0712": {
-      "title": "Laporan Pembiasaan Operan Belajar",
-      "name": "Laporan Pembiasaan Operan Belajar",
-      "course": "Modifikasi Perilaku & CBT"
+      "title": "オペラント条件づけ行動修正レポート",
+      "name": "オペラント条件づけ行動修正レポート",
+      "course": "行動修正法＆認知行動療法 (CBT)"
     },
     "TSK-0713": {
-      "title": "Eksperimen Lapangan Konformitas",
-      "name": "Eksperimen Lapangan Konformitas",
-      "course": "Psikologi Sosial Eksperimen"
+      "title": "集団同調行動 (アッシュパラダイム) 実験",
+      "name": "集団同調行動 (アッシュパラダイム) 実験",
+      "course": "実験社会心理学演習"
     },
     "TSK-0714": {
-      "title": "Laporan Bystander Effect di Kampus",
-      "name": "Laporan Bystander Effect di Kampus",
-      "course": "Psikologi Sosial Eksperimen"
+      "title": "傍観者効果キャンパス観察調査報告書",
+      "name": "傍観者効果キャンパス観察調査報告書",
+      "course": "実験社会心理学演習"
     },
     "TSK-0715": {
-      "title": "Dilema Etika Kerahasiaan Klien",
-      "name": "Dilema Etika Kerahasiaan Klien",
-      "course": "Kode Etik Psikologi"
+      "title": "クライエント守秘義務と倫理的ジレンマ",
+      "name": "クライエント守秘義務と倫理的ジレンマ",
+      "course": "心理士倫理綱領"
     },
     "TSK-0716": {
-      "title": "Komparasi Informed Consent Riset Digital",
-      "name": "Komparasi Informed Consent Riset Digital",
-      "course": "Kode Etik Psikologi"
+      "title": "デジタル研究インフォームドコンセント規定",
+      "name": "デジタル研究インフォームドコンセント規定",
+      "course": "心理士倫理綱領"
     },
     "TSK-0717": {
-      "title": "Komparasi Humanistik vs Eksistensial",
-      "name": "Komparasi Humanistik vs Eksistensial",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "人間性心理学vs実存主義心理学比較",
+      "name": "人間性心理学vs実存主義心理学比較",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0718": {
-      "title": "Standarisasi Norma Tes Bakat Minat",
-      "name": "Standarisasi Norma Tes Bakat Minat",
-      "course": "Psikometri & Alat Ukur"
+      "title": "職業適性・能力検査の全国標準化",
+      "name": "職業適性・能力検査の全国標準化",
+      "course": "心理測定論・テスト尺設計"
     },
     "TSK-0719": {
-      "title": "Laporan Asesmen Kasus Nyata (Standar)",
-      "name": "Laporan Asesmen Kasus Nyata (Standar)",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "実践臨床心理アセスメント総合報告書 (標準)",
+      "name": "実践臨床心理アセスメント総合報告書 (標準)",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0720": {
-      "title": "Alat Ukur Skala Regulasi Akademik",
-      "name": "Alat Ukur Skala Regulasi Akademik",
-      "course": "Psikometri & Alat Ukur"
+      "title": "学業自己調整力標準化心理尺度開発",
+      "name": "学業自己調整力標準化心理尺度開発",
+      "course": "心理測定論・テスト尺設計"
     },
     "TSK-0721": {
-      "title": "卒業論文： CBT Penurunan Burnout",
-      "name": "卒業論文： CBT Penurunan Burnout",
-      "course": "Psikologi Klinis & Konseling Dasar"
+      "title": "卒業論文: 学業バーンアウトに対する認知行動療法介入研究",
+      "name": "卒業論文: 学業バーンアウトに対する認知行動療法介入研究",
+      "course": "臨床心理学＆カウンセリング基礎"
     },
     "TSK-0801": {
-      "title": "Hapalan Nervus Kranialis & Kadav",
-      "name": "Hapalan Nervus Kranialis & Kadav",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "脳神経12対＆解剖標本速解きドリル",
+      "name": "脳神経12対＆解剖標本速解きドリル",
+      "course": "人体解剖生理学・高次機能"
     },
     "TSK-0802": {
-      "title": "Laporan Diseksi Sistem Jantung",
-      "name": "Laporan Diseksi Sistem Jantung",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "心臓血管系解剖実習レポート",
+      "name": "心臓血管系解剖実習レポート",
+      "course": "人体解剖生理学・高次機能"
     },
     "TSK-0803": {
-      "title": "Jalur Neuromuskular Ekstremitas",
-      "name": "Jalur Neuromuskular Ekstremitas",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "四肢神経筋走行マッピング",
+      "name": "四肢神経筋走行マッピング",
+      "course": "人体解剖生理学・高次機能"
     },
     "TSK-0804": {
-      "title": "Identifikasi Sediaan Darah Tepi",
-      "name": "Identifikasi Sediaan Darah Tepi",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "末梢血塗抹標本顕微鏡細胞同定",
+      "name": "末梢血塗抹標本顕微鏡細胞同定",
+      "course": "臨床病理学＆寄生虫学"
     },
     "TSK-0805": {
-      "title": "Kimia Darah & Elektrolit Pasien Syok",
-      "name": "Kimia Darah & Elektrolit Pasien Syok",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "ショック患者の血液生化学＆電解質補正",
+      "name": "ショック患者の血液生化学＆電解質補正",
+      "course": "臨床病理学＆寄生虫学"
     },
     "TSK-0806": {
-      "title": "Siklus Hidup Vektor Plasmodium",
-      "name": "Siklus Hidup Vektor Plasmodium",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "マラリア原虫生活環と媒介蚊メカニズム",
+      "name": "マラリア原虫生活環と媒介蚊メカニズム",
+      "course": "臨床病理学＆寄生虫学"
     },
     "TSK-0807": {
-      "title": "Kalkulasi Dosis Terapi Pediatrik",
-      "name": "Kalkulasi Dosis Terapi Pediatrik",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "小児薬物療法投与量精密計算",
+      "name": "小児薬物療法投与量精密計算",
+      "course": "医用薬理学＆薬物療法論"
     },
     "TSK-0808": {
-      "title": "Mekanisme Kerja Antibiotik Beta-Laktam",
-      "name": "Mekanisme Kerja Antibiotik Beta-Laktam",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "β-ラクタム系抗菌薬作用機序解析",
+      "name": "β-ラクタム系抗菌薬作用機序解析",
+      "course": "医用薬理学＆薬物療法論"
     },
     "TSK-0809": {
-      "title": "Studi Interaksi Obat Antihipertensi",
-      "name": "Studi Interaksi Obat Antihipertensi",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "降圧薬併用相互作用＆禁忌研究",
+      "name": "降圧薬併用相互作用＆禁忌研究",
+      "course": "医用薬理学＆薬物療法論"
     },
     "TSK-0810": {
-      "title": "Pemasangan Kateter & Jalur Infus",
-      "name": "Pemasangan Kateter & Jalur Infus",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "静脈カテーテル留置＆点滴ルート確保",
+      "name": "静脈カテーテル留置＆点滴ルート確保",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0811": {
-      "title": "Jahit Luka Interrupted Suture",
-      "name": "Jahit Luka Interrupted Suture",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "単純結節縫合術＆外科結び実技試験",
+      "name": "単純結節縫合術＆外科結び実技試験",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0812": {
-      "title": "Portofolio Resusitasi Jantung Paru",
-      "name": "Portofolio Resusitasi Jantung Paru",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "一次心肺蘇生法 (CPR)＆救急救命ポートフォリオ",
+      "name": "一次心肺蘇生法 (CPR)＆救急救命ポートフォリオ",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0813": {
-      "title": "Dilema Etik Do Not Resuscitate",
-      "name": "Dilema Etik Do Not Resuscitate",
-      "course": "Bioetika Humaniora Kedokteran"
+      "title": "尊厳死 (DNR) 臨床生命倫理ジレンマ",
+      "name": "尊厳死 (DNR) 臨床生命倫理ジレンマ",
+      "course": "生命倫理学＆医学人文学"
     },
     "TSK-0814": {
-      "title": "Empati Dokter-Pasien di Ruang Darurat",
-      "name": "Empati Dokter-Pasien di Ruang Darurat",
-      "course": "Bioetika Humaniora Kedokteran"
+      "title": "救急外来における患者対話＆共感コミュニケーション",
+      "name": "救急外来における患者対話＆共感コミュニケーション",
+      "course": "生命倫理学＆医学人文学"
     },
     "TSK-0815": {
-      "title": "Penyelidikan KLB Demam Berdarah",
-      "name": "Penyelidikan KLB Demam Berdarah",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "デング熱集団発生・疫学クラスター調査",
+      "name": "デング熱集団発生・疫学クラスター調査",
+      "course": "公衆衛生学＆疫学調査"
     },
     "TSK-0816": {
-      "title": "Skrining Sindrom Metabolik Puskesmas",
-      "name": "Skrining Sindrom Metabolik Puskesmas",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "地域診療所におけるメタボリックシンドローム検診",
+      "name": "地域診療所におけるメタボリックシンドローム検診",
+      "course": "公衆衛生学＆疫学調査"
     },
     "TSK-0817": {
-      "title": "Kasus Polineuropati Degeneratif",
-      "name": "Kasus Polineuropati Degeneratif",
-      "course": "Anatomi & Fisiologi Lanjut"
+      "title": "変性多発ニューロパチー難症例カンファレンス",
+      "name": "変性多発ニューロパチー難症例カンファレンス",
+      "course": "人体解剖生理学・高次機能"
     },
     "TSK-0818": {
-      "title": "Panduan Terapi Onkologi Molekuler",
-      "name": "Panduan Terapi Onkologi Molekuler",
-      "course": "Farmakologi Medis & Terapi Obat"
+      "title": "分子標的薬がん薬物療法臨床ガイド",
+      "name": "分子標的薬がん薬物療法臨床ガイド",
+      "course": "医用薬理学＆薬物療法論"
     },
     "TSK-0819": {
-      "title": "Audit Rekam Medis Infeksi Nosokomial ICU",
-      "name": "Audit Rekam Medis Infeksi Nosokomial ICU",
-      "course": "Kesehatan Masyarakat & Epidemiologi"
+      "title": "ICU院内感染＆多剤耐性菌サーベイランス",
+      "name": "ICU院内感染＆多剤耐性菌サーベイランス",
+      "course": "公衆衛生学＆疫学調査"
     },
     "TSK-0820": {
-      "title": "Protokol Penanganan Syok Anafilaksis",
-      "name": "Protokol Penanganan Syok Anafilaksis",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "アナフィラキシーショック緊急救命プロトコル",
+      "name": "アナフィラキシーショック緊急救命プロトコル",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0821": {
-      "title": "Manajemen Trauma Tumpul Abdomen",
-      "name": "Manajemen Trauma Tumpul Abdomen",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "腹部鈍的外傷・内臓破裂緊急マネジメント",
+      "name": "腹部鈍的外傷・内臓破裂緊急マネジメント",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0822": {
-      "title": "Portofolio Stase Bedah & Rawat Inap",
-      "name": "Portofolio Stase Bedah & Rawat Inap",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "一般外科＆病棟臨床実習ポートフォリオ",
+      "name": "一般外科＆病棟臨床実習ポートフォリオ",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0823": {
-      "title": "Audit Penyakit Tropis & Resistensi Multidrug",
-      "name": "Audit Penyakit Tropis & Resistensi Multidrug",
-      "course": "Patologi Klinik & Parasitologi"
+      "title": "熱帯感染症＆多剤耐性菌撲滅対策レポート",
+      "name": "熱帯感染症＆多剤耐性菌撲滅対策レポート",
+      "course": "臨床病理学＆寄生虫学"
     },
     "TSK-0824": {
-      "title": "Ujian Keterampilan Klinis (OSCE Nasional)",
-      "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
-      "course": "Keterampilan Klinis & Bedah Minor"
+      "title": "卒業試験: 医師国家実技試験 (OSCE) 総合合格演習",
+      "name": "卒業試験: 医師国家実技試験 (OSCE) 総合合格演習",
+      "course": "臨床手技演習＆小外科実習"
     },
     "TSK-0901": {
-      "title": "Resume BAP Saksi Pidana",
-      "name": "Resume BAP Saksi Pidana",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "刑事証人尋問調書要約",
+      "name": "刑事証人尋問調書要約",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-0902": {
-      "title": "Surat Dakwaan Alternatif Pidana",
-      "name": "Surat Dakwaan Alternatif Pidana",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "予備的選択的起訴状起草",
+      "name": "予備的選択的起訴状起草",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-0903": {
-      "title": "Eksepsi Kewenangan Mengadili",
-      "name": "Eksepsi Kewenangan Mengadili",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "管轄権欠缺抗弁書起草",
+      "name": "管轄権欠缺抗弁書起草",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-0904": {
-      "title": "Klausul Baku Kontrak Digital",
-      "name": "Klausul Baku Kontrak Digital",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "デジタル約款・利用規約適合性審査",
+      "name": "デジタル約款・利用規約適合性審査",
+      "course": "債権法＆ビジネス契約実務"
     },
     "TSK-0905": {
-      "title": "Audit Wanprestasi Pengadaan",
-      "name": "Audit Wanprestasi Pengadaan",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "調達契約不履行・違約金監査",
+      "name": "調達契約不履行・違約金監査",
+      "course": "債権法＆ビジネス契約実務"
     },
     "TSK-0906": {
-      "title": "Perjanjian Kerahasiaan (NDA)",
-      "name": "Perjanjian Kerahasiaan (NDA)",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "秘密保持契約書 (NDA) 精密起草",
+      "name": "秘密保持契約書 (NDA) 精密起草",
+      "course": "債権法＆ビジネス契約実務"
     },
     "TSK-0907": {
-      "title": "Anotasi Putusan MK Uji Materi",
-      "name": "Anotasi Putusan MK Uji Materi",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "憲法裁判所違憲審査判例評釈",
+      "name": "憲法裁判所違憲審査判例評釈",
+      "course": "憲法学＆統治機構法"
     },
     "TSK-0908": {
-      "title": "Makalah Sengketa Lembaga Negara",
-      "name": "Makalah Sengketa Lembaga Negara",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "国家機関権限争議憲法論文",
+      "name": "国家機関権限争議憲法論文",
+      "course": "憲法学＆統治機構法"
     },
     "TSK-0909": {
-      "title": "Komparasi Sistem Pemilu Terbuka",
-      "name": "Komparasi Sistem Pemilu Terbuka",
-      "course": "Hukum Tata Negara & Konstitusi"
+      "title": "非拘束名簿式選挙制度比較分析",
+      "name": "非拘束名簿式選挙制度比較分析",
+      "course": "憲法学＆統治機構法"
     },
     "TSK-0910": {
-      "title": "Pledoi Pembelaan Sidang Semu",
-      "name": "Pledoi Pembelaan Sidang Semu",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "模擬裁判被告側最終弁论趣意書",
+      "name": "模擬裁判被告側最終弁论趣意書",
+      "course": "模擬裁判実務 (Moot Court)"
     },
     "TSK-0911": {
-      "title": "Simulasi Pemeriksaan Silang",
-      "name": "Simulasi Pemeriksaan Silang",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "反対尋問シミュレーション演習",
+      "name": "反対尋問シミュレーション演習",
+      "course": "模擬裁判実務 (Moot Court)"
     },
     "TSK-0912": {
-      "title": "Putusan Hakim Vonnis Lengkap",
-      "name": "Putusan Hakim Vonnis Lengkap",
-      "course": "Praktik Peradilan Semu (Moot Court)"
+      "title": "裁判官完全判決書起草",
+      "name": "裁判官完全判決書起草",
+      "course": "模擬裁判実務 (Moot Court)"
     },
     "TSK-0913": {
-      "title": "Keadilan Distributif John Rawls",
-      "name": "Keadilan Distributif John Rawls",
-      "course": "Filsafat Hukum & Logika Yuridis"
+      "title": "ジョン・ロールズ分配的正義論考",
+      "name": "ジョン・ロールズ分配的正義論考",
+      "course": "法哲学＆法的論理学"
     },
     "TSK-0914": {
-      "title": "Kritik Positivisme Hans Kelsen",
-      "name": "Kritik Positivisme Hans Kelsen",
-      "course": "Filsafat Hukum & Logika Yuridis"
+      "title": "ハンス・ケルゼン純粋法学批判",
+      "name": "ハンス・ケルゼン純粋法学批判",
+      "course": "法哲学＆法的論理学"
     },
     "TSK-0915": {
-      "title": "Pendaftaran Merek Dagang UKM",
-      "name": "Pendaftaran Merek Dagang UKM",
-      "course": "Hukum Kekayaan Intelektual"
+      "title": "中小企業商標登録出願申請書作成",
+      "name": "中小企業商標登録出願申請書作成",
+      "course": "知的財産権法"
     },
     "TSK-0916": {
-      "title": "Hak Cipta Karya Seni Berbasis AI",
-      "name": "Hak Cipta Karya Seni Berbasis AI",
-      "course": "Hukum Kekayaan Intelektual"
+      "title": "生成AI著作権侵害法務意見書",
+      "name": "生成AI著作権侵害法務意見書",
+      "course": "知的財産権法"
     },
     "TSK-0917": {
-      "title": "Peninjauan Kembali Novum Baru",
-      "name": "Peninjauan Kembali Novum Baru",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "新証拠 (Novum) 発見による再審請求書",
+      "name": "新証拠 (Novum) 発見による再審請求書",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-0918": {
-      "title": "Restrukturisasi Utang & Kepailitan",
-      "name": "Restrukturisasi Utang & Kepailitan",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "企業債務再編＆破産再生計画書",
+      "name": "企業債務再編＆破産再生計画書",
+      "course": "債権法＆ビジネス契約実務"
     },
     "TSK-0919": {
-      "title": "Berkas Memori Banding Tipikor",
-      "name": "Berkas Memori Banding Tipikor",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "汚職特別裁判所控訴趣意書 (標準)",
+      "name": "汚職特別裁判所控訴趣意書 (標準)",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-0920": {
-      "title": "Legal Opinion Akuisisi Korporasi",
-      "name": "Legal Opinion Akuisisi Korporasi",
-      "course": "Hukum Perikatan & Kontrak Bisnis"
+      "title": "企業M&A買収適法性デューデリジェンス意見書",
+      "name": "企業M&A買収適法性デューデリジェンス意見書",
+      "course": "債権法＆ビジネス契約実務"
     },
     "TSK-0921": {
-      "title": "卒業論文： Regulasi Digital Assets",
-      "name": "卒業論文： Regulasi Digital Assets",
-      "course": "Hukum Acara Pidana & Perdata"
+      "title": "卒業論文: 暗号資産＆デジタル資産法規制の国際比較",
+      "name": "卒業論文: 暗号資産＆デジタル資産法規制の国際比較",
+      "course": "刑事訴訟法＆民事訴訟手続法"
     },
     "TSK-1001": {
-      "title": "データ前処理パイプライン Dataset Citra [AI対応]",
-      "name": "データ前処理パイプライン Dataset Citra [AI対応]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "画像データセット前処理パイプライン [AI]",
+      "name": "画像データセット前処理パイプライン [AI]",
+      "course": "人工知能＆ニューラルネットワーク"
     },
     "TSK-1002": {
-      "title": "モデルファインチューニング Model ResNet Transfer Learning [AI対応]",
-      "name": "モデルファインチューニング Model ResNet Transfer Learning [AI対応]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "ResNet転移学習ファインチューニング [AI]",
+      "name": "ResNet転移学習ファインチューニング [AI]",
+      "course": "人工知能＆ニューラルネットワーク"
     },
     "TSK-1003": {
-      "title": "Analisis Matriks Konfusi & F1-Score [AI対応]",
-      "name": "Analisis Matriks Konfusi & F1-Score [AI対応]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "混同行列＆F1スコア評価解析 [AI]",
+      "name": "混同行列＆F1スコア評価解析 [AI]",
+      "course": "人工知能＆ニューラルネットワーク"
     },
     "TSK-1004": {
-      "title": "Simulasi Gerak Invers Kinematika Robot [AI対応]",
-      "name": "Simulasi Gerak Invers Kinematika Robot [AI対応]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "ロボット逆運動学シミュレーション [AI]",
+      "name": "ロボット逆運動学シミュレーション [AI]",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1005": {
-      "title": "Kalibrasi Odometri Sensor Fusion Kalman Filter [AI対応]",
-      "name": "Kalibrasi Odometri Sensor Fusion Kalman Filter [AI対応]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "拡張カルマンフィルタ・センサフュージョン [AI]",
+      "name": "拡張カルマンフィルタ・センサフュージョン [AI]",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1006": {
-      "title": "Implementasi Path Planning Algoritma A* [AI対応]",
-      "name": "Implementasi Path Planning Algoritma A* [AI対応]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "A*アルゴリズム経路計画実装 [AI]",
+      "name": "A*アルゴリズム経路計画実装 [AI]",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1007": {
-      "title": "Segmentasi Objek Realtime YOLOv8 [AI対応]",
-      "name": "Segmentasi Objek Realtime YOLOv8 [AI対応]",
-      "course": "Computer Vision & Sensor Fusion"
+      "title": "YOLOv8リアルタイム物体検出・セグメンテーション [AI]",
+      "name": "YOLOv8リアルタイム物体検出・セグメンテーション [AI]",
+      "course": "コンピュータビジョン＆センサフュージョン"
     },
     "TSK-1008": {
-      "title": "Estimasi Kedalaman Stereo Vision [AI対応]",
-      "name": "Estimasi Kedalaman Stereo Vision [AI対応]",
-      "course": "Computer Vision & Sensor Fusion"
+      "title": "ステレオカメラ視差・3D深度推定 [AI]",
+      "name": "ステレオカメラ視差・3D深度推定 [AI]",
+      "course": "コンピュータビジョン＆センサフュージョン"
     },
     "TSK-1009": {
-      "title": "Optimasi Edge Inference Model Quantization [AI対応]",
-      "name": "Optimasi Edge Inference Model Quantization [AI対応]",
-      "course": "Computer Vision & Sensor Fusion"
+      "title": "エッジAI向けINT8モデル量子化 [AI]",
+      "name": "エッジAI向けINT8モデル量子化 [AI]",
+      "course": "コンピュータビジョン＆センサフュージョン"
     },
     "TSK-1010": {
-      "title": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
-      "name": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "RTOSリアルタイムCAN通信ファームウェア [非AI]",
+      "name": "RTOSリアルタイムCAN通信ファームウェア [非AI]",
+      "course": "組み込みシステム＆スマートIoT"
     },
     "TSK-1011": {
-      "title": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
-      "name": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "MOSFET Hブリッジモータドライバ実装 [非AI]",
+      "name": "MOSFET Hブリッジモータドライバ実装 [非AI]",
+      "course": "組み込みシステム＆スマートIoT"
     },
     "TSK-1012": {
-      "title": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
-      "name": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "4層SMDセンサフュージョン基板CAD設計 [非AI]",
+      "name": "4層SMDセンサフュージョン基板CAD設計 [非AI]",
+      "course": "組み込みシステム＆スマートIoT"
     },
     "TSK-1013": {
-      "title": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
-      "name": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "LiDAR治具溶接＆LiPo電源バランシング [非AI]",
+      "name": "LiDAR治具溶接＆LiPo電源バランシング [非AI]",
+      "course": "組み込みシステム＆スマートIoT"
     },
     "TSK-1014": {
-      "title": "Tokenisasi & Embedding Transformer Model [AI対応]",
-      "name": "Tokenisasi & Embedding Transformer Model [AI対応]",
-      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+      "title": "Transformerトークナイズ＆ベクトル埋め込み [AI]",
+      "name": "Transformerトークナイズ＆ベクトル埋め込み [AI]",
+      "course": "高度自然言語処理 (Advanced NLP)"
     },
     "TSK-1015": {
-      "title": "Audit Bias Algoritmik Model AI [AI対応]",
-      "name": "Audit Bias Algoritmik Model AI [AI対応]",
-      "course": "Etika Komputasi & Keamanan AI"
+      "title": "AIアルゴリズム公平性＆バイアス監査 [AI]",
+      "name": "AIアルゴリズム公平性＆バイアス監査 [AI]",
+      "course": "計算機倫理＆AIセキュリティ保証"
     },
     "TSK-1016": {
-      "title": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
-      "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
-      "course": "Etika Komputasi & Keamanan AI"
+      "title": "自律型AI倫理＆知的所有権公聴会 [非AI]",
+      "name": "自律型AI倫理＆知的所有権公聴会 [非AI]",
+      "course": "計算機倫理＆AIセキュリティ保証"
     },
     "TSK-1017": {
-      "title": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
-      "name": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "屋外フィールド自律走行クラッシュテスト [非AI]",
+      "name": "屋外フィールド自律走行クラッシュテスト [非AI]",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1018": {
-      "title": "Deploy Sistem Telemetri Swarm Robotics [AI対応]",
-      "name": "Deploy Sistem Telemetri Swarm Robotics [AI対応]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "群ロボット自律分散テレメトリ展開 [AI]",
+      "name": "群ロボット自律分散テレメトリ展開 [AI]",
+      "course": "人工知能＆ニューラルネットワーク"
     },
     "TSK-1019": {
-      "title": "Eksperimen Reinforcement Learning Navigasi [AI対応]",
-      "name": "Eksperimen Reinforcement Learning Navigasi [AI対応]",
-      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+      "title": "強化学習 (DRL) ナビゲーション方策実験 [AI]",
+      "name": "強化学習 (DRL) ナビゲーション方策実験 [AI]",
+      "course": "人工知能＆ニューラルネットワーク"
     },
     "TSK-1020": {
-      "title": "ベンチマーク測定： Latensi Model AI Tertanam [AI対応]",
-      "name": "ベンチマーク測定： Latensi Model AI Tertanam [AI対応]",
-      "course": "Computer Vision & Sensor Fusion"
+      "title": "組み込みAI推論レイテンシベンチマーク [AI]",
+      "name": "組み込みAI推論レイテンシベンチマーク [AI]",
+      "course": "コンピュータビジョン＆センサフュージョン"
     },
     "TSK-1021": {
-      "title": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
-      "name": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
-      "course": "Sistem Tertanam & IoT Cerdas"
+      "title": "Linux組み込みI2Cカーネルドライバデバッグ [非AI]",
+      "name": "Linux組み込みI2Cカーネルドライバデバッグ [非AI]",
+      "course": "組み込みシステム＆スマートIoT"
     },
     "TSK-1022": {
-      "title": "Platform Robot Patroli Gudang Otonom [No-AI]",
-      "name": "Platform Robot Patroli Gudang Otonom [No-AI]",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "自律巡回倉庫搬送ロボットプラットフォーム [非AI]",
+      "name": "自律巡回倉庫搬送ロボットプラットフォーム [非AI]",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1023": {
-      "title": "Arsitektur Agen Multi-Modal LLM Robotik [AI対応]",
-      "name": "Arsitektur Agen Multi-Modal LLM Robotik [AI対応]",
-      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+      "title": "マルチモーダルLLMロボティクスエージェント [AI]",
+      "name": "マルチモーダルLLMロボティクスエージェント [AI]",
+      "course": "高度自然言語処理 (Advanced NLP)"
     },
     "TSK-1024": {
-      "title": "Prototipe Lengan Robot AI Otonom 6-DOF",
-      "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "6軸多関節自律AIロボットアーム試作機",
+      "name": "6軸多関節自律AIロボットアーム試作機",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1025": {
-      "title": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
-      "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "LiDAR SLAM自律走行小型EVナビゲーション",
+      "name": "LiDAR SLAM自律走行小型EVナビゲーション",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1026": {
-      "title": "卒業論文： Deep Reinforcement Learning Robotika",
-      "name": "卒業論文： Deep Reinforcement Learning Robotika",
-      "course": "Kinematika & Dinamika Robot Otonom"
+      "title": "卒業論文: 深層強化学習を用いた高機動自律ロボット制御体系",
+      "name": "卒業論文: 深層強化学習を用いた高機動自律ロボット制御体系",
+      "course": "自律ロボット運動学＆力学制御"
     },
     "TSK-1101": {
-      "title": "空間類型研究： Ruang Komunal Hunian [前提課題]",
-      "name": "空間類型研究： Ruang Komunal Hunian [前提課題]",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "集合住宅コモンスペース空間類型学 [序盤必須]",
+      "name": "集合住宅コモンスペース空間類型学 [序盤必須]",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1102": {
-      "title": "Analisis Tapak & Mikroklimat Tropis [前提課題]",
-      "name": "Analisis Tapak & Mikroklimat Tropis [前提課題]",
-      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+      "title": "熱帯微気候＆敷地風向日照解析 [序盤必須]",
+      "name": "熱帯微気候＆敷地風向日照解析 [序盤必須]",
+      "course": "建築環境工学＆熱帯パッシブ建築"
     },
     "TSK-1103": {
-      "title": "Detail Sambungan Baja & Fasad Kaca [前提課題]",
-      "name": "Detail Sambungan Baja & Fasad Kaca [前提課題]",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "鉄骨構造接合部＆ガラスファサード詳細図 [序盤必須]",
+      "name": "鉄骨構造接合部＆ガラスファサード詳細図 [序盤必須]",
+      "course": "大スパン建築構造力学＆施工計画"
     },
     "TSK-1104": {
-      "title": "批評研究： Pencahayaan Alami & Shading Fasad",
-      "name": "批評研究： Pencahayaan Alami & Shading Fasad",
-      "course": "Teknologi Bahan & Detail Arsitektur"
+      "title": "自然採光シミュレーション＆ルーバー日射遮蔽",
+      "name": "自然採光シミュレーション＆ルーバー日射遮蔽",
+      "course": "建築材料技術＆ディテール設計実務"
     },
     "TSK-1105": {
-      "title": "Transformasi Konsep Massa & Gubahan Bentuk",
-      "name": "Transformasi Konsep Massa & Gubahan Bentuk",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "マスヴォリューム変形＆空間形態生成スタディ",
+      "name": "マスヴォリューム変形＆空間形態生成スタディ",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1106": {
-      "title": "Modelling Komputasional Energi Bangunan",
-      "name": "Modelling Komputasional Energi Bangunan",
-      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+      "title": "環境建築エネルギー負荷計算シミュレーション",
+      "name": "環境建築エネルギー負荷計算シミュレーション",
+      "course": "建築環境工学＆熱帯パッシブ建築"
     },
     "TSK-1107": {
-      "title": "Rancangan Denah & Tata Ruang Fasilitas Publik",
-      "name": "Rancangan Denah & Tata Ruang Fasilitas Publik",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "公共文化施設平面図＆空間動線レイアウト",
+      "name": "公共文化施設平面図＆空間動線レイアウト",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1108": {
-      "title": "Maket Fasad & Struktur Cangkang Bentang Lebar",
-      "name": "Maket Fasad & Struktur Cangkang Bentang Lebar",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "大スパン自由曲面シェル構造スケール模型",
+      "name": "大スパン自由曲面シェル構造スケール模型",
+      "course": "大スパン建築構造力学＆施工計画"
     },
     "TSK-1109": {
-      "title": "Detail Engineering Design (DED) Gedung 5 Lantai",
-      "name": "Detail Engineering Design (DED) Gedung 5 Lantai",
-      "course": "Teknologi Bahan & Detail Arsitektur"
+      "title": "5階建て複合ビル実施設計図面集 (DED)",
+      "name": "5階建て複合ビル実施設計図面集 (DED)",
+      "course": "建築材料技術＆ディテール設計実務"
     },
     "TSK-1110": {
-      "title": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
-      "name": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "地域文化芸術センター総合マスタープラン",
+      "name": "地域文化芸術センター総合マスタープラン",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1111": {
-      "title": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
-      "name": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
-      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+      "title": "アクリル製歩道橋トラス構造ディテール模型",
+      "name": "アクリル製歩道橋トラス構造ディテール模型",
+      "course": "大スパン建築構造力学＆施工計画"
     },
     "TSK-1112": {
-      "title": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
-      "name": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
-      "course": "Teori & Kritik Arsitektur Kontemporer"
+      "title": "TOD (公共交通指向型都市開発) 複合街区計画",
+      "name": "TOD (公共交通指向型都市開発) 複合街区計画",
+      "course": "現代建築理論＆アーキテクチャ批評"
     },
     "TSK-1113": {
-      "title": "Portofolio Komprehensif Studio Sayembara Arsitektur",
-      "name": "Portofolio Komprehensif Studio Sayembara Arsitektur",
-      "course": "Kode Etik Arsitek & Manajemen Properti"
+      "title": "国際建築コンペティション出品ポートフォリオ",
+      "name": "国際建築コンペティション出品ポートフォリオ",
+      "course": "建築士業務倫理＆不動産マネジメント"
     },
     "TSK-1114": {
-      "title": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
-      "name": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "環境配慮型空港ターミナル基本計画 (標準)",
+      "name": "環境配慮型空港ターミナル基本計画 (標準)",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1115": {
-      "title": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
-      "name": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "浮体式海洋研究所コンクリートシェル建築",
+      "name": "浮体式海洋研究所コンクリートシェル建築",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1116": {
-      "title": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
-      "name": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
-      "course": "Studio Perancangan Arsitektur Lanjut"
+      "title": "卒業設計＆大模型: 1:100 歴史的ウォーターフロント再生計画",
+      "name": "卒業設計＆大模型: 1:100 歴史的ウォーターフロント再生計画",
+      "course": "アドバンスド建築設計スタジオ"
     },
     "TSK-1201": {
-      "title": "Determinasi Spektrofotometri UV-Vis Logam Berat",
-      "name": "Determinasi Spektrofotometri UV-Vis Logam Berat",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "UV-Vis分光光度計による重金属定量分析",
+      "name": "UV-Vis分光光度計による重金属定量分析",
+      "course": "機器分析化学：分光法＆クロマトグラフィー"
     },
     "TSK-1202": {
-      "title": "化合物合成実験： Kompleks Koordinasi Kobalt",
-      "name": "化合物合成実験： Kompleks Koordinasi Kobalt",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "コバルト配位化合物精密合成実験",
+      "name": "コバルト配位化合物精密合成実験",
+      "course": "無機化学＆結晶構造解析"
     },
     "TSK-1203": {
-      "title": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
-      "name": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "薄層クロマトグラフィー (TLC) 生薬定性分析",
+      "name": "薄層クロマトグラフィー (TLC) 生薬定性分析",
+      "course": "機器分析化学：分光法＆クロマトグラフィー"
     },
     "TSK-1204": {
-      "title": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
-      "name": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "二分子エステル加水分解反応速度論解析",
+      "name": "二分子エステル加水分解反応速度論解析",
+      "course": "物理化学＆溶液熱力学"
     },
     "TSK-1205": {
-      "title": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
-      "name": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "薬用植物からのアルカロイド単離・精製",
+      "name": "薬用植物からのアルカロイド単離・精製",
+      "course": "有機合成化学＆反応機構論"
     },
     "TSK-1206": {
-      "title": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
-      "name": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "フーリエ変換赤外分光法 (FTIR) 構造解析",
+      "name": "フーリエ変換赤外分光法 (FTIR) 構造解析",
+      "course": "機器分析化学：分光法＆クロマトグラフィー"
     },
     "TSK-1207": {
-      "title": "Analisis Kalorimetri Bom Entalpi Pembakaran",
-      "name": "Analisis Kalorimetri Bom Entalpi Pembakaran",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "ボンブ熱量計による燃焼エンタルピー測定",
+      "name": "ボンブ熱量計による燃焼エンタルピー測定",
+      "course": "物理化学＆溶液熱力学"
     },
     "TSK-1208": {
-      "title": "Pemodelan Komputasional Kimia Kuantum DFT",
-      "name": "Pemodelan Komputasional Kimia Kuantum DFT",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "密度汎関数法 (DFT) 量子化学計算モデリング",
+      "name": "密度汎関数法 (DFT) 量子化学計算モデリング",
+      "course": "物理化学＆溶液熱力学"
     },
     "TSK-1209": {
-      "title": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
-      "name": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "サイクリックボルタンメトリー酸化還元電位測定",
+      "name": "サイクリックボルタンメトリー酸化還元電位測定",
+      "course": "機器分析化学：分光法＆クロマトグラフィー"
     },
     "TSK-1210": {
-      "title": "Analisis Kinetika Enzim Model Michaelis-Menten",
-      "name": "Analisis Kinetika Enzim Model Michaelis-Menten",
-      "course": "Biokimia Struktur & Kinetika Enzim"
+      "title": "ミカエリス・メンテン型酵素反応速度論モデリング",
+      "name": "ミカエリス・メンテン型酵素反応速度論モデリング",
+      "course": "構造生化学＆酵素反応速度論"
     },
     "TSK-1211": {
-      "title": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
-      "name": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
-      "course": "Biokimia Struktur & Kinetika Enzim"
+      "title": "SDS-PAGEタンパク質ポリアクリルアミドゲル電気泳動",
+      "name": "SDS-PAGEタンパク質ポリアクリルアミドゲル電気泳動",
+      "course": "構造生化学＆酵素反応速度論"
     },
     "TSK-1212": {
-      "title": "化合物合成実験： Turunan Kalkon Ramah Lingkungan",
-      "name": "化合物合成実験： Turunan Kalkon Ramah Lingkungan",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "グリーンケミストリーによるカルコン誘導体合成",
+      "name": "グリーンケミストリーによるカルコン誘導体合成",
+      "course": "有機合成化学＆反応機構論"
     },
     "TSK-1213": {
-      "title": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
-      "name": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "酸化亜鉛ナノ粒子X線回折 (XRD) 結晶構造解析",
+      "name": "酸化亜鉛ナノ粒子X線回折 (XRD) 結晶構造解析",
+      "course": "無機化学＆結晶構造解析"
     },
     "TSK-1214": {
-      "title": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
-      "name": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
-      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+      "title": "2次元NMR (2D-NMR) 有機分子立体構造決定",
+      "name": "2次元NMR (2D-NMR) 有機分子立体構造決定",
+      "course": "機器分析化学：分光法＆クロマトグラフィー"
     },
     "TSK-1215": {
-      "title": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
-      "name": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
-      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+      "title": "ガスクロマトグラフ質量分析 (GC-MS) 分析法バリデーション",
+      "name": "ガスクロマトグラフ質量分析 (GC-MS) 分析法バリデーション",
+      "course": "化学研究方法論＆危険物実験室安全管理"
     },
     "TSK-1216": {
-      "title": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
-      "name": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
-      "course": "Kimia Anorganik & Struktur Kristal"
+      "title": "天然シリカ原料メソポーラスゼオライト触媒合成",
+      "name": "天然シリカ原料メソポーラスゼオライト触媒合成",
+      "course": "無機化学＆結晶構造解析"
     },
     "TSK-1217": {
-      "title": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
-      "name": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
-      "course": "Kimia Fisika & Termodinamika Larutan"
+      "title": "色素増感太陽電池 (DSSC) 作製＆光電変換効率評価",
+      "name": "色素増感太陽電池 (DSSC) 作製＆光電変換効率評価",
+      "course": "物理化学＆溶液熱力学"
     },
     "TSK-1218": {
-      "title": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
-      "name": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
-      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+      "title": "非酵素型グルコース電気化学バイオセンサ開発",
+      "name": "非酵素型グルコース電気化学バイオセンサ開発",
+      "course": "化学研究方法論＆危険物実験室安全管理"
     },
     "TSK-1219": {
-      "title": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
-      "name": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "固有熱帯植物由来抗マラリア天然物単離 (標準)",
+      "name": "固有熱帯植物由来抗マラリア天然物単離 (標準)",
+      "course": "有機合成化学＆反応機構論"
     },
     "TSK-1220": {
-      "title": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
-      "name": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "有害化学物質分解用光触媒ナノコンポジット設計",
+      "name": "有害化学物質分解用光触媒ナノコンポジット設計",
+      "course": "有機合成化学＆反応機構論"
     },
     "TSK-1221": {
-      "title": "卒業論文： Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
-      "name": "卒業論文： Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
-      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+      "title": "卒業論文: 新規抗がん性フラボノイドの全合成＆体内動態評価",
+      "name": "卒業論文: 新規抗がん性フラボノイドの全合成＆体内動態評価",
+      "course": "有機合成化学＆反応機構論"
     }
   },
   "events": {
     "EVT_01": {
-      "title": "AIプロンプト即効生成 vs 徹底自力研究",
-      "description": "課題の分析パートで行き詰まってしまった。AIを使えば一瞬で下書きを出力できるが、口頭試問で教授に深く突っ込まれた際に答えられないリスクを伴う。",
-      "optionA": "AIプロンプトで一気に生成！",
-      "optionB": "ゼロから手作業で書き上げる！"
+      "title": "AIプロンプト即効 vs 地道な独自調査",
+      "description": "論文の分析章の執筆が完全にストップ。生成AIを使えば一瞬で下書きが完成するが、口頭試問で教授に論理展開を突っ込まれた際に答えられないリスクを伴う。",
+      "optionA": "AIプロンプトで即作成！",
+      "thoughtA": "AIを使えば数分で草稿ができて分析章をクリアできるが、試問で論理を突かれたら頭を抱えることになる。",
+      "optionB": "ゼロから手打ちで執筆！",
+      "thoughtB": "文献を1冊ずつ読み直すのは丸一日潰れるが、本質的な理解は最終試問まで確実に頭に残る。"
     },
     "EVT_02": {
-      "title": "深夜のゲームランクマ vs 規則正しい睡眠",
-      "description": "寮のルームメイトがコントローラーを片手に部屋をノックしてきた。オンライン対戦のランクマで最後の一人が足りないらしいが、すでに就寝時刻が迫っている。",
-      "optionA": "仲間と合流してフルパ参戦！",
-      "optionB": "お断りして早めに就寝！"
+      "title": "ぐっすり快眠 vs 恐怖の徹夜スプリント",
+      "description": "時計はすでに午後11時。大課題の提出期限が目前に迫る。徹夜で追い込めば夜明け前に提出できるが、翌朝の体力と集中力は完全に崩壊するリスクがある。",
+      "optionA": "夜明けまで一気に完徹！",
+      "thoughtA": "今夜追い込めば大課題の進捗は一気に稼げるが、明日の朝は体がボロボロで頭痛に悩まされる。",
+      "optionB": "布団をかぶって即就寝！",
+      "thoughtB": "今寝れば明日はスッキリした頭で活動できる。残った課題と向き合う覚悟さえあれば。"
     },
     "EVT_03": {
-      "title": "学園祭実行委員の緊急招集ミーティング",
-      "description": "学生自治会から緊急招集の連絡が入った。せっかく確保していた午後の自習時間が、運営トラブルの対応で潰れそうになっている。",
-      "optionA": "参加して事態を収拾する！",
-      "optionB": "丁重にお断りして勉強に集中！"
+      "title": "成績A狙いの追加課題",
+      "description": "担当教授が成績評価Aを目指す学生向けに任意の追加レポートを提示。受託すれば成績は跳ね上がるが、すでに過密な課題スケジュールがさらに圧迫される。",
+      "optionA": "追加課題を全力で受託！",
+      "thoughtA": "追加課題を取れば成績Aがほぼ確定し理解度も深まるが、さらに過密になる予定を乗り切る必要がある。",
+      "optionB": "見送ってメイン課題に集中！",
+      "thoughtB": "見送ることで体力を温存し、メインプロジェクトを完璧に仕上げることに専念できる。"
     },
     "EVT_04": {
-      "title": "War Perpus vs Jebol Dompet",
-      "description": "Buku babon rujukan utama ujian hanya tersisa satu cetak di perpustakaan dan sedang dipinjam mahasiswa lain. Pilihannya membeli buku asli seharga uang makan sepekan, atau sabar menunggu giliran pengembalian.",
-      "optionA": "Beli Buku Ori!",
-      "optionB": "Masuk Waiting List Perpus Aja!"
+      "title": "図書館の争奪戦 vs 財布の危機",
+      "description": "試験の必須参考文献が図書館に最後の1冊しかなく、他の学生に借りられている。1週間分の食費を叩いて新品を買うか、図書館の返却順番待ちに並ぶかの選択。",
+      "optionA": "原著を自費で即購入！",
+      "thoughtA": "本を買えばいつでも机の上で調べられるが、今週の食費は完全に吹き飛ぶ。",
+      "optionB": "図書館の予約リストで待機！",
+      "thoughtB": "順番待ちなら出費ゼロで済むが、本が戻ってきた時に集中して読み切る計画性が必要だ。"
     },
     "EVT_05": {
-      "title": "Kafe Hits Hore vs Pertapaan Kos",
-      "description": "Teman sekelompok mengajak kumpul nugas di kafe yang ramai playlist musik kencang. Suasananya seru untuk nongkrong dan melepas penat, tetapi terlalu bising untuk fokus analisis rumit.",
-      "optionA": "OTW Kafe Bareng!",
-      "optionB": "Bertapa di Kamar Kos!"
+      "title": "おしゃれカフェ勉強会 vs 孤独な下宿籠城",
+      "description": "グループの仲間からBGMが鳴り響く人気カフェでの作業に誘われる。気分転換には最高だが、難解な分析課題に集中するには少々騒がしすぎる。",
+      "optionA": "みんなとカフェへ合流！",
+      "thoughtA": "友達とカフェで作業すればやる気は急上昇するが、雑音とおしゃべりで集中力は削がれる。",
+      "optionB": "下宿の部屋で徹底籠城！",
+      "thoughtB": "静まり返った部屋なら難解な分析も限界まで深められるが、静かすぎて孤独感が募る。"
     },
     "EVT_06": {
-      "title": "Beban Free-Rider Menghilang",
-      "description": "H-1 pengumpulan proyek besar, rekan sekelompokmu tiba-tiba menghilang tanpa kabar dengan alasan klise \"laptop rusak di kampung\". Bagian tugasnya masih kosong melompong padahal nilaimu ikut dipertaruhkan!",
-      "optionA": "Gendong Sendiri Sampe Tuntas!",
-      "optionB": "Adukan ke Dosen & Kerjakan Bagian Sendiri!"
+      "title": "フリーライダーの失踪",
+      "description": "大プロジェクト提出前日、グループメンバーが「PCが壊れた」と言い残して音信不通に。担当箇所は完全な白紙で、あなたの成績も道連れにされかねない！",
+      "optionA": "一人で全部背負って完成させる！",
+      "thoughtA": "穴埋めを全部自分でやれば締め切りには確実に間に合うが、今夜の体力は限界突破で擦り減る。",
+      "optionB": "教授に報告して自分の担当に専念！",
+      "thoughtB": "教授に報告して自分の分だけに集中すれば負担は公平だが、グループ内の空気は確実に凍りつく。"
     },
     "EVT_07": {
-      "title": "Ajakan Ngopi Santai Saat Deadline Mengintai",
-      "description": "Grup sirkel pertemanan mendadak mengajak ngopi malam ini karena kawan lama sedang pulang ke kota. Di meja belajarmu, tumpukan kuis mingguan dan bahan bacaan kuliah besok pagi belum tersentuh sama sekali.",
-      "optionA": "Gas Nongkrong Dulu!",
-      "optionB": "Bertahan di Kamar! (Tahan Godaan Tongkrongan)"
+      "title": "深夜のカフェ誘惑 vs 迫り来る締切",
+      "description": "旧友が帰省したため、仲良しグループから深夜のお茶会の誘いが届く。しかし机の上には、明朝の小テストと予習課題が手つかずのまま山積みだ。",
+      "optionA": "思い切って集まりに参加！",
+      "thoughtA": "今夜旧友に会えば気分転換になりストレスは吹き飛ぶが、明朝のテストは無対策で受ける覚悟がいる。",
+      "optionB": "部屋に留まり誘惑を断ち切る！",
+      "thoughtB": "部屋に残れば明日のテストと予習は完璧に仕上げられる。友達の楽しそうな声を我慢さえすれば。"
     },
     "EVT_08": {
-      "title": "BSOD Menjelang Dateline!",
-      "description": "Layar laptop mendadak memunculkan Blue Screen of Death (BSOD) tepat di tengah proses render proyek akhir yang belum sempat dicadangkan ke cloud. Suara kipas pendingin meraung keras sebelum mesin padam total.",
-      "optionA": "Oprek Mandiri Sampe Nyala!",
-      "optionB": "Lempar ke Tukang Servis & Melipir ke Lab!"
+      "title": "提出直前のブルースクリーン (BSOD)！",
+      "description": "クラウド未保存の最終プロジェクトをレンダリング中、画面が突如ブルースクリーンに。冷却ファンが甲高い音を立てて完全に沈黙した。",
+      "optionA": "自力で分解して緊急修理！",
+      "thoughtA": "自分で直せば費用も浮いてハードの知識もつくが、重症だった場合は貴重な時間を失うリスクがある。",
+      "optionB": "修理屋へ持ち込み、大学ラボへ急行！",
+      "thoughtB": "専門の技術者に預ければ機材の安全性は確実。学内PC室に通う手間は増えるけれど。"
     },
     "EVT_09": {
-      "title": "Alarm Darurat Lambung!",
-      "description": "Tubuhmu menggigil dan pandangan berkunang-kunang hebat saat terbangun setelah berhari-hari begadang ditemani mi instan. Memaksakan diri ke kampus bisa berujung pingsan, tetapi istirahat total akan menunda agenda harian.",
-      "optionA": "Bedrest Total & Minum Obat!",
-      "optionB": "Telan Obat Warung, Gas Kuliah!!"
+      "title": "体調崩壊！胃痛＆発熱アラート！",
+      "description": "カップ麺生活と連夜の徹夜がたたり、悪寒とめまいで目が覚める。無理して登校すれば倒れかねないが、完全休養は予定を大幅に狂わせる。",
+      "optionA": "完全休養して薬を飲んで寝る！",
+      "thoughtA": "一日中ベッドで静養すれば体力は戻り病気も治るが、本日の講義出席と課題進行は犠牲になる。",
+      "optionB": "市販薬を流し込み講義へ突撃！",
+      "thoughtB": "無理して出席すれば欠席は防げてノートも取れるが、衰弱した体が途中で倒れる危険を伴う。"
     },
     "EVT_10": {
-      "title": "Cuan Lembur vs Solidaritas Kelompok",
-      "description": "Supervisor kedai kopi tempatmu bekerja part-time menawarkan shift darurat malam ini dengan upah lembur dua kali lipat. Namun, kelompok tugas besarmu sudah mengunci jadwal rapat pleno krusial pada jam yang sama.",
-      "optionA": "Ambil Cuan Lembur!",
-      "optionB": "Hadir Rapat Kelompok!"
+      "title": "バイトの残業代 vs チームの結束",
+      "description": "アルバイト先の店長から、今夜の緊急シフトに入れば時給2倍を出すと打診される。しかし大課題のチームは、まったく同じ時間帯に極めて重要な戦略会議を設定していた。",
+      "optionA": "時給2倍の残業シフトに入る！",
+      "thoughtA": "シフトに入れば今月の生活費に大きな余裕ができるが、会議の決定事項は後から自力で追う必要がある。",
+      "optionB": "チームの全体会議に出席！",
+      "thoughtB": "会議に出席すれば分担がスムーズに進み早く片付くが、臨時収入のチャンスは諦めざるを得ない。"
     },
     "EVT_11": {
-      "title": "Krisis Sampel Skripsi Macet",
-      "description": "Tautan kuesioner penelitian sudah berhari-hari disebar ke ratusan grup percakapan, namun jumlah responden masih jauh dari batas sampel minimum. Tanggal seminar hasil kian mendekat dan olah data belum bisa berjalan.",
-      "optionA": "Bikin Giveaway E-Wallet!",
-      "optionB": "Turun ke Lapangan!"
+      "title": "卒論アンケート回収危機",
+      "description": "研究アンケートをSNSに流して数日が経過したが、回収数は最低必要サンプル数に到底及ばない。中間発表が迫り、データ分析に進むことができない。",
+      "optionA": "ギフト券懸賞で急速回収！",
+      "thoughtA": "ギフト券の抽選を付ければ一瞬で回答が集まり分析に進めるが、適当な回答が混ざるリスクがある。",
+      "optionB": "現場へ足を運び対面で集める！",
+      "thoughtB": "対面で集めれば信憑性の高い確実なデータが得られるが、1人ずつ声をかけるのは体力を激しく消耗する。"
     },
     "EVT_12": {
-      "title": "Magang Idaman MSIB vs Jalur Cepat Sarjana",
-      "description": "Kamu dinyatakan lolos seleksi magang prestisius di top tech company, namun birokrasi prodi menolak konversi penuh 20 SKS. Menerimanya menuntutmu menjalani peran ganda: profesional di siang hari, dan pejuang skripsi di malam hari.",
-      "optionA": "Sikat Magang Idaman!",
-      "optionB": "Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!"
+      "title": "憧れの大手インターン vs スピード定時卒業",
+      "description": "大手IT企業の超難関インターンに合格したが、学部側は単位互換を認めず。承諾すれば、昼は社会人として働き、夜は卒論に打ち込む二重生活が始まる。",
+      "optionA": "憧れのインターンへ挑戦！",
+      "thoughtA": "インターンに行けば実務経験とキャリアの道が開けるが、夜間に卒论を進める強靭な体力が必要だ。",
+      "optionB": "辞退して定時卒業に全集中！",
+      "thoughtB": "卒論に専念すれば優等で定時卒業できる確証が得られる。就活の実績作りが少し遅れるとしても。"
     }
   },
   "endings": {

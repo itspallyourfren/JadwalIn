@@ -304,7 +304,7 @@ export function localizeEvent<T extends { id: string; title: string; narrative?:
   locale: LocaleId = activeLocale
 ): T {
   if (locale === 'id') return event;
-  const overlay = dataOverlays[locale]?.events?.[event.id];
+  const overlay = dataOverlays[locale]?.events?.[event.id] as any;
   if (!overlay) return event;
   return {
     ...event,
@@ -315,11 +315,13 @@ export function localizeEvent<T extends { id: string; title: string; narrative?:
       ...event.choiceA,
       label: overlay.optionA ?? event.choiceA.label,
       text: overlay.optionA ?? event.choiceA.text,
+      thought: overlay.thoughtA ?? event.choiceA.thought,
     } : event.choiceA,
     choiceB: event.choiceB ? {
       ...event.choiceB,
       label: overlay.optionB ?? event.choiceB.label,
       text: overlay.optionB ?? event.choiceB.text,
+      thought: overlay.thoughtB ?? event.choiceB.thought,
     } : event.choiceB,
     optionA: overlay.optionA ?? event.optionA,
     optionB: overlay.optionB ?? event.optionB,

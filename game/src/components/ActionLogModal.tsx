@@ -21,6 +21,7 @@ import {
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, tPhase } from '../engine/i18n';
 import type { ActionLogEntry } from '../data/types';
 
 type ActionLogModalProps = {
@@ -86,10 +87,68 @@ const TYPE_CONFIG: Record<
   },
 };
 
-const getUnderstandingTier = (val: number): { label: string; color: string } => {
-  if (val >= 80) return { label: 'Grade A (Unggul)', color: 'text-[var(--color-coffee-roast)]' };
-  if (val >= 60) return { label: 'Grade B (Kompeten)', color: 'text-[var(--color-coffee-umber)]' };
-  return { label: 'Grade C (Dasar)', color: 'text-[var(--color-coffee-umber)]/70' };
+const getUnderstandingTier = (val: number, loc: string = 'id'): { label: string; color: string } => {
+  if (val >= 80) return {
+    label: loc === 'id' ? 'Grade A (Unggul)' : loc === 'zh' ? 'A等 (优秀)' : loc === 'ja' ? 'A評価 (優)' : loc === 'es-MX' ? 'Grado A (Sobresaliente)' : (loc === 'en-slang' ? 'Grade A (Cracked)' : 'Grade A (Mastery)'),
+    color: 'text-[var(--color-coffee-roast)]'
+  };
+  if (val >= 60) return {
+    label: loc === 'id' ? 'Grade B (Kompeten)' : loc === 'zh' ? 'B等 (良好)' : loc === 'ja' ? 'B評価 (良)' : loc === 'es-MX' ? 'Grado B (Competente)' : (loc === 'en-slang' ? 'Grade B (Solid)' : 'Grade B (Proficient)'),
+    color: 'text-[var(--color-coffee-umber)]'
+  };
+  return {
+    label: loc === 'id' ? 'Grade C (Dasar)' : loc === 'zh' ? 'C等 (基础)' : loc === 'ja' ? 'C評価 (可)' : loc === 'es-MX' ? 'Grado C (Básico)' : (loc === 'en-slang' ? 'Grade C (Base)' : 'Grade C (Foundation)'),
+    color: 'text-[var(--color-coffee-umber)]/70'
+  };
+};
+
+const formatItemTitle = (item: ActionLogEntry, loc: string) => {
+  if (loc === 'id') return item.title;
+  if (item.type === 'LECTURE') {
+    const rawCourse = item.title.replace(/^Hadir Kuliah:\s*/i, '').replace(/^Kuliah:\s*/i, '');
+    const translatedCourse = tCourse(rawCourse, loc as any);
+    if (loc === 'zh') return `出席讲义: ${translatedCourse}`;
+    if (loc === 'ja') return `講義出席: ${translatedCourse}`;
+    if (loc === 'es-MX') return `Asistencia a Clase: ${translatedCourse}`;
+    if (loc === 'en-slang') return `Class Attendance: ${translatedCourse}`;
+    return `Attended Lecture: ${translatedCourse}`;
+  }
+  return item.title;
+};
+
+const formatItemDescription = (item: ActionLogEntry, loc: string) => {
+  if (loc === 'id') return item.description;
+  if (item.type === 'LECTURE') {
+    const match = item.description.match(/Hadir perkuliahan\s+(.*?)\s*\(\+?(\d+)\s*Paham,\s*(-?\d+⚡),\s*(\+?\d+⚠)\)/i);
+    if (match) {
+      const course = tCourse(match[1].trim(), loc as any);
+      const points = match[2];
+      const energy = match[3];
+      const stress = match[4];
+      if (loc === 'zh') return `出席讲义 ${course} (+${points} 理解度, ${energy}, ${stress})`;
+      if (loc === 'ja') return `${course} の講義に出席 (+${points} 理解度, ${energy}, ${stress})`;
+      if (loc === 'es-MX') return `Asististe a la clase de ${course} (+${points} Comprensión, ${energy}, ${stress})`;
+      if (loc === 'en-slang') return `Attended lecture in ${course} (+${points} Brain Juice, ${energy}, ${stress})`;
+      return `Attended lecture in ${course} (+${points} Comprehension, ${energy}, ${stress})`;
+    }
+  }
+  return item.description;
+};
+
+const formatSpecialEffect = (eff: string, loc: string) => {
+  if (loc === 'id') return eff;
+  if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {
+    if (loc === 'zh') return '出勤已验证 (课程出勤率正常)';
+    if (loc === 'ja') return '出席確認完了 (講義出席記録良好)';
+    if (loc === 'es-MX') return 'Asistencia verificada (Expediente de asistencia seguro)';
+    if (loc === 'en-slang') return 'Attendance verified (Class standing safe)';
+    return 'Attendance verified (No absence recorded)';
+  }
+  if (eff.includes('Bonus Celyn')) {
+    if (loc === 'en-slang') return "Celyn's Perk: +5 Extra Brain Juice";
+    return "Celyn's Perk: +5 Extra Comprehension";
+  }
+  return eff;
 };
 
 export const ActionLogModal: React.FC<ActionLogModalProps> = ({
@@ -315,24 +374,24 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           <span>{config.label}</span>
                         </span>
                         <h4 className="font-black text-[var(--color-coffee-roast)] text-lg tracking-wide leading-snug">
-                          {item.title}
+                          {formatItemTitle(item, locale)}
                         </h4>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {item.decisionTimeMs !== undefined && item.decisionTimeMs > 0 && (
                           <span className="text-xs font-bold text-[var(--color-coffee-umber)] bg-[var(--color-paper-light)] px-2.5 py-1 rounded-md border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
-                            ⏱ {(item.decisionTimeMs / 1000).toFixed(1)} dtk
+                            ⏱ {(item.decisionTimeMs / 1000).toFixed(1)} {locale === 'id' ? 'dtk' : 's'}
                           </span>
                         )}
                         <span className="text-xs font-black text-[var(--color-coffee-roast)] bg-[var(--color-peanut-tan)]/35 px-3 py-1 rounded-md border border-[var(--color-coffee-umber)]/20 whitespace-nowrap">
-                          HARI {item.cycle} · {item.phase.toUpperCase()}
+                          {locale === 'id' ? `HARI ${item.cycle}` : (locale === 'zh' ? `第 ${item.cycle} 天` : locale === 'ja' ? `第 ${item.cycle} 日` : locale === 'es-MX' ? `DÍA ${item.cycle}` : `DAY ${item.cycle}`)} · {tPhase(item.phase, locale as any).toUpperCase()}
                         </span>
                       </div>
                     </div>
 
                     {/* Narrative Description */}
                     <p className="text-base text-[var(--color-coffee-umber)] leading-relaxed font-medium whitespace-pre-line">
-                      {item.description}
+                      {formatItemDescription(item, locale)}
                     </p>
 
                     {/* Section 1: Base Stat Deltas */}
@@ -344,7 +403,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <Zap size={15} fill="currentColor" />
                             <span>
-                              {item.deltaStats.energy > 0 ? `+${item.deltaStats.energy}` : item.deltaStats.energy} Energi
+                              {item.deltaStats.energy > 0 ? `+${item.deltaStats.energy}` : item.deltaStats.energy} {t('common.energy')}
                             </span>
                           </span>
                         )}
@@ -355,7 +414,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <Heart size={15} fill="currentColor" />
                             <span>
-                              {item.deltaStats.joy > 0 ? `+${item.deltaStats.joy}` : item.deltaStats.joy} Joy
+                              {item.deltaStats.joy > 0 ? `+${item.deltaStats.joy}` : item.deltaStats.joy} {t('common.joy')}
                             </span>
                           </span>
                         )}
@@ -366,7 +425,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           >
                             <AlertTriangle size={15} />
                             <span>
-                              {item.deltaStats.stress > 0 ? `+${item.deltaStats.stress}` : item.deltaStats.stress} Stres
+                              {item.deltaStats.stress > 0 ? `+${item.deltaStats.stress}` : item.deltaStats.stress} {t('common.stress')}
                             </span>
                           </span>
                         )}
@@ -377,7 +436,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {item.deltaProgress && item.deltaProgress.length > 0 && (
                       <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-coffee-umber)]/15">
                         <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
-                          Fluktuasi Progres Pengerjaan Tugas:
+                          {locale === 'zh' ? '任务进度变动:' : locale === 'ja' ? '課題進捗の変動:' : locale === 'es-MX' ? 'Fluctuación de Progreso de Tarea:' : (locale === 'en' || locale === 'en-slang') ? 'Assignment Progress Fluctuations:' : 'Fluktuasi Progres Pengerjaan Tugas:'}
                         </span>
                         {item.deltaProgress.map((p, idx) => {
                           const newPct = Math.min(100, (p.newProgress / p.targetProgress) * 100);
@@ -414,7 +473,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               {isComplete && (
                                 <div className="flex items-center gap-1.5 text-xs font-black text-emerald-700">
                                   <CheckCircle2 size={14} />
-                                  <span>Target Tercapai (100%) · Siap Dikumpulkan!</span>
+                                  <span>{locale === 'zh' ? '目标达成 (100%) · 可随时提交!' : locale === 'ja' ? '目標達成 (100%) · 提出準備完了!' : locale === 'es-MX' ? '¡Meta Alcanzada (100%) · Lista para Entregar!' : (locale === 'en-slang' ? 'Maxed Out (100%) · Ready to Turn In!' : (locale === 'en' ? 'Target Met (100%) · Ready to Submit!' : 'Target Tercapai (100%) · Siap Dikumpulkan!'))}</span>
                                 </div>
                               )}
                             </div>
@@ -427,12 +486,12 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {item.deltaUnderstanding && item.deltaUnderstanding.length > 0 && (
                       <div className="flex flex-col gap-2 pt-2 border-t border-[var(--color-coffee-umber)]/15">
                         <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
-                          Fluktuasi Poin Pemahaman Mata Kuliah:
+                          {locale === 'zh' ? '课程理解度变动:' : locale === 'ja' ? '科目理解度の変動:' : locale === 'es-MX' ? 'Fluctuación de Puntos de Comprensión:' : (locale === 'en-slang' ? 'Brain Juice Fluctuations:' : (locale === 'en' ? 'Course Comprehension Fluctuations:' : 'Fluktuasi Poin Pemahaman Mata Kuliah:'))}
                         </span>
                         {item.deltaUnderstanding.map((u, idx) => {
                           const pct = Math.min(100, (u.newUnderstanding / 120) * 100);
                           const isComplete = u.newUnderstanding >= 120;
-                          const tier = getUnderstandingTier(u.newUnderstanding);
+                          const tier = getUnderstandingTier(u.newUnderstanding, locale);
 
                           return (
                             <div
@@ -442,11 +501,11 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 text-[var(--color-coffee-roast)] font-bold truncate">
                                   <BookOpen size={15} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF976A] shrink-0"} />
-                                  <span className="truncate">{u.course}</span>
+                                  <span className="truncate">{tCourse(u.course, locale as any)}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF976A]'}`}>
-                                    {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} Paham
+                                    {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} {locale === 'id' ? 'Paham' : (locale === 'zh' ? '理解度' : locale === 'ja' ? '理解度' : locale === 'es-MX' ? 'Comp' : (locale === 'en-slang' ? 'pts' : 'pts'))}
                                   </span>
                                   <span className="text-xs font-bold text-[var(--color-coffee-umber)]">
                                     ({u.prevUnderstanding} → {u.newUnderstanding}/120)
@@ -474,7 +533,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                     {item.specialEffects && item.specialEffects.length > 0 && (
                       <div className="flex flex-col gap-1.5 pt-2 border-t border-[var(--color-coffee-umber)]/15">
                         <span className="text-xs font-black uppercase tracking-wider text-[var(--color-coffee-roast)]">
-                          Efek Khusus & Kondisi Terpicu:
+                          {locale === 'zh' ? '特殊效果与触发状态:' : locale === 'ja' ? '特殊効果＆発動状態:' : locale === 'es-MX' ? 'Efectos Especiales y Condiciones Activadas:' : (locale === 'en' || locale === 'en-slang') ? 'Special Effects & Conditions Triggered:' : 'Efek Khusus & Kondisi Terpicu:'}
                         </span>
                         <div className="flex flex-col gap-1.5">
                           {item.specialEffects.map((eff, idx) => (
@@ -483,7 +542,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-sm text-[var(--color-coffee-roast)] font-semibold"
                             >
                               <Sparkles size={14} className="text-[var(--color-accent-amber)] shrink-0" />
-                              <span className="leading-snug">{eff}</span>
+                              <span className="leading-snug">{formatSpecialEffect(eff, locale)}</span>
                             </div>
                           ))}
                         </div>

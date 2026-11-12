@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -19,7 +19,7 @@ import {
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
-import { CHARACTER_BRIEFINGS, CHARACTER_THEMES } from '../data/characterBriefingData';
+import { CHARACTER_BRIEFINGS, CHARACTER_THEMES, getSpecialReference } from '../data/characterBriefingData';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import karakterJson from '../data/karakter.json';
@@ -99,7 +99,12 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
   const asset = getCharacterAsset(characterId);
   const theme = CHARACTER_THEMES[characterId];
   const rawBriefing = CHARACTER_BRIEFINGS[characterId];
-  const briefingInfo = rawBriefing ? localizeBriefing(rawBriefing, locale) : undefined;
+  const briefingInfo = useMemo(() => {
+    if (!rawBriefing) return undefined;
+    const loc = localizeBriefing(rawBriefing, locale);
+    const specRef = getSpecialReference(characterId, locale);
+    return specRef ? { ...loc, specialReference: specRef } : loc;
+  }, [rawBriefing, characterId, locale]);
 
   // Defensive lock guard: redirect to character selection if character is not yet playable
   useEffect(() => {
@@ -704,7 +709,7 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                         <div>
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-black uppercase px-3 py-1 rounded bg-[#F5EFE6] text-[#5C3D28] border border-[#D4C3A3]">
-                              {locTask.scale}
+                              {tScale(locTask.scale as any, locale)}
                             </span>
                             <span className="text-sm font-black text-[#8C6D53]">
                               Cycle {tItem.spawnRange.minCycle} - {tItem.spawnRange.maxCycle}

@@ -382,4 +382,235 @@ export const CHARACTER_BRIEFINGS: Record<CharacterId, CharacterBriefingInfo> = {
       ],
     },
   },
+};
+
+export function getSpecialReference(
+  characterId: CharacterId,
+  locale: string = 'id'
+): SpecialReferenceData | undefined {
+  if (locale === 'id') {
+    return CHARACTER_BRIEFINGS[characterId]?.specialReference;
+  }
+
+  const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
+  const isEs = locale === 'es-MX';
+
+  if (characterId === 'CHR-09') {
+    return {
+      title: isZh ? '夜间法庭7大塔罗变体 (THE COURT)' :
+             isJa ? '夜間法廷7種のタロット変体 (THE COURT)' :
+             isEs ? '7 VARIANTES DE TAROT DEL JUICIO NOCTURNO (THE COURT)' :
+             '7 TAROT VARIANTS OF THE COURT',
+      subtitle: isZh ? '夜间法庭触发时 1/7 均等概率变体' :
+                isJa ? '夜間法廷発動時 1/7 の均等確率変体' :
+                isEs ? 'Probabilidad Equitativa de 1 en 7 al Activar el Juicio Nocturno' :
+                'Equal 1 in 7 Odds When The Court Triggers at Night',
+      items: [
+        {
+          formula: isZh ? '塔罗 1/7' : isJa ? 'タロット 1/7' : isEs ? 'Tarot 1 de 7' : 'Tarot 1 of 7',
+          name: isZh ? '愚者 (3倍乘数)' : isJa ? '愚者 (3倍乗数)' : isEs ? 'The Fool (Multiplicador x3)' : 'The Fool (3x Multiplier)',
+          positiveEffect: isZh
+            ? '在4张恶魔卡中选中1张真正技巧卡：激活正面状态 Carpe Diem（1天内：无限10精力，心情翻倍，30%进度与50%理解度飞溅至其他任务，无精神负担）。'
+            : isJa
+            ? '4枚の悪魔カードから本物のテクニックカードを選択：Carpe Diem発動（1日：体力10無限固定、やる気2倍、進捗+30%＆理解度+50%拡散、精神負担ゼロ）。'
+            : isEs
+            ? 'Elige 1 carta de Técnica real entre 4 cartas Devil: Activa Carpe Diem (1 día: 10 Energía ilimitada, Joy x2, salpicadura +30% progreso y +50% comprensión, sin carga mental).'
+            : 'Pick 1 real Technique card among 4 Devil cards: Activates Carpe Diem (1 day: Unlimited 10 Stamina, 2x Joy, +30% splash Progress and +50% splash Comprehension, 0 Mental Burden).',
+          negativeEffect: isZh
+            ? '选中4张负面恶魔卡：所有惩罚翻3倍并强制触发审判判决（次日早晨精力为0，回复减半，压力翻倍，进度与理解度被砍70%）。'
+            : isJa
+            ? '4枚のマイナス悪魔カードを選択：全ペナルティが3倍になりJudgement発動（翌朝体力0、回復半減、ストレス2倍、進捗＆理解度70%カット）。'
+            : isEs
+            ? 'Elige 4 cartas Devil Negativas: Todas las penalizaciones se triplican y activa Judgement (Mañana con 0 Energía, regeneración a la mitad, estrés x2, comprensión y progreso cortados al 70%).'
+            : 'Pick 4 Negative Devil cards: All penalties multiplied 3x and triggers Judgement (Morning Stamina 0, half regeneration, 2x Stress, Progress and Comprehension cut by 70%).',
+        },
+        {
+          formula: isZh ? '塔罗 2/7' : isJa ? 'タロット 2/7' : isEs ? 'Tarot 2 de 7' : 'Tarot 2 of 7',
+          name: isZh ? '女祭司 (2倍或3倍乘数)' : isJa ? '女教皇 (2倍または3倍乗数)' : isEs ? 'The High Priestess (Multiplicador x2 o x3)' : 'The High Priestess (2x or 3x Multiplier)',
+          positiveEffect: isZh
+            ? '选中真正技巧卡 (2倍乘数) 或 1张正面恶魔卡 (3倍乘数)：激活 Carpe Diem 状态。'
+            : isJa
+            ? '本物のテクニックカード (2倍) またはプラスの悪魔カード (3倍) を選択：Carpe Diem発動。'
+            : isEs
+            ? 'Elige la carta Técnica real (multiplicador x2) o 1 carta Devil Positiva (x3): Activa Carpe Diem.'
+            : 'Pick the real Technique card (2x multiplier) or 1 Positive Devil card (3x multiplier): Activates Carpe Diem.',
+          negativeEffect: isZh
+            ? '选中3张负面恶魔卡：惩罚翻2倍并触发审判负面效果。'
+            : isJa
+            ? '3枚のマイナス悪魔カードを選択：ペナルティ2倍＆Judgement発動。'
+            : isEs
+            ? 'Elige 3 cartas Devil Negativas: Penalización duplicada y activa Judgement.'
+            : 'Pick 3 Negative Devil cards: Penalty doubled and triggers Judgement.',
+        },
+        {
+          formula: isZh ? '塔罗 3/7' : isJa ? 'タロット 3/7' : isEs ? 'Tarot 3 de 7' : 'Tarot 3 of 7',
+          name: isZh ? '命运之轮 (4倍乘数)' : isJa ? '運命の輪 (4倍乗数)' : isEs ? 'Wheel of Fortune (Multiplicador x4)' : 'Wheel of Fortune (4x Multiplier)',
+          positiveEffect: isZh
+            ? '选中唯一的真正技巧卡：卡牌效果直接暴增4倍并激活 Carpe Diem！'
+            : isJa
+            ? '唯一の本物テクニックカードを選択：効果が4倍に跳ね上がりCarpe Diem発動！'
+            : isEs
+            ? 'Elige la única carta Técnica real: ¡Los efectos de la carta se cuadruplican (4x) y activa Carpe Diem!'
+            : 'Pick the 1 correct real Technique card: Card effects quadrupled (4x) and triggers Carpe Diem!',
+          negativeEffect: isZh
+            ? '选中4张空白恶魔卡：无即时效果，直接遭受审判状态惩罚。'
+            : isJa
+            ? '4枚のブランク悪魔カードを選択：即時効果なし、直ちにJudgement罰則発動。'
+            : isEs
+            ? 'Elige 4 cartas Devil Vacías: Sin efecto instantáneo, pero cae de inmediato el castigo Judgement.'
+            : 'Pick 4 Blank Devil cards: No instant effect, but immediately drops the negative Judgement punishment.',
+        },
+        {
+          formula: isZh ? '塔罗 4/7' : isJa ? 'タロット 4/7' : isEs ? 'Tarot 4 de 7' : 'Tarot 4 of 7',
+          name: isZh ? '正义 (随机1至4倍乘数)' : isJa ? '正義 (ランダム1〜4倍乗数)' : isEs ? 'Justice (Multiplicador Aleatorio 1x a 4x)' : 'Justice (Random 1x to 4x Multiplier)',
+          positiveEffect: isZh
+            ? '5张牌中有3张为真正技巧卡：卡牌效果在1至4倍间随机乘算。'
+            : isJa
+            ? '5枚中3枚が本物のテクニックカード：効果が1〜4倍の間でランダムに乗算。'
+            : isEs
+            ? '3 de 5 cartas son Técnicas reales: Efectos multiplicados al azar entre 1x y 4x.'
+            : '3 out of 5 cards are real Techniques: Card effects randomly multiplied between 1x and 4x.',
+          negativeEffect: isZh
+            ? '5张牌中有2张为中性恶魔牌。本变体纯粹平衡：免除任何审判惩罚风险！'
+            : isJa
+            ? '5枚中2枚がニュートラル悪魔カード。完全バランス型：Judgementのペナルティなし！'
+            : isEs
+            ? '2 de 5 cartas son Devil Neutrales. Variante pura y balanceada: ¡Cero riesgo de castigo Judgement!'
+            : '2 out of 5 cards are Neutral Devils. Completely balanced: Zero risk of Judgement penalties!',
+        },
+        {
+          formula: isZh ? '塔罗 5/7' : isJa ? 'タロット 5/7' : isEs ? 'Tarot 5 de 7' : 'Tarot 5 of 7',
+          name: isZh ? '倒吊人 (2倍乘数)' : isJa ? '吊るされた男 (2倍乗数)' : isEs ? 'The Hanged Man (Multiplicador x2)' : 'The Hanged Man (2x Multiplier)',
+          positiveEffect: isZh
+            ? '1张真正技巧卡翻倍 (2倍) 并激活 Carpe Diem。'
+            : isJa
+            ? '本物テクニックカードが2倍になりCarpe Diem発動。'
+            : isEs
+            ? '1 carta Técnica real se duplica (2x) y activa Carpe Diem.'
+            : '1 real Technique card is doubled (2x) and activates Carpe Diem.',
+          negativeEffect: isZh
+            ? '4张为中性恶魔牌（中性效果乘2）。本变体无审判负面效果！'
+            : isJa
+            ? '4枚はニュートラル悪魔カード（中立効果2倍）。Judgementのリスクなし！'
+            : isEs
+            ? '4 cartas son Devil Neutrales (efecto neutral x2). ¡Libre del castigo Judgement!'
+            : '4 cards are Neutral Devils (neutral effect doubled). Completely free of Judgement punishment!',
+        },
+        {
+          formula: isZh ? '塔罗 6/7' : isJa ? 'タロット 6/7' : isEs ? 'Tarot 6 de 7' : 'Tarot 6 of 7',
+          name: isZh ? '隐士 (2倍乘数)' : isJa ? '隠者 (2倍乗数)' : isEs ? 'The Hermit (Multiplicador x2)' : 'The Hermit (2x Multiplier)',
+          positiveEffect: isZh
+            ? '3张正面恶魔卡与1张真正技巧卡（效果翻2倍；技巧卡触发 Carpe Diem）。'
+            : isJa
+            ? '3枚のプラス悪魔カードと1枚の本物テクニック（効果2倍；テクニックはCarpe Diem発動）。'
+            : isEs
+            ? '3 cartas Devil Positivas y 1 Técnica real (efectos x2; Técnica activa Carpe Diem).'
+            : '3 Positive Devil cards and 1 real Technique card (2x effects; Technique triggers Carpe Diem).',
+          negativeEffect: isZh
+            ? '仅有1张负面恶魔卡（若选中，惩罚翻2倍并触发审判）。'
+            : isJa
+            ? 'マイナス悪魔カードは1枚のみ（選択時、ペナルティ2倍＆Judgement発動）。'
+            : isEs
+            ? 'Solo 1 carta Devil Negativa (si se elige, penalización x2 y activa Judgement).'
+            : 'Only 1 Negative Devil card (if picked, penalty doubled and triggers Judgement).',
+        },
+        {
+          formula: isZh ? '塔罗 7/7' : isJa ? 'タロット 7/7' : isEs ? 'Tarot 7 de 7' : 'Tarot 7 of 7',
+          name: isZh ? '死神 (2倍乘数 — 终极审判)' : isJa ? '死神 (2倍乗数 — 絶対判決)' : isEs ? 'Death (Multiplicador x2 — Veredicto Absoluto)' : 'Death (2x Multiplier — Absolute Verdict)',
+          positiveEffect: isZh
+            ? '绝无普通技巧卡；全部5张均为具负面效果的恶魔本体！'
+            : isJa
+            ? '通常のテクニックカードは皆無。5枚すべてが悪魔本体（マイナス効果）！'
+            : isEs
+            ? 'Sin cartas de técnica normales; ¡las 5 cartas son El Diablo Mismo con efectos negativos!'
+            : 'No normal technique cards; all 5 cards are The Devil Himself with negative effects!',
+          negativeEffect: isZh
+            ? '所有惩罚效果翻2倍，选中任意卡牌必将判定遭受审判惩罚！'
+            : isJa
+            ? '全ペナルティ効果2倍。どのカードを選んでも確実にJudgement判決が下されます！'
+            : isEs
+            ? 'Todos los castigos se duplican y elegir cualquier carta inevitablemente impone Judgement.'
+            : 'All penalties doubled and picking any card will inevitably drop the negative Judgement punishment!',
+        },
+      ],
+    };
+  }
+
+  if (characterId === 'CHR-12') {
+    return {
+      title: isZh ? '实验室10大化学反应矩阵' :
+             isJa ? '研究室の10大化学反応マトリクス' :
+             isEs ? 'MATRIZ DE 10 REACCIONES QUÍMICAS DE LABORATORIO' :
+             '10 LABORATORY CHEMICAL REACTIONS MATRIX',
+      subtitle: isZh ? '于第1、2、3、4章起始配制 (持续4天)' :
+                isJa ? 'チャプター1・2・3・4の開始時に調合 (4日間持続)' :
+                isEs ? 'Formulado al Inicio de Capítulos 1, 2, 3 y 4 (Duración de 4 Días)' :
+                'Formulated at the Start of Chapters 1, 2, 3, and 4 (4-Day Duration)',
+      items: [
+        {
+          formula: '[H⁺][H⁺][H⁺]',
+          name: 'Piranha Solution',
+          positiveEffect: isZh ? '所有学习技巧卡任务完成进度 +60%。' : isJa ? '全学習テクニックカードの課題進捗率 +60%。' : isEs ? '+60% de Progreso de Tarea en todas las cartas de técnica.' : '+60% Task Progress on all study technique cards.',
+          negativeEffect: isZh ? '强腐蚀性：每次打出学习技巧卡增加 +2 压力。' : isJa ? '腐食性：学習カードをプレイするごとにストレス +2。' : isEs ? 'Corrosivo: +2 de Estrés cada vez que juegues una carta de técnica.' : 'Corrosive: +2 Stress every time a study technique card is played.',
+        },
+        {
+          formula: '[OH⁻][OH⁻][OH⁻]',
+          name: 'Phosphate-Buffered Saline',
+          positiveEffect: isZh ? '压力上限锁死在5点；休息行动回复效果提升 +50%。' : isJa ? 'ストレスが最大5以下に制限；休憩の回復効果 +50%。' : isEs ? 'El estrés no puede superar 5; recuperación por descanso +50%.' : 'Stress capped at 5; rest action recovery increased by +50%.',
+          negativeEffect: isZh ? '低反应活性：截止日紧迫感消失，任务进度削减 30%。' : isJa ? '低反応性：締め切りプレッシャーが消失し進捗が30%カット。' : isEs ? 'Hipoactivo: Se pierde la prisa del deadline, progreso cortado en 30%.' : 'Hyporeactive: Deadline pressure removed, task progress cut by 30%.',
+        },
+        {
+          formula: '[Cat][Cat][Cat]',
+          name: 'Ziegler-Natta Polymerization',
+          positiveEffect: isZh ? '所有课程理解度提升 +50%，且心情 +2。' : isJa ? '全講義の理解度ポイント +50%＆やる気 +2。' : isEs ? '+50% de Comprensión en todas las materias y +2 Joy.' : '+50% Course Comprehension across all courses and +2 Joy.',
+          negativeEffect: isZh ? '认知超载：所有技巧卡额外消耗 +1 精力。' : isJa ? '認知負荷：全テクニックカードの消費エネルギー +1。' : isEs ? 'Carga Cognitiva: Todas las cartas de técnica cuestan +1 Energía.' : 'Cognitive Load: All technique cards cost +1 extra Stamina.',
+        },
+        {
+          formula: '[H⁺][H⁺][OH⁻]',
+          name: 'Acidic Titration Curve',
+          positiveEffect: isZh ? '早晨与中午时段进度提升 +35%，且技巧卡精力消耗 -1。' : isJa ? '朝と昼のフェーズで進捗 +35%＆消費エネルギー -1。' : isEs ? '+35% de Progreso y descuento de -1 Energía en Mañana y Mediodía.' : '+35% Progress and -1 Stamina discount during Morning and Noon phases.',
+          negativeEffect: isZh ? '夜间体能骤降：每个夜晚时段心情下降 -2。' : isJa ? '夜間スタミナ低下：夜フェーズごとにやる気 -2 低下。' : isEs ? 'Bajón Nocturno: -2 de Joy cada turno de Noche.' : 'Night Stamina Drop: -2 Joy mood drop every Night phase.',
+        },
+        {
+          formula: '[H⁺][H⁺][Cat]',
+          name: 'Fischer Esterification',
+          positiveEffect: isZh ? '每完成1项任务，溢出进度有 30% 飞溅至桌面上所有其他任务。' : isJa ? '課題が1つ完了すると、余剰進捗の30%が机の全課題へ拡散。' : isEs ? 'Si 1 tarea se completa, el exceso de progreso salpica +30% a todas las tareas.' : 'When 1 task finishes, surplus progress splashes +30% across all desk tasks.',
+          negativeEffect: isZh ? '放热反应：每次触发进度飞溅增加 +1 压力。' : isJa ? '発熱反応：進捗拡散が発動するたびにストレス +1。' : isEs ? 'Calor Exotérmico: +1 de Estrés cada vez que salpique progreso.' : 'Exothermic Heat: +1 Stress every time splash progress triggers.',
+        },
+        {
+          formula: '[OH⁻][OH⁻][H⁺]',
+          name: 'Alkaline Buffer Salt',
+          positiveEffect: isZh ? '技巧卡精力消耗永不超标（最高仅需1点精力）。' : isJa ? 'テクニックカードの消費エネルギーが1を超えない（最大1）。' : isEs ? 'El costo de las cartas de técnica nunca supera 1 de Energía.' : 'Technique card Stamina cost never exceeds 1 Stamina (max 1 Stamina).',
+          negativeEffect: isZh ? '理解度饱和：每门课程的理解度上限被锁在70点。' : isJa ? '理解度飽和：各講義の理解度上限が70ポイントで頭打ち。' : isEs ? 'Saturación: La comprensión máxima se queda estancada en 70 puntos.' : 'Comprehension Saturation: Max course comprehension capped at 70 points per course.',
+        },
+        {
+          formula: '[OH⁻][OH⁻][Cat]',
+          name: 'Hydroxide Flocculation',
+          positiveEffect: isZh ? '休息行动回复效果翻倍 (+100%) 并减少 -3 压力。' : isJa ? '休憩アクションの回復量が2倍 (+100%)＆ストレス -3。' : isEs ? 'El descanso recupera el doble (+100%) y reduce -3 Estrés.' : 'Rest actions recover 2x stats (+100%) and reduce -3 Stress.',
+          negativeEffect: isZh ? '高粘度阻滞：手牌可选卡牌被严格限制为仅2张。' : isJa ? '高粘度：手札の選択肢がわずか2枚に制限。' : isEs ? 'Viscosidad Densa: Tu mano se reduce a solo 2 cartas.' : 'High Viscosity: Hand choices restricted to only 2 cards.',
+        },
+        {
+          formula: '[Cat][Cat][H⁺]',
+          name: 'Grignard Reagent Synthesis',
+          positiveEffect: isZh ? '每完成1项任务获得 +1 永久重抽额度与 +15 随机课程理解度。' : isJa ? '課題完了ごとに永久リロール回数 +1＆ランダム理解度 +15。' : isEs ? 'Cada tarea lista da +1 cambio de cartas permanente y +15 de Comprensión.' : 'Each finished task grants +1 permanent Reroll charge and +15 random Comprehension.',
+          negativeEffect: isZh ? '空气过敏：若有任务剩余时间 <= 4回合，心情锁死在1点。' : isJa ? '空気反応性：残り4フェーズ以下の課題があるとやる気が1に固定。' : isEs ? 'Reactivo al Aire: Si una tarea vence en 4 turnos o menos, Joy fijado en 1.' : 'Air Reactive: If any task has <= 4 phases until deadline, Joy locked at 1.',
+        },
+        {
+          formula: '[Cat][Cat][OH⁻]',
+          name: 'Fractional Crystallization',
+          positiveEffect: isZh ? '每次课程理解度提升，自动为关联任务赠送 +10 免费进度。' : isJa ? '講義理解度が上がるたび、関連課題に進捗 +10 を自動付与。' : isEs ? 'Cada vez que sube la Comprensión, añade +10 de Progreso gratis.' : 'Every Comprehension gain automatically grants +10 free Progress to related task.',
+          negativeEffect: isZh ? '实验室夜间闭馆：禁止在夜晚时段打出学习技巧卡。' : isJa ? '研究室夜間閉鎖：夜フェーズ中のテクニックカード使用禁止。' : isEs ? 'Laboratorio Cerrado: Prohibido jugar cartas de técnica en la Noche.' : 'Lab Closed: Forbidden from playing technique cards during Night phases.',
+        },
+        {
+          formula: '[H⁺][OH⁻][Cat]',
+          name: "Le Chatelier's Dynamic Equilibrium",
+          positiveEffect: isZh ? '每天早晨获得 +15% 进度加成、+15% 理解度加成与 +1 备用精力。' : isJa ? '毎朝、進捗 +15%、理解度 +15%、予備エネルギー +1 を獲得。' : isEs ? '+15% Progreso, +15% Comprensión y +1 Reserva de Energía cada Mañana.' : '+15% Progress, +15% Comprehension, and +1 Stamina Reserve every Morning.',
+          negativeEffect: isZh ? '压力敏感体质：若压力触碰8点，所有正面效果在当章余下时间内立即熄灭。' : isJa ? '圧力過敏：ストレスが8に達すると、章の残り期間中全効果が消滅。' : isEs ? 'Sensible a la Presión: Si el estrés llega a 8, se apagan los efectos.' : 'Pressure Sensitive: If Stress hits 8, all positive effects extinguish for the rest of the Chapter.',
+        },
+      ],
+    };
+  }
+
+  return CHARACTER_BRIEFINGS[characterId]?.specialReference;
 }

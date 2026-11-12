@@ -10,7 +10,7 @@ import type { FloatingItem } from '../components/FloatingNumbersFx';
 import { getCharacterAsset } from '../data/assetMap';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventChoice, CampusEventData, EventId } from '../data/types';
-import { EVENT_CONDITION_DISPLAY, getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
+import { getEventConditionDisplay, getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tPhase, localizeEvent } from '../engine/i18n';
@@ -80,7 +80,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
   const renderChoiceStatPills = (choice: CampusEventChoice) => {
     const cond = parseSpecialStatus(choice.specialStatus, currentRun.cycle);
-    const condDisplay = cond ? EVENT_CONDITION_DISPLAY[cond.key] : undefined;
+    const condDisplay = cond ? getEventConditionDisplay(cond.key, locale) : undefined;
     return (
       <div className="space-y-2.5 pt-2">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -92,7 +92,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
               }`}
             >
-              {choice.progress > 0 ? `+${choice.progress}` : choice.progress} Progres
+              {choice.progress > 0 ? `+${choice.progress}` : choice.progress} {t('common.progress', undefined, locale)}
             </span>
           )}
           {choice.understanding !== 0 && (
@@ -103,7 +103,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
               }`}
             >
-              {choice.understanding > 0 ? `+${choice.understanding}` : choice.understanding} Pemahaman
+              {choice.understanding > 0 ? `+${choice.understanding}` : choice.understanding} {t('common.understanding', undefined, locale)}
             </span>
           )}
           {choice.energy !== 0 && (

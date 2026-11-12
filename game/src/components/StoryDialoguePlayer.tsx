@@ -264,8 +264,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     soundManager.playSfx('click')
     setFeedbackToast(
       skipChecked
-        ? 'Opsi Aktif: Ke depannya game akan langsung masuk babak tanpa jeda cerita.'
-        : 'Opsi Nonaktif: Cerita akan selalu ditayangkan setiap perpindahan babak.'
+        ? (locale === 'zh' ? '已启用：后续游戏将直接进入各阶段，无需等待剧情。' : locale === 'ja' ? '有効：今後はストーリー演出をスキップして直接フェーズを開始します。' : locale === 'es-MX' ? 'Activado: Las fases iniciarán directamente sin pausas narrativas.' : (locale === 'en' || locale === 'en-slang') ? 'Enabled: Games will jump straight into phases without story interludes.' : 'Opsi Aktif: Ke depannya game akan langsung masuk babak tanpa jeda cerita.')
+        : (locale === 'zh' ? '已停用：每次阶段转换时将始终播放完整剧情。' : locale === 'ja' ? '無効：フェーズ移行時に常にストーリーを表示します。' : locale === 'es-MX' ? 'Desactivado: Siempre se mostrará la historia en cada cambio de fase.' : (locale === 'en' || locale === 'en-slang') ? 'Disabled: Story scenes will always play during phase transitions.' : 'Opsi Nonaktif: Cerita akan selalu ditayangkan setiap perpindahan babak.')
     )
     setTimeout(() => setFeedbackToast(null), 2800)
   }
@@ -608,7 +608,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                           : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
                       }`}
                     >
-                      {spd === 'Normal' ? 'Normal (18ms)' : spd === 'Cepat' ? 'Cepat (8ms)' : 'Instan (0ms)'}
+                      {spd === 'Normal' ? 'Normal (18ms)' : spd === 'Cepat' ? (locale === 'zh' ? '快速 (8ms)' : locale === 'ja' ? '高速 (8ms)' : locale === 'es-MX' ? 'Rápido (8ms)' : (locale === 'en' || locale === 'en-slang') ? 'Fast (8ms)' : 'Cepat (8ms)') : (locale === 'zh' ? '即时 (0ms)' : locale === 'ja' ? '瞬時 (0ms)' : locale === 'es-MX' ? 'Instantáneo (0ms)' : (locale === 'en' || locale === 'en-slang') ? 'Instant (0ms)' : 'Instan (0ms)')}
                     </button>
                   ))}
                 </div>
@@ -631,7 +631,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                           : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
                       }`}
                     >
-                      {spd === 'Santai' ? 'Santai (3.8s)' : spd === 'Normal' ? 'Normal (2.5s)' : 'Cepat (1.5s)'}
+                      {spd === 'Santai' ? (locale === 'zh' ? '从容 (3.8s)' : locale === 'ja' ? 'ゆっくり (3.8s)' : locale === 'es-MX' ? 'Pausado (3.8s)' : (locale === 'en' || locale === 'en-slang') ? 'Relaxed (3.8s)' : 'Santai (3.8s)') : spd === 'Normal' ? 'Normal (2.5s)' : (locale === 'zh' ? '快速 (1.5s)' : locale === 'ja' ? '高速 (1.5s)' : locale === 'es-MX' ? 'Rápido (1.5s)' : (locale === 'en' || locale === 'en-slang') ? 'Fast (1.5s)' : 'Cepat (1.5s)')}
                     </button>
                   ))}
                 </div>

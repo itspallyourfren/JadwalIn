@@ -125,7 +125,17 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
       }, 700)
     } else {
       soundManager.playSfx('penalty')
-      setErrorMessage('Validasi Gagal! Angka duplikat terdeteksi pada baris, kolom, atau sub-kotak 2×2.')
+      setErrorMessage(
+        locale === 'zh'
+          ? '验证失败！在行、列或2×2子网格中检测到重复数字。'
+          : locale === 'ja'
+          ? '検証エラー！行、列、または2×2ブロックに重複した数字があります。'
+          : locale === 'es-MX'
+          ? '¡Validación fallida! Se detectaron números duplicados en fila, columna o cuadrícula 2×2.'
+          : locale === 'en' || locale === 'en-slang'
+          ? 'Validation Failed! Duplicate numbers detected in row, column, or 2×2 sub-grid.'
+          : 'Validasi Gagal! Angka duplikat terdeteksi pada baris, kolom, atau sub-kotak 2×2.'
+      )
     }
   }
 
@@ -160,27 +170,77 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <span className="text-xs font-black tracking-widest uppercase px-2 py-0.5 rounded border text-rose-800 bg-rose-100 border-rose-400 animate-pulse">
-                  AI CO-PILOT ERROR · REPARASI BOBOT MODEL
+                  {locale === 'zh'
+                    ? 'AI副驾驶故障 · 修复模型权重'
+                    : locale === 'ja'
+                    ? 'AIコパイロットエラー · 重み修復'
+                    : locale === 'es-MX'
+                    ? 'ERROR DE CO-PILOTO IA · REPARAR PESOS'
+                    : locale === 'en' || locale === 'en-slang'
+                    ? 'AI CO-PILOT ERROR · REPAIR MODEL WEIGHTS'
+                    : 'AI CO-PILOT ERROR · REPARASI BOBOT MODEL'}
                 </span>
                 <span className="text-xs font-black tracking-wider text-rose-800 uppercase bg-rose-50 px-2 py-0.5 rounded border border-rose-300 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping" />
-                  {run.aiDriftRisk ?? 0}% DRIFT ({blankCount} KOTAK KOSONG)
+                  {locale === 'zh'
+                    ? `${run.aiDriftRisk ?? 0}% 漂移 (${blankCount} 空格)`
+                    : locale === 'ja'
+                    ? `${run.aiDriftRisk ?? 0}% ドリフト (${blankCount} 空白マス)`
+                    : locale === 'es-MX'
+                    ? `${run.aiDriftRisk ?? 0}% DESVIACIÓN (${blankCount} CASILLAS VACÍAS)`
+                    : locale === 'en' || locale === 'en-slang'
+                    ? `${run.aiDriftRisk ?? 0}% DRIFT (${blankCount} EMPTY CELLS)`
+                    : `${run.aiDriftRisk ?? 0}% DRIFT (${blankCount} KOTAK KOSONG)`}
                 </span>
                 <span className="text-xs font-bold text-[#6b5446]">
-                  Cycle {run.cycle} · Lab Robotika & AI
+                  {locale === 'zh'
+                    ? `第 ${run.cycle} 日 · 机器人与AI实验室`
+                    : locale === 'ja'
+                    ? `第 ${run.cycle} 日 · ロボティクス＆AI研究室`
+                    : locale === 'es-MX'
+                    ? `Día ${run.cycle} · Lab de Robótica e IA`
+                    : locale === 'en' || locale === 'en-slang'
+                    ? `Cycle ${run.cycle} · Robotics & AI Lab`
+                    : `Cycle ${run.cycle} · Lab Robotika & AI`}
                 </span>
               </div>
               <h2 className="text-2xl font-black text-[#241711] tracking-tight">
-                Terminal Perbaikan Sudoku 4×4
+                {locale === 'zh'
+                  ? '4×4数独修复终端'
+                  : locale === 'ja'
+                  ? '4×4数独修復ターミナル'
+                  : locale === 'es-MX'
+                  ? 'Terminal de Reparación Sudoku 4×4'
+                  : locale === 'en' || locale === 'en-slang'
+                  ? 'Sudoku 4×4 Debug Terminal'
+                  : 'Terminal Perbaikan Sudoku 4×4'}
               </h2>
             </div>
           </div>
 
           <div
             className="px-3 py-1.5 rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-900 text-xs font-black uppercase tracking-wider"
-            title="Reparasi wajib diselesaikan di lab"
+            title={
+              locale === 'zh'
+                ? '必须在实验室完成修复'
+                : locale === 'ja'
+                ? '研究室で修復を完了してください'
+                : locale === 'es-MX'
+                ? 'La reparación debe completarse en el laboratorio'
+                : locale === 'en' || locale === 'en-slang'
+                ? 'Repair must be completed in lab'
+                : 'Reparasi wajib diselesaikan di lab'
+            }
           >
-            LOCKED · WAJIB REPARASI
+            {locale === 'zh'
+              ? '已锁定 · 必须修复'
+              : locale === 'ja'
+              ? 'ロック中 · 修復必須'
+              : locale === 'es-MX'
+              ? 'BLOQUEADO · REPARACIÓN OBLIGATORIA'
+              : locale === 'en' || locale === 'en-slang'
+              ? 'LOCKED · REPAIR REQUIRED'
+              : 'LOCKED · WAJIB REPARASI'}
           </div>
         </div>
 
@@ -188,20 +248,51 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
         <div className="relative z-10 bg-[#FAF4EB] border-l-4 border-[#3D2614] p-3 rounded-r-lg mb-4 flex items-start gap-3 shadow-xs">
           <AlertTriangle size={20} className="text-[#8B5235] shrink-0 mt-0.5" />
           <div className="text-sm text-[#241711] leading-relaxed">
-            <strong className="text-[#3D2614]">{locale === 'id' ? 'Panduan Reparasi AI:' : 'AI Repair Guide:'}</strong>{' '}
-            {locale === 'id'
-              ? 'Server asisten AI mengalami desinkronisasi. Lengkapi angka 1 sampai 4 pada setiap baris, kolom, dan sub-kotak 2×2.'
-              : 'The AI assistant has drifted out of sync. Fill numbers 1 through 4 across each row, column, and 2×2 grid.'}
+            <strong className="text-[#3D2614]">
+              {locale === 'zh'
+                ? 'AI修复指南：'
+                : locale === 'ja'
+                ? 'AI修復ガイド：'
+                : locale === 'es-MX'
+                ? 'Guía de Reparación de IA:'
+                : locale === 'en' || locale === 'en-slang'
+                ? 'AI Repair Guide:'
+                : 'Panduan Reparasi AI:'}
+            </strong>{' '}
+            {locale === 'zh'
+              ? 'AI助手服务器失步。在每行、每列及2×2子网格填入数字1到4。'
+              : locale === 'ja'
+              ? 'AIアシスタントの同期がずれました。各行・列・2×2ブロックに1〜4の数字を埋めてください。'
+              : locale === 'es-MX'
+              ? 'El asistente de IA se desincronizó. Completa los números del 1 al 4 en cada fila, columna y cuadrícula de 2×2.'
+              : locale === 'en' || locale === 'en-slang'
+              ? 'The AI assistant has drifted out of sync. Fill numbers 1 through 4 across each row, column, and 2×2 grid.'
+              : 'Server asisten AI mengalami desinkronisasi. Lengkapi angka 1 sampai 4 pada setiap baris, kolom, dan sub-kotak 2×2.'}
             <div className="mt-1 text-xs text-[#6b5446] font-semibold">
-              {locale === 'id' ? (
+              {locale === 'zh' ? (
                 <>
-                  *Reparasi memakan waktu <strong>2 Babak belajar</strong> di lab (Stres -2, Joy +1, Pemahaman +15, Drift berkurang 50%–100%).
-                  <strong className="text-rose-700 ml-1">Perhatian: Jika ada jadwal kuliah di jam yang dilewati, otomatis dihitung Bolos!</strong>
+                  *修复将消耗实验室的 <strong>2 个学习阶段</strong>（压力 -2，喜悦 +1，理解度 +15，漂移降低 50%–100%）。
+                  <strong className="text-rose-700 ml-1">注意：若跳过的时段有排课，将自动记为旷课！</strong>
                 </>
-              ) : (
+              ) : locale === 'ja' ? (
+                <>
+                  *修復には研究室で <strong>2フェーズ</strong> 消費します（ストレス -2、喜び +1、理解度 +15、ドリフト50%〜100%減少）。
+                  <strong className="text-rose-700 ml-1">注意：スキップした時間に講義がある場合、欠席扱いになります！</strong>
+                </>
+              ) : locale === 'es-MX' ? (
+                <>
+                  *La reparación toma <strong>2 Fases de estudio</strong> en el laboratorio (Estrés -2, Alegría +1, Comprensión +15, Desviación -50% a 100%).
+                  <strong className="text-rose-700 ml-1">¡Atención: Si hay clase programada en el horario saltado, cuenta como falta!</strong>
+                </>
+              ) : locale === 'en' || locale === 'en-slang' ? (
                 <>
                   *Repair takes <strong>2 Study Phases</strong> in the lab (Stress -2, Joy +1, Understanding +15, Drift drops 50%–100%).
                   <strong className="text-rose-700 ml-1">Warning: If a scheduled lecture falls in the skipped time, it counts as an Absence!</strong>
+                </>
+              ) : (
+                <>
+                  *Reparasi memakan waktu <strong>2 Babak belajar</strong> di lab (Stres -2, Joy +1, Pemahaman +15, Drift berkurang 50%–100%).
+                  <strong className="text-rose-700 ml-1">Perhatian: Jika ada jadwal kuliah di jam yang dilewati, otomatis dihitung Bolos!</strong>
                 </>
               )}
             </div>
@@ -248,7 +339,15 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
               </div>
             </div>
             <span className="text-xs font-bold text-[#6b5446] mt-2.5 tracking-wide">
-              *Panduan: Baris, Kolom, dan Kotak 2×2 masing-masing memuat angka 1 s.d. 4
+              {locale === 'zh'
+                ? '*规则：每行、每列以及2×2子网格必须分别包含数字1至4'
+                : locale === 'ja'
+                ? '*ルール：各行・各列・各2×2枠に1〜4の数字が1つずつ入ります'
+                : locale === 'es-MX'
+                ? '*Guía: Cada fila, columna y recuadro 2×2 debe contener los números del 1 al 4'
+                : locale === 'en' || locale === 'en-slang'
+                ? '*Guide: Each Row, Column, and 2×2 Sub-grid must contain numbers 1 to 4'
+                : '*Panduan: Baris, Kolom, dan Kotak 2×2 masing-masing memuat angka 1 s.d. 4'}
             </span>
           </div>
 
@@ -258,7 +357,15 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
             <div className="bg-[#F5EDE0] border border-[#D4C3A3] rounded-xl p-3.5 flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-[#6b5446]">
-                  Debugger Hints
+                  {locale === 'zh'
+                    ? '调试提示'
+                    : locale === 'ja'
+                    ? 'デバッグヒント'
+                    : locale === 'es-MX'
+                    ? 'Pistas de Depuración'
+                    : locale === 'en' || locale === 'en-slang'
+                    ? 'Debugger Hints'
+                    : 'Bantuan Debugger'}
                 </span>
                 <div className="flex items-center gap-1.5">
                   {[0, 1, 2].map((idx) => (
@@ -270,7 +377,15 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                     />
                   ))}
                   <span className="text-xs font-bold text-[#241711] ml-1">
-                    {RASHEED_SUDOKU_MAX_HINTS - hintsUsed} tersisa
+                    {locale === 'zh'
+                      ? `剩余 ${RASHEED_SUDOKU_MAX_HINTS - hintsUsed} 次`
+                      : locale === 'ja'
+                      ? `残り ${RASHEED_SUDOKU_MAX_HINTS - hintsUsed} 回`
+                      : locale === 'es-MX'
+                      ? `${RASHEED_SUDOKU_MAX_HINTS - hintsUsed} restantes`
+                      : locale === 'en' || locale === 'en-slang'
+                      ? `${RASHEED_SUDOKU_MAX_HINTS - hintsUsed} left`
+                      : `${RASHEED_SUDOKU_MAX_HINTS - hintsUsed} tersisa`}
                   </span>
                 </div>
               </div>
@@ -286,14 +401,30 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                 }`}
               >
                 <HelpCircle size={16} />
-                Minta Bantuan Debugger ({RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)
+                {locale === 'zh'
+                  ? `请求调试提示 (${RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)`
+                  : locale === 'ja'
+                  ? `デバッグヒントを使う (${RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)`
+                  : locale === 'es-MX'
+                  ? `Pedir Pista (${RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)`
+                  : locale === 'en' || locale === 'en-slang'
+                  ? `Request Debugger Hint (${RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)`
+                  : `Minta Bantuan Debugger (${RASHEED_SUDOKU_MAX_HINTS - hintsUsed}/3)`}
               </button>
             </div>
 
             {/* Virtual Keypad 1-4 */}
             <div className="bg-[#F5EDE0] border border-[#D4C3A3] rounded-xl p-3.5 flex flex-col gap-2">
               <span className="text-xs font-black uppercase tracking-wider text-[#6b5446]">
-                Input Angka (1-4)
+                {locale === 'zh'
+                  ? '输入数字 (1-4)'
+                  : locale === 'ja'
+                  ? '数字入力 (1-4)'
+                  : locale === 'es-MX'
+                  ? 'Ingresar Número (1-4)'
+                  : locale === 'en' || locale === 'en-slang'
+                  ? 'Enter Number (1-4)'
+                  : 'Input Angka (1-4)'}
               </span>
               <div className="grid grid-cols-4 gap-2">
                 {[1, 2, 3, 4].map((num) => (
@@ -314,7 +445,15 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
                 disabled={!selectedCell || clueMask[selectedCell.r][selectedCell.c]}
                 className="w-full py-2 rounded-lg border border-[#362217] bg-[#FAF6EE] hover:bg-[#EDE2D1] font-bold text-xs text-rose-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
-                Hapus Angka [Backspace]
+                {locale === 'zh'
+                  ? '清除单元格 [Backspace]'
+                  : locale === 'ja'
+                  ? 'マスを消去 [Backspace]'
+                  : locale === 'es-MX'
+                  ? 'Borrar Celda [Backspace]'
+                  : locale === 'en' || locale === 'en-slang'
+                  ? 'Clear Cell [Backspace]'
+                  : 'Hapus Angka [Backspace]'}
               </button>
             </div>
 
@@ -339,11 +478,29 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
             >
               {isSuccess ? (
                 <>
-                  <Check size={18} /> Kernel AI Pulih!
+                  <Check size={18} />{' '}
+                  {locale === 'zh'
+                    ? 'AI内核已修复！'
+                    : locale === 'ja'
+                    ? 'AIカーネル復旧！'
+                    : locale === 'es-MX'
+                    ? '¡Kernel de IA Restaurado!'
+                    : locale === 'en' || locale === 'en-slang'
+                    ? 'AI Kernel Restored!'
+                    : 'Kernel AI Pulih!'}
                 </>
               ) : (
                 <>
-                  <Terminal size={18} /> Kompilasi & Reparasi AI (2 Babak)
+                  <Terminal size={18} />{' '}
+                  {locale === 'zh'
+                    ? '编译并修复AI（消耗2阶段）'
+                    : locale === 'ja'
+                    ? 'コンパイル＆AI修復（2フェーズ）'
+                    : locale === 'es-MX'
+                    ? 'Compilar y Reparar IA (2 Fases)'
+                    : locale === 'en' || locale === 'en-slang'
+                    ? 'Compile & Repair AI (2 Phases)'
+                    : 'Kompilasi & Reparasi AI (2 Babak)'}
                 </>
               )}
             </button>

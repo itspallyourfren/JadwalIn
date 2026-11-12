@@ -75,7 +75,7 @@ export const CARD_PATCH_NOTES: CardPatchNote[] = [
     reason: 'Disesuaikan ke tier Epik sebagai penyelesai tugas besar di pagi hari.',
   },
   {
-    name: 'Prinsip Pareto (80/20)',
+    name: 'Pareto Principle (80/20)',
     type: 'BUFF',
     param: 'Cap Maksimal Materi Inti',
     before: 'Maksimal +12 Poin',
@@ -115,7 +115,7 @@ export const CARD_PATCH_NOTES: CardPatchNote[] = [
     reason: 'Strategi taruhan risiko tinggi di ambang batas burnout mendapat imbalan belajar masif.',
   },
   {
-    name: 'Metode Feynman',
+    name: 'Feynman Technique',
     type: 'BUFF',
     param: 'Bonus Poin Pemahaman',
     before: '+20% (3 Babak)',
@@ -179,7 +179,7 @@ export const CARD_PATCH_NOTES: CardPatchNote[] = [
     reason: 'Paduan visual dan teks menyebarkan pemahaman lebih banyak ke matkul lain secara acak.',
   },
   {
-    name: 'Sistem Kebut Semalam (SKS)',
+    name: 'All-Nighter Cramming',
     type: 'REWORK',
     param: 'Waktu & Mekanik Eksekusi',
     before: 'Khusus Malam & Tugas Akhir',
@@ -187,7 +187,7 @@ export const CARD_PATCH_NOTES: CardPatchNote[] = [
     reason: 'Menjadi kartu pamungkas yang pasti muncul di hari ke-16 untuk menuntaskan sisa beban kuliah.',
   },
   {
-    name: 'Matriks Eisenhower',
+    name: 'Eisenhower Matrix',
     type: 'BUFF',
     param: 'Bonus Pasif Pengerjaan Tugas',
     before: 'Flat +4 (3 Babak)',
@@ -251,7 +251,7 @@ export const CARD_PATCH_NOTES: CardPatchNote[] = [
     reason: 'Lonjakan angka masif mengikuti ritme jam biologis alami tubuh mahasiswa sepanjang hari.',
   },
   {
-    name: 'Hukum Parkinson',
+    name: "Parkinson's Law",
     type: 'BUFF',
     param: 'Syarat Deadline & Lonjakan Panik',
     before: 'Sisa ≤ 1 Hari (Bonus +10) (Langka)',
@@ -522,7 +522,7 @@ export const V21_NEW_CARDS: V21NewCardNote[] = [
     desc: 'Latihan terfokus tingkat tinggi (syarat Pemahaman ≥ 60%); bersinergi dengan Office Hours untuk mengaktifkan efek permanen Jam Terbang.',
   },
   {
-    name: 'Ad Hominem (Menyerang Pribadi)',
+    name: 'Ad Hominem',
     group: 'FALLACY',
     categoryLabel: 'Logical Fallacy (Pasif di Tangan)',
     time: 'Pasif',
@@ -531,7 +531,7 @@ export const V21_NEW_CARDS: V21NewCardNote[] = [
     desc: 'Menyalahkan sifat dosen sebagai alasan malas mengerjakan tugas; membuat saraf makin tegang setiap kali kamu belajar di babak ini.',
   },
   {
-    name: 'Straw Man (Mendistorsi Masalah)',
+    name: 'Straw Man',
     group: 'FALLACY',
     categoryLabel: 'Logical Fallacy (Pasif di Tangan)',
     time: 'Pasif',
@@ -540,7 +540,7 @@ export const V21_NEW_CARDS: V21NewCardNote[] = [
     desc: 'Menganggap tugas kuliah cuma akal-akalan tanpa guna sehingga dikerjakan asal jadi tanpa ada ilmu yang terserap di kepala.',
   },
   {
-    name: 'Survivorship Bias (Bias Kesintasan)',
+    name: 'Survivorship Bias',
     group: 'FALLACY',
     categoryLabel: 'Logical Fallacy (Pasif di Tangan)',
     time: 'Pasif',
@@ -549,7 +549,7 @@ export const V21_NEW_CARDS: V21NewCardNote[] = [
     desc: 'Meniru segelintir orang yang beruntung lulus meski menunda-nunda, sehingga kualitas cicilan tugasmu melambat drastis.',
   },
   {
-    name: 'Appeal to Authority (Menelan Mentah)',
+    name: 'Appeal to Authority',
     group: 'FALLACY',
     categoryLabel: 'Logical Fallacy (Pasif di Tangan)',
     time: 'Pasif',
@@ -558,7 +558,7 @@ export const V21_NEW_CARDS: V21NewCardNote[] = [
     desc: 'Menelan mentah-mentah kata senior tanpa mengecek silabus dosen, membuatmu bekerja dua kali lebih boros energi.',
   },
   {
-    name: 'False Dilemma (Dilema Hitam-Putih)',
+    name: 'False Dilemma',
     group: 'FALLACY',
     categoryLabel: 'Logical Fallacy (Pasif di Tangan)',
     time: 'Pasif',

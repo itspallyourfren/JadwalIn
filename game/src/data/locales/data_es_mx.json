@@ -46,7 +46,7 @@
       "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
     },
     "TEK_10": {
-      "name": "Prinsip Pareto",
+      "name": "Pareto Principle (80/20)",
       "description": "Te enfocas en el 20% de los temas clave que te van a dar el 80% de la calificación.",
       "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
     },
@@ -71,7 +71,7 @@
       "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
     },
     "TEK_15": {
-      "name": "Metode Feynman",
+      "name": "Feynman Technique",
       "description": "Explicas conceptos complicados con palabras tan sencillas que hasta tu hermanito te entendería.",
       "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
     },
@@ -116,12 +116,12 @@
       "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
     },
     "TEK_24": {
-      "name": "Sistem Kebut Semalam",
+      "name": "All-Nighter Cramming",
       "description": "Quedarte en vela toda la madrugada a base de café para entregar antes de que cante el gallo.",
       "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
     },
     "TEK_25": {
-      "name": "Matriks Eisenhower",
+      "name": "Eisenhower Matrix",
       "description": "Clasificas tus pendientes en cuatro cuadrantes para saber qué urge y qué puede esperar.",
       "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
     },
@@ -166,7 +166,7 @@
       "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
     },
     "TEK_34": {
-      "name": "Hukum Parkinson",
+      "name": "Parkinson's Law",
       "description": "Te pones una fecha límite inventada más corta para no hacerte pato todo el santo día.",
       "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
     },

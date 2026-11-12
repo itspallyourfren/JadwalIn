@@ -54,7 +54,7 @@
     "series": "-",
     "tier": "Perak",
     "rarity": "Langka",
-    "desc": "Memainkan kartu teknik Metode Feynman minimal 3 kali dalam satu semester.",
+    "desc": "Memainkan kartu teknik Feynman Technique minimal 3 kali dalam satu semester.",
     "hint": "Jelaskan konsep kuliah rumit dengan bahasa sehari-hari seolah mengajari kawan awam.",
     "logic": "techniqueUsageCount['TEK_15'] >= 3",
     "trigger": "Runtime (In-Game)"
@@ -129,7 +129,7 @@
     "series": "-",
     "tier": "Perak",
     "rarity": "Langka",
-    "desc": "Memainkan kartu teknik Prinsip Pareto minimal 3 kali dalam satu semester.",
+    "desc": "Memainkan kartu teknik Pareto Principle (80/20) minimal 3 kali dalam satu semester.",
     "hint": "Fokuskan tenaga pada 20% materi paling berdampak yang menentukan 80% hasil ujian.",
     "logic": "techniqueUsageCount['TEK_10'] >= 3",
     "trigger": "Runtime (In-Game)"
@@ -144,7 +144,7 @@
     "series": "-",
     "tier": "Perak",
     "rarity": "Langka",
-    "desc": "Memainkan kartu teknik Matriks Eisenhower minimal 3 kali dalam satu semester.",
+    "desc": "Memainkan kartu teknik Eisenhower Matrix minimal 3 kali dalam satu semester.",
     "hint": "Pilah tugas mendesak dan penting sebelum tenggat waktu menenggelamkan harimu.",
     "logic": "techniqueUsageCount['TEK_25'] >= 3",
     "trigger": "Runtime (In-Game)"

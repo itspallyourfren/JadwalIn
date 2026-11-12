@@ -4,7 +4,7 @@ import type { RealWorldTechnique, TechniqueData, TechniqueId } from './types'
 export const FALLACY_CARDS: readonly TechniqueData[] = [
   {
     id: 'FAL_01',
-    name: 'Ad Hominem (Menyerang Pribadi)',
+    name: 'Ad Hominem',
     timeRequirement: 'Bebas',
     rarity: 'Sedang',
     understanding: 0,
@@ -21,7 +21,7 @@ export const FALLACY_CARDS: readonly TechniqueData[] = [
   },
   {
     id: 'FAL_02',
-    name: 'Straw Man (Mendistorsi Masalah)',
+    name: 'Straw Man',
     timeRequirement: 'Bebas',
     rarity: 'Sedang',
     understanding: 0,
@@ -38,7 +38,7 @@ export const FALLACY_CARDS: readonly TechniqueData[] = [
   },
   {
     id: 'FAL_03',
-    name: 'Survivorship Bias (Bias Kesintasan)',
+    name: 'Survivorship Bias',
     timeRequirement: 'Bebas',
     rarity: 'Sedang',
     understanding: 0,
@@ -55,7 +55,7 @@ export const FALLACY_CARDS: readonly TechniqueData[] = [
   },
   {
     id: 'FAL_04',
-    name: 'Appeal to Authority (Menelan Otoritas Mentah)',
+    name: 'Appeal to Authority',
     timeRequirement: 'Bebas',
     rarity: 'Sedang',
     understanding: 0,
@@ -72,7 +72,7 @@ export const FALLACY_CARDS: readonly TechniqueData[] = [
   },
   {
     id: 'FAL_05',
-    name: 'False Dilemma (Dilema Hitam-Putih)',
+    name: 'False Dilemma',
     timeRequirement: 'Bebas',
     rarity: 'Sedang',
     understanding: 0,
@@ -110,7 +110,7 @@ export const getFallacyCard = (cardId: TechniqueId | string | null | undefined):
 export const FALLACY_REAL_WORLD_ENTRIES: readonly RealWorldTechnique[] = [
   {
     id: 'FAL_01',
-    name: 'Ad Hominem (Menyerang Pribadi)',
+    name: 'Ad Hominem',
     category: 'Regulasi Diri & Psikologi',
     creator: 'John Locke & Tradisi Logika Klasik',
     originYear: '1690',
@@ -126,7 +126,7 @@ export const FALLACY_REAL_WORLD_ENTRIES: readonly RealWorldTechnique[] = [
   },
   {
     id: 'FAL_02',
-    name: 'Straw Man (Mendistorsi Masalah)',
+    name: 'Straw Man',
     category: 'Regulasi Diri & Psikologi',
     creator: 'Aristoteles & Logika Informal Modern',
     originYear: '350 SM / 1950-an',
@@ -142,7 +142,7 @@ export const FALLACY_REAL_WORLD_ENTRIES: readonly RealWorldTechnique[] = [
   },
   {
     id: 'FAL_03',
-    name: 'Survivorship Bias (Bias Kesintasan)',
+    name: 'Survivorship Bias',
     category: 'Regulasi Diri & Psikologi',
     creator: 'Abraham Wald',
     originYear: '1943',
@@ -158,7 +158,7 @@ export const FALLACY_REAL_WORLD_ENTRIES: readonly RealWorldTechnique[] = [
   },
   {
     id: 'FAL_04',
-    name: 'Appeal to Authority (Menelan Otoritas Mentah)',
+    name: 'Appeal to Authority',
     category: 'Regulasi Diri & Psikologi',
     creator: 'John Locke & Richard Whately',
     originYear: '1690 / 1826',
@@ -174,7 +174,7 @@ export const FALLACY_REAL_WORLD_ENTRIES: readonly RealWorldTechnique[] = [
   },
   {
     id: 'FAL_05',
-    name: 'False Dilemma (Dilema Hitam-Putih)',
+    name: 'False Dilemma',
     category: 'Regulasi Diri & Psikologi',
     creator: 'Tradisi Logika Dikotomis & Aaron T. Beck',
     originYear: '1967',

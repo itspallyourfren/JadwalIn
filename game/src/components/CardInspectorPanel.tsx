@@ -7,7 +7,7 @@ import type { TechniqueData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../engine/technique';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { localizeTechnique, t, tTier, tPhase } from '../engine/i18n';
+import { localizeTechnique, cleanCardName, t, tTier, tPhase } from '../engine/i18n';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
@@ -101,7 +101,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
-            {isDisguisedDevil ? 'The Devil Himself' : (locale === 'id' ? card.name : card.name.replace(/\s*\([^)]*\)/g, '').trim())}
+            {isDisguisedDevil ? 'The Devil Himself' : cleanCardName(card.name)}
           </h3>
         </div>
 

@@ -46,7 +46,7 @@
       "specialEffect": "Morning boss clear: Fresh task (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6. Endgame: +2."
     },
     "TEK_10": {
-      "name": "Prinsip Pareto",
+      "name": "Pareto Principle (80/20)",
       "description": "Locking in on the 20% high-yield concepts that make up 80% of your test score.",
       "specialEffect": "High-yield focus: If course understanding is under 80 pts, snags +50% of current points (max +25)."
     },
@@ -71,7 +71,7 @@
       "specialEffect": "Defense drill: Shields your next paper submission from harsh grade deductions."
     },
     "TEK_15": {
-      "name": "Metode Feynman",
+      "name": "Feynman Technique",
       "description": "Breaking down complex college topics in simple terms as if explaining them to a freshman.",
       "specialEffect": "Core mastery flip: Turns 50% of active task progress directly into permanent course comprehension."
     },
@@ -116,12 +116,12 @@
       "specialEffect": "Fabian Exclusive: Turns spare Energy into +4 Joy and financial peace, erasing broke student stress."
     },
     "TEK_24": {
-      "name": "Sistem Kebut Semalam",
+      "name": "All-Nighter Cramming",
       "description": "Pulling an all-nighter powered by coffee and energy drinks to beat the morning deadline.",
       "specialEffect": "Desperation mode: Drops a colossal +25 Progress on target, but gives you +4 Stress and hangover next day."
     },
     "TEK_25": {
-      "name": "Matriks Eisenhower",
+      "name": "Eisenhower Matrix",
       "description": "Sorting tasks into four quadrants: what needs doing now versus what can be put off.",
       "specialEffect": "Triage hit: Clears your head, gifting +10 Progress to top priority and dumping stress."
     },
@@ -166,7 +166,7 @@
       "specialEffect": "Circadian buff: Doubles card numbers if played during your character's peak hours."
     },
     "TEK_34": {
-      "name": "Hukum Parkinson",
+      "name": "Parkinson's Law",
       "description": "Setting fake early deadlines so you don't spend all day dragging your feet.",
       "specialEffect": "Deadline panic: If deadline is <= 2 days, gives +20 Progress at the cost of +3 Stress."
     },

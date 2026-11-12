@@ -117,7 +117,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
       expect(html).toContain('Side Hustle');
-      expect(html).toContain('Sistem Kebut Semalam');
+      expect(html).toContain('All-Nighter Cramming');
       expect(html).toContain('Adapt');
       expect(html).toContain('Revival');
       expect(html).toContain('The Devil Himself');
@@ -127,11 +127,11 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
       expect(html).toContain('Kesesatan Logika');
-      expect(html).toContain('Ad Hominem (Menyerang Pribadi)');
-      expect(html).toContain('Straw Man (Mendistorsi Masalah)');
-      expect(html).toContain('Survivorship Bias (Bias Kesintasan)');
-      expect(html).toContain('Appeal to Authority (Menelan Otoritas Mentah)');
-      expect(html).toContain('False Dilemma (Dilema Hitam-Putih)');
+      expect(html).toContain('Ad Hominem');
+      expect(html).toContain('Straw Man');
+      expect(html).toContain('Survivorship Bias');
+      expect(html).toContain('Appeal to Authority');
+      expect(html).toContain('False Dilemma');
     });
   });
 

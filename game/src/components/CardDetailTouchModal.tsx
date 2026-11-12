@@ -10,7 +10,7 @@ import type { EffectiveCardStats } from '../engine/technique';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { soundManager } from './AudioPlayer';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tTier, localizeTechnique } from '../engine/i18n';
+import { t, tTier, localizeTechnique, cleanCardName } from '../engine/i18n';
 
 export interface CardDetailTouchModalProps {
   card: TechniqueData | null;
@@ -112,7 +112,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
             <div className="flex-1 flex flex-col gap-3 min-w-0 text-left">
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-[#3D2614] leading-tight">
-                  {card.name}
+                  {cleanCardName(card.name)}
                 </h3>
                 <p className="text-xs font-bold text-[#7A583A] mt-0.5">
                   {card.description}

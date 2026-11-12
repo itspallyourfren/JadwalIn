@@ -118,7 +118,7 @@
   },
   {
     "id": "TEK_10",
-    "name": "Prinsip Pareto (80/20)",
+    "name": "Pareto Principle (80/20)",
     "timeRequirement": "Bebas",
     "rarity": "Rendah",
     "understanding": 5,
@@ -183,7 +183,7 @@
   },
   {
     "id": "TEK_15",
-    "name": "Metode Feynman",
+    "name": "Feynman Technique",
     "timeRequirement": "Bebas",
     "rarity": "Sedang",
     "understanding": 10,
@@ -287,7 +287,7 @@
   },
   {
     "id": "TEK_23",
-    "name": "Side Hustle (Kartu Eksklusif Fabian)",
+    "name": "Side Hustle",
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
@@ -300,7 +300,7 @@
   },
   {
     "id": "TEK_24",
-    "name": "Sistem Kebut Semalam (SKS)",
+    "name": "All-Nighter Cramming",
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
@@ -313,7 +313,7 @@
   },
   {
     "id": "TEK_25",
-    "name": "Matriks Eisenhower",
+    "name": "Eisenhower Matrix",
     "timeRequirement": "Pagi",
     "rarity": "Sedang",
     "understanding": 2,
@@ -430,7 +430,7 @@
   },
   {
     "id": "TEK_34",
-    "name": "Hukum Parkinson",
+    "name": "Parkinson's Law",
     "timeRequirement": "Bebas",
     "rarity": "Rendah",
     "understanding": 0,
@@ -456,7 +456,7 @@
   },
   {
     "id": "TEK_36",
-    "name": "Adapt (Kartu Eksklusif Bhumi)",
+    "name": "Adapt",
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
@@ -469,7 +469,7 @@
   },
   {
     "id": "TEK_37",
-    "name": "Revival (Kartu Eksklusif Mahika)",
+    "name": "Revival",
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
@@ -482,7 +482,7 @@
   },
   {
     "id": "TEK_38",
-    "name": "The Devil Himself (Kartu Eksklusif Rendra)",
+    "name": "The Devil Himself",
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,

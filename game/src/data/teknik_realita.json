@@ -109,7 +109,7 @@
   },
   {
     "id": "TEK_10",
-    "name": "Prinsip Pareto (80/20)",
+    "name": "Pareto Principle (80/20)",
     "category": "Strategi Eksekusi & Fokus",
     "creator": "Vilfredo Pareto & Joseph M. Juran",
     "originYear": "1896 / 1941",
@@ -169,7 +169,7 @@
   },
   {
     "id": "TEK_15",
-    "name": "Metode Feynman",
+    "name": "Feynman Technique",
     "category": "Metode Belajar Kognitif",
     "creator": "Richard Feynman",
     "originYear": "1965 / 1992",
@@ -265,7 +265,7 @@
   },
   {
     "id": "TEK_25",
-    "name": "Matriks Eisenhower",
+    "name": "Eisenhower Matrix",
     "category": "Manajemen Waktu",
     "creator": "Dwight D. Eisenhower & Stephen Covey",
     "originYear": "1989",
@@ -373,7 +373,7 @@
   },
   {
     "id": "TEK_34",
-    "name": "Hukum Parkinson",
+    "name": "Parkinson's Law",
     "category": "Manajemen Waktu",
     "creator": "C. Northcote Parkinson",
     "originYear": "1955 / 1957",

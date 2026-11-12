@@ -163,20 +163,50 @@ export function tCourse(courseName: string, locale: LocaleId = activeLocale): st
   return courseName;
 }
 
+export function cleanCardName(rawName: string): string {
+  if (!rawName) return '';
+  let name = rawName;
+  // Standardize any legacy Indonesian card names to canonical English
+  if (name.includes('Prinsip Pareto')) name = name.replace('Prinsip Pareto', 'Pareto Principle');
+  if (name.includes('Metode Feynman')) name = name.replace('Metode Feynman', 'Feynman Technique');
+  if (name.includes('Sistem Kebut Semalam')) name = name.replace('Sistem Kebut Semalam (SKS)', 'All-Nighter Cramming').replace('Sistem Kebut Semalam', 'All-Nighter Cramming');
+  if (name.includes('Matriks Eisenhower')) name = name.replace('Matriks Eisenhower', 'Eisenhower Matrix');
+  if (name.includes('Hukum Parkinson')) name = name.replace('Hukum Parkinson', "Parkinson's Law");
+
+  // Remove exclusive card notes: (Kartu Eksklusif ...) or (Exclusive Card ...)
+  name = name.replace(/\s*\([^)]*Eksklusif[^)]*\)/gi, '');
+  name = name.replace(/\s*\([^)]*Exclusive[^)]*\)/gi, '');
+
+  // Remove Indonesian fallacy translations in parentheses
+  name = name.replace(/\s*\(Menyerang Pribadi\)/gi, '')
+             .replace(/\s*\(Mendistorsi Masalah\)/gi, '')
+             .replace(/\s*\(Bias Kesintasan\)/gi, '')
+             .replace(/\s*\(Menelan Otoritas Mentah\)/gi, '')
+             .replace(/\s*\(Menelan Mentah\)/gi, '')
+             .replace(/\s*\(Dilema Hitam-Putih\)/gi, '');
+
+  return name.trim();
+}
+
 export function localizeTechnique<T extends { id: string; name: string; description: string; specialEffect?: string }>(
   technique: T,
   locale: LocaleId = activeLocale
 ): T {
-  if (locale === 'id') return technique;
+  const cleanedName = cleanCardName(technique.name);
+  if (locale === 'id') {
+    return {
+      ...technique,
+      name: cleanedName,
+    };
+  }
   const overlay = dataOverlays[locale]?.techniques?.[technique.id];
-  if (!overlay) return technique;
 
   return {
     ...technique,
     // Name stays original English as mandated: "untuk nama kartu tetep apke inggris aja as usual, yang berubah hanya penjelasannya aja"
-    name: technique.name,
-    description: overlay.description ?? technique.description,
-    specialEffect: overlay.specialEffect ?? technique.specialEffect,
+    name: overlay?.name ? cleanCardName(overlay.name) : cleanedName,
+    description: overlay?.description ?? technique.description,
+    specialEffect: overlay?.specialEffect ?? technique.specialEffect,
   };
 }
 

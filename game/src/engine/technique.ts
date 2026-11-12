@@ -330,7 +330,7 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'buff_premortem', name: 'Premortem (Lock Stress 9, 1.75x)', durationTurns: 3 })
       break
     case 'TEK_15': // Feynman: +25% understanding for 3 turns
-      newConditions.push({ key: 'buff_feynman', name: 'Metode Feynman (+25% Paham)', durationTurns: 3 })
+      newConditions.push({ key: 'buff_feynman', name: 'Feynman Technique (+25% Paham)', durationTurns: 3 })
       break
     case 'TEK_16': // Active Recall: +17% total understanding
       extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.17))
@@ -402,7 +402,7 @@ export const calculateTechniqueEffect = (
       break
     }
     case 'TEK_25': // Matriks Eisenhower: +8 flat progress per turn for 3 turns
-      newConditions.push({ key: 'buff_eisenhower', name: 'Matriks Eisenhower (+8 Progres)', durationTurns: 3 })
+      newConditions.push({ key: 'buff_eisenhower', name: 'Eisenhower Matrix (+8 Progres)', durationTurns: 3 })
       break
     case 'TEK_26': { // Structured Procrastination: +2 Joy instan, -1 Stress instan, +15 flat progress to 2 random active tasks
       nextJoy = clampStat(nextJoy + 2)

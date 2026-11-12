@@ -23,7 +23,7 @@ import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory,
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTechnique, tTier, tPhase, tCardCategory } from '../engine/i18n';
+import { t, localizeTechnique, cleanCardName, tTier, tPhase, tCardCategory } from '../engine/i18n';
 
 export type TabType =
   | 'ALL'
@@ -714,7 +714,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                 : `${locale === 'id' ? 'Syarat Waktu' : 'Time Req'}: ${detailCard.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : `${t('common.phase', undefined, locale)} ${tPhase(detailCard.timeRequirement, locale)}`}`}
                             </span>
                             <h3 className="font-black text-xl text-[#3D2614] mt-0.5">
-                              {detailCard.name}
+                              {cleanCardName(detailCard.name)}
                             </h3>
                           </div>
 

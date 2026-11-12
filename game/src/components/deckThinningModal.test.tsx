@@ -36,7 +36,7 @@ describe('PG-06: DeckThinningModal Exclusive Card Protection', () => {
     expect(html).toContain('8');
 
     // Both normal and exclusive cards are displayed
-    expect(html).toContain('Side Hustle (Kartu Eksklusif Fabian)');
+    expect(html).toContain('Side Hustle');
 
     // Exclusive card has the EKSKLUSIF badge and locked action label
     expect(html).toContain('EKSKLUSIF');
@@ -54,7 +54,7 @@ describe('PG-06: DeckThinningModal Exclusive Card Protection', () => {
       renderToString(React.createElement(DeckThinningModal, { isOpen: true, onClose: () => {}, run: rendraRun }))
     );
 
-    expect(html).toContain('The Devil Himself (Kartu Eksklusif Rendra)');
+    expect(html).toContain('The Devil Himself');
     expect(html).toContain('EKSKLUSIF');
     expect(html).toContain('Eksklusif (Terkunci)');
   });
@@ -70,8 +70,8 @@ describe('PG-06: DeckThinningModal Exclusive Card Protection', () => {
       renderToString(React.createElement(DeckThinningModal, { isOpen: true, onClose: () => {}, run: expertRun }))
     );
 
-    expect(html).toContain('Adapt (Kartu Eksklusif Bhumi)');
-    expect(html).toContain('Revival (Kartu Eksklusif Mahika)');
+    expect(html).toContain('Adapt');
+    expect(html).toContain('Revival');
     expect(html).toContain('EKSKLUSIF');
   });
 

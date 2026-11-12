@@ -12,7 +12,7 @@ import { FALLACY_CARDS, FALLACY_REAL_WORLD_ENTRIES, isFallacyCard } from '../dat
 import { EXCLUSIVE_TECHNIQUE_IDS, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tTier, tPhase, localizeTechnique } from '../engine/i18n';
+import { t, tTier, tPhase, localizeTechnique, cleanCardName } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
 import type { CardTier, TechniqueData, TechniqueId, RealWorldTechnique } from '../data/types';
@@ -133,7 +133,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
         };
       case 'TEK_24':
         return {
-          owner: locale === 'id' ? 'Sistem Kebut Semalam (SKS)' : 'Overnight Cramming System',
+          owner: 'All-Nighter Cramming',
           role: locale === 'id' ? 'Mekanik Game Darurat Babak Akhir' : 'Late-Game Emergency Mechanic',
           desc: locale === 'id'
             ? 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.'
@@ -476,7 +476,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                         )}
                       </div>
                       <h3 className="text-2xl sm:text-3xl font-black text-[#3D2614] leading-tight">
-                        {activeCard.name}
+                        {cleanCardName(activeCard.name)}
                       </h3>
                       <p className="text-sm font-semibold text-[#7A583A] mt-1 leading-relaxed">
                         {activeCard.description}

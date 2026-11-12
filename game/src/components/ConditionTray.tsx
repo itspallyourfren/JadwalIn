@@ -186,7 +186,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_feynman: {
-    title: 'Metode Feynman',
+    title: 'Feynman Technique',
     desc: 'Menjelaskan ulang materi dengan bahasa sederhana: Perolehan Poin Pemahaman dari kartu belajar meningkat +25%.',
     type: 'BUFF',
     icon: Brain,
@@ -228,7 +228,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
   },
   buff_eisenhower: {
-    title: 'Matriks Eisenhower',
+    title: 'Eisenhower Matrix',
     desc: 'Prioritas tugas penting-mendesak sudah jelas: Setiap kartu belajar yang menambah progres pengerjaan tugas mendapat bonus tambahan +8 Progres.',
     type: 'BUFF',
     icon: Sparkles,

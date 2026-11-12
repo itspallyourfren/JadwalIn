@@ -274,7 +274,7 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                   </h3>
                 </div>
 
-                <div className="space-y-2.5 text-xs leading-relaxed">
+                <div className="space-y-2.5 text-xs leading-relaxed max-h-[520px] overflow-y-auto pr-1">
                   {[
                     { title: t('characterSelect.positiveTrait', undefined, locale), icon: Check, desc: localizedCurrent.positiveTrait, bg: 'bg-[#F0FDF4]', border: 'border-[#86EFAC]', titleCol: 'text-[#166534]', textCol: 'text-[#14532D]' },
                     { title: t('characterSelect.negativeTrait', undefined, locale), icon: ShieldAlert, desc: localizedCurrent.negativeTrait, bg: 'bg-[#FEF2F2]', border: 'border-[#FECACA]', titleCol: 'text-[#991B1B]', textCol: 'text-[#7F1D1D]' },

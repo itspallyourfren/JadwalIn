@@ -5,9 +5,9 @@ export const WARTA_JA: WartaLocaleContent = {
   shell: {
     buttonLabel: '更新情報',
     mastheadBadge: '公式開発者パッチノート',
-    mastheadLine: 'Jadwal-In! 透明な更新履歴 · V2.2版 · 6言語対応＆158種の実績バッジ',
+    mastheadLine: 'Jadwal-In! 透明な更新履歴 · V2.3版 · 6言語フルローカライズ＆各種修正',
     title: '開発者アップデートノート',
-    activeVersionPill: 'バージョン 2.2 有効',
+    activeVersionPill: 'バージョン 2.3 有効',
     prevPageTitle: '前のページ',
     nextPageTitle: '次のページ',
     closeTitle: '更新ノートを閉じる',
@@ -18,9 +18,9 @@ export const WARTA_JA: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: 'P. 01',
-      label: '更新 V2.2',
-      sub: '158実績 & 6言語',
-      footerTip: 'メインメニューの「ゲームギャラリー」から全158種の学生実績バッジと6言語対応を確認できます。',
+      label: '更新 V2.3',
+      sub: '6言語＆最適化',
+      footerTip: 'メインメニューやポーズメニューの「設定」からいつでも6言語を切り替えられます。',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_JA: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: '最新リリース · V2.2',
-    subtitle: '透明な更新履歴',
-    headline: '158種の学生実績バッジ、6言語フル対応＆開発ノート刷新！',
+    badge: '最新リリース · V2.3',
+    subtitle: '6言語ローカライズ＆品質向上',
+    headline: 'V2.3 多言語アップデート：全6言語、カード、ログ＆チュートリアル修正！',
     summary:
-      'V2.2では日々の学習習慣を記録する158種の実績システム、6言語（インドネシア語・英語・ストリート英語・簡体字中国語・日本語・メキシコスペイン語）への完全ローカライズ、そして変更点と理由が明確に伝わる開発ノート構成を実装しました。',
-    pillarHeader: 'V2.2 アップデート内訳',
+      'V2.3では6言語（インドネシア語・英語・ストリート英語・簡体字中国語・日本語・メキシコスペイン語）への完全対応を実施。カードや科学解説、158種の実績、行動ログ、休憩効果、フロート通知に加え、インタラクティブチュートリアルの提出ステップ進行不具合も修正しました。',
+    pillarHeader: 'V2.2–V2.3 システムの柱（158実績＆6言語）',
     highlights: [
       {
         tierKey: 'bronze',

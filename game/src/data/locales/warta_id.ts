@@ -5,9 +5,9 @@ export const WARTA_ID: WartaLocaleContent = {
   shell: {
     buttonLabel: 'Warta',
     mastheadBadge: 'Catatan Rilis Resmi Pengembang',
-    mastheadLine: 'Pembaruan Transparan Jadwal-In! · Edisi V2.2 · Multi-Bahasa & 158 Capaian',
+    mastheadLine: 'Pembaruan Transparan Jadwal-In! · Edisi V2.3 · Ekspansi 6 Bahasa & Lokalisasi Penuh',
     title: 'Warta Pembaruan',
-    activeVersionPill: 'VERSI 2.2 AKTIF',
+    activeVersionPill: 'VERSI 2.3 AKTIF',
     prevPageTitle: 'Halaman Sebelumnya',
     nextPageTitle: 'Halaman Berikutnya',
     closeTitle: 'Tutup Warta',
@@ -18,9 +18,9 @@ export const WARTA_ID: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: 'HAL. 01',
-      label: 'Update V2.2',
-      sub: '158 Capaian & 6 Bahasa',
-      footerTip: 'Buka Galeri di Menu Utama untuk menelusuri 158 Piagam Capaian Mahasiswa & terjemahan penuh 6 bahasa.',
+      label: 'Update V2.3',
+      sub: '6 Bahasa & Lokalisasi',
+      footerTip: 'Buka Pengaturan di Menu Utama atau Menu Jeda untuk mengganti bahasa permainan kapan saja.',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_ID: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: 'RILIS AKTIF · V2.2',
-    subtitle: 'Transparansi Pembaruan',
-    headline: '158 Piagam Capaian, Lokalisasi 6 Bahasa & Warta Terstruktur!',
+    badge: 'RILIS AKTIF · V2.3',
+    subtitle: 'Lokalisasi 6 Bahasa & Poles Sistem',
+    headline: 'Pembaruan Multi-Bahasa V2.3: 6 Bahasa Penuh, Kartu, Log & Tutorial!',
     summary:
-      'Di versi 2.2, kami merilis sistem 158 Piagam Capaian untuk merekam gaya belajarmu, dukungan penuh 6 bahasa (Indonesia, English, Street English, Mandarin, Jepang, dan Spanyol MX), serta merapikan Warta agar selalu transparan menjelaskan perubahan game.',
-    pillarHeader: 'RINCIAN PEMBARUAN V2.2',
+      'Di versi 2.3, seluruh pengalaman Jadwal-In! kini hadir lengkap dalam 6 bahasa (Indonesia, English, Street English, Mandarin, Jepang, dan Spanyol MX) — mencakup kartu fisik & penjelasan ilmiah, 158 Piagam Capaian, log aksi & efek istirahat, notifikasi melayang, serta perbaikan langkah tutorial interaktif.',
+    pillarHeader: 'PILAR SISTEM V2.2–V2.3 (158 CAPAIAN & 6 BAHASA)',
     highlights: [
       {
         tierKey: 'bronze',

@@ -66,8 +66,8 @@ export const UI_ES_MX = {
     Tinggi: 'De a diario',
   },
   mainMenu: {
-    bulletinSub: '158 Reconocimientos de Honor',
-    bulletinEdition: 'EDICIÓN 2.2',
+    bulletinSub: 'Soporte en 6 Idiomas y Ajustes',
+    bulletinEdition: 'EDICIÓN 2.3',
     bulletinTitle: 'GACETA DEL CAMPUS',
     title: 'Jadwal-In!',
     tagline: 'Simulador de supervivencia universitaria: ¡Ponte las pilas y no repruebes!',

@@ -66,8 +66,8 @@ export const UI_EN_SLANG = {
     Tinggi: 'Common Spawns',
   },
   mainMenu: {
-    bulletinSub: '158 Hall of Fame Badges',
-    bulletinEdition: 'PATCH 2.2',
+    bulletinSub: 'Full 6-Language & Polish Drop',
+    bulletinEdition: 'PATCH 2.3',
     bulletinTitle: 'CAMPUS SCOOP',
     title: 'Jadwal-In!',
     tagline: 'Lock in or flunk out: College survival simulator fr fr',

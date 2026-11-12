@@ -5,9 +5,9 @@ export const WARTA_ES_MX: WartaLocaleContent = {
   shell: {
     buttonLabel: 'Novedades',
     mastheadBadge: 'Notas Oficiales del Desarrollador',
-    mastheadLine: 'Jadwal-In! Registro Transparente · Edición V2.2 · 6 Idiomas y 158 Logros',
+    mastheadLine: 'Jadwal-In! Registro Transparente · Edición V2.3 · Localización Completa en 6 Idiomas',
     title: 'Notas de Actualización',
-    activeVersionPill: 'VERSIÓN 2.2 ACTIVA',
+    activeVersionPill: 'VERSIÓN 2.3 ACTIVA',
     prevPageTitle: 'Página Anterior',
     nextPageTitle: 'Página Siguiente',
     closeTitle: 'Cerrar Notas',
@@ -18,9 +18,9 @@ export const WARTA_ES_MX: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: 'P. 01',
-      label: 'Update V2.2',
-      sub: '158 Logros y 6 Idiomas',
-      footerTip: 'Abre la Galería en el Menú Principal para explorar los 158 Logros Estudiantiles y los 6 idiomas.',
+      label: 'Update V2.3',
+      sub: '6 Idiomas y Ajustes',
+      footerTip: 'Abre Ajustes desde el Menú Principal o Menú de Pausa cuando quieras cambiar entre los 6 idiomas.',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_ES_MX: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: 'ÚLTIMA VERSIÓN · V2.2',
-    subtitle: 'Registro Transparente',
-    headline: '¡158 Logros Estudiantiles, 6 Idiomas Completos y Notas Reorganizadas!',
+    badge: 'ÚLTIMA VERSIÓN · V2.3',
+    subtitle: 'Localización en 6 Idiomas y Ajustes',
+    headline: '¡Actualización Multilenguaje V2.3: 6 Idiomas, Cartas, Bitácora y Tutorial!',
     summary:
-      'La versión 2.2 introduce 158 Logros para registrar tus hábitos de estudio, localización completa en 6 idiomas (indonesio, inglés, inglés callejero, chino simplificado, japonés y español MX), y unas Notas de Actualización claras sobre cada cambio.',
-    pillarHeader: 'DESGLOSE DE LA ACTUALIZACIÓN V2.2',
+      'La versión 2.3 completa la localización en 6 idiomas (indonesio, inglés, inglés callejero, chino simplificado, japonés y español MX) en cartas, ciencia real, 158 logros, bitácora, efectos de descanso, alertas flotantes y corrige el avance del tutorial interactivo.',
+    pillarHeader: 'PILARES DEL SISTEMA V2.2–V2.3 (158 LOGROS Y 6 IDIOMAS)',
     highlights: [
       {
         tierKey: 'bronze',

@@ -66,8 +66,8 @@ export const UI_EN = {
     Tinggi: 'High',
   },
   mainMenu: {
-    bulletinSub: '158 Student Achievements',
-    bulletinEdition: 'EDITION 2.2',
+    bulletinSub: '6-Language Support & L10n Polish',
+    bulletinEdition: 'EDITION 2.3',
     bulletinTitle: 'CAMPUS DAILY',
     title: 'Jadwal-In!',
     tagline: 'College Strategy & Student Time Management Simulation',

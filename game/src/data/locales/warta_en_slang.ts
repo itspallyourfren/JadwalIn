@@ -5,9 +5,9 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
   shell: {
     buttonLabel: 'Patch Notes',
     mastheadBadge: 'Official Dev Patch Notes',
-    mastheadLine: 'Jadwal-In! Real Talk Changelog · Edition V2.2 · 6 Languages & 158 Badges',
+    mastheadLine: 'Jadwal-In! Real Talk Changelog · Edition V2.3 · Full 6-Language & Polish Drop',
     title: 'Dev Update Notes',
-    activeVersionPill: 'V2.2 LIVE NOW',
+    activeVersionPill: 'V2.3 LIVE NOW',
     prevPageTitle: 'Prev Page',
     nextPageTitle: 'Next Page',
     closeTitle: 'Close Patch Notes',
@@ -18,9 +18,9 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: 'P. 01',
-      label: 'Update V2.2',
-      sub: '158 Badges & 6 Langs',
-      footerTip: 'Hit the Gallery on the Main Menu to scope all 158 Student Achievement Badges and 6 full languages.',
+      label: 'Update V2.3',
+      sub: '6 Langs & Polish',
+      footerTip: 'Hit Settings from the Main Menu or Pause Menu anytime to swap between all 6 languages.',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: 'LATEST DROP · V2.2',
-    subtitle: 'Transparent Dev Log',
-    headline: '158 Achievement Badges, 6 Full Languages & Reworked Dev Notes!',
+    badge: 'LATEST DROP · V2.3',
+    subtitle: '6-Language Overhaul & Bug Fixes',
+    headline: 'Multi-Language Drop V2.3: 6 Full Languages, Cards, Logs & Tutorial!',
     summary:
-      'V2.2 drops 158 Achievement Badges to track how you actually play, full 6-language support (Indonesian, English, Street English, Mandarin, Japanese, and Mexican Spanish), and a clean Dev Notes layout so you always know what changed and why.',
-    pillarHeader: 'V2.2 PATCH BREAKDOWN',
+      'V2.3 locks in full 6-language support (Indonesian, English, Street English, Mandarin, Japanese, and Mexican Spanish) across physical cards, science notes, 158 Achievement Badges, action logs, rest effects, floating alerts, and fixes the interactive tutorial turn-in flow.',
+    pillarHeader: 'V2.2–V2.3 CORE PILLARS (158 BADGES & 6 LANGS)',
     highlights: [
       {
         tierKey: 'bronze',

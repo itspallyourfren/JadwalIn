@@ -66,8 +66,8 @@ export const UI_JA = {
     Tinggi: '頻出',
   },
   mainMenu: {
-    bulletinSub: '158項目の学生表彰実績',
-    bulletinEdition: '第2.2版',
+    bulletinSub: '6言語フル対応＆各種修正',
+    bulletinEdition: '第2.3版',
     bulletinTitle: 'キャンパス日報',
     title: 'Jadwal-In!',
     tagline: '先延ばし癖を打ち破れ！大学生の時間管理戦略シミュレーション',

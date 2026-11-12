@@ -5,9 +5,9 @@ export const WARTA_ZH: WartaLocaleContent = {
   shell: {
     buttonLabel: '更新日志',
     mastheadBadge: '官方开发者更新公告',
-    mastheadLine: 'Jadwal-In! 透明更新日志 · V2.2 版本 · 6种语言与158项成就',
+    mastheadLine: 'Jadwal-In! 透明更新日志 · V2.3 版本 · 6种语言全面本地化与优化',
     title: '开发者更新日志',
-    activeVersionPill: 'V2.2 当前版本',
+    activeVersionPill: 'V2.3 当前版本',
     prevPageTitle: '上一页',
     nextPageTitle: '下一页',
     closeTitle: '关闭更新日志',
@@ -18,9 +18,9 @@ export const WARTA_ZH: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: '第 01 页',
-      label: 'V2.2 更新',
-      sub: '158 成就与 6 语言',
-      footerTip: '前往主菜单的“游戏图鉴”，即可浏览全部 158 项学生成就徽章与 6 种语言支持。',
+      label: 'V2.3 更新',
+      sub: '6 语言与本地化',
+      footerTip: '可随时在主菜单或暂停菜单的“设置”中切换全部 6 种游戏语言。',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_ZH: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: '最新版本 · V2.2',
-    subtitle: '透明更新说明',
-    headline: '158 项成就系统、6 种语言完整支持与重构更新日志！',
+    badge: '最新版本 · V2.3',
+    subtitle: '6 种语言本地化与系统优化',
+    headline: 'V2.3 多语言更新：6 种语言全覆盖、卡牌、日志与教学修复！',
     summary:
-      'V2.2 版本正式上线 158 项学生成就系统以记录你的学习习惯，全面支持 6 种语言（印尼语、英语、街头英语、简体中文、日语、墨西哥西班牙语），并重构了更新日志结构，清晰交代每项改动内容与原因。',
-    pillarHeader: 'V2.2 核心更新内容',
+      'V2.3 版本现已实现 6 种语言（印尼语、英语、街头英语、简体中文、日语、墨西哥西班牙语）的全面本地化，涵盖实体卡牌与科学原理说明、158 项成就、行动日志、休息效果、浮动提示，并修复了交互式教学的提交步骤卡顿问题。',
+    pillarHeader: 'V2.2–V2.3 核心更新支柱（158 成就与 6 语言）',
     highlights: [
       {
         tierKey: 'bronze',

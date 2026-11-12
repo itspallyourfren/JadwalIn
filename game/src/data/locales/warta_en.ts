@@ -5,9 +5,9 @@ export const WARTA_EN: WartaLocaleContent = {
   shell: {
     buttonLabel: 'Updates',
     mastheadBadge: 'Official Developer Patch Notes',
-    mastheadLine: 'Jadwal-In! Transparent Changelog · Edition V2.2 · Multi-Language & 158 Achievements',
+    mastheadLine: 'Jadwal-In! Transparent Changelog · Edition V2.3 · 6-Language Localization & Polish',
     title: 'Update Notes',
-    activeVersionPill: 'VERSION 2.2 ACTIVE',
+    activeVersionPill: 'VERSION 2.3 ACTIVE',
     prevPageTitle: 'Previous Page',
     nextPageTitle: 'Next Page',
     closeTitle: 'Close Update Notes',
@@ -18,9 +18,9 @@ export const WARTA_EN: WartaLocaleContent = {
     {
       id: 'v22',
       pageLabel: 'P. 01',
-      label: 'Update V2.2',
-      sub: '158 Badges & 6 Locales',
-      footerTip: 'Open the Game Gallery from the Main Menu to explore all 158 Student Achievement Badges and 6 supported languages.',
+      label: 'Update V2.3',
+      sub: '6 Languages & L10n',
+      footerTip: 'Open Settings from the Main Menu or Pause Menu anytime to switch between all 6 supported languages.',
     },
     {
       id: 'v21',
@@ -52,12 +52,12 @@ export const WARTA_EN: WartaLocaleContent = {
     },
   ],
   v22: {
-    badge: 'LATEST RELEASE · V2.2',
-    subtitle: 'Transparent Changelog',
-    headline: '158 Achievement Badges, 6-Language Support & Structured Dev Notes!',
+    badge: 'LATEST RELEASE · V2.3',
+    subtitle: '6-Language Localization & System Polish',
+    headline: 'Multi-Language Update V2.3: 6 Full Languages, Cards, Logs & Tutorial!',
     summary:
-      'Version 2.2 introduces a 158-badge Achievement system tracking your study habits, full localization across 6 languages (Indonesian, English, Street English, Simplified Chinese, Japanese, and Mexican Spanish), and reworked Update Notes for clearer developer transparency.',
-    pillarHeader: 'V2.2 UPDATE BREAKDOWN',
+      'Version 2.3 completes full 6-language localization (Indonesian, English, Street English, Simplified Chinese, Japanese, and Mexican Spanish) across study cards, scientific references, 158 Achievement Badges, action logs, rest effects, floating alerts, and interactive tutorial step progression.',
+    pillarHeader: 'V2.2–V2.3 SYSTEM PILLARS (158 BADGES & 6 LANGUAGES)',
     highlights: [
       {
         tierKey: 'bronze',

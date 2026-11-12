@@ -66,8 +66,8 @@ export const UI_ID = {
     Tinggi: 'Tinggi',
   },
   mainMenu: {
-    bulletinSub: '158 Piagam Prestasi Mahasiswa',
-    bulletinEdition: 'EDISI 2.2',
+    bulletinSub: 'Update Multi-Bahasa & 6 Locale',
+    bulletinEdition: 'EDISI 2.3',
     bulletinTitle: 'HARIAN KAMPUS',
     title: 'Jadwal-In!',
     tagline: 'Simulasi Strategi Kuliah & Manajemen Waktu Mahasiswa',

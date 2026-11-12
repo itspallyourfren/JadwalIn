@@ -66,8 +66,8 @@ export const UI_ZH = {
     Tinggi: '常见',
   },
   mainMenu: {
-    bulletinSub: '158项学生荣誉成就',
-    bulletinEdition: '第2.2版',
+    bulletinSub: '6种语言支持与全面优化',
+    bulletinEdition: '第2.3版',
     bulletinTitle: '校园日报',
     title: 'Jadwal-In!',
     tagline: '大学生时间管理与抗拖延学业策略模拟',

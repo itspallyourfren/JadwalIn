@@ -19,8 +19,6 @@ import {
   getAnnaInitialGreeting,
 } from '../data/annaMainMenuDialogues';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
-import { LanguageConfirmModal } from '../components/LanguageConfirmModal';
 import { t, tPhase } from '../engine/i18n';
 
 declare const __APP_VERSION__: string | undefined;
@@ -221,13 +219,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<TabType>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showBulletinModal, setShowBulletinModal] = useState(false);
-  const [pendingLocale, setPendingLocale] = useState<LocaleId | null>(null);
 
   const [buildMeta, setBuildMeta] = useState<{ version: string; branch: string }>(() => {
     const isLocalHost =
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.2.0';
+    const ver = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.3.0';
     const br = isLocalHost && typeof __GIT_BRANCH__ !== 'undefined' ? __GIT_BRANCH__ : 'main';
     return { version: ver, branch: br };
   });
@@ -515,32 +512,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* LAYER 1.5: Papan Mading Kampus & Quick Language Selector (Kiri Atas) */}
+      {/* LAYER 1.5: Papan Mading Kampus (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto flex items-center gap-3">
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
-
-        {/* Quick Language Switcher Button with Confirmation & Safe Refresh */}
-        <div className="relative group">
-          <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
-          <button
-            type="button"
-            onClick={() => {
-              soundManager.playSfx('click');
-              const currentIndex = LOCALE_OPTIONS.findIndex((opt) => opt.id === locale);
-              const nextOpt = LOCALE_OPTIONS[(currentIndex + 1) % LOCALE_OPTIONS.length];
-              setPendingLocale(nextOpt.id);
-            }}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-[#3D2614] shadow-xs cursor-pointer transition-colors"
-            title="Ganti Bahasa / Switch Language"
-          >
-            <span className="text-lg">
-              {LOCALE_OPTIONS.find((opt) => opt.id === locale)?.flag ?? '🌐'}
-            </span>
-            <span className="text-xs font-black uppercase tracking-wider">
-              {LOCALE_OPTIONS.find((opt) => opt.id === locale)?.nativeLabel ?? 'Bahasa'}
-            </span>
-          </button>
-        </div>
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -816,12 +790,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </ModalBackdrop>
       )}
 
-      {/* Confirmation Modal to switch language & reload without bugs */}
-      <LanguageConfirmModal
-        isOpen={Boolean(pendingLocale)}
-        targetLocale={pendingLocale}
-        onClose={() => setPendingLocale(null)}
-      />
     </div>
   );
 };

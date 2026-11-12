@@ -621,12 +621,151 @@ export function formatActionLogDescriptionImpl(
   return item.description;
 }
 
+const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, 'id'>, string>]> = [
+  ['Istirahat di babak Sore', {
+    en: 'Calm Noon: Afternoon rest reduces -5 Stress & restores +2 Joy! +6 Progress bonus active at Night.',
+    'en-slang': 'Calm Noon: Afternoon chill cuts -5 Stress & gives +2 Vibe! +6 Progress bonus active at Night.',
+    zh: '宁静午后：下午休息降低 -5 压力并恢复 +2 愉悦！夜晚阶段将触发 +6 进度加成。',
+    ja: '穏やかな午後：夕方の休憩でストレス -5・メンタル +2 回復！夜フェーズに進捗 +6 ボーナス発動。',
+    'es-MX': 'Tarde Tranquila: ¡Descansar en la tarde baja -5 Estrés y recupera +2 Ánimo! Bono de +6 Avance activo en la Noche.',
+  }],
+  ['Time Blocking:', {
+    en: 'Time Blocking: Rest recovery efficiency reduced by 25% (75% normal)',
+    'en-slang': 'Time Blocking: Rest recovery efficiency down 25% (75% normal)',
+    zh: '时间块规划：休息恢复效率降低 25%（仅剩 75%）',
+    ja: 'タイムブロッキング：休憩の回復効率が 25% 低下（通常の 75%）',
+    'es-MX': 'Bloqueo de Tiempo: Eficiencia de descanso reducida 25% (75% normal)',
+  }],
+  ['Metode 1-3-5:', {
+    en: '1-3-5 Method: Energy recovery doubled 2x (Buff consumed)',
+    'en-slang': '1-3-5 Method: Energy recovery 2x boosted (Buff used)',
+    zh: '1-3-5 法则：体力恢复翻倍 2x（增益已消耗）',
+    ja: '1-3-5メソッド：体力回復が 2 倍に増加（バフ消費）',
+    'es-MX': 'Método 1-3-5: Recuperación de Pilas duplicada x2 (Bono consumido)',
+  }],
+  ['Tidur Nyenyak:', {
+    en: 'Deep Sleep: Recovery effects multiplied by 1.5x',
+    'en-slang': 'Deep Sleep: Recovery boosted by 1.5x',
+    zh: '深度睡眠：恢复效果提升至 1.5 倍',
+    ja: '熟睡：回復効果が 1.5 倍に増加',
+    'es-MX': 'Sueño Profundo: Efectos de recuperación multiplicados x1.5',
+  }],
+  ['Doomscrolling:', {
+    en: 'Doomscrolling: Study Understanding effectiveness -20% for 2 phases',
+    'en-slang': 'Doomscrolling: Brain Juice effectiveness -20% for 2 phases',
+    zh: '无尽刷屏：未来 2 个阶段学习理解度效率 -20%',
+    ja: 'ドゥームスクローリング：2 フェーズの間、学習の理解度効率 -20%',
+    'es-MX': 'Doomscrolling: Efectividad de entendimiento al estudiar -20% por 2 fases',
+  }],
+  ['Nongkrong Kemaleman:', {
+    en: 'Late Hangout: Next phase study Energy cost doubled 2x',
+    'en-slang': 'Late Hangout: Next phase study stamina cost doubled 2x',
+    zh: '深夜聚会：下阶段学习行动体力消耗翻倍 2x',
+    ja: '夜更かし遊び：次フェーズの学習行動の体力消費が 2 倍',
+    'es-MX': 'Salida Nocturna: Costo de Pilas al estudiar en la siguiente fase se duplica x2',
+  }],
+  ['Guilt Trip:', {
+    en: 'Guilt Trip: Thinking about active assignments adds +1 extra Stress',
+    'en-slang': 'Guilt Trip: Thinking about active tasks adds +1 extra Stress',
+    zh: '负罪感：挂念进行中的任务额外增加 +1 压力',
+    ja: '罪悪感：進行中の課題が気になり、ストレス +1 追加',
+    'es-MX': 'Culpa: Pensar en tareas activas añade +1 Estrés extra',
+  }],
+  ['Binge Watch Maraton:', {
+    en: 'Binge-Watch Marathon: Next phase study Energy cost +1⚡',
+    'en-slang': 'Binge-Watch Marathon: Next phase study stamina cost +1⚡',
+    zh: '追剧马拉松：下阶段学习行动体力消耗 +1⚡',
+    ja: '一気見マラソン：次フェーズの学習行動の体力消費 +1⚡',
+    'es-MX': 'Maratón de Series: Costo de Pilas al estudiar en la siguiente fase +1⚡',
+  }],
+  ['Food Coma:', {
+    en: 'Food Coma: Heavy drowsiness lowers next phase study Progress efficiency -15%',
+    'en-slang': 'Food Coma: Food coma cuts next phase study Progress by -15%',
+    zh: '食困：严重困意使下阶段学习进度效率降低 -15%',
+    ja: '食後の眠気：強い眠気で次フェーズの課題進捗効率 -15%',
+    'es-MX': 'Mal del Puerco: El sueño pesado baja -15% la eficiencia de avance al estudiar',
+  }],
+  ['Prokrastinasi Produktif:', {
+    en: 'Productive Procrastination: Energy completely drained tidying up the room',
+    'en-slang': 'Productive Procrastination: Energy drained cleaning your room',
+    zh: '伪勤奋拖延：打扫房间耗尽了全部体力',
+    ja: '生産的先延ばし：部屋の片付けで体力をすべて使い切った',
+    'es-MX': 'Procrastinación Productiva: Pilas agotadas limpiando el cuarto',
+  }],
+  ['Tidur Cukup: Terhindar', {
+    en: 'Enough Sleep: Avoided All-Nighter penalty at Night',
+    'en-slang': 'Enough Sleep: Dodged the All-Nighter penalty at Night',
+    zh: '充足睡眠：成功避开夜晚熬夜惩罚',
+    ja: '十分な睡眠：夜の徹夜ペナルティを回避',
+    'es-MX': 'Sueño Suficiente: Evitaste la penalización por desvelo en la Noche',
+  }],
+  ['Tidur Pulas:', {
+    en: 'Sound Sleep: Skips the next 1 phase',
+    'en-slang': 'Knockout Sleep: Skips the next 1 phase',
+    zh: '沉睡：跳过接下来的 1 个阶段',
+    ja: '爆睡：次の 1 フェーズをスキップ',
+    'es-MX': 'Sueño Pesado: Se salta la siguiente fase',
+  }],
+  ['Fokus Akademik Divan:', {
+    en: "Divan's Academic Focus: Rest grants +2 Energy and +150% Understanding efficiency",
+    'en-slang': "Divan's Grind Focus: Rest gives +2 Energy and +150% Brain Juice efficiency",
+    zh: 'Divan 的学术专注：休息额外获得 +2 体力与 +150% 理解度效率',
+    ja: 'ディヴァンの学業集中：休憩で体力 +2 と理解度効率 +150% 獲得',
+    'es-MX': 'Enfoque Académico de Divan: Descansar da +2 Pilas y +150% de eficiencia de entendimiento',
+  }],
+  ['Rehat Nongkrong Raden:', {
+    en: "Raden's Hangout Break: Bonus +7 Understanding & +2 social Joy",
+    'en-slang': "Raden's Hangout Break: Bonus +7 Brain Juice & +2 social Vibe",
+    zh: 'Raden 的聚会小憩：额外 +7 理解度与 +2 社交愉悦',
+    ja: 'ラデンの息抜き交流：理解度 +7 と社交メンタル +2 ボーナス',
+    'es-MX': 'Salida de Raden: Bono de +7 Entendimiento y +2 Ánimo social',
+  }],
+  ['Kelelahan Pagi Nirmala:', {
+    en: "Nirmala's Morning Fatigue: Morning Energy recovery -50%",
+    'en-slang': "Nirmala's Morning Slump: Morning Energy recovery -50%",
+    zh: 'Nirmala 的晨间疲惫：早晨体力恢复 -50%',
+    ja: 'ニルマラの朝の疲労：朝フェーズの体力回復 -50%',
+    'es-MX': 'Fatiga Matutina de Nirmala: Recuperación de Pilas en la mañana -50%',
+  }],
+  ['Deep Architect Sheva: Nongkrong', {
+    en: "Sheva's Deep Architect: Hanging out drains -1 Energy instead of recovering",
+    'en-slang': "Sheva's Deep Architect: Hanging out drains -1 Energy instead of healing",
+    zh: 'Sheva 深度架构师：外出聚会反而消耗 -1 体力而非恢复',
+    ja: 'シェヴァの深層設計：遊びは回復ではなく体力を -1 消耗する',
+    'es-MX': 'Arquitecto Profundo (Sheva): Salir con amigos gasta -1 Pila en vez de recuperar',
+  }],
+  ['Deep Architect Sheva: Tidur lelap', {
+    en: "Sheva's Deep Architect: Oversleeping restores +3 Joy",
+    'en-slang': "Sheva's Deep Architect: Oversleeping heals +3 Vibe",
+    zh: 'Sheva 深度架构师：睡懒觉额外恢复 +3 愉悦',
+    ja: 'シェヴァの深層設計：寝過ごしでメンタル +3 回復',
+    'es-MX': 'Arquitecto Profundo (Sheva): Dormir de más recupera +3 Ánimo',
+  }],
+  ['Spaced Out Mahika:', {
+    en: "Mahika's Spaced Out: Extreme biological fatigue prevents rest from recovering anything.",
+    'en-slang': "Mahika's Spaced Out: Extreme burnout blocks all rest recovery.",
+    zh: 'Mahika 放空状态：极端生理疲劳导致休息无法恢复任何数值。',
+    ja: 'マヒカの意識混濁：極度の生理的疲労により、休憩で何も回復しない。',
+    'es-MX': 'Desconexión de Mahika: La fatiga extrema impide que el descanso recupere algo.',
+  }],
+  ['Hydroxide Flocculation:', {
+    en: 'Hydroxide Flocculation: Rest recovery 2x and -3 extra Stress',
+    'en-slang': 'Hydroxide Flocculation: Rest recovery 2x and -3 extra Stress',
+    zh: '氢氧化物絮凝：休息恢复翻倍 2x 且额外降低 -3 压力',
+    ja: '水酸化物凝集：休憩回復 2 倍＆さらにストレス -3',
+    'es-MX': 'Floculación de Hidróxido: Recuperación de descanso x2 y -3 Estrés extra',
+  }],
+];
+
 export function formatActionLogEffectImpl(
   eff: string,
   locale: ActionLogLocale,
   ctx: I18nActionLogCtx
 ): string {
   if (locale === 'id') return eff;
+  for (const [needle, table] of REST_EFFECT_TRANSLATIONS) {
+    if (eff.includes(needle)) return pick(locale, table);
+  }
 
   if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {
     return pick(locale, {

@@ -107,9 +107,17 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'Tidur Cukup: Energi pulih penuh & Stres reda',
       'Beban Mental Terkendali (2/6): Tidak ada penalti malam',
       '⚠️ Appeal to Authority: Biaya Energi kartu membengkak +2⚡',
+      'Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)',
+      'Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.',
+      'Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra',
+      'Time Blocking: Efisiensi pemulihan istirahat berkurang 25% (75% normal)',
+      'Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak',
+      'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra',
     ];
-    for (const eff of effects) {
-      expect(formatActionLogEffect(eff, 'ja')).not.toBe(eff);
+    for (const loc of NON_ID_LOCALES) {
+      for (const eff of effects) {
+        expect(formatActionLogEffect(eff, loc)).not.toBe(eff);
+      }
     }
   });
 

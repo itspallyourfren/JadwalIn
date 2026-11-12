@@ -4,7 +4,7 @@ import { Coffee, Moon, Sparkles, BookOpen, X, Zap, Heart, AlertTriangle } from '
 import { soundManager } from './AudioPlayer';
 import type { RestResult } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeRest, tCourse } from '../engine/i18n';
+import { t, localizeRest, tCourse, formatActionLogEffect } from '../engine/i18n';
 
 interface RestOutcomeModalProps {
   result: RestResult | null;
@@ -150,10 +150,10 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                 {result.specialEffects.map((eff, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 text-xs text-[#5C3D24] font-bold"
+                    className="flex items-start gap-2 text-xs text-[#5C3D24] font-bold leading-snug"
                   >
-                    <Sparkles size={14} className="text-[#B45309] shrink-0" />
-                    <span className="truncate">{eff}</span>
+                    <Sparkles size={14} className="text-[#B45309] shrink-0 mt-0.5" />
+                    <span>{formatActionLogEffect(eff, locale)}</span>
                   </div>
                 ))}
               </div>

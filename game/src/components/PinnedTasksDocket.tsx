@@ -8,6 +8,8 @@ import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
 import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
 import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTask, tCourse } from '../engine/i18n';
 import { TaskScaleBadge } from './TaskScaleBadge';
 
 export interface PinnedTasksDocketProps {
@@ -29,6 +31,14 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   onOpenSidebar,
   onTurnInClick,
 }) => {
+  let locale = 'id' as any;
+  const isHookContext = !!(React as any)?.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?.ReactCurrentDispatcher?.current;
+  if (isHookContext) {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    locale = useSettingsStore((s) => s.locale);
+  } else {
+    locale = useSettingsStore.getState?.()?.locale ?? 'id';
+  }
   const isRasheed = run.characterId === 'CHR-10';
   const isNindya = run.characterId === 'CHR-11';
   const isMahika = run.characterId === 'CHR-08';
@@ -75,10 +85,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       <div className="flex items-center justify-between px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
         <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
           {isRasheed ? <Bot size={15} className="text-[#0369A1]" /> : <Pin size={14} className="text-[#B45309]" />}
-          <span>{isRasheed ? 'Papan Tugas & Co-Pilot AI' : 'Papan Tugas Kuliah'}</span>
+          <span>{isRasheed ? t('docket.titleRasheed', undefined, locale) : t('docket.title', undefined, locale)}</span>
         </span>
         <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-          {activePinnedCount}/{slotCount} AKTIF
+          {activePinnedCount}/{slotCount} {t('docket.activeBadge', undefined, locale)}
         </span>
       </div>
 
@@ -112,10 +122,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 }`}
                 title={
                   isAiSlot && run.isAiCatastrophicCrash
-                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4'
+                    ? t('docket.aiCrashTitle', undefined, locale)
                     : isAiSlot
-                    ? 'Klik untuk menugaskan bot AI menjalankan tugas komputasi [AI]'
-                    : 'Klik untuk memilih tugas yang ingin disematkan'
+                    ? t('docket.aiSlotTitle', undefined, locale)
+                    : t('docket.manualSlotTitle', undefined, locale)
                 }
               >
                 <div
@@ -130,18 +140,18 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   )}
                   <span>
                     {isAiSlot
-                      ? '+ TUGASKAN AI CO-PILOT [SLOT 2]'
+                      ? t('docket.assignAiSlot', undefined, locale)
                       : isRasheed
-                      ? '+ AMBIL TUGAS MANUAL [SLOT 1]'
-                      : `+ AMBIL TUGAS [${slotIndex + 1}]`}
+                      ? t('docket.assignManualSlot', undefined, locale)
+                      : t('docket.assignSlot', { slot: slotIndex + 1 }, locale)}
                   </span>
                 </div>
                 <span className="text-xs font-bold text-[#7A583A]">
                   {isAiSlot ? (
-                    'HANYA MENERIMA TUGAS BERLABEL [AI]'
+                    t('docket.aiOnlyHint', undefined, locale)
                   ) : (
                     <>
-                      PILIH DARI LACI TUGAS{' '}
+                      {t('docket.chooseFromDrawer', undefined, locale)}{' '}
                       <span className="px-1.5 py-0.5 bg-[#EADBCE] rounded border border-[#CBB59D] font-black">
                         [TAB]
                       </span>
@@ -219,11 +229,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               title={
                 isAiSlot
                   ? run.isAiCatastrophicCrash
-                    ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4'
-                    : 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)'
+                    ? (locale === 'id' ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4' : 'Kernel AI Crash! Click to launch 4×4 Sudoku Debugger')
+                    : (locale === 'id' ? 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)' : 'Handled autonomously by AI Co-Pilot (+8~15 Progress/phase)')
                   : isRasheed
-                  ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)'
-                  : 'Klik untuk memilih tugas yang dikerjakan di meja manual'
+                  ? (locale === 'id' ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)' : 'Locked to Manual Desk Slot 1 (all played cards apply here)')
+                  : (locale === 'id' ? 'Klik untuk memilih tugas yang dikerjakan di meja manual' : 'Click to select this task on the study desk')
               }
             >
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
@@ -240,12 +250,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <Bot size={13} className={run.isAiCatastrophicCrash ? 'text-rose-600' : isAiCappedAt75 ? 'text-amber-700' : 'text-[#0284C7]'} />
                   <span>
                     {run.isAiCatastrophicCrash
-                      ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)'
+                      ? (locale === 'id' ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)' : 'SLOT 2 · KERNEL CRASH (CLICK TO DEBUG)')
                       : isAiCappedAt75
-                      ? 'SLOT 2 · BATAS AI 75% (LANJUTKAN MANUAL DI SLOT 1)'
+                      ? (locale === 'id' ? 'SLOT 2 · BATAS AI 75% (LANJUTKAN MANUAL DI SLOT 1)' : 'SLOT 2 · AI CAP 75% (FINISH MANUALLY IN SLOT 1)')
                       : (run.activeAiIssues && run.activeAiIssues.length > 0)
-                      ? `SLOT 2 · AI PERLU DEBUG (${run.activeAiIssues.length} ISU)`
-                      : 'SLOT 2 · AI CO-PILOT (AKTIF)'}
+                      ? `SLOT 2 · ${locale === 'id' ? 'AI PERLU DEBUG' : 'AI NEEDS DEBUG'} (${run.activeAiIssues.length} ${locale === 'id' ? 'ISU' : 'ISSUES'})`
+                      : (locale === 'id' ? 'SLOT 2 · AI CO-PILOT (AKTIF)' : 'SLOT 2 · AI CO-PILOT (ACTIVE)')}
                   </span>
                 </div>
               ) : isSelected ? (
@@ -263,10 +273,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   />
                   <span>
                     {isReady
-                      ? 'SIAP DIKUMPULKAN'
+                      ? t('docket.readyToSubmit', undefined, locale)
                       : isRasheed
-                      ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)'
-                      : 'SEDANG DIKERJAKAN'}
+                      ? (locale === 'id' ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)' : 'SLOT 1 · MANUAL (IN PROGRESS)')
+                      : t('common.selected', undefined, locale)}
                   </span>
                 </div>
               ) : null}
@@ -281,10 +291,16 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'bg-[#FEF3C7] border-amber-500 text-amber-900'
                       : 'bg-emerald-100 border-emerald-500 text-emerald-900'
                   }`}
-                  title={`Triase Klinis: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% Progres Kartu saat mengerjakan tugas ini`}
+                  title={`${locale === 'id' ? 'Triase Klinis' : 'Clinical Triage'}: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% ${t('common.progress', undefined, locale)}`}
                 >
                   <Activity size={12} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
-                  <span>{triageInfo.tier === 'DARURAT' ? '🚨 TRIASE: DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ TRIASE: PRIORITAS (+30%)' : '🩺 TRIASE: STABIL (+15%)'}</span>
+                  <span>
+                    {triageInfo.tier === 'DARURAT'
+                      ? (locale === 'id' ? '🚨 TRIASE: DARURAT (+45%)' : '🚨 TRIAGE: EMERGENCY (+45%)')
+                      : triageInfo.tier === 'PRIORITAS'
+                      ? (locale === 'id' ? '⚠️ TRIASE: PRIORITAS (+30%)' : '⚠️ TRIAGE: PRIORITY (+30%)')
+                      : (locale === 'id' ? '🩺 TRIASE: STABIL (+15%)' : '🩺 TRIAGE: STABLE (+15%)')}
+                  </span>
                 </div>
               )}
 
@@ -299,7 +315,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     onTurnInClick?.(task);
                   }}
                   className="absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3.5 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
-                  title="Target Tercapai! Kumpulkan Tugas Sekarang"
+                  title={t('docket.readySubmitTooltip', undefined, locale)}
                 >
                   <Sparkles size={14} className="shrink-0 text-white" />
                   <div className="flex flex-col items-start leading-none gap-0.5">
@@ -307,7 +323,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       TARGET 100%
                     </span>
                     <span className="text-xs font-black tracking-wider uppercase flex items-center gap-1">
-                      <span>KUMPUL</span>
+                      <span>{locale === 'id' ? 'KUMPUL' : 'SUBMIT'}</span>
                       <span className="text-xs leading-none">➔</span>
                     </span>
                   </div>
@@ -359,7 +375,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                         handleUnpinSlot(slotIndex, task);
                       }}
                       className="w-5 h-5 rounded hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
-                      title={isAiSlot ? 'Hentikan Penugasan AI' : 'Kembalikan ke Laci Tugas'}
+                      title={isAiSlot ? t('docket.unpinAiTooltip', undefined, locale) : t('docket.unpinTooltip', undefined, locale)}
                     >
                       <X size={13} className="stroke-[2.5]" />
                     </button>
@@ -370,9 +386,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Judul Tugas */}
               <h4
                 className="font-black text-base text-[var(--color-ink)] truncate leading-snug mb-2"
-                title={task.name}
+                title={localizeTask(task, locale).title}
               >
-                {task.name}
+                {localizeTask(task, locale).title}
               </h4>
 
               {/* AI Co-Pilot Telemetry Status Pill & Drift Risk Bar (Only for Slot 2) */}
@@ -411,9 +427,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       />
                       <span className={run.isAiCatastrophicCrash ? 'text-rose-900 font-black' : 'text-[#0369A1] font-black'}>
                         {run.isAiCatastrophicCrash
-                          ? 'CRASH! (SUDOKU)'
+                          ? (locale === 'id' ? 'CRASH! (SUDOKU)' : 'AI CRASH!')
                           : driftRisk > 50
-                          ? 'DRIFT TINGGI'
+                          ? (locale === 'id' ? 'DRIFT TINGGI' : 'HIGH DRIFT')
                           : 'BOT RUNNING'}
                       </span>
                     </div>
@@ -429,7 +445,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                           : 'bg-rose-100 text-rose-900 border-rose-300'
                       }`}
                     >
-                      {run.isAiCatastrophicCrash ? 'KLIK UNTUK DEBUG' : `DRIFT: ${driftRisk}%`}
+                      {run.isAiCatastrophicCrash ? (locale === 'id' ? 'KLIK UNTUK DEBUG' : 'CLICK TO DEBUG') : `DRIFT: ${driftRisk}%`}
                     </span>
                   </div>
 
@@ -468,7 +484,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                               isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                             }`}
                           />
-                          <span>Paham {task.course}</span>
+                          <span>{t('docket.objectiveUnderstanding', undefined, locale)} ({tCourse(task.course, locale)})</span>
                         </span>
                         <div className="flex items-center gap-1">
                           <span
@@ -528,7 +544,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                               progressPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF73FE]'
                             }`}
                           />
-                          <span>Progres Pengerjaan</span>
+                          <span>{t('docket.objectiveProgress', undefined, locale)}</span>
                         </span>
                         <div className="flex items-center gap-1">
                           <span
@@ -540,7 +556,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                                 : 'text-[#C026D3] font-black'
                             }
                           >
-                            {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? ' · WAJIB ACC' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {progressPercent >= 100 && '✓'}
+                            {task.progress}/{task.targetProgress} ({progressPercent}%{isNindyaLockedAt70 ? (locale === 'id' ? ' · WAJIB ACC' : ' · ACC REQ') : ''}{isAiCappedAt75 ? (locale === 'id' ? ' · MAX AI 75%' : ' · MAX AI 75%') : ''}) {progressPercent >= 100 && '✓'}
                           </span>
                           {hasProgDelta && (
                             <motion.span
@@ -593,7 +609,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     title="Ajukan lembar kalkir ke meja dosen pembimbing"
                   >
                     <Ruler size={13} className="text-amber-800" />
-                    <span>ASISTENSI DOSEN [70%+]</span>
+                    <span>{locale === 'id' ? 'ASISTENSI DOSEN [70%+]' : 'PROFESSOR ADVICE [70%+]'}</span>
                   </motion.button>
                 </div>
               )}
@@ -615,7 +631,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
         title="Buka Laci Tugas & Lembar Akademik (Shortcut: TAB)"
       >
         <FolderOpen size={18} className="text-[#B45309]" />
-        <span>BUKA LACI TUGAS</span>
+        <span>{t('docket.openDrawerBtn', undefined, locale)}</span>
         <span className="px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] text-xs font-black tracking-wider leading-none">
           TAB
         </span>

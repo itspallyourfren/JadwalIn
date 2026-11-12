@@ -20,6 +20,7 @@ import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants'
 import type { ActiveRunState, LecturerAssistanceResult, TaskId, TaskRunState } from '../data/types'
 import { calcLecturerAssistanceOdds } from '../engine/expertMechanics'
 import { useGameStore } from '../store/useGameStore'
+import { useSettingsStore } from '../store/useSettingsStore'
 
 export interface LecturerAssistanceModalProps {
   isOpen: boolean
@@ -38,6 +39,7 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
   onClose,
   onRequestAssistance,
 }) => {
+  const locale = useSettingsStore((s) => s.locale)
   const [modalPhase, setModalPhase] = useState<ModalPhase>('DRAFT_REVIEW')
   const [resolvedResult, setResolvedResult] = useState<LecturerAssistanceResult | null>(null)
 
@@ -175,14 +177,21 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                 {/* Task Progress & Readiness Bar */}
                 <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] space-y-2">
                   <div className="flex justify-between items-center text-xs font-black text-[#3D2614]">
-                    <span>Progres Pengerjaan Gambar</span>
+                    <span>
+                      {locale === 'id' ? 'Progres Pengerjaan Gambar' :
+                       locale === 'en-slang' ? 'Drafting Progress' :
+                       locale === 'zh' ? '图纸绘制进度' :
+                       locale === 'ja' ? '製図進捗度' :
+                       locale === 'es-MX' ? 'Progreso del Dibujo' :
+                       'Drafting Sheet Progress'}
+                    </span>
                     <span className={targetTask.isAccApproved ? 'text-emerald-700' : isEligible ? 'text-emerald-700' : 'text-rose-700'}>
                       {targetTask.progress} / {targetTask.targetProgress} ({progressPercent}%)
                       {targetTask.isAccApproved
-                        ? ' · SUDAH DI-ACC DOSEN'
+                        ? (locale === 'id' ? ' · SUDAH DI-ACC DOSEN' : ' · ACC APPROVED')
                         : isEligible
-                        ? ' · SYARAT TERPENUHI'
-                        : ' · BELUM SIAP ASISTENSI'}
+                        ? (locale === 'id' ? ' · SYARAT TERPENUHI' : ' · READY FOR REVIEW')
+                        : (locale === 'id' ? ' · BELUM SIAP ASISTENSI' : ' · NOT READY (<70%)')}
                     </span>
                   </div>
                   <div className="w-full h-3 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
@@ -197,7 +206,9 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700 pt-1">
                       <AlertTriangle size={14} className="shrink-0" />
                       <span>
-                        Dosen menolak melihat gambar yang belum tuntas 70%. Kerjakan kartu teknik belajar terlebih dahulu!
+                        {locale === 'id'
+                          ? 'Dosen menolak melihat gambar yang belum tuntas 70%. Kerjakan kartu teknik belajar terlebih dahulu!'
+                          : 'The professor refuses to critique sheets below 70% progress. Play study cards first!'}
                       </span>
                     </div>
                   )}
@@ -205,7 +216,9 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 pt-1">
                       <CheckCircle2 size={14} className="shrink-0" />
                       <span>
-                        Tugas ini sudah resmi mendapat stempel ACC Dosen! Kamu bisa melanjutkannya hingga 100%.
+                        {locale === 'id'
+                          ? 'Tugas ini sudah resmi mendapat stempel ACC Dosen! Kamu bisa melanjutkannya hingga 100%.'
+                          : 'This drafting assignment has received professor approval! You can now complete it to 100%.'}
                       </span>
                     </div>
                   )}
@@ -216,23 +229,25 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                   <div className="flex justify-between items-center pb-2 border-b border-[#D4C3A3]/50">
                     <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">
                       <Sparkles size={15} className="text-[#B45309]" />
-                      Kalkulasi Peluang ACC Dosen
+                      {locale === 'id' ? 'Kalkulasi Peluang ACC Dosen' : 'Professor ACC Odds Calculation'}
                     </span>
                     <span className="text-lg font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-lg">
-                      {accOddsPercent}% Peluang ACC
+                      {accOddsPercent}% {locale === 'id' ? 'Peluang ACC' : 'ACC Odds'}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
                       <span className="text-xs font-bold text-[#7A583A] block">
-                        Peluang Dasar (Base Line)
+                        {locale === 'id' ? 'Peluang Dasar (Base Line)' : 'Base Odds'}
                       </span>
-                      <span className="text-sm font-black text-[#3D2614]">40% Pasti</span>
+                      <span className="text-sm font-black text-[#3D2614]">
+                        {locale === 'id' ? '40% Pasti' : '40% Flat'}
+                      </span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3]">
                       <span className="text-xs font-bold text-[#7A583A] block">
-                        Bonus Pemahaman Matkul
+                        {locale === 'id' ? 'Bonus Pemahaman Matkul' : 'Course Mastery Bonus'}
                       </span>
                       <span className="text-sm font-black text-emerald-700">
                         +{(courseUnderstanding * 0.5).toFixed(1)}% ({courseUnderstanding} pt)
@@ -241,7 +256,9 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                   </div>
 
                   <div className="text-xs text-[#7A583A] font-semibold italic">
-                    Catatan: Peluang ACC meningkat seiring tingginya Poin Pemahaman (maksimal 95%). Semakin tinggi pemahaman mata kuliah, semakin minim risiko coret merah!
+                    {locale === 'id'
+                      ? 'Catatan: Peluang ACC meningkat seiring tingginya Poin Pemahaman (maksimal 95%). Semakin tinggi pemahaman mata kuliah, semakin minim risiko coret merah!'
+                      : 'Note: Approval odds scale with Course Understanding (up to 95%). Higher understanding drastically minimizes red revision ink!'}
                   </div>
                 </div>
 
@@ -250,19 +267,25 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                   <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 flex flex-col gap-1">
                     <span className="text-xs font-black text-emerald-800 flex items-center gap-1">
                       <CheckCircle2 size={14} />
-                      Jika ACC Dosen:
+                      {locale === 'id' ? 'Jika ACC Dosen:' : 'If Approved (ACC):'}
                     </span>
                     <span className="text-xs text-emerald-900 font-semibold leading-relaxed">
-                      Desain disetujui! Tugas dinyatakan lolos dan diizinkan dilanjutkan hingga tuntas 100%.
+                      {locale === 'id'
+                        ? 'Desain disetujui! Tugas dinyatakan lolos dan diizinkan dilanjutkan hingga tuntas 100%.'
+                        : 'Draft approved! Milestone cleared and unlocked to progress toward 100% completion.'}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 flex flex-col gap-1">
                     <span className="text-xs font-black text-rose-800 flex items-center gap-1">
                       <XCircle size={14} />
-                      Jika Coret Merah:
+                      {locale === 'id' ? 'Jika Coret Merah:' : 'If Red Ink Rejected:'}
                     </span>
                     <span className="text-xs text-rose-900 font-semibold leading-relaxed">
-                      Revisi mayor! Progres dipotong <strong>-20%</strong> dan Nindya mendapat penalti <strong>+2 Stres</strong>.
+                      {locale === 'id' ? (
+                        <>Revisi mayor! Progres dipotong <strong>-20%</strong> dan Nindya mendapat penalti <strong>+2 Stres</strong>.</>
+                      ) : (
+                        <>Major revision! Progress cut by <strong>-20%</strong> and Nindya receives <strong>+2 Stress</strong>.</>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -283,12 +306,19 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     {modalPhase === 'STAMPING' ? (
                       <>
                         <RotateCcw size={16} className="animate-spin" />
-                        <span>Dosen Sedang Memeriksa Gambar...</span>
+                        <span>{locale === 'id' ? 'Dosen Sedang Memeriksa Gambar...' : 'Professor is inspecting drafts...'}</span>
                       </>
                     ) : (
                       <>
                         <FileCheck size={16} className="stroke-[2.5]" />
-                        <span>Ajukan Lembar Kalkir ke Meja Dosen</span>
+                        <span>
+                          {locale === 'id' ? 'Ajukan Lembar Kalkir ke Meja Dosen' :
+                           locale === 'en-slang' ? 'Submit Drafting Sheet to Professor' :
+                           locale === 'zh' ? '向导师呈交描图纸' :
+                           locale === 'ja' ? '製図シートを教授に提出' :
+                           locale === 'es-MX' ? 'Entregar Plano al Profesor' :
+                           'Submit Drafting Sheet to Professor'}
+                        </span>
                       </>
                     )}
                   </motion.button>
@@ -312,22 +342,27 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                       className="px-8 py-3.5 border-4 border-emerald-700 bg-emerald-100 rounded-2xl shadow-lg"
                     >
                       <span className="text-2xl sm:text-3xl font-black text-emerald-800 tracking-widest uppercase">
-                        ★ ACC DOSEN ★
+                        {locale === 'id' ? '★ ACC DOSEN ★' : '★ PROFESSOR ACC ★'}
                       </span>
                     </motion.div>
 
                     <div className="max-w-md space-y-1.5">
                       <h3 className="text-lg font-black text-emerald-800">
-                        LEMBAR GAMBAR DISETUJUI DOSEN!
+                        {locale === 'id' ? 'LEMBAR GAMBAR DISETUJUI DOSEN!' : 'DRAFT APPROVED BY PROFESSOR!'}
                       </h3>
                       <p className="text-xs text-[#5C3D24] font-semibold leading-relaxed">
-                        Konsep gubahan massa dan detail struktur bentang lebar dinilai memuaskan. Tugas kini telah
-                        resmi berstatus ACC dan disetujui untuk diselesaikan penuh hingga 100%!
+                        {locale === 'id'
+                          ? 'Konsep gubahan massa dan detail struktur bentang lebar dinilai memuaskan. Tugas kini telah resmi berstatus ACC dan disetujui untuk diselesaikan penuh hingga 100%!'
+                          : 'Massing layout and structural span details verified. Drawing sheet has officially received ACC and is approved for 100% completion!'}
                       </p>
                     </div>
 
                     <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
-                      Status Tugas: <span className="underline">ACC APPROVED</span> · Siap Dituntaskan
+                      {locale === 'id' ? (
+                        <>Status Tugas: <span className="underline">ACC APPROVED</span> · Siap Dituntaskan</>
+                      ) : (
+                        <>Task Status: <span className="underline">ACC APPROVED</span> · Ready to Finalize</>
+                      )}
                     </div>
                   </>
                 ) : (
@@ -340,28 +375,37 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                       className="px-8 py-3.5 border-4 border-rose-700 bg-rose-100 rounded-2xl shadow-lg"
                     >
                       <span className="text-2xl sm:text-3xl font-black text-rose-800 tracking-widest uppercase">
-                        CORET MERAH
+                        {locale === 'id' ? 'CORET MERAH' : 'RED INK REVISION'}
                       </span>
                     </motion.div>
 
                     <div className="max-w-md space-y-1.5">
                       <h3 className="text-lg font-black text-rose-800">
-                        REVISI MAYOR DARI DOSEN PEMBIMBING!
+                        {locale === 'id' ? 'REVISI MAYOR DARI DOSEN PEMBIMBING!' : 'MAJOR REVISION FROM PROFESSOR!'}
                       </h3>
                       <p className="text-xs text-[#5C3D24] font-semibold leading-relaxed">
-                        Dosen menemukan ketidaksesuaian proporsi tapak dan sambungan detail. Gambar kalkir dicoret
-                        tinta merah dan harus diperbaiki ulang.
+                        {locale === 'id'
+                          ? 'Dosen menemukan ketidaksesuaian proporsi tapak dan sambungan detail. Gambar kalkir dicoret tinta merah dan harus diperbaiki ulang.'
+                          : 'The professor marked flawed site proportions and joint calculations with red ink. Must rework drawings.'}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
                       <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 text-center">
-                        <span className="text-xs font-bold text-rose-700 block">Dampak Progres</span>
-                        <span className="text-base font-black text-rose-800">-20% Progres</span>
+                        <span className="text-xs font-bold text-rose-700 block">
+                          {locale === 'id' ? 'Dampak Progres' : 'Progress Penalty'}
+                        </span>
+                        <span className="text-base font-black text-rose-800">
+                          {locale === 'id' ? '-20% Progres' : '-20% Progress'}
+                        </span>
                       </div>
                       <div className="p-2.5 rounded-xl bg-rose-100 border border-rose-300 text-center">
-                        <span className="text-xs font-bold text-rose-700 block">Dampak Vitalitas</span>
-                        <span className="text-base font-black text-rose-800">+2 Stres</span>
+                        <span className="text-xs font-bold text-rose-700 block">
+                          {locale === 'id' ? 'Dampak Vitalitas' : 'Panic Impact'}
+                        </span>
+                        <span className="text-base font-black text-rose-800">
+                          {locale === 'id' ? '+2 Stres' : '+2 Stress'}
+                        </span>
                       </div>
                     </div>
                   </>
@@ -375,7 +419,14 @@ export const LecturerAssistanceModal: React.FC<LecturerAssistanceModalProps> = (
                     className="px-8 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] text-xs font-black tracking-wider uppercase flex items-center gap-2 cursor-pointer transition-colors shadow-md flat-sheen"
                   >
                     <Check size={16} />
-                    <span>Kembali ke Meja Gambar</span>
+                    <span>
+                      {locale === 'id' ? 'Kembali ke Meja Gambar' :
+                       locale === 'en-slang' ? 'Back to Drafting Board' :
+                       locale === 'zh' ? '返回绘图桌' :
+                       locale === 'ja' ? '製図台に戻る' :
+                       locale === 'es-MX' ? 'Volver al Restirador' :
+                       'Back to Drafting Table'}
+                    </span>
                   </motion.button>
                 </div>
               </motion.div>

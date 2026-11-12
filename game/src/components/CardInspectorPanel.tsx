@@ -6,6 +6,8 @@ import { isFallacyCard } from '../data/fallacyCards';
 import type { TechniqueData } from '../data/types';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../engine/technique';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { localizeTechnique, t, tTier, tPhase } from '../engine/i18n';
 
 interface CardInspectorPanelProps {
   card: TechniqueData;
@@ -16,12 +18,14 @@ interface CardInspectorPanelProps {
 }
 
 export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
-  card,
+  card: rawCard,
   isLocked,
   isFree,
   effectiveEnergy,
   effectiveStats,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+  const card = localizeTechnique(rawCard, locale);
   const isDisguisedDevil = card.id === 'TEK_38';
   const isFallacy = isFallacyCard(card.id) || card.isPlayable === false;
   const cardTier = getCardTier(card.rarity);
@@ -93,7 +97,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
                   : getCardTierBadgeStyle(cardTier)
               }`}
             >
-              {isFallacy ? 'Kesesatan Logika' : isDisguisedDevil ? '???' : cardTier}
+              {isFallacy ? t('cardInspector.fallacyBadge', undefined, locale) : isDisguisedDevil ? '???' : tTier(cardTier, locale)}
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
@@ -105,12 +109,12 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           {isFallacy ? (
             <>
               <AlertTriangle size={16} className="text-rose-700" />
-              <span className="text-rose-800 font-black">Pasif di Tangan</span>
+              <span className="text-rose-800 font-black">{t('cardInspector.fallacyBadge', undefined, locale)}</span>
             </>
           ) : (
             <>
               <Clock size={16} className="text-[var(--color-leather-cedar)]" />
-              <span>{isDisguisedDevil ? 'Bebas' : card.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${card.timeRequirement}`}</span>
+              <span>{isDisguisedDevil ? t('common.all', undefined, locale) : card.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : `${t('common.phase', undefined, locale)} ${tPhase(card.timeRequirement, locale)}`}</span>
             </>
           )}
         </div>
@@ -133,7 +137,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             borderColor: `${energyColor}66`,
           }}
         >
-          <span className="block text-sm font-black mb-0.5" style={{ color: energyColor }}>ENERGI</span>
+          <span className="block text-sm font-black mb-0.5" style={{ color: energyColor }}>
+            {t('common.energy', undefined, locale).toUpperCase()}
+          </span>
           <span
             className={`text-2xl font-black ${getPulseClass(energyStatus)}`}
             style={{
@@ -141,7 +147,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
               ['--stat-base-color' as any]: '#5170FF',
             }}
           >
-            {isDisguisedDevil ? '0⚡' : isFree ? 'GRATIS (0⚡)' : effEnergy > 0 ? `+${effEnergy}` : effEnergy}
+            {isDisguisedDevil ? '0⚡' : isFree ? `${t('common.free', undefined, locale)} (0⚡)` : effEnergy > 0 ? `+${effEnergy}` : effEnergy}
           </span>
         </div>
         <div
@@ -151,7 +157,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             borderColor: joyStatus === 'buff' ? '#16a34a66' : joyStatus === 'debuff' ? '#ff360066' : '#F0E71480',
           }}
         >
-          <span className="block text-sm font-black mb-0.5" style={{ color: joyColor }}>JOY</span>
+          <span className="block text-sm font-black mb-0.5" style={{ color: joyColor }}>
+            {t('common.joy', undefined, locale).toUpperCase()}
+          </span>
           <span
             className={`text-2xl font-black ${getPulseClass(joyStatus)}`}
             style={{
@@ -169,7 +177,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             borderColor: stressStatus === 'buff' ? '#16a34a66' : stressStatus === 'debuff' ? '#ff360066' : '#FF360060',
           }}
         >
-          <span className="block text-sm font-black mb-0.5" style={{ color: stressColor }}>STRES</span>
+          <span className="block text-sm font-black mb-0.5" style={{ color: stressColor }}>
+            {t('common.stress', undefined, locale).toUpperCase()}
+          </span>
           <span
             className={`text-2xl font-black ${getPulseClass(stressStatus)}`}
             style={{
@@ -191,7 +201,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             borderColor: undStatus === 'buff' ? '#16a34a66' : undStatus === 'debuff' ? '#ff360066' : '#FF976A66',
           }}
         >
-          <span className="text-base font-bold text-[#9A3412]">Pemahaman</span>
+          <span className="text-base font-bold text-[#9A3412]">
+            {t('common.understanding', undefined, locale)}
+          </span>
           <span
             className={`text-xl font-black ${getPulseClass(undStatus)}`}
             style={{
@@ -209,7 +221,9 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             borderColor: progStatus === 'buff' ? '#16a34a66' : progStatus === 'debuff' ? '#ff360066' : '#FF73FE66',
           }}
         >
-          <span className="text-base font-bold text-[#86198F]">Progres</span>
+          <span className="text-base font-bold text-[#86198F]">
+            {t('common.progress', undefined, locale)}
+          </span>
           <span
             className={`text-xl font-black ${getPulseClass(progStatus)}`}
             style={{
@@ -231,7 +245,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             <Sparkles size={18} className="text-[#B45309] shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <span className="font-black text-sm text-[#B45309] uppercase tracking-wider block mb-1">
-                EFEK KHUSUS KARTU
+                {t('cardInspector.specialEffectTitle', undefined, locale)}
               </span>
               <p className="text-[var(--color-ink)] font-black text-xl tracking-widest leading-relaxed">
                 ???
@@ -243,7 +257,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             <Sparkles size={18} className="text-[#B45309] shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <span className="font-black text-sm text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-1">
-                EFEK KHUSUS KARTU
+                {t('cardInspector.specialEffectTitle', undefined, locale)}
               </span>
               <p className="text-[var(--color-ink)] font-semibold whitespace-pre-line text-base leading-relaxed">
                 {card.specialEffect}
@@ -252,7 +266,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
           </div>
         ) : (
           <div className="bg-[var(--color-paper-warm)]/60 border border-[var(--color-coffee-roast)]/20 rounded-xl p-3 text-sm text-[var(--color-ink-muted)] italic">
-            Tidak ada efek khusus tambahan pada kartu ini.
+            {t('cardInspector.noSpecialEffect', undefined, locale)}
           </div>
         )}
       </div>

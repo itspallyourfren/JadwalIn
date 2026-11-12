@@ -6,12 +6,17 @@ import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse } from '../engine/i18n';
+
 interface LectureBannerProps {
   courseName: string;
   onDismiss: () => void;
 }
 
 export const LectureBanner: React.FC<LectureBannerProps> = ({ courseName, onDismiss }) => {
+  const locale = useSettingsStore((s) => s.locale);
+
   React.useEffect(() => {
     soundManager.playSfx('bell');
   }, []);
@@ -32,13 +37,13 @@ export const LectureBanner: React.FC<LectureBannerProps> = ({ courseName, onDism
         >
           <span className="px-3 py-1 rounded-md bg-[var(--color-energy)]/15 text-[var(--color-energy)] text-xs font-black tracking-widest border border-[var(--color-energy)]/30 flex items-center gap-1.5 uppercase">
             <GraduationCap size={14} />
-            <span>Pemberitahuan Perkuliahan</span>
+            <span>{t('lecture.bannerNotice', undefined, locale)}</span>
           </span>
           <h3 className="font-black text-2xl text-[var(--color-coffee-roast)]">
-            KULIAH: {courseName.toUpperCase()}
+            {t('lecture.bannerTitle', { course: tCourse(courseName, locale).toUpperCase() }, locale)}
           </h3>
           <p className="text-sm text-[var(--color-coffee-umber)] leading-relaxed max-w-md">
-            Kamu menghadiri sesi perkuliahan di kampus. Pemahaman materi bertambah secara pasif tanpa menguras energi nugas.
+            {t('lecture.bannerDesc', undefined, locale)}
           </p>
           <button
             onClick={() => {
@@ -47,7 +52,7 @@ export const LectureBanner: React.FC<LectureBannerProps> = ({ courseName, onDism
             }}
             className="relative overflow-hidden mt-2 px-8 h-12 bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white text-xs font-black rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors flat-sheen"
           >
-            <span>KEMBALI KE MEJA NUGAS</span>
+            <span>{t('common.continue', undefined, locale).toUpperCase()}</span>
             <ArrowRight size={14} />
           </button>
         </GlassPanel>

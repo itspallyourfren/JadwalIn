@@ -3,6 +3,8 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Coffee, Play, Check } from 'lucide-react';
 import type { TechniqueData } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTechnique } from '../engine/i18n';
 
 export interface GameplayBottomControlsProps {
   rerollsLeft: number;
@@ -34,6 +36,8 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   onToggleRest,
 }) => {
   const isRestDisabled = isRestDisabledProp ?? false;
+  const locale = useSettingsStore((s) => s.locale);
+  const localizedCard = selectedCard ? localizeTechnique(selectedCard, locale) : null;
   const canRest = !isRestDisabled;
   const hasSelectedAction = Boolean(selectedCard || isRestSelected);
   const hasAnyActionAvailable = hasPlayableCard || canRest;
@@ -61,10 +65,10 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
           <RotateCcw size={30} className="text-[var(--color-coffee-roast)]" />
         </motion.button>
         <span className="text-base font-black uppercase tracking-wider text-[var(--color-paper-cream)] mt-1.5 leading-none">
-          Cari Ide
+          {t('hud.rerollBtn', undefined, locale)}
         </span>
         <span className="text-sm font-extrabold text-[var(--color-peanut-light)] leading-none mt-1">
-          {rerollsLeft}/2 Kuota
+          {t('bottomControls.rerollQuota', { count: rerollsLeft }, locale)}
         </span>
       </div>
 
@@ -100,10 +104,10 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
             }`}
           >
             {hasSelectedAction
-              ? 'AKSI TERPILIH'
+              ? t('bottomControls.studyHeroSelected', undefined, locale)
               : isEmergencySkip
-              ? 'TIDAK ADA AKSI TERSEDIA'
-              : 'PILIH AKSI DULU'}
+              ? t('bottomControls.studyHeroNoAction', undefined, locale)
+              : t('bottomControls.studyHeroChoose', undefined, locale)}
           </span>
           <span
             className={`font-black truncate max-w-[320px] leading-tight mt-0.5 ${
@@ -114,13 +118,13 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 : 'text-[#FAF6EE]/80 text-lg'
             }`}
           >
-            {selectedCard
-              ? selectedCard.name.toUpperCase()
+            {localizedCard
+              ? localizedCard.name.toUpperCase()
               : isRestSelected
-              ? 'ISTIRAHAT SEJENAK'
+              ? t('hud.quickRestBtn', undefined, locale).toUpperCase()
               : isEmergencySkip
-              ? 'LEWATI BABAK INI'
-              : 'PILIH KARTU / ISTIRAHAT'}
+              ? (locale === 'id' ? 'LEWATI BABAK INI' : 'SKIP THIS PHASE')
+              : t('hud.studyBtn', undefined, locale)}
           </span>
           <div
             className={`absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border flex items-center justify-center ${
@@ -153,7 +157,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 title="Batalkan pilihan aksi ini (ESC)"
               >
                 <RotateCcw size={14} className="stroke-[3]" />
-                <span>Batal Pilih <span className="keyboard-shortcut-badge">(Esc)</span></span>
+                <span>{t('bottomControls.cancelAction', undefined, locale)} <span className="keyboard-shortcut-badge">(Esc)</span></span>
               </motion.button>
             ) : isEmergencySkip ? (
               <motion.span
@@ -163,7 +167,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 exit={{ opacity: 0 }}
                 className="text-sm font-bold text-[var(--color-peanut-light)] select-none"
               >
-                Energi habis / kartu tidak dapat dimainkan
+                {t('bottomControls.outOfEnergyHint', undefined, locale)}
               </motion.span>
             ) : (
               <motion.span
@@ -173,7 +177,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 transition={{ repeat: Infinity, duration: 2 }}
                 className="text-sm font-bold text-[var(--color-paper-card)]/90 select-none animate-pulse"
               >
-                Sentuh kartu belajar di bawah, atau tombol Kopi untuk istirahat
+                {t('bottomControls.idleHint', undefined, locale)}
               </motion.span>
             )}
           </AnimatePresence>
@@ -206,7 +210,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
             isRestDisabled ? 'text-[var(--color-paper-card)]/60' : isRestSelected ? 'text-[var(--color-peanut-light)]' : 'text-[var(--color-paper-cream)]'
           }`}
         >
-          Istirahat
+          {t('hud.quickRestBtn', undefined, locale)}
         </span>
         <div className="h-[14px]" />
       </div>

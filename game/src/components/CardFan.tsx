@@ -8,6 +8,8 @@ import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
 import { calcEffectiveCardEnergy, calcEffectiveCardStats, type EffectiveCardStats } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTechnique } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import type { Phase, TechniqueData, TechniqueId } from '../data/types';
 
@@ -69,6 +71,7 @@ export const CardFan: React.FC<CardFanProps> = ({
   onHoverCard,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const locale = useSettingsStore((s) => s.locale);
   const pileTransforms = useRef(new Map<string, PileTransform>());
   const [internalHoveredId, setInternalHoveredId] = useState<TechniqueId | null>(null);
   const [internalHoveredIndex, setInternalHoveredIndex] = useState<number | null>(null);
@@ -145,26 +148,27 @@ export const CardFan: React.FC<CardFanProps> = ({
     >
       {characterId === 'CHR-02' && currentPhase === 'Pagi' && hand.length <= 2 && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-100/95 border border-amber-300 text-amber-900 text-[10px] font-black tracking-wider uppercase pointer-events-none shadow-xs z-20 flex items-center gap-1.5">
-          <span>🌙 Lesu Pagi: 2 Pilihan Kartu (Pasif Nirmala)</span>
+          <span>🌙 {t('cardFan.sluggishMorning', undefined, locale)}</span>
         </div>
       )}
       {characterId === 'CHR-08' && (isCodeBlue || hand.length === 0) && hand.length === 0 && (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center p-6 bg-[#FFF1F2] border-2 border-[#E11D48] rounded-2xl shadow-xl max-w-lg text-center z-20 pointer-events-none">
           <div className="flex items-center gap-2 text-[#E11D48] font-black text-lg mb-1.5">
             <span className="text-2xl animate-pulse">🚨</span>
-            <span>DARURAT CODE BLUE: MAHIKA KOLAPS</span>
+            <span>{t('cardFan.codeBlueTitle', undefined, locale)}</span>
           </div>
           <p className="text-[#881337] text-sm font-semibold leading-relaxed mb-3">
-            Kelelahan klinis ekstrem membuat Mahika tidak dapat mengerjakan tugas akademik saat ini.
+            {t('cardFan.codeBlueDesc', undefined, locale)}
           </p>
           <div className="bg-white/90 rounded-xl px-4 py-2 border border-[#FECDD3] text-xs text-[#9F1239] font-black tracking-wide">
-            Ambil <span className="underline decoration-2">Istirahat Sejenak</span> di bawah untuk menstabilkan kondisi fisik dan menunggu kartu <strong>Revival</strong>!
+            {t('cardFan.codeBlueAction', undefined, locale)}
           </div>
         </div>
       )}
       {hand.map((cardId, handIndex) => {
-        const card = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
-        if (!card) return null;
+        const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
+        if (!rawCard) return null;
+        const card = localizeTechnique(rawCard, locale);
         const isFallacy = isFallacyCard(cardId) || card.isPlayable === false;
 
         const isPlayed =
@@ -210,7 +214,8 @@ export const CardFan: React.FC<CardFanProps> = ({
               characterId,
               isFree,
               effectiveEnergy,
-              cardContext
+              cardContext,
+              locale
             )
           : null;
         const isHovered =
@@ -372,7 +377,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   {/* Label & Shortcut Badge */}
                   <div className="flex items-center gap-2">
                     <span className="text-xs uppercase tracking-wider font-black text-[#B91C1C]">
-                      Batal Pilih Kartu
+                      {t('cardFan.cancelSelect', undefined, locale)}
                     </span>
                     <span className="keyboard-shortcut-badge text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
                       ESC

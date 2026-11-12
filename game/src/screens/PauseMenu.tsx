@@ -26,6 +26,7 @@ import { getChapter } from '../engine/formula';
 import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tPhase } from '../engine/i18n';
 import { AudioSettingsModal } from './AudioSettingsModal';
 
 interface PauseMenuProps {
@@ -39,6 +40,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   const [showTutorial, setShowTutorial] = useState(false);
   const [confirmAction, setConfirmAction] = useState<'none' | 'discard' | 'surrender'>('none');
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
+  const locale = useSettingsStore((s) => s.locale);
 
   useEffect(() => {
     return addFullscreenChangeListener((active) => setIsFullscreen(active));
@@ -106,10 +108,10 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
           {/* Header Judul */}
           <div className="flex flex-col items-center text-center gap-1">
             <span className="text-xs font-black text-[var(--color-burden)] tracking-widest uppercase">
-              PERMAINAN DIJEDA
+              {t('pauseMenu.banner', undefined, locale)}
             </span>
             <h3 className="text-3xl font-black text-[var(--color-coffee-roast)] tracking-tight">
-              MENU JEDA
+              {t('pauseMenu.title', undefined, locale)}
             </h3>
           </div>
 
@@ -119,13 +121,13 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               <User size={18} className="text-[var(--color-coffee-umber)]" />
               <span>{characterName}</span>
               <span className="text-[var(--color-coffee-umber)]/50">·</span>
-              <span className="text-[var(--color-coffee-umber)]">Chapter {chapter}</span>
+              <span className="text-[var(--color-coffee-umber)]">{t('common.chapter', { chapter }, locale)}</span>
               <span className="text-[var(--color-coffee-umber)]/50">·</span>
-              <span className="text-[var(--color-coffee-umber)]">Hari {cycle} ({phase})</span>
+              <span className="text-[var(--color-coffee-umber)]">{t('academicDrawer.day', { cycle }, locale)} ({tPhase(phase, locale)})</span>
             </div>
             <div className="flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0">
               <CheckCircle2 size={15} className="text-emerald-600" />
-              <span>Progres Tersimpan</span>
+              <span>{t('settingsModal.autoSavedHint', undefined, locale).replace(/^\*\s*/, '')}</span>
             </div>
           </div>
 
@@ -142,9 +144,9 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                 <Play size={22} fill="currentColor" />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-lg font-black tracking-wider uppercase">LANJUTKAN PERMAINAN</span>
+                <span className="text-lg font-black tracking-wider uppercase">{t('pauseMenu.resumeBtn', undefined, locale)}</span>
                 <span className="text-sm text-white/85 font-medium">
-                  Kembali ke meja belajar mahasiswa
+                  {t('mainMenu.descActive', { cycle, phase: tPhase(phase, locale) }, locale)}
                 </span>
               </div>
             </div>
@@ -161,12 +163,12 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-base font-black text-[var(--color-coffee-roast)] uppercase tracking-wide">
-                  CERITA & DIALOG NOVEL
+                  {t('settingsModal.vnStoryTitle', undefined, locale)}
                 </span>
                 <span className="text-sm text-[var(--color-ink-muted)] font-medium">
                   {isStoryEnabled
-                    ? 'Aktif (Ditayangkan tiap transisi babak)'
-                    : 'Dilewati (Langsung lanjut meja belajar)'}
+                    ? t('settingsModal.vnStoryActiveDesc', undefined, locale)
+                    : t('settingsModal.vnStorySkippedDesc', undefined, locale)}
                 </span>
               </div>
             </div>
@@ -182,7 +184,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                   : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
               }`}
             >
-              {isStoryEnabled ? 'Cerita Aktif' : 'Lewati Cerita'}
+              {isStoryEnabled ? t('settingsModal.vnStoryActiveBtn', undefined, locale) : t('settingsModal.vnStorySkippedBtn', undefined, locale)}
             </button>
           </div>
 
@@ -194,12 +196,12 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-base font-black text-[var(--color-coffee-roast)] uppercase tracking-wide">
-                  LAYAR PENUH (FULLSCREEN)
+                  {t('settingsModal.fullscreenTitle', undefined, locale)}
                 </span>
                 <span className="text-sm text-[var(--color-ink-muted)] font-medium">
                   {isFullscreen
-                    ? 'Aktif (Tampilan layar penuh penuh)'
-                    : 'Nonaktif (Tampilan jendela normal)'}
+                    ? t('settingsModal.fullscreenActiveDesc', undefined, locale)
+                    : t('settingsModal.fullscreenInactiveDesc', undefined, locale)}
                 </span>
               </div>
             </div>
@@ -215,7 +217,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                   : 'bg-[var(--color-coffee-roast)] text-[#FAF6EE] border-[var(--color-coffee-umber)]'
               }`}
             >
-              {isFullscreen ? 'Keluar Layar Penuh' : 'Masuk Layar Penuh'}
+              {isFullscreen ? t('settingsModal.fullscreenExitBtn', undefined, locale) : t('settingsModal.fullscreenEnterBtn', undefined, locale)}
             </button>
           </div>
 
@@ -234,15 +236,15 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                   <Settings size={20} />
                 </div>
                 <span className="text-xs font-black text-[var(--color-coffee-umber)] group-hover:text-[var(--color-coffee-roast)] transition-colors">
-                  BUKA ↗
+                  {t('common.next', undefined, locale)} ↗
                 </span>
               </div>
               <div>
                 <h4 className="text-base font-black text-[var(--color-coffee-roast)] tracking-wide">
-                  PENGATURAN LENGKAP
+                  {t('mainMenu.settingsTitle', undefined, locale)}
                 </h4>
                 <p className="text-sm text-[var(--color-ink-muted)] font-medium mt-0.5 line-clamp-1">
-                  Audio, suasana & opsi game
+                  {t('mainMenu.settingsSub', undefined, locale)}
                 </p>
               </div>
             </button>
@@ -260,15 +262,15 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                   <BookOpen size={20} />
                 </div>
                 <span className="text-xs font-black text-[var(--color-coffee-umber)] group-hover:text-[var(--color-coffee-roast)] transition-colors">
-                  BACA ↗
+                  {t('common.next', undefined, locale)} ↗
                 </span>
               </div>
               <div>
                 <h4 className="text-base font-black text-[var(--color-coffee-roast)] tracking-wide">
-                  PANDUAN KAMPUS
+                  {t('mainMenu.tutorialTitle', undefined, locale)}
                 </h4>
                 <p className="text-sm text-[var(--color-ink-muted)] font-medium mt-0.5 line-clamp-1">
-                  Kamus aturan & info mekanik
+                  {t('mainMenu.tutorialSub', undefined, locale)}
                 </p>
               </div>
             </button>
@@ -280,23 +282,23 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               <div className="w-full p-4 bg-amber-50 border border-amber-300 rounded-xl flex flex-col gap-2.5 text-left">
                 <div className="flex items-center gap-2 text-base font-black text-amber-900">
                   <FileX size={18} className="text-amber-700 shrink-0" />
-                  <span>Yakin keluar tanpa menyimpan?</span>
+                  <span>{t('pauseMenu.surrenderTitle', undefined, locale)}</span>
                 </div>
                 <p className="text-sm text-amber-800 font-medium leading-relaxed">
-                  Catatan semester ini akan dibuang dan kamu harus memulai semester dari awal lagi saat kembali.
+                  {t('pauseMenu.surrenderDesc', undefined, locale)}
                 </p>
                 <div className="flex items-center justify-end gap-2.5 pt-1">
                   <button
                     onClick={() => setConfirmAction('none')}
                     className="px-4 py-2 text-sm font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] cursor-pointer"
                   >
-                    Batal
+                    {t('common.cancel', undefined, locale)}
                   </button>
                   <button
                     onClick={handleDiscardAndQuit}
                     className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white text-sm font-black rounded-lg cursor-pointer flat-sheen active:scale-[0.98]"
                   >
-                    Ya, Buang & Keluar
+                    {t('pauseMenu.confirmSurrender', undefined, locale)}
                   </button>
                 </div>
               </div>
@@ -304,23 +306,23 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
               <div className="w-full p-4 bg-red-50 border border-red-300 rounded-xl flex flex-col gap-2.5 text-left">
                 <div className="flex items-center gap-2 text-base font-black text-red-900">
                   <AlertOctagon size={18} className="text-red-700 shrink-0" />
-                  <span>Yakin menyerah kuliah (Cuti/DO)?</span>
+                  <span>{t('pauseMenu.surrenderTitle', undefined, locale)}</span>
                 </div>
                 <p className="text-sm text-red-800 font-medium leading-relaxed">
-                  Semester akan langsung dihentikan dan dicatat sebagai riwayat Cuti/Drop Out di Galeri Capaian.
+                  {t('pauseMenu.surrenderDesc', undefined, locale)}
                 </p>
                 <div className="flex items-center justify-end gap-2.5 pt-1">
                   <button
                     onClick={() => setConfirmAction('none')}
                     className="px-4 py-2 text-sm font-bold text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] cursor-pointer"
                   >
-                    Batal
+                    {t('common.cancel', undefined, locale)}
                   </button>
                   <button
                     onClick={handleSurrender}
                     className="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-black rounded-lg cursor-pointer flat-sheen active:scale-[0.98]"
                   >
-                    Ya, Ajukan Cuti (DO)
+                    {t('pauseMenu.confirmSurrender', undefined, locale)}
                   </button>
                 </div>
               </div>
@@ -335,15 +337,15 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                     <Save size={20} className="text-[var(--color-coffee-umber)] shrink-0" />
                     <div className="flex flex-col text-left">
                       <span className="text-base font-black tracking-wide uppercase">
-                        SIMPAN & KELUAR KE MENU
+                        {t('common.save', undefined, locale)} &amp; {t('characterSelect.backToMenu', undefined, locale)}
                       </span>
                       <span className="text-sm text-[var(--color-ink-muted)] font-medium">
-                        Catatan semester tersimpan aman, bisa dilanjutkan kapan saja
+                        {t('settingsModal.autoSavedHint', undefined, locale).replace(/^\*\s*/, '')}
                       </span>
                     </div>
                   </div>
                   <span className="text-xs font-black text-[var(--color-coffee-umber)] shrink-0">
-                    SIMPAN ↗
+                    {t('common.save', undefined, locale).toUpperCase()} ↗
                   </span>
                 </button>
 
@@ -357,7 +359,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                     className="flex items-center gap-1.5 text-[var(--color-ink-muted)] hover:text-amber-800 transition-colors cursor-pointer py-1 font-bold"
                   >
                     <Trash2 size={16} />
-                    <span>Keluar Tanpa Menyimpan</span>
+                    <span>{t('mainMenu.resetRun', undefined, locale)}</span>
                   </button>
 
                   <button
@@ -368,7 +370,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
                     className="flex items-center gap-1.5 text-[var(--color-stress)] hover:text-red-800 transition-colors cursor-pointer py-1 font-bold"
                   >
                     <AlertOctagon size={16} />
-                    <span>Menyerah (Cuti Kuliah)</span>
+                    <span>{t('pauseMenu.quitBtn', undefined, locale)}</span>
                   </button>
                 </div>
               </div>

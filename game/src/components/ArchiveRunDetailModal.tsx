@@ -8,14 +8,12 @@ import {
   Layers,
   Compass,
   ScrollText,
-  Clock,
   Zap,
   Heart,
   AlertTriangle,
   CheckCircle2,
   XCircle,
   Timer,
-  Flame,
   Star,
   Activity,
   Filter,
@@ -28,6 +26,20 @@ import { getCardAsset, getCharacterAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
 import { calcRunActionTiming, formatRunDuration } from '../engine/mapsReflection';
+import { evaluatePlayStyle } from '../engine/playStyle';
+import { useSettingsStore } from '../store/useSettingsStore';
+import {
+  t,
+  tCourse,
+  tPhase,
+  tTier,
+  tScale,
+  localizeCharacter,
+  localizeEnding,
+  localizeTechnique,
+  localizeTask,
+} from '../engine/i18n';
+import { PlayStyleCard } from './PlayStyleCard';
 import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
@@ -47,7 +59,7 @@ interface ArchiveRunDetailModalProps {
   pinNotice?: string | null;
 }
 
-type DetailTab = 'DECK' | 'TRANSCRIPT' | 'MAPS15' | 'ACTION_LOG';
+type DetailTab = 'DECK' | 'TRANSCRIPT' | 'PLAY_STYLE' | 'ACTION_LOG';
 type DeckSubView = 'DECK_CATALOG' | 'TIMING_AND_TOP3';
 type TaskFilterType = 'ALL' | 'COMPLETED' | 'PENDING';
 
@@ -79,6 +91,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
   onTogglePin,
   pinNotice,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const [activeTab, setActiveTab] = useState<DetailTab>('DECK');
   const [deckSubView, setDeckSubView] = useState<DeckSubView>('DECK_CATALOG');
   const [tierFilter, setTierFilter] = useState<CardTier | 'ALL'>('ALL');
@@ -133,9 +146,9 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
       .map(([id, count]) => ({
         id: id as TechniqueId,
         count,
-        data: teknikMap[id],
+        data: teknikMap[id] ? localizeTechnique(teknikMap[id], locale) : undefined,
       }));
-  }, [run, history]);
+  }, [run, history, locale]);
 
   const top3Map = useMemo(() => {
     const map = new Map<string, { rank: number; count: number }>();
@@ -226,25 +239,25 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 {run.isBestRun && (
                   <span className="px-3 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E] border-2 border-[#F59E0B] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                     <Trophy size={14} />
-                    <span>REKOR TERBAIK</span>
+                    <span>{locale === 'id' ? 'REKOR TERBAIK' : 'BEST RUN'}</span>
                   </span>
                 )}
                 {run.isPinned && (
                   <span className="px-3 py-1 rounded-lg bg-[#E0F2FE] text-[#075985] border-2 border-[#38BDF8] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                     <Pin size={14} />
-                    <span>DISEMATKAN</span>
+                    <span>{locale === 'id' ? 'DISEMATKAN' : 'PINNED'}</span>
                   </span>
                 )}
                 <span className="px-3 py-1 rounded-lg bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] text-xs font-black uppercase tracking-wider">
-                  {charInfo ? `${charInfo.name} · ${charInfo.major}` : 'Mahasiswa'}
+                  {charInfo ? `${localizeCharacter(charInfo as any, locale).name} · ${charInfo.major}` : 'Mahasiswa'}
                 </span>
                 <span className="text-sm font-bold text-[#7A583A]">
-                  {run.date} {run.finalCycle ? `· Hari ke-${run.finalCycle} (${run.finalPhase ?? 'Malam'})` : ''}
-                  {timingStats.durationText !== '-' ? ` · Durasi Run: ${timingStats.durationText}` : ''}
+                  {run.date} {run.finalCycle ? `· ${t('common.cycle', { cycle: run.finalCycle }, locale)} (${tPhase((run.finalPhase ?? 'Malam') as any, locale)})` : ''}
+                  {timingStats.durationText !== '-' ? ` · ${locale === 'id' ? 'Durasi Run' : 'Duration'}: ${timingStats.durationText}` : ''}
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#3D2614] tracking-tight mt-1 truncate">
-                {endingInfo ? `Ending ${endingNumber}: ${endingInfo.title}` : 'Berkas Lengkap Semester'}
+                {endingInfo ? `Ending ${endingNumber}: ${localizeEnding({ id: run.endingId, title: endingInfo.title } as any, locale).title}` : (locale === 'id' ? 'Berkas Lengkap Semester' : 'Full Semester Record')}
               </h3>
             </div>
           </div>
@@ -267,7 +280,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
               </div>
               {typeof run.absenceCount === 'number' && (
                 <div className="px-2 py-1 rounded-xl bg-[#FAF6EE] text-[#5C3D24] border border-[#D4C3A3] text-xs font-black">
-                  Bolos: {run.absenceCount}x
+                  {locale === 'id' ? 'Bolos' : 'Absence'}: {run.absenceCount}x
                 </div>
               )}
             </div>
@@ -275,12 +288,12 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
             {/* GPA & Final Score */}
             <div className="flex items-center gap-4 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl px-4 py-2">
               <div className="text-right">
-                <span className="block text-xs font-black uppercase text-[#7A583A]">IPK Akhir</span>
+                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'id' ? 'IPK Akhir' : 'Final GPA'}</span>
                 <strong className="text-2xl font-black text-[#2D6A4F]">{run.finalGpa.toFixed(2)}</strong>
               </div>
               <div className="w-px h-8 bg-[#D4C3A3]" />
               <div className="text-right">
-                <span className="block text-xs font-black uppercase text-[#7A583A]">Skor Akhir</span>
+                <span className="block text-xs font-black uppercase text-[#7A583A]">{locale === 'id' ? 'Skor Akhir' : 'Final Score'}</span>
                 <strong className="text-2xl font-black text-[#B45309]">{run.finalScore}</strong>
               </div>
             </div>
@@ -299,13 +312,14 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
               }`}
             >
               <Pin size={16} />
-              <span className="hidden sm:inline">{run.isPinned ? 'Lepas Sematan' : 'Sematkan Run'}</span>
+              <span className="hidden sm:inline">{run.isPinned ? (locale === 'id' ? 'Lepas Sematan' : 'Unpin') : (locale === 'id' ? 'Sematkan Run' : 'Pin Run')}</span>
             </button>
 
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
+              title={t('common.close', undefined, locale)}
               className="p-2.5 sm:p-3 rounded-2xl bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] text-[#3D2614] transition-colors cursor-pointer"
             >
               <X size={22} />
@@ -325,10 +339,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
         {/* ===================================================================== */}
         <div className="flex items-center gap-2.5 my-3.5 overflow-x-auto no-scrollbar shrink-0">
           {[
-            { id: 'DECK' as const, label: '🎴 Koleksi Deck', count: finalDeck.length, icon: <Layers size={18} /> },
-            { id: 'TRANSCRIPT' as const, label: '📄 Transkrip KHS', count: characterCourses.length, icon: <FileText size={18} /> },
-            { id: 'MAPS15' as const, label: '🧭 Regulasi Diri', count: run.maps15?.overallSelfRegulation ? `${run.maps15.overallSelfRegulation}pt` : null, icon: <Compass size={18} /> },
-            { id: 'ACTION_LOG' as const, label: '📜 Catatan Babak', count: history.length, icon: <ScrollText size={18} /> },
+            { id: 'DECK' as const, label: `🎴 ${t('endingScreen.tabFinalDeck', undefined, locale)}`, count: finalDeck.length, icon: <Layers size={18} /> },
+            { id: 'TRANSCRIPT' as const, label: `📄 ${t('endingScreen.tabTranscript', undefined, locale)}`, count: characterCourses.length, icon: <FileText size={18} /> },
+            { id: 'PLAY_STYLE' as const, label: `🧭 ${t('endingScreen.tabTempo', undefined, locale)}`, count: null, icon: <Compass size={18} /> },
+            { id: 'ACTION_LOG' as const, label: `📜 ${t('endingScreen.tabLog', undefined, locale)}`, count: history.length, icon: <ScrollText size={18} /> },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -384,7 +398,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     }`}
                   >
                     <Layers size={16} />
-                    <span>Susunan Deck Final ({finalDeck.length})</span>
+                    <span>{t('archiveDetail.deckCatalogBtn', { count: finalDeck.length }, locale)}</span>
                   </button>
 
                   <button
@@ -400,7 +414,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     }`}
                   >
                     <Timer size={16} />
-                    <span>Top 3 &amp; Tempo Keputusan</span>
+                    <span>{t('archiveDetail.tempoBtn', undefined, locale)}</span>
                   </button>
                 </div>
 
@@ -408,7 +422,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 {deckSubView === 'DECK_CATALOG' && (
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-xs font-black text-[#7A583A] uppercase tracking-wider flex items-center gap-1 mr-1">
-                      <Filter size={13} /> Tingkat:
+                      <Filter size={13} /> {t('archiveDetail.tierFilter', undefined, locale)}
                     </span>
                     {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((tier) => (
                       <button
@@ -421,7 +435,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                             : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:bg-[#EADBCE]'
                         }`}
                       >
-                        {tier === 'ALL' ? 'Semua' : tier}
+                        {tier === 'ALL' ? t('archiveDetail.filterAll', undefined, locale) : tTier(tier, locale)}
                       </button>
                     ))}
                   </div>
@@ -435,15 +449,16 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     <div className="flex-1 flex items-center justify-center text-center p-8">
                       <p className="text-base font-bold text-[#7A583A]">
                         {finalDeck.length === 0
-                          ? 'Run ini berasal dari arsip lama sebelum pencatatan deck final diaktifkan.'
-                          : 'Tidak ada kartu yang cocok dengan filter tingkat yang dipilih.'}
+                          ? t('archiveDetail.emptyDeckOld', undefined, locale)
+                          : t('archiveDetail.emptyDeckFilter', undefined, locale)}
                       </p>
                     </div>
                   ) : (
                     <div className="flex-1 overflow-y-auto pr-1.5 custom-scrollbar grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3.5 content-start">
                       {filteredFinalDeck.map((cardId, index) => {
-                        const card = teknikMap[cardId];
-                        const tier = card ? getCardTier(card.rarity) : 'Biasa';
+                        const rawCard = teknikMap[cardId];
+                        const card = rawCard ? localizeTechnique(rawCard, locale) : undefined;
+                        const tier = rawCard ? getCardTier(rawCard.rarity) : 'Biasa';
                         const tierStyle = getCardTierBadgeStyle(tier);
                         const topInfo = top3Map.get(cardId);
 
@@ -476,10 +491,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                               <div className="flex items-center justify-between gap-2 flex-wrap">
                                 <div className="flex items-center gap-2">
                                   <span className={`px-2.5 py-0.5 rounded-md text-xs uppercase border ${tierStyle}`}>
-                                    {tier}
+                                    {tTier(tier, locale)}
                                   </span>
                                   <span className="text-xs font-bold text-[#7A583A] bg-[#EADBCE] px-2 py-0.5 rounded-md border border-[#CBB59D]">
-                                    Waktu: {card?.timeRequirement ?? 'Bebas'}
+                                    {locale === 'id' ? 'Waktu' : 'Time'}: {card?.timeRequirement === 'Bebas' ? (locale === 'id' ? 'Bebas' : 'Anytime') : tPhase((card?.timeRequirement ?? 'Bebas') as any, locale)}
                                   </span>
                                 </div>
                                 {topInfo && (
@@ -492,7 +507,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
 
                               {/* Card Title */}
                               <h5 className="text-lg font-black text-[#3D2614] truncate">
-                                {card?.name ?? 'Kartu Catatan Belajar'}
+                                {card?.name ?? (locale === 'id' ? 'Kartu Catatan Belajar' : 'Study Card')}
                               </h5>
 
                               {/* Card Effect Description (Full & Readable, Rule 14 compliant) */}
@@ -504,16 +519,16 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                               {card && (
                                 <div className="flex items-center gap-2 flex-wrap pt-1 text-sm font-black">
                                   <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#5170FF] border border-[#BFDBFE]">
-                                    Energi {card.energy}
+                                    {t('common.energy', undefined, locale)} {card.energy}
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-md bg-[#FEF2F2] text-[#FF3600] border border-[#FECACA]">
-                                    Stres {card.stress > 0 ? `+${card.stress}` : card.stress}
+                                    {t('common.stress', undefined, locale)} {card.stress > 0 ? `+${card.stress}` : card.stress}
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-md bg-[#FFF7ED] text-[#C2410C] border border-[#FED7AA]">
-                                    Pemahaman +{card.understanding}
+                                    {t('common.understanding', undefined, locale)} +{card.understanding}
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-md bg-[#FDF4FF] text-[#A21CAF] border border-[#F5D0FE]">
-                                    Progres +{card.progress}
+                                    {t('common.progress', undefined, locale)} +{card.progress}
                                   </span>
                                 </div>
                               )}
@@ -535,10 +550,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                       <div>
                         <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
                           <Trophy size={20} className="text-[#B45309]" />
-                          <span>TOP 3 KARTU TEKNIK TERFAVORIT</span>
+                          <span>{t('archiveDetail.top3Title', undefined, locale)}</span>
                         </h4>
                         <p className="text-sm font-semibold text-[#7A583A]">
-                          Kartu belajar yang paling sering kamu mainkan sepanjang 16 hari semester
+                          {t('archiveDetail.top3Sub', undefined, locale)}
                         </p>
                       </div>
                     </div>
@@ -546,7 +561,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     {top3Cards.length === 0 ? (
                       <div className="flex-1 flex items-center justify-center text-center p-8">
                         <p className="text-base font-bold text-[#7A583A]">
-                          Belum ada riwayat pemakaian kartu teknik pada berkas semester ini.
+                          {t('archiveDetail.top3Empty', undefined, locale)}
                         </p>
                       </div>
                     ) : (
@@ -563,7 +578,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                                   : 'bg-[#3D2614] text-[#FAF6EE]'
                               }`}
                             >
-                              #{idx + 1} · {item.count}x Pakai
+                              #{idx + 1} · {item.count}{t('archiveDetail.top3Used', undefined, locale)}
                             </span>
                             <div className="w-28 sm:w-32 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] shadow-sm flex items-center justify-center">
                               {item.data ? (
@@ -582,13 +597,13 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                               )}
                             </div>
                             <h5 className="text-base font-black text-[#3D2614] leading-snug line-clamp-2">
-                              {item.data?.name ?? 'Kartu Teknik'}
+                              {item.data?.name ?? (locale === 'id' ? 'Kartu Teknik' : 'Technique Card')}
                             </h5>
                             {item.data && (
                               <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs font-black text-[#5C3D24]">
-                                <span>Pemahaman +{item.data.understanding}</span>
+                                <span>{t('common.understanding', undefined, locale)} +{item.data.understanding}</span>
                                 <span>·</span>
-                                <span>Progres +{item.data.progress}</span>
+                                <span>{t('common.progress', undefined, locale)} +{item.data.progress}</span>
                               </div>
                             )}
                           </div>
@@ -603,14 +618,14 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                       <div>
                         <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
                           <Timer size={20} className="text-[#2D6A4F]" />
-                          <span>ANALISIS TEMPO KEPUTUSAN</span>
+                          <span>{t('archiveDetail.timingTitle', undefined, locale)}</span>
                         </h4>
                         <p className="text-sm font-semibold text-[#7A583A]">
-                          Kecepatan dan gaya mental saat memilih kartu teknik vs istirahat
+                          {t('archiveDetail.timingSub', undefined, locale)}
                         </p>
                       </div>
                       <span className="px-3 py-1.5 rounded-xl bg-[#FEF3C7] text-[#92400E] border-2 border-[#FDE68A] text-xs font-black uppercase tracking-wider">
-                        {run.maps15?.latency?.tempoLabel ?? 'Deliberatif-Seimbang'}
+                        {run.maps15?.latency?.tempoLabel ?? (locale === 'id' ? 'Deliberatif-Seimbang' : 'Deliberate-Balanced')}
                       </span>
                     </div>
 
@@ -618,7 +633,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                          Total Durasi Run
+                          {t('archiveDetail.durationLabel', undefined, locale)}
                         </span>
                         <strong className="text-xl sm:text-2xl font-black text-[#075985]">
                           {timingStats.durationText}
@@ -627,28 +642,28 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
 
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                          Rata-rata Pilih Kartu
+                          {t('archiveDetail.avgCardLabel', undefined, locale)}
                         </span>
                         <strong className="text-xl sm:text-2xl font-black text-[#3D2614]">
-                          {timingStats.avgCardSec} <span className="text-sm font-bold">dtk</span>
+                          {timingStats.avgCardSec} <span className="text-sm font-bold">{t('archiveDetail.secUnit', undefined, locale)}</span>
                         </strong>
                       </div>
 
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                          Rata-rata Rehat
+                          {t('archiveDetail.avgRestLabel', undefined, locale)}
                         </span>
                         <strong className="text-xl sm:text-2xl font-black text-[#B45309]">
-                          {timingStats.avgRestSec} <span className="text-sm font-bold">dtk</span>
+                          {timingStats.avgRestSec} <span className="text-sm font-bold">{t('archiveDetail.secUnit', undefined, locale)}</span>
                         </strong>
                       </div>
 
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 text-center shadow-xs">
                         <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                          Rata-rata Semua Aksi
+                          {t('archiveDetail.avgAllLabel', undefined, locale)}
                         </span>
                         <strong className="text-xl sm:text-2xl font-black text-[#2D6A4F]">
-                          {timingStats.overallSec} <span className="text-sm font-bold">dtk</span>
+                          {timingStats.overallSec} <span className="text-sm font-bold">{t('archiveDetail.secUnit', undefined, locale)}</span>
                         </strong>
                       </div>
                     </div>
@@ -658,17 +673,17 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                       <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black uppercase tracking-wider text-[#7A583A]">
-                            Rata-rata Durasi Mikir per Chapter (Minggu 1 – 4)
+                            {t('archiveDetail.chapterDurationTitle', undefined, locale)}
                           </span>
                           <span className="text-xs font-bold text-[#5C3D24]">
-                            Tercepat: <strong>{timingStats.fastestSec}s</strong> · Terlama: <strong>{timingStats.slowestSec}s</strong>
+                            {t('archiveDetail.fastestLabel', undefined, locale)} <strong>{timingStats.fastestSec}s</strong> · {t('archiveDetail.slowestLabel', undefined, locale)} <strong>{timingStats.slowestSec}s</strong>
                           </span>
                         </div>
                         <div className="grid grid-cols-4 gap-2.5 text-center">
                           {run.maps15.latency.chapterAvgSeconds.map((sec, i) => (
                             <div key={i} className="bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl py-2 px-2.5">
-                              <span className="block text-xs font-black text-[#7A583A]">Chapter {i + 1}</span>
-                              <strong className="text-base font-black text-[#3D2614]">{sec.toFixed(1)} dtk</strong>
+                              <span className="block text-xs font-black text-[#7A583A]">{t('common.chapter', { chapter: i + 1 }, locale)}</span>
+                              <strong className="text-base font-black text-[#3D2614]">{sec.toFixed(1)} {t('archiveDetail.secUnit', undefined, locale)}</strong>
                             </div>
                           ))}
                         </div>
@@ -679,13 +694,13 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     {run.maps15?.latency && (
                       <div className="grid grid-cols-2 gap-3 text-sm font-bold">
                         <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 flex items-center justify-between">
-                          <span className="text-[#7A583A]">Aksi Spontan (&lt; 2 dtk):</span>
+                          <span className="text-[#7A583A]">{t('archiveDetail.spontaneousLabel', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#2D6A4F]">
                             {run.maps15.latency.impulsiveCount}x
                           </strong>
                         </div>
                         <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-3.5 flex items-center justify-between">
-                          <span className="text-[#7A583A]">Ragu / Pikir Lama (&gt; 8 dtk):</span>
+                          <span className="text-[#7A583A]">{t('archiveDetail.hesitantLabel', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#B91C1C]">
                             {run.maps15.latency.hesitationCount}x
                           </strong>
@@ -697,11 +712,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     {run.maps15?.actionCounts && (
                       <div className="bg-[#EADBCE] border-2 border-[#CBB59D] rounded-2xl p-3.5 flex items-center justify-between text-sm font-black text-[#3D2614]">
                         <span className="flex items-center gap-1.5">
-                          <Activity size={16} /> Proporsi Aktivitas:
+                          <Activity size={16} /> {t('archiveDetail.actionProportion', undefined, locale)}
                         </span>
                         <span>
-                          {run.maps15.actionCounts.card} Kartu · {run.maps15.actionCounts.rest} Istirahat ·{' '}
-                          {run.maps15.actionCounts.lecture} Kuliah
+                          {t('archiveDetail.cardsCount', { count: run.maps15.actionCounts.card }, locale)} · {t('archiveDetail.restsCount', { count: run.maps15.actionCounts.rest }, locale)} · {t('archiveDetail.lecturesCount', { count: run.maps15.actionCounts.lecture }, locale)}
                         </span>
                       </div>
                     )}
@@ -721,10 +735,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 <div className="border-b-2 border-[#D4C3A3] pb-3 mb-3.5 shrink-0">
                   <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
                     <FileText size={20} className="text-[#5C3D28]" />
-                    <span>KARTU HASIL STUDI (KHS) MATA KULIAH</span>
+                    <span>{t('archiveDetail.khsTitle', undefined, locale)}</span>
                   </h4>
                   <p className="text-sm font-semibold text-[#7A583A]">
-                    Nilai akhir dan capaian pemahaman materi kuliah semester ini
+                    {t('archiveDetail.khsSub', undefined, locale)}
                   </p>
                 </div>
 
@@ -736,9 +750,9 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                     >
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-lg font-black text-[#3D2614] truncate">{c.name}</span>
+                          <span className="text-lg font-black text-[#3D2614] truncate">{tCourse(c.name, locale)}</span>
                           <span className="text-xs font-black text-[#7A583A] bg-[#EADBCE] px-3 py-1 rounded-lg border border-[#CBB59D]">
-                            {c.sks} SKS · Pemahaman {c.understanding} pt
+                            {c.sks} SKS · {t('common.understanding', undefined, locale)} {c.understanding} pt
                           </span>
                         </div>
                         <div className="w-full h-3 bg-[#EADBCE] rounded-full overflow-hidden border border-[#CBB59D]">
@@ -766,11 +780,10 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                   <div>
                     <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
                       <CheckCircle2 size={20} className="text-[#2D6A4F]" />
-                      <span>RINCIAN PENYELESAIAN TUGAS</span>
+                      <span>{t('archiveDetail.tasksTitle', undefined, locale)}</span>
                     </h4>
                     <p className="text-sm font-semibold text-[#7A583A]">
-                      Total Tugas Tuntas: <strong>{run.completedTasksCount}</strong>{' '}
-                      {rawTasks.length > 0 ? `dari ${rawTasks.length} tugas masuk` : ''}
+                      {t('archiveDetail.tasksTotalDone', { completed: run.completedTasksCount, total: rawTasks.length }, locale)}
                     </p>
                   </div>
 
@@ -778,15 +791,15 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                   <div className="flex items-center gap-1.5">
                     {(
                       [
-                        { id: 'ALL', label: 'Semua' },
-                        { id: 'COMPLETED', label: 'Tuntas' },
-                        { id: 'PENDING', label: 'Belum Selesai' },
+                        { id: 'ALL', label: t('archiveDetail.filterAll', undefined, locale) },
+                        { id: 'COMPLETED', label: t('archiveDetail.filterDone', undefined, locale) },
+                        { id: 'PENDING', label: t('archiveDetail.filterPending', undefined, locale) },
                       ] as const
                     ).map((f) => (
                       <button
                         key={f.id}
                         type="button"
-                        onClick={() => setTaskFilter(f.id)}
+                        onClick={() => setTaskFilter(f.id as any)}
                         className={`px-3 py-1 rounded-lg text-xs font-black uppercase transition-colors cursor-pointer border ${
                           taskFilter === f.id
                             ? 'bg-[#5C3D24] text-[#FAF6EE] border-[#5C3D24]'
@@ -802,22 +815,21 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 {filteredTasks.length === 0 ? (
                   <div className="flex-1 flex items-center justify-center text-center p-8">
                     <p className="text-base font-bold text-[#7A583A]">
-                      {rawTasks.length === 0
-                        ? `Tercatat ${run.completedTasksCount} tugas selesai pada semester ini.`
-                        : 'Tidak ada tugas yang cocok dengan filter yang dipilih.'}
+                      {t('archiveDetail.tasksEmpty', undefined, locale)}
                     </p>
                   </div>
                 ) : (
                   <div className="flex-1 overflow-y-auto pr-1.5 custom-scrollbar space-y-3">
-                    {filteredTasks.map((t) => {
-                      const isDone = t.status === 'COMPLETED';
+                    {filteredTasks.map((rawT) => {
+                      const tLoc = localizeTask(rawT, locale);
+                      const isDone = rawT.status === 'COMPLETED';
                       const pct =
-                        t.targetProgress > 0
-                          ? Math.min(100, Math.round((t.progress / t.targetProgress) * 100))
+                        rawT.targetProgress > 0
+                          ? Math.min(100, Math.round((rawT.progress / rawT.targetProgress) * 100))
                           : 0;
                       return (
                         <div
-                          key={t.id}
+                          key={rawT.id}
                           className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 flex items-center justify-between gap-4 shadow-xs"
                         >
                           <div className="flex-1 min-w-0 space-y-1.5">
@@ -827,29 +839,33 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                               ) : (
                                 <XCircle size={18} className="text-[#B91C1C] shrink-0" />
                               )}
-                              <span className="text-lg font-black text-[#3D2614] truncate">{t.name}</span>
+                              <span className="text-lg font-black text-[#3D2614] truncate">{tLoc.name}</span>
                               <span className="px-2.5 py-0.5 rounded-lg bg-[#EADBCE] text-[#5C3D24] text-xs font-black uppercase">
-                                Skala {t.scale}
+                                {tScale(rawT.scale, locale)}
                               </span>
                             </div>
                             <div className="flex items-center justify-between text-sm font-bold text-[#5C3D24]">
-                              <span>{t.course}</span>
+                              <span>{tCourse(rawT.course, locale)}</span>
                               <span>
-                                Progres: <strong>{t.progress}/{t.targetProgress}</strong> ({pct}%) ·{' '}
+                                {t('common.progress', undefined, locale)}: <strong>{rawT.progress}/{rawT.targetProgress}</strong> ({pct}%) ·{' '}
                                 <span className={isDone ? 'text-[#16A34A]' : 'text-[#B91C1C]'}>
-                                  {isDone ? 'Tuntas Dikumpulkan' : t.status === 'DROPPED' ? 'Dilepas' : 'Belum Tuntas'}
+                                  {isDone
+                                    ? t('archiveDetail.taskSubmitted', undefined, locale)
+                                    : rawT.status === 'DROPPED'
+                                    ? t('archiveDetail.taskDropped', undefined, locale)
+                                    : t('archiveDetail.taskUnfinished', undefined, locale)}
                                 </span>
                               </span>
                             </div>
                           </div>
 
-                          {t.finalGrade && (
+                          {rawT.finalGrade && (
                             <div
                               className={`w-12 h-12 rounded-xl border-2 flex items-center justify-center text-lg font-black shrink-0 ${
-                                GRADE_STYLE_MAP[t.finalGrade] ?? 'bg-[#EADBCE] text-[#3D2614] border-[#CBB59D]'
+                                GRADE_STYLE_MAP[rawT.finalGrade] ?? 'bg-[#EADBCE] text-[#3D2614] border-[#CBB59D]'
                               }`}
                             >
-                              {t.finalGrade}
+                              {rawT.finalGrade}
                             </div>
                           )}
                         </div>
@@ -862,123 +878,11 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
           )}
 
           {/* ===================================================================== */}
-          {/* TAB 3: EVALUASI REGULASI DIRI (MAPS-15)                               */}
+          {/* TAB 3: RAPOR GAYA MAIN                                                */}
           {/* ===================================================================== */}
-          {activeTab === 'MAPS15' && (
-            <div className="h-full grid grid-cols-12 gap-4 lg:gap-5 overflow-hidden">
-              {!run.maps15 ? (
-                <div className="col-span-12 flex items-center justify-center bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-8">
-                  <p className="text-base font-bold text-[#7A583A]">
-                    Data evaluasi regulasi diri tidak tersedia pada arsip entri semester ini.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  {/* Left 7 Cols: 3 Dimensi MAPS-15 */}
-                  <div className="col-span-12 lg:col-span-7 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col gap-4 overflow-y-auto custom-scrollbar">
-                    <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-3 shrink-0">
-                      <div>
-                        <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
-                          <Compass size={20} className="text-[#5C3D28]" />
-                          <span>3 DIMENSI REGULASI DIRI AKADEMIK</span>
-                        </h4>
-                        <p className="text-sm font-semibold text-[#7A583A]">
-                          Evaluasi perilaku manajemen waktu dan prokrastinasi selama semester
-                        </p>
-                      </div>
-                      <div className="px-4 py-2 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] text-right shadow-xs">
-                        <span className="block text-xs font-black uppercase text-[#7A583A]">Skor Regulasi</span>
-                        <strong className="text-2xl sm:text-3xl font-black text-[#2D6A4F]">
-                          {run.maps15.overallSelfRegulation} <span className="text-sm font-bold text-[#7A583A]">/ 100</span>
-                        </strong>
-                      </div>
-                    </div>
-
-                    {[
-                      {
-                        title: '1. Inisiasi Tugas (Mulai Tepat Waktu)',
-                        dim: run.maps15.initiation,
-                        icon: <Compass size={20} className="text-[#5C3D28]" />,
-                      },
-                      {
-                        title: '2. Manajemen Waktu & Beban Pikiran',
-                        dim: run.maps15.timeManagement,
-                        icon: <Clock size={20} className="text-[#B45309]" />,
-                      },
-                      {
-                        title: '3. Ketahanan Fokus & Tuntas Kerja',
-                        dim: run.maps15.focusPersistence,
-                        icon: <CheckCircle2 size={20} className="text-[#2D6A4F]" />,
-                      },
-                    ].map((item) => (
-                      <div
-                        key={item.title}
-                        className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 space-y-2.5 shadow-xs"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-base lg:text-lg font-black text-[#3D2614] flex items-center gap-2">
-                            {item.icon}
-                            <span>{item.title}</span>
-                          </span>
-                          <span className="px-3 py-1 rounded-xl bg-[#EADBCE] text-[#3D2614] text-sm font-black border border-[#CBB59D]">
-                            {item.dim.score} / 100 ({item.dim.label})
-                          </span>
-                        </div>
-                        <div className="w-full h-3 bg-[#EADBCE] rounded-full overflow-hidden border border-[#CBB59D]">
-                          <div
-                            className="h-full bg-[#3D2614]"
-                            style={{ width: `${Math.min(100, Math.max(0, item.dim.score))}%` }}
-                          />
-                        </div>
-                        <p className="text-sm font-bold text-[#3D2614] leading-relaxed">
-                          &bull; {item.dim.primaryFact}
-                        </p>
-                        <p className="text-sm font-bold text-[#7A583A] leading-relaxed">
-                          &bull; {item.dim.secondaryFact}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Right 5 Cols: Arketipe & Rencana Komitmen */}
-                  <div className="col-span-12 lg:col-span-5 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col gap-4 overflow-y-auto custom-scrollbar">
-                    {/* Arketipe Card */}
-                    <div className="bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
-                      <div className="flex items-center gap-2 text-[#5C3D28]">
-                        <Flame size={20} className="text-[#B45309]" />
-                        <span className="text-xs font-black uppercase tracking-wider">ARKETIPE GAYA BELAJAR</span>
-                      </div>
-                      <h5 className="text-xl sm:text-2xl font-black text-[#3D2614]">{run.maps15.archetype.title}</h5>
-                      <p className="text-sm font-bold text-[#7A583A]">
-                        Akar Psikologis: <strong className="text-[#3D2614]">{run.maps15.archetype.psychologicalRoot}</strong>
-                      </p>
-                      <div className="p-3.5 rounded-xl bg-[#E8F5E9] border border-[#81C784] text-sm font-bold text-[#2D6A4F] leading-relaxed">
-                        <strong className="block text-xs font-black uppercase mb-1">Kekuatan Utama:</strong>
-                        {run.maps15.archetype.strengthFact}
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] text-sm font-bold text-[#B91C1C] leading-relaxed">
-                        <strong className="block text-xs font-black uppercase mb-1">Titik Buta (Blind Spot):</strong>
-                        {run.maps15.archetype.blindSpotFact}
-                      </div>
-                    </div>
-
-                    {/* Rencana Komitmen (Jika - Maka) */}
-                    {run.commitmentPlan && (
-                      <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-xs">
-                        <span className="text-xs font-black uppercase tracking-wider text-[#7A583A] block">
-                          RENCANA KOMITMEN PRIBADI (JIKA - MAKA)
-                        </span>
-                        <p className="text-base font-bold text-[#3D2614] leading-relaxed">
-                          <strong className="text-[#B45309]">JIKA:</strong> {run.commitmentPlan.ifCondition}
-                        </p>
-                        <p className="text-base font-bold text-[#2D6A4F] leading-relaxed">
-                          <strong className="text-[#2D6A4F]">MAKA:</strong> {run.commitmentPlan.thenAction}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </>
-              )}
+          {activeTab === 'PLAY_STYLE' && (
+            <div className="h-full overflow-y-auto custom-scrollbar pr-1">
+              <PlayStyleCard profile={evaluatePlayStyle(run)} />
             </div>
           )}
 

@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Coffee, Moon, Sparkles, BookOpen, X, Zap, Heart, AlertTriangle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import type { RestResult } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeRest, tCourse } from '../engine/i18n';
 
 interface RestOutcomeModalProps {
   result: RestResult | null;
@@ -11,6 +13,7 @@ interface RestOutcomeModalProps {
 
 export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onClose }) => {
   const [secondsLeft, setSecondsLeft] = useState(4);
+  const locale = useSettingsStore((s) => s.locale);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -44,6 +47,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
   }, [result]);
 
   if (!result) return null;
+  const locRest = localizeRest(result, locale);
 
   return (
     <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[110] w-full max-w-xl px-4 pointer-events-none select-none">
@@ -56,7 +60,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
           transition={{ duration: 0.25, ease: 'easeOut' }}
           className="pointer-events-auto cursor-pointer"
           onClick={onClose}
-          title="Klik di mana saja untuk menutup"
+          title={t('restOutcomeModal.clickToClose', undefined, locale)}
         >
           <div
             id="tutorial-rest-outcome-card"
@@ -76,14 +80,14 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#8C6D52] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
-                      HASIL ISTIRAHAT SEJENAK
+                      {t('restOutcomeModal.title', undefined, locale)}
                     </span>
                     <span className="text-xs text-[#8C6D52] font-bold">
-                      (Informasi)
+                      {t('restOutcomeModal.sub', undefined, locale)}
                     </span>
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-wide mt-0.5 leading-snug">
-                    {result.name}
+                    {locRest.name}
                   </h3>
                 </div>
               </div>
@@ -91,7 +95,6 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
               <div className="flex items-center gap-2.5 shrink-0">
                 <span
                   className="px-2.5 py-1 rounded-md bg-[#EADBCE] border border-[#CBB59D] text-xs font-bold text-[#5C3D24] tracking-wider"
-                  title="Waktu hitung mundur otomatis menutup"
                 >
                   {secondsLeft}s
                 </span>
@@ -101,7 +104,6 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                     onClose();
                   }}
                   className="w-8 h-8 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] flex items-center justify-center cursor-pointer transition-colors"
-                  title="Tutup (Esc)"
                 >
                   <X size={18} />
                 </button>
@@ -110,7 +112,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
             {/* Description Text */}
             <p className="text-sm text-[#5C3D24] font-medium leading-relaxed relative z-10 pl-0.5">
-              {result.description}
+              {locRest.description}
             </p>
 
             {/* Stat Deltas Row */}
@@ -118,26 +120,26 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
               {/* Energy */}
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-sm font-black text-[#92400E]">
                 <Zap size={16} fill="currentColor" />
-                <span>{result.energy >= 0 ? `+${result.energy}` : result.energy} Energi</span>
+                <span>{result.energy >= 0 ? `+${result.energy}` : result.energy} {t('common.energy', undefined, locale)}</span>
               </div>
 
               {/* Joy */}
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FEE2E2] border border-[#FECACA] text-sm font-black text-[#991B1B]">
                 <Heart size={16} fill="currentColor" />
-                <span>{result.joy >= 0 ? `+${result.joy}` : result.joy} Joy</span>
+                <span>{result.joy >= 0 ? `+${result.joy}` : result.joy} {t('common.joy', undefined, locale)}</span>
               </div>
 
               {/* Stress */}
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#E0E7FF] border border-[#C7D2FE] text-sm font-black text-[#3730A3]">
                 <AlertTriangle size={16} />
-                <span>{result.stress <= 0 ? `${result.stress}` : `+${result.stress}`} Stres</span>
+                <span>{result.stress <= 0 ? `${result.stress}` : `+${result.stress}`} {t('common.stress', undefined, locale)}</span>
               </div>
 
               {/* Understanding Bonus if present */}
               {result.understandingBonus && (
                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] text-sm font-black text-[#075985]">
                   <BookOpen size={16} className="text-[#0284C7] shrink-0" />
-                  <span>+{result.understandingBonus.amount} Paham ({result.understandingBonus.course})</span>
+                  <span>+{result.understandingBonus.amount} {t('common.understanding', undefined, locale)} ({tCourse(result.understandingBonus.course, locale)})</span>
                 </div>
               )}
             </div>
@@ -159,11 +161,10 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
             {/* Auto-Dismiss Notice Footer */}
             <div className="flex items-center justify-between text-xs text-[#8C6D52] pt-2 border-t border-[#D4C3A3] relative z-10">
-              <span>Tercatat otomatis di Jurnal (L)</span>
+              <span>{t('common.log', undefined, locale)}</span>
               <span className="flex items-center gap-1.5">
-                <span>Menutup otomatis dalam</span>
                 <strong className="text-[#3D2614] font-bold">{secondsLeft}s</strong>
-                <span className="opacity-70">· Klik untuk tutup</span>
+                <span className="opacity-70">· {t('restOutcomeModal.clickToClose', undefined, locale)}</span>
               </span>
             </div>
           </div>
@@ -172,4 +173,3 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
     </div>
   );
 };
-

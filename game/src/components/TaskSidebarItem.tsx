@@ -6,6 +6,8 @@ import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMe
 import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, localizeTask } from '../engine/i18n';
 import tugasJson from '../data/tugas_karakter.json';
 
 interface TaskSidebarItemProps {
@@ -39,6 +41,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   onPinSlot1,
   onPinSlot2,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const isTA = task.scale === 'Tugas Akhir';
   const isExpired = task.status === 'EXPIRED';
   const isCompleted = task.status === 'COMPLETED';
@@ -109,18 +112,25 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       <div className="p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-sm select-none">
         <div className="flex items-center justify-between">
           <span className="font-bold text-[var(--color-ink-muted)] line-through truncate max-w-[240px]">
-            {task.name}
+            {localizeTask(task, locale).title}
           </span>
           <span className="text-xs font-black text-rose-700 bg-rose-100 px-2 py-0.5 rounded border border-rose-300">
             GUGUR
           </span>
         </div>
         <div className="text-xs text-rose-800 mt-1 font-semibold">
-          {task.course} · Batas waktu habis (Nilai E)
+          {tCourse(task.course, locale)} · {locale === 'id' ? 'Batas waktu habis (Nilai E)' : locale === 'en-slang' ? 'Past deadline (Grade F)' : locale === 'zh' ? '截止期已过（成绩 E）' : locale === 'ja' ? '期限切れ（評価 E）' : locale === 'es-MX' ? 'Plazo vencido (Calif. E)' : 'Past deadline (Grade F)'}
         </div>
         {isPinned && onTogglePin && (
           <div className="mt-2.5 pt-2 border-t border-rose-200 flex justify-between items-center">
-            <span className="text-xs text-rose-700 italic">Tugas telah gugur</span>
+            <span className="text-xs text-rose-700 italic">
+              {locale === 'id' ? 'Tugas telah gugur' :
+               locale === 'en-slang' ? 'Task is cooked' :
+               locale === 'zh' ? '任务已作废' :
+               locale === 'ja' ? '課題期限切れ' :
+               locale === 'es-MX' ? 'Tarea expirada' :
+               'Task expired'}
+            </span>
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -129,7 +139,14 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               className="px-2.5 py-1 text-xs font-black flex items-center gap-1 cursor-pointer transition-colors border border-rose-300 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded flat-sheen"
             >
               <X size={13} />
-              <span>LEPAS PIN</span>
+              <span>
+                {locale === 'id' ? 'LEPAS PIN' :
+                 locale === 'en-slang' ? 'UNPIN' :
+                 locale === 'zh' ? '移出书桌' :
+                 locale === 'ja' ? 'ピン解除' :
+                 locale === 'es-MX' ? 'DESFIJAR' :
+                 'UNPIN'}
+              </span>
             </button>
           </div>
         )}
@@ -151,7 +168,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
     >
       <div className="flex items-center justify-between mb-1.5">
         <span className="font-black text-[var(--color-ink)] text-lg truncate max-w-[480px]">
-          {task.name}
+          {localizeTask(task, locale).title}
         </span>
         <span
           className={`text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded ${isCompleted
@@ -214,13 +231,28 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       {isPrereqLocked && (
         <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
           <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
-          <span className="truncate">Wajib selesaikan: <strong>{unmetPrereqNames.join(' & ')}</strong></span>
+          <span className="truncate">
+            {locale === 'id' ? 'Wajib selesaikan: ' :
+             locale === 'en-slang' ? 'Need to clear: ' :
+             locale === 'zh' ? '必须先完成：' :
+             locale === 'ja' ? '必須クリア：' :
+             locale === 'es-MX' ? 'Debes terminar: ' :
+             'Prerequisite: '}
+            <strong>{unmetPrereqNames.join(' & ')}</strong>
+          </span>
         </div>
       )}
       {isNindyaLocked && (
         <div className="flex items-center gap-1.5 px-3 py-1.5 mb-2 bg-amber-50 border border-amber-300 rounded-lg text-xs font-black text-amber-900 select-none">
           <Lock size={14} className="text-amber-800 shrink-0 stroke-[2.5]" />
-          <span>Asistensi terkunci: Selesaikan minimal <strong>3 Tugas Kecil</strong> terlebih dahulu</span>
+          <span>
+            {locale === 'id' ? <>Asistensi terkunci: Selesaikan minimal <strong>3 Tugas Kecil</strong> terlebih dahulu</> :
+             locale === 'en-slang' ? <>Desk check locked: Clear at least <strong>3 Small Tasks</strong> first</> :
+             locale === 'zh' ? <>指导锁定：请先完成至少 <strong>3个小型作业</strong></> :
+             locale === 'ja' ? <>講評ロック：先に <strong>小課題を3つ</strong> 完了してください</> :
+             locale === 'es-MX' ? <>Asesoría bloqueada: Completa al menos <strong>3 Tareas Pequeñas</strong> primero</> :
+             <>Critique locked: Complete at least <strong>3 Small Tasks</strong> first</>}
+          </span>
         </div>
       )}
 
@@ -231,7 +263,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-full inline-block ${isUndMet ? 'bg-emerald-600' : 'bg-[#FF976A]'}`} />
-              <span>Target Pemahaman ({task.course}):</span>
+              <span>{t('docket.objectiveUnderstanding', undefined, locale)} ({tCourse(task.course, locale)}):</span>
             </span>
             <span className={isUndMet ? 'text-emerald-700 text-sm font-black' : 'text-[#C2410C] text-sm font-black'}>
               {effectiveUnderstanding}/{task.targetUnderstanding} pt ({undPct}%) {isUndMet && '✓'}
@@ -251,7 +283,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
           <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-full inline-block ${isProgMet ? 'bg-emerald-600' : 'bg-[#FF73FE]'}`} />
-              <span>Progres Pengerjaan:</span>
+              <span>{t('docket.objectiveProgress', undefined, locale)}:</span>
             </span>
             <span className={isProgMet ? 'text-emerald-700 text-sm font-black' : isNindyaLockedAt70 || isAiCappedAt75 ? 'text-amber-800 text-sm font-black' : 'text-[#C026D3] text-sm font-black'}>
               {effectiveProgress}/{task.targetProgress} ({progPct}%{isNindyaLockedAt70 ? ' · WAJIB ACC DOSEN' : ''}{isAiCappedAt75 ? ' · MAX AI 75%' : ''}) {isProgMet && '✓'}
@@ -305,12 +337,26 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               {isRasheedSlot1 ? (
                 <>
                   <X size={14} className="text-rose-700" />
-                  <span className="tracking-wider">LEPAS [MEJA 1]</span>
+                  <span className="tracking-wider">
+                    {locale === 'id' ? 'LEPAS [MEJA 1]' :
+                     locale === 'en-slang' ? 'UNPIN [SLOT 1]' :
+                     locale === 'zh' ? '移出 [工位1]' :
+                     locale === 'ja' ? '解除 [手動1]' :
+                     locale === 'es-MX' ? 'DESFIJAR [MESA 1]' :
+                     'UNPIN [DESK 1]'}
+                  </span>
                 </>
               ) : (
                 <>
                   <Pin size={14} className="text-[var(--color-coffee-roast)]" />
-                  <span className="tracking-wider">+ MEJA MANUAL</span>
+                  <span className="tracking-wider">
+                    {locale === 'id' ? '+ MEJA MANUAL' :
+                     locale === 'en-slang' ? '+ PIN TO DESK' :
+                     locale === 'zh' ? '+ 手动作业' :
+                     locale === 'ja' ? '+ 手動デスク' :
+                     locale === 'es-MX' ? '+ MESA MANUAL' :
+                     '+ MANUAL DESK'}
+                  </span>
                 </>
               )}
             </button>
@@ -381,22 +427,50 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <>
                 <Pin size={14} className="fill-current text-amber-800 group-hover:hidden" />
                 <X size={14} className="hidden group-hover:inline text-rose-700" />
-                <span className="group-hover:hidden tracking-wider">TERSEMAT</span>
-                <span className="hidden group-hover:inline tracking-wider">KEMBALIKAN KE LACI</span>
+                <span className="group-hover:hidden tracking-wider">
+                  {locale === 'id' ? 'TERSEMAT' :
+                   locale === 'en-slang' ? 'PINNED' :
+                   locale === 'zh' ? '已在书桌' :
+                   locale === 'ja' ? '机上に配置中' :
+                   locale === 'es-MX' ? 'FIJADA' :
+                   'PINNED'}
+                </span>
+                <span className="hidden group-hover:inline tracking-wider">
+                  {locale === 'id' ? 'KEMBALIKAN KE LACI' :
+                   locale === 'en-slang' ? 'BACK TO DRAWER' :
+                   locale === 'zh' ? '收回抽屉' :
+                   locale === 'ja' ? '引き出しに戻す' :
+                   locale === 'es-MX' ? 'VOLVER AL CAJÓN' :
+                   'RETURN TO DRAWER'}
+                </span>
               </>
             ) : (
               <>
                 <Pin size={14} className="text-[var(--color-coffee-roast)]" />
-                <span className="tracking-wider">+ TARUH DI MEJA</span>
+                <span className="tracking-wider">{t('academicDrawer.pinToDesk', undefined, locale)}</span>
               </>
             )}
           </button>
         ) : (
           <div className="text-sm font-bold italic">
             {isCompleted ? (
-              <span className="text-emerald-700">✓ Tugas telah diterima</span>
+              <span className="text-emerald-700">
+                {locale === 'id' ? '✓ Tugas telah diterima' :
+                 locale === 'en-slang' ? '✓ Assignment handed in' :
+                 locale === 'zh' ? '✓ 作业已提交验收' :
+                 locale === 'ja' ? '✓ 課題提出済み' :
+                 locale === 'es-MX' ? '✓ Tarea entregada' :
+                 '✓ Assignment accepted'}
+              </span>
             ) : isDropped ? (
-              <span className="text-rose-700">✕ Tugas invalid (Nilai E)</span>
+              <span className="text-rose-700">
+                {locale === 'id' ? '✕ Tugas invalid (Nilai E)' :
+                 locale === 'en-slang' ? '✕ Invalid task (Grade F)' :
+                 locale === 'zh' ? '✕ 作业失效（成绩 E）' :
+                 locale === 'ja' ? '✕ 無効な課題（評価 E）' :
+                 locale === 'es-MX' ? '✕ Tarea inválida (Calif. E)' :
+                 '✕ Invalid task (Grade F)'}
+              </span>
             ) : (
               ''
             )}
@@ -431,7 +505,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
                 >
                   <Zap size={15} />
-                  <span>KUMPULKAN SEKARANG</span>
+                  <span>{t('academicDrawer.submitNow', undefined, locale)}</span>
                 </button>
               ) : canClutch && !isCelyn ? (
                 <button
@@ -442,11 +516,16 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   className="px-4 py-2 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
                 >
                   <Zap size={15} />
-                  <span>ATURAN 85% (KUMPUL NEKAT)</span>
+                  <span>{t('academicDrawer.clutchSubmit', undefined, locale)}</span>
                 </button>
               ) : task.scale === 'Tugas Akhir' ? (
                 <span className="text-xs text-[var(--color-ink-muted)] font-black italic px-2.5 py-1.5 bg-[var(--color-paper-card)] rounded-lg border border-[var(--color-coffee-roast)]/20">
-                  Tugas Akhir Wajib Tuntas
+                  {locale === 'id' ? 'Tugas Akhir Wajib Tuntas' :
+                   locale === 'en-slang' ? 'Thesis Must Be 100%' :
+                   locale === 'zh' ? '毕业设计必须100%完成' :
+                   locale === 'ja' ? '卒業制作は100%完了必須' :
+                   locale === 'es-MX' ? 'Tesis Requiere 100%' :
+                   'Final Project Must Be 100%'}
                 </span>
               ) : (
                 <button
@@ -455,17 +534,29 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                     onTurnIn();
                   }}
                   className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 rounded-lg text-xs flex items-center gap-1 cursor-pointer font-black flat-sheen"
-                  title="Batalkan pengerjaan tugas ini (Tugas akan berstatus Ditolak / Nilai E)"
+                  title={locale === 'id' ? 'Batalkan pengerjaan tugas ini (Tugas akan berstatus Ditolak / Nilai E)' : 'Drop this assignment (Grade F)'}
                 >
                   <X size={14} />
-                  <span>Batalkan Tugas (Drop)</span>
+                  <span>
+                    {locale === 'id' ? 'Batalkan Tugas (Drop)' :
+                     locale === 'en-slang' ? 'Drop Homework' :
+                     locale === 'zh' ? '放弃任务 (Drop)' :
+                     locale === 'ja' ? '課題破棄 (Drop)' :
+                     locale === 'es-MX' ? 'Abandonar Tarea (Drop)' :
+                     'Drop Assignment'}
+                  </span>
                 </button>
               )}
             </>
           )}
           {canClutch && isCelyn && (
             <span className="text-xs text-[var(--color-stress)] font-black italic">
-              [Trait Celyn: Tolak 85%]
+              {locale === 'id' ? '[Trait Celyn: Tolak 85%]' :
+               locale === 'en-slang' ? '[Celyn Trait: Rejects 85% Rule]' :
+               locale === 'zh' ? '[Celyn特质：拒绝85%规则]' :
+               locale === 'ja' ? '[Celyn特性：85%ルール無効]' :
+               locale === 'es-MX' ? '[Rasgo de Celyn: Rechaza 85%]' :
+               '[Celyn Trait: Rejects 85% Rule]'}
             </span>
           )}
         </div>

@@ -10,10 +10,13 @@ import { ArchiveGalleryModal } from '../components/ArchiveGalleryModal';
 import { DeckViewerModal, type TabType } from '../components/DeckViewerModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
-import { resendArchivedTrainingRuns } from '../engine/researchSync';
 import { AudioSettingsModal } from './AudioSettingsModal';
 import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
 import { type AnnaPose, ANNA_SPRITES } from '../data/annaSprites';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
+import { LanguageConfirmModal } from '../components/LanguageConfirmModal';
+import { t, tPhase } from '../engine/i18n';
 
 declare const __APP_VERSION__: string | undefined;
 declare const __GIT_BRANCH__: string | undefined;
@@ -239,6 +242,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
+  const locale = useSettingsStore((s) => s.locale);
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
@@ -248,6 +252,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [catalogInitialTab, setCatalogInitialTab] = useState<TabType>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showBulletinModal, setShowBulletinModal] = useState(false);
+  const [pendingLocale, setPendingLocale] = useState<LocaleId | null>(null);
 
   const [buildMeta, setBuildMeta] = useState<{ version: string; branch: string }>(() => {
     const isLocalHost =
@@ -309,11 +314,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       }, 5500);
     }, 24000);
   }, []);
-
-  // Pemulihan otomatis data pelatihan yang belum sempat masuk ke webhook penelitian
-  useEffect(() => {
-    void resendArchivedTrainingRuns(archive?.completedRuns ?? []);
-  }, [archive?.completedRuns]);
 
   // Sapaan Cerdas Berbasis Waktu Nyata Laptop & Status Save Pemain (Ide 4)
   useEffect(() => {
@@ -538,9 +538,32 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         )}
       </AnimatePresence>
 
-      {/* LAYER 1.5: Papan Mading Kampus - Warta Pembaruan, Mobile & Teaser (Kiri Atas) */}
-      <div className="absolute left-8 top-7 z-30 pointer-events-auto">
+      {/* LAYER 1.5: Papan Mading Kampus & Quick Language Selector (Kiri Atas) */}
+      <div className="absolute left-8 top-7 z-30 pointer-events-auto flex items-center gap-3">
         <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
+
+        {/* Quick Language Switcher Button with Confirmation & Safe Refresh */}
+        <div className="relative group">
+          <div className="absolute inset-0 translate-x-1 translate-y-1 bg-[#D4C3A3] rounded-2xl -z-10 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform" />
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playSfx('click');
+              const currentIndex = LOCALE_OPTIONS.findIndex((opt) => opt.id === locale);
+              const nextOpt = LOCALE_OPTIONS[(currentIndex + 1) % LOCALE_OPTIONS.length];
+              setPendingLocale(nextOpt.id);
+            }}
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#8C6D53] text-[#3D2614] shadow-xs cursor-pointer transition-colors"
+            title="Ganti Bahasa / Switch Language"
+          >
+            <span className="text-lg">
+              {LOCALE_OPTIONS.find((opt) => opt.id === locale)?.flag ?? '🌐'}
+            </span>
+            <span className="text-xs font-black uppercase tracking-wider">
+              {LOCALE_OPTIONS.find((opt) => opt.id === locale)?.nativeLabel ?? 'Bahasa'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -598,31 +621,37 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <div className="flex flex-col justify-center">
                     <div className="flex items-center gap-2 mb-0.5">
                       <span className="px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider bg-[#B45309] text-[#FAF6EE] border border-[#D4AF37]/50">
-                        {hasActiveRun ? 'SEMESTER AKTIF' : 'REGISTRASI KRS'}
+                        {hasActiveRun ? t('mainMenu.activeBadge', undefined, locale) : t('mainMenu.regBadge', undefined, locale)}
                       </span>
                     </div>
                     <h3 className="font-black text-2xl lg:text-3xl text-[#FAF6EE] tracking-wide leading-tight group-hover:text-white transition-colors">
-                      {hasActiveRun ? 'LANJUTKAN SEMESTER' : 'MULAI SEMESTER BARU'}
+                      {hasActiveRun ? t('mainMenu.resumeRun', undefined, locale).toUpperCase() : t('mainMenu.newRun', undefined, locale).toUpperCase()}
                     </h3>
                     <p className="text-sm text-[#D4C3A3] font-bold mt-1">
                       {hasActiveRun
-                        ? `Semester Hari Ke-${currentRun.cycle} · Babak ${
-                            currentRun.characterId === 'CHR-09' && (currentRun.isTheCourt || currentRun.courtCards)
-                              ? (currentRun.courtVariant?.replace(/_/g, ' ').toUpperCase() ?? 'THE COURT')
-                              : currentRun.characterId === 'CHR-08' && currentRun.isCodeBlue
-                              ? 'CODE BLUE'
-                              : currentRun.characterId === 'CHR-11' && currentRun.isStudioCharrette
-                              ? 'STUDIO CHARRETTE'
-                              : currentRun.phase.toUpperCase()
-                          }`
-                        : 'Pilih Mahasiswa & Tempur di Meja Belajar'}
+                        ? t(
+                            'mainMenu.descActive',
+                            {
+                              cycle: currentRun.cycle,
+                              phase:
+                                currentRun.characterId === 'CHR-09' && (currentRun.isTheCourt || currentRun.courtCards)
+                                  ? (currentRun.courtVariant?.replace(/_/g, ' ').toUpperCase() ?? 'THE COURT')
+                                  : currentRun.characterId === 'CHR-08' && currentRun.isCodeBlue
+                                  ? 'CODE BLUE'
+                                  : currentRun.characterId === 'CHR-11' && currentRun.isStudioCharrette
+                                  ? 'STUDIO CHARRETTE'
+                                  : tPhase(currentRun.phase, locale).toUpperCase(),
+                            },
+                            locale
+                          )
+                        : t('mainMenu.descNew', undefined, locale)}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-base uppercase tracking-wider shadow-sm transition-transform group-hover:scale-105 shrink-0 border border-[#D4AF37]/40">
                   <Play size={18} fill="currentColor" />
-                  <span>{hasActiveRun ? 'Lanjutkan' : 'Mulai Sekarang'}</span>
+                  <span>{hasActiveRun ? t('mainMenu.continueBtn', undefined, locale) : t('mainMenu.startNow', undefined, locale)}</span>
                 </div>
               </div>
             </button>
@@ -638,7 +667,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 }}
                 className="text-xs font-bold text-[#D4C3A3] hover:text-rose-400 transition-colors underline cursor-pointer select-none py-0.5"
               >
-                Mulai Semester Baru (Reset)
+                {t('mainMenu.resetRun', undefined, locale)}
               </button>
             </div>
           )}
@@ -646,11 +675,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           {/* BARIS 2: Histori Permainan & Galeri Permainan (Tab Indeks Binder Bertumpuk) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <MenuActionButton
-              tabLabel="KHS & ARSIP"
+              tabLabel={t('mainMenu.historyTab', undefined, locale)}
               tabColor="#2563EB"
               baseRotation={-0.8}
-              title="HISTORI PERMAINAN"
-              subtitle="Riwayat & Transkrip KHS"
+              title={t('mainMenu.historyTitle', undefined, locale)}
+              subtitle={t('mainMenu.historySub', undefined, locale)}
               icon={<BookMarked size={24} className="text-[#1D4ED8]" />}
               iconContainerStyle="bg-[#DBEAFE] border-[#BFDBFE]"
               cardBg="bg-[#FAF6EE]"
@@ -660,11 +689,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
 
             <MenuActionButton
-              tabLabel="PUSTAKA TEKNIK"
+              tabLabel={t('mainMenu.galleryTab', undefined, locale)}
               tabColor="#B45309"
               baseRotation={0.6}
-              title="GALERI PERMAINAN"
-              subtitle="Teknik, Istirahat, dan Dilema"
+              title={t('mainMenu.galleryTitle', undefined, locale)}
+              subtitle={t('mainMenu.gallerySub', undefined, locale)}
               icon={<Layers size={24} className="text-[#8B5235]" />}
               iconContainerStyle="bg-[#FEF3C7] border-[#FDE68A]"
               cardBg="bg-[#F5EFE6]"
@@ -680,11 +709,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           {/* BARIS 3: Tutorial & Pengaturan (Tab Indeks Binder Bertumpuk) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <MenuActionButton
-              tabLabel="PEDOMAN KAMPUS"
+              tabLabel={t('mainMenu.tutorialTab', undefined, locale)}
               tabColor="#2D6A4F"
               baseRotation={-0.5}
-              title="TUTORIAL"
-              subtitle="Pedoman & Simulasi Praktik"
+              title={t('mainMenu.tutorialTitle', undefined, locale)}
+              subtitle={t('mainMenu.tutorialSub', undefined, locale)}
               icon={<HelpCircle size={24} className="text-[#2D6A4F]" />}
               iconContainerStyle="bg-[#E8F5E9] border-[#C8E6C9]"
               cardBg="bg-[#FAF6EE]"
@@ -693,11 +722,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             />
 
             <MenuActionButton
-              tabLabel="AUDIO & RADIO FM"
+              tabLabel={t('mainMenu.settingsTab', undefined, locale)}
               tabColor="#7C3AED"
               baseRotation={0.7}
-              title="PENGATURAN"
-              subtitle="Audio & Suasana Belajar"
+              title={t('mainMenu.settingsTitle', undefined, locale)}
+              subtitle={t('mainMenu.settingsSub', undefined, locale)}
               icon={<Settings size={24} className="text-[#6B21A8]" />}
               iconContainerStyle="bg-[#F3E8FF] border-[#E9D5FF]"
               cardBg="bg-[#FAF6EE]"
@@ -713,7 +742,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               <div className="relative flex items-center gap-3.5 px-8 py-2.5 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xs select-none">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" />
                 <span className="text-sm font-black tracking-widest text-[#3D2614] uppercase">
-                  64 Babak, 16 Hari, 1 Semester!
+                  {t('mainMenu.ctaBadge', undefined, locale)}
                 </span>
                 <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" />
               </div>
@@ -743,7 +772,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           title="Buka Ensiklopedia 10 Ending Mahasiswa"
         >
           <Trophy size={16} className="text-[#B45309]" />
-          <span>Ending Terbuka:</span>
+          <span>{t('mainMenu.galleryUnlocked', undefined, locale)}</span>
           <span className="text-xs font-black text-[#3D2614] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
             {archive?.unlockedEndings?.length ?? 0} / 10
           </span>
@@ -780,9 +809,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       {showResetConfirm && (
         <ModalBackdrop zIndex="z-[120]" onClose={() => setShowResetConfirm(false)}>
           <div className="w-[480px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
-            <h4 className="text-xl font-black text-[#3D2614] mb-2">Mulai Semester Baru?</h4>
+            <h4 className="text-xl font-black text-[#3D2614] mb-2">{t('mainMenu.resetConfirmTitle', undefined, locale)}</h4>
             <p className="text-xs text-[#5C3D24] mb-6">
-              Sesi permainan aktif saat ini akan dihapus dan tidak dapat dipulihkan. Apakah kamu yakin ingin mengulang dari awal?
+              {t('mainMenu.resetConfirmDesc', undefined, locale)}
             </p>
             <div className="flex items-center justify-center gap-3">
               <button
@@ -793,7 +822,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 }}
                 className="px-5 py-2.5 rounded-xl border border-[#D4C3A3] bg-[#EADBCE] text-[#5C3D28] text-xs font-bold hover:bg-[#D4C3A3] cursor-pointer"
               >
-                Batal
+                {t('mainMenu.resetConfirmCancel', undefined, locale)}
               </button>
               <button
                 type="button"
@@ -804,11 +833,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   onStartNewRun();
                 }}
                 className="px-5 py-2.5 rounded-xl bg-[#991B1B] text-white text-xs font-black hover:bg-rose-800 cursor-pointer flat-sheen"
-              >Ya, Reset & Mulai Baru</button>
+              >{t('mainMenu.resetConfirmOk', undefined, locale)}</button>
             </div>
           </div>
         </ModalBackdrop>
       )}
+
+      {/* Confirmation Modal to switch language & reload without bugs */}
+      <LanguageConfirmModal
+        isOpen={Boolean(pendingLocale)}
+        targetLocale={pendingLocale}
+        onClose={() => setPendingLocale(null)}
+      />
     </div>
   );
 };

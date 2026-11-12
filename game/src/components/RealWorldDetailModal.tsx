@@ -6,6 +6,8 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { getCardAsset } from '../data/assetMap';
 import { getFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTechnique } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import type { RealWorldTechnique, TechniqueData } from '../data/types';
 
@@ -28,6 +30,8 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
   currentIndex,
   totalCount,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -49,7 +53,8 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
 
   const cardImg = getCardAsset(technique.id);
   const fallacyCard = getFallacyCard(technique.id);
-  const fullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard;
+  const rawFullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard;
+  const fullCard = rawFullCard ? localizeTechnique(rawFullCard, locale) : null;
 
   return (
     <ModalBackdrop zIndex="z-[140]" onClose={onClose}>
@@ -69,11 +74,11 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
-                    {fallacyCard ? 'Kesesatan Logika (Pasif di Tangan)' : technique.category}
+                    {fallacyCard ? t('realWorldModal.fallacyTag', undefined, locale) : technique.category}
                   </span>
                 </div>
                 <h2 className="text-3xl font-black text-[var(--color-coffee-roast)] mt-1">
-                  {technique.name}
+                  {fullCard ? fullCard.name : technique.name}
                 </h2>
               </div>
             </div>
@@ -85,10 +90,10 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                   type="button"
                   onClick={onPrev}
                   className="px-3 py-1.5 rounded-lg hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-roast)] transition-colors cursor-pointer flex items-center gap-1.5 text-sm font-black"
-                  title="Kartu Sebelumnya (Panah Kiri)"
+                  title="Prev"
                 >
                   <ChevronLeft size={18} />
-                  <span>Prev</span>
+                  <span>{t('realWorldModal.prev', undefined, locale)}</span>
                 </button>
                 <span className="px-2.5 text-sm font-black text-[var(--color-coffee-roast)] tracking-wider tabular-nums">
                   {currentIndex + 1} / {totalCount}
@@ -97,9 +102,9 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                   type="button"
                   onClick={onNext}
                   className="px-3 py-1.5 rounded-lg hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-roast)] transition-colors cursor-pointer flex items-center gap-1.5 text-sm font-black"
-                  title="Kartu Berikutnya (Panah Kanan)"
+                  title="Next"
                 >
-                  <span>Next</span>
+                  <span>{t('realWorldModal.next', undefined, locale)}</span>
                   <ChevronRight size={18} />
                 </button>
               </div>
@@ -108,7 +113,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                 type="button"
                 onClick={onClose}
                 className="p-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-peanut-tan)]/30 text-[var(--color-coffee-umber)] border border-[var(--color-coffee-umber)]/20 transition-colors cursor-pointer"
-                title="Tutup (Esc)"
+                title={t('common.close', undefined, locale)}
               >
                 <X size={22} />
               </button>
@@ -140,17 +145,17 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
               <div className="bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 rounded-2xl p-4 space-y-2.5">
                 <div className="flex items-center gap-2 text-sm font-black uppercase text-[var(--color-burden)] tracking-wider">
                   <User size={16} />
-                  <span>Pencetus & Referensi</span>
+                  <span>{t('realWorldModal.creatorHeading', undefined, locale)}</span>
                 </div>
 
                 <div>
-                  <span className="text-sm text-[var(--color-coffee-umber)] block font-semibold">Tokoh / Penemu</span>
+                  <span className="text-sm text-[var(--color-coffee-umber)] block font-semibold">{t('realWorldModal.author', undefined, locale)}</span>
                   <span className="text-lg font-black text-[var(--color-coffee-roast)] leading-snug block mt-0.5">{technique.creator}</span>
                   <span className="text-sm text-[var(--color-coffee-umber)] block font-bold mt-0.5">({technique.originYear})</span>
                 </div>
 
                 <div className="border-t border-[var(--color-coffee-umber)]/15 pt-2.5">
-                  <span className="text-sm text-[var(--color-coffee-umber)] block font-semibold">Karya / Publikasi</span>
+                  <span className="text-sm text-[var(--color-coffee-umber)] block font-semibold">{t('realWorldModal.work', undefined, locale)}</span>
                   <span className="text-sm font-bold text-[var(--color-coffee-roast)] italic leading-relaxed block mt-0.5">
                     {technique.sourceBookOrPaper}
                   </span>
@@ -165,7 +170,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                 <div className="flex items-center gap-2 text-[var(--color-burden)]">
                   <BookOpen size={18} />
                   <h3 className="text-sm font-black uppercase tracking-wider">
-                    Definisi Asli di Dunia Nyata
+                    {t('realWorldModal.secDefinition', undefined, locale)}
                   </h3>
                 </div>
                 <p className="text-base text-[var(--color-coffee-roast)] font-medium leading-relaxed">
@@ -178,7 +183,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                 <div className="flex items-center gap-2 text-[var(--color-understanding)]">
                   <Brain size={18} />
                   <h3 className="text-sm font-black uppercase tracking-wider">
-                    Mekanisme Sains & Psikologi Kognitif
+                    {t('realWorldModal.secCognitive', undefined, locale)}
                   </h3>
                 </div>
                 <p className="text-base text-[var(--color-coffee-roast)] font-medium leading-relaxed">
@@ -191,7 +196,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                 <div className="flex items-center gap-2 text-[var(--color-coffee-roast)]">
                   <GraduationCap size={18} />
                   <h3 className="text-sm font-black uppercase tracking-wider">
-                    Penerapan Praktis Mahasiswa
+                    {t('realWorldModal.secPractical', undefined, locale)}
                   </h3>
                 </div>
                 <p className="text-base text-[var(--color-coffee-roast)] font-semibold leading-relaxed bg-[var(--color-paper-light)] p-3.5 rounded-xl border border-[var(--color-coffee-umber)]/15">
@@ -204,7 +209,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
                 <div className="flex items-center gap-2 text-[var(--color-coffee-roast)]">
                   <Gamepad2 size={18} />
                   <h3 className="text-sm font-black uppercase tracking-wider">
-                    Adaptasi Mekanik di Jadwal-In!
+                    {t('realWorldModal.secGameContext', undefined, locale)}
                   </h3>
                 </div>
                 <p className="text-base text-[var(--color-coffee-roast)] font-semibold leading-relaxed">

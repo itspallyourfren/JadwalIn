@@ -1,0 +1,2855 @@
+{
+  "techniques": {
+    "TEK_01": {
+      "name": "Pomodoro Grind",
+      "description": "Lock in for 25 mins straight zero distractions, then take a quick 5-min breather to reset your brain.",
+      "specialEffect": "Cooks up a +15% Comprehension boost on your current task's subject (min +1 pt)."
+    },
+    "TEK_02": {
+      "name": "Chop It Up (Chunking)",
+      "description": "Instead of tweaking over a massive 15-page essay, you chop it into: find receipts, outline, and draft.",
+      "specialEffect": "Chops 1 monster task into 3 bite-sized pieces so your mental don't collapse (doesn't work on Thesis)."
+    },
+    "TEK_03": {
+      "name": "Dopamine Stash (Bundling)",
+      "description": "Blasting your fire lo-fi beats with an iced caramel latte so the homework grind actually feels vibe-y.",
+      "specialEffect": "Instant +3 Joy & drops -2 Stress. Makes you immune to Joy drain from studying for 2 full phases."
+    },
+    "TEK_04": {
+      "name": "Brain Hook (Zeigarnik)",
+      "description": "Typing out the first sentence on purpose so your brain gets itchy until the whole paper is cooked.",
+      "specialEffect": "Itchy brain trigger: If subject understanding is under 30 pts, boom +20 Comprehension on the spot."
+    },
+    "TEK_05": {
+      "name": "Streak Keeper (Seinfeld)",
+      "description": "Marking fat red X's on your wall calendar every single day you put in work so you don't sell the streak.",
+      "specialEffect": "Streak multiplier: Rewards scaling progress as long as you don't drop the bag: 8 + (n × 2) pts."
+    },
+    "TEK_06": {
+      "name": "Ship It! (85% Rule)",
+      "description": "Stop tweaking over tiny fonts and formatting. Draft is 85% clean? Ship it without looking back.",
+      "specialEffect": "Anti-perfection clutch: If task is at 85%+, straight up marks it 100% complete no cap (no Thesis)."
+    },
+    "TEK_07": {
+      "name": "Lockdown Pact",
+      "description": "Tossing your phone into the closet and unplugging the Wi-Fi router so you literally can't doomscroll.",
+      "specialEffect": "No-mercy night grind: All task progress gained tonight hits with a 2.5x multiplier."
+    },
+    "TEK_08": {
+      "name": "Just 10 Mins Fr",
+      "description": "Baiting yourself that you're only gonna study for 10 minutes, but ending up locked in for the whole night.",
+      "specialEffect": "Low-effort bait (Joy > 3): 50% coinflip to drop either +30 Task Progress OR +25 Comprehension."
+    },
+    "TEK_09": {
+      "name": "Bite the Bullet (Frog)",
+      "description": "Tackling the most cursed assignment right after waking up so the rest of your day is an absolute breeze.",
+      "specialEffect": "Morning boss clear: Fresh task (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6. Endgame: +2."
+    },
+    "TEK_10": {
+      "name": "Cheat Code (80/20)",
+      "description": "Finding the 20% high-yield exam leaks from last semester instead of reading a 400-page brick cover to cover.",
+      "specialEffect": "High-yield focus: If course understanding is under 80 pts, snags +50% of current points (max +25)."
+    },
+    "TEK_11": {
+      "name": "1-3-5 Hitlist",
+      "description": "Writing today's hits on a neon sticky: 1 raid boss task, 3 mid jobs, and 5 quick chores before stepping out.",
+      "specialEffect": "Daily blueprint: Lines up your tasks cleanly and buffs overall study efficiency by +10%."
+    },
+    "TEK_12": {
+      "name": "Calendar Fortress",
+      "description": "Highlighting solid study blocks in your calendar and leaving the group chat on read during grind hours.",
+      "specialEffect": "Unbreakable focus: Chaining study cards in rhythm grants +2 bonus Progress per card."
+    },
+    "TEK_13": {
+      "name": "WOOP Reality Check",
+      "description": "Visualizing that graduation stage, calling out your lazy tendencies, and drafting your escape plan.",
+      "specialEffect": "Reality check: Drops -3 Stress and builds mental armor against cursed campus events."
+    },
+    "TEK_14": {
+      "name": "Disaster Drill (Premortem)",
+      "description": "Imagining your advisor roasting your thesis draft to shreds, then fixing every hole before they see it.",
+      "specialEffect": "Defense drill: Shields your next paper submission from harsh grade deductions."
+    },
+    "TEK_15": {
+      "name": "ELI5 (Feynman)",
+      "description": "Explaining confusing campus theories out loud like you're breaking it down to a 5-year-old on TikTok.",
+      "specialEffect": "Core mastery flip: Turns 50% of active task progress directly into permanent course comprehension."
+    },
+    "TEK_16": {
+      "name": "Flashcard Speedrun",
+      "description": "Slamming notes shut and drilling rapid-fire flashcards with zero peeking at the answers.",
+      "specialEffect": "Memory drill: Drills subject retention for +15 Comprehension (+5 bonus if Energy > 5)."
+    },
+    "TEK_17": {
+      "name": "Night Owl SQ3R",
+      "description": "Chilling in the dorm skimming headlines, asking questions, and reciting textbook pages cover to cover.",
+      "specialEffect": "Deep dive: Massive +20 Comprehension on active course for -4 Energy."
+    },
+    "TEK_18": {
+      "name": "Memory Dump (Blurting)",
+      "description": "Skimming slides for 10 mins, slamming the laptop shut, and violently dumping every fact onto paper.",
+      "specialEffect": "Brain dump: Adds +12 Comprehension and uncovers hidden exam topics."
+    },
+    "TEK_19": {
+      "name": "Topic Shuffle",
+      "description": "Switching from dry stats calculations over to media theory so your brain cells don't fry.",
+      "specialEffect": "Brain refresh: Playing across two different classes buffs both by +8 Progress."
+    },
+    "TEK_20": {
+      "name": "Box Sorting (Leitner)",
+      "description": "Sorting flashcards into numbered buckets so the easy stuff only gets checked once in a blue moon.",
+      "specialEffect": "Card mastery: Permanently knocks -1 off future study energy costs for this subject."
+    },
+    "TEK_21": {
+      "name": "Mind Map Chaos",
+      "description": "Doodling chaotic colorful branches across sketch paper to see how the whole syllabus clicks together.",
+      "specialEffect": "Big picture view: Adds +10 Comprehension and drops your Mental Burden by -1 point."
+    },
+    "TEK_22": {
+      "name": "Doodle Notes (Dual Coding)",
+      "description": "Pairing dry professor quotes with funny margin sketches and workflow memes so it sticks in your head.",
+      "specialEffect": "Visual receipts: Grants +8 Comprehension and +6 Progress to creative/lab courses."
+    },
+    "TEK_23": {
+      "name": "Side Hustle Bag",
+      "description": "Dodging homework dread for a sec to finish client commissions and stack that freelance cash bag.",
+      "specialEffect": "Fabian Exclusive: Turns spare Energy into +4 Joy and financial peace, erasing broke student stress."
+    },
+    "TEK_24": {
+      "name": "Desperation Cram (SKS)",
+      "description": "Chugging an iced energy drink and blasting Phonk beats to cook an entire term paper before sunrise.",
+      "specialEffect": "Desperation mode: Drops a colossal +25 Progress on target, but gives you +4 Stress and hangover next day."
+    },
+    "TEK_25": {
+      "name": "Eisenhower Grid",
+      "description": "Chopping paper into: Do Now, Schedule, Pass Off, and Throw Away so you don't waste time on mid tasks.",
+      "specialEffect": "Triage hit: Clears your head, gifting +10 Progress to top priority and dumping stress."
+    },
+    "TEK_26": {
+      "name": "Procrastiground",
+      "description": "Dodging your main thesis report to hyperfocus on making your presentation slides look aesthetic.",
+      "specialEffect": "Productive dodge: Drops +14 Progress onto secondary tasks while dodging main project burnout."
+    },
+    "TEK_27": {
+      "name": "Action Sprint",
+      "description": "Scrapping the yap and turning vague plans into quick 1-2-3 moves to knock out fast.",
+      "specialEffect": "Quick moves: Dishes out +12 Progress fast with no deep reading required."
+    },
+    "TEK_28": {
+      "name": "Ivy Lee 6-Pack",
+      "description": "Jotting down tomorrow's 6 main objectives right before knocking out on your mattress.",
+      "specialEffect": "Tomorrow's setup: First card played in tomorrow's Morning phase costs 0 Energy and gives +5 Progress."
+    },
+    "TEK_29": {
+      "name": "Flow State Zone",
+      "description": "Headphones clamped on, zero noise, zoned in so hard you forget what time zone you're in.",
+      "specialEffect": "In the zone: Adds +18 Progress and +8 Comprehension, totally immune to stress this phase."
+    },
+    "TEK_30": {
+      "name": "Kanban Board",
+      "description": "Dragging sticky notes from 'Doing' straight into 'Done' with the cleanest dopamine rush ever.",
+      "specialEffect": "Board momentum: Finishing an active task this phase immediately draws +1 extra card."
+    },
+    "TEK_31": {
+      "name": "5-Sec Countdown",
+      "description": "Muttering '5, 4, 3, 2, 1—leggo' and firing up Word before your brain even realizes you're working.",
+      "specialEffect": "Quick ignite: Immediately starts a untouched task with +10 Progress at 0 Energy."
+    },
+    "TEK_32": {
+      "name": "Rubber Duck Therapy",
+      "description": "Setting an anime figure on your desk and yapping the entire lecture problem until you figure out where you sold.",
+      "specialEffect": "Yapping session: Fixes logic bugs, flipping -2 Stress into +12 Comprehension."
+    },
+    "TEK_33": {
+      "name": "Prime Time Clock",
+      "description": "Riding your natural body clock: heavy brain work at dawn, grinding at noon, chilling after sunset.",
+      "specialEffect": "Circadian buff: Doubles card numbers if played during your character's peak hours."
+    },
+    "TEK_34": {
+      "name": "Clutch Clock (Parkinson)",
+      "description": "Fingers flying across keyboard as the submission deadline clock ticks down to the final minute.",
+      "specialEffect": "Deadline panic: If deadline is <= 2 days, gives +20 Progress at the cost of +3 Stress."
+    },
+    "TEK_35": {
+      "name": "Habit Stack",
+      "description": "Latching study sessions onto things you always do, like reading 5 slides while waiting for instant noodles.",
+      "specialEffect": "Passive compounding: Steady routine that feeds +5 passive Progress every Morning phase."
+    },
+    "TEK_36": {
+      "name": "Adapt & Overcome",
+      "description": "Keep it 100. Turning raw frustration and panic into cold, calculated academic energy.",
+      "specialEffect": "Bhumi Exclusive: Channels chaos, flipping excess Stress above 5 straight into Energy reserves."
+    },
+    "TEK_37": {
+      "name": "Emergency Revive",
+      "description": "We ain't going out like this. Emergency medical reset to pull yourself back from the brink of total burnout.",
+      "specialEffect": "Mahika Exclusive: Clutch reset that recovers +6 Energy and wipes out Burnout streak."
+    },
+    "TEK_38": {
+      "name": "The Devil Himself",
+      "description": "The Star, the Sun, the Moon, it's me running this campus. High-stakes bet that flips the whole board.",
+      "specialEffect": "Rendra Exclusive: Wild gamble with insane rewards or absolute chaos depending on charisma."
+    },
+    "TEK_39": {
+      "name": "Sleep Consolidation",
+      "description": "Crashing hard in the dorm after grinding heavy books so everything locks permanently into long-term memory.",
+      "specialEffect": "Overnight payout: Hands over +15 Comprehension that unlocks first thing tomorrow morning."
+    },
+    "TEK_40": {
+      "name": "Power Nap Hack",
+      "description": "Eye mask slapped on, 20-min alarm on the library beanbag to reboot your fried synapses.",
+      "specialEffect": "System reboot: Restores +3 Energy and wipes -2 Stress mid-grind."
+    },
+    "TEK_41": {
+      "name": "Quick Stretch (Snack)",
+      "description": "Doing jump ropes and quick stretches next to your desk to get the blood pumping back into your brain.",
+      "specialEffect": "Quick reset: Refuels your motor with +2 Energy and +2 Joy immediately."
+    },
+    "TEK_42": {
+      "name": "Touch Grass Break",
+      "description": "Throwing open the dorm window, sipping warm tea, and touching grass with your eyes on campus trees.",
+      "specialEffect": "Vibe check: Drops -3 Stress and gives +2 Joy without wasting study hours."
+    },
+    "TEK_43": {
+      "name": "Teach the Homies",
+      "description": "Breaking down confusing lecture slides on a whiteboard until the homies finally get the big picture.",
+      "specialEffect": "Squad buff: Gains +14 Comprehension and +3 Joy while helping the squad."
+    },
+    "TEK_44": {
+      "name": "Study Squad",
+      "description": "Hanging at the coffee shop with the study group, trading notes and iced boba teas.",
+      "specialEffect": "Team synergy: Pumps all active group task progress by +12 points."
+    },
+    "TEK_45": {
+      "name": "Office Hours Pull-Up",
+      "description": "Pulling up to the professor's office during consulting hours to get the real answers on confusing topics.",
+      "specialEffect": "Professor cheat-sheet: Clears all confusion, granting guaranteed +18 Comprehension."
+    },
+    "TEK_46": {
+      "name": "Receipts Log (Error Log)",
+      "description": "Highlighting every practice question you missed in bright red ink to see where you sold.",
+      "specialEffect": "Mistake proofing: Immune to repeating past errors; buffs exam success odds by +15%."
+    },
+    "TEK_47": {
+      "name": "Mock Exam Run",
+      "description": "All tabs closed, mock exam timer running with zero peeking at the cheat sheet.",
+      "specialEffect": "Test gauntlet: High-risk simulation with pick-your-difficulty rewards up to +25 Progress & Comprehension."
+    },
+    "TEK_48": {
+      "name": "Self-Check Vibe",
+      "description": "Pausing before studying to keep it real with yourself about how well you actually know this material.",
+      "specialEffect": "Reality check: Predict your mastery; guessing right pays out massive Joy and +15 Comprehension."
+    },
+    "TEK_49": {
+      "name": "If-Then Protocol",
+      "description": "Slapping a pledge on your monitor: 'If phone buzzes, I ignore it and write 2 more lines.'",
+      "specialEffect": "Pre-committed move: Automatically drops pledged study bonus when your trigger condition hits."
+    },
+    "TEK_50": {
+      "name": "Focus Fortress",
+      "description": "Wiping your desk clean and locking your smartphone inside a drawer so zero notifications can bait you.",
+      "specialEffect": "Anti-distraction shield: Halves all negative event chances for 4 phases."
+    },
+    "TEK_51": {
+      "name": "Cornell Blueprint",
+      "description": "Splitting your notebook page into cues, notes, and a snappy summary box at the bottom.",
+      "specialEffect": "Organized notes: Gains +12 Comprehension and permanently speeds up review speed for this class."
+    },
+    "TEK_52": {
+      "name": "Freewrite Mash",
+      "description": "Mashing keys on a blank doc without stopping, zero care for grammar until the ideas start pouring.",
+      "specialEffect": "Block buster: Smashes writer's block, dropping +15 Progress onto essay assignments."
+    },
+    "TEK_53": {
+      "name": "Be Easy on Yourself",
+      "description": "Brewing warm tea and reminding yourself that fumbling a problem set is just part of the student journey.",
+      "specialEffect": "Mental reset: Cleanses negative mental debuffs, restoring +3 Joy and dropping -4 Stress."
+    },
+    "TEK_54": {
+      "name": "Spaced Echoes",
+      "description": "Cycling revision cards into spaced repetition intervals so facts stay locked in your brain until finals.",
+      "specialEffect": "Long game: Compounds study gains over time, dropping +4 Comprehension every future chapter."
+    },
+    "TEK_55": {
+      "name": "Hard Mode Drill",
+      "description": "Purposely picking the hardest practice problems to forge iron-clad conceptual mastery.",
+      "specialEffect": "Heavy friction: High resistance asking for +2 Energy but rewarding +20 deep Comprehension."
+    },
+    "TEK_56": {
+      "name": "Incubation Stroll",
+      "description": "Taking a chill twilight walk around campus lake while your subconscious mind untangles your paper thesis.",
+      "specialEffect": "Subconscious eureka: Unlocks creative blockages, granting sudden +15 breakthrough Progress."
+    },
+    "TEK_57": {
+      "name": "The 'Why?' Inquest",
+      "description": "Writing aggressive 'Why?' notes in your margins and chasing explanations all the way down to base facts.",
+      "specialEffect": "Deep drill: Digs into core principles, granting +16 Comprehension and uncovering hidden course synergies."
+    },
+    "TEK_58": {
+      "name": "Deliberate Grind",
+      "description": "Polishing your thesis arguments and research methodology with surgical focus at the limit of your skills.",
+      "specialEffect": "Endgame practice: Ultimate capstone practice granting +22 Progress and +18 Comprehension on final projects."
+    },
+    "FAL_01": {
+      "name": "Ad Hominem (Hating the Prof)",
+      "description": "The professor is a total hater anyway, so why would I waste my energy grinding their homework!",
+      "specialEffect": "Unplayable. In hand: Study cards add an extra +2 Stress penalty each time."
+    },
+    "FAL_02": {
+      "name": "Straw Man (Fake Villain)",
+      "description": "This paper is just a conspiracy to ruin our sleep schedule, might as well half-ass the entire thing!",
+      "specialEffect": "Unplayable. In hand: Zero Comprehension points gained from cards this phase."
+    },
+    "FAL_03": {
+      "name": "Survivorship Bias (Lucky Ones)",
+      "description": "Tech CEOs dropped out and bro pulled an all-nighter and survived, I'm chilling for real!",
+      "specialEffect": "Unplayable. In hand: Cuts all task Progress gains in half (-50%)."
+    },
+    "FAL_04": {
+      "name": "Appeal to Authority (Kating Lore)",
+      "description": "Upperclassmen swore this topic isn't on the final, just copy-paste the template and pray!",
+      "specialEffect": "Unplayable. In hand: Energy cost for every other card in your hand shoots up by +2."
+    },
+    "FAL_05": {
+      "name": "False Dilemma (All or Nothing)",
+      "description": "Either I ace this test with 100% perfection right now, or I'm dropping out and life is over!",
+      "specialEffect": "Unplayable. In hand: Playing any study card tanks your Joy by -2 instantly."
+    }
+  },
+  "courses": {
+    "Komunikasi Massa": "Mass Communication",
+    "Metodologi Penelitian": "Research Grind",
+    "Statistika Terapan": "Applied Stats",
+    "Psikologi Belajar": "Learning Psych",
+    "Etika Akademik": "Ethics & Lore",
+    "Teori Media": "Media Theories",
+    "Desain Informasi": "Info Design",
+    "Manajemen Waktu": "Time Hustle",
+    "Sosiologi Kampus": "Campus Life",
+    "Filsafat Ilmu": "Deep Philosophy",
+    "Tugas Akhir": "Final Boss (Thesis)",
+    "Manajemen PR & Krisis": "PR & Crisis Management",
+    "Riset Komunikasi": "Communication Research Methods",
+    "Teknik Presentasi & Negosiasi": "Presentation & Negotiation Skills",
+    "Etika & Hukum Pers": "Press Ethics & Media Law",
+    "Komunikasi Antarbudaya": "Intercultural Communication",
+    "Teori Kritik Sastra": "Literary Criticism Theory",
+    "Filologi Nusantara": "Archipelago Philology",
+    "Sosiolinguistik": "Sociolinguistics",
+    "Penulisan Prosa Kreatif": "Creative Prose Writing",
+    "Sejarah Kebudayaan Indonesia": "Indonesian Cultural History",
+    "Semantik & Pragmatik": "Semantics & Pragmatics",
+    "Desain Identitas Visual": "Visual Identity Design",
+    "Tipografi Aplikatif": "Applied Typography",
+    "Ilustrasi Digital": "Digital Illustration",
+    "Fotografi Komersial": "Commercial Photography",
+    "UI/UX Dasar": "Foundations of UI/UX",
+    "Sejarah Seni Rupa Modern": "Modern Art History",
+    "Analisis Laporan Keuangan": "Financial Statement Analysis",
+    "Manajemen Pemasaran Lanjutan": "Advanced Marketing Management",
+    "Studi Kelayakan Bisnis": "Business Feasibility Study",
+    "Pasar Modal & Investasi": "Capital Markets & Investment",
+    "Perpajakan Perusahaan": "Corporate Taxation",
+    "Ekonomi Manajerial": "Managerial Economics",
+    "Kepemimpinan & Negosiasi Bisnis": "Business Leadership & Negotiation",
+    "Perencanaan Pembelajaran (RPP)": "Lesson Planning & Curriculum",
+    "Pengajaran Mikro (Microteaching)": "Microteaching Practicum",
+    "Evaluasi Pembelajaran Bahasa": "Language Learning Assessment",
+    "Psikologi Perkembangan Peserta Didik": "Developmental Educational Psychology",
+    "Pengembangan Bahan Ajar Digital": "Digital Instructional Materials",
+    "Sosiologi Pendidikan": "Sociology of Education",
+    "Algoritma & Struktur Data Lanjutan": "Advanced Algorithms & Data Structures",
+    "Pemrograman Berorientasi Objek": "Object-Oriented Programming (OOP)",
+    "Metode Numerik & Optimasi": "Numerical Methods & Optimization",
+    "Sistem Basis Data Terdistribusi": "Distributed Database Systems",
+    "Kecerdasan Komputasional Dasar": "Computational Intelligence Foundations",
+    "Statistika Probabilitas Lanjut": "Advanced Probability & Statistics",
+    "Psikologi Klinis & Konseling Dasar": "Clinical Psychology & Basic Counseling",
+    "Psikometri & Alat Ukur": "Psychometrics & Measurement Tools",
+    "Psikologi Kognitif & Neurosains": "Cognitive Psychology & Neuroscience",
+    "Modifikasi Perilaku & CBT": "Behavior Modification & CBT",
+    "Psikologi Sosial Eksperimen": "Experimental Social Psychology",
+    "Kode Etik Psikologi": "Psychological Ethics Code",
+    "Anatomi & Fisiologi Lanjut": "Advanced Anatomy & Physiology",
+    "Patologi Klinik & Parasitologi": "Clinical Pathology & Parasitology",
+    "Farmakologi Medis & Terapi Obat": "Medical Pharmacology & Drug Therapy",
+    "Keterampilan Klinis & Bedah Minor": "Clinical Skills & Minor Surgery",
+    "Bioetika Humaniora Kedokteran": "Medical Bioethics & Humanities",
+    "Kesehatan Masyarakat & Epidemiologi": "Public Health & Epidemiology",
+    "Hukum Acara Pidana & Perdata": "Criminal & Civil Procedural Law",
+    "Hukum Perikatan & Kontrak Bisnis": "Law of Obligations & Business Contracts",
+    "Hukum Tata Negara & Konstitusi": "Constitutional & State Administrative Law",
+    "Praktik Peradilan Semu (Moot Court)": "Moot Court Practicum",
+    "Filsafat Hukum & Logika Yuridis": "Philosophy of Law & Juridical Logic",
+    "Hukum Kekayaan Intelektual": "Intellectual Property Rights",
+    "Kecerdasan Buatan & Jaringan Saraf Tiruan": "Artificial Intelligence & Neural Networks",
+    "Kinematika & Dinamika Robot Otonom": "Autonomous Robot Kinematics",
+    "Computer Vision & Sensor Fusion": "Computer Vision & Sensor Fusion",
+    "Sistem Tertanam & IoT Cerdas": "Embedded Systems & Smart IoT",
+    "Pemrosesan Bahasa Alami (NLP) Lanjut": "Advanced Natural Language Processing",
+    "Etika Komputasi & Keamanan AI": "Computing Ethics & AI Safety",
+    "Studio Perancangan Arsitektur Lanjut": "Advanced Architectural Design Studio",
+    "Struktur & Konstruksi Bangunan Bentang Lebar": "Wide-Span Structures & Construction",
+    "Sains Bangunan & Arsitektur Hijau Tropis": "Building Science & Tropical Green Architecture",
+    "Teknologi Bahan & Detail Arsitektur": "Material Technology & Architectural Detailing",
+    "Teori & Kritik Arsitektur Kontemporer": "Contemporary Architectural Theory",
+    "Kode Etik Arsitek & Manajemen Properti": "Architectural Professional Ethics",
+    "Kimia Fisika & Termodinamika Larutan": "Physical Chemistry & Solution Thermodynamics",
+    "Kimia Organik Sintesis & Mekanisme Reaksi": "Organic Synthesis & Reaction Mechanisms",
+    "Kimia Analitik Spektroskopi & Kromatografi": "Analytical Chemistry & Spectroscopy",
+    "Biokimia Struktur & Kinetika Enzim": "Structural Biochemistry & Enzyme Kinetics",
+    "Kimia Anorganik & Struktur Kristal": "Inorganic Chemistry & Crystal Structures",
+    "Metodologi Riset Kimia & Keselamatan Lab B3": "Chemical Research Methods & Hazardous Lab Safety"
+  },
+  "rests": {
+    "IST_01": {
+      "name": "Power Nap",
+      "description": "Closing your eyes for 20 mins to reboot your brain cells."
+    },
+    "IST_02": {
+      "name": "Coma Sleep",
+      "description": "Sleeping like a rock to wake up with max stamina and zero brain fog."
+    },
+    "IST_03": {
+      "name": "Alarm Fumble",
+      "description": "Snoozing your phone 8 times and waking up in pure panic."
+    },
+    "IST_04": {
+      "name": "Podcast Chill",
+      "description": "Popping in earbuds to listen to funny commentary and turn your brain off."
+    },
+    "IST_05": {
+      "name": "Doomscroll Trap",
+      "description": "Losing 2 hours on TikTok scrolling brainrot clips instead of studying."
+    },
+    "IST_06": {
+      "name": "Canteen Chill",
+      "description": "Kicking back at the campus cafeteria talking smack with the homies."
+    },
+    "IST_07": {
+      "name": "Late Night Wasted",
+      "description": "Staying out at the 24hr cafe till 2 AM talking about nonsense."
+    },
+    "IST_08": {
+      "name": "Manga & Light Novel",
+      "description": "Getting lost in a fantasy light novel to dodge real-world college drama."
+    },
+    "IST_09": {
+      "name": "Staring at Ceiling",
+      "description": "Lying in bed paralyzed by overthinking about whether you'll even get a job."
+    },
+    "IST_10": {
+      "name": "Anime Marathon",
+      "description": "Telling yourself 'just one episode' and finishing 12 episodes straight."
+    },
+    "IST_11": {
+      "name": "Food Coma Knockout",
+      "description": "Devouring a huge plate of street food and instantly passing out on the sofa."
+    },
+    "IST_12": {
+      "name": "Procrasticleaning",
+      "description": "Scrubbing your desk and reorganizing your shelves to dodge writing a paper."
+    }
+  },
+  "characters": {
+    "CHR-01": {
+      "name": "Raden",
+      "major": "B.A. Public Relations (PR)",
+      "faculty": "FIKOM",
+      "traitName": "Social Butterfly",
+      "positiveTrait": "Taking social breathers (cafeteria hangout or gaming with the boys) drops a fat +2 Joy bonus to keep the vibe right.",
+      "negativeTrait": "Stamina drains fast if you force the midnight grind. All night cards demand +1 extra Energy.",
+      "finalProjectSpawn": "Final boss thesis drops between Day 8 and 9.",
+      "description": "The ultimate big brother homie running student PR. Loved by his lil bro Rangga and close with Divan and Bhumi. Locks in when surrounded by people, but tweaks out alone late at night.",
+      "extendedLore": "Raden is carrying the family hopes on his shoulders. Friendly face on campus, but lowkey an overthinker terrified of dropping the bag in front of his family.",
+      "skillName": "Social Butterfly & Squad Energy",
+      "summary": "Charges up joy with the squad, but gets cooked trying to pull all-nighters.",
+      "coreMechanicDesc": "Hangouts give +2 Joy on top of normal rest. Night cards cost +1 extra Energy.",
+      "advantageDesc": "Easy to keep Joy above 7 to stay in Confident mode for clean A grades.",
+      "challengeDesc": "Night studying is an absolute trap. Don't let assignments stack up till midnight.",
+      "studentAdvice": "Handle your business morning through afternoon, then knock out cold at night."
+    },
+    "CHR-02": {
+      "name": "Nirmala",
+      "major": "B.A. Indonesian Literature",
+      "faculty": "Faculty of Humanities",
+      "traitName": "Melancholic Muse",
+      "positiveTrait": "High Joy boosts creative writing flow and grants +2 Progress to literature coursework.",
+      "negativeTrait": "Prone to morning lethargy (Lesu Pagi) which limits card options to 2 during Morning phase.",
+      "finalProjectSpawn": "Thesis project unlocks after midterm evaluation.",
+      "description": "A contemplative literature student who finds inspiration in quiet poetry and solitude. Shines brightly when mood is elevated, but struggles with early morning classes.",
+      "extendedLore": "Nirmala navigates university life through literary critique and creative prose. She feels emotions intensely, channeling them into exquisite essays when her spirits are high.",
+      "skillName": "Melancholic Muse & Creative Flow",
+      "summary": "Turns emotional depth into literary mastery, but suffers sluggish morning starts.",
+      "coreMechanicDesc": "Receives boosted progress on humanities courses when Joy is high, but starts Morning phases with restricted hand options.",
+      "advantageDesc": "Exceptional writing burst capacity when keeping emotional spirits elevated.",
+      "challengeDesc": "Morning lethargy slows down early-hour productivity.",
+      "studentAdvice": "Schedule heavy analytical writing during afternoons and evenings."
+    },
+    "CHR-03": {
+      "name": "Celyn",
+      "major": "B.Des Visual Communication Design",
+      "faculty": "Faculty of Art & Design",
+      "traitName": "Aesthetic Perfectionist",
+      "positiveTrait": "Visual design assignments gain +3 bonus progress whenever played alongside dual-coding techniques.",
+      "negativeTrait": "Perfectionist hesitation: Cannot clutch-submit tasks using the 85% rule.",
+      "finalProjectSpawn": "Final Design Exhibition portfolio arrives on Day 9.",
+      "description": "A talented VCD student dedicated to visual perfection. Never settles for mediocre drafts, demanding excellence at the cost of chronic deadline tension.",
+      "extendedLore": "Celyn lives and breathes typography, color theory, and digital illustration. Her portfolio is revered across campus, though her perfectionism keeps her awake past 3 AM fixing pixel alignments.",
+      "skillName": "Aesthetic Perfectionism",
+      "summary": "Produces magnificent design outputs, but refuses to compromise on unfinished details.",
+      "coreMechanicDesc": "Massive bonuses to visual design assignments, but completely locked out from 85% clutch-submission mechanics.",
+      "advantageDesc": "Superb portfolio quality with higher baseline course grades.",
+      "challengeDesc": "Must finish every single task to 100% completion.",
+      "studentAdvice": "Start design projects early so perfectionist revisions do not trigger final-hour panic."
+    },
+    "CHR-04": {
+      "name": "Fabian",
+      "major": "B.Sc Financial Management",
+      "faculty": "Faculty of Economics & Business",
+      "traitName": "Calculated Hustler",
+      "positiveTrait": "Possesses the exclusive Side Hustle card, converting spare stamina into reliable Joy and financial calm.",
+      "negativeTrait": "Prone to distraction when market opportunities arise, raising stress if finances dip.",
+      "finalProjectSpawn": "Business Feasibility & Investment Portfolio arrives on Day 8.",
+      "description": "An ambitious business student who balances finance coursework with lucrative side ventures. Treats time as capital and calculations as second nature.",
+      "extendedLore": "Fabian treats university as a launchpad for entrepreneurial ventures. He manages personal investment portfolios and freelance branding contracts alongside corporate finance exams.",
+      "skillName": "Calculated Hustler & Resource Arbitrage",
+      "summary": "Master of resource efficiency with side-income stability.",
+      "coreMechanicDesc": "Enjoys access to commercial financial strategies that stabilize vitality metrics.",
+      "advantageDesc": "Can reliably escape burnout by monetizing downtime.",
+      "challengeDesc": "Academic focus splinters if outside business demands spike.",
+      "studentAdvice": "Maintain strict boundaries between commercial ventures and thesis deadlines."
+    },
+    "CHR-05": {
+      "name": "Divan",
+      "major": "B.Ed English Education",
+      "faculty": "Faculty of Education",
+      "traitName": "Empathetic Mentor",
+      "positiveTrait": "Peer teaching and collaborative study cards grant +50% extra Comprehension and restore +1 Joy.",
+      "negativeTrait": "Absorbs other people's academic stress, slightly increasing stress when classmates struggle.",
+      "finalProjectSpawn": "Classroom Action Research (CAR) thesis arrives on Day 8.",
+      "description": "A patient education major beloved by peers for his calming presence. Finds joy in helping struggling classmates master difficult English grammar rules.",
+      "extendedLore": "Divan aspires to transform secondary education pedagogy. He organizes spontaneous study circles in campus corridors, always ready with encouraging feedback.",
+      "skillName": "Empathetic Mentorship & Peer Pedagogy",
+      "summary": "Excels in collaborative environments and study circles.",
+      "coreMechanicDesc": "Greatly magnifies study group rewards and pedagogical techniques.",
+      "advantageDesc": "Effortlessly builds high course comprehension through teaching others.",
+      "challengeDesc": "Vulnerable to emotional fatigue from over-committing to peer assistance.",
+      "studentAdvice": "Form study groups early in the semester to compound learning velocity."
+    },
+    "CHR-06": {
+      "name": "Sheva",
+      "major": "B.Sc Computer Science",
+      "faculty": "Faculty of Informatics",
+      "traitName": "Algorithmic Monolith",
+      "positiveTrait": "Logic and programming tasks demand -1 less Energy and generate zero stress during flow state.",
+      "negativeTrait": "Social rest activities yield less Joy due to social fatigue.",
+      "finalProjectSpawn": "Distributed Machine Learning Capstone arrives on Day 9.",
+      "description": "A brilliant software engineering student who views the world in algorithms and architecture diagrams. Unstoppable when locked into coding marathons.",
+      "extendedLore": "Sheva thrives behind multi-monitor setups with mechanical keyboards. While socially reserved, his architectural engineering solutions are unmatched in university hackathons.",
+      "skillName": "Algorithmic Monolith & Deep Flow",
+      "summary": "Incredible computational stamina with low social reliance.",
+      "coreMechanicDesc": "High efficiency on programming and computational assignments with enhanced flow state duration.",
+      "advantageDesc": "Tackles complex technical assignments with minimal energy friction.",
+      "challengeDesc": "Restores Joy slowly from traditional campus gatherings.",
+      "studentAdvice": "Use solo rest activities like music or nature walks to recharge social batteries."
+    },
+    "CHR-07": {
+      "name": "Bhumi",
+      "major": "B.Sc Clinical Psychology",
+      "faculty": "Faculty of Psychology",
+      "traitName": "Stoic Anchor",
+      "positiveTrait": "Possesses the exclusive Adapt card, channeling excess stress directly into cognitive stamina.",
+      "negativeTrait": "Cannot gain Joy from impulsive entertainment activities.",
+      "finalProjectSpawn": "Clinical Intervention Case Study arrives on Day 8.",
+      "description": "A mature psychology student who practices stoic mindfulness. Resilient against exam anxiety and an emotional rock for friends across campus.",
+      "extendedLore": "Bhumi studies behavioral modification and neurobiology. His grounded perspective helps him weather academic crises without losing composure.",
+      "skillName": "Stoic Anchor & Cognitive Reframing",
+      "summary": "Unshakeable stress resilience and cognitive poise.",
+      "coreMechanicDesc": "Converts high stress thresholds into productive energy reserves.",
+      "advantageDesc": "Virtually immune to sudden burnout spikes.",
+      "challengeDesc": "Requires disciplined mindfulness to recover Joy.",
+      "studentAdvice": "Harness high-stress deadlines as fuel rather than panicking."
+    },
+    "CHR-08": {
+      "name": "Mahika",
+      "major": "Doctor of Medicine (Pre-Med)",
+      "faculty": "Faculty of Medicine",
+      "traitName": "Clinical Resilience",
+      "positiveTrait": "Possesses the exclusive Revival protocol to rescue herself from physical and mental exhaustion.",
+      "negativeTrait": "Massive 24 SKS coursework volume with punishing assignment density.",
+      "finalProjectSpawn": "Hospital Clinical Clerkship Thesis arrives on Day 8.",
+      "description": "A dedicated medical student braving endless anatomy atlases and hospital ward rotations. Possesses extraordinary determination to save lives.",
+      "extendedLore": "Mahika balances pathology labs, clinical skills examinations, and pharmacology seminars. Her schedule is the most demanding on campus, requiring iron discipline.",
+      "skillName": "Clinical Resilience & Emergency Triage",
+      "summary": "Unrivaled recovery mechanisms against crushing academic workloads.",
+      "coreMechanicDesc": "Emergency revival protocol resets burnout streak and restores baseline stamina.",
+      "advantageDesc": "Can survive extreme schedules that would crush ordinary students.",
+      "challengeDesc": "Heavy academic load demands flawless daily time-blocking.",
+      "studentAdvice": "Trigger Revival immediately when entering critical danger zones."
+    },
+    "CHR-09": {
+      "name": "Rendra",
+      "major": "LL.B. Law",
+      "faculty": "Faculty of Law",
+      "traitName": "Courtroom Maverick",
+      "positiveTrait": "Possesses the exclusive Devil card to wager high-stakes rhetorical bets for dramatic turnaround.",
+      "negativeTrait": "Failure on court gambles inflicts sharp psychological penalties.",
+      "finalProjectSpawn": "Constitutional Moot Court Capstone arrives on Day 9.",
+      "description": "A charismatic law student and debate champion known for audacious courtroom rhetoric. Willing to take daring gambles to secure victory.",
+      "extendedLore": "Rendra dominates legal debate competitions with razor-sharp logic and magnetic stage presence. He thrives under high pressure where others fold.",
+      "skillName": "Courtroom Maverick & High Stakes",
+      "summary": "Audacious rhetorical power capable of instant reversals.",
+      "coreMechanicDesc": "High-stakes card interactions that yield immense rewards on successful execution.",
+      "advantageDesc": "Can pull victory from seemingly hopeless academic deficits.",
+      "challengeDesc": "Miscalculations carry punishing penalties.",
+      "studentAdvice": "Save rhetorical gambles for high-value major assignments."
+    },
+    "CHR-10": {
+      "name": "Rasheed",
+      "major": "B.Sc Robotics & AI Engineering",
+      "faculty": "Faculty of Advanced Technology",
+      "traitName": "AI Co-Pilot Specialist",
+      "positiveTrait": "Features dual task slots (Manual Desk & AI Co-Pilot) that run parallel computation tasks.",
+      "negativeTrait": "Kernel crash events require debugging Sudoku minigames to restore AI assistance.",
+      "finalProjectSpawn": "Autonomous Robotics Neural Pipeline arrives on Day 9.",
+      "description": "A tech savant pioneering autonomous robotic systems. Delegates computational tasks to self-trained neural network co-pilots.",
+      "extendedLore": "Rasheed writes code on custom Linux builds with dual-boot robotics kernels. His workstation is a matrix of microcontrollers, sensors, and neural models.",
+      "skillName": "Dual-Core Task Orchestration",
+      "summary": "Simultaneous manual study and automated AI pipeline progress.",
+      "coreMechanicDesc": "Dual-slot desk allows autonomous task completion while manually focusing on coursework.",
+      "advantageDesc": "Highest raw progress output capacity in the entire game.",
+      "challengeDesc": "AI crashes require prompt troubleshooting to maintain pipeline velocity.",
+      "studentAdvice": "Assign heavy computing tasks to Slot 2 while using Slot 1 for manual study."
+    },
+    "CHR-11": {
+      "name": "Nindya",
+      "major": "B.Arch Architecture",
+      "faculty": "Faculty of Built Environment",
+      "traitName": "Studio Architect",
+      "positiveTrait": "Studio Charrette mode accelerates design drafting progress by +50%.",
+      "negativeTrait": "Major design tasks are locked at 70% until obtaining official faculty consultation approval.",
+      "finalProjectSpawn": "Master Architectural Design Portfolio arrives on Day 8.",
+      "description": "An innovative architecture student known for sustainable structural concepts and intense studio design sessions.",
+      "extendedLore": "Nindya lives in the architecture drafting studio, surrounded by balsa wood models and drafting rulers. Her vision combines tropical ecology with structural integrity.",
+      "skillName": "Studio Charrette & Drafting Mastery",
+      "summary": "Monumental design drafting speed gated by rigorous faculty consultations.",
+      "coreMechanicDesc": "Enters studio charrette sprints but requires lecturer sign-off to finalize major projects.",
+      "advantageDesc": "Blazing drafting speed on complex blueprints and renderings.",
+      "challengeDesc": "Must schedule faculty reviews to uncap task completion limits.",
+      "studentAdvice": "Seek lecturer assistance promptly once hitting the 70% consultation ceiling."
+    },
+    "CHR-12": {
+      "name": "Pia",
+      "major": "B.Sc Pure Chemistry",
+      "faculty": "Faculty of Natural Sciences",
+      "traitName": "Alchemical Lab Prodigy",
+      "positiveTrait": "Synthesizes chemical reagents (Catalyst, Ether, Buffer) to customize card effects and stat boosts.",
+      "negativeTrait": "Lab accidents occasionally contaminate study cards with unexpected chemical volatile debuffs.",
+      "finalProjectSpawn": "Organic Synthesis & Crystallography Thesis arrives on Day 9.",
+      "description": "A brilliant chemistry student who treats science as modern alchemy. Formulates precise molecular reagents to optimize mental performance.",
+      "extendedLore": "Pia operates with clinical precision among Erlenmeyer flasks and spectrophotometers. Her mastery of chemical kinetics allows her to formulate cognitive enhancement compounds.",
+      "skillName": "Alchemical Synthesis & Lab Buffs",
+      "summary": "Crafts powerful consumable reagents to amplify study efficiency.",
+      "coreMechanicDesc": "Synthesizes custom reagents at chapter transitions to supercharge deck mechanics.",
+      "advantageDesc": "Infinite tactical flexibility through reagent customization.",
+      "challengeDesc": "Volatile reactions require careful stat balancing.",
+      "studentAdvice": "Equip Catalyst for progress sprints and Buffer to neutralize incoming stress."
+    }
+  },
+  "tasks": {
+    "TSK-0101": {
+      "title": "Journal Review: Media Massa",
+      "name": "Journal Review: Media Massa",
+      "course": "Komunikasi Massa"
+    },
+    "TSK-0102": {
+      "title": "Framing Analysis: Berita TV",
+      "name": "Framing Analysis: Berita TV",
+      "course": "Komunikasi Massa"
+    },
+    "TSK-0103": {
+      "title": "Monitoring Agenda Setting Digital",
+      "name": "Monitoring Agenda Setting Digital",
+      "course": "Komunikasi Massa"
+    },
+    "TSK-0104": {
+      "title": "Simulasi Press Release:",
+      "name": "Simulasi Press Release:",
+      "course": "Manajemen PR & Krisis"
+    },
+    "TSK-0105": {
+      "title": "Rancangan Kampanye Mitigasi Isu",
+      "name": "Rancangan Kampanye Mitigasi Isu",
+      "course": "Manajemen PR & Krisis"
+    },
+    "TSK-0106": {
+      "title": "Audit Citra Korporat & Sentimen Publik",
+      "name": "Audit Citra Korporat & Sentimen Publik",
+      "course": "Manajemen PR & Krisis"
+    },
+    "TSK-0107": {
+      "title": "Penyusunan Kuesioner Survei",
+      "name": "Penyusunan Kuesioner Survei",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0108": {
+      "title": "Uji Reliabilitas Indeks Opini Publik",
+      "name": "Uji Reliabilitas Indeks Opini Publik",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0109": {
+      "title": "Pitching Deck Produk Mahasiswa",
+      "name": "Pitching Deck Produk Mahasiswa",
+      "course": "Teknik Presentasi & Negosiasi"
+    },
+    "TSK-0110": {
+      "title": "Roleplay Negosiasi B2B Sponsorship",
+      "name": "Roleplay Negosiasi B2B Sponsorship",
+      "course": "Teknik Presentasi & Negosiasi"
+    },
+    "TSK-0111": {
+      "title": "Simulasi Mediasi Sengketa Stakeholder",
+      "name": "Simulasi Mediasi Sengketa Stakeholder",
+      "course": "Teknik Presentasi & Negosiasi"
+    },
+    "TSK-0112": {
+      "title": "Studi Kasus Sengketa ITE",
+      "name": "Studi Kasus Sengketa ITE",
+      "course": "Etika & Hukum Pers"
+    },
+    "TSK-0113": {
+      "title": "Analisis Pelanggaran Kode Etik Jurnalistik",
+      "name": "Analisis Pelanggaran Kode Etik Jurnalistik",
+      "course": "Etika & Hukum Pers"
+    },
+    "TSK-0114": {
+      "title": "Observasi Etnografi Komunitas",
+      "name": "Observasi Etnografi Komunitas",
+      "course": "Komunikasi Antarbudaya"
+    },
+    "TSK-0115": {
+      "title": "Mini Dokumenter Sosio-Budaya",
+      "name": "Mini Dokumenter Sosio-Budaya",
+      "course": "Komunikasi Antarbudaya"
+    },
+    "TSK-0116": {
+      "title": "Studi Diplomasi Budaya Komparatif",
+      "name": "Studi Diplomasi Budaya Komparatif",
+      "course": "Komunikasi Antarbudaya"
+    },
+    "TSK-0117": {
+      "title": "FGD Persepsi Brand Komunitas Lokal",
+      "name": "FGD Persepsi Brand Komunitas Lokal",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0118": {
+      "title": "Konferensi Pers Tanggap Darurat Bencana",
+      "name": "Konferensi Pers Tanggap Darurat Bencana",
+      "course": "Manajemen PR & Krisis"
+    },
+    "TSK-0119": {
+      "title": "Laporan Riset Persepsi Publik (Standar)",
+      "name": "Laporan Riset Persepsi Publik (Standar)",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0120": {
+      "title": "Strategi Komunikasi Krisis Multinasional Komprehensif",
+      "name": "Strategi Komunikasi Krisis Multinasional Komprehensif",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0121": {
+      "title": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
+      "name": "Disertasi Terapan Audit Reputasi Global & Advokasi Kebijakan Publik",
+      "course": "Riset Komunikasi"
+    },
+    "TSK-0201": {
+      "title": "Review of Puisi Angkatan 45",
+      "name": "Review of Puisi Angkatan 45",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0202": {
+      "title": "Essay on Komparasi Kritik Strukturalis",
+      "name": "Essay on Komparasi Kritik Strukturalis",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0203": {
+      "title": "Transkripsi Aksara Kuno",
+      "name": "Transkripsi Aksara Kuno",
+      "course": "Filologi Nusantara"
+    },
+    "TSK-0204": {
+      "title": "Aparatus Kritik Naskah Melayu",
+      "name": "Aparatus Kritik Naskah Melayu",
+      "course": "Filologi Nusantara"
+    },
+    "TSK-0205": {
+      "title": "Kodikologi & Restorasi Manuskrip Daun Lontar",
+      "name": "Kodikologi & Restorasi Manuskrip Daun Lontar",
+      "course": "Filologi Nusantara"
+    },
+    "TSK-0206": {
+      "title": "Katalogisasi Ragam Gaul Remaja",
+      "name": "Katalogisasi Ragam Gaul Remaja",
+      "course": "Sosiolinguistik"
+    },
+    "TSK-0207": {
+      "title": "Analisis Alih Kode di Media Sosial",
+      "name": "Analisis Alih Kode di Media Sosial",
+      "course": "Sosiolinguistik"
+    },
+    "TSK-0208": {
+      "title": "Pemetaan Dialektologi Komunitas Urban",
+      "name": "Pemetaan Dialektologi Komunitas Urban",
+      "course": "Sosiolinguistik"
+    },
+    "TSK-0209": {
+      "title": "Drafting Karakter & Premis",
+      "name": "Drafting Karakter & Premis",
+      "course": "Penulisan Prosa Kreatif"
+    },
+    "TSK-0210": {
+      "title": "Antologi Cerpen Tematik",
+      "name": "Antologi Cerpen Tematik",
+      "course": "Penulisan Prosa Kreatif"
+    },
+    "TSK-0211": {
+      "title": "Eksplorasi Metafora Realisme Magis",
+      "name": "Eksplorasi Metafora Realisme Magis",
+      "course": "Penulisan Prosa Kreatif"
+    },
+    "TSK-0212": {
+      "title": "Essay on Refleksi Peninggalan Arkeologis",
+      "name": "Essay on Refleksi Peninggalan Arkeologis",
+      "course": "Sejarah Kebudayaan Indonesia"
+    },
+    "TSK-0213": {
+      "title": "Historiografi Sastra Pujangga Baru",
+      "name": "Historiografi Sastra Pujangga Baru",
+      "course": "Sejarah Kebudayaan Indonesia"
+    },
+    "TSK-0214": {
+      "title": "Analisis Implikatur Tuturan Politisi",
+      "name": "Analisis Implikatur Tuturan Politisi",
+      "course": "Semantik & Pragmatik"
+    },
+    "TSK-0215": {
+      "title": "Laporan Dekonstruksi Wacana",
+      "name": "Laporan Dekonstruksi Wacana",
+      "course": "Semantik & Pragmatik"
+    },
+    "TSK-0216": {
+      "title": "Analisis Kohesi & Koherensi Kolom Opini",
+      "name": "Analisis Kohesi & Koherensi Kolom Opini",
+      "course": "Semantik & Pragmatik"
+    },
+    "TSK-0217": {
+      "title": "Telaah Psikoanalisis Tokoh Fiksi",
+      "name": "Telaah Psikoanalisis Tokoh Fiksi",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0218": {
+      "title": "Naskah Drama Teater Kontemporer",
+      "name": "Naskah Drama Teater Kontemporer",
+      "course": "Penulisan Prosa Kreatif"
+    },
+    "TSK-0219": {
+      "title": "Monograf Critical Study of Poskolonial (Standar)",
+      "name": "Monograf Critical Study of Poskolonial (Standar)",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0220": {
+      "title": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
+      "name": "Rekonstruksi Epik Sastra Klasik Nusantara & Analisis Hermeneutika",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0221": {
+      "title": "Masterpiece Critical Study of Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
+      "name": "Masterpiece Critical Study of Sastra Bandingan Lintas Benua & Monograf Terbitan Jurnal Terindeks",
+      "course": "Teori Kritik Sastra"
+    },
+    "TSK-0301": {
+      "title": "Moodboard & Brainstorming & Brainstorming Logo",
+      "name": "Moodboard & Brainstorming & Brainstorming Logo",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0302": {
+      "title": "Eksplorasi Vector Sketch Exploration",
+      "name": "Eksplorasi Vector Sketch Exploration",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0303": {
+      "title": "Redesain Visual Packaging UMKM",
+      "name": "Redesain Visual Packaging UMKM",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0304": {
+      "title": "Eksperimen Hand-Lettering Poster",
+      "name": "Eksperimen Hand-Lettering Poster",
+      "course": "Tipografi Aplikatif"
+    },
+    "TSK-0305": {
+      "title": "Spesimen Font Khusus Identitas",
+      "name": "Spesimen Font Khusus Identitas",
+      "course": "Tipografi Aplikatif"
+    },
+    "TSK-0306": {
+      "title": "Eksplorasi Tipografi Kinetik Digital",
+      "name": "Eksplorasi Tipografi Kinetik Digital",
+      "course": "Tipografi Aplikatif"
+    },
+    "TSK-0307": {
+      "title": "Studi Anatomi & Pencahayaan Dasar",
+      "name": "Studi Anatomi & Pencahayaan Dasar",
+      "course": "Ilustrasi Digital"
+    },
+    "TSK-0308": {
+      "title": "Karakter Concept Art Sheet",
+      "name": "Karakter Concept Art Sheet",
+      "course": "Ilustrasi Digital"
+    },
+    "TSK-0309": {
+      "title": "Desain Enviroment & Matte Painting",
+      "name": "Desain Enviroment & Matte Painting",
+      "course": "Ilustrasi Digital"
+    },
+    "TSK-0310": {
+      "title": "Teknik Lighting Produk Studio",
+      "name": "Teknik Lighting Produk Studio",
+      "course": "Fotografi Komersial"
+    },
+    "TSK-0311": {
+      "title": "Lookbook Katalog Fesyen",
+      "name": "Lookbook Katalog Fesyen",
+      "course": "Fotografi Komersial"
+    },
+    "TSK-0312": {
+      "title": "Seri Foto Editorial Cerita Konseptual",
+      "name": "Seri Foto Editorial Cerita Konseptual",
+      "course": "Fotografi Komersial"
+    },
+    "TSK-0313": {
+      "title": "User Flow & Wireframing Aplikasi",
+      "name": "User Flow & Wireframing Aplikasi",
+      "course": "UI/UX Dasar"
+    },
+    "TSK-0314": {
+      "title": "Prototype Interaktif Hi-Fi Aplikasi",
+      "name": "Prototype Interaktif Hi-Fi Aplikasi",
+      "course": "UI/UX Dasar"
+    },
+    "TSK-0315": {
+      "title": "Usability Testing & Audit Heuristik UX",
+      "name": "Usability Testing & Audit Heuristik UX",
+      "course": "UI/UX Dasar"
+    },
+    "TSK-0316": {
+      "title": "Essay on Komparasi Surealisme & Pop Art",
+      "name": "Essay on Komparasi Surealisme & Pop Art",
+      "course": "Sejarah Seni Rupa Modern"
+    },
+    "TSK-0317": {
+      "title": "Kurasi Mini Pameran Virtual Seni Rupa",
+      "name": "Kurasi Mini Pameran Virtual Seni Rupa",
+      "course": "Sejarah Seni Rupa Modern"
+    },
+    "TSK-0318": {
+      "title": "Video Bumper Motion Graphic Logo",
+      "name": "Video Bumper Motion Graphic Logo",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0319": {
+      "title": "Brand Guideline Manual Lengkap (Standar)",
+      "name": "Brand Guideline Manual Lengkap (Standar)",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0320": {
+      "title": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
+      "name": "Rebranding Ekosistem Korporat Terintegrasi & Omni-Channel Campaign",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0321": {
+      "title": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
+      "name": "Perancangan Total Identitas Kota Pintar (Smart City) & Desain Sistem Interaktif Skala Kota",
+      "course": "Desain Identitas Visual"
+    },
+    "TSK-0401": {
+      "title": "Ratio Calculation: Likuiditas",
+      "name": "Ratio Calculation: Likuiditas",
+      "course": "Analisis Laporan Keuangan"
+    },
+    "TSK-0402": {
+      "title": "Performance Audit: Saham Bluechip 5 Tahun",
+      "name": "Performance Audit: Saham Bluechip 5 Tahun",
+      "course": "Analisis Laporan Keuangan"
+    },
+    "TSK-0403": {
+      "title": "Stress-Testing Rasio Solvabilitas Korporasi",
+      "name": "Stress-Testing Rasio Solvabilitas Korporasi",
+      "course": "Analisis Laporan Keuangan"
+    },
+    "TSK-0404": {
+      "title": "Audit Campaign Medsos Brand F&B",
+      "name": "Audit Campaign Medsos Brand F&B",
+      "course": "Manajemen Pemasaran Lanjutan"
+    },
+    "TSK-0405": {
+      "title": "Penyusunan GTM (Go-To-Market) Strategy",
+      "name": "Penyusunan GTM (Go-To-Market) Strategy",
+      "course": "Manajemen Pemasaran Lanjutan"
+    },
+    "TSK-0406": {
+      "title": "Analisis CAC & LTV Akuisisi Pelanggan",
+      "name": "Analisis CAC & LTV Akuisisi Pelanggan",
+      "course": "Manajemen Pemasaran Lanjutan"
+    },
+    "TSK-0407": {
+      "title": "Riset Pasar & Validasi Masalah",
+      "name": "Riset Pasar & Validasi Masalah",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0408": {
+      "title": "Proyeksi Cash Flow & Sensitivity Analysis",
+      "name": "Proyeksi Cash Flow & Sensitivity Analysis",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0409": {
+      "title": "Simulasi Portofolio Trading Harian",
+      "name": "Simulasi Portofolio Trading Harian",
+      "course": "Pasar Modal & Investasi"
+    },
+    "TSK-0410": {
+      "title": "Valuasi Saham Sektor Perbankan",
+      "name": "Valuasi Saham Sektor Perbankan",
+      "course": "Pasar Modal & Investasi"
+    },
+    "TSK-0411": {
+      "title": "Strategi Lindung Nilai Derivatif Opsi",
+      "name": "Strategi Lindung Nilai Derivatif Opsi",
+      "course": "Pasar Modal & Investasi"
+    },
+    "TSK-0412": {
+      "title": "Rekonsiliasi Fiskal & SPT Badan",
+      "name": "Rekonsiliasi Fiskal & SPT Badan",
+      "course": "Perpajakan Perusahaan"
+    },
+    "TSK-0413": {
+      "title": "Perhitungan PPh 21/23 & Tax Planning",
+      "name": "Perhitungan PPh 21/23 & Tax Planning",
+      "course": "Perpajakan Perusahaan"
+    },
+    "TSK-0414": {
+      "title": "Studi Elastisitas Permintaan",
+      "name": "Studi Elastisitas Permintaan",
+      "course": "Ekonomi Manajerial"
+    },
+    "TSK-0415": {
+      "title": "Model Penetapan Harga Oligopoli Pasar",
+      "name": "Model Penetapan Harga Oligopoli Pasar",
+      "course": "Ekonomi Manajerial"
+    },
+    "TSK-0416": {
+      "title": "Simulasi Resolusi Konflik Serikat Buruh",
+      "name": "Simulasi Resolusi Konflik Serikat Buruh",
+      "course": "Kepemimpinan & Negosiasi Bisnis"
+    },
+    "TSK-0417": {
+      "title": "Analisis Gaya Kepemimpinan C-Level",
+      "name": "Analisis Gaya Kepemimpinan C-Level",
+      "course": "Kepemimpinan & Negosiasi Bisnis"
+    },
+    "TSK-0418": {
+      "title": "Pitch Deck Investor & Critical Study of Risiko ESG",
+      "name": "Pitch Deck Investor & Critical Study of Risiko ESG",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0419": {
+      "title": "Comprehensive Pitch & Business Plan (Standar)",
+      "name": "Comprehensive Pitch & Business Plan (Standar)",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0420": {
+      "title": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
+      "name": "Valuasi M&A Startup Unicorn & Rencana Restrukturisasi Finansial",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0421": {
+      "title": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
+      "name": "Blueprint IPO Korporasi Konglomerat & Prospektus Pasar Global",
+      "course": "Studi Kelayakan Bisnis"
+    },
+    "TSK-0501": {
+      "title": "Penyusunan Modul Ajar Kurikulum",
+      "name": "Penyusunan Modul Ajar Kurikulum",
+      "course": "Perencanaan Pembelajaran (RPP)"
+    },
+    "TSK-0502": {
+      "title": "Integrasi Media Interaktif Lesson Plan",
+      "name": "Integrasi Media Interaktif Lesson Plan",
+      "course": "Perencanaan Pembelajaran (RPP)"
+    },
+    "TSK-0503": {
+      "title": "Pemetaan Capaian Pembelajaran Diferensiasi",
+      "name": "Pemetaan Capaian Pembelajaran Diferensiasi",
+      "course": "Perencanaan Pembelajaran (RPP)"
+    },
+    "TSK-0504": {
+      "title": "Rancangan Skenario Praktik Mengajar",
+      "name": "Rancangan Skenario Praktik Mengajar",
+      "course": "Pengajaran Mikro (Microteaching)"
+    },
+    "TSK-0505": {
+      "title": "Praktik Rekaman Mengajar Terbimbing",
+      "name": "Praktik Rekaman Mengajar Terbimbing",
+      "course": "Pengajaran Mikro (Microteaching)"
+    },
+    "TSK-0506": {
+      "title": "Peer Assessment & Simulasi Manajemen Kelas",
+      "name": "Peer Assessment & Simulasi Manajemen Kelas",
+      "course": "Pengajaran Mikro (Microteaching)"
+    },
+    "TSK-0507": {
+      "title": "Pembuatan Bank Soal HOTS",
+      "name": "Pembuatan Bank Soal HOTS",
+      "course": "Evaluasi Pembelajaran Bahasa"
+    },
+    "TSK-0508": {
+      "title": "Uji Validitas & Reliabilitas Butir Soal",
+      "name": "Uji Validitas & Reliabilitas Butir Soal",
+      "course": "Evaluasi Pembelajaran Bahasa"
+    },
+    "TSK-0509": {
+      "title": "Desain Rubrik Asesmen Diagnostik Siswa",
+      "name": "Desain Rubrik Asesmen Diagnostik Siswa",
+      "course": "Evaluasi Pembelajaran Bahasa"
+    },
+    "TSK-0510": {
+      "title": "Studi Kasus Kesulitan Belajar Anak",
+      "name": "Studi Kasus Kesulitan Belajar Anak",
+      "course": "Psikologi Perkembangan Peserta Didik"
+    },
+    "TSK-0511": {
+      "title": "Program Intervensi Bimbingan Inklusif",
+      "name": "Program Intervensi Bimbingan Inklusif",
+      "course": "Psikologi Perkembangan Peserta Didik"
+    },
+    "TSK-0512": {
+      "title": "Storyboard Gamifikasi Kuis",
+      "name": "Storyboard Gamifikasi Kuis",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0513": {
+      "title": "Modul Pembelajaran Audio-Visual Interaktif",
+      "name": "Modul Pembelajaran Audio-Visual Interaktif",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0514": {
+      "title": "Aplikasi Gamifikasi Pembelajaran Kosakata",
+      "name": "Aplikasi Gamifikasi Pembelajaran Kosakata",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0515": {
+      "title": "Analisis Ketimpangan Akses Belajar 3T",
+      "name": "Analisis Ketimpangan Akses Belajar 3T",
+      "course": "Sosiologi Pendidikan"
+    },
+    "TSK-0516": {
+      "title": "Essay on Kebijakan Zonasi & Pemerataan Sekolah",
+      "name": "Essay on Kebijakan Zonasi & Pemerataan Sekolah",
+      "course": "Sosiologi Pendidikan"
+    },
+    "TSK-0517": {
+      "title": "Survei Partisipasi Orang Tua Komunitas Marjinal",
+      "name": "Survei Partisipasi Orang Tua Komunitas Marjinal",
+      "course": "Sosiologi Pendidikan"
+    },
+    "TSK-0518": {
+      "title": "Workshop Model Project-Based Learning (PjBL)",
+      "name": "Workshop Model Project-Based Learning (PjBL)",
+      "course": "Perencanaan Pembelajaran (RPP)"
+    },
+    "TSK-0519": {
+      "title": "Platform E-Learning Modul Interaktif (Standar)",
+      "name": "Platform E-Learning Modul Interaktif (Standar)",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0520": {
+      "title": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
+      "name": "Ekosistem Pembelajaran Adaptif AI Berbasis Web untuk Daerah 3T",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0521": {
+      "title": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
+      "name": "Kurikulum Global & Platform Imersif VR Language Acquisition Skala Nasional",
+      "course": "Pengembangan Bahan Ajar Digital"
+    },
+    "TSK-0601": {
+      "title": "Algorithm Implementation: Graf Dijkstra",
+      "name": "Algorithm Implementation: Graf Dijkstra",
+      "course": "Algoritma & Struktur Data Lanjutan"
+    },
+    "TSK-0602": {
+      "title": "Performance Benchmark: Kompleksitas Waktu & Memori",
+      "name": "Performance Benchmark: Kompleksitas Waktu & Memori",
+      "course": "Algoritma & Struktur Data Lanjutan"
+    },
+    "TSK-0603": {
+      "title": "Optimasi Algoritma Kompresi Huffman Tree",
+      "name": "Optimasi Algoritma Kompresi Huffman Tree",
+      "course": "Algoritma & Struktur Data Lanjutan"
+    },
+    "TSK-0604": {
+      "title": "Refactoring Desain Pola MVC",
+      "name": "Refactoring Desain Pola MVC",
+      "course": "Pemrograman Berorientasi Objek"
+    },
+    "TSK-0605": {
+      "title": "Aplikasi Desktop Manajemen Gudang",
+      "name": "Aplikasi Desktop Manajemen Gudang",
+      "course": "Pemrograman Berorientasi Objek"
+    },
+    "TSK-0606": {
+      "title": "Unit Testing & Arsitektur Microservices Mock",
+      "name": "Unit Testing & Arsitektur Microservices Mock",
+      "course": "Pemrograman Berorientasi Objek"
+    },
+    "TSK-0607": {
+      "title": "Aproksimasi Akar Persamaan Non-Linier",
+      "name": "Aproksimasi Akar Persamaan Non-Linier",
+      "course": "Metode Numerik & Optimasi"
+    },
+    "TSK-0608": {
+      "title": "Solusi Komputasi Matriks Multivariat",
+      "name": "Solusi Komputasi Matriks Multivariat",
+      "course": "Metode Numerik & Optimasi"
+    },
+    "TSK-0609": {
+      "title": "Simulasi Persamaan Diferensial Runge-Kutta",
+      "name": "Simulasi Persamaan Diferensial Runge-Kutta",
+      "course": "Metode Numerik & Optimasi"
+    },
+    "TSK-0610": {
+      "title": "Normalisasi ERD & Skema Sharding",
+      "name": "Normalisasi ERD & Skema Sharding",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0611": {
+      "title": "Replika Cluster Database & Query Profiling",
+      "name": "Replika Cluster Database & Query Profiling",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0612": {
+      "title": "Implementasi Protokol Konsensus Raft",
+      "name": "Implementasi Protokol Konsensus Raft",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0613": {
+      "title": "Implementasi Feedforward Neural Network",
+      "name": "Implementasi Feedforward Neural Network",
+      "course": "Kecerdasan Komputasional Dasar"
+    },
+    "TSK-0614": {
+      "title": "Klasifikasi Dataset Menggunakan Algoritma SVM",
+      "name": "Klasifikasi Dataset Menggunakan Algoritma SVM",
+      "course": "Kecerdasan Komputasional Dasar"
+    },
+    "TSK-0615": {
+      "title": "Model Convolutional Neural Network (CNN) Citra",
+      "name": "Model Convolutional Neural Network (CNN) Citra",
+      "course": "Kecerdasan Komputasional Dasar"
+    },
+    "TSK-0616": {
+      "title": "Pemodelan Markov Chain & Regresi Monte Carlo",
+      "name": "Pemodelan Markov Chain & Regresi Monte Carlo",
+      "course": "Statistika Probabilitas Lanjut"
+    },
+    "TSK-0617": {
+      "title": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
+      "name": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
+      "course": "Statistika Probabilitas Lanjut"
+    },
+    "TSK-0618": {
+      "title": "Estimasi Parameter Bayesian Inference",
+      "name": "Estimasi Parameter Bayesian Inference",
+      "course": "Statistika Probabilitas Lanjut"
+    },
+    "TSK-0619": {
+      "title": "Sistem Basis Data Terintegrasi Realtime (Standar)",
+      "name": "Sistem Basis Data Terintegrasi Realtime (Standar)",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0620": {
+      "title": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
+      "name": "Arsitektur Database Terdistribusi High-Throughput & Fault-Tolerant",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0621": {
+      "title": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
+      "name": "Distributed Autonomous Ledger Engine & Realtime Stream Analytics Engine Skala Enterprise",
+      "course": "Sistem Basis Data Terdistribusi"
+    },
+    "TSK-0701": {
+      "title": "Refleksi Wawancara Konseling Suportif",
+      "name": "Refleksi Wawancara Konseling Suportif",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0702": {
+      "title": "Analisis Kasus Gangguan Kecemasan Umum",
+      "name": "Analisis Kasus Gangguan Kecemasan Umum",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0703": {
+      "title": "Panduan Pertolongan Pertama Psikologis",
+      "name": "Panduan Pertolongan Pertama Psikologis",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0704": {
+      "title": "Penyusunan Aitem Skala Regulasi Emosi",
+      "name": "Penyusunan Aitem Skala Regulasi Emosi",
+      "course": "Psikometri & Alat Ukur"
+    },
+    "TSK-0705": {
+      "title": "Uji Validitas & Reliabilitas Alpha",
+      "name": "Uji Validitas & Reliabilitas Alpha",
+      "course": "Psikometri & Alat Ukur"
+    },
+    "TSK-0706": {
+      "title": "Analisis Diskriminasi Aitem Karakteristik",
+      "name": "Analisis Diskriminasi Aitem Karakteristik",
+      "course": "Psikometri & Alat Ukur"
+    },
+    "TSK-0707": {
+      "title": "Eksperimen Persepsi Visual Stroop Effect",
+      "name": "Eksperimen Persepsi Visual Stroop Effect",
+      "course": "Psikologi Kognitif & Neurosains"
+    },
+    "TSK-0708": {
+      "title": "Makalah Arsitektur Memori Kerja",
+      "name": "Makalah Arsitektur Memori Kerja",
+      "course": "Psikologi Kognitif & Neurosains"
+    },
+    "TSK-0709": {
+      "title": "Journal Review: Neuroplastisitas Otak",
+      "name": "Journal Review: Neuroplastisitas Otak",
+      "course": "Psikologi Kognitif & Neurosains"
+    },
+    "TSK-0710": {
+      "title": "Lembar Pemantauan Pikiran Negatif",
+      "name": "Lembar Pemantauan Pikiran Negatif",
+      "course": "Modifikasi Perilaku & CBT"
+    },
+    "TSK-0711": {
+      "title": "Modul Intervensi Desensitisasi Sistematis",
+      "name": "Modul Intervensi Desensitisasi Sistematis",
+      "course": "Modifikasi Perilaku & CBT"
+    },
+    "TSK-0712": {
+      "title": "Laporan Pembiasaan Operan Belajar",
+      "name": "Laporan Pembiasaan Operan Belajar",
+      "course": "Modifikasi Perilaku & CBT"
+    },
+    "TSK-0713": {
+      "title": "Eksperimen Lapangan Konformitas",
+      "name": "Eksperimen Lapangan Konformitas",
+      "course": "Psikologi Sosial Eksperimen"
+    },
+    "TSK-0714": {
+      "title": "Laporan Bystander Effect di Kampus",
+      "name": "Laporan Bystander Effect di Kampus",
+      "course": "Psikologi Sosial Eksperimen"
+    },
+    "TSK-0715": {
+      "title": "Dilema Etika Kerahasiaan Klien",
+      "name": "Dilema Etika Kerahasiaan Klien",
+      "course": "Kode Etik Psikologi"
+    },
+    "TSK-0716": {
+      "title": "Komparasi Informed Consent Riset Digital",
+      "name": "Komparasi Informed Consent Riset Digital",
+      "course": "Kode Etik Psikologi"
+    },
+    "TSK-0717": {
+      "title": "Komparasi Humanistik vs Eksistensial",
+      "name": "Komparasi Humanistik vs Eksistensial",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0718": {
+      "title": "Standarisasi Norma Tes Bakat Minat",
+      "name": "Standarisasi Norma Tes Bakat Minat",
+      "course": "Psikometri & Alat Ukur"
+    },
+    "TSK-0719": {
+      "title": "Laporan Asesmen Kasus Nyata (Standar)",
+      "name": "Laporan Asesmen Kasus Nyata (Standar)",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0720": {
+      "title": "Alat Ukur Skala Regulasi Akademik",
+      "name": "Alat Ukur Skala Regulasi Akademik",
+      "course": "Psikometri & Alat Ukur"
+    },
+    "TSK-0721": {
+      "title": "Thesis: CBT Penurunan Burnout",
+      "name": "Thesis: CBT Penurunan Burnout",
+      "course": "Psikologi Klinis & Konseling Dasar"
+    },
+    "TSK-0801": {
+      "title": "Hapalan Nervus Kranialis & Kadav",
+      "name": "Hapalan Nervus Kranialis & Kadav",
+      "course": "Anatomi & Fisiologi Lanjut"
+    },
+    "TSK-0802": {
+      "title": "Laporan Diseksi Sistem Jantung",
+      "name": "Laporan Diseksi Sistem Jantung",
+      "course": "Anatomi & Fisiologi Lanjut"
+    },
+    "TSK-0803": {
+      "title": "Jalur Neuromuskular Ekstremitas",
+      "name": "Jalur Neuromuskular Ekstremitas",
+      "course": "Anatomi & Fisiologi Lanjut"
+    },
+    "TSK-0804": {
+      "title": "Identifikasi Sediaan Darah Tepi",
+      "name": "Identifikasi Sediaan Darah Tepi",
+      "course": "Patologi Klinik & Parasitologi"
+    },
+    "TSK-0805": {
+      "title": "Kimia Darah & Elektrolit Pasien Syok",
+      "name": "Kimia Darah & Elektrolit Pasien Syok",
+      "course": "Patologi Klinik & Parasitologi"
+    },
+    "TSK-0806": {
+      "title": "Siklus Hidup Vektor Plasmodium",
+      "name": "Siklus Hidup Vektor Plasmodium",
+      "course": "Patologi Klinik & Parasitologi"
+    },
+    "TSK-0807": {
+      "title": "Kalkulasi Dosis Terapi Pediatrik",
+      "name": "Kalkulasi Dosis Terapi Pediatrik",
+      "course": "Farmakologi Medis & Terapi Obat"
+    },
+    "TSK-0808": {
+      "title": "Mekanisme Kerja Antibiotik Beta-Laktam",
+      "name": "Mekanisme Kerja Antibiotik Beta-Laktam",
+      "course": "Farmakologi Medis & Terapi Obat"
+    },
+    "TSK-0809": {
+      "title": "Studi Interaksi Obat Antihipertensi",
+      "name": "Studi Interaksi Obat Antihipertensi",
+      "course": "Farmakologi Medis & Terapi Obat"
+    },
+    "TSK-0810": {
+      "title": "Pemasangan Kateter & Jalur Infus",
+      "name": "Pemasangan Kateter & Jalur Infus",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0811": {
+      "title": "Jahit Luka Interrupted Suture",
+      "name": "Jahit Luka Interrupted Suture",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0812": {
+      "title": "Portofolio Resusitasi Jantung Paru",
+      "name": "Portofolio Resusitasi Jantung Paru",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0813": {
+      "title": "Dilema Etik Do Not Resuscitate",
+      "name": "Dilema Etik Do Not Resuscitate",
+      "course": "Bioetika Humaniora Kedokteran"
+    },
+    "TSK-0814": {
+      "title": "Empati Dokter-Pasien di Ruang Darurat",
+      "name": "Empati Dokter-Pasien di Ruang Darurat",
+      "course": "Bioetika Humaniora Kedokteran"
+    },
+    "TSK-0815": {
+      "title": "Penyelidikan KLB Demam Berdarah",
+      "name": "Penyelidikan KLB Demam Berdarah",
+      "course": "Kesehatan Masyarakat & Epidemiologi"
+    },
+    "TSK-0816": {
+      "title": "Skrining Sindrom Metabolik Puskesmas",
+      "name": "Skrining Sindrom Metabolik Puskesmas",
+      "course": "Kesehatan Masyarakat & Epidemiologi"
+    },
+    "TSK-0817": {
+      "title": "Kasus Polineuropati Degeneratif",
+      "name": "Kasus Polineuropati Degeneratif",
+      "course": "Anatomi & Fisiologi Lanjut"
+    },
+    "TSK-0818": {
+      "title": "Panduan Terapi Onkologi Molekuler",
+      "name": "Panduan Terapi Onkologi Molekuler",
+      "course": "Farmakologi Medis & Terapi Obat"
+    },
+    "TSK-0819": {
+      "title": "Audit Rekam Medis Infeksi Nosokomial ICU",
+      "name": "Audit Rekam Medis Infeksi Nosokomial ICU",
+      "course": "Kesehatan Masyarakat & Epidemiologi"
+    },
+    "TSK-0820": {
+      "title": "Protokol Penanganan Syok Anafilaksis",
+      "name": "Protokol Penanganan Syok Anafilaksis",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0821": {
+      "title": "Manajemen Trauma Tumpul Abdomen",
+      "name": "Manajemen Trauma Tumpul Abdomen",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0822": {
+      "title": "Portofolio Stase Bedah & Rawat Inap",
+      "name": "Portofolio Stase Bedah & Rawat Inap",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0823": {
+      "title": "Audit Penyakit Tropis & Resistensi Multidrug",
+      "name": "Audit Penyakit Tropis & Resistensi Multidrug",
+      "course": "Patologi Klinik & Parasitologi"
+    },
+    "TSK-0824": {
+      "title": "Ujian Keterampilan Klinis (OSCE Nasional)",
+      "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
+      "course": "Keterampilan Klinis & Bedah Minor"
+    },
+    "TSK-0901": {
+      "title": "Resume BAP Saksi Pidana",
+      "name": "Resume BAP Saksi Pidana",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-0902": {
+      "title": "Surat Dakwaan Alternatif Pidana",
+      "name": "Surat Dakwaan Alternatif Pidana",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-0903": {
+      "title": "Eksepsi Kewenangan Mengadili",
+      "name": "Eksepsi Kewenangan Mengadili",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-0904": {
+      "title": "Klausul Baku Kontrak Digital",
+      "name": "Klausul Baku Kontrak Digital",
+      "course": "Hukum Perikatan & Kontrak Bisnis"
+    },
+    "TSK-0905": {
+      "title": "Audit Wanprestasi Pengadaan",
+      "name": "Audit Wanprestasi Pengadaan",
+      "course": "Hukum Perikatan & Kontrak Bisnis"
+    },
+    "TSK-0906": {
+      "title": "Perjanjian Kerahasiaan (NDA)",
+      "name": "Perjanjian Kerahasiaan (NDA)",
+      "course": "Hukum Perikatan & Kontrak Bisnis"
+    },
+    "TSK-0907": {
+      "title": "Anotasi Putusan MK Uji Materi",
+      "name": "Anotasi Putusan MK Uji Materi",
+      "course": "Hukum Tata Negara & Konstitusi"
+    },
+    "TSK-0908": {
+      "title": "Makalah Sengketa Lembaga Negara",
+      "name": "Makalah Sengketa Lembaga Negara",
+      "course": "Hukum Tata Negara & Konstitusi"
+    },
+    "TSK-0909": {
+      "title": "Komparasi Sistem Pemilu Terbuka",
+      "name": "Komparasi Sistem Pemilu Terbuka",
+      "course": "Hukum Tata Negara & Konstitusi"
+    },
+    "TSK-0910": {
+      "title": "Pledoi Pembelaan Sidang Semu",
+      "name": "Pledoi Pembelaan Sidang Semu",
+      "course": "Praktik Peradilan Semu (Moot Court)"
+    },
+    "TSK-0911": {
+      "title": "Simulasi Pemeriksaan Silang",
+      "name": "Simulasi Pemeriksaan Silang",
+      "course": "Praktik Peradilan Semu (Moot Court)"
+    },
+    "TSK-0912": {
+      "title": "Putusan Hakim Vonnis Lengkap",
+      "name": "Putusan Hakim Vonnis Lengkap",
+      "course": "Praktik Peradilan Semu (Moot Court)"
+    },
+    "TSK-0913": {
+      "title": "Keadilan Distributif John Rawls",
+      "name": "Keadilan Distributif John Rawls",
+      "course": "Filsafat Hukum & Logika Yuridis"
+    },
+    "TSK-0914": {
+      "title": "Kritik Positivisme Hans Kelsen",
+      "name": "Kritik Positivisme Hans Kelsen",
+      "course": "Filsafat Hukum & Logika Yuridis"
+    },
+    "TSK-0915": {
+      "title": "Pendaftaran Merek Dagang UKM",
+      "name": "Pendaftaran Merek Dagang UKM",
+      "course": "Hukum Kekayaan Intelektual"
+    },
+    "TSK-0916": {
+      "title": "Hak Cipta Karya Seni Berbasis AI",
+      "name": "Hak Cipta Karya Seni Berbasis AI",
+      "course": "Hukum Kekayaan Intelektual"
+    },
+    "TSK-0917": {
+      "title": "Peninjauan Kembali Novum Baru",
+      "name": "Peninjauan Kembali Novum Baru",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-0918": {
+      "title": "Restrukturisasi Utang & Kepailitan",
+      "name": "Restrukturisasi Utang & Kepailitan",
+      "course": "Hukum Perikatan & Kontrak Bisnis"
+    },
+    "TSK-0919": {
+      "title": "Berkas Memori Banding Tipikor",
+      "name": "Berkas Memori Banding Tipikor",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-0920": {
+      "title": "Legal Opinion Akuisisi Korporasi",
+      "name": "Legal Opinion Akuisisi Korporasi",
+      "course": "Hukum Perikatan & Kontrak Bisnis"
+    },
+    "TSK-0921": {
+      "title": "Thesis: Regulasi Digital Assets",
+      "name": "Thesis: Regulasi Digital Assets",
+      "course": "Hukum Acara Pidana & Perdata"
+    },
+    "TSK-1001": {
+      "title": "Dataset Preprocessing Pipeline Dataset Citra [Bot Slot]",
+      "name": "Dataset Preprocessing Pipeline Dataset Citra [Bot Slot]",
+      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+    },
+    "TSK-1002": {
+      "title": "Model Fine-Tuning Model ResNet Transfer Learning [Bot Slot]",
+      "name": "Model Fine-Tuning Model ResNet Transfer Learning [Bot Slot]",
+      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+    },
+    "TSK-1003": {
+      "title": "Analisis Matriks Konfusi & F1-Score [Bot Slot]",
+      "name": "Analisis Matriks Konfusi & F1-Score [Bot Slot]",
+      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+    },
+    "TSK-1004": {
+      "title": "Simulasi Gerak Invers Kinematika Robot [Bot Slot]",
+      "name": "Simulasi Gerak Invers Kinematika Robot [Bot Slot]",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1005": {
+      "title": "Kalibrasi Odometri Sensor Fusion Kalman Filter [Bot Slot]",
+      "name": "Kalibrasi Odometri Sensor Fusion Kalman Filter [Bot Slot]",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1006": {
+      "title": "Implementasi Path Planning Algoritma A* [Bot Slot]",
+      "name": "Implementasi Path Planning Algoritma A* [Bot Slot]",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1007": {
+      "title": "Segmentasi Objek Realtime YOLOv8 [Bot Slot]",
+      "name": "Segmentasi Objek Realtime YOLOv8 [Bot Slot]",
+      "course": "Computer Vision & Sensor Fusion"
+    },
+    "TSK-1008": {
+      "title": "Estimasi Kedalaman Stereo Vision [Bot Slot]",
+      "name": "Estimasi Kedalaman Stereo Vision [Bot Slot]",
+      "course": "Computer Vision & Sensor Fusion"
+    },
+    "TSK-1009": {
+      "title": "Optimasi Edge Inference Model Quantization [Bot Slot]",
+      "name": "Optimasi Edge Inference Model Quantization [Bot Slot]",
+      "course": "Computer Vision & Sensor Fusion"
+    },
+    "TSK-1010": {
+      "title": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
+      "name": "Firmware RTOS Komunikasi CAN Bus [No-AI]",
+      "course": "Sistem Tertanam & IoT Cerdas"
+    },
+    "TSK-1011": {
+      "title": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
+      "name": "Perakitan Driver Motor H-Bridge MOSFET [No-AI]",
+      "course": "Sistem Tertanam & IoT Cerdas"
+    },
+    "TSK-1012": {
+      "title": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
+      "name": "Rancang Bangun PCB Sensor Fusion 4 Lapis [No-AI]",
+      "course": "Sistem Tertanam & IoT Cerdas"
+    },
+    "TSK-1013": {
+      "title": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
+      "name": "Solder Rig Sensor Lidar & Baterai LiPo [No-AI]",
+      "course": "Sistem Tertanam & IoT Cerdas"
+    },
+    "TSK-1014": {
+      "title": "Tokenisasi & Embedding Transformer Model [Bot Slot]",
+      "name": "Tokenisasi & Embedding Transformer Model [Bot Slot]",
+      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+    },
+    "TSK-1015": {
+      "title": "Audit Bias Algoritmik Model AI [Bot Slot]",
+      "name": "Audit Bias Algoritmik Model AI [Bot Slot]",
+      "course": "Etika Komputasi & Keamanan AI"
+    },
+    "TSK-1016": {
+      "title": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
+      "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
+      "course": "Etika Komputasi & Keamanan AI"
+    },
+    "TSK-1017": {
+      "title": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
+      "name": "Pengujian Uji Tabrak Robot Otonom Lapangan [No-AI]",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1018": {
+      "title": "Deploy Sistem Telemetri Swarm Robotics [Bot Slot]",
+      "name": "Deploy Sistem Telemetri Swarm Robotics [Bot Slot]",
+      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+    },
+    "TSK-1019": {
+      "title": "Eksperimen Reinforcement Learning Navigasi [Bot Slot]",
+      "name": "Eksperimen Reinforcement Learning Navigasi [Bot Slot]",
+      "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan"
+    },
+    "TSK-1020": {
+      "title": "Performance Benchmark: Latensi Model AI Tertanam [Bot Slot]",
+      "name": "Performance Benchmark: Latensi Model AI Tertanam [Bot Slot]",
+      "course": "Computer Vision & Sensor Fusion"
+    },
+    "TSK-1021": {
+      "title": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
+      "name": "Debugging Kernel Driver I2C Linux Robotik [No-AI]",
+      "course": "Sistem Tertanam & IoT Cerdas"
+    },
+    "TSK-1022": {
+      "title": "Platform Robot Patroli Gudang Otonom [No-AI]",
+      "name": "Platform Robot Patroli Gudang Otonom [No-AI]",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1023": {
+      "title": "Arsitektur Agen Multi-Modal LLM Robotik [Bot Slot]",
+      "name": "Arsitektur Agen Multi-Modal LLM Robotik [Bot Slot]",
+      "course": "Pemrosesan Bahasa Alami (NLP) Lanjut"
+    },
+    "TSK-1024": {
+      "title": "Prototipe Lengan Robot AI Otonom 6-DOF",
+      "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1025": {
+      "title": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
+      "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1026": {
+      "title": "Thesis: Deep Reinforcement Learning Robotika",
+      "name": "Thesis: Deep Reinforcement Learning Robotika",
+      "course": "Kinematika & Dinamika Robot Otonom"
+    },
+    "TSK-1101": {
+      "title": "Typology Study: Ruang Komunal Hunian [Early Lock]",
+      "name": "Typology Study: Ruang Komunal Hunian [Early Lock]",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1102": {
+      "title": "Analisis Tapak & Mikroklimat Tropis [Early Lock]",
+      "name": "Analisis Tapak & Mikroklimat Tropis [Early Lock]",
+      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+    },
+    "TSK-1103": {
+      "title": "Detail Sambungan Baja & Fasad Kaca [Early Lock]",
+      "name": "Detail Sambungan Baja & Fasad Kaca [Early Lock]",
+      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+    },
+    "TSK-1104": {
+      "title": "Critical Study of Pencahayaan Alami & Shading Fasad",
+      "name": "Critical Study of Pencahayaan Alami & Shading Fasad",
+      "course": "Teknologi Bahan & Detail Arsitektur"
+    },
+    "TSK-1105": {
+      "title": "Transformasi Konsep Massa & Gubahan Bentuk",
+      "name": "Transformasi Konsep Massa & Gubahan Bentuk",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1106": {
+      "title": "Modelling Komputasional Energi Bangunan",
+      "name": "Modelling Komputasional Energi Bangunan",
+      "course": "Sains Bangunan & Arsitektur Hijau Tropis"
+    },
+    "TSK-1107": {
+      "title": "Rancangan Denah & Tata Ruang Fasilitas Publik",
+      "name": "Rancangan Denah & Tata Ruang Fasilitas Publik",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1108": {
+      "title": "Maket Fasad & Struktur Cangkang Bentang Lebar",
+      "name": "Maket Fasad & Struktur Cangkang Bentang Lebar",
+      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+    },
+    "TSK-1109": {
+      "title": "Detail Engineering Design (DED) Gedung 5 Lantai",
+      "name": "Detail Engineering Design (DED) Gedung 5 Lantai",
+      "course": "Teknologi Bahan & Detail Arsitektur"
+    },
+    "TSK-1110": {
+      "title": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
+      "name": "Perancangan Kompleks Pusat Seni & Budaya Komunal",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1111": {
+      "title": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
+      "name": "Maket Akrilik Detail Struktur Truss Jembatan Penyeberangan",
+      "course": "Struktur & Konstruksi Bangunan Bentang Lebar"
+    },
+    "TSK-1112": {
+      "title": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
+      "name": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
+      "course": "Teori & Kritik Arsitektur Kontemporer"
+    },
+    "TSK-1113": {
+      "title": "Portofolio Komprehensif Studio Sayembara Arsitektur",
+      "name": "Portofolio Komprehensif Studio Sayembara Arsitektur",
+      "course": "Kode Etik Arsitek & Manajemen Properti"
+    },
+    "TSK-1114": {
+      "title": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
+      "name": "Perancangan Terminal Bandara Ramah Lingkungan (Standar)",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1115": {
+      "title": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
+      "name": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1116": {
+      "title": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
+      "name": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
+      "course": "Studio Perancangan Arsitektur Lanjut"
+    },
+    "TSK-1201": {
+      "title": "Determinasi Spektrofotometri UV-Vis Logam Berat",
+      "name": "Determinasi Spektrofotometri UV-Vis Logam Berat",
+      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+    },
+    "TSK-1202": {
+      "title": "Compound Synthesis: Kompleks Koordinasi Kobalt",
+      "name": "Compound Synthesis: Kompleks Koordinasi Kobalt",
+      "course": "Kimia Anorganik & Struktur Kristal"
+    },
+    "TSK-1203": {
+      "title": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
+      "name": "Kromatografi Lapis Tipis (TLC) Bahan Alam",
+      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+    },
+    "TSK-1204": {
+      "title": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
+      "name": "Kinetika Reaksi Hidrolisis Ester Orde Dua",
+      "course": "Kimia Fisika & Termodinamika Larutan"
+    },
+    "TSK-1205": {
+      "title": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
+      "name": "Isolasi & Pemurnian Senyawa Alkaloid Daun Herbal",
+      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+    },
+    "TSK-1206": {
+      "title": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
+      "name": "Karakterisasi Struktur Molekul Spektroskopi FTIR",
+      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+    },
+    "TSK-1207": {
+      "title": "Analisis Kalorimetri Bom Entalpi Pembakaran",
+      "name": "Analisis Kalorimetri Bom Entalpi Pembakaran",
+      "course": "Kimia Fisika & Termodinamika Larutan"
+    },
+    "TSK-1208": {
+      "title": "Pemodelan Komputasional Kimia Kuantum DFT",
+      "name": "Pemodelan Komputasional Kimia Kuantum DFT",
+      "course": "Kimia Fisika & Termodinamika Larutan"
+    },
+    "TSK-1209": {
+      "title": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
+      "name": "Uji Potensial Redoks Senyawa Kuinon Siklik Voltametri",
+      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+    },
+    "TSK-1210": {
+      "title": "Analisis Kinetika Enzim Model Michaelis-Menten",
+      "name": "Analisis Kinetika Enzim Model Michaelis-Menten",
+      "course": "Biokimia Struktur & Kinetika Enzim"
+    },
+    "TSK-1211": {
+      "title": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
+      "name": "Elektroforesis Gel Poliakrilamida (SDS-PAGE) Protein",
+      "course": "Biokimia Struktur & Kinetika Enzim"
+    },
+    "TSK-1212": {
+      "title": "Compound Synthesis: Turunan Kalkon Ramah Lingkungan",
+      "name": "Compound Synthesis: Turunan Kalkon Ramah Lingkungan",
+      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+    },
+    "TSK-1213": {
+      "title": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
+      "name": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
+      "course": "Kimia Anorganik & Struktur Kristal"
+    },
+    "TSK-1214": {
+      "title": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
+      "name": "Elusidasi Struktur Molekul Organik Kompleks NMR 2D",
+      "course": "Kimia Analitik Spektroskopi & Kromatografi"
+    },
+    "TSK-1215": {
+      "title": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
+      "name": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
+      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+    },
+    "TSK-1216": {
+      "title": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
+      "name": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
+      "course": "Kimia Anorganik & Struktur Kristal"
+    },
+    "TSK-1217": {
+      "title": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
+      "name": "Fabrikasi & Uji Efisiensi Sel Surya Tersensitisasi Pewarna (DSSC)",
+      "course": "Kimia Fisika & Termodinamika Larutan"
+    },
+    "TSK-1218": {
+      "title": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
+      "name": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
+      "course": "Metodologi Riset Kimia & Keselamatan Lab B3"
+    },
+    "TSK-1219": {
+      "title": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
+      "name": "Isolasi Senyawa Bioaktif Antimalaria Tumbuhan Endemik (Standar)",
+      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+    },
+    "TSK-1220": {
+      "title": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
+      "name": "Desain Katalis Nanokomposit Fotokatalitik Degradasi Polutan B3",
+      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+    },
+    "TSK-1221": {
+      "title": "Thesis: Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
+      "name": "Thesis: Sintesis Total Senyawa Flavonoid Anti-Kanker & Uji Bioavailabilitas",
+      "course": "Kimia Organik Sintesis & Mekanisme Reaksi"
+    }
+  },
+  "events": {
+    "EVT_01": {
+      "title": "AI Prompt Speedrun vs Solo Research",
+      "description": "Your thesis chapter is completely stalled. A generative AI tool can cook up a whole chapter in five seconds, but if the prof quizzes your logic during presentation, you might get cooked.",
+      "optionA": "Spam AI Prompts!",
+      "optionB": "Type Every Word Solo!"
+    },
+    "EVT_02": {
+      "title": "Late Night Squad Invite vs Catching Sleep",
+      "description": "Your roommate pulls up with extra controllers. The boys need a fourth player for ranked matches, but you were literally about to pass out.",
+      "optionA": "Run It Up With The Squad!",
+      "optionB": "Hit The Bed Early!"
+    },
+    "EVT_03": {
+      "title": "Sudden Club Crisis vs Desk Lock-In",
+      "description": "Student council just dropped an emergency ping in Discord. Your afternoon study block is about to get nuked by event logistics.",
+      "optionA": "Pull Up & Lead The Meeting!",
+      "optionB": "Mute Discord & Grind Tasks!"
+    },
+    "EVT_04": {
+      "title": "War Perpus vs Jebol Dompet",
+      "description": "Buku babon rujukan utama ujian hanya tersisa satu cetak di perpustakaan dan sedang dipinjam mahasiswa lain. Pilihannya membeli buku asli seharga uang makan sepekan, atau sabar menunggu giliran pengembalian.",
+      "optionA": "Beli Buku Ori!",
+      "optionB": "Masuk Waiting List Perpus Aja!"
+    },
+    "EVT_05": {
+      "title": "Kafe Hits Hore vs Pertapaan Kos",
+      "description": "Teman sekelompok mengajak kumpul nugas di kafe yang ramai playlist musik kencang. Suasananya seru untuk nongkrong dan melepas penat, tetapi terlalu bising untuk fokus analisis rumit.",
+      "optionA": "OTW Kafe Bareng!",
+      "optionB": "Bertapa di Kamar Kos!"
+    },
+    "EVT_06": {
+      "title": "Beban Free-Rider Menghilang",
+      "description": "H-1 pengumpulan proyek besar, rekan sekelompokmu tiba-tiba menghilang tanpa kabar dengan alasan klise \"laptop rusak di kampung\". Bagian tugasnya masih kosong melompong padahal nilaimu ikut dipertaruhkan!",
+      "optionA": "Gendong Sendiri Sampe Tuntas!",
+      "optionB": "Adukan ke Dosen & Kerjakan Bagian Sendiri!"
+    },
+    "EVT_07": {
+      "title": "Ajakan Ngopi Santai Saat Deadline Mengintai",
+      "description": "Grup sirkel pertemanan mendadak mengajak ngopi malam ini karena kawan lama sedang pulang ke kota. Di meja belajarmu, tumpukan kuis mingguan dan bahan bacaan kuliah besok pagi belum tersentuh sama sekali.",
+      "optionA": "Gas Nongkrong Dulu!",
+      "optionB": "Bertahan di Kamar! (Tahan Godaan Tongkrongan)"
+    },
+    "EVT_08": {
+      "title": "BSOD Menjelang Dateline!",
+      "description": "Layar laptop mendadak memunculkan Blue Screen of Death (BSOD) tepat di tengah proses render proyek akhir yang belum sempat dicadangkan ke cloud. Suara kipas pendingin meraung keras sebelum mesin padam total.",
+      "optionA": "Oprek Mandiri Sampe Nyala!",
+      "optionB": "Lempar ke Tukang Servis & Melipir ke Lab!"
+    },
+    "EVT_09": {
+      "title": "Alarm Darurat Lambung!",
+      "description": "Tubuhmu menggigil dan pandangan berkunang-kunang hebat saat terbangun setelah berhari-hari begadang ditemani mi instan. Memaksakan diri ke kampus bisa berujung pingsan, tetapi istirahat total akan menunda agenda harian.",
+      "optionA": "Bedrest Total & Minum Obat!",
+      "optionB": "Telan Obat Warung, Gas Kuliah!!"
+    },
+    "EVT_10": {
+      "title": "Cuan Lembur vs Solidaritas Kelompok",
+      "description": "Supervisor kedai kopi tempatmu bekerja part-time menawarkan shift darurat malam ini dengan upah lembur dua kali lipat. Namun, kelompok tugas besarmu sudah mengunci jadwal rapat pleno krusial pada jam yang sama.",
+      "optionA": "Ambil Cuan Lembur!",
+      "optionB": "Hadir Rapat Kelompok!"
+    },
+    "EVT_11": {
+      "title": "Krisis Sampel Skripsi Macet",
+      "description": "Tautan kuesioner penelitian sudah berhari-hari disebar ke ratusan grup percakapan, namun jumlah responden masih jauh dari batas sampel minimum. Tanggal seminar hasil kian mendekat dan olah data belum bisa berjalan.",
+      "optionA": "Bikin Giveaway E-Wallet!",
+      "optionB": "Turun ke Lapangan!"
+    },
+    "EVT_12": {
+      "title": "Magang Idaman MSIB vs Jalur Cepat Sarjana",
+      "description": "Kamu dinyatakan lolos seleksi magang prestisius di top tech company, namun birokrasi prodi menolak konversi penuh 20 SKS. Menerimanya menuntutmu menjalani peran ganda: profesional di siang hari, dan pejuang skripsi di malam hari.",
+      "optionA": "Sikat Magang Idaman!",
+      "optionB": "Tolak Dulu, Mau Fokus Wisuda Tepat Waktu!"
+    }
+  },
+  "endings": {
+    "END_01": {
+      "title": "The Golden Graduate (Cum Laude Flex)",
+      "description": "Commencement day pulled up and your name got called for Cum Laude to thunderous applause. You walked that stage with shiny grades, peak health, and the whole squad going wild in the bleachers.",
+      "conditionDescription": "\"Proved you can secure the bag without crashing out fr fr.\""
+    },
+    "END_02": {
+      "title": "The Hollow Achiever (Spiritually Cooked)",
+      "description": "Got the honors paper in hand, but you're completely dead inside staring at the floor. Shaking from months of sleepless crunch, and you forgot what genuine laughter even feels like.",
+      "conditionDescription": "\"Beat the final boss, but paid with your soul no cap.\""
+    },
+    "END_03": {
+      "title": "The Balanced Journey (Vibe God)",
+      "description": "Solid GPA and immaculate vibes. Celebrated post-defense crushing midnight instant noodles with the boys, laughing about surviving the semester trenches together.",
+      "conditionDescription": "\"Not about being perfect, it's about keeping the squad whole.\""
+    },
+    "END_04": {
+      "title": "The Pragmatic Survivor (C's Get Degrees)",
+      "description": "A diploma is a diploma. Didn't kiss up to professors or sweat the small stuff; just got the job done on time without wrecking your mental. Walked out the campus gates chilling.",
+      "conditionDescription": "\"Real world cares about resilience, not perfection.\""
+    },
+    "END_05": {
+      "title": "The 85% Clutch (23:59 Legend)",
+      "description": "Clock hit 23:59 and you slammed send with 1% battery left. Draft was rough around the edges, but hitting send instead of overthinking saved your whole academic career.",
+      "conditionDescription": "\"Perfectionism is a scam, clutch submit saved your life.\""
+    },
+    "END_06": {
+      "title": "Barely Made It (Scraped By)",
+      "description": "Teetering on the edge of getting kicked out, but you crossed the finish line. Full of scars and regret, but you never folded until the final boss was cleared.",
+      "conditionDescription": "\"Scraped through the trenches, now don't fumble next semester.\""
+    },
+    "END_07": {
+      "title": "The Total Burnout (Absolute Crash Out)",
+      "description": "Locked in way too hard late at night until your vision went black. Woke up in the campus clinic hooked up to an IV with the doctor telling you to stop tweaking.",
+      "conditionDescription": "\"Your body doesn't negotiate with your ego. When you refuse to rest, it pulls the plug.\""
+    },
+    "END_08": {
+      "title": "The Apathy Drop-Out (Ghost Mode)",
+      "description": "Blank document glowing on screen and you just felt completely empty. No panic, just numb. Slammed the laptop shut, pulled the blanket up, and ghosted the whole semester.",
+      "conditionDescription": "\"Numbness is deadlier than any bad grade fr fr.\""
+    },
+    "END_09": {
+      "title": "The Attendance Trap (Banned by Roll Call)",
+      "description": "Logged into the student portal and saw a fat red 'F' for attendance violations. Tried to explain you were grinding assignments, but the registrar showed zero mercy.",
+      "conditionDescription": "\"Showing up is literally 90% of the game. Can't outsmart the attendance sheet.\""
+    },
+    "END_10": {
+      "title": "The Unfinished Semester (Ran Out of Time)",
+      "description": "Semester arc wrapped up and your thesis was still in beta testing. Advisor denied your extension plea. See you next semester with the freshmen.",
+      "conditionDescription": "\"Procrastinating ain't solving it; the registrar ain't waiting for you.\""
+    }
+  },
+  "achievements": {
+    "ACH_001": {
+      "name": "First Step Locked In",
+      "desc": "Knock out and hand in your very first college assignment this run.",
+      "hint": "Grab a task from the drawer and finish it clean 100%."
+    },
+    "ACH_002": {
+      "name": "Pomodoro Lock-In Rhythm",
+      "desc": "Run the Pomodoro Technique card 5 times in one semester.",
+      "hint": "Lock in for 25 mins straight and chill for 5 mins over and over."
+    },
+    "ACH_003": {
+      "name": "Monster Task Slicer",
+      "desc": "Use Task Chunking 3 times to chop massive projects into pieces.",
+      "hint": "Slice scary big projects down to small easy chunks."
+    },
+    "ACH_004": {
+      "name": "Feynman Method Explained",
+      "desc": "Run the Feynman Method 3 times in one semester.",
+      "hint": "Break down hard theories so simply that your non-major homie gets it."
+    },
+    "ACH_005": {
+      "name": "Active Recall Brain Check",
+      "desc": "Run Active Recall cards 3 times to test your memory without looking.",
+      "hint": "Shut your binder and quiz your brain cold before exam day drops."
+    },
+    "ACH_006": {
+      "name": "Time Blocking Shield",
+      "desc": "Use Time Blocking 3 times in one run.",
+      "hint": "Lock down study hours strictly so nobody distracts your grind."
+    },
+    "ACH_007": {
+      "name": "Leitner Box System",
+      "desc": "Drop the Leitner System card 3 times in a single semester.",
+      "hint": "Sort tough and easy flashcards into boxes and review on a schedule."
+    },
+    "ACH_008": {
+      "name": "Mind Map Big Picture",
+      "desc": "Run Mind Mapping 3 times in a single semester.",
+      "hint": "Link all lecture concepts together into a massive visual chart."
+    },
+    "ACH_009": {
+      "name": "Pareto 80/20 Big Brain",
+      "desc": "Play Pareto Principle 3 times in one semester.",
+      "hint": "Lock all energy onto the 20% high-yield concepts that decide 80% of the exam."
+    },
+    "ACH_010": {
+      "name": "Eisenhower Matrix Filter",
+      "desc": "Use Eisenhower Matrix 3 times in one semester.",
+      "hint": "Filter what is urgent vs actually important before assignments swamp you."
+    },
+    "ACH_011": {
+      "name": "Eat That Frog First",
+      "desc": "Drop Eat That Frog! in the Morning phase 3 times.",
+      "hint": "Knock out the nastiest assignment early in the AM when your brain is peak."
+    },
+    "ACH_012": {
+      "name": "Rubber Duck Yap Session",
+      "desc": "Talk to the Rubber Duck 3 times in one semester.",
+      "hint": "Yap through assignment roadblocks step by step until the logic clicks."
+    },
+    "ACH_013": {
+      "name": "5-Second Rule No Delay",
+      "desc": "Hit the 5-Second Rule 4 times in one semester.",
+      "hint": "Count down 5-4-3-2-1 and lock in instantly before laziness wins."
+    },
+    "ACH_014": {
+      "name": "Card Draft Hoarder",
+      "desc": "Draft 3 fresh study technique cards in one semester.",
+      "hint": "Use chapter switches to grab new technique cards for your hand."
+    },
+    "ACH_015": {
+      "name": "Deck Thinning Cleanup",
+      "desc": "Use Deck Thinning twice in one semester.",
+      "hint": "Trash weak cards so your hand only pulls heat every turn."
+    },
+    "ACH_016": {
+      "name": "Zero Midnight Panic",
+      "desc": "Finish a Big assignment or Final Project before Cycle 14.",
+      "hint": "Chip away early so you are not sweating bullets right before finals."
+    },
+    "ACH_017": {
+      "name": "Max Mental Burden Survivor",
+      "desc": "Clear a study phase while Mental Burden is redlining at 6 or higher.",
+      "hint": "Stay frosty and get work done even when your desk is overflowing with work."
+    },
+    "ACH_018": {
+      "name": "Packed Desk Planner",
+      "desc": "Pin 3 assignments to your study desk at the same time.",
+      "hint": "Grab tasks from the drawer and stack your desk with 3 active projects."
+    },
+    "ACH_019": {
+      "name": "Pomodoro & Recall Combo",
+      "desc": "Play Pomodoro and Active Recall back to back across two phases.",
+      "hint": "Chain time-focus with flashcard memory retrieval in two straight phases."
+    },
+    "ACH_020": {
+      "name": "MAPS-15 Autonomous God",
+      "desc": "Score High / Autonomous on the final MAPS-15 self-regulation sheet.",
+      "hint": "Balance self-goals, chill vibes, and smart reflections all semester."
+    },
+    "ACH_021": {
+      "name": "Vibe: Bangkit dari Krisis Stres",
+      "desc": "Berhasil meredakan kondisi Stres Tinggi (dari level genting >= 8 kembali ke zona tenang <= 3) sebelum terkena Burnout Total.",
+      "hint": "Saat beban pikiran mendekati batas ambang, prioritaskan istirahat dan redam ketegangan."
+    },
+    "ACH_022": {
+      "name": "Vibe: Hanyut dalam Konsentrasi (The Zone)",
+      "desc": "Mengaktifkan dan menikmati kondisi fokus mendalam The Zone selama babak belajar.",
+      "hint": "Padukan energi prima dan ketenangan batin untuk mencapai konsentrasi tanpa distraksi."
+    },
+    "ACH_023": {
+      "name": "Vibe: Rehat Penuh Kesadaran",
+      "desc": "Memanfaatkan 4 variasi jenis istirahat yang berbeda dalam satu semester (Power Nap, Tidur Nyenyak, Podcast, Nongkrong, Novel Ringan, dll).",
+      "hint": "Pikiran butuh pemulihan beragam: dari rehat singkat, tidur nyenyak, hingga menikmati hiburan."
+    },
+    "ACH_024": {
+      "name": "Vibe: Keberanian Aturan 85% (Kumpul Nekat)",
+      "desc": "Berhasil meluluskan Tugas Akhir menggunakan mekanisme Aturan 85% (Kumpul Nekat).",
+      "hint": "Terkadang selesai lebih baik daripada sempurna saat tenggat waktu telah mengetuk pintu."
+    },
+    "ACH_025": {
+      "name": "Vibe: Tangguh Hadapi Dinamika Kampus",
+      "desc": "Mengambil keputusan pada 3 Event Kampus tak terduga dan menjaga semester tetap aman.",
+      "hint": "Hadapi kejutan pergaulan, kegiatan himpunan, dan dinamika kampus dengan kepala dingin."
+    },
+    "ACH_026": {
+      "name": "Vibe: Keseimbangan Hidup Semester",
+      "desc": "Menuntaskan satu semester tanpa pernah terkena Burnout Total (Stres ≥ 10) atau Apatis (Joy = 0).",
+      "hint": "Jaga suasana hati dan tingkat ketegangan pikiran tetap dalam rentang stabil sepanjang waktu."
+    },
+    "ACH_027": {
+      "name": "Vibe: Relaksasi Sore Hari yang Teduh",
+      "desc": "Mengambil waktu istirahat di babak Sore pada 3 cycle yang berbeda.",
+      "hint": "Luangkan waktu sejenak di senja hari untuk memulihkan tenaga sebelum sesi malam tiba."
+    },
+    "ACH_028": {
+      "name": "Vibe: Tidur Berkualitas Tanpa Beban",
+      "desc": "Menggunakan aksi Istirahat Tidur Cukup saat Beban Mental bernilai 0.",
+      "hint": "Rasakan tidur paling nyenyak saat seluruh tugas di meja telah selesai dikumpulkan."
+    },
+    "ACH_029": {
+      "name": "Vibe: Pereda Kepanikan Menjelang Ujian",
+      "desc": "Memanfaatkan teknik relaksasi saat Stres bernilai 7 untuk mencegah ambang bahaya Stres 8.",
+      "hint": "Kenali tanda peringatan dini kecemasan sebelum pikiran masuk fase panik akut."
+    },
+    "ACH_030": {
+      "name": "Vibe: Pelindung Semangat Belajar (Joy Guard)",
+      "desc": "Menaikkan nilai Joy dari level kritis (≤ 2) kembali ke zona ceria (≥ 7).",
+      "hint": "Temukan kembali kebahagiaan belajar lewat hobi dan interaksi suportif dengan kawan."
+    },
+    "ACH_031": {
+      "name": "Vibe: Tidur Siang Penyegar Pikiran (Power Nap)",
+      "desc": "Mengambil istirahat tidur siang singkat di babak Siang sebanyak 3 kali.",
+      "hint": "Rehat 15–20 menit di tengah hari mampu menyegarkan kembali daya serap otak."
+    },
+    "ACH_032": {
+      "name": "Vibe: Obrolan Suportif Teman Kos",
+      "desc": "Menggunakan aksi istirahat ngobrol santai minimal 3 kali dalam satu semester.",
+      "hint": "Jangan pendam beban sendirian; berbagi tawa sejenak dengan teman bisa mengusir jenuh."
+    },
+    "ACH_033": {
+      "name": "Vibe: Menikmati Cerita Fiksi (Membaca Novel Ringan)",
+      "desc": "Menggunakan aksi istirahat Membaca Novel Ringan minimal 3 kali dalam satu semester untuk memulihkan Joy dan memicu bonus pemahaman materi.",
+      "hint": "Luangkan waktu menyelami bacaan fiksi ringan untuk mengembalikan kesegaran pikiran."
+    },
+    "ACH_034": {
+      "name": "Vibe: Penyelesai Lima Event Kampus",
+      "desc": "Menyelesaikan dan mengambil keputusan bijak pada minimal 5 Event Kampus tak terduga dalam satu semester.",
+      "hint": "Hadapi dinamika kehidupan pergaulan kampus dan tuntaskan 5 kejutan yang datang."
+    },
+    "ACH_035": {
+      "name": "Vibe: Keputusan Bebas Stres",
+      "desc": "Menyelesaikan 3 Event Kampus secara berturut-turut tanpa pernah memicu kenaikan poin Stres.",
+      "hint": "Pilih solusi paling berkepala dingin di setiap kejutan acara himpunan dan dinamika teman."
+    },
+    "ACH_036": {
+      "name": "Vibe: Ketenangan di Tengah Badai Ujian",
+      "desc": "Menjaga nilai Stres tetap di bawah 5 sepanjang Chapter 4 (Cycle 13 s.d. 16).",
+      "hint": "Tetap berkepala dingin di pekan penutupan semester yang penuh deadline tugas."
+    },
+    "ACH_037": {
+      "name": "Vibe: Pemulihan Energi Penuh (Max Energy)",
+      "desc": "Memulihkan Energi hingga mencapai batas maksimal 10 poin.",
+      "hint": "Istirahat yang tepat dan pola tidur teratur akan mengembalikan energimu ke puncaknya."
+    },
+    "ACH_038": {
+      "name": "Vibe: Semangat Belajar Membara (Joy 10 Streak)",
+      "desc": "Mempertahankan nilai Joy maksimal 10 poin selama minimal 3 babak berturut-turut di tengah semester.",
+      "hint": "Jaga antusiasme belajarmu tetap menyala di puncak kegembiraan tanpa padam."
+    },
+    "ACH_039": {
+      "name": "Vibe: Pikiran Sejernih Embun (Zero Stress)",
+      "desc": "Mencapai nilai Stres tepat 0 poin setelah menyelesaikan sesi istirahat.",
+      "hint": "Hapus seluruh beban pikiran dan nikmati ketenangan tanpa rasa cemas sedikit pun."
+    },
+    "ACH_040": {
+      "name": "Vibe: Penyintas Tekanan Semester",
+      "desc": "Menyelesaikan semester setelah sempat mengalami Stres 9 selama 2 babak berturut-turut.",
+      "hint": "Buktikan bahwa situasi yang nyaris membakar semangat tetap bisa kamu balikkan."
+    },
+    "ACH_041": {
+      "name": "Grind: Presensi Paripurna (100% Hadir)",
+      "desc": "Menghadiri seluruh sesi perkuliahan tanpa pernah bolos sekalipun (0 absensi).",
+      "hint": "Disiplin hadir di kelas tatap muka sepanjang 16 hari kalender perkuliahan."
+    },
+    "ACH_042": {
+      "name": "Grind: Pemahaman Menyeluruh (Cap 120)",
+      "desc": "Mencapai batas maksimal 120 Poin Pemahaman pada salah satu mata kuliah.",
+      "hint": "Dalami materi kuliah melampaui tuntutan standar ujian hingga memahami konsep dasarnya."
+    },
+    "ACH_043": {
+      "name": "Grind: Transkrip Idaman (Minimal Serba B+)",
+      "desc": "Meraih nilai akhir minimal B+ di seluruh mata kuliah tanpa ada nilai C, D, atau E.",
+      "hint": "Pertahankan kualitas pengerjaan tugas dan penguasaan materi merata di setiap kelas."
+    },
+    "ACH_044": {
+      "name": "Grind: Lulusan Terbaik (Predikat Tier S)",
+      "desc": "Menyelesaikan semester dengan meraih Gelar Kelulusan Tertinggi Tier S.",
+      "hint": "Tunjukkan dedikasi terbaik lewat IPK tinggi, minim absensi, dan tugas terselesaikan."
+    },
+    "ACH_045": {
+      "name": "Grind: Kesempurnaan Mutlak (IPK 4.00 Bulat)",
+      "desc": "Meraih Indeks Prestasi Kumulatif sempurna 4.00 bulat tanpa satu pun nilai di bawah A.",
+      "hint": "Raih nilai A mutlak di seluruh mata kuliah semester aktif tanpa celah."
+    },
+    "ACH_046": {
+      "name": "Grind: Juara Bertahan Beban Berat (100% Tugas)",
+      "desc": "Menyelesaikan seluruh tugas perkuliahan aktif tanpa meninggalkan satu pun di laci tugas.",
+      "hint": "Kumpulkan seluruh tugas kuliah dari skala kecil hingga tugas akhir tepat pada waktunya."
+    },
+    "ACH_047": {
+      "name": "Grind: Master Mata Kuliah Pertama",
+      "desc": "Mencapai nilai akhir A pada mata kuliah dengan bobot SKS terbesar di semester aktif.",
+      "hint": "Prioritaskan pemahaman pada mata kuliah penentu bobot indeks prestasimu."
+    },
+    "ACH_048": {
+      "name": "Grind: Lulusan Sangat Memuaskan (Tier A)",
+      "desc": "Menyelesaikan semester dengan meraih predikat kelulusan Tier A.",
+      "hint": "Jaga stabilitas nilai dan kehadiran kuliah untuk memastikan kelulusan memuaskan."
+    },
+    "ACH_049": {
+      "name": "Grind: Penuntas Sidang Tugas Akhir",
+      "desc": "Menuntaskan Tugas Akhir hingga progres 100% dan mengumpulkannya secara sah.",
+      "hint": "Buktikan hasil riset dan tulisan tugas akhirmu tuntas sempurna sebelum sidang akhir."
+    },
+    "ACH_050": {
+      "name": "Grind: Pemahaman Rata Menyeluruh",
+      "desc": "Mencapai minimal 80 Poin Pemahaman di seluruh mata kuliah yang diambil.",
+      "hint": "Jangan hanya unggul di satu kelas favorit; bagikan waktu belajar secara berimbang."
+    },
+    "ACH_051": {
+      "name": "Grind: Pembalik Keadaan Ujian",
+      "desc": "Meraih nilai akhir minimal B pada mata kuliah yang sempat berada di bawah 30 Poin Pemahaman di paruh awal semester (Chapter 1-2).",
+      "hint": "Bangkitkan pemahaman mata kuliah yang sempat tertinggal sebelum ujian semester tiba."
+    },
+    "ACH_052": {
+      "name": "Grind: Disiplin Tatap Muka Semester Awal",
+      "desc": "Menghadiri seluruh sesi perkuliahan aktif di Chapter 1 & 2 (8 hari pertama) tanpa pernah menggunakan hak bolos satu kali pun.",
+      "hint": "Bangun komitmen hadir di kelas sejak awal semester tanpa pernah sekali pun bolos."
+    },
+    "ACH_053": {
+      "name": "Grind: Penuntas Tugas Skala Sedang",
+      "desc": "Menyelesaikan minimal 3 tugas skala Sedang dalam satu semester.",
+      "hint": "Selesaikan laporan praktikum dan makalah semesteran tepat pada waktunya."
+    },
+    "ACH_054": {
+      "name": "Grind: Pakar Proyek Skala Besar",
+      "desc": "Menyelesaikan 2 tugas kuliah skala Besar dengan progres 100% penuh.",
+      "hint": "Tuntaskan proyek besar dengan perencanaan matang tanpa tergesa-gesa."
+    },
+    "ACH_055": {
+      "name": "Grind: Kelulusan Bebas Remedial",
+      "desc": "Menuntaskan semester tanpa satupun nilai akhir C, D, atau E.",
+      "hint": "Pastikan semua mata kuliah lulus bersih tanpa perlu ujian perbaikan semester."
+    },
+    "ACH_056": {
+      "name": "Grind: Koleksi Empat Nilai A",
+      "desc": "Meraih nilai A mutlak pada minimal 4 mata kuliah dalam satu transkrip semester.",
+      "hint": "Dominasi transkrip nilaimu dengan capaian huruf A terbanyak."
+    },
+    "ACH_057": {
+      "name": "Grind: Ketuntasan Mandiri Tugas Kecil",
+      "desc": "Menyelesaikan seluruh tugas skala Kecil yang tersedia dalam semester aktif.",
+      "hint": "Tuntaskan latihan mingguan dan kuis kecil agar tidak menjadi beban di akhir."
+    },
+    "ACH_058": {
+      "name": "Grind: Strategi Belajar Tepat Sasaran",
+      "desc": "Mencapai IPK minimal 3.75 dengan total waktu bermain kurang dari 12 menit.",
+      "hint": "Buktikan pemahaman taktik belajar efektif tanpa bertele-tele dalam mengambil keputusan."
+    },
+    "ACH_059": {
+      "name": "Grind: Panen Pemahaman Kampus",
+      "desc": "Mengumpulkan total akumulasi minimal 400 Poin Pemahaman di seluruh mata kuliah semester aktif.",
+      "hint": "Perdalam pemahaman konsep di semua mata kuliah hingga akumulasi nilaimu melimpah."
+    },
+    "ACH_060": {
+      "name": "Grind: Wisudawan Teladan Kampus",
+      "desc": "Meraih kombinasi Tier S, IPK 4.00, 0 Absensi, dan 100% Tugas terselesaikan dalam satu semester.",
+      "hint": "Standar kelulusan tanpa tanding: hadir penuh, tugas bersih, dan nilai sempurna di semua lini."
+    },
+    "ACH_061": {
+      "name": "Homie: Langkah Awal Raden",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Raden.",
+      "hint": "Bimbing mahasiswa teknik yang rajin ini melewati semester pertamanya."
+    },
+    "ACH_062": {
+      "name": "Homie: Dedikasi Nirmala",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Nirmala.",
+      "hint": "Temani mahasiswi sastra yang perfeksionis ini meraih hasil akademik terbaiknya."
+    },
+    "ACH_063": {
+      "name": "Homie: Keceriaan Celyn",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Celyn.",
+      "hint": "Bantu mahasiswi seni yang ceria ini menjaga motivasi belajar tetap menyala."
+    },
+    "ACH_064": {
+      "name": "Homie: Ketangguhan Fabian",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Fabian.",
+      "hint": "Bimbing aktivis organisasi kampus ini menyeimbangkan rapat dan tugas kuliah."
+    },
+    "ACH_065": {
+      "name": "Homie: Kerja Keras Divan",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Divan.",
+      "hint": "Dukung mahasiswa pekerja paruh waktu ini menggapai mimpi sarjananya."
+    },
+    "ACH_066": {
+      "name": "Homie: Kreativitas Sheva",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Sheva.",
+      "hint": "Arahkan rasa ingin tahu mahasiswi riset ini menjadi karya akademik yang solid."
+    },
+    "ACH_067": {
+      "name": "Homie: Ketenangan Bhumi",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Bhumi di jalur tingkat Mahir.",
+      "hint": "Taklukkan dinamika emosional dan stabilitas belajar bersama mahasiswa senior ini."
+    },
+    "ACH_068": {
+      "name": "Homie: Resusitasi Mahika",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Mahika di jalur tingkat Mahir.",
+      "hint": "Bimbing mahasiswi kedokteran ini melewati shift jaga malam dan ujian klinis."
+    },
+    "ACH_069": {
+      "name": "Homie: Sidang Malam Rendra",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Rendra di jalur tingkat Mahir.",
+      "hint": "Hadapi pengadilan nasib kartu Tarot bersama mahasiswa filsafat ini."
+    },
+    "ACH_070": {
+      "name": "Homie: Algoritma Rasheed",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Rasheed di jalur tingkat Mahir.",
+      "hint": "Kendalikan drift kecerdasan buatan dan raih kelulusan bersama mahasiswa informatika ini."
+    },
+    "ACH_071": {
+      "name": "Homie: Audit Ketat Nindya",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Nindya di jalur tingkat Mahir.",
+      "hint": "Kelola skala tugas terkunci dan tuntaskan semester akuntansi tanpa selisih."
+    },
+    "ACH_072": {
+      "name": "Homie: Sintesis Presisi Pia",
+      "desc": "Menyelesaikan satu semester kelulusan bersama Pia di jalur tingkat Mahir.",
+      "hint": "Racik formula reagen kimia di laboratorium dan antarkan Pia meraih gelar sarjananya."
+    },
+    "ACH_073": {
+      "name": "Homie: Jiwa Sosial Raden",
+      "desc": "Memanfaatkan istirahat sosial (kantin/main game) minimal 4 kali dan menyelesaikan semester tanpa pernah memaksakan belajar di babak Malam bersama Raden.",
+      "hint": "Manfaatkan keramahan Raden di siang hari dan hindari begadang sendirian yang menguras staminanya."
+    },
+    "ACH_074": {
+      "name": "Homie: Sentuhan Sempurna Nirmala",
+      "desc": "Menuntaskan tugas skala Besar bersama Nirmala dengan pemahaman tepat 100%.",
+      "hint": "Terapkan ketelitian ekstra Nirmala agar mutu laporanmu tidak memiliki cela."
+    },
+    "ACH_075": {
+      "name": "Homie: Sorak Semangat Celyn",
+      "desc": "Mempertahankan nilai Joy minimal 8 selama 4 cycle berturut-turut bersama Celyn.",
+      "hint": "Sebarkan aura positif Celyn untuk menjaga suasana hati selalu ceria."
+    },
+    "ACH_076": {
+      "name": "Homie: Orderan Sampingan (Joki Fabian)",
+      "desc": "Memainkan kartu eksklusif Side Hustle bersama Fabian dan berhasil mendapatkan pesanan joki/proyek sampingan untuk mendongkrak keuntungan dan menurunkan Beban Mental.",
+      "hint": "Manfaatkan naluri bisnis taktis Fabian untuk mencari proyek sampingan di sela-sela jadwal kuliah."
+    },
+    "ACH_077": {
+      "name": "Homie: Refleksi Edukatif Divan",
+      "desc": "Memaksimalkan trait Reflective Learner dengan mengambil istirahat edukatif (baca buku/nonton dokumenter) untuk meraup lonjakan pemahaman materi (+150%) minimal 3 kali.",
+      "hint": "Istirahat bukan berarti berhenti belajar; resapi bacaan dan tontonan edukatif bersama Divan."
+    },
+    "ACH_078": {
+      "name": "Homie: Eksperimen Tak Terduga Sheva",
+      "desc": "Memainkan 4 variasi kartu teknik berbeda dalam 2 cycle bersama Sheva.",
+      "hint": "Biarkan rasa ingin tahu Sheva mencoba berbagai strategi baru di meja belajar."
+    },
+    "ACH_079": {
+      "name": "Homie: Konversi Stres Mutlak Bhumi",
+      "desc": "Memanfaatkan kemampuan adaptasi Bhumi untuk mengonversi seluruh Stres yang ada menjadi tepat 0 poin dan menyimpannya ke tabungan energi cadangan.",
+      "hint": "Ubah beban tekanan akademik menjadi kekuatan fisik murni bersama Bhumi."
+    },
+    "ACH_080": {
+      "name": "Homie: Penyintas Darurat Medis (Code Blue)",
+      "desc": "Mengalami fase darurat medis Code Blue bersama Mahika dan selamat memakai protokol Revival.",
+      "hint": "Bangkit dari ambang kolaps fisik dengan protokol resusitasi tepat waktu."
+    },
+    "ACH_081": {
+      "name": "Homie: Kemenangan Carpe Diem Rendra",
+      "desc": "Menghadapi sidang kartu malam The Court bersama Rendra dan berhasil menarik kartu Tarot keberuntungan Carpe Diem.",
+      "hint": "Petik keberuntungan tertinggi di pengadilan malam kartu Tarot bersama Rendra."
+    },
+    "ACH_082": {
+      "name": "Homie: Master Debugging AI (Sudoku 4x4)",
+      "desc": "Menyelesaikan puzzle Sudoku 4x4 untuk membersihkan galat dan drift AI bersama Rasheed tanpa menggunakan bantuan hint sekalipun.",
+      "hint": "Pecahkan kode logika Sudoku 4x4 secara murni dan mandiri demi memulihkan asisten AI."
+    },
+    "ACH_083": {
+      "name": "Homie: Disiplin Pembukuan Nindya",
+      "desc": "Menuntaskan seluruh tugas skala terkunci Nindya tanpa membiarkan ada tugas yang gugur.",
+      "hint": "Kunci urutan pengerjaan tugas akuntansi dan selesaikan satu demi satu secara tertib."
+    },
+    "ACH_084": {
+      "name": "Homie: Alkemis Formula Laboratorium (5 Reaksi)",
+      "desc": "Berhasil meracik dan mengeksekusi total 5 variasi reaksi kimia laboratorium yang berbeda bersama Pia.",
+      "hint": "Eksplorasi variasi racikan asam, basa, dan katalis demi menghasilkan 5 formula laboratorium berbeda."
+    },
+    "ACH_085": {
+      "name": "Vault: Sahabat Enam Mahasiswa (Reguler)",
+      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter mahasiswa reguler.",
+      "hint": "Luluskan Raden, Nirmala, Celyn, Fabian, Divan, dan Sheva ke gerbang sarjana."
+    },
+    "ACH_086": {
+      "name": "Vault: Kolektif Mahasiswa Tingkat Atas (Expert)",
+      "desc": "Menyelesaikan semester kelulusan dengan ke-6 karakter tingkat Mahir/Expert.",
+      "hint": "Buktikan ketangguhanmu menuntaskan semester bersama Bhumi, Mahika, Rendra, Rasheed, Nindya, dan Pia."
+    },
+    "ACH_087": {
+      "name": "Vault: Alumni Paripurna Kampus (12 Karakter)",
+      "desc": "Menuntaskan semester kelulusan dengan seluruh 12 mahasiswa Jadwal-In! tanpa terkecuali.",
+      "hint": "Raih pengakuan tertinggi sebagai saksi perjalanan seluruh mahasiswa kampus."
+    },
+    "ACH_088": {
+      "name": "Vault: Penjelajah Koleksi Catatan (25 Teknik)",
+      "desc": "Pernah memainkan minimal 25 variasi kartu teknik belajar yang berbeda di arsip pemain.",
+      "hint": "Perluas wawasan teknik belajarmu di setiap sesi penyusunan catatan baru."
+    },
+    "ACH_089": {
+      "name": "Vault: Pustakawan Catatan Lengkap (39 Teknik)",
+      "desc": "Membuka dan pernah memainkan seluruh 39 variasi kartu teknik belajar di Jadwal-In!.",
+      "hint": "Lengkapi buku catatan belajarmu hingga seluruh kartu teknik berhasil kamu mainkan."
+    },
+    "ACH_090": {
+      "name": "Vault: Sejarawan Kelulusan (10 Ending)",
+      "desc": "Membuka seluruh 10 kartu variasi Ending di Galeri Capaian Mahasiswa.",
+      "hint": "Telusuri setiap kemungkinan akhir semester: dari kelulusan gilang-gemilang hingga pelajaran hidup saat gagal."
+    },
+    "ACH_091": {
+      "name": "Vault: Kolektor Ending Kemenangan",
+      "desc": "Membuka seluruh Ending kategori Kemenangan (Ending 1 s.d. Ending 6).",
+      "hint": "Raih berbagai spektrum kelulusan sarjana dari yang sempurna hingga lulus bersyarat."
+    },
+    "ACH_092": {
+      "name": "Vault: Pemetik Hikmah Kegagalan",
+      "desc": "Pernah mengalami dan merefleksikan setidaknya satu Ending kegagalan semester.",
+      "hint": "Kegagalan adalah guru terbaik; pelajari sebabnya dan bangkit kembali di semester baru."
+    },
+    "ACH_093": {
+      "name": "Vault: Anak Kalong Kampus",
+      "desc": "Mengeksekusi aksi belajar di babak Malam sebanyak 5 cycle berturut-turut.",
+      "hint": "Biasakan menyalakan lampu meja belajar saat keheningan malam menyelimuti kosan."
+    },
+    "ACH_094": {
+      "name": "Vault: Eksplorasi Gaya Rehat (8 Ragam Istirahat)",
+      "desc": "Pernah mencoba seluruh 8 variasi aksi istirahat yang tersedia di Jadwal-In! dalam riwayat bermain.",
+      "hint": "Cobalah berbagai cara melepas lelah dari Power Nap, Tidur Nyenyak, Podcast, Nongkrong, hingga Novel Ringan."
+    },
+    "ACH_095": {
+      "name": "Vault: Koleksi Jam Krusial (Deadline Cycle 16)",
+      "desc": "Mengumpulkan Tugas Akhir tepat di hari terakhir perkuliahan (Cycle 16) sebelum semester berakhir.",
+      "hint": "Tuntaskan dan serahkan berkas tugas akhirmu tepat di penghujung hari penutupan semester."
+    },
+    "ACH_096": {
+      "name": "Vault: Tugas Akhir Paripurna",
+      "desc": "Menyelesaikan Tugas Akhir hingga mencapai progres tepat 100% dan pemahaman materi 100% murni tanpa menggunakan Aturan 85% (Kumpul Nekat).",
+      "hint": "Kumpulkan tugas akhir dalam kondisi sempurna tanpa kompromi kumpul nekat."
+    },
+    "ACH_097": {
+      "name": "Vault: Penghuni Tetap Perpustakaan",
+      "desc": "Melakukan aksi belajar mandiri selama 4 babak berturut-turut tanpa sekalipun mengambil istirahat dan tetap menjaga Stres di bawah 7.",
+      "hint": "Tunjukkan ketahanan fokus di sudut perpustakaan tanpa membiarkan pikiranmu dilanda stres."
+    },
+    "ACH_098": {
+      "name": "Vault: Pemberani Pilihan Acak (Reroll Master)",
+      "desc": "Menggunakan fasilitas Cari Ide Lain [R] hingga kuota habis dalam satu cycle.",
+      "hint": "Jangan ragu merombak kartu tanganmu saat mencari ide belajar yang lebih pas."
+    },
+    "ACH_099": {
+      "name": "Vault: Lulusan Tanpa Reroll (Tangan Murni)",
+      "desc": "Menyelesaikan satu semester penuh hingga lulus tanpa pernah menekan tombol Cari Ide Lain [R] sekalipun (menerima kartu apa adanya).",
+      "hint": "Beradaptasilah dengan apa pun kartu catatan yang kamu miliki di tangan tanpa pernah merombaknya."
+    },
+    "ACH_100": {
+      "name": "Vault: Mahasiswa Legendaris Kampus",
+      "desc": "Membuka seluruh capaian prestasi yang tersedia di Jadwal-In! (Tercatat permanen di arsip pemain dan tetap aktif sekalipun ada penambahan capaian baru di masa depan).",
+      "hint": "Jelajahi setiap sudut kampus, teknik belajar, dan perjalanan mahasiswa hingga tuntas."
+    },
+    "ACH_101": {
+      "name": "Speedrun: Kelulusan Sigap (15 Menit)",
+      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 15 menit.",
+      "hint": "Tuntaskan 16 cycle kuliah dengan tempo terarah tanpa berlama-lama di setiap babak."
+    },
+    "ACH_102": {
+      "name": "Speedrun: Kelulusan Gesit (10 Menit)",
+      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 10 menit.",
+      "hint": "Hafalkan sinergi kartu belajarmu dan tentukan aksi dengan cekatan (~9 detik per babak)."
+    },
+    "ACH_103": {
+      "name": "Speedrun: Kelulusan Kilat (7 Menit)",
+      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 7 menit.",
+      "hint": "Ambil keputusan intuitif tanpa ragu di setiap transisi babak (~6.5 detik per babak)."
+    },
+    "ACH_104": {
+      "name": "Speedrun: Kelulusan Secepat Kilat (5 Menit)",
+      "desc": "Menyelesaikan 1 semester penuh dan dinyatakan lulus dalam durasi waktu nyata maksimal 5 menit.",
+      "hint": "Batas ketangkasan reflek kognitif manusia: eksekusi kartu secara presisi dalam tempo puncak (~4.6 detik per babak)."
+    },
+    "ACH_105": {
+      "name": "Speedrun: Lulusan Terbaik Sigap (Tier S - 15 Menit)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 15 menit.",
+      "hint": "Raih kelulusan predikat puncak dengan manajemen waktu yang terencana dan efektif."
+    },
+    "ACH_106": {
+      "name": "Speedrun: Lulusan Terbaik Gesit (Tier S - 10 Menit)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 10 menit.",
+      "hint": "Kombinasikan penguasaan materi tinggi dan kecepatan pengambilan keputusan di meja belajar."
+    },
+    "ACH_107": {
+      "name": "Speedrun: Lulusan Terbaik Kilat (Tier S - 7 Menit)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 7 menit.",
+      "hint": "Ciptakan transkrip nilai sempurna dalam ritme permainan cepat tanpa kesalahan taktik."
+    },
+    "ACH_108": {
+      "name": "Speedrun: Lulusan Terbaik Sempurna Kilat (Tier S - 5 Menit)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam durasi waktu nyata maksimal 5 menit.",
+      "hint": "Karya agung pemain mahir: nilai gemilang dan kecepatan eksekusi di batas kemampuan rasional."
+    },
+    "ACH_109": {
+      "name": "Speedrun: Mahasiswa Berpengalaman (5 Semester)",
+      "desc": "Menyelesaikan total 5 semester kelulusan di riwayat akun pemain.",
+      "hint": "Terus latih kemampuan regulasi dirimu melewati 5 perjalanan kuliah berbeda."
+    },
+    "ACH_110": {
+      "name": "Speedrun: Sarjana Senior Kampus (15 Semester)",
+      "desc": "Menyelesaikan total 15 semester kelulusan di riwayat akun pemain.",
+      "hint": "Buktikan dedikasi belajar konsisten melintasi berbagai semester dan karakter."
+    },
+    "ACH_111": {
+      "name": "Speedrun: Tokoh Akademik Teladan (30 Semester)",
+      "desc": "Menyelesaikan total 30 semester kelulusan di riwayat akun pemain.",
+      "hint": "Bangun reputasi keunggulan manajemen waktu di kampus dengan 30 semester gemilang."
+    },
+    "ACH_112": {
+      "name": "Speedrun: Legenda Hidup Sivitas Akademika (50 Semester)",
+      "desc": "Menyelesaikan total 50 semester kelulusan di riwayat akun pemain.",
+      "hint": "Puncak ketekunan sejati: 50 kali mengarungi dinamika perkuliahan dari awal hingga wisuda."
+    },
+    "ACH_113": {
+      "name": "Speedrun: Predikat Unggul Ganda (Streak 2 Tier S)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 2 semester secara berturut-turut.",
+      "hint": "Buktikan bahwa capaian lulusan terbaikmu bukan sekadar keberuntungan satu kali."
+    },
+    "ACH_114": {
+      "name": "Speedrun: Trisula Lulusan Terbaik (Streak 3 Tier S)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 3 semester secara berturut-turut.",
+      "hint": "Pertahankan mutu transkrip nilai puncak melewati tiga pergantian semester berturut-turut."
+    },
+    "ACH_115": {
+      "name": "Speedrun: Kuartet Prestasi Emas (Streak 4 Tier S)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 4 semester secara berturut-turut.",
+      "hint": "Tunjukkan konsistensi kepemimpinan akademik tingkat tinggi tanpa pernah terpeleset."
+    },
+    "ACH_116": {
+      "name": "Speedrun: Dinasti Keunggulan Abadi (Streak 5 Tier S)",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dalam 5 semester secara berturut-turut.",
+      "hint": "Dominasi mutlak: 5 kali berturut-turut dinobatkan sebagai lulusan terbaik kampus."
+    },
+    "ACH_117": {
+      "name": "Speedrun: Presensi Disiplin Ganda (Streak 2 Semester)",
+      "desc": "Menuntaskan 2 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
+      "hint": "Jaga bangku kelasmu tidak pernah kosong selama 2 periode perkuliahan berturut-turut."
+    },
+    "ACH_118": {
+      "name": "Speedrun: Teladan Kehadiran Kampus (Streak 3 Semester)",
+      "desc": "Menuntaskan 3 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
+      "hint": "Buktikan komitmen tinggi menghadiri tatap muka dosen dalam 3 semester tanpa absen."
+    },
+    "ACH_119": {
+      "name": "Speedrun: Benteng Disiplin Sivitas (Streak 4 Semester)",
+      "desc": "Menuntaskan 4 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
+      "hint": "Disiplin baja mahasiswa teladan: 64 pertemuan kuliah berturut-turut selalu hadir di kelas."
+    },
+    "ACH_120": {
+      "name": "Speedrun: Integritas Presensi Paripurna (Streak 5 Semester)",
+      "desc": "Menuntaskan 5 semester berturut-turut dengan kehadiran kelas 100% penuh (0 bolos).",
+      "hint": "Rekor tertinggi integritas kehadiran mahasiswa: 80 sesi kuliah hadir tanpa pernah terlewat sekalipun."
+    },
+    "ACH_121": {
+      "name": "Tech: Pikiran Kritis Bebas Distorsi",
+      "desc": "Menuntaskan satu semester penuh tanpa membiarkan satu pun kartu Kesesatan Logika menyusup ke catatan belajarmu.",
+      "hint": "Jaga kesehatan mental dan jangan biarkan tugas kuliah terlantar berhari-hari agar prasangka buruk tidak merayapi pikiran."
+    },
+    "ACH_122": {
+      "name": "Tech: Pembersih Racun Pikiran",
+      "desc": "Berhasil membuang kartu Kesesatan Logika dari catatan belajar melalui sesi Rapikan Catatan Belajar (Deck Thinning).",
+      "hint": "Evaluasi pola pikirmu di akhir chapter dan buang alasan-alasan yang menghambat belajarmu."
+    },
+    "ACH_123": {
+      "name": "Tech: Tangguh Melawan Ad Hominem",
+      "desc": "Berhasil menyelesaikan dan mengumpulkan tugas kuliah saat kartu Ad Hominem sedang bercokol di tanganmu.",
+      "hint": "Jangan biarkan rasa kesal pada dosen membuatmu berhenti menyelesaikan kewajiban akademik."
+    },
+    "ACH_124": {
+      "name": "Tech: Kebal Bias Kesintasan",
+      "desc": "Berhasil menuntaskan progres tugas hingga 100% saat kartu Survivorship Bias aktif memotong progres belajarmu.",
+      "hint": "Abaikan cerita kawan yang mengaku tidak belajar tapi tetap dapat nilai bagus; fokus selesaikan bagianmu."
+    },
+    "ACH_125": {
+      "name": "Tech: Penakluk Dilema Hitam-Putih",
+      "desc": "Mempertahankan nilai Joy minimal 6 poin saat kartu False Dilemma berada di tangan belajar.",
+      "hint": "Hidup perkuliahan tidak selalu soal 'sempurna atau gagal total'; rawat suasana hatimu di tengah ketidakpastian."
+    },
+    "ACH_126": {
+      "name": "Tech: Detoks Nalar Ganda",
+      "desc": "Berhasil membersihkan minimal 2 kartu Kesesatan Logika yang berbeda dalam satu semester yang sama.",
+      "hint": "Jangan simpan prasangka dan pembenaran semu; rapikan berkas catatanmu di setiap kesempatan thinning."
+    },
+    "ACH_127": {
+      "name": "Tech: Kemenangan Melawan Keraguan",
+      "desc": "Meraih predikat kelulusan minimal Tier A meskipun masih ada minimal 1 kartu Kesesatan Logika tersisa di dalam deck akhir.",
+      "hint": "Buktikan bahwa kamu tetap bisa lulus dengan gemilang meski sempat diganggu bisikan pesimis di kepala."
+    },
+    "ACH_128": {
+      "name": "Tech: Ensiklopedia Kesesatan Berpikir",
+      "desc": "Pernah mengalami dan merefleksikan seluruh 5 jenis kartu Kesesatan Logika sepanjang riwayat akun bermain.",
+      "hint": "Kenali seluruh jebakan pikiran mahasiswa: dari menyalahkan orang lain, menyederhanakan masalah, hingga bias sukses semu."
+    },
+    "ACH_129": {
+      "name": "Tech: Janji Komitmen Ditepati",
+      "desc": "Mengikat janji belajar di babak Pagi lewat kartu If-Then Plan dan sukses menepatinya di babak yang ditentukan.",
+      "hint": "Buat rencana konkret: 'Jika waktu belajar tiba, maka aku akan langsung membuka berkas tugas tanpa menunda.'"
+    },
+    "ACH_130": {
+      "name": "Tech: Integritas Janji Tiga Babak",
+      "desc": "Berhasil menepati janji komitmen If-Then Plan sebanyak 3 kali dalam satu semester tanpa pernah ingkar.",
+      "hint": "Jadikan niat implementasi sebagai kebiasaan baku; apa yang kamu rencanakan di pagi hari, tuntaskan saat itu juga."
+    },
+    "ACH_131": {
+      "name": "Tech: Metakognisi Tepat Sasaran",
+      "desc": "Berhasil menebak prediksi pemahaman materi secara akurat pada pop-up interaktif kartu Judgment of Learning.",
+      "hint": "Ukur kapasitas pemahamanmu dengan jujur; jangan terlalu percaya diri dan jangan terlalu meremehkan diri."
+    },
+    "ACH_132": {
+      "name": "Tech: Pakar Kalibrasi Diri",
+      "desc": "Meraih hasil prediksi akurat pada kartu Judgment of Learning sebanyak 3 kali dalam satu semester.",
+      "hint": "Ketepatan menilai kemampuan diri adalah tanda kematangan seorang pembelajar mandiri."
+    },
+    "ACH_133": {
+      "name": "Tech: Penakluk Uji Mandiri Sulit",
+      "desc": "Memilih tingkat kesulitan 'Tinggi / Sulit' pada kartu Practice Test dan berhasil menjawab seluruh soal kuis.",
+      "hint": "Tantang dirimu dengan simulasi ujian terberat untuk melatih kesiapan mental menghadapi ujian sesungguhnya."
+    },
+    "ACH_134": {
+      "name": "Tech: Simulasi Mandiri Beruntun",
+      "desc": "Memainkan kartu Practice Test minimal 3 kali dalam satu semester untuk menguji kesiapan materi.",
+      "hint": "Biasakan menguji pemahaman lewat simulasi soal sebelum duduk di ruang ujian kampus."
+    },
+    "ACH_135": {
+      "name": "Tech: Konsolidasi Memori Malam",
+      "desc": "Memainkan kartu Sleep Consolidation di babak Malam dan menikmati pencairan bonus pemahaman di pagi hari.",
+      "hint": "Tidur cukup setelah belajar membantu otak mengendapkan dan merapikan materi kuliah ke memori permanen."
+    },
+    "ACH_136": {
+      "name": "Tech: Panen Pagi Terencana",
+      "desc": "Berhasil mencairkan bonus pemahaman tertunda dari Sleep Consolidation sebanyak 3 kali dalam satu semester.",
+      "hint": "Bangun pagi dengan rasa tenang karena materi belajar semalam telah tertanam kokoh di ingatan."
+    },
+    "ACH_137": {
+      "name": "Tech: Segar Tanpa Lembam (NSDR)",
+      "desc": "Memainkan kartu Power Nap (NSDR) di babak Siang dan bangun segar tanpa mengalami kelembaman fisik (sleep inertia).",
+      "hint": "Istirahat tanpa tidur lelap selama 20 menit di tengah hari mampu mengembalikan fokus tanpa rasa pusing."
+    },
+    "ACH_138": {
+      "name": "Tech: Gerak Singkat Pengusir Kantuk",
+      "desc": "Memainkan kartu Exercise Snack minimal 3 kali untuk memulihkan stamina di sela-sela waktu belajar.",
+      "hint": "Regangkan tubuh dan lakukan jalan cepat beberapa menit untuk melancarkan aliran darah ke kepala."
+    },
+    "ACH_139": {
+      "name": "Tech: Udara Segar Penenang Pikiran",
+      "desc": "Memainkan kartu Nature Break saat Stres berada di atas 6 dan berhasil meredakannya kembali ke zona aman.",
+      "hint": "Berjalanlah di taman kampus atau tatap pepohonan hijau untuk menurunkan ketegangan saraf belajarmu."
+    },
+    "ACH_140": {
+      "name": "Tech: Tutor Sebaya Kampus",
+      "desc": "Memainkan kartu Peer Teaching minimal 3 kali untuk menguji penguasaan konsep lewat mengajari teman.",
+      "hint": "Cara terbaik menguji pemahaman sendiri adalah dengan mengajarkannya kepada kawan kuliahmu."
+    },
+    "ACH_141": {
+      "name": "Tech: Belajar Kelompok Produktif",
+      "desc": "Memainkan kartu Study Group dan berhasil memicu sesi belajar produktif tanpa tergelincir menjadi acara gosip.",
+      "hint": "Satukan fokus kelompok belajarmu agar tugas kuliah selesai bersama tanpa membuang waktu percuma."
+    },
+    "ACH_142": {
+      "name": "Tech: Pemanfaat Jam Kantor Dosen",
+      "desc": "Memainkan kartu Office Hours di babak Siang minimal 2 kali untuk berkonsultasi langsung dengan dosen pengampu.",
+      "hint": "Manfaatkan jam konsultasi resmi dosen untuk meluruskan materi perkuliahan yang masih membingungkan."
+    },
+    "ACH_143": {
+      "name": "Tech: Buku Catatan Kesalahan (Error Log)",
+      "desc": "Memainkan kartu Error Log minimal 3 kali untuk mencatat dan mengevaluasi kekeliruan pengerjaan tugas.",
+      "hint": "Jangan buang tugas lamamu yang salah; catat bagian yang keliru agar tidak terulang pada ujian berikutnya."
+    },
+    "ACH_144": {
+      "name": "Tech: Arsitek Meja Belajar",
+      "desc": "Memainkan kartu Environment Design untuk menyingkirkan benda-benda pengganggu dari meja belajarmu.",
+      "hint": "Singkirkan notifikasi ponsel dan tumpukan barang yang tidak perlu agar konsentrasimu tidak terbelah."
+    },
+    "ACH_145": {
+      "name": "Tech: Sistem Catatan Rapi Cornell",
+      "desc": "Memainkan kartu Cornell Notes minimal 3 kali untuk merapikan catatan kuliah menjadi kolom kata kunci dan rangkuman.",
+      "hint": "Bagi kertas catatanmu menjadi area kata kunci, catatan utama, dan ringkasan ringkas di bagian bawah."
+    },
+    "ACH_146": {
+      "name": "Tech: Pendobrak Buntu Pikir (Freewriting)",
+      "desc": "Memainkan kartu Freewriting Sprint untuk mendobrak kebuntuan saat tugas kuliahmu sedang membeku (Task Freeze).",
+      "hint": "Ketik apa saja yang ada di kepalamu tanpa mengoreksi tata bahasa untuk meruntuhkan tembok kebuntuan ide."
+    },
+    "ACH_147": {
+      "name": "Tech: Welas Asih pada Diri Sendiri",
+      "desc": "Memainkan kartu Self-Compassion Break saat merasa bersalah akibat menunda-nunda pengerjaan tugas.",
+      "hint": "Memaafkan diri sendiri atas penundaan yang lalu adalah langkah pertama untuk kembali mulai bekerja hari ini."
+    },
+    "ACH_148": {
+      "name": "Tech: Gema Belajar Berulang (Spaced Echo)",
+      "desc": "Memainkan kartu Spaced Echo pada chapter yang berbeda untuk mengulang kembali materi yang pernah dipelajari.",
+      "hint": "Ulangi materi kuliah dengan jeda beberapa hari agar ingatanmu tidak lapuk dimakan waktu."
+    },
+    "ACH_149": {
+      "name": "Tech: Rintangan Berbuah Manis",
+      "desc": "Memainkan kartu Desirable Difficulty dan sukses menyelesaikan tugas kuliah tanpa bantuan jalan pintas.",
+      "hint": "Memilih metode belajar yang sengaja menuntut kerja keras otak akan menghasilkan pemahaman yang jauh lebih kokoh."
+    },
+    "ACH_150": {
+      "name": "Tech: Ilham Berjalan Senja (Incubation)",
+      "desc": "Memainkan kartu Incubation Walk di babak Sore dan berhasil memicu lonjakan ide mendadak (Eureka Insight).",
+      "hint": "Saat pikiran mentok mencari solusi tugas, tinggalkan mejamu dan berjalanlah santai di sore hari."
+    },
+    "ACH_151": {
+      "name": "Tech: Penelusuran Akar Mengapa",
+      "desc": "Memainkan kartu Elaborative Interrogation minimal 3 kali untuk membedah alasan mendasar dari konsep kuliah.",
+      "hint": "Jangan hanya menghafal definisi; tanyakan 'mengapa fakta ini benar' hingga ke akar-akarnya."
+    },
+    "ACH_152": {
+      "name": "Tech: Latihan Terarah Titik Lemah",
+      "desc": "Memainkan kartu Deliberate Practice pada mata kuliah yang memiliki Poin Pemahaman terendah hingga nilainya naik.",
+      "hint": "Pusatkan latihanmu pada bab kuliah yang paling kamu hindari sampai kamu benar-benar menguasainya."
+    },
+    "ACH_153": {
+      "name": "Tech: Lingkaran Belajar Kolaboratif",
+      "desc": "Memainkan kartu Peer Teaching dan Study Group dalam satu semester yang sama.",
+      "hint": "Kombinasikan belajar mandiri dengan diskusi aktif bersama teman kelompok untuk saling menguatkan."
+    },
+    "ACH_154": {
+      "name": "Tech: Tritunggal Kebugaran Otak",
+      "desc": "Memainkan Exercise Snack, Nature Break, dan Incubation Walk dalam satu semester.",
+      "hint": "Jaga kebugaran jasmani dan kesejukan pikiran sebagai fondasi utama ketahanan belajar jangka panjang."
+    },
+    "ACH_155": {
+      "name": "Tech: Koleksi Catatan Paripurna (58 Kartu)",
+      "desc": "Membuka dan pernah mencoba memainkan seluruh 58 variasi kartu teknik belajar yang ada di buku catatan Jadwal-In!.",
+      "hint": "Jelajahi seluruh perbendaharaan strategi manajemen waktu: dari Pomodoro klasik hingga Deliberate Practice."
+    },
+    "ACH_156": {
+      "name": "Tech: Kapasitas Tangan Penuh (5 Kartu)",
+      "desc": "Memiliki dan memegang 5 kartu teknik belajar di tangan secara bersamaan di tengah babak perkuliahan.",
+      "hint": "Perluas kapasitas pilihan strategimu hingga meja belajarmu dipenuhi variasi catatan lengkap."
+    },
+    "ACH_157": {
+      "name": "Tech: Penyimpan Memori Jangka Panjang",
+      "desc": "Berhasil memindahkan minimal 2 kartu teknik ke dalam slot Long-Term Memory (LTM) agar tidak ikut terbuang ke discard pile.",
+      "hint": "Amankan strategi belajar andalanmu ke tempat khusus agar selalu siap digunakan kapan pun dibutuhkan."
+    },
+    "ACH_158": {
+      "name": "Tech: Wisudawan Nalar Murni",
+      "desc": "Meraih predikat Lulusan Terbaik (Tier S) dengan catatan 100% bebas dari segala bentuk Kesesatan Logika sepanjang 16 cycle.",
+      "hint": "Puncak integritas berpikir: lulus dengan prestasi tertinggi tanpa sekalipun membiarkan pikiran disesatkan alasan semu."
+    }
+  }
+}

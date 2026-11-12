@@ -3,15 +3,18 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   X, RotateCcw, Settings, Maximize, Minimize, Volume2, VolumeX,
-  Music, Sparkles, Coffee, CloudRain, Moon, Headphones,
+  Music, Sparkles,
   BookOpen, Keyboard, Sliders, MessageSquare, Radio,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
-import type { AmbiencePreset } from '../data/types';
 import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener, isFullscreenSupported } from '../engine/fullscreen';
 import { useSettingsStore, type TextSpeed, type AutoPlaySpeed } from '../store/useSettingsStore';
+import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
+import { LanguageConfirmModal } from '../components/LanguageConfirmModal';
+import { AMBIENCE_LIST, AMBIENCE_SUBTITLES, KEYBIND_LABELS } from '../data/settingsConstants';
+import { t } from '../engine/i18n';
 
 interface AudioSettingsModalProps {
   onClose: () => void;
@@ -19,64 +22,56 @@ interface AudioSettingsModalProps {
 
 type SettingsTab = 'AUDIO' | 'TEXT' | 'DISPLAY';
 
-interface AmbienceMeta {
-  id: AmbiencePreset;
-  channel: string;
-  frequency: string;
-  frequencyNum: number;
-  needlePercent: number;
-  title: string;
-  subtitle: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  accentColor: string;
-}
-
-const AMBIENCE_LIST: AmbienceMeta[] = [
-  {
-    id: 'Lo-Fi Cozy Study',
-    channel: '1',
-    frequency: '88.5 FM',
-    frequencyNum: 88.5,
-    needlePercent: 12,
-    title: 'Lo-Fi Cozy Study',
-    subtitle: 'Beat instrumen santai & fokus belajar',
-    icon: Headphones,
-    accentColor: '#3B82F6',
-  },
-  {
-    id: 'Kafe Kampus Ramai',
-    channel: '2',
-    frequency: '92.4 FM',
-    frequencyNum: 92.4,
-    needlePercent: 37,
-    title: 'Kafe Kampus Ramai',
-    subtitle: 'Obrolan santai kafe & gemerincing cangkir',
-    icon: Coffee,
-    accentColor: '#B45309',
-  },
-  {
-    id: 'Hujan & Perpustakaan',
-    channel: '3',
-    frequency: '98.0 FM',
-    frequencyNum: 98.0,
-    needlePercent: 63,
-    title: 'Hujan & Perpustakaan',
-    subtitle: 'Rintik hujan di kaca & gemerisik buku',
-    icon: CloudRain,
-    accentColor: '#0D9488',
-  },
-  {
-    id: 'Hening Malam Kamar Kos',
-    channel: '4',
-    frequency: '104.5 FM',
-    frequencyNum: 104.5,
-    needlePercent: 88,
-    title: 'Hening Malam Kamar Kos',
-    subtitle: 'Deru hening larut malam tanpa gangguan',
-    icon: Moon,
-    accentColor: '#6366F1',
-  },
-];
+const VolumeFader: React.FC<{
+  label: string;
+  icon: React.ReactNode;
+  value: number;
+  color: string;
+  isMuted?: boolean;
+  disabled?: boolean;
+  onChange: (val: number) => void;
+  extra?: React.ReactNode;
+}> = ({ label, icon, value, color, isMuted, disabled, onChange, extra }) => (
+  <div>
+    <div className="flex justify-between items-center mb-1.5">
+      <div className="flex items-center gap-2">
+        {icon}
+        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">{label}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="text-base font-black tabular-nums" style={{ color }}>
+          {isMuted ? 'Muted' : `${Math.round(value * 100)}%`}
+        </span>
+        {extra}
+      </div>
+    </div>
+    <div className="flex items-center gap-3">
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value={isMuted ? 0 : value}
+        disabled={disabled || isMuted}
+        onChange={(e) => onChange(parseFloat(e.target.value))}
+        className="flex-1 cursor-pointer h-3 bg-[#EADBCE] rounded-full disabled:opacity-50"
+        style={{ accentColor: color }}
+      />
+      <div className="flex gap-1">
+        {[0, 0.5, 1].map((pct) => (
+          <button
+            key={pct}
+            type="button"
+            onClick={() => onChange(pct)}
+            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
+          >
+            {pct === 0 ? '0%' : `${pct * 100}%`}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+);
 
 export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose }) => {
   const {
@@ -92,6 +87,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     reducedMotion,
     highContrast,
     textScale,
+    locale,
     keyBindings,
     setMasterVolume,
     setBgmVolume,
@@ -114,6 +110,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
   const [typingPreviewKey, setTypingPreviewKey] = useState(0);
   const [listeningAction, setListeningAction] = useState<string | null>(null);
+  const [pendingLocale, setPendingLocale] = useState<LocaleId | null>(null);
 
   useEffect(() => {
     if (!listeningAction) return;
@@ -170,10 +167,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               </div>
               <div>
                 <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase block">
-                  Preferensi &amp; Aksesibilitas
+                  {t('settingsModal.subtitle', undefined, locale)}
                 </span>
                 <h3 className="font-black text-2xl text-[#3D2614] tracking-wide mt-0.5">
-                  PENGATURAN GAME &amp; SUARA
+                  {t('settingsModal.title', undefined, locale)}
                 </h3>
               </div>
             </div>
@@ -185,7 +182,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                 onClose();
               }}
               className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] text-[#3D2614] cursor-pointer transition-colors border border-[#D4C3A3] flat-sheen"
-              title="Tutup Pengaturan (ESC)"
+              title={t('settingsModal.closeTooltip', undefined, locale)}
             >
               <X size={20} />
             </button>
@@ -194,9 +191,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           {/* Binder Tabs Navigation */}
           <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 shrink-0">
             {[
-              { id: 'AUDIO' as SettingsTab, label: 'Audio & Suasana', icon: Sliders },
-              { id: 'TEXT' as SettingsTab, label: 'Teks & Cerita VN', icon: MessageSquare },
-              { id: 'DISPLAY' as SettingsTab, label: 'Tampilan & Kontrol', icon: Keyboard },
+              { id: 'AUDIO' as SettingsTab, label: t('settingsModal.tabAudio', undefined, locale), icon: Sliders },
+              { id: 'TEXT' as SettingsTab, label: t('settingsModal.tabText', undefined, locale), icon: MessageSquare },
+              { id: 'DISPLAY' as SettingsTab, label: t('settingsModal.tabDisplay', undefined, locale), icon: Keyboard },
             ].map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -228,135 +225,41 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               <div className="space-y-5">
                 {/* 3 Game-Grade Volume Faders */}
                 <div className="space-y-4 bg-[#F5EFE6] p-4.5 rounded-2xl border-2 border-[#D4C3A3]">
-                  {/* Master Volume */}
-                  <div>
-                    <div className="flex justify-between items-center mb-1.5">
-                      <div className="flex items-center gap-2">
-                        {isMuted || masterVolume === 0 ? (
-                          <VolumeX size={17} className="text-[#B91C1C]" />
-                        ) : (
-                          <Volume2 size={17} className="text-[#1D4ED8]" />
-                        )}
-                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                          Volume Master
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-base font-black text-[#1D4ED8] tabular-nums">
-                          {isMuted ? 'Muted' : `${Math.round(masterVolume * 100)}%`}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={isMuted ? 0 : masterVolume}
-                        disabled={isMuted}
-                        onChange={(e) => handleSliderChange(setMasterVolume, parseFloat(e.target.value))}
-                        className="flex-1 accent-[#1D4ED8] cursor-pointer h-3 bg-[#EADBCE] rounded-full disabled:opacity-50"
-                      />
-                      <div className="flex gap-1">
-                        {[0, 0.5, 1].map((pct) => (
-                          <button
-                            key={pct}
-                            type="button"
-                            onClick={() => handleSliderChange(setMasterVolume, pct)}
-                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
-                          >
-                            {pct === 0 ? '0%' : `${pct * 100}%`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* BGM Volume */}
+                  <VolumeFader
+                    label={t('settingsModal.masterVol', undefined, locale)}
+                    icon={isMuted || masterVolume === 0 ? <VolumeX size={17} className="text-[#B91C1C]" /> : <Volume2 size={17} className="text-[#1D4ED8]" />}
+                    value={masterVolume}
+                    color="#1D4ED8"
+                    isMuted={isMuted}
+                    onChange={(val) => handleSliderChange(setMasterVolume, val)}
+                  />
                   <div className="pt-2 border-t border-[#D4C3A3]/60">
-                    <div className="flex justify-between items-center mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <Music size={17} className="text-[#B45309]" />
-                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                          Musik Latar (BGM)
-                        </span>
-                      </div>
-                      <span className="text-base font-black text-[#B45309] tabular-nums">
-                        {Math.round(bgmVolume * 100)}%
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={bgmVolume}
-                        onChange={(e) => handleSliderChange(setBgmVolume, parseFloat(e.target.value))}
-                        className="flex-1 accent-[#B45309] cursor-pointer h-3 bg-[#EADBCE] rounded-full"
-                      />
-                      <div className="flex gap-1">
-                        {[0, 0.5, 1].map((pct) => (
-                          <button
-                            key={pct}
-                            type="button"
-                            onClick={() => handleSliderChange(setBgmVolume, pct)}
-                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
-                          >
-                            {pct === 0 ? '0%' : `${pct * 100}%`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                    <VolumeFader
+                      label={t('settingsModal.bgmVol', undefined, locale)}
+                      icon={<Music size={17} className="text-[#B45309]" />}
+                      value={bgmVolume}
+                      color="#B45309"
+                      onChange={(val) => handleSliderChange(setBgmVolume, val)}
+                    />
                   </div>
-
-                  {/* SFX Volume */}
                   <div className="pt-2 border-t border-[#D4C3A3]/60">
-                    <div className="flex justify-between items-center mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <Sparkles size={17} className="text-[#2D6A4F]" />
-                        <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                          Efek Suara UI &amp; Kartu (SFX)
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-base font-black text-[#2D6A4F] tabular-nums">
-                          {Math.round(sfxVolume * 100)}%
-                        </span>
+                    <VolumeFader
+                      label={t('settingsModal.sfxVol', undefined, locale)}
+                      icon={<Sparkles size={17} className="text-[#2D6A4F]" />}
+                      value={sfxVolume}
+                      color="#2D6A4F"
+                      onChange={(val) => handleSliderChange(setSfxVolume, val)}
+                      extra={
                         <button
                           type="button"
                           onClick={handleTestSfx}
                           className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#2D6A4F] border border-[#2D6A4F]/40 cursor-pointer flex items-center gap-1"
                           title="Uji Efek Suara Kartu"
                         >
-                          <span>Tes SFX</span>
+                          <span>{locale === 'id' ? 'Tes SFX' : 'Test SFX'}</span>
                         </button>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="range"
-                        min="0"
-                        max="1"
-                        step="0.05"
-                        value={sfxVolume}
-                        onChange={(e) => handleSliderChange(setSfxVolume, parseFloat(e.target.value))}
-                        className="flex-1 accent-[#2D6A4F] cursor-pointer h-3 bg-[#EADBCE] rounded-full"
-                      />
-                      <div className="flex gap-1">
-                        {[0, 0.5, 1].map((pct) => (
-                          <button
-                            key={pct}
-                            type="button"
-                            onClick={() => handleSliderChange(setSfxVolume, pct)}
-                            className="px-2 py-0.5 rounded text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border border-[#D4C3A3] cursor-pointer"
-                          >
-                            {pct === 0 ? '0%' : `${pct * 100}%`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                      }
+                    />
                   </div>
                 </div>
 
@@ -372,10 +275,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   >
                     <div>
                       <span className="text-xs font-black text-[#3D2614] uppercase tracking-wide block">
-                        Bisukan Suara (Mute)
+                        {t('settingsModal.muteToggle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643] block mt-0.5">
-                        Matikan seluruh musik &amp; efek suara
+                        {t('settingsModal.muteDesc', undefined, locale)}
                       </span>
                     </div>
                     <div
@@ -400,10 +303,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   >
                     <div>
                       <span className="text-xs font-black text-[#3D2614] uppercase tracking-wide block">
-                        Focus Ducking
+                        {t('settingsModal.duckingToggle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643] block mt-0.5">
-                        Redam BGM saat membaca dialog &amp; event
+                        {t('settingsModal.duckingDesc', undefined, locale)}
                       </span>
                     </div>
                     <div
@@ -430,10 +333,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                       </div>
                       <div>
                         <span className="text-xs font-black tracking-wider text-[#8C6D53] uppercase block">
-                          Radio Meja Belajar • FM Tuner
+                          {t('settingsModal.radioHeader', undefined, locale)}
                         </span>
                         <h4 className="text-base font-black text-[#3D2614] tracking-wide mt-0.5">
-                          GELOMBANG SUASANA NUGAS
+                          {t('settingsModal.radioTitle', undefined, locale)}
                         </h4>
                       </div>
                     </div>
@@ -443,7 +346,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                       <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse" />
                         <span className="text-xs font-black text-[#15803D] tracking-wider uppercase">
-                          TUNED
+                          {t('settingsModal.radioTuned', undefined, locale)}
                         </span>
                       </div>
                       <div className="h-4 w-px bg-[#D4C3A3]" />
@@ -451,7 +354,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                         {currentStation.frequency}
                       </span>
                       <span className="px-2 py-0.5 rounded text-xs font-black bg-[#EADBCE] text-[#3D2614] uppercase tracking-wider">
-                        STEREO
+                        {t('settingsModal.radioStereo', undefined, locale)}
                       </span>
                     </div>
                   </div>
@@ -531,7 +434,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
-                              SALURAN {currentStation.channel}
+                              {t('settingsModal.channelLabel', { channel: currentStation.channel }, locale)}
                             </span>
                             <span className="text-xs font-black text-[#8C6D53] tabular-nums">
                               {currentStation.frequency}
@@ -541,7 +444,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             {currentStation.title}
                           </h5>
                           <p className="text-sm font-medium text-[#6F5643] truncate">
-                            {currentStation.subtitle}
+                            {AMBIENCE_SUBTITLES[currentStation.id]?.[locale] ?? currentStation.subtitle}
                           </p>
                         </div>
                       </div>
@@ -599,13 +502,13 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     <div className="flex items-center gap-2">
                       <BookOpen size={18} className="text-[#8C6D53]" />
                       <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                        Adegan Cerita &amp; Dialog Visual Novel
+                        {t('settingsModal.vnStoryTitle', undefined, locale)}
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[520px]">
                       {isStoryEnabled
-                        ? 'Aktif: Prolog orientasi, transisi pergantian babak, dan epilog ending karakter akan ditayangkan.'
-                        : 'Dilewati: Lewati seluruh adegan cerita dan langsung fokus ke gameplay meja belajar.'}
+                        ? t('settingsModal.vnStoryActiveDesc', undefined, locale)
+                        : t('settingsModal.vnStorySkippedDesc', undefined, locale)}
                     </p>
                   </div>
 
@@ -621,7 +524,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                         : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
                     }`}
                   >
-                    {isStoryEnabled ? 'Cerita Ditayangkan' : 'Cerita Dilewati'}
+                    {isStoryEnabled ? t('settingsModal.vnStoryActiveBtn', undefined, locale) : t('settingsModal.vnStorySkippedBtn', undefined, locale)}
                   </button>
                 </div>
 
@@ -630,10 +533,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
-                        Kecepatan Animasi Ketik Teks Dialog
+                        {t('settingsModal.textSpeedTitle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643]">
-                        Kecepatan kemunculan huruf pada balon dialog karakter
+                        {t('settingsModal.textSpeedDesc', undefined, locale)}
                       </span>
                     </div>
                     <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
@@ -662,13 +565,13 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   {/* Interactive Animated Preview Box */}
                   <div className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3] mt-2">
                     <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
-                      Pratinjau Kecepatan Teks:
+                      {t('settingsModal.textSpeedPreviewLabel', undefined, locale)}
                     </span>
                     <p
                       key={typingPreviewKey}
                       className="text-xs font-bold text-[#3D2614] italic leading-relaxed"
                     >
-                      "Halo! Semangat kuliah ya, jangan sampai tumpukan tugas di laci bikin kamu panik!"
+                      {t('settingsModal.textSpeedPreviewSample', undefined, locale)}
                     </p>
                   </div>
                 </div>
@@ -678,10 +581,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
-                        Jeda Putar Otomatis (Auto-Play)
+                        {t('settingsModal.autoPlayTitle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643]">
-                        Durasi jeda sebelum balon dialog cerita berganti ke kalimat berikutnya
+                        {t('settingsModal.autoPlayDesc', undefined, locale)}
                       </span>
                     </div>
                     <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
@@ -715,12 +618,61 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             {/* TAB 3: TAMPILAN & KONTROL */}
             {activeTab === 'DISPLAY' && (
               <div className="space-y-5">
+                {/* Bahasa Game (Multi-Language Selector) */}
+                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
+                        {t('settingsModal.languageLabel', undefined, locale)} (Language)
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643]">
+                        {t('settingsModal.languageDesc', undefined, locale)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    {LOCALE_OPTIONS.map((opt) => {
+                      const isSelected = locale === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            if (opt.id === locale) return;
+                            soundManager.playCue('select');
+                            setPendingLocale(opt.id);
+                          }}
+                          className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                            isSelected
+                              ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53] shadow-md scale-[1.02]'
+                              : 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] hover:border-[#8C6D53]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-base">{opt.flag}</span>
+                            <span className={`text-xs font-black uppercase ${isSelected ? 'text-[#FDE68A]' : 'text-[#8C6D53]'}`}>
+                              {opt.id}
+                            </span>
+                          </div>
+                          <div className="mt-1">
+                            <h6 className="text-sm font-black leading-tight">{opt.nativeLabel}</h6>
+                            <p className={`text-[11px] font-medium mt-0.5 line-clamp-1 ${isSelected ? 'text-[#EADBCE]' : 'text-[#6F5643]'}`}>
+                              {opt.tagline}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Fullscreen Mode Card */}
                 <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] flex items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                        Mode Layar Penuh (Fullscreen)
+                        {t('settingsModal.fullscreenTitle', undefined, locale)}
                       </span>
                       <span
                         className={`px-2 py-0.5 rounded text-xs font-black uppercase tracking-wider border ${
@@ -729,13 +681,13 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             : 'bg-[#EADBCE] text-[#3D2614] border-[#CBB59D]'
                         }`}
                       >
-                        {isFullscreen ? 'Aktif' : 'Nonaktif'}
+                        {isFullscreen ? t('common.yes', undefined, locale) : t('common.no', undefined, locale)}
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[500px]">
                       {isFullscreen
-                        ? 'Layar penuh sedang aktif. Bilah alamat peramban disembunyikan untuk pengalaman meja belajar maksimal.'
-                        : 'Aktifkan untuk menyembunyikan bilah browser dan memaksimalkan ruang stage 16:9 permainan.'}
+                        ? t('settingsModal.fullscreenActiveDesc', undefined, locale)
+                        : t('settingsModal.fullscreenInactiveDesc', undefined, locale)}
                     </p>
                     {!isFullscreenSupported() && (
                       <span className="text-xs font-bold text-amber-800 block mt-1 italic">
@@ -757,7 +709,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     }`}
                   >
                     {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
-                    <span>{isFullscreen ? 'Keluar Fullscreen' : 'Masuk Fullscreen'}</span>
+                    <span>{isFullscreen ? t('settingsModal.fullscreenExitBtn', undefined, locale) : t('settingsModal.fullscreenEnterBtn', undefined, locale)}</span>
                   </button>
                 </div>
 
@@ -766,7 +718,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="flex items-center gap-2 border-b border-[#D4C3A3]/60 pb-2">
                     <Sliders size={18} className="text-[#8C6D53]" />
                     <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                      Aksesibilitas &amp; Kenyamanan Layar
+                      {t('settingsModal.accessibilityTitle', undefined, locale)}
                     </span>
                   </div>
 
@@ -774,10 +726,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <span className="text-sm font-black text-[#3D2614] block">
-                        Kurangi Gerakan (Reduced Motion)
+                        {t('settingsModal.reducedMotionTitle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
-                        Mematikan osilasi denyut visual, partikel aura kartu, dan animasi gerak agar mata tidak cepat lelah.
+                        {t('settingsModal.reducedMotionDesc', undefined, locale)}
                       </span>
                     </div>
                     <button
@@ -792,7 +744,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                           : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
                       }`}
                     >
-                      {reducedMotion ? 'Aktif' : 'Mati'}
+                      {reducedMotion ? t('common.yes', undefined, locale) : t('common.no', undefined, locale)}
                     </button>
                   </div>
 
@@ -800,10 +752,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="flex items-center justify-between gap-4 pt-3 border-t border-[#D4C3A3]/50">
                     <div>
                       <span className="text-sm font-black text-[#3D2614] block">
-                        Mode Kontras Tinggi (High Contrast)
+                        {t('settingsModal.highContrastTitle', undefined, locale)}
                       </span>
                       <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
-                        Meningkatkan kontras dan ketajaman teks/garis lembar catatan untuk kenyamanan membaca di luar ruangan atau layar redup.
+                        {t('settingsModal.highContrastDesc', undefined, locale)}
                       </span>
                     </div>
                     <button
@@ -818,7 +770,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                           : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
                       }`}
                     >
-                      {highContrast ? 'Aktif' : 'Mati'}
+                      {highContrast ? t('common.yes', undefined, locale) : t('common.no', undefined, locale)}
                     </button>
                   </div>
 
@@ -827,10 +779,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <span className="text-sm font-black text-[#3D2614] block">
-                          Skala Ukuran Teks (Ukuran Font UI)
+                          {t('settingsModal.textScaleTitle', undefined, locale)}
                         </span>
                         <span className="text-xs font-semibold text-[#6F5643] leading-relaxed block">
-                          Menyesuaikan proporsi bodi teks agar lebih nyaman dibaca pada layar laptop (~0.667x scale).
+                          {t('settingsModal.textScaleDesc', undefined, locale)}
                         </span>
                       </div>
                       <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] uppercase tracking-wider shrink-0">
@@ -886,7 +838,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     <div className="flex items-center gap-2">
                       <Keyboard size={18} className="text-[#8C6D53]" />
                       <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                        Pengaturan Tombol Keyboard (Key Bindings)
+                        {t('settingsModal.keybindsTitle', undefined, locale)}
                       </span>
                     </div>
                     <button
@@ -897,12 +849,12 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                       }}
                       className="text-xs font-black text-[#8C6D53] hover:text-[#3D2614] underline cursor-pointer"
                     >
-                      Reset Tombol
+                      {t('settingsModal.resetKeybindsBtn', undefined, locale)}
                     </button>
                   </div>
 
                   <p className="text-xs font-semibold text-[#6F5643] leading-relaxed">
-                    Game dapat dimainkan sepenuhnya menggunakan keyboard! Klik salah satu tombol di bawah lalu tekan tombol baru di keyboardmu untuk menggantinya.
+                    {t('settingsModal.keybindsDesc', undefined, locale)}
                   </p>
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -925,7 +877,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                           key={action}
                           className="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between gap-2"
                         >
-                          <span className="font-semibold text-[#6F5643] truncate">{label}:</span>
+                          <span className="font-semibold text-[#6F5643] truncate">{KEYBIND_LABELS[action]?.[locale] ?? label}:</span>
                           <button
                             type="button"
                             onClick={() => {
@@ -939,7 +891,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                             }`}
                             title="Klik untuk mengganti tombol"
                           >
-                            {isListening ? 'Tekan Tombol...' : boundKey.toUpperCase()}
+                            {isListening ? t('settingsModal.listeningKey', undefined, locale) : boundKey.toUpperCase()}
                           </button>
                         </div>
                       );
@@ -961,15 +913,22 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               className="text-xs font-black text-[#8C6D53] hover:text-[#3D2614] flex items-center gap-1.5 cursor-pointer transition-colors p-1"
             >
               <RotateCcw size={15} />
-              <span>Kembalikan ke Pengaturan Default</span>
+              <span>{t('settingsModal.resetDefaults', undefined, locale)}</span>
             </button>
 
             <span className="text-xs font-bold text-[#8C6D53]">
-              * Pengaturan tersimpan otomatis di perangkatmu
+              {t('settingsModal.autoSavedHint', undefined, locale)}
             </span>
           </div>
         </div>
       </motion.div>
+
+      {/* Confirmation Modal to switch language & reload cleanly */}
+      <LanguageConfirmModal
+        isOpen={Boolean(pendingLocale)}
+        targetLocale={pendingLocale}
+        onClose={() => setPendingLocale(null)}
+      />
     </ModalBackdrop>
   );
 };

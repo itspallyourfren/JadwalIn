@@ -13,6 +13,7 @@ import {
 } from '../data/assetMap'
 import { getStorySceneLines } from '../engine/story'
 import { useSettingsStore } from '../store/useSettingsStore'
+import { t } from '../engine/i18n'
 import karakterJson from '../data/karakter.json'
 import type { CharacterId, StoryDialogueLine, StorySpriteExpression } from '../data/types'
 
@@ -56,6 +57,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     setBgmVolume,
     sfxVolume,
     setSfxVolume,
+    locale,
   } = useSettingsStore()
 
   const [feedbackToast, setFeedbackToast] = useState<string | null>(null)
@@ -65,8 +67,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const charData = karakterJson.find((c) => c.id === characterId) ?? karakterJson[0]
 
   const sceneLines: StoryDialogueLine[] = useMemo(() => {
-    return getStorySceneLines(storyId)
-  }, [storyId])
+    return getStorySceneLines(storyId, locale)
+  }, [storyId, locale])
 
   // Guard against stale dialogueIndex out of bounds
   const safeDialogueIndex = dialogueIndex < sceneLines.length ? dialogueIndex : 0
@@ -384,7 +386,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           title="Buka Catatan Riwayat Dialog [L]"
         >
           <BookOpen size={12} />
-          <span>Log</span>
+          <span>{t('common.log', undefined, locale)}</span>
         </button>
 
         {/* Tombol Pengaturan Cerita Visual Novel */}
@@ -397,7 +399,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           title="Pengaturan Teks & Audio [P]"
         >
           <Sliders size={12} />
-          <span>Pengaturan</span>
+          <span>{t('common.settings', undefined, locale)}</span>
         </button>
 
         {/* Tombol Auto-Play */}
@@ -413,7 +415,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           }`}
         >
           {isAutoPlay ? <Pause size={12} /> : <Play size={12} />}
-          <span>{isAutoPlay ? 'Auto ON' : 'Auto'}</span>
+          <span>{isAutoPlay ? t('storyPlayer.autoOn', undefined, locale) : t('storyPlayer.autoOff', undefined, locale)}</span>
         </button>
 
         {/* Tombol Lewati */}
@@ -422,7 +424,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE]/95 hover:bg-[#FAF6EE] text-[#5C3D28] border-2 border-[#D4C3A3] font-black text-xs uppercase tracking-wider shadow-sm cursor-pointer transition-all active:scale-95"
         >
           <SkipForward size={12} />
-          <span>Lewati [Esc]</span>
+          <span>{t('storyPlayer.skipPrompt', undefined, locale)}</span>
         </button>
       </div>
 
@@ -540,7 +542,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
           {/* Footer Bar Dialog: Bersih, hanya petunjuk lanjut */}
           <div className="flex items-center justify-end pt-2 mt-1 text-xs">
             <span className="text-xs font-black text-[#8C6D53] animate-bounce">
-              Klik / Spasi untuk Lanjut ▼
+              {t('storyPlayer.clickToContinue', undefined, locale)}
             </span>
           </div>
         </motion.div>
@@ -579,7 +581,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3]">
                 <div className="flex items-center gap-2">
                   <Sliders size={18} className="text-[#8C6D53]" />
-                  <h3 className="text-base font-black uppercase tracking-wide">Pengaturan Cerita Visual Novel</h3>
+                  <h3 className="text-base font-black uppercase tracking-wide">{t('storyPlayer.settingsTitle', undefined, locale)}</h3>
                 </div>
                 <button
                   onClick={() => setIsSettingsOpen(false)}
@@ -591,7 +593,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
               {/* Opsi 1: Kecepatan Teks */}
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">Kecepatan Teks Dialog</span>
+                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">{t('storyPlayer.textSpeedLabel', undefined, locale)}</span>
                 <div className="grid grid-cols-3 gap-2">
                   {(['Normal', 'Cepat', 'Instan'] as const).map((spd) => (
                     <button
@@ -614,7 +616,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
               {/* Opsi 2: Jeda Lanjut Otomatis (Auto-Play) */}
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">Jeda Lanjut Otomatis (Auto-Play)</span>
+                <span className="text-xs font-black text-[#5C3D28] uppercase tracking-wider">{t('storyPlayer.autoPlayLabel', undefined, locale)}</span>
                 <div className="grid grid-cols-3 gap-2">
                   {(['Santai', 'Normal', 'Cepat'] as const).map((spd) => (
                     <button
@@ -639,7 +641,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               <div className="flex flex-col gap-2.5 pt-1">
                 <div className="flex flex-col gap-1">
                   <div className="flex justify-between text-xs font-black text-[#5C3D28]">
-                    <span>Volume Musik Kampus (BGM)</span>
+                    <span>{t('storyPlayer.bgmLabel', undefined, locale)}</span>
                     <span>{Math.round(bgmVolume * 100)}%</span>
                   </div>
                   <input
@@ -658,7 +660,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
 
                 <div className="flex flex-col gap-1">
                   <div className="flex justify-between text-xs font-black text-[#5C3D28]">
-                    <span>Volume Efek Suara (SFX)</span>
+                    <span>{t('storyPlayer.sfxLabel', undefined, locale)}</span>
                     <span>{Math.round(sfxVolume * 100)}%</span>
                   </div>
                   <input
@@ -687,8 +689,8 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                       className="w-4 h-4 rounded border-[#8C6D53] accent-[#3D2614] cursor-pointer"
                     />
                     <div className="flex flex-col">
-                      <span className="text-xs font-black text-[#3D2614]">Lewati Otomatis Cerita ke Depan</span>
-                      <span className="text-xs text-[#7A583A]">Langsung masuk babak bermain tanpa membuka jendela cerita.</span>
+                      <span className="text-xs font-black text-[#3D2614]">{t('storyPlayer.autoSkipToggle', undefined, locale)}</span>
+                      <span className="text-xs text-[#7A583A]">{t('storyPlayer.autoSkipDesc', undefined, locale)}</span>
                     </div>
                   </label>
                 </div>
@@ -700,7 +702,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                   onClick={() => setIsSettingsOpen(false)}
                   className="px-5 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider hover:bg-[#5C3D28] cursor-pointer active:scale-95 transition-all shadow-sm"
                 >
-                  Selesai
+                  {t('storyPlayer.finishBtn', undefined, locale)}
                 </button>
               </div>
             </motion.div>
@@ -726,7 +728,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
               <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4C3A3]">
                 <div className="flex items-center gap-2">
                   <BookOpen size={18} className="text-[#8C6D53]" />
-                  <h3 className="text-base font-black uppercase tracking-wide">Riwayat Dialog (Log Cerita)</h3>
+                  <h3 className="text-base font-black uppercase tracking-wide">{t('storyPlayer.logTitle', undefined, locale)}</h3>
                 </div>
                 <button
                   onClick={() => setIsLogOpen(false)}
@@ -766,7 +768,7 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
                   onClick={() => setIsLogOpen(false)}
                   className="px-5 py-2 rounded-xl bg-[#3D2614] text-[#FAF6EE] text-xs font-black uppercase tracking-wider hover:bg-[#5C3D28] cursor-pointer active:scale-95 transition-all shadow-sm"
                 >
-                  Tutup [Esc]
+                  {t('storyPlayer.closeBtn', undefined, locale)}
                 </button>
               </div>
             </motion.div>

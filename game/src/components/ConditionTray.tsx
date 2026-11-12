@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t } from '../engine/i18n';
 import type { ActiveRunState, ConditionState } from '../data/types';
 import { EVENT_CONDITION_DISPLAY } from '../engine/campusEvent';
 import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
@@ -408,15 +410,24 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   run,
 }) => {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const locale = useSettingsStore((s) => s.locale);
 
   const items = [
     ...conditions.map((c) => {
       const { meta, badgeCount } = resolveConditionMeta(c);
+      const titleKey = `conditions.${c.key}Title`;
+      const descKey = `conditions.${c.key}Desc`;
+      const locTitle = t(titleKey as any, undefined, locale);
+      const locDesc = t(descKey as any, undefined, locale);
       return {
         key: c.key,
-        name: c.name,
+        name: locTitle !== titleKey ? locTitle : c.name,
         turns: badgeCount,
-        meta,
+        meta: {
+          ...meta,
+          title: locTitle !== titleKey ? locTitle : meta.title,
+          desc: locDesc !== descKey ? locDesc : meta.desc,
+        },
       };
     }),
   ];
@@ -424,11 +435,15 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   if (stress >= 10) {
     items.push({
       key: 'hazard_burnout',
-      name: 'Pikiran Tertekan',
+      name: locale === 'id' ? 'Pikiran Tertekan' : 'Critical Stress',
       turns: 0,
       meta: {
-        title: `Pikiran Tertekan [Babak ${burnoutStreak + 1}/3]`,
-        desc: `Kepala terasa mau pecah karena stres maksimal selama ${burnoutStreak + 1} babak berturut-turut. Jika dibiarkan sampai 3 babak, tubuhmu bakal tumbang dan terpaksa cuti kuliah. Segera ambil waktu istirahat atau kurangi beban stres!`,
+        title: locale === 'id'
+          ? `Pikiran Tertekan [Babak ${burnoutStreak + 1}/3]`
+          : `Critical Stress [Phase ${burnoutStreak + 1}/3]`,
+        desc: locale === 'id'
+          ? `Kepala terasa mau pecah karena stres maksimal selama ${burnoutStreak + 1} babak berturut-turut. Jika dibiarkan sampai 3 babak, tubuhmu bakal tumbang dan terpaksa cuti kuliah. Segera ambil waktu istirahat atau kurangi beban stres!`
+          : `Severe mental strain at max stress for ${burnoutStreak + 1} consecutive phases. Persisting for 3 phases causes immediate collapse and drop out!`,
         type: 'DEBUFF' as const,
         icon: AlertTriangle,
         colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
@@ -439,11 +454,15 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   if (joy === 0) {
     items.push({
       key: 'hazard_apathy',
-      name: 'Hilang Semangat',
+      name: locale === 'id' ? 'Hilang Semangat' : 'Zero Joy Hazard',
       turns: 0,
       meta: {
-        title: `Hilang Semangat [Babak ${apathyStreak + 1}/4]`,
-        desc: `Kamu merasa hampa dan kehilangan motivasi selama ${apathyStreak + 1} babak berturut-turut. Jika dibiarkan sampai 4 babak, kamu bakal menyerah dan putus kuliah. Luangkan waktu untuk bersantai atau lakukan hal yang kamu sukai!`,
+        title: locale === 'id'
+          ? `Hilang Semangat [Babak ${apathyStreak + 1}/4]`
+          : `Apathy Hazard [Phase ${apathyStreak + 1}/4]`,
+        desc: locale === 'id'
+          ? `Kamu merasa hampa dan kehilangan motivasi selama ${apathyStreak + 1} babak berturut-turut. Jika dibiarkan sampai 4 babak, kamu bakal menyerah dan putus kuliah. Luangkan waktu untuk bersantai atau lakukan hal yang kamu sukai!`
+          : `Feeling empty and unmotivated for ${apathyStreak + 1} consecutive phases. Continuing for 4 phases results in dropping out from apathy!`,
         type: 'DEBUFF' as const,
         icon: AlertOctagon,
         colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
@@ -454,11 +473,13 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   if (mentalBurden >= 4) {
     items.push({
       key: 'mental_burden',
-      name: 'Beban Berat',
+      name: locale === 'id' ? 'Beban Berat' : 'Heavy Mental Burden',
       turns: 0,
       meta: {
-        title: 'Beban Mental Berat',
-        desc: `Akumulasi tugas aktif (${mentalBurden}/6): Konsumsi energi meningkat jika beban mental melebihi 6.`,
+        title: locale === 'id' ? 'Beban Mental Berat' : 'Heavy Mental Burden',
+        desc: locale === 'id'
+          ? `Akumulasi tugas aktif (${mentalBurden}/6): Konsumsi energi meningkat jika beban mental melebihi 6.`
+          : `Active tasks accumulation (${mentalBurden}/6): Energy consumption increases if mental burden exceeds 6.`,
         type: 'DEBUFF' as const,
         icon: Brain,
         colorClass: 'text-purple-900 border-purple-400 bg-purple-100',

@@ -9,6 +9,8 @@ import type { TechniqueData, TechniqueId } from '../data/types';
 import type { EffectiveCardStats } from '../engine/technique';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { soundManager } from './AudioPlayer';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tTier, localizeTechnique } from '../engine/i18n';
 
 export interface CardDetailTouchModalProps {
   card: TechniqueData | null;
@@ -23,7 +25,7 @@ export interface CardDetailTouchModalProps {
 }
 
 export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
-  card,
+  card: rawCard,
   isOpen,
   isPlayable,
   disabledReason,
@@ -33,6 +35,8 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
   onPlaceOnTable,
   onClose,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+  const card = rawCard ? localizeTechnique(rawCard, locale) : null;
   if (!isOpen || !card) return null;
 
   const cardTier = getCardTier(card.rarity);
@@ -66,7 +70,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
           <div className="flex items-center justify-between pb-3.5 border-b border-[#D4C3A3] mt-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
-                DETAIL KARTU TEKNIK
+                {t('cardDetailTouch.title', undefined, locale)}
               </span>
               <span
                 className={`px-2 py-0.5 rounded border text-xs font-black uppercase ${
@@ -75,14 +79,14 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                     : getCardTierBadgeStyle(cardTier)
                 }`}
               >
-                {isDevil ? 'EKSKLUSIF' : cardTier}
+                {isDevil ? t('common.exclusive', undefined, locale) : tTier(cardTier, locale)}
               </span>
             </div>
             <button
               type="button"
               onClick={handleCancel}
               className="p-1.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] border border-[#CBB59D] transition-colors cursor-pointer"
-              title="Tutup Pratinjau (ESC)"
+              title={t('common.close', undefined, locale)}
             >
               <X size={18} />
             </button>
@@ -118,19 +122,25 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               {/* Stat Impact Grid */}
               <div className="grid grid-cols-3 gap-2 text-xs font-black">
                 <div className="p-2 rounded-xl bg-[#5170FF]/10 border border-[#5170FF]/30 text-center">
-                  <span className="block text-[10px] text-[#5170FF] font-black uppercase">ENERGI</span>
+                  <span className="block text-[10px] text-[#5170FF] font-black uppercase">
+                    {t('common.energy', undefined, locale).toUpperCase()}
+                  </span>
                   <span className="text-base text-[#5170FF]">
-                    {isFree ? 'GRATIS (0⚡)' : card.energy > 0 ? `+${card.energy}` : card.energy}
+                    {isFree ? `${t('common.free', undefined, locale)} (0⚡)` : card.energy > 0 ? `+${card.energy}` : card.energy}
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#F0E714]/15 border border-[#F0E714]/40 text-center">
-                  <span className="block text-[10px] text-[#854D0E] font-black uppercase">JOY</span>
+                  <span className="block text-[10px] text-[#854D0E] font-black uppercase">
+                    {t('common.joy', undefined, locale).toUpperCase()}
+                  </span>
                   <span className="text-base text-[#854D0E]">
                     {card.joy > 0 ? `+${card.joy}` : card.joy}
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#FF3600]/10 border border-[#FF3600]/30 text-center">
-                  <span className="block text-[10px] text-[#FF3600] font-black uppercase">STRES</span>
+                  <span className="block text-[10px] text-[#FF3600] font-black uppercase">
+                    {t('common.stress', undefined, locale).toUpperCase()}
+                  </span>
                   <span className="text-base text-[#FF3600]">
                     {card.stress > 0 ? `+${card.stress}` : card.stress}
                   </span>
@@ -140,11 +150,11 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               {/* Output: Pemahaman & Progres */}
               <div className="grid grid-cols-2 gap-2 text-xs font-black">
                 <div className="p-2 rounded-xl bg-[#FF976A]/10 border border-[#FF976A]/30 flex justify-between items-center px-3">
-                  <span className="text-[#9A3412]">Pemahaman</span>
+                  <span className="text-[#9A3412]">{t('common.understanding', undefined, locale)}</span>
                   <span className="text-[#EA580C] text-sm font-black">+{card.understanding} pt</span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#FF73FE]/10 border border-[#FF73FE]/30 flex justify-between items-center px-3">
-                  <span className="text-[#86198F]">Progres</span>
+                  <span className="text-[#86198F]">{t('common.progress', undefined, locale)}</span>
                   <span className="text-[#C026D3] text-sm font-black">+{card.progress} pt</span>
                 </div>
               </div>
@@ -155,7 +165,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                   <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <span className="text-[10px] font-black text-[#B45309] uppercase tracking-wider block mb-0.5">
-                      Efek Khusus:
+                      {t('cardInspector.specialEffectTitle', undefined, locale)}:
                     </span>
                     <p className="leading-snug">{card.specialEffect}</p>
                   </div>
@@ -166,7 +176,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               {!isPlayable && (
                 <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs font-black text-rose-800 flex items-center gap-2">
                   <span>⚠️</span>
-                  <span>{disabledReason ?? 'Belum memenuhi syarat untuk dimainkan saat ini.'}</span>
+                  <span>{disabledReason ?? t('cardDetailTouch.notEligible', undefined, locale)}</span>
                 </div>
               )}
             </div>
@@ -179,7 +189,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               onClick={handleCancel}
               className="px-5 py-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] border-2 border-[#D4C3A3] text-xs font-black text-[#5C3D24] uppercase tracking-wider cursor-pointer transition-all active:scale-95"
             >
-              Kembalikan
+              {t('cardDetailTouch.returnBtn', undefined, locale)}
             </button>
 
             <button
@@ -193,7 +203,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               }`}
             >
               <Check size={16} />
-              <span>+ Taruh di Meja</span>
+              <span>{t('cardDetailTouch.placeOnDesk', undefined, locale)}</span>
             </button>
           </div>
         </motion.div>

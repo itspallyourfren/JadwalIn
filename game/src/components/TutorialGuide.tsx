@@ -10,6 +10,7 @@ import { LectureSlot } from './LectureSlot'
 import { TutorialCompletionModal } from './TutorialCompletionModal'
 import type { Phase, TaskRunState, TechniqueId } from '../data/types'
 import { useGameStore } from '../store/useGameStore'
+import { useSettingsStore } from '../store/useSettingsStore'
 
 export interface TutorialGuideProps {
   phase: Phase
@@ -60,6 +61,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   onStartNewRun,
   onQuit,
 }) => {
+  const locale = useSettingsStore((s) => s.locale)
   const currentRun = useGameStore((s) => s.currentRun)
   const finishTutorialRun = useGameStore((s) => s.finishTutorialRun)
   const quitTutorialRun = useGameStore((s) => s.quitTutorialRun)
@@ -182,7 +184,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     const handleClick = (e: MouseEvent | PointerEvent) => {
       const target = e.target as HTMLElement | null
       // Do not dismiss if the player is clicking the skip tour button
-      if (target && target.closest('button')?.textContent?.includes('LEWATI TUTORIAL')) {
+      if (target && (target.closest('#skip-tutorial-btn') || target.closest('button')?.textContent?.includes('TUTORIAL') || target.closest('button')?.textContent?.includes('教学') || target.closest('button')?.textContent?.includes('チュートリアル'))) {
         return
       }
       e.stopPropagation()
@@ -429,14 +431,22 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       {/* Top Floating Skip Button */}
       <div className="absolute top-3 right-6 z-[1000000001] flex items-center gap-3 pointer-events-auto">
         <motion.button
+          id="skip-tutorial-btn"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
           onClick={() => exitTour(() => { quitTutorialRun(); onQuit() })}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF6EE] hover:bg-[#FEE2E2] border border-[#FECACA] text-[#991B1B] text-xs font-black tracking-wide shadow-sm cursor-pointer transition-all select-none relative overflow-hidden flat-sheen"
-          title="Keluar dari tutorial dan kembali ke menu utama"
+          title={locale === 'id' ? 'Keluar dari tutorial dan kembali ke menu utama' : 'Exit tutorial and return to main menu'}
         >
           <LogOut size={13} />
-          <span>LEWATI TUTORIAL</span>
+          <span>
+            {locale === 'id' ? 'LEWATI TUTORIAL' :
+             locale === 'en-slang' ? 'SKIP TUTORIAL' :
+             locale === 'zh' ? '跳过教学' :
+             locale === 'ja' ? 'チュートリアルをスキップ' :
+             locale === 'es-MX' ? 'SALTAR TUTORIAL' :
+             'SKIP TUTORIAL'}
+          </span>
         </motion.button>
       </div>
 

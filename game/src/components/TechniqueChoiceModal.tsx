@@ -1,5 +1,8 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import type { TechniqueChoiceState } from '../data/types'
+import { useSettingsStore } from '../store/useSettingsStore'
+import { t } from '../engine/i18n'
+import { localizeTechniqueChoice } from '../engine/techniqueChoice'
 
 interface TechniqueChoiceModalProps {
   choice: TechniqueChoiceState
@@ -8,22 +11,24 @@ interface TechniqueChoiceModalProps {
 }
 
 export const TechniqueChoiceModal: React.FC<TechniqueChoiceModalProps> = ({
-  choice,
+  choice: rawChoice,
   onSelect,
   onDismiss,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+  const choice = useMemo(() => localizeTechniqueChoice(rawChoice, locale), [rawChoice, locale]);
   const getRiskBadge = (riskProfile?: string) => {
     switch (riskProfile) {
       case 'Aman':
-        return { text: '🟢 Aman', bg: 'bg-[#E8F5E9] text-[#2E7D32] border-[#A5D6A7]' }
+        return { text: t('techniqueChoice.riskSafe', undefined, locale), bg: 'bg-[#E8F5E9] text-[#2E7D32] border-[#A5D6A7]' }
       case 'Seimbang':
-        return { text: '🔵 Seimbang', bg: 'bg-[#E3F2FD] text-[#1565C0] border-[#90CAF9]' }
+        return { text: t('techniqueChoice.riskBalanced', undefined, locale), bg: 'bg-[#E3F2FD] text-[#1565C0] border-[#90CAF9]' }
       case 'Taruhan':
-        return { text: '🔴 Taruhan', bg: 'bg-[#FFEBEE] text-[#C62828] border-[#EF9A9A]' }
+        return { text: t('techniqueChoice.riskGamble', undefined, locale), bg: 'bg-[#FFEBEE] text-[#C62828] border-[#EF9A9A]' }
       case 'Paripurna':
-        return { text: '🟣 Paripurna', bg: 'bg-[#F3E5F5] text-[#6A1B9A] border-[#CE93D8]' }
+        return { text: t('techniqueChoice.riskMastery', undefined, locale), bg: 'bg-[#F3E5F5] text-[#6A1B9A] border-[#CE93D8]' }
       default:
-        return { text: '⚪ Standar', bg: 'bg-[#F5EFE6] text-[#5C3D24] border-[#D4C3A3]' }
+        return { text: t('techniqueChoice.riskStandard', undefined, locale), bg: 'bg-[#F5EFE6] text-[#5C3D24] border-[#D4C3A3]' }
     }
   }
 
@@ -45,7 +50,7 @@ export const TechniqueChoiceModal: React.FC<TechniqueChoiceModalProps> = ({
         <div className="flex items-center justify-between border-b-2 border-[#EADBCE] pb-3 shrink-0">
           <div>
             <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-              Keputusan Strategis Belajar
+              {t('techniqueChoice.strategicDecision', undefined, locale)}
             </span>
             <h2 className="text-2xl font-black text-[#3D2614] mt-0.5 leading-snug">
               {choice.title}
@@ -56,7 +61,7 @@ export const TechniqueChoiceModal: React.FC<TechniqueChoiceModalProps> = ({
             type="button"
             onClick={onDismiss}
             className="p-2 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] cursor-pointer transition-colors flat-sheen pointer-events-auto"
-            title="Batal Mainkan Kartu"
+            title={t('techniqueChoice.cancelCard', undefined, locale)}
           >
             ✕
           </button>
@@ -101,15 +106,15 @@ export const TechniqueChoiceModal: React.FC<TechniqueChoiceModalProps> = ({
           })}
         </div>
 
-        {/* Footer Note */}
-        <div className="pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#8C6D53] font-semibold shrink-0">
-          <span>Pilih salah satu opsi untuk mengonfirmasi aksi kartu.</span>
+        {/* Footer */}
+        <div className="flex items-center justify-end pt-2 border-t border-[#EADBCE]">
           <button
+            id="technique-choice-dismiss-button"
             type="button"
             onClick={onDismiss}
-            className="text-xs font-black text-[#7A583A] hover:text-[#3D2614] underline cursor-pointer pointer-events-auto"
+            className="px-5 py-2.5 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] text-xs font-black uppercase tracking-wider cursor-pointer pointer-events-auto transition-colors"
           >
-            Kembali ke Meja Belajar
+            {t('common.cancel', undefined, locale)}
           </button>
         </div>
       </div>

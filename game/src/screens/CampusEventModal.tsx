@@ -12,6 +12,8 @@ import eventJson from '../data/event_kampus.json';
 import type { CampusEventChoice, CampusEventData, EventId } from '../data/types';
 import { EVENT_CONDITION_DISPLAY, getCampusEventFeedback, parseSpecialStatus } from '../engine/campusEvent';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tPhase, localizeEvent } from '../engine/i18n';
 
 export interface CampusEventModalProps {
   eventId: EventId | null;
@@ -28,6 +30,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const resolveCampusEvent = useGameStore((s) => s.resolveCampusEvent);
+  const locale = useSettingsStore((s) => s.locale);
   const [isResolving, setIsResolving] = React.useState(false);
 
   React.useEffect(() => {
@@ -35,7 +38,8 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
   }, [eventId]);
 
   const campusEvents = eventJson as unknown as CampusEventData[];
-  const event = (eventId ? campusEvents.find((e) => e.id === eventId) : null) ?? campusEvents[0];
+  const rawEvent = (eventId ? campusEvents.find((e) => e.id === eventId) : null) ?? campusEvents[0];
+  const event = localizeEvent(rawEvent, locale);
   const charAsset = getCharacterAsset(currentRun?.characterId ?? 'CHR-01');
 
   const handleApplyChoice = React.useCallback((choice: CampusEventChoice) => {
@@ -110,7 +114,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#3D2614]'
               }`}
             >
-              {choice.energy > 0 ? `+${choice.energy}` : choice.energy} Energi
+              {choice.energy > 0 ? `+${choice.energy}` : choice.energy} {t('common.energy', undefined, locale)}
             </span>
           )}
           {choice.joy !== 0 && (
@@ -121,7 +125,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FAF6EE] border border-[#A8A29E] text-[#78716C]'
               }`}
             >
-              {choice.joy > 0 ? `+${choice.joy}` : choice.joy} Joy
+              {choice.joy > 0 ? `+${choice.joy}` : choice.joy} {t('common.joy', undefined, locale)}
             </span>
           )}
           {choice.stress !== 0 && (
@@ -132,7 +136,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
               }`}
             >
-              {choice.stress > 0 ? `+${choice.stress}` : choice.stress} Stres
+              {choice.stress > 0 ? `+${choice.stress}` : choice.stress} {t('common.stress', undefined, locale)}
             </span>
           )}
         </div>
@@ -140,10 +144,10 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
           <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#34D399] text-[#065F46] space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black tracking-wide">
-                Kondisi Aktif: {condDisplay?.title ?? cond.name}
+                {t('topBar.conditionsTitle', undefined, locale)}: {condDisplay?.title ?? cond.name}
               </span>
               <span className="px-2 py-0.5 rounded bg-[#065F46] text-[#ECFDF5] text-xs font-black">
-                {cond.durationTurns} Babak
+                {cond.durationTurns} {t('common.phase', undefined, locale)}
               </span>
             </div>
             {condDisplay?.desc && (
@@ -177,11 +181,11 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 text-xs font-black tracking-widest text-[var(--color-coffee-roast)] uppercase">
-                  DILEMA KAMPUS
+                  {t('mainMenu.gallerySub', undefined, locale).includes(',') ? t('mainMenu.gallerySub', undefined, locale).split(',')[2]?.trim() || 'DILEMA KAMPUS' : 'DILEMA KAMPUS'}
                 </span>
                 <span className="text-[var(--color-coffee-umber)]/50 text-xs">·</span>
                 <span className="text-xs text-[var(--color-coffee-umber)] font-extrabold">
-                  Siklus {currentRun.cycle}/16
+                  {t('common.cycle', { cycle: currentRun.cycle }, locale)} / 16
                 </span>
               </div>
               <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] tracking-wide">
@@ -191,7 +195,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
             <div className="text-right">
               <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/30 text-xs font-black text-[var(--color-coffee-roast)] uppercase tracking-wider block">
-                Fase: {currentRun.phase.toUpperCase()}
+                {t('common.phase', undefined, locale)}: {tPhase(currentRun.phase, locale).toUpperCase()}
               </span>
             </div>
           </div>
@@ -218,7 +222,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
             {/* Narrative Text */}
             <div className="flex-1 pr-8 flex flex-col justify-center min-h-[80px]">
               <span className="text-xs font-black text-[var(--color-burden)] uppercase tracking-widest block mb-1">
-                {charAsset.name} mencatat:
+                {charAsset.name}:
               </span>
               <p className="text-lg text-[var(--color-coffee-roast)] font-semibold leading-relaxed italic">
                 "{event.narrative}"

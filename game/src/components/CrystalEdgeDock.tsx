@@ -3,6 +3,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Layers, ScrollText, Pause, HelpCircle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t } from '../engine/i18n';
 
 export interface CrystalEdgeDockProps {
   onOpenDeck: () => void;
@@ -21,11 +23,45 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
   onOpenHelp,
   id,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+
   const dockItems = [
-    { id: 'tutorial-dock-deck', label: 'KARTU', key: 'D', icon: Layers, action: onOpenDeck, accent: 'text-[#2D6A4F]', tooltip: 'Rencana Belajar (Shortcut: D)' },
-    { id: 'tutorial-dock-log', label: 'CATATAN', key: 'L', icon: ScrollText, action: onOpenLog, accent: 'text-[#B45309]', tooltip: 'Catatan Perkuliahan (Shortcut: L)' },
-    { id: 'tutorial-dock-help', label: 'BANTUAN', key: 'H', icon: HelpCircle, action: onOpenHelp ?? (() => {}), accent: 'text-[#1D4ED8]', tooltip: 'Bantuan Tombol (Shortcut: H)' },
-    { id: 'tutorial-dock-pause', label: 'JEDA', key: 'ESC', icon: Pause, action: onOpenPause, accent: 'text-[#B91C1C]', tooltip: 'Menu Jeda (Shortcut: ESC)' },
+    {
+      id: 'tutorial-dock-deck',
+      label: t('edgeDock.deck', undefined, locale),
+      key: 'D',
+      icon: Layers,
+      action: onOpenDeck,
+      accent: 'text-[#2D6A4F]',
+      tooltip: t('edgeDock.deckTooltip', undefined, locale),
+    },
+    {
+      id: 'tutorial-dock-log',
+      label: t('edgeDock.log', undefined, locale),
+      key: 'L',
+      icon: ScrollText,
+      action: onOpenLog,
+      accent: 'text-[#B45309]',
+      tooltip: t('edgeDock.logTooltip', undefined, locale),
+    },
+    {
+      id: 'tutorial-dock-help',
+      label: t('edgeDock.help', undefined, locale),
+      key: 'H',
+      icon: HelpCircle,
+      action: onOpenHelp ?? (() => {}),
+      accent: 'text-[#1D4ED8]',
+      tooltip: t('edgeDock.helpTooltip', undefined, locale),
+    },
+    {
+      id: 'tutorial-dock-pause',
+      label: t('edgeDock.pause', undefined, locale),
+      key: 'ESC',
+      icon: Pause,
+      action: onOpenPause,
+      accent: 'text-[#B91C1C]',
+      tooltip: t('edgeDock.pauseTooltip', undefined, locale),
+    },
   ];
 
   return (

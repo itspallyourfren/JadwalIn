@@ -20,6 +20,8 @@ import { BulletinPageV21 } from './bulletin/BulletinPageV21';
 import { BulletinPageRelease } from './bulletin/BulletinPageRelease';
 import { BulletinPageCards } from './bulletin/BulletinPageCards';
 import { BulletinPageApp } from './bulletin/BulletinPageApp';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t } from '../engine/i18n';
 
 export type BulletinTab = 'v22' | 'v21' | 'release' | 'cards' | 'app';
 export type { CardPatchNote, ExpertSpotlight, V21NewCardNote, AchievementBulletinHighlight, V21CardGroup };
@@ -32,6 +34,8 @@ export interface CampusBulletinButtonProps {
 }
 
 export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onClick }) => {
+  const locale = useSettingsStore((s) => s.locale);
+
   return (
     <motion.div
       whileHover={{ rotate: -1.5, y: -2 }}
@@ -60,14 +64,14 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
         <div className="flex flex-col text-left pr-1">
           <div className="flex items-center gap-2">
             <span className="text-sm font-black tracking-wider uppercase text-[#3D2614]">
-              HARIAN KAMPUS
+              {t('mainMenu.bulletinTitle', undefined, locale)}
             </span>
             <span className="px-2 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
-              EDISI 2.2
+              {t('mainMenu.bulletinEdition', undefined, locale)}
             </span>
           </div>
           <span className="text-xs font-bold text-[#7A583A] border-t border-dashed border-[#CBB59D] pt-0.5 mt-0.5">
-            158 Piagam Prestasi Mahasiswa →
+            {t('mainMenu.bulletinSub', undefined, locale)} →
           </span>
         </div>
       </button>
@@ -87,14 +91,45 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const [activeTab, setActiveTab] = useState<BulletinTab>('v22');
 
   const tabs: { id: BulletinTab; page: string; label: string; sub: string; icon: React.ReactNode }[] = [
-    { id: 'v22', page: 'HAL. 01', label: 'Edisi 2.2 Baru', sub: '158 Piagam Capaian', icon: <Trophy size={16} /> },
-    { id: 'v21', page: 'HAL. 02', label: 'Pustaka V2.1', sub: '20 Kartu & Fallacy', icon: <BookOpen size={16} /> },
-    { id: 'release', page: 'HAL. 03', label: 'Headline 2.0', sub: '6 Mahasiswa Mahir', icon: <Sparkles size={16} /> },
-    { id: 'cards', page: 'HAL. 04', label: 'Suplemen Kartu', sub: '32 Catatan Balancing', icon: <Layers size={16} /> },
-    { id: 'app', page: 'HAL. 05', label: 'Kupon Aplikasi', sub: 'app.jadwalin.xyz', icon: <ClipboardList size={16} /> },
+    {
+      id: 'v22',
+      page: locale === 'id' ? 'HAL. 01' : 'P. 01',
+      label: locale === 'id' ? 'Edisi 2.2 Baru' : 'New Edition 2.2',
+      sub: locale === 'id' ? '158 Piagam Capaian' : '158 Achievements',
+      icon: <Trophy size={16} />,
+    },
+    {
+      id: 'v21',
+      page: locale === 'id' ? 'HAL. 02' : 'P. 02',
+      label: locale === 'id' ? 'Pustaka V2.1' : 'Library V2.1',
+      sub: locale === 'id' ? '20 Kartu & Fallacy' : '20 Cards & Fallacies',
+      icon: <BookOpen size={16} />,
+    },
+    {
+      id: 'release',
+      page: locale === 'id' ? 'HAL. 03' : 'P. 03',
+      label: locale === 'id' ? 'Headline 2.0' : 'Headline 2.0',
+      sub: locale === 'id' ? '6 Mahasiswa Mahir' : '6 Expert Students',
+      icon: <Sparkles size={16} />,
+    },
+    {
+      id: 'cards',
+      page: locale === 'id' ? 'HAL. 04' : 'P. 04',
+      label: locale === 'id' ? 'Suplemen Kartu' : 'Card Balance',
+      sub: locale === 'id' ? '32 Catatan Balancing' : '32 Balance Notes',
+      icon: <Layers size={16} />,
+    },
+    {
+      id: 'app',
+      page: locale === 'id' ? 'HAL. 05' : 'P. 05',
+      label: locale === 'id' ? 'Kupon Aplikasi' : 'App Coupons',
+      sub: 'app.jadwalin.xyz',
+      icon: <ClipboardList size={16} />,
+    },
   ];
 
   const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
@@ -164,22 +199,26 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     </span>
                   </div>
                   <h2 className="text-2xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
-                    WARTA &amp; PEMBARUAN KAMPUS
+                    {locale === 'id' ? 'WARTA & PEMBARUAN KAMPUS' : locale === 'zh' ? '校园新闻与更新' : locale === 'ja' ? '学内報＆アップデート' : locale === 'es-MX' ? 'BOLETÍN Y ACTUALIZACIONES' : 'CAMPUS NEWS & UPDATES'}
                   </h2>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C] shrink-0">
-                  <span className="text-xs font-black uppercase tracking-widest leading-none">TERBIT RESMI</span>
-                  <span className="text-xs font-extrabold leading-tight">VERSI 2.2 AKTIF</span>
+                  <span className="text-xs font-black uppercase tracking-widest leading-none">
+                    {locale === 'id' ? 'TERBIT RESMI' : locale === 'zh' ? '正式发布' : locale === 'ja' ? '公式発行' : locale === 'es-MX' ? 'PUBLICACIÓN OFICIAL' : 'OFFICIAL RELEASE'}
+                  </span>
+                  <span className="text-xs font-extrabold leading-tight">
+                    {locale === 'id' ? 'VERSI 2.2 AKTIF' : locale === 'zh' ? '版本 2.2 已激活' : locale === 'ja' ? 'バージョン2.2有効' : locale === 'es-MX' ? 'VERSIÓN 2.2 ACTIVA' : 'VERSION 2.2 ACTIVE'}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-1">
                   <button
                     type="button"
                     onClick={handlePrev}
-                    title="Halaman Sebelumnya"
+                    title={locale === 'id' ? 'Halaman Sebelumnya' : 'Previous Page'}
                     className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronLeft size={18} />
@@ -190,7 +229,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   <button
                     type="button"
                     onClick={handleNext}
-                    title="Halaman Selanjutnya"
+                    title={locale === 'id' ? 'Halaman Selanjutnya' : 'Next Page'}
                     className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronRight size={18} />
@@ -204,7 +243,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     onClose();
                   }}
                   className="w-10 h-10 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#241711] flex items-center justify-center cursor-pointer transition-colors"
-                  title="Tutup Warta"
+                  title={locale === 'id' ? 'Tutup Warta' : 'Close Bulletin'}
                 >
                   <X size={20} />
                 </button>

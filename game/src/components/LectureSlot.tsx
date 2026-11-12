@@ -5,6 +5,8 @@ import { GraduationCap, AlertCircle, Check, X } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, tPhase } from '../engine/i18n';
 
 interface LectureSlotProps {
   onAttend: () => void;
@@ -23,6 +25,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
   phase,
   isCelyn: propIsCelyn,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const storeIsCelyn = useGameStore((s) => s.currentRun?.characterId === 'CHR-03');
   const isCelyn = propIsCelyn ?? storeIsCelyn;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -40,6 +43,10 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
     soundManager.playSfx('rest');
     onSkip();
   };
+
+  const localizedCourse = courseName ? tCourse(courseName, locale) : null;
+  const localizedPhase = phase ? tPhase(phase as any, locale) : null;
+
   return (
     <ModalBackdrop zIndex="z-[110]">
       <motion.div
@@ -63,9 +70,12 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div className="absolute top-4 left-5 right-5 flex items-center justify-between">
             <span className="px-3.5 py-1.5 rounded-lg bg-[var(--color-paper-cream)] border border-[var(--color-coffee-roast)] text-[var(--color-ink)] font-black text-xs flex items-center gap-2">
               <GraduationCap size={16} className="text-[var(--color-coffee-roast)]" />
-              {courseName
-                ? `KULIAH${phase ? ` BABAK ${phase.toUpperCase()}` : ''}: ${courseName.toUpperCase()}`
-                : 'JADWAL KULIAH WAJIB'}
+              {localizedCourse
+                ? t('lectureSlot.badgeCourse', {
+                    course: localizedCourse.toUpperCase(),
+                    phase: localizedPhase ? ` ${localizedPhase.toUpperCase()}` : '',
+                  }, locale)
+                : t('lectureSlot.badgeDefault', undefined, locale)}
             </span>
             <span
               className={`px-3.5 py-1.5 rounded-lg text-xs font-black border ${
@@ -74,19 +84,22 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                   : 'bg-[var(--color-paper-cream)] border-[var(--color-coffee-roast)] text-[var(--color-ink)]'
               }`}
             >
-              Absen Bolos: {absenceCount}/1
+              {t('lectureSlot.absenceCount', { count: absenceCount }, locale)}
             </span>
           </div>
 
           {/* Classroom Title Info */}
           <div className="absolute bottom-4 left-5 right-5">
             <h3 className="text-2xl font-black text-white tracking-tight">
-              {courseName
-                ? `Kuliah Tatap Muka: ${courseName}${phase ? ` (${phase})` : ''}`
-                : 'Sesi Perkuliahan Tatap Muka'}
+              {localizedCourse
+                ? t('lectureSlot.classroomTitle', {
+                    course: localizedCourse,
+                    phase: localizedPhase ? ` (${localizedPhase})` : '',
+                  }, locale)
+                : t('lectureSlot.classroomTitleDefault', undefined, locale)}
             </h3>
             <p className="text-sm text-[var(--color-peanut-light)] mt-1 font-medium">
-              Dosen pengampu sedang membagikan materi esensial di kelas tatap muka.
+              {t('lectureSlot.classroomDesc', undefined, locale)}
             </p>
           </div>
         </div>
@@ -97,13 +110,13 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div id="tutorial-lecture-attend" className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-blue-900 flex items-center gap-1.5 uppercase tracking-wide">
-                <Check size={16} /> Masuk Kelas &amp; Simak Materi
+                <Check size={16} /> {t('lectureSlot.attendTitle', undefined, locale)}
               </span>
               <p className="text-base font-bold text-blue-950 leading-snug">
-                +{isCelyn ? 25 : 20} Poin Pemahaman pada mata kuliah ini.
+                {t('lectureSlot.attendBenefit', { points: isCelyn ? 25 : 20 }, locale)}
               </p>
               <p className="text-sm font-semibold text-blue-800/80">
-                Biaya: -3 Energi, +1 Stres.
+                {t('lectureSlot.attendCost', undefined, locale)}
               </p>
             </div>
 
@@ -116,7 +129,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 isSubmitting ? 'opacity-70 cursor-wait' : ''
               }`}
             >
-              <span>{isSubmitting ? 'MENYIMAK MATERI...' : 'MASUK KELAS'}</span>
+              <span>{isSubmitting ? t('lectureSlot.attendSubmitting', undefined, locale) : t('lectureSlot.attendBtn', undefined, locale)}</span>
               <Check size={18} className="stroke-[3]" />
             </motion.button>
           </div>
@@ -125,15 +138,15 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           <div id="tutorial-lecture-skip" className="rounded-xl p-5 border-1.5 border-rose-300 bg-rose-50/70 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <span className="font-black text-xs text-rose-900 flex items-center gap-1.5 uppercase tracking-wide">
-                <AlertCircle size={16} /> Bolos Kuliah
+                <AlertCircle size={16} /> {t('lectureSlot.skipTitle', undefined, locale)}
               </span>
               <p className="text-base font-bold text-rose-950 leading-snug">
                 {absenceCount >= 1
-                  ? 'PERINGATAN: Jatah bolosmu sudah habis! Bolos lagi bakal langsung dikeluarkan dari kampus.'
-                  : 'Toleransi bolos tersisa 1x. Tidak dapat poin pemahaman.'}
+                  ? t('lectureSlot.skipWarning', undefined, locale)
+                  : t('lectureSlot.skipTolerance', undefined, locale)}
               </p>
               <p className="text-sm font-semibold text-rose-800/80">
-                Melewati sesi kuliah tanpa perubahan stat. Kuota bolos berkurang. Waktu babak ini bebas kamu pakai untuk beraktivitas di meja!
+                {t('lectureSlot.skipDesc', undefined, locale)}
               </p>
             </div>
 
@@ -146,7 +159,7 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
                 isSubmitting ? 'opacity-70 cursor-wait' : ''
               }`}
             >
-              <span>{isSubmitting ? 'MEMPROSES ABSEN...' : 'BOLOS KULIAH'}</span>
+              <span>{isSubmitting ? t('lectureSlot.skipSubmitting', undefined, locale) : t('lectureSlot.skipBtn', undefined, locale)}</span>
               <X size={18} />
             </motion.button>
           </div>

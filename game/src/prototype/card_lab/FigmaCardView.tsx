@@ -3,6 +3,8 @@ import React from 'react';
 import type { TechniqueData } from '../../data/types';
 import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../../engine/technique';
 import { resolveCardTemplateAndArt } from './figmaCardResolver';
+import { useSettingsStore } from '../../store/useSettingsStore';
+import { localizeTechnique } from '../../engine/i18n';
 
 export interface FigmaCardViewProps {
   card: TechniqueData;
@@ -24,29 +26,39 @@ export interface FigmaCardViewProps {
   };
 }
 
-export function getDefaultFigmaCardCopy(card: TechniqueData): { name: string; description: string } {
+export function getDefaultFigmaCardCopy(card: TechniqueData, locale: string = 'id'): { name: string; description: string } {
   if (card.id === 'TEK_23') {
     return {
-      name: 'Side Hustle',
-      description: 'Refreshing produktif ngerjain proyek sampingan yang asyik buat balikin mood.',
+      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+      description: locale === 'id' ? 'Refreshing produktif ngerjain proyek sampingan yang asyik buat balikin mood.' : card.description,
     };
   }
   if (card.id === 'TEK_38') {
     return {
-      name: 'The Devil Himself',
+      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
       description: 'The Star, the Sun, the Moon, it is I, who conquer The World.',
     };
   }
   if (card.id === 'TEK_36') {
     return {
-      name: 'Adapt',
-      description: 'Membumilah.',
+      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+      description: locale === 'id' ? 'Membumilah.' :
+                   locale === 'zh' ? '脚踏实地。' :
+                   locale === 'ja' ? '地に足をつけろ。' :
+                   locale === 'es-MX' ? 'Mantén los pies en la tierra.' :
+                   locale === 'en-slang' ? 'Keep it 100.' :
+                   'Stay grounded.',
     };
   }
   if (card.id === 'TEK_37') {
     return {
-      name: 'Revival',
-      description: 'Revival',
+      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+      description: locale === 'id' ? 'Revival' :
+                   locale === 'zh' ? '苏生' :
+                   locale === 'ja' ? 'リバイバル' :
+                   locale === 'es-MX' ? 'Resurrección' :
+                   locale === 'en-slang' ? 'Revive' :
+                   'Revival',
     };
   }
   return {
@@ -56,7 +68,7 @@ export function getDefaultFigmaCardCopy(card: TechniqueData): { name: string; de
 }
 
 export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
-  card,
+  card: rawCard,
   width = 300,
   isPlayable = true,
   isPlayed = false,
@@ -66,8 +78,10 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   effectiveStats,
   tweakedStats,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
+  const card = localizeTechnique(rawCard, locale);
   const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id);
-  const defaultCopy = getDefaultFigmaCardCopy(card);
+  const defaultCopy = getDefaultFigmaCardCopy(card, locale);
 
   // Dynamic values
   const energy = tweakedStats?.energy !== undefined
@@ -523,7 +537,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
                 lineHeight: 1.1,
               }}
             >
-              <span>{description || 'Membumilah.'}</span>
+              <span>{description || (locale === 'id' ? 'Membumilah.' : 'Adapt.')}</span>
             </div>
           </>
         )}
@@ -601,7 +615,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
       {!isPlayable && !isPlayed && templateType !== 'logical_fallacy' && (
         <div className="absolute inset-0 bg-stone-950/85 rounded-2xl flex flex-col items-center justify-center p-3 text-center pointer-events-none z-30">
           <span className="text-xs font-black text-rose-300 leading-tight px-3 py-1 bg-black/90 border border-rose-500/40 rounded-lg shadow-md">
-            {disabledReason ?? 'Energi Tidak Cukup'}
+            {disabledReason ?? (
+              locale === 'id' ? 'Energi Tidak Cukup' :
+              locale === 'zh' ? '能量不足' :
+              locale === 'ja' ? 'エネルギー不足' :
+              locale === 'es-MX' ? 'Energía Insuficiente' :
+              locale === 'en-slang' ? 'Out of Energy' :
+              'Not Enough Energy'
+            )}
           </span>
         </div>
       )}

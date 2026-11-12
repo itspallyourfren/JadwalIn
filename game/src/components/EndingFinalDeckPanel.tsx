@@ -12,6 +12,8 @@ import { getCardAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getTechniqueData } from '../engine/technique';
 import { isFallacyCard } from '../data/fallacyCards';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tTier, localizeTechnique } from '../engine/i18n';
 
 interface EndingFinalDeckPanelProps {
   currentRun: ActiveRunState;
@@ -24,6 +26,7 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
   currentRun,
   summary,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const [filter, setFilter] = useState<DeckFilterType>('ALL');
 
   const history = useMemo(() => {
@@ -78,26 +81,26 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
           <div className="flex items-center gap-2">
             <Layers size={20} className="text-[#5C3D28]" />
             <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide">
-              SUSUNAN DEK AKHIR ({finalDeck.length} KARTU)
+              {t('finalDeckPanel.title', { count: finalDeck.length }, locale)}
             </h4>
           </div>
 
           <div className="flex items-center gap-2 ml-4 border-l-2 border-[#D4C3A3] pl-4">
             <span className="text-xs font-black text-[#7A583A] uppercase tracking-wider">
-              Filter:
+              {t('finalDeckPanel.filterLabel', undefined, locale)}
             </span>
-            {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((t) => (
+            {(['ALL', 'Biasa', 'Langka', 'Epik', 'Paripurna'] as const).map((tOpt) => (
               <button
-                key={t}
+                key={tOpt}
                 type="button"
-                onClick={() => setFilter(t)}
+                onClick={() => setFilter(tOpt)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors cursor-pointer border-2 ${
-                  filter === t
+                  filter === tOpt
                     ? 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
                     : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:bg-[#EADBCE]'
                 }`}
               >
-                {t === 'ALL' ? 'Semua' : t}
+                {tOpt === 'ALL' ? t('common.all', undefined, locale) : tTier(tOpt, locale)}
               </button>
             ))}
 
@@ -112,7 +115,7 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
                 }`}
               >
                 <AlertTriangle size={13} />
-                <span>Kesesatan Logika</span>
+                <span>{t('finalDeckPanel.fallacyBtn', undefined, locale)}</span>
               </button>
             )}
           </div>
@@ -122,7 +125,7 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
         <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold shadow-2xs">
           <Archive size={15} className="text-[#B45309] shrink-0" />
           <span>
-            Seluruh laporan ini tersimpan otomatis &amp; bisa dilihat kembali di menu <strong>Arsip Galeri</strong>.
+            {t('finalDeckPanel.noticeArchive', undefined, locale)}
           </span>
         </div>
       </div>
@@ -132,27 +135,32 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
         {filteredFinalDeck.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center p-12 text-[#8C6D53]">
             <Layers size={44} className="mb-3 opacity-40" />
-            <p className="text-base font-bold">Tidak ada kartu pada filter kategori ini.</p>
+            <p className="text-base font-bold">{t('finalDeckPanel.emptyFilter', undefined, locale)}</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4">
             {filteredFinalDeck.map((cardId, index) => {
-              const card = getTechniqueData(cardId as TechniqueId);
+              const rawCard = getTechniqueData(cardId as TechniqueId);
+              const card = rawCard ? localizeTechnique(rawCard, locale) : undefined;
               const isFallacy = isFallacyCard(cardId);
-              const tier = isFallacy ? 'Kesesatan Logika' : card ? getCardTier(card.rarity) : 'Biasa';
+              const tier = isFallacy
+                ? t('finalDeckPanel.fallacyBtn', undefined, locale)
+                : rawCard
+                ? tTier(getCardTier(rawCard.rarity), locale)
+                : tTier('Biasa', locale);
               const tierStyle = isFallacy
                 ? 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]'
-                : getCardTierBadgeStyle(tier as CardTier);
+                : getCardTierBadgeStyle(rawCard ? getCardTier(rawCard.rarity) : 'Biasa');
               const topInfo = top3Map.get(cardId);
 
               // Ambil nama dan deskripsi bersih tanpa kode sistem
-              const cardName = card?.name ?? (isFallacy ? 'Kesesatan Logika' : 'Kartu Belajar');
+              const cardName = card?.name ?? (isFallacy ? t('finalDeckPanel.fallacyBtn', undefined, locale) : (locale === 'id' ? 'Kartu Belajar' : 'Study Card'));
               const cardDesc =
                 card?.specialEffect ||
                 card?.description ||
                 (isFallacy
-                  ? 'Pikiran keliru yang mendistorsi fokus belajarmu.'
-                  : 'Kartu metode belajar mahasiswa.');
+                  ? t('finalDeckPanel.fallacyCardDefault', undefined, locale)
+                  : t('finalDeckPanel.studyCardDefault', undefined, locale));
 
               return (
                 <div
@@ -185,7 +193,7 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
                       {topInfo && (
                         <span className="px-2.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-xs font-black flex items-center gap-1">
                           <Star size={12} className="fill-[#F59E0B]" />
-                          <span>#{topInfo.rank} Andalan ({topInfo.count}x)</span>
+                          <span>#{topInfo.rank} ({topInfo.count}x)</span>
                         </span>
                       )}
                     </div>
@@ -201,13 +209,13 @@ export const EndingFinalDeckPanel: React.FC<EndingFinalDeckPanelProps> = ({
                     {/* Quick Stats Pill */}
                     {card && !isFallacy && (
                       <div className="flex items-center gap-2 pt-1 border-t border-[#D4C3A3]/60 text-xs font-bold text-[#7A583A]">
-                        <span>⚡ {card.energy} Energi</span>
+                        <span>⚡ {card.energy} {t('common.energy', undefined, locale)}</span>
                         <span>•</span>
-                        <span>✨ +{card.understanding} Pemahaman</span>
+                        <span>✨ +{card.understanding} {t('common.understanding', undefined, locale)}</span>
                         {card.progress > 0 && (
                           <>
                             <span>•</span>
-                            <span>🎯 +{card.progress} Progres</span>
+                            <span>🎯 +{card.progress} {t('common.progress', undefined, locale)}</span>
                           </>
                         )}
                       </div>

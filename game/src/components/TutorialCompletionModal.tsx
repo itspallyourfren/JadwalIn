@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { Award, Calculator, Flame, GraduationCap, Play, RotateCcw, Trophy } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
 import { ModalBackdrop } from './ModalBackdrop'
+import { useSettingsStore } from '../store/useSettingsStore'
+import { t } from '../engine/i18n'
 
 interface TutorialCompletionModalProps {
   isOpen: boolean
@@ -16,6 +18,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
   onStartNewRun,
   onReturnToMainMenu,
 }) => {
+  const locale = useSettingsStore((s) => s.locale)
   if (!isOpen) return null
 
   return (
@@ -29,19 +32,19 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             </div>
             <div>
               <span className="text-xs font-black tracking-widest text-[#2D5A27] uppercase px-3 py-1 rounded-lg bg-[#E8F5E9] border border-[#C8E6C9] inline-block mb-1.5">
-                TUTORIAL SELESAI · PEDOMAN INTI
+                {t('tutorialComplete.badge', undefined, locale)}
               </span>
               <h2 className="text-3xl font-black text-[#3D2614] tracking-wide">
-                4 KUNCI SUKSES LULUS SEMESTER
+                {t('tutorialComplete.title', undefined, locale)}
               </h2>
             </div>
           </div>
           <div className="px-4 py-2 rounded-xl bg-[#F4EBE1] border border-[#D4C3A3] text-right">
             <span className="block text-[11px] font-black uppercase tracking-wider text-[#8C6D52]">
-              LUPA FUNGSI TOMBOL?
+              {t('tutorialComplete.forgetBtn', undefined, locale)}
             </span>
             <span className="text-sm font-black text-[#3D2614]">
-              Tekan [H] di Dalam Game
+              {t('tutorialComplete.forgetSub', undefined, locale)}
             </span>
           </div>
         </div>
@@ -53,15 +56,15 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             <div>
               <div className="flex items-center gap-2.5 text-[#3D2614] mb-3">
                 <Calculator size={22} className="text-[#B45309]" />
-                <h3 className="text-lg font-black uppercase">1. Rahasia Kecepatan Nugas</h3>
+                <h3 className="text-lg font-black uppercase">{t('tutorialComplete.secretSpeedTitle', undefined, locale)}</h3>
               </div>
               <div className="p-3 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] text-base font-black text-[#3D2614] text-center mb-3">
-                Makin Paham Materi = Tugas Cepat Beres!
+                {t('tutorialComplete.secretSpeedBanner', undefined, locale)}
               </div>
               <div className="space-y-1.5 text-sm font-bold text-[#5C3D24]">
-                <p>• <strong>Paham Materi</strong>: Mempercepat pengerjaan tugas s/d <strong>2.0x lipat</strong>.</p>
-                <p>• <strong>Jaga Stres &lt; 8</strong>: Agar fokus tidak terganggu zona merah.</p>
-                <p>• <strong>Jaga Semangat &gt; 7</strong>: Memicu rasa percaya diri saat ujian akhir.</p>
+                <p>• {t('tutorialComplete.secretSpeedP1', undefined, locale)}</p>
+                <p>• {t('tutorialComplete.secretSpeedP2', undefined, locale)}</p>
+                <p>• {t('tutorialComplete.secretSpeedP3', undefined, locale)}</p>
               </div>
             </div>
           </div>
@@ -71,24 +74,24 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             <div>
               <div className="flex items-center gap-2.5 text-[#3D2614] mb-3">
                 <Award size={22} className="text-[#15803d]" />
-                <h3 className="text-lg font-black uppercase">2. Standar Nilai &amp; IPK</h3>
+                <h3 className="text-lg font-black uppercase">{t('tutorialComplete.gradeTitle', undefined, locale)}</h3>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center text-sm font-black mb-3">
                 <div className="py-2 px-1 rounded-xl bg-[#E8F5E9] border border-[#C8E6C9] text-[#2D5A27]">
                   <span className="block text-xs text-[#5C3D24] font-bold">90+ pt</span>
-                  <span className="text-lg">NILAI A</span>
+                  <span className="text-lg">{t('tutorialComplete.gradeA', undefined, locale)}</span>
                 </div>
                 <div className="py-2 px-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
                   <span className="block text-xs text-[#5C3D24] font-bold">46–90 pt</span>
-                  <span className="text-lg">NILAI B</span>
+                  <span className="text-lg">{t('tutorialComplete.gradeB', undefined, locale)}</span>
                 </div>
                 <div className="py-2 px-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
                   <span className="block text-xs text-[#5C3D24] font-bold">26–45 pt</span>
-                  <span className="text-lg">NILAI C</span>
+                  <span className="text-lg">{t('tutorialComplete.gradeC', undefined, locale)}</span>
                 </div>
               </div>
               <p className="text-sm font-bold text-[#5C3D24] text-center bg-[#FAF6EE] p-2 rounded-xl border border-[#D4C3A3]">
-                Syarat Minimal Kelulusan: <strong>IPK Akhir ≥ 2.00</strong>
+                {t('tutorialComplete.minGpa', undefined, locale)}
               </p>
             </div>
           </div>
@@ -98,14 +101,14 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             <div>
               <div className="flex items-center gap-2.5 text-[#3D2614] mb-3">
                 <Trophy size={22} className="text-[#B45309]" />
-                <h3 className="text-lg font-black uppercase">3. Syarat Menang (Victory)</h3>
+                <h3 className="text-lg font-black uppercase">{t('tutorialComplete.winTitle', undefined, locale)}</h3>
               </div>
               <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-sm font-black text-[#92400E] mb-3">
-                Bertahan 16 Hari + Skripsi Selesai + IPK ≥ 2.00
+                {t('tutorialComplete.winBanner', undefined, locale)}
               </div>
               <div className="space-y-1.5 text-sm font-bold text-[#5C3D24]">
-                <p>• <strong>Tier S</strong>: Skripsi 100%, IPK ≥ 3.51, Joy ≥ 7, Stres ≤ 4.</p>
-                <p>• <strong>Aturan 85% (Kumpul Nekat)</strong>: Boleh kumpul Skripsi darurat jika progres mencapai minimal 85%.</p>
+                <p>• {t('tutorialComplete.winP1', undefined, locale)}</p>
+                <p>• {t('tutorialComplete.winP2', undefined, locale)}</p>
               </div>
             </div>
           </div>
@@ -115,14 +118,14 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             <div>
               <div className="flex items-center gap-2.5 text-[#991B1B] mb-3">
                 <Flame size={22} className="text-[#991B1B]" />
-                <h3 className="text-lg font-black uppercase">4. Pantangan Kalah (Drop Out)</h3>
+                <h3 className="text-lg font-black uppercase">{t('tutorialComplete.defeatTitle', undefined, locale)}</h3>
               </div>
               <div className="space-y-2 text-sm font-bold text-[#991B1B]">
                 <p className="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                  ⚠ <strong>Bolos Kuliah Maksimal 1x</strong>! Bolos ke-2 kali = Langsung DO.
+                  {t('tutorialComplete.defeatP1', undefined, locale)}
                 </p>
                 <p className="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                  ⚠ <strong>Hindari Stres 10</strong> (3 babak) atau <strong>Joy 0</strong> (4 babak).
+                  {t('tutorialComplete.defeatP2', undefined, locale)}
                 </p>
               </div>
             </div>
@@ -141,7 +144,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             className="flex-1 h-14 rounded-2xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] hover:text-[#3D2614] font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-all relative overflow-hidden flat-sheen"
           >
             <RotateCcw size={18} />
-            <span>KEMBALI KE MENU UTAMA</span>
+            <span>{t('tutorialComplete.menuBtn', undefined, locale)}</span>
           </motion.button>
 
           <motion.button
@@ -154,7 +157,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             className="flex-1 h-14 rounded-2xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-base flex items-center justify-center gap-2.5 cursor-pointer transition-all relative overflow-hidden flat-sheen shadow-sm"
           >
             <Play size={20} fill="currentColor" />
-            <span>MULAI SEMESTER BARU</span>
+            <span>{t('tutorialComplete.startBtn', undefined, locale)}</span>
           </motion.button>
         </div>
       </div>

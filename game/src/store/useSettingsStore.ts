@@ -2,6 +2,21 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AmbiencePreset } from '../data/types'
+import type { LocaleId } from '../data/locales/types'
+import { setActiveLocale, getActiveLocale } from '../engine/i18n'
+
+// Pre-synchronize activeLocale from localStorage on script evaluation before render
+try {
+  if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+    const raw = globalThis.localStorage.getItem('jadwalin-settings')
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (parsed?.state?.locale) {
+        setActiveLocale(parsed.state.locale)
+      }
+    }
+  }
+} catch {}
 
 export type TextSpeed = 'Normal' | 'Cepat' | 'Instan'
 export type AutoPlaySpeed = 'Santai' | 'Normal' | 'Cepat'
@@ -46,7 +61,9 @@ export type SettingsState = {
   reducedMotion: boolean
   highContrast: boolean
   textScale: TextScale
+  locale: LocaleId
   keyBindings: KeyBindings
+  setLocale: (locale: LocaleId) => void
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
   setSfxVolume: (val: number) => void
@@ -80,6 +97,7 @@ const DEFAULT_SETTINGS = {
   reducedMotion: false,
   highContrast: false,
   textScale: 'Normal' as TextScale,
+  locale: getActiveLocale(),
   keyBindings: { ...DEFAULT_KEY_BINDINGS },
 }
 
@@ -87,6 +105,18 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       ...DEFAULT_SETTINGS,
+      setLocale: (locale) => {
+        setActiveLocale(locale)
+        set({ locale })
+        try {
+          if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+            const raw = globalThis.localStorage.getItem('jadwalin-settings')
+            const parsed = raw ? JSON.parse(raw) : { state: {}, version: 0 }
+            parsed.state = { ...(parsed.state || {}), locale }
+            globalThis.localStorage.setItem('jadwalin-settings', JSON.stringify(parsed))
+          }
+        } catch {}
+      },
       setMasterVolume: (val) => set({ masterVolume: Math.max(0, Math.min(1, val)) }),
       setBgmVolume: (val) => set({ bgmVolume: Math.max(0, Math.min(1, val)) }),
       setSfxVolume: (val) => set({ sfxVolume: Math.max(0, Math.min(1, val)) }),
@@ -137,6 +167,11 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'jadwalin-settings',
+      onRehydrateStorage: () => (state) => {
+        if (state?.locale) {
+          setActiveLocale(state.locale)
+        }
+      },
     }
   )
 )

@@ -4,6 +4,8 @@ import { Target, X, Check } from 'lucide-react';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import type { TaskId, TaskRunState } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, tScale } from '../engine/i18n';
 
 interface TaskTargetSelectorModalProps {
   isOpen: boolean;
@@ -20,6 +22,7 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
   onSelectTask,
   onClose,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   if (!isOpen) return null;
 
   const selectableTasks = activeTasks.filter((t) => t.status === 'ACTIVE');
@@ -39,10 +42,10 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
               <Target size={24} className="text-[var(--color-burden)]" />
               <div>
                 <span className="text-xs font-black text-[var(--color-burden)] tracking-wider uppercase">
-                  TARGET MEJA NUGAS
+                  {t('targetSelector.tag', undefined, locale)}
                 </span>
                 <h2 className="text-2xl font-black text-[var(--color-coffee-roast)] mt-0.5">
-                  Pilih Tugas Fokus Pengerjaan
+                  {t('targetSelector.title', undefined, locale)}
                 </h2>
               </div>
             </div>
@@ -57,14 +60,14 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
           </div>
 
           <p className="text-xs text-[var(--color-coffee-umber)] leading-relaxed">
-            Tentukan tugas aktif yang menjadi sasaran efek kartu teknik belajar pada babak ini.
+            {t('targetSelector.desc', undefined, locale)}
           </p>
 
           {/* Task List */}
           <div className="flex flex-col gap-2.5 max-h-96 overflow-y-auto pr-1">
             {selectableTasks.length === 0 ? (
               <div className="p-8 text-center text-xs text-[var(--color-coffee-umber)] bg-[var(--color-paper-card)] rounded-2xl border border-[var(--color-coffee-umber)]/20">
-                Tidak ada tugas aktif yang tersedia saat ini.
+                {t('targetSelector.empty', undefined, locale)}
               </div>
             ) : (
               selectableTasks.map((task) => {
@@ -81,17 +84,17 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                   >
                     <div className="flex flex-col gap-1 truncate mr-3">
                       <span className="text-xs text-[var(--color-burden)] font-black uppercase tracking-wider">
-                        {task.course} · Skala {task.scale}
+                        {tCourse(task.course, locale)} · {tScale(task.scale, locale)}
                       </span>
                       <span className="text-base font-black text-[var(--color-coffee-roast)] truncate">
                         {task.name}
                       </span>
                       <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
-                        Progres:{' '}
+                        {t('common.progress', undefined, locale)}:{' '}
                         <strong className="text-sm font-black text-[var(--color-coffee-roast)]">
                           {task.progress}
                         </strong>
-                        /{task.targetProgress} Poin
+                        /{task.targetProgress} pt
                       </span>
                     </div>
 
@@ -103,7 +106,7 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                       }`}
                     >
                       {isSelected && <Check size={14} strokeWidth={3} />}
-                      <span>{isSelected ? 'FOKUS' : 'PILIH'}</span>
+                      <span>{isSelected ? t('targetSelector.selectedBadge', undefined, locale) : t('targetSelector.selectBtn', undefined, locale)}</span>
                     </span>
                   </button>
                 );

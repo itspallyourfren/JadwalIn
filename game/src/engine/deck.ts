@@ -3,6 +3,8 @@ import { DRAFT_OPTION_COUNT, HAND_SIZE, STARTER_DECK_SIZE } from '../data/consta
 import { isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
 import type { CardTier, CharacterId, Phase, Rarity, TaskScale, TechniqueData, TechniqueId } from '../data/types'
+import type { LocaleId } from '../data/locales/types'
+import { getActiveLocale, tPhase } from './i18n'
 
 export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
   Tinggi: 'Biasa',
@@ -243,32 +245,72 @@ export const getTechniqueDisabledReason = (
   characterId?: string,
   isFree?: boolean,
   effectiveEnergy?: number,
-  context?: PlayableContext
+  context?: PlayableContext,
+  locale: LocaleId = getActiveLocale()
 ): string | null => {
   if (card.isPlayable === false || isFallacyCard(card.id)) {
-    return 'Kesesatan Logika (Tidak Dapat Dimainkan)'
+    if (locale === 'id') return 'Kesesatan Logika (Tidak Dapat Dimainkan)'
+    if (locale === 'zh') return '逻辑谬误（无法打出）'
+    if (locale === 'ja') return '論理的誤謬（プレイ不可）'
+    if (locale === 'es-MX') return 'Falacia Lógica (Injugable)'
+    return 'Logical Fallacy (Unplayable)'
   }
   if (characterId === 'CHR-11' && card.id === 'TEK_02') {
-    return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+    if (locale === 'id') return 'Dilarang Dosen (Wajib Asistensi Penuh)'
+    if (locale === 'zh') return '导师禁止（必须全程指导）'
+    if (locale === 'ja') return '教授により禁止（完全個別指導が必要）'
+    if (locale === 'es-MX') return 'Prohibido por Profesor (Asesoría Obligatoria)'
+    if (locale === 'en-slang') return 'Banned by Prof (Need Full Review)'
+    return 'Forbidden by Lecturer (Assistance Required)'
   }
   if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) {
-    return 'Ditolak Karakter'
+    if (locale === 'id') return 'Ditolak Karakter'
+    if (locale === 'zh') return '角色拒绝'
+    if (locale === 'ja') return 'キャラ拒絶'
+    if (locale === 'es-MX') return 'Rechazado por Personaje'
+    if (locale === 'en-slang') return 'Character Says No'
+    return 'Rejected by Character'
   }
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') {
-    return 'Wajib Tugas Sedang, Besar, atau TA'
+    if (locale === 'id') return 'Wajib Tugas Sedang, Besar, atau TA'
+    if (locale === 'zh') return '需要中型、大型或毕业设计任务'
+    if (locale === 'ja') return '中型、大型、または卒論課題が必要'
+    if (locale === 'es-MX') return 'Requiere Tarea Mediana, Grande o Proyecto Final'
+    if (locale === 'en-slang') return 'Needs Mid, Big, or Final Project'
+    return 'Requires Medium, Large, or Final Project'
   }
   if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) {
-    return 'Wajib Pemahaman Matkul ≥ 60%'
+    if (locale === 'id') return 'Wajib Pemahaman Matkul ≥ 60%'
+    if (locale === 'zh') return '要求课程理解度 ≥ 60%'
+    if (locale === 'ja') return '講義理解度 ≥ 60% 必要'
+    if (locale === 'es-MX') return 'Requiere Comprensión del Curso ≥ 60%'
+    if (locale === 'en-slang') return 'Need Subject Understanding ≥ 60%'
+    return 'Requires Course Understanding ≥ 60%'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
-    return 'Terkunci Tutorial'
+    if (locale === 'id') return 'Terkunci Tutorial'
+    if (locale === 'zh') return '教程锁定'
+    if (locale === 'ja') return 'チュートリアル固定'
+    if (locale === 'es-MX') return 'Bloqueado por Tutorial'
+    return 'Locked by Tutorial'
   }
   if (card.timeRequirement !== 'Bebas' && card.timeRequirement !== phase) {
-    return `Wajib Babak ${card.timeRequirement}`
+    if (locale === 'id') return `Wajib Babak ${card.timeRequirement}`
+    const localizedPhase = tPhase(card.timeRequirement, locale)
+    if (locale === 'zh') return `需要${localizedPhase}时段`
+    if (locale === 'ja') return `${localizedPhase}限定`
+    if (locale === 'es-MX') return `Requiere Turno de ${localizedPhase}`
+    if (locale === 'en-slang') return `Needs ${localizedPhase} Phase`
+    return `Requires ${localizedPhase} Phase`
   }
   const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
   if (currentEnergy < reqEnergy) {
-    return `Energi Kurang (${currentEnergy}/${reqEnergy})`
+    if (locale === 'id') return `Energi Kurang (${currentEnergy}/${reqEnergy})`
+    if (locale === 'zh') return `能量不足 (${currentEnergy}/${reqEnergy})`
+    if (locale === 'ja') return `エネルギー不足 (${currentEnergy}/${reqEnergy})`
+    if (locale === 'es-MX') return `Energía Insuficiente (${currentEnergy}/${reqEnergy})`
+    if (locale === 'en-slang') return `Out of Energy (${currentEnergy}/${reqEnergy})`
+    return `Low Energy (${currentEnergy}/${reqEnergy})`
   }
   return null
 }

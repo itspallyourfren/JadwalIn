@@ -23,6 +23,7 @@ import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, Techni
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
 import { calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
+import { t, tPhase, tCourse } from '../engine/i18n';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 
@@ -31,6 +32,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   onStartNewRun,
   run: propRun,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const storeRun = useGameStore((s) => s.currentRun);
   const lastRunRef = useRef(storeRun);
   if (storeRun) lastRunRef.current = storeRun;
@@ -214,7 +216,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleTurnInClick = useCallback((task: TaskRunState) => { setHoveredCardId(null); setTurnInTaskTarget(task); }, []);
   const handleOpenDeck = useCallback(() => { setHoveredCardId(null); setDeckInitialTab('ALL'); setDeckOpen(true); }, []);
   const handleOpenLog = useCallback(() => { setHoveredCardId(null); setLogOpen(true); }, []);
-  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(); }, []);
+  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(undefined, locale); }, [locale]);
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
@@ -365,14 +367,14 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (skipped.length > 0) {
         soundManager.playCue('warning');
         const notifItems: Omit<FloatingItem, 'id' | 'batchId'>[] = skipped.map((s) => ({
-          text: `⏳ Babak ${s.phase} (Hari ${s.cycle}) Terlewati!`,
+          text: `⏳ ${t('common.phase', undefined, locale)} ${tPhase(s.phase, locale)} (${t('common.cycle', { cycle: s.cycle }, locale)}) ${locale === 'id' ? 'Terlewati!' : 'Skipped!'}`,
           type: 'info',
         }));
         triggerFloatingNotification(notifItems);
       }
     }
     prevPhaseTrackRef.current = current;
-  }, [run?.cycle, run?.phase, run?.seed, triggerFloatingNotification]);
+  }, [run?.cycle, run?.phase, run?.seed, locale, triggerFloatingNotification]);
 
   // Consume pending floating alerts (Logical Fallacy deck inflow, pop-up choices, delayed phase payouts)
   useEffect(() => {
@@ -390,13 +392,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (!aiLog || !aiLog.title.includes('AI Co-Pilot')) return;
     const aiItems: Omit<FloatingItem, 'id'>[] = [];
     aiLog.deltaUnderstanding?.forEach((u) => {
-      aiItems.push({ text: `🤖 Riset AI: +${u.delta} Pemahaman (${u.course})`, type: 'gain' });
+      aiItems.push({ text: `🤖 ${locale === 'id' ? 'Riset AI' : 'AI Research'}: +${u.delta} ${t('common.understanding', undefined, locale)} (${tCourse(u.course, locale)})`, type: 'gain' });
     });
     aiLog.deltaProgress?.forEach((p) => {
-      aiItems.push({ text: `🤖 AI Slot 2: +${p.delta} Progres`, type: 'progress' });
+      aiItems.push({ text: `🤖 AI Slot 2: +${p.delta} ${t('common.progress', undefined, locale)}`, type: 'progress' });
     });
     if (aiItems.length > 0) setTimeout(() => triggerFloatingNotification(aiItems), 350);
-  }, [triggerFloatingNotification]);
+  }, [locale, triggerFloatingNotification]);
 
   // Lecture sequential transition handler (450ms interlude gap)
   const handleLectureWithInterlude = useCallback((attended: boolean) => {
@@ -410,11 +412,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     // 2. Trigger floating notification if attended
     if (attended) {
       const bonusPemahaman = run.characterId === 'CHR-03' ? 25 : 20;
-      triggerFloatingNotification([{ text: `+${bonusPemahaman} Pemahaman`, type: 'gain' }, { text: '-3 Energi', type: 'loss' }, { text: '+1 Stres', type: 'stress' }]);
-      setInterludeMessage(`✓ Sesi Kuliah ${currentCourse} (${currentPhase}) selesai dihadiri!`);
+      triggerFloatingNotification([
+        { text: `+${bonusPemahaman} ${t('common.understanding', undefined, locale)}`, type: 'gain' },
+        { text: `-3 ${t('common.energy', undefined, locale)}`, type: 'loss' },
+        { text: `+1 ${t('common.stress', undefined, locale)}`, type: 'stress' }
+      ]);
+      setInterludeMessage(locale === 'id'
+        ? `✓ Sesi Kuliah ${currentCourse} (${currentPhase}) selesai dihadiri!`
+        : `✓ Attended ${tCourse(currentCourse, locale)} (${tPhase(currentPhase, locale)})!`);
     } else {
-      triggerFloatingNotification([{ text: '+1 Bolos Kuliah', type: 'loss' }]);
-      setInterludeMessage(`Membolos sesi ${currentCourse} (${currentPhase}). Waktu babak ini bebas kamu pakai untuk beraktivitas di meja!`);
+      triggerFloatingNotification([{ text: `+1 ${locale === 'id' ? 'Bolos Kuliah' : 'Class Absence'}`, type: 'loss' }]);
+      setInterludeMessage(locale === 'id'
+        ? `Membolos sesi ${currentCourse} (${currentPhase}). Waktu babak ini bebas kamu pakai untuk beraktivitas di meja!`
+        : `Skipped ${tCourse(currentCourse, locale)} (${tPhase(currentPhase, locale)}). You can now study freely at your desk!`);
     }
 
     // 3. Dispatch store action to record attendance & advance phase (only if attended)
@@ -425,7 +435,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       setIsLectureTransitioning(false);
       setTimeout(() => setInterludeMessage(null), 3000);
     }, 450);
-  }, [run, handleLecture, triggerFloatingNotification]);
+  }, [run, locale, handleLecture, triggerFloatingNotification]);
 
   // Task arrival destination & feedback handler
   const handleAcceptArrivalTask = useCallback((pinToDesk = false) => {
@@ -442,14 +452,20 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       if (pinned) {
         soundManager.playCue('snap');
         setSelectedTaskIdStore(taskId);
-        setInterludeMessage(`📌 Tugas '${taskName}' langsung dipasang di Meja Belajar!`);
+        setInterludeMessage(locale === 'id'
+          ? `📌 Tugas '${taskName}' langsung dipasang di Meja Belajar!`
+          : `📌 Task '${taskName}' pinned to your Study Desk!`);
       } else {
         soundManager.playCue('select');
-        setInterludeMessage(`📁 Meja penuh! Tugas '${taskName}' tersimpan di Laci Tugas.`);
+        setInterludeMessage(locale === 'id'
+          ? `📁 Meja penuh! Tugas '${taskName}' tersimpan di Laci Tugas.`
+          : `📁 Desk full! Task '${taskName}' saved to Task Drawer.`);
       }
     } else {
       soundManager.playCue('select');
-      setInterludeMessage(`📁 Tugas '${taskName}' berhasil disimpan di Laci Tugas [TAB]!`);
+      setInterludeMessage(locale === 'id'
+        ? `📁 Tugas '${taskName}' berhasil disimpan di Laci Tugas [TAB]!`
+        : `📁 Task '${taskName}' safely stored in Task Drawer [TAB]!`);
     }
 
     setTimeout(() => {
@@ -704,7 +720,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
-        startGameplayHelpTour();
+        startGameplayHelpTour(undefined, locale);
         return;
       }
     };
@@ -727,12 +743,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const phaseWatermarkText = useMemo(() => {
     if (!run) return '';
-    if (isPiaLabActive) return 'LABORATORIUM';
+    if (isPiaLabActive) return locale === 'id' ? 'LABORATORIUM' : 'LABORATORY';
     if (isCourtActive) return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
     if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) return 'CODE BLUE';
     if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) return 'STUDIO CHARRETTE';
-    return run.phase.toUpperCase();
-  }, [run, isCourtActive, isPiaLabActive]);
+    return tPhase(run.phase, locale).toUpperCase();
+  }, [run, isCourtActive, isPiaLabActive, locale]);
 
   if (!run) return null;
 
@@ -768,7 +784,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
       <div id="tutorial-cycle-phase" className="absolute top-[30%] left-0 right-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 leading-tight">
         <span className="text-4xl font-black text-white/30 tracking-[0.28em]">
-          {isPiaLabActive ? 'FASE EKSPERIMEN' : `HARI ${run.cycle}/16`}
+          {isPiaLabActive ? (locale === 'id' ? 'FASE EKSPERIMEN' : 'LAB EXPERIMENT') : `${t('common.cycle', { cycle: run.cycle }, locale).toUpperCase()}/16`}
         </span>
         <span
           className={`${
@@ -779,7 +795,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         >
           {phaseWatermarkText}
         </span>
-        <span className="text-3xl font-black text-white/30 tracking-[0.35em]">CHAPTER {chapter}</span>
+        <span className="text-3xl font-black text-white/30 tracking-[0.35em]">{t('common.chapter', { chapter }, locale).toUpperCase()}</span>
       </div>
 
       {/* 2. TopBar & Left Academic Docket */}
@@ -811,7 +827,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             {run.hand.includes('TEK_24') && (
               <div className="px-6 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/50 shadow-lg flex items-center gap-2.5 text-xs font-black text-rose-300 select-none">
                 <span>🚨</span>
-                <span>KARTU DARURAT AKTIF: SISTEM KEBUT SEMALAM (SKS)</span>
+                <span>{t('hud.emergencyCardActive', undefined, locale)}</span>
               </div>
             )}
           </div>

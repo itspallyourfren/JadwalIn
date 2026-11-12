@@ -1,19 +1,23 @@
 // src/engine/story.ts - Pure engine logic to resolve Visual Novel story dialogue scenes
 import storyDialogueData from '../data/storyDialogue.json'
 import type { CharacterId, EndingId, PlayerStats, StoryDialogueLine } from '../data/types'
+import type { LocaleId } from '../data/locales/types'
+import { translateStoryLine } from './storyTranslationHelper'
+import { getActiveLocale } from './i18n'
 
 export type MentalCondition = 'Kewalahan' | 'Santai' | 'Produktif' | 'Stabil'
 
 const allLines = storyDialogueData as StoryDialogueLine[]
 
 /**
- * Returns all dialogue lines for a specific Story_Id, sorted by Urutan_Dialog ascending.
+ * Returns all dialogue lines for a specific Story_Id, sorted by Urutan_Dialog ascending, localized by locale.
  */
-export function getStorySceneLines(storyId: string): StoryDialogueLine[] {
+export function getStorySceneLines(storyId: string, locale: LocaleId = getActiveLocale()): StoryDialogueLine[] {
   if (!storyId) return []
   return allLines
     .filter((line) => line.Story_Id === storyId)
     .sort((a, b) => a.Urutan_Dialog - b.Urutan_Dialog)
+    .map((line) => translateStoryLine(line, locale))
 }
 
 /**

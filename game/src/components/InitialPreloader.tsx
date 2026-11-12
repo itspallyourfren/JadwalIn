@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { getActiveLocale } from '../engine/i18n'
 
 interface InitialPreloaderProps {
   onComplete: () => void
@@ -131,8 +132,8 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
 
           {/* Subtitle / Tip */}
           <div className="flex items-center justify-between text-[11px] text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
-            <span>Deckbuilding · Roguelike RPG Mahasiswa</span>
-            <span>Memuat Aset v2.0</span>
+            <span>{getActiveLocale() === 'id' ? 'Deckbuilding · Roguelike RPG Mahasiswa' : 'College Deckbuilding Roguelike RPG'}</span>
+            <span>{getActiveLocale() === 'id' ? 'Memuat Aset v2.0' : 'Loading Assets v2.0'}</span>
           </div>
         </div>
       </div>

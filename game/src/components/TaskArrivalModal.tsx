@@ -10,6 +10,8 @@ import { MENTAL_BURDEN_BY_SCALE } from '../data/constants';
 import type { TaskRunState } from '../data/types';
 import { calcTaskDeadlineInfo } from '../engine/formula';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTask, tCourse } from '../engine/i18n';
 import { TaskScaleBadge } from './TaskScaleBadge';
 
 interface TaskArrivalModalProps {
@@ -23,6 +25,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
   onAccept,
   canPinToDesk = true,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   useEffect(() => {
     if (task) {
       soundManager.playSfx('card');
@@ -34,6 +37,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
 
   if (!task) return null;
 
+  const locTask = localizeTask(task, locale);
   const burden = MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1;
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
 
@@ -60,20 +64,20 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-black text-[#6B21A8] tracking-widest uppercase block">
-                  PEMBERITAHUAN TUGAS BARU
+                  {t('taskArrival.noticeTag', undefined, locale)}
                 </span>
                 <span className="text-xs font-bold text-[#5C3D24]">
-                  Dosen Pengampu telah membagikan tugas perkuliahan
+                  {t('taskArrival.noticeSub', undefined, locale)}
                 </span>
               </div>
             </div>
 
             {/* Stacked 2-Line Badge: Skala Tugas (Atas) & Beban Pikiran (Bawah) */}
             <div className="flex flex-col items-end gap-1 shrink-0">
-              <TaskScaleBadge scale={task.scale} />
+              <TaskScaleBadge scale={task.scale} locale={locale} />
               <span className="flex items-center gap-1 text-xs font-bold text-[#6B21A8] bg-[#F3E8FF] border border-[#D8B4FE] px-2.5 py-0.5 rounded shadow-2xs">
                 <Brain size={13} className="text-[#6B21A8]" />
-                <span>+{burden} Beban Pikiran</span>
+                <span>{t('taskArrival.mentalBurdenTag', { burden }, locale)}</span>
               </span>
             </div>
           </div>
@@ -81,50 +85,50 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
           {/* 2. Informasi Mata Kuliah & Judul Tugas */}
           <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col gap-1.5 shadow-sm">
             <span className="text-xs font-black uppercase tracking-wider text-[#8B5235]">
-              Mata Kuliah: {task.course}
+              {t('taskArrival.courseLabel', { course: tCourse(task.course, locale) }, locale)}
             </span>
             <h2 className="text-2xl font-black text-[#241711] leading-tight mt-0.5">
-              {task.name}
+              {locTask.title}
             </h2>
             <p className="text-xs font-bold text-[#5C3D24] leading-relaxed mt-1">
-              Selesaikan tugas ini dengan belajar dan memainkan kartu teknik sebelum batas waktu babak berakhir.
+              {t('taskArrival.guideHint', undefined, locale)}
             </p>
           </div>
 
           {/* 3. Grid 3 Indikator Target Tugas */}
           <div className="grid grid-cols-3 gap-3.5 text-center">
-            {/* Target Progres (🟣 Pink Magenta: #FF73FE) */}
+            {/* Target Progres */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
               <span className="text-xs text-[#C026D3] uppercase font-black flex items-center gap-1.5">
-                <Target size={14} className="text-[#C026D3]" /> Target Progres
+                <Target size={14} className="text-[#C026D3]" /> {t('taskArrival.targetProgress', undefined, locale)}
               </span>
               <span className="text-2xl font-black text-[#C026D3]">
                 {task.targetProgress} <span className="text-sm font-bold text-[#C026D3]">pt</span>
               </span>
-              <span className="text-xs text-[#5C3D24] font-bold">Progres pengerjaan</span>
+              <span className="text-xs text-[#5C3D24] font-bold">{t('taskArrival.progressSub', undefined, locale)}</span>
             </div>
 
-            {/* Syarat Paham (🟠 Oranye Salmón: #FF976A) */}
+            {/* Syarat Paham */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
               <span className="text-xs text-[#C2410C] uppercase font-black flex items-center gap-1.5">
-                <Brain size={14} className="text-[#C2410C]" /> Syarat Paham
+                <Brain size={14} className="text-[#C2410C]" /> {t('taskArrival.targetUnderstanding', undefined, locale)}
               </span>
               <span className="text-2xl font-black text-[#C2410C]">
                 {task.targetUnderstanding} <span className="text-sm font-bold text-[#C2410C]">pt</span>
               </span>
-              <span className="text-xs text-[#5C3D24] font-bold">Kunci nilai huruf A-E</span>
+              <span className="text-xs text-[#5C3D24] font-bold">{t('taskArrival.understandingSub', undefined, locale)}</span>
             </div>
 
             {/* Batas Waktu dengan Hari & Babak */}
             <div className="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] flex flex-col items-center gap-1.5 shadow-xs">
               <span className="text-xs text-[#B45309] uppercase font-black flex items-center gap-1.5">
-                <Clock size={14} className="text-[#B45309]" /> Batas Waktu
+                <Clock size={14} className="text-[#B45309]" /> {t('taskArrival.deadlineLabel', undefined, locale)}
               </span>
               <span className="text-lg font-black text-[#B45309] leading-tight">
                 {deadlineInfo.label}
               </span>
               <span className="text-xs text-[#5C3D24] font-bold">
-                Tenggat: Sisa {deadlineInfo.effectiveRemainingBabak} Babak
+                {t('taskArrival.remainingBabak', { count: deadlineInfo.effectiveRemainingBabak }, locale)}
               </span>
             </div>
           </div>
@@ -140,8 +144,8 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                 >
                   <Pin size={17} className="shrink-0" />
                   <div className="flex flex-col text-left">
-                    <span className="text-xs font-black tracking-wider uppercase">TARUH DI MEJA BELAJAR</span>
-                    <span className="text-xs text-white/90 font-bold">Langsung siap dikerjakan</span>
+                    <span className="text-xs font-black tracking-wider uppercase">{t('taskArrival.pinToDesk', undefined, locale)}</span>
+                    <span className="text-xs text-white/90 font-bold">{t('taskArrival.pinToDeskSub', undefined, locale)}</span>
                   </div>
                 </button>
 
@@ -152,8 +156,8 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                 >
                   <FolderOpen size={17} className="text-[#4A3325] shrink-0" />
                   <div className="flex flex-col text-left">
-                    <span className="text-xs font-black tracking-wider uppercase">SIMPAN DI LACI TUGAS</span>
-                    <span className="text-xs text-[#5C3D24] font-bold">Pasang nanti via [TAB]</span>
+                    <span className="text-xs font-black tracking-wider uppercase">{t('taskArrival.saveToDrawer', undefined, locale)}</span>
+                    <span className="text-xs text-[#5C3D24] font-bold">{t('taskArrival.saveToDrawerSub', undefined, locale)}</span>
                   </div>
                 </button>
               </div>
@@ -166,13 +170,13 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
                   <div className="flex items-center gap-3">
                     <FolderOpen size={20} className="shrink-0" />
                     <div className="flex flex-col text-left">
-                      <span className="text-xs font-black tracking-wider uppercase">SIMPAN KE LACI TUGAS [TAB]</span>
+                      <span className="text-xs font-black tracking-wider uppercase">{t('taskArrival.deskFullSave', undefined, locale)}</span>
                       <span className="text-xs text-white/90 font-bold">
-                        Slot meja belajar penuh (3/3). Tugas disimpan aman di laci.
+                        {t('taskArrival.deskFullSaveSub', undefined, locale)}
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-black bg-white/20 px-2.5 py-1 rounded">TERIMA ↗</span>
+                  <span className="text-xs font-black bg-white/20 px-2.5 py-1 rounded">{t('taskArrival.acceptBtn', undefined, locale)}</span>
                 </button>
               </div>
             )}

@@ -11,6 +11,8 @@ import { getCardAsset } from '../data/assetMap';
 import { FALLACY_CARDS, FALLACY_REAL_WORLD_ENTRIES, isFallacyCard } from '../data/fallacyCards';
 import { EXCLUSIVE_TECHNIQUE_IDS, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tTier, tPhase, localizeTechnique } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
 import type { CardTier, TechniqueData, TechniqueId, RealWorldTechnique } from '../data/types';
@@ -26,6 +28,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
   onOpenRealWorld,
   onViewCardImage,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const allTeknik = teknikJson as TechniqueData[];
   const allCatalogCards: TechniqueData[] = useMemo(() => [...allTeknik, ...FALLACY_CARDS], [allTeknik]);
   const allRealWorld: RealWorldTechnique[] = useMemo(
@@ -70,10 +73,11 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
     return [...realWorldCards, ...fictionalCards, ...fallacyCards];
   }, [kindFilter, realWorldCards, fictionalCards, fallacyCards]);
 
-  const activeCard = useMemo(() => {
+  const rawActiveCard = useMemo(() => {
     if (!inspectedCardId) return null;
     return allCatalogCards.find((t) => t.id === inspectedCardId) ?? null;
   }, [inspectedCardId, allCatalogCards]);
+  const activeCard = rawActiveCard ? localizeTechnique(rawActiveCard, locale) : null;
 
   const activeRealWorldTheory = useMemo(() => {
     if (!activeCard) return null;
@@ -122,44 +126,57 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
       case 'TEK_23':
         return {
           owner: 'Fabian',
-          role: 'Kartu Eksklusif Karakter',
-          desc: 'Side Hustle mencerminkan keseharian Fabian yang aktif berjualan dan bisnis sampingan mahasiswa untuk meraup uang jajan.',
+          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
+          desc: locale === 'id'
+            ? 'Side Hustle mencerminkan keseharian Fabian yang aktif berjualan dan bisnis sampingan mahasiswa untuk meraup uang jajan.'
+            : 'Side Hustle reflects Fabian active hustle running side businesses to stack pocket money.',
         };
       case 'TEK_24':
         return {
-          owner: 'Sistem Kebut Semalam (SKS)',
-          role: 'Mekanik Game Darurat Babak Akhir',
-          desc: 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.',
+          owner: locale === 'id' ? 'Sistem Kebut Semalam (SKS)' : 'Overnight Cramming System',
+          role: locale === 'id' ? 'Mekanik Game Darurat Babak Akhir' : 'Late-Game Emergency Mechanic',
+          desc: locale === 'id'
+            ? 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.'
+            : 'Student emergency mechanic: Sacrifices vitality in final phases to clutch pending thesis progress.',
         };
       case 'TEK_36':
         return {
           owner: 'Bhumi',
-          role: 'Kartu Eksklusif Karakter',
-          desc: 'Adaptasi darurat skenario Bhumi untuk menyusun ulang strategi dan cadangan energi saat menghadapi tekanan kuliah.',
+          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
+          desc: locale === 'id'
+            ? 'Adaptasi darurat skenario Bhumi untuk menyusun ulang strategi dan cadangan energi saat menghadapi tekanan kuliah.'
+            : 'Bhumis emergency adaptation to restructure strategies and energy reserves under college pressure.',
         };
       case 'TEK_37':
         return {
           owner: 'Mahika',
-          role: 'Kartu Eksklusif Karakter',
-          desc: 'Protokol resusitasi gawat darurat keperawatan Mahika untuk memulihkan kondisi mental kritis sebelum kolaps.',
+          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
+          desc: locale === 'id'
+            ? 'Protokol resusitasi gawat darurat keperawatan Mahika untuk memulihkan kondisi mental kritis sebelum kolaps.'
+            : 'Mahikas emergency resuscitation protocol to restore critical mental health before collapsing.',
         };
       case 'TEK_38':
         return {
           owner: 'Rendra',
-          role: 'Kartu Eksklusif Karakter',
-          desc: 'Taruhan peradilan semu psikologi teater Rendra: Menyamarkan kartu di tangan demi manuver taktik di sidang malam The Court.',
+          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
+          desc: locale === 'id'
+            ? 'Taruhan peradilan semu psikologi teater Rendra: Menyamarkan kartu di tangan demi manuver taktik di sidang malam The Court.'
+            : 'Rendras psychological court bluff: Disguises cards in hand for tactical maneuvers in The Court.',
         };
       default:
         return {
-          owner: 'Permainan Jadwal-In!',
-          role: 'Kartu Khusus RPG',
-          desc: 'Kartu mekanisme fiksi khusus permainan, bukan metode belajar di dunia nyata.',
+          owner: 'Jadwal-In!',
+          role: locale === 'id' ? 'Kartu Khusus RPG' : 'RPG Special Card',
+          desc: locale === 'id'
+            ? 'Kartu mekanisme fiksi khusus permainan, bukan metode belajar di dunia nyata.'
+            : 'Fictional gameplay mechanic card for Jadwal-In simulation.',
         };
     }
   };
 
   // Renders a single physical card inside a Binder Sleeve Slot (Zero Cropping, No Double-Box)
-  const renderCardSleeve = (card: TechniqueData) => {
+  const renderCardSleeve = (rawCard: TechniqueData) => {
+    const card = localizeTechnique(rawCard, locale);
     const isFallacy = isFallacyCard(card.id);
     const cardImg = getCardAsset(card.id);
     const tier = isFallacy ? null : getCardTier(card.rarity);
@@ -179,11 +196,11 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
         {/* Top Binder Pocket Tab: Tier & Time Requirement */}
         <div className="w-full flex items-center justify-between gap-1.5 px-1">
           <span className={`px-2 py-0.5 rounded-md text-xs uppercase border ${tierStyle}`}>
-            {isFallacy ? 'Pasif' : tier}
+            {isFallacy || !tier ? t('common.passive', undefined, locale) : tTier(tier, locale)}
           </span>
           <span className="text-xs font-black text-[#7A583A] flex items-center gap-1">
             <Clock size={12} />
-            <span>{isFallacy ? 'Tangan' : card.timeRequirement}</span>
+            <span>{isFallacy ? t('common.passive', undefined, locale) : card.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : tPhase(card.timeRequirement as any, locale)}</span>
           </span>
         </div>
 
@@ -196,7 +213,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
           {/* Subtle Hover Spotlight Prompt */}
           <div className="absolute inset-x-2 bottom-2 py-1.5 px-2.5 rounded-xl bg-[#3D2614]/90 text-[#FAF6EE] opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-wider pointer-events-none shadow-md">
             <Maximize2 size={13} />
-            <span>Intip Rincian</span>
+            <span>{t('catalog.inspectPrompt', undefined, locale)}</span>
           </div>
         </div>
 
@@ -216,14 +233,14 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0">
           <div className="flex items-center gap-1.5 text-xs font-black text-[#7A583A] uppercase tracking-wider mr-1 shrink-0">
             <Filter size={14} />
-            <span>Rubrik:</span>
+            <span>{t('catalog.rubric', undefined, locale)}</span>
           </div>
           {(
             [
-              { id: 'ALL' as TechniqueKindFilter, label: 'Semua Kartu' },
-              { id: 'REAL_WORLD' as TechniqueKindFilter, label: 'Teknik Ilmiah' },
-              { id: 'FICTIONAL' as TechniqueKindFilter, label: 'Kartu Karakter & Mekanik' },
-              { id: 'FALLACY' as TechniqueKindFilter, label: 'Kesesatan Logika' },
+              { id: 'ALL' as TechniqueKindFilter, label: t('catalog.allCards', undefined, locale) },
+              { id: 'REAL_WORLD' as TechniqueKindFilter, label: t('catalog.scientificCards', undefined, locale) },
+              { id: 'FICTIONAL' as TechniqueKindFilter, label: t('catalog.characterCards', undefined, locale) },
+              { id: 'FALLACY' as TechniqueKindFilter, label: t('catalog.fallacyCards', undefined, locale) },
             ] as const
           ).map((tab) => {
             const isActive = kindFilter === tab.id;
@@ -264,7 +281,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                     : 'text-[#7A583A] hover:bg-[#EADBCE] hover:text-[#3D2614]'
                 }`}
               >
-                {tier === 'ALL' ? 'Semua Tingkat' : tier}
+                {tier === 'ALL' ? t('catalog.allTiers', undefined, locale) : tTier(tier, locale)}
               </button>
             ))}
           </div>
@@ -279,10 +296,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
           <div className="h-64 flex flex-col items-center justify-center text-center bg-[#F5EFE6] border-2 border-dashed border-[#D4C3A3] rounded-2xl p-6">
             <Layers size={28} className="text-[#8C6D53] mb-2" />
             <p className="text-base font-black text-[#3D2614]">
-              Tidak ada kartu yang cocok dengan pencarianmu
+              {t('catalog.emptyTitle', undefined, locale)}
             </p>
             <p className="text-sm font-semibold text-[#7A583A] mt-1">
-              Coba ubah filter kategori, tingkat kelangkaan, atau kata kunci pencarian.
+              {t('catalog.emptyDesc', undefined, locale)}
             </p>
           </div>
         ) : (
@@ -301,10 +318,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                   <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#E8F5E9] border-2 border-[#81C784]">
                     <span className="text-sm font-black text-[#166534] uppercase tracking-wider flex items-center gap-2">
                       <BookOpen size={16} />
-                      <span>Teknik Belajar Ilmiah &amp; Manajemen Waktu</span>
+                      <span>{t('catalog.sec1Title', undefined, locale)}</span>
                     </span>
                     <span className="text-xs text-[#2D6A4F] font-bold hidden sm:inline">
-                      Klik kartu untuk melihat rumus &amp; teori sains dunia nyata
+                      {t('catalog.sec1Hint', undefined, locale)}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 justify-items-center">
@@ -319,10 +336,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                   <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FEF3C7] border-2 border-[#FCD34D]">
                     <span className="text-sm font-black text-[#92400E] uppercase tracking-wider flex items-center gap-2">
                       <ShieldAlert size={16} />
-                      <span>Kartu Karakter &amp; Mekanik Khusus Permainan</span>
+                      <span>{t('catalog.sec2Title', undefined, locale)}</span>
                     </span>
                     <span className="text-xs text-[#B45309] font-bold hidden sm:inline">
-                      Khusus cerita &amp; simulasi game Jadwal-In!
+                      {t('catalog.sec2Hint', undefined, locale)}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 justify-items-center">
@@ -337,10 +354,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                   <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#FEE2E2] border-2 border-[#FCA5A5]">
                     <span className="text-sm font-black text-[#991B1B] uppercase tracking-wider flex items-center gap-2">
                       <AlertTriangle size={16} />
-                      <span>Kesesatan Logika &amp; Rasionalisasi Prokrastinasi (Kartu Pasif)</span>
+                      <span>{t('catalog.sec3Title', undefined, locale)}</span>
                     </span>
                     <span className="text-xs text-[#991B1B] font-bold hidden sm:inline">
-                      Dapat dibuang lewat Rapikan Catatan Belajar
+                      {t('catalog.sec3Hint', undefined, locale)}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 justify-items-center">
@@ -385,17 +402,17 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                     className="px-3 py-1.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] text-[#3D2614] text-xs font-black uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <ChevronLeft size={16} />
-                    <span className="hidden sm:inline">Sebelumnya</span>
+                    <span className="hidden sm:inline">{t('catalog.prevCard', undefined, locale)}</span>
                   </button>
                   <span className="px-3 py-1 rounded-xl bg-[#EADBCE] text-[#3D2614] text-xs font-black">
-                    Kartu {currentSeqIdx + 1} / {visibleSequence.length}
+                    {t('catalog.cardCounter', { current: currentSeqIdx + 1, total: visibleSequence.length }, locale)}
                   </span>
                   <button
                     type="button"
                     onClick={handleInspectNext}
                     className="px-3 py-1.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] text-[#3D2614] text-xs font-black uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors"
                   >
-                    <span className="hidden sm:inline">Berikutnya</span>
+                    <span className="hidden sm:inline">{t('catalog.nextCard', undefined, locale)}</span>
                     <ChevronRight size={16} />
                   </button>
                 </div>
@@ -409,7 +426,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                   className="px-3.5 py-1.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <X size={16} />
-                  <span>Kembali ke Album</span>
+                  <span>{t('catalog.backToAlbum', undefined, locale)}</span>
                 </button>
               </div>
 
@@ -428,7 +445,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                       className="w-full py-2 px-3 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] border-2 border-[#D4C3A3] text-[#3D2614] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Maximize2 size={14} />
-                      <span>Perbesar Layar Penuh</span>
+                      <span>{t('catalog.fullZoom', undefined, locale)}</span>
                     </button>
                   )}
                 </div>
@@ -441,7 +458,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                       <div className="flex items-center gap-2 flex-wrap mb-1.5">
                         {isFallacyCard(activeCard.id) ? (
                           <span className="px-2.5 py-0.5 rounded-lg bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] text-xs font-black uppercase">
-                            Kesesatan Logika · Pasif di Tangan
+                            {t('catalog.passiveOnHand', undefined, locale)}
                           </span>
                         ) : (
                           <>
@@ -450,10 +467,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                                 getCardTier(activeCard.rarity)
                               )}`}
                             >
-                              Tingkat {getCardTier(activeCard.rarity)}
+                              {t('catalog.tierPrefix', undefined, locale)} {tTier(getCardTier(activeCard.rarity), locale)}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-lg bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] text-xs font-black uppercase">
-                              Syarat Waktu: {activeCard.timeRequirement}
+                              {t('catalog.timeReq', undefined, locale)}: {activeCard.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : tPhase(activeCard.timeRequirement as any, locale)}
                             </span>
                           </>
                         )}
@@ -470,31 +487,31 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                     {!isFallacyCard(activeCard.id) && (
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
                         <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2">
-                          <span className="block text-xs font-black uppercase text-[#1D4ED8]">Energi</span>
+                          <span className="block text-xs font-black uppercase text-[#1D4ED8]">{t('common.energy', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#5170FF] flex items-center justify-center gap-1">
                             <Zap size={14} /> {activeCard.energy}
                           </strong>
                         </div>
                         <div className="bg-[#FEFCE8] border border-[#FEF08A] rounded-xl p-2">
-                          <span className="block text-xs font-black uppercase text-[#B45309]">Joy</span>
+                          <span className="block text-xs font-black uppercase text-[#B45309]">{t('common.joy', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#B45309] flex items-center justify-center gap-1">
                             <Heart size={14} /> {activeCard.joy > 0 ? `+${activeCard.joy}` : activeCard.joy}
                           </strong>
                         </div>
                         <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-2">
-                          <span className="block text-xs font-black uppercase text-[#B91C1C]">Stres</span>
+                          <span className="block text-xs font-black uppercase text-[#B91C1C]">{t('common.stress', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#FF3600]">
                             {activeCard.stress > 0 ? `+${activeCard.stress}` : activeCard.stress}
                           </strong>
                         </div>
                         <div className="bg-[#FFF7ED] border border-[#FED7AA] rounded-xl p-2">
-                          <span className="block text-xs font-black uppercase text-[#C2410C]">Pemahaman</span>
+                          <span className="block text-xs font-black uppercase text-[#C2410C]">{t('common.understanding', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#C2410C]">
                             +{activeCard.understanding}
                           </strong>
                         </div>
                         <div className="bg-[#FDF4FF] border border-[#F5D0FE] rounded-xl p-2 col-span-2 sm:col-span-1">
-                          <span className="block text-xs font-black uppercase text-[#A21CAF]">Progres</span>
+                          <span className="block text-xs font-black uppercase text-[#A21CAF]">{t('common.progress', undefined, locale)}</span>
                           <strong className="text-base font-black text-[#A21CAF]">
                             +{activeCard.progress}
                           </strong>
@@ -507,13 +524,13 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                       <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase tracking-wider">
                         <Sparkles size={15} className="text-[#B45309]" />
                         <span>
-                          {isFallacyCard(activeCard.id) ? 'Dampak Pasif Selama di Tangan' : 'Efek Khusus & Mekanik Kartu'}
+                          {isFallacyCard(activeCard.id) ? t('catalog.passiveImpact', undefined, locale) : t('catalog.specialEffectTitle', undefined, locale)}
                         </span>
                       </div>
                       <p className="text-base text-[#3D2614] leading-relaxed font-bold whitespace-pre-line">
                         {activeCard.specialEffect && activeCard.specialEffect !== 'Tidak Ada'
                           ? activeCard.specialEffect
-                          : 'Kartu ini memberikan tambahan poin pemahaman dan progres pengerjaan secara langsung tanpa syarat tambahan.'}
+                          : t('catalog.defaultNoSpecial', undefined, locale)}
                       </p>
                     </div>
                   </div>
@@ -536,10 +553,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                       <div className="space-y-0.5">
                         <span className="text-xs font-black uppercase text-[#166534] flex items-center gap-1.5">
                           <User size={14} />
-                          <span>Pencetus / Tokoh Referensi:</span>
+                          <span>{t('catalog.creatorRef', undefined, locale)}</span>
                         </span>
                         <strong className="text-base font-black text-[#3D2614] block">
-                          {activeRealWorldTheory?.creator ?? 'Literatur Psikologi & Manajemen Waktu'}
+                          {activeRealWorldTheory?.creator ?? (locale === 'id' ? 'Literatur Psikologi & Manajemen Waktu' : 'Psychology & Time Management Literature')}
                         </strong>
                       </div>
 
@@ -550,7 +567,7 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                           className="flat-sheen w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#1B4332] text-[#FAF6EE] font-black text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-xs"
                         >
                           <BookOpen size={16} />
-                          <span>Buka Teori Sains Lengkap</span>
+                          <span>{t('catalog.openTheory', undefined, locale)}</span>
                           <ArrowUpRight size={16} />
                         </button>
                       )}

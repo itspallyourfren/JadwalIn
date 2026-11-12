@@ -4,6 +4,8 @@ import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState, Grade } from '../data/types';
 import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, tScale, localizeTask } from '../engine/i18n';
 
 interface AcademicTranscriptPanelProps {
   currentRun: ActiveRunState;
@@ -23,6 +25,7 @@ const GRADE_COLOR_MAP: Record<string, string> = {
 };
 
 export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = ({ currentRun }) => {
+  const locale = useSettingsStore((s) => s.locale);
   // Extract Course Transcript Data
   const characterCourses = useMemo(() => {
     const matched = (
@@ -100,14 +103,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         <div className="border-b-2 border-[#EADBCE] pb-3 flex items-center justify-between shrink-0">
           <div>
             <h4 className="font-black text-base tracking-widest text-[#3D2614] uppercase">
-              KARTU HASIL STUDI (KHS) RESMI
+              {t('transcriptPanel.docTitle', undefined, locale)}
             </h4>
             <p className="text-sm text-[#6F5643] font-bold mt-0.5">
-              Jadwal-In University of Arts &amp; Tech
+              {t('transcriptPanel.univName', undefined, locale)}
             </p>
           </div>
           <span className="text-xs font-black text-[#6F5643] uppercase bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
-            DOC: KHS-2026/S1
+            {t('transcriptPanel.docNumber', undefined, locale)}
           </span>
         </div>
 
@@ -115,7 +118,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] shrink-0 mt-3.5">
           <div>
             <span className="text-xs font-black text-[#8C6D53] block uppercase tracking-wider">
-              INDEKS PRESTASI KUMULATIF
+              {t('transcriptPanel.gpaLabel', undefined, locale)}
             </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-6xl font-black tracking-tight text-[#2D6A4F] leading-none">
@@ -129,14 +132,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
           <div>
             <span className="text-xs font-black text-[#8C6D53] block uppercase tracking-wider">
-              TOTAL SKOR AKADEMIK
+              {t('transcriptPanel.totalScoreLabel', undefined, locale)}
             </span>
             <div className="flex items-baseline gap-1.5 mt-1">
               <span className="text-6xl font-black tracking-tight text-[#B45309] leading-none">
                 {currentRun.finalScore}
               </span>
               <span className="text-sm text-[#8C6D53] font-black">
-                pts
+                {t('transcriptPanel.ptsUnit', undefined, locale)}
               </span>
             </div>
           </div>
@@ -146,10 +149,10 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         <div className="flex-1 min-h-0 flex flex-col mt-3.5">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <span className="text-xs font-black text-[#6F5643] block uppercase tracking-wider">
-              TRANSKRIP NILAI MATA KULIAH ({characterCourses.length}):
+              {t('transcriptPanel.coursesTitle', { count: characterCourses.length }, locale)}
             </span>
             <span className="text-sm text-[#8C6D53] font-bold">
-              Bobot Pemahaman &amp; SKS
+              {t('transcriptPanel.weightSub', undefined, locale)}
             </span>
           </div>
 
@@ -161,7 +164,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
               >
                 <div className="min-w-0 mr-3 flex-1">
                   <h5 className="font-black text-base text-[#3D2614] leading-snug">
-                    {c.name}
+                    {tCourse(c.name, locale)}
                   </h5>
                   <div className="flex items-center gap-2 mt-1 text-sm text-[#6F5643] font-semibold">
                     <span className="px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-xs font-black text-[#3D2614]">
@@ -169,7 +172,9 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     </span>
                     <span>•</span>
                     <span>
-                      {c.isPassive && c.taskCount === 0 ? 'Studi Mandiri (Interpolasi SKS)' : `Pemahaman: ${c.understanding}/120`}
+                      {c.isPassive && c.taskCount === 0
+                        ? (locale === 'id' ? 'Studi Mandiri (Interpolasi SKS)' : 'Self Study (SKS Interpolation)')
+                        : `${t('common.understanding', undefined, locale)}: ${c.understanding}/120`}
                     </span>
                   </div>
                 </div>
@@ -190,7 +195,9 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
         {/* Footer Note */}
         <div className="pt-2.5 text-xs text-[#8C6D53] font-semibold italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
-          *Penilaian mengacu pada rata-rata hasil tugas per mata kuliah dan interpolasi rentang performa akademik untuk mata kuliah studi mandiri.
+          {locale === 'id'
+            ? '*Penilaian mengacu pada rata-rata hasil tugas per mata kuliah dan interpolasi rentang performa akademik untuk mata kuliah studi mandiri.'
+            : '*Grading is calculated from coursework average per subject and baseline academic performance interpolation for self-study subjects.'}
         </div>
       </div>
 
@@ -201,11 +208,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           <div className="flex items-center gap-2.5 text-[#5C3D28]">
             <GraduationCap size={22} />
             <h4 className="font-black text-base tracking-widest uppercase">
-              STATUS KETUNTASAN TUGAS &amp; SKRIPSI
+              {locale === 'id' ? 'STATUS KETUNTASAN TUGAS & SKRIPSI' : 'COURSEWORK & THESIS STATUS'}
             </h4>
           </div>
           <span className="text-xs font-black text-[#6F5643] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
-            {completedTaskCount}/{totalTaskCount} Tuntas
+            {completedTaskCount}/{totalTaskCount} {locale === 'id' ? 'Tuntas' : 'Completed'}
           </span>
         </div>
 
@@ -213,39 +220,40 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         <div className="flex-1 min-h-0 flex flex-col mt-3.5">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <span className="text-xs font-black text-[#6F5643] block uppercase tracking-wider">
-              BERKAS PENUGASAN MAHASISWA ({relevantTasks.length}):
+              {t('transcriptPanel.completedTasksTitle', { count: relevantTasks.length }, locale)}
             </span>
             <span className="text-sm text-[#8C6D53] font-bold">
-              Progres Akhir &amp; Predikat
+              {locale === 'id' ? 'Progres Akhir & Predikat' : 'Final Progress & Grade'}
             </span>
           </div>
 
           <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1.5 custom-scrollbar flex flex-col">
             {relevantTasks.length === 0 ? (
               <div className="p-8 text-center bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl text-sm text-[#8C6D53] font-semibold">
-                Tidak ada penugasan tambahan terdaftar pada semester ini.
+                {t('transcriptPanel.noTasksCompleted', undefined, locale)}
               </div>
             ) : (
-              relevantTasks.map((t) => {
-                const isCompleted = t.status === 'COMPLETED';
+              relevantTasks.map((tItem) => {
+                const tLoc = localizeTask(tItem, locale);
+                const isCompleted = tItem.status === 'COMPLETED';
                 const grade =
-                  t.finalGrade ??
+                  tItem.finalGrade ??
                   (isCompleted
                     ? 'A'
                     : calcPartialGrade(
-                        t.progress,
-                        t.targetProgress,
-                        currentRun.courseUnderstanding[t.course] ?? 0,
-                        t.targetUnderstanding
+                        tItem.progress,
+                        tItem.targetProgress,
+                        currentRun.courseUnderstanding[tItem.course] ?? 0,
+                        tItem.targetUnderstanding
                       ));
                 const progressPct = Math.min(
                   100,
-                  Math.round((t.progress / t.targetProgress) * 100)
+                  Math.round((tItem.progress / tItem.targetProgress) * 100)
                 );
 
                 return (
                   <div
-                    key={t.id}
+                    key={tItem.id}
                     className="p-3.5 bg-[#FAF6EE] border border-[#D4C3A3] rounded-xl flex items-center justify-between text-sm shadow-xs hover:border-[#8C6D53] transition-colors shrink-0"
                   >
                     <div className="truncate mr-3 flex-1 min-w-0">
@@ -262,14 +270,14 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                           />
                         )}
                         <span className="font-black text-[#3D2614] truncate text-base">
-                          {t.name}
+                          {tLoc.name}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 mt-1 text-sm text-[#6F5643] font-semibold">
-                        <span>{t.course}</span>
+                        <span>{tCourse(tItem.course, locale)}</span>
                         <span>•</span>
-                        <span className="text-[#8C6D53]">Skala {t.scale}</span>
+                        <span className="text-[#8C6D53]">{tScale(tItem.scale, locale)}</span>
                       </div>
 
                       {/* Mini Progress Bar */}
@@ -288,10 +296,12 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right">
                         <span className="text-sm font-bold text-[#6F5643] block">
-                          {t.progress}/{t.targetProgress}
+                          {tItem.progress}/{tItem.targetProgress}
                         </span>
                         <span className="text-xs text-[#8C6D53] font-black uppercase">
-                          {isCompleted ? 'TUNTAS' : 'BELUM TUNTAS'}
+                          {isCompleted
+                            ? (locale === 'id' ? 'TUNTAS' : 'COMPLETED')
+                            : (locale === 'id' ? 'BELUM TUNTAS' : 'PENDING')}
                         </span>
                       </div>
                       <div
@@ -312,24 +322,30 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
               <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] space-y-2.5 mt-auto shrink-0">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-[#8C6D53]">
-                    RINGKASAN BEBAN &amp; KINERJA PENUGASAN
+                    {locale === 'id' ? 'RINGKASAN BEBAN & KINERJA PENUGASAN' : 'COURSEWORK LOAD & PERFORMANCE SUMMARY'}
                   </span>
                   <span className="text-xs font-black px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-[#5C3D28]">
-                    {completedTaskCount} Selesai · {totalTaskCount - completedTaskCount} Gugur
+                    {completedTaskCount} {locale === 'id' ? 'Selesai' : 'Done'} · {totalTaskCount - completedTaskCount} {locale === 'id' ? 'Gugur' : 'Dropped'}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                    <span className="text-[#6F5643] font-bold">Rasio Ketuntasan:</span>
+                    <span className="text-[#6F5643] font-bold">{locale === 'id' ? 'Rasio Ketuntasan:' : 'Completion Ratio:'}</span>
                     <strong className="text-[#2D6A4F] font-black">
                       {totalTaskCount > 0 ? Math.round((completedTaskCount / totalTaskCount) * 100) : 0}%
                     </strong>
                   </div>
                   <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                    <span className="text-[#6F5643] font-bold">Status Tugas Akhir:</span>
+                    <span className="text-[#6F5643] font-bold">{locale === 'id' ? 'Status Tugas Akhir:' : 'Thesis Status:'}</span>
                     <strong className={hasCompletedTA ? 'text-[#2D6A4F] font-black' : hasClutchTA ? 'text-[#B45309] font-black' : 'text-[#B91C1C] font-black'}>
-                      {hasCompletedTA ? 'Tuntas 100%' : hasClutchTA ? '85% Kumpul Darurat' : taTask ? `${taTask.progress}/${taTask.targetProgress}` : 'Non-Skripsi'}
+                      {hasCompletedTA
+                        ? t('transcriptPanel.thesisStatusComplete', undefined, locale)
+                        : hasClutchTA
+                        ? t('transcriptPanel.thesisStatusClutch', undefined, locale)
+                        : taTask
+                        ? `${taTask.progress}/${taTask.targetProgress}`
+                        : t('transcriptPanel.thesisStatusPending', undefined, locale)}
                     </strong>
                   </div>
                 </div>
@@ -340,7 +356,9 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
         {/* Footer Note */}
         <div className="pt-2.5 text-xs text-[#8C6D53] font-semibold italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
-          *Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.
+          {locale === 'id'
+            ? '*Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.'
+            : '*Unfinished assignments (expired/dropped) reduce cumulative academic GPA.'}
         </div>
       </div>
     </div>

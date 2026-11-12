@@ -72,9 +72,9 @@ Dev: `vite`, `typescript`, `@vitejs/plugin-react`, `vitest`, `tsx` (menjalankan 
 - **Larangan Overwrite Buta (`src/data/*.json`)**: Banyak file JSON di `src/data/` (`teknik.json`, `teknik_realita.json`, `storyDialogue.json`, `storyDialogueExpert.json`, `tugas_karakter.json`) telah mengalami kurasi narasi 1 kalimat, penambahan kartu V2 (`TEK_39`–`TEK_58`), dan penyesuaian bahasa ramah non-gamer. **Dilarang keras** menjalankan script sync yang menimpa/mereset kurasi manual tersebut tanpa memproteksi field yang sudah dikurasi.
 - Semua angka balancing global ada di `src/data/constants.ts`. **Tanpa magic number** di engine/komponen.
 
-## Integritas Telemetri Riset (`src/engine/researchSync.ts` & MAPS-15)
-- **Skema Payload Terkunci**: Struktur objek telemetri riset psikologi (skor dimensi MAPS-15, metrik latensi keputusan `decisionTimeMs`, kode backup run, dan payload pengiriman ke Google Sheets peneliti) **dilarang diubah nama key/kolomnya** tanpa instruksi eksplisit user agar data responden riset tetap konsisten.
-- **100% Fail-Safe & Non-Blocking**: Pengiriman data ke endpoint eksternal wajib menggunakan timeout ketat dan *graceful fallback*. Kegagalan jaringan/offline **tidak boleh** membuat UI game macet (*hang*), gagal menyelesaikan run, atau memunculkan error mentah ke pemain.
+## Status Arsip Modul Pelatihan (`trainingCode.ts`, `researchSync.ts`, LK-01/LK-02 & MAPS-15)
+- **Pensiun dari Alur UI Aktif**: Sesi pelatihan kelompok (input kode `JI-01-1`, kunci karakter kelompok, fasilitator unlock, backup Run 1 `JI-R1`, lembar kerja LK-01/LK-02, `MapsReflectionPanel.tsx`, `MapsCommitmentPage3.tsx`, dan webhook `researchSync.ts`) telah selesai digunakan dan **resmi diarsipkan**.
+- **Fokus Pengembangan Game Penuh**: Seluruh pengembangan ke depan (termasuk sistem Multi-Bahasa / i18n, Rapor Gaya Main `PlayStyleCard`, dan fitur baru) berfokus 100% pada pengalaman pemain game utuh tanpa beban UI sesi pelatihan atau LK. File terkait pelatihan disimpan sebagai arsip pasif di repositori dan tidak ikut diterjemahkan.
 
 ## Testing & Definition of Done
 - Setiap fungsi `engine/` yang memuat formula dari sheet wajib punya tes Vitest (`*.test.ts` di sebelahnya).

@@ -8,8 +8,11 @@ import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { StatGauge } from './StatGauge';
 import { getCharacterAsset } from '../data/assetMap';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, TaskId, TaskRunState } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeCharacter } from '../engine/i18n';
 
 export interface GameplayTopBarProps {
   run: ActiveRunState;
@@ -37,8 +40,11 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   onTurnInClick: _onTurnInClick,
 }) => {
   const [showCharModal, setShowCharModal] = useState(false);
+  const locale = useSettingsStore((s) => s.locale);
   const charAsset = getCharacterAsset(run.characterId);
-  const charData = (karakterJson as CharacterData[]).find((c) => c.id === run.characterId);
+  const allChars = [...(karakterJson as CharacterData[]), ...EXPERT_CHARACTERS];
+  const rawChar = allChars.find((c) => c.id === run.characterId);
+  const charData = rawChar ? localizeCharacter(rawChar, locale) : undefined;
 
   React.useEffect(() => {
     const handler = (e: Event) => {
@@ -104,7 +110,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   </button>
                 </div>
                 <p className="text-base text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
-                  {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">Chapter {chapter}</span>
+                  {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">{t('common.chapter', { chapter }, locale)}</span>
                 </p>
               </div>
             </div>
@@ -135,7 +141,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
           >
             <div id="tutorial-stat-energy" className="w-42">
               <StatGauge
-                label="Energi"
+                label={t('common.energy', undefined, locale)}
                 value={run.stats.energy}
                 type="energy"
                 delta={previewDeltas?.energy}
@@ -143,24 +149,24 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             </div>
             <div id="tutorial-stat-joy" className="w-42">
               <StatGauge
-                label="Joy"
+                label={t('common.joy', undefined, locale)}
                 value={run.stats.joy}
                 type="joy"
                 delta={previewDeltas?.joy}
-                dangerBadge={run.stats.joy === 0 ? `⚠️ HILANG SEMANGAT: [Babak ${Math.min(run.apathyStreak + 1, 4)}/4]` : undefined}
+                dangerBadge={run.stats.joy === 0 ? t('topBar.dangerApathy', { streak: Math.min(run.apathyStreak + 1, 4) }, locale) : undefined}
               />
             </div>
             <div id="tutorial-stat-stress" className="w-42">
               <StatGauge
-                label="Stres"
+                label={t('common.stress', undefined, locale)}
                 value={run.stats.stress}
                 type="stress"
                 delta={previewDeltas?.stress}
-                dangerBadge={run.stats.stress >= 10 ? `🔥 HAMPIR TUMBANG: [Babak ${Math.min(run.burnoutStreak + 1, 3)}/3]` : undefined}
+                dangerBadge={run.stats.stress >= 10 ? t('topBar.dangerBurnout', { streak: Math.min(run.burnoutStreak + 1, 3) }, locale) : undefined}
               />
             </div>
             <div id="tutorial-stat-burden" className="w-42">
-              <StatGauge label="Beban" value={mentalBurden} max={6} type="burden" />
+              <StatGauge label={t('common.mentalBurden', undefined, locale)} value={mentalBurden} max={6} type="burden" />
             </div>
           </GlassPanel>
         </div>
@@ -202,17 +208,17 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               <div className="space-y-3.5 text-base">
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300">
                   <span className="font-black text-sm text-emerald-800 flex items-center gap-1.5 uppercase tracking-wide">
-                    <Sparkles size={16} /> Trait Positif:
+                    <Sparkles size={16} /> {t('topBar.positiveTrait', undefined, locale)}
                   </span>
                   <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.positiveTrait}</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300">
-                  <span className="font-black text-sm text-rose-800 uppercase tracking-wide">Trait Negatif:</span>
+                  <span className="font-black text-sm text-rose-800 uppercase tracking-wide">{t('topBar.negativeTrait', undefined, locale)}</span>
                   <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.negativeTrait}</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300">
                   <span className="font-black text-sm text-amber-800 uppercase tracking-wide">
-                    Kemunculan Skripsi (Tugas Akhir):
+                    {t('topBar.thesisSpawn', undefined, locale)}
                   </span>
                   <p className="text-[var(--color-ink)] mt-1 font-bold text-sm">{charData?.finalProjectSpawn}</p>
                 </div>
@@ -225,7 +231,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                   onClick={() => setShowCharModal(false)}
                   className="px-7 py-2.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base cursor-pointer transition-colors flat-sheen"
                 >
-                  Tutup
+                  {t('topBar.charModalClose', undefined, locale)}
                 </motion.button>
               </div>
             </div>

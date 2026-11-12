@@ -14,6 +14,8 @@ import { calcMentalBurden } from '../engine/formula';
 import { getProjectedGrade } from '../engine/grade';
 import { getPointsToNextGrade, getProjectedGpaRange } from '../engine/gradeProjection';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tCourse, tScale } from '../engine/i18n';
 
 export interface AcademicSidebarProps {
   isOpen: boolean;
@@ -49,6 +51,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   selectedTaskId,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
+  const locale = useSettingsStore((s) => s.locale);
   const turnInTask = useGameStore((s) => s.turnInTask);
   const pinTask = useGameStore((s) => s.pinTask);
   const unpinTask = useGameStore((s) => s.unpinTask);
@@ -211,7 +214,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   </div>
                   <div>
                     <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight">
-                      LACI TUGAS &amp; LEMBAR AKADEMIK
+                      {t('academicDrawer.title', undefined, locale)}
                     </h3>
                     <span className="text-sm text-[var(--color-leather-cedar)] font-black tracking-wider">
                       {charInfo?.name ?? 'Mahasiswa'} · {charInfo?.faculty ?? 'Akademik'} ({charInfo?.major ?? 'Semester 1'})
@@ -235,7 +238,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
                     <GraduationCap size={19} />
-                    <span>MATA KULIAH ({characterCourses.length}) · PROGRES PEMAHAMAN</span>
+                    <span>{t('academicDrawer.coursesTab', { count: characterCourses.length }, locale)}</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center gap-1.5 shadow-2xs">
@@ -266,9 +269,9 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                           <div className="min-w-0 flex-1">
                             <h4
                               className="font-black text-lg text-[var(--color-ink)] truncate leading-tight"
-                              title={course.name}
+                              title={tCourse(course.name, locale)}
                             >
-                              {course.name}
+                              {tCourse(course.name, locale)}
                             </h4>
                             <div className="flex items-center gap-2 mt-1">
                               <span className="px-2 py-0.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 rounded text-sm font-black text-[var(--color-ink)]">
@@ -276,10 +279,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                               </span>
                               <span className="text-sm text-[var(--color-ink-muted)] font-bold">
                                 {course.isPassive && course.taskCount === 0
-                                  ? 'Studi Mandiri'
+                                  ? t('academicDrawer.selfStudy', undefined, locale)
                                   : course.taskCount > 0
-                                    ? `${course.completedCount}/${course.taskCount} tugas`
-                                    : 'Belum ada tugas'}
+                                    ? t('academicDrawer.tasksCount', { completed: course.completedCount, total: course.taskCount }, locale)
+                                    : t('academicDrawer.noTasksYet', undefined, locale)}
                               </span>
                             </div>
                           </div>
@@ -291,11 +294,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             </span>
                             {course.pointsToNextGrade !== null ? (
                               <span className="text-[11px] font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
-                                +{course.pointsToNextGrade} pt ke {course.nextGrade}
+                                +{course.pointsToNextGrade} pt {locale === 'id' ? 'ke' : 'to'} {course.nextGrade}
                               </span>
                             ) : (
                               <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
-                                Target Max ★
+                                {t('academicDrawer.targetMax', undefined, locale)}
                               </span>
                             )}
                           </div>
@@ -305,11 +308,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         <div className="space-y-1">
                           <div className="flex justify-between text-sm font-black leading-none">
                             <span className="text-[var(--color-ink-muted)]">
-                              {course.isPassive && course.taskCount === 0 ? 'Evaluasi' : 'Poin'}
+                              {course.isPassive && course.taskCount === 0 ? t('academicDrawer.evaluation', undefined, locale) : (locale === 'id' ? 'Poin' : 'Points')}
                             </span>
                             <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
                               {course.isPassive && course.taskCount === 0
-                                ? 'Interpolasi SKS'
+                                ? t('academicDrawer.creditInterpolation', undefined, locale)
                                 : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
                             </span>
                           </div>
@@ -332,7 +335,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   <div className="flex items-center gap-2">
                     <Layers size={19} className="text-[var(--color-coffee-roast)]" />
                     <span className="text-sm font-black text-[var(--color-ink)] uppercase tracking-wider">
-                      DAFTAR TUGAS ({currentRun.activeTasks.filter((t) => t.status === 'ACTIVE').length} Aktif)
+                      {t('academicDrawer.tasksTab', { count: currentRun.activeTasks.filter((t) => t.status === 'ACTIVE').length }, locale)}
                     </span>
                   </div>
 
@@ -365,7 +368,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                             : 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
                         }`}
                       >
-                        {sc === 'ALL' ? 'Semua Skala' : sc}
+                        {sc === 'ALL' ? t('common.all', undefined, locale) : tScale(sc, locale)}
                       </button>
                     ))}
                 </div>
@@ -377,10 +380,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                   <div className="py-12 px-4 rounded-xl border border-dashed border-[var(--color-coffee-roast)]/30 bg-[var(--color-paper-card)]/50 flex flex-col items-center justify-center text-center select-none">
                     <BookOpen size={30} className="text-[var(--color-coffee-roast)]/40 mb-2" />
                     <span className="text-sm font-black uppercase tracking-wider text-[var(--color-ink)]">
-                      Belum Ada Tugas Diterima
+                      {t('academicDrawer.emptyTasksTitle', undefined, locale)}
                     </span>
                     <span className="text-xs text-[var(--color-ink-muted)] font-semibold mt-1 max-w-[340px] leading-relaxed">
-                      Tugas diberikan secara acak oleh dosen pengampu di awal cycle perkuliahan atau setelah tugas sebelumnya selesai dikumpulkan.
+                      {t('academicDrawer.emptyTasksDesc', undefined, locale)}
                     </span>
                   </div>
                 ) : (
@@ -464,7 +467,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
               {/* 5. Bottom Footer Bar */}
               <div className="pt-2 border-t border-[var(--color-coffee-roast)]/20 text-center text-[11px] text-[var(--color-ink-muted)] font-bold shrink-0 mt-2">
-                Klik kartu tugas untuk target babak · Gunakan [+ TARUH DI MEJA] untuk pasang ke meja belajar
+                {t('academicDrawer.tasksFooterHint', undefined, locale)}
               </div>
             </div>
           </motion.div>

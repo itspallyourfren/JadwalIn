@@ -19,6 +19,8 @@ import { soundManager } from './AudioPlayer';
 import { ARCHIVE_PINNED_LIMIT, ARCHIVE_RECENT_LIMIT } from '../data/constants';
 import { calcRunActionTiming, formatRunDuration, pruneArchiveRuns } from '../engine/mapsReflection';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeEnding, localizeCharacter, localizeTechnique } from '../engine/i18n';
 import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
 import teknikJson from '../data/teknik.json';
@@ -55,6 +57,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const archive = useGameStore((s) => s.archive);
   const clearArchive = useGameStore((s) => s.clearArchive);
   const togglePinRun = useGameStore((s) => s.togglePinRun);
@@ -132,15 +135,18 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
           <div className="flex justify-between items-center border-b-2 border-[#EADBCE] pb-4 shrink-0">
             <div>
               <h3 className="font-black text-2xl text-[#3D2614] tracking-tight">
-                ARSIP PERMAINAN &amp; REKAMAN LENGKAP SEMESTER
+                {locale === 'id' ? 'ARSIP PERMAINAN & REKAMAN LENGKAP SEMESTER' : 'SEMESTER ARCHIVE & ACADEMIC TRANSCRIPTS'}
               </h3>
               <p className="text-sm text-[#6F5643] mt-1 font-semibold">
-                Otomatis menyimpan 1 Best Run terbaik, hingga {ARCHIVE_PINNED_LIMIT} run yang disematkan, dan {ARCHIVE_RECENT_LIMIT} log run terakhir beserta deck final, top kartu, waktu pilih, &amp; seluruh log babak
+                {locale === 'id'
+                  ? `Otomatis menyimpan 1 Best Run terbaik, hingga ${ARCHIVE_PINNED_LIMIT} run yang disematkan, dan ${ARCHIVE_RECENT_LIMIT} log run terakhir beserta deck final, top kartu, waktu pilih, & seluruh log babak`
+                  : `Tracks 1 Best Run, up to ${ARCHIVE_PINNED_LIMIT} pinned runs, and the latest ${ARCHIVE_RECENT_LIMIT} semester logs with final decks, decision speed, and phase logs`}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
+              title={t('common.close', undefined, locale)}
               className="p-2.5 rounded-xl bg-[#F5EFE6] hover:bg-[#EADBCE] border border-[#D4C3A3] text-[#3D2614] transition-colors cursor-pointer"
             >
               <X size={22} />
@@ -152,10 +158,10 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               {(
                 [
-                  { id: 'ALL', label: `Semua Tersimpan (${completedRunsCount})` },
+                  { id: 'ALL', label: `${locale === 'id' ? 'Semua Tersimpan' : 'All Runs'} (${completedRunsCount})` },
                   { id: 'BEST', label: `Best Run (${bestRunCount}/1)` },
-                  { id: 'PINNED', label: `Disematkan (${pinnedRunsCount}/${ARCHIVE_PINNED_LIMIT})` },
-                  { id: 'RECENT', label: `${ARCHIVE_RECENT_LIMIT} Log Terakhir` },
+                  { id: 'PINNED', label: `${locale === 'id' ? 'Disematkan' : 'Pinned'} (${pinnedRunsCount}/${ARCHIVE_PINNED_LIMIT})` },
+                  { id: 'RECENT', label: locale === 'id' ? `${ARCHIVE_RECENT_LIMIT} Log Terakhir` : `Recent ${ARCHIVE_RECENT_LIMIT}` },
                 ] as const
               ).map((tab) => (
                 <button
@@ -194,12 +200,12 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                 {confirmReset ? (
                   <>
                     <Check size={16} />
-                    <span>Yakin Reset? Klik Lagi</span>
+                    <span>{locale === 'id' ? 'Yakin Reset? Klik Lagi' : 'Confirm Reset? Click Again'}</span>
                   </>
                 ) : (
                   <>
                     <RotateCcw size={16} />
-                    <span>Reset Arsip Sesi</span>
+                    <span>{locale === 'id' ? 'Reset Arsip Sesi' : 'Reset Archive'}</span>
                   </>
                 )}
               </button>
@@ -273,16 +279,16 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                         {r.isPinned && (
                           <span className="px-2.5 py-0.5 rounded-lg bg-[#E0F2FE] text-[#075985] border border-[#38BDF8] text-xs font-black uppercase flex items-center gap-1">
                             <Pin size={13} />
-                            <span>DISEMATKAN</span>
+                            <span>{locale === 'id' ? 'DISEMATKAN' : 'PINNED'}</span>
                           </span>
                         )}
                         <span className="font-extrabold text-[#5C3D28] text-xs bg-[#EADBCE] px-2.5 py-0.5 rounded-lg border border-[#CBB59D]">
-                          {charInfo ? charInfo.name : 'Mahasiswa'}
+                          {charInfo ? localizeCharacter(charInfo as any, locale).name : 'Mahasiswa'}
                         </span>
                         <span className="font-black text-[#3D2614] text-base">
                           {endingInfo
-                            ? `Ending ${parseInt(r.endingId.replace('END_', ''), 10)}: ${endingInfo.title}`
-                            : 'Capaian Semester'}
+                            ? `Ending ${parseInt(r.endingId.replace('END_', ''), 10)}: ${localizeEnding({ id: r.endingId, title: endingInfo.title } as any, locale).title}`
+                            : (locale === 'id' ? 'Capaian Semester' : 'Semester Outcome')}
                         </span>
                         {endingInfo && (
                           <span
@@ -299,14 +305,14 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                       {/* Row 2: Rich Analytics Summary Pills */}
                       <div className="flex items-center gap-3 text-xs text-[#5C3D28] font-bold flex-wrap">
                         <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3]">
-                          Tugas Selesai: <strong className="text-[#3D2614]">{r.completedTasksCount}</strong>
+                          {locale === 'id' ? 'Tugas Selesai' : 'Tasks Completed'}: <strong className="text-[#3D2614]">{r.completedTasksCount}</strong>
                         </span>
 
                         {runDurationMs > 0 && (
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <Clock size={13} className="text-[#075985]" />
                             <span>
-                              Durasi Run: <strong className="text-[#3D2614]">{formatRunDuration(runDurationMs)}</strong>
+                              {locale === 'id' ? 'Durasi Run' : 'Duration'}: <strong className="text-[#3D2614]">{formatRunDuration(runDurationMs)}</strong>
                             </span>
                           </span>
                         )}
@@ -315,7 +321,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <Timer size={13} className="text-[#B45309]" />
                             <span>
-                              Rata-rata Pilih: <strong className="text-[#3D2614]">{avgCardSec} dtk</strong>
+                              {locale === 'id' ? 'Rata-rata Pilih' : 'Avg Decision'}: <strong className="text-[#3D2614]">{avgCardSec} {locale === 'id' ? 'dtk' : 's'}</strong>
                             </span>
                           </span>
                         )}
@@ -324,7 +330,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <Sparkles size={13} className="text-[#2D6A4F]" />
                             <span>
-                              Kartu Favorit: <strong className="text-[#3D2614]">{topCardData.name}</strong> ({topCardEntry.count}x)
+                              {locale === 'id' ? 'Kartu Favorit' : 'Top Card'}: <strong className="text-[#3D2614]">{localizeTechnique(topCardData, locale).name}</strong> ({topCardEntry.count}x)
                             </span>
                           </span>
                         )}
@@ -333,7 +339,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <Layers size={13} className="text-[#5C3D24]" />
                             <span>
-                              Deck Akhir: <strong className="text-[#3D2614]">{deckCount} Kartu</strong>
+                              {locale === 'id' ? 'Deck Akhir' : 'Final Deck'}: <strong className="text-[#3D2614]">{deckCount} {locale === 'id' ? 'Kartu' : 'Cards'}</strong>
                             </span>
                           </span>
                         )}
@@ -342,7 +348,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <ScrollText size={13} className="text-[#5C3D24]" />
                             <span>
-                              Log: <strong className="text-[#3D2614]">{logCount} Aksi</strong>
+                              Log: <strong className="text-[#3D2614]">{logCount} {locale === 'id' ? 'Aksi' : 'Actions'}</strong>
                             </span>
                           </span>
                         )}
@@ -364,7 +370,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                         </strong>
                       </div>
                       <div className="text-right min-w-[68px]">
-                        <span className="block text-xs uppercase font-bold text-[#8C6D53]">Skor</span>
+                        <span className="block text-xs uppercase font-bold text-[#8C6D53]">{locale === 'id' ? 'Skor' : 'Score'}</span>
                         <strong className="text-[#B45309] text-xl font-black leading-tight">
                           {r.finalScore}
                         </strong>
@@ -372,7 +378,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
 
                       <button
                         type="button"
-                        title={r.isPinned ? 'Lepas Sematan Run' : 'Sematkan Run (Maks 5)'}
+                        title={r.isPinned ? (locale === 'id' ? 'Lepas Sematan Run' : 'Unpin Run') : (locale === 'id' ? `Sematkan Run (Maks ${ARCHIVE_PINNED_LIMIT})` : `Pin Run (Max ${ARCHIVE_PINNED_LIMIT})`)}
                         onClick={(e) => {
                           e.stopPropagation();
                           soundManager.playSfx('click');
@@ -397,7 +403,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                         className="flat-sheen px-3.5 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
                       >
                         <Eye size={15} />
-                        <span>Rincian</span>
+                        <span>{locale === 'id' ? 'Rincian' : 'Details'}</span>
                       </button>
                     </div>
                   </div>

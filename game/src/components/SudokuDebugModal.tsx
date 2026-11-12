@@ -10,6 +10,7 @@ import { RASHEED_SUDOKU_MAX_HINTS } from '../data/constants'
 import { generateSudoku4x4, validateSudoku4x4, getSudoku4x4Hint } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { useGameStore } from '../store/useGameStore'
+import { useSettingsStore } from '../store/useSettingsStore'
 
 export interface SudokuDebugModalProps {
   isOpen: boolean
@@ -23,6 +24,7 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
   run,
   onResolve,
 }) => {
+  const locale = useSettingsStore((s) => s.locale)
   // Deterministic 4x4 Puzzle Generation from Run Seed & Cycle
   const { puzzle, solution, blankCount } = useMemo(() => {
     const rng = createRng(run.seed + run.cycle * 137 + (run.aiDriftRisk ?? 0) * 19 + 42)
@@ -186,11 +188,22 @@ export const SudokuDebugModal: React.FC<SudokuDebugModalProps> = ({
         <div className="relative z-10 bg-[#FAF4EB] border-l-4 border-[#3D2614] p-3 rounded-r-lg mb-4 flex items-start gap-3 shadow-xs">
           <AlertTriangle size={20} className="text-[#8B5235] shrink-0 mt-0.5" />
           <div className="text-sm text-[#241711] leading-relaxed">
-            <strong className="text-[#3D2614]">Panduan Reparasi AI:</strong> Server asisten AI mengalami desinkronisasi.
-            Lengkapi angka <strong>1 sampai 4</strong> pada setiap baris, kolom, dan sub-kotak 2×2.
+            <strong className="text-[#3D2614]">{locale === 'id' ? 'Panduan Reparasi AI:' : 'AI Repair Guide:'}</strong>{' '}
+            {locale === 'id'
+              ? 'Server asisten AI mengalami desinkronisasi. Lengkapi angka 1 sampai 4 pada setiap baris, kolom, dan sub-kotak 2×2.'
+              : 'The AI assistant has drifted out of sync. Fill numbers 1 through 4 across each row, column, and 2×2 grid.'}
             <div className="mt-1 text-xs text-[#6b5446] font-semibold">
-              *Reparasi memakan waktu <strong>2 Babak belajar</strong> di lab (Stres -2, Joy +1, Pemahaman +15, Drift berkurang 50%–100%).
-              <strong className="text-rose-700 ml-1">Perhatian: Jika ada jadwal kuliah di jam yang dilewati, otomatis dihitung Bolos!</strong>
+              {locale === 'id' ? (
+                <>
+                  *Reparasi memakan waktu <strong>2 Babak belajar</strong> di lab (Stres -2, Joy +1, Pemahaman +15, Drift berkurang 50%–100%).
+                  <strong className="text-rose-700 ml-1">Perhatian: Jika ada jadwal kuliah di jam yang dilewati, otomatis dihitung Bolos!</strong>
+                </>
+              ) : (
+                <>
+                  *Repair takes <strong>2 Study Phases</strong> in the lab (Stress -2, Joy +1, Understanding +15, Drift drops 50%–100%).
+                  <strong className="text-rose-700 ml-1">Warning: If a scheduled lecture falls in the skipped time, it counts as an Absence!</strong>
+                </>
+              )}
             </div>
           </div>
         </div>

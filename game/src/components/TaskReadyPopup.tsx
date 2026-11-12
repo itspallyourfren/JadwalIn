@@ -1,8 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Sparkles, X, Clock, BookOpen } from 'lucide-react';
+import { CheckCircle2, Sparkles, X } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import type { TaskRunState } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTask } from '../engine/i18n';
 
 interface TaskReadyPopupProps {
   task: TaskRunState | null;
@@ -20,6 +22,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
   onTurnIn,
 }) => {
   const [secondsLeft, setSecondsLeft] = useState(6);
+  const locale = useSettingsStore((s) => s.locale);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -56,7 +59,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
   }, [task, isTutorialMode]);
 
   if (!task) return null;
-
+  const locTask = localizeTask(task, locale);
   const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
 
   return (
@@ -89,19 +92,19 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#2D5A27] bg-[#E8F5E9] px-2.5 py-0.5 rounded border border-[#C8E6C9]">
-                      TUGAS SIAP DIKUMPULKAN
+                      {t('taskReady.tag', undefined, locale)}
                     </span>
                     <span className="text-xs text-[#2D5A27] font-extrabold">
-                      ✓ Target Selesai
+                      {t('taskReady.sub', undefined, locale)}
                     </span>
                   </div>
                   <h3 className="text-xl font-black text-[#3D2614] tracking-wide mt-0.5 leading-snug">
-                    {task.name}
+                    {locTask.title}
                   </h3>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 {!isTutorialMode && (
                   <span
                     className="px-2.5 py-1 rounded-md bg-[#EADBCE] border border-[#CBB59D] text-xs font-bold text-[#5C3D24] tracking-wider"
@@ -110,74 +113,34 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                     {secondsLeft}s
                   </span>
                 )}
-                {!isTutorialMode && (
-                  <button
-                    onClick={onClose}
-                    className="w-8 h-8 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] flex items-center justify-center cursor-pointer transition-colors"
-                    title="Tutup notifikasi (Esc)"
-                  >
-                    <X size={18} />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Meta Row: Course, Scale, Progress */}
-            <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F4EBE1] border border-[#D4C3A3] text-sm relative z-10">
-              <div className="flex items-center gap-2.5">
-                <BookOpen size={16} className="text-[#5C3D24]" />
-                <span className="text-[#3D2614] font-extrabold text-sm">{task.course}</span>
-                <span className="text-[#8C6D52]">·</span>
-                <span className="text-[#8C6D52] font-bold text-xs">Skala {task.scale}</span>
-              </div>
-              <div className="flex items-center gap-2 font-black text-[#2D5A27] text-sm">
-                <Clock size={16} />
-                <span>
-                  Progres: {task.progress}/{task.targetProgress} ({percent}%)
-                </span>
-              </div>
-            </div>
-
-            {/* Actions Bar */}
-            <div className="flex items-center justify-between gap-3 pt-1 relative z-10">
-              <span className="text-xs text-[#5C3D24] font-medium leading-relaxed">
-                Bisa dikumpulkan sekarang atau nanti lewat Laci Tugas / Meja Belajar.
-              </span>
-
-              <div className="flex items-center gap-2.5 shrink-0">
-                {!isTutorialMode && (
-                  <button
-                    onClick={onClose}
-                    className="px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-[#5C3D24] hover:text-[#3D2614] bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] transition-colors cursor-pointer relative overflow-hidden flat-sheen"
-                  >
-                    Nanti Dulu
-                  </button>
-                )}
                 <button
-                  id="tutorial-turnin-button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    onTurnIn(task);
-                  }}
-                  className="px-5 py-2 rounded-xl bg-[#2D5A27] hover:bg-[#23471F] text-[#FAF6EE] font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer relative overflow-hidden flat-sheen"
+                  onClick={onClose}
+                  className="w-8 h-8 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] flex items-center justify-center cursor-pointer transition-colors"
+                  title={t('taskReady.closeTooltip', undefined, locale)}
                 >
-                  <Sparkles size={15} />
-                  <span>Kumpulkan Sekarang!</span>
+                  <X size={18} />
                 </button>
               </div>
             </div>
 
-            {/* Auto-Dismiss Notice Footer */}
-            {!isTutorialMode && (
-              <div className="flex items-center justify-between text-xs text-[#8C6D52] font-medium pt-2 border-t border-[#D4C3A3] relative z-10">
-                <span>Otomatis tersimpan di daftar tugas aktif</span>
-                <span className="flex items-center gap-1.5">
-                  <span>Menutup dalam</span>
-                  <strong className="text-[#3D2614] font-bold">{secondsLeft}s</strong>
-                  <span className="opacity-70">· Esc untuk tutup</span>
-                </span>
+            {/* Action Buttons Row */}
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#D4C3A3] relative z-10">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#5C3D24]">
+                <span>{percent}% {t('common.score', undefined, locale)}</span>
               </div>
-            )}
+
+              <button
+                id="tutorial-task-ready-turnin-button"
+                onClick={() => {
+                  onTurnIn(task);
+                  onClose();
+                }}
+                className="px-5 py-2.5 rounded-xl bg-[#2D5A27] hover:bg-[#1E3F1A] text-white text-xs font-black tracking-wider uppercase flex items-center gap-2 cursor-pointer transition-all shadow-md flat-sheen"
+              >
+                <Sparkles size={14} />
+                <span>{t('taskReady.submitBtn', undefined, locale)}</span>
+              </button>
+            </div>
           </div>
         </motion.div>
       </AnimatePresence>

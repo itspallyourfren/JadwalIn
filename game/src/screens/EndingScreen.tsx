@@ -9,7 +9,6 @@ import {
   Layers,
   Timer,
   ScrollText,
-  Compass,
   Sparkles,
 } from 'lucide-react';
 import { AcademicTranscriptPanel } from '../components/AcademicTranscriptPanel';
@@ -18,7 +17,6 @@ import { EndingDecisionTimingPanel } from '../components/EndingDecisionTimingPan
 import { ArchiveRunActionLog } from '../components/ArchiveRunActionLog';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
-import { MapsReflectionPanel } from '../components/MapsReflectionPanel';
 import { StoryDialoguePlayer } from '../components/StoryDialoguePlayer';
 import { getCharacterAsset } from '../data/assetMap';
 import { createRng } from '../engine/rng';
@@ -28,6 +26,7 @@ import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeEnding } from '../engine/i18n';
 
 type EndingScreenProps = {
   onReturnToMainMenu: () => void;
@@ -66,6 +65,7 @@ const MOCK_PREVIEW_RUN: ActiveRunState = {
 export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
+  const locale = useSettingsStore((s) => s.locale);
 
   const lastRunRef = React.useRef(currentRun);
   if (currentRun) {
@@ -99,25 +99,19 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
     return 'STORY_UNIV';
   });
 
-  const ending =
+  const rawEnding =
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
+  const ending = localizeEnding(rawEnding, locale);
   const charAsset = getCharacterAsset(displayRun.characterId);
   const charData = (karakterJson as CharacterData[]).find(
     (c) => c.id === displayRun.characterId
   );
 
-  const isTrainingRun = Boolean(displayRun.trainingSession);
-
   // Navigasi Multi-Halaman Hasil Akhir:
-  // Mode Reguler: TRANSCRIPT (Hal 1) -> FINAL_DECK (Hal 2) -> DECISION_TIMING (Hal 3) -> ACTION_LOG (Hal 4)
-  // Mode Pelatihan: Menambahkan REFLECTION (Hal 5) di akhir
-  type ReportTab = 'TRANSCRIPT' | 'FINAL_DECK' | 'DECISION_TIMING' | 'ACTION_LOG' | 'REFLECTION';
+  // TRANSCRIPT (Hal 1) -> FINAL_DECK (Hal 2) -> DECISION_TIMING (Hal 3) -> ACTION_LOG (Hal 4)
+  type ReportTab = 'TRANSCRIPT' | 'FINAL_DECK' | 'DECISION_TIMING' | 'ACTION_LOG';
 
-  const reportPages: ReportTab[] = React.useMemo(() => {
-    return isTrainingRun
-      ? ['TRANSCRIPT', 'FINAL_DECK', 'DECISION_TIMING', 'ACTION_LOG', 'REFLECTION']
-      : ['TRANSCRIPT', 'FINAL_DECK', 'DECISION_TIMING', 'ACTION_LOG'];
-  }, [isTrainingRun]);
+  const reportPages: ReportTab[] = ['TRANSCRIPT', 'FINAL_DECK', 'DECISION_TIMING', 'ACTION_LOG'];
 
   const [activeTab, setActiveTab] = useState<ReportTab>('TRANSCRIPT');
   const currentPageIndex = reportPages.indexOf(activeTab);
@@ -126,15 +120,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const getTabTitle = (tab: ReportTab) => {
     switch (tab) {
       case 'TRANSCRIPT':
-        return 'KHS & NILAI TUGAS';
+        return t('endingScreen.tabTranscript', undefined, locale);
       case 'FINAL_DECK':
-        return 'DEK AKHIR';
+        return t('endingScreen.tabFinalDeck', undefined, locale);
       case 'DECISION_TIMING':
-        return 'TEMPO KEPUTUSAN';
+        return t('endingScreen.tabTempo', undefined, locale);
       case 'ACTION_LOG':
-        return 'CATATAN BABAK';
-      case 'REFLECTION':
-        return 'CERMIN REGULASI DIRI';
+        return t('endingScreen.tabLog', undefined, locale);
     }
   };
 
@@ -419,11 +411,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     }}
                     className="flat-sheen px-10 py-3.5 bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#8C6D53] rounded-xl flex items-center gap-3 text-sm font-black tracking-wider transition-colors cursor-pointer shadow-md"
                   >
-                    <span>
-                      {isTrainingRun
-                        ? 'BUKA RAPOR AKADEMIK & REFLEKSI'
-                        : 'BUKA KARTU HASIL STUDI (KHS)'}
-                    </span>
+                    <span>{t('endingScreen.openKhs', undefined, locale)}</span>
                     <ArrowRight size={18} />
                   </motion.button>
                 </div>
@@ -434,19 +422,17 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
             <div className="flex justify-between items-center text-xs text-[#D4C3A3] pt-2.5 border-t border-[#8C6D53]/40">
               <span className="flex items-center gap-2 font-bold text-[#EADBCE]">
                 <Sparkles size={14} className="text-[#E6C687]" />
-                Jadwal-In! Evaluasi Kelulusan Semester Mahasiswa
+                {t('endingScreen.evaluationTitle', undefined, locale)}
               </span>
               <span className="italic text-[#C5B294]">
-                {isTrainingRun
-                  ? 'Klik tombol di atas untuk memeriksa transkrip KHS dan cermin regulasi diri mahasiswa.'
-                  : 'Klik tombol di atas untuk memeriksa transkrip Kartu Hasil Studi (KHS) semestermu.'}
+                {t('endingScreen.evaluationDesc', undefined, locale)}
               </span>
             </div>
           </motion.div>
         )}
 
         {/* ========================================================================= */}
-        {/* TAHAP 2: RAPOR AKADEMIK & CERMIN REGULASI DIRI (STAGE_REPORT)             */}
+        {/* TAHAP 2: RAPOR AKADEMIK & CATATAN SEMESTER (STAGE_REPORT)                 */}
         {/* ========================================================================= */}
         {stage === 'REPORT' && (
           <motion.div
@@ -470,9 +456,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider">
-                      {!isTrainingRun || activeTab === 'TRANSCRIPT'
-                        ? 'RAPOR AKADEMIK · KHS'
-                        : 'EVALUASI DIRI · REFLEKSI'}
+                      {t('endingScreen.reportHeader', undefined, locale)}
                     </span>
                     <span className="text-[#C5B294]">|</span>
                     <span className="text-xs font-black text-[#5C3D28]">
@@ -485,7 +469,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 </div>
               </div>
 
-              {/* Tab Switcher (Navigasi Page: KHS, Dek Akhir, Tempo, Catatan Babak, Refleksi) */}
+              {/* Tab Switcher (Navigasi Page: KHS, Dek Akhir, Tempo, Catatan Babak) */}
               <div className="flex items-center gap-1.5 bg-[#EADBCE] p-1.5 rounded-xl border border-[#D4C3A3]">
                 <button
                   type="button"
@@ -500,7 +484,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   }`}
                 >
                   <Award size={14} />
-                  <span>KHS &amp; NILAI TUGAS</span>
+                  <span>{t('endingScreen.tabTranscript', undefined, locale)}</span>
                 </button>
                 <button
                   type="button"
@@ -515,7 +499,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   }`}
                 >
                   <Layers size={14} />
-                  <span>DEK AKHIR ({displayRun.deck?.length ?? 0})</span>
+                  <span>{t('endingScreen.tabFinalDeck', undefined, locale)} ({displayRun.deck?.length ?? 0})</span>
                 </button>
                 <button
                   type="button"
@@ -530,7 +514,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   }`}
                 >
                   <Timer size={14} />
-                  <span>TEMPO KEPUTUSAN</span>
+                  <span>{t('endingScreen.tabTempo', undefined, locale)}</span>
                 </button>
                 <button
                   type="button"
@@ -545,32 +529,15 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   }`}
                 >
                   <ScrollText size={14} />
-                  <span>CATATAN BABAK ({displayRun.actionHistory?.length ?? 0})</span>
+                  <span>{t('endingScreen.tabLog', undefined, locale)} ({displayRun.actionHistory?.length ?? 0})</span>
                 </button>
-                {isTrainingRun && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundManager.playSfx('click');
-                      setActiveTab('REFLECTION');
-                    }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-black tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
-                      activeTab === 'REFLECTION'
-                        ? 'bg-[#3D2614] text-[#FAF6EE]'
-                        : 'text-[#6F5643] hover:text-[#3D2614] hover:bg-[#FAF6EE]/50'
-                    }`}
-                  >
-                    <Compass size={14} />
-                    <span>CERMIN REGULASI DIRI</span>
-                  </button>
-                )}
               </div>
 
               {/* Quick Summary Chips: High-Contrast IPK & Rank */}
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
                 <div className="text-right">
                   <span className="text-[#6F5643] text-xs font-black tracking-wider block uppercase">
-                    IPK AKHIR
+                    {locale === 'id' ? 'IPK AKHIR' : 'FINAL GPA'}
                   </span>
                   <span className="text-2xl font-black text-[#2D6A4F] leading-none">
                     {displayRun.finalGpa.toFixed(2)}
@@ -597,9 +564,6 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <ArchiveRunActionLog history={currentSummary.actionHistory ?? displayRun.actionHistory ?? []} />
               </div>
             )}
-            {activeTab === 'REFLECTION' && (
-              <MapsReflectionPanel currentRun={displayRun} completedRuns={archive.completedRuns} />
-            )}
 
             {/* Footer Navigation Bar: Strictly Stepped Paging (Anti-Asal-Klik) */}
             <div className="relative z-20 flex items-center justify-between pt-2.5 shrink-0">
@@ -620,14 +584,14 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <ArrowLeft size={16} />
                 <span>
                   {currentPageIndex > 0
-                    ? `KEMBALI KE ${getTabTitle(reportPages[currentPageIndex - 1])}`
-                    : 'LIHAT KILAS BALIK CERITA'}
+                    ? `${t('common.back', undefined, locale).toUpperCase()} ${getTabTitle(reportPages[currentPageIndex - 1])}`
+                    : (locale === 'id' ? 'LIHAT KILAS BALIK CERITA' : 'VIEW STORY FLASHBACK')}
                 </span>
               </motion.button>
 
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold text-[#8C6D53]">
-                  Halaman {currentPageIndex + 1} dari {reportPages.length}
+                  {locale === 'id' ? `Halaman ${currentPageIndex + 1} dari ${reportPages.length}` : `Page ${currentPageIndex + 1} of ${reportPages.length}`}
                 </span>
 
                 <motion.button
@@ -650,8 +614,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 >
                   <span>
                     {!isFinalPage
-                      ? `LANJUT: ${getTabTitle(reportPages[currentPageIndex + 1])}`
-                      : 'KEMBALI KE MENU UTAMA'}
+                      ? `${t('endingScreen.btnNextPrefix', undefined, locale)} ${getTabTitle(reportPages[currentPageIndex + 1])}`
+                      : t('endingScreen.btnMainMenu', undefined, locale)}
                   </span>
                   <ArrowRight size={16} />
                 </motion.button>

@@ -11,6 +11,8 @@ import { generateDraftOptions, getCardTier, getCardTierBadgeStyle } from '../eng
 import { getChapter } from '../engine/formula';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, tTier, localizeTechnique } from '../engine/i18n';
 
 type CardDraftModalProps = {
   isOpen: boolean;
@@ -19,6 +21,7 @@ type CardDraftModalProps = {
 
 export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose }) => {
   const currentRun = useGameStore((s) => s.currentRun);
+  const locale = useSettingsStore((s) => s.locale);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
 
   const draftOptions = useMemo<TechniqueData[]>(() => {
@@ -28,10 +31,11 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     return generateDraftOptions(currentRun.deck, rng, undefined, chapter, currentRun.characterId);
   }, [currentRun?.seed, currentRun?.cycle, currentRun?.deck]);
 
-  const selectedCard = useMemo(
+  const rawSelectedCard = useMemo(
     () => draftOptions.find((c) => c.id === selectedCardId) ?? null,
     [draftOptions, selectedCardId]
   );
+  const selectedCard = rawSelectedCard ? localizeTechnique(rawSelectedCard, locale) : null;
 
   if (!isOpen || !currentRun) return null;
 
@@ -93,15 +97,15 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
               <div className="flex items-center gap-2 mb-1">
                 <Sparkles size={18} className="text-[var(--color-accent-amber)]" />
                 <span className="text-xs font-black text-[var(--color-leather-cedar)] uppercase tracking-widest">
-                  EVALUASI HARI GENAP · PILIH IDE BELAJAR BARU
+                  {t('draftModal.sub', undefined, locale)}
                 </span>
               </div>
               <h2 className="text-2xl font-black text-[var(--color-ink)]">
-                PILIH 1 IDE / METODE BELAJAR BARU
+                {t('draftModal.title', undefined, locale)}
               </h2>
             </div>
             <p className="text-xs text-[var(--color-ink-muted)] font-bold max-w-sm text-right">
-              Pilih satu kartu di kiri untuk memeriksa detailnya, lalu tekan tombol konfirmasi.
+              {t('draftModal.hint', undefined, locale)}
             </p>
           </div>
 
@@ -138,10 +142,10 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
 
                       <div className="text-center mt-0.5">
                         <span className={`inline-block text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded border mb-0.5 ${getCardTierBadgeStyle(card.rarity)}`}>
-                          {getCardTier(card.rarity)}
+                          {tTier(getCardTier(card.rarity), locale)}
                         </span>
                         <h4 className="font-black text-sm text-[var(--color-ink)] truncate leading-tight">
-                          {card.name}
+                          {localizeTechnique(card, locale).name}
                         </h4>
                       </div>
 
@@ -153,7 +157,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                               : 'bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                           }`}
                         >
-                          {isSelected ? '✓ Terpilih' : 'Klik Detail'}
+                          {isSelected ? '✓ ' + (locale === 'id' ? 'Terpilih' : 'Selected') : (locale === 'id' ? 'Klik Detail' : 'Inspect')}
                         </span>
                       </div>
                     </motion.div>
@@ -168,7 +172,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                   onClick={handleSkip}
                   className="px-5 py-2.5 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
                 >
-                  Lewati Pilihan (Nanti Saja)
+                  {t('draftModal.skipBtn', undefined, locale)}
                 </button>
               </div>
             </div>
@@ -207,19 +211,19 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       {/* Stat Grid: Energi, Joy, Stres */}
                       <div className="grid grid-cols-3 gap-2 py-3 border-b border-[var(--color-coffee-roast)]/20 text-center">
                         <div className="bg-blue-50/80 border border-blue-200 rounded-lg p-1.5">
-                          <span className="block text-xs font-black text-blue-900 leading-none mb-1">ENERGI</span>
+                          <span className="block text-xs font-black text-blue-900 leading-none mb-1">{t('common.energy', undefined, locale).toUpperCase()}</span>
                           <span className="text-base font-black text-blue-700">
                             {selectedCard.energy > 0 ? `+${selectedCard.energy}` : selectedCard.energy}
                           </span>
                         </div>
                         <div className="bg-amber-50/80 border border-amber-200 rounded-lg p-1.5">
-                          <span className="block text-xs font-black text-amber-900 leading-none mb-1">JOY</span>
+                          <span className="block text-xs font-black text-amber-900 leading-none mb-1">{t('common.joy', undefined, locale).toUpperCase()}</span>
                           <span className="text-base font-black text-amber-700">
                             {selectedCard.joy > 0 ? `+${selectedCard.joy}` : selectedCard.joy}
                           </span>
                         </div>
                         <div className="bg-rose-50/80 border border-rose-200 rounded-lg p-1.5">
-                          <span className="block text-xs font-black text-rose-900 leading-none mb-1">STRES</span>
+                          <span className="block text-xs font-black text-rose-900 leading-none mb-1">{t('common.stress', undefined, locale).toUpperCase()}</span>
                           <span className="text-base font-black text-rose-700">
                             {selectedCard.stress > 0 ? `+${selectedCard.stress}` : selectedCard.stress}
                           </span>
@@ -229,11 +233,11 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       {/* Output Grid: Pemahaman & Progres */}
                       <div className="grid grid-cols-2 gap-2 py-3 border-b border-[var(--color-coffee-roast)]/20">
                         <div className="bg-emerald-50/80 border border-emerald-200 rounded-lg px-3 py-1.5 flex justify-between items-center">
-                          <span className="text-xs font-bold text-emerald-900">Pemahaman</span>
+                          <span className="text-xs font-bold text-emerald-900">{t('common.understanding', undefined, locale)}</span>
                           <span className="text-sm font-black text-emerald-700">+{selectedCard.understanding} pt</span>
                         </div>
                         <div className="bg-amber-50/80 border border-amber-200 rounded-lg px-3 py-1.5 flex justify-between items-center">
-                          <span className="text-xs font-bold text-amber-900">Progres</span>
+                          <span className="text-xs font-bold text-amber-900">{t('common.progress', undefined, locale)}</span>
                           <span className="text-sm font-black text-amber-700">+{selectedCard.progress} pt</span>
                         </div>
                       </div>
@@ -245,7 +249,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                             <Sparkles size={14} className="text-[#B45309] shrink-0 mt-0.5" />
                             <div className="flex-1 min-w-0">
                               <span className="font-black text-xs text-[var(--color-coffee-roast)] uppercase tracking-wider block mb-0.5">
-                                EFEK KHUSUS KARTU
+                                {t('cardInspector.specialEffectTitle', undefined, locale)}
                               </span>
                               <span className="text-sm text-[var(--color-ink)] font-semibold leading-relaxed block whitespace-pre-line">
                                 {selectedCard.specialEffect}
@@ -254,7 +258,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                           </div>
                         ) : (
                           <div className="text-xs text-[var(--color-ink-muted)] italic py-1">
-                            Tidak ada efek khusus tambahan.
+                            {t('cardInspector.noSpecialEffect', undefined, locale)}
                           </div>
                         )}
                       </div>
@@ -269,7 +273,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         className="w-full py-3.5 px-4 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md flat-sheen"
                       >
                         <CheckCircle2 size={18} className="text-[var(--color-accent-amber)]" />
-                        <span>SIMPAN {selectedCard.name.toUpperCase()}</span>
+                        <span>{t('draftModal.confirmBtn', undefined, locale)}: {selectedCard.name.toUpperCase()}</span>
                         <ArrowRight size={16} />
                       </motion.button>
                     </div>
@@ -286,10 +290,10 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                       <Sparkles size={24} />
                     </div>
                     <h4 className="font-black text-base text-[var(--color-ink)] mb-1">
-                      Pilih Kartu di Sebelah Kiri
+                      {t('draftModal.emptyTitle', undefined, locale)}
                     </h4>
                     <p className="text-sm leading-relaxed max-w-xs font-semibold">
-                      Sentuh atau klik salah satu dari 3 ide belajar untuk membaca rincian efeknya sebelum disimpan ke catatan.
+                      {t('draftModal.emptyDesc', undefined, locale)}
                     </p>
                   </motion.div>
                 )}

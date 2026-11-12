@@ -9,6 +9,7 @@ import { ModalBackdrop } from './ModalBackdrop'
 import type { ActiveRunState } from '../data/types'
 import { rollTarotVariant, rollTheCourtCards, type CourtCard, type TarotVariant } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
+import { useSettingsStore } from '../store/useSettingsStore'
 
 export interface CourtModalProps {
   isOpen: boolean
@@ -88,6 +89,7 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
 
   if (!isOpen || !run || run.characterId !== 'CHR-09') return null
 
+  const locale = useSettingsStore.getState().locale
   const variantInfo = TAROT_VARIANT_DETAILS[variant] ?? TAROT_VARIANT_DETAILS['The Fool']
   const activeCard = selectedSlot !== null ? courtCards[selectedSlot] : null
 
@@ -173,8 +175,22 @@ export const CourtModal: React.FC<CourtModalProps> = ({ isOpen, run, onChoice })
           </div>
 
           <div className="text-right text-xs text-[#A89078] font-bold">
-            <div>Dilarang Istirahat · Biaya 0⚡ (Gratis)</div>
-            <div className="text-[#F59E0B] font-black">Wajib Memilih Tepat 1 Kartu</div>
+            <div>
+              {locale === 'id' ? 'Dilarang Istirahat · Biaya 0⚡ (Gratis)' :
+               locale === 'en-slang' ? 'No Rest Allowed · 0⚡ (Free to Play)' :
+               locale === 'zh' ? '禁止休息 · 消耗 0⚡ (免费)' :
+               locale === 'ja' ? '休息不可 · コスト 0⚡ (無料)' :
+               locale === 'es-MX' ? 'Sin Descanso · Coste 0⚡ (Gratis)' :
+               'No Rest Allowed · Cost 0⚡ (Free)'}
+            </div>
+            <div className="text-[#F59E0B] font-black">
+              {locale === 'id' ? 'Wajib Memilih Tepat 1 Kartu' :
+               locale === 'en-slang' ? 'Pick Exactly 1 Card' :
+               locale === 'zh' ? '必须且仅可选择1张卡牌' :
+               locale === 'ja' ? '必ず1枚カードを選択' :
+               locale === 'es-MX' ? 'Debes Elegir Exactamente 1 Carta' :
+               'Must Choose Exactly 1 Card'}
+            </div>
           </div>
         </div>
 

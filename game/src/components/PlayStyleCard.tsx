@@ -2,12 +2,15 @@
 import React from 'react';
 import { Compass, Sparkles, Activity, Clock, Target, ShieldCheck } from 'lucide-react';
 import type { PlayStyleProfile } from '../engine/playStyle';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t } from '../engine/i18n';
 
 interface PlayStyleCardProps {
   profile: PlayStyleProfile;
 }
 
 export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const getDimensionIcon = (key: string) => {
     switch (key) {
       case 'tempo':
@@ -31,7 +34,7 @@ export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full bg-[#EADBCE] border border-[#CBB59D] text-[11px] font-black uppercase tracking-wider text-[#5C3D24] flex items-center gap-1.5">
               <ShieldCheck size={13} className="text-emerald-700" />
-              <span>RAPOR GAYA MAIN</span>
+              <span>{t('playStyle.reportTitle', undefined, locale)}</span>
             </span>
             <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-black uppercase tracking-wider ${profile.badgeColor}`}>
               {profile.dominantCategory}

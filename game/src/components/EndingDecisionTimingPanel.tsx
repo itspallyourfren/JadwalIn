@@ -19,6 +19,10 @@ import { getCardAsset } from '../data/assetMap';
 import { getTechniqueData } from '../engine/technique';
 import { isFallacyCard } from '../data/fallacyCards';
 import { calcRunActionTiming } from '../engine/mapsReflection';
+import { evaluatePlayStyle } from '../engine/playStyle';
+import { PlayStyleCard } from './PlayStyleCard';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTechnique } from '../engine/i18n';
 
 interface EndingDecisionTimingPanelProps {
   currentRun: ActiveRunState;
@@ -29,6 +33,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
   currentRun,
   summary,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const history = useMemo(() => {
     return summary.actionHistory ?? currentRun.actionHistory ?? [];
   }, [summary.actionHistory, currentRun.actionHistory]);
@@ -53,9 +58,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
     }
     return Object.entries(counts)
       .map(([id, count]) => {
-        const card = getTechniqueData(id as TechniqueId);
+        const rawCard = getTechniqueData(id as TechniqueId);
+        const card = rawCard ? localizeTechnique(rawCard, locale) : undefined;
         const isFallacy = isFallacyCard(id);
-        const name = card?.name ?? (isFallacy ? 'Kesesatan Logika' : 'Kartu Belajar');
+        const name = card?.name ?? (isFallacy ? (locale === 'id' ? 'Kesesatan Logika' : 'Logical Fallacy') : (locale === 'id' ? 'Kartu Belajar' : 'Study Card'));
         const desc = card?.specialEffect || card?.description || '-';
         return {
           id,
@@ -67,9 +73,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
       })
       .sort((a, b) => b.count - a.count)
       .slice(0, 3);
-  }, [history]);
+  }, [history, locale]);
 
-  const tempoLabel = summary.maps15?.latency?.tempoLabel ?? 'Deliberatif-Seimbang';
+  const tempoLabel = summary.maps15?.latency?.tempoLabel ?? (locale === 'id' ? 'Deliberatif-Seimbang' : 'Deliberate-Balanced');
+  const playStyleProfile = useMemo(() => evaluatePlayStyle(summary, locale), [summary, locale]);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-5 my-2 select-none text-[#3D2614] shadow-sm">
@@ -78,7 +85,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
         <div className="flex items-center gap-2">
           <Timer size={20} className="text-[#5C3D28]" />
           <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wide">
-            ANALISIS TEMPO &amp; KARTU ANDALAN
+            {t('timingPanel.title', undefined, locale)}
           </h4>
         </div>
 
@@ -86,7 +93,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
         <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold shadow-2xs">
           <Archive size={15} className="text-[#B45309] shrink-0" />
           <span>
-            Seluruh laporan ini tersimpan otomatis &amp; bisa dilihat kembali di menu <strong>Arsip Galeri</strong>.
+            {t('timingPanel.noticeArchive', undefined, locale)}
           </span>
         </div>
       </div>
@@ -98,17 +105,17 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
           <div className="border-b-2 border-[#D4C3A3] pb-2.5 mb-4 shrink-0">
             <h5 className="text-base font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
               <Trophy size={18} className="text-[#B45309]" />
-              <span>TOP 3 KARTU TERFAVORIT</span>
+              <span>{t('timingPanel.top3Title', undefined, locale)}</span>
             </h5>
             <p className="text-xs font-semibold text-[#7A583A] mt-0.5">
-              Kartu teknik belajar yang paling sering kamu andalkan sepanjang semester
+              {t('timingPanel.top3Sub', undefined, locale)}
             </p>
           </div>
 
           <div className="flex-1 grid grid-cols-3 gap-3.5 overflow-y-auto custom-scrollbar content-start">
             {top3Cards.length === 0 ? (
               <div className="col-span-3 h-64 flex items-center justify-center text-center text-sm font-bold text-[#8C6D53]">
-                Belum ada catatan kartu yang dimainkan.
+                {t('timingPanel.top3Empty', undefined, locale)}
               </div>
             ) : (
               top3Cards.map((item, idx) => (
@@ -123,7 +130,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
                         : 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
                     }`}
                   >
-                    #{idx + 1} · {item.count}x Dipakai
+                    #{idx + 1} · {item.count}{locale === 'id' ? 'x Dipakai' : 'x Used'}
                   </span>
 
                   <div className="w-28 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] flex items-center justify-center shadow-xs">
@@ -159,10 +166,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
             <div>
               <h5 className="text-base font-black text-[#3D2614] uppercase tracking-wide flex items-center gap-2">
                 <Clock size={18} className="text-[#2D6A4F]" />
-                <span>KECEPATAN BERPIKIR &amp; TEMPO BELAJAR</span>
+                <span>{t('timingPanel.decisionTempoTitle', undefined, locale)}</span>
               </h5>
               <p className="text-xs font-semibold text-[#7A583A] mt-0.5">
-                Profil ketenangan dan ritme pengambilan keputusan saat menghadapi tugas
+                {t('timingPanel.decisionTempoSub', undefined, locale)}
               </p>
             </div>
             <span className="px-3.5 py-1.5 rounded-xl bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] text-xs font-black">
@@ -174,7 +181,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
           <div className="grid grid-cols-3 gap-3.5">
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                Total Waktu Run
+                {locale === 'id' ? 'Total Waktu Run' : 'Total Run Time'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#075985]">
                 {timingStats.durationText}
@@ -183,7 +190,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                Pilih Kartu
+                {locale === 'id' ? 'Pilih Kartu' : 'Card Choice'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#3D2614]">
                 {timingStats.avgCardSec}s
@@ -192,7 +199,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                Pilih Rehat
+                {locale === 'id' ? 'Pilih Rehat' : 'Rest Choice'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#B45309]">
                 {timingStats.avgRestSec}s
@@ -231,16 +238,36 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
             </div>
           </div>
 
+          {/* Rapor Gaya Main (PlayStyleCard) */}
+          <PlayStyleCard profile={playStyleProfile} />
+
           {/* Evaluasi Singkat */}
           <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 flex flex-col gap-2 shadow-2xs">
             <div className="flex items-center gap-2 text-sm font-black text-[#3D2614] uppercase">
               <Sparkles size={16} className="text-[#B45309]" />
-              <span>Catatan Regulasi Diri &amp; Gaya Belajar</span>
+              <span>
+                {locale === 'id' ? 'Catatan Regulasi Diri & Gaya Belajar' :
+                 locale === 'en-slang' ? 'Self-Reg & Grind Style Notes' :
+                 locale === 'zh' ? '自我调节与学业风格笔记' :
+                 locale === 'ja' ? '自己調整とプレイスタイルの所見' :
+                 locale === 'es-MX' ? 'Notas de Autorregulación y Estilo de Juego' :
+                 'Self-Regulation & Playstyle Notes'}
+              </span>
             </div>
             <p className="text-sm font-medium text-[#5C3D24] leading-relaxed">
               {timingStats.avgCardSec !== '-' && Number(timingStats.avgCardSec) < 3.5
-                ? 'Kamu memiliki kecenderungan mengambil keputusan secara cepat dan gesit. Ini sangat menguntungkan saat tenggat tugas mendekat, namun pastikan tetap menjaga cadangan energi dan joy agar tidak terperangkap stres di babak berikutnya.'
-                : 'Kamu mengambil waktu berpikir dan menimbang opsi secara tenang sebelum menentukan langkah. Sikap penuh deliberasi ini sangat membantu mencegah burnout dan menjaga kualitas pemahaman akademik tetap optimal.'}
+                ? (locale === 'id' ? 'Kamu memiliki kecenderungan mengambil keputusan secara cepat dan gesit. Ini sangat menguntungkan saat tenggat tugas mendekat, namun pastikan tetap menjaga cadangan energi dan joy agar tidak terperangkap stres di babak berikutnya.' :
+                   locale === 'en-slang' ? 'You pull the trigger fast and keep moving. Super clutch when deadlines are breathing down your neck, but watch your energy and vibes so you don’t burn out next round.' :
+                   locale === 'zh' ? '你倾向于果断、迅速地做出决策。这在面对紧迫截止期时极具爆发力，但请务必保留充足的精力与兴致储备，防止在后续回合被突如其来的压力反噬。' :
+                   locale === 'ja' ? 'あなたは素早く決断を下すスタイルです。締め切りが迫った場面では非常に頼もしい速攻力ですが、後半でストレス過多にならないようエネルギーとやる気の残量には注意しましょう。' :
+                   locale === 'es-MX' ? 'Tiendes a tomar decisiones de forma rápida y decidida. Esto te da gran ventaja ante las entregas urgentes, pero cuida tu energía y alegría para no ahogarte en estrés más adelante.' :
+                   'You tend to make fast, decisive plays. This gives you high momentum as deadlines approach, but remember to preserve energy and morale so you don’t crash from stress in later phases.')
+                : (locale === 'id' ? 'Kamu mengambil waktu berpikir dan menimbang opsi secara tenang sebelum menentukan langkah. Sikap penuh deliberasi ini sangat membantu mencegah burnout dan menjaga kualitas pemahaman akademik tetap optimal.' :
+                   locale === 'en-slang' ? 'You take your time and cook every move carefully. Super smart for avoiding burnout and keeping your grades high and steady.' :
+                   locale === 'zh' ? '你在做出每一步抉择前都会深思熟虑、权衡利弊。这种从容沉稳的节奏极大降低了精力枯竭的风险，能让你始终保持高质量的学业理解与稳定发挥。' :
+                   locale === 'ja' ? 'あなたは一手ごとに慎重に選択肢を吟味して進めるタイプです。この冷静な判断は燃え尽き症候群を防ぎ、高い学業理解度を安定して保つ大きな強みとなります。' :
+                   locale === 'es-MX' ? 'Te tomas el tiempo necesario para sopesar tus opciones antes de actuar. Esta actitud calmada y deliberada previene el agotamiento y mantiene tu comprensión académica al máximo.' :
+                   'You take your time to carefully weigh every option before committing. This measured, deliberate approach prevents burnout and keeps your academic understanding consistently high.')}
             </p>
           </div>
         </div>

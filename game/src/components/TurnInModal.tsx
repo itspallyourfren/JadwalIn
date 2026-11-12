@@ -6,6 +6,8 @@ import { soundManager } from './AudioPlayer';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import type { TaskId, TaskRunState } from '../data/types';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { t, localizeTask, tCourse, tScale } from '../engine/i18n';
 
 interface TurnInModalProps {
   task: TaskRunState | null;
@@ -26,8 +28,10 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   onClose,
   onConfirm,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   if (!isOpen || !task) return null;
 
+  const locTask = localizeTask(task, locale);
   const isReady = task.progress >= task.targetProgress;
   const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
 
@@ -63,10 +67,10 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                 )}
                 <div>
                   <h3 className="font-black text-xl tracking-wide text-[var(--color-coffee-roast)] uppercase">
-                    {isReady ? 'Konfirmasi Pengumpulan Tugas' : 'Peringatan: Kumpulkan Belum Selesai?'}
+                    {isReady ? t('turnInModal.readyTitle', undefined, locale) : t('turnInModal.unreadyTitle', undefined, locale)}
                   </h3>
                   <span className="text-xs font-bold text-[var(--color-coffee-umber)] mt-0.5 block">
-                    {task.course} · Skala {task.scale}
+                    {tCourse(task.course, locale)} · {tScale(task.scale, locale)}
                   </span>
                 </div>
               </div>
@@ -83,25 +87,25 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             {/* Task Card Info */}
             <div className="p-4 rounded-xl border border-[var(--color-coffee-umber)]/25 bg-[var(--color-paper-card)]">
               <div className="flex justify-between items-start mb-2.5">
-                <span className="font-black text-base text-[var(--color-coffee-roast)]">{task.name}</span>
+                <span className="font-black text-base text-[var(--color-coffee-roast)]">{locTask.title}</span>
                 <span className={`text-xs font-black uppercase px-2.5 py-1 rounded border ${
                   isReady ? 'bg-[var(--color-understanding)]/15 text-[var(--color-understanding)] border-[var(--color-understanding)]/30' : 'bg-[var(--color-stress)]/15 text-[var(--color-stress)] border-[var(--color-stress)]/30'
                 }`}>
-                  {isReady ? '100% Selesai' : `${percent}% Selesai`}
+                  {isReady ? '100%' : `${percent}%`}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs pt-2.5 border-t border-[var(--color-coffee-umber)]/15">
                 <div>
-                  <span className="text-[var(--color-coffee-umber)] block font-bold">Progres Pengerjaan</span>
+                  <span className="text-[var(--color-coffee-umber)] block font-bold">{t('common.progress', undefined, locale)}</span>
                   <span className="font-black text-[var(--color-coffee-roast)] text-base">
                     {task.progress} / {task.targetProgress} ({percent}%)
                   </span>
                 </div>
                 <div>
-                  <span className="text-[var(--color-coffee-umber)] block font-bold">Pemahaman Matkul Saat Ini</span>
+                  <span className="text-[var(--color-coffee-umber)] block font-bold">{t('common.understanding', undefined, locale)}</span>
                   <span className="font-black text-[var(--color-understanding)] text-base">
-                    {currentUnderstanding} Poin
+                    {currentUnderstanding} pt
                   </span>
                 </div>
               </div>
@@ -110,21 +114,12 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             {/* Detailed Explanation */}
             <div className="text-xs leading-relaxed text-[var(--color-coffee-umber)]">
               {isReady ? (
-                <p>
-                  Tugas ini telah memenuhi syarat dan siap diserahkan ke dosen.{' '}
-                  <strong className="text-[var(--color-coffee-roast)] font-black">Progres dan poin pemahaman tugas akan dikunci</strong>.
-                  Nilai akhir (Grade) akan dievaluasi saat masa ujian akhir semester.
-                </p>
+                <p>{t('turnInModal.readyBody', undefined, locale)}</p>
               ) : (
                 <div className="space-y-1.5 p-3 rounded-xl bg-[var(--color-stress)]/10 border border-[var(--color-stress)]/25 text-[var(--color-coffee-roast)]">
                   <p className="font-black text-xs text-[var(--color-stress)] uppercase">
-                    Peringatan: Tugas ini belum selesai! Jika dikumpulkan sekarang:
+                    {t('turnInModal.unreadyWarning', undefined, locale)}
                   </p>
-                  <ul className="list-disc list-inside text-xs space-y-0.5 text-[var(--color-coffee-umber)] pl-1">
-                    <li>Tugas akan berstatus <strong className="text-[var(--color-stress)]">Ditolak / Invalid</strong>.</li>
-                    <li>Nilai tugas ini otomatis menjadi <strong className="text-[var(--color-stress)]">E (0.0)</strong>.</li>
-                    <li>Kamu tidak dapat mengerjakan atau memperbaiki tugas ini lagi.</li>
-                  </ul>
                 </div>
               )}
             </div>
@@ -139,7 +134,7 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                   }}
                   className="px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[var(--color-coffee-umber)] hover:text-[var(--color-coffee-roast)] rounded-xl bg-[var(--color-paper-card)] border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] transition-colors cursor-pointer"
                 >
-                  Batal
+                  {t('common.cancel', undefined, locale)}
                 </button>
               )}
               <button
@@ -159,12 +154,12 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                 {isReady ? (
                   <>
                     <Sparkles size={15} />
-                    <span>Kumpulkan Tugas</span>
+                    <span>{t('turnInModal.confirmReady', undefined, locale)}</span>
                   </>
                 ) : (
                   <>
                     <AlertTriangle size={15} />
-                    <span>Tetap Kumpulkan (Ditolak)</span>
+                    <span>{t('turnInModal.confirmUnready', undefined, locale)}</span>
                   </>
                 )}
               </button>

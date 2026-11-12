@@ -10,8 +10,10 @@ Detail aturan ada di `.agents/rules/`:
 - `01-architecture.md` — struktur folder, batas file, dependency, state.
 - `02-naming-glossary.md` — nama variabel, ID, tipe, konstanta, aturan bahasa ramah awam.
 - `03-game-ui.md` — guardrail visual anime game UI & student notebook aesthetic.
+- `04-warta-update-notes.md` — aturan, template 5 halaman, dan SOP multi-bahasa Warta Kampus.
+- `05-i18n-l10n-protocol.md` — protokol arsitektur i18n 6 bahasa, SOP konten baru, dan persiapan L10n.
 
-## 17 Hukum Tidak Bisa Ditawar
+## 19 Hukum Tidak Bisa Ditawar
 
 1. **Sumber kebenaran = Google Sheets + Spesifikasi V2 Resmi (`docs/SPEC_*.md`)**. Jangan mengarang angka/mekanik. Untuk mekanik generasi baru (Karakter Expert, Kartu V2, Fallacy, MAPS-15, Achievement), patuhi spesifikasi resmi di `docs/` dan `src/data/`. Ambigu/kontradiktif → TANYA user.
 2. **Batas file kode produksi maks 1.000 baris (YAGNI).** Hindari over-splitting prematur maupun memadatkan baris demi mengakali batas. Berlaku untuk kode produksi (`.ts`/`.tsx`/`.css`). **Dikecualikan**: file test (`*.test.ts/tsx`), data (`.json`), copywriting/narasi, dokumentasi, `src/prototype/`, serta modul kompleks berizin (`expertActionsHelper.ts`, `ConditionTray.tsx`, `cardEffects.ts`, `ArchiveRunDetailModal.tsx`).
@@ -31,6 +33,7 @@ Detail aturan ada di `.agents/rules/`:
 16. **Protokol Kartu Teknik Fisik (Maks 1 Kalimat & WYSIWYG 5-Stat)**: Deskripsi pada `FigmaCardView` wajib **maksimal 1 kalimat** bebas rumus matematika (detail teknis hanya di `CardInspectorPanel`). Angka 5-stat wajib murni WYSIWYG (`calcEffectiveCardStats`) dengan *Soft Breathing Pulse* (1.8s).
 17. **Status Pensiun & Arsip Modul Pelatihan (`trainingCode.ts`, `researchSync.ts`, LK-01/LK-02, MAPS-15)**: Kegiatan pelatihan lapangan telah selesai dan proyek kini masuk ke fase **Pengembangan Game Penuh (Full Standalone Game)**. Fitur input Kode Sesi Pelatihan (`JI-01-1`), penguncian karakter kelompok, serta lembar kerja pelatihan (LK-01, LK-02, `MapsReflectionPanel`, `MapsCommitmentPage3`, `researchSync.ts`) dicabut dari alur UI aktif menjadi arsip repositori semata dan **dikecualikan dari lokalisasi multi-bahasa** maupun pengembangan fitur baru.
 18. **Umpan Balik Visual Float Badge Wajib (`FloatingNumbersFx`)**: Setiap modifikasi state gameplay (kartu Kesesatan Logika/LF menyusup ke deck, hasil interaktif pop-up pilihan kartu, pencairan efek tertunda di babak baru, dan perubahan kondisi penting) WAJIB memicu notifikasi visual berupa **Float Badge** (`FloatingNumbersFx`) di stage permainan.
+19. **Protokol Multi-Bahasa & L10n (`05-i18n-l10n-protocol.md`)**: Dilarang hardcode teks UI atau `locale === 'id' ? ... : ...` di komponen/layar. State internal tetap kanonik Bahasa Indonesia, sedangkan seluruh teks UI, kartu, log, efek istirahat, dan float badge wajib tersedia lengkap di 6 locale aktif (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`) serta terverifikasi lewat `i18nAudit.test.ts` dan `tsc -b`.
 
 ## Bahasa
 - Identifier kode: **English camelCase** (lihat glossary).

@@ -166,3 +166,14 @@ Memperbarui `--font-body` dan `--font-mono` di `src/index.css` agar karakter Kan
 7. **Slice 7 — Audit Skala Laptop (~0.667x), Tipografi CJK, & Quality Gates**:
    - Uji ketahanan tata letak terhadap ekspansi teks `es-MX` & `en-slang` serta kepadatan glif `zh` & `ja`.
    - Pastikan `npm test -- --run` lulus 100% dan `npm run build` bersih 0 error.
+
+---
+
+## 6. Implementasi Aktual & Protokol Lanjutan (L10n Readiness)
+
+Seluruh 7 slice di atas telah selesai diimplementasikan pada branch `prototype` dengan tambahan modul hasil audit lapangan:
+- **Engine & Audit Terintegrasi:** `src/engine/i18n.ts`, `src/engine/i18nActionLog.ts` (penerjemah dinamis log aksi, *floating badge*, dan `REST_EFFECT_TRANSLATIONS`), `src/engine/i18n.test.ts`, dan `src/engine/i18nAudit.test.ts`.
+- **Kamus & Data Terlokalisasi (`src/data/locales/`):** `ui_*.ts` (6 bahasa), `warta_*.ts` + `wartaTypes.ts` (6 bahasa), `data_*.json` (5 overlay), `real_world_*.json` (`en`, `es`, `ja`, `zh`), `story_dialogues.json`, `conditionLocales.ts`, `dynamicConditionLocales.ts`, `expertConditionLocales.ts`, `achievementCategories.ts`, dan `tutorialGuideData.ts`.
+- **SOP Pengembangan & L10n Masa Depan:**
+  - Aturan operasional penambahan fitur, kartu, karakter, dan bahasa ke-7+ diatur mengikat di [05-i18n-l10n-protocol.md](file:///d:/JadwalIn/.agents/rules/05-i18n-l10n-protocol.md) dan Hukum #19 di [GEMINI.md](file:///d:/JadwalIn/GEMINI.md).
+  - Aturan pembaruan dan lokalisasi Warta Kampus diatur di [04-warta-update-notes.md](file:///d:/JadwalIn/.agents/rules/04-warta-update-notes.md).

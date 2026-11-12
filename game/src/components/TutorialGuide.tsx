@@ -1,9 +1,9 @@
 // src/components/TutorialGuide.tsx - Comprehensive Interactive UI Tour & Guided Sandbox
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { driver, type Driver, type DriveStep } from 'driver.js'
 import 'driver.js/dist/driver.css'
-import { LogOut, Sparkles } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
 import {
   INTERACTIVE_TUTORIAL_STEPS,
@@ -476,37 +476,6 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
           </span>
         </motion.button>
       </div>
-
-      {/* Floating Quest Helper Banner */}
-      <AnimatePresence>
-        {tourCompleted && stepDef?.bannerTitle && !isCompletedModalOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.97 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute top-20 left-1/2 -translate-x-1/2 z-[1000000001] pointer-events-none select-none w-[680px] max-w-[90%]"
-          >
-            <div className="rounded-xl bg-[#FAF6EE] border-2 border-[#D4C3A3] shadow-xl p-3 px-4 flex items-center justify-between gap-4 text-[#3D2614]">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#EADBCE] border border-[#CBB59D] flex items-center justify-center text-[#B45309] shrink-0 mt-0.5">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black tracking-widest text-[#B45309] uppercase px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#FDE68A]">
-                      {stepDef.badge}
-                    </span>
-                    <h4 className="text-xs font-black text-[#3D2614]">{stepDef.bannerTitle}</h4>
-                  </div>
-                  <p className="text-xs text-[#5C3D24] font-medium mt-1 leading-snug">{stepDef.instruction}</p>
-                  <p className="text-[11px] text-[#8C6D52] font-bold mt-1">💡 {stepDef.tip}</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Completion Modal with Win Standards & Formulas */}
       <TutorialCompletionModal

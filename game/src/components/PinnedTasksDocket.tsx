@@ -305,6 +305,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
               {isReady && (
                 <motion.button
+                  id={task.id === 'TSK-0101' ? 'tutorial-turnin-button' : undefined}
                   whileHover={{ x: 4, scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={(e) => {
@@ -312,7 +313,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     soundManager.playCue('open');
                     onTurnInClick?.(task);
                   }}
-                  className="absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3.5 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
+                  className="pointer-events-auto absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3.5 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400 shadow-emerald-950/20"
                   title={t('docket.readySubmitTooltip', undefined, locale)}
                 >
                   <Sparkles size={14} className="shrink-0 text-white" />

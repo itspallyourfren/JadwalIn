@@ -1,19 +1,21 @@
-// src/components/bulletin/BulletinPageCards.tsx — Page 04: Card Balance & Tuning Log
+// src/components/bulletin/BulletinPageCards.tsx — Page 02: Card Tuning & New Cards Log
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { SlidersHorizontal, Search, ArrowRight, TrendingUp } from 'lucide-react';
+import { SlidersHorizontal, Search, ArrowRight, TrendingUp, Sparkles } from 'lucide-react';
 import { soundManager } from '../AudioPlayer';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { getWartaContent } from '../../data/patchNotesData';
+import type { CardNoteType } from '../../data/locales/wartaTypes';
 
 export const BulletinPageCards: React.FC = () => {
   const locale = useSettingsStore((s) => s.locale);
   const { cards } = getWartaContent(locale);
-  const [patchFilter, setPatchFilter] = useState<'ALL' | 'BUFF' | 'ADJUST' | 'REWORK'>('ALL');
+  const [patchFilter, setPatchFilter] = useState<'ALL' | CardNoteType>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
   const patchCounts = useMemo(() => ({
     ALL: cards.notes.length,
+    NEW: cards.notes.filter((n) => n.type === 'NEW').length,
     BUFF: cards.notes.filter((n) => n.type === 'BUFF').length,
     ADJUST: cards.notes.filter((n) => n.type === 'ADJUST').length,
     REWORK: cards.notes.filter((n) => n.type === 'REWORK').length,
@@ -46,7 +48,7 @@ export const BulletinPageCards: React.FC = () => {
           <span className="text-xs font-black uppercase tracking-wider text-[#7A583A] flex items-center gap-1 mr-1">
             <SlidersHorizontal size={14} /> {cards.filterPrefix}
           </span>
-          {(['ALL', 'BUFF', 'ADJUST', 'REWORK'] as const).map((filterKey) => (
+          {(['ALL', 'NEW', 'BUFF', 'ADJUST', 'REWORK'] as const).map((filterKey) => (
             <button
               key={filterKey}
               type="button"
@@ -96,7 +98,9 @@ export const BulletinPageCards: React.FC = () => {
         <div className="flex-1 overflow-y-auto pr-1.5 custom-scrollbar grid grid-cols-2 gap-3 content-start">
           {filteredPatchNotes.map((note) => {
             const badgeStyle =
-              note.type === 'BUFF'
+              note.type === 'NEW'
+                ? 'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]'
+                : note.type === 'BUFF'
                 ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
                 : note.type === 'REWORK'
                 ? 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD]'
@@ -123,12 +127,21 @@ export const BulletinPageCards: React.FC = () => {
                   </div>
 
                   <div className="bg-[#FAF6EE] border border-[#CBB59D] rounded-xl p-2.5 flex items-center gap-2 flex-wrap text-sm font-black">
-                    <span className="text-[#991B1B] line-through">{note.before}</span>
-                    <ArrowRight size={15} className="text-[#8C6D53] shrink-0" />
-                    <span className="text-[#166534] flex items-center gap-1">
-                      <TrendingUp size={15} className="shrink-0" />
-                      <span>{note.after}</span>
-                    </span>
+                    {note.before ? (
+                      <>
+                        <span className="text-[#991B1B] line-through">{note.before}</span>
+                        <ArrowRight size={15} className="text-[#8C6D53] shrink-0" />
+                        <span className="text-[#166534] flex items-center gap-1">
+                          <TrendingUp size={15} className="shrink-0" />
+                          <span>{note.after}</span>
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-[#6B21A8] flex items-center gap-1.5">
+                        <Sparkles size={15} className="shrink-0" />
+                        <span>{note.after}</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 

@@ -1,10 +1,10 @@
-// src/data/locales/wartaTypes.ts — Typed Template & Schema for Warta (Developer Update Notes)
+// src/data/locales/wartaTypes.ts — Typed 3-Page Schema for Warta (Developer Update Notes)
 
-export type BulletinTabId = 'v22' | 'v21' | 'release' | 'cards' | 'app';
+export type BulletinTabId = 'latest' | 'cards' | 'app';
 
-export type V21CardGroup = 'RECOVERY' | 'COGNITIVE' | 'EXEC_SOCIAL' | 'FALLACY';
+export type LatestChangeCategory = 'FEATURE' | 'L10N' | 'FIX' | 'UX';
 
-export type AchievementTierKey = 'bronze' | 'silver' | 'gold' | 'paripurna';
+export type CardNoteType = 'NEW' | 'BUFF' | 'ADJUST' | 'REWORK';
 
 export interface WartaTabMeta {
   id: BulletinTabId;
@@ -27,108 +27,48 @@ export interface WartaShellMeta {
   closeButton: string;
 }
 
-export interface WartaV22Highlight {
-  tierKey: AchievementTierKey;
-  tierLabel: string;
-  count: number;
+export interface WartaLatestHighlight {
+  categoryKey: LatestChangeCategory;
+  badgeLabel: string;
   badgeBg: string;
   badgeText: string;
   badgeBorder: string;
   title: string;
   desc: string;
-  examples: string[];
 }
 
-export interface WartaV22Sample {
+export interface WartaLatestChangeItem {
   title: string;
-  tierKey: AchievementTierKey;
-  tierLabel: string;
-  category: string;
+  categoryKey: LatestChangeCategory;
+  categoryLabel: string;
   desc: string;
 }
 
-export interface WartaV22Page {
+export interface WartaLatestPage {
   badge: string;
   subtitle: string;
   headline: string;
   summary: string;
   pillarHeader: string;
-  highlights: WartaV22Highlight[];
-  catalogHeader: string;
+  highlights: WartaLatestHighlight[];
+  changesHeader: string;
   filterAllLabel: string;
-  sampleItems: WartaV22Sample[];
-}
-
-export interface WartaV21MechNote {
-  tag: string;
-  desc: string;
-}
-
-export interface WartaV21CardItem {
-  name: string;
-  group: V21CardGroup;
-  categoryLabel: string;
-  time: string;
-  tierLabel: string;
-  statsSummary: string;
-  desc: string;
-}
-
-export interface WartaV21Page {
-  badge: string;
-  subtitle: string;
-  headline: string;
-  summary: string;
-  mechNotes: WartaV21MechNote[];
-  catalogHeader: string;
-  searchPlaceholder: string;
-  timePrefix: string;
-  filterLabels: Record<'ALL' | V21CardGroup, string>;
-  emptyState: string;
-  cards: WartaV21CardItem[];
-}
-
-export interface WartaExpertSpotlight {
-  name: string;
-  major: string;
-  gimmick: string;
-  desc: string;
-  badgeBg: string;
-  badgeText: string;
-}
-
-export interface WartaReleaseClipping {
-  tag: string;
-  title: string;
-  desc: string;
-  ctaLabel?: string;
-}
-
-export interface WartaReleasePage {
-  badge: string;
-  authorNote: string;
-  headline: string;
-  dropCap: string;
-  summaryRest: string;
-  rosterHeader: string;
-  rosterCountSuffix: string;
-  experts: WartaExpertSpotlight[];
-  clippings: WartaReleaseClipping[];
+  changes: WartaLatestChangeItem[];
 }
 
 export interface WartaCardPatchNote {
   name: string;
-  type: 'BUFF' | 'ADJUST' | 'REWORK';
+  type: CardNoteType;
   param: string;
-  before: string;
+  before?: string;
   after: string;
   reason: string;
 }
 
 export interface WartaCardsPage {
   filterPrefix: string;
-  filterLabels: Record<'ALL' | 'BUFF' | 'ADJUST' | 'REWORK', string>;
-  typeBadges: Record<'BUFF' | 'ADJUST' | 'REWORK', string>;
+  filterLabels: Record<'ALL' | CardNoteType, string>;
+  typeBadges: Record<CardNoteType, string>;
   searchPlaceholder: string;
   emptyTemplate: string;
   paramPrefix: string;
@@ -160,9 +100,7 @@ export interface WartaAppPage {
 export interface WartaLocaleContent {
   shell: WartaShellMeta;
   tabs: WartaTabMeta[];
-  v22: WartaV22Page;
-  v21: WartaV21Page;
-  release: WartaReleasePage;
+  latest: WartaLatestPage;
   cards: WartaCardsPage;
   app: WartaAppPage;
 }

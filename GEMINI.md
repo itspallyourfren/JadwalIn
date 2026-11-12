@@ -10,7 +10,7 @@ Detail aturan ada di `.agents/rules/`:
 - `01-architecture.md` — struktur folder, batas file, dependency, state.
 - `02-naming-glossary.md` — nama variabel, ID, tipe, konstanta, aturan bahasa ramah awam.
 - `03-game-ui.md` — guardrail visual anime game UI & student notebook aesthetic.
-- `04-warta-update-notes.md` — aturan, template 5 halaman, dan SOP multi-bahasa Warta Kampus.
+- `04-warta-update-notes.md` — aturan, template 3 halaman, dan SOP multi-bahasa Warta Kampus.
 - `05-i18n-l10n-protocol.md` — protokol arsitektur i18n 6 bahasa, SOP konten baru, dan persiapan L10n.
 
 ## 19 Hukum Tidak Bisa Ditawar

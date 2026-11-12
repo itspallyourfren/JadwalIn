@@ -3,16 +3,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, ChevronLeft, ChevronRight,
-  Newspaper, Layers, ClipboardList,
-  Sparkles, BookOpen, Trophy,
+  Newspaper, Layers, ClipboardList, Sparkles,
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { getWartaContent } from '../data/patchNotesData';
 import type { BulletinTabId } from '../data/locales/wartaTypes';
-import { BulletinPageV22 } from './bulletin/BulletinPageV22';
-import { BulletinPageV21 } from './bulletin/BulletinPageV21';
-import { BulletinPageRelease } from './bulletin/BulletinPageRelease';
+import { BulletinPageLatest } from './bulletin/BulletinPageLatest';
 import { BulletinPageCards } from './bulletin/BulletinPageCards';
 import { BulletinPageApp } from './bulletin/BulletinPageApp';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -87,12 +84,10 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
 }) => {
   const locale = useSettingsStore((s) => s.locale);
   const warta = getWartaContent(locale);
-  const [activeTab, setActiveTab] = useState<BulletinTab>('v22');
+  const [activeTab, setActiveTab] = useState<BulletinTab>('latest');
 
   const tabIcons: Record<BulletinTab, React.ReactNode> = {
-    v22: <Trophy size={16} />,
-    v21: <BookOpen size={16} />,
-    release: <Sparkles size={16} />,
+    latest: <Sparkles size={16} />,
     cards: <Layers size={16} />,
     app: <ClipboardList size={16} />,
   };
@@ -218,7 +213,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-5 gap-2 pt-2.5">
+            <div className="grid grid-cols-3 gap-2 pt-2.5">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -265,9 +260,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
           {/* NEWSPAPER PAGE SHEET BODY */}
           <div className="flex-1 min-h-0 overflow-hidden">
             <AnimatePresence mode="wait">
-              {activeTab === 'v22' && <BulletinPageV22 key="page-v22" />}
-              {activeTab === 'v21' && <BulletinPageV21 key="page-v21" />}
-              {activeTab === 'release' && <BulletinPageRelease key="page-release" onSelectTab={selectTab} />}
+              {activeTab === 'latest' && <BulletinPageLatest key="page-latest" />}
               {activeTab === 'cards' && <BulletinPageCards key="page-cards" />}
               {activeTab === 'app' && <BulletinPageApp key="page-app" />}
             </AnimatePresence>

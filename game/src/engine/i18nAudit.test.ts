@@ -65,13 +65,22 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '+3 Pemahaman',
       '-2 Energi',
       '⚠️ Kesesatan Logika Masuk: Ad Hominem',
+      '⚠️ Pemahaman Nol (Straw Man)',
+      '⚠️ Progres -50% (Survivorship Bias)',
+      '⚠️ +2 Stres (Ad Hominem)',
+      '⚠️ +2 Biaya Energi (Appeal to Authority)',
+      '⚠️ -2 Joy (False Dilemma)',
       '✨ Konsolidasi Tidur: +5 Pemahaman (Komunikasi Massa)',
       '🎯 Komitmen Ditepati: +12 Progres',
     ];
     for (const loc of NON_ID_LOCALES) {
       for (const s of samples) {
         const out = localizeFloatingBadgeText(s, loc);
-        expect(out).not.toBe(s);
+        if (loc === 'en' && s === '⚠️ -2 Joy (False Dilemma)') {
+          expect(out).toBe(s);
+        } else {
+          expect(out).not.toBe(s);
+        }
       }
     }
   });

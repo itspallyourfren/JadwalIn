@@ -12,7 +12,7 @@ import { getChapter } from '../engine/formula';
 import { createRng } from '../engine/rng';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tTier, localizeTechnique } from '../engine/i18n';
+import { t, tTier, tPhase, localizeTechnique } from '../engine/i18n';
 
 type CardDraftModalProps = {
   isOpen: boolean;
@@ -157,7 +157,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                               : 'bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                           }`}
                         >
-                          {isSelected ? '✓ ' + (locale === 'id' ? 'Terpilih' : 'Selected') : (locale === 'id' ? 'Klik Detail' : 'Inspect')}
+                          {isSelected ? t('draftModal.selectedBtn', undefined, locale) : t('draftModal.inspectBtn', undefined, locale)}
                         </span>
                       </div>
                     </motion.div>
@@ -195,7 +195,7 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         <div>
                           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-leather-cedar)] mb-0.5">
                             <span className={`px-2 py-0.5 rounded border font-black text-xs uppercase ${getCardTierBadgeStyle(selectedCard.rarity)}`}>
-                              {getCardTier(selectedCard.rarity)}
+                              {tTier(getCardTier(selectedCard.rarity), locale)}
                             </span>
                           </div>
                           <h3 className="text-xl font-black text-[var(--color-ink)] leading-tight">
@@ -204,7 +204,11 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                         </div>
                         <div className="flex items-center gap-1 text-xs font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 px-2.5 py-1 rounded-lg shrink-0">
                           <Clock size={13} className="text-[var(--color-leather-cedar)]" />
-                          <span>{selectedCard.timeRequirement === 'Bebas' ? 'Bebas' : `Babak ${selectedCard.timeRequirement}`}</span>
+                          <span>
+                            {selectedCard.timeRequirement === 'Bebas'
+                              ? t('common.anytime', undefined, locale)
+                              : `${t('common.phase', undefined, locale)} ${tPhase(selectedCard.timeRequirement, locale)}`}
+                          </span>
                         </div>
                       </div>
 

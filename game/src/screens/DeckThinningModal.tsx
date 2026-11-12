@@ -183,7 +183,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-sm text-[var(--color-ink-muted)] font-bold hidden md:inline">
-                  {locale === 'id' ? 'Sentuh kartu untuk memeriksa efeknya dan konfirmasi penghapusan.' : 'Tap a card to inspect its effects and confirm removal.'}
+                  {t('thinningModal.tapHint', undefined, locale)}
                 </span>
                 <button
                   type="button"
@@ -222,7 +222,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                         {isExclusive && (
                           <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black px-2 py-0.5 rounded-md shadow-xs">
                             <Lock size={10} className="text-amber-800" />
-                            <span>{locale === 'id' ? 'EKSKLUSIF' : 'EXCLUSIVE'}</span>
+                            <span>{t('thinningModal.exclusiveBadge', undefined, locale)}</span>
                           </div>
                         )}
 
@@ -254,11 +254,11 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                         {isExclusive ? (
                           <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full flex items-center justify-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-900">
                             <Lock size={12} className="text-amber-800" />
-                            <span>{locale === 'id' ? 'Eksklusif (Terkunci)' : 'Exclusive (Locked)'}</span>
+                            <span>{t('thinningModal.exclusiveLocked', undefined, locale)}</span>
                           </span>
                         ) : (
                           <span className="text-xs font-black uppercase tracking-wider py-2 px-2.5 rounded-lg w-full block text-center bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors">
-                            {locale === 'id' ? 'Lihat Detail & Hapus' : 'Inspect & Remove'}
+                            {t('thinningModal.inspectRemove', undefined, locale)}
                           </span>
                         )}
                       </div>
@@ -271,9 +271,9 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
             {/* Footer Modal Utama */}
             <div className="flex items-center justify-between pt-1 border-t border-[var(--color-coffee-roast)]/20 text-sm text-[var(--color-ink-muted)] shrink-0">
               <span className="font-bold">
-                {locale === 'id' ? 'Total Kartu Tersimpan: ' : 'Total Stored Cards: '}
+                {t('thinningModal.totalStoredPrefix', undefined, locale)}
                 <span className="font-black text-base text-[var(--color-ink)]">{deckCards.length}</span>
-                {locale === 'id' ? ' (Minimal 3 kartu di catatan)' : ' (Min. 3 cards in notes)'}
+                {t('thinningModal.minCardsNote', undefined, locale)}
               </span>
               <button
                 type="button"
@@ -309,14 +309,14 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                   <div className="flex items-center gap-2">
                     <Lock size={18} className="text-amber-700" />
                     <span className="text-sm font-black text-amber-900 uppercase tracking-wider">
-                      {locale === 'id' ? 'RINCIAN METODE BELAJAR · KARTU EKSKLUSIF KARAKTER' : 'TECHNIQUE DETAILS · EXCLUSIVE CHARACTER CARD'}
+                      {t('thinningModal.detailExclusiveHeader', undefined, locale)}
                     </span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
                     <Trash2 size={18} className="text-rose-700" />
                     <span className="text-sm font-black text-[var(--color-leather-cedar)] uppercase tracking-wider">
-                      {locale === 'id' ? 'TINJAU METODE BELAJAR SEBELUM DIHAPUS' : 'REVIEW STUDY METHOD BEFORE REMOVAL'}
+                      {t('thinningModal.detailReviewHeader', undefined, locale)}
                     </span>
                   </div>
                 )}
@@ -324,7 +324,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                   type="button"
                   onClick={handleCloseCardDetail}
                   className="p-2 rounded-lg bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] text-[var(--color-coffee-umber)] cursor-pointer transition-colors border border-[var(--color-coffee-roast)]/30"
-                  title={locale === 'id' ? 'Tutup Rincian Kartu' : 'Close Details'}
+                  title={t('thinningModal.closeDetails', undefined, locale)}
                 >
                   <X size={20} />
                 </button>
@@ -342,7 +342,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                   </div>
                   <div className="mt-3.5 flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink)] bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 py-1.5 px-4 rounded-xl">
                     <Clock size={15} className="text-[var(--color-leather-cedar)]" />
-                    <span>{locale === 'id' ? 'Waktu: ' : 'Time: '}{selectedCard.timeRequirement === 'Bebas' ? (locale === 'id' ? 'Bebas (Kapan Saja)' : 'Any Time') : `${t('common.phase', undefined, locale)} ${tPhase(selectedCard.timeRequirement, locale)}`}</span>
+                    <span>{t('thinningModal.timePrefix', undefined, locale)}{selectedCard.timeRequirement === 'Bebas' ? t('common.anytime', undefined, locale) : `${t('common.phase', undefined, locale)} ${tPhase(selectedCard.timeRequirement, locale)}`}</span>
                   </div>
                 </div>
 
@@ -422,17 +422,17 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                         <Lock size={18} className="text-amber-700 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-black uppercase tracking-wide block text-amber-900 mb-0.5">
-                            {locale === 'id' ? 'KARTU EKSKLUSIF KARAKTER TIDAK BISA DIHAPUS' : 'CHARACTER EXCLUSIVE CARDS CANNOT BE REMOVED'}
+                            {t('thinningModal.exclusiveCannotRemoveTitle', undefined, locale)}
                           </span>
                           <span className="leading-relaxed">
-                            {locale === 'id' ? 'Kartu ini merupakan kemampuan khusus karaktermu dan bagian permanen dari metode belajarmu. Kartu eksklusif tidak dapat dibuang dari catatan.' : 'This card is a permanent personal trait of your student and cannot be removed from study notes.'}
+                            {t('thinningModal.exclusiveCannotRemoveDesc', undefined, locale)}
                           </span>
                         </div>
                       </div>
                     ) : (
                       <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-black flex items-center gap-2">
                         <AlertTriangle size={15} className="text-rose-600 shrink-0" />
-                        <span>{locale === 'id' ? 'Metode yang dihapus tidak akan muncul lagi di sisa semester ini.' : 'Discarded methods will not reappear for the remainder of this semester.'}</span>
+                        <span>{t('thinningModal.discardWarning', undefined, locale)}</span>
                       </div>
                     )}
                   </div>
@@ -443,7 +443,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                       <>
                         <div className="w-full py-3.5 px-5 rounded-xl bg-stone-100 border-2 border-stone-300 text-stone-500 font-black text-sm md:text-base tracking-wider flex items-center justify-center gap-2 cursor-not-allowed select-none shadow-xs">
                           <Lock size={18} />
-                          <span>{locale === 'id' ? 'KARTU EKSKLUSIF TIDAK BISA DIHAPUS' : 'EXCLUSIVE CARD CANNOT BE REMOVED'}</span>
+                          <span>{t('thinningModal.exclusiveCannotRemoveBtn', undefined, locale)}</span>
                         </div>
                         <button
                           type="button"
@@ -451,7 +451,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                           className="w-full py-3 px-4 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                         >
                           <RotateCcw size={14} />
-                          <span>{locale === 'id' ? 'Kembali ke Lembar Catatan' : 'Return to Study Binder'}</span>
+                          <span>{t('thinningModal.returnBinder', undefined, locale)}</span>
                         </button>
                       </>
                     ) : (
@@ -466,7 +466,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                             className="w-full py-3.5 px-5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md flat-sheen transition-colors active:scale-[0.99]"
                           >
                             <Trash2 size={18} />
-                            <span>{locale === 'id' ? 'HAPUS METODE INI' : 'DISCARD THIS CARD'}</span>
+                            <span>{t('thinningModal.discardBtn', undefined, locale)}</span>
                             <ArrowRight size={16} />
                           </button>
                         ) : (
@@ -476,7 +476,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                             className="w-full py-3.5 px-5 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-black text-base tracking-wider flex items-center justify-center gap-2.5 cursor-pointer shadow-md ring-2 ring-rose-400 flat-sheen transition-colors active:scale-[0.99]"
                           >
                             <AlertTriangle size={18} className="text-amber-300" />
-                            <span>{locale === 'id' ? `YAKIN HAPUS ${(selectedCard.name || '').toUpperCase()}? (KLIK 1X LAGI)` : `CONFIRM DISCARDING ${(selectedCard.name || '').toUpperCase()}? (CLICK AGAIN)`}</span>
+                            <span>{t('thinningModal.confirmDiscardBtn', { name: (selectedCard.name || '').toUpperCase() }, locale)}</span>
                           </button>
                         )}
 
@@ -486,7 +486,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                           className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center gap-1.5 py-1 cursor-pointer transition-colors"
                         >
                           <RotateCcw size={13} />
-                          <span>{locale === 'id' ? 'Batalkan Pilihan Kartu' : 'Cancel Selection'}</span>
+                          <span>{t('thinningModal.cancelSelection', undefined, locale)}</span>
                         </button>
                       </>
                     )}
@@ -520,10 +520,10 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
 
               <div>
                 <h3 className="text-2xl font-black text-[var(--color-ink)] mb-2">
-                  {locale === 'id' ? 'Lewati Kesempatan Merapikan Catatan?' : 'Skip Decluttering Opportunity?'}
+                  {t('thinningModal.skipTitle', undefined, locale)}
                 </h3>
                 <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed font-medium">
-                  {locale === 'id' ? 'Kesempatan membuang 1 metode lama ini hanya datang 1x per chapter. Yakin ingin melanjutkan semester tanpa merapikan catatan belajar?' : 'The opportunity to discard an old study method only appears once per chapter. Are you sure you wish to proceed without decluttering?'}
+                  {t('thinningModal.skipDesc', undefined, locale)}
                 </p>
               </div>
 
@@ -533,14 +533,14 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
                   onClick={() => setIsSkipConfirming(false)}
                   className="w-full py-3.5 rounded-xl bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black text-base tracking-wide cursor-pointer transition-colors flat-sheen shadow-sm"
                 >
-                  {locale === 'id' ? 'Kembali Pilih Kartu' : 'Return to Cards'}
+                  {t('thinningModal.skipReturnBtn', undefined, locale)}
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmSkip}
                   className="w-full py-3 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-sm font-black text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors flat-sheen"
                 >
-                  {locale === 'id' ? 'Lewati & Lanjutkan Semester' : 'Skip & Continue Semester'}
+                  {t('thinningModal.skipConfirmBtn', undefined, locale)}
                 </button>
               </div>
             </motion.div>

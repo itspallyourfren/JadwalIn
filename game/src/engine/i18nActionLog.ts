@@ -150,6 +150,52 @@ export function localizeFloatingBadgeTextImpl(
     });
   }
 
+  if (text.includes('Pemahaman Nol (Straw Man)')) {
+    return pick(locale, {
+      en: '⚠️ Zero Understanding (Straw Man)',
+      'en-slang': '⚠️ 0 Understanding (Straw Man)',
+      zh: '⚠️ 理解度归零 (Straw Man)',
+      ja: '⚠️ 理解度ゼロ (Straw Man)',
+      'es-MX': '⚠️ Entendimiento Cero (Straw Man)',
+    });
+  }
+  if (text.includes('Progres -50% (Survivorship Bias)')) {
+    return pick(locale, {
+      en: '⚠️ Progress -50% (Survivorship Bias)',
+      'en-slang': '⚠️ -50% Progress (Survivorship Bias)',
+      zh: '⚠️ 进度 -50% (Survivorship Bias)',
+      ja: '⚠️ 進捗 -50% (Survivorship Bias)',
+      'es-MX': '⚠️ Avance -50% (Survivorship Bias)',
+    });
+  }
+  if (text.includes('+2 Stres (Ad Hominem)')) {
+    return pick(locale, {
+      en: '⚠️ +2 Stress (Ad Hominem)',
+      'en-slang': '⚠️ +2 Stress (Ad Hominem)',
+      zh: '⚠️ +2 压力 (Ad Hominem)',
+      ja: '⚠️ +2 ストレス (Ad Hominem)',
+      'es-MX': '⚠️ +2 Estrés (Ad Hominem)',
+    });
+  }
+  if (text.includes('+2 Biaya Energi (Appeal to Authority)')) {
+    return pick(locale, {
+      en: '⚠️ +2 Energy Cost (Appeal to Authority)',
+      'en-slang': '⚠️ +2 Energy Cost (Appeal to Authority)',
+      zh: '⚠️ +2 体力消耗 (Appeal to Authority)',
+      ja: '⚠️ +2 体力消費 (Appeal to Authority)',
+      'es-MX': '⚠️ +2 Costo de Pilas (Appeal to Authority)',
+    });
+  }
+  if (text.includes('-2 Joy (False Dilemma)')) {
+    return pick(locale, {
+      en: '⚠️ -2 Joy (False Dilemma)',
+      'en-slang': '⚠️ -2 Vibe (False Dilemma)',
+      zh: '⚠️ -2 愉悦 (False Dilemma)',
+      ja: '⚠️ -2 メンタル (False Dilemma)',
+      'es-MX': '⚠️ -2 Ánimo (False Dilemma)',
+    });
+  }
+
   const efMatch = text.match(/Efek\s+(.+?)\s+Telah Aktif!?/i);
   if (efMatch) {
     return ctx.t('campusEvent.effectActiveBadge', { effect: efMatch[1].trim() }, locale);

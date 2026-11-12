@@ -26,7 +26,7 @@ import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeEnding } from '../engine/i18n';
+import { t, localizeEnding, localizeCharacter } from '../engine/i18n';
 
 type EndingScreenProps = {
   onReturnToMainMenu: () => void;
@@ -376,7 +376,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
 
                       <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
                         <span className="text-[10px] font-black text-[#6F5643] uppercase tracking-wider">
-                          SKOR
+                          {locale === 'id' ? 'SKOR' : locale === 'zh' ? '总分' : locale === 'ja' ? 'スコア' : locale === 'es-MX' ? 'PUNTAJE' : 'SCORE'}
                         </span>
                         <span className="text-xl font-black text-[#B45309]">
                           {displayRun.finalScore}{' '}
@@ -397,7 +397,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     }}
                     className="px-5 py-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D28] border-2 border-[#D4C3A3] text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                   >
-                    Tonton Ulang Cerita Ending
+                    {locale === 'id' ? 'Tonton Ulang Cerita' : locale === 'zh' ? '重温结局剧情' : locale === 'ja' ? 'ストーリーを再視聴' : locale === 'es-MX' ? 'Volver a Ver la Historia' : locale === 'en-slang' ? 'Rewatch Story' : 'Rewatch Epilogue'}
                   </button>
 
                   <motion.button
@@ -464,7 +464,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     </span>
                   </div>
                   <h3 className="text-base font-black text-[#3D2614] mt-0.5 leading-snug">
-                    {charData?.name} · {charData?.major}
+                    {charData ? `${localizeCharacter(charData as any, locale).name} · ${localizeCharacter(charData as any, locale).major}` : ''}
                   </h3>
                 </div>
               </div>

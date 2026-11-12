@@ -1,5 +1,6 @@
 // src/engine/mapsReflection.ts - Pure Engine MAPS-15 Self-Regulation (9 Normalized Ratios) & Decision Latency Evaluator
 import { ARCHIVE_PINNED_LIMIT, ARCHIVE_RECENT_LIMIT } from '../data/constants'
+import type { LocaleId } from '../data/locales/types'
 import type {
   ActionLogEntry,
   ActiveRunState,
@@ -546,18 +547,23 @@ export const calcRunActionTiming = (
   return { avgCardDecisionMs, avgRestDecisionMs, runDurationMs }
 }
 
-export const formatRunDuration = (durationMs?: number): string => {
+export const formatRunDuration = (durationMs?: number, locale: LocaleId = 'id'): string => {
   if (!durationMs || durationMs <= 0) return '-'
   const totalSec = Math.max(1, Math.round(durationMs / 1000))
-  if (totalSec < 60) return `${totalSec} dtk`
+  const secUnit = locale === 'id' ? 'dtk' : locale === 'zh' ? '秒' : locale === 'ja' ? '秒' : 's'
+  const minUnit = locale === 'id' ? 'mnt' : locale === 'zh' ? '分' : locale === 'ja' ? '分' : 'm'
+  const hrUnit = locale === 'id' ? 'jam' : locale === 'zh' ? '小时' : locale === 'ja' ? '時間' : 'h'
+  const sep = locale === 'zh' || locale === 'ja' ? '' : ' '
+
+  if (totalSec < 60) return `${totalSec}${sep}${secUnit}`
   if (totalSec < 3600) {
     const mins = Math.floor(totalSec / 60)
     const secs = totalSec % 60
-    return secs > 0 ? `${mins} mnt ${secs} dtk` : `${mins} mnt`
+    return secs > 0 ? `${mins}${sep}${minUnit} ${secs}${sep}${secUnit}` : `${mins}${sep}${minUnit}`
   }
   const hrs = Math.floor(totalSec / 3600)
   const mins = Math.floor((totalSec % 3600) / 60)
-  return mins > 0 ? `${hrs} jam ${mins} mnt` : `${hrs} jam`
+  return mins > 0 ? `${hrs}${sep}${hrUnit} ${mins}${sep}${minUnit}` : `${hrs}${sep}${hrUnit}`
 }
 
 export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {

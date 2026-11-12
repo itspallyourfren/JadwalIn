@@ -24,7 +24,7 @@ import type {
   TranslationParams,
   LocaleDataOverlay,
 } from '../data/locales/types';
-import type { CardTier, Phase, Rarity, TaskScale, RealWorldTechnique } from '../data/types';
+import type { ActionLogEntry, CardTier, Phase, Rarity, TaskScale, RealWorldTechnique } from '../data/types';
 
 function getInitialLocale(): LocaleId {
   try {
@@ -623,5 +623,148 @@ export function tTextScaleOption(scale: 'Kecil' | 'Normal' | 'Besar' | 'Ekstra',
   };
   const label = locale === 'id' ? scale : (labelMap[scale]?.[locale] ?? scale);
   return `${label} (${pctMap[scale]})`;
+}
+
+export function tTempoLabel(rawLabel: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return rawLabel;
+  if (rawLabel.includes('Spontan') || rawLabel.includes('Spontaneous')) {
+    if (locale === 'zh') return '果断直觉型';
+    if (locale === 'ja') return '直感・即断タイプ';
+    if (locale === 'es-MX') return 'Decisor Espontáneo y Ágil';
+    if (locale === 'en-slang') return 'Fast & Instinctive';
+    return 'Fast & Decisive';
+  }
+  if (rawLabel.includes('Analitis') || rawLabel.includes('Analytical')) {
+    if (locale === 'zh') return '深思分析型';
+    if (locale === 'ja') return '分析・熟考タイプ';
+    if (locale === 'es-MX') return 'Planificador Analítico y Metódico';
+    if (locale === 'en-slang') return 'Calculated & Deep';
+    return 'Analytical & Deliberate';
+  }
+  if (locale === 'zh') return '稳健均衡型';
+  if (locale === 'ja') return '慎重・バランス型';
+  if (locale === 'es-MX') return 'Deliberado-Equilibrado';
+  return 'Deliberate-Balanced';
+}
+
+export function tPlayStyleCategory(category: string, locale: LocaleId = activeLocale): string {
+  const map: Record<string, Record<LocaleId, string>> = {
+    KONSISTEN: {
+      id: 'KONSISTEN',
+      en: 'CONSISTENT',
+      'en-slang': 'STEADY',
+      zh: '持之以恒',
+      ja: '継続重視',
+      'es-MX': 'CONSTANTE',
+    },
+    DEADLINER: {
+      id: 'DEADLINER',
+      en: 'DEADLINER',
+      'en-slang': 'CLUTCH',
+      zh: '冲刺型',
+      ja: '追い込み型',
+      'es-MX': 'DE ÚLTIMA HORA',
+    },
+    STRATEGIS: {
+      id: 'STRATEGIS',
+      en: 'STRATEGIC',
+      'en-slang': 'BIG BRAIN',
+      zh: '策略统筹',
+      ja: '戦略家',
+      'es-MX': 'ESTRATÉGICO',
+    },
+    REHAT: {
+      id: 'REHAT',
+      en: 'RECOVERY',
+      'en-slang': 'CHILL',
+      zh: '注重休整',
+      ja: '休息重視',
+      'es-MX': 'EQUILIBRIO VITAL',
+    },
+    SEIMBANG: {
+      id: 'SEIMBANG',
+      en: 'BALANCED',
+      'en-slang': 'WELL-ROUNDED',
+      zh: '全面均衡',
+      ja: 'バランス型',
+      'es-MX': 'BALANCEADO',
+    },
+  };
+  return map[category]?.[locale] ?? category;
+}
+
+export function formatActionLogTitle(item: ActionLogEntry, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return item.title;
+  if (item.type === 'LECTURE') {
+    const rawCourse = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
+    const isBolos = item.title.toLowerCase().includes('bolos');
+    const translatedCourse = tCourse(rawCourse, locale);
+    if (isBolos) {
+      if (locale === 'zh') return `缺勤讲义: ${translatedCourse}`;
+      if (locale === 'ja') return `講義欠席: ${translatedCourse}`;
+      if (locale === 'es-MX') return `Falta a Clase: ${translatedCourse}`;
+      if (locale === 'en-slang') return `Skipped Class: ${translatedCourse}`;
+      return `Missed Lecture: ${translatedCourse}`;
+    }
+    if (locale === 'zh') return `出席讲义: ${translatedCourse}`;
+    if (locale === 'ja') return `講義出席: ${translatedCourse}`;
+    if (locale === 'es-MX') return `Asistencia a Clase: ${translatedCourse}`;
+    if (locale === 'en-slang') return `Class Attendance: ${translatedCourse}`;
+    return `Attended Lecture: ${translatedCourse}`;
+  }
+  return item.title;
+}
+
+export function formatActionLogDescription(item: ActionLogEntry, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return item.description;
+  if (item.type === 'LECTURE') {
+    const courseRaw = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
+    const course = tCourse(courseRaw, locale);
+    const points = item.deltaUnderstanding?.[0]?.delta ?? 20;
+    const energy = item.deltaStats?.energy ?? -3;
+    const stress = item.deltaStats?.stress ?? 1;
+    const isBolos = item.title.toLowerCase().includes('bolos');
+
+    if (isBolos) {
+      if (locale === 'zh') return `缺席讲义 ${course}（已记录缺勤）`;
+      if (locale === 'ja') return `${course} の講義を欠席（欠席回数にカウント）`;
+      if (locale === 'es-MX') return `Faltaste a la clase de ${course} (Falta registrada)`;
+      if (locale === 'en-slang') return `Skipped ${course} lecture (Absence racked up)`;
+      return `Skipped ${course} lecture (Absence recorded)`;
+    }
+
+    if (locale === 'zh') return `出席讲义 ${course} (+${points} 理解度, ${energy} 体力, +${stress} 压力)`;
+    if (locale === 'ja') return `${course} の講義に出席 (+${points} 理解度, ${energy} 体力, +${stress} ストレス)`;
+    if (locale === 'es-MX') return `Asististe a la clase de ${course} (+${points} Comprensión, ${energy} Energía, +${stress} Estrés)`;
+    if (locale === 'en-slang') return `Attended lecture in ${course} (+${points} Brain Juice, ${energy} Stamina, +${stress} Panic)`;
+    return `Attended lecture in ${course} (+${points} Comprehension, ${energy} Stamina, +${stress} Stress)`;
+  }
+  return item.description;
+}
+
+export function formatActionLogEffect(eff: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return eff;
+  if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {
+    if (locale === 'zh') return '出勤已验证 (课程出勤记录安全)';
+    if (locale === 'ja') return '出席確認完了 (講義出席記録良好)';
+    if (locale === 'es-MX') return 'Asistencia verificada (Expediente de asistencia seguro)';
+    if (locale === 'en-slang') return 'Attendance verified (Class standing safe)';
+    return 'Attendance verified (No absence recorded)';
+  }
+  if (eff.includes('Peringatan Absensi') || eff.includes('Bolos ke-')) {
+    if (locale === 'zh') return '缺勤警告：缺席次数累积中';
+    if (locale === 'ja') return '出席警告：欠席回数が加算されました';
+    if (locale === 'es-MX') return 'Alerta de Asistencia: Falta acumulada';
+    if (locale === 'en-slang') return 'Absence Warning: Skip count increased';
+    return 'Attendance Warning: Absence recorded';
+  }
+  if (eff.includes('Bonus Celyn')) {
+    if (locale === 'zh') return 'Celyn 天赋加成：理解度额外 +5';
+    if (locale === 'ja') return 'Celyn 特典：理解度 +5 追加';
+    if (locale === 'es-MX') return 'Ventaja de Celyn: +5 Comprensión extra';
+    if (locale === 'en-slang') return "Celyn's Perk: +5 Extra Brain Juice";
+    return "Celyn's Perk: +5 Extra Comprehension";
+  }
+  return eff;
 }
 

@@ -181,18 +181,18 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             }`}
         >
           {isCompleted
-            ? '✓ DITERIMA'
+            ? (locale === 'id' ? '✓ DITERIMA' : locale === 'zh' ? '✓ 已提交' : locale === 'ja' ? '✓ 提出済' : locale === 'es-MX' ? '✓ ENTREGADA' : '✓ SUBMITTED')
             : isDropped
-              ? '✕ DITOLAK (INVALID)'
+              ? (locale === 'id' ? '✕ DITOLAK (INVALID)' : locale === 'zh' ? '✕ 已驳回 (无效)' : locale === 'ja' ? '✕ 却下 (無効)' : locale === 'es-MX' ? '✕ RECHAZADA' : '✕ REJECTED')
               : isProgMet
-                ? 'SIAP KUMPUL'
-                : task.status}
+                ? (locale === 'id' ? 'SIAP KUMPUL' : locale === 'zh' ? '可提交' : locale === 'ja' ? '提出可能' : locale === 'es-MX' ? 'LISTA' : 'READY')
+                : (locale === 'id' ? 'AKTIF' : locale === 'zh' ? '进行中' : locale === 'ja' ? '進行中' : locale === 'es-MX' ? 'ACTIVA' : 'ACTIVE')}
         </span>
       </div>
 
       <div className="flex items-center justify-between text-sm font-bold mb-2">
         <div className="flex items-center gap-2">
-          <span className="text-[#5C3D24] font-black">{task.course}</span>
+          <span className="text-[#5C3D24] font-black">{tCourse(task.course, locale)}</span>
           <TaskScaleBadge scale={task.scale} />
           {characterId === 'CHR-10' && (
             isAiCompatible ? (

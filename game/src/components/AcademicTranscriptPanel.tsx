@@ -173,7 +173,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     <span>•</span>
                     <span>
                       {c.isPassive && c.taskCount === 0
-                        ? (locale === 'id' ? 'Studi Mandiri (Interpolasi SKS)' : 'Self Study (SKS Interpolation)')
+                        ? (locale === 'id' ? 'Studi Mandiri (Interpolasi SKS)' :
+                           locale === 'zh' ? '自主研习 (学分插值)' :
+                           locale === 'ja' ? '自主学習 (単位補間)' :
+                           locale === 'es-MX' ? 'Estudio Independiente (Interpolación)' :
+                           'Self Study (SKS Interpolation)')
                         : `${t('common.understanding', undefined, locale)}: ${c.understanding}/120`}
                     </span>
                   </div>
@@ -197,6 +201,12 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         <div className="pt-2.5 text-xs text-[#8C6D53] font-semibold italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
           {locale === 'id'
             ? '*Penilaian mengacu pada rata-rata hasil tugas per mata kuliah dan interpolasi rentang performa akademik untuk mata kuliah studi mandiri.'
+            : locale === 'zh'
+            ? '*评分依据各科作业平均完成度，以及针对自主研习课程的学业表现基线插值计算。'
+            : locale === 'ja'
+            ? '*成績は各科目の課題平均結果および自主学習科目の基礎学業パフォーマンス補間に基づいて算出されます。'
+            : locale === 'es-MX'
+            ? '*La calificación se calcula con base en el promedio de tareas por materia e interpolación de desempeño para materias de estudio independiente.'
             : '*Grading is calculated from coursework average per subject and baseline academic performance interpolation for self-study subjects.'}
         </div>
       </div>

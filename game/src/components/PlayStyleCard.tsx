@@ -3,7 +3,7 @@ import React from 'react';
 import { Compass, Sparkles, Activity, Clock, Target, ShieldCheck } from 'lucide-react';
 import type { PlayStyleProfile } from '../engine/playStyle';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t } from '../engine/i18n';
+import { t, tPlayStyleCategory } from '../engine/i18n';
 
 interface PlayStyleCardProps {
   profile: PlayStyleProfile;
@@ -37,7 +37,7 @@ export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
               <span>{t('playStyle.reportTitle', undefined, locale)}</span>
             </span>
             <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-black uppercase tracking-wider ${profile.badgeColor}`}>
-              {profile.dominantCategory}
+              {tPlayStyleCategory(profile.dominantCategory, locale)}
             </span>
           </div>
           <h3 className="text-2xl font-black text-[#3D2614] leading-tight">

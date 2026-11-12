@@ -22,7 +22,7 @@ import { calcRunActionTiming } from '../engine/mapsReflection';
 import { evaluatePlayStyle } from '../engine/playStyle';
 import { PlayStyleCard } from './PlayStyleCard';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTechnique } from '../engine/i18n';
+import { t, localizeTechnique, tTempoLabel } from '../engine/i18n';
 
 interface EndingDecisionTimingPanelProps {
   currentRun: ActiveRunState;
@@ -75,7 +75,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
       .slice(0, 3);
   }, [history, locale]);
 
-  const tempoLabel = summary.maps15?.latency?.tempoLabel ?? (locale === 'id' ? 'Deliberatif-Seimbang' : 'Deliberate-Balanced');
+  const tempoLabel = tTempoLabel(summary.maps15?.latency?.tempoLabel ?? 'Deliberatif-Seimbang', locale);
   const playStyleProfile = useMemo(() => evaluatePlayStyle(summary, locale), [summary, locale]);
 
   return (
@@ -181,7 +181,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
           <div className="grid grid-cols-3 gap-3.5">
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Total Waktu Run' : 'Total Run Time'}
+                {locale === 'id' ? 'Total Waktu Run' : locale === 'zh' ? '总通关时间' : locale === 'ja' ? '総プレイ時間' : locale === 'es-MX' ? 'Tiempo Total' : locale === 'en-slang' ? 'Total Grind Time' : 'Total Run Time'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#075985]">
                 {timingStats.durationText}
@@ -190,7 +190,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Pilih Kartu' : 'Card Choice'}
+                {locale === 'id' ? 'Pilih Kartu' : locale === 'zh' ? '选牌平均用时' : locale === 'ja' ? 'カード選択' : locale === 'es-MX' ? 'Elección de Carta' : locale === 'en-slang' ? 'Card Pick Speed' : 'Card Choice'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#3D2614]">
                 {timingStats.avgCardSec}s
@@ -199,7 +199,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Pilih Rehat' : 'Rest Choice'}
+                {locale === 'id' ? 'Pilih Rehat' : locale === 'zh' ? '休息平均用时' : locale === 'ja' ? '休息選択' : locale === 'es-MX' ? 'Elección de Descanso' : locale === 'en-slang' ? 'Rest Pick Speed' : 'Rest Choice'}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#B45309]">
                 {timingStats.avgRestSec}s
@@ -215,10 +215,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
               </div>
               <div>
                 <span className="block text-xs font-black uppercase text-[#7A583A]">
-                  Aksi Spontan (&lt; 2 Detik)
+                  {locale === 'id' ? 'Aksi Spontan (< 2 Detik)' : locale === 'zh' ? '闪电决策 (< 2秒)' : locale === 'ja' ? '即断アクション (< 2秒)' : locale === 'es-MX' ? 'Acción Espontánea (< 2s)' : locale === 'en-slang' ? 'Snap Plays (< 2s)' : 'Quick Decisions (< 2s)'}
                 </span>
                 <strong className="text-xl font-black text-[#2D6A4F]">
-                  {summary.maps15?.latency?.impulsiveCount ?? 0} kali
+                  {summary.maps15?.latency?.impulsiveCount ?? 0} {locale === 'id' ? 'kali' : locale === 'zh' ? '次' : locale === 'ja' ? '回' : locale === 'es-MX' ? 'veces' : 'times'}
                 </strong>
               </div>
             </div>
@@ -229,10 +229,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
               </div>
               <div>
                 <span className="block text-xs font-black uppercase text-[#7A583A]">
-                  Berpikir Lama (&gt; 8 Detik)
+                  {locale === 'id' ? 'Berpikir Lama (> 8 Detik)' : locale === 'zh' ? '深思熟虑 (> 8秒)' : locale === 'ja' ? '長考アクション (> 8秒)' : locale === 'es-MX' ? 'Pausa Reflexiva (> 8s)' : locale === 'en-slang' ? 'Deep Thinks (> 8s)' : 'Long Deliberations (> 8s)'}
                 </span>
                 <strong className="text-xl font-black text-[#B91C1C]">
-                  {summary.maps15?.latency?.hesitationCount ?? 0} kali
+                  {summary.maps15?.latency?.hesitationCount ?? 0} {locale === 'id' ? 'kali' : locale === 'zh' ? '次' : locale === 'ja' ? '回' : locale === 'es-MX' ? 'veces' : 'times'}
                 </strong>
               </div>
             </div>

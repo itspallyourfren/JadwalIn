@@ -121,9 +121,9 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
       overallSec: overallSec.toFixed(1),
       fastestSec: (fastestMs / 1000).toFixed(1),
       slowestSec: (slowestMs / 1000).toFixed(1),
-      durationText: formatRunDuration(durationMs),
+      durationText: formatRunDuration(durationMs, locale),
     };
-  }, [run, history]);
+  }, [run, history, locale]);
 
   const top3Cards = useMemo(() => {
     if (!run) return [];
@@ -249,7 +249,7 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                   </span>
                 )}
                 <span className="px-3 py-1 rounded-lg bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] text-xs font-black uppercase tracking-wider">
-                  {charInfo ? `${localizeCharacter(charInfo as any, locale).name} · ${charInfo.major}` : 'Mahasiswa'}
+                  {charInfo ? `${localizeCharacter(charInfo as any, locale).name} · ${localizeCharacter(charInfo as any, locale).major}` : 'Mahasiswa'}
                 </span>
                 <span className="text-sm font-bold text-[#7A583A]">
                   {run.date} {run.finalCycle ? `· ${t('common.cycle', { cycle: run.finalCycle }, locale)} (${tPhase((run.finalPhase ?? 'Malam') as any, locale)})` : ''}

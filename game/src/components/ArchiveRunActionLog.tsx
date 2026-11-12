@@ -2,8 +2,14 @@
 import React, { useState, useMemo } from 'react';
 import { Timer, Sparkles } from 'lucide-react';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { tCourse } from '../engine/i18n';
-import type { ActionLogEntry, ProgressChange, UnderstandingChange } from '../data/types';
+import {
+  tCourse,
+  tPhase,
+  formatActionLogTitle,
+  formatActionLogDescription,
+  formatActionLogEffect,
+} from '../engine/i18n';
+import type { ActionLogEntry, Phase, ProgressChange, UnderstandingChange } from '../data/types';
 
 export type LogFilterType = 'ALL' | 'CARD' | 'REST' | 'LECTURE' | 'EVENT' | 'TASK' | 'TURN_IN' | 'NIGHT';
 
@@ -152,7 +158,7 @@ export const ArchiveRunActionLog: React.FC<ArchiveRunActionLogProps> = ({ histor
                 <div className="space-y-2 flex-1 min-w-0">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="px-2.5 py-1 rounded-lg bg-[#3D2614] text-[#FAF6EE] text-xs font-black">
-                      {locale === 'zh' ? `第 ${entry.cycle} 天 · ${entry.phase}` : locale === 'ja' ? `第 ${entry.cycle} 日 · ${entry.phase}` : locale === 'es-MX' ? `Día ${entry.cycle} · ${entry.phase}` : (locale === 'en' || locale === 'en-slang') ? `Day ${entry.cycle} · ${entry.phase}` : `Hari ${entry.cycle} · ${entry.phase}`}
+                      {locale === 'zh' ? `第 ${entry.cycle} 天 · ${tPhase(entry.phase as Phase, locale)}` : locale === 'ja' ? `第 ${entry.cycle} 日 · ${tPhase(entry.phase as Phase, locale)}` : locale === 'es-MX' ? `Día ${entry.cycle} · ${tPhase(entry.phase as Phase, locale)}` : (locale === 'en' || locale === 'en-slang') ? `Day ${entry.cycle} · ${tPhase(entry.phase as Phase, locale)}` : `Hari ${entry.cycle} · ${entry.phase}`}
                     </span>
                     <span
                       className={`px-2.5 py-1 rounded-lg border text-xs font-black ${badge.bg} ${badge.text} ${badge.border}`}
@@ -165,11 +171,11 @@ export const ArchiveRunActionLog: React.FC<ArchiveRunActionLogProps> = ({ histor
                         <span>{locale === 'zh' ? `用时 ${(entry.decisionTimeMs / 1000).toFixed(1)} 秒` : locale === 'ja' ? `選択 ${(entry.decisionTimeMs / 1000).toFixed(1)}秒` : locale === 'es-MX' ? `Decisión ${(entry.decisionTimeMs / 1000).toFixed(1)}s` : (locale === 'en' || locale === 'en-slang') ? `Decided ${(entry.decisionTimeMs / 1000).toFixed(1)}s` : `Pilih ${(entry.decisionTimeMs / 1000).toFixed(1)} dtk`}</span>
                       </span>
                     )}
-                    <strong className="text-base sm:text-lg font-black text-[#3D2614]">{entry.title}</strong>
+                    <strong className="text-base sm:text-lg font-black text-[#3D2614]">{formatActionLogTitle(entry, locale)}</strong>
                   </div>
 
                   <p className="text-base font-medium text-[#5C3D24] leading-relaxed">
-                    {entry.description}
+                    {formatActionLogDescription(entry, locale)}
                   </p>
 
                   {entry.specialEffects && entry.specialEffects.length > 0 && (
@@ -180,7 +186,7 @@ export const ArchiveRunActionLog: React.FC<ArchiveRunActionLogProps> = ({ histor
                           className="px-3 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] text-sm font-bold text-[#7A583A]"
                         >
                           <Sparkles size={13} className="inline mr-1 text-[#F59E0B]" />
-                          {fx}
+                          {formatActionLogEffect(fx, locale)}
                         </span>
                       ))}
                     </div>

@@ -318,7 +318,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-1 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3] flex items-center gap-1">
                             <Clock size={13} className="text-[#075985]" />
                             <span>
-                              {locale === 'zh' ? '通关用时' : locale === 'ja' ? 'プレイ時間' : locale === 'es-MX' ? 'Duración de Partida' : locale === 'id' ? 'Durasi Run' : 'Duration'}: <strong className="text-[#3D2614]">{formatRunDuration(runDurationMs)}</strong>
+                              {locale === 'zh' ? '通关用时' : locale === 'ja' ? 'プレイ時間' : locale === 'es-MX' ? 'Duración de Partida' : locale === 'id' ? 'Durasi Run' : 'Duration'}: <strong className="text-[#3D2614]">{formatRunDuration(runDurationMs, locale)}</strong>
                             </span>
                           </span>
                         )}

@@ -283,33 +283,58 @@ export const evaluatePlayStyle = (
     ? (locale === 'id' ? 'Penguasaan Materi (Pemahaman)' : locale === 'zh' ? '融会贯通 (知识点)' : locale === 'ja' ? '理解重視' : locale === 'es-MX' ? 'Comprensión Profunda' : 'Subject Mastery (Theory)')
     : (locale === 'id' ? 'Tuntas Tugas (Progres)' : locale === 'zh' ? '任务清空 (进度)' : locale === 'ja' ? '課題消化重視' : locale === 'es-MX' ? 'Avance de Tareas' : 'Task Completion (Output)');
 
+  const restDesc =
+    locale === 'id' ? 'rehat dari total aksi.' :
+    locale === 'zh' ? '总行动中的休息占比。' :
+    locale === 'ja' ? '全行動における休息の割合。' :
+    locale === 'es-MX' ? 'de proporción de descanso.' :
+    'rest ratio.';
+  const nightDesc =
+    locale === 'id' ? 'aksi kartu di babak malam.' :
+    locale === 'zh' ? '夜间阶段卡牌行动占比。' :
+    locale === 'ja' ? '夜間フェーズのカード行動率。' :
+    locale === 'es-MX' ? 'de acciones en fase nocturna.' :
+    'night phase actions.';
+  const decisionDesc =
+    locale === 'id' ? 'rata-rata waktu pikir.' :
+    locale === 'zh' ? '平均决策思考时间。' :
+    locale === 'ja' ? '平均選択時間。' :
+    locale === 'es-MX' ? 'tiempo promedio de decisión.' :
+    'avg decision time.';
+  const focusDesc =
+    locale === 'id' ? 'Keseimbangan pemahaman materi vs progres tugas.' :
+    locale === 'zh' ? '课程理解度与任务进度的平衡比。' :
+    locale === 'ja' ? '講義理解度と課題進捗のバランス。' :
+    locale === 'es-MX' ? 'Equilibrio entre comprensión y avance de tareas.' :
+    'Balance of comprehension vs assignment output.';
+
   const dimensions: PlayStyleDimension[] = [
     {
       key: 'tempo',
       label: tempoLabel,
       value: tempoValue,
-      description: `${Math.round(restRatio * 100)}% ${locale === 'id' ? 'rehat dari total aksi.' : 'rest ratio.'}`,
+      description: `${Math.round(restRatio * 100)}% ${restDesc}`,
       score: Math.min(100, Math.round(restRatio * 200)),
     },
     {
       key: 'timing',
       label: timingLabel,
       value: timingValue,
-      description: `${Math.round(nightRatio * 100)}% ${locale === 'id' ? 'aksi kartu di babak malam.' : 'night phase actions.'}`,
+      description: `${Math.round(nightRatio * 100)}% ${nightDesc}`,
       score: Math.min(100, Math.round(nightRatio * 100)),
     },
     {
       key: 'decision',
       label: decisionLabel,
       value: decisionValue,
-      description: avgDecision > 0 ? `${(avgDecision / 1000).toFixed(1)}s ${locale === 'id' ? 'rata-rata waktu pikir.' : 'avg decision time.'}` : '-',
+      description: avgDecision > 0 ? `${(avgDecision / 1000).toFixed(1)}s ${decisionDesc}` : '-',
       score: Math.min(100, Math.max(10, Math.round((avgDecision / 6000) * 100))),
     },
     {
       key: 'focus',
       label: focusLabel,
       value: focusValue,
-      description: locale === 'id' ? 'Keseimbangan pemahaman materi vs progres tugas.' : 'Balance of comprehension vs assignment output.',
+      description: focusDesc,
       score: totalUndChange + totalProgChange > 0 ? Math.round((totalUndChange / (totalUndChange + totalProgChange)) * 100) : 50,
     },
   ];

@@ -39,6 +39,7 @@ export const UI_ES_MX = {
     academicBurden: 'Carga Semestral: {{sks}} Créditos',
     phase: 'Fase',
     anytime: 'Cualquier hora',
+    free: 'Gratis',
   },
   phases: {
     Pagi: 'Mañanita (Clase de 7)',

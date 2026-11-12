@@ -39,6 +39,7 @@ export const UI_JA = {
     academicBurden: '履修負担：{{sks}} 単位',
     phase: 'フェーズ',
     anytime: 'いつでも',
+    free: '消費なし',
   },
   phases: {
     Pagi: '朝の一限',

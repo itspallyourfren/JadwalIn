@@ -39,6 +39,7 @@ export const UI_ID = {
     academicBurden: 'Beban Akademik: {{sks}} SKS Total',
     phase: 'Babak',
     anytime: 'Bebas',
+    free: 'Gratis',
   },
   phases: {
     Pagi: 'Pagi',

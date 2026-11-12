@@ -39,6 +39,7 @@ export const UI_EN = {
     academicBurden: 'Academic Load: {{sks}} Credits Total',
     phase: 'Phase',
     anytime: 'Anytime',
+    free: 'Free',
   },
   phases: {
     Pagi: 'Morning',

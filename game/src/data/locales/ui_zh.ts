@@ -39,6 +39,7 @@ export const UI_ZH = {
     academicBurden: '本学期总学分负荷：{{sks}} SKS',
     phase: '阶段',
     anytime: '任意时间',
+    free: '无消耗',
   },
   phases: {
     Pagi: '清晨早八',

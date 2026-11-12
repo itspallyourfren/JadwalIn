@@ -39,6 +39,7 @@ export const UI_EN_SLANG = {
     academicBurden: 'Semester Bag: {{sks}} Total Credits',
     phase: 'Phase',
     anytime: 'Anytime',
+    free: 'Free',
   },
   phases: {
     Pagi: 'Morning Grind',

@@ -8,13 +8,8 @@ import {
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
-import {
-  type CardPatchNote,
-  type ExpertSpotlight,
-  type V21CardGroup,
-  type V21NewCardNote,
-  type AchievementBulletinHighlight,
-} from '../data/patchNotesData';
+import { getWartaContent } from '../data/patchNotesData';
+import type { BulletinTabId } from '../data/locales/wartaTypes';
 import { BulletinPageV22 } from './bulletin/BulletinPageV22';
 import { BulletinPageV21 } from './bulletin/BulletinPageV21';
 import { BulletinPageRelease } from './bulletin/BulletinPageRelease';
@@ -23,8 +18,7 @@ import { BulletinPageApp } from './bulletin/BulletinPageApp';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t } from '../engine/i18n';
 
-export type BulletinTab = 'v22' | 'v21' | 'release' | 'cards' | 'app';
-export type { CardPatchNote, ExpertSpotlight, V21NewCardNote, AchievementBulletinHighlight, V21CardGroup };
+export type BulletinTab = BulletinTabId;
 
 // =========================================================================
 // 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar — Bergaya Kliping Koran Mini Ber-Pin)
@@ -92,45 +86,22 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   onClose,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
+  const warta = getWartaContent(locale);
   const [activeTab, setActiveTab] = useState<BulletinTab>('v22');
 
-  const tabs: { id: BulletinTab; page: string; label: string; sub: string; icon: React.ReactNode }[] = [
-    {
-      id: 'v22',
-      page: locale === 'id' ? 'HAL. 01' : 'P. 01',
-      label: locale === 'id' ? 'Edisi 2.2 Baru' : locale === 'ja' ? '新版 2.2' : locale === 'zh' ? '新版 2.2' : locale === 'es-MX' ? 'Nueva Edición 2.2' : 'New Edition 2.2',
-      sub: locale === 'id' ? '158 Piagam Capaian' : locale === 'ja' ? '158の実績表彰' : locale === 'zh' ? '158项成就表彰' : locale === 'es-MX' ? '158 Logros' : '158 Achievements',
-      icon: <Trophy size={16} />,
-    },
-    {
-      id: 'v21',
-      page: locale === 'id' ? 'HAL. 02' : 'P. 02',
-      label: locale === 'id' ? 'Pustaka V2.1' : locale === 'ja' ? 'ライブラリ V2.1' : locale === 'zh' ? '牌库 V2.1' : locale === 'es-MX' ? 'Biblioteca V2.1' : 'Library V2.1',
-      sub: locale === 'id' ? '20 Kartu & Fallacy' : locale === 'ja' ? '20枚の新カード＆誤謬' : locale === 'zh' ? '20张新卡与谬误' : locale === 'es-MX' ? '20 Cartas y Falacias' : '20 Cards & Fallacies',
-      icon: <BookOpen size={16} />,
-    },
-    {
-      id: 'release',
-      page: locale === 'id' ? 'HAL. 03' : 'P. 03',
-      label: locale === 'id' ? 'Headline 2.0' : locale === 'ja' ? 'ヘッドライン 2.0' : locale === 'zh' ? '头条 2.0' : locale === 'es-MX' ? 'Titulares 2.0' : 'Headline 2.0',
-      sub: locale === 'id' ? '6 Mahasiswa Mahir' : locale === 'ja' ? '6名のエキスパート学生' : locale === 'zh' ? '6位进阶专家生' : locale === 'es-MX' ? '6 Estudiantes Expertos' : '6 Expert Students',
-      icon: <Sparkles size={16} />,
-    },
-    {
-      id: 'cards',
-      page: locale === 'id' ? 'HAL. 04' : 'P. 04',
-      label: locale === 'id' ? 'Suplemen Kartu' : locale === 'ja' ? 'カード調整' : locale === 'zh' ? '卡牌平衡' : locale === 'es-MX' ? 'Balance de Cartas' : 'Card Balance',
-      sub: locale === 'id' ? '32 Catatan Balancing' : locale === 'ja' ? '32件のバランス調整' : locale === 'zh' ? '32条平衡性说明' : locale === 'es-MX' ? '32 Notas de Balance' : '32 Balance Notes',
-      icon: <Layers size={16} />,
-    },
-    {
-      id: 'app',
-      page: locale === 'id' ? 'HAL. 05' : 'P. 05',
-      label: locale === 'id' ? 'Kupon Aplikasi' : locale === 'ja' ? 'アプリアクセス' : locale === 'zh' ? '应用兑换' : locale === 'es-MX' ? 'Cupones de App' : 'App Coupons',
-      sub: 'app.jadwalin.xyz',
-      icon: <ClipboardList size={16} />,
-    },
-  ];
+  const tabIcons: Record<BulletinTab, React.ReactNode> = {
+    v22: <Trophy size={16} />,
+    v21: <BookOpen size={16} />,
+    release: <Sparkles size={16} />,
+    cards: <Layers size={16} />,
+    app: <ClipboardList size={16} />,
+  };
+
+  const tabs = warta.tabs.map((tab) => ({
+    ...tab,
+    page: tab.pageLabel,
+    icon: tabIcons[tab.id],
+  }));
 
   const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
 
@@ -181,11 +152,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               className="absolute -top-2.5 left-6 px-3 py-0.5 bg-[#EADBCE] border border-[#8C6D53] text-xs font-black uppercase tracking-widest text-[#5C3D28] -rotate-2 pointer-events-none"
               style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}
             >
-              {locale === 'id' ? 'MADING RESMI BEM & REKTORAT' :
-               locale === 'ja' ? '学長・学生会公認掲示板' :
-               locale === 'zh' ? '校务处与学生会官方公告栏' :
-               locale === 'es-MX' ? 'TABLÓN OFICIAL DE RECTORÍA Y ALUMNOS' :
-               'OFFICIAL RECTORATE & STUDENT COUNCIL BULLETIN'}
+              {warta.shell.mastheadBadge}
             </div>
 
             <div className="flex items-center justify-between gap-3 border-b-4 border-double border-[#3D2614] pb-2.5">
@@ -196,22 +163,11 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-black uppercase tracking-widest text-[#B45309]">
-                      {locale === 'id' ? '★ SUARA MAHASISWA · HARIAN JADWAL-IN! ★' :
-                       locale === 'ja' ? '★ 学生の声 · 日刊 JADWAL-IN! ★' :
-                       locale === 'zh' ? '★ 学子之声 · JADWAL-IN! 日报 ★' :
-                       locale === 'es-MX' ? '★ VOZ ESTUDIANTIL · DIARIO JADWAL-IN! ★' :
-                       '★ STUDENT VOICE · DAILY JADWAL-IN! ★'}
-                    </span>
-                    <span className="text-xs font-bold text-[#7A583A]">
-                      {locale === 'id' ? '| VOL. II · NO. 22 · EDISI PIAGAM PRESTASI MAHASISWA V2.2' :
-                       locale === 'ja' ? '| 第II巻 · 第22号 · 学生表彰状エディション V2.2' :
-                       locale === 'zh' ? '| 第II卷 · 第22期 · 学生荣誉表彰特刊 V2.2' :
-                       locale === 'es-MX' ? '| VOL. II · NO. 22 · EDICIÓN DE LOGROS ESTUDIANTILES V2.2' :
-                       '| VOL. II · NO. 22 · STUDENT ACHIEVEMENTS EDITION V2.2'}
+                      {warta.shell.mastheadLine}
                     </span>
                   </div>
                   <h2 className="text-2xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
-                    {locale === 'id' ? 'WARTA & PEMBARUAN KAMPUS' : locale === 'zh' ? '校园新闻与更新' : locale === 'ja' ? '学内報＆アップデート' : locale === 'es-MX' ? 'BOLETÍN Y ACTUALIZACIONES' : 'CAMPUS NEWS & UPDATES'}
+                    {warta.shell.title}
                   </h2>
                 </div>
               </div>
@@ -219,10 +175,10 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               <div className="flex items-center gap-3">
                 <div className="flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C] shrink-0">
                   <span className="text-xs font-black uppercase tracking-widest leading-none">
-                    {locale === 'id' ? 'TERBIT RESMI' : locale === 'zh' ? '正式发布' : locale === 'ja' ? '公式発行' : locale === 'es-MX' ? 'PUBLICACIÓN OFICIAL' : 'OFFICIAL RELEASE'}
+                    {warta.shell.mastheadBadge}
                   </span>
                   <span className="text-xs font-extrabold leading-tight">
-                    {locale === 'id' ? 'VERSI 2.2 AKTIF' : locale === 'zh' ? '版本 2.2 已激活' : locale === 'ja' ? 'バージョン2.2有効' : locale === 'es-MX' ? 'VERSIÓN 2.2 ACTIVA' : 'VERSION 2.2 ACTIVE'}
+                    {warta.shell.activeVersionPill}
                   </span>
                 </div>
 
@@ -230,7 +186,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   <button
                     type="button"
                     onClick={handlePrev}
-                    title={locale === 'id' ? 'Halaman Sebelumnya' : 'Previous Page'}
+                    title={warta.shell.prevPageTitle}
                     className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronLeft size={18} />
@@ -241,7 +197,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                   <button
                     type="button"
                     onClick={handleNext}
-                    title={locale === 'id' ? 'Halaman Selanjutnya' : 'Next Page'}
+                    title={warta.shell.nextPageTitle}
                     className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <ChevronRight size={18} />
@@ -255,7 +211,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                     onClose();
                   }}
                   className="w-10 h-10 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#241711] flex items-center justify-center cursor-pointer transition-colors"
-                  title={locale === 'id' ? 'Tutup Warta' : 'Close Bulletin'}
+                  title={warta.shell.closeTitle}
                 >
                   <X size={20} />
                 </button>
@@ -320,18 +276,10 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
           <div className="bg-[#3D2614] text-[#FAF6EE] border-2 border-[#241711] rounded-2xl px-4 py-2 flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
               <span className="px-2.5 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider shrink-0">
-                INFO KAMPUS
+                {warta.shell.footerBadge}
               </span>
               <p className="text-xs sm:text-sm font-bold text-[#F5EFE6] truncate">
-                {activeTab === 'v22'
-                  ? '🏆 Buka Galeri Permainan di Menu Utama untuk menelusuri 158 Piagam Capaian Prestasi Mahasiswa!'
-                  : activeTab === 'v21'
-                  ? '✨ Buka Galeri Permainan di Menu Utama untuk mencoba Binder Kolektor 63 Kartu Teknik & Logical Fallacy!'
-                  : activeTab === 'release'
-                  ? '📢 Selesaikan semester dengan mahasiswa Reguler untuk membuka tantangan 6 mahasiswa Mode Mahir!'
-                  : activeTab === 'cards'
-                  ? '🃏 Tips Deck: Gunakan fitur Cari di kanan atas untuk menemukan perubahan kartu andalanmu secara cepat!'
-                  : '🚀 Kunjungi app.jadwalin.xyz kapan saja untuk menyusun jadwal kuliah dan mencicil tugas harianmu!'}
+                {tabs[currentTabIdx]?.footerTip}
               </p>
             </div>
 
@@ -343,7 +291,7 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
               }}
               className="px-4 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] text-xs font-black uppercase tracking-wider cursor-pointer transition-colors shrink-0"
             >
-              Tutup Koran
+              {warta.shell.closeButton}
             </button>
           </div>
         </div>

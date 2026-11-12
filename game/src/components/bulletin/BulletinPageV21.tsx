@@ -1,24 +1,28 @@
-// src/components/bulletin/BulletinPageV21.tsx - Tab Halaman Edisi 2.1 (20 Kartu Baru & 5 Logical Fallacies)
+// src/components/bulletin/BulletinPageV21.tsx — Page 02: Library & Mechanics Expansion (V2.1)
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, Sparkles, AlertTriangle, Layers, Search } from 'lucide-react';
 import { soundManager } from '../AudioPlayer';
-import { V21_NEW_CARDS, type V21CardGroup } from '../../data/patchNotesData';
+import { useSettingsStore } from '../../store/useSettingsStore';
+import { getWartaContent } from '../../data/patchNotesData';
+import type { V21CardGroup } from '../../data/locales/wartaTypes';
 
 export const BulletinPageV21: React.FC = () => {
+  const locale = useSettingsStore((s) => s.locale);
+  const { v21 } = getWartaContent(locale);
   const [v21Filter, setV21Filter] = useState<'ALL' | V21CardGroup>('ALL');
   const [v21Search, setV21Search] = useState('');
 
   const v21Counts = useMemo(() => ({
-    ALL: V21_NEW_CARDS.length,
-    RECOVERY: V21_NEW_CARDS.filter((c) => c.group === 'RECOVERY').length,
-    COGNITIVE: V21_NEW_CARDS.filter((c) => c.group === 'COGNITIVE').length,
-    EXEC_SOCIAL: V21_NEW_CARDS.filter((c) => c.group === 'EXEC_SOCIAL').length,
-    FALLACY: V21_NEW_CARDS.filter((c) => c.group === 'FALLACY').length,
-  }), []);
+    ALL: v21.cards.length,
+    RECOVERY: v21.cards.filter((c) => c.group === 'RECOVERY').length,
+    COGNITIVE: v21.cards.filter((c) => c.group === 'COGNITIVE').length,
+    EXEC_SOCIAL: v21.cards.filter((c) => c.group === 'EXEC_SOCIAL').length,
+    FALLACY: v21.cards.filter((c) => c.group === 'FALLACY').length,
+  }), [v21.cards]);
 
   const filteredV21Cards = useMemo(() => {
-    return V21_NEW_CARDS.filter((card) => {
+    return v21.cards.filter((card) => {
       const matchGroup = v21Filter === 'ALL' || card.group === v21Filter;
       const q = v21Search.trim().toLowerCase();
       const matchSearch =
@@ -28,7 +32,13 @@ export const BulletinPageV21: React.FC = () => {
         card.categoryLabel.toLowerCase().includes(q);
       return matchGroup && matchSearch;
     });
-  }, [v21Filter, v21Search]);
+  }, [v21.cards, v21Filter, v21Search]);
+
+  const mechStyles = [
+    { box: 'bg-[#FFFBEB] border-[#D4C3A3]', tag: 'text-[#B45309]', icon: <Sparkles size={14} /> },
+    { box: 'bg-[#FEF2F2] border-[#FCA5A5]', tag: 'text-[#B91C1C]', icon: <AlertTriangle size={14} /> },
+    { box: 'bg-[#F0FDF4] border-[#86EFAC]', tag: 'text-[#166534]', icon: <Layers size={14} /> },
+  ];
 
   return (
     <motion.div
@@ -43,47 +53,34 @@ export const BulletinPageV21: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2">
             <span className="px-2.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5] text-xs font-black uppercase tracking-wider">
-              TERBARU · EDISI 2.1
+              {v21.badge}
             </span>
             <span className="text-xs font-black text-[#7A583A] uppercase">
-              Ekspansi Pustaka Teknik
+              {v21.subtitle}
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#3D2614] leading-tight">
-            20 Kartu Teknik V2, 5 Logical Fallacy &amp; Wajah Kartu 5-Stat Real-Time!
+          <h3 className="text-xl font-black text-[#3D2614] leading-tight">
+            {v21.headline}
           </h3>
           <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">
-            Meja belajar kini dilengkapi 20 metode belajar ilmiah baru, ancaman 5 kartu pasif <em>Kesesatan Logika</em> saat stres malam hari memuncak, serta bingkai kartu fisik baru yang langsung menampilkan angka hasil akhir secara otomatis!
+            {v21.summary}
           </p>
         </div>
 
         <div className="space-y-2.5">
-          <div className="bg-[#FFFBEB] border-2 border-[#D4C3A3] rounded-xl p-3 space-y-1">
-            <span className="text-xs font-black uppercase tracking-wider text-[#B45309] flex items-center gap-1.5">
-              <Sparkles size={14} /> 01 · MEKANIK TANGAN &amp; PILIHAN V2
-            </span>
-            <p className="text-sm font-semibold text-[#3D2614] leading-snug">
-              Tangan kartu kini bisa meluas hingga <strong>5 kartu</strong>, dilengkapi fitur <em>Memori Jangka Panjang</em> per Bab, kartu <em>Spaced Echo</em> yang terus menguat tiap pagi, dan kuis refleksi interaktif!
-            </p>
-          </div>
-
-          <div className="bg-[#FEF2F2] border-2 border-[#FCA5A5] rounded-xl p-3 space-y-1">
-            <span className="text-xs font-black uppercase tracking-wider text-[#B91C1C] flex items-center gap-1.5">
-              <AlertTriangle size={14} /> 02 · WASPADA 5 KARTU LOGICAL FALLACY
-            </span>
-            <p className="text-sm font-semibold text-[#3D2614] leading-snug">
-              Begadang dengan Stres tinggi berisiko menyusupkan kartu <em>Kesesatan Logika</em> ke dekmu. Kartu ini tidak bisa dimainkan, memberi penalti pasif selama di tangan, dan hanya bisa dibuang lewat <strong>Rapikan Catatan Belajar</strong>!
-            </p>
-          </div>
-
-          <div className="bg-[#F0FDF4] border-2 border-[#86EFAC] rounded-xl p-3 space-y-1">
-            <span className="text-xs font-black uppercase tracking-wider text-[#166534] flex items-center gap-1.5">
-              <Layers size={14} /> 03 · KARTU FISIK 5-STAT OTOMATIS &amp; BINDER
-            </span>
-            <p className="text-sm font-semibold text-[#3D2614] leading-snug">
-              Kelima angka pada kartu fisik kini langsung berubah (berdenyut hijau/merah) mengikuti tugas yang kamu pilih di meja, dengan deskripsi 1 kalimat ringkas bebas rumus!
-            </p>
-          </div>
+          {v21.mechNotes.map((note, idx) => {
+            const style = mechStyles[idx] ?? mechStyles[0];
+            return (
+              <div key={note.tag} className={`border-2 rounded-xl p-3 space-y-1 ${style.box}`}>
+                <span className={`text-xs font-black uppercase tracking-wider flex items-center gap-1.5 ${style.tag}`}>
+                  {style.icon} {note.tag}
+                </span>
+                <p className="text-sm font-semibold text-[#3D2614] leading-snug">
+                  {note.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -92,7 +89,7 @@ export const BulletinPageV21: React.FC = () => {
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5">
               <BookOpen size={15} className="text-[#B45309]" />
-              <span>KATALOG 25 KARTU BARU V2.1:</span>
+              <span>{v21.catalogHeader}</span>
             </span>
             <div className="relative flex items-center min-w-[210px]">
               <Search size={14} className="absolute left-2.5 text-[#7A583A] pointer-events-none" />
@@ -100,7 +97,7 @@ export const BulletinPageV21: React.FC = () => {
                 type="text"
                 value={v21Search}
                 onChange={(e) => setV21Search(e.target.value)}
-                placeholder="Cari kartu V2 / Fallacy..."
+                placeholder={v21.searchPlaceholder}
                 className="w-full pl-8 pr-7 py-1 rounded-xl bg-[#F5EFE6] border-2 border-[#D4C3A3] focus:border-[#3D2614] text-xs font-bold text-[#3D2614] placeholder:text-[#A38262] outline-none"
               />
               {v21Search && (
@@ -116,66 +113,66 @@ export const BulletinPageV21: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
-            {(
-              [
-                { id: 'ALL', label: `Semua (${v21Counts.ALL})` },
-                { id: 'RECOVERY', label: `Pemulihan (${v21Counts.RECOVERY})` },
-                { id: 'COGNITIVE', label: `Kognitif & Metakognisi (${v21Counts.COGNITIVE})` },
-                { id: 'EXEC_SOCIAL', label: `Eksekusi & Sosial (${v21Counts.EXEC_SOCIAL})` },
-                { id: 'FALLACY', label: `Logical Fallacy (${v21Counts.FALLACY})` },
-              ] as const
-            ).map((f) => (
+            {(['ALL', 'RECOVERY', 'COGNITIVE', 'EXEC_SOCIAL', 'FALLACY'] as const).map((groupKey) => (
               <button
-                key={f.id}
+                key={groupKey}
                 type="button"
                 onClick={() => {
                   soundManager.playSfx('click');
-                  setV21Filter(f.id);
+                  setV21Filter(groupKey);
                 }}
                 className={`px-2.5 py-1 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer border-2 transition-all ${
-                  v21Filter === f.id
+                  v21Filter === groupKey
                     ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711]'
                     : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
                 }`}
               >
-                {f.label}
+                {v21.filterLabels[groupKey]} ({v21Counts[groupKey]})
               </button>
             ))}
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2.5">
-          {filteredV21Cards.map((card) => {
-            const isFallacy = card.group === 'FALLACY';
-            return (
-              <div
-                key={card.name}
-                className={`rounded-2xl border-2 p-3 flex flex-col gap-1.5 transition-colors ${
-                  isFallacy ? 'bg-[#FEF2F2] border-[#FCA5A5]' : 'bg-[#F5EFE6] border-[#D4C3A3] hover:border-[#8C6D53]'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2 flex-wrap">
-                  <div>
-                    <h5 className="text-base font-black text-[#3D2614] leading-snug">{card.name}</h5>
-                    <span className="text-xs font-bold text-[#7A583A]">{card.categoryLabel} · Waktu: {card.time}</span>
+          {filteredV21Cards.length === 0 ? (
+            <div className="flex items-center justify-center p-8 text-center">
+              <p className="text-sm font-bold text-[#7A583A]">{v21.emptyState}</p>
+            </div>
+          ) : (
+            filteredV21Cards.map((card) => {
+              const isFallacy = card.group === 'FALLACY';
+              return (
+                <div
+                  key={card.name}
+                  className={`rounded-2xl border-2 p-3 flex flex-col gap-1.5 transition-colors ${
+                    isFallacy ? 'bg-[#FEF2F2] border-[#FCA5A5]' : 'bg-[#F5EFE6] border-[#D4C3A3] hover:border-[#8C6D53]'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2 flex-wrap">
+                    <div>
+                      <h5 className="text-base font-black text-[#3D2614] leading-snug">{card.name}</h5>
+                      <span className="text-xs font-bold text-[#7A583A]">
+                        {card.categoryLabel} · {v21.timePrefix}: {card.time}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="px-2 py-0.5 rounded-lg bg-[#FAF6EE] border border-[#CBB59D] text-xs font-black text-[#3D2614]">
+                        {card.statsSummary}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded-lg border text-xs font-black uppercase ${
+                          isFallacy ? 'bg-[#B91C1C] text-[#FAF6EE] border-[#991B1B]' : 'bg-[#EADBCE] text-[#3D2614] border-[#8C6D53]'
+                        }`}
+                      >
+                        {card.tierLabel}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-2 py-0.5 rounded-lg bg-[#FAF6EE] border border-[#CBB59D] text-xs font-black text-[#3D2614]">
-                      {card.statsSummary}
-                    </span>
-                    <span
-                      className={`px-2 py-0.5 rounded-lg border text-xs font-black uppercase ${
-                        isFallacy ? 'bg-[#B91C1C] text-[#FAF6EE] border-[#991B1B]' : 'bg-[#EADBCE] text-[#3D2614] border-[#8C6D53]'
-                      }`}
-                    >
-                      {card.tierLabel}
-                    </span>
-                  </div>
+                  <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">{card.desc}</p>
                 </div>
-                <p className="text-sm font-semibold text-[#5C3D24] leading-relaxed">{card.desc}</p>
-              </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
     </motion.div>

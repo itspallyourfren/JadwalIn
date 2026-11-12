@@ -1,23 +1,26 @@
-// src/components/bulletin/BulletinPageCards.tsx - Tab Halaman Suplemen Kartu (32 Patch Notes Interaktif)
+// src/components/bulletin/BulletinPageCards.tsx — Page 04: Card Balance & Tuning Log
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { SlidersHorizontal, Search, ArrowRight, TrendingUp } from 'lucide-react';
 import { soundManager } from '../AudioPlayer';
-import { CARD_PATCH_NOTES } from '../../data/patchNotesData';
+import { useSettingsStore } from '../../store/useSettingsStore';
+import { getWartaContent } from '../../data/patchNotesData';
 
 export const BulletinPageCards: React.FC = () => {
+  const locale = useSettingsStore((s) => s.locale);
+  const { cards } = getWartaContent(locale);
   const [patchFilter, setPatchFilter] = useState<'ALL' | 'BUFF' | 'ADJUST' | 'REWORK'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
   const patchCounts = useMemo(() => ({
-    ALL: CARD_PATCH_NOTES.length,
-    BUFF: CARD_PATCH_NOTES.filter((n) => n.type === 'BUFF').length,
-    ADJUST: CARD_PATCH_NOTES.filter((n) => n.type === 'ADJUST').length,
-    REWORK: CARD_PATCH_NOTES.filter((n) => n.type === 'REWORK').length,
-  }), []);
+    ALL: cards.notes.length,
+    BUFF: cards.notes.filter((n) => n.type === 'BUFF').length,
+    ADJUST: cards.notes.filter((n) => n.type === 'ADJUST').length,
+    REWORK: cards.notes.filter((n) => n.type === 'REWORK').length,
+  }), [cards.notes]);
 
   const filteredPatchNotes = useMemo(() => {
-    return CARD_PATCH_NOTES.filter((note) => {
+    return cards.notes.filter((note) => {
       const matchType = patchFilter === 'ALL' || note.type === patchFilter;
       const q = searchQuery.trim().toLowerCase();
       const matchQuery =
@@ -27,7 +30,7 @@ export const BulletinPageCards: React.FC = () => {
         note.param.toLowerCase().includes(q);
       return matchType && matchQuery;
     });
-  }, [patchFilter, searchQuery]);
+  }, [cards.notes, patchFilter, searchQuery]);
 
   return (
     <motion.div
@@ -41,30 +44,23 @@ export const BulletinPageCards: React.FC = () => {
       <div className="flex items-center justify-between gap-3 border-b-2 border-[#D4C3A3] pb-3 shrink-0">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-black uppercase tracking-wider text-[#7A583A] flex items-center gap-1 mr-1">
-            <SlidersHorizontal size={14} /> Filter:
+            <SlidersHorizontal size={14} /> {cards.filterPrefix}
           </span>
-          {(
-            [
-              { id: 'ALL', label: `Semua (${patchCounts.ALL})` },
-              { id: 'BUFF', label: `Buff Penguatan (${patchCounts.BUFF})` },
-              { id: 'ADJUST', label: `Penyesuaian (${patchCounts.ADJUST})` },
-              { id: 'REWORK', label: `Rework (${patchCounts.REWORK})` },
-            ] as const
-          ).map((f) => (
+          {(['ALL', 'BUFF', 'ADJUST', 'REWORK'] as const).map((filterKey) => (
             <button
-              key={f.id}
+              key={filterKey}
               type="button"
               onClick={() => {
                 soundManager.playSfx('click');
-                setPatchFilter(f.id);
+                setPatchFilter(filterKey);
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer border-2 transition-all ${
-                patchFilter === f.id
+                patchFilter === filterKey
                   ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-2xs'
                   : 'bg-[#F5EFE6] text-[#5C3D28] border-[#D4C3A3] hover:bg-[#EADBCE]'
               }`}
             >
-              {f.label}
+              {cards.filterLabels[filterKey]} ({patchCounts[filterKey]})
             </button>
           ))}
         </div>
@@ -75,7 +71,7 @@ export const BulletinPageCards: React.FC = () => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama kartu (mis. Pomodoro, SKS)..."
+            placeholder={cards.searchPlaceholder}
             className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-[#F5EFE6] border-2 border-[#D4C3A3] focus:border-[#3D2614] text-sm font-bold text-[#3D2614] placeholder:text-[#A38262] outline-none"
           />
           {searchQuery && (
@@ -93,7 +89,7 @@ export const BulletinPageCards: React.FC = () => {
       {filteredPatchNotes.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-center p-8">
           <p className="text-base font-bold text-[#7A583A]">
-            Tidak ditemukan kartu dengan kata kunci &ldquo;{searchQuery}&rdquo;.
+            {cards.emptyTemplate.replace('{query}', searchQuery)}
           </p>
         </div>
       ) : (
@@ -118,11 +114,11 @@ export const BulletinPageCards: React.FC = () => {
                         {note.name}
                       </h5>
                       <span className="text-xs font-bold text-[#7A583A]">
-                        Aspek: {note.param}
+                        {cards.paramPrefix} {note.param}
                       </span>
                     </div>
                     <span className={`px-2.5 py-0.5 rounded-lg border text-xs font-black uppercase shrink-0 ${badgeStyle}`}>
-                      {note.type}
+                      {cards.typeBadges[note.type]}
                     </span>
                   </div>
 

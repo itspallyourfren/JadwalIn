@@ -20,73 +20,149 @@ import { soundManager } from './AudioPlayer';
  * - Beban Mental: #7C3AED (Ungu)
  */
 const renderHighlightedMessage = (text: string) => {
-  // Regex mencari kata kunci stat & mekanik (multi-bahasa)
+  // Regex mencari kata kunci stat & mekanik (multi-bahasa: id, en, en-slang, zh, ja, es-MX)
   const regex =
-    /(stres(?:mu)?|stress|joy(?:mu)?|energi(?:mu)?|energy|pemahaman(?:nya)?|understanding|progres(?:nya)?|progress|beban mental(?:mu)?|mental burden|tugas(?:mu)?|task|aturan 85%|85% rule|chapter|rehat|istirahat|rest|presensi|attendance|bolos|absence)/gi;
+    /(stres(?:mu)?|stress|estrés|压力|ストレス|joy(?:mu)?|ánimo|alegría|心情|喜悦|やる気|モチベ|energi(?:mu)?|energy|pila|batería|stamina|精力|体力|スタミナ|pemahaman(?:nya)?|understanding|comprensión|理解度|progres(?:nya)?|progress|tugas(?:mu)?|tasks?|tareas?|任务|进度|課題|進捗|beban mental(?:mu)?|mental burden|carga mental|心理负担|精神的負担|メンタル|aturan 85%|85% (?:clutch )?rule|regla del 85%|85%冲刺法则|85%交差大招|85%ルール|85%提出ルール|chapter|presensi|attendance|bolos|absence|faltas?|ausencia|旷课|欠席|サボっ?|rehat|istirahat|rest|descans[oar]?|pestañita|休息|摸鱼|息抜き|ひと休み|チル|pomodoro)/gi;
 
   const parts = text.split(regex);
 
   return parts.map((part, i) => {
     const lower = part.toLowerCase();
-    if (lower.startsWith('stres') || lower === 'stress') {
+    if (
+      lower.startsWith('stres') ||
+      lower === 'stress' ||
+      lower === 'estrés' ||
+      lower === '压力' ||
+      lower === 'ストレス'
+    ) {
       return (
         <span key={i} className="text-[#FF3600] font-black underline decoration-[#FF3600]/40">
           {part}
         </span>
       );
     }
-    if (lower.startsWith('joy')) {
+    if (
+      lower.startsWith('joy') ||
+      lower === 'ánimo' ||
+      lower === 'alegría' ||
+      lower === '心情' ||
+      lower === '喜悦' ||
+      lower === 'やる気' ||
+      lower === 'モチベ'
+    ) {
       return (
         <span key={i} className="text-[#B45309] font-black underline decoration-[#B45309]/40">
           {part}
         </span>
       );
     }
-    if (lower.startsWith('energi') || lower === 'energy') {
+    if (
+      lower.startsWith('energi') ||
+      lower === 'energy' ||
+      lower === 'pila' ||
+      lower === 'batería' ||
+      lower === 'stamina' ||
+      lower === '精力' ||
+      lower === '体力' ||
+      lower === 'スタミナ'
+    ) {
       return (
         <span key={i} className="text-[#2563EB] font-black underline decoration-[#2563EB]/40">
           {part}
         </span>
       );
     }
-    if (lower.startsWith('pemahaman') || lower === 'understanding') {
+    if (
+      lower.startsWith('pemahaman') ||
+      lower === 'understanding' ||
+      lower === 'comprensión' ||
+      lower === '理解度'
+    ) {
       return (
         <span key={i} className="text-[#EA580C] font-black">
           {part}
         </span>
       );
     }
-    if (lower.startsWith('progres') || lower === 'progress' || lower.startsWith('tugas') || lower === 'task') {
+    if (
+      lower.startsWith('progres') ||
+      lower === 'progress' ||
+      lower.startsWith('tugas') ||
+      lower.startsWith('task') ||
+      lower.startsWith('tarea') ||
+      lower === '任务' ||
+      lower === '进度' ||
+      lower === '課題' ||
+      lower === '進捗'
+    ) {
       return (
         <span key={i} className="text-[#DB2777] font-black">
           {part}
         </span>
       );
     }
-    if (lower.includes('beban') || lower.includes('burden')) {
+    if (
+      lower.includes('beban') ||
+      lower.includes('burden') ||
+      lower.includes('carga') ||
+      lower.includes('负担') ||
+      lower.includes('負担') ||
+      lower.includes('メンタル')
+    ) {
       return (
         <span key={i} className="text-[#7C3AED] font-black">
           {part}
         </span>
       );
     }
-    if (lower.includes('aturan 85%') || lower.includes('85% rule') || lower.includes('chapter')) {
+    if (
+      lower.includes('85%') ||
+      lower.includes('chapter')
+    ) {
       return (
         <span key={i} className="text-[#B45309] font-black">
           {part}
         </span>
       );
     }
-    if (lower.includes('presensi') || lower.includes('attendance') || lower.includes('bolos') || lower.includes('absence')) {
+    if (
+      lower.includes('presensi') ||
+      lower.includes('attendance') ||
+      lower.includes('bolos') ||
+      lower.includes('absence') ||
+      lower.includes('falta') ||
+      lower.includes('ausencia') ||
+      lower.includes('旷课') ||
+      lower.includes('欠席') ||
+      lower.includes('サボ')
+    ) {
       return (
         <span key={i} className="text-[#DC2626] font-black">
           {part}
         </span>
       );
     }
-    if (lower.includes('rehat') || lower.includes('istirahat') || lower.includes('rest')) {
+    if (
+      lower.includes('rehat') ||
+      lower.includes('istirahat') ||
+      lower.includes('rest') ||
+      lower.includes('descans') ||
+      lower.includes('pestañita') ||
+      lower.includes('休息') ||
+      lower.includes('摸鱼') ||
+      lower.includes('息抜き') ||
+      lower.includes('ひと休み') ||
+      lower.includes('チル')
+    ) {
       return (
         <span key={i} className="text-[#059669] font-black">
+          {part}
+        </span>
+      );
+    }
+    if (lower.includes('pomodoro')) {
+      return (
+        <span key={i} className="text-[#4338CA] font-black">
           {part}
         </span>
       );

@@ -66,11 +66,41 @@ describe('Anna Companion Speech Evaluator', () => {
     const codeIdRegex = /\b(TEK_\d+|FAL_\d+|CHR-\d+|END_\d+|TSK-\d+|ACH_\d+|IST_\d+|ACT_\d+|EVT_\d+)\b/i;
     const endingWordRegex = /\bending\b/i;
 
-    for (const [charId, tip] of Object.entries(ANNA_CHARACTER_TIPS)) {
+    for (const [, tip] of Object.entries(ANNA_CHARACTER_TIPS)) {
       expect(tip.title).not.toMatch(codeIdRegex);
       expect(tip.message).not.toMatch(codeIdRegex);
       expect(tip.title).not.toMatch(endingWordRegex);
       expect(tip.message).not.toMatch(endingWordRegex);
+    }
+  });
+
+  it('evaluates localized speech correctly across all 6 locales without code symbols', () => {
+    const locales = ['id', 'en', 'en-slang', 'zh', 'ja', 'es-MX'];
+    const codeIdRegex = /\b(TEK_\d+|FAL_\d+|CHR-\d+|END_\d+|TSK-\d+|ACH_\d+|IST_\d+|ACT_\d+|EVT_\d+)\b/i;
+
+    for (const loc of locales) {
+      // 1. Extreme stress
+      const runStress = createMockRun({ stats: { energy: 8, joy: 8, stress: 9 } });
+      const resStress = evaluateAnnaCompanionSpeech(runStress, null, new Set(), loc);
+      expect(resStress).not.toBeNull();
+      expect(resStress?.title).not.toMatch(codeIdRegex);
+      expect(resStress?.message).not.toMatch(codeIdRegex);
+
+      // 2. Attendance warning
+      const runAbsence = createMockRun({ stats: { energy: 8, joy: 8, stress: 2 }, absenceCount: 1 });
+      const resAbsence = evaluateAnnaCompanionSpeech(runAbsence, null, new Set(), loc);
+      expect(resAbsence).not.toBeNull();
+      expect(resAbsence?.category).toBe('attendance');
+
+      // 3. Character tips for Raden & Bhumi
+      for (const charId of ['CHR-01', 'CHR-07']) {
+        const runChar = createMockRun({ cycle: 1, phase: 'Pagi', characterId: charId });
+        const resChar = evaluateAnnaCompanionSpeech(runChar, null, new Set(), loc);
+        expect(resChar).not.toBeNull();
+        expect(resChar?.category).toBe('character_tip');
+        expect(resChar?.title).not.toMatch(codeIdRegex);
+        expect(resChar?.message).not.toMatch(codeIdRegex);
+      }
     }
   });
 });

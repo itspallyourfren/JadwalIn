@@ -30,6 +30,7 @@ export const getBabakDifference = (
 /**
  * Mengevaluasi apakah Anna harus berbicara secara otomatis di babak saat ini.
  * Mengembalikan objek pesan dan pose jika kondisi terpenuhi, atau null jika masih dalam cooldown / hening.
+ * Mendukung lokalisasi penuh ke dalam 6 bahasa dengan gaya bahasa gaul kampus & dialek autentik.
  */
 export const evaluateAnnaCompanionSpeech = (
   run: ActiveRunState,
@@ -39,7 +40,8 @@ export const evaluateAnnaCompanionSpeech = (
 ): AnnaSpeechEntry | null => {
   const { stats, absenceCount, activeTasks, cycle, phase, characterId } = run;
 
-  const isEn = locale === 'en' || locale === 'en-slang';
+  const isEnSlang = locale === 'en-slang';
+  const isEn = locale === 'en';
   const isZh = locale === 'zh';
   const isJa = locale === 'ja';
   const isEs = locale === 'es-MX';
@@ -57,8 +59,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'burnout',
         pose: 'hmm',
-        title: isZh ? '压力极度过载！' : isJa ? '危機的ストレス過負荷！' : isEs ? '¡Sobrecarga Crítica de Estrés!' : isEn ? 'Critical Stress Overload!' : 'Beban Stres Kritis!',
-        message: isZh ? '你的头脑快要爆炸了！千万别熬夜硬撑，赶快抽空休息一下以免彻底倒下。' : isJa ? '頭がパンクしそうです！徹夜は絶対に避け、倒れる前に少し息抜きをしてください。' : isEs ? '¡Tu cabeza está echando humo! No te desveles a la fuerza, descansa un poco antes de colapsar.' : isEn ? 'Your head is burning up! Do not pull an all-nighter, take a breather before you collapse.' : 'Kepalamu panas banget! Jangan nekat begadang, luangkan rehat sejenak biar nggak tumbang.',
+        title: isZh
+          ? '头皮发麻！压力直接爆表！'
+          : isJa
+          ? '頭パンク寸前警報！'
+          : isEs
+          ? '¡Alarma Roja! ¡Estrés a Tope!'
+          : isEnSlang
+          ? 'Brain Totally Fried!'
+          : isEn
+          ? 'Brain Fried Overload!'
+          : 'Kepala Mau Pecah!',
+        message: isZh
+          ? '脑子都要冒烟起火了！千万别再死扛硬熬通宵了，赶紧歇口气，别直接当场倒下！'
+          : isJa
+          ? '先輩、脳みそオーバーヒートしてるよ！徹夜で爆死する前に、マジで一旦息抜きして！'
+          : isEs
+          ? '¡No manches, la cabeza te va a reventar! Ni se te ocurra desvelarte a lo loco; bájale dos rayitas y descansa antes de que truene el cuerpo.'
+          : isEnSlang
+          ? 'Bro your head is on fire! Do not try to hero-grind an all-nighter, go AFK for a sec before you crash!'
+          : isEn
+          ? 'Your head is totally burning up! Do not pull an all-nighter, catch a breath before you drop.'
+          : 'Kepalamu panas banget! Jangan nekat begadang, luangkan rehat sejenak biar nggak ambyar total.',
       };
     }
   }
@@ -76,8 +98,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'attendance',
         pose: 'hmm',
-        title: isZh ? '考勤出勤预警' : isJa ? '出席日数が危険！' : isEs ? 'Asistencia en Peligro' : isEn ? 'Attendance Shaky' : 'Presensi Kuliah Goyah',
-        message: isZh ? '你已经有了一次旷课警告。小心点，再旷一次课就会直接被学校退学开除！' : isJa ? 'すでに欠席が1回ついています。気をつけて、もう1回休むと退学処分になってしまいますよ！' : isEs ? 'Ya tienes 1 falta roja. ¡Cuidado, faltar a una clase más puede causar tu expulsión del campus!' : isEn ? 'You got 1 red absence warning. Be careful, skipping one more class will get you expelled!' : 'Kamu sudah dapat 1 tanda presensi merah. Hati-hati ya, bolos sekali lagi bisa langsung dikeluarkan dari kampus!',
+        title: isZh
+          ? '考勤亮红灯！再翘必退学！'
+          : isJa
+          ? '出席ピンチ！あと1回で退学！'
+          : isEs
+          ? '¡Faltas en la Línea! ¡Peligro de Expulsión!'
+          : isEnSlang
+          ? 'Attendance on Thin Ice'
+          : isEn
+          ? 'Attendance in Danger'
+          : 'Presensi Kuliah Goyah',
+        message: isZh
+          ? '你已经吃了一次旷课警告了！长点心，再敢翘一次课，学校直接就把你勒令退学了！'
+          : isJa
+          ? 'すでに赤ペン欠席が1個ついてるよ！次サボったら一発で大学クビだからマジで気をつけて！'
+          : isEs
+          ? '¡Ya te marcaron una falta roja! Aguas, te saltas una clase más y el rector te pone de patitas en la calle.'
+          : isEnSlang
+          ? 'You already took 1 red strike! Watch out, ditch one more class and dean kicks you straight off campus!'
+          : isEn
+          ? 'You got 1 red absence warning. Be careful, skipping one more lecture will get you kicked out of campus!'
+          : 'Kamu sudah kena 1 tanda presensi merah. Hati-hati ya, bolos sekali lagi bisa langsung dikeluarkan dari kampus!',
       };
     }
   }
@@ -90,8 +132,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'burnout',
         pose: 'hmm',
-        title: isZh ? '压力接近临界！' : isJa ? 'ストレスが限界間近！' : isEs ? 'Estrés al Límite' : isEn ? 'Stress Nearing the Limit' : 'Stres Mendekati Batas',
-        message: isZh ? '你的压力太高了。如果有舒缓心情的卡牌或休息时间，现在就用上吧。' : isJa ? 'ストレスが高まっています。心を落ち着けるカードや休息の時間があれば、今すぐ使いましょう。' : isEs ? 'Tu nivel de estrés es muy alto. Si tienes cartas para calmarte o tiempo de descanso, úsalos ahora.' : isEn ? 'Your stress is getting dangerously high. If you have calming cards or time to rest, use them now.' : 'Tingkat stresmu tinggi. Kalau ada kartu penenang pikiran atau waktu rehat, pakai sekarang yuk.',
+        title: isZh
+          ? '压力值逼近极限！'
+          : isJa
+          ? '限界ゲージ赤信号！'
+          : isEs
+          ? '¡Estrés al Límite Máximo!'
+          : isEnSlang
+          ? 'Stress Peaking Crazy'
+          : isEn
+          ? 'Stress Redline Approaching'
+          : 'Stres Mendekati Batas',
+        message: isZh
+          ? '压力大得顶不住了！手里要是有解压舒缓的卡或者休息空档，赶紧打出来救命！'
+          : isJa
+          ? 'ストレスやばい領域入ってるって！癒やし系カードか休憩があるなら、今すぐ使ってリフレッシュしよ！'
+          : isEs
+          ? 'Traes el estrés por las nubes. Si tienes cartas para alivianar o un momento de descanso, ¡úsalo pero ya!'
+          : isEnSlang
+          ? 'Stress bar is dangerously redlined! If you got chill cards or break time, hit that button right now.'
+          : isEn
+          ? 'Your stress level is dangerously high. If you have calming cards or downtime, pop them right now.'
+          : 'Tingkat stresmu tinggi banget. Kalau ada kartu penenang pikiran atau waktu leha-leha santai, pakai sekarang yuk.',
       };
     }
   }
@@ -104,8 +166,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'exhausted',
         pose: 'thumb',
-        title: isZh ? '精力即将耗尽' : isJa ? 'バッテリー残量わずか！' : isEs ? 'Batería Casi Vacía' : isEn ? 'Battery Almost Drained' : 'Baterai Nyaris Habis',
-        message: isZh ? '你的体力所剩无几了。赶快休息一下，否则强力卡牌会因为能量不足而无法使用。' : isJa ? '体力がほとんど残っていません。エネルギー不足で強力なテクニックが使えなくなる前に、ひと休みしましょう。' : isEs ? 'Te queda muy poca energía. Tómate un descanso breve antes de que tus mejores cartas se bloqueen.' : isEn ? 'Your stamina is running low. Take a quick rest before your best technique cards lock due to lack of energy.' : 'Tenagamu tinggal sedikit. Ambil rehat sejenak sebelum kartu teknik bagusmu terkunci karena kekurangan energi.',
+        title: isZh
+          ? '电量只剩格底！'
+          : isJa
+          ? '体力すっからかん！'
+          : isEs
+          ? '¡Te Estás Quedando Sin Pila!'
+          : isEnSlang
+          ? 'Energy Tank Flat Empty'
+          : isEn
+          ? 'Stamina Running on Empty'
+          : 'Tenaga Nyaris Ludes!',
+        message: isZh
+          ? '体力彻底见底了！趁强力王牌卡牌因为缺体力被锁死之前，快抓紧闭眼回回血！'
+          : isJa
+          ? 'もうスタミナ限界じゃん！エネルギー切れで強い技がロックされる前に、ちょい休み入れよ！'
+          : isEs
+          ? 'Casi no te queda gas. Échate una pestañita antes de que tus mejores cartas se queden congeladas por falta de energía.'
+          : isEnSlang
+          ? 'Tank is bone dry! Go grab a quick rest before your best cards get grayed out from zero energy.'
+          : isEn
+          ? 'Your stamina is practically zero. Take a breather before your best technique cards get locked from zero energy.'
+          : 'Tenagamu tinggal seiprit. Ambil rehat sejenak sebelum kartu teknik andalanmu terkunci karena kekurangan energi.',
       };
     }
   }
@@ -118,8 +200,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'apathy',
         pose: 'thumb',
-        title: isZh ? '士气持续低落' : isJa ? 'モチベーション低下中' : isEs ? 'Ánimo Apagado' : isEn ? 'Morale Fading' : 'Semangat Meredup',
-        message: isZh ? '学业固然重要，但也别忘了适当放松娱乐。心情耗尽可是会导致彻底厌学罢工的！' : isJa ? '勉強も大切ですが、少しの息抜きも忘れずに。やる気がゼロになると勉強拒否に陥ってしまいます！' : isEs ? 'El estudio es importante, pero no olvides distraerte un poco. ¡Quedarte sin Ánimo te llevará a la huelga!' : isEn ? 'Studying is important, but do not forget small joys. Depleted Joy can cause an academic strike!' : 'Kuliah emang penting, tapi jangan lupa hiburan kecil. Joy yang habis bisa bikin kamu mogok belajar!',
+        title: isZh
+          ? '士气血条彻底见底！'
+          : isJa
+          ? 'モチベ燃え尽き警報！'
+          : isEs
+          ? '¡El Ánimo Está por los Suelos!'
+          : isEnSlang
+          ? 'Vibe Tank Below Zero'
+          : isEn
+          ? 'Morale Fading Fast'
+          : 'Semangat Meredup',
+        message: isZh
+          ? '绩点固然重要，但也别忘了整点乐子！心情归零你可就直接罢课罢工了！'
+          : isJa
+          ? '単位も大事だけど、推し活とか小休止も挟も？やる気ゼロになったら勉強ボイコットになっちゃうよ！'
+          : isEs
+          ? 'La carrera importa, ¡pero también necesitas distraerte tantito! Si el Ánimo llega a cero, te vas a ir directo a la huelga estudiantil.'
+          : isEnSlang
+          ? "Grind is real, but don't lose the plot! Running out of Joy will make your brain completely rage-quit study!"
+          : isEn
+          ? 'College is important, but do not skip small fun. Running out of Joy will send you straight into a study strike!'
+          : 'Kuliah emang penting, tapi jangan lupa hiburan kecil. Joy yang habis bisa bikin kamu mogok nugas lho!',
       };
     }
   }
@@ -132,8 +234,26 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'chapter_eve',
         pose: 'ngomong',
-        title: isZh ? '章节收官之夜' : isJa ? '章の締めくくり' : isEs ? 'Cierre de Capítulo' : isEn ? 'Chapter Finale' : 'Penghujung Chapter',
-        message: isZh ? '今晚是本章的尾声！在明早迎来新课程与新作业之前，先整理好你的书桌吧。' : isJa ? '今夜は章の締めくくりフェーズです！明日の朝に新しい講義や課題が届く前に、机の上を整理しておきましょう。' : isEs ? '¡Esta noche cierra el capítulo! Ordena tu mesa de estudio antes de que lleguen nuevas clases y tareas mañana.' : isEn ? 'Tonight is the chapter finale! Tidy up your desk before new lectures and assignments arrive tomorrow morning.' : 'Babak malam ini penutup chapter! Rapikan meja belajarmu sebelum sesi kuliah dan tugas baru tiba besok pagi.',
+        title: isZh
+          ? '今夜收官！大章终局！'
+          : isJa
+          ? '今夜で締め切り！章ラスト！'
+          : isEs
+          ? '¡Noche de Cierre de Capítulo!'
+          : isEnSlang || isEn
+          ? 'Chapter Finale Night'
+          : 'Penghujung Bab (Chapter)',
+        message: isZh
+          ? '今晚是这章的最终夜！明早新课和新大坑作业砸下来之前，麻溜把书桌给收拾利索！'
+          : isJa
+          ? '今夜がこの章のラストナイト！明日の朝に新しい講義と課題が降ってくる前に、机片付けちゃお！'
+          : isEs
+          ? '¡Esta noche se acaba el capítulo! Arregla tu mesa de estudio antes de que mañana caigan materias y tareas nuevas.'
+          : isEnSlang
+          ? 'Tonight is the final night of the chapter! Clean up your desk before brand new classes and tasks drop tomorrow.'
+          : isEn
+          ? 'Tonight marks the chapter finale! Tidy up your study desk before brand new lectures and tasks land tomorrow morning.'
+          : 'Babak malam ini penutup bab kuliah! Rapikan meja belajarmu sebelum sesi kuliah dan tugas baru tiba besok pagi.',
       };
     }
   }
@@ -149,8 +269,28 @@ export const evaluateAnnaCompanionSpeech = (
         id: key,
         category: 'final_project',
         pose: 'ngomong',
-        title: isZh ? '毕业设计降临！' : isJa ? '卒業課題が到着！' : isEs ? '¡Llegó la Tesis Final!' : isEn ? 'Final Project Arrived!' : 'Tugas Akhir Tiba!',
-        message: isZh ? '毕业大作业已经送达书桌！切记有 85% 冲刺法则，循序渐进地积累专业知识吧。' : isJa ? '卒業課題が机に届きました！85%ルールを念頭に置き、少しずつ理解度を積み上げていきましょう。' : isEs ? '¡La Tesis ya está en tu mesa de estudio! Recuerda la Regla del 85%, avanza en la comprensión poco a poco.' : isEn ? 'The Final Project has hit your study desk! Remember the 85% Rule, build understanding steadily.' : 'Tugas Akhir sudah masuk meja belajar! Ingat ada Aturan 85%, cicil pemahaman materinya pelan-pelan.',
+        title: isZh
+          ? '毕设大BOSS正式空降！'
+          : isJa
+          ? '卒論ボス降臨！'
+          : isEs
+          ? '¡Cayó la Tesis Final a la Mesa!'
+          : isEnSlang
+          ? 'Final Project Dropped!'
+          : isEn
+          ? 'Final Project Arrived!'
+          : 'Tugas Akhir Tiba!',
+        message: isZh
+          ? '毕业大作业已经砸到书桌上了！牢记85%交差大招，稳扎稳打把理解度一点点啃下来！'
+          : isJa
+          ? 'ついに卒業課題が机にキタ〜！85%提出ルールを念頭に置き、コツコツ理解度を稼いでいこ！'
+          : isEs
+          ? '¡La Tesis ya aterrizó en tu escritorio! Acuérdate de la Regla del 85%, vete comiendo la comprensión poco a poco.'
+          : isEnSlang
+          ? 'The final boss project is live on your desk! Keep that 85% Rule in mind and farm understanding bit by bit.'
+          : isEn
+          ? 'The Final Project has hit your study desk! Remember the 85% Clutch Rule, build understanding steadily.'
+          : 'Tugas Akhir sudah masuk meja belajar! Ingat ada Aturan 85%, cicil pemahaman materinya pelan-pelan ya.',
       };
     }
   }

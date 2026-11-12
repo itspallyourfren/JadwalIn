@@ -2,6 +2,8 @@
 import React, { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, BookOpen, Zap, Smile, Flame, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
+import { useSettingsStore } from '../store/useSettingsStore';
+import { localizeFloatingBadgeText } from '../engine/i18n';
 
 export interface FloatingItem {
   id: string;
@@ -285,6 +287,7 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({
   onCompleteItem,
   onCompleteBatch,
 }) => {
+  const locale = useSettingsStore((s) => s.locale);
   const batches = useMemo(() => {
     const map = new Map<string, FloatingItem[]>();
     for (const item of items) {
@@ -341,7 +344,7 @@ export const FloatingNumbersFx: React.FC<FloatingNumbersFxProps> = ({
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 shadow-[0_4px_12px_rgba(40,24,12,0.18)] whitespace-nowrap select-none font-black text-xs md:text-sm tracking-wide shrink-0 ${cfg.bg} ${cfg.border} ${cfg.text}`}
                 >
                   {cfg.icon}
-                  <span>{item.text}</span>
+                  <span>{localizeFloatingBadgeText(item.text, locale)}</span>
                 </div>
               );
             })}

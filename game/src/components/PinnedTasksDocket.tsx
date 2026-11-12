@@ -318,10 +318,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <Sparkles size={14} className="shrink-0 text-white" />
                   <div className="flex flex-col items-start leading-none gap-0.5">
                     <span className="text-[10px] font-extrabold tracking-wider uppercase opacity-85">
-                      TARGET 100%
+                      {t('docket.readyTargetLabel', undefined, locale)}
                     </span>
                     <span className="text-xs font-black tracking-wider uppercase flex items-center gap-1">
-                      <span>{locale === 'id' ? 'KUMPUL' : 'SUBMIT'}</span>
+                      <span>{t('docket.readySubmitBtn', undefined, locale)}</span>
                       <span className="text-xs leading-none">➔</span>
                     </span>
                   </div>

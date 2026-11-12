@@ -21,7 +21,14 @@ import {
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tCourse, tPhase } from '../engine/i18n';
+import {
+  t,
+  tCourse,
+  tPhase,
+  formatActionLogTitle,
+  formatActionLogDescription,
+  formatActionLogEffect,
+} from '../engine/i18n';
 import type { ActionLogEntry } from '../data/types';
 
 type ActionLogModalProps = {
@@ -100,78 +107,6 @@ const getUnderstandingTier = (val: number, loc: string = 'id'): { label: string;
     label: loc === 'id' ? 'Grade C (Dasar)' : loc === 'zh' ? 'C等 (基础)' : loc === 'ja' ? 'C評価 (可)' : loc === 'es-MX' ? 'Grado C (Básico)' : (loc === 'en-slang' ? 'Grade C (Base)' : 'Grade C (Foundation)'),
     color: 'text-[var(--color-coffee-umber)]/70'
   };
-};
-
-const formatItemTitle = (item: ActionLogEntry, loc: string) => {
-  if (loc === 'id') return item.title;
-  if (item.type === 'LECTURE') {
-    const rawCourse = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
-    const isBolos = item.title.toLowerCase().includes('bolos');
-    const translatedCourse = tCourse(rawCourse, loc as any);
-    if (isBolos) {
-      if (loc === 'zh') return `缺勤讲义: ${translatedCourse}`;
-      if (loc === 'ja') return `講義欠席: ${translatedCourse}`;
-      if (loc === 'es-MX') return `Falta a Clase: ${translatedCourse}`;
-      if (loc === 'en-slang') return `Skipped Class: ${translatedCourse}`;
-      return `Missed Lecture: ${translatedCourse}`;
-    }
-    if (loc === 'zh') return `出席讲义: ${translatedCourse}`;
-    if (loc === 'ja') return `講義出席: ${translatedCourse}`;
-    if (loc === 'es-MX') return `Asistencia a Clase: ${translatedCourse}`;
-    if (loc === 'en-slang') return `Class Attendance: ${translatedCourse}`;
-    return `Attended Lecture: ${translatedCourse}`;
-  }
-  return item.title;
-};
-
-const formatItemDescription = (item: ActionLogEntry, loc: string) => {
-  if (loc === 'id') return item.description;
-  if (item.type === 'LECTURE') {
-    const courseRaw = item.deltaUnderstanding?.[0]?.course ?? item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
-    const course = tCourse(courseRaw, loc as any);
-    const points = item.deltaUnderstanding?.[0]?.delta ?? 20;
-    const energy = item.deltaStats?.energy ?? -3;
-    const stress = item.deltaStats?.stress ?? 1;
-    const isBolos = item.title.toLowerCase().includes('bolos');
-
-    if (isBolos) {
-      if (loc === 'zh') return `缺席讲义 ${course}（已记录缺勤）`;
-      if (loc === 'ja') return `${course} の講義を欠席（欠席回数にカウント）`;
-      if (loc === 'es-MX') return `Faltaste a la clase de ${course} (Falta registrada)`;
-      if (loc === 'en-slang') return `Skipped ${course} lecture (Absence racked up)`;
-      return `Skipped ${course} lecture (Absence recorded)`;
-    }
-
-    if (loc === 'zh') return `出席讲义 ${course} (+${points} 理解度, ${energy} 体力, +${stress} 压力)`;
-    if (loc === 'ja') return `${course} の講義に出席 (+${points} 理解度, ${energy} 体力, +${stress} ストレス)`;
-    if (loc === 'es-MX') return `Asististe a la clase de ${course} (+${points} Comprensión, ${energy} Energía, +${stress} Estrés)`;
-    if (loc === 'en-slang') return `Attended lecture in ${course} (+${points} Brain Juice, ${energy} Stamina, +${stress} Panic)`;
-    return `Attended lecture in ${course} (+${points} Comprehension, ${energy} Stamina, +${stress} Stress)`;
-  }
-  return item.description;
-};
-
-const formatSpecialEffect = (eff: string, loc: string) => {
-  if (loc === 'id') return eff;
-  if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {
-    if (loc === 'zh') return '出勤已验证 (课程出勤记录安全)';
-    if (loc === 'ja') return '出席確認完了 (講義出席記録良好)';
-    if (loc === 'es-MX') return 'Asistencia verificada (Expediente de asistencia seguro)';
-    if (loc === 'en-slang') return 'Attendance verified (Class standing safe)';
-    return 'Attendance verified (No absence recorded)';
-  }
-  if (eff.includes('Peringatan Absensi') || eff.includes('Bolos ke-')) {
-    if (loc === 'zh') return '缺勤警告：缺席次数累积中';
-    if (loc === 'ja') return '出席警告：欠席回数が加算されました';
-    if (loc === 'es-MX') return 'Alerta de Asistencia: Falta acumulada';
-    if (loc === 'en-slang') return 'Absence Warning: Skip count increased';
-    return 'Attendance Warning: Absence recorded';
-  }
-  if (eff.includes('Bonus Celyn')) {
-    if (loc === 'en-slang') return "Celyn's Perk: +5 Extra Brain Juice";
-    return "Celyn's Perk: +5 Extra Comprehension";
-  }
-  return eff;
 };
 
 export const ActionLogModal: React.FC<ActionLogModalProps> = ({
@@ -397,7 +332,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           <span>{config.label}</span>
                         </span>
                         <h4 className="font-black text-[var(--color-coffee-roast)] text-lg tracking-wide leading-snug">
-                          {formatItemTitle(item, locale)}
+                          {formatActionLogTitle(item, locale)}
                         </h4>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -414,7 +349,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
 
                     {/* Narrative Description */}
                     <p className="text-base text-[var(--color-coffee-umber)] leading-relaxed font-medium whitespace-pre-line">
-                      {formatItemDescription(item, locale)}
+                      {formatActionLogDescription(item, locale)}
                     </p>
 
                     {/* Section 1: Base Stat Deltas */}
@@ -565,7 +500,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-paper-light)] border border-[var(--color-coffee-umber)]/20 text-sm text-[var(--color-coffee-roast)] font-semibold"
                             >
                               <Sparkles size={14} className="text-[var(--color-accent-amber)] shrink-0" />
-                              <span className="leading-snug">{formatSpecialEffect(eff, locale)}</span>
+                              <span className="leading-snug">{formatActionLogEffect(eff, locale)}</span>
                             </div>
                           ))}
                         </div>

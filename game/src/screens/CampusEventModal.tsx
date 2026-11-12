@@ -48,7 +48,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
     setIsResolving(true);
     soundManager.playSfx('success');
 
-    const feedback = getCampusEventFeedback(choice, currentRun);
+    const feedback = getCampusEventFeedback(choice, currentRun, locale);
     if (feedback.items.length > 0) {
       onTriggerFloatingFx?.(feedback.items);
     }
@@ -58,7 +58,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
 
     resolveCampusEvent(choice, event.title);
     onClose();
-  }, [isResolving, currentRun, eventId, event.title, onTriggerFloatingFx, onSetInterludeMessage, resolveCampusEvent, onClose]);
+  }, [isResolving, currentRun, eventId, event.title, locale, onTriggerFloatingFx, onSetInterludeMessage, resolveCampusEvent, onClose]);
 
   // Keyboard accessibility: 1 / A for Choice A, 2 / B for Choice B
   React.useEffect(() => {
@@ -181,7 +181,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded bg-[var(--color-accent-amber)]/20 border border-[var(--color-accent-amber)]/40 text-xs font-black tracking-widest text-[var(--color-coffee-roast)] uppercase">
-                  {t('mainMenu.gallerySub', undefined, locale).includes(',') ? t('mainMenu.gallerySub', undefined, locale).split(',')[2]?.trim() || 'DILEMA KAMPUS' : 'DILEMA KAMPUS'}
+                  {t('campusEvent.badge', undefined, locale)}
                 </span>
                 <span className="text-[var(--color-coffee-umber)]/50 text-xs">·</span>
                 <span className="text-xs text-[var(--color-coffee-umber)] font-extrabold">
@@ -280,7 +280,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                 {/* Direct Action Button Bar */}
                 <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-accent-amber)]/25 text-[var(--color-coffee-dark)] flex items-center justify-between text-sm font-black transition-colors group-hover:text-[#B45309]">
                   <span className="tracking-wide flex items-center gap-1.5 font-black">
-                    PILIH KEPUTUSAN A
+                    {t('campusEvent.chooseA', undefined, locale)}
                   </span>
                   <CheckCircle2 size={18} className="text-[var(--color-accent-amber)] group-hover:scale-110 transition-transform" />
                 </div>
@@ -332,7 +332,7 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                 {/* Direct Action Button Bar */}
                 <div className="relative z-10 overflow-hidden pt-3 border-t border-[var(--color-coffee-roast)]/20 text-[var(--color-coffee-roast)] flex items-center justify-between text-sm font-black transition-colors group-hover:text-[#5C3D28]">
                   <span className="tracking-wide flex items-center gap-1.5 font-black">
-                    PILIH KEPUTUSAN B
+                    {t('campusEvent.chooseB', undefined, locale)}
                   </span>
                   <CheckCircle2 size={18} className="text-[var(--color-coffee-roast)] group-hover:scale-110 transition-transform" />
                 </div>

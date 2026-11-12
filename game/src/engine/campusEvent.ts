@@ -13,6 +13,8 @@ import type {
   TaskScale,
 } from '../data/types'
 import { clampStat, getChapter } from './formula'
+import { t, type LocaleId } from './i18n'
+import { getEventConditionDisplay } from '../data/eventConditionTranslations'
 
 export type EventModifierRule = {
   understandingDelta?: number
@@ -212,7 +214,7 @@ export const EVENT_CONDITION_DISPLAY: Record<string, EventConditionDisplayInfo> 
   },
 }
 
-export { getEventConditionDisplay } from '../data/eventConditionTranslations';
+export { getEventConditionDisplay }
 
 export const applyEventTechniqueModifiers = (
   conditions: ConditionState[] | undefined,
@@ -407,7 +409,8 @@ export type CampusEventChoiceFeedback = {
 
 export const getCampusEventFeedback = (
   choice: CampusEventChoice,
-  run: { cycle: number; activeConditions?: ConditionState[] }
+  run: { cycle: number; activeConditions?: ConditionState[] },
+  locale: LocaleId = 'id'
 ): CampusEventChoiceFeedback => {
   const items: CampusEventFeedbackBadge[] = []
   const hasFlowState = (run.activeConditions ?? []).some((c) => c.key === 'buff_flow_state')
@@ -415,56 +418,64 @@ export const getCampusEventFeedback = (
 
   // 1. Progres Pengerjaan
   if (choice.progress > 0) {
-    items.push({ text: `+${choice.progress} Progres`, type: 'progress' })
+    items.push({ text: `+${choice.progress} ${t('common.progress', undefined, locale)}`, type: 'progress' })
   }
 
   // 2. Pemahaman
   if (choice.understanding > 0) {
-    items.push({ text: `+${choice.understanding} Pemahaman`, type: 'gain' })
+    items.push({ text: `+${choice.understanding} ${t('common.understanding', undefined, locale)}`, type: 'gain' })
   } else if (choice.understanding < 0) {
-    items.push({ text: `${choice.understanding} Pemahaman`, type: 'loss' })
+    items.push({ text: `${choice.understanding} ${t('common.understanding', undefined, locale)}`, type: 'loss' })
   }
 
   // 3. Energi
   if (choice.energy > 0) {
-    items.push({ text: `+${choice.energy} Energi`, type: 'gain' })
+    items.push({ text: `+${choice.energy} ${t('common.energy', undefined, locale)}`, type: 'gain' })
   } else if (choice.energy < 0) {
-    items.push({ text: `${choice.energy} Energi`, type: 'loss' })
+    items.push({ text: `${choice.energy} ${t('common.energy', undefined, locale)}`, type: 'loss' })
   }
 
   // 4. Joy
   if (choice.joy > 0) {
-    items.push({ text: `+${choice.joy} Joy`, type: 'gain' })
+    items.push({ text: `+${choice.joy} ${t('common.joy', undefined, locale)}`, type: 'gain' })
   } else if (choice.joy < 0) {
-    items.push({ text: `${choice.joy} Joy`, type: 'loss' })
+    items.push({ text: `${choice.joy} ${t('common.joy', undefined, locale)}`, type: 'loss' })
   }
 
   // 5. Stres (Memperhitungkan Flow State & W.O.O.P.)
   if (hasFlowState && choice.stress > 0) {
-    items.push({ text: '0 Stres (Flow State)', type: 'gain' })
+    items.push({ text: t('campusEvent.flowStateZeroStress', undefined, locale), type: 'gain' })
   } else if (hasWoop && choice.stress > 1) {
-    items.push({ text: '+1 Stres (Tertahan WOOP)', type: 'stress' })
+    items.push({ text: t('campusEvent.woopBlockedStress', undefined, locale), type: 'stress' })
   } else if (choice.stress > 0) {
-    items.push({ text: `+${choice.stress} Stres`, type: 'stress' })
+    items.push({ text: `+${choice.stress} ${t('common.stress', undefined, locale)}`, type: 'stress' })
   } else if (choice.stress < 0) {
-    items.push({ text: `${choice.stress} Stres`, type: 'gain' })
+    items.push({ text: `${choice.stress} ${t('common.stress', undefined, locale)}`, type: 'gain' })
   }
 
   // 6. Efek Status Khusus
   const cond = parseSpecialStatus(choice.specialStatus, run.cycle)
   let activeEffectName: string | null = null
   if (cond) {
-    activeEffectName = cond.name
-    items.push({ text: `✨ Efek ${cond.name} Telah Aktif!`, type: 'gain' })
+    const condDisplay = getEventConditionDisplay(cond.key, locale)
+    const effectName = condDisplay?.title ?? cond.name
+    activeEffectName = effectName
+    items.push({
+      text: t('campusEvent.effectActiveBadge', { effect: effectName }, locale),
+      type: 'gain',
+    })
   } else if (hasFlowState && choice.stress > 0) {
     activeEffectName = 'Flow State'
-    items.push({ text: '✨ Efek Flow State Telah Aktif!', type: 'gain' })
+    items.push({
+      text: t('campusEvent.effectActiveBadge', { effect: 'Flow State' }, locale),
+      type: 'gain',
+    })
   }
 
-  const choiceTitle = choice.label || choice.text || 'Pilihan Keputusan'
+  const choiceTitle = choice.label || choice.text || t('campusEvent.defaultChoiceTitle', undefined, locale)
   const interludeText = activeEffectName
-    ? `⚡ Dilema Kampus: Pilihan "${choiceTitle}" diambil. Efek ${activeEffectName} telah aktif!`
-    : `⚡ Dilema Kampus: Pilihan "${choiceTitle}" diambil!`
+    ? t('campusEvent.toastTakenWithEffect', { choice: choiceTitle, effect: activeEffectName }, locale)
+    : t('campusEvent.toastTaken', { choice: choiceTitle }, locale)
 
   return { items, activeEffectName, interludeText }
 }

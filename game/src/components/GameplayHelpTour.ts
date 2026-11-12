@@ -60,6 +60,96 @@ export const INTERACTIVE_TUTORIAL_STEPS: InteractiveTutorialStepDef[] = [
   },
 ];
 
+export function getInteractiveTutorialSteps(locale: LocaleId = getActiveLocale()): InteractiveTutorialStepDef[] {
+  const isEn = locale === 'en' || locale === 'en-slang';
+  const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
+  const isEs = locale === 'es-MX';
+
+  return [
+    {
+      element: '#tutorial-pin-slots',
+      modalView: 'NONE',
+      title: isZh ? '1. 这是你的任务桌面（学业目标）' :
+             isJa ? '1. あなたの課題デスク（学習目標）' :
+             isEs ? '1. Tu Escritorio de Tareas (Metas del Semestre)' :
+             isEn ? '1. Active Task Docket (Study Targets)' :
+             '1. Ini Meja Tugasmu (Target Kuliah)',
+      description: isZh ? '<strong>选择要攻克的任务目标</strong><br>• 点击桌面上的任意一份作业将其设为当前学习目标。<br>• 上方绿条为课程理解度，下方蓝条为作业完成进度 (0–100%)。' :
+                   isJa ? '<strong>取り組む課題を選択</strong><br>• 机の上の課題をクリックしてアクティブな学習対象に設定。<br>• 上の緑バーは講義理解度、下の青バーは課題の進捗率 (0〜100%) です。' :
+                   isEs ? '<strong>Elige la tarea a trabajar</strong><br>• Toca una tarea en tu escritorio para enfocar tus cartas en ella.<br>• Barra superior: Comprensión. Barra inferior: Avance de tarea (0–100%).' :
+                   isEn ? '<strong>Target Your Homework</strong><br>• Click an assignment on your desk to set it as active focus.<br>• Top bar is Course Understanding, bottom bar is Task Progress (0–100%).' :
+                   '<strong>Pilih Tugas yang Ingin Dikerjakan</strong><br>• Klik salah satu tugas di mejamu untuk menjadikannya sasaran belajar aktif.<br>• Bar atas adalah Pemahaman Kuliah, bar bawah adalah Progres Tugas (0–100%).',
+      side: 'bottom',
+      align: 'start',
+    },
+    {
+      element: '#tutorial-hand-cards',
+      modalView: 'NONE',
+      title: isZh ? '2. 这是你的学习手牌（解题工具）' :
+             isJa ? '2. 学習カード（課題を解く道具）' :
+             isEs ? '2. Tus Cartas de Estudio (Tus Herramientas)' :
+             isEn ? '2. Hand Study Cards (Homework Tools)' :
+             '2. Ini Kartu Belajarmu (Alat Nugas)',
+      description: isZh ? '<strong>制定每一回合的学习策略</strong><br>• 每个时段你将从笔记牌库中抽取3张学习技巧卡。<br>• 点击卡牌查看具体效果，并将其施加至目标任务。' :
+                   isJa ? '<strong>ターンごとの学習法を選択</strong><br>• 毎フェーズ、ノートから3枚の学習テクニックカードを引きます。<br>• カードをクリックして効果を確認し、目標課題にプレイしましょう。' :
+                   isEs ? '<strong>Decide tu estrategia de estudio</strong><br>• En cada turno robas 3 cartas de técnicas de tus apuntes.<br>• Toca una carta para ver sus efectos y jugarla sobre tu tarea.' :
+                   isEn ? '<strong>Choose Your Study Strategy</strong><br>• Each turn you draw 3 technique cards from your notes.<br>• Click a card to inspect its stats and direct it toward your active task.' :
+                   '<strong>Pilih Cara Belajarmu Setiap Waktu</strong><br>• Di setiap babak kamu menarik 3 kartu teknik belajar dari catatanmu.<br>• Klik kartu untuk melihat efeknya dan mengarahkannya ke tugas target mejamu.',
+      side: 'top',
+      align: 'center',
+    },
+    {
+      element: '#tutorial-vitals',
+      modalView: 'NONE',
+      title: isZh ? '3. 维持精力、愉悦与压力平衡' :
+             isJa ? '3. 体力・やる気・ストレスのバランス管理' :
+             isEs ? '3. Cuida tu Energía, Alegría y Estrés' :
+             isEn ? '3. Balance Energy, Joy, & Stress' :
+             '3. Jaga Energi, Joy, & Stresmu',
+      description: isZh ? '<strong>密切监控大学生的三项核心生命体征</strong><br>• <strong>精力 (0–10):</strong> 做作业的体能储备（严禁降至0⚡）。<br>• <strong>愉悦 (0–10):</strong> 学习心态与士气（连续4回合为0将直接退学）。<br>• <strong>压力 (0–10):</strong> 精神超载负荷（连续3回合为10将过劳倒下）。' :
+                   isJa ? '<strong>学生生活の3大バイタルを管理</strong><br>• <strong>エネルギー:</strong> 課題をこなす体力（0⚡にならないよう注意）。<br>• <strong>やる気 (Joy):</strong> 学習意欲（4ターン連続で0になると退学）。<br>• <strong>ストレス:</strong> 精神負荷（10のまま3ターン経過すると過労で倒れます）。' :
+                   isEs ? '<strong>Monitorea los 3 signos vitales universitarios</strong><br>• <strong>Energía:</strong> Tu pila para hacer tareas (¡que no llegue a 0⚡!).<br>• <strong>Alegría (Joy):</strong> Moral de estudio (4 turnos en 0 y tiras la toalla).<br>• <strong>Estrés:</strong> Carga mental (3 turnos en 10 y colapsas al hospital).' :
+                   isEn ? '<strong>Monitor Your 3 Core Student Vitals</strong><br>• <strong>Energy:</strong> Homework stamina (never let it drop to 0⚡).<br>• <strong>Joy:</strong> Study morale (0 for 4 consecutive turns causes dropout).<br>• <strong>Stress:</strong> Panic load (10 for 3 consecutive turns causes collapse).' :
+                   '<strong>Pantau Kondisi Vitalitas Mahasiswa</strong><br>• <strong>Energi:</strong> Bahan bakar nugas (jangan sampai 0⚡).<br>• <strong>Joy:</strong> Semangat belajar (jangan biarkan 0 selama 4 babak berturut-turut).<br>• <strong>Stres:</strong> Beban pikiran (jangan biarkan 10 selama 3 babak berturut-turut).',
+      side: 'bottom',
+      align: 'center',
+    },
+    {
+      element: '#tutorial-rest-button',
+      modalView: 'NONE',
+      title: isZh ? '4. 使用咖啡按钮小憩回血' :
+             isJa ? '4. コーヒーボタンで休息' :
+             isEs ? '4. Usa la Taza de Café para Descansar' :
+             isEn ? '4. Use the Coffee Button to Rest' :
+             '4. Gunakan Tombol Kopi untuk Istirahat',
+      description: isZh ? '<strong>恢复体能并平复紧张神经</strong><br>• 当精力不足或压力攀升时，轻触咖啡按钮进行休息 (+3⚡, -2压力)。<br>• 随后点击正中央的“执行行动”推进学期钟表！' :
+                   isJa ? '<strong>スタミナ回復＆ストレス緩和</strong><br>• 体力不足やストレス増加時は、コーヒーカップを押して休息 (+3⚡, -2ストレス)。<br>• その後、中央の「アクション実行」を押して時間を進めましょう！' :
+                   isEs ? '<strong>Recupera pila y calma los nervios</strong><br>• Cuando andes sin energía o con mucho estrés, pícale a la taza de Café (+3⚡, -2 Estrés).<br>• ¡Luego presiona el botón central de Ejecutar para avanzar el reloj!' :
+                   isEn ? '<strong>Recover Stamina & Cool Stress</strong><br>• When low on energy or stress spikes, press the Coffee cup to rest (+3⚡, -2 Stress).<br>• Then hit the Execute button in the center to advance the clock!' :
+                   '<strong>Pulihkan Stamina & Redakan Stres</strong><br>• Saat kehabisan energi atau stres meninggi, tekan tombol cangkir Kopi untuk istirahat (+3⚡, -2 Stres).<br>• Setelah itu, tekan tombol Jalankan Aksi di tengah!',
+      side: 'top',
+      align: 'center',
+    },
+  ];
+}
+
+export function getInteractiveTutorialLabels(locale: LocaleId = getActiveLocale()) {
+  switch (locale) {
+    case 'zh':
+      return { next: '下一步 ▶', prev: '◀ 上一步', done: '开始实训！⚡', progress: '第 {{current}} 步 / 共 {{total}} 步' };
+    case 'ja':
+      return { next: '次へ ▶', prev: '◀ 戻る', done: '実践スタート！⚡', progress: 'ステップ {{current}} / {{total}}' };
+    case 'es-MX':
+      return { next: 'Siguiente ▶', prev: '◀ Atrás', done: '¡A Practicar! ⚡', progress: 'Paso {{current}} de {{total}}' };
+    case 'en':
+    case 'en-slang':
+      return { next: 'Next ▶', prev: '◀ Back', done: 'Start Practice! ⚡', progress: 'Step {{current}} of {{total}}' };
+    default:
+      return { next: 'Lanjut ▶', prev: '◀ Kembali', done: 'Mulai Praktik! ⚡', progress: 'Tahap {{current}} dari {{total}}' };
+  }
+}
+
 const LOCALIZED_TOUR_STEPS: Record<LocaleId, {
   steps: Array<{ title: string; desc: string }>;
   nextBtn: string;

@@ -27,42 +27,33 @@ export interface FigmaCardViewProps {
 }
 
 export function getDefaultFigmaCardCopy(card: TechniqueData, locale: string = 'id'): { name: string; description: string } {
+  const cleanName = card.name.replace(/\s*\([^)]*\)/g, '').trim();
   if (card.id === 'TEK_23') {
     return {
-      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+      name: cleanName,
       description: locale === 'id' ? 'Refreshing produktif ngerjain proyek sampingan yang asyik buat balikin mood.' : card.description,
     };
   }
   if (card.id === 'TEK_38') {
     return {
-      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+      name: cleanName,
       description: 'The Star, the Sun, the Moon, it is I, who conquer The World.',
     };
   }
   if (card.id === 'TEK_36') {
     return {
-      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
-      description: locale === 'id' ? 'Membumilah.' :
-                   locale === 'zh' ? '脚踏实地。' :
-                   locale === 'ja' ? '地に足をつけろ。' :
-                   locale === 'es-MX' ? 'Mantén los pies en la tierra.' :
-                   locale === 'en-slang' ? 'Keep it 100.' :
-                   'Stay grounded.',
+      name: cleanName,
+      description: locale === 'id' ? 'Membumilah.' : 'Adapt.',
     };
   }
   if (card.id === 'TEK_37') {
     return {
-      name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
-      description: locale === 'id' ? 'Revival' :
-                   locale === 'zh' ? '苏生' :
-                   locale === 'ja' ? 'リバイバル' :
-                   locale === 'es-MX' ? 'Resurrección' :
-                   locale === 'en-slang' ? 'Revive' :
-                   'Revival',
+      name: cleanName,
+      description: 'Revival',
     };
   }
   return {
-    name: card.name.replace(/\s*\([^)]*\)/g, '').trim(),
+    name: cleanName,
     description: card.description,
   };
 }

@@ -4,6 +4,7 @@ import { X, Trophy } from 'lucide-react';
 import { ModalBackdrop } from './ModalBackdrop';
 import { EndingCatalogView } from './EndingCatalogView';
 import { useGameStore } from '../store/useGameStore';
+import { useSettingsStore } from '../store/useSettingsStore';
 import { soundManager } from './AudioPlayer';
 
 interface EndingGalleryModalProps {
@@ -13,8 +14,42 @@ interface EndingGalleryModalProps {
 
 export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, onClose }) => {
   const archive = useGameStore((s) => s.archive);
+  const locale = useSettingsStore((s) => s.locale);
   if (!isOpen) return null;
   const totalUnlocked = new Set((archive?.completedRuns ?? []).map((r) => r.endingId)).size;
+
+  const getSubTitle = () => {
+    switch (locale) {
+      case 'zh': return '学生成就百科';
+      case 'ja': return '学生実績百科';
+      case 'es-MX': return 'ENCICLOPEDIA DE LOGROS ESTUDIANTILES';
+      case 'en':
+      case 'en-slang': return 'STUDENT ACHIEVEMENT CODEX';
+      default: return 'ENSIKLOPEDIA CAPAIAN MAHASISWA';
+    }
+  };
+
+  const getMainTitle = () => {
+    switch (locale) {
+      case 'zh': return '10种学期结局画廊';
+      case 'ja': return '10通りの学期エンディングギャラリー';
+      case 'es-MX': return 'Galería de 10 Finales de Semestre';
+      case 'en':
+      case 'en-slang': return '10 Semester Endings Gallery';
+      default: return 'Galeri 10 Ending Semester';
+    }
+  };
+
+  const getUnlockedText = () => {
+    switch (locale) {
+      case 'zh': return `${totalUnlocked}/10 已解锁`;
+      case 'ja': return `${totalUnlocked}/10 解放済み`;
+      case 'es-MX': return `${totalUnlocked}/10 Desbloqueados`;
+      case 'en':
+      case 'en-slang': return `${totalUnlocked}/10 Unlocked`;
+      default: return `${totalUnlocked}/10 Terbuka`;
+    }
+  };
 
   return (
     <ModalBackdrop zIndex="z-[130]" onClose={onClose}>
@@ -26,12 +61,12 @@ export const EndingGalleryModal: React.FC<EndingGalleryModalProps> = ({ isOpen, 
             </div>
             <div>
               <span className="text-xs font-black text-[#8C6D53] tracking-wider uppercase">
-                ENSIKLOPEDIA CAPAIAN MAHASISWA
+                {getSubTitle()}
               </span>
               <h2 className="text-2xl font-black text-[#3D2614] mt-0.5 flex items-center gap-2.5">
-                <span>Galeri 10 Ending Semester</span>
+                <span>{getMainTitle()}</span>
                 <span className="text-sm font-extrabold text-[#5C3D24] px-2.5 py-0.5 rounded-lg bg-[#EADBCE] border border-[#CBB59D]">
-                  {totalUnlocked}/10 Terbuka
+                  {getUnlockedText()}
                 </span>
               </h2>
             </div>

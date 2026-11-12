@@ -101,7 +101,7 @@ export const CardInspectorPanel: React.FC<CardInspectorPanelProps> = ({
             </span>
           </div>
           <h3 className="text-2xl font-black text-[var(--color-ink)] leading-tight truncate">
-            {isDisguisedDevil ? 'The Devil Himself' : card.name}
+            {isDisguisedDevil ? 'The Devil Himself' : (locale === 'id' ? card.name : card.name.replace(/\s*\([^)]*\)/g, '').trim())}
           </h3>
         </div>
 

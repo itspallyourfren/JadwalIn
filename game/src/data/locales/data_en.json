@@ -2,12 +2,12 @@
   "techniques": {
     "TEK_01": {
       "name": "Pomodoro Technique",
-      "description": "Set a 25-minute timer to concentrate on your materials without distractions, followed by a 5-minute break.",
+      "description": "Setting a 25-minute timer to concentrate on your materials without distractions, followed by a 5-minute break.",
       "specialEffect": "Directly adds +15% Comprehension Points to your targeted assignment's course (min +1 point)."
     },
     "TEK_02": {
       "name": "Task Chunking",
-      "description": "Instead of stressing over a lengthy paper all at once, you break it into research, outlining, and drafting.",
+      "description": "Breaking a massive, multi-page paper into smaller steps: finding sources, outlining, and drafting.",
       "specialEffect": "Splits 1 active assignment into 3 manageable chunks (each needing only 1/3 progress) to ease the mental burden (not valid on Thesis)."
     },
     "TEK_03": {
@@ -17,302 +17,302 @@
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",
-      "description": "Starting a difficult paragraph intentionally so your brain stays actively reminded of the unfinished work.",
+      "description": "Opening the first chapter and reading just a little so your brain stays eager to finish the rest.",
       "specialEffect": "Curiosity spark: If course Comprehension is under 30 pts, immediately grants +20 Comprehension Points."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
-      "description": "Marking a big red X on your desk wall calendar every single day you make consistent study progress.",
+      "description": "Marking a red cross on your calendar each day you study to keep an unbroken streak of consistency.",
       "specialEffect": "Habit streak: Grants scaling progress when played consecutively without breaking the chain: 8 + (n × 2) pts."
     },
     "TEK_06": {
       "name": "The 85% Rule",
-      "description": "Stopping obsessive perfectionism and submitting an 85% complete assignment without hesitation.",
+      "description": "Submitting your assignment once it reaches solid quality instead of endlessly chasing perfection.",
       "specialEffect": "Anti-perfectionism clutch: If an assignment reaches 85% or higher, immediately marks it as 100% completed (not valid on Thesis)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
-      "description": "Locking your smartphone inside a cabinet and shutting off Wi-Fi so there is zero chance to open social media.",
+      "description": "Handing your phone to a trusted friend until your chapter outline is completely done.",
       "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2.5x."
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
-      "description": "Telling yourself you will only read for 10 minutes, but ending up fully immersed once the timer rings.",
+      "description": "Committing to working on your assignment for just ten minutes before deciding whether to stop.",
       "specialEffect": "Anti-slump catalyst (Active if Joy > 3): 50% chance to grant either +30 Progress to a random active task OR +25 Comprehension."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
-      "description": "Tackling the most headache-inducing assignment first thing in the morning so the rest of the day feels breezy.",
+      "description": "Tackling your hardest, most intimidating homework assignment first thing in the morning.",
       "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
     },
     "TEK_10": {
-      "name": "Pareto Principle (80/20)",
-      "description": "Zeroing in on the 20% core syllabus topics most likely to appear on the exam instead of reading cover to cover.",
+      "name": "Pareto Principle",
+      "description": "Focusing on the 20% of core concepts that deliver 80% of your exam results.",
       "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
     },
     "TEK_11": {
       "name": "The 1-3-5 Rule",
-      "description": "Jotting down today's targets on a sticky note: 1 major project, 3 medium assignments, and 5 quick errands.",
+      "description": "Limiting your daily to-do list to 1 major task, 3 medium assignments, and 5 quick chores.",
       "specialEffect": "Structured daily roadmap: Organizes pending tasks and boosts overall task efficiency by +10% this phase."
     },
     "TEK_12": {
       "name": "Time Blocking",
-      "description": "Shading distinct study blocks in your agenda planner, firmly turning down hangout invites during those hours.",
+      "description": "Dedication-blocking specific hours on your daily calendar exclusively for deep coursework.",
       "specialEffect": "Protected focus blocks: Playing study cards in sequence awards +2 extra Progress per card played."
     },
     "TEK_13": {
       "name": "WOOP Framework",
-      "description": "Visualizing timely graduation, acknowledging your procrastination traps, and drafting concrete backup plans.",
+      "description": "Clarifying your study wish and outcome while preparing practical fixes for obstacles ahead.",
       "specialEffect": "Wish-Outcome-Obstacle-Plan: Reduces Stress by -3 and fortifies mental resistance against negative events."
     },
     "TEK_14": {
       "name": "Premortem Analysis",
-      "description": "Imagining the worst-case scenario of an advisor rejecting your paper, then pre-fixing every weak argument.",
+      "description": "Imagining your project deadline went wrong so you can fix potential oversights in advance.",
       "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
     },
     "TEK_15": {
       "name": "Feynman Technique",
-      "description": "Explaining intricate theoretical concepts aloud in simple layman terms as if teaching a young sibling.",
+      "description": "Explaining complex course concepts in plain language as if teaching a younger classmate.",
       "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
     },
     "TEK_16": {
-      "name": "Active Recall & Flashcard",
+      "name": "Active Recall & Flashcards",
       "description": "Shutting your lecture notes and testing memory retention using flashcard stacks without peeking at answers.",
       "specialEffect": "Memory drill: Immediately tests course retention for +15 Comprehension, with bonus +5 if Energy > 5."
     },
     "TEK_17": {
       "name": "SQ3R Method",
-      "description": "Sitting calmly in the evening to Survey, Question, Read, Recite, and Review chapter contents thoroughly.",
+      "description": "Surveying, questioning, reading, reciting, and reviewing academic chapters thoroughly.",
       "specialEffect": "Comprehensive textbook mastery: Massive +20 Comprehension on active subject at the cost of -4 Energy."
     },
     "TEK_18": {
       "name": "The Blurting Method",
-      "description": "Reading lecture slides for 10 minutes, closing them, and scribbling everything you recall onto blank paper.",
+      "description": "Writing down everything you can recall on a blank sheet within five minutes after reading.",
       "specialEffect": "Knowledge purge: Grants +12 Comprehension and reveals hidden exam focus questions."
     },
     "TEK_19": {
       "name": "Interleaving Method",
-      "description": "Alternating between statistics problem sets and communication theory so your brain never grows stale.",
+      "description": "Alternating study sessions between different subjects instead of burning out on just one.",
       "specialEffect": "Cross-disciplinary agility: Playing this alongside another subject's task grants +8 Progress to both."
     },
     "TEK_20": {
       "name": "Leitner System",
-      "description": "Sorting flashcards into tiered boxes so mastered topics are only reviewed every few days.",
+      "description": "Sorting flashcards into multiple boxes based on how well you have memorized each concept.",
       "specialEffect": "Spaced retrieval system: Reduces future study energy costs for this course by -1 permanently."
     },
     "TEK_21": {
       "name": "Mind Mapping",
-      "description": "Drawing a colorful branch diagram across drawing paper to visualize connections between course chapters.",
+      "description": "Connecting ideas and lecture topics into colorful branching tree diagrams across wide paper.",
       "specialEffect": "Holistic clarity: Grants +10 Comprehension and lowers overall Mental Burden by -1 point."
     },
     "TEK_22": {
       "name": "Dual Coding",
-      "description": "Pairing theoretical paragraphs with margin sketches and workflow charts to cement concepts in visual memory.",
+      "description": "Pairing verbal lecture notes with visual doodles, sketches, and flowcharts on the margins.",
       "specialEffect": "Visual anchor: Adds +8 Comprehension and +6 Progress simultaneously to visual or lab courses."
     },
     "TEK_23": {
-      "name": "Side Hustle",
-      "description": "Taking a refreshing productive break by working on freelance design gigs or client commissions for extra cash.",
+      "name": "Productive Procrastination",
+      "description": "Productive refreshing by working on a fun side quest to reset your mood.",
       "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
     },
     "TEK_24": {
-      "name": "Cramming All-Nighter",
-      "description": "Downing energy drinks and blasting high-tempo tracks to blast through piled-up coursework before dawn.",
+      "name": "All-Nighter Cramming",
+      "description": "Staying up until dawn fueled by instant noodles and coffee to push assignments under tight deadlines.",
       "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
-      "description": "Dividing blank sheet into 4 quadrants: Do Now, Schedule, Delegate, and Drop to avoid trivial rabbit holes.",
+      "description": "Sorting your coursework into four quadrants: Urgent & Important, down to Not Urgent & Not Important.",
       "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
     },
     "TEK_26": {
       "name": "Structured Procrastination",
-      "description": "Dreading the heavy report chapter, you channel procrastination into cleaning up presentation slide decks.",
+      "description": "Procrastinating on your primary paper by knocking out two easier, smaller assignments instead.",
       "specialEffect": "Productive diversion: Grants +14 Progress to secondary non-pinned tasks while avoiding main task burnout."
     },
     "TEK_27": {
       "name": "Action Method Sprint",
-      "description": "Transforming vague project theories into 1-2-3 concrete bullet items and knocking them out at lightning speed.",
+      "description": "Transforming messy creative ideas into immediate actionable next steps with defined verbs.",
       "specialEffect": "Rapid execution: Adds +12 Progress immediately without requiring deep comprehension."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
-      "description": "Writing down the 6 most critical priorities for tomorrow right before shutting off your room light to sleep.",
+      "description": "Writing down the six most crucial tasks before bed and tackling them strictly in order tomorrow.",
       "specialEffect": "Morning setup: Your first card played in the next Morning phase costs 0 Energy and gains +5 Progress."
     },
     "TEK_29": {
       "name": "Flow State Sprint",
-      "description": "Slipping on noise-cancelling headphones and losing all track of time as work flows effortlessly through you.",
+      "description": "Shutting off all notifications and diving into unbroken deep concentration for 90 minutes straight.",
       "specialEffect": "Deep immersion: Grants +18 Progress and +8 Comprehension while granting total immunity to stress this phase."
     },
     "TEK_30": {
       "name": "Kanban Focus",
-      "description": "Sliding task sticky notes across your mini whiteboard from 'In Progress' to 'Done' with immense satisfaction.",
+      "description": "Moving sticky notes across your board from To Do to In Progress and finally to Done.",
       "specialEffect": "Visual momentum: Whenever an active task completes this phase, immediately draws +1 extra card."
     },
     "TEK_31": {
       "name": "5-Second Rule",
-      "description": "Counting down in your head: '5, 4, 3, 2, 1—launch!' then instantly opening your document before hesitation creeps in.",
+      "description": "Counting down 5-4-3-2-1 and launching out of your chair to open your textbook before doubt creeps in.",
       "specialEffect": "Impulse ignition: Instantly starts an untouched task with +10 Progress at 0 Energy cost."
     },
     "TEK_32": {
       "name": "Rubber Duck Debugging",
-      "description": "Placing a small mascot toy on your desk and narrating your academic logic line by line until errors reveal themselves.",
+      "description": "Explaining your logic line-by-line to a rubber duck on your desk until the mistake reveals itself.",
       "specialEffect": "Socratic sounding board: Solves complex task hurdles, converting -2 Stress into +12 Comprehension."
     },
     "TEK_33": {
       "name": "Biological Prime Time",
-      "description": "Tuning into your internal circadian rhythm: absorbing deep knowledge at dawn, sprinting at noon, and resting at night.",
+      "description": "Scheduling your most demanding academic work during your natural personal peak energy hours.",
       "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
-      "description": "Typing reports at breakneck velocity while the digital clock ticks agonizingly close to the campus deadline.",
+      "description": "Setting artificial tight deadlines so you finish hours earlier instead of letting work expand.",
       "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
     },
     "TEK_35": {
       "name": "Habit Stacking",
-      "description": "Anchoring study drills onto guaranteed daily routines, like reading 5 minutes right after brewing morning tea.",
+      "description": "Attaching five minutes of coursework immediately after your morning coffee routine.",
       "specialEffect": "Routine compounding: Recurring daily trigger that adds +5 passive Progress every Morning phase."
     },
     "TEK_36": {
       "name": "Adapt",
-      "description": "Stay grounded. Channeling inner turmoil and emotional tension into productive cognitive momentum.",
+      "description": "Adapt.",
       "specialEffect": "Bhumi Exclusive: Balances volatility, converting excess Stress above 5 directly into productive Energy reserve."
     },
     "TEK_37": {
       "name": "Revival",
-      "description": "Destiny stands with me. Emergency clinical protocol to restore consciousness from acute physical exhaustion.",
+      "description": "Revival",
       "specialEffect": "Mahika Exclusive: Emergency triage that recovers +6 Energy and resets Burnout streak when near collapse."
     },
     "TEK_38": {
       "name": "The Devil Himself",
-      "description": "The Star, the Sun, the Moon, it is I, who conquer The World. A high-stakes rhetorical gamble that flips destiny.",
+      "description": "The Star, the Sun, the Moon, it is I, who conquer The World.",
       "specialEffect": "Rendra Exclusive: High-stakes roll with immense rewards or dramatic setbacks depending on courtroom charisma."
     },
     "TEK_39": {
       "name": "Sleep Consolidation",
-      "description": "Sleeping deeply after hours of heavy reading so facts and equations settle firmly into long-term memory.",
+      "description": "Going to bed early after studying to let your sleeping brain consolidate memories overnight.",
       "specialEffect": "Delayed nocturnal payout: Grants +15 Comprehension that unlocks automatically at next Morning dawn."
     },
     "TEK_40": {
-      "name": "Power Nap (NSDR)",
-      "description": "Putting on an eye mask and setting a 20-minute timer on a library couch to recharge your nervous system.",
+      "name": "Power Nap",
+      "description": "Taking a 20-minute power nap to recharge mental stamina without grogginess.",
       "specialEffect": "Non-Sleep Deep Rest: Restores +3 Energy and -2 Stress in the middle of a packed academic schedule."
     },
     "TEK_41": {
       "name": "Exercise Snack",
-      "description": "Jumping rope and stretching for ten brisk minutes beside your study desk to rush fresh oxygen to your head.",
+      "description": "Doing a quick burst of jumping jacks or pushups to boost blood flow and wipe away study lethargy.",
       "specialEffect": "Micro-workout: Refreshes stamina, granting +2 Energy and +2 Joy immediately."
     },
     "TEK_42": {
       "name": "Nature Break",
-      "description": "Opening your dorm window wide, sipping warm tea, and letting your eyes rest on the lush green campus canopy.",
+      "description": "Stepping outside to walk through campus trees and greenery to restore tired mental focus.",
       "specialEffect": "Restorative scenery: Lowers Stress by -3 and restores +2 Joy without consuming working hours."
     },
     "TEK_43": {
       "name": "Peer Teaching",
-      "description": "Drawing diagrams on a mini whiteboard to explain complex course theories until classmates fully grasp them.",
+      "description": "Partnering with a classmate to quiz and teach each other alternating sections of the syllabus.",
       "specialEffect": "Social mastery: Grants +14 Comprehension and +3 Joy when collaborating with peers."
     },
     "TEK_44": {
       "name": "Study Group",
-      "description": "Circling around a campus cafe table with group members over iced tea, trading highlighted study sheets.",
+      "description": "Gathering in the library to work side-by-side with friends for mutual accountability.",
       "specialEffect": "Collaborative synergy: Increases all active group task progress by +12 points."
     },
     "TEK_45": {
       "name": "Office Hours",
-      "description": "Mustering courage to knock on your professor's office door during afternoon hours for guidance on cryptic syllabus topics.",
+      "description": "Dropping by the professor's office during consultation hours to get direct clarity on difficult material.",
       "specialEffect": "Faculty mentorship: Clears all confusion on target course, granting guaranteed +18 Comprehension."
     },
     "TEK_46": {
       "name": "Error Log",
-      "description": "Meticulously recording incorrect practice exam questions in red ink and deconstructing where your logic faltered.",
+      "description": "Maintaining a running log of practice quiz mistakes to avoid repeating the exact same errors.",
       "specialEffect": "Diagnostic review: Immune to repeating previous academic errors; boosts exam grade probability by +15%."
     },
     "TEK_47": {
       "name": "Practice Test",
-      "description": "Closing all binders to take a strict timed mock exam without peeking at answer keys.",
+      "description": "Testing yourself under exam conditions with past papers before the real test arrives.",
       "specialEffect": "Simulation trial: High-yield evaluation offering choose-your-difficulty rewards up to +25 Progress & Comprehension."
     },
     "TEK_48": {
       "name": "Judgment of Learning",
-      "description": "Pausing before studying to honestly assess how thoroughly you truly grasp this chapter's core concepts.",
+      "description": "Predicting how well you actually understood a topic right after reading to counter the illusion of competence.",
       "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
     },
     "TEK_49": {
       "name": "If-Then Plan",
-      "description": "Pinning an implementation commitment on your corkboard: 'If distraction arises, then I take 3 deep breaths and write.'",
+      "description": "Setting explicit if-then triggers in advance, like: 'If it hits 2 PM, then I open my thesis draft.'",
       "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
     },
     "TEK_50": {
       "name": "Environment Design",
-      "description": "Decluttering your entire desk and locking your smartphone inside a wooden box so temptations stay out of reach.",
+      "description": "Clearing all clutter, gaming gear, and snacks off your desk to leave only your active books.",
       "specialEffect": "Frictionless focus: Passive protection that halves all negative event chances for 4 phases."
     },
     "TEK_51": {
       "name": "Cornell Notes",
-      "description": "Dividing binder paper into cue keywords, lecture notes, and a concise summary section at the bottom.",
+      "description": "Dividing your page into main lecture notes, left-hand recall cues, and a bottom summary.",
       "specialEffect": "Systematic synthesis: Adds +12 Comprehension and permanently speeds up revision time for this subject."
     },
     "TEK_52": {
       "name": "Freewriting Sprint",
-      "description": "Typing raw thoughts onto blank pages without pausing, ignoring spelling and grammar until the ideas flow.",
+      "description": "Typing thoughts continuously onto the screen for 15 minutes without stopping to edit typos.",
       "specialEffect": "Writer's block breaker: Instantly breaks task deadlock, granting +15 Progress on essay and writing tasks."
     },
     "TEK_53": {
       "name": "Self-Compassion Break",
-      "description": "Brewing warm chamomile tea and reassuring yourself that making study mistakes is simply part of being human.",
+      "description": "Forgiving yourself kindly for procrastinating earlier and calmly taking the next constructive step.",
       "specialEffect": "Emotional soothing: Resets negative emotional debuffs, restoring +3 Joy and reducing -4 Stress."
     },
     "TEK_54": {
       "name": "Spaced Echo",
-      "description": "Rearranging study cards into spaced repetition intervals to train durable long-term recall.",
+      "description": "Reviewing a topic across escalating intervals: tomorrow, three days later, and next week.",
       "specialEffect": "Spaced repetition: Compounds study gains over time, granting +4 Comprehension every subsequent chapter."
     },
     "TEK_55": {
       "name": "Desirable Difficulty",
-      "description": "Purposely picking challenging problem variations to build deep, resilient conceptual comprehension.",
+      "description": "Choosing challenging active practice questions over passive rereading to build deeper mastery.",
       "specialEffect": "Cognitive resistance: High cognitive friction that demands +2 Energy but awards +20 deep Comprehension."
     },
     "TEK_56": {
       "name": "Incubation Walk",
-      "description": "Taking a leisurely twilight walk around the university lake while letting subconscious thoughts untangle your thesis.",
+      "description": "Walking around the block to let your subconscious mind quietly connect unresolved essay arguments.",
       "specialEffect": "Subconscious incubation: Resolves creative blockages, granting sudden +15 breakthrough Progress."
     },
     "TEK_57": {
       "name": "Elaborative Interrogation",
-      "description": "Inscribing critical 'Why?' questions in your notebook and tracing explanations down to foundational axioms.",
+      "description": "Asking yourself 'Why does this concept work this way?' repeatedly until the core mechanism clicks.",
       "specialEffect": "Root inquiry: Drills into core principles, granting +16 Comprehension and revealing hidden syllabus synergies."
     },
     "TEK_58": {
       "name": "Deliberate Practice",
-      "description": "Drafting thesis arguments and research methodologies with microscopic precision at the very edge of your abilities.",
+      "description": "Focusing single-mindedly on practicing your weakest syllabus areas with continuous targeted feedback.",
       "specialEffect": "Expert calibration: Ultimate capstone practice granting +22 Progress and +18 Comprehension on major projects."
     },
     "FAL_01": {
-      "name": "Ad Hominem (Personal Attack)",
-      "description": "The professor has a personal grudge against me, so why even bother taking this assignment seriously!",
+      "name": "Ad Hominem",
+      "description": "Blaming the professor for being unfair and refusing to put effort into the assignment.",
       "specialEffect": "Unplayable. While in hand: Stress penalty from all played techniques increases by +2."
     },
     "FAL_02": {
-      "name": "Straw Man (Distorting Issues)",
-      "description": "This huge term paper is just the faculty's way of stealing our sleep, so I'll just write complete nonsense!",
+      "name": "Straw Man",
+      "description": "Dismissing the paper as busywork meant to rob sleep, justifying rushed and sloppy work.",
       "specialEffect": "Unplayable. While in hand: All Comprehension gains from study cards become 0."
     },
     "FAL_03": {
       "name": "Survivorship Bias",
-      "description": "Tons of billionaires dropped out and my friend barely started last night and passed, I'll be totally fine!",
+      "description": "Assuming you can slack off and pull an all-nighter for an A just because one senior did it.",
       "specialEffect": "Unplayable. While in hand: All Progress gains from played cards are reduced by 50%."
     },
     "FAL_04": {
       "name": "Appeal to Authority",
-      "description": "Senior students last year said this won't be on the exam, just copy the old template and don't overthink it!",
+      "description": "Believing an online hustle influencer that sleep is for the weak and running on empty.",
       "specialEffect": "Unplayable. While in hand: Energy cost for all other cards in hand increases by +2."
     },
     "FAL_05": {
-      "name": "False Dilemma (Black-or-White)",
-      "description": "I only have two choices: get a 100% flawless score today, or my entire college future is ruined!",
+      "name": "False Dilemma",
+      "description": "Believing that if you cannot complete the paper perfectly, it is not worth starting today.",
       "specialEffect": "Unplayable. While in hand: Playing study cards causes Joy to immediately drop by -2."
     }
   },
@@ -408,47 +408,47 @@
     },
     "IST_02": {
       "name": "Deep Sleep",
-      "description": "Sleeping soundly through the night to restore full stamina and clear mental fatigue."
+      "description": "Sleeping soundly through the night to restore energy reserves fully."
     },
     "IST_03": {
-      "name": "Overslept Accident",
-      "description": "Accidentally snoozing your alarm and waking up in a disoriented rush."
+      "name": "Oversleeping",
+      "description": "Sleeping through your alarms and losing valuable daylight study hours."
     },
     "IST_04": {
-      "name": "Podcast Session",
-      "description": "Listening to chill commentary and conversational audio to relax your mind."
+      "name": "Listening to Podcasts",
+      "description": "Tuning into an entertaining podcast to unwind mental tension."
     },
     "IST_05": {
       "name": "Doomscrolling",
-      "description": "Losing an hour scrolling short-form social video feeds aimlessly."
+      "description": "Aimlessly scrolling social media feeds while precious study hours slip away."
     },
     "IST_06": {
-      "name": "Cafeteria Hangout",
-      "description": "Sitting at the campus food court laughing and chatting with close friends."
+      "name": "Campus Hangout",
+      "description": "Chilling at the student cafeteria with close friends to boost morale."
     },
     "IST_07": {
-      "name": "Late-Night Hangout",
-      "description": "Staying out past midnight talking at a cafe, losing valuable sleep."
+      "name": "Staying Out Late",
+      "description": "Losing track of time hanging out past midnight and crashing exhausted."
     },
     "IST_08": {
-      "name": "Reading Light Fiction",
-      "description": "Diving into a captivating light novel to escape academic pressure."
+      "name": "Reading Light Novels",
+      "description": "Immersing yourself in a light fantasy story to escape academic stress."
     },
     "IST_09": {
-      "name": "Bed Overthinking",
-      "description": "Lying in bed staring at the ceiling while worrying about future career paths."
+      "name": "Bedtime Overthinking",
+      "description": "Lying in bed meant to rest, but trapped in spirals about future deadlines."
     },
     "IST_10": {
-      "name": "Binge-Watching Series",
-      "description": "Watching multiple drama episodes back-to-back instead of going to bed."
+      "name": "Binge-Watching Marathon",
+      "description": "Watching episode after episode of a series until afternoon turns to dark."
     },
     "IST_11": {
       "name": "Heavy Meal & Food Coma",
-      "description": "Eating a massive comfort food lunch and feeling an overwhelming urge to nap."
+      "description": "Overeating delicious food until your eyelids feel like lead weights."
     },
     "IST_12": {
       "name": "Impulsive Room Cleaning",
-      "description": "Suddenly cleaning and rearranging your entire dorm room to dodge homework."
+      "description": "Suddenly vacuuming and organizing shelves just to delay starting homework."
     }
   },
   "characters": {
@@ -457,10 +457,10 @@
       "major": "B.A. Public Relations",
       "faculty": "Faculty of Communication",
       "traitName": "Social Butterfly",
-      "positiveTrait": "Taking social rests (hanging out at the cafeteria or gaming with friends) grants an extra +2 Joy bonus to keep spirits high.",
-      "negativeTrait": "Stamina drains faster when forcing late-night study. Cards played during Night phase demand +1 more Energy.",
-      "finalProjectSpawn": "Thesis appears between Day 8 and Day 9 of the semester.",
-      "description": "A friendly and outgoing PR student burdened by eldest-child expectations. Caring brother to Rangga and close friends with Divan and Bhumi. Thrives among crowds but prone to overthinking and energy waste when isolated late at night.",
+      "positiveTrait": "Gains an extra +2 Joy bonus during social rests (cafeteria hangout or gaming with friends).",
+      "negativeTrait": "Energy drains faster when forcing late-night study. Cards played at Night cost +1 more Energy.",
+      "finalProjectSpawn": "Thesis project appears between Day 8 and Day 9.",
+      "description": "A friendly PR student shouldering eldest-child expectations. Thrives among crowds but wastes energy late at night.",
       "extendedLore": "Raden is the eldest sibling of a large family carrying his parents' highest hopes. At campus, he is sociable and active in student organizations. Beneath his bright demeanor, however, he shoulders the psychological weight of perfectionism and anxiety over letting his family down.",
       "skillName": "Social Butterfly & Community Resonance",
       "summary": "Restores mental joy during social gatherings, but stamina plummets when forced into solitary late-night studying.",
@@ -473,11 +473,11 @@
       "name": "Nirmala",
       "major": "B.A. Indonesian Literature",
       "faculty": "Faculty of Humanities",
-      "traitName": "Melancholic Muse",
-      "positiveTrait": "High Joy boosts creative writing flow and grants +2 Progress to literature coursework.",
-      "negativeTrait": "Prone to morning lethargy (Lesu Pagi) which limits card options to 2 during Morning phase.",
-      "finalProjectSpawn": "Thesis project unlocks after midterm evaluation.",
-      "description": "A contemplative literature student who finds inspiration in quiet poetry and solitude. Shines brightly when mood is elevated, but struggles with early morning classes.",
+      "traitName": "Literary Solitude",
+      "positiveTrait": "Enjoys deep focus when studying solo. Reading and solitary rests grant +2 Joy bonus.",
+      "negativeTrait": "Overwhelmed by noisy social crowds. Group activities drain Joy and increase Stress.",
+      "finalProjectSpawn": "Literary anthology thesis appears between Day 8 and Day 9.",
+      "description": "A quiet literature student finding peace in poetry and quiet library corners.",
       "extendedLore": "Nirmala navigates university life through literary critique and creative prose. She feels emotions intensely, channeling them into exquisite essays when her spirits are high.",
       "skillName": "Melancholic Muse & Creative Flow",
       "summary": "Turns emotional depth into literary mastery, but suffers sluggish morning starts.",
@@ -488,13 +488,13 @@
     },
     "CHR-03": {
       "name": "Celyn",
-      "major": "B.Des Visual Communication Design",
+      "major": "B.Des. Visual Communication",
       "faculty": "Faculty of Art & Design",
-      "traitName": "Aesthetic Perfectionist",
-      "positiveTrait": "Visual design assignments gain +3 bonus progress whenever played alongside dual-coding techniques.",
-      "negativeTrait": "Perfectionist hesitation: Cannot clutch-submit tasks using the 85% rule.",
-      "finalProjectSpawn": "Final Design Exhibition portfolio arrives on Day 9.",
-      "description": "A talented VCD student dedicated to visual perfection. Never settles for mediocre drafts, demanding excellence at the cost of chronic deadline tension.",
+      "traitName": "Artistic Perfectionism",
+      "positiveTrait": "Visual notes and mind maps yield +25% extra Course Understanding.",
+      "negativeTrait": "Rejects the 85% Rule. Refuses to turn in assignments unless 100% finished.",
+      "finalProjectSpawn": "Design portfolio final project appears between Day 5 and Day 8.",
+      "description": "A passionate designer who crafts beautiful visual assets but obsesses over every pixel.",
       "extendedLore": "Celyn lives and breathes typography, color theory, and digital illustration. Her portfolio is revered across campus, though her perfectionism keeps her awake past 3 AM fixing pixel alignments.",
       "skillName": "Aesthetic Perfectionism",
       "summary": "Produces magnificent design outputs, but refuses to compromise on unfinished details.",
@@ -505,13 +505,13 @@
     },
     "CHR-04": {
       "name": "Fabian",
-      "major": "B.Sc Financial Management",
-      "faculty": "Faculty of Economics & Business",
-      "traitName": "Calculated Hustler",
-      "positiveTrait": "Possesses the exclusive Side Hustle card, converting spare stamina into reliable Joy and financial calm.",
-      "negativeTrait": "Prone to distraction when market opportunities arise, raising stress if finances dip.",
-      "finalProjectSpawn": "Business Feasibility & Investment Portfolio arrives on Day 8.",
-      "description": "An ambitious business student who balances finance coursework with lucrative side ventures. Treats time as capital and calculations as second nature.",
+      "major": "B.B.A. Financial Management",
+      "faculty": "Faculty of Economics",
+      "traitName": "Calculated Efficiency",
+      "positiveTrait": "Master of Pareto principle. Energy costs reduced by 1 for strategic cards.",
+      "negativeTrait": "Stress spikes rapidly if GPA projections or task deadlines fall behind schedule.",
+      "finalProjectSpawn": "Financial valuation thesis appears between Day 8 and Day 9.",
+      "description": "An ambitious business student who views semester schedules like investment portfolios.",
       "extendedLore": "Fabian treats university as a launchpad for entrepreneurial ventures. He manages personal investment portfolios and freelance branding contracts alongside corporate finance exams.",
       "skillName": "Calculated Hustler & Resource Arbitrage",
       "summary": "Master of resource efficiency with side-income stability.",
@@ -522,13 +522,13 @@
     },
     "CHR-05": {
       "name": "Divan",
-      "major": "B.Ed English Education",
-      "faculty": "Faculty of Education",
-      "traitName": "Empathetic Mentor",
-      "positiveTrait": "Peer teaching and collaborative study cards grant +50% extra Comprehension and restore +1 Joy.",
-      "negativeTrait": "Absorbs other people's academic stress, slightly increasing stress when classmates struggle.",
-      "finalProjectSpawn": "Classroom Action Research (CAR) thesis arrives on Day 8.",
-      "description": "A patient education major beloved by peers for his calming presence. Finds joy in helping struggling classmates master difficult English grammar rules.",
+      "major": "B.Ed. English Education",
+      "faculty": "Faculty of Language Education",
+      "traitName": "Pedagogical Empathy",
+      "positiveTrait": "Feynman and teaching techniques grant +30% extra Understanding and boost Joy.",
+      "negativeTrait": "Spends too much time helping others and neglects personal homework deadlines.",
+      "finalProjectSpawn": "Curriculum development thesis appears between Day 8 and Day 9.",
+      "description": "A warm-hearted future teacher who learns best by explaining concepts to peers.",
       "extendedLore": "Divan aspires to transform secondary education pedagogy. He organizes spontaneous study circles in campus corridors, always ready with encouraging feedback.",
       "skillName": "Empathetic Mentorship & Peer Pedagogy",
       "summary": "Excels in collaborative environments and study circles.",
@@ -539,13 +539,13 @@
     },
     "CHR-06": {
       "name": "Sheva",
-      "major": "B.Sc Computer Science",
-      "faculty": "Faculty of Informatics",
-      "traitName": "Algorithmic Monolith",
-      "positiveTrait": "Logic and programming tasks demand -1 less Energy and generate zero stress during flow state.",
-      "negativeTrait": "Social rest activities yield less Joy due to social fatigue.",
-      "finalProjectSpawn": "Distributed Machine Learning Capstone arrives on Day 9.",
-      "description": "A brilliant software engineering student who views the world in algorithms and architecture diagrams. Unstoppable when locked into coding marathons.",
+      "major": "B.S. Computer Science",
+      "faculty": "Faculty of Computer Science",
+      "traitName": "Algorithmic Flow",
+      "positiveTrait": "Enters deep flow during coding sprints. Progress gains increased by +20%.",
+      "negativeTrait": "Ignores physical needs when hyperfocused. Forgetting meals and sleep spikes Stress.",
+      "finalProjectSpawn": "Full-stack software thesis project appears between Day 8 and Day 9.",
+      "description": "A sharp computer science student who can code full projects in single hyperfocus runs.",
       "extendedLore": "Sheva thrives behind multi-monitor setups with mechanical keyboards. While socially reserved, his architectural engineering solutions are unmatched in university hackathons.",
       "skillName": "Algorithmic Monolith & Deep Flow",
       "summary": "Incredible computational stamina with low social reliance.",
@@ -556,13 +556,13 @@
     },
     "CHR-07": {
       "name": "Bhumi",
-      "major": "B.Sc Clinical Psychology",
+      "major": "B.S. Psychology",
       "faculty": "Faculty of Psychology",
-      "traitName": "Stoic Anchor",
-      "positiveTrait": "Possesses the exclusive Adapt card, channeling excess stress directly into cognitive stamina.",
-      "negativeTrait": "Cannot gain Joy from impulsive entertainment activities.",
-      "finalProjectSpawn": "Clinical Intervention Case Study arrives on Day 8.",
-      "description": "A mature psychology student who practices stoic mindfulness. Resilient against exam anxiety and an emotional rock for friends across campus.",
+      "traitName": "Adaptive Mind",
+      "positiveTrait": "Channels high stress into energy reserves via the Adapt technique.",
+      "negativeTrait": "If mental burden exceeds safe limits, energy reserves can be suddenly purged.",
+      "finalProjectSpawn": "Clinical psychology thesis appears between Day 8 and Day 9.",
+      "description": "A reflective psychology student possessing deep emotional resilience and self-regulation.",
       "extendedLore": "Bhumi studies behavioral modification and neurobiology. His grounded perspective helps him weather academic crises without losing composure.",
       "skillName": "Stoic Anchor & Cognitive Reframing",
       "summary": "Unshakeable stress resilience and cognitive poise.",
@@ -573,13 +573,13 @@
     },
     "CHR-08": {
       "name": "Mahika",
-      "major": "Doctor of Medicine (Pre-Med)",
+      "major": "M.D. Medical Sciences",
       "faculty": "Faculty of Medicine",
-      "traitName": "Clinical Resilience",
-      "positiveTrait": "Possesses the exclusive Revival protocol to rescue herself from physical and mental exhaustion.",
-      "negativeTrait": "Massive 24 SKS coursework volume with punishing assignment density.",
-      "finalProjectSpawn": "Hospital Clinical Clerkship Thesis arrives on Day 8.",
-      "description": "A dedicated medical student braving endless anatomy atlases and hospital ward rotations. Possesses extraordinary determination to save lives.",
+      "traitName": "Clinical Triage & Code Blue",
+      "positiveTrait": "Phenomenal stamina for heavy clinical tasks. Cleared tasks boost speed on upcoming assignments.",
+      "negativeTrait": "Vulnerable to Code Blue emergency collapses if high fatigue is ignored.",
+      "finalProjectSpawn": "Comprehensive OSCE clinical exam appears between Day 9 and Day 12 after all ward rotations are cleared.",
+      "description": "A brilliant medical student who operates at peak clinical efficiency, but must manage critical burnout risk.",
       "extendedLore": "Mahika balances pathology labs, clinical skills examinations, and pharmacology seminars. Her schedule is the most demanding on campus, requiring iron discipline.",
       "skillName": "Clinical Resilience & Emergency Triage",
       "summary": "Unrivaled recovery mechanisms against crushing academic workloads.",
@@ -590,13 +590,13 @@
     },
     "CHR-09": {
       "name": "Rendra",
-      "major": "LL.B. Law",
+      "major": "LL.B. Jurisprudence",
       "faculty": "Faculty of Law",
-      "traitName": "Courtroom Maverick",
-      "positiveTrait": "Possesses the exclusive Devil card to wager high-stakes rhetorical bets for dramatic turnaround.",
-      "negativeTrait": "Failure on court gambles inflicts sharp psychological penalties.",
-      "finalProjectSpawn": "Constitutional Moot Court Capstone arrives on Day 9.",
-      "description": "A charismatic law student and debate champion known for audacious courtroom rhetoric. Willing to take daring gambles to secure victory.",
+      "traitName": "The Devil's Court",
+      "positiveTrait": "Turns night shifts into high-stakes court gambles that multiply study gains up to 4x.",
+      "negativeTrait": "Playing with the Devil risks severe Judgement penalties that drain morale and GPA.",
+      "finalProjectSpawn": "Moot court legal advocacy project appears between Day 5 and Day 8.",
+      "description": "A charismatic law student who leverages rhetorical loopholes and midnight courtroom stakes to turn the tide.",
       "extendedLore": "Rendra dominates legal debate competitions with razor-sharp logic and magnetic stage presence. He thrives under high pressure where others fold.",
       "skillName": "Courtroom Maverick & High Stakes",
       "summary": "Audacious rhetorical power capable of instant reversals.",
@@ -607,13 +607,13 @@
     },
     "CHR-10": {
       "name": "Rasheed",
-      "major": "B.Sc Robotics & AI Engineering",
-      "faculty": "Faculty of Advanced Technology",
-      "traitName": "AI Co-Pilot Specialist",
-      "positiveTrait": "Features dual task slots (Manual Desk & AI Co-Pilot) that run parallel computation tasks.",
-      "negativeTrait": "Kernel crash events require debugging Sudoku minigames to restore AI assistance.",
-      "finalProjectSpawn": "Autonomous Robotics Neural Pipeline arrives on Day 9.",
-      "description": "A tech savant pioneering autonomous robotic systems. Delegates computational tasks to self-trained neural network co-pilots.",
+      "major": "B.S. Robotics & Artificial Intelligence",
+      "faculty": "Faculty of Industrial Technology",
+      "traitName": "Dual-Task Autonomous AI",
+      "positiveTrait": "Delegates AI-compatible tasks to an autonomous bot in Slot 2 to build progress and understanding passively.",
+      "negativeTrait": "AI caps progress at 75% (must finish manually). Overheated drift risk triggers 4x4 Sudoku logic crash.",
+      "finalProjectSpawn": "Autonomous robotics prototype final project begins between Day 5 and Day 8.",
+      "description": "A robotics prodigy who offloads assignments to his custom AI bot, but must prevent system crashes.",
       "extendedLore": "Rasheed writes code on custom Linux builds with dual-boot robotics kernels. His workstation is a matrix of microcontrollers, sensors, and neural models.",
       "skillName": "Dual-Core Task Orchestration",
       "summary": "Simultaneous manual study and automated AI pipeline progress.",
@@ -624,13 +624,13 @@
     },
     "CHR-11": {
       "name": "Nindya",
-      "major": "B.Arch Architecture",
-      "faculty": "Faculty of Built Environment",
-      "traitName": "Studio Architect",
-      "positiveTrait": "Studio Charrette mode accelerates design drafting progress by +50%.",
-      "negativeTrait": "Major design tasks are locked at 70% until obtaining official faculty consultation approval.",
-      "finalProjectSpawn": "Master Architectural Design Portfolio arrives on Day 8.",
-      "description": "An innovative architecture student known for sustainable structural concepts and intense studio design sessions.",
+      "major": "B.Arch. Architecture",
+      "faculty": "Faculty of Civil Engineering & Planning",
+      "traitName": "Prestressed Resilience",
+      "positiveTrait": "Steel-like mental resilience under heavy task piles. Gaining studio efficiency when cards stack.",
+      "negativeTrait": "Architectural studio sheets require rigorous professor reviews at 70% progress. Rejection costs -20% progress.",
+      "finalProjectSpawn": "Comprehensive studio architectural design project appears between Day 9 and Day 12.",
+      "description": "A determined architecture student whose work shines brightest in the pressure of late-night studio charrettes.",
       "extendedLore": "Nindya lives in the architecture drafting studio, surrounded by balsa wood models and drafting rulers. Her vision combines tropical ecology with structural integrity.",
       "skillName": "Studio Charrette & Drafting Mastery",
       "summary": "Monumental design drafting speed gated by rigorous faculty consultations.",
@@ -641,13 +641,13 @@
     },
     "CHR-12": {
       "name": "Pia",
-      "major": "B.Sc Pure Chemistry",
-      "faculty": "Faculty of Natural Sciences",
-      "traitName": "Alchemical Lab Prodigy",
-      "positiveTrait": "Synthesizes chemical reagents (Catalyst, Ether, Buffer) to customize card effects and stat boosts.",
-      "negativeTrait": "Lab accidents occasionally contaminate study cards with unexpected chemical volatile debuffs.",
-      "finalProjectSpawn": "Organic Synthesis & Crystallography Thesis arrives on Day 9.",
-      "description": "A brilliant chemistry student who treats science as modern alchemy. Formulates precise molecular reagents to optimize mental performance.",
+      "major": "B.S. Pure Chemistry",
+      "faculty": "Faculty of Mathematics & Natural Sciences",
+      "traitName": "Chemical Trifecta Reagents",
+      "positiveTrait": "Synthesizes combinations of three chemical reagents (Acid, Base, Catalyst) to produce explosive study reactions.",
+      "negativeTrait": "Every explosive reaction demands an equal trade-off in stress, energy, or stability.",
+      "finalProjectSpawn": "Laboratory chemistry research project appears between Day 8 and Day 9.",
+      "description": "A cheerful chemistry student who treats her desk like an experimental laboratory for explosive study reactions.",
       "extendedLore": "Pia operates with clinical precision among Erlenmeyer flasks and spectrophotometers. Her mastery of chemical kinetics allows her to formulate cognitive enhancement compounds.",
       "skillName": "Alchemical Synthesis & Lab Buffs",
       "summary": "Crafts powerful consumable reagents to amplify study efficiency.",

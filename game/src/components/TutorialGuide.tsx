@@ -5,7 +5,12 @@ import { driver, type Driver, type DriveStep } from 'driver.js'
 import 'driver.js/dist/driver.css'
 import { LogOut, Sparkles } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
-import { INTERACTIVE_TUTORIAL_STEPS, type TutorialModalView } from './GameplayHelpTour'
+import {
+  INTERACTIVE_TUTORIAL_STEPS,
+  getInteractiveTutorialSteps,
+  getInteractiveTutorialLabels,
+  type TutorialModalView,
+} from './GameplayHelpTour'
 import { LectureSlot } from './LectureSlot'
 import { TutorialCompletionModal } from './TutorialCompletionModal'
 import type { Phase, TaskRunState, TechniqueId } from '../data/types'
@@ -234,7 +239,9 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       }
     }
 
-    const driveSteps: DriveStep[] = INTERACTIVE_TUTORIAL_STEPS.map((s) => ({
+    const stepsDef = getInteractiveTutorialSteps(locale)
+    const labels = getInteractiveTutorialLabels(locale)
+    const driveSteps: DriveStep[] = stepsDef.map((s) => ({
       element: s.element,
       popover: { title: s.title, description: s.description, side: s.side, align: s.align },
     }))
@@ -245,8 +252,8 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       const driverObj = driver({
         animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
         overlayOpacity: 0.72, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
-        popoverClass: 'crystal-driver-popover', nextBtnText: 'Lanjut ▶', prevBtnText: '◀ Kembali',
-        doneBtnText: 'Mulai Praktik! ⚡', showProgress: true, progressText: 'Tahap {{current}} dari {{total}}',
+        popoverClass: 'crystal-driver-popover', nextBtnText: labels.next, prevBtnText: labels.prev,
+        doneBtnText: labels.done, showProgress: true, progressText: labels.progress,
         onPopoverRender: () => { window.scrollTo(0, 0); soundManager.playSfx('open') },
         onNextClick: (_el, _step, { state }) => navigateToStep((state.activeIndex ?? 0) + 1),
         onPrevClick: (_el, _step, { state }) => navigateToStep((state.activeIndex ?? 0) - 1),

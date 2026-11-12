@@ -7,6 +7,7 @@ import {
   tTier,
   tRarity,
   tCourse,
+  localizeRealWorldTechnique,
   registerDataOverlay,
   interpolate,
 } from './i18n';
@@ -63,5 +64,47 @@ describe('Pure i18n Engine', () => {
 
     expect(tCourse('Komunikasi Massa', 'en')).toBe('Mass Communication');
     expect(tCourse('Metodologi Penelitian', 'en')).toBe('Metodologi Penelitian'); // unmapped fallback
+  });
+
+  it('localizes real-world scientific techniques and categories across locales', () => {
+    const rawTechnique = {
+      id: 'TEK_01',
+      name: 'Pomodoro Technique',
+      category: 'Manajemen Waktu' as const,
+      creator: 'Francesco Cirillo',
+      originYear: '1987',
+      sourceBookOrPaper: 'The Pomodoro Technique',
+      realDefinition: 'Manajemen waktu interval berbasis timer fisik',
+      cognitiveMechanism: 'Meredam time anxiety',
+      practicalApplication: 'Memasang timer 25 menit',
+      gameplayContext: 'Memberikan penambahan Poin Pemahaman',
+    };
+
+    // ID keeps original
+    const idRes = localizeRealWorldTechnique(rawTechnique, 'id');
+    expect(idRes.category).toBe('Manajemen Waktu');
+    expect(idRes.realDefinition).toContain('Manajemen waktu interval');
+
+    // EN translates definition and category
+    const enRes = localizeRealWorldTechnique(rawTechnique, 'en');
+    expect(enRes.category).toBe('Time Management');
+    expect(enRes.realDefinition).toContain('physical timer');
+    expect(enRes.cognitiveMechanism).toContain('time anxiety');
+
+    // JA translates definition and category
+    const jaRes = localizeRealWorldTechnique(rawTechnique, 'ja');
+    expect(jaRes.category).toBe('時間管理');
+    expect(jaRes.realDefinition).toContain('物理タイマー');
+    expect(jaRes.cognitiveMechanism).toContain('前頭前野');
+
+    // ZH translates definition and category
+    const zhRes = localizeRealWorldTechnique(rawTechnique, 'zh');
+    expect(zhRes.category).toBe('时间管理');
+    expect(zhRes.realDefinition).toContain('番茄工作法');
+
+    // ES-MX translates definition and category
+    const esRes = localizeRealWorldTechnique(rawTechnique, 'es-MX');
+    expect(esRes.category).toBe('Gestión del Tiempo');
+    expect(esRes.realDefinition).toContain('temporizador físico');
   });
 });

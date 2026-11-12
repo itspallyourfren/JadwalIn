@@ -3,317 +3,317 @@
     "TEK_01": {
       "name": "Pomodoro Technique",
       "description": "25分間のタイマーをセットして雑念なく集中し、5分間の小休憩を取る。",
-      "specialEffect": "Directly adds +15% Comprehension Points to your targeted assignment's course (min +1 point)."
+      "specialEffect": "対象課題の科目に対して、講義の理解度を直接+15%増加させます（最低+1pt）。"
     },
     "TEK_02": {
       "name": "Task Chunking",
       "description": "膨大で重い課題を小さなステップに分割し、着実に一歩ずつ進める。",
-      "specialEffect": "Splits 1 active assignment into 3 manageable chunks (each needing only 1/3 progress) to ease the mental burden (not valid on Thesis)."
+      "specialEffect": "精神的負荷を軽減するため、進行中の課題1つを3つの小ブロックに分割します（各ブロックは進捗1/3で完了扱い。卒論には無効）。"
     },
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "お気に入りの音楽や温かいコーヒーを課題のお供にして、退屈な作業を楽しく進める。",
-      "specialEffect": "Grants +3 Joy & reduces -2 Stress immediately. Immune to Joy reduction when playing study cards for 2 Phases."
+      "specialEffect": "メンタル（Joy）+3を即時獲得し、ストレスを-2軽減。さらに2フェーズの間、勉強カード使用時のJoy減少を無効化します。"
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "とりあえず最初の1段落だけ読み始め、未完了の課題をやり遂げたくなる心理を利用する。",
-      "specialEffect": "Curiosity spark: If course Comprehension is under 30 pts, immediately grants +20 Comprehension Points."
+      "specialEffect": "知的好奇心の覚醒：対象科目の理解度が30pt未満の場合、即座に理解度+20ptを獲得します。"
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
       "description": "勉強した日はカレンダーに赤いバツをつけ、連続記録の鎖を途切れさせないようにする。",
-      "specialEffect": "Habit streak: Grants scaling progress when played consecutively without breaking the chain: 8 + (n × 2) pts."
+      "specialEffect": "継続の連鎖：途切れずに連続で使用するたびに、進捗獲得量が段階的に増加します：8 + (n × 2) pt。"
     },
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "完璧を追い求めて先延ばしにするより、85%の仕上がりでスパッと提出する。",
-      "specialEffect": "Anti-perfectionism clutch: If an assignment reaches 85% or higher, immediately marks it as 100% completed (not valid on Thesis)."
+      "specialEffect": "完璧主義の打破：課題の進捗が85%以上に達している場合、即座に100%完了扱いで提出可能になります（卒論には無効）。"
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "章の構成案が完成するまで、スマホを友人に預けて退路を断つ。",
-      "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2.5x."
+      "specialEffect": "夜の絶対集中誓約：この夜フェーズ中に獲得するすべての課題進捗が2.5倍に跳ね上がります。"
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "「とりあえず10分だけ」と自分に言い聞かせて着手し、作業の弾みをつける。",
-      "specialEffect": "Anti-slump catalyst (Active if Joy > 3): 50% chance to grant either +30 Progress to a random active task OR +25 Comprehension."
+      "specialEffect": "スランプ打破の起爆剤（Joy > 3で発動）：50%の確率でランダムな進行中課題に進捗+30pt、または理解度+25ptを付与。"
     },
     "TEK_09": {
       "name": "Eat That Frog!",
       "description": "朝一番に最も難解で気後れする課題を片付け、残りの時間を身軽にする。",
-      "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
+      "specialEffect": "朝の一番重い課題処理：着手直後の課題（<25%）は進捗+12＆ストレス-2。中盤（25-59%）は進捗+6。終盤（>=60%）は進捗+2。"
     },
     "TEK_10": {
       "name": "Pareto Principle (80/20)",
       "description": "試験の8割を占める最も重要な2割の核心部分に絞って効率よく学ぶ。",
-      "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
+      "specialEffect": "コア概念への集中：対象科目の理解度が80pt未満の場合、現在の理解度の+50%を追加獲得（最大+25pt）。"
     },
     "TEK_11": {
       "name": "The 1-3-5 Rule",
       "description": "1日のやることを「大課題1つ、中課題3つ、小用事5つ」に厳選して整理する。",
-      "specialEffect": "Structured daily roadmap: Organizes pending tasks and boosts overall task efficiency by +10% this phase."
+      "specialEffect": "1日の構造化ロードマップ：保留中のタスクを整理し、このフェーズ全体の勉強効率を+10%底上げします。"
     },
     "TEK_12": {
       "name": "Time Blocking",
       "description": "カレンダーに特定の時間枠をブロックし、その時間帯は指定の課題だけに没頭する。",
-      "specialEffect": "Protected focus blocks: Playing study cards in sequence awards +2 extra Progress per card played."
+      "specialEffect": "保護された集中ブロック：勉強カードを連続で使用するたび、1枚ごとに追加で進捗+2ptを獲得。"
     },
     "TEK_13": {
       "name": "WOOP Framework",
       "description": "目標と理想の成果を明確にし、直面しそうな障害と対策をあらかじめ想定する。",
-      "specialEffect": "Wish-Outcome-Obstacle-Plan: Reduces Stress by -3 and fortifies mental resistance against negative events."
+      "specialEffect": "WOOPの法則：ストレスを-3軽減し、突発的なネガティブイベントに対する精神抵抗力を高めます。"
     },
     "TEK_14": {
       "name": "Premortem Analysis",
       "description": "課題提出が失敗する未来をあらかじめシミュレーションし、弱点を事前に潰す。",
-      "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
+      "specialEffect": "失敗の事前防止：次の課題提出時の厳しい減点ペナルティを防ぎ、成績評価の最低ラインを引き上げます。"
     },
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "難しい専門用語を使わず、後輩に教えるような平易な言葉で説明し直す。",
-      "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
+      "specialEffect": "深い概念の定着：進行中課題の進捗の50%を、対象科目の永続的な理解度へと直接変換します。"
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
       "description": "ノートを閉じて単語カードをめくり、答えを覗き見ずに記憶だけを頼りにテストする。",
-      "specialEffect": "Memory drill: Immediately tests course retention for +15 Comprehension, with bonus +5 if Energy > 5."
+      "specialEffect": "記憶想起ドリル：記憶定着度をテストして即座に理解度+15ptを獲得。体力が5を超えている場合はさらに+5pt。"
     },
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "概観、質問、熟読、暗唱、復習の5段階を通じて、難解な学術書を深く理解する。",
-      "specialEffect": "Comprehensive textbook mastery: Massive +20 Comprehension on active subject at the cost of -4 Energy."
+      "specialEffect": "教科書の完全網羅読解：体力-4を消費する代わりに、対象科目の理解度を大量に+20pt引き上げます。"
     },
     "TEK_18": {
       "name": "The Blurting Method",
       "description": "テキストを読んだ直後、白紙の上に思い出せる限りの知識を5分間で一気に書き殴る。",
-      "specialEffect": "Knowledge purge: Grants +12 Comprehension and reveals hidden exam focus questions."
+      "specialEffect": "知識の全放出：即座に理解度+12ptを獲得し、試験に出やすい重要論点を明らかにします。"
     },
     "TEK_19": {
       "name": "Interleaving Method",
       "description": "1科目だけに固執せず、異なる科目を交互に学ぶことで脳の疲弊を防ぎ識別力を高める。",
-      "specialEffect": "Cross-disciplinary agility: Playing this alongside another subject's task grants +8 Progress to both."
+      "specialEffect": "分野横断の相乗効果：別科目の課題と並行して進めることで、両方の課題に進捗+8ptを付与。"
     },
     "TEK_20": {
       "name": "Leitner System",
       "description": "理解度に応じてカードを異なるボックスに仕分け、苦手な概念だけを頻繁に復習する。",
-      "specialEffect": "Spaced retrieval system: Reduces future study energy costs for this course by -1 permanently."
+      "specialEffect": "間隔反復検索システム：この科目の将来の勉強に必要な消費体力を永続的に-1軽減します。"
     },
     "TEK_21": {
       "name": "Mind Mapping",
       "description": "大きな紙に色鮮やかなマインドマップを描き、講義の重要トピック同士の関連性を可視化する。",
-      "specialEffect": "Holistic clarity: Grants +10 Comprehension and lowers overall Mental Burden by -1 point."
+      "specialEffect": "全体像の統合把握：理解度+10ptを獲得し、課題の山による精神的負担（Mental Burden）を-1pt軽減。"
     },
     "TEK_22": {
       "name": "Dual Coding",
       "description": "講義の文字ノートに図解やイラストを添えて、視覚と言語の両面から記憶を定着させる。",
-      "specialEffect": "Visual anchor: Adds +8 Comprehension and +6 Progress simultaneously to visual or lab courses."
+      "specialEffect": "視覚的アンカー：実験・実習系や視覚的科目の理解度+8ptと進捗+6ptを同時に獲得します。"
     },
     "TEK_23": {
       "name": "Side Hustle",
       "description": "気分転換に楽しいサイドプロジェクトを進めて、モチベーションを取り戻す。",
-      "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
+      "specialEffect": "ファビアン専用：余剰体力をJoy+4とお小遣いに変換し、金欠によるストレスを完全に解消します。"
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "夜通しエナジードリンクとインスタント麺で凌ぎ、明け方の提出リミットに滑り込む。",
-      "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
+      "specialEffect": "背水の陣スプリント：対象課題に進捗+25ptを爆発的に注入。ただしストレス+4を受け、翌朝は二日酔い状態になります。"
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
       "description": "課題を「緊急度」と「重要度」の4象限に分類し、本当に必要なタスクから着手する。",
-      "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
+      "specialEffect": "緊急度と重要度のトリアージ：最も優先度の高い課題に進捗+10ptを付与し、最も不要なストレス要因を排除します。"
     },
     "TEK_26": {
       "name": "Structured Procrastination",
       "description": "大課題を先延ばしにする代わりに、軽めの課題を2つ片付けて生産性をキープする。",
-      "specialEffect": "Productive diversion: Grants +14 Progress to secondary non-pinned tasks while avoiding main task burnout."
+      "specialEffect": "生産的先延ばし：メイン課題の燃え尽きを避けつつ、机に置いていないサブ課題に進捗+14ptを付与。"
     },
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "散らかったアイデアを具体的な動詞で始まる行動リストへ即座に落とし込み、即実行に移す。",
-      "specialEffect": "Rapid execution: Adds +12 Progress immediately without requiring deep comprehension."
+      "specialEffect": "電光石火の行動実行：深い理解を必要とせず、即座に課題進捗+12ptを獲得します。"
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "就寝前に翌日の最重要タスクを6つだけ書き出し、翌日は番号順に1つずつこなす。",
-      "specialEffect": "Morning setup: Your first card played in the next Morning phase costs 0 Energy and gains +5 Progress."
+      "specialEffect": "明朝の準備：次の朝フェーズで使用する最初のカードの消費体力が0になり、進捗+5ptを獲得。"
     },
     "TEK_29": {
       "name": "Flow State Sprint",
       "description": "通知を全ミュートして雑音を遮断し、90分間の完全没入ゾーンへと突入する。",
-      "specialEffect": "Deep immersion: Grants +18 Progress and +8 Comprehension while granting total immunity to stress this phase."
+      "specialEffect": "超集中ゾーン（フロー）：進捗+18ptと理解度+8ptを獲得し、このフェーズ中のストレス増加を完全に無効化。"
     },
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "付箋を「未着手」から「進行中」、そして「完了」へと移動させて進捗を視覚化する。",
-      "specialEffect": "Visual momentum: Whenever an active task completes this phase, immediately draws +1 extra card."
+      "specialEffect": "視覚的勢いの維持：このフェーズ中に進行中課題が完了するたび、即座に追加カードを1枚ドローします。"
     },
     "TEK_31": {
       "name": "5-Second Rule",
       "description": "5・4・3・2・1とカウントダウンし、迷いが生じる前に教科書を開いて行動を起こす。",
-      "specialEffect": "Impulse ignition: Instantly starts an untouched task with +10 Progress at 0 Energy cost."
+      "specialEffect": "5秒の即時点火：未着手の課題に対して、消費体力0で即座に進捗+10ptを注入してスタートダッシュを切ります。"
     },
     "TEK_32": {
       "name": "Rubber Duck Debugging",
       "description": "机の上のアヒル人形に向かって論理を順序立てて説明し、自己矛盾や見落としに気づく。",
-      "specialEffect": "Socratic sounding board: Solves complex task hurdles, converting -2 Stress into +12 Comprehension."
+      "specialEffect": "ソクラテス的問答：難解な課題のボトルネックを解消し、ストレス-2を理解度+12ptへと昇華させます。"
     },
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "自分の体内時計を見極め、最も頭が冴え渡る黄金時間帯に最難関の課題をぶつける。",
-      "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
+      "specialEffect": "体内時計ボーナス：操作キャラクターの得意な時間帯（フェーズ）で使用した場合、カード効果が2倍になります。"
     },
     "TEK_34": {
       "name": "Parkinson's Law",
       "description": "あえて厳しい前倒し締め切りを自分に課し、作業時間が無駄に伸びるのを防ぐ。",
-      "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
+      "specialEffect": "締め切り直前の超加速：締め切りまで2サイクル以内の場合、ストレス+3と引き換えに進捗+20ptを獲得。"
     },
     "TEK_35": {
       "name": "Habit Stacking",
       "description": "「朝のコーヒーを淹れたら、その足で5分課題を開く」という習慣の積み重ねを作る。",
-      "specialEffect": "Routine compounding: Recurring daily trigger that adds +5 passive Progress every Morning phase."
+      "specialEffect": "習慣の自動積み上げ：毎日の朝フェーズが訪れるたびに、自動で進捗+5ptが加算されるパッシブ効果。"
     },
     "TEK_36": {
       "name": "Adapt",
       "description": "Adapt.",
-      "specialEffect": "Bhumi Exclusive: Balances volatility, converting excess Stress above 5 directly into productive Energy reserve."
+      "specialEffect": "ブミ専用：感情の乱れを制御し、5を超えた余剰ストレスを直接生産的な予備体力へと変換します。"
     },
     "TEK_37": {
       "name": "Revival",
       "description": "Revival",
-      "specialEffect": "Mahika Exclusive: Emergency triage that recovers +6 Energy and resets Burnout streak when near collapse."
+      "specialEffect": "マヒカ専用：限界寸前の緊急トリアージ。体力を+6急速回復し、バーンアウトの連続カウントをリセットします。"
     },
     "TEK_38": {
       "name": "The Devil Himself",
       "description": "The Star, the Sun, the Moon, it is I, who conquer The World.",
-      "specialEffect": "Rendra Exclusive: High-stakes roll with immense rewards or dramatic setbacks depending on courtroom charisma."
+      "specialEffect": "レンドラ専用：法廷カリスマを駆使した大勝負。選択次第で莫大なリターンまたは劇的な試練をもたらします。"
     },
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "勉強後に早めに眠りにつき、睡眠中の脳に記憶をしっかりと定着・整理させる。",
-      "specialEffect": "Delayed nocturnal payout: Grants +15 Comprehension that unlocks automatically at next Morning dawn."
+      "specialEffect": "夜間の記憶固定：眠っている間に知識が定着し、翌朝の開始時に自動で理解度+15ptが付与されます。"
     },
     "TEK_40": {
       "name": "Power Nap",
       "description": "20分間の仮眠で頭をすっきりリセットし、寝起きのだるさを残さずスタミナを回復。",
-      "specialEffect": "Non-Sleep Deep Rest: Restores +3 Energy and -2 Stress in the middle of a packed academic schedule."
+      "specialEffect": "急速脳休息（NSDR）：過密な講義スケジュールの合間に、体力を+3回復しストレスを-2軽減します。"
     },
     "TEK_41": {
       "name": "Exercise Snack",
       "description": "軽くスクワットやストレッチをして血流を促し、勉強の睡魔と倦怠感を吹き飛ばす。",
-      "specialEffect": "Micro-workout: Refreshes stamina, granting +2 Energy and +2 Joy immediately."
+      "specialEffect": "マイクロ運動スナック：軽い運動で活力を呼び戻し、即座に体力+2とJoy+2を獲得。"
     },
     "TEK_42": {
       "name": "Nature Break",
       "description": "緑豊かなキャンパスの木立を散歩し、疲弊した集中力を自然の力で回復させる。",
-      "specialEffect": "Restorative scenery: Lowers Stress by -3 and restores +2 Joy without consuming working hours."
+      "specialEffect": "自然の回復力：勉強時間を削ることなく、ストレスを-3軽減しJoyを+2回復します。"
     },
     "TEK_43": {
       "name": "Peer Teaching",
       "description": "クラスメイトとペアを組み、お互いに担当パートを教え合って理解の穴を埋める。",
-      "specialEffect": "Social mastery: Grants +14 Comprehension and +3 Joy when collaborating with peers."
+      "specialEffect": "ピア指導の相乗効果：仲間と一緒に教え合いながら学ぶことで、理解度+14ptとJoy+3を獲得。"
     },
     "TEK_44": {
       "name": "Study Group",
       "description": "図書館に友人と集まり、お互いの存在を刺激にしてサボらず課題に向き合う。",
-      "specialEffect": "Collaborative synergy: Increases all active group task progress by +12 points."
+      "specialEffect": "グループワーク共創：机の上の進行中グループ課題すべての進捗を一律+12pt増加させます。"
     },
     "TEK_45": {
       "name": "Office Hours",
       "description": "オフィスアワーに教授の部屋を訪ね、講義で曖昧だった箇所を直接質問して解決する。",
-      "specialEffect": "Faculty mentorship: Clears all confusion on target course, granting guaranteed +18 Comprehension."
+      "specialEffect": "教授・教員の個別相談：対象科目の疑問点をすべて解消し、確実に理解度+18ptを獲得。"
     },
     "TEK_46": {
       "name": "Error Log",
       "description": "間違えた小テストの問題と原因を記録し、同じミスを二度と繰り返さないようにする。",
-      "specialEffect": "Diagnostic review: Immune to repeating previous academic errors; boosts exam grade probability by +15%."
+      "specialEffect": "過去問・失点診断：過去の試験ミスを二度と繰り返さず、最終試験の成績判定確率を+15%引き上げます。"
     },
     "TEK_47": {
       "name": "Practice Test",
       "description": "過去問を使って制限時間付きの模擬テストを行い、本番さながらの緊張感で力を試す。",
-      "specialEffect": "Simulation trial: High-yield evaluation offering choose-your-difficulty rewards up to +25 Progress & Comprehension."
+      "specialEffect": "模擬テスト実戦：難易度を選択して挑戦し、最大で進捗＆理解度+25ptの高額リターンを獲得。"
     },
     "TEK_48": {
       "name": "Judgment of Learning",
       "description": "学習直後に理解度を客観的に自己採点し、「分かったつもり」の思い込みを砕く。",
-      "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
+      "specialEffect": "メタ認知キャリブレーション：自己予測の正確さをテスト。予測が的中すると大量のJoyと理解度+15ptを獲得。"
     },
     "TEK_49": {
       "name": "If-Then Plan",
       "description": "「もし午後2時になったら、即座に原稿ファイルを開く」とあらかじめ行動条件を決めておく。",
-      "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
+      "specialEffect": "事前コミットメント約束：指定した条件が満たされた際、誓約した勉強ボーナスが自動発動します。"
     },
     "TEK_50": {
       "name": "Environment Design",
       "description": "机の上からゲームやお菓子を片付け、今必要なテキストだけを置いて誘惑を断つ。",
-      "specialEffect": "Frictionless focus: Passive protection that halves all negative event chances for 4 phases."
+      "specialEffect": "摩擦ゼロの環境設計：4フェーズの間、すべてのネガティブイベントの発生確率を半減させるパッシブ保護。"
     },
     "TEK_51": {
       "name": "Cornell Notes",
       "description": "ノートを「主記録・手がかりキーワード・要約まとめ」の3区画に分けて整理する。",
-      "specialEffect": "Systematic synthesis: Adds +12 Comprehension and permanently speeds up revision time for this subject."
+      "specialEffect": "系統的ノート要約：理解度+12ptを獲得し、この科目の今後の復習に必要な時間を永続的に短縮します。"
     },
     "TEK_52": {
       "name": "Freewriting Sprint",
       "description": "15分間バックスペースを押さず、誤字脱字を気にせず思考をひたすらタイピングする。",
-      "specialEffect": "Writer's block breaker: Instantly breaks task deadlock, granting +15 Progress on essay and writing tasks."
+      "specialEffect": "執筆スランプ突破：思考のフリーズを即座に破り、レポート・論文課題に進捗+15ptを一気に加算。"
     },
     "TEK_53": {
       "name": "Self-Compassion Break",
       "description": "先延ばしにしてしまった過去の自分を責めず、穏やかな気持ちで次の一歩を踏み出す。",
-      "specialEffect": "Emotional soothing: Resets negative emotional debuffs, restoring +3 Joy and reducing -4 Stress."
+      "specialEffect": "セルフ・コンパッション：感情の悪循環をリセットし、Joy+3を回復してストレスを-4軽減。"
     },
     "TEK_54": {
       "name": "Spaced Echo",
       "description": "翌日、3日後、1週間後と間隔を広げながら復習し、忘れかけた記憶を強化する。",
-      "specialEffect": "Spaced repetition: Compounds study gains over time, granting +4 Comprehension every subsequent chapter."
+      "specialEffect": "間隔反復エコー：時間が経つほど学習効果が複利で増加し、次章以降の各章ごとに理解度+4ptを獲得。"
     },
     "TEK_55": {
       "name": "Desirable Difficulty",
       "description": "楽な再読ではなくあえて骨のある難問に挑み、頭に負荷をかけて理解を深める。",
-      "specialEffect": "Cognitive resistance: High cognitive friction that demands +2 Energy but awards +20 deep Comprehension."
+      "specialEffect": "望ましい困難（負荷訓練）：消費体力+2の負荷がかかる代わりに、深い理解度+20ptを獲得します。"
     },
     "TEK_56": {
       "name": "Incubation Walk",
       "description": "課題の壁にぶつかったら散歩に出て、無意識のうちにアイデアが繋がるのを待つ。",
-      "specialEffect": "Subconscious incubation: Resolves creative blockages, granting sudden +15 breakthrough Progress."
+      "specialEffect": "無意識のアイデア孵化：散歩中にひらめきが降りてきて、行き詰まっていた課題に突然+15ptの進捗をもたらします。"
     },
     "TEK_57": {
       "name": "Elaborative Interrogation",
       "description": "「なぜこの定理が成立するのか？」と自問自答を繰り返し、本質的な仕組みを掴む。",
-      "specialEffect": "Root inquiry: Drills into core principles, granting +16 Comprehension and revealing hidden syllabus synergies."
+      "specialEffect": "根本原理の深掘り質問：表面的な暗記を超えて本質を突き止め、理解度+16ptと隠れたシラバス連携を発見。"
     },
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "得意分野に逃げず、一番苦手な弱点箇所だけを狙い撃ちして集中的に反復訓練する。",
-      "specialEffect": "Expert calibration: Ultimate capstone practice granting +22 Progress and +18 Comprehension on major projects."
+      "specialEffect": "熟達のための限界的練習：重要プロジェクトに対して進捗+22ptと理解度+18ptをもたらす最高峰の学習法。"
     },
     "FAL_01": {
       "name": "Ad Hominem",
       "description": "「教授が理不尽だから」と責任転嫁して課題に本気で取り組まない。",
-      "specialEffect": "Unplayable. While in hand: Stress penalty from all played techniques increases by +2."
+      "specialEffect": "プレイ不可（手札パッシブ）。手札にある間：このフェーズ中に使用するすべての勉強カードのストレス増加量が+2されます。"
     },
     "FAL_02": {
       "name": "Straw Man",
       "description": "「どうせ嫌がらせの課題だ」と論点をすり替え、手抜きで適当に済ませる。",
-      "specialEffect": "Unplayable. While in hand: All Comprehension gains from study cards become 0."
+      "specialEffect": "プレイ不可（手札パッシブ）。手札にある間：このフェーズ中に勉強カードから獲得できる理解度がすべて0になります。"
     },
     "FAL_03": {
       "name": "Survivorship Bias",
       "description": "「先輩も一夜漬けでA取れたし」と根拠のない楽観で先延ばしにする。",
-      "specialEffect": "Unplayable. While in hand: All Progress gains from played cards are reduced by 50%."
+      "specialEffect": "プレイ不可（手札パッシブ）。手札にある間：このフェーズ中に勉強カードから獲得できる課題進捗が50%減少します。"
     },
     "FAL_04": {
       "name": "Appeal to Authority",
       "description": "「寝るのは負け犬」というネット言説を鵜呑みにして無理に徹夜する。",
-      "specialEffect": "Unplayable. While in hand: Energy cost for all other cards in hand increases by +2."
+      "specialEffect": "プレイ不可（手札パッシブ）。手札にある間：手札にある他のすべてのカードの消費体力が+2増加します。"
     },
     "FAL_05": {
       "name": "False Dilemma",
       "description": "「完璧にできないなら今日はやらない」と極端なゼロサム思考に陥る。",
-      "specialEffect": "Unplayable. While in hand: Playing study cards causes Joy to immediately drop by -2."
+      "specialEffect": "プレイ不可（手札パッシブ）。手札にある間：勉強カードを使用するたびに、メンタル（Joy）が即座に-2減少します。"
     }
   },
   "courses": {

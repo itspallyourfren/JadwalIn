@@ -7,7 +7,7 @@ import { getCardAsset } from '../data/assetMap';
 import { getFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTechnique } from '../engine/i18n';
+import { t, localizeTechnique, localizeRealWorldTechnique, tCardCategory } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import type { RealWorldTechnique, TechniqueData } from '../data/types';
 
@@ -24,13 +24,14 @@ interface RealWorldDetailModalProps {
 export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
   isOpen,
   onClose,
-  technique,
+  technique: rawTechnique,
   onNext,
   onPrev,
   currentIndex,
   totalCount,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
+  const technique = rawTechnique ? localizeRealWorldTechnique(rawTechnique, locale) : null;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -74,7 +75,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[var(--color-accent-amber)]/20 text-[var(--color-coffee-roast)] border border-[var(--color-accent-amber)]/40">
-                    {fallacyCard ? t('realWorldModal.fallacyTag', undefined, locale) : technique.category}
+                    {fallacyCard ? t('realWorldModal.fallacyTag', undefined, locale) : tCardCategory(technique.category, locale)}
                   </span>
                 </div>
                 <h2 className="text-3xl font-black text-[var(--color-coffee-roast)] mt-1">

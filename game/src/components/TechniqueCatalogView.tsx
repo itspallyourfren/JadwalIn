@@ -122,54 +122,125 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
   }, [inspectedCardId, currentSeqIdx, visibleSequence]);
 
   const getFictionalLore = (id: TechniqueId): { owner: string; role: string; desc: string } => {
+    const isExclRole =
+      locale === 'id'
+        ? 'Kartu Eksklusif Karakter'
+        : locale === 'ja'
+        ? 'キャラクター専用カード'
+        : locale === 'zh'
+        ? '角色专属卡牌'
+        : locale === 'es-MX'
+        ? 'Carta Exclusiva de Personaje'
+        : 'Character Exclusive Card';
+
     switch (id) {
       case 'TEK_23':
         return {
           owner: 'Fabian',
-          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
-          desc: locale === 'id'
-            ? 'Side Hustle mencerminkan keseharian Fabian yang aktif berjualan dan bisnis sampingan mahasiswa untuk meraup uang jajan.'
-            : 'Side Hustle reflects Fabian active hustle running side businesses to stack pocket money.',
+          role: isExclRole,
+          desc:
+            locale === 'id'
+              ? 'Side Hustle mencerminkan keseharian Fabian yang aktif berjualan dan bisnis sampingan mahasiswa untuk meraup uang jajan.'
+              : locale === 'ja'
+              ? 'ファビアンの学生起業と副業ビジネスを象徴し、お小遣いを稼ぎつつ気分をリフレッシュする。'
+              : locale === 'zh'
+              ? '体现法比安积极兼职赚取零花钱的学生日常，兼顾搞钱与调整心情。'
+              : locale === 'es-MX'
+              ? 'Refleja el emprendimiento estudiantil de Fabian para generar ingresos extra y despejar la mente.'
+              : 'Side Hustle reflects Fabian active hustle running side businesses to stack pocket money.',
         };
       case 'TEK_24':
         return {
           owner: 'All-Nighter Cramming',
-          role: locale === 'id' ? 'Mekanik Game Darurat Babak Akhir' : 'Late-Game Emergency Mechanic',
-          desc: locale === 'id'
-            ? 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.'
-            : 'Student emergency mechanic: Sacrifices vitality in final phases to clutch pending thesis progress.',
+          role:
+            locale === 'id'
+              ? 'Mekanik Game Darurat Babak Akhir'
+              : locale === 'ja'
+              ? '終盤緊急ゲームメカニクス'
+              : locale === 'zh'
+              ? '终局紧急游戏机制'
+              : locale === 'es-MX'
+              ? 'Mecánica de Emergencia Final'
+              : 'Late-Game Emergency Mechanic',
+          desc:
+            locale === 'id'
+              ? 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.'
+              : locale === 'ja'
+              ? '大学生の緊急メカニクス：終盤の生命力を極限まで削り、差し迫った卒業論文の進捗を一気に追い上げる。'
+              : locale === 'zh'
+              ? '大学生绝地求生机制：在终局阶段透支极端生命力，强行补齐紧迫的毕业设计进度。'
+              : locale === 'es-MX'
+              ? 'Mecánica de emergencia universitaria: Sacrifica vitalidad extrema en fases finales para rescatar la tesis.'
+              : 'Student emergency mechanic: Sacrifices vitality in final phases to clutch pending thesis progress.',
         };
       case 'TEK_36':
         return {
           owner: 'Bhumi',
-          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
-          desc: locale === 'id'
-            ? 'Adaptasi darurat skenario Bhumi untuk menyusun ulang strategi dan cadangan energi saat menghadapi tekanan kuliah.'
-            : 'Bhumis emergency adaptation to restructure strategies and energy reserves under college pressure.',
+          role: isExclRole,
+          desc:
+            locale === 'id'
+              ? 'Adaptasi darurat skenario Bhumi untuk menyusun ulang strategi dan cadangan energi saat menghadapi tekanan kuliah.'
+              : locale === 'ja'
+              ? '学業の重圧下で戦略と予備体力を再構築する、ブミの緊急シナリオ適応プロトコル。'
+              : locale === 'zh'
+              ? '布米面对学业高压时重构策略与储备体力的紧急情境适应方案。'
+              : locale === 'es-MX'
+              ? 'Protocolo de adaptación de emergencia de Bhumi para reestructurar estrategias y reservas ante la presión.'
+              : 'Bhumis emergency adaptation to restructure strategies and energy reserves under college pressure.',
         };
       case 'TEK_37':
         return {
           owner: 'Mahika',
-          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
-          desc: locale === 'id'
-            ? 'Protokol resusitasi gawat darurat keperawatan Mahika untuk memulihkan kondisi mental kritis sebelum kolaps.'
-            : 'Mahikas emergency resuscitation protocol to restore critical mental health before collapsing.',
+          role: isExclRole,
+          desc:
+            locale === 'id'
+              ? 'Protokol resusitasi gawat darurat keperawatan Mahika untuk memulihkan kondisi mental kritis sebelum kolaps.'
+              : locale === 'ja'
+              ? '限界寸前に追い込まれたメンタルを救命・蘇生させる、看護学生マヒカの緊急プロトコル。'
+              : locale === 'zh'
+              ? '护理系玛希卡在精神濒临崩溃前实施的重症心肺复苏急救方案。'
+              : locale === 'es-MX'
+              ? 'Protocolo de reanimación de emergencia de Mahika para recuperar el estado mental crítico antes del colapso.'
+              : 'Mahikas emergency resuscitation protocol to restore critical mental health before collapsing.',
         };
       case 'TEK_38':
         return {
           owner: 'Rendra',
-          role: locale === 'id' ? 'Kartu Eksklusif Karakter' : 'Character Exclusive Card',
-          desc: locale === 'id'
-            ? 'Taruhan peradilan semu psikologi teater Rendra: Menyamarkan kartu di tangan demi manuver taktik di sidang malam The Court.'
-            : 'Rendras psychological court bluff: Disguises cards in hand for tactical maneuvers in The Court.',
+          role: isExclRole,
+          desc:
+            locale === 'id'
+              ? 'Taruhan peradilan semu psikologi teater Rendra: Menyamarkan kartu di tangan demi manuver taktik di sidang malam The Court.'
+              : locale === 'ja'
+              ? '法廷劇の心理的ブラフ：夜の模擬裁判「The Court」での戦術的駆け引きのため、手札を偽装する。'
+              : locale === 'zh'
+              ? '伦德拉的法庭心理博弈伪装：在深夜法庭「The Court」中掩饰手牌以实施战术反制。'
+              : locale === 'es-MX'
+              ? 'Farol psicológico judicial de Rendra: Disfraza cartas en mano para maniobras tácticas en The Court.'
+              : 'Rendras psychological court bluff: Disguises cards in hand for tactical maneuvers in The Court.',
         };
       default:
         return {
           owner: 'Jadwal-In!',
-          role: locale === 'id' ? 'Kartu Khusus RPG' : 'RPG Special Card',
-          desc: locale === 'id'
-            ? 'Kartu mekanisme fiksi khusus permainan, bukan metode belajar di dunia nyata.'
-            : 'Fictional gameplay mechanic card for Jadwal-In simulation.',
+          role:
+            locale === 'id'
+              ? 'Kartu Khusus RPG'
+              : locale === 'ja'
+              ? 'RPG特殊カード'
+              : locale === 'zh'
+              ? 'RPG特殊卡牌'
+              : locale === 'es-MX'
+              ? 'Carta Especial RPG'
+              : 'RPG Special Card',
+          desc:
+            locale === 'id'
+              ? 'Kartu mekanisme fiksi khusus permainan, bukan metode belajar di dunia nyata.'
+              : locale === 'ja'
+              ? '独自のゲームプレイメカニクスを持つゲーム専用特殊カード。'
+              : locale === 'zh'
+              ? '具有专属机制的游戏特殊卡牌，非现实学习法。'
+              : locale === 'es-MX'
+              ? 'Carta con mecánicas de juego especiales, no es un método real.'
+              : 'Fictional gameplay mechanic card for Jadwal-In simulation.',
         };
     }
   };

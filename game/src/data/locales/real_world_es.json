@@ -1,0 +1,350 @@
+{
+  "TEK_01": {
+    "realDefinition": "Método de gestión del tiempo basado en intervalos con temporizador físico: 25 minutos de enfoque absoluto en una sola tarea, intercalados con 5 minutos de descanso breve, y una pausa larga de 15 a 30 minutos tras completar 4 ciclos consecutivos.",
+    "cognitiveMechanism": "Mitiga la 'ansiedad temporal' (estrés derivado de la percepción abstracta del tiempo) y ahorra energía de la corteza prefrontal. Los descansos regulares previenen la acumulación de adenosina mental, manteniendo la resistencia atencional sin fatiga cognitiva repentina.",
+    "practicalApplication": "Poner un temporizador de 25 minutos exclusivamente para leer y resumir un artículo de revista académica sin revisar redes sociales ni mensajes, seguido de 5 minutos para estirarse y beber agua antes del siguiente bloque.",
+    "gameplayContext": "Otorga Puntos de Comprensión a escala porcentual y mantiene un ritmo de trabajo estable sin agotar estamina en exceso."
+  },
+  "TEK_02": {
+    "realDefinition": "Estrategia de partición cognitiva que descompone un proyecto intimidante en subtareas compactas, discretas y fácilmente ejecutables.",
+    "cognitiveMechanism": "Respeta los límites de la memoria de trabajo humana (Ley de Miller / modelo de Cowan). Reducir la ambigüedad abrumadora a micro-metas accionables disminuye el umbral de activación ejecutiva y alivia la respuesta de amenaza de la amígdala.",
+    "practicalApplication": "En lugar de plantearte 'Terminar la tesis de 30 páginas', dividirlo en: 'Estructurar el índice', 'Buscar 3 referencias empíricas' y 'Redactar la metodología'.",
+    "gameplayContext": "Divide 1 tarea pesada de la mesa en 3 bloques manejables que requieren solo 1/3 de avance cada uno, aliviando la Carga Mental."
+  },
+  "TEK_03": {
+    "realDefinition": "Dispositivo de compromiso conductual que vincula una tarea de alta disciplina (como estudiar) con una gratificación de alta dopamina que solo se permite disfrutar durante la ejecución de dicha tarea.",
+    "cognitiveMechanism": "Supera el descuento hiperbólico (sesgo del presente) al conectar recompensas futuras lejanas con una gratificación inmediata, convirtiendo una obligación temida en una actividad esperada.",
+    "practicalApplication": "Tomar tu latte helado favorito o escuchar un emocionante podcast de misterio únicamente mientras redactas los análisis estadísticos de la tarea.",
+    "gameplayContext": "Otorga un aumento inmediato de Joy y reduce Estrés, brindando inmunidad temporal a la pérdida de Joy al estudiar durante 2 fases."
+  },
+  "TEK_04": {
+    "realDefinition": "Fenómeno cognitivo en el que las tareas incompletas o interrumpidas generan una tensión mental persistente, recordándose hasta un 90% mejor que las tareas terminadas.",
+    "cognitiveMechanism": "Los objetivos sin resolver mantienen una activación activa en la memoria de trabajo, generando una fricción mental que impulsa al cerebro a buscar el cierre cognitivo.",
+    "practicalApplication": "Abrir el documento del ensayo y escribir un par de oraciones a medio terminar antes de salir a comer, dejando que el subconsciente elabore los argumentos en segundo plano.",
+    "gameplayContext": "Despierta la curiosidad: si la Comprensión de la materia es menor a 30 puntos, otorga de inmediato un masivo aumento de +20 puntos de Comprensión."
+  },
+  "TEK_05": {
+    "realDefinition": "Rutina de consistencia diaria centrada en marcar con una X roja un calendario grande de pared cada día que se cumple la meta, bajo una regla estricta: nunca romper la cadena.",
+    "cognitiveMechanism": "Aprovecha la retroalimentación visual del progreso y la aversión a la pérdida (la renuencia psicológica a desperdiciar el esfuerzo acumulado). La atención se desplaza de la meta lejana a proteger la racha continua.",
+    "practicalApplication": "Comprometerte a escribir al menos 200 palabras de análisis al día y tachar el calendario de escritorio; la motivación pasa de 'terminar la tesis' a 'no romper la cadena de cruces'.",
+    "gameplayContext": "Construye un impulso compuesto: el avance de las tareas se incrementa progresivamente cuando la carta se juega de forma consecutiva."
+  },
+  "TEK_06": {
+    "realDefinition": "Heurística anti-perfeccionismo que postula que alcanzar el 85% de la calidad óptima maximiza la eficiencia a largo plazo, evitando rendimientos decrecientes y parálisis por ansiedad.",
+    "cognitiveMechanism": "Frena la utilidad marginal decreciente y el perfeccionismo destructivo. El último 15% de perfección suele consumir el 85% del tiempo y la energía emocional sin marcar una diferencia real en la calificación.",
+    "practicalApplication": "Entregar un ensayo con argumentos sólidos y redacción impecable en lugar de pasar la noche en vela obsesionándote con detalles tipográficos mínimos.",
+    "gameplayContext": "Permite entregar de inmediato una tarea cuando alcanza el 85% de avance, dándola por completada al 100% (no aplica a Tesis)."
+  },
+  "TEK_07": {
+    "realDefinition": "Pre-compromiso irrevocable que ata las decisiones presentes a acciones futuras, eliminando de antemano las tentaciones mediante restricciones autoimpuestas o costos sociales.",
+    "cognitiveMechanism": "Supera el sesgo del presente y la inconsistencia temporal reestructurando las opciones futuras para que dar marcha atrás tenga un costo inmediato inaceptable.",
+    "practicalApplication": "Entregarle tu celular y contraseñas a tu compañero de estudio con la orden estricta de no devolvértelos hasta que vea tu borrador subido a la plataforma.",
+    "gameplayContext": "Multiplica por 2.5x todo el avance de tareas obtenido durante la decisiva y arriesgada fase Nocturna."
+  },
+  "TEK_08": {
+    "realDefinition": "Protocolo de inicio cognitivo que consiste en comprometerte a trabajar en una tarea temida durante exactamente 10 minutos, con el permiso expreso de detenerte si aún deseas hacerlo.",
+    "cognitiveMechanism": "Reduce al mínimo la resistencia psicológica inicial y la energía de activación cognitiva. En más del 80% de los casos, el cerebro supera la inercia y continúa trabajando con naturalidad.",
+    "practicalApplication": "Abrir una hoja de cálculo compleja diciéndote: 'Solo organizaré las filas durante 10 minutos; si sigo frustrado, puedo cerrarla'.",
+    "gameplayContext": "Rompe el estancamiento con un 50% de probabilidad de otorgar una gran inyección de avance o una subida directa de comprensión."
+  },
+  "TEK_09": {
+    "realDefinition": "Principio de priorización matutina que establece que la tarea más demandante, ambigua o intimidante (el sapo) debe abordarse en primer lugar antes de atender pendientes menores.",
+    "cognitiveMechanism": "Aprovecha el pico matutino de fuerza de voluntad prefrontal y los ritmos naturales de cortisol antes de que se acumule la fatiga por toma de decisiones a lo largo del día.",
+    "practicalApplication": "Redactar el marco metodológico más difícil a las 8:00 AM antes de revisar correos, grupos de chat o avisos de la facultad.",
+    "gameplayContext": "Otorga gran bonificación de avance y reducción de estrés al despejar tareas recién iniciadas a primera hora de la mañana."
+  },
+  "TEK_10": {
+    "realDefinition": "El principio 80/20 que sostiene que aproximadamente el 80% de los resultados provienen del 20% de los conceptos o esfuerzos clave.",
+    "cognitiveMechanism": "Prioriza los fundamentos teóricos centrales sobre detalles secundarios, optimizando la carga cognitiva y acelerando la integración de esquemas en la memoria a largo plazo.",
+    "practicalApplication": "Identificar las 5 teorías fundamentales que articulan el examen del semestre en lugar de memorizar sin rumbo 200 diapositivas secundarias.",
+    "gameplayContext": "Otorga un impulso considerable de Comprensión si el dominio de la materia se encuentra por debajo de 80 puntos."
+  },
+  "TEK_11": {
+    "realDefinition": "Presupuesto estructurado de tareas que limita la jornada diaria a exactamente 1 proyecto grande, 3 tareas medianas y 5 pendientes pequeños.",
+    "cognitiveMechanism": "Establece un límite de capacidad realista, evitando la sobrecarga y mitigando la falacia de planificación (Kahneman y Tversky).",
+    "practicalApplication": "Organizar el día en: 1 capítulo de marco teórico (Grande), 3 resúmenes de lectura (Medianos) y 5 trámites o correos breves (Pequeños).",
+    "gameplayContext": "Organiza las tareas pendientes y eleva la eficiencia de estudio de toda la fase en un +10%."
+  },
+  "TEK_12": {
+    "realDefinition": "Metodología de agenda que asigna bloques continuos y exclusivos de tiempo a actividades académicas específicas, blindándolas contra interrupciones.",
+    "cognitiveMechanism": "Elimina el residuo atencional (el costo cognitivo de alternar entre tareas fragmentadas documentado por Sophie Leroy).",
+    "practicalApplication": "Fijar un bloque inamovible de 10:00 a 12:00 etiquetado como 'Análisis de datos de laboratorio', silenciando todas las notificaciones.",
+    "gameplayContext": "Otorga bonificaciones acumulativas de avance al encadenar cartas de estudio dentro de bloques de enfoque protegido."
+  },
+  "TEK_13": {
+    "realDefinition": "Marco de contraste mental validado científicamente que combina la visualización de metas positivas con la anticipación realista de obstáculos internos (Deseo, Resultado, Obstáculo, Plan).",
+    "cognitiveMechanism": "Une la intención de meta con rutinas de ejecución inconscientes mediante planes condicionales 'si... entonces', superando el optimismo ingenuo.",
+    "practicalApplication": "Deseo: Terminar el ensayo. Resultado: Gran alivio. Obstáculo: Distraerme con el celular. Plan: Guardarlo en otra habitación antes de sentarme al escritorio.",
+    "gameplayContext": "Disminuye el estrés y fortalece la resiliencia mental ante eventos imprevistos del campus."
+  },
+  "TEK_14": {
+    "realDefinition": "Estrategia de retrospección preventiva en la que se asume de antemano que un proyecto fracasó estrepitosamente para identificar vulnerabilidades ocultas antes de comenzar.",
+    "cognitiveMechanism": "Desactiva el sesgo de confirmación y el pensamiento grupal, estimulando la detección crítica de amenazas sin confrontaciones emocionales.",
+    "practicalApplication": "Preguntarte: 'Es el día de entrega y nuestro trabajo en equipo reprobó por completo. ¿Qué falló?', descubriendo errores de formato a tiempo.",
+    "gameplayContext": "Protege las entregas de tareas contra penalizaciones de calificación severas y eleva la nota mínima garantizada."
+  },
+  "TEK_15": {
+    "realDefinition": "Método de aprendizaje que consiste en explicar un concepto complejo con palabras llanas y cotidianas, como si se lo enseñaras a un estudiante de secundaria.",
+    "cognitiveMechanism": "Expone de inmediato las lagunas de comprensión y la ilusión de profundidad explicativa, forzando una codificación semántica sólida.",
+    "practicalApplication": "Explicar el equilibrio entre oferta y demanda con el ejemplo sencillo de un mercado de frutas, sin recurrir a tecnicismos.",
+    "gameplayContext": "Convierte el 50% del avance de la tarea activa directamente en Puntos de Comprensión permanente de la materia."
+  },
+  "TEK_16": {
+    "realDefinition": "Estrategia de estudio activo basada en la recuperación forzada de información de la memoria mediante tarjetas de repaso en lugar de la relectura pasiva.",
+    "cognitiveMechanism": "Desencadena el efecto de evaluación (Testing Effect), fortaleciendo las vías de recuperación neural y consolidando la memoria a largo plazo.",
+    "practicalApplication": "Mirar el anverso de la tarjeta e intentar recitar la definición en voz alta antes de girarla para comprobar la respuesta.",
+    "gameplayContext": "Ejecuta una prueba inmediata de retención con bonificaciones adicionales si cuentas con suficiente energía."
+  },
+  "TEK_17": {
+    "realDefinition": "Sistema de lectura activa en 5 fases: Explorar (Survey), Preguntar (Question), Leer (Read), Recitar (Recite) y Repasar (Review), para dominar textos académicos densos.",
+    "cognitiveMechanism": "Transforma la lectura pasiva en una indagación guiada por objetivos, multiplicando la comprensión profunda y la retención conceptual.",
+    "practicalApplication": "Convertir los títulos en preguntas de examen, leer buscando las respuestas y resumir oralmente de memoria al cerrar el libro.",
+    "gameplayContext": "Demanda un costo considerable de energía pero proporciona una inyección masiva de Comprensión en la materia."
+  },
+  "TEK_18": {
+    "realDefinition": "Técnica de vaciado rápido que consiste en estudiar un tema, cerrar el libro y volcar sobre una hoja en blanco todo lo que la memoria logre rescatar sin consultar apuntes.",
+    "cognitiveMechanism": "Impone una alta exigencia de recuperación inmediata que deja al descubierto las lagunas cognitivas y afianza los esquemas conceptuales.",
+    "practicalApplication": "Estudiar un capítulo de biología durante 15 minutos, cerrar el cuaderno y escribir en una hoja todos los pasos del ciclo de memoria.",
+    "gameplayContext": "Consolida con rapidez conocimientos ocultos y genera picos instantáneos de comprensión."
+  },
+  "TEK_19": {
+    "realDefinition": "Estrategia que alterna diferentes materias o tipos de problemas en una misma sesión de estudio en lugar de concentrarse en un solo tema durante horas.",
+    "cognitiveMechanism": "Favorece el aprendizaje discriminativo y la categorización flexible, mejorando la velocidad de recuperación y la adaptabilidad ante exámenes.",
+    "practicalApplication": "Alternar 45 minutos de cálculo, 45 de economía y 45 de lectura teórica en lugar de 4 horas continuas de una sola materia.",
+    "gameplayContext": "Otorga aumentos graduales de avance a dos tareas al alternar el trabajo entre materias distintas."
+  },
+  "TEK_20": {
+    "realDefinition": "Sistema de cajas de repetición espaciada donde las tarjetas se repasan a intervalos crecientes según el acierto de cada intento de memoria.",
+    "cognitiveMechanism": "Optimiza los momentos de repaso ajustándolos a la curva del olvido de Ebbinghaus, consolidando la memoria con el menor esfuerzo posible.",
+    "practicalApplication": "Repasar las fórmulas difíciles a diario, las medianas cada 3 días y las completamente dominadas una vez por semana.",
+    "gameplayContext": "Reduce de manera permanente el costo de energía para futuras sesiones de estudio en esa materia."
+  },
+  "TEK_21": {
+    "realDefinition": "Herramienta visual que organiza conceptos de forma radial y jerárquica a partir de una idea central, utilizando ramas, colores e imágenes.",
+    "cognitiveMechanism": "Activa simultáneamente el procesamiento verbal y visual-espacial de ambos hemisferios, facilitando la comprensión de panoramas teóricos complejos.",
+    "practicalApplication": "Trazar en una lámina amplia las ramas del derecho constitucional vinculando artículos y casos jurídicos destacados.",
+    "gameplayContext": "Aporta claridad mental, otorgando comprensión y reduciendo la carga de estrés en el escritorio."
+  },
+  "TEK_22": {
+    "realDefinition": "Teoría cognitiva que postula que la información codificada simultáneamente por vías verbales y visuales crea huellas de memoria separadas y acumulativas.",
+    "cognitiveMechanism": "Duplica las vías de recuperación mental al enlazar el bucle fonológico con la agenda visoespacial en la memoria de trabajo.",
+    "practicalApplication": "Acompañar las definiciones de anatomía con esquemas dibujados a mano con flechas explicativas.",
+    "gameplayContext": "Otorga avance y comprensión equilibrados en materias prácticas, visuales o de laboratorio."
+  },
+  "TEK_25": {
+    "realDefinition": "Matriz de decisión que clasifica las tareas en 4 cuadrantes según su Urgencia e Importancia para priorizar lo que genera valor a largo plazo.",
+    "cognitiveMechanism": "Distingue la urgencia emocional de la verdadera importancia estratégica, neutralizando el 'efecto de mera urgencia'.",
+    "practicalApplication": "Dedicar la mejor energía de la mañana a avanzar en la tesis (Importante, No Urgente) antes de contestar trámites secundarios.",
+    "gameplayContext": "Concentra el avance en la tarea prioritaria principal y descarta cargas innecesarias de estrés."
+  },
+  "TEK_26": {
+    "realDefinition": "Estrategia psicológica que canaliza el impulso de postergar una tarea monstruosa colocándola como pretexto para avanzar tareas secundarias útiles.",
+    "cognitiveMechanism": "Redirige la energía de evitación: la mente avanza con entusiasmo en tareas accesorias como una forma de 'escape productivo' sin culpa.",
+    "practicalApplication": "Organizar bibliografías, limpiar el escritorio y redactar reportes menores para posponer el temido inicio del ensayo principal.",
+    "gameplayContext": "Avanza tareas secundarias del cajón de forma constante mientras evita el colapso en el proyecto principal."
+  },
+  "TEK_27": {
+    "realDefinition": "Metodología que convierte ideas académicas o creativas ambiguas en 'Pasos de Acción' concretos que inician siempre con un verbo operativo.",
+    "cognitiveMechanism": "Elimina la abstracción mental y la parálisis por análisis, reduciendo deliberaciones vagas a instrucciones físicas directas.",
+    "practicalApplication": "Cambiar 'Pensar en la tesis' por 'Enviar correo al profesor pidiendo 3 fuentes recomendadas sobre el tema'.",
+    "gameplayContext": "Otorga avance inmediato y seguro en las tareas sin requerir un dominio conceptual previo exhaustivo."
+  },
+  "TEK_28": {
+    "realDefinition": "Rutina histórica de productividad que consiste en anotar cada noche exactamente 6 tareas prioritarias para resolverlas al día siguiente en orden estricto.",
+    "cognitiveMechanism": "Elimina la fatiga de decisión matutina, permitiendo iniciar la jornada con una trayectoria de acción completamente despejada.",
+    "practicalApplication": "Dejar sobre la laptop cerrada una tarjeta con las 6 tareas de mañana numeradas antes de ir a dormir.",
+    "gameplayContext": "Hace que la primera carta jugada en la fase de la Mañana siguiente tenga costo 0 de energía y gane avance extra."
+  },
+  "TEK_29": {
+    "realDefinition": "Estado psicológico de inmersión total en el que el nivel del reto se equilibra con las habilidades, perdiendo la noción del tiempo y la autocrítica.",
+    "cognitiveMechanism": "Induce una hipofrontalidad transitoria que silencia la red neuronal por defecto (DMN), apagando la rumiación y la ansiedad.",
+    "practicalApplication": "Entrar en 90 minutos continuos de programación o resolución matemática donde los ruidos del entorno desaparecen por completo.",
+    "gameplayContext": "Genera abundante avance y comprensión con inmunidad absoluta ante cualquier aumento de estrés durante la fase."
+  },
+  "TEK_30": {
+    "realDefinition": "Tablero visual ágil que monitoriza el flujo de tareas en columnas: Por Hacer, En Proceso y Hecho, con un límite estricto de tareas simultáneas (WIP).",
+    "cognitiveMechanism": "Proporciona retroalimentación visual continua y externaliza la memoria de trabajo, impidiendo la saturación por multitarea.",
+    "practicalApplication": "Mover notas adhesivas de 'Redacción' a 'Revisión' en una pizarra, asegurando no tener más de 2 tareas activas en la mesa.",
+    "gameplayContext": "Roba cartas adicionales cada vez que una tarea activa en el escritorio llega a su término."
+  },
+  "TEK_31": {
+    "realDefinition": "Herramienta metacognitiva: contar en cuenta regresiva '5-4-3-2-1' y ponerse en movimiento físico antes de que el cerebro invente excusas.",
+    "cognitiveMechanism": "Interrumpe los bucles de hábitos automáticos de los ganglios basales y activa el control prefrontal antes de que la amígdala justifique la duda.",
+    "practicalApplication": "Contar '5-4-3-2-1' frente al escritorio y abrir de inmediato el libro para escribir la primera palabra sin vacilar.",
+    "gameplayContext": "Inicia de inmediato una tarea pendiente con avance sustancial y costo cero de energía."
+  },
+  "TEK_32": {
+    "realDefinition": "Técnica de resolución de problemas en la que se explican errores complejos línea por línea a un pato de goma o a un objeto inanimado.",
+    "cognitiveMechanism": "Obliga a verbalizar y estructurar supuestos mentales implícitos, revelando inconsistencias lógicas entre lo pensado y lo real.",
+    "practicalApplication": "Explicar por qué falla un modelo estadístico hablándole en voz alta a una figura sobre tu escritorio.",
+    "gameplayContext": "Desatasca obstáculos difíciles en tareas complejas, transformando el estrés acumulado en valiosa comprensión."
+  },
+  "TEK_33": {
+    "realDefinition": "Evaluación cronobiológica que identifica las ventanas diarias en que las capacidades cognitivas, el enfoque y la energía alcanzan su punto óptimo.",
+    "cognitiveMechanism": "Alinea las tareas analíticas más exigentes con los picos circadianos de temperatura corporal y secreción de cortisol.",
+    "practicalApplication": "Reservar las 9:00 AM para la redacción teórica si eres matutino, dejando el archivo de documentos para la tarde.",
+    "gameplayContext": "Duplica la efectividad de las cartas de estudio cuando se juegan durante la fase óptima de tu personaje."
+  },
+  "TEK_34": {
+    "realDefinition": "Principio empírico que sostiene que 'el trabajo se expande hasta llenar el tiempo disponible para que se termine'; plazos laxos fomentan dispersión.",
+    "cognitiveMechanism": "La presión temporal controlada estimula el sistema simpático, focalizando la atención y disolviendo el perfeccionismo paralizante.",
+    "practicalApplication": "Ponerte como límite hoy a las 5:00 PM para terminar el primer borrador de una entrega de la próxima semana.",
+    "gameplayContext": "Desbloquea enormes inyecciones de avance a cambio de un alto costo de estrés si estás a 2 ciclos de la fecha límite."
+  },
+  "TEK_35": {
+    "realDefinition": "Técnica de arquitectura de hábitos que acopla un nuevo comportamiento de estudio justo después de una rutina automática ya consolidada.",
+    "cognitiveMechanism": "Aprovecha las autopistas neuronales ya establecidas en el cerebro (aprendizaje hebbiano) para anclar nuevos hábitos sin agotar fuerza de voluntad.",
+    "practicalApplication": "'En cuanto me sirva mi café matutino (Hábito Actual), me sentaré a leer 5 páginas de la materia (Nuevo Hábito)'.",
+    "gameplayContext": "Motor pasivo de avance acumulativo que aporta progreso automático al inicio de cada fase de la Mañana."
+  },
+  "TEK_39": {
+    "realDefinition": "Proceso neurobiológico en el que las memorias diurnas se reorganizan y transfieren del hipocampo a la corteza cerebral durante el sueño profundo y REM.",
+    "cognitiveMechanism": "Facilita la poda sináptica y la reactivación neuronal, otorgando una consolidación de conocimientos muy superior a pasar la noche en vela.",
+    "practicalApplication": "Repasar las fórmulas químicas complejas antes de dormir y descansar 8 horas completas en vez de desvelarte toda la noche.",
+    "gameplayContext": "Madura los conocimientos durante la noche, depositando Puntos de Comprensión automáticos al amanecer de la siguiente Mañana."
+  },
+  "TEK_40": {
+    "realDefinition": "Siesta estratégica de 15 a 20 minutos o descanso profundo sin dormir (NSDR) para restaurar el equilibrio nervioso sin caer en la inercia del sueño pesado.",
+    "cognitiveMechanism": "Depura la adenosina acumulada en el cerebro y recarga neurotransmisores clave (dopamina y noradrenalina), renovando la lucidez cognitiva.",
+    "practicalApplication": "Cerrar los ojos en un sillón tranquilo de la biblioteca durante 20 minutos entre las clases de la mañana y el laboratorio de la tarde.",
+    "gameplayContext": "Recupera rápidamente la estamina y mitiga el estrés en medio de una exigente jornada académica."
+  },
+  "TEK_41": {
+    "realDefinition": "Breves ráfagas de 1 a 3 minutos de ejercicio físico (subir escaleras, sentadillas o estiramientos) distribuidas a lo largo de un día de estudio sedentario.",
+    "cognitiveMechanism": "Aumenta el flujo sanguíneo cerebral y estimula el factor neurotrófico derivado del cerebro (BDNF), potenciando el ánimo y la memoria de trabajo.",
+    "practicalApplication": "Hacer 20 sentadillas o subir un piso por las escaleras en cuanto termines de leer un capítulo denso de apuntes.",
+    "gameplayContext": "Refresca la estamina y el Joy al instante sin restar tiempo a las horas formales de estudio."
+  },
+  "TEK_42": {
+    "realDefinition": "Hacer pausas en espacios verdes o entornos naturales para restaurar las reservas de atención voluntaria agotadas (Teoría de Restauración de la Atención).",
+    "cognitiveMechanism": "Permite una 'fascinación suave' involuntaria, dando un respiro reparador a los mecanismos de control atencional del lóbulo prefrontal.",
+    "practicalApplication": "Caminar bajo los árboles del campus durante 15 minutos escuchando el viento y las aves en vez de mirar la pantalla del celular.",
+    "gameplayContext": "Reduce notablemente el estrés y devuelve el equilibrio emocional (Joy) durante las pausas de estudio."
+  },
+  "TEK_43": {
+    "realDefinition": "Método pedagógico activo en el que los estudiantes aprenden a fondo un tema con el objetivo explícito de estructurarlo y enseñárselo a sus compañeros.",
+    "cognitiveMechanism": "Exige crear andamios conceptuales sólidos y anticipar dudas, logrando una fijación de conceptos inalcanzable con la mera recepción pasiva.",
+    "practicalApplication": "Asumir el rol de expositor en el grupo de estudio, explicando con una pizarra el texto de la semana y resolviendo preguntas.",
+    "gameplayContext": "Genera altos beneficios de comprensión y Joy al colaborar activamente en el aprendizaje de los pares."
+  },
+  "TEK_44": {
+    "realDefinition": "Trabajo en equipo donde varios estudiantes se unen para discutir objetivos académicos comunes, resolver dudas y mantener la responsabilidad mutua.",
+    "cognitiveMechanism": "Aplica el constructivismo social y la facilitación grupal para superar retos analíticos que sobrepasan la capacidad individual aislada.",
+    "practicalApplication": "Reunirte dos veces por semana en una sala de la biblioteca con tres compañeros para desmenuzar las guías de problemas complejos.",
+    "gameplayContext": "Aumenta de forma simultánea el avance de todas las tareas grupales activas sobre el escritorio."
+  },
+  "TEK_45": {
+    "realDefinition": "Aprovechamiento directo de los horarios de asesoría docente con profesores o ayudantes para clarificar dudas complejas de la materia.",
+    "cognitiveMechanism": "Disuelve nudos conceptuales mediante retroalimentación experta y andamiaje directo, ahorrando días de confusión autodidacta.",
+    "practicalApplication": "Acudir a la oficina del profesor con 2 preguntas puntuales anotadas para verificar los criterios de evaluación del ensayo.",
+    "gameplayContext": "Despeja cualquier confusión en la materia objetivo y garantiza una sólida ganancia de comprensión."
+  },
+  "TEK_46": {
+    "realDefinition": "Bitácora metódica donde se registran los errores cometidos en exámenes previos, los conceptos malinterpretados y el razonamiento correcto corregido.",
+    "cognitiveMechanism": "Convierte el error en aprendizaje metacognitivo, forjando una mentalidad de crecimiento y barreras de alerta contra fallas recurrentes.",
+    "practicalApplication": "Analizar en un cuaderno especial por qué se falló la pregunta 4 del parcial para no volver a caer en la misma trampa conceptual.",
+    "gameplayContext": "Evita tropezar con los mismos errores pasados y eleva la probabilidad de obtener calificaciones sobresalientes."
+  },
+  "TEK_47": {
+    "realDefinition": "Práctica simulada que replica las condiciones exactas del examen oficial (tiempo límite, sin notas de apoyo y en absoluto silencio).",
+    "cognitiveMechanism": "Despliega el efecto de evaluación en su máxima expresión y habitúa la templanza psicológica a la presión real del examen.",
+    "practicalApplication": "Cronometrarte resolviendo un examen de años anteriores sin mirar apuntes ni consultar soluciones.",
+    "gameplayContext": "Evaluación interactiva con selección de dificultad para cosechar hasta +25 puntos de avance y comprensión."
+  },
+  "TEK_48": {
+    "realDefinition": "Juicio metacognitivo de aprendizaje (JOL) donde estimas tu nivel real de dominio y acierto antes de recibir la calificación oficial.",
+    "cognitiveMechanism": "Calibra la precisión de la monitorización metacognitiva, disolviendo el exceso de confianza y la falsa sensación de dominio.",
+    "practicalApplication": "Calcular tu puntaje estimado nada más entregar la prueba y contrastarlo luego con los resultados reales para afinar tu autocrítica.",
+    "gameplayContext": "Pone a prueba tu autoevaluación; acertar la estimación otorga una gran recarga de Joy y comprensión adicional."
+  },
+  "TEK_49": {
+    "realDefinition": "Planes de intención de implementación formulados como reglas condicionales claras: 'Si ocurre la situación X, entonces ejecutaré la acción Y'.",
+    "cognitiveMechanism": "Transfiere la iniciativa de la conducta a detonantes ambientales concretos, facilitando una respuesta automática sin titubeos.",
+    "practicalApplication": "'Si el reloj marca las 2:00 PM, entonces me sentaré de inmediato en el escritorio y abriré el borrador de la tesis'.",
+    "gameplayContext": "Sella un pre-compromiso que abona automáticamente su bonificación de estudio en cuanto se cumplen las condiciones."
+  },
+  "TEK_50": {
+    "realDefinition": "Modificación deliberada del entorno físico y digital para que ponerse a estudiar sea fluido y las distracciones requieran esfuerzo adicional.",
+    "cognitiveMechanism": "Optimiza la arquitectura de las decisiones cotidianas, minimizando la dependencia en una fuerza de voluntad que tiende a agotarse.",
+    "practicalApplication": "Dejar el cuaderno de apuntes abierto en medio de la mesa y apagar el teléfono guardándolo en un cajón de otra habitación.",
+    "gameplayContext": "Protección pasiva que reduce a la mitad la probabilidad de eventos negativos durante varias fases."
+  },
+  "TEK_51": {
+    "realDefinition": "Sistema estructurado de toma de apuntes que divide la página en 3 zonas: Notas de clase, Preguntas clave y Resumen inferior.",
+    "cognitiveMechanism": "Previene la copia literal pasiva, forzando la síntesis conceptual en tiempo real y la creación de pistas para la recuperación de memoria.",
+    "practicalApplication": "Anotar las ideas a la derecha, formular preguntas de examen en el margen izquierdo y redactar un resumen de dos líneas al pie.",
+    "gameplayContext": "Incrementa la comprensión y acorta de forma permanente el tiempo necesario para futuros repasos de la materia."
+  },
+  "TEK_52": {
+    "realDefinition": "Sesión intensiva de redacción de 10 a 15 minutos en la que se escribe de forma continua sin editar, borrar ni detenerse ante dudas ortográficas.",
+    "cognitiveMechanism": "Apaga la censura interna y el perfeccionismo prematuro, exteriorizando el flujo intuitivo del pensamiento para vencer el bloqueo creativo.",
+    "practicalApplication": "Poner un cronómetro de 15 minutos y teclear sin pausa todas las ideas sobre el tema del ensayo sin tocar la tecla de borrar.",
+    "gameplayContext": "Rompe el bloqueo mental en ensayos y redacciones, inyectando un rápido impulso de avance."
+  },
+  "TEK_53": {
+    "realDefinition": "Práctica consciente de afrontar las dificultades y tropiezos académicos con amabilidad y comprensión hacia uno mismo en vez de autocrítica destructiva.",
+    "cognitiveMechanism": "Regula a la baja la respuesta de alarma del sistema nervioso simpático, restaurando la flexibilidad ejecutiva tras una frustración.",
+    "practicalApplication": "Respirar hondo tras un mal resultado y recordarte: 'Todos nos equivocamos aprendiendo materias complejas; tropezar es parte del camino'.",
+    "gameplayContext": "Reinicia las espirales emocionales negativas, devolviendo el ánimo (Joy) y mitigando el estrés acumulado."
+  },
+  "TEK_54": {
+    "realDefinition": "Calendario de repasos estratégicos programados justo en el momento en que las huellas de memoria están a punto de desvanecerse.",
+    "cognitiveMechanism": "Obliga a una recuperación esforzada en el umbral del olvido, consolidando al máximo la durabilidad de las conexiones sinápticas.",
+    "practicalApplication": "Repasar apuntes el día 1, el 3, el 7, el 14 y el 30 para fijar los conceptos de forma definitiva en la memoria.",
+    "gameplayContext": "Genera beneficios acumulativos a largo plazo, rindiendo dividendos de comprensión en cada capítulo posterior."
+  },
+  "TEK_55": {
+    "realDefinition": "Principio cognitivo que demuestra que las condiciones de estudio que exigen mayor esfuerzo inicial producen una retención mucho más duradera y flexible.",
+    "cognitiveMechanism": "Desmantela la falsa ilusión de fluidez y promueve una codificación neuronal profunda que resiste el paso del tiempo.",
+    "practicalApplication": "Intentar resolver problemas complejos sin consultar las soluciones de inmediato, aceptando el esfuerzo productivo de pensar.",
+    "gameplayContext": "Requiere un gasto mayor de estamina pero recompensa con una comprensión conceptual de nivel superior."
+  },
+  "TEK_56": {
+    "realDefinition": "Desconectarse de un problema analítico complejo dando un paseo tranquilo para permitir que los procesos mentales subconscientes incuben soluciones.",
+    "cognitiveMechanism": "Activa la red neuronal por defecto (DMN), facilitando asociaciones laterales espontáneas que conducen al momento 'eureka'.",
+    "practicalApplication": "Salir a caminar por el campus durante 20 minutos tras horas de estancamiento con el argumento de una tesis.",
+    "gameplayContext": "Supera el bloqueo de ideas, aportando un sorpresivo avance revelador en las tareas."
+  },
+  "TEK_57": {
+    "realDefinition": "Estrategia de estudio que consiste en preguntarse sistemáticamente '¿por qué es verdadero este hecho?' o '¿cómo se vincula con lo que ya sé?'.",
+    "cognitiveMechanism": "Entrelaza los hechos nuevos con la red de esquemas semánticos preexistentes en la memoria, afianzando un aprendizaje crítico.",
+    "practicalApplication": "Preguntarte por qué la membrana celular es una bicapa lipídica y cómo se relaciona con sus propiedades de permeabilidad.",
+    "gameplayContext": "Profundiza en los fundamentos teóricos, brindando una comprensión sólida y revelando sinergias entre materias."
+  },
+  "TEK_58": {
+    "realDefinition": "Entrenamiento riguroso enfocado específicamente en superar las debilidades justo más allá de tu zona de confort, con retroalimentación inmediata.",
+    "cognitiveMechanism": "Impulsa la mielinización y la reorganización neuroplástica en circuitos corticales especializados, alcanzando niveles de maestría.",
+    "practicalApplication": "Aislar y resolver una y otra vez con tu profesor las ecuaciones más difíciles de econometría hasta dominarlas a la perfección.",
+    "gameplayContext": "La técnica académica cúspide: aporta un avance imponente y comprensión magistral a los proyectos decisivos."
+  },
+  "FAL_01": {
+    "realDefinition": "Falacia informal que rechaza el valor de una clase o tarea basándose en la aversión personal hacia el profesor en lugar del contenido académico.",
+    "cognitiveMechanism": "Mecanismo de racionalización defensiva que permite al estudiante evadir el esfuerzo de una materia exigente justificándose en su desagrado.",
+    "practicalApplication": "Separar con madurez tus emociones hacia el docente del valor formativo real que sus contenidos aportan a tu carrera.",
+    "gameplayContext": "Pasiva en mano: incrementa en +2 el estrés ocasionado por cualquier carta de estudio jugada durante la fase."
+  },
+  "FAL_02": {
+    "realDefinition": "Falacia que distorsiona una rúbrica o tarea compleja convirtiéndola en una caricatura absurda para justificar hacer un trabajo mediocre.",
+    "cognitiveMechanism": "Reduce la ansiedad ante estándares elevados minimizando el valor de la tarea y convenciéndote de que no merece ser tomada en serio.",
+    "practicalApplication": "Entender los objetivos de aprendizaje genuinos detrás de una rúbrica estricta en lugar de tacharla de burocracia inútil.",
+    "gameplayContext": "Pasiva en mano: reduce a 0 todos los Puntos de Comprensión obtenidos mediante cartas de estudio en esta fase."
+  },
+  "FAL_03": {
+    "realDefinition": "Sesgo cognitivo que se enfoca en los pocos casos que aprobaron sin estudiar, ignorando a la inmensa mayoría que reprobó por postergar.",
+    "cognitiveMechanism": "Alimenta una falsa sensación de seguridad mediante memoria selectiva, justificando peligrosos hábitos de procrastinación.",
+    "practicalApplication": "Reconocer que las anécdotas de amigos que 'pasaron sin hacer nada' son excepciones estadísticas y no un plan académico serio.",
+    "gameplayContext": "Pasiva en mano: corta a la mitad (-50%) todo el avance de tareas obtenido con cartas de estudio en esta fase."
+  },
+  "FAL_04": {
+    "realDefinition": "Aceptar ciegamente pautas o consejos de estudiantes de años superiores sin verificar si siguen vigentes en el programa oficial actual.",
+    "cognitiveMechanism": "Delega la autonomía cognitiva y el pensamiento crítico, dejando al alumno indefenso cuando los criterios del examen varían ligeramente.",
+    "practicalApplication": "Tomar los apuntes antiguos como referencia orientativa, pero comprobando siempre las instrucciones con el profesor titular.",
+    "gameplayContext": "Pasiva en mano: infla en +2 el coste de Energía de todas las demás cartas presentes en tu mano."
+  },
+  "FAL_05": {
+    "realDefinition": "Distorsión cognitiva que reduce una situación académica compleja a dos extremos opuestos: o entrega perfecta o fracaso absoluto.",
+    "cognitiveMechanism": "El pensamiento de 'todo o nada' genera una severa ansiedad anticipatoria que arruina el placer de aprender y causa parálisis.",
+    "practicalApplication": "Asumir que el aprendizaje es un proceso gradual: entregar un borrador al 70% es infinitamente mejor que una obra maestra no iniciada.",
+    "gameplayContext": "Pasiva en mano: provoca una caída inmediata de -2 de Joy cada vez que se juega una carta de estudio."
+  }
+}

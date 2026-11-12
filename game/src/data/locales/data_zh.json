@@ -3,317 +3,317 @@
     "TEK_01": {
       "name": "Pomodoro Technique",
       "description": "设定25分钟专注计时心无旁骛学习，随后进行5分钟短暂休息恢复精力。",
-      "specialEffect": "Directly adds +15% Comprehension Points to your targeted assignment's course (min +1 point)."
+      "specialEffect": "直接为你选中的任务科目增加+15%的课程理解度（最低+1点）。"
     },
     "TEK_02": {
       "name": "Task Chunking",
       "description": "将繁杂冗长的大作业拆解成查资料、写大纲、填正文等小任务逐步攻克。",
-      "specialEffect": "Splits 1 active assignment into 3 manageable chunks (each needing only 1/3 progress) to ease the mental burden (not valid on Thesis)."
+      "specialEffect": "将1个正在进行的繁重任务拆解为3个阶段性小目标（每个只需1/3进度即可完成，毕业论文除外），大幅减轻心理负担。"
     },
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "把最爱的音乐歌单和温热咖啡与枯燥课业绑定，让学习过程更舒适愉快。",
-      "specialEffect": "Grants +3 Joy & reduces -2 Stress immediately. Immune to Joy reduction when playing study cards for 2 Phases."
+      "specialEffect": "立即恢复+3精力（Joy）并消除-2压力。随后的2个回合内，使用学习卡不会损失精力。"
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "立刻翻开第一章读上几句，利用大脑未完成事件效应驱动自己坚持读完。",
-      "specialEffect": "Curiosity spark: If course Comprehension is under 30 pts, immediately grants +20 Comprehension Points."
+      "specialEffect": "唤醒求知欲：若当前科目的理解度低于30点，立即额外获得+20点课程理解度。"
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
       "description": "每天坚持打卡学习便在日历上画红叉，通过延续不间断的链条保持自律习惯。",
-      "specialEffect": "Habit streak: Grants scaling progress when played consecutively without breaking the chain: 8 + (n × 2) pts."
+      "specialEffect": "习惯连击：连续不中断地使用本卡时，任务进度加成逐次递增：8 + (n × 2) 点。"
     },
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "只要作业质量达到八成五便果断提交，避免为了苛求百分之百完美而无限拖延。",
-      "specialEffect": "Anti-perfectionism clutch: If an assignment reaches 85% or higher, immediately marks it as 100% completed (not valid on Thesis)."
+      "specialEffect": "打破完美主义：任务进度达到85%或以上时，可立即按100%全额提交完成（毕业论文除外）。"
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "在章节大纲彻底完成前，主动将手机交给信任的同伴保管以斩断分心退路。",
-      "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2.5x."
+      "specialEffect": "深夜强制专注契约：今晚回合内所获得的所有任务进度全部提升至2.5倍。"
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "承诺只坐下来专注写十分钟，一旦迈过阻力大门便能顺理成章进入心流。",
-      "specialEffect": "Anti-slump catalyst (Active if Joy > 3): 50% chance to grant either +30 Progress to a random active task OR +25 Comprehension."
+      "specialEffect": "摆脱低谷的火花（Joy > 3生效）：50%概率随机为正在进行的任务+30进度，或获得+25理解度。"
     },
     "TEK_09": {
       "name": "Eat That Frog!",
       "description": "清晨第一件事先搞定难度最高、最让人头疼的核心作业，扫除整日心理负担。",
-      "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
+      "specialEffect": "清晨攻克首难：刚开始的任务（<25%）+12进度且-2压力；中期任务（25-59%）+6进度；接近完成（>=60%）+2进度。"
     },
     "TEK_10": {
       "name": "Pareto Principle (80/20)",
       "description": "精准抓住决定考试八成成绩的两成核心考点，集中精力进行高效攻坚。",
-      "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
+      "specialEffect": "核心概念专攻：若当前科目的理解度低于80点，立即获得相当于当前理解度50%的额外点数（上限+25点）。"
     },
     "TEK_11": {
       "name": "The 1-3-5 Rule",
       "description": "合理规划每日待办清单：1项核心大作业、3项中等任务和5个日常小杂务。",
-      "specialEffect": "Structured daily roadmap: Organizes pending tasks and boosts overall task efficiency by +10% this phase."
+      "specialEffect": "每日系统规划：梳理待办任务，使本回合的所有学习行动效率整体提升+10%。"
     },
     "TEK_12": {
       "name": "Time Blocking",
       "description": "在日程表上圈出专属时段并贴上标签，全神贯注专门攻坚某门具体科目。",
-      "specialEffect": "Protected focus blocks: Playing study cards in sequence awards +2 extra Progress per card played."
+      "specialEffect": "无干扰专注时间块：连续使用学习卡时，每张卡额外获得+2任务进度。"
     },
     "TEK_13": {
       "name": "WOOP Framework",
       "description": "明确学业愿望与美好愿景，同时预先构想应对潜在阻碍的具体防范方案。",
-      "specialEffect": "Wish-Outcome-Obstacle-Plan: Reduces Stress by -3 and fortifies mental resistance against negative events."
+      "specialEffect": "WOOP心理比对：消除-3压力，并增强面对突发负面事件时的心理抵抗力。"
     },
     "TEK_14": {
       "name": "Premortem Analysis",
       "description": "预先设想项目截止期遭遇挫败的惨状，从而倒推并排除所有潜在疏漏隐患。",
-      "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
+      "specialEffect": "预防失误模拟：保护下一次提交的任务免受严厉扣分，并提高保底评级。"
     },
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "尝试用最浅显通俗的大白话把高深概念讲给刚入学的新生听，自查理解盲区。",
-      "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
+      "specialEffect": "深度费曼转化：将正在进行的任务进度的50%直接转化为该科目的永久理解度。"
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
       "description": "合上课本笔记本，手握抽认卡遮住答案凭记忆进行主动检索与自我默写。",
-      "specialEffect": "Memory drill: Immediately tests course retention for +15 Comprehension, with bonus +5 if Energy > 5."
+      "specialEffect": "主动记忆检索：立即检验知识掌握情况获得+15理解度；若体力>5则额外+5点。"
     },
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "通过浏览全貌、提炼设问、细致通读、闭卷复述与定期复习五步吃透教材。",
-      "specialEffect": "Comprehensive textbook mastery: Massive +20 Comprehension on active subject at the cost of -4 Energy."
+      "specialEffect": "深度教材通读：消耗-4体力，大幅换取目标科目+20理解度。"
     },
     "TEK_18": {
       "name": "The Blurting Method",
       "description": "合上书本后在白纸上疯狂默写五分钟内所能记起的所有知识点，精准揪出漏网之鱼。",
-      "specialEffect": "Knowledge purge: Grants +12 Comprehension and reveals hidden exam focus questions."
+      "specialEffect": "知识倾倒复习法：立即获得+12理解度，并揭示考试核心考点与重难点。"
     },
     "TEK_19": {
       "name": "Interleaving Method",
       "description": "交替穿插复习不同性质的学科科目，防止大脑对单一知识过度疲倦并提升辨析力。",
-      "specialEffect": "Cross-disciplinary agility: Playing this alongside another subject's task grants +8 Progress to both."
+      "specialEffect": "交叉学习敏捷性：与其他科目的任务交替进行时，两项任务同时获得+8进度。"
     },
     "TEK_20": {
       "name": "Leitner System",
       "description": "依据掌握熟练度将抽认卡分流至不同卡盒，重点攻坚生疏内容并拉长熟记卡复习间隔。",
-      "specialEffect": "Spaced retrieval system: Reduces future study energy costs for this course by -1 permanently."
+      "specialEffect": "间隔检索箱系统：永久使该科目后续学习行动的体力消耗降低-1。"
     },
     "TEK_21": {
       "name": "Mind Mapping",
       "description": "在大张绘图纸上用彩色线条勾勒思维导图，直观展现各章节考点之间的内在脉络。",
-      "specialEffect": "Holistic clarity: Grants +10 Comprehension and lowers overall Mental Burden by -1 point."
+      "specialEffect": "构建知识导图：获得+10理解度，并使桌面任务积累的心理负担（Mental Burden）减轻-1。"
     },
     "TEK_22": {
       "name": "Dual Coding",
       "description": "在文字笔记旁空白处随手绘制简易示意图与流程框图，实现图文双通道深度记忆。",
-      "specialEffect": "Visual anchor: Adds +8 Comprehension and +6 Progress simultaneously to visual or lab courses."
+      "specialEffect": "双重编码视觉锚：在视觉设计或实验类课程中，同时获得+8理解度与+6进度。"
     },
     "TEK_23": {
       "name": "Side Hustle",
       "description": "做点有趣的副线小项目换换脑子，在放松的同时调节学习心态。",
-      "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
+      "specialEffect": "法比安专属：将多余体力转化为+4精力与零花钱收益，彻底摆脱经济焦虑。"
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "靠浓缩咖啡与泡面硬撑通宵冲刺，在天亮前的绝境中拼命赶出作业成品。",
-      "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
+      "specialEffect": "背水一战冲刺：为目标任务爆发性注入+25进度，但带来+4压力并在次日清晨产生疲劳惩罚。"
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
       "description": "根据紧急与重要程度将待办事项划分为四个象限，把宝贵精力留给最重要的事情。",
-      "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
+      "specialEffect": "四象限优先级整理：清理思绪杂念，为最高优先级任务注入+10进度，并剔除最低负担。"
     },
     "TEK_26": {
       "name": "Structured Procrastination",
       "description": "通过优先顺手搞定另外两件轻松的小作业，在合理避让主作业的同时保持产出动力。",
-      "specialEffect": "Productive diversion: Grants +14 Progress to secondary non-pinned tasks while avoiding main task burnout."
+      "specialEffect": "积极的拖延：在避免主力大任务产生厌烦的同时，为备用抽屉任务提供+14平稳进度。"
     },
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "将脑海中凌乱发散的灵感迅速转化为以具体动词开头的行动清单并立即落地。",
-      "specialEffect": "Rapid execution: Adds +12 Progress immediately without requiring deep comprehension."
+      "specialEffect": "雷厉风行执行法：无需深度理解即可立即为任务注入+12进度。"
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "睡前工整写下明天必须优先解决的六件要事，次日依序逐个执行绝不三心二意。",
-      "specialEffect": "Morning setup: Your first card played in the next Morning phase costs 0 Energy and gains +5 Progress."
+      "specialEffect": "晨间行动布局：次日早晨回合使用的第一张卡牌消耗0体力，并额外获得+5进度。"
     },
     "TEK_29": {
       "name": "Flow State Sprint",
       "description": "彻底静音一切社交软件通知，进入浑然忘我的九十分钟高能沉浸专注冲刺。",
-      "specialEffect": "Deep immersion: Grants +18 Progress and +8 Comprehension while granting total immunity to stress this phase."
+      "specialEffect": "心流沉浸状态：获得+18进度与+8理解度，并完全免疫本回合内的所有压力增长。"
     },
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "把便利贴从“待办”拖动到“进行中”，最后亲手贴进“已完成”，收获直观成就感。",
-      "specialEffect": "Visual momentum: Whenever an active task completes this phase, immediately draws +1 extra card."
+      "specialEffect": "看板流动节奏：本回合内每完成一项正在进行的任务，立即额外抽1张卡牌。"
     },
     "TEK_31": {
       "name": "5-Second Rule",
       "description": "心中默数五、四、三、二、一，在脑海浮现借口前毫不犹豫翻开课本立刻行动。",
-      "specialEffect": "Impulse ignition: Instantly starts an untouched task with +10 Progress at 0 Energy cost."
+      "specialEffect": "5秒法则点火：以0体力消耗立即启动一项全新的未着手任务，并直接注入+10进度。"
     },
     "TEK_32": {
       "name": "Rubber Duck Debugging",
       "description": "对着书桌上的橡皮鸭逐行大声讲述代码与论据逻辑，在倾诉中让隐藏破绽自行显形。",
-      "specialEffect": "Socratic sounding board: Solves complex task hurdles, converting -2 Stress into +12 Comprehension."
+      "specialEffect": "小鸭调试反思：化解复杂瓶颈，将-2压力转化为+12课程理解度。"
     },
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "摸清自身昼夜生物节律高潮，把最具挑战性的攻坚大题安排在精力最充沛的黄金时段。",
-      "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
+      "specialEffect": "生理黄金节律：若在角色的最佳生理时段（指定回合）打出，卡牌收益翻倍。"
     },
     "TEK_34": {
       "name": "Parkinson's Law",
       "description": "主动设立紧迫的人为截止期，倒逼自己提高专注度，阻止作业膨胀耗尽整个下午。",
-      "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
+      "specialEffect": "死线紧迫定律：距截止日期在2个周期（8回合）以内时，承受+3压力以换取+20爆发进度。"
     },
     "TEK_35": {
       "name": "Habit Stacking",
       "description": "将每天喝完早晨咖啡的固定生活习惯，自然顺畅地与翻阅五分钟复习笔记绑定叠加。",
-      "specialEffect": "Routine compounding: Recurring daily trigger that adds +5 passive Progress every Morning phase."
+      "specialEffect": "微习惯叠加：被动生效，每个早晨回合开始时自动为桌面任务累计+5进度。"
     },
     "TEK_36": {
       "name": "Adapt",
       "description": "Adapt.",
-      "specialEffect": "Bhumi Exclusive: Balances volatility, converting excess Stress above 5 directly into productive Energy reserve."
+      "specialEffect": "布米专属：平抑情绪波动，将超过5点的过量压力转化为稳健的储备体力。"
     },
     "TEK_37": {
       "name": "Revival",
       "description": "Revival",
-      "specialEffect": "Mahika Exclusive: Emergency triage that recovers +6 Energy and resets Burnout streak when near collapse."
+      "specialEffect": "玛希卡专属：临界急救方案，迅速恢复+6体力并重置濒临崩溃的倦怠计数。"
     },
     "TEK_38": {
       "name": "The Devil Himself",
       "description": "The Star, the Sun, the Moon, it is I, who conquer The World.",
-      "specialEffect": "Rendra Exclusive: High-stakes roll with immense rewards or dramatic setbacks depending on courtroom charisma."
+      "specialEffect": "伦德拉专属：法庭舞台大博弈，凭借辩论魅力获得丰厚回报或面临戏剧性裁决。"
     },
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "复习完毕后早早入睡，让大脑在夜间深度睡眠中自动整理并固化新记忆痕迹。",
-      "specialEffect": "Delayed nocturnal payout: Grants +15 Comprehension that unlocks automatically at next Morning dawn."
+      "specialEffect": "夜间睡眠巩固：知识在睡眠中沉淀，次日清晨回合开启时自动解锁+15理解度。"
     },
     "TEK_40": {
       "name": "Power Nap",
       "description": "小憩二十分钟快速为大脑充电回血，扫清疲惫的同时避免睡得过深引起头晕。",
-      "specialEffect": "Non-Sleep Deep Rest: Restores +3 Energy and -2 Stress in the middle of a packed academic schedule."
+      "specialEffect": "非睡眠深度休息（NSDR）：在密集的课业间歇中恢复+3体力并消除-2压力。"
     },
     "TEK_41": {
       "name": "Exercise Snack",
       "description": "起身进行两分钟开合跳或俯卧撑微运动，促进血液循环瞬间驱散哈欠连天的困意。",
-      "specialEffect": "Micro-workout: Refreshes stamina, granting +2 Energy and +2 Joy immediately."
+      "specialEffect": "微运动能量补给：快速唤醒身体机能，即刻恢复+2体力与+2精力。"
     },
     "TEK_42": {
       "name": "Nature Break",
       "description": "漫步穿过校园树林与林荫小道，在清爽绿意中让过度紧张的视觉与注意系统得以修整。",
-      "specialEffect": "Restorative scenery: Lowers Stress by -3 and restores +2 Joy without consuming working hours."
+      "specialEffect": "自然漫步疗愈：无需占用正式学习时间即可消除-3压力并恢复+2精力。"
     },
     "TEK_43": {
       "name": "Peer Teaching",
       "description": "和同学结成互助搭子，轮流扮演授课者向对方详细讲解各自负责的课程难点。",
-      "specialEffect": "Social mastery: Grants +14 Comprehension and +3 Joy when collaborating with peers."
+      "specialEffect": "同伴互教机制：与同学探讨交流，共同获得+14理解度与+3精力。"
     },
     "TEK_44": {
       "name": "Study Group",
       "description": "与好友相约图书馆大自习桌，在彼此专注氛围的无声监督下克制偷看手机的冲动。",
-      "specialEffect": "Collaborative synergy: Increases all active group task progress by +12 points."
+      "specialEffect": "小组合作协同：为桌面上所有正在进行的小组作业一律增加+12进度。"
     },
     "TEK_45": {
       "name": "Office Hours",
       "description": "抓住答疑咨询时段带着问题拜访教授办公室，当面请教并扫清课业核心疑惑。",
-      "specialEffect": "Faculty mentorship: Clears all confusion on target course, granting guaranteed +18 Comprehension."
+      "specialEffect": "导师答疑时间：彻底扫清知识盲区，必定获得+18课程理解度。"
     },
     "TEK_46": {
       "name": "Error Log",
       "description": "细心记录做错的每一道习题与症结所在，定期翻阅错题本防止在考场上重蹈覆辙。",
-      "specialEffect": "Diagnostic review: Immune to repeating previous academic errors; boosts exam grade probability by +15%."
+      "specialEffect": "错题诊断复盘：杜绝重复犯错，期末考评优秀率概率提升+15%。"
     },
     "TEK_47": {
       "name": "Practice Test",
       "description": "找来往年期末真题严格模拟考场时间闭卷模考，在实战演练中检验真才实学。",
-      "specialEffect": "Simulation trial: High-yield evaluation offering choose-your-difficulty rewards up to +25 Progress & Comprehension."
+      "specialEffect": "全真模拟考核：自主选择挑战难度，最高可获取高达+25的进度与理解度回报。"
     },
     "TEK_48": {
       "name": "Judgment of Learning",
       "description": "学完一个章节立即打分预测自己的真实掌握度，打破自以为已经全懂的虚假熟练幻觉。",
-      "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
+      "specialEffect": "元认知校准：检验对自身掌握程度的预测，预测准确将获得大量精力与+15理解度。"
     },
     "TEK_49": {
       "name": "If-Then Plan",
       "description": "预先制定行动触发条件：例如“只要时钟走到下午两点，我就立刻坐下写开题报告”。",
-      "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
+      "specialEffect": "执行意向承诺：当触发预设条件时，自动执行承诺的额外学习加成。"
     },
     "TEK_50": {
       "name": "Environment Design",
       "description": "将桌面上的游戏手柄、零食和杂物全数收进抽屉，只留当前正在研读的书籍文献。",
-      "specialEffect": "Frictionless focus: Passive protection that halves all negative event chances for 4 phases."
+      "specialEffect": "无阻力环境设计：在4个回合内使所有负面事件的发生概率减半。"
     },
     "TEK_51": {
       "name": "Cornell Notes",
       "description": "采用康奈尔笔记版式：主栏记录课堂重点、左栏归纳检索线索词、底部手写精炼摘要。",
-      "specialEffect": "Systematic synthesis: Adds +12 Comprehension and permanently speeds up revision time for this subject."
+      "specialEffect": "康奈尔笔记系统：获得+12理解度，并永久缩短该科目的后续复习时间。"
     },
     "TEK_52": {
       "name": "Freewriting Sprint",
       "description": "打开空白文档连续打字十五分钟不停手，绝不按退格键修改错字以克服起步恐惧。",
-      "specialEffect": "Writer's block breaker: Instantly breaks task deadlock, granting +15 Progress on essay and writing tasks."
+      "specialEffect": "自由写作冲破阻碍：瞬间打破思维僵局，为论文和写作任务直接注入+15进度。"
     },
     "TEK_53": {
       "name": "Self-Compassion Break",
       "description": "温柔原谅自己先前的拖延自责，卸下愧疚包袱，从容踏出接下来建设性的一小步。",
-      "specialEffect": "Emotional soothing: Resets negative emotional debuffs, restoring +3 Joy and reducing -4 Stress."
+      "specialEffect": "自我关怀平复：重置情绪恶性循环，恢复+3精力并消除-4压力。"
     },
     "TEK_54": {
       "name": "Spaced Echo",
       "description": "拉开时间跨度进行阶梯式复习：次日初查、三天后回看、一周后再测以铸就长久记忆。",
-      "specialEffect": "Spaced repetition: Compounds study gains over time, granting +4 Comprehension every subsequent chapter."
+      "specialEffect": "间隔重复记忆法：时间跨度越长收益越高，后续每个章节开始时自动增加+4理解度。"
     },
     "TEK_55": {
       "name": "Desirable Difficulty",
       "description": "主动选择具有挑战性的进阶综合题，通过适度烧脑的深加工建立更稳固的知识网络。",
-      "specialEffect": "Cognitive resistance: High cognitive friction that demands +2 Energy but awards +20 deep Comprehension."
+      "specialEffect": "必要难度训练：克服高认知阻力，虽多消耗+2体力但换取深层的+20理解度。"
     },
     "TEK_56": {
       "name": "Incubation Walk",
       "description": "遇到卡壳时下楼散步绕操场走两圈，让潜意识在后台默默打通卡顿的论文论证逻辑。",
-      "specialEffect": "Subconscious incubation: Resolves creative blockages, granting sudden +15 breakthrough Progress."
+      "specialEffect": "潜意识灵感酝酿：在散步中顿悟，为停滞不前的任务带来+15的突破性进度。"
     },
     "TEK_57": {
       "name": "Elaborative Interrogation",
       "description": "不断追问自己“这个公式或结论为什么会成立？”，层层溯源直到弄懂底层核心机理。",
-      "specialEffect": "Root inquiry: Drills into core principles, granting +16 Comprehension and revealing hidden syllabus synergies."
+      "specialEffect": "刨根问底反思：追溯底层核心原理，获得+16理解度并揭开科目间的隐性联动。"
     },
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "跳出舒适区专门针对自己最薄弱的考点进行刻意强化训练，死磕痛点直至彻底精通。",
-      "specialEffect": "Expert calibration: Ultimate capstone practice granting +22 Progress and +18 Comprehension on major projects."
+      "specialEffect": "刻意练习登峰造极：针对核心大项目的终极攻坚，同时斩获+22进度与+18理解度。"
     },
     "FAL_01": {
       "name": "Ad Hominem",
       "description": "把责任全怪在教授偏心针对上，索性摆烂不愿认真写作业。",
-      "specialEffect": "Unplayable. While in hand: Stress penalty from all played techniques increases by +2."
+      "specialEffect": "不可使用（手牌被动）。滞留手中时：本回合每次执行学习卡牌，所产生的压力额外增加+2。"
     },
     "FAL_02": {
       "name": "Straw Man",
       "description": "借口说论文只是为了折腾人，理直气壮地胡乱应付差事。",
-      "specialEffect": "Unplayable. While in hand: All Comprehension gains from study cards become 0."
+      "specialEffect": "不可使用（手牌被动）。滞留手中时：本回合执行学习卡牌所获得的课程理解度全部归零。"
     },
     "FAL_03": {
       "name": "Survivorship Bias",
       "description": "坚信自己也能像极少数通宵拿A的前辈一样临时抱佛脚侥幸过关。",
-      "specialEffect": "Unplayable. While in hand: All Progress gains from played cards are reduced by 50%."
+      "specialEffect": "不可使用（手牌被动）。滞留手中时：本回合执行学习卡牌所获得的任务进度减少50%。"
     },
     "FAL_04": {
       "name": "Appeal to Authority",
       "description": "盲信网络博主所谓“睡眠是弱者的借口”，硬撑着熬夜假装自律。",
-      "specialEffect": "Unplayable. While in hand: Energy cost for all other cards in hand increases by +2."
+      "specialEffect": "不可使用（手牌被动）。滞留手中时：手中所有其他卡牌的体力消耗额外增加+2。"
     },
     "FAL_05": {
       "name": "False Dilemma",
       "description": "执念于做不到完全完美就干脆今天一个字都不写，陷入极端拖延。",
-      "specialEffect": "Unplayable. While in hand: Playing study cards causes Joy to immediately drop by -2."
+      "specialEffect": "不可使用（手牌被动）。滞留手中时：每次使用学习卡牌，精力（Joy）立即暴跌-2。"
     }
   },
   "courses": {

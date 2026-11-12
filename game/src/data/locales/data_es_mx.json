@@ -3,317 +3,317 @@
     "TEK_01": {
       "name": "Pomodoro Technique",
       "description": "Pones una alarma de 25 minutos para concentrarte sin distracciones y descansas 5 minutos para despejarte.",
-      "specialEffect": "Directly adds +15% Comprehension Points to your targeted assignment's course (min +1 point)."
+      "specialEffect": "Añade directamente un +15% de Puntos de Comprensión a la materia de tu tarea objetivo (mínimo +1 pt)."
     },
     "TEK_02": {
       "name": "Task Chunking",
       "description": "Partes una tarea pesadísima en pedacitos manejables para irla sacando paso a paso.",
-      "specialEffect": "Splits 1 active assignment into 3 manageable chunks (each needing only 1/3 progress) to ease the mental burden (not valid on Thesis)."
+      "specialEffect": "Divide 1 tarea pesada activa en 3 bloques manejables (cada uno requiere 1/3 de avance para completarse, no aplica a Tesis)."
     },
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "Pones tu playlist favorita y un buen café para que la chinga de la tarea sea más llevadera.",
-      "specialEffect": "Grants +3 Joy & reduces -2 Stress immediately. Immune to Joy reduction when playing study cards for 2 Phases."
+      "specialEffect": "Otorga +3 Ánimo (Joy) y reduce -2 de Estrés al instante. Inmune a la pérdida de Ánimo por 2 Fases al estudiar."
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "Abres la primera página y lees tantito para que a tu cerebro le den ganas de acabarlo todo.",
-      "specialEffect": "Curiosity spark: If course Comprehension is under 30 pts, immediately grants +20 Comprehension Points."
+      "specialEffect": "Chispa de curiosidad: Si la Comprensión de la materia es menor a 30 pts, otorga de inmediato +20 Puntos de Comprensión."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
       "description": "Marcas una equis roja en tu calendario cada día que estudias para no romper la racha.",
-      "specialEffect": "Habit streak: Grants scaling progress when played consecutively without breaking the chain: 8 + (n × 2) pts."
+      "specialEffect": "Racha de constancia: Otorga avance progresivo al jugarse de forma consecutiva sin romper la cadena: 8 + (n × 2) pts."
     },
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "Entregas la tarea en cuanto llega al 85% en vez de quedarte puliendo pendejadas toda la noche.",
-      "specialEffect": "Anti-perfectionism clutch: If an assignment reaches 85% or higher, immediately marks it as 100% completed (not valid on Thesis)."
+      "specialEffect": "Remate anti-perfeccionismo: Si una tarea alcanza el 85% o más, se marca de inmediato como 100% completada (no aplica a Tesis)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "Le dejas tu celular a un compa hasta que no acabes todo el esquema del capítulo.",
-      "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2.5x."
+      "specialEffect": "Pacto nocturno inquebrantable: Todo el avance de tareas obtenido durante esta fase Nocturna se multiplica por 2.5x."
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "Te sientas a darle solo 10 minutos para quitarte la hueva y luego ya agarras ritmo.",
-      "specialEffect": "Anti-slump catalyst (Active if Joy > 3): 50% chance to grant either +30 Progress to a random active task OR +25 Comprehension."
+      "specialEffect": "Catalizador contra el bajón (Activo si Joy > 3): 50% de probabilidad de dar +30 Avance a una tarea activa o +25 Comprensión."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
       "description": "Te avientas la tarea más perra y pesada a primera hora para quitarte la bronca del día.",
-      "specialEffect": "Morning hurdle clearance: Fresh tasks (<25%): +12 Progress & -2 Stress. Halfway (25-59%): +6 Progress. Almost done (>=60%): +2 Progress."
+      "specialEffect": "Despejar el sapo matutino: Tareas recién iniciadas (<25%): +12 Avance y -2 Estrés. Mitad (25-59%): +6 Avance. Final (>=60%): +2 Avance."
     },
     "TEK_10": {
       "name": "Pareto Principle (80/20)",
       "description": "Te enfocas en el 20% de los temas clave que te van a dar el 80% de la calificación.",
-      "specialEffect": "Core concept focus: If course Comprehension is under 80 pts, gains +50% of current Comprehension (max +25 pts)."
+      "specialEffect": "Enfoque en conceptos clave: Si la Comprensión es menor a 80 pts, gana el +50% de la Comprensión actual (máx +25 pts)."
     },
     "TEK_11": {
       "name": "The 1-3-5 Rule",
       "description": "Organizas tu día con 1 tarea pesada, 3 medianas y 5 pendientes rápidos.",
-      "specialEffect": "Structured daily roadmap: Organizes pending tasks and boosts overall task efficiency by +10% this phase."
+      "specialEffect": "Hoja de ruta diaria: Organiza las tareas pendientes y aumenta la eficiencia general de estudio un +10% en esta fase."
     },
     "TEK_12": {
       "name": "Time Blocking",
       "description": "Apartas un bloque fijo de horas en tu agenda dedicado exclusivamente a avanzar tu materia.",
-      "specialEffect": "Protected focus blocks: Playing study cards in sequence awards +2 extra Progress per card played."
+      "specialEffect": "Bloques de enfoque protegido: Jugar cartas de estudio en secuencia otorga +2 de Avance extra por cada carta jugada."
     },
     "TEK_13": {
       "name": "WOOP Framework",
       "description": "Defines tu meta con claridad y anticipas soluciones prácticas para cualquier bronca.",
-      "specialEffect": "Wish-Outcome-Obstacle-Plan: Reduces Stress by -3 and fortifies mental resistance against negative events."
+      "specialEffect": "Estructura WOOP: Reduce el Estrés en -3 y fortalece la resistencia mental ante eventos negativos imprevistos."
     },
     "TEK_14": {
       "name": "Premortem Analysis",
       "description": "Imaginas qué podría salir mal en la entrega para parchar cualquier error con tiempo.",
-      "specialEffect": "Flaw prevention: Shields your next task submission from harsh grading penalties and raises minimum grade floor."
+      "specialEffect": "Prevención de fallas: Protege tu próxima entrega de tareas contra penalizaciones de calificación y eleva la nota mínima."
     },
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "Explicas conceptos complicados con palabras tan sencillas que hasta tu hermanito te entendería.",
-      "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
+      "specialEffect": "Conversión a maestría profunda: Convierte el 50% del avance de la tarea activa directamente en Comprensión permanente."
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
       "description": "Cierras tus apuntes y usas tarjetas de estudio para repasar de memoria sin hacer trampa.",
-      "specialEffect": "Memory drill: Immediately tests course retention for +15 Comprehension, with bonus +5 if Energy > 5."
+      "specialEffect": "Simulacro de memoria: Pone a prueba la retención de la materia para otorgar +15 Comprensión (+5 extra si Energía > 5)."
     },
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "Revisas, preguntas, lees, recitas y repasas cada capítulo para que se te quede grabado.",
-      "specialEffect": "Comprehensive textbook mastery: Massive +20 Comprehension on active subject at the cost of -4 Energy."
+      "specialEffect": "Dominio exhaustivo del texto: Otorga un masivo +20 de Comprensión en la materia activa a cambio de -4 de Energía."
     },
     "TEK_18": {
       "name": "The Blurting Method",
       "description": "Vacias en una hoja en blanco todo lo que te acuerdes en cinco minutos sin ver el libro.",
-      "specialEffect": "Knowledge purge: Grants +12 Comprehension and reveals hidden exam focus questions."
+      "specialEffect": "Vaciado de conocimientos: Otorga +12 de Comprensión y revela preguntas clave del temario del examen."
     },
     "TEK_19": {
       "name": "Interleaving Method",
       "description": "Vas alternando entre materias diferentes para que tu mente no se embote con lo mismo.",
-      "specialEffect": "Cross-disciplinary agility: Playing this alongside another subject's task grants +8 Progress to both."
+      "specialEffect": "Agilidad interdisciplinaria: Jugar esto junto a la tarea de otra materia otorga +8 de Avance a ambas tareas."
     },
     "TEK_20": {
       "name": "Leitner System",
       "description": "Separas tus tarjetas en cajitas para repasar más seguido solo los temas que se te complican.",
-      "specialEffect": "Spaced retrieval system: Reduces future study energy costs for this course by -1 permanently."
+      "specialEffect": "Sistema de repaso espaciado: Reduce permanentemente en -1 el coste de Energía de futuros estudios en esta materia."
     },
     "TEK_21": {
       "name": "Mind Mapping",
       "description": "Haces mapas mentales coloridos en hojas grandes para ver cómo se conectan los temas.",
-      "specialEffect": "Holistic clarity: Grants +10 Comprehension and lowers overall Mental Burden by -1 point."
+      "specialEffect": "Claridad holística: Otorga +10 de Comprensión y reduce la Carga Mental acumulada en el escritorio en -1 punto."
     },
     "TEK_22": {
       "name": "Dual Coding",
       "description": "Acompañas tus apuntes con dibujitos y esquemas al margen para entender todo al tiro.",
-      "specialEffect": "Visual anchor: Adds +8 Comprehension and +6 Progress simultaneously to visual or lab courses."
+      "specialEffect": "Anclaje visual: Suma +8 de Comprensión y +6 de Avance en materias visuales, prácticas o de laboratorio."
     },
     "TEK_23": {
       "name": "Side Hustle",
       "description": "Despejarte avanzando en un proyecto secundario chido para recuperar el ánimo.",
-      "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
+      "specialEffect": "Exclusivo de Fabian: Convierte la Energía sobrante en +4 de Joy y ganancias, disolviendo el estrés financiero."
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Quedarte en vela toda la madrugada a base de café para entregar antes de que cante el gallo.",
-      "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
+      "specialEffect": "Sprint de desesperación: Inyecta un masivo +25 de Avance a la tarea objetivo, pero inflige +4 de Estrés y resaca al día siguiente."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
       "description": "Clasificas tus pendientes en cuatro cuadrantes para saber qué urge y qué puede esperar.",
-      "specialEffect": "Triage sorting: Clears mental clutter, granting +10 Progress to highest priority task and dropping lowest stress burden."
+      "specialEffect": "Clasificación de prioridades: Despeja el desorden mental, otorgando +10 de Avance a la tarea más importante y descartando la menor."
     },
     "TEK_26": {
       "name": "Structured Procrastination",
       "description": "Le das la vuelta a la tarea principal sacando dos más facilitas para no quedarte parado.",
-      "specialEffect": "Productive diversion: Grants +14 Progress to secondary non-pinned tasks while avoiding main task burnout."
+      "specialEffect": "Procrastinación productiva: Otorga +14 de Avance a tareas secundarias del cajón evitando el agotamiento de la tarea principal."
     },
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "Conviertes ideas enredadas en una lista de acciones concretas con verbos claros.",
-      "specialEffect": "Rapid execution: Adds +12 Progress immediately without requiring deep comprehension."
+      "specialEffect": "Ejecución relámpago: Suma +12 de Avance de inmediato sin requerir una comprensión profunda previa."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "Anotas las seis tareas clave antes de dormir y las vas tachando en orden al día siguiente.",
-      "specialEffect": "Morning setup: Your first card played in the next Morning phase costs 0 Energy and gains +5 Progress."
+      "specialEffect": "Preparación matutina: Tu primera carta jugada en la siguiente fase de la Mañana cuesta 0 Energía y gana +5 de Avance."
     },
     "TEK_29": {
       "name": "Flow State Sprint",
       "description": "Silencias todas las notificaciones y te clavas 90 minutos seguidos en pura concentración.",
-      "specialEffect": "Deep immersion: Grants +18 Progress and +8 Comprehension while granting total immunity to stress this phase."
+      "specialEffect": "Inmersión profunda (Flow): Otorga +18 de Avance y +8 de Comprensión, con inmunidad total al aumento de estrés en esta fase."
     },
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "Mueves tus notas adhesivas de 'Por Hacer' a 'En Proceso' y luego a 'Completado'.",
-      "specialEffect": "Visual momentum: Whenever an active task completes this phase, immediately draws +1 extra card."
+      "specialEffect": "Impulso visual Kanban: Cada vez que se completa una tarea activa en esta fase, roba de inmediato 1 carta extra."
     },
     "TEK_31": {
       "name": "5-Second Rule",
       "description": "Cuentas 5-4-3-2-1 y te levantas de golpe a abrir el libro antes de que te gane la flojera.",
-      "specialEffect": "Impulse ignition: Instantly starts an untouched task with +10 Progress at 0 Energy cost."
+      "specialEffect": "Ignición en 5 segundos: Inicia al instante una tarea sin tocar con +10 de Avance y coste 0 de Energía."
     },
     "TEK_32": {
       "name": "Rubber Duck Debugging",
       "description": "Le explicas tu razonamiento paso a paso al muñequito en tu escritorio hasta dar con el error.",
-      "specialEffect": "Socratic sounding board: Solves complex task hurdles, converting -2 Stress into +12 Comprehension."
+      "specialEffect": "Diálogo socrático: Desatasca bloqueos complejos convirtiendo -2 de Estrés en +12 de Comprensión."
     },
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Haces la tarea más pesada en las horas del día en que tu mente está al tiro y con más pila.",
-      "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
+      "specialEffect": "Ritmo biológico óptimo: Duplica la efectividad de la carta si se juega durante la fase designada de tu personaje."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
       "description": "Te pones una fecha límite inventada más corta para no hacerte pato todo el santo día.",
-      "specialEffect": "Deadline pressure surge: If deadline is within 2 cycles, gains +20 Progress at the cost of +3 Stress."
+      "specialEffect": "Presión de entrega extrema: Si la fecha límite está a 2 ciclos o menos, otorga +20 de Avance a cambio de +3 de Estrés."
     },
     "TEK_35": {
       "name": "Habit Stacking",
       "description": "Pegas 5 minutos de estudio justo después de tu café matutino para agarrar hábito.",
-      "specialEffect": "Routine compounding: Recurring daily trigger that adds +5 passive Progress every Morning phase."
+      "specialEffect": "Hábito compuesto: Efecto pasivo recurrente que añade +5 de Avance automático cada fase de la Mañana."
     },
     "TEK_36": {
       "name": "Adapt",
       "description": "Adapt.",
-      "specialEffect": "Bhumi Exclusive: Balances volatility, converting excess Stress above 5 directly into productive Energy reserve."
+      "specialEffect": "Exclusivo de Bhumi: Modera la volatilidad convirtiendo el exceso de Estrés por encima de 5 en reservas de Energía útil."
     },
     "TEK_37": {
       "name": "Revival",
       "description": "Revival",
-      "specialEffect": "Mahika Exclusive: Emergency triage that recovers +6 Energy and resets Burnout streak when near collapse."
+      "specialEffect": "Exclusivo de Mahika: Triage de emergencia que recupera +6 de Energía y reinicia la racha de Burnout al borde del colapso."
     },
     "TEK_38": {
       "name": "The Devil Himself",
       "description": "The Star, the Sun, the Moon, it is I, who conquer The World.",
-      "specialEffect": "Rendra Exclusive: High-stakes roll with immense rewards or dramatic setbacks depending on courtroom charisma."
+      "specialEffect": "Exclusivo de Rendra: Jugada de alto riesgo con enormes recompensas o reveses dramáticos según tu carisma en el juicio."
     },
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "Te vas a dormir temprano después de repasar para que tu cerebro guarde todo en la noche.",
-      "specialEffect": "Delayed nocturnal payout: Grants +15 Comprehension that unlocks automatically at next Morning dawn."
+      "specialEffect": "Consolidación nocturna: El aprendizaje madura durante el sueño y se desbloquea con +15 de Comprensión al amanecer."
     },
     "TEK_40": {
       "name": "Power Nap",
       "description": "Te echas un sueñito de 20 minutos para recargar pila sin levantarte todo atontado.",
-      "specialEffect": "Non-Sleep Deep Rest: Restores +3 Energy and -2 Stress in the middle of a packed academic schedule."
+      "specialEffect": "Descanso profundo no-sueño (NSDR): Restaura +3 de Energía y alivia -2 de Estrés entre un horario académico saturado."
     },
     "TEK_41": {
       "name": "Exercise Snack",
       "description": "Haces unas cuantas lagartijas o estiramientos para que circule la sangre y se vaya el sueño.",
-      "specialEffect": "Micro-workout: Refreshes stamina, granting +2 Energy and +2 Joy immediately."
+      "specialEffect": "Bocado de ejercicio: Refresca la vitalidad de inmediato otorgando +2 de Energía y +2 de Joy."
     },
     "TEK_42": {
       "name": "Nature Break",
       "description": "Sales a dar la vuelta entre los árboles del campus para despejar la vista y respirar aire fresco.",
-      "specialEffect": "Restorative scenery: Lowers Stress by -3 and restores +2 Joy without consuming working hours."
+      "specialEffect": "Pausa en la naturaleza: Reduce el Estrés en -3 y restaura +2 de Joy sin consumir horas de estudio."
     },
     "TEK_43": {
       "name": "Peer Teaching",
       "description": "Te juntas con un compañero para explicarse los temas difíciles el uno al otro.",
-      "specialEffect": "Social mastery: Grants +14 Comprehension and +3 Joy when collaborating with peers."
+      "specialEffect": "Dominio por enseñanza: Enseñar y colaborar con compañeros otorga +14 de Comprensión y +3 de Joy."
     },
     "TEK_44": {
       "name": "Study Group",
       "description": "Te sientas en la biblioteca con amigos para que la presencia del grupo te obligue a jalar.",
-      "specialEffect": "Collaborative synergy: Increases all active group task progress by +12 points."
+      "specialEffect": "Sinergia colaborativa: Incrementa el avance de todas las tareas grupales activas en el escritorio en +12 puntos."
     },
     "TEK_45": {
       "name": "Office Hours",
       "description": "Vas a asesorías con el profesor para que te aclare de frente las dudas más pesadas.",
-      "specialEffect": "Faculty mentorship: Clears all confusion on target course, granting guaranteed +18 Comprehension."
+      "specialEffect": "Asesoría docente: Aclara todas las dudas de la materia objetivo otorgando un garantizado +18 de Comprensión."
     },
     "TEK_46": {
       "name": "Error Log",
       "description": "Llevas un registro de tus errores en exámenes pasados para no regarla en lo mismo.",
-      "specialEffect": "Diagnostic review: Immune to repeating previous academic errors; boosts exam grade probability by +15%."
+      "specialEffect": "Registro diagnóstico de errores: Inmune a repetir errores previos; eleva la probabilidad de mejor calificación en un +15%."
     },
     "TEK_47": {
       "name": "Practice Test",
       "description": "Haces un examen de simulación con cronómetro en mano para ver si ya estás listo.",
-      "specialEffect": "Simulation trial: High-yield evaluation offering choose-your-difficulty rewards up to +25 Progress & Comprehension."
+      "specialEffect": "Ensayo de examen: Prueba de alto rendimiento con selección de dificultad para ganar hasta +25 de Avance y Comprensión."
     },
     "TEK_48": {
       "name": "Judgment of Learning",
       "description": "Evalúas con sinceridad qué tanto entendiste para no engañarte creyendo que te lo sabes todo.",
-      "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
+      "specialEffect": "Calibración metacognitiva: Evalúa tu propia precisión de aprendizaje; acertar otorga gran cantidad de Joy y +15 Comprensión."
     },
     "TEK_49": {
       "name": "If-Then Plan",
       "description": "Fijas una regla clara: 'Si dan las dos de la tarde, de inmediato me pongo a escribir la tesis'.",
-      "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
+      "specialEffect": "Plan Si-Entonces: Ejecuta automáticamente la bonificación de estudio prometida en cuanto se cumplan las condiciones."
     },
     "TEK_50": {
       "name": "Environment Design",
       "description": "Quitas todo el desmadre, controles y botanas de la mesa para dejar solo tu libreta.",
-      "specialEffect": "Frictionless focus: Passive protection that halves all negative event chances for 4 phases."
+      "specialEffect": "Diseño de entorno sin fricción: Protección pasiva que reduce a la mitad la probabilidad de eventos negativos por 4 fases."
     },
     "TEK_51": {
       "name": "Cornell Notes",
       "description": "Divides tu hoja en apuntes principales, palabras clave al margen y un resumen abajo.",
-      "specialEffect": "Systematic synthesis: Adds +12 Comprehension and permanently speeds up revision time for this subject."
+      "specialEffect": "Síntesis Cornell: Suma +12 de Comprensión y acelera de forma permanente el tiempo necesario para repasar esta materia."
     },
     "TEK_52": {
       "name": "Freewriting Sprint",
       "description": "Escribes sin parar durante 15 minutos sin corregir errores para vencer la hoja en blanco.",
-      "specialEffect": "Writer's block breaker: Instantly breaks task deadlock, granting +15 Progress on essay and writing tasks."
+      "specialEffect": "Ruptura del bloqueo de escritura: Rompe de inmediato el estancamiento otorgando +15 de Avance en ensayos e informes."
     },
     "TEK_53": {
       "name": "Self-Compassion Break",
       "description": "Dejas de darte de topes por haber procrastinado y te pones a avanzar con calma.",
-      "specialEffect": "Emotional soothing: Resets negative emotional debuffs, restoring +3 Joy and reducing -4 Stress."
+      "specialEffect": "Autocompasión reparadora: Reinicia la espiral de frustración, restaurando +3 de Joy y reduciendo -4 de Estrés."
     },
     "TEK_54": {
       "name": "Spaced Echo",
       "description": "Repasas el tema al día siguiente, luego a los tres días y otra vez en una semana.",
-      "specialEffect": "Spaced repetition: Compounds study gains over time, granting +4 Comprehension every subsequent chapter."
+      "specialEffect": "Eco espaciado: El beneficio de estudio se multiplica con el tiempo, otorgando +4 de Comprensión en cada nuevo capítulo."
     },
     "TEK_55": {
       "name": "Desirable Difficulty",
       "description": "Eliges resolver preguntas difíciles en vez de solo leer por encima para que de verdad aprendas.",
-      "specialEffect": "Cognitive resistance: High cognitive friction that demands +2 Energy but awards +20 deep Comprehension."
+      "specialEffect": "Dificultad deseable: Alta fricción cognitiva que exige +2 de Energía extra pero premia con +20 de Comprensión profunda."
     },
     "TEK_56": {
       "name": "Incubation Walk",
       "description": "Sales a caminar una vuelta para que tu mente subconsciente acomode las ideas trabadas.",
-      "specialEffect": "Subconscious incubation: Resolves creative blockages, granting sudden +15 breakthrough Progress."
+      "specialEffect": "Caminata de incubación: Resuelve bloqueos creativos, otorgando un repentino e inesperado +15 de Avance."
     },
     "TEK_57": {
       "name": "Elaborative Interrogation",
       "description": "Te preguntas '¿por qué funciona así este rollo?' una y otra vez hasta que te caiga el veinte.",
-      "specialEffect": "Root inquiry: Drills into core principles, granting +16 Comprehension and revealing hidden syllabus synergies."
+      "specialEffect": "Interrogación profunda: Indaga en los principios fundamentales, logrando +16 de Comprensión y descubriendo sinergias."
     },
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "Te clavas practicando justo la parte que peor se te da hasta que la domines por completo.",
-      "specialEffect": "Expert calibration: Ultimate capstone practice granting +22 Progress and +18 Comprehension on major projects."
+      "specialEffect": "Práctica deliberada magistral: Práctica avanzada de máximo nivel que aporta +22 de Avance y +18 de Comprensión."
     },
     "FAL_01": {
       "name": "Ad Hominem",
       "description": "Quejarse de que el profe te trae ganas en vez de ponerse a jalar en la tarea.",
-      "specialEffect": "Unplayable. While in hand: Stress penalty from all played techniques increases by +2."
+      "specialEffect": "Injugable (Pasiva en mano). Mientras esté en tu mano: El estrés de todas las técnicas de estudio jugadas aumenta en +2."
     },
     "FAL_02": {
       "name": "Straw Man",
       "description": "Decir que el ensayo solo es para fregar y entregarlo todo al aventón.",
-      "specialEffect": "Unplayable. While in hand: All Comprehension gains from study cards become 0."
+      "specialEffect": "Injugable (Pasiva en mano). Mientras esté en tu mano: Toda la Comprensión ganada con cartas de estudio se vuelve 0."
     },
     "FAL_03": {
       "name": "Survivorship Bias",
       "description": "Creer que como un compa sacó 10 en una desvelada, a ti te va a salir igual.",
-      "specialEffect": "Unplayable. While in hand: All Progress gains from played cards are reduced by 50%."
+      "specialEffect": "Injugable (Pasiva en mano). Mientras esté en tu mano: Todo el Avance de tareas ganado con cartas jugadas se reduce un 50%."
     },
     "FAL_04": {
       "name": "Appeal to Authority",
       "description": "Creerle a un influencer de TikTok que dormir es de débiles y quedarse en vela.",
-      "specialEffect": "Unplayable. While in hand: Energy cost for all other cards in hand increases by +2."
+      "specialEffect": "Injugable (Pasiva en mano). Mientras esté en tu mano: El coste de Energía de las demás cartas en mano aumenta en +2."
     },
     "FAL_05": {
       "name": "False Dilemma",
       "description": "Pensar que si no va a quedar impecable al cien, mejor ni abrir el archivo hoy.",
-      "specialEffect": "Unplayable. While in hand: Playing study cards causes Joy to immediately drop by -2."
+      "specialEffect": "Injugable (Pasiva en mano). Mientras esté en tu mano: Jugar cartas de estudio provoca una caída inmediata de -2 de Joy."
     }
   },
   "courses": {

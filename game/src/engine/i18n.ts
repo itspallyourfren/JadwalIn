@@ -10,13 +10,17 @@ import dataEnSlang from '../data/locales/data_en_slang.json';
 import dataZh from '../data/locales/data_zh.json';
 import dataJa from '../data/locales/data_ja.json';
 import dataEsMx from '../data/locales/data_es_mx.json';
+import realWorldEn from '../data/locales/real_world_en.json';
+import realWorldJa from '../data/locales/real_world_ja.json';
+import realWorldZh from '../data/locales/real_world_zh.json';
+import realWorldEs from '../data/locales/real_world_es.json';
 import type {
   LocaleId,
   TranslationKey,
   TranslationParams,
   LocaleDataOverlay,
 } from '../data/locales/types';
-import type { CardTier, Phase, Rarity, TaskScale } from '../data/types';
+import type { CardTier, Phase, Rarity, TaskScale, RealWorldTechnique } from '../data/types';
 
 function getInitialLocale(): LocaleId {
   try {
@@ -498,11 +502,38 @@ const CARD_CATEGORIES: Record<string, Partial<Record<LocaleId, string>>> = {
   'Metode Belajar Kognitif': { en: 'Cognitive Learning', 'en-slang': 'Cognitive Learning', zh: '认知学习法', ja: '認知学習法', 'es-MX': 'Aprendizaje Cognitivo' },
   'Regulasi Diri & Psikologi': { en: 'Self-Regulation & Psychology', 'en-slang': 'Self-Regulation & Psychology', zh: '自我调节与心理', ja: '自己調整・心理', 'es-MX': 'Autorregulación y Psicología' },
   'Strategi Eksekusi & Fokus': { en: 'Execution & Focus', 'en-slang': 'Execution & Focus', zh: '执行策略与专注', ja: '実行戦略・集中', 'es-MX': 'Ejecución y Enfoque' },
+  'Kesehatan & Pemulihan': { en: 'Health & Recovery', 'en-slang': 'Health & Recovery', zh: '健康与恢复', ja: '健康・回復', 'es-MX': 'Salud y Recuperación' },
+  'Belajar Bersama & Bantuan': { en: 'Collaborative Learning & Support', 'en-slang': 'Group Study & Help', zh: '协作学习与辅导', ja: '共同学習・サポート', 'es-MX': 'Estudio en Grupo y Apoyo' },
+  'Metakognisi & Refleksi': { en: 'Metacognition & Reflection', 'en-slang': 'Mindset & Review', zh: '元认知与反思', ja: 'メタ認知・振り返り', 'es-MX': 'Metacognición y Reflexión' },
 };
 
 export function tCardCategory(cat: string, locale: LocaleId = activeLocale): string {
   if (locale === 'id') return cat;
   return CARD_CATEGORIES[cat]?.[locale] ?? cat;
+}
+
+const realWorldOverlays: Record<string, Record<string, { realDefinition?: string; cognitiveMechanism?: string; practicalApplication?: string; gameplayContext?: string }>> = {
+  en: realWorldEn,
+  'en-slang': realWorldEn,
+  ja: realWorldJa,
+  zh: realWorldZh,
+  'es-MX': realWorldEs,
+};
+
+export function localizeRealWorldTechnique(
+  technique: RealWorldTechnique,
+  locale: LocaleId = activeLocale
+): RealWorldTechnique {
+  if (locale === 'id') return technique;
+  const overlay = realWorldOverlays[locale]?.[technique.id];
+  return {
+    ...technique,
+    category: tCardCategory(technique.category, locale) as any,
+    realDefinition: overlay?.realDefinition ?? technique.realDefinition,
+    cognitiveMechanism: overlay?.cognitiveMechanism ?? technique.cognitiveMechanism,
+    practicalApplication: overlay?.practicalApplication ?? technique.practicalApplication,
+    gameplayContext: overlay?.gameplayContext ?? technique.gameplayContext,
+  };
 }
 
 export function tAchievementTrigger(trigger: string, locale: LocaleId = activeLocale): string {

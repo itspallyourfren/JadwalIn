@@ -20,7 +20,7 @@ interface AudioSettingsModalProps {
   onClose: () => void;
 }
 
-type SettingsTab = 'AUDIO' | 'TEXT' | 'DISPLAY';
+type SettingsTab = 'DISPLAY' | 'AUDIO' | 'TEXT';
 
 const VolumeFader: React.FC<{
   label: string;
@@ -106,7 +106,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
     resetToDefaults,
   } = useSettingsStore();
 
-  const [activeTab, setActiveTab] = useState<SettingsTab>('AUDIO');
+  const [activeTab, setActiveTab] = useState<SettingsTab>('DISPLAY');
   const [isFullscreen, setIsFullscreen] = useState(() => isFullscreenActive());
   const [typingPreviewKey, setTypingPreviewKey] = useState(0);
   const [listeningAction, setListeningAction] = useState<string | null>(null);
@@ -191,9 +191,9 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
           {/* Binder Tabs Navigation */}
           <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 shrink-0">
             {[
+              { id: 'DISPLAY' as SettingsTab, label: t('settingsModal.tabDisplay', undefined, locale), icon: Keyboard },
               { id: 'AUDIO' as SettingsTab, label: t('settingsModal.tabAudio', undefined, locale), icon: Sliders },
               { id: 'TEXT' as SettingsTab, label: t('settingsModal.tabText', undefined, locale), icon: MessageSquare },
-              { id: 'DISPLAY' as SettingsTab, label: t('settingsModal.tabDisplay', undefined, locale), icon: Keyboard },
             ].map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;

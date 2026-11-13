@@ -107,13 +107,13 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                       setShowCharModal(true);
                     }}
                     className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
-                    title="Detail Karakter & Trait"
+                    title={t('topBar.charModalTitle', undefined, locale)}
                   >
                     <Info size={17} />
                   </button>
                 </div>
                 <p className="text-base text-[var(--color-ink-muted)] font-black tracking-wide mt-1.5 leading-none">
-                  {charData?.major ?? 'Mahasiswa'} · <span className="text-[var(--color-leather-cedar)] font-black">{t('common.chapter', { chapter }, locale)}</span>
+                  {charData?.major ?? ''} · <span className="text-[var(--color-leather-cedar)] font-black">{t('common.chapter', { chapter }, locale)}</span>
                 </p>
               </div>
             </div>
@@ -198,6 +198,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 </div>
                 <button
                   onClick={() => setShowCharModal(false)}
+                  aria-label={t('common.close', undefined, locale)}
                   className="p-2 rounded hover:bg-[var(--color-paper-warm)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer transition-colors"
                 >
                   <X size={24} />

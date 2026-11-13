@@ -78,6 +78,9 @@ export default defineConfig({
           if (id.includes('storyDialogue.json') || id.includes('storyDialogueExpert.json')) {
             return 'game-story'
           }
+          if (id.includes('src/data/locales/data_') || id.includes('src/data/locales/ui_') || id.includes('src/data/locales/real_world_')) {
+            return 'game-locales'
+          }
           if (id.includes('karakter.json') || id.includes('tugasKarakter.json')) {
             return 'game-database'
           }

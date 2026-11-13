@@ -90,6 +90,8 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
   if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+  if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
+  if (hasBuff('sleep_inertia')) bonusMult -= 0.30
   if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5 // Ulysses Pact (+150% / 2.5x base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
@@ -103,6 +105,9 @@ export const calculateTechniqueEffect = (
   // The Zone: Universal +4 flat progres pengerjaan
   if (hasBuff('theZone') && techniqueId !== 'TEK_24') {
     progressGain += 4
+  }
+  if (hasBuff('meja_bersih') && techniqueId !== 'TEK_24') {
+    progressGain += 3
   }
 
   // Buff pemahaman & character traits
@@ -131,6 +136,9 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_novel_reading')) extraUnderstanding = Math.round(extraUnderstanding * 1.1)
   if (hasBuff('debuff_doomscrolling') && extraUnderstanding > 0) extraUnderstanding = Math.round(extraUnderstanding * 0.8)
   if (hasBuff('buff_premortem')) extraUnderstanding = Math.round(extraUnderstanding * 1.75)
+  if (hasBuff('nsdr_alertness')) extraUnderstanding = Math.round(extraUnderstanding * 1.20)
+  if (hasBuff('tahu_celah')) extraUnderstanding = Math.round(extraUnderstanding * 1.25)
+  if (hasBuff('jam_terbang')) extraUnderstanding = Math.round(extraUnderstanding * 1.10)
 
   // Energy modification
   let energyCost = tek.energy
@@ -155,9 +163,11 @@ export const calculateTechniqueEffect = (
     joyDelta = 0
   }
   let nextJoy = clampStat(run.stats.joy + joyDelta)
-  let nextStress = clampStat(run.stats.stress + tek.stress)
-  if (run.characterId === 'CHR-03' && tek.progress > 10) nextStress = clampStat(nextStress + 1)
-  if (hasBuff('buff_woop') && tek.stress > 1) nextStress = clampStat(run.stats.stress + 1)
+  let stressDelta = tek.stress
+  if (run.characterId === 'CHR-03' && tek.progress > 10) stressDelta += 1
+  if (hasBuff('meja_bersih')) stressDelta = Math.max(0, stressDelta - 1)
+  let nextStress = clampStat(run.stats.stress + stressDelta)
+  if (hasBuff('buff_woop') && stressDelta > 1) nextStress = clampStat(run.stats.stress + 1)
   if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress
   if (hasBuff('buff_premortem')) nextStress = 9
 
@@ -535,6 +545,10 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'habit_stacking_count', name: `Habit Stacking x${nextCount}`, durationTurns: -1 })
       break
     }
+  }
+
+  if (run.pendingHandMods?.understandingMult && extraUnderstanding > 0) {
+    extraUnderstanding = Math.round(extraUnderstanding * run.pendingHandMods.understandingMult)
   }
 
   // Apply Campus Event active condition modifiers (evt_*)

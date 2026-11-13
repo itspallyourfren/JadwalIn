@@ -5,10 +5,18 @@ import { InitialPreloader } from './components/InitialPreloader'
 import { StageContainer } from './components/StageContainer'
 import type { CharacterId } from './data/types'
 import { MainMenuScreen } from './screens/MainMenuScreen'
-import { CharacterSelectScreen } from './screens/CharacterSelectScreen'
-import { CharacterBriefingScreen } from './screens/CharacterBriefingScreen'
-import { GameplayScreen } from './screens/GameplayScreen'
-import { EndingScreen } from './screens/EndingScreen'
+const CharacterSelectScreen = lazy(() =>
+  import('./screens/CharacterSelectScreen').then((m) => ({ default: m.CharacterSelectScreen }))
+)
+const CharacterBriefingScreen = lazy(() =>
+  import('./screens/CharacterBriefingScreen').then((m) => ({ default: m.CharacterBriefingScreen }))
+)
+const GameplayScreen = lazy(() =>
+  import('./screens/GameplayScreen').then((m) => ({ default: m.GameplayScreen }))
+)
+const EndingScreen = lazy(() =>
+  import('./screens/EndingScreen').then((m) => ({ default: m.EndingScreen }))
+)
 import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
 import { AchievementToast } from './components/AchievementToast'
 import { useGameStore } from './store/useGameStore'
@@ -106,10 +114,12 @@ export function App() {
   const reducedMotion = useSettingsStore((s) => s.reducedMotion)
   const highContrast = useSettingsStore((s) => s.highContrast)
   const textScale = useSettingsStore((s) => s.textScale)
+  const locale = useSettingsStore((s) => s.locale)
 
-  // Sync accessibility classes to <html>
+  // Sync accessibility classes and <html lang> to <html>
   useEffect(() => {
     const root = document.documentElement
+    root.lang = locale
     if (reducedMotion) root.classList.add('reduced-motion')
     else root.classList.remove('reduced-motion')
 
@@ -121,7 +131,7 @@ export function App() {
     else if (textScale === 'Besar') root.classList.add('text-scale-large')
     else if (textScale === 'Ekstra') root.classList.add('text-scale-extra')
     else root.classList.add('text-scale-normal')
-  }, [reducedMotion, highContrast, textScale])
+  }, [reducedMotion, highContrast, textScale, locale])
 
   const [isInitialLoading, setIsInitialLoading] = useState(() => {
     try {

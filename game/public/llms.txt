@@ -1,0 +1,45 @@
+# Jadwal-In!
+
+> Jadwal-In! is a free-to-play college survival deckbuilding roguelike RPG and serious educational game designed to teach evidence-based study techniques, time management, and anti-procrastination self-regulation directly in the web browser.
+
+## Overview
+- **Title**: Jadwal-In! — College Deckbuilding Roguelike RPG
+- **Genre**: Deckbuilding, Roguelike, Role-Playing Game, Educational Serious Game, Time-Management Simulation
+- **Platform**: Web Browser (Desktop & Mobile)
+- **Play URL**: https://jadwalin-6y4.pages.dev/
+- **Target Audience**: University students, young adults (ages 17–25), educators, and psychology/HCI researchers
+- **Supported Languages**: English, Indonesian, Chinese (Simplified), Japanese, Spanish (Mexico)
+
+## Core Gameplay Loop
+- **16-Day Semester Survival**: Progress through 4 chapters across 16 daily cycles (Morning, Afternoon, Evening, Night) while balancing **Energy**, **Joy**, **Stress**, **Course Understanding**, and **Task Progress**.
+- **Cognitive Load & Mental Burden**: Active assignments accumulate Mental Burden; failing to manage workload triggers debuffs such as Task Freeze, High Stress, Sleep Debt, or Chronic Burnout.
+- **12 Playable Student Characters**: 6 Regular characters and 6 Expert characters with distinct mechanical twists, class schedules, and storylines.
+- **10 Multiple Endings**: Outcomes range from academic honors (Cum Laude) to burnout, apathy, or attendance dismissal based on GPA and survival choices.
+
+## Study Techniques (58 Cards) & Their Functions
+Jadwal-In! translates real-world cognitive science and productivity methods into playable deckbuilding cards:
+- **Time & Priority Management**: *Pomodoro Technique*, *Task Chunking*, *Time Blocking*, *Eisenhower Matrix*, *Ivy Lee Method*, *Kanban Focus*, *Action Method Sprint*, *Parkinson's Law*, *The 1-3-5 Rule*, and *Biological Prime Time* help structure study blocks, split heavy assignments, and optimize energy usage.
+- **Task Initiation & Anti-Procrastination**: *5-Second Rule*, *The 10-Minute Rule*, *Eat That Frog!*, *Seinfeld Strategy*, *Habit Stacking*, *Temptation Bundling*, *The 85% Rule* (anti-perfectionism finisher), *Ulysses Pact*, *Structured Procrastination*, and *Freewriting Sprint* overcome task aversion and perfectionism.
+- **Deep Learning, Metacognition & Memory**: *Feynman Technique*, *Active Recall & Flashcard*, *SQ3R Method*, *The Blurting Method*, *Interleaving Method*, *Leitner System*, *Mind Mapping*, *Dual Coding*, *Cornell Notes*, *Spaced Echo*, *Practice Test*, *Judgment of Learning* (metacognitive calibration), *Desirable Difficulty*, *Elaborative Interrogation*, *Deliberate Practice*, *Error Log*, *Rubber Duck Debugging*, *The Zeigarnik Effect*, and *Pareto Principle (80/20)* boost long-term course mastery.
+- **Emotional Regulation & Recovery**: *WOOP Framework*, *Premortem Analysis*, *If-Then Plan* (implementation intentions), *Environment Design*, *Self-Compassion Break*, *Sleep Consolidation*, *Power Nap (NSDR)*, *Exercise Snack*, *Nature Break*, and *Incubation Walk* convert stress, prevent burnout, and reinforce memory across phases.
+- **Social & Academic Support**: *Peer Teaching*, *Study Group*, and *Office Hours* leverage collaborative learning and lecturer consultation.
+- **High-Risk & Special Tactics**: *All-Nighter Cramming*, *Side Hustle*, *Adapt*, *Revival*, and *The Devil Himself* represent high-stakes trade-offs.
+
+## Logical Fallacies (Cognitive Traps)
+At night or during high-stress periods, unplayable **Logical Fallacy** cards can infiltrate the player's deck, simulating common student rationalizations:
+- **Ad Hominem**: Increases Stress gain when in hand.
+- **Straw Man**: Reduces Course Understanding gain to 0 when in hand.
+- **Survivorship Bias**: Cuts Task Progress gain by 50% when in hand.
+- **Appeal to Authority**: Increases Energy cost of other technique cards in hand.
+- **False Dilemma**: Restricts decision flexibility when left unresolved.
+
+## MAPS-15 Integration & Behavioral Analytics
+Jadwal-In! integrates the **MAPS-15** self-regulation framework directly into its pure gameplay engine:
+- **3 Behavioral Dimensions (0–100 Score)**: Evaluates **Task Initiation** (delay before touching new tasks), **Time & Workload Management** (avoiding last-minute cramming and night overload), and **Focus Persistence** (resisting distractions and completing tasks) across 9 normalized behavioral ratios.
+- **Decision Latency Telemetry**: Measures player response time per phase and chapter to calculate deliberation vs. impulsivity/hesitation rates.
+- **Procrastination Archetype Prediction**: Classifies each run into 1 of 4 behavioral archetypes—**Strategic Student**, **Hesitant Procrastinator**, **Deadliner**, or **Task Swapper**—alongside psychological root causes, blind spots, and reflection prompts.
+
+## Educational, Predictive & Research Applications
+- **Experiential Education**: Teaches non-gamers and students how evidence-based study habits and emotional regulation work in practice rather than theory.
+- **Behavioral Prediction & Early Warning**: Identifies procrastination patterns (such as chronic task aversion, planning fallacy, or attention residue) before real-world academic burnout occurs.
+- **Academic & Psychology Research**: Built with deterministic seeded RNG, structured action-history logging, and quantitative MAPS-15 metrics to support serious-game interventions, educational psychology studies, and self-regulated learning research.

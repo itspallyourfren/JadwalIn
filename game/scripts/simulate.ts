@@ -6,6 +6,7 @@ import { generateDraftOptions } from '../src/engine/deck'
 import { createRng } from '../src/engine/rng'
 import { getChapter } from '../src/engine/formula'
 import characterData from '../src/data/karakter.json'
+import { EXPERT_CHARACTERS } from '../src/data/expertCharacters'
 import techniquesData from '../src/data/teknik.json'
 import eventData from '../src/data/event_kampus.json'
 import type { CampusEventData, CharacterId, EndingId, TechniqueId } from '../src/data/types'
@@ -35,7 +36,10 @@ export const ALL_PERSONAS: readonly PersonaType[] = [
   'Thesis Procrastinator',
 ] as const
 
-const characters: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
+const characters: CharacterId[] = [
+  'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
+  'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12',
+]
 
 export interface RunReport {
   runIndex: number
@@ -69,7 +73,10 @@ export async function runSingleSimulation(
 
   let steps = 0
   const maxSteps = 450
-  const charName = characterData.find((c) => c.id === charId)?.name ?? charId
+  const charName =
+    characterData.find((c) => c.id === charId)?.name ??
+    EXPERT_CHARACTERS.find((c) => c.id === charId)?.name ??
+    charId
 
   while (steps < maxSteps) {
     steps++
@@ -78,6 +85,11 @@ export async function runSingleSimulation(
 
     if (run.gameState === 'STATE_GAME_OVER' || run.gameState === 'STATE_RUN_COMPLETE') {
       break
+    }
+
+    if (run.activeTechniqueChoice?.options?.length) {
+      store.resolveTechniqueChoice(run.activeTechniqueChoice.options[0].id)
+      continue
     }
 
     // 0. Handle Card Draft if due

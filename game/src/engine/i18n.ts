@@ -33,6 +33,8 @@ import type {
 export type { LocaleId };
 import type { ActionLogEntry, CardTier, Phase, Rarity, TaskScale, RealWorldTechnique } from '../data/types';
 
+import { preloadStoryLocale } from './storyTranslationHelper';
+
 function getInitialLocale(): LocaleId {
   try {
     if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
@@ -49,9 +51,15 @@ function getInitialLocale(): LocaleId {
 }
 
 let activeLocale: LocaleId = getInitialLocale();
+if (activeLocale !== 'id') {
+  void preloadStoryLocale(activeLocale);
+}
 
 export function setActiveLocale(locale: LocaleId): void {
   activeLocale = locale;
+  if (locale !== 'id') {
+    void preloadStoryLocale(locale);
+  }
 }
 
 export function getActiveLocale(): LocaleId {

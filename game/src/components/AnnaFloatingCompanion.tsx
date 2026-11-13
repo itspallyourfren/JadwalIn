@@ -257,7 +257,7 @@ export const AnnaFloatingCompanion: React.FC = () => {
                 <span className="text-sm font-black text-[#8C6D53] tracking-wide">
                   Anna
                 </span>
-                <span className="text-[10px] font-bold text-[#A38262] opacity-70 group-hover:opacity-100 transition-opacity">
+                <span className="text-xs font-bold text-[#A38262] opacity-80 group-hover:opacity-100 transition-opacity">
                   {locale === 'zh' ? '点击关闭 ✕' : locale === 'ja' ? 'クリックで閉じる ✕' : locale === 'es-MX' ? 'Click para cerrar ✕' : (locale === 'en' || locale === 'en-slang') ? 'Click to close ✕' : 'Klik untuk tutup ✕'}
                 </span>
               </div>

@@ -318,7 +318,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 >
                   <Sparkles size={14} className="shrink-0 text-white" />
                   <div className="flex flex-col items-start leading-none gap-0.5">
-                    <span className="text-[10px] font-extrabold tracking-wider uppercase opacity-85">
+                    <span className="text-xs font-extrabold tracking-wider uppercase opacity-85">
                       {t('docket.readyTargetLabel', undefined, locale)}
                     </span>
                     <span className="text-xs font-black tracking-wider uppercase flex items-center gap-1">
@@ -511,16 +511,19 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
                   return (
                     <div className="space-y-0.5">
-                      <div className="flex justify-between items-center text-xs font-bold leading-none">
-                        <span className="text-[var(--color-ink-muted)] truncate max-w-[200px] flex items-center gap-1">
+                      <div className="flex justify-between items-center gap-2 text-xs font-bold leading-none">
+                        <span
+                          className="text-[var(--color-ink-muted)] min-w-0 flex-1 flex items-center gap-1"
+                          title={`${t('docket.objectiveUnderstanding', undefined, locale)} (${tCourse(task.course, locale)})`}
+                        >
                           <span
                             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                               isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                             }`}
                           />
-                          <span>{t('docket.objectiveUnderstanding', undefined, locale)} ({tCourse(task.course, locale)})</span>
+                          <span className="truncate">{t('docket.objectiveUnderstanding', undefined, locale)} ({tCourse(task.course, locale)})</span>
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 shrink-0">
                           <span
                             className={
                               isUnderstandingMet
@@ -535,7 +538,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                             <motion.span
                               animate={{ opacity: [0.6, 1, 0.6] }}
                               transition={{ repeat: Infinity, duration: 1.2 }}
-                              className="text-[10px] font-black px-1.5 py-0.2 rounded border bg-emerald-100 text-emerald-800 border-emerald-300 shadow-2xs leading-none"
+                              className="text-xs font-black px-1.5 py-0.5 rounded border bg-emerald-100 text-emerald-800 border-emerald-300 shadow-2xs leading-none"
                             >
                               +{previewUnderstandingDelta} pt
                             </motion.span>
@@ -596,7 +599,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                             <motion.span
                               animate={{ opacity: [0.6, 1, 0.6] }}
                               transition={{ repeat: Infinity, duration: 1.2 }}
-                              className="text-[10px] font-black px-1.5 py-0.2 rounded border bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300 shadow-2xs leading-none"
+                              className="text-xs font-black px-1.5 py-0.5 rounded border bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300 shadow-2xs leading-none"
                             >
                               +{previewProgressDelta} pt
                             </motion.span>

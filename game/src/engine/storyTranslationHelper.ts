@@ -1,7 +1,6 @@
 // src/engine/storyTranslationHelper.ts - Visual Novel Scene Translation Helper
 import type { LocaleId } from '../data/locales/types';
 import type { StoryDialogueLine } from '../data/types';
-import storyDialogues from '../data/locales/story_dialogues.json';
 import { getActiveLocale } from './i18n';
 
 interface LocaleStoryData {
@@ -10,11 +9,52 @@ interface LocaleStoryData {
   textFallbacks?: Record<string, string>;
 }
 
+const storyLocaleCache: Partial<Record<LocaleId, LocaleStoryData>> = {};
+const storyLocalePromises: Partial<Record<LocaleId, Promise<void>>> = {};
+
+export function preloadStoryLocale(locale: LocaleId): Promise<void> {
+  if (locale === 'id' || storyLocaleCache[locale]) return Promise.resolve();
+  if (storyLocalePromises[locale]) return storyLocalePromises[locale]!;
+
+  const loader = (() => {
+    switch (locale) {
+      case 'en':
+        return import('../data/locales/story_en.json').then((m) => {
+          storyLocaleCache.en = m.default as unknown as LocaleStoryData;
+        });
+      case 'en-slang':
+        return import('../data/locales/story_en_slang.json').then((m) => {
+          storyLocaleCache['en-slang'] = m.default as unknown as LocaleStoryData;
+        });
+      case 'zh':
+        return import('../data/locales/story_zh.json').then((m) => {
+          storyLocaleCache.zh = m.default as unknown as LocaleStoryData;
+        });
+      case 'ja':
+        return import('../data/locales/story_ja.json').then((m) => {
+          storyLocaleCache.ja = m.default as unknown as LocaleStoryData;
+        });
+      case 'es-MX':
+        return import('../data/locales/story_es_mx.json').then((m) => {
+          storyLocaleCache['es-MX'] = m.default as unknown as LocaleStoryData;
+        });
+      default:
+        return Promise.resolve();
+    }
+  })();
+
+  storyLocalePromises[locale] = loader;
+  return loader;
+}
+
 export function translateStoryLine(line: StoryDialogueLine, locale: LocaleId = getActiveLocale()): StoryDialogueLine {
   if (locale === 'id') return line;
 
-  const localeData = (storyDialogues as Record<string, LocaleStoryData>)[locale];
-  if (!localeData) return line;
+  const localeData = storyLocaleCache[locale];
+  if (!localeData) {
+    void preloadStoryLocale(locale);
+    return line;
+  }
 
   // 1. Direct scene match (e.g. STR_PRO_01_VAR2 line 1)
   const directScene = localeData.scenes?.[line.Story_Id];

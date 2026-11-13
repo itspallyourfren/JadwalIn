@@ -453,6 +453,10 @@ export const calcEffectiveCardStats = (
     }
   }
 
+  if (run.pendingHandMods?.understandingMult && effUnderstanding > 0) {
+    effUnderstanding = Math.round(effUnderstanding * run.pendingHandMods.understandingMult)
+  }
+
   // 7. Event modifiers
   if (run.activeConditions && run.stats) {
     const curStats = run.stats
@@ -512,4 +516,115 @@ export const calcEffectiveCardStats = (
       progress: progressStatus,
     },
   }
+}
+
+/**
+ * Applies the shared WYSIWYG character/condition/event modifiers to a V2 card's
+ * resolved base deltas (excluding hand fallacy modifiers, which gameTurn applies separately).
+ */
+export const applySharedV2Modifiers = (
+  card: TechniqueData,
+  run: ActiveRunState,
+  targetTaskId: TaskId | null,
+  baseDeltas: { energy: number; joy: number; stress: number; understanding: number; progress: number },
+  isFreeEnergy?: boolean
+): { energy: number; joy: number; stress: number; understanding: number; progress: number } => {
+  const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
+    run.activeTasks?.find((t) => t.status === 'ACTIVE')
+  const course = targetTask?.course ?? 'Umum'
+  const curUnderstanding = run.courseUnderstanding?.[course] ?? 0
+  const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key) ?? false
+
+  // Energy (same rules as calcEffectiveCardEnergy without fallacy double-count)
+  let energy = isFreeEnergy ? 0 : baseDeltas.energy
+  if (!isFreeEnergy && energy < 0) {
+    if (run.characterId === 'CHR-01' && run.phase === 'Malam') energy -= 1
+    if (hasBuff('debuff_binge_watch')) energy -= 1
+    if (hasBuff('debuff_late_hangout')) energy *= 2
+    if (hasBuff('theZone')) energy += 1
+    if (run.characterId === 'CHR-06' && hasBuff('theZone')) energy += 2
+    if (hasBuff('buff_time_blocking')) energy += 1
+    if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
+      energy = -Math.floor(Math.abs(energy) * 0.5)
+    }
+  } else if (!isFreeEnergy && run.characterId === 'CHR-01' && run.phase === 'Malam') {
+    energy -= 1
+  }
+
+  // Progress
+  const isCustomProgOverride = ['TEK_42', 'TEK_43', 'TEK_46', 'TEK_51', 'TEK_54', 'TEK_55', 'TEK_58'].includes(card.id)
+  let progress = baseDeltas.progress
+  if (!isCustomProgOverride) {
+    const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
+    let bonusMult = 0
+    if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
+    if (hasBuff('in_a_mood')) bonusMult += 0.15
+    if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
+    if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
+    if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
+    if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
+    if (hasBuff('buff_time_blocking')) bonusMult += 0.25
+    if (hasBuff('buff_premortem')) bonusMult += 0.75
+    if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+    if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
+    if (hasBuff('sleep_inertia')) bonusMult -= 0.30
+    if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
+
+    const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
+    const cardSpecificBonus = card.id === 'TEK_52' ? baseDeltas.progress - card.progress : 0
+    progress = Math.round(card.progress * mult) + cardSpecificBonus
+    if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir') {
+      progress = Math.round(progress * 0.95)
+    }
+  }
+  if (hasBuff('theZone')) progress += 4
+  if (hasBuff('meja_bersih')) progress += 3
+  if (hasBuff('buff_eisenhower') && progress > 0) progress += 8
+  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) progress += 10
+
+  // Understanding
+  const isCustomUndOverride = ['TEK_43', 'TEK_46', 'TEK_51', 'TEK_52', 'TEK_54', 'TEK_55', 'TEK_58'].includes(card.id)
+  let understanding = baseDeltas.understanding
+  if (!isCustomUndOverride) {
+    if (run.characterId === 'CHR-02' && run.phase === 'Malam') understanding = Math.round(understanding * 1.75)
+    if (hasBuff('in_a_mood')) understanding = Math.round(understanding * 1.15)
+    if (run.characterId === 'CHR-02' && run.phase === 'Siang') understanding = Math.round(understanding * 0.9)
+    if (hasBuff('buff_feynman')) understanding = Math.round(understanding * 1.25)
+    if (hasBuff('buff_novel_reading')) understanding = Math.round(understanding * 1.1)
+    if (hasBuff('debuff_doomscrolling') && understanding > 0) understanding = Math.round(understanding * 0.8)
+    if (hasBuff('buff_premortem')) understanding = Math.round(understanding * 1.75)
+    if (hasBuff('nsdr_alertness')) understanding = Math.round(understanding * 1.20)
+    if (hasBuff('tahu_celah')) understanding = Math.round(understanding * 1.25)
+    if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.10)
+  }
+  if (run.pendingHandMods?.understandingMult && understanding > 0) {
+    understanding = Math.round(understanding * run.pendingHandMods.understandingMult)
+  }
+
+  // Joy & Stress
+  let joy = baseDeltas.joy
+  if (hasBuff('buff_temptation_bundling') && joy < 0) joy = 0
+  let stress = baseDeltas.stress
+  if (run.characterId === 'CHR-03' && card.progress > 10) stress += 1
+  if (hasBuff('buff_woop') && stress > 1) stress = 1
+  if (hasBuff('buff_flow_state') && stress > 0) stress = 0
+  if (hasBuff('buff_premortem')) stress = 9 - (run.stats?.stress ?? 0)
+  if (hasBuff('meja_bersih')) stress = Math.max(0, stress - 1)
+
+  if (run.activeConditions && run.stats) {
+    const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, run.stats, {
+      progressGain: progress,
+      extraUnderstanding: understanding,
+      energyCost: energy,
+      nextJoy: run.stats.joy + joy,
+      nextStress: run.stats.stress + stress,
+    })
+    progress = evtMod.progressGain
+    understanding = evtMod.extraUnderstanding
+    energy = isFreeEnergy ? 0 : evtMod.energyCost
+    joy = evtMod.nextJoy - run.stats.joy
+    stress = evtMod.nextStress - run.stats.stress
+  }
+
+  return { energy, joy, stress, understanding, progress }
 }

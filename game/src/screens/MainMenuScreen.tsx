@@ -165,18 +165,18 @@ interface LeafConfig {
 }
 
 const LEAF_CONFIGS: LeafConfig[] = [
-  { id: 1, left: '6%', width: 26, height: 18, bg: 'linear-gradient(to bottom right, #4ade80, #15803d)', animation: 'leafFalling1', duration: '9s', delay: '0s' },
-  { id: 2, left: '18%', width: 32, height: 22, bg: 'linear-gradient(to bottom right, #facc15, #b45309)', animation: 'leafFalling2', duration: '11.5s', delay: '2.5s' },
-  { id: 3, left: '30%', width: 24, height: 16, bg: 'linear-gradient(to bottom right, #a7f3d0, #059669)', animation: 'leafFalling3', duration: '10s', delay: '1s' },
-  { id: 4, left: '42%', width: 30, height: 20, bg: 'linear-gradient(to bottom right, #fb923c, #c2410c)', animation: 'leafFalling1', duration: '12s', delay: '4.5s' },
-  { id: 5, left: '55%', width: 28, height: 19, bg: 'linear-gradient(to bottom right, #84cc16, #4d7c0f)', animation: 'leafFalling2', duration: '8.5s', delay: '1.8s' },
-  { id: 6, left: '67%', width: 34, height: 24, bg: 'linear-gradient(to bottom right, #fde047, #d97706)', animation: 'leafFalling3', duration: '13s', delay: '5.5s' },
-  { id: 7, left: '79%', width: 25, height: 17, bg: 'linear-gradient(to bottom right, #86efac, #16a34a)', animation: 'leafFalling1', duration: '9.8s', delay: '3.2s' },
-  { id: 8, left: '12%', width: 28, height: 20, bg: 'linear-gradient(to bottom right, #fed7aa, #ea580c)', animation: 'leafFalling2', duration: '10.5s', delay: '6.8s' },
-  { id: 9, left: '36%', width: 24, height: 16, bg: 'linear-gradient(to bottom right, #fef08a, #ca8a04)', animation: 'leafFalling3', duration: '11s', delay: '7.5s' },
-  { id: 10, left: '60%', width: 30, height: 22, bg: 'linear-gradient(to bottom right, #86efac, #15803d)', animation: 'leafFalling1', duration: '12.5s', delay: '8.2s' },
-  { id: 11, left: '85%', width: 26, height: 18, bg: 'linear-gradient(to bottom right, #facc15, #b45309)', animation: 'leafFalling2', duration: '9.2s', delay: '3.8s' },
-  { id: 12, left: '94%', width: 32, height: 22, bg: 'linear-gradient(to bottom right, #a7f3d0, #047857)', animation: 'leafFalling3', duration: '14s', delay: '9s' },
+  { id: 1, left: '6%', width: 26, height: 18, bg: '#22c55e', animation: 'leafFalling1', duration: '9s', delay: '0s' },
+  { id: 2, left: '18%', width: 32, height: 22, bg: '#eab308', animation: 'leafFalling2', duration: '11.5s', delay: '2.5s' },
+  { id: 3, left: '30%', width: 24, height: 16, bg: '#10b981', animation: 'leafFalling3', duration: '10s', delay: '1s' },
+  { id: 4, left: '42%', width: 30, height: 20, bg: '#ea580c', animation: 'leafFalling1', duration: '12s', delay: '4.5s' },
+  { id: 5, left: '55%', width: 28, height: 19, bg: '#65a30d', animation: 'leafFalling2', duration: '8.5s', delay: '1.8s' },
+  { id: 6, left: '67%', width: 34, height: 24, bg: '#f59e0b', animation: 'leafFalling3', duration: '13s', delay: '5.5s' },
+  { id: 7, left: '79%', width: 25, height: 17, bg: '#4ade80', animation: 'leafFalling1', duration: '9.8s', delay: '3.2s' },
+  { id: 8, left: '12%', width: 28, height: 20, bg: '#fb923c', animation: 'leafFalling2', duration: '10.5s', delay: '6.8s' },
+  { id: 9, left: '36%', width: 24, height: 16, bg: '#facc15', animation: 'leafFalling3', duration: '11s', delay: '7.5s' },
+  { id: 10, left: '60%', width: 30, height: 22, bg: '#16a34a', animation: 'leafFalling1', duration: '12.5s', delay: '8.2s' },
+  { id: 11, left: '85%', width: 26, height: 18, bg: '#d97706', animation: 'leafFalling2', duration: '9.2s', delay: '3.8s' },
+  { id: 12, left: '94%', width: 32, height: 22, bg: '#059669', animation: 'leafFalling3', duration: '14s', delay: '9s' },
 ];
 
 const CampusFallingLeaves: React.FC = () => (

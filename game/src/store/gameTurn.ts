@@ -25,6 +25,7 @@ import { calcMentalBurden, clampStat, getCourseUnderstandingCap } from '../engin
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
 import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
+import { applySharedV2Modifiers } from '../engine/techniqueStats'
 
 export const checkLectureScheduled = (characterId: CharacterId, cycle: number, phase: Phase) => {
   const match = (jadwalJson as Array<{ characterId: string; course: string; activeCycles: string; phase: string; sessionType: string }>).find(
@@ -95,13 +96,26 @@ export const applyTechniqueToRun = (
       rng,
     })
     v2Run = v2Outcome.run
+    const modV2 = applySharedV2Modifiers(
+      tek,
+      run,
+      effectiveTargetTaskId,
+      {
+        energy: v2Outcome.deltaStats.energy,
+        joy: v2Outcome.deltaStats.joy,
+        stress: v2Outcome.deltaStats.stress,
+        understanding: v2Outcome.deltaUnderstanding,
+        progress: v2Outcome.deltaProgress,
+      },
+      isFreeEnergy
+    )
 
     res = {
-      energyCost: isFreeEnergy ? 0 : v2Outcome.deltaStats.energy,
-      nextJoy: clampStat(run.stats.joy + v2Outcome.deltaStats.joy),
-      nextStress: clampStat(run.stats.stress + v2Outcome.deltaStats.stress),
-      progressGain: v2Outcome.deltaProgress,
-      extraUnderstanding: v2Outcome.deltaUnderstanding,
+      energyCost: modV2.energy,
+      nextJoy: clampStat(run.stats.joy + modV2.joy),
+      nextStress: clampStat(run.stats.stress + modV2.stress),
+      progressGain: modV2.progress,
+      extraUnderstanding: modV2.understanding,
       course,
       newConditions: v2Run.activeConditions || [],
       splashCourse: v2Outcome.secondaryTaskProgress

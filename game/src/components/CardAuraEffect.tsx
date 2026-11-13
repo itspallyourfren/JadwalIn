@@ -83,8 +83,7 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
               isIntensified ? 'scale-105' : 'scale-100'
             }`}
             style={{
-              background:
-                'radial-gradient(ellipse 75% 70% at center, rgba(220, 38, 38, 0.7) 0%, rgba(185, 28, 28, 0.45) 45%, rgba(69, 10, 10, 0.15) 75%, transparent 100%)',
+              backgroundColor: 'rgba(220, 38, 38, 0.48)',
               filter: 'blur(14px)',
             }}
           />
@@ -125,8 +124,7 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           <div
             className="emerald-backlight absolute -inset-4 rounded-full"
             style={{
-              background:
-                'radial-gradient(ellipse 75% 70% at center, rgba(16, 185, 129, 0.6) 0%, rgba(5, 150, 105, 0.35) 50%, rgba(6, 78, 59, 0.15) 80%, transparent 100%)',
+              backgroundColor: 'rgba(16, 185, 129, 0.42)',
               filter: 'blur(14px)',
             }}
           />
@@ -218,8 +216,7 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           <div
             className="absolute -inset-4 rounded-full transition-transform duration-300"
             style={{
-              background:
-                'radial-gradient(ellipse 75% 70% at center, rgba(6, 182, 212, 0.55) 0%, rgba(8, 145, 178, 0.25) 50%, transparent 80%)',
+              backgroundColor: 'rgba(6, 182, 212, 0.38)',
               filter: 'blur(14px)',
             }}
           />
@@ -237,8 +234,7 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           <div
             className="gold-backlight absolute -inset-4 rounded-full transition-transform duration-300"
             style={{
-              background:
-                'radial-gradient(ellipse 75% 70% at center, rgba(245, 158, 11, 0.6) 0%, rgba(217, 119, 6, 0.3) 50%, transparent 80%)',
+              backgroundColor: 'rgba(245, 158, 11, 0.42)',
               filter: 'blur(14px)',
             }}
           />
@@ -346,10 +342,9 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           {/* Diagonal Diamond Sheen Sweep */}
           <div className="cyan-sheen absolute -inset-full" style={{ mixBlendMode: 'overlay' }}>
             <div
-              className="w-full h-full"
+              className="w-1/4 mx-auto h-full -skew-x-25"
               style={{
-                background:
-                  'linear-gradient(115deg, transparent 35%, rgba(165, 243, 252, 0.15) 44%, rgba(255, 255, 255, 0.85) 50%, rgba(103, 232, 249, 0.3) 56%, transparent 65%)',
+                backgroundColor: 'rgba(255, 255, 255, 0.35)',
               }}
             />
           </div>
@@ -429,10 +424,9 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           {/* Luxurious Metallic Gold Sheen Sweep */}
           <div className="gold-sheen absolute -inset-full" style={{ mixBlendMode: 'color-dodge' }}>
             <div
-              className="w-full h-full"
+              className="w-1/4 mx-auto h-full -skew-x-25"
               style={{
-                background:
-                  'linear-gradient(115deg, transparent 35%, rgba(254, 240, 138, 0.25) 44%, rgba(253, 224, 71, 0.95) 50%, rgba(234, 179, 8, 0.45) 56%, transparent 65%)',
+                backgroundColor: 'rgba(253, 224, 71, 0.42)',
               }}
             />
           </div>

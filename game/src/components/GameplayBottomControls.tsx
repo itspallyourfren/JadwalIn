@@ -27,7 +27,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   selectedCard,
   selectedCardId: _selectedCardId,
   isRestSelected,
-  isTimeBlocking,
+  isTimeBlocking: _isTimeBlocking,
   hasPlayableCard = true,
   isRestDisabled: isRestDisabledProp,
   onReroll,
@@ -60,7 +60,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title="Kocok ulang kartu di tangan"
+          title={t('hud.rerollBtn', undefined, locale)}
         >
           <RotateCcw size={30} className="text-[var(--color-coffee-roast)]" />
         </motion.button>
@@ -84,14 +84,14 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] border-[var(--color-coffee-umber)] text-[var(--color-paper-cream)] font-black cursor-pointer'
               : isEmergencySkip
               ? 'bg-[var(--color-peanut-tan)] hover:bg-[var(--color-peanut-light)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] font-black cursor-pointer'
-              : 'bg-[#FAF6EE]/20 border-dashed border-[#FAF6EE]/40 opacity-35 cursor-not-allowed text-[#FAF6EE]/70 backdrop-blur-xs'
+              : 'bg-[#FAF6EE]/20 border-dashed border-[#FAF6EE]/40 opacity-35 cursor-not-allowed text-[#FAF6EE]/70'
           }`}
           title={
             hasSelectedAction
-              ? 'Klik untuk mengeksekusi aksi terpilih'
+              ? t('bottomControls.studyHeroSelected', undefined, locale)
               : isEmergencySkip
-              ? 'Tidak ada kartu yang dapat dimainkan dan istirahat tidak tersedia. Klik untuk melewati babak ini.'
-              : 'Pilih salah satu kartu di tangan atau tombol istirahat terlebih dahulu'
+              ? t('bottomControls.outOfEnergyHint', undefined, locale)
+              : t('bottomControls.studyHeroChoose', undefined, locale)
           }
         >
           <span
@@ -123,7 +123,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               : isRestSelected
               ? t('hud.quickRestBtn', undefined, locale).toUpperCase()
               : isEmergencySkip
-              ? (locale === 'id' ? 'LEWATI BABAK INI' : 'SKIP THIS PHASE')
+              ? t('bottomControls.studyHeroNoAction', undefined, locale)
               : t('hud.studyBtn', undefined, locale)}
           </span>
           <div
@@ -154,7 +154,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
                 exit={{ opacity: 0, y: -4 }}
                 onClick={onCancelSelection}
                 className="flex items-center gap-1.5 text-sm font-black text-rose-700 hover:text-rose-900 cursor-pointer transition-colors px-3.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 select-none flat-sheen"
-                title="Batalkan pilihan aksi ini (ESC)"
+                title={t('bottomControls.cancelAction', undefined, locale)}
               >
                 <RotateCcw size={14} className="stroke-[3]" />
                 <span>{t('bottomControls.cancelAction', undefined, locale)} <span className="keyboard-shortcut-badge">(Esc)</span></span>
@@ -198,7 +198,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               ? 'bg-[var(--color-peanut-tan)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] cursor-pointer'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title={isTimeBlocking ? 'Time Blocking aktif: istirahat di siang hari berhadiah pemahaman' : 'Ambil istirahat cepat'}
+          title={t('hud.quickRestBtn', undefined, locale)}
         >
           <Coffee
             size={30}

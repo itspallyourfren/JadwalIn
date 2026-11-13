@@ -31,11 +31,12 @@ d:\JadwalIn\
 Tidak boleh membuat folder top-level baru di dalam `game/src/` (mis. `hooks/`, `utils/`, `services/`, `context/`, `lib/`, `features/`) tanpa persetujuan user.
 
 ## Batas Ukuran & Prinsip YAGNI
-- File kode produksi: **maksimal 1.000 baris** (termasuk import). Batasan ini **hanya berlaku untuk file kode produksi** (`.ts`, `.tsx`, `.css`).
-- **Daftar Pengecualian Batas Baris:**
+- File kode produksi (`.ts`, `.tsx`, `.css`): **1.000 baris adalah Ambang Peringatan Kondisional (*Conditional Warning Threshold*)**, bukan batas mutlak (*absolute hard stop*).
+- **Protokol Konfirmasi File Panjang**: Jika sebuah file produksi yang kohesif mendekati atau perlu melampaui 1.000 baris karena kompleksitas domain, developer wajib **meminta konfirmasi izin kepada user** (bukan memecah file secara paksa atau memadatkan baris). Setelah disetujui user, file tersebut diizinkan melewati 1.000 baris dan ditambahkan ke daftar modul berizin di bawah ini.
+- **Daftar Pengecualian & Modul Berizin (> 1.000 Baris / Rentang Peringatan Berizin):**
   - File pengujian otomatis (`*.test.ts`, `*.test.tsx`, `*TestHarness.ts`) — dikecualikan sepenuhnya agar cakupan tes tidak dibatasi.
   - File data non-kode (`.json`), file copywriting/narasi teks, dokumentasi, dan sandbox eksperimen di `src/prototype/`.
-  - **Izin Kompleksitas Sistem (> 1.000 Baris):** Modul kohesif yang diizinkan melewati batas karena kompleksitas sistem: `src/store/expertActionsHelper.ts`, `src/components/ConditionTray.tsx`, `src/engine/cardEffects.ts`, dan `src/components/ArchiveRunDetailModal.tsx`.
+  - **Modul Kohesif Berizin**: `src/store/expertActionsHelper.ts`, `src/components/ConditionTray.tsx`, `src/engine/cardEffects.ts`, `src/components/ArchiveRunDetailModal.tsx`, `src/engine/i18nActionLog.ts`, `src/screens/GameplayScreen.tsx`, `src/store/gameTurn.ts`, `src/screens/AudioSettingsModal.tsx`, `src/store/useGameStore.ts`, `src/engine/expertMechanics.ts`, dan `src/data/types.ts`.
 - **Aturan `src/prototype/card_lab/FigmaCardView.tsx`:** Meskipun berada di dalam `src/prototype/`, komponen `FigmaCardView.tsx` dipakai langsung oleh layar produksi (`GameplayScreen` / `CardFan`). Oleh karena itu, perubahan pada `FigmaCardView.tsx` wajib mematuhi standar stabilitas produksi dan Hukum #16.
 - **Hindari Over-Splitting & Anti-Gaming Batas Baris:** Tidak perlu memecah file secara artifisial menjadi puluhan file kecil jika logika masih kohesif dalam satu modul. Sebaliknya, **dilarang keras** memadatkan import atau menumpuk banyak statement ke dalam satu baris semata-mata demi mengakali angka batas baris.
 - **Kebersihan Pohon `src/`:** Dilarang meninggalkan file backup atau sementara (`*.bak`, `*.tmp`, `*.old`) di dalam `game/src/`.

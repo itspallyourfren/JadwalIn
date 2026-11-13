@@ -66,7 +66,7 @@ export const GameplayActionBar: React.FC<GameplayActionBarProps> = ({
         >
           <span>🃏 RENCANA (D)</span>
           {drawCount !== undefined && discardCount !== undefined && (
-            <span className="text-[11px] text-[var(--color-ink-muted)] font-bold">
+            <span className="text-xs text-[var(--color-ink-muted)] font-bold">
               [{drawCount}/{discardCount}]
             </span>
           )}

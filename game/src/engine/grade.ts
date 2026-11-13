@@ -1,6 +1,7 @@
 // src/engine/grade.ts - Weighted Grade Rolling, GPA & Score Computation
 import { GRADE_HIERARCHY, GRADE_POINT_MAP } from '../data/constants'
 import type { CourseName, Grade, TaskRunState } from '../data/types'
+import { createRng } from './rng'
 
 type GradeWeightEntry = {
   min: number
@@ -383,7 +384,7 @@ export const evaluateCourseGradesAndGpa = (
         if (candidates.length <= 1) {
           pickedGrade = candidates[0]
         } else {
-          const roll = rng ? rng() : Math.random()
+          const roll = (rng ?? createRng(42))()
           const pickIdx = Math.min(candidates.length - 1, Math.floor(roll * candidates.length))
           pickedGrade = candidates[pickIdx]
         }

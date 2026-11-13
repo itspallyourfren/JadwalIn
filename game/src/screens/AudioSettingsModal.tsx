@@ -254,9 +254,10 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                           type="button"
                           onClick={handleTestSfx}
                           className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#2D6A4F] border border-[#2D6A4F]/40 cursor-pointer flex items-center gap-1"
-                          title="Uji Efek Suara Kartu"
+                          title={t('settingsModal.sfxVol', undefined, locale)}
                         >
-                          <span>{locale === 'id' ? 'Tes SFX' : 'Test SFX'}</span>
+                          <Volume2 size={13} />
+                          <span>SFX</span>
                         </button>
                       }
                     />
@@ -363,7 +364,6 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                   <div className="mb-4">
                     <div
                       className="relative h-14 bg-[#241711] rounded-xl border-2 border-[#3D2614] px-4 flex items-center justify-between select-none overflow-hidden"
-                      title="Pita frekuensi gelombang radio kampus"
                     >
                       {/* Background Frequency Graduations & Numbers */}
                       <div className="absolute inset-0 flex items-center justify-between px-6 pointer-events-none text-xs font-black text-[#CBB59D] tracking-wider">
@@ -564,7 +564,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
 
                   {/* Interactive Animated Preview Box */}
                   <div className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3] mt-2">
-                    <span className="text-[11px] font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
                       {t('settingsModal.textSpeedPreviewLabel', undefined, locale)}
                     </span>
                     <p
@@ -657,7 +657,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                           </div>
                           <div className="mt-1">
                             <h6 className="text-sm font-black leading-tight">{opt.nativeLabel}</h6>
-                            <p className={`text-[11px] font-medium mt-0.5 line-clamp-1 ${isSelected ? 'text-[#EADBCE]' : 'text-[#6F5643]'}`}>
+                            <p className={`text-xs font-medium mt-0.5 line-clamp-1 ${isSelected ? 'text-[#EADBCE]' : 'text-[#6F5643]'}`}>
                               {opt.tagline}
                             </p>
                           </div>
@@ -820,7 +820,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                               {label}
                             </span>
                             <span
-                              className={`text-[10px] font-bold leading-tight mt-0.5 ${
+                              className={`text-xs font-bold leading-tight mt-0.5 ${
                                 isSelected ? 'text-[#FDE68A]' : 'text-[#8C6D53]'
                               }`}
                             >
@@ -890,7 +890,6 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                                 ? 'bg-amber-100 text-amber-900 border-amber-500 animate-pulse'
                                 : 'bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#3D2614] border-[#CBB59D]'
                             }`}
-                            title="Klik untuk mengganti tombol"
                           >
                             {isListening ? t('settingsModal.listeningKey', undefined, locale) : boundKey.toUpperCase()}
                           </button>

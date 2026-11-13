@@ -40,7 +40,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             </div>
           </div>
           <div className="px-4 py-2 rounded-xl bg-[#F4EBE1] border border-[#D4C3A3] text-right">
-            <span className="block text-[11px] font-black uppercase tracking-wider text-[#8C6D52]">
+            <span className="block text-xs font-black uppercase tracking-wider text-[#8C6D52]">
               {t('tutorialComplete.forgetBtn', undefined, locale)}
             </span>
             <span className="text-sm font-black text-[#3D2614]">

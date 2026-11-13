@@ -227,7 +227,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     onClose();
                   }}
                   className="p-2 rounded-xl bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/30 text-[var(--color-ink)] cursor-pointer transition-colors"
-                  title="Tutup (Shortcut: Tab / M)"
+                  title={t('common.close', undefined, locale)}
                 >
                   <X size={24} />
                 </button>
@@ -246,7 +246,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                       <span className="text-amber-800 text-sm font-black">
                         {projectedGpaRange.projectedGpa.toFixed(2)}
                       </span>
-                      <span className="text-[var(--color-ink-muted)] text-[11px] font-bold">
+                      <span className="text-[var(--color-ink-muted)] text-xs font-bold">
                         ({projectedGpaRange.minGpa.toFixed(2)}–{projectedGpaRange.maxGpa.toFixed(2)})
                       </span>
                     </span>
@@ -293,11 +293,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                               <span>{course.projectedGrade}</span>
                             </span>
                             {course.pointsToNextGrade !== null ? (
-                              <span className="text-[11px] font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
-                                +{course.pointsToNextGrade} pt {locale === 'id' ? 'ke' : 'to'} {course.nextGrade}
+                              <span className="text-xs font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
+                                +{course.pointsToNextGrade} pt → {course.nextGrade}
                               </span>
                             ) : (
-                              <span className="text-[11px] font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
+                              <span className="text-xs font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
                                 {t('academicDrawer.targetMax', undefined, locale)}
                               </span>
                             )}
@@ -308,7 +308,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                         <div className="space-y-1">
                           <div className="flex justify-between text-sm font-black leading-none">
                             <span className="text-[var(--color-ink-muted)]">
-                              {course.isPassive && course.taskCount === 0 ? t('academicDrawer.evaluation', undefined, locale) : (locale === 'id' ? 'Poin' : 'Points')}
+                              {course.isPassive && course.taskCount === 0 ? t('academicDrawer.evaluation', undefined, locale) : t('common.understanding', undefined, locale)}
                             </span>
                             <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
                               {course.isPassive && course.taskCount === 0
@@ -466,7 +466,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
 
               {/* 5. Bottom Footer Bar */}
-              <div className="pt-2 border-t border-[var(--color-coffee-roast)]/20 text-center text-[11px] text-[var(--color-ink-muted)] font-bold shrink-0 mt-2">
+              <div className="pt-2 border-t border-[var(--color-coffee-roast)]/20 text-center text-xs text-[var(--color-ink-muted)] font-bold shrink-0 mt-2">
                 {t('academicDrawer.tasksFooterHint', undefined, locale)}
               </div>
             </div>

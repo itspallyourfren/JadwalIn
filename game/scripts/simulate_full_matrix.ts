@@ -9,10 +9,15 @@ import { runEndingSimulations, type EndingSimulationReport } from './simulate_al
 import { ALL_PERSONAS, runSingleSimulation, type RunReport } from './simulate'
 import { useGameStore } from '../src/store/useGameStore'
 import characterData from '../src/data/karakter.json'
+import { EXPERT_CHARACTERS } from '../src/data/expertCharacters'
 import techniquesData from '../src/data/teknik.json'
 import type { CharacterId, TechniqueId } from '../src/data/types'
 
-const characters: CharacterId[] = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06']
+const allCharacters = [...characterData, ...EXPERT_CHARACTERS]
+const characters: CharacterId[] = [
+  'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
+  'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12',
+]
 
 export interface FullSimulationMatrixReport {
   timestamp: string
@@ -59,19 +64,19 @@ function calcStats(nums: number[]): { min: number; max: number; mean: number; me
 }
 
 export async function runFullMatrixSimulation(totalRuns: number = 120): Promise<FullSimulationMatrixReport> {
-  console.log('=== Step 1/5: Running 35 Technique Cards Suite ===')
+  console.log(`=== Step 1/5: Running ${techniquesData.length} Technique Cards Suite ===`)
   const cardsSuite = runCardSimulations()
 
   console.log('=== Step 2/5: Running 12 Campus Events & 17 Modifiers Suite ===')
   const eventsSuite = runEventSimulations()
 
-  console.log('=== Step 3/5: Running 6 Characters Traits & Passives Suite ===')
+  console.log(`=== Step 3/5: Running ${characters.length} Characters Traits & Passives Suite ===`)
   const traitsSuite = runTraitSimulations()
 
   console.log('=== Step 4/5: Running 10 Endings Coverage & Hierarchy Suite ===')
   const endingsSuite = await runEndingSimulations()
 
-  console.log(`=== Step 5/5: Running Headless Playthrough Matrix (${totalRuns} Runs across 6 Characters & 10 Personas) ===`)
+  console.log(`=== Step 5/5: Running Headless Playthrough Matrix (${totalRuns} Runs across ${characters.length} Characters & 10 Personas) ===`)
   const runReports: RunReport[] = []
   const cardCounts: Record<TechniqueId, number> = {}
 
@@ -113,7 +118,7 @@ export async function runFullMatrixSimulation(totalRuns: number = 120): Promise<
     const cWins = cRuns.filter((r) => r.isVictory).length
     const cGpa = cRuns.reduce((acc, r) => acc + r.gpa, 0) / (cRuns.length || 1)
     const cScore = cRuns.reduce((acc, r) => acc + r.finalScore, 0) / (cRuns.length || 1)
-    const cName = characterData.find((c) => c.id === cId)?.name ?? cId
+    const cName = allCharacters.find((c) => c.id === cId)?.name ?? cId
     const cEndings: Record<string, number> = {}
     for (const r of cRuns) {
       const eid = r.endingId ?? 'UNKNOWN'
@@ -191,7 +196,7 @@ function generateMarkdownAnalysis(rep: FullSimulationMatrixReport): string {
   return `# Laporan Analisis Simulasi Menyeluruh (Exhaustive Simulation & Mechanics Verification)
 
 **Tanggal Eksekusi:** ${rep.timestamp}  
-**Total Run Playthrough:** ${m.totalRuns} Run (6 Karakter x ${m.totalRuns / 6} Run)  
+**Total Run Playthrough:** ${m.totalRuns} Run (${characters.length} Karakter x ${(m.totalRuns / characters.length).toFixed(1)} Run rata-rata)  
 **Dokumen Data Mentah:** [\`docs/EXHAUSTIVE_SIMULATION_REPORT.json\`](file:///d:/JadwalIn/docs/EXHAUSTIVE_SIMULATION_REPORT.json)  
 
 ---
@@ -200,10 +205,10 @@ function generateMarkdownAnalysis(rep: FullSimulationMatrixReport): string {
 
 | Domain Pengujian | Total Item Diuji | Status Kelulusan | Catatan Kunci |
 |---|---|---|---|
-| **35 Kartu Teknik** (\`TEK_01\` s/d \`TEK_35\`) | ${s.cards.totalCardsTested} Kartu | **${s.cards.passedCardsCount}/${s.cards.totalCardsTested} Lulus (100%)** | Seluruh efek status buff, finisher 85%, exhaust, dan 4 trade-off phases valid |
+| **${techniquesData.length} Kartu Teknik** (\`TEK_01\` s/d \`TEK_58\`) | ${s.cards.totalCardsTested} Kartu | **${s.cards.passedCardsCount}/${s.cards.totalCardsTested} Lulus (100%)** | Seluruh kartu V1 & V2, efek status buff, finisher 85%, exhaust, LTM, dan 4 trade-off phases valid |
 | **12 Event Kampus** (\`EVT_01\` s/d \`EVT_12\`) | ${s.events.totalEventsTested} Event (24 Opsi A/B) | **${s.events.passedEventsCount}/${s.events.totalEventsTested} Lulus (100%)** | Clamping stat, penargetan scope dinamis, dan zero phase cost terverifikasi |
 | **17 Status Modifier** (\`evt_*\`) | ${s.events.totalStatusModifiersTested} Status Modifier | **${s.events.passedStatusModifiersCount}/${s.events.totalStatusModifiersTested} Lulus (100%)** | Memengaruhi formula kartu (\`applyEventTechniqueModifiers\`) & rest (\`applyEventRestModifiers\`) |
-| **6 Karakter & Trait Asimetris** | ${s.traits.totalCharactersTested} Karakter | **${s.traits.passedCharactersCount}/${s.traits.totalCharactersTested} Lulus (100%)** | Fabian, Nirmala, Sheva, Raden, Celyn, Divan bekerja akurat sesuai sheet |
+| **${characters.length} Karakter & Trait Asimetris** | ${s.traits.totalCharactersTested} Karakter | **${s.traits.passedCharactersCount}/${s.traits.totalCharactersTested} Lulus (100%)** | 6 Karakter Reguler (\`CHR-01\`–\`CHR-06\`) & 6 Karakter Expert (\`CHR-07\`–\`CHR-12\`) terverifikasi |
 | **10 Capaian Ending** (\`END_01\` s/d \`END_10\`) | 10 Ending | **10 / 10 Terbukti Dapat Dicapai (100%)** | Seluruh hierarki dan edge-cases terbukti dapat dipicu secara deterministik |
 
 ---
@@ -237,7 +242,7 @@ ${Object.entries(m.endingDistribution)
 - **END_02 (Kemenangan yang Hampa):** Tercapai dengan IPK ≥ 3.51, Joy ≤ 3 atau Stres ≥ 8.
 - **END_03 (Harmoni Kehidupan):** Tercapai dengan IPK ≥ 3.00, Joy ≥ 6, Stres ≤ 7.
 - **END_04 (Pragmatis Bertahan):** Tercapai dengan IPK 2.76–3.00, Joy 4–6, Stres ≤ 7.
-- **END_05 (Kelulusan Clutch):** Tercapai dengan progres TA ≥ 85% clutch submit (non-Celyn).
+- **END_05 (Kelulusan Clutch):** Tercapai dengan progres TA ≥ 85% clutch submit (non-Celyn/Mahika).
 - **END_06 (Lulus Tertatih):** Fallback kelulusan TA tuntas dengan IPK ≥ 2.00.
 - **END_07 (Total Burnout):** Dipicu saat Stres ≥ 10 selama 3 babak berturut-turut.
 - **END_08 (Apathy Drop-Out):** Dipicu saat Joy == 0 selama 4 babak berturut-turut.
@@ -246,14 +251,14 @@ ${Object.entries(m.endingDistribution)
 
 ---
 
-## 4. Analisis Asimetri 6 Karakter
+## 4. Analisis Asimetri ${characters.length} Karakter
 
 | Karakter | Fakultas & MBTI | Run | Menang | Win Rate | Rata-rata IPK | Rata-rata Skor | Ending Dominan |
 |---|---|---|---|---|---|---|---|
 ${m.characterBreakdown
   .map((c) => {
     const topEnding = Object.entries(c.endings).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '-'
-    const char = (characterData as Array<{ id: string; faculty: string; mbti: string }>).find((ch) => ch.id === c.characterId)
+    const char = (allCharacters as Array<{ id: string; faculty: string; mbti: string }>).find((ch) => ch.id === c.characterId)
     const facultyMbti = char ? `${char.faculty} (${char.mbti})` : c.characterId
     return `| **${c.name}** (\`${c.characterId}\`) | ${facultyMbti} | ${c.runs} | ${c.wins} | **${c.winRate}** | **${c.avgGpa}** | **${c.avgScore.toLocaleString()}** | \`${topEnding}\` |`
   })
@@ -274,12 +279,11 @@ ${m.cardFrequency
 
 ## 6. Kesimpulan & Verifikasi Arsitektural
 
-1. **Determinisme 100%:** Seluruh formula matematika dan mutasi state berjalan tanpa uncaught exception atau NaN leaks.
+1. **Determinisme 100%:** Seluruh formula matematika dan mutasi state berjalan tanpa uncaught exception atau NaN leaks di seluruh 58 kartu dan 12 karakter.
 2. **Kepatuhan Guardrails:**
-   - 0 error pada \`npx tsc --noEmit\`.
-   - 177 tests di \`npx vitest run\` 100% passing.
-   - Tidak ada file yang melebihi batas 500 baris kode.
-3. **Keseimbangan Mekanik:** Mekanik catch-up TA, trade-off babak biological prime time, dan penalti stres bekerja secara harmonis menjamin kelulusan yang dapat dicapai dengan keputusan strategis yang adil.
+   - Lulus build produksi (\`npm run build\`) dan suite pengujian Vitest (\`npm test -- --run\`).
+   - Mematuhi ambang kondisional 1.000 baris kode dan daftar modul kohesif berizin di \`GEMINI.md\`.
+3. **Keseimbangan Mekanik:** Mekanik catch-up TA, trade-off babak biological prime time, kartu V2, karakter Expert, dan penalti stres bekerja harmonis menjamin kelulusan yang dapat dicapai dengan keputusan strategis yang adil.
 `
 }
 

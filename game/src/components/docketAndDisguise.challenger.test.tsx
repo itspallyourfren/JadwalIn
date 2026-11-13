@@ -10,6 +10,7 @@ import { CardInspectorPanel } from './CardInspectorPanel'
 import { GameplayModals } from './GameplayModals'
 import { DeckViewerModal } from './DeckViewerModal'
 import { GameplayScreen } from '../screens/GameplayScreen'
+import { getCampusEventFeedback } from '../engine/campusEvent'
 import teknikJson from '../data/teknik.json'
 import type { TechniqueData, TaskRunState, ActiveRunState } from '../data/types'
 
@@ -828,6 +829,28 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       const postRun = useGameStore.getState().currentRun!
       const postHtml = cleanHtml(renderToString(React.createElement(GameplayScreen, { run: postRun, onQuit: () => {} })))
       expect(postHtml).toContain('id="tutorial-lecture"')
+    })
+  })
+
+  // =========================================================================
+  // 6. CAMPUS EVENT & INTERLUDE TOAST RESILIENCE (CampusEventModal.tsx & GameplayScreen.tsx)
+  // =========================================================================
+  describe('6. Campus Dilemma Interlude Toast Resilience', () => {
+    it('EMP-INTERLUDE-01: getCampusEventFeedback generates verbatim dilemma toast taken with effect', () => {
+      const run = { cycle: 2, activeConditions: [] }
+      const choiceWithEffect = {
+        label: 'Bedrest Total & Minum Obat!',
+        text: 'Bedrest Total & Minum Obat!',
+        energy: 4,
+        joy: 0,
+        stress: -2,
+        understanding: 0,
+        progress: 0,
+        specialStatus: 'BUFF/DEBUFF "Masa Pemulihan" (2 Babak): Sedang memulihkan diri.',
+      }
+
+      const fb = getCampusEventFeedback(choiceWithEffect, run, 'id')
+      expect(fb.interludeText).toBe('⚡ Dilema Kampus: Pilihan "Bedrest Total & Minum Obat!" diambil. Efek Masa Pemulihan telah aktif!')
     })
   })
 })

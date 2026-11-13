@@ -79,7 +79,7 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#8C6D52] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
+                    <span className="text-xs font-black uppercase tracking-[0.15em] text-[#8C6D52] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
                       {t('restOutcomeModal.title', undefined, locale)}
                     </span>
                     <span className="text-xs text-[#8C6D52] font-bold">

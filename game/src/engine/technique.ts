@@ -165,7 +165,7 @@ export const calculateTechniqueEffect = (
   let nextJoy = clampStat(run.stats.joy + joyDelta)
   let stressDelta = tek.stress
   if (run.characterId === 'CHR-03' && tek.progress > 10) stressDelta += 1
-  if (hasBuff('meja_bersih')) stressDelta = Math.max(0, stressDelta - 1)
+  if (hasBuff('meja_bersih') && stressDelta > 0) stressDelta = Math.max(0, stressDelta - 1)
   let nextStress = clampStat(run.stats.stress + stressDelta)
   if (hasBuff('buff_woop') && stressDelta > 1) nextStress = clampStat(run.stats.stress + 1)
   if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress

@@ -122,7 +122,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
               {/* Stat Impact Grid */}
               <div className="grid grid-cols-3 gap-2 text-xs font-black">
                 <div className="p-2 rounded-xl bg-[#5170FF]/10 border border-[#5170FF]/30 text-center">
-                  <span className="block text-[10px] text-[#5170FF] font-black uppercase">
+                  <span className="block text-xs text-[#5170FF] font-black uppercase">
                     {t('common.energy', undefined, locale).toUpperCase()}
                   </span>
                   <span className="text-base text-[#5170FF]">
@@ -130,7 +130,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#F0E714]/15 border border-[#F0E714]/40 text-center">
-                  <span className="block text-[10px] text-[#854D0E] font-black uppercase">
+                  <span className="block text-xs text-[#854D0E] font-black uppercase">
                     {t('common.joy', undefined, locale).toUpperCase()}
                   </span>
                   <span className="text-base text-[#854D0E]">
@@ -138,7 +138,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-[#FF3600]/10 border border-[#FF3600]/30 text-center">
-                  <span className="block text-[10px] text-[#FF3600] font-black uppercase">
+                  <span className="block text-xs text-[#FF3600] font-black uppercase">
                     {t('common.stress', undefined, locale).toUpperCase()}
                   </span>
                   <span className="text-base text-[#FF3600]">
@@ -164,7 +164,7 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 <div className="p-3 rounded-xl bg-[#FAF0E6] border border-[#D4C3A3] text-xs font-bold text-[#3D2614] flex items-start gap-2">
                   <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
-                    <span className="text-[10px] font-black text-[#B45309] uppercase tracking-wider block mb-0.5">
+                    <span className="text-xs font-black text-[#B45309] uppercase tracking-wider block mb-0.5">
                       {t('cardInspector.specialEffectTitle', undefined, locale)}:
                     </span>
                     <p className="leading-snug">{card.specialEffect}</p>

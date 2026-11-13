@@ -147,7 +147,7 @@ export const CardFan: React.FC<CardFanProps> = ({
       onPointerLeave={() => updateHover(null)}
     >
       {characterId === 'CHR-02' && currentPhase === 'Pagi' && hand.length <= 2 && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-100/95 border border-amber-300 text-amber-900 text-[10px] font-black tracking-wider uppercase pointer-events-none shadow-xs z-20 flex items-center gap-1.5">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-100/95 border border-amber-300 text-amber-900 text-xs font-black tracking-wider uppercase pointer-events-none shadow-xs z-20 flex items-center gap-1.5">
           <span>🌙 {t('cardFan.sluggishMorning', undefined, locale)}</span>
         </div>
       )}
@@ -379,7 +379,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                     <span className="text-xs uppercase tracking-wider font-black text-[#B91C1C]">
                       {t('cardFan.cancelSelect', undefined, locale)}
                     </span>
-                    <span className="keyboard-shortcut-badge text-[10px] font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
+                    <span className="keyboard-shortcut-badge text-xs font-black px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
                       ESC
                     </span>
                   </div>

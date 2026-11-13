@@ -87,8 +87,8 @@ const CrystalEdgeDockComponent: React.FC<CrystalEdgeDockProps> = ({
               title={item.tooltip}
             >
               <Icon size={20} className={item.accent} />
-              <span className="text-[10px] font-black tracking-wider leading-none mt-0.5">{item.label}</span>
-              <span className="keyboard-shortcut-badge absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#3D2614] border border-[#8C6D53] text-[9px] text-[#FAF6EE] font-black rounded-md shadow-xs leading-none">
+              <span className="text-xs font-black tracking-wider leading-none mt-0.5">{item.label}</span>
+              <span className="keyboard-shortcut-badge absolute -top-1 -right-1 px-1.5 py-0.5 bg-[#3D2614] border border-[#8C6D53] text-xs text-[#FAF6EE] font-black rounded-md shadow-xs leading-none">
                 {item.key}
               </span>
             </motion.button>

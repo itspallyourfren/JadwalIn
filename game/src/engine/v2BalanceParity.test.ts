@@ -108,6 +108,7 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
 
     const buffedRun = {
       ...run,
+      stats: { ...run.stats, stress: 5 },
       activeConditions: [
         { key: 'meja_bersih', name: 'Meja Bersih', durationTurns: 3 },
         { key: 'exercise_snack_focus', name: 'Exercise Snack', durationTurns: 1 },
@@ -125,5 +126,63 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
     expect(actualProgGain).toBe(preview.progress)
     expect(actualEnergyDelta).toBe(preview.energy)
     expect(actualStressDelta).toBe(preview.stress)
+  })
+
+  it('matches WYSIWYG calcEffectiveCardStats across all deterministic V2 cards with stacked buffs', () => {
+    const baseRun = useGameStore.getState().currentRun!
+    const deterministicV2Ids = [
+      'TEK_39',
+      'TEK_41',
+      'TEK_42',
+      'TEK_43',
+      'TEK_46',
+      'TEK_49',
+      'TEK_50',
+      'TEK_51',
+      'TEK_52',
+      'TEK_53',
+      'TEK_54',
+      'TEK_55',
+      'TEK_58',
+    ] as const
+
+    for (const tekId of deterministicV2Ids) {
+      const card = getTechniqueData(tekId)!
+      const task = {
+        ...baseRun.activeTasks[0],
+        progress: 0,
+        targetProgress: 100,
+      }
+      const course = task.course
+      const run = {
+        ...baseRun,
+        stats: { energy: tekId === 'TEK_58' ? 10 : 6, joy: 5, stress: 5 },
+        activeTasks: [task],
+        courseUnderstanding: { ...baseRun.courseUnderstanding, [course]: 72 },
+        recentOfficeHoursCycle: baseRun.cycle,
+        lastStudiedCourse: course,
+        activeConditions: [
+          { key: 'meja_bersih', name: 'Meja Bersih', durationTurns: 3 },
+          { key: 'exercise_snack_focus', name: 'Exercise Snack', durationTurns: 1 },
+          { key: 'nsdr_alertness', name: 'NSDR Alert', durationTurns: 1 },
+        ],
+      }
+
+      const preview = calcEffectiveCardStats(card, run, task.id)
+      const { nextRun } = applyTechniqueToRun(run, tekId, task.id)
+      const updatedTask = nextRun.activeTasks.find((t) => t.id === task.id)!
+
+      const actualProg = updatedTask.progress - task.progress
+      const actualUnd = (nextRun.courseUnderstanding[course] ?? 0) - (run.courseUnderstanding[course] ?? 0)
+      const actualEnergy = nextRun.stats.energy - run.stats.energy
+      const actualJoy = nextRun.stats.joy - run.stats.joy
+      const actualStress = nextRun.stats.stress - run.stats.stress
+
+      expect(actualProg, `${tekId} progress`).toBe(preview.progress)
+      expect(actualUnd, `${tekId} understanding`).toBe(preview.understanding)
+      expect(actualEnergy, `${tekId} energy`).toBe(preview.energy)
+      expect(actualJoy, `${tekId} joy`).toBe(preview.joy)
+      expect(actualStress, `${tekId} stress`).toBe(preview.stress)
+    }
   })
 })

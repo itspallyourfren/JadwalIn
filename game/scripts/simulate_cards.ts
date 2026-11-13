@@ -1,4 +1,4 @@
-// game/scripts/simulate_cards.ts - Comprehensive 35 Technique Cards Verification
+// game/scripts/simulate_cards.ts - Comprehensive Technique Cards Verification (V1 + V2)
 import teknikJson from '../src/data/teknik.json'
 import type {
   ActiveRunState,
@@ -8,6 +8,7 @@ import type {
   TechniqueId,
 } from '../src/data/types'
 import { calculateTechniqueEffect, getTechniqueData } from '../src/engine/technique'
+import { calcEffectiveCardStats } from '../src/engine/techniqueStats'
 import { applyTechniqueToRun } from '../src/store/gameTurn'
 import { createRng } from '../src/engine/rng'
 
@@ -92,7 +93,7 @@ export function runCardSimulations(): CardSimulationReport {
   const results: CardSimulationResult[] = []
   let totalAssertions = 0
 
-  // 1. Iterate all 35 cards: basic execution & formula verification
+  // 1. Iterate all cards (V1 TEK_01..TEK_38 + V2 TEK_39..TEK_58): execution & formula verification
   for (const card of cards) {
     const cardNotes: string[] = []
     let cardPassed = true
@@ -100,89 +101,107 @@ export function runCardSimulations(): CardSimulationReport {
 
     try {
       const rng = createRng(1001)
-      const baseRun = createMockRun()
-      const res = calculateTechniqueEffect(baseRun, card.id, baseRun.selectedTaskId, rng)
-      cardAssertions++
+      const cardNum = parseInt(card.id.replace('TEK_', ''), 10)
+      const isV2 = cardNum >= 39
+      const baseRun = isV2
+        ? createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 72, 'Mata Kuliah Lain': 20 } })
+        : createMockRun()
 
-      if (res.progressGain < 0) {
-        cardPassed = false
-        cardNotes.push(`Negative progressGain: ${res.progressGain}`)
-      }
+      let deltaSummary = ''
+      if (isV2) {
+        const preview = calcEffectiveCardStats(card, baseRun, baseRun.selectedTaskId)
+        cardAssertions++
+        if (!Number.isFinite(preview.progress) || !Number.isFinite(preview.understanding) || typeof preview.energy !== 'number') {
+          cardPassed = false
+          cardNotes.push(`Invalid V2 WYSIWYG stats for ${card.id}`)
+        }
+        cardAssertions++
+        deltaSummary = `Preview: ${preview.progress >= 0 ? '+' : ''}${preview.progress} prog, ${preview.understanding >= 0 ? '+' : ''}${preview.understanding} und`
+      } else {
+        const res = calculateTechniqueEffect(baseRun, card.id, baseRun.selectedTaskId, rng)
+        cardAssertions++
 
-      if (typeof res.energyCost !== 'number') {
-        cardPassed = false
-        cardNotes.push(`Invalid energyCost: ${res.energyCost}`)
-      }
-      cardAssertions++
+        if (res.progressGain < 0) {
+          cardPassed = false
+          cardNotes.push(`Negative progressGain: ${res.progressGain}`)
+        }
 
-      // Card-specific deterministic formula verifications
-      switch (card.id) {
-        case 'TEK_01':
-          if (res.extraUnderstanding !== card.understanding + Math.max(1, Math.round(40 * 0.15))) {
-            cardPassed = false
-            cardNotes.push('TEK_01 formula mismatch')
-          }
-          break
-        case 'TEK_03':
-          if (res.nextJoy !== baseRun.stats.joy + 3 || res.nextStress !== baseRun.stats.stress - 2 || !res.newConditions.some((c) => c.key === 'buff_temptation_bundling')) {
-            cardPassed = false
-            cardNotes.push('TEK_03 joy loss immunity buff failed')
-          }
-          break
-        case 'TEK_04': {
-          const lowUndRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 25 } })
-          const resLow = calculateTechniqueEffect(lowUndRun, 'TEK_04', lowUndRun.selectedTaskId, createRng(1))
-          if (resLow.extraUnderstanding !== card.understanding + 20) {
-            cardPassed = false
-            cardNotes.push('TEK_04 <30 understanding bonus failed')
-          }
-          break
+        if (typeof res.energyCost !== 'number') {
+          cardPassed = false
+          cardNotes.push(`Invalid energyCost: ${res.energyCost}`)
         }
-        case 'TEK_07': {
-          const nightRun = createMockRun({ phase: 'Malam' })
-          const resNight = calculateTechniqueEffect(nightRun, 'TEK_07', nightRun.selectedTaskId, createRng(1))
-          if (resNight.progressGain <= res.progressGain) {
-            cardPassed = false
-            cardNotes.push('TEK_07 night doubling failed')
+        cardAssertions++
+
+        // Card-specific deterministic formula verifications
+        switch (card.id) {
+          case 'TEK_01':
+            if (res.extraUnderstanding !== card.understanding + Math.max(1, Math.round(40 * 0.15))) {
+              cardPassed = false
+              cardNotes.push('TEK_01 formula mismatch')
+            }
+            break
+          case 'TEK_03':
+            if (res.nextJoy !== baseRun.stats.joy + 3 || res.nextStress !== baseRun.stats.stress - 2 || !res.newConditions.some((c) => c.key === 'buff_temptation_bundling')) {
+              cardPassed = false
+              cardNotes.push('TEK_03 joy loss immunity buff failed')
+            }
+            break
+          case 'TEK_04': {
+            const lowUndRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 25 } })
+            const resLow = calculateTechniqueEffect(lowUndRun, 'TEK_04', lowUndRun.selectedTaskId, createRng(1))
+            if (resLow.extraUnderstanding !== card.understanding + 20) {
+              cardPassed = false
+              cardNotes.push('TEK_04 <30 understanding bonus failed')
+            }
+            break
           }
-          break
+          case 'TEK_07': {
+            const nightRun = createMockRun({ phase: 'Malam' })
+            const resNight = calculateTechniqueEffect(nightRun, 'TEK_07', nightRun.selectedTaskId, createRng(1))
+            if (resNight.progressGain <= res.progressGain) {
+              cardPassed = false
+              cardNotes.push('TEK_07 night doubling failed')
+            }
+            break
+          }
+          case 'TEK_10': {
+            const lowRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 20 } })
+            const resLow = calculateTechniqueEffect(lowRun, 'TEK_10', lowRun.selectedTaskId, createRng(1))
+            if (resLow.extraUnderstanding !== card.understanding + Math.min(25, Math.round(20 * 0.5))) {
+              cardPassed = false
+              cardNotes.push('TEK_10 pareto bonus failed')
+            }
+            break
+          }
+          case 'TEK_26':
+            if (res.nextJoy < baseRun.stats.joy + 2) {
+              cardPassed = false
+              cardNotes.push('TEK_26 joy bonus failed')
+            }
+            break
+          case 'TEK_27': {
+            const lowEnergyRun = createMockRun({ stats: { energy: 6, joy: 6, stress: 3 } })
+            const resLow = calculateTechniqueEffect(lowEnergyRun, 'TEK_27', lowEnergyRun.selectedTaskId, createRng(1))
+            if (res.progressGain !== resLow.progressGain + 10) {
+              cardPassed = false
+              cardNotes.push('TEK_27 >=8 energy sprint bonus failed')
+            }
+            break
+          }
+          case 'TEK_34': {
+            const deadlineTask = createMockTask({ remainingBabak: 3 })
+            const dlRun = createMockRun({ activeTasks: [deadlineTask], selectedTaskId: deadlineTask.id })
+            const resDL = calculateTechniqueEffect(dlRun, 'TEK_34', deadlineTask.id, createRng(1))
+            if (resDL.progressGain !== res.progressGain + 12) {
+              cardPassed = false
+              cardNotes.push('TEK_34 deadline sprint bonus failed')
+            }
+            break
+          }
         }
-        case 'TEK_10': {
-          const lowRun = createMockRun({ courseUnderstanding: { 'Komunikasi Massa': 20 } })
-          const resLow = calculateTechniqueEffect(lowRun, 'TEK_10', lowRun.selectedTaskId, createRng(1))
-          if (resLow.extraUnderstanding !== card.understanding + Math.min(25, Math.round(20 * 0.5))) {
-            cardPassed = false
-            cardNotes.push('TEK_10 pareto bonus failed')
-          }
-          break
-        }
-        case 'TEK_26':
-          if (res.nextJoy < baseRun.stats.joy + 2) {
-            cardPassed = false
-            cardNotes.push('TEK_26 joy bonus failed')
-          }
-          break
-        case 'TEK_27': {
-          const lowEnergyRun = createMockRun({ stats: { energy: 6, joy: 6, stress: 3 } })
-          const resLow = calculateTechniqueEffect(lowEnergyRun, 'TEK_27', lowEnergyRun.selectedTaskId, createRng(1))
-          if (res.progressGain !== resLow.progressGain + 10) {
-            cardPassed = false
-            cardNotes.push('TEK_27 >=8 energy sprint bonus failed')
-          }
-          break
-        }
-        case 'TEK_34': {
-          const deadlineTask = createMockTask({ remainingBabak: 3 })
-          const dlRun = createMockRun({ activeTasks: [deadlineTask], selectedTaskId: deadlineTask.id })
-          const resDL = calculateTechniqueEffect(dlRun, 'TEK_34', deadlineTask.id, createRng(1))
-          if (resDL.progressGain !== res.progressGain + 12) {
-            cardPassed = false
-            cardNotes.push('TEK_34 deadline sprint bonus failed')
-          }
-          break
-        }
+        cardAssertions++
+        deltaSummary = `Delta: +${res.progressGain} prog, ${res.extraUnderstanding} und`
       }
-      cardAssertions++
 
       // Turn logic & pile verification
       const turnRes = applyTechniqueToRun(
@@ -197,10 +216,20 @@ export function runCardSimulations(): CardSimulationReport {
         cardNotes.push('Failed to produce nextRun')
       }
 
-      if (card.id === 'TEK_24') {
-        if (!turnRes.nextRun.exhaustPile.includes('TEK_24')) {
+      if (card.id === 'TEK_24' || card.id === 'TEK_58') {
+        if (!turnRes.nextRun.exhaustPile.includes(card.id)) {
           cardPassed = false
-          cardNotes.push('TEK_24 was not moved to exhaustPile')
+          cardNotes.push(`${card.id} was not moved to exhaustPile`)
+        }
+      } else if (card.id === 'TEK_39') {
+        if (!(turnRes.nextRun.longTermMemoryPile ?? []).includes('TEK_39')) {
+          cardPassed = false
+          cardNotes.push('TEK_39 was not moved to longTermMemoryPile')
+        }
+      } else if (card.id === 'TEK_54') {
+        if (!(turnRes.nextRun.deferredReturnCards ?? []).some((d) => d.techniqueId === 'TEK_54')) {
+          cardPassed = false
+          cardNotes.push('TEK_54 was not queued in deferredReturnCards')
         }
       } else {
         if (!turnRes.nextRun.discardPile.includes(card.id)) {
@@ -210,7 +239,7 @@ export function runCardSimulations(): CardSimulationReport {
       }
       cardAssertions++
 
-      cardNotes.push(`Resolved cleanly. Delta: +${res.progressGain} prog, ${res.extraUnderstanding} und`)
+      cardNotes.push(`Resolved cleanly. ${deltaSummary}`)
     } catch (err: any) {
       cardPassed = false
       cardNotes.push(`Error executing: ${err.message}`)
@@ -470,8 +499,8 @@ export function runCardSimulations(): CardSimulationReport {
 }
 
 if (process.argv[1]?.includes('simulate_cards.ts')) {
-  console.log('--- Running 35 Technique Cards Verification Suite ---')
   const report = runCardSimulations()
+  console.log(`--- Running ${report.totalCardsTested} Technique Cards Verification Suite ---`)
   console.log(`Cards Tested: ${report.totalCardsTested}`)
   console.log(`Passed: ${report.passedCardsCount} / ${report.totalCardsTested}`)
   console.log(`Buff Tests Passed: ${report.buffTestsPassed}`)
@@ -481,6 +510,6 @@ if (process.argv[1]?.includes('simulate_cards.ts')) {
     console.error('Failed Cards:', report.results.filter((r) => !r.passed))
     process.exit(1)
   } else {
-    console.log('All 35 Technique Cards passed deterministic verification 100%!')
+    console.log(`All ${report.totalCardsTested} Technique Cards passed deterministic verification 100%!`)
   }
 }

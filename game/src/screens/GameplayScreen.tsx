@@ -67,6 +67,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
   const [interludeMessage, setInterludeMessage] = useState<string | null>(null);
 
+  // Auto-dismiss interlude toast banner after 3.5 seconds
+  useEffect(() => {
+    if (!interludeMessage) return;
+    const timer = setTimeout(() => {
+      setInterludeMessage(null);
+    }, 3500);
+    return () => clearTimeout(timer);
+  }, [interludeMessage]);
+
   const stateRef = useRef({ run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget });
   useEffect(() => {
     stateRef.current = { run, selectedCardId, selectedCardIndex, isRestSelected, isSidebarOpen, isDeckOpen, isLogOpen, isTargetModalOpen, turnInTaskTarget };
@@ -907,7 +916,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         )}
       </AnimatePresence>
 
-      {/* Interlude Toast Banner across sequential lectures / phase advances */}
+      {/* Interlude Toast Banner across sequential lectures / phase advances / campus events */}
       <AnimatePresence>
         {interludeMessage && (
           <motion.div
@@ -915,9 +924,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-[115] px-6 py-2.5 bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-black text-[var(--color-coffee-roast)] tracking-wide pointer-events-none"
+            onClick={() => setInterludeMessage(null)}
+            className="fixed top-24 left-1/2 -translate-x-1/2 z-[115] px-6 py-2.5 bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)] rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-black text-[var(--color-coffee-roast)] tracking-wide cursor-pointer pointer-events-auto select-none hover:brightness-95 active:scale-95 transition-all"
+            role="status"
+            aria-live="polite"
+            title="Klik untuk menutup"
           >
-            <GraduationCap size={18} className="text-[var(--color-coffee-umber)]" />
+            <GraduationCap size={18} className="text-[var(--color-coffee-umber)] shrink-0" />
             <span>{interludeMessage}</span>
           </motion.div>
         )}

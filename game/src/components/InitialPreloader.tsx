@@ -140,7 +140,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
           </div>
 
           {/* Subtitle / Tip */}
-          <div className="flex items-center justify-between text-[11px] text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
+          <div className="flex items-center justify-between text-xs text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
             <span>
               {isZh ? '牌组构建 · 大学生肉鸽 RPG' : isJa ? 'デッキ構築 · 大学生ローグライク RPG' : isEs ? 'Deckbuilding · RPG Roguelike Estudiantil' : isEn ? 'College Deckbuilding Roguelike RPG' : 'Deckbuilding · Roguelike RPG Mahasiswa'}
             </span>

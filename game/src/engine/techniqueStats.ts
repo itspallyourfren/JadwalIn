@@ -119,6 +119,94 @@ export const calcEffectiveCardEnergy = (
   return energyCost
 }
 
+const applySharedUnderstandingModifiers = (
+  baseUnderstanding: number,
+  run: Pick<ActiveRunState, 'characterId' | 'phase'>,
+  hasBuff: (key: string) => boolean
+): number => {
+  let understanding = baseUnderstanding
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') understanding = Math.round(understanding * 1.75)
+  if (hasBuff('in_a_mood')) understanding = Math.round(understanding * 1.15)
+  if (run.characterId === 'CHR-02' && run.phase === 'Siang') understanding = Math.round(understanding * 0.9)
+  if (hasBuff('buff_feynman')) understanding = Math.round(understanding * 1.25)
+  if (hasBuff('buff_novel_reading')) understanding = Math.round(understanding * 1.1)
+  if (hasBuff('debuff_doomscrolling') && understanding > 0) understanding = Math.round(understanding * 0.8)
+  if (hasBuff('buff_premortem')) understanding = Math.round(understanding * 1.75)
+  if (hasBuff('nsdr_alertness')) understanding = Math.round(understanding * 1.20)
+  if (hasBuff('tahu_celah')) understanding = Math.round(understanding * 1.25)
+  if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.10)
+  return understanding
+}
+
+const applySharedProgressModifiers = (
+  baseProgress: number,
+  card: TechniqueData,
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'stats'>,
+  targetTask: ActiveRunState['activeTasks'][number] | undefined,
+  curUnderstanding: number,
+  hasBuff: (key: string) => boolean,
+  extraUnmultipliedBonus: number = 0
+): number => {
+  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
+  let bonusMult = 0
+
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
+  if (hasBuff('in_a_mood')) bonusMult += 0.15
+  if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
+  if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
+  if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
+  if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
+  if (hasBuff('buff_time_blocking')) bonusMult += 0.25
+  if (hasBuff('buff_premortem')) bonusMult += 0.75
+  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+  if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
+  if (hasBuff('sleep_inertia')) bonusMult -= 0.30
+  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5
+  if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
+
+  const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
+  let effProgress = card.id === 'TEK_24' ? 39 : Math.round(baseProgress * mult)
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
+    effProgress = Math.round(effProgress * 0.95)
+  }
+  effProgress += extraUnmultipliedBonus
+
+  const tekNum = parseInt(card.id.replace('TEK_', ''), 10)
+  const isV2 = !Number.isNaN(tekNum) && tekNum >= 39
+  const allowFlatProgressBonuses = card.id !== 'TEK_24' && (!isV2 || baseProgress > 0)
+
+  if (allowFlatProgressBonuses) {
+    if (hasBuff('theZone')) effProgress += 4
+    if (hasBuff('meja_bersih')) effProgress += 3
+    if (hasBuff('buff_eisenhower') && effProgress > 0) effProgress += 8
+    if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) effProgress += 10
+  }
+
+  return effProgress
+}
+
+const applySharedJoyStressModifiers = (
+  baseJoy: number,
+  baseStress: number,
+  card: TechniqueData,
+  run: Pick<ActiveRunState, 'characterId' | 'stats'>,
+  hasBuff: (key: string) => boolean
+): { joy: number; stress: number } => {
+  let joy = baseJoy
+  if (hasBuff('buff_temptation_bundling') && joy < 0) {
+    joy = 0
+  }
+
+  let stress = baseStress
+  if (run.characterId === 'CHR-03' && card.progress > 10) stress += 1
+  if (hasBuff('buff_woop') && stress > 1) stress = 1
+  if (hasBuff('buff_flow_state') && stress > 0) stress = 0
+  if (hasBuff('buff_premortem')) stress = 9 - (run.stats?.stress ?? 0)
+  if (hasBuff('meja_bersih') && stress > 0) stress = Math.max(0, stress - 1)
+
+  return { joy, stress }
+}
+
 export const calcEffectiveCardStats = (
   card: TechniqueData,
   run?: ActiveRunState | null,
@@ -160,296 +248,251 @@ export const calcEffectiveCardStats = (
 
   const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key) ?? false
 
-  // 3. Multiplier calculation for Progress
-  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
-  let bonusMult = 0
+  const tekNum = parseInt(card.id.replace('TEK_', ''), 10)
+  const isV2 = !Number.isNaN(tekNum) && tekNum >= 39
 
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
-  if (hasBuff('in_a_mood')) bonusMult += 0.15
-  if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
-  if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
-  if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
-  if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
-  if (hasBuff('buff_time_blocking')) bonusMult += 0.25
-  if (hasBuff('buff_premortem')) bonusMult += 0.75
-  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
-  if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
-  if (hasBuff('sleep_inertia')) bonusMult -= 0.30
-  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5
-  if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
-
-  const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
-  let effProgress = card.id === 'TEK_24' ? 39 : Math.round(card.progress * mult)
-  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
-    effProgress = Math.round(effProgress * 0.95)
-  }
-
-  // The Zone: Universal +4 flat progres pengerjaan
-  if (hasBuff('theZone') && card.id !== 'TEK_24') {
-    effProgress += 4
-  }
-
-  // Meja Bersih (+3 Progress)
-  if (hasBuff('meja_bersih') && card.id !== 'TEK_24') {
-    effProgress += 3
-  }
-
-  // 4. Base Understanding calculation
-  let effUnderstanding = card.understanding
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') effUnderstanding = Math.round(effUnderstanding * 1.75)
-  if (hasBuff('in_a_mood')) effUnderstanding = Math.round(effUnderstanding * 1.15)
-  if (run.characterId === 'CHR-02' && run.phase === 'Siang') effUnderstanding = Math.round(effUnderstanding * 0.9)
-  if (hasBuff('buff_feynman')) effUnderstanding = Math.round(effUnderstanding * 1.25)
-  if (hasBuff('buff_novel_reading')) effUnderstanding = Math.round(effUnderstanding * 1.1)
-  if (hasBuff('debuff_doomscrolling') && effUnderstanding > 0) effUnderstanding = Math.round(effUnderstanding * 0.8)
-  if (hasBuff('buff_premortem')) effUnderstanding = Math.round(effUnderstanding * 1.75)
-  if (hasBuff('nsdr_alertness')) effUnderstanding = Math.round(effUnderstanding * 1.20)
-  if (hasBuff('tahu_celah')) effUnderstanding = Math.round(effUnderstanding * 1.25)
-  if (hasBuff('jam_terbang')) effUnderstanding = Math.round(effUnderstanding * 1.10)
-
-  // 5. Base Joy and Stress
+  let effProgress = 0
+  let effUnderstanding = 0
   let effJoy = card.joy
-  if (hasBuff('buff_temptation_bundling') && effJoy < 0) {
-    effJoy = 0
-  }
-
   let effStress = card.stress
-  if (run.characterId === 'CHR-03' && card.progress > 10) effStress += 1
-  if (hasBuff('buff_woop') && effStress > 1) effStress = 1
-  if (hasBuff('buff_flow_state') && effStress > 0) effStress = 0
-  if (hasBuff('buff_premortem')) effStress = 9 - (run.stats?.stress ?? 0)
-  if (hasBuff('meja_bersih')) effStress = Math.max(0, effStress - 1)
 
-  // Eisenhower flat progress bonus
-  if (hasBuff('buff_eisenhower') && effProgress > 0 && card.id !== 'TEK_24') {
-    effProgress += 8
-  }
+  if (isV2) {
+    let baseProg = card.progress
+    let extraProgBonus = 0
+    let baseUnd = card.understanding
+    let baseJoy = card.joy
+    let baseStress = card.stress
 
-  // Ivy Lee morning flat progress bonus
-  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
-    effProgress += 10
-  }
+    switch (card.id) {
+      case 'TEK_42': { // Nature Break
+        if (checkIsPreviousActionStudy(run)) {
+          baseJoy = 4
+          baseStress = -5
+        } else {
+          baseJoy = 3
+          baseStress = -3
+        }
+        break
+      }
+      case 'TEK_43': { // Peer Teaching
+        const isSameCourse = run.lastStudiedCourse && course && run.lastStudiedCourse === course
+        if (isSameCourse) {
+          baseUnd = 18
+          baseStress = 2
+        } else {
+          baseUnd = 6
+          baseStress = 4
+        }
+        break
+      }
+      case 'TEK_46': { // Error Log
+        const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+        const missingTenPercents = Math.max(0, Math.floor((100 - poolPercent) / 10))
+        const lowPoolBonus = Math.min(8, missingTenPercents)
+        baseUnd = 4 + lowPoolBonus
+        break
+      }
+      case 'TEK_51': { // Cornell Notes
+        const isSoreOrMalam = run.phase === 'Sore' || run.phase === 'Malam'
+        const studiedToday = run.lastStudiedCourse && course && run.lastStudiedCourse === course
+        baseUnd = isSoreOrMalam && studiedToday ? 11 : 7
+        break
+      }
+      case 'TEK_52': { // Freewriting Sprint
+        if (curProgress === 0) {
+          extraProgBonus = Math.round(card.progress * 0.5)
+        }
+        baseUnd = 0
+        break
+      }
+      case 'TEK_54': { // Spaced Echo
+        const currentStages = run.echoStages || {}
+        const stage = currentStages['TEK_54'] ?? 1
+        baseUnd = 9 + (stage - 1) * 3
+        break
+      }
+      case 'TEK_55': { // Desirable Difficulty
+        const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+        if (poolPercent >= 20 && poolPercent <= 70) {
+          baseUnd = 18
+        } else if (poolPercent > 70) {
+          baseUnd = 4
+        } else {
+          baseUnd = 10
+        }
+        break
+      }
+      case 'TEK_58': { // Deliberate Practice
+        const hasRecentOfficeHours =
+          run.recentOfficeHoursCycle !== undefined &&
+          run.recentOfficeHoursCycle !== null &&
+          Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
+        if (hasRecentOfficeHours) {
+          baseUnd = 33
+          baseProg = Math.round(card.progress * 1.5)
+        } else {
+          baseUnd = 22
+        }
+        break
+      }
+    }
 
-  // 6. Card-specific deterministic modifications
-  switch (card.id) {
-    case 'TEK_01': // Pomodoro
-      effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
-      break
-    case 'TEK_04': // Zeigarnik Effect
-      if (curUnderstanding < 30) effUnderstanding += 20
-      break
-    case 'TEK_05': { // Seinfeld Strategy
-      const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
-      const match = streakCond?.name.match(/x(\d+)/)
-      const streak = match ? parseInt(match[1], 10) + 1 : 1
-      if (streak >= 2) {
-        effProgress += streak * 2
+    effProgress = baseProg > 0
+      ? applySharedProgressModifiers(baseProg, card, run, targetTask, curUnderstanding, hasBuff, extraProgBonus)
+      : 0
+    effUnderstanding = applySharedUnderstandingModifiers(baseUnd, run, hasBuff)
+    const js = applySharedJoyStressModifiers(baseJoy, baseStress, card, run, hasBuff)
+    effJoy = js.joy
+    effStress = js.stress
+  } else {
+    // 3-5. Shared V1 Progress, Understanding, Joy, Stress modifiers
+    effProgress = applySharedProgressModifiers(card.progress, card, run, targetTask, curUnderstanding, hasBuff)
+    effUnderstanding = applySharedUnderstandingModifiers(card.understanding, run, hasBuff)
+    const js = applySharedJoyStressModifiers(card.joy, card.stress, card, run, hasBuff)
+    effJoy = js.joy
+    effStress = js.stress
+
+    // 6. V1 card-specific deterministic modifications
+    switch (card.id) {
+      case 'TEK_01': // Pomodoro
+        effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
+        break
+      case 'TEK_04': // Zeigarnik Effect
+        if (curUnderstanding < 30) effUnderstanding += 20
+        break
+      case 'TEK_05': { // Seinfeld Strategy
+        const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
+        const match = streakCond?.name.match(/x(\d+)/)
+        const streak = match ? parseInt(match[1], 10) + 1 : 1
+        if (streak >= 2) {
+          effProgress += streak * 2
+        }
+        break
       }
-      break
-    }
-    case 'TEK_06': { // 85% Rule
-      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
-      if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
-        effProgress = Math.max(effProgress, targetProgress - curProgress)
+      case 'TEK_06': { // 85% Rule
+        const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+        if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
+          effProgress = Math.max(effProgress, targetProgress - curProgress)
+        }
+        break
       }
-      break
-    }
-    case 'TEK_09': { // Eat That Frog
-      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
-      if (ratio < 0.25) {
-        effProgress += 12
-        effStress -= 2
-      } else if (ratio < 0.60) {
-        effProgress += 6
-      } else {
-        effProgress += 2
+      case 'TEK_09': { // Eat That Frog
+        const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
+        if (ratio < 0.25) {
+          effProgress += 12
+          effStress -= 2
+        } else if (ratio < 0.60) {
+          effProgress += 6
+        } else {
+          effProgress += 2
+        }
+        break
       }
-      break
-    }
-    case 'TEK_10': // Pareto 80/20
-      if (curUnderstanding < 80) effUnderstanding += Math.min(25, Math.round(curUnderstanding * 0.5))
-      break
-    case 'TEK_13': { // WOOP
-      const stressToConvert = Math.min(3, run.stats?.stress ?? 0)
-      effStress -= stressToConvert
-      effJoy += stressToConvert
-      break
-    }
-    case 'TEK_14': // Premortem
-      effStress = 9 - (run.stats?.stress ?? 0)
-      break
-    case 'TEK_16': // Active Recall
-      effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.17))
-      break
-    case 'TEK_20': { // Leitner System
-      const leitnerCond = run.activeConditions?.find((c) => c.key === 'leitner_box_count')
-      const match = leitnerCond?.name.match(/Kotak (\d+)/)
-      const currentBox = match ? parseInt(match[1], 10) : 0
-      const nextBox = Math.min(3, currentBox + 1)
-      if (nextBox === 1) {
-        effUnderstanding = 10
-      } else if (nextBox === 2) {
-        effUnderstanding = 15
-        effJoy += 1
-      } else {
-        effUnderstanding = 20
+      case 'TEK_10': // Pareto 80/20
+        if (curUnderstanding < 80) effUnderstanding += Math.min(25, Math.round(curUnderstanding * 0.5))
+        break
+      case 'TEK_13': { // WOOP
+        const stressToConvert = Math.min(3, run.stats?.stress ?? 0)
+        effStress -= stressToConvert
+        effJoy += stressToConvert
+        break
+      }
+      case 'TEK_14': // Premortem
+        effStress = 9 - (run.stats?.stress ?? 0)
+        break
+      case 'TEK_16': // Active Recall
+        effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.17))
+        break
+      case 'TEK_20': { // Leitner System
+        const leitnerCond = run.activeConditions?.find((c) => c.key === 'leitner_box_count')
+        const match = leitnerCond?.name.match(/Kotak (\d+)/)
+        const currentBox = match ? parseInt(match[1], 10) : 0
+        const nextBox = Math.min(3, currentBox + 1)
+        if (nextBox === 1) {
+          effUnderstanding = 10
+        } else if (nextBox === 2) {
+          effUnderstanding = 15
+          effJoy += 1
+        } else {
+          effUnderstanding = 20
+          effJoy += 2
+          effStress -= 1
+        }
+        break
+      }
+      case 'TEK_26': // Structured Procrastination
         effJoy += 2
         effStress -= 1
-      }
-      break
-    }
-    case 'TEK_26': // Structured Procrastination
-      effJoy += 2
-      effStress -= 1
-      break
-    case 'TEK_27': // Action Method Sprint
-      if ((run.stats?.energy ?? 0) >= 8) effProgress += 10
-      effUnderstanding = 0
-      break
-    case 'TEK_29': // Flow State Sprint
-      if ((run.stats?.stress ?? 0) < 4) {
-        effProgress += 10
-      }
-      break
-    case 'TEK_30': { // Kanban Focus
-      const activeCount = run.activeTasks?.filter((t) => t.status === 'ACTIVE').length ?? 1
-      effProgress += activeCount * 6
-      break
-    }
-    case 'TEK_31': { // 5-Second Rule
-      if (targetProgress > 0 && curProgress / targetProgress < 0.25) {
-        effProgress *= 2
-      }
-      break
-    }
-    case 'TEK_32': { // Rubber Duck Debugging
-      if (checkIsPreviousActionStudy(run)) {
-        effUnderstanding *= 2
-        effStress -= 3
-        effJoy += 2
-      }
-      break
-    }
-    case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
-      if (run.phase === 'Pagi') {
-        effJoy = 5
-        effUnderstanding = 15
-        effProgress = 0
-        effStress = 0
-      } else if (run.phase === 'Siang') {
-        effJoy = 0
-        effStress = 0
-        effProgress = 15
-        effUnderstanding = 20
-      } else if (run.phase === 'Sore') {
-        effJoy = 0
-        effStress = -4
-        effProgress = 0
+        break
+      case 'TEK_27': // Action Method Sprint
+        if ((run.stats?.energy ?? 0) >= 8) effProgress += 10
         effUnderstanding = 0
-      } else if (run.phase === 'Malam') {
-        effJoy = -5
-        effStress = -10
-        effProgress = 0
-        effUnderstanding = 0
+        break
+      case 'TEK_29': // Flow State Sprint
+        if ((run.stats?.stress ?? 0) < 4) {
+          effProgress += 10
+        }
+        break
+      case 'TEK_30': { // Kanban Focus
+        const activeCount = run.activeTasks?.filter((t) => t.status === 'ACTIVE').length ?? 1
+        effProgress += activeCount * 6
+        break
       }
-      break
-    }
-    case 'TEK_34': { // Hukum Parkinson
-      const effRemaining = targetTask ? getTaskEffectiveRemainingBabak(targetTask, run.cycle, run.phase) : Infinity
-      if (targetTask && effRemaining <= 8) {
-        effProgress += 12
-        effStress += 4
+      case 'TEK_31': { // 5-Second Rule
+        if (targetProgress > 0 && curProgress / targetProgress < 0.25) {
+          effProgress *= 2
+        }
+        break
       }
-      break
-    }
-    case 'TEK_35': { // Habit Stacking
-      const habitCond = run.activeConditions?.find((c) => c.key === 'habit_stacking_count')
-      const count = habitCond ? parseInt(habitCond.name.match(/\d+/)?.[0] ?? '0', 10) : 0
-      const nextCount = count + 1
-      if (nextCount >= 2) {
-        effProgress += (nextCount - 1) * 6
+      case 'TEK_32': { // Rubber Duck Debugging
+        if (checkIsPreviousActionStudy(run)) {
+          effUnderstanding *= 2
+          effStress -= 3
+          effJoy += 2
+        }
+        break
       }
-      break
-    }
-    // Card V2 Cases (TEK_39 .. TEK_58)
-    case 'TEK_42': { // Nature Break
-      if (checkIsPreviousActionStudy(run)) {
-        effJoy = 4
-        effStress = -5
-      } else {
-        effJoy = 3
-        effStress = -3
+      case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
+        if (run.phase === 'Pagi') {
+          effJoy = 5
+          effUnderstanding = 15
+          effProgress = 0
+          effStress = 0
+        } else if (run.phase === 'Siang') {
+          effJoy = 0
+          effStress = 0
+          effProgress = 15
+          effUnderstanding = 20
+        } else if (run.phase === 'Sore') {
+          effJoy = 0
+          effStress = -4
+          effProgress = 0
+          effUnderstanding = 0
+        } else if (run.phase === 'Malam') {
+          effJoy = -5
+          effStress = -10
+          effProgress = 0
+          effUnderstanding = 0
+        }
+        break
       }
-      break
-    }
-    case 'TEK_43': { // Peer Teaching
-      const isSameCourse = run.lastStudiedCourse && course && run.lastStudiedCourse === course
-      if (isSameCourse) {
-        effUnderstanding = 18
-        effStress = 2
-      } else {
-        effUnderstanding = 6
-        effStress = 4
+      case 'TEK_34': { // Hukum Parkinson
+        const effRemaining = targetTask ? getTaskEffectiveRemainingBabak(targetTask, run.cycle, run.phase) : Infinity
+        if (targetTask && effRemaining <= 8) {
+          effProgress += 12
+          effStress += 4
+        }
+        break
       }
-      break
-    }
-    case 'TEK_46': { // Error Log
-      const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
-      const missingTenPercents = Math.max(0, Math.floor((100 - poolPercent) / 10))
-      const lowPoolBonus = Math.min(8, missingTenPercents)
-      effUnderstanding = 4 + lowPoolBonus
-      effProgress = 3
-      break
-    }
-    case 'TEK_51': { // Cornell Notes
-      const isSoreOrMalam = run.phase === 'Sore' || run.phase === 'Malam'
-      const studiedToday = run.lastStudiedCourse && course && run.lastStudiedCourse === course
-      if (isSoreOrMalam && studiedToday) {
-        effUnderstanding = 11
-      } else {
-        effUnderstanding = 7
+      case 'TEK_35': { // Habit Stacking
+        const habitCond = run.activeConditions?.find((c) => c.key === 'habit_stacking_count')
+        const count = habitCond ? parseInt(habitCond.name.match(/\d+/)?.[0] ?? '0', 10) : 0
+        const nextCount = count + 1
+        if (nextCount >= 2) {
+          effProgress += (nextCount - 1) * 6
+        }
+        break
       }
-      effProgress = 8
-      break
-    }
-    case 'TEK_52': { // Freewriting Sprint
-      if (curProgress === 0) {
-        effProgress += Math.round(card.progress * 0.5)
-      }
-      effUnderstanding = 0
-      break
-    }
-    case 'TEK_54': { // Spaced Echo
-      const currentStages = run.echoStages || {}
-      const stage = currentStages['TEK_54'] ?? 1
-      effUnderstanding = 9 + (stage - 1) * 3
-      effProgress = 3
-      break
-    }
-    case 'TEK_55': { // Desirable Difficulty
-      const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
-      if (poolPercent >= 20 && poolPercent <= 70) {
-        effUnderstanding = 18
-      } else if (poolPercent > 70) {
-        effUnderstanding = 4
-      } else {
-        effUnderstanding = 10
-      }
-      effProgress = 2
-      break
-    }
-    case 'TEK_58': { // Deliberate Practice
-      const hasRecentOfficeHours =
-        run.recentOfficeHoursCycle !== undefined &&
-        run.recentOfficeHoursCycle !== null &&
-        Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
-      if (hasRecentOfficeHours) {
-        effUnderstanding = 33
-        effProgress = Math.round(effProgress * 1.5)
-      } else {
-        effUnderstanding = 22
-      }
-      break
     }
   }
 
@@ -552,64 +595,28 @@ export const applySharedV2Modifiers = (
   }
 
   // Progress
-  const isCustomProgOverride = ['TEK_42', 'TEK_43', 'TEK_46', 'TEK_51', 'TEK_54', 'TEK_55', 'TEK_58'].includes(card.id)
-  let progress = baseDeltas.progress
-  if (!isCustomProgOverride) {
-    const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
-    let bonusMult = 0
-    if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
-    if (hasBuff('in_a_mood')) bonusMult += 0.15
-    if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
-    if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
-    if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
-    if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
-    if (hasBuff('buff_time_blocking')) bonusMult += 0.25
-    if (hasBuff('buff_premortem')) bonusMult += 0.75
-    if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
-    if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
-    if (hasBuff('sleep_inertia')) bonusMult -= 0.30
-    if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
-
-    const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
-    const cardSpecificBonus = card.id === 'TEK_52' ? baseDeltas.progress - card.progress : 0
-    progress = Math.round(card.progress * mult) + cardSpecificBonus
-    if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir') {
-      progress = Math.round(progress * 0.95)
-    }
-  }
-  if (hasBuff('theZone')) progress += 4
-  if (hasBuff('meja_bersih')) progress += 3
-  if (hasBuff('buff_eisenhower') && progress > 0) progress += 8
-  if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) progress += 10
+  let progress = baseDeltas.progress > 0
+    ? applySharedProgressModifiers(
+        card.id === 'TEK_52' ? card.progress : baseDeltas.progress,
+        card,
+        run,
+        targetTask,
+        curUnderstanding,
+        hasBuff,
+        card.id === 'TEK_52' ? baseDeltas.progress - card.progress : 0
+      )
+    : 0
 
   // Understanding
-  const isCustomUndOverride = ['TEK_43', 'TEK_46', 'TEK_51', 'TEK_52', 'TEK_54', 'TEK_55', 'TEK_58'].includes(card.id)
-  let understanding = baseDeltas.understanding
-  if (!isCustomUndOverride) {
-    if (run.characterId === 'CHR-02' && run.phase === 'Malam') understanding = Math.round(understanding * 1.75)
-    if (hasBuff('in_a_mood')) understanding = Math.round(understanding * 1.15)
-    if (run.characterId === 'CHR-02' && run.phase === 'Siang') understanding = Math.round(understanding * 0.9)
-    if (hasBuff('buff_feynman')) understanding = Math.round(understanding * 1.25)
-    if (hasBuff('buff_novel_reading')) understanding = Math.round(understanding * 1.1)
-    if (hasBuff('debuff_doomscrolling') && understanding > 0) understanding = Math.round(understanding * 0.8)
-    if (hasBuff('buff_premortem')) understanding = Math.round(understanding * 1.75)
-    if (hasBuff('nsdr_alertness')) understanding = Math.round(understanding * 1.20)
-    if (hasBuff('tahu_celah')) understanding = Math.round(understanding * 1.25)
-    if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.10)
-  }
+  let understanding = applySharedUnderstandingModifiers(baseDeltas.understanding, run, hasBuff)
   if (run.pendingHandMods?.understandingMult && understanding > 0) {
     understanding = Math.round(understanding * run.pendingHandMods.understandingMult)
   }
 
   // Joy & Stress
-  let joy = baseDeltas.joy
-  if (hasBuff('buff_temptation_bundling') && joy < 0) joy = 0
-  let stress = baseDeltas.stress
-  if (run.characterId === 'CHR-03' && card.progress > 10) stress += 1
-  if (hasBuff('buff_woop') && stress > 1) stress = 1
-  if (hasBuff('buff_flow_state') && stress > 0) stress = 0
-  if (hasBuff('buff_premortem')) stress = 9 - (run.stats?.stress ?? 0)
-  if (hasBuff('meja_bersih')) stress = Math.max(0, stress - 1)
+  const js = applySharedJoyStressModifiers(baseDeltas.joy, baseDeltas.stress, card, run, hasBuff)
+  let joy = js.joy
+  let stress = js.stress
 
   if (run.activeConditions && run.stats) {
     const evtMod = applyEventTechniqueModifiers(run.activeConditions, run.phase, targetTask, run.stats, {

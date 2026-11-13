@@ -318,7 +318,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   <div className="flex-1 min-w-0 space-y-2 border-r-2 border-[#D4C3A3] pr-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                        <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
                           PROFIL MAHASISWA
                         </span>
                         <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
@@ -331,7 +331,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     </div>
 
                     <div className="pt-1 border-t border-[#EADBCE]">
-                      <span className="text-[10px] font-black text-[#8C6D53] uppercase tracking-wider block">
+                      <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
                         CAPAIAN AKHIR SEMESTER
                       </span>
                       <h2 className="text-lg sm:text-xl font-black text-[#5C3D24] tracking-tight leading-snug truncate">
@@ -357,7 +357,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       <span className="text-5xl font-black leading-none tracking-tight">
                         {ending.tierRank}
                       </span>
-                      <span className="text-[9px] font-black tracking-widest uppercase mt-1 opacity-90">
+                      <span className="text-xs font-black tracking-widest uppercase mt-1 opacity-90">
                         PREDIKAT
                       </span>
                     </div>
@@ -365,22 +365,22 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     {/* Nilai IPK & Skor */}
                     <div className="space-y-2 min-w-[170px]">
                       <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-[10px] font-black text-[#6F5643] uppercase tracking-wider">
+                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
                           IPK AKHIR
                         </span>
                         <span className="text-xl font-black text-[#2D6A4F]">
                           {displayRun.finalGpa.toFixed(2)}{' '}
-                          <span className="text-[10px] text-[#8C6D53] font-bold">/ 4.00</span>
+                          <span className="text-xs text-[#8C6D53] font-bold">/ 4.00</span>
                         </span>
                       </div>
 
                       <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
-                        <span className="text-[10px] font-black text-[#6F5643] uppercase tracking-wider">
+                        <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
                           {locale === 'id' ? 'SKOR' : locale === 'zh' ? '总分' : locale === 'ja' ? 'スコア' : locale === 'es-MX' ? 'PUNTAJE' : 'SCORE'}
                         </span>
                         <span className="text-xl font-black text-[#B45309]">
                           {displayRun.finalScore}{' '}
-                          <span className="text-[10px] text-[#8C6D53] font-bold">pts</span>
+                          <span className="text-xs text-[#8C6D53] font-bold">pts</span>
                         </span>
                       </div>
                     </div>

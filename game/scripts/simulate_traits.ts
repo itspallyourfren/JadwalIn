@@ -1,4 +1,4 @@
-// game/scripts/simulate_traits.ts - Comprehensive 6 Character Asymmetric Traits & Passives Verification
+// game/scripts/simulate_traits.ts - Comprehensive 12 Character Asymmetric Traits & Passives Verification
 import type {
   ActiveRunState,
   CharacterId,
@@ -12,6 +12,23 @@ import { generateStarterDeck } from '../src/engine/deck'
 import { createRng } from '../src/engine/rng'
 import { advanceNightTransition } from '../src/store/gameNight'
 import { applySubmitClutch } from '../src/store/gameActionsHelper'
+import {
+  calcEnergyReserveAddition,
+  calcPrestressedMentalResilience,
+  calcRasheedAiCappedProgress,
+  calcRendraEmperorSplash,
+  calcTriageProgressBonus,
+  calcVeniVidiViciBonus,
+  checkCodeBlueTrigger,
+  consumeEnergyHierarchical,
+  getCourseUnderstandingCap,
+  isNindyaScaleLocked,
+  isRasheedEventImmune,
+  rollAdaptGacha,
+  rollDevilEffect,
+  synthesizePiaReagents,
+  validateRasheedSlotAssignment,
+} from '../src/engine/expertMechanics'
 
 export interface CharacterTraitResult {
   characterId: CharacterId
@@ -262,8 +279,16 @@ export function runTraitSimulations(): TraitSimulationReport {
       details.push('Sheva scale Kecil +10% progress bonus verified')
     }
 
+    const findRestById = (phase: 'Pagi' | 'Siang' | 'Sore' | 'Malam', targetId: string, characterId?: CharacterId) => {
+      for (let i = 0; i < 200; i++) {
+        const res = rollRandomRest(phase, () => i / 200, characterId)
+        if (res.rest.id === targetId) return res
+      }
+      throw new Error(`Rest ${targetId} not found in phase ${phase}`)
+    }
+
     // Nongkrong IST_06 gives -1 energy
-    const restShevaNongkrong = rollRandomRest('Malam', () => 0.75, 'CHR-06')
+    const restShevaNongkrong = findRestById('Malam', 'IST_06', 'CHR-06')
     assertions++
     if (restShevaNongkrong.deltaEnergy !== -1) {
       passed = false
@@ -273,7 +298,7 @@ export function runTraitSimulations(): TraitSimulationReport {
     }
 
     // Tidur kebablasan IST_03 gives +3 joy
-    const restShevaKebablasan = rollRandomRest('Pagi', () => 0.35, 'CHR-06')
+    const restShevaKebablasan = findRestById('Pagi', 'IST_03', 'CHR-06')
     assertions++
     if (restShevaKebablasan.deltaJoy !== 3) {
       passed = false
@@ -311,9 +336,17 @@ export function runTraitSimulations(): TraitSimulationReport {
     }
 
     // Nongkrong IST_06 gives +2 Joy
-    const restRadenNongkrong = rollRandomRest('Malam', () => 0.75, 'CHR-01')
+    const findRestRaden = (targetId: string, characterId?: CharacterId) => {
+      for (let i = 0; i < 200; i++) {
+        const res = rollRandomRest('Malam', () => i / 200, characterId)
+        if (res.rest.id === targetId) return res
+      }
+      throw new Error(`Rest ${targetId} not found`)
+    }
+    const restRadenNongkrong = findRestRaden('IST_06', 'CHR-01')
+    const restNeutralNongkrong = findRestRaden('IST_06', 'CHR-03')
     assertions++
-    if (restRadenNongkrong.deltaJoy !== 8) { // 6 base + 2 Raden = 8
+    if (restRadenNongkrong.deltaJoy !== restNeutralNongkrong.deltaJoy + 2) {
       passed = false
       details.push('Raden +2 Joy on Nongkrong rest failed')
     } else {
@@ -371,14 +404,18 @@ export function runTraitSimulations(): TraitSimulationReport {
     const resNeutralCard = calculateTechniqueEffect(runNeutralRegular, 'TEK_06', taskRegular.id, createRng(1))
     assertions++
 
-    const afterCelynClutch = applySubmitClutch(runCelynTA)
-    const afterNeutralClutch = applySubmitClutch(runNeutralTA)
+    const taskTAClutch = createMockTask({ scale: 'Tugas Akhir', progress: 88, targetProgress: 100 })
+    const runCelynTAClutch = createMockRun({ characterId: 'CHR-03', activeTasks: [taskTAClutch], selectedTaskId: taskTAClutch.id })
+    const runNeutralTAClutch = createMockRun({ characterId: 'CHR-01', activeTasks: [taskTAClutch], selectedTaskId: taskTAClutch.id })
+    const afterCelynClutch = applySubmitClutch(runCelynTAClutch)
+    const afterNeutralClutch = applySubmitClutch(runNeutralTAClutch)
     assertions++
 
     if (
-      resCelynCard.targetCompletedInstant !== false ||
-      resNeutralCard.targetCompletedInstant !== true ||
-      afterCelynClutch === runCelynTA && afterNeutralClutch !== runNeutralTA
+      !resCelynCard.targetCompletedInstant &&
+      resNeutralCard.targetCompletedInstant &&
+      afterCelynClutch === runCelynTAClutch &&
+      afterNeutralClutch !== runNeutralTAClutch
     ) {
       details.push('Celyn prohibition of 85% Rule and TA clutch submit verified')
     } else {
@@ -434,6 +471,143 @@ export function runTraitSimulations(): TraitSimulationReport {
     })
   }
 
+  // 7. Bhumi (CHR-07)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const adaptRes = rollAdaptGacha(4, createRng(7))
+    assertions++
+    if (adaptRes.rolls.length !== 4) {
+      passed = false
+      details.push(`Bhumi rollAdaptGacha expected 4 dice, got ${adaptRes.rolls.length}`)
+    } else {
+      details.push('Bhumi Adaptive Mind 1:1 stress-to-dice roll verified')
+    }
+
+    const addRes = calcEnergyReserveAddition(8, 5, 0)
+    const spendRes = consumeEnergyHierarchical(4, addRes.energy, addRes.reserve)
+    assertions++
+    if (addRes.energy !== 10 || addRes.reserve !== 3 || !spendRes.success || spendRes.reserve !== 0 || spendRes.energy !== 9) {
+      passed = false
+      details.push('Bhumi Energy Reserve overflow & hierarchical consumption failed')
+    } else {
+      details.push('Bhumi Energy Reserve overflow (+3) & hierarchical spend verified')
+    }
+
+    results.push({ characterId: 'CHR-07', name: 'Bhumi', passed, assertionsCount: assertions, details })
+  }
+
+  // 8. Mahika (CHR-08)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const urgentBonus = calcTriageProgressBonus(5, 30)
+    const stableBonus = calcTriageProgressBonus(25, 30)
+    assertions++
+    if (!(urgentBonus > stableBonus)) {
+      passed = false
+      details.push('Mahika Clinical Triage urgency scaling failed')
+    } else {
+      details.push('Mahika Clinical Triage urgency scaling verified')
+    }
+
+    const vvv = calcVeniVidiViciBonus(3)
+    const codeBlue = checkCodeBlueTrigger(3)
+    assertions++
+    if (!(vvv.progressMult > 1) || !codeBlue) {
+      passed = false
+      details.push('Mahika Veni Vidi Vici / Code Blue trigger failed')
+    } else {
+      details.push('Mahika Veni Vidi Vici scaling & Code Blue threshold verified')
+    }
+
+    results.push({ characterId: 'CHR-08', name: 'Mahika', passed, assertionsCount: assertions, details })
+  }
+
+  // 9. Rendra (CHR-09)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const cap = getCourseUnderstandingCap('CHR-09')
+    const devil = rollDevilEffect(false, createRng(9))
+    const splash = calcRendraEmperorSplash(100, 2)
+    assertions += 2
+    if (cap !== 200 || devil.isCourtOnly || !(splash > 0)) {
+      passed = false
+      details.push('Rendra 200 cap / Devil / Emperor splash verification failed')
+    } else {
+      details.push('Rendra 200 Understanding cap, non-Court Devil roll & Emperor splash verified')
+    }
+
+    results.push({ characterId: 'CHR-09', name: 'Rendra', passed, assertionsCount: assertions, details })
+  }
+
+  // 10. Rasheed (CHR-10)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const nonAi = validateRasheedSlotAssignment(2, false)
+    const ai = validateRasheedSlotAssignment(2, true)
+    const capped = calcRasheedAiCappedProgress(50, 100, 30, true)
+    const immune = isRasheedEventImmune('EVT_01')
+    assertions += 2
+    if (nonAi.allowed || !ai.allowed || !capped.isCapped || !immune) {
+      passed = false
+      details.push('Rasheed Slot-2 [AI] validation, TA cap, or EVT_01 immunity failed')
+    } else {
+      details.push('Rasheed Slot-2 [AI] gate, 50% TA AI cap & campus event immunity verified')
+    }
+
+    results.push({ characterId: 'CHR-10', name: 'Rasheed', passed, assertionsCount: assertions, details })
+  }
+
+  // 11. Nindya (CHR-11)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const locked = isNindyaScaleLocked(['TSK-1101'])
+    const unlocked = isNindyaScaleLocked(['TSK-1101', 'TSK-1102', 'TSK-1103'])
+    const resilience = calcPrestressedMentalResilience(6)
+    assertions += 2
+    if (!locked || unlocked || !(resilience.progressMultiplier > 1)) {
+      passed = false
+      details.push('Nindya Scale Lock or Prestressed Resilience verification failed')
+    } else {
+      details.push('Nindya Scale Lock (3 small tasks) & Prestressed Resilience verified')
+    }
+
+    results.push({ characterId: 'CHR-11', name: 'Nindya', passed, assertionsCount: assertions, details })
+  }
+
+  // 12. Pia (CHR-12)
+  {
+    const details: string[] = []
+    let passed = true
+    let assertions = 0
+
+    const piranha = synthesizePiaReagents(['H+', 'H+', 'H+'])
+    const leChatelier = synthesizePiaReagents(['Cat', 'H+', 'OH-'])
+    assertions += 2
+    if (piranha.key !== 'piranhaSolution' || leChatelier.key !== 'leChatelierEquilibrium') {
+      passed = false
+      details.push('Pia Chemical Reactions synthesis verification failed')
+    } else {
+      details.push('Pia Reagent Trifecta synthesis (Piranha & Le Chatelier) verified')
+    }
+
+    results.push({ characterId: 'CHR-12', name: 'Pia', passed, assertionsCount: assertions, details })
+  }
+
   const passedCount = results.filter((r) => r.passed).length
   return {
     totalCharactersTested: results.length,
@@ -444,8 +618,8 @@ export function runTraitSimulations(): TraitSimulationReport {
 }
 
 if (process.argv[1]?.includes('simulate_traits.ts')) {
-  console.log('--- Running 6 Character Traits & Passives Verification Suite ---')
   const report = runTraitSimulations()
+  console.log(`--- Running ${report.totalCharactersTested} Character Traits & Passives Verification Suite ---`)
   console.log(`Characters Tested: ${report.passedCharactersCount} / ${report.totalCharactersTested}`)
   for (const c of report.characterResults) {
     console.log(`[${c.characterId}] ${c.name}: ${c.passed ? 'PASSED' : 'FAILED'} (${c.assertionsCount} checks)`)
@@ -457,6 +631,6 @@ if (process.argv[1]?.includes('simulate_traits.ts')) {
     console.error('Failures detected in character trait simulations!')
     process.exit(1)
   } else {
-    console.log('All 6 Character Unique Traits & Passives verified 100% successfully!')
+    console.log(`All ${report.totalCharactersTested} Character Unique Traits & Passives verified 100% successfully!`)
   }
 }

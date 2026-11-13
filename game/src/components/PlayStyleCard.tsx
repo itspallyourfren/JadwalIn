@@ -32,11 +32,11 @@ export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
       <div className="flex items-start justify-between pb-3 border-b border-[#D4C3A3]/60 mb-3.5 gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EADBCE] border border-[#CBB59D] text-[11px] font-black uppercase tracking-wider text-[#5C3D24] flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EADBCE] border border-[#CBB59D] text-xs font-black uppercase tracking-wider text-[#5C3D24] flex items-center gap-1.5">
               <ShieldCheck size={13} className="text-emerald-700" />
               <span>{t('playStyle.reportTitle', undefined, locale)}</span>
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-black uppercase tracking-wider ${profile.badgeColor}`}>
+            <span className={`px-2.5 py-0.5 rounded-full border text-xs font-black uppercase tracking-wider ${profile.badgeColor}`}>
               {tPlayStyleCategory(profile.dominantCategory, locale)}
             </span>
           </div>
@@ -71,7 +71,7 @@ export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
                   {dim.value}
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-[#7A583A] leading-tight mb-2">
+              <p className="text-xs font-medium text-[#7A583A] leading-tight mb-2">
                 {dim.description}
               </p>
             </div>

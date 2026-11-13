@@ -151,7 +151,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             </svg>
           </div>
 
-          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[#B45309]">
+          <span className="text-xs font-black tracking-widest uppercase mb-3 text-[#B45309]">
             {locale === 'id' ? 'ORIENTASI PORTRAIT TERDETEKSI' :
              locale === 'en-slang' ? 'PORTRAIT MODE DETECTED' :
              locale === 'zh' ? '检测到竖屏方向' :
@@ -234,7 +234,7 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             </svg>
           </div>
 
-          <span className="text-[11px] font-black tracking-widest uppercase mb-3 text-[#5C3D24]">
+          <span className="text-xs font-black tracking-widest uppercase mb-3 text-[#5C3D24]">
             {locale === 'id' ? 'PERINGATAN RESOLUSI' :
              locale === 'zh' ? '分辨率警告' :
              locale === 'ja' ? '解像度警告' :

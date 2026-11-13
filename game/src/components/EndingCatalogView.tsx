@@ -97,7 +97,7 @@ export const EndingCatalogView: React.FC = () => {
                       Ending {parseInt(ending.id.replace('END_', ''), 10)}
                     </span>
                     <span
-                      className={`text-[10px] font-black uppercase px-1.5 py-0.2 rounded border ${
+                      className={`text-xs font-black uppercase px-1.5 py-0.2 rounded border ${
                         ending.category === 'Victory'
                           ? 'bg-[#E8F5E9] text-[#2D5A27] border border-[#C8E6C9]'
                           : 'bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]'
@@ -157,7 +157,7 @@ export const EndingCatalogView: React.FC = () => {
               <span className={`text-2xl font-black leading-none ${selectedTier.text}`}>
                 {selectedEnding.tierRank}
               </span>
-              <span className="text-[9px] font-black tracking-widest uppercase text-[#8C6D52] mt-0.5">
+              <span className="text-xs font-black tracking-widest uppercase text-[#8C6D52] mt-0.5">
                 TIER
               </span>
             </div>

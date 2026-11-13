@@ -108,12 +108,12 @@ export const AchievementToast: React.FC = () => {
           {/* Header Pita / Memo Accent */}
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-black tracking-wider uppercase bg-[#3D2614] text-[#FAF6EE]">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-black tracking-wider uppercase bg-[#3D2614] text-[#FAF6EE]">
                 <Sparkles size={11} className="text-[#F0E714]" />
                 {getHeaderTag()}
               </span>
               <span
-                className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${tierStyles.badgeBg} ${tierStyles.badgeText} ${tierStyles.badgeBorder}`}
+                className={`px-2 py-0.5 rounded-md text-xs font-bold border ${tierStyles.badgeBg} ${tierStyles.badgeText} ${tierStyles.badgeBorder}`}
               >
                 {getLocalizedTier(activeToast.tier)}
               </span>
@@ -145,7 +145,7 @@ export const AchievementToast: React.FC = () => {
           </div>
 
           {/* Kategori Indikator Tipis di Bawah */}
-          <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-[11px] text-[#A38262]">
+          <div className="mt-2.5 pt-2 border-t border-[#EADBCE] flex items-center justify-between text-xs text-[#A38262]">
             <span className="truncate">{activeToast.category}</span>
             <span className="font-bold shrink-0">{activeToast.rarity}</span>
           </div>

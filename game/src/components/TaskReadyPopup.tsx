@@ -91,7 +91,7 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
 
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#2D5A27] bg-[#E8F5E9] px-2.5 py-0.5 rounded border border-[#C8E6C9]">
+                    <span className="text-xs font-black uppercase tracking-[0.15em] text-[#2D5A27] bg-[#E8F5E9] px-2.5 py-0.5 rounded border border-[#C8E6C9]">
                       {t('taskReady.tag', undefined, locale)}
                     </span>
                     <span className="text-xs text-[#2D5A27] font-extrabold">

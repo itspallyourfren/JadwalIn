@@ -4,6 +4,7 @@ import type { CharacterId, EndingId, PlayerStats, StoryDialogueLine } from '../d
 import type { LocaleId } from '../data/locales/types'
 import { translateStoryLine } from './storyTranslationHelper'
 import { getActiveLocale } from './i18n'
+import { createRng } from './rng'
 
 export type MentalCondition = 'Kewalahan' | 'Santai' | 'Produktif' | 'Stabil'
 
@@ -26,7 +27,7 @@ export function getStorySceneLines(storyId: string, locale: LocaleId = getActive
 export function determineMentalCondition(
   stats: PlayerStats,
   mentalBurden: number,
-  rng: () => number = Math.random
+  rng: () => number = createRng(42)
 ): MentalCondition {
   if (stats.stress >= 8 || mentalBurden >= 6) {
     return 'Kewalahan'
@@ -52,7 +53,7 @@ export function determineMentalCondition(
 /**
  * Resolves the Prologue story ID for a given character using seeded or deterministic RNG.
  */
-export function resolvePrologueStoryId(charId: CharacterId, rng: () => number = Math.random): string {
+export function resolvePrologueStoryId(charId: CharacterId, rng: () => number = createRng(42)): string {
   const matchingScenes = Array.from(
     new Set(
       allLines
@@ -79,7 +80,7 @@ export function resolveChapterTransitionStoryId(
   fromChapter: number,
   stats: PlayerStats,
   mentalBurden: number,
-  rng: () => number = Math.random
+  rng: () => number = createRng(42)
 ): string {
   const condition = determineMentalCondition(stats, mentalBurden, rng)
   const isMatchingChapter = (ch: string | number) => {
@@ -164,7 +165,7 @@ export function resolveEndingUniversalStoryId(endingId: EndingId | string): stri
 export function resolveEndingEpilogueStoryId(
   charId: CharacterId,
   endingId: EndingId | string,
-  rng: () => number = Math.random
+  rng: () => number = createRng(42)
 ): string {
   const normEnding = endingId.toUpperCase()
   const matchingScenes = Array.from(

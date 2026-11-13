@@ -457,7 +457,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614]">
+                    <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614]">
                       {config.badgeText}
                     </span>
                     <span className="text-xs text-[#7A583A] font-bold">
@@ -475,7 +475,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
                   <h2 className="text-lg sm:text-xl font-black text-[#3D2614] tracking-wide mt-0.5 uppercase">
                     {config.memoTitle}
                   </h2>
-                  <span className="text-[11px] font-bold text-[#7A583A] mt-0.5">
+                  <span className="text-xs font-bold text-[#7A583A] mt-0.5">
                     {config.subHeader}
                   </span>
                 </div>
@@ -501,7 +501,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
                   key={i}
                   className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#D4C3A3] flex flex-col items-center justify-center text-center shadow-xs"
                 >
-                  <span className="text-[10px] font-bold text-[#7A583A] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#7A583A] uppercase tracking-wider">
                     {v.label}
                   </span>
                   <span className={`text-base sm:text-lg font-black ${v.colorClass} mt-0.5`}>
@@ -513,7 +513,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
 
             {/* Operational Rules Memorandum */}
             <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#D4C3A3] space-y-2">
-              <span className="text-[11px] font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5 pb-1 border-b border-[#D4C3A3]/50">
+              <span className="text-xs font-black uppercase tracking-wider text-[#3D2614] flex items-center gap-1.5 pb-1 border-b border-[#D4C3A3]/50">
                 <ShieldAlert size={14} className="text-[#B45309]" />
                 {locale === 'zh' ? '机制规则与系统限制：' : locale === 'ja' ? 'システム制限・メカニクス規定：' : locale === 'es-MX' ? 'Reglas de Mecánicas y Límites del Sistema:' : (locale === 'en' || locale === 'en-slang') ? 'Mechanic Rules & System Limits:' : 'Ketentuan Mekanik & Batasan Sistem:'}
               </span>
@@ -548,7 +548,7 @@ export const CriticalConditionNoticeModal: React.FC<CriticalConditionNoticeModal
               >
                 <Check size={16} className="stroke-[3]" />
                 <span>{config.confirmButtonText}</span>
-                <span className="text-[10px] font-bold text-[#FAF6EE]/70 bg-[#241711] px-1.5 py-0.5 rounded border border-[#FAF6EE]/20 ml-1">
+                <span className="text-xs font-bold text-[#FAF6EE]/70 bg-[#241711] px-1.5 py-0.5 rounded border border-[#FAF6EE]/20 ml-1">
                   [ESC / ENTER]
                 </span>
               </motion.button>

@@ -77,7 +77,7 @@ export const QuickRestModal: React.FC<QuickRestModalProps> = ({
                   className="p-4 rounded-xl border border-[var(--color-coffee-umber)]/25 hover:border-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] hover:bg-[var(--color-paper-light)] flex flex-col justify-between min-h-[160px] transition-colors cursor-pointer relative overflow-hidden flat-sheen"
                 >
                   <div>
-                    <span className="text-[11px] text-[var(--color-coffee-umber)] font-black block mb-0.5 uppercase">
+                    <span className="text-xs text-[var(--color-coffee-umber)] font-black block mb-0.5 uppercase">
                       {t('common.rest', undefined, locale).toUpperCase()} · {tRarity(r.rarity, locale).toUpperCase()}
                     </span>
                     <h4 className="font-black text-base text-[var(--color-coffee-roast)] leading-snug">

@@ -658,7 +658,7 @@
     },
     "CHR-16": {
       "name": "ラデン",
-      "major": "広報・パブリックリレーションズ学士",
+      "major": "広報学学士 (Public Relations)",
       "faculty": "コミュニケーション学部",
       "traitName": "Just a Lovely Guy",
       "positiveTrait": "???",
@@ -668,8 +668,8 @@
     },
     "CHR-17": {
       "name": "ニルマラ",
-      "major": "インドネシア文学士",
-      "faculty": "文学・人文学部",
+      "major": "インドネシア文学学士",
+      "faculty": "文学部",
       "traitName": "Pitch Dark Poet",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -678,8 +678,8 @@
     },
     "CHR-18": {
       "name": "セリン",
-      "major": "視覚伝達デザイン学士 (DKV)",
-      "faculty": "美術・デザイン学部",
+      "major": "視覚伝達デザイン学士",
+      "faculty": "芸術・デザイン学部",
       "traitName": "Gogh?",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -688,7 +688,7 @@
     },
     "CHR-19": {
       "name": "ファビアン",
-      "major": "財務・経営管理学士",
+      "major": "経営管理学士 (Business Management)",
       "faculty": "経済・経営学部",
       "traitName": "Tangled Trades",
       "positiveTrait": "???",
@@ -698,8 +698,8 @@
     },
     "CHR-20": {
       "name": "ディヴァン",
-      "major": "英語教育学士",
-      "faculty": "言語・文学教育学部",
+      "major": "教育学学士",
+      "faculty": "教育学部",
       "traitName": "Mr. Knows It All",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -708,8 +708,8 @@
     },
     "CHR-21": {
       "name": "シェヴァ",
-      "major": "情報工学・情報科学士",
-      "faculty": "数理・自然科学部",
+      "major": "コンピュータサイエンス学士",
+      "faculty": "情報科学部",
       "traitName": "Overengineered Systems",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -718,7 +718,7 @@
     },
     "CHR-22": {
       "name": "ブミ",
-      "major": "心理学士",
+      "major": "臨床心理学学士",
       "faculty": "心理学部",
       "traitName": "Mindfulness",
       "positiveTrait": "???",

@@ -688,7 +688,7 @@
     },
     "CHR-19": {
       "name": "Fabian",
-      "major": "B.B.A. Financial Management",
+      "major": "B.B.A. Business Management",
       "faculty": "Faculty of Economics & Business",
       "traitName": "Tangled Trades",
       "positiveTrait": "???",
@@ -698,8 +698,8 @@
     },
     "CHR-20": {
       "name": "Divan",
-      "major": "B.Ed. English Education",
-      "faculty": "Faculty of Language & Literature Education",
+      "major": "B.Ed. Education",
+      "faculty": "Faculty of Education",
       "traitName": "Mr. Knows It All",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -708,8 +708,8 @@
     },
     "CHR-21": {
       "name": "Sheva",
-      "major": "B.S. Informatics",
-      "faculty": "Faculty of Mathematics & Natural Sciences",
+      "major": "B.S. Computer Science",
+      "faculty": "Faculty of Computer Science",
       "traitName": "Overengineered Systems",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -718,7 +718,7 @@
     },
     "CHR-22": {
       "name": "Bhumi",
-      "major": "B.S. Psychology",
+      "major": "B.S. Clinical Psychology",
       "faculty": "Faculty of Psychology",
       "traitName": "Mindfulness",
       "positiveTrait": "???",

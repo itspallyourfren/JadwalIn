@@ -658,7 +658,7 @@
     },
     "CHR-16": {
       "name": "拉登",
-      "major": "公共关系学学士",
+      "major": "公共关系学士",
       "faculty": "传播学院",
       "traitName": "Just a Lovely Guy",
       "positiveTrait": "???",
@@ -669,7 +669,7 @@
     "CHR-17": {
       "name": "妮玛拉",
       "major": "印度尼西亚文学学士",
-      "faculty": "人文文学院",
+      "faculty": "文学院",
       "traitName": "Pitch Dark Poet",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -677,7 +677,7 @@
       "description": "在台灯下编织韵律的深夜诗人。生物钟完全颠倒，午夜灵感喷涌，清晨却笼罩在浓重睡意之中。"
     },
     "CHR-18": {
-      "name": "席琳",
+      "name": "西琳",
       "major": "视觉传达设计学士",
       "faculty": "艺术与设计学院",
       "traitName": "Gogh?",
@@ -688,8 +688,8 @@
     },
     "CHR-19": {
       "name": "法比安",
-      "major": "财务管理学士",
-      "faculty": "经济与商业学院",
+      "major": "工商管理学士",
+      "faculty": "经济与管理学院",
       "traitName": "Tangled Trades",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -697,9 +697,9 @@
       "description": "将大学生活运作成股票交易市场的精明创业者。善用项目资本与研究助手，严防章节末尾的追加保证金平仓风险。"
     },
     "CHR-20": {
-      "name": "迪万",
-      "major": "英语教育学学士",
-      "faculty": "语言与文学教育学院",
+      "name": "迪凡",
+      "major": "教育学学士",
+      "faculty": "教育学院",
       "traitName": "Mr. Knows It All",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -708,8 +708,8 @@
     },
     "CHR-21": {
       "name": "谢瓦",
-      "major": "信息工程学士",
-      "faculty": "数学与自然科学学院",
+      "major": "计算机科学学士",
+      "faculty": "计算机学院",
       "traitName": "Overengineered Systems",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -718,7 +718,7 @@
     },
     "CHR-22": {
       "name": "布米",
-      "major": "心理学学士",
+      "major": "临床心理学学士",
       "faculty": "心理学院",
       "traitName": "Mindfulness",
       "positiveTrait": "???",
@@ -728,7 +728,7 @@
     },
     "CHR-23": {
       "name": "拉希德",
-      "major": "机器人与人工智能工学学士",
+      "major": "机器人与AI工程学士",
       "faculty": "工程学院",
       "traitName": "Friendly Companion",
       "positiveTrait": "???",
@@ -737,7 +737,7 @@
       "description": "由桌面AI助手相伴的机器人学开发者。悠闲推进学期任务，彻底告别系统逻辑故障。"
     },
     "CHR-24": {
-      "name": "宁迪亚",
+      "name": "宁迪雅",
       "major": "建筑学学士",
       "faculty": "建筑与规划学院",
       "traitName": "Resilient Builder",

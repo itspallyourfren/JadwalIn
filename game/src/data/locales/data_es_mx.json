@@ -658,7 +658,7 @@
     },
     "CHR-16": {
       "name": "Raden",
-      "major": "Lic. en Relaciones Públicas",
+      "major": "Licenciatura en Relaciones Públicas",
       "faculty": "Facultad de Comunicación",
       "traitName": "Just a Lovely Guy",
       "positiveTrait": "???",
@@ -668,7 +668,7 @@
     },
     "CHR-17": {
       "name": "Nirmala",
-      "major": "Lic. en Literatura Indonesia",
+      "major": "Licenciatura en Literatura Indonesia",
       "faculty": "Facultad de Humanidades",
       "traitName": "Pitch Dark Poet",
       "positiveTrait": "???",
@@ -678,7 +678,7 @@
     },
     "CHR-18": {
       "name": "Celyn",
-      "major": "Lic. en Diseño y Comunicación Visual",
+      "major": "Licenciatura en Diseño de Comunicación Visual",
       "faculty": "Facultad de Artes y Diseño",
       "traitName": "Gogh?",
       "positiveTrait": "???",
@@ -688,7 +688,7 @@
     },
     "CHR-19": {
       "name": "Fabian",
-      "major": "Lic. en Administración Financiera",
+      "major": "Licenciatura en Administración de Empresas",
       "faculty": "Facultad de Economía y Negocios",
       "traitName": "Tangled Trades",
       "positiveTrait": "???",
@@ -698,8 +698,8 @@
     },
     "CHR-20": {
       "name": "Divan",
-      "major": "Lic. en Enseñanza del Inglés",
-      "faculty": "Facultad de Educación y Lenguas",
+      "major": "Licenciatura en Educación",
+      "faculty": "Facultad de Educación",
       "traitName": "Mr. Knows It All",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -708,8 +708,8 @@
     },
     "CHR-21": {
       "name": "Sheva",
-      "major": "Lic. en Informática",
-      "faculty": "Facultad de Ciencias Exactas y Naturales",
+      "major": "Licenciatura en Ciencias de la Computación",
+      "faculty": "Facultad de Ciencias de la Computación",
       "traitName": "Overengineered Systems",
       "positiveTrait": "???",
       "negativeTrait": "???",
@@ -718,7 +718,7 @@
     },
     "CHR-22": {
       "name": "Bhumi",
-      "major": "Lic. en Psicología",
+      "major": "Licenciatura en Psicología Clínica",
       "faculty": "Facultad de Psicología",
       "traitName": "Mindfulness",
       "positiveTrait": "???",
@@ -728,7 +728,7 @@
     },
     "CHR-23": {
       "name": "Rasheed",
-      "major": "Ing. en Robótica e Inteligencia Artificial",
+      "major": "Ingeniería en Robótica e Inteligencia Artificial",
       "faculty": "Facultad de Ingeniería",
       "traitName": "Friendly Companion",
       "positiveTrait": "???",
@@ -738,8 +738,8 @@
     },
     "CHR-24": {
       "name": "Nindya",
-      "major": "Lic. en Arquitectura",
-      "faculty": "Facultad de Arquitectura y Planeación",
+      "major": "Licenciatura en Arquitectura",
+      "faculty": "Facultad de Arquitectura y Urbanismo",
       "traitName": "Resilient Builder",
       "positiveTrait": "???",
       "negativeTrait": "???",

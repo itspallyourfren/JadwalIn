@@ -315,7 +315,7 @@ export const evaluateRunEndAchievements = (
   }
 
   // --- PILAR 4: KELULUSAN KARAKTER ---
-  const charAchievementMap: Record<CharacterId, AchievementId> = {
+  const charAchievementMap: Partial<Record<CharacterId, AchievementId>> = {
     'CHR-01': 'ACH_061',
     'CHR-02': 'ACH_062',
     'CHR-03': 'ACH_063',
@@ -424,7 +424,7 @@ export const reconcileRetroactiveAchievements = (
 
   // Karakter yang pernah diselesaikan
   const completedCharIds = new Set(completed.map((r) => r.characterId))
-  const charAchievementMap: Record<CharacterId, AchievementId> = {
+  const charAchievementMap: Partial<Record<CharacterId, AchievementId>> = {
     'CHR-01': 'ACH_061',
     'CHR-02': 'ACH_062',
     'CHR-03': 'ACH_063',

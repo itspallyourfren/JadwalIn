@@ -40,11 +40,17 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   }, []);
 
   const regularRoster = (karakterJson as CharacterData[]).slice(0, 6);
+  // Pisahkan: Expert Asli (CHR-07..12) + Expert Varian (CHR-16..21)
+  const expertRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12', 'CHR-16', 'CHR-17', 'CHR-18', 'CHR-19', 'CHR-20', 'CHR-21'].includes(c.id));
+  // Santai / Reguler Varian (CHR-22..24) digabung ke Roster Reguler
+  const easyRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-22', 'CHR-23', 'CHR-24'].includes(c.id));
+  const fullRegularRoster = [...regularRoster, ...easyRoster];
+
   const characters =
     rosterTab === 'regular'
-      ? regularRoster
+      ? fullRegularRoster
       : rosterTab === 'expert'
-      ? EXPERT_CHARACTERS
+      ? expertRoster
       : [...regularRoster, ...EXPERT_CHARACTERS];
 
   const current = characters[selectedIdx] ?? characters[0];
@@ -144,21 +150,21 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
               onClick={() => { if (rosterTab !== 'all') { soundManager.playSfx('click'); setRosterTab('all'); setSelectedIdx(0); } }}
               className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${rosterTab === 'all' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
             >
-              {t('characterSelect.allFilter', undefined, locale)} ({characters.length})
+              {t('characterSelect.allFilter', undefined, locale)} ({regularRoster.length + EXPERT_CHARACTERS.length})
             </button>
             <button
               type="button"
               onClick={() => { if (rosterTab !== 'regular') { soundManager.playSfx('click'); setRosterTab('regular'); setSelectedIdx(0); } }}
               className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${rosterTab === 'regular' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
             >
-              {t('characterSelect.regularFilter', undefined, locale)} (6)
+              {t('characterSelect.regularFilter', undefined, locale)} ({fullRegularRoster.length})
             </button>
             <button
               type="button"
               onClick={() => { if (rosterTab !== 'expert') { soundManager.playSfx('click'); setRosterTab('expert'); setSelectedIdx(0); } }}
               className={`px-3 py-1 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${rosterTab === 'expert' ? 'bg-[#3D2614] text-[#FAF6EE] shadow-xs' : 'bg-[#FAF6EE] text-[#7A583A] hover:bg-[#EADBCE] border border-[#CBB59D]'}`}
             >
-              <span>{t('characterSelect.expertFilter', undefined, locale)} (6)</span>
+              <span>{t('characterSelect.expertFilter', undefined, locale)} ({expertRoster.length})</span>
             </button>
             <div className="h-0.5 flex-1 bg-[#D4C3A3]/60 rounded-full" />
           </div>
@@ -324,9 +330,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                     <div key={stat.label} className="flex items-center gap-2 text-sm font-black">
                       <span className={`w-20 flex items-center gap-1 ${stat.text}`}><span>{stat.icon}</span><span>{stat.label}</span></span>
                       <div className="flex-1 h-4 bg-[#EADBCE] rounded-full overflow-hidden border border-[#D4C3A3]">
-                        <div className={`h-full ${stat.bar} rounded-full transition-all duration-300`} style={{ width: `${(stat.val / 10) * 100}%` }} />
+                        <div className={`h-full ${stat.bar} rounded-full transition-all duration-300`} style={{ width: current.isComingSoon ? '0%' : `${(stat.val / 10) * 100}%` }} />
                       </div>
-                      <span className="w-12 text-right text-[#3D2614] font-black text-sm">{stat.val}/10</span>
+                      <span className="w-12 text-right text-[#3D2614] font-black text-sm">{current.isComingSoon ? '??/10' : `${stat.val}/10`}</span>
                     </div>
                   ))}
                 </div>

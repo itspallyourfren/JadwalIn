@@ -24,6 +24,15 @@ export type CharacterId =
   | 'CHR-10'
   | 'CHR-11'
   | 'CHR-12'
+  | 'CHR-16'
+  | 'CHR-17'
+  | 'CHR-18'
+  | 'CHR-19'
+  | 'CHR-20'
+  | 'CHR-21'
+  | 'CHR-22'
+  | 'CHR-23'
+  | 'CHR-24'
 export type TaskId = `TSK-${string}`
 export type TechniqueId = `TEK_${string}` | `FAL_${string}`
 export type FallacyType =

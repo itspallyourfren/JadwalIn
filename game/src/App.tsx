@@ -177,9 +177,16 @@ export function App() {
         const img = new Image()
         img.src = src
       }
-      // Preload dev prototype screens during idle
-      import('./prototype/GameplayPrototypeScreen')
-      import('./prototype/StoryPrototypeScreen')
+      // Eagerly preload lazy game screens so transitions are chunk-ready (no blank flash)
+      import('./screens/CharacterSelectScreen')
+      import('./screens/CharacterBriefingScreen')
+      import('./screens/GameplayScreen')
+      import('./screens/EndingScreen')
+      // Prototype screens: only preload in dev to avoid wasting prod bandwidth
+      if (import.meta.env.DEV) {
+        import('./prototype/GameplayPrototypeScreen')
+        import('./prototype/StoryPrototypeScreen')
+      }
     }
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prefetch)
@@ -289,8 +296,9 @@ export function App() {
       </AnimatePresence>
       <AudioPlayer screen={audioScreen} />
       <ErrorBoundary>
+        {/* mode="wait": exit old screen fully before entering new one — eliminates double-layer blink & GPU overdraw */}
         <Suspense fallback={null}>
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             {screenKey === 'char_select' && (
             <motion.div
               key="char_select"
@@ -299,7 +307,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <CharacterSelectScreen
                 onProceedToBriefing={handleProceedToBriefing}
@@ -316,7 +323,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <CharacterBriefingScreen
                 characterId={briefingCharId}
@@ -334,7 +340,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <MainMenuScreen
                 onStartNewRun={handleStartNewRun}
@@ -354,7 +359,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               {currentRun?.activeStoryId ? (
                 <StoryDialoguePlayer
@@ -375,7 +379,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <StoryPrototypeScreen onBackToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -389,7 +392,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <GameplayPrototypeScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -403,7 +405,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
             </motion.div>
@@ -417,7 +418,6 @@ export function App() {
               animate="animate"
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
-              style={{ willChange: 'opacity' }}
             >
               <GameplayScreen
                 onQuit={handleReturnToMainMenu}

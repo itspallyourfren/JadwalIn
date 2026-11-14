@@ -745,6 +745,36 @@
       "negativeTrait": "???",
       "finalProjectSpawn": "???",
       "description": "製図室で安定したマイペースを保つ建築学生。中間審査はすべて一発承認(ACC)100%確定で、教授の赤ペン修正の心配なく模型を組み上げる。"
+    },
+    "CHR-13": {
+      "name": "セルニ",
+      "major": "音楽演奏学士",
+      "faculty": "舞台芸術学部",
+      "traitName": "マジカルメロディ",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "学習活動を壮大な楽譜の音符として捉える、優雅で才能豊かな音楽専攻の女子学生。"
+    },
+    "CHR-14": {
+      "name": "センジャ",
+      "major": "映画・テレビ学士",
+      "faculty": "コミュニケーション学部",
+      "traitName": "ラ・ノスタルジア",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "勉強フェーズの記憶をアルバムに収め、過去の温もりを慈しむ魅力的な映像専攻の女子学生。"
+    },
+    "CHR-15": {
+      "name": "カルサ",
+      "major": "演劇芸術学士",
+      "faculty": "人文学部",
+      "traitName": "七つの大罪",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "七つの大罪の仮面を通じて人間の情念を表現する、屈強でカリスマ溢れる演劇専攻の男子学生。"
     }
   },
   "tasks": {

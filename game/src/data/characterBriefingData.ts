@@ -49,6 +49,9 @@ export const CHARACTER_THEMES: Record<
   'CHR-10': { primary: '#06B6D4', badgeBg: 'bg-[#CFFAFE]', badgeText: 'text-[#0E7490]', photoBg: 'bg-[#ECFEFF]' },
   'CHR-11': { primary: '#2563EB', badgeBg: 'bg-[#DBEAFE]', badgeText: 'text-[#1E40AF]', photoBg: 'bg-[#EFF6FF]' },
   'CHR-12': { primary: '#9333EA', badgeBg: 'bg-[#F3E8FF]', badgeText: 'text-[#6B21A8]', photoBg: 'bg-[#FAF5FF]' },
+  'CHR-13': { primary: '#52525B', badgeBg: 'bg-[#F4F4F5]', badgeText: 'text-[#27272A]', photoBg: 'bg-[#FAFAFA]' },
+  'CHR-14': { primary: '#EA580C', badgeBg: 'bg-[#FFEDD5]', badgeText: 'text-[#C2410C]', photoBg: 'bg-[#FFF7ED]' },
+  'CHR-15': { primary: '#15803D', badgeBg: 'bg-[#DCFCE7]', badgeText: 'text-[#166534]', photoBg: 'bg-[#F0FDF4]' },
   // Varian Baru (Preview)
   'CHR-16': { primary: '#0284C7', badgeBg: 'bg-[#E0F2FE]', badgeText: 'text-[#0369A1]', photoBg: 'bg-[#F0F9FF]' },
   'CHR-17': { primary: '#DB2777', badgeBg: 'bg-[#FCE7F3]', badgeText: 'text-[#9D174D]', photoBg: 'bg-[#FDF2F8]' },

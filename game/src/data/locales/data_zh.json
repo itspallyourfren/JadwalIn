@@ -745,6 +745,36 @@
       "negativeTrait": "???",
       "finalProjectSpawn": "???",
       "description": "保持平稳画室节奏的建筑系学子。各项阶段辅导均享100%全额通过，毫无被打回重画的烦恼。"
+    },
+    "CHR-13": {
+      "name": "塞露妮",
+      "major": "音乐表演学士",
+      "faculty": "表演艺术学院",
+      "traitName": "奇幻旋律",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "将每一项学业活动视作乐谱中动人音符的音乐表演系才女，端庄而优雅。"
+    },
+    "CHR-14": {
+      "name": "森雅",
+      "major": "影视学士",
+      "faculty": "传播学院",
+      "traitName": "乡愁回忆",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "将学期阶段记忆定格于照片影集之中、温婉动人的影视系才女。"
+    },
+    "CHR-15": {
+      "name": "卡尔萨",
+      "major": "戏剧艺术学士",
+      "faculty": "人文学院",
+      "traitName": "七宗罪面具",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "体格魁梧壮硕、借由七宗罪戏剧面具演绎人性万象的舞台剧才子。"
     }
   },
   "tasks": {

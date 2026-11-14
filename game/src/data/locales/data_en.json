@@ -745,6 +745,36 @@
       "negativeTrait": "???",
       "finalProjectSpawn": "???",
       "description": "An architecture student maintaining a steady studio rhythm. Advances through checkpoint reviews with guaranteed approvals and zero faculty redline drama."
+    },
+    "CHR-13": {
+      "name": "Seruni",
+      "major": "B.M. Music Performance",
+      "faculty": "Faculty of Performing Arts",
+      "traitName": "Magical Melody",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A graceful music performance student who perceives study activities as melodic notes in a grand score."
+    },
+    "CHR-14": {
+      "name": "Senja",
+      "major": "B.A. Film & Television",
+      "faculty": "Faculty of Communication",
+      "traitName": "La Nostalgia",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "An enchanting film student who captures study moments in photo albums, seeking refuge in past memories."
+    },
+    "CHR-15": {
+      "name": "Karsa",
+      "major": "B.A. Theatre Arts",
+      "faculty": "Faculty of Humanities",
+      "traitName": "Seven Deadly Sins",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A charismatic, burly theatre actor exploring human complexity through seven dramatic masks of cardinal sins."
     }
   },
   "tasks": {

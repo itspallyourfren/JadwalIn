@@ -745,6 +745,36 @@
       "negativeTrait": "???",
       "finalProjectSpawn": "???",
       "description": "A steady architecture major coasting through drafting marathons. Pure 100% faculty approval rates with zero drafting tears."
+    },
+    "CHR-13": {
+      "name": "Seruni",
+      "major": "B.M. Music Performance",
+      "faculty": "Faculty of Performing Arts",
+      "traitName": "Magical Melody",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A gifted music student who turns every study grind into a symphony score."
+    },
+    "CHR-14": {
+      "name": "Senja",
+      "major": "B.A. Film & Television",
+      "faculty": "Faculty of Communication",
+      "traitName": "La Nostalgia",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A gorgeous film student capturing nostalgic snapshots of study phases into polaroid albums."
+    },
+    "CHR-15": {
+      "name": "Karsa",
+      "major": "B.A. Theatre Arts",
+      "faculty": "Faculty of Humanities",
+      "traitName": "Seven Deadly Sins",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A powerhouse method actor donning seven wild sin masks to bend semester rules."
     }
   },
   "tasks": {

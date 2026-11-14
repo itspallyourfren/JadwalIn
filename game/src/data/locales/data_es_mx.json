@@ -745,6 +745,36 @@
       "negativeTrait": "???",
       "finalProjectSpawn": "???",
       "description": "Estudiante de arquitectura con un ritmo constante en el taller. Supera las revisiones docentes con aprobaciones totales y sin correcciones dramáticas."
+    },
+    "CHR-13": {
+      "name": "Seruni",
+      "major": "Lic. en Música",
+      "faculty": "Facultad de Artes Escénicas",
+      "traitName": "Magical Melody",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Una talentosa estudiante de música que percibe cada estudio como una partitura melódica."
+    },
+    "CHR-14": {
+      "name": "Senja",
+      "major": "Lic. en Cine y Televisión",
+      "faculty": "Facultad de Comunicación",
+      "traitName": "La Nostalgia",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Una encantadora estudiante de cine que guarda momentos de estudio en álbumes nostálgicos."
+    },
+    "CHR-15": {
+      "name": "Karsa",
+      "major": "Lic. en Artes Teatrales",
+      "faculty": "Facultad de Humanidades",
+      "traitName": "Seven Deadly Sins",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Un fornido y carismático actor de teatro que explora el alma humana mediante siete máscaras dramáticas."
     }
   },
   "tasks": {

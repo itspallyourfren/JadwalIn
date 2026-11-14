@@ -134,6 +134,36 @@ export const CHARACTER_ASSETS: Record<
     themeBorder: 'border-purple-500/40',
     tintBg: 'bg-purple-500/10',
   },
+  'CHR-13': {
+    name: 'Seruni',
+    avatar: '/assets/char/avatars/avatar_chr_13_seruni.webp',
+    sprite: '/assets/char/sprites/sprite_chr_13_seruni.webp',
+    splash: '/assets/char/splash/splash_question_mark.webp',
+    bg: '/assets/char/bg/bg_chr_01_raden.webp',
+    themeColor: '#71717a',
+    themeBorder: 'border-zinc-400/40',
+    tintBg: 'bg-zinc-200/20',
+  },
+  'CHR-14': {
+    name: 'Senja',
+    avatar: '/assets/char/avatars/avatar_chr_14_senja.webp',
+    sprite: '/assets/char/sprites/sprite_chr_14_senja.webp',
+    splash: '/assets/char/splash/splash_question_mark.webp',
+    bg: '/assets/char/bg/bg_chr_02_nirmala.webp',
+    themeColor: '#ea580c',
+    themeBorder: 'border-orange-500/40',
+    tintBg: 'bg-orange-500/10',
+  },
+  'CHR-15': {
+    name: 'Karsa',
+    avatar: '/assets/char/avatars/avatar_chr_15_karsa.webp',
+    sprite: '/assets/char/sprites/sprite_chr_15_karsa.webp',
+    splash: '/assets/char/splash/splash_question_mark.webp',
+    bg: '/assets/char/bg/bg_chr_09_rendra.webp',
+    themeColor: '#15803d',
+    themeBorder: 'border-emerald-700/40',
+    tintBg: 'bg-emerald-700/10',
+  },
   // Varian Baru (Reuse aset basis karakter asli sementara)
   'CHR-16': {
     name: 'Raden',
@@ -438,6 +468,9 @@ export const CHARACTER_NAME_TO_ID: Record<string, CharacterId> = {
   rasheed: 'CHR-10',
   nindya: 'CHR-11',
   pia: 'CHR-12',
+  seruni: 'CHR-13',
+  senja: 'CHR-14',
+  karsa: 'CHR-15',
 } as const;
 
 export function getPlayableCharacterIdFromName(speakerName?: string): CharacterId | null {

@@ -655,6 +655,96 @@
       "advantageDesc": "可针对学期阶段定制生化方案：死线迫近时合成极速强酸溶液，需要回血静心时调配缓冲盐，需要大幅提升理解度时引发催化聚合。",
       "challengeDesc": "每种化学反应均有严格的代价！食人鱼强酸溶液会加剧心理损耗（每张卡+2压力），碱性缓冲液将理解度锁在70分上限，而絮凝反应让手牌限制为仅2张。合成前务必通读副作用。",
       "studentAdvice": "仔细研读下方的10大化学反应表。第1章优先选择均衡或提升理解的反应；第2和第3章根据作业量调整；第4章冲刺期选择加速毕业设计或维稳精力的反应。"
+    },
+    "CHR-16": {
+      "name": "拉登",
+      "major": "公共关系学学士",
+      "faculty": "传播学院",
+      "traitName": "Just a Lovely Guy",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "人缘极佳、活跃于学生社团的公关学专业学生。待人真诚，却常常因繁重的人际社交而精力枯竭。"
+    },
+    "CHR-17": {
+      "name": "妮玛拉",
+      "major": "印度尼西亚文学学士",
+      "faculty": "人文文学院",
+      "traitName": "Pitch Dark Poet",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "在台灯下编织韵律的深夜诗人。生物钟完全颠倒，午夜灵感喷涌，清晨却笼罩在浓重睡意之中。"
+    },
+    "CHR-18": {
+      "name": "席琳",
+      "major": "视觉传达设计学士",
+      "faculty": "艺术与设计学院",
+      "traitName": "Gogh?",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "追求极致视觉表现的特立独行设计师。执着于三色颜料的和谐与150%的打磨度，从容面对教授接连不断的修改批注。"
+    },
+    "CHR-19": {
+      "name": "法比安",
+      "major": "财务管理学士",
+      "faculty": "经济与商业学院",
+      "traitName": "Tangled Trades",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "将大学生活运作成股票交易市场的精明创业者。善用项目资本与研究助手，严防章节末尾的追加保证金平仓风险。"
+    },
+    "CHR-20": {
+      "name": "迪万",
+      "major": "英语教育学学士",
+      "faculty": "语言与文学教育学院",
+      "traitName": "Mr. Knows It All",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "迎来毕业教育实习的未来名师。将所有课程知识融汇为统一理解池，全力冲刺四项教育资质审核。"
+    },
+    "CHR-21": {
+      "name": "谢瓦",
+      "major": "信息工程学士",
+      "faculty": "数学与自然科学学院",
+      "traitName": "Overengineered Systems",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "运用双卡编译队列实现自动化学习流的系统架构师。极度高效，但在受到打扰时极易陷入脑力过载死机。"
+    },
+    "CHR-22": {
+      "name": "布米",
+      "major": "心理学学士",
+      "faculty": "心理学院",
+      "traitName": "Mindfulness",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "践行正念修习的心理学系学生。能够平缓化解激增的压力，免受临床考核焦虑所困扰。"
+    },
+    "CHR-23": {
+      "name": "拉希德",
+      "major": "机器人与人工智能工学学士",
+      "faculty": "工程学院",
+      "traitName": "Friendly Companion",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "由桌面AI助手相伴的机器人学开发者。悠闲推进学期任务，彻底告别系统逻辑故障。"
+    },
+    "CHR-24": {
+      "name": "宁迪亚",
+      "major": "建筑学学士",
+      "faculty": "建筑与规划学院",
+      "traitName": "Resilient Builder",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "保持平稳画室节奏的建筑系学子。各项阶段辅导均享100%全额通过，毫无被打回重画的烦恼。"
     }
   },
   "tasks": {

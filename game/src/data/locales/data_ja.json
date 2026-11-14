@@ -655,6 +655,96 @@
       "advantageDesc": "学期の状況に合わせて調合を自在に調整可能：締切直前には超高速の強酸反応、休息と心の安定には緩衝塩、理解度を一気に底上げしたい時は触媒重合反応を選択できる。",
       "challengeDesc": "あらゆる反応には熱力学的な代償が伴う！ ピラニア溶液のような超高速酸はストレスを急増させ（カード毎+2）、アルカリ緩衝液は理解度を70点上限で固定し、凝集反応は手札をわずか2枚に絞ってしまう。調合前の確認が必須。",
       "studentAdvice": "下の10大化学反応マトリクスを熟読しよう。第1章ではバランス型や理解度アップ、第2・3章は課題の量に合わせ、終盤の第4章では卒論加速や体力維持に特化した反応を選ぶのが勝利の鍵。"
+    },
+    "CHR-16": {
+      "name": "ラデン",
+      "major": "広報・パブリックリレーションズ学士",
+      "faculty": "コミュニケーション学部",
+      "traitName": "Just a Lovely Guy",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "幅広い学内ネットワークと人望を誇る広報学科の学生。仲間思いだが、過度な人間関係の要求から精神的なスタミナ切れに陥りやすい。"
+    },
+    "CHR-17": {
+      "name": "ニルマラ",
+      "major": "インドネシア文学士",
+      "faculty": "文学・人文学部",
+      "traitName": "Pitch Dark Poet",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "夜の帳の中で詩情を紡ぐ夜行性の詩人。体内時計が完全に逆転しており、深夜にインスピレーションが爆発するが、朝は深い霧の眠気に包まれる。"
+    },
+    "CHR-18": {
+      "name": "セリン",
+      "major": "視覚伝達デザイン学士 (DKV)",
+      "faculty": "美術・デザイン学部",
+      "traitName": "Gogh?",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "妥協なき美意識を貫く新進気鋭のデザイナー。3つの絵の具の調和と150%の完成度を追い求め、教授の終わりのない講評修正に立ち向かう。"
+    },
+    "CHR-19": {
+      "name": "ファビアン",
+      "major": "財務・経営管理学士",
+      "faculty": "経済・経営学部",
+      "traitName": "Tangled Trades",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "大学生活を株式市場のように巧みに操る戦略的起業家。事業資本と調査アシスタントを活用し、各章末尾の追証請求を警戒しつつ立ち回る。"
+    },
+    "CHR-20": {
+      "name": "ディヴァン",
+      "major": "英語教育学士",
+      "faculty": "言語・文学教育学部",
+      "traitName": "Mr. Knows It All",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "最終セメスターで教育実習に挑む未来の教育者。全科目を単一の統合理解プールに結びつけ、4つの実習審査ブランチ完全制覇を目指す。"
+    },
+    "CHR-21": {
+      "name": "シェヴァ",
+      "major": "情報工学・情報科学士",
+      "faculty": "数理・自然科学部",
+      "traitName": "Overengineered Systems",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "2枚同時コンパイルバッファで学習パイプラインを自動化するシステム建築家。超効率的ながら、外乱に弱くメモリオーバーヒートを起こしやすい。"
+    },
+    "CHR-22": {
+      "name": "ブミ",
+      "major": "心理学士",
+      "faculty": "心理学部",
+      "traitName": "Mindfulness",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "静けさとマインドフルネスを体現する心理学生。突発的なストレスを穏やかな活力へと変換し、臨床試験の不安から完全に解放されている。"
+    },
+    "CHR-23": {
+      "name": "ラシード",
+      "major": "ロボティクス・AI工学士",
+      "faculty": "工学部",
+      "traitName": "Friendly Companion",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "机の上の相棒AIボットと気ままに課題を進める若きロボット開発者。厄介なシステムクラッシュとは無縁ののんびり学習スタイル。"
+    },
+    "CHR-24": {
+      "name": "ニンディヤ",
+      "major": "建築学学士 (Architecture)",
+      "faculty": "建築・都市計画学部",
+      "traitName": "Resilient Builder",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "製図室で安定したマイペースを保つ建築学生。中間審査はすべて一発承認(ACC)100%確定で、教授の赤ペン修正の心配なく模型を組み上げる。"
     }
   },
   "tasks": {

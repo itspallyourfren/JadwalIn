@@ -655,6 +655,96 @@
       "advantageDesc": "Adapta tu química según tu momento: crea ácidos potentes contra entregas urgentes, sales amortiguadoras para recuperar energía y paz, o polimerización catalítica para disparar la comprensión de materias.",
       "challengeDesc": "¡Toda reacción tiene su costo! Ácidos veloces como la Piranha Solution desgastan tu salud mental (+2 Estrés por carta), las bases fijan el tope de comprensión en 70 puntos y la floculación reduce la mano a solo 2 cartas. Lee los efectos secundarios antes de mezclar.",
       "studentAdvice": "Estudia bien la tabla de 10 reacciones químicas abajo. En el Capítulo 1 opta por balances o comprensión; en Capítulos 2 y 3 adáptate a la carga de tareas; y en el Capítulo 4 elige acelerar tu tesis o blindar tu energía."
+    },
+    "CHR-16": {
+      "name": "Raden",
+      "major": "Lic. en Relaciones Públicas",
+      "faculty": "Facultad de Comunicación",
+      "traitName": "Just a Lovely Guy",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Estudiante de Relaciones Públicas con una red inmensa de amistades en el campus. Sufre de agotamiento emocional por tantas demandas sociales."
+    },
+    "CHR-17": {
+      "name": "Nirmala",
+      "major": "Lic. en Literatura Indonesia",
+      "faculty": "Facultad de Humanidades",
+      "traitName": "Pitch Dark Poet",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Poeta nocturna que teje rimas bajo la lámpara de escritorio. Su reloj biológico está invertido, con ráfagas de inspiración a medianoche y modorra matutina."
+    },
+    "CHR-18": {
+      "name": "Celyn",
+      "major": "Lic. en Diseño y Comunicación Visual",
+      "faculty": "Facultad de Artes y Diseño",
+      "traitName": "Gogh?",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Artista excéntrica con estándares visuales implacables. Exige tres pigmentos armónicos y pule sus entregas al 150%, lidiando con revisiones eternas del docente."
+    },
+    "CHR-19": {
+      "name": "Fabian",
+      "major": "Lic. en Administración Financiera",
+      "faculty": "Facultad de Economía y Negocios",
+      "traitName": "Tangled Trades",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Emprendedor táctico que trata las clases como una casa de bolsa. Maneja capital y asistentes de investigación, atento a las liquidaciones al final de cada capítulo."
+    },
+    "CHR-20": {
+      "name": "Divan",
+      "major": "Lic. en Enseñanza del Inglés",
+      "faculty": "Facultad de Educación y Lenguas",
+      "traitName": "Mr. Knows It All",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Futuro pedagogo en su último semestre de prácticas docentes. Unifica el saber en un fondo universal para superar cuatro ramas de certificación escolar."
+    },
+    "CHR-21": {
+      "name": "Sheva",
+      "major": "Lic. en Informática",
+      "faculty": "Facultad de Ciencias Exactas y Naturales",
+      "traitName": "Overengineered Systems",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Arquitecto de software que programa su estudio mediante búferes de compilación doble. Hiperproductivo, pero vulnerable a pánicos de memoria por interrupciones."
+    },
+    "CHR-22": {
+      "name": "Bhumi",
+      "major": "Lic. en Psicología",
+      "faculty": "Facultad de Psicología",
+      "traitName": "Mindfulness",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Estudiante de psicología con hábitos de estudio tranquilos y conscientes. Convierte el estrés en energía serena, inmune al colapso por exámenes."
+    },
+    "CHR-23": {
+      "name": "Rasheed",
+      "major": "Ing. en Robótica e Inteligencia Artificial",
+      "faculty": "Facultad de Ingeniería",
+      "traitName": "Friendly Companion",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Joven ingeniero de robótica respaldado por un leal bot asistente en su escritorio. Avanza tareas con calma sin fallos catastróficos de sistema."
+    },
+    "CHR-24": {
+      "name": "Nindya",
+      "major": "Lic. en Arquitectura",
+      "faculty": "Facultad de Arquitectura y Planeación",
+      "traitName": "Resilient Builder",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "Estudiante de arquitectura con un ritmo constante en el taller. Supera las revisiones docentes con aprobaciones totales y sin correcciones dramáticas."
     }
   },
   "tasks": {

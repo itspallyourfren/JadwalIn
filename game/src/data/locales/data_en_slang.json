@@ -655,6 +655,96 @@
       "advantageDesc": "Customize your chemical formulas to whatever your semester needs right then: brew strong acids when racing tight deadlines, mix buffering salts for stamina recovery and peace of mind, or run catalyst polymerization for massive surges in subject mastery.",
       "challengeDesc": "Every reaction carries real trade-offs! Blazing acid brews like Piranha Solution burn mental resilience (+2 Panic per card), alkaline buffer salts cap comprehension at 70 points, and flocculation chokes your hand to just 2 cards. Always check side-effects before mixing reagents at chapter start.",
       "studentAdvice": "Study the 10 chemical reactions table below closely. In Chapter 1, go for balanced or comprehension-boosting recipes; in Chapters 2 and 3, adapt to your task load; and in Chapter 4 near the finish line, pick reactions that turbocharge your thesis or stabilize your stamina."
+    },
+    "CHR-16": {
+      "name": "Raden",
+      "major": "B.A. Public Relations",
+      "faculty": "Faculty of Communication",
+      "traitName": "Just a Lovely Guy",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "The ultimate social butterfly and committee warlord. Always down to help the homies, but his social battery is constantly hanging by a thread."
+    },
+    "CHR-17": {
+      "name": "Nirmala",
+      "major": "B.A. Indonesian Literature",
+      "faculty": "Faculty of Humanities",
+      "traitName": "Pitch Dark Poet",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A certified night owl dropping poetic bangers at 3 AM. Absolute creative menace at midnight, completely zombie-mode at sunrise."
+    },
+    "CHR-18": {
+      "name": "Celyn",
+      "major": "B.F.A. Visual Communication Design",
+      "faculty": "Faculty of Arts & Design",
+      "traitName": "Gogh?",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "An aesthetic visionary who refuses to ship mid work. Polishes art to a wild 150% cap while surviving brutal feedback from nitpicky profs."
+    },
+    "CHR-19": {
+      "name": "Fabian",
+      "major": "B.B.A. Financial Management",
+      "faculty": "Faculty of Economics & Business",
+      "traitName": "Tangled Trades",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A corporate grindset king playing college like a hedge fund. Leverages fat stacks of capital while sweating bullets over chapter margin calls."
+    },
+    "CHR-20": {
+      "name": "Divan",
+      "major": "B.Ed. English Education",
+      "faculty": "Faculty of Language & Literature Education",
+      "traitName": "Mr. Knows It All",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "The campus mentor tackling student-teaching mode. Flexes massive universal brainpower to speedrun four grueling school certification tracks."
+    },
+    "CHR-21": {
+      "name": "Sheva",
+      "major": "B.S. Informatics",
+      "faculty": "Faculty of Mathematics & Natural Sciences",
+      "traitName": "Overengineered Systems",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "An overclocked code wizard queuing dual-card macros. S-tier efficiency until a sudden notification triggers an absolute brain freeze."
+    },
+    "CHR-22": {
+      "name": "Bhumi",
+      "major": "B.S. Psychology",
+      "faculty": "Faculty of Psychology",
+      "traitName": "Mindfulness",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A chill psychology student radiating zero-stress zen vibes. Turns hectic deadlines into calm energy, completely immune to tilt."
+    },
+    "CHR-23": {
+      "name": "Rasheed",
+      "major": "B.Eng. Robotics & AI",
+      "faculty": "Faculty of Engineering",
+      "traitName": "Friendly Companion",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A wholesome tech tinkerer with a loyal desktop bot. Casual passive assignment gains with zero glitchy sudoku stress."
+    },
+    "CHR-24": {
+      "name": "Nindya",
+      "major": "B.Arch. Architecture",
+      "faculty": "Faculty of Architecture & Planning",
+      "traitName": "Resilient Builder",
+      "positiveTrait": "???",
+      "negativeTrait": "???",
+      "finalProjectSpawn": "???",
+      "description": "A steady architecture major coasting through drafting marathons. Pure 100% faculty approval rates with zero drafting tears."
     }
   },
   "tasks": {

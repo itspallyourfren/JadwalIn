@@ -1,6 +1,6 @@
 // src/components/TaskArrivalModal.tsx - Task Arrival Notification Modal with GlassPanel
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ClipboardList, Pin, FolderOpen, Clock, Target, Brain } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { GlassPanel } from './GlassPanel';
@@ -35,21 +35,21 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
   const cycle = useGameStore((s) => s.currentRun?.cycle ?? 1);
   const phase = useGameStore((s) => s.currentRun?.phase ?? 'Pagi');
 
-  if (!task) return null;
-
-  const locTask = localizeTask(task, locale);
-  const burden = MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1;
-  const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
+  const locTask = task ? localizeTask(task, locale) : null;
+  const burden = task ? (MENTAL_BURDEN_BY_SCALE[task.scale] ?? 1) : 1;
+  const deadlineInfo = task ? calcTaskDeadlineInfo(task, cycle, phase) : null;
 
   return (
-    <ModalBackdrop zIndex="z-[120]" onClose={() => onAccept(false)}>
-      <motion.div
-        variants={modalVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="w-[660px] max-w-[95%] select-none"
-      >
+    <AnimatePresence>
+      {task && locTask && deadlineInfo ? (
+        <ModalBackdrop zIndex="z-[120]" onClose={() => onAccept(false)}>
+          <motion.div
+            variants={modalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="w-[660px] max-w-[95%] select-none"
+          >
         <GlassPanel
           shape="cutBoth"
           tone="glass-strong"
@@ -184,5 +184,7 @@ export const TaskArrivalModal: React.FC<TaskArrivalModalProps> = ({
         </GlassPanel>
       </motion.div>
     </ModalBackdrop>
+      ) : null}
+    </AnimatePresence>
   );
 };

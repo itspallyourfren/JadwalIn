@@ -362,11 +362,11 @@ export const WARTA_ES_MX: WartaLocaleContent = {
       },
       {
         "name": "The 85% Rule",
-        "type": "ADJUST",
-        "param": "Rareza de Carta",
-        "before": "Media (Rara)",
-        "after": "Baja (Épica)",
-        "reason": "Subida a Épica por lo decisivo que resulta entregar la tesis anticipadamente."
+        "type": "REWORK",
+        "param": "Estadísticas y Efecto de Cierre",
+        "before": "+14 Progreso (-4 Energía) · Cierre instantáneo en tareas ≥ 85%",
+        "after": "+25 Progreso (-5 Energía) · Baja a +1 si la tarea ≥ 85% o es Tesis Final",
+        "reason": "Pasó de carta rematadora a impulsor principal antes del 85%, premiando entregar a tiempo en lugar de pulir de más."
       },
       {
         "name": "Ulysses Pact",
@@ -499,10 +499,10 @@ export const WARTA_ES_MX: WartaLocaleContent = {
       {
         "name": "All-Nighter Cramming",
         "type": "REWORK",
-        "param": "Horario y Ejecución",
-        "before": "Solo Noche y Tesis",
-        "after": "Cualquier fase, entrega auto/forzada, fijo Día 16",
-        "reason": "Rehecha como carta de cierre garantizada en el Día 16 para rematar pendientes."
+        "param": "Objetivo, Estadísticas y Pool",
+        "before": "+39 Progreso (-6 Alegría, +6 Estrés) · Fijo en Día 16",
+        "after": "Normal +100 / Tesis (<85%) +40 (-8 Alegría, +7 Estrés) · Draft General (1 uso)",
+        "reason": "Ahora aparece en el draft general como carta de emergencia de un solo uso para cerrar tareas normales o empujar la Tesis al umbral del 85%."
       },
       {
         "name": "Eisenhower Matrix",

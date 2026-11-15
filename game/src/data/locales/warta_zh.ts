@@ -362,11 +362,11 @@ export const WARTA_ZH: WartaLocaleContent = {
       },
       {
         "name": "The 85% Rule",
-        "type": "ADJUST",
-        "param": "卡牌稀有度",
-        "before": "中等（稀有）",
-        "after": "低（史诗）",
-        "reason": "调整为史诗级，以匹配其关键时刻提前提交论文的强大价值。"
+        "type": "REWORK",
+        "param": "属性与完成机制",
+        "before": "进度+14（精力-4）· 普通任务≥85%时立即完成",
+        "after": "进度+25（精力-5）· 任务≥85%或毕业论文时降至+1",
+        "reason": "从收尾卡调整为85%前的核心推进卡，鼓励及时提交而非过度打磨细节。"
       },
       {
         "name": "Ulysses Pact",
@@ -499,10 +499,10 @@ export const WARTA_ZH: WartaLocaleContent = {
       {
         "name": "All-Nighter Cramming",
         "type": "REWORK",
-        "param": "使用时段与机制",
-        "before": "仅限夜晚与毕业论文",
-        "after": "任意时段，自动/压线提交，第 16 天必得",
-        "reason": "重做为第 16 天保底入手的收官卡，帮助收尾剩余任务。"
+        "param": "目标、属性与获取方式",
+        "before": "进度+39（快乐-6、压力+6）· 第16天保底",
+        "after": "普通+100 / 论文(<85%)+40（快乐-8、压力+7）· 通用抓牌（一次性消耗）",
+        "reason": "改为通用抓牌池中的一次性紧急消耗卡，可秒清普通任务或将毕业论文推进至85%压线提交线。"
       },
       {
         "name": "Eisenhower Matrix",

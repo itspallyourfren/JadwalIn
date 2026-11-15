@@ -362,11 +362,11 @@ export const WARTA_ID: WartaLocaleContent = {
       },
       {
         "name": "The 85% Rule",
-        "type": "ADJUST",
-        "param": "Kelangkaan Kartu",
-        "before": "Sedang (Langka)",
-        "after": "Rendah (Epik)",
-        "reason": "Dinaikkan ke tier Epik karena potensi kumpul nekat tugas akhir sangat krusial."
+        "type": "REWORK",
+        "param": "Stat & Efek Penuntasan",
+        "before": "+14 Progres (-4 Energi) · Penuntasan instan tugas biasa ≥ 85%",
+        "after": "+25 Progres (-5 Energi) · Turun ke +1 jika tugas ≥ 85% atau Tugas Akhir",
+        "reason": "Diubah dari kartu finisher menjadi pendorong inti sebelum ambang 85%, sehingga pemain lebih terdorong mengumpulkan tugas yang sudah layak."
       },
       {
         "name": "Ulysses Pact",
@@ -499,10 +499,10 @@ export const WARTA_ID: WartaLocaleContent = {
       {
         "name": "All-Nighter Cramming",
         "type": "REWORK",
-        "param": "Waktu & Mekanik Eksekusi",
-        "before": "Khusus Malam & Tugas Akhir",
-        "after": "Bebas Babak, kumpul otomatis/paksa, jaminan Hari 16",
-        "reason": "Menjadi kartu pamungkas yang pasti muncul di hari ke-16 untuk menuntaskan sisa beban kuliah."
+        "param": "Target, Stat & Kemunculan",
+        "before": "+39 Progres (-6 Joy, +6 Stres) · Jaminan Hari 16",
+        "after": "Tugas Biasa +100 / Tugas Akhir (<85%) +40 (-8 Joy, +7 Stres) · Draft Umum (1x Pakai)",
+        "reason": "Kini tersedia di draft umum sebagai kartu darurat hangus 1x pakai untuk menuntaskan tugas biasa seketika atau mendorong Tugas Akhir menuju ambang 85%."
       },
       {
         "name": "Eisenhower Matrix",

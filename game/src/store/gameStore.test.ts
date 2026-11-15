@@ -352,7 +352,7 @@ describe('useGameStore state machine', () => {
     expect(run.gameState).toBe('STATE_ACTION_SELECT')
   })
 
-  it('playing TEK_06 finishes task progress to 100% instantly when progress is at least 85%', () => {
+  it('playing TEK_06 drops progress gain to +1 when task progress is at least 85%', () => {
     useGameStore.getState().initRun('CHR-01', 1234)
     const task = useGameStore.getState().currentRun!.activeTasks[0]
     useGameStore.setState((s) => ({
@@ -366,7 +366,7 @@ describe('useGameStore state machine', () => {
     useGameStore.getState().executePlayCard('TEK_06', task.id)
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
-    expect(updatedTask.progress).toBeGreaterThanOrEqual(100)
+    expect(updatedTask.progress).toBe(86)
     expect(run.stats.stress).toBe(8)
   })
 

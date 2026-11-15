@@ -49,7 +49,6 @@ export const TECHNIQUE_RARITY_WEIGHTS: Record<Rarity, number> = getTechniqueRari
 
 export const EXCLUSIVE_TECHNIQUE_IDS: readonly TechniqueId[] = [
   'TEK_23',
-  'TEK_24',
   'TEK_36',
   'TEK_37',
   'TEK_38',
@@ -88,12 +87,10 @@ export const generateStarterDeck = (
   count: number = STARTER_DECK_SIZE
 ): TechniqueId[] => {
   const allCards = teknikJson as TechniqueData[]
-  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId)
   const pool = allCards.filter(
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
-      (!isCelynOrMahika || t.id !== 'TEK_06')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
   )
 
   const chosen: TechniqueId[] = []
@@ -143,13 +140,11 @@ export const generateDraftOptions = (
   characterId?: string
 ): TechniqueData[] => {
   const allCards = teknikJson as TechniqueData[]
-  const isCelynOrMahika = ['CHR-03', 'CHR-08'].includes(characterId || '')
   const pool = allCards.filter(
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
       !existingDeck.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
-      (!isCelynOrMahika || t.id !== 'TEK_06')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
   )
 
   const selected: TechniqueData[] = []
@@ -227,7 +222,6 @@ export const isTechniquePlayable = (
 ): boolean => {
   if (card.isPlayable === false || isFallacyCard(card.id)) return false
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
-  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) return false
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') return false
   if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
@@ -262,14 +256,6 @@ export const getTechniqueDisabledReason = (
     if (locale === 'es-MX') return 'Prohibido por Profesor (Asesoría Obligatoria)'
     if (locale === 'en-slang') return 'Banned by Prof (Need Full Review)'
     return 'Forbidden by Lecturer (Assistance Required)'
-  }
-  if (['CHR-03', 'CHR-08'].includes(characterId || '') && (card.id === 'TEK_06' || card.id === 'TEK_24')) {
-    if (locale === 'id') return 'Ditolak Karakter'
-    if (locale === 'zh') return '角色拒绝'
-    if (locale === 'ja') return 'キャラ拒絶'
-    if (locale === 'es-MX') return 'Rechazado por Personaje'
-    if (locale === 'en-slang') return 'Character Says No'
-    return 'Rejected by Character'
   }
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') {
     if (locale === 'id') return 'Wajib Tugas Sedang, Besar, atau TA'
@@ -391,7 +377,7 @@ export const rerollHand = (
 }
 
 export const isNonCyclingCard = (cardId: TechniqueId | string): boolean => {
-  return ['TEK_24', 'TEK_36', 'TEK_37', 'TEK_39', 'TEK_54', 'TEK_58'].includes(cardId as string)
+  return ['TEK_36', 'TEK_37', 'TEK_39', 'TEK_54', 'TEK_58'].includes(cardId as string)
 }
 
 export const resolveCardPlayed = (

@@ -1,12 +1,14 @@
 // src/components/TurnInModal.tsx - Anime RPG Crystal Confirmation Modal for Turn In
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, AlertTriangle, X, Sparkles } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, X, Sparkles, Flame } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import type { TaskId, TaskRunState } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { useGameStore } from '../store/useGameStore';
+import { canClutchSubmitTask } from '../engine/formula';
 import { t, localizeTask, tCourse, tScale } from '../engine/i18n';
 
 interface TurnInModalProps {
@@ -17,6 +19,7 @@ interface TurnInModalProps {
   isTutorialMode?: boolean;
   onClose: () => void;
   onConfirm: (taskId: TaskId) => void;
+  onConfirmClutch?: (taskId: TaskId) => void;
 }
 
 export const TurnInModal: React.FC<TurnInModalProps> = ({
@@ -27,13 +30,16 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   isTutorialMode = false,
   onClose,
   onConfirm,
+  onConfirmClutch,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
+  const currentRun = useGameStore((s) => s.currentRun);
   if (!isOpen || !task) return null;
 
   const locTask = localizeTask(task, locale);
   const isReady = task.progress >= task.targetProgress;
-  const percent = Math.min(100, Math.round((task.progress / task.targetProgress) * 100));
+  const isClutchMode = !isReady && Boolean(currentRun && canClutchSubmitTask(currentRun, task));
+  const percent = isReady ? 100 : Math.min(99, Math.floor((task.progress / task.targetProgress) * 100));
 
   return (
     <AnimatePresence>
@@ -49,7 +55,11 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             shape="cutBoth"
             tone="glass-strong"
             className={`border-2 ${
-              isReady ? 'border-[var(--color-understanding)]' : 'border-[var(--color-stress)]'
+              isReady
+                ? 'border-[var(--color-understanding)]'
+                : isClutchMode
+                  ? 'border-rose-600'
+                  : 'border-[var(--color-stress)]'
             }`}
             innerClassName="p-7 flex flex-col gap-5 text-[var(--color-coffee-roast)]"
           >
@@ -60,6 +70,10 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                   <div className="w-11 h-11 rounded-xl bg-[var(--color-understanding)]/15 border border-[var(--color-understanding)]/40 flex items-center justify-center text-[var(--color-understanding)] shrink-0">
                     <CheckCircle2 size={22} />
                   </div>
+                ) : isClutchMode ? (
+                  <div className="w-11 h-11 rounded-xl bg-rose-600/15 border border-rose-600/40 flex items-center justify-center text-rose-600 shrink-0">
+                    <Flame size={22} />
+                  </div>
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-[var(--color-stress)]/15 border border-[var(--color-stress)]/40 flex items-center justify-center text-[var(--color-stress)] shrink-0">
                     <AlertTriangle size={22} />
@@ -67,7 +81,11 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
                 )}
                 <div>
                   <h3 className="font-black text-xl tracking-wide text-[var(--color-coffee-roast)] uppercase">
-                    {isReady ? t('turnInModal.readyTitle', undefined, locale) : t('turnInModal.unreadyTitle', undefined, locale)}
+                    {isReady
+                      ? t('turnInModal.readyTitle', undefined, locale)
+                      : isClutchMode
+                        ? t('turnInModal.clutchTitle', undefined, locale)
+                        : t('turnInModal.unreadyTitle', undefined, locale)}
                   </h3>
                   <span className="text-xs font-bold text-[var(--color-coffee-umber)] mt-0.5 block">
                     {tCourse(task.course, locale)} · {tScale(task.scale, locale)}
@@ -115,6 +133,12 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
             <div className="text-xs leading-relaxed text-[var(--color-coffee-umber)]">
               {isReady ? (
                 <p>{t('turnInModal.readyBody', undefined, locale)}</p>
+              ) : isClutchMode ? (
+                <div className="space-y-1.5 p-3 rounded-xl bg-rose-600/10 border border-rose-600/30 text-[var(--color-coffee-roast)]">
+                  <p className="font-bold text-sm text-rose-700">
+                    {t('turnInModal.clutchBody', undefined, locale)}
+                  </p>
+                </div>
               ) : (
                 <div className="space-y-1.5 p-3 rounded-xl bg-[var(--color-stress)]/10 border border-[var(--color-stress)]/25 text-[var(--color-coffee-roast)]">
                   <p className="font-black text-xs text-[var(--color-stress)] uppercase">
@@ -140,21 +164,36 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
               <button
                 id="tutorial-confirm-turnin"
                 onClick={() => {
-                  if (isReady) soundManager.playCue('complete');
-                  else soundManager.playCue('warning');
-                  onConfirm(task.id);
+                  if (isReady) {
+                    soundManager.playCue('complete');
+                    onConfirm(task.id);
+                  } else if (isClutchMode) {
+                    soundManager.playCue('complete');
+                    if (onConfirmClutch) onConfirmClutch(task.id);
+                    else onConfirm(task.id);
+                  } else {
+                    soundManager.playCue('warning');
+                    onConfirm(task.id);
+                  }
                   onClose();
                 }}
                 className={`relative overflow-hidden px-6 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer transition-colors flat-sheen ${
                   isReady
                     ? 'bg-[var(--color-coffee-roast)] hover:bg-[var(--color-coffee-umber)] text-white'
-                    : 'bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white'
+                    : isClutchMode
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                      : 'bg-[var(--color-stress)] hover:bg-[var(--color-stress)]/90 text-white'
                 }`}
               >
                 {isReady ? (
                   <>
                     <Sparkles size={15} />
                     <span>{t('turnInModal.confirmReady', undefined, locale)}</span>
+                  </>
+                ) : isClutchMode ? (
+                  <>
+                    <Flame size={15} />
+                    <span>{t('turnInModal.confirmClutch', undefined, locale)}</span>
                   </>
                 ) : (
                   <>

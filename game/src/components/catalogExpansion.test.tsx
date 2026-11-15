@@ -95,7 +95,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       const html = cleanHtml(renderToString(React.createElement(TechniqueCatalogView)));
 
       expect(teknikJson).toHaveLength(58);
-      expect(EXCLUSIVE_TECHNIQUE_IDS).toHaveLength(5);
+      expect(EXCLUSIVE_TECHNIQUE_IDS).toHaveLength(4);
 
       // Category filter buttons (clean labels without total card counts)
       expect(html).toContain('Semua Kartu');

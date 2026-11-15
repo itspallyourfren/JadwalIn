@@ -114,19 +114,20 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res3.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x3', durationTurns: 2 })
   })
 
-  it('calculates TEK_06 85% rule as pure Finisher at >=85% and normal below 85%', () => {
+  it('calculates TEK_06 85% rule with +25 base progress below 85% and drops to 1 at >=85% or on Tugas Akhir', () => {
     const runMid = createMockRun()
     runMid.activeTasks[0].progress = 25 // 25/40 = 62.5% (< 85%)
     const resMid = calculateTechniqueEffect(runMid, 'TEK_06', 'TSK-0101', rng)
     expect(resMid.targetCompletedInstant).toBe(false)
-    expect(resMid.progressGain).toBe(17) // 14 * 1.2 = 16.8 -> 17
+    expect(resMid.progressGain).toBe(30) // 25 * 1.2 = 30
     expect(resMid.nextStress).toBe(5) // 2 + 3
     expect(resMid.nextJoy).toBe(4) // 6 - 2
 
-    const runFinisher = createMockRun()
-    runFinisher.activeTasks[0].progress = 34 // 34/40 = 85% (>= 85%)
-    const resFinisher = calculateTechniqueEffect(runFinisher, 'TEK_06', 'TSK-0101', rng)
-    expect(resFinisher.targetCompletedInstant).toBe(true)
+    const runHigh = createMockRun()
+    runHigh.activeTasks[0].progress = 34 // 34/40 = 85% (>= 85%)
+    const resHigh = calculateTechniqueEffect(runHigh, 'TEK_06', 'TSK-0101', rng)
+    expect(resHigh.targetCompletedInstant).toBe(false)
+    expect(resHigh.progressGain).toBe(1)
   })
 
   it('calculates TEK_07 Ulysses Pact doubling progress at night', () => {
@@ -285,7 +286,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.newConditions.some((c) => c.key === 'buff_side_hustle')).toBe(true)
   })
 
-  it('calculates TEK_24 Exhaust SKS targeting Tugas Akhir with flat 39 progress', () => {
+  it('calculates TEK_24 Exhaust SKS (+40 TA <85%, 0 TA >=85%, +100 non-TA)', () => {
     const taTask: TaskRunState = {
       id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
       scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 20,
@@ -296,13 +297,20 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
       activeTasks: [taTask, ...createMockRun().activeTasks],
       phase: 'Malam',
     })
-    const resTa = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0104', rng)
-    expect(resTa.course).toBe('Tugas Akhir Skripsi')
-    expect(resTa.progressGain).toBe(39)
+    const resTaUnder = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0104', rng)
+    expect(resTaUnder.course).toBe('Tugas Akhir Skripsi')
+    expect(resTaUnder.progressGain).toBe(40)
+
+    const runTaOver = createMockRun({
+      activeTasks: [{ ...taTask, progress: 85 }, ...createMockRun().activeTasks],
+      phase: 'Malam',
+    })
+    const resTaOver = calculateTechniqueEffect(runTaOver, 'TEK_24', 'TSK-0104', rng)
+    expect(resTaOver.progressGain).toBe(0)
 
     const resRegular = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0101', rng)
     expect(resRegular.course).toBe('Komunikasi Massa')
-    expect(resRegular.progressGain).toBe(39)
+    expect(resRegular.progressGain).toBe(100)
   })
 
   it('calculates TEK_21 Mind Mapping +33% progress multiplier', () => {

@@ -534,26 +534,9 @@ export function resolvePhaseHand(
   }
 
   // --- Step 7: Historical card injections ---
-  // SKS (TEK_24) in Cycle 16
-  const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
   let malamRerollCount = run.malamRerollCount ?? 0
   if (run.cycle === 16 && run.phase === 'Malam') {
     malamRerollCount = 0
-  }
-  if (
-    run.cycle === 16 &&
-    isEligibleForSks &&
-    !run.exhaustPile.includes('TEK_24') &&
-    !hand.includes('TEK_24') &&
-    hand.length > 0
-  ) {
-    const replaceCandidateIdx = hand.findIndex(
-      (id) => id !== 'TEK_36' && id !== 'TEK_37' && !reservedCards.includes(id)
-    )
-    const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
-    const replacedCard = hand[replaceIdx]
-    drawPile = [replacedCard, ...drawPile]
-    hand = [...hand.slice(0, replaceIdx), 'TEK_24', ...hand.slice(replaceIdx + 1)]
   }
 
   // Seinfeld Strategy (TEK_05)
@@ -568,7 +551,6 @@ export function resolvePhaseHand(
       (id) =>
         id !== 'TEK_36' &&
         id !== 'TEK_37' &&
-        id !== 'TEK_24' &&
         !reservedCards.includes(id)
     )
     const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1
@@ -678,9 +660,6 @@ export function resolveRerollHand(
   )
 
   const hadBhumiAdapt = run.characterId === 'CHR-07' && sanitized.hand.includes('TEK_36')
-  const isEligibleForSks = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08'
-  const shouldPreserveSks =
-    run.cycle === 16 && isEligibleForSks && !run.exhaustPile.includes('TEK_24')
 
   const reservedSet = new Set(run.reservedHandCards || [])
 
@@ -688,7 +667,6 @@ export function resolveRerollHand(
   const preservedInHand = sanitized.hand.filter(
     (id) =>
       reservedSet.has(id) ||
-      (shouldPreserveSks && id === 'TEK_24') ||
       id === 'TEK_36' ||
       id === 'TEK_37'
   )
@@ -757,7 +735,6 @@ export function resolveRerollHand(
       (id) =>
         id !== 'TEK_36' &&
         id !== 'TEK_37' &&
-        id !== 'TEK_24' &&
         !reservedSet.has(id)
     )
     const replaceIdx = replaceCandidateIdx !== -1 ? replaceCandidateIdx : hand.length - 1

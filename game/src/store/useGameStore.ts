@@ -763,7 +763,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
       submitClutchFinalProject: () => {
         const run = get().currentRun
-        if (run && expert.expertCanClutchSubmit(run)) set({ currentRun: applySubmitClutch(run) })
+        if (run && expert.expertCanClutchSubmit(run)) {
+          const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
+          const nextRun = applySubmitClutch(run)
+          set({ currentRun: nextRun })
+          if (taTask && nextRun.isClutchSubmitted) {
+            const newlyUnlocked = trackTaskTurnInAchievements(nextRun, taTask.id, get().archive)
+            if (newlyUnlocked.length > 0) {
+              triggerAchievementUnlock(newlyUnlocked, get, set)
+            }
+          }
+        }
       },
 
       turnInTask: (taskId) => {
@@ -870,7 +880,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
     }),
     {
       name: 'jadwalin-run',
-      version: 3,
+      version: 4,
       migrate: (persistedState: unknown) => {
         const s = (persistedState as Partial<GameStoreState>) ?? {}
         let cur = s.currentRun ?? null

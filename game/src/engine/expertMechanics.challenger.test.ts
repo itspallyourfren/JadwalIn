@@ -270,8 +270,8 @@ describe('Challenger M2.2 — 3. Nindya Scale Lock & Prestressed Resilience', ()
 })
 
 describe('Challenger M2.2 — 4. R1/R2 Engine Adapters', () => {
-  it('EXCLUSIVE_TECHNIQUE_IDS strictly isolates TEK_23, TEK_24, TEK_36, TEK_37, TEK_38', () => {
-    expect(EXCLUSIVE_TECHNIQUE_IDS).toEqual(['TEK_23', 'TEK_24', 'TEK_36', 'TEK_37', 'TEK_38'])
+  it('EXCLUSIVE_TECHNIQUE_IDS strictly isolates TEK_23, TEK_36, TEK_37, TEK_38', () => {
+    expect(EXCLUSIVE_TECHNIQUE_IDS).toEqual(['TEK_23', 'TEK_36', 'TEK_37', 'TEK_38'])
 
     // Draft options must NEVER contain any exclusive card across 50 seed iterations
     for (let seed = 1; seed <= 50; seed++) {

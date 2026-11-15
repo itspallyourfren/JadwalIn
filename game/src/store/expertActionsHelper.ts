@@ -22,7 +22,7 @@ import {
   rollRevivalDraw, rollTarotVariant, rollTheCourtCards,
   synthesizePiaReagents, validateRasheedSlotAssignment, type ReagentType,
 } from '../engine/expertMechanics'
-import { clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
+import { canClutchSubmitTask, clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
 import { checkLectureScheduled } from './gameTurn'
 import { createRng } from '../engine/rng'
 import tugasJson from '../data/tugas_karakter.json'
@@ -82,7 +82,10 @@ export const expertCanPinTask = (run: ActiveRunState, taskId: TaskId): boolean =
   return true
 }
 
-export const expertCanClutchSubmit = (run: ActiveRunState): boolean => run.characterId !== 'CHR-08'
+export const expertCanClutchSubmit = (run: ActiveRunState): boolean => {
+  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
+  return canClutchSubmitTask(run, taTask)
+}
 
 import {
   applyDevilDisguiseToHand,

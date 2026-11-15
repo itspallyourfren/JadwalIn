@@ -195,6 +195,15 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '⚠️ -2 Ánimo (False Dilemma)',
     });
   }
+  if (text.includes('Aturan 85%: Tugas Akhir Dikumpulkan')) {
+    return pick(locale, {
+      en: '⚠️ 85% Rule: Final Project Submitted!',
+      'en-slang': '⚠️ 85% Clutch: Thesis Shipped!',
+      zh: '⚠️ 85%法则：毕业设计已突击提交！',
+      ja: '⚠️ 85%ルール：卒業制作を緊急提出！',
+      'es-MX': '⚠️ Regla del 85%: ¡Tesis Entregada!',
+    });
+  }
 
   const efMatch = text.match(/Efek\s+(.+?)\s+Telah Aktif!?/i);
   if (efMatch) {

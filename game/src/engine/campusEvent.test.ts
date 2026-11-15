@@ -397,7 +397,7 @@ describe('Campus Event Engine v2.0', () => {
       expect(afterPlay.actionHistory[0].description).toContain('+6⚡')
     })
 
-    it('preserves TEK_06 Finisher 100% completion even under evt_masa_pemulihan night study penalty', () => {
+    it('applies TEK_06 +25 base progress when task < 85% and drops to 1 at >= 85% even under evt_masa_pemulihan', () => {
       useGameStore.getState().initRun('CHR-01', 2026)
       const task = useGameStore.getState().currentRun!.activeTasks[0]
       useGameStore.setState((s) => ({
@@ -413,9 +413,9 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().executePlayCard('TEK_06', task.id)
       const updated = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === task.id)!
-      expect(updated.progress).toBe(200)
+      expect(updated.progress).toBe(171)
       const cardLog = useGameStore.getState().currentRun!.actionHistory.find((e) => e.type === 'CARD')
-      expect(cardLog?.deltaProgress?.[0].delta).toBeGreaterThanOrEqual(30)
+      expect(cardLog?.deltaProgress?.[0].delta).toBe(1)
     })
   })
 

@@ -149,30 +149,6 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
               ? 'Refleja el emprendimiento estudiantil de Fabian para generar ingresos extra y despejar la mente.'
               : 'Side Hustle reflects Fabian active hustle running side businesses to stack pocket money.',
         };
-      case 'TEK_24':
-        return {
-          owner: 'All-Nighter Cramming',
-          role:
-            locale === 'id'
-              ? 'Mekanik Game Darurat Babak Akhir'
-              : locale === 'ja'
-              ? '終盤緊急ゲームメカニクス'
-              : locale === 'zh'
-              ? '终局紧急游戏机制'
-              : locale === 'es-MX'
-              ? 'Mecánica de Emergencia Final'
-              : 'Late-Game Emergency Mechanic',
-          desc:
-            locale === 'id'
-              ? 'Kartu mekanik darurat game mahasiswa: Mengorbankan vitalitas ekstrem di babak akhir demi mengejar progres Tugas Akhir yang mepet.'
-              : locale === 'ja'
-              ? '大学生の緊急メカニクス：終盤の生命力を極限まで削り、差し迫った卒業論文の進捗を一気に追い上げる。'
-              : locale === 'zh'
-              ? '大学生绝地求生机制：在终局阶段透支极端生命力，强行补齐紧迫的毕业设计进度。'
-              : locale === 'es-MX'
-              ? 'Mecánica de emergencia universitaria: Sacrifica vitalidad extrema en fases finales para rescatar la tesis.'
-              : 'Student emergency mechanic: Sacrifices vitality in final phases to clutch pending thesis progress.',
-        };
       case 'TEK_36':
         return {
           owner: 'Bhumi',

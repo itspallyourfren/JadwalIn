@@ -28,7 +28,7 @@
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "Submitting your assignment once it reaches solid quality instead of endlessly chasing perfection.",
-      "specialEffect": "Anti-perfectionism clutch: If an assignment reaches 85% or higher, immediately marks it as 100% completed (not valid on Thesis)."
+      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: effectiveness drops sharply to +1 Progress."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
@@ -118,7 +118,7 @@
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Staying up until dawn fueled by instant noodles and coffee to push assignments under tight deadlines.",
-      "specialEffect": "Desperation sprint: Adds massive +25 Progress to target task, but inflicts +4 Stress and guarantees hangover next morning."
+      "specialEffect": "Thesis (< 85%): +40 Progress; Thesis (≥ 85%): 0 Progress; Regular Task: +100 Progress. Exhausted after play (1x per semester)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",

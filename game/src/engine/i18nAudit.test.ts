@@ -29,6 +29,23 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'campusEvent.chooseB',
       'docket.readyTargetLabel',
       'docket.readySubmitBtn',
+      'docket.clutchSubmitTooltip',
+      'docket.clutchTargetLabel',
+      'docket.clutchSubmitBtn',
+      'turnInModal.clutchTitle',
+      'turnInModal.clutchBody',
+      'turnInModal.confirmClutch',
+      'researchConsent.badge',
+      'researchConsent.step1Title',
+      'researchConsent.btnDecline',
+      'researchConsent.btnAgree',
+      'researchConsent.actSmp',
+      'researchConsent.actSma',
+      'researchConsent.actMahasiswa',
+      'researchConsent.actBekerja',
+      'researchConsent.actNonAktif',
+      'researchConsent.sigClear',
+      'researchConsent.settingsBtnStop',
     ] as const;
 
     for (const loc of ALL_LOCALES) {
@@ -72,6 +89,7 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '⚠️ -2 Joy (False Dilemma)',
       '✨ Konsolidasi Tidur: +5 Pemahaman (Komunikasi Massa)',
       '🎯 Komitmen Ditepati: +12 Progres',
+      '⚠️ Aturan 85%: Tugas Akhir Dikumpulkan!',
     ];
     for (const loc of NON_ID_LOCALES) {
       for (const s of samples) {

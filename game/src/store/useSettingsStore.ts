@@ -21,6 +21,40 @@ try {
 export type TextSpeed = 'Normal' | 'Cepat' | 'Instan'
 export type AutoPlaySpeed = 'Santai' | 'Normal' | 'Cepat'
 export type TextScale = 'Kecil' | 'Normal' | 'Besar' | 'Ekstra'
+export type ResearchConsentStatus = 'UNSET' | 'GRANTED' | 'DECLINED'
+export type ActivityStatus = 'SMP' | 'SMA' | 'MAHASISWA' | 'BEKERJA' | 'NON_AKTIF'
+export type ResearchGender = 'Perempuan' | 'Laki-laki' | 'Tidak Menyebutkan'
+
+export type ResearchDemographics = {
+  age: number
+  ageGroup: string
+  activityStatus: ActivityStatus
+  gender: ResearchGender
+  signatureDataUrl: string
+  signatureMeta: string
+  consentedAt: string
+}
+
+export const generateAnonymousUserId = (): string => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const pick = () => {
+    let out = ''
+    for (let i = 0; i < 4; i++) {
+      out += chars[Math.floor(Math.random() * chars.length)]
+    }
+    return out
+  }
+  return `USR-${pick()}-${pick()}`
+}
+
+export const resolveAgeGroup = (age: number): string => {
+  if (age < 15) return '<15'
+  if (age <= 17) return '15-17'
+  if (age <= 21) return '18-21'
+  if (age <= 25) return '22-25'
+  if (age <= 30) return '26-30'
+  return '>30'
+}
 
 export type KeyBindings = {
   selectCard1: string
@@ -63,6 +97,10 @@ export type SettingsState = {
   textScale: TextScale
   locale: LocaleId
   keyBindings: KeyBindings
+  researchConsent: ResearchConsentStatus
+  anonymousUserId: string
+  researchDemographics: ResearchDemographics | null
+  completedResearchRuns: number
   setLocale: (locale: LocaleId) => void
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
@@ -81,6 +119,10 @@ export type SettingsState = {
   setTextScale: (scale: TextScale) => void
   setKeyBinding: (action: keyof KeyBindings, key: string) => void
   resetKeyBindings: () => void
+  grantResearchConsent: (demographics: ResearchDemographics) => void
+  declineResearchConsent: () => void
+  resetAnonymousUserId: () => void
+  incrementCompletedResearchRuns: () => void
   resetToDefaults: () => void
 }
 
@@ -99,6 +141,10 @@ const DEFAULT_SETTINGS = {
   textScale: 'Normal' as TextScale,
   locale: getActiveLocale(),
   keyBindings: { ...DEFAULT_KEY_BINDINGS },
+  researchConsent: 'UNSET' as ResearchConsentStatus,
+  anonymousUserId: generateAnonymousUserId(),
+  researchDemographics: null as ResearchDemographics | null,
+  completedResearchRuns: 0,
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -156,17 +202,60 @@ export const useSettingsStore = create<SettingsState>()(
           },
         })),
       resetKeyBindings: () => set({ keyBindings: { ...DEFAULT_KEY_BINDINGS } }),
+      grantResearchConsent: (demographics) =>
+        set((state) => ({
+          researchConsent: 'GRANTED',
+          anonymousUserId: state.anonymousUserId || generateAnonymousUserId(),
+          researchDemographics: demographics,
+        })),
+      declineResearchConsent: () => {
+        try {
+          if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+            globalThis.localStorage.removeItem('jadwalin-research-outbox')
+          }
+        } catch {}
+        set({ researchConsent: 'DECLINED' })
+      },
+      resetAnonymousUserId: () =>
+        set({
+          anonymousUserId: generateAnonymousUserId(),
+          completedResearchRuns: 0,
+        }),
+      incrementCompletedResearchRuns: () =>
+        set((state) => ({
+          completedResearchRuns: (state.completedResearchRuns ?? 0) + 1,
+        })),
       resetToDefaults: () => {
         try {
           if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
             globalThis.localStorage.removeItem('jadwalin-skip-story-pref')
           }
         } catch {}
-        set(DEFAULT_SETTINGS)
+        set((state) => ({
+          ...DEFAULT_SETTINGS,
+          researchConsent: state.researchConsent,
+          anonymousUserId: state.anonymousUserId,
+          researchDemographics: state.researchDemographics,
+          completedResearchRuns: state.completedResearchRuns,
+        }))
       },
     }),
     {
       name: 'jadwalin-settings',
+      version: 2,
+      migrate: (persistedState: unknown) => {
+        const s = (persistedState && typeof persistedState === 'object' ? persistedState : {}) as Record<string, unknown>
+        return {
+          ...DEFAULT_SETTINGS,
+          ...s,
+          anonymousUserId: typeof s.anonymousUserId === 'string' && s.anonymousUserId.startsWith('USR-')
+            ? s.anonymousUserId
+            : generateAnonymousUserId(),
+          researchConsent: s.researchConsent === 'GRANTED' || s.researchConsent === 'DECLINED' ? s.researchConsent : 'UNSET',
+          researchDemographics: s.researchDemographics ?? null,
+          completedResearchRuns: typeof s.completedResearchRuns === 'number' ? s.completedResearchRuns : 0,
+        }
+      },
       onRehydrateStorage: () => (state) => {
         if (state?.locale) {
           setActiveLocale(state.locale)

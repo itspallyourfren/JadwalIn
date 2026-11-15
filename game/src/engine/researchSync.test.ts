@@ -1,10 +1,20 @@
 // src/engine/researchSync.test.ts - Unit Tests for Research Data Sync
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, beforeEach } from 'vitest'
+import React from 'react'
+import { renderToString } from 'react-dom/server'
 import type { ActiveRunState, Maps15Evaluation } from '../data/types'
 import {
   DEFAULT_RESEARCH_WEBHOOK_URL,
+  OPEN_RESEARCH_OUTBOX_KEY,
   buildResearchPayload,
+  buildOpenResearchPayload,
+  enqueueOpenResearchRun,
+  getResearchOutbox,
+  flushResearchOutbox,
 } from './researchSync'
+import { evaluateMaps15 } from './mapsReflection'
+import { useSettingsStore, resolveAgeGroup } from '../store/useSettingsStore'
+import { ResearchConsentModal } from '../components/ResearchConsentModal'
 
 describe('Research Sync Engine', () => {
   it('has valid default Google Apps Script Webhook URL', () => {
@@ -118,5 +128,238 @@ describe('Research Sync Engine', () => {
     expect(payload.archetypeId).toBe('ARCH_STRATEGIC')
     expect(payload.topCards).toBe('TEK_01:4')
     expect(payload.telemetryCode).toBe('JADWALIN-V2|TEST')
+  })
+
+  describe('Open Research V3: 6-Variable Psychometrics, Consent Gate & Outbox Queue', () => {
+    const memStorage: Record<string, string> = {}
+    beforeEach(() => {
+      if (typeof globalThis !== 'undefined' && !('localStorage' in globalThis)) {
+        Object.defineProperty(globalThis, 'localStorage', {
+          value: {
+            getItem: (k: string) => (k in memStorage ? memStorage[k] : null),
+            setItem: (k: string, v: string) => {
+              memStorage[k] = String(v)
+            },
+            removeItem: (k: string) => {
+              delete memStorage[k]
+            },
+            clear: () => {
+              for (const k of Object.keys(memStorage)) delete memStorage[k]
+            },
+          },
+          configurable: true,
+        })
+      }
+      globalThis.localStorage.clear()
+      useSettingsStore.setState({
+        researchConsent: 'UNSET',
+        researchDemographics: null,
+        completedResearchRuns: 0,
+      })
+    })
+
+    it('resolves developmental age groups accurately from exact age', () => {
+      expect(resolveAgeGroup(13)).toBe('<15')
+      expect(resolveAgeGroup(16)).toBe('15-17')
+      expect(resolveAgeGroup(19)).toBe('18-21')
+      expect(resolveAgeGroup(23)).toBe('22-25')
+      expect(resolveAgeGroup(28)).toBe('26-30')
+      expect(resolveAgeGroup(34)).toBe('>30')
+    })
+
+    it('computes all 6 psychometric variables from realistic gameplay telemetry', () => {
+      const realisticRun: ActiveRunState = {
+        seed: 202611,
+        rngState: 99812,
+        gameState: 'STATE_RUN_COMPLETE',
+        characterId: 'CHR-01',
+        stats: { energy: 5, joy: 6, stress: 5 },
+        phase: 'Malam',
+        cycle: 16,
+        deck: ['TEK_01', 'TEK_02', 'TEK_10', 'TEK_11'],
+        drawPile: [],
+        discardPile: [],
+        exhaustPile: [],
+        hand: [],
+        rerollsLeft: 2,
+        thinningUsed: false,
+        courseUnderstanding: { 'Komunikasi Massa': 88, 'Riset Komunikasi': 80 },
+        absenceCount: 1,
+        burnoutStreak: 0,
+        apathyStreak: 0,
+        activeConditions: [],
+        selectedTaskId: null,
+        lectureActive: false,
+        pendingEventId: null,
+        actionHistory: [
+          { id: 'a1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_10', title: 'Time Blocking', description: 'Blok waktu', decisionTimeMs: 5200, deltaStats: { energy: -2, joy: 1, stress: 2 } },
+          { id: 'a2', cycle: 2, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_01', title: 'Pomodoro', description: 'Fokus 25m', decisionTimeMs: 4100, deltaStats: { energy: -2, joy: 0, stress: 6 } },
+          { id: 'a3', cycle: 3, phase: 'Sore', type: 'CARD', techniqueId: 'TEK_02', title: 'Task Chunking', description: 'Pecah tugas', decisionTimeMs: 3800, deltaStats: { energy: -2, joy: -1, stress: 0 } },
+          { id: 'a4', cycle: 4, phase: 'Malam', type: 'REST', title: 'Tidur Nyenyak', description: 'Istirahat penuh', decisionTimeMs: 2900, deltaStats: { energy: 6, joy: 2, stress: -5 } },
+          { id: 'a5', cycle: 15, phase: 'Sore', type: 'TURN_IN', title: 'Kumpul Tugas', description: 'Kumpulkan via Aturan 85%', decisionTimeMs: 4500 },
+        ],
+        activeTasks: [
+          {
+            id: 'TSK-0101',
+            characterId: 'CHR-01',
+            name: 'Makalah Komunikasi',
+            course: 'Komunikasi Massa',
+            scale: 'Sedang',
+            targetProgress: 50,
+            targetUnderstanding: 60,
+            progress: 50,
+            status: 'COMPLETED',
+            spawnRange: { minCycle: 1, maxCycle: 5 },
+            probability: 'Pasti',
+            lifespanBabak: 20,
+            remainingBabak: 8,
+          },
+          {
+            id: 'TSK-0199',
+            characterId: 'CHR-01',
+            name: 'Skripsi: Analisis Media',
+            course: 'Tugas Akhir',
+            scale: 'Tugas Akhir',
+            targetProgress: 100,
+            targetUnderstanding: 90,
+            progress: 90,
+            status: 'COMPLETED',
+            spawnRange: { minCycle: 8, maxCycle: 9 },
+            probability: 'Pool TA (Pasti)',
+            lifespanBabak: 24,
+            remainingBabak: 2,
+          },
+        ],
+        finalGpa: 3.42,
+        finalScore: 84,
+        finalEndingId: 'END_05',
+      }
+
+      const evalData = evaluateMaps15(realisticRun)
+      const payload = buildOpenResearchPayload(
+        realisticRun,
+        evalData,
+        {
+          anonymousUserId: 'USR-7F3A-91B2',
+          runSequenceNumber: 1,
+          playerLocale: 'id',
+          age: 20,
+          ageGroup: '18-21',
+          activityStatus: 'MAHASISWA',
+          gender: 'Perempuan',
+          signatureMeta: 'strokes:2|len:164|ts:2026-11-16T03:00:00.000Z',
+          signatureDataUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+        },
+        'RUN-TEST-001'
+      )
+
+      expect(payload.runId).toBe('RUN-TEST-001')
+      expect(payload.anonymousUserId).toBe('USR-7F3A-91B2')
+      expect(payload.age).toBe(20)
+      expect(payload.ageGroup).toBe('18-21')
+      expect(payload.activityStatus).toBe('MAHASISWA')
+      // Variable 1: MAPS-15
+      expect(payload.mapsOverallScore).toBeGreaterThanOrEqual(0)
+      expect(payload.mapsOverallScore).toBeLessThanOrEqual(100)
+      // Variable 2: SRL
+      expect(payload.srlPlanningRatio).toBe(67) // 2 out of 3 cards (TEK_10, TEK_02)
+      expect(payload.srlMonitoringRatio).toBe(100) // rested before energy 0 or stress 9
+      // Variable 3: Coping (1 card + 1 rest while stress >= 7 -> 50% / Balanced)
+      expect(payload.copingProblemFocusedRate).toBe(50)
+      expect(payload.copingDominantStyle).toBe('Balanced')
+      console.log('SAMPLE_OPEN_RESEARCH_PAYLOAD:', JSON.stringify(payload))
+      // Variable 4: Burnout
+      expect(payload.burnoutHighStressBabak).toBe(2) // a2 (stress=8) and a3 (stress=9)
+      // Variable 5: Decision Style
+      expect(payload.avgLatencySeconds).toBeGreaterThan(0)
+      expect(payload.decisionStyleLabel).toBe('Balanced-Deliberative')
+      // Variable 6: Perfectionism & Clutch
+      expect(payload.used85ClutchRule).toBe(true)
+      expect(payload.perfectionismTendency).toBe('Pragmatic-Clutch')
+      // Full Gameplay Record
+      expect(JSON.parse(payload.actionHistoryJson)).toHaveLength(5)
+      expect(JSON.parse(payload.tasksSnapshotJson)).toHaveLength(2)
+      expect(JSON.parse(payload.courseUnderstandingJson)['Komunikasi Massa']).toBe(88)
+      expect(JSON.parse(payload.deckAndConditionsJson).deck).toContain('TEK_01')
+      expect(payload.replayBundleBase64.length).toBeGreaterThan(20)
+    })
+
+    it('queues payloads without duplicates and clears outbox on consent withdrawal', async () => {
+      const dummyRun: ActiveRunState = {
+        seed: 100,
+        rngState: 100,
+        gameState: 'STATE_RUN_COMPLETE',
+        characterId: 'CHR-01',
+        stats: { energy: 5, joy: 5, stress: 4 },
+        phase: 'Pagi',
+        cycle: 16,
+        deck: [],
+        drawPile: [],
+        discardPile: [],
+        exhaustPile: [],
+        hand: [],
+        rerollsLeft: 2,
+        thinningUsed: false,
+        courseUnderstanding: {},
+        absenceCount: 0,
+        burnoutStreak: 0,
+        apathyStreak: 0,
+        activeConditions: [],
+        selectedTaskId: null,
+        lectureActive: false,
+        pendingEventId: null,
+        actionHistory: [],
+        activeTasks: [],
+        finalGpa: 3.0,
+        finalScore: 70,
+        finalEndingId: 'END_03',
+      }
+      const evalData = evaluateMaps15(dummyRun)
+      const p1 = buildOpenResearchPayload(
+        dummyRun,
+        evalData,
+        {
+          anonymousUserId: 'USR-1111-2222',
+          runSequenceNumber: 1,
+          playerLocale: 'en',
+          age: 17,
+          ageGroup: '15-17',
+          activityStatus: 'SMA',
+          gender: 'Laki-laki',
+          signatureMeta: 'strokes:1|len:80|ts:2026-11-16',
+          signatureDataUrl: 'data:image/png;base64,TEST',
+        },
+        'RUN-DEDUPE-1'
+      )
+
+      enqueueOpenResearchRun(p1)
+      enqueueOpenResearchRun(p1) // duplicate ID should be ignored
+      expect(getResearchOutbox().length).toBe(1)
+
+      // Without configured webhook URL, flush retains queue safely without crashing
+      const flushRes = await flushResearchOutbox('')
+      expect(flushRes.sentCount).toBe(0)
+      expect(flushRes.remainingCount).toBe(1)
+
+      // Consent withdrawal clears outbox immediately
+      useSettingsStore.getState().declineResearchConsent()
+      expect(useSettingsStore.getState().researchConsent).toBe('DECLINED')
+      expect(getResearchOutbox().length).toBe(0)
+      expect(
+        typeof globalThis !== 'undefined' && 'localStorage' in globalThis
+          ? globalThis.localStorage.getItem(OPEN_RESEARCH_OUTBOX_KEY)
+          : null
+      ).toBeNull()
+    })
+
+    it('renders ResearchConsentModal cleanly via SSR without throwing', () => {
+      const html = renderToString(
+        React.createElement(ResearchConsentModal, { onComplete: () => {} })
+      )
+      expect(html).toContain('Undangan Partisipasi Riset Perilaku Belajar')
+      expect(html).toContain('Setuju untuk Partisipasi')
+      expect(html).toContain('Tidak Setuju untuk Partisipasi')
+      expect(html).not.toContain('>SLANG<')
+    })
   })
 })

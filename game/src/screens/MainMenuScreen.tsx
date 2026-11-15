@@ -20,6 +20,8 @@ import {
 } from '../data/annaMainMenuDialogues';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tPhase } from '../engine/i18n';
+import { ResearchConsentModal } from '../components/ResearchConsentModal';
+import { flushResearchOutbox } from '../engine/researchSync';
 
 declare const __APP_VERSION__: string | undefined;
 declare const __GIT_BRANCH__: string | undefined;
@@ -210,6 +212,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
   const locale = useSettingsStore((s) => s.locale);
+  const researchConsent = useSettingsStore((s) => s.researchConsent);
+
+  useEffect(() => {
+    if (researchConsent === 'GRANTED') {
+      void flushResearchOutbox();
+    }
+  }, [researchConsent]);
 
   const [showSettings, setShowSettings] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
@@ -755,6 +764,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         isOpen={showBulletinModal}
         onClose={() => setShowBulletinModal(false)}
       />
+      {researchConsent === 'UNSET' && (
+        <ResearchConsentModal onComplete={() => {}} />
+      )}
 
       {/* Modal Konfirmasi Reset Semester */}
       {showResetConfirm && (

@@ -13,6 +13,7 @@ import {
   flushResearchOutbox,
 } from './researchSync'
 import { evaluateMaps15 } from './mapsReflection'
+import { useGameStore } from '../store/useGameStore'
 import { useSettingsStore, resolveAgeGroup } from '../store/useSettingsStore'
 import { ResearchConsentModal } from '../components/ResearchConsentModal'
 
@@ -360,6 +361,51 @@ describe('Research Sync Engine', () => {
       expect(html).toContain('Setuju untuk Partisipasi')
       expect(html).toContain('Tidak Setuju untuk Partisipasi')
       expect(html).not.toContain('>SLANG<')
+    })
+
+    it('flushes payloads exceeding 64 KiB without keepalive: true so browsers do not silently drop full runs', async () => {
+      const store = useGameStore.getState()
+      store.initRun('CHR-01')
+      const run = useGameStore.getState().currentRun!
+      const evalData = evaluateMaps15(run)
+      const largePayload = buildOpenResearchPayload(
+        run,
+        evalData,
+        {
+          anonymousUserId: 'USR-LARGE-01',
+          runSequenceNumber: 1,
+          playerLocale: 'id',
+          age: 20,
+          ageGroup: '18-21',
+          activityStatus: 'MAHASISWA',
+          gender: 'Laki-laki',
+          signatureMeta: 'strokes:1|len:50|ts:2026-01-01',
+          signatureDataUrl: 'data:image/png;base64,TEST',
+        },
+        'RUN-LARGE-64KB'
+      )
+      largePayload.actionHistoryJson = 'x'.repeat(70000)
+
+      enqueueOpenResearchRun(largePayload)
+
+      const originalFetch = globalThis.fetch
+      let capturedInit: RequestInit | undefined
+      globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
+        capturedInit = init
+        return {
+          ok: true,
+          json: async () => ({ status: 'ok', runId: 'RUN-LARGE-64KB' }),
+        } as Response
+      }) as typeof fetch
+
+      try {
+        const res = await flushResearchOutbox('https://script.google.com/macros/s/test/exec')
+        expect(res.sentCount).toBe(1)
+        expect(res.remainingCount).toBe(0)
+        expect(capturedInit?.keepalive).toBeUndefined()
+      } finally {
+        globalThis.fetch = originalFetch
+      }
     })
   })
 })

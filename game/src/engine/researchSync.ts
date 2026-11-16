@@ -594,52 +594,68 @@ export const enqueueOpenResearchRun = (payload: OpenResearchPayload): OpenResear
   return next
 }
 
+let activeFlushPromise: Promise<{ sentCount: number; remainingCount: number }> | null = null
+
 export const flushResearchOutbox = async (
   targetUrl: string = DEFAULT_OPEN_RESEARCH_WEBHOOK_URL
 ): Promise<{ sentCount: number; remainingCount: number }> => {
-  const queue = getResearchOutbox()
-  if (queue.length === 0 || !targetUrl || !targetUrl.startsWith('http')) {
-    return { sentCount: 0, remainingCount: queue.length }
-  }
+  if (activeFlushPromise) return activeFlushPromise
 
-  const remaining: OpenResearchPayload[] = []
-  let sentCount = 0
+  const runFlush = async (): Promise<{ sentCount: number; remainingCount: number }> => {
+    const queue = getResearchOutbox()
+    if (queue.length === 0 || !targetUrl || !targetUrl.startsWith('http')) {
+      return { sentCount: 0, remainingCount: queue.length }
+    }
 
-  for (const item of queue) {
-    try {
-      const response = await fetch(targetUrl, {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(item),
-      })
+    const remaining: OpenResearchPayload[] = []
+    let sentCount = 0
 
-      if (!response.ok) {
-        remaining.push(item)
-        continue
-      }
-
+    for (const item of queue) {
       try {
-        const json = (await response.json()) as { status?: string }
-        if (json?.status === 'ok') {
-          sentCount += 1
-        } else {
+        const bodyStr = JSON.stringify(item)
+        // NOTE: Do NOT set `keepalive: true` here — browsers enforce a strict 64 KiB cap
+        // on keepalive fetch bodies, which silently rejects full 16-cycle gameplay records.
+        const response = await fetch(targetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr,
+        })
+
+        if (!response.ok) {
+          console.warn('[ResearchSync] Webhook HTTP error:', response.status, response.statusText)
           remaining.push(item)
+          continue
         }
-      } catch {
-        // Fallback if Google Apps Script redirect strips JSON body under strict browser policy
-        sentCount += 1
+
+        try {
+          const json = (await response.json()) as { status?: string; message?: string }
+          if (json?.status === 'ok') {
+            sentCount += 1
+          } else {
+            console.warn('[ResearchSync] Webhook returned non-ok status:', json)
+            remaining.push(item)
+          }
+        } catch {
+          // Fallback if Google Apps Script redirect strips JSON body under strict browser policy
+          sentCount += 1
+        }
+      } catch (err) {
+        console.warn('[ResearchSync] Outbox flush error:', err)
+        remaining.push(item)
       }
-    } catch {
-      remaining.push(item)
     }
+
+    try {
+      if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
+        globalThis.localStorage.setItem(OPEN_RESEARCH_OUTBOX_KEY, JSON.stringify(remaining))
+      }
+    } catch {}
+
+    return { sentCount, remainingCount: remaining.length }
   }
 
-  try {
-    if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
-      globalThis.localStorage.setItem(OPEN_RESEARCH_OUTBOX_KEY, JSON.stringify(remaining))
-    }
-  } catch {}
-
-  return { sentCount, remainingCount: remaining.length }
+  activeFlushPromise = runFlush().finally(() => {
+    activeFlushPromise = null
+  })
+  return activeFlushPromise
 }

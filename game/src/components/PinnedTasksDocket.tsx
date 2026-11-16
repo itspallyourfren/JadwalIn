@@ -6,7 +6,7 @@ import { soundManager } from './AudioPlayer';
 import type { ActiveRunState, TaskId, TaskRunState } from '../data/types';
 import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
 import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask } from '../engine/formula';
-import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
+import { getMahikaTaskTriageInfo, getNindyaEasyNextCheckpointCap } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeTask, tCourse, tPhase, tOptionalCategory, tCompetitionTier } from '../engine/i18n';
@@ -39,6 +39,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   }
   const isRasheed = run.characterId === 'CHR-10';
   const isNindya = run.characterId === 'CHR-11';
+  const isNindyaEasy = run.characterId === 'CHR-24';
   const isMahika = run.characterId === 'CHR-08';
   const slotCount = isRasheed ? 2 : 3;
 
@@ -329,6 +330,19 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   </span>
                 </div>
               )}
+
+              {/* Sticky Note Tahap Asistensi Otomatis Nindya Santai (CHR-24) */}
+              {isNindyaEasy && (() => {
+                const easyCap = getNindyaEasyNextCheckpointCap(task);
+                if (easyCap === null) return null;
+                const capPct = Math.round((easyCap / Math.max(1, task.targetProgress)) * 100);
+                return (
+                  <div className="absolute -bottom-2.5 right-6 z-20 px-2.5 py-0.5 rounded-b-md text-xs font-black tracking-wider uppercase flex items-center gap-1 shadow-xs pointer-events-none select-none border-b-2 border-x-2 bg-blue-100 border-blue-500 text-blue-900">
+                    <Ruler size={12} className="text-blue-600" />
+                    <span>{`ACC ${capPct}%`}</span>
+                  </div>
+                );
+              })()}
 
               {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas 100% atau 85% Nekat) */}
               {isReady ? (

@@ -1030,5 +1030,87 @@ export const applyExpertTechniqueAdjustments = (
     }
   }
 
+  if (run.characterId === 'CHR-22') {
+    if (targetTask && (targetTask.scale === 'Besar' || targetTask.scale === 'Tugas Akhir')) {
+      res.progressGain = Math.round(res.progressGain * 0.8)
+    }
+    const rawJoyDelta = res.nextJoy - curStats.joy
+    const adjustedJoyDelta = applyBhumiMindfulnessJoyModifier(rawJoyDelta)
+    const rawStressDelta = res.nextStress - curStats.stress
+    const conv = applyBhumiMindfulnessStressCap(rawStressDelta, curStats.energy, curStats.joy)
+    res.nextStress = clampStat(curStats.stress + conv.cappedStressDelta)
+    res.nextJoy = clampStat(curStats.joy + adjustedJoyDelta + conv.bonusJoy)
+    res.energyCost += conv.bonusEnergy
+  }
+
+  if (run.characterId === 'CHR-23') {
+    res.extraUnderstanding = Math.round(res.extraUnderstanding * 0.7)
+  }
+
+  if (run.characterId === 'CHR-24') {
+    const pinnedCount = (run.pinnedTaskIds ?? []).filter((id) =>
+      run.activeTasks?.some((t) => t.id === id && t.status === 'ACTIVE')
+    ).length
+    if (!options?.isFreeEnergy && pinnedCount < 2) {
+      res.energyCost -= 2
+    }
+    if (res.progressGain > 0) {
+      res.progressGain += calcNindyaEasyUncollectedBonus(run.activeTasks ?? [])
+    }
+  }
+
   return res
+}
+
+// --- Easy Variants (CHR-22 Bhumi, CHR-23 Rasheed, CHR-24 Nindya) ---
+
+export const applyBhumiMindfulnessStressCap = (
+  rawStressDelta: number,
+  currentEnergy: number,
+  _currentJoy: number
+): { cappedStressDelta: number; bonusEnergy: number; bonusJoy: number } => {
+  if (rawStressDelta <= 3) {
+    return { cappedStressDelta: rawStressDelta, bonusEnergy: 0, bonusJoy: 0 }
+  }
+  const excess = rawStressDelta - 3
+  const rawBonusEnergy = Math.ceil(excess / 2)
+  const rawBonusJoy = Math.floor(excess / 2)
+  const energyRoom = Math.max(0, 10 - currentEnergy)
+  const bonusEnergy = Math.min(rawBonusEnergy, energyRoom)
+  const redirectedToJoy = rawBonusEnergy - bonusEnergy
+  return {
+    cappedStressDelta: 3,
+    bonusEnergy,
+    bonusJoy: rawBonusJoy + redirectedToJoy,
+  }
+}
+
+export const applyBhumiMindfulnessJoyModifier = (rawJoyDelta: number): number => {
+  if (rawJoyDelta <= 0) return rawJoyDelta
+  return Math.max(0, rawJoyDelta - 1)
+}
+
+export const calcRasheedEasyAiProgress = (courseUnderstanding: number): number => {
+  return 1 + Math.floor(Math.max(0, courseUnderstanding) / 25)
+}
+
+export const calcNindyaEasyUncollectedBonus = (activeTasks: readonly TaskRunState[]): number => {
+  return activeTasks.filter((t) => t.status === 'ACTIVE' && !t.isCourseStudyTask).length
+}
+
+export const getNindyaEasyNextCheckpointCap = (
+  task: Pick<TaskRunState, 'scale' | 'progress' | 'targetProgress'>
+): number | null => {
+  if (task.scale === 'Kecil' || task.targetProgress <= 0) return null
+  const ratios =
+    task.scale === 'Tugas Akhir'
+      ? [0.25, 0.5, 0.75, 0.9]
+      : [0.5, 0.75]
+  for (const r of ratios) {
+    const threshold = Math.ceil(task.targetProgress * r)
+    if (task.progress < threshold) {
+      return threshold
+    }
+  }
+  return null
 }

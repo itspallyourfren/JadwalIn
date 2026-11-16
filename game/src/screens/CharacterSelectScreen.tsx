@@ -46,12 +46,17 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
   const easyRoster = EXPERT_CHARACTERS.filter((c) => ['CHR-22', 'CHR-23', 'CHR-24'].includes(c.id));
   const fullRegularRoster = [...regularRoster, ...easyRoster];
 
-  const characters =
+  const rawCharacters =
     rosterTab === 'regular'
       ? fullRegularRoster
       : rosterTab === 'expert'
       ? expertRoster
       : [...regularRoster, ...EXPERT_CHARACTERS];
+
+  // Urutkan agar seluruh karakter yang sudah terbuka (unlocked) tampil di atas, dan yang masih terkunci (isComingSoon) turun ke bawah
+  const characters = [...rawCharacters].sort(
+    (a, b) => Number(Boolean(a.isComingSoon)) - Number(Boolean(b.isComingSoon))
+  );
 
   const current = characters[selectedIdx] ?? characters[0];
   const localizedCurrent = localizeCharacter(current, locale);

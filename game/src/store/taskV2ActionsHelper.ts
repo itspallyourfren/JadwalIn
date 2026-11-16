@@ -217,6 +217,12 @@ export const applyOptionalTaskTurnIn = (
     }
   }
 
+  if (isReady && run.characterId === 'CHR-24') {
+    nextStats = { ...nextStats, energy: clampStat(nextStats.energy + 1) }
+    specialEffects.push('⚡ Resilient Builder: Mengumpulkan tugas memulihkan +1 Energi')
+    alerts.push({ text: '⚡ Resilient Builder: +1 Energi', type: 'gain' })
+  }
+
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== target.id)
   const nextSelected =
     run.selectedTaskId === target.id
@@ -295,8 +301,10 @@ export const applyAcceptOptionalTask = (run: ActiveRunState): ActiveRunState => 
     description: `Menerima tawaran tugas opsional kategori ${offer.category}.`,
   }
 
+  const isBhumiEasy = run.characterId === 'CHR-22'
   return {
     ...run,
+    stats: isBhumiEasy ? { ...run.stats, stress: clampStat(run.stats.stress + 1) } : run.stats,
     activeTasks: nextTasks,
     activeOptionalTasks: [...(run.activeOptionalTasks ?? []), offer],
     offeredOptionalDefinitionIds: offer.definitionId
@@ -310,6 +318,7 @@ export const applyAcceptOptionalTask = (run: ActiveRunState): ActiveRunState => 
     pendingFloatingAlerts: [
       ...(run.pendingFloatingAlerts ?? []),
       { text: `📋 Tugas ${offer.name} diterima!`, type: 'info' },
+      ...(isBhumiEasy ? [{ text: '🧘 Beban Tugas Baru: +1 Stres', type: 'stress' as const }] : []),
     ],
   }
 }

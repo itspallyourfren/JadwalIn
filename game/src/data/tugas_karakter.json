@@ -5956,5 +5956,626 @@
       "endPhase": "Pagi",
       "appearChance": 1
     }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-2201",
+    "name": "Refleksi Wawancara Konseling Suportif",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-2202",
+    "name": "Analisis Kasus Gangguan Kecemasan Umum",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 3,
+    "id": "TSK-2203",
+    "name": "Penyusunan Aitem Skala Regulasi Emosi",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 3,
+    "id": "TSK-2204",
+    "name": "Uji Validitas & Reliabilitas Alpha",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 3,
+    "id": "TSK-2205",
+    "name": "Eksperimen Persepsi Visual Stroop Effect",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Sedang",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 3,
+    "id": "TSK-2206",
+    "name": "Makalah Arsitektur Memori Kerja",
+    "scale": "Besar",
+    "targetUnderstanding": 55,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 6 - 11",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Klinis & Konseling Dasar",
+    "sks": 4,
+    "id": "TSK-2207",
+    "name": "Studi Kasus Intervensi Regulasi Diri Mahasiswa",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 85,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikometri & Alat Ukur",
+    "sks": 3,
+    "id": "TSK-2208",
+    "name": "Penelitian Kuantitatif Prokrastinasi Akademik",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 95,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-22",
+    "course": "Psikologi Kognitif & Neurosains",
+    "sks": 3,
+    "id": "TSK-2209",
+    "name": "Skripsi Eksperimen Kognitif-Perilaku Terpadu",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 105,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-2301",
+    "name": "Klasifikasi Dataset Gambar dengan CNN",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-2302",
+    "name": "Tokenisasi & Embedding Transformer Model",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-2303",
+    "name": "Simulasi Inverse Kinematics Lengan 3-DOF",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-2304",
+    "name": "Kalibrasi PID Controller Motor DC",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 3,
+    "id": "TSK-2305",
+    "name": "Kalibrasi Kamera Stereo & Depth Map",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Sedang",
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 3,
+    "id": "TSK-2306",
+    "name": "Deteksi Objek Real-Time YOLOv8",
+    "scale": "Besar",
+    "targetUnderstanding": 55,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 6 - 11",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "sks": 4,
+    "id": "TSK-2307",
+    "name": "Prototipe Lengan Robot AI Otonom 6-DOF",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 85,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Kinematika & Dinamika Robot Otonom",
+    "sks": 4,
+    "id": "TSK-2308",
+    "name": "Sistem Navigasi Mobil Otonom Mini SLAM Lidar",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 95,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-23",
+    "course": "Computer Vision & Sensor Fusion",
+    "sks": 3,
+    "id": "TSK-2309",
+    "name": "Skripsi: Deep Reinforcement Learning Robotika",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 105,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-2401",
+    "name": "Studi Tipologi Ruang Komunal Hunian",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-2402",
+    "name": "Transformasi Konsep Massa & Gubahan Bentuk",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-2403",
+    "name": "Detail Sambungan Baja & Fasad Kaca",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-2404",
+    "name": "Maket Fasad & Struktur Cangkang Bentang Lebar",
+    "scale": "Besar",
+    "targetUnderstanding": 55,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 6 - 11",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "sks": 3,
+    "id": "TSK-2405",
+    "name": "Analisis Tapak & Mikroklimat Tropis",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Sedang",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "sks": 3,
+    "id": "TSK-2406",
+    "name": "Kajian Pencahayaan Alami & Shading Fasad",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Studio Perancangan Arsitektur Lanjut",
+    "sks": 4,
+    "id": "TSK-2407",
+    "name": "Perancangan Terminal Bandara Ramah Lingkungan",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 85,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "sks": 4,
+    "id": "TSK-2408",
+    "name": "Pusat Riset Oseanografi Terapung Struktur Cangkang Beton",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 95,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-24",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "sks": 3,
+    "id": "TSK-2409",
+    "name": "Skripsi & Maket Master: Revitalisasi Waterfront Heritage 1:100",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 105,
+    "targetProgress": 130,
+    "cycleRangeText": "Cycle 8 - 9",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 9
+    },
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   }
 ]

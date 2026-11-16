@@ -2,7 +2,7 @@ import React from 'react';
 import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity, Ruler } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
 import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask } from '../engine/formula';
-import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMechanics';
+import { isNindyaScaleLocked, getMahikaTaskTriageInfo, getNindyaEasyNextCheckpointCap } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
@@ -254,6 +254,17 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <span>{triageInfo.tier === 'DARURAT' ? '🚨 DARURAT (+45%)' : triageInfo.tier === 'PRIORITAS' ? '⚠️ PRIORITAS (+30%)' : '🩺 STABIL (+15%)'}</span>
             </span>
           )}
+          {characterId === 'CHR-24' && isAvailable && (() => {
+            const easyCap = getNindyaEasyNextCheckpointCap(task);
+            if (easyCap === null) return null;
+            const capPct = Math.round((easyCap / Math.max(1, task.targetProgress)) * 100);
+            return (
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-900 border border-blue-400 flex items-center gap-1 whitespace-nowrap">
+                <Ruler size={12} className="text-blue-600 shrink-0" />
+                <span>{`ACC ${capPct}%`}</span>
+              </span>
+            );
+          })()}
         </div>
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs text-xs">
           <Clock size={12} />

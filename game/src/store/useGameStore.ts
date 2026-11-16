@@ -601,6 +601,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
                 }
               }
             }
+            if (run.characterId === 'CHR-22') {
+              nextStatsFromOptFail = {
+                ...nextStatsFromOptFail,
+                stress: clampStat(nextStatsFromOptFail.stress + newlyAppeared.length),
+              }
+              v2Alerts.push({ text: `🧘 Beban Tugas Baru: +${newlyAppeared.length} Stres`, type: 'stress' })
+            }
           }
         }
 
@@ -730,7 +737,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
             pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
             pendingEventId: rolledEvent ?? nextRun.pendingEventId,
-            pendingFloatingAlerts: [...(v2NightState.pendingFloatingAlerts ?? []), ...v2Alerts],
+            pendingFloatingAlerts: [
+              ...(v2NightState.pendingFloatingAlerts ?? []),
+              ...v2Alerts,
+              ...(expNight.easyAiAlert ? [expNight.easyAiAlert] : []),
+            ],
             gameState: nextGameState,
             activeStoryId: chapterStoryId,
           }
@@ -840,7 +851,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               pendingTaskArrival: arrivalTask ?? run.pendingTaskArrival,
               pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
               pendingEventId: rolledEvent ?? run.pendingEventId,
-              pendingFloatingAlerts: [...(finalDayRun.pendingFloatingAlerts ?? []), ...v2Alerts],
+              pendingFloatingAlerts: [
+                ...(finalDayRun.pendingFloatingAlerts ?? []),
+                ...v2Alerts,
+                ...(expTurn.easyAiAlert ? [expTurn.easyAiAlert] : []),
+              ],
             }),
           })
         }

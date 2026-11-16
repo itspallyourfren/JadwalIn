@@ -437,6 +437,9 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     'CHR-10': 'chr_10_rasheed',
     'CHR-11': 'chr_11_nindya',
     'CHR-12': 'chr_12_pia',
+    'CHR-22': 'chr_07_bhumi',
+    'CHR-23': 'chr_10_rasheed',
+    'CHR-24': 'chr_11_nindya',
   };
 
   const code = charCodeMap[charId];

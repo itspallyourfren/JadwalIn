@@ -107,8 +107,11 @@ export const selectRunTaskPool = (
   fillQuota('Sedang', 1)
   fillQuota('Besar', 1)
 
+  const isEasyVariant = characterId === 'CHR-22' || characterId === 'CHR-23' || characterId === 'CHR-24'
+  const cappedRegular = isEasyVariant ? chosenRegular.slice(0, 6) : chosenRegular
+
   // 4. Inisialisasi Starter Active Tasks (Hanya tugas yang mulai di Cycle 1)
-  const sortedCandidates = [...chosenRegular]
+  const sortedCandidates = [...cappedRegular]
     .filter((t) => t.scale === 'Kecil' || t.scale === 'Sedang')
     .sort((a, b) => a.spawnRange.minCycle - b.spawnRange.minCycle)
 
@@ -123,8 +126,8 @@ export const selectRunTaskPool = (
     activeStarterIds.add(sortedCandidates[0].id)
   }
 
-  const activeStarters = chosenRegular.filter((t) => activeStarterIds.has(t.id))
-  const queuedRegular = chosenRegular.filter((t) => !activeStarterIds.has(t.id))
+  const activeStarters = cappedRegular.filter((t) => activeStarterIds.has(t.id))
+  const queuedRegular = cappedRegular.filter((t) => !activeStarterIds.has(t.id))
   const allRunTasks = [...activeStarters, ...queuedRegular, chosenTa]
 
   return allRunTasks.map((t) => {

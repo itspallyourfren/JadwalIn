@@ -1241,6 +1241,71 @@ export function localizeFloatingBadgeTextImpl(
     });
   }
 
+  if (text.includes('Mindfulness: Stres Berlebih Dikonversi') || text.includes('Mindfulness: Stres Diredam')) {
+    return pick(locale, {
+      en: '🧘 Mindfulness: Excess Stress Converted!',
+      'en-slang': '🧘 Mindfulness: Excess Panic Converted!',
+      zh: '🧘 正念：过量压力已转化！',
+      ja: '🧘 マインドフルネス：余剰ストレスを変換！',
+      'es-MX': '🧘 Mindfulness: ¡Estrés Excedente Convertido!',
+    });
+  }
+  const newTaskStressMatch = text.match(/Beban Tugas Baru:\s*\+(\d+)\s*Stres/i);
+  if (newTaskStressMatch) {
+    const amt = newTaskStressMatch[1];
+    const stressLbl = ctx.t('common.stress', undefined, locale);
+    return pick(locale, {
+      en: `🧘 New Task Burden: +${amt} ${stressLbl}`,
+      'en-slang': `🧘 New Task Load: +${amt} ${stressLbl}`,
+      zh: `🧘 新任务负担：+${amt} ${stressLbl}`,
+      ja: `🧘 新課題の負担：+${amt} ${stressLbl}`,
+      'es-MX': `🧘 Carga de Nueva Tarea: +${amt} ${stressLbl}`,
+    });
+  }
+  const easyAiProgMatch = text.match(/Friendly Companion:\s*\+(\d+)\s*Progres/i);
+  if (easyAiProgMatch) {
+    const amt = easyAiProgMatch[1];
+    const progLbl = ctx.t('common.progress', undefined, locale);
+    return pick(locale, {
+      en: `🤖 Friendly Companion: +${amt} ${progLbl}`,
+      'en-slang': `🤖 Friendly Companion: +${amt} ${progLbl}`,
+      zh: `🤖 友善伙伴：+${amt} ${progLbl}`,
+      ja: `🤖 フレンドリー・コンパニオン：+${amt} ${progLbl}`,
+      'es-MX': `🤖 Compañero Amigable: +${amt} ${progLbl}`,
+    });
+  }
+  if (text.includes('Resilient Builder: +1 Energi')) {
+    const engLbl = ctx.t('common.energy', undefined, locale);
+    return pick(locale, {
+      en: `⚡ Resilient Builder: +1 ${engLbl}`,
+      'en-slang': `⚡ Resilient Builder: +1 ${engLbl}`,
+      zh: `⚡ 坚韧建造者：+1 ${engLbl}`,
+      ja: `⚡ レジリエント・ビルダー：+1 ${engLbl}`,
+      'es-MX': `⚡ Constructora Resiliente: +1 ${engLbl}`,
+    });
+  }
+  if (text.includes('Meja Sepi (+2 Biaya Energi)')) {
+    const engLbl = ctx.t('common.energy', undefined, locale);
+    return pick(locale, {
+      en: `📐 Low Desk (+2 ${engLbl} Cost)`,
+      'en-slang': `📐 Empty Desk (+2 ${engLbl} Cost)`,
+      zh: `📐 桌面任务不足（+2 ${engLbl} 消耗）`,
+      ja: `📐 机の課題不足（+${engLbl} コスト2）`,
+      'es-MX': `📐 Mesa Baja (+2 Costo ${engLbl})`,
+    });
+  }
+  const checkpointMatch = text.match(/Asistensi Tahap\s+(\d+)%\s+Tuntas/i);
+  if (checkpointMatch) {
+    const pct = checkpointMatch[1];
+    return pick(locale, {
+      en: `📐 Checkpoint ${pct}% Reached (Auto-ACC!)`,
+      'en-slang': `📐 Checkpoint ${pct}% Cleared (Auto-ACC!)`,
+      zh: `📐 阶段节点 ${pct}% 已达成（自动通过！）`,
+      ja: `📐 中間段階 ${pct}% 到達（自動承認！）`,
+      'es-MX': `📐 Punto de Control ${pct}% Listo (¡Auto-ACC!)`,
+    });
+  }
+
   return text;
 }
 
@@ -2504,6 +2569,74 @@ export function formatActionLogEffectImpl(
       zh: `骰子 #${num}：${rest}`,
       ja: `ダイス #${num}：${rest}`,
       'es-MX': `Dado #${num}: ${rest}`,
+    });
+  }
+
+  if (eff.includes('Mindfulness: Efisiensi tugas Besar/Tugas Akhir -20%')) {
+    return pick(locale, {
+      en: '🧘 Mindfulness: Large/Thesis task progress -20%',
+      'en-slang': '🧘 Mindfulness: Big/Thesis task progress -20%',
+      zh: '🧘 正念：大型/毕业任务进度 -20%',
+      ja: '🧘 マインドフルネス：大/卒論課題の進捗 -20%',
+      'es-MX': '🧘 Mindfulness: Avance en tareas Grandes/Tesis -20%',
+    });
+  }
+  if (eff.includes('Mindfulness: Stres berlebih')) {
+    return pick(locale, {
+      en: '🧘 Mindfulness: Excess stress (>+3) converted into Energy & Joy!',
+      'en-slang': '🧘 Mindfulness: Excess panic (>+3) converted into Stamina & Vibe!',
+      zh: '🧘 正念：超出 +3 的压力已转化为体力与愉悦！',
+      ja: '🧘 マインドフルネス：+3 超過分のストレスを体力とメンタルに変換！',
+      'es-MX': '🧘 Mindfulness: ¡Estrés excedente (>+3) convertido en Pilas y Ánimo!',
+    });
+  }
+  if (eff.includes('Friendly Companion: Perolehan Pemahaman -30%') || eff.includes('Friendly Companion: Pemahaman kuliah -30%')) {
+    return pick(locale, {
+      en: '🤖 Friendly Companion: Understanding gain -30%',
+      'en-slang': '🤖 Friendly Companion: Brain Juice gain -30%',
+      zh: '🤖 友善伙伴：理解度获取 -30%',
+      ja: '🤖 フレンドリー・コンパニオン：理解度獲得 -30%',
+      'es-MX': '🤖 Compañero Amigable: Entendimiento obtenido -30%',
+    });
+  }
+  if (eff.includes('Resilient Builder: Mengumpulkan tugas memulihkan +1 Energi')) {
+    return pick(locale, {
+      en: '⚡ Resilient Builder: Task turn-in restores +1 Energy',
+      'en-slang': '⚡ Resilient Builder: Turn-in restores +1 Stamina',
+      zh: '⚡ 坚韧建造者：提交任务恢复 +1 体力',
+      ja: '⚡ レジリエント・ビルダー：課題提出で体力 +1 回復',
+      'es-MX': '⚡ Constructora Resiliente: Entregar tarea recupera +1 Pilas',
+    });
+  }
+  if (eff.includes('Resilient Builder: Meja < 2 tugas')) {
+    return pick(locale, {
+      en: '📐 Resilient Builder: < 2 desk tasks (+2 Energy Cost)',
+      'en-slang': '📐 Resilient Builder: < 2 desk tasks (+2 Stamina Cost)',
+      zh: '📐 坚韧建造者：桌面少于2项任务（+2 体力消耗）',
+      ja: '📐 レジリエント・ビルダー：机の課題2未満（+2 体力コスト）',
+      'es-MX': '📐 Constructora Resiliente: < 2 tareas en mesa (+2 Costo Pilas)',
+    });
+  }
+  const easyCheckpointEff = eff.match(/Asistensi tahap\s+(\d+)%\s+selesai/i);
+  if (easyCheckpointEff) {
+    const pct = easyCheckpointEff[1];
+    return pick(locale, {
+      en: `📐 Resilient Builder: ${pct}% checkpoint reached (Auto-ACC next phase)`,
+      'en-slang': `📐 Resilient Builder: ${pct}% checkpoint hit (Auto-ACC next phase)`,
+      zh: `📐 坚韧建造者：${pct}% 节点达成（下阶段自动通过）`,
+      ja: `📐 レジリエント・ビルダー：${pct}% チェックポイント到達（次フェーズ自動承認）`,
+      'es-MX': `📐 Constructora Resiliente: Punto ${pct}% listo (Auto-ACC siguiente fase)`,
+    });
+  }
+  const easyUncollectedEff = eff.match(/Resilient Builder:\s*\+(\d+)\s*Progres dari tugas aktif/i);
+  if (easyUncollectedEff) {
+    const amt = easyUncollectedEff[1];
+    return pick(locale, {
+      en: `📐 Resilient Builder: +${amt} Progress from uncollected active tasks`,
+      'en-slang': `📐 Resilient Builder: +${amt} Progress from pending active tasks`,
+      zh: `📐 坚韧建造者：未提交进行中任务提供 +${amt} 进度`,
+      ja: `📐 レジリエント・ビルダー：未提出課題から +${amt} 進捗`,
+      'es-MX': `📐 Constructora Resiliente: +${amt} Avance por tareas pendientes`,
     });
   }
 

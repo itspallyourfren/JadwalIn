@@ -104,7 +104,8 @@ export const calcMentalBurden = (
   conditions?: ConditionState[],
   pinnedTaskIds?: TaskId[] | string | null,
   excludedTaskId?: string | null,
-  extraBurden?: number
+  extraBurden?: number,
+  characterId?: CharacterId | string
 ): number => {
   let deskTaskIds: Set<TaskId> | null = null
   let excluded: string | null = excludedTaskId ?? null
@@ -126,7 +127,8 @@ export const calcMentalBurden = (
     .reduce((acc, t) => {
       const scaleBurden = MENTAL_BURDEN_BY_SCALE[t.scale] ?? 1
       const initiationBurden = t.progress === 0 && (t.unstartedBabakCount ?? 0) >= 4 ? 1 : 0
-      return acc + scaleBurden + initiationBurden
+      const easyRasheedExtra = characterId === 'CHR-23' ? 1 : 0
+      return acc + scaleBurden + initiationBurden + easyRasheedExtra
     }, 0)
   const discount = conditions?.some((c) => c.key === 'buff_side_hustle') ? 1 : 0
   const rawBurden = Math.max(0, base - discount + (extraBurden ?? 0))

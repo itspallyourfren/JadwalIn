@@ -7,6 +7,8 @@ import {
   BookOpen, Keyboard, Sliders, MessageSquare, Radio, ShieldCheck,
 } from 'lucide-react';
 import { ResearchConsentModal } from '../components/ResearchConsentModal';
+import { CreditsTabContent } from '../components/CreditsTabContent';
+import { PrivacyLegalTabContent } from '../components/PrivacyLegalTabContent';
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
@@ -21,7 +23,7 @@ interface AudioSettingsModalProps {
   onClose: () => void;
 }
 
-type SettingsTab = 'DISPLAY' | 'AUDIO' | 'TEXT';
+type SettingsTab = 'DISPLAY' | 'AUDIO' | 'TEXT' | 'PRIVACY' | 'CREDITS';
 
 const VolumeFader: React.FC<{
   label: string;
@@ -200,6 +202,8 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               { id: 'DISPLAY' as SettingsTab, label: t('settingsModal.tabDisplay', undefined, locale), icon: Keyboard },
               { id: 'AUDIO' as SettingsTab, label: t('settingsModal.tabAudio', undefined, locale), icon: Sliders },
               { id: 'TEXT' as SettingsTab, label: t('settingsModal.tabText', undefined, locale), icon: MessageSquare },
+              { id: 'PRIVACY' as SettingsTab, label: t('settingsModal.tabPrivacy', undefined, locale), icon: ShieldCheck },
+              { id: 'CREDITS' as SettingsTab, label: t('settingsModal.tabCredits', undefined, locale), icon: BookOpen },
             ].map((tab) => {
               const TabIcon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -904,74 +908,24 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     })}
                   </div>
                 </div>
-
-                {/* Partisipasi Riset & Privasi Anonim */}
-                <div className="p-4.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck size={18} className="text-[#16A34A]" />
-                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                        {t('researchConsent.settingsTitle', undefined, locale)}
-                      </span>
-                    </div>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-lg text-xs font-black border ${
-                        researchConsent === 'GRANTED'
-                          ? 'bg-[#DCFCE7] text-[#15803D] border-[#86EFAC]'
-                          : 'bg-[#FAF6EE] text-[#7A583A] border-[#D4C3A3]'
-                      }`}
-                    >
-                      {researchConsent === 'GRANTED'
-                        ? t('researchConsent.settingsStatusGranted', undefined, locale)
-                        : researchConsent === 'DECLINED'
-                          ? t('researchConsent.settingsStatusDeclined', undefined, locale)
-                          : t('researchConsent.settingsStatusUnset', undefined, locale)}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 text-xs font-bold text-[#5C3D24] bg-[#FAF6EE] px-3 py-2 rounded-xl border border-[#D4C3A3]">
-                    <span>
-                      {t('researchConsent.settingsIdLabel', undefined, locale)}{' '}
-                      <span className="font-black text-[#3D2614]">{anonymousUserId}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundManager.playCue('select');
-                        resetAnonymousUserId();
-                      }}
-                      className="text-xs font-black text-[#8C6D53] hover:text-[#3D2614] underline cursor-pointer"
-                    >
-                      {t('researchConsent.settingsBtnResetId', undefined, locale)}
-                    </button>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {researchConsent === 'GRANTED' && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundManager.playCue('undo');
-                          declineResearchConsent();
-                        }}
-                        className="px-4 py-2 rounded-xl border-2 border-[#EF4444] bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#991B1B] text-xs font-black cursor-pointer transition-colors"
-                      >
-                        {t('researchConsent.settingsBtnStop', undefined, locale)}
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundManager.playCue('select');
-                        setShowResearchConsentEditor(true);
-                      }}
-                      className="px-4 py-2 rounded-xl border-2 border-[#3D2614] bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] text-xs font-black cursor-pointer transition-colors"
-                    >
-                      {t('researchConsent.settingsBtnJoin', undefined, locale)}
-                    </button>
-                  </div>
-                </div>
               </div>
+            )}
+
+            {/* TAB 4: PRIVACY & LEGAL */}
+            {activeTab === 'PRIVACY' && (
+              <PrivacyLegalTabContent
+                locale={locale}
+                anonymousUserId={anonymousUserId}
+                researchConsent={researchConsent}
+                onResetAnonymousUserId={resetAnonymousUserId}
+                onDeclineResearchConsent={declineResearchConsent}
+                onOpenResearchModal={() => setShowResearchConsentEditor(true)}
+              />
+            )}
+
+            {/* TAB 5: CREDITS & ATTRIBUTION */}
+            {activeTab === 'CREDITS' && (
+              <CreditsTabContent locale={locale} />
             )}
           </div>
 

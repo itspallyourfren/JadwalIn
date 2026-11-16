@@ -27,7 +27,7 @@ describe('AudioSettingsModal: Privacy & Credits Tabs', () => {
 
     // Verification of mandatory attribution entities
     expect(html).toContain('Jadwal-In! Team');
-    expect(html).toContain('Made in Antigravity');
+    expect(html).toContain('Antigravity · Gemini · Claude');
     expect(html).toContain('DOVA-SYNDROME');
     expect(html).toContain('uisfx');
     expect(html).toContain('Plus Jakarta Sans');

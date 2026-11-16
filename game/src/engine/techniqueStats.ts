@@ -1,5 +1,6 @@
 // src/engine/techniqueStats.ts - Deterministic 5-Stat WYSIWYG & Visual State Calculator
 import type { ActiveRunState, TaskId, TechniqueData, TechniqueId } from '../data/types'
+import { CLOSING_PHASE_ENERGY_COST_MULT, CLOSING_PHASE_UNDERSTANDING_MULT } from '../data/constants'
 import { applyEventTechniqueModifiers } from './campusEvent'
 import { calcHandFallacyModifiers } from './fallacy'
 import { isFallacyCard } from '../data/fallacyCards'
@@ -57,7 +58,7 @@ export const getStatColor = (
 
 export const calcEffectiveCardEnergy = (
   card: TechniqueData,
-  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory'> & { hand?: TechniqueId[] },
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory' | 'endgamePhase'> & { hand?: TechniqueId[] },
   targetTaskId?: TaskId | null,
   isFree?: boolean
 ): number => {
@@ -115,6 +116,10 @@ export const calcEffectiveCardEnergy = (
   }
   if (!isFallacyCard(card.id)) {
     energyCost -= calcHandFallacyModifiers(run.hand).extraEnergyCost
+  }
+  const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+  if (isClosingPhase && energyCost < 0) {
+    energyCost = -Math.floor(Math.abs(energyCost) * CLOSING_PHASE_ENERGY_COST_MULT)
   }
   return energyCost
 }
@@ -245,7 +250,9 @@ export const calcEffectiveCardStats = (
     run.activeTasks?.find((t) => t.status === 'ACTIVE')
 
   const course = targetTask?.course ?? 'Umum'
-  const curUnderstanding = run.courseUnderstanding?.[course] ?? 0
+  const curUnderstanding = targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
+    ? (targetTask.optionalUnderstanding ?? 0)
+    : (run.courseUnderstanding?.[course] ?? 0)
   const curProgress = targetTask?.progress ?? 0
   const targetProgress = targetTask?.targetProgress ?? 100
 
@@ -526,6 +533,15 @@ export const calcEffectiveCardStats = (
     effStress += fMods.extraStressCost
     effJoy -= fMods.extraJoyDrain
   }
+  const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+  if (isClosingPhase) {
+    if (effUnderstanding > 0) {
+      effUnderstanding = Math.floor(effUnderstanding * CLOSING_PHASE_UNDERSTANDING_MULT)
+    }
+    if (targetTask?.isCourseStudyTask) {
+      effProgress = 0
+    }
+  }
   // 8. Calculate status: 'buff' | 'debuff' | 'neutral'
   const energyStatus: StatOutcomeStatus = (() => {
     if (effEnergy > 0 && card.energy <= 0) return 'buff'
@@ -578,7 +594,9 @@ export const applySharedV2Modifiers = (
   const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
     run.activeTasks?.find((t) => t.status === 'ACTIVE')
   const course = targetTask?.course ?? 'Umum'
-  const curUnderstanding = run.courseUnderstanding?.[course] ?? 0
+  const curUnderstanding = targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
+    ? (targetTask.optionalUnderstanding ?? 0)
+    : (run.courseUnderstanding?.[course] ?? 0)
   const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key) ?? false
 
   // Energy (same rules as calcEffectiveCardEnergy without fallacy double-count)
@@ -634,6 +652,19 @@ export const applySharedV2Modifiers = (
     energy = isFreeEnergy ? 0 : evtMod.energyCost
     joy = evtMod.nextJoy - run.stats.joy
     stress = evtMod.nextStress - run.stats.stress
+  }
+
+  const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+  if (isClosingPhase) {
+    if (energy < 0) {
+      energy = -Math.floor(Math.abs(energy) * CLOSING_PHASE_ENERGY_COST_MULT)
+    }
+    if (understanding > 0) {
+      understanding = Math.floor(understanding * CLOSING_PHASE_UNDERSTANDING_MULT)
+    }
+    if (targetTask?.isCourseStudyTask) {
+      progress = 0
+    }
   }
 
   return { energy, joy, stress, understanding, progress }

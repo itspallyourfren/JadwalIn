@@ -1,6 +1,6 @@
 // src/engine/gradeProjection.test.ts
 import { describe, it, expect } from 'vitest';
-import { getPointsToNextGrade, getProjectedGpaRange } from './gradeProjection';
+import { getPointsToNextGrade, getProjectedGpaRange, resolveMidRunCourseGrades } from './gradeProjection';
 
 describe('Mid-Run Grade & GPA Projection Engine', () => {
   it('calculates points to next grade correctly', () => {
@@ -49,5 +49,31 @@ describe('Mid-Run Grade & GPA Projection Engine', () => {
     expect(range.projectedGpa).toBe(0.0);
     expect(range.minGpa).toBe(0.0);
     expect(range.maxGpa).toBeGreaterThanOrEqual(0.0);
+  });
+
+  it('derives passive course projected grade from active courses average and includes competition IPK bonus', () => {
+    const courses = [
+      { name: 'Matkul Aktif 1', sks: 3, isPassive: false, taskCount: 2 },
+      { name: 'Matkul Aktif 2', sks: 3, isPassive: false, taskCount: 2 },
+      { name: 'Matkul Pasif', sks: 2, isPassive: true, taskCount: 0 },
+    ];
+    // Both active courses at 0 understanding -> 'E' (0.0); passive must also be 'E', NOT hardcoded 'A-'!
+    const zeroMap = resolveMidRunCourseGrades(courses, { 'Matkul Aktif 1': 0, 'Matkul Aktif 2': 0, 'Matkul Pasif': 0 });
+    expect(zeroMap['Matkul Pasif']).toBe('E');
+    expect(getPointsToNextGrade(0, true, 0)).toBeNull();
+
+    const zeroRange = getProjectedGpaRange(courses, { 'Matkul Aktif 1': 0, 'Matkul Aktif 2': 0 }, []);
+    expect(zeroRange.projectedGpa).toBe(0.0);
+
+    // Active 1 at 120 ('A' = 4.0) & Active 2 at 46 ('B+' = 3.3 via GRADE_TABLE highest weight) -> avg 3.65 -> 'A-' for Passive
+    const mixedUnd = { 'Matkul Aktif 1': 120, 'Matkul Aktif 2': 46 };
+    const mixedMap = resolveMidRunCourseGrades(courses, mixedUnd);
+    expect(mixedMap['Matkul Aktif 1']).toBe('A');
+    expect(mixedMap['Matkul Aktif 2']).toBe('B+');
+    expect(mixedMap['Matkul Pasif']).toBe('A-');
+
+    const baseRange = getProjectedGpaRange(courses, mixedUnd, []);
+    const boostedRange = getProjectedGpaRange(courses, mixedUnd, [], 0.15);
+    expect(boostedRange.projectedGpa).toBeCloseTo(Math.min(4.0, baseRange.projectedGpa + 0.15), 2);
   });
 });

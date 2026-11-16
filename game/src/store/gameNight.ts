@@ -200,6 +200,35 @@ export const advanceNightTransition = (
       type: 'loss',
     })
   }
+  if (!tookSleepRest) {
+    nextPendingAlerts.push({
+      text: '⚠️ Penalti Begadang: Joy & Energi Terbatas',
+      type: 'loss',
+    })
+  } else {
+    nextPendingAlerts.push({
+      text: '✨ Tidur Cukup: Energi Pulih Maksimal',
+      type: 'gain',
+    })
+  }
+  if (hasAdrenaline) {
+    nextPendingAlerts.push({
+      text: '⚠️ Drop Adrenaline Rush: Energi Drop ke 1 & Stres Naik',
+      type: 'stress',
+    })
+  }
+  if (isSleepDebtTriggered) {
+    nextPendingAlerts.push({
+      text: '⚠️ Sleep Debt: Lewatkan Babak Pagi',
+      type: 'loss',
+    })
+  }
+  if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
+    nextPendingAlerts.push({
+      text: '💼 Hustle Nonstop: Penalti -2 Energi Pagi',
+      type: 'loss',
+    })
+  }
 
   return {
     nextRun: {

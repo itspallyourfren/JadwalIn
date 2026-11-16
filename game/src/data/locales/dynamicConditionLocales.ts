@@ -1,13 +1,17 @@
 ﻿// src/data/locales/dynamicConditionLocales.ts - Dynamic parameterized conditions for ConditionTray
 import type { LocaleId } from '../../engine/i18n';
 import { getExpertConditionText } from './expertConditionLocales';
+import { getSystemConditionText } from './systemConditionLocales';
 import type { ConditionText } from './conditionLocales';
 
 export function getDynamicConditionText(
   key: string,
   locale: LocaleId,
-  p: Record<string, string | number>
+  p: Record<string, string | number> = {}
 ): ConditionText | null {
+  const sysText = getSystemConditionText(key, locale, p);
+  if (sysText) return sysText;
+
   if (locale === 'id') return null;
 
   switch (key) {

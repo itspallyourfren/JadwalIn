@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # 05 — Protokol Multi-Bahasa (i18n) & Persiapan Lokalisasi (L10n)
 
 Aturan ini mengikat seluruh pengembangan fitur, kartu, karakter, mekanik, dan penambahan bahasa baru pada proyek **Jadwal-In!**.

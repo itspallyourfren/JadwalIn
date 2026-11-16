@@ -19,10 +19,16 @@ import {
   tAchievementSubCategory,
 } from '../data/locales/achievementCategories';
 import {
+  OPTIONAL_CATEGORY_LOCALES,
+  COMPETITION_TIER_LOCALES,
+  OPTIONAL_TASK_LOCALES,
+} from '../data/locales/optionalTaskLocales';
+import {
   formatActionLogTitleImpl,
   formatActionLogDescriptionImpl,
   formatActionLogEffectImpl,
   localizeFloatingBadgeTextImpl,
+  findLocalizedTaskName,
 } from './i18nActionLog';
 import type {
   LocaleId,
@@ -248,7 +254,17 @@ export function localizeTechnique<T extends { id: string; name: string; descript
   };
 }
 
-export function localizeTask<T extends { id?: string; name?: string; title?: string; description?: string; course?: string }>(
+export function tOptionalCategory(category: string, locale: LocaleId = activeLocale): string {
+  const table = OPTIONAL_CATEGORY_LOCALES[category as keyof typeof OPTIONAL_CATEGORY_LOCALES];
+  return table ? table[locale] : category;
+}
+
+export function tCompetitionTier(tier: string, locale: LocaleId = activeLocale): string {
+  const table = COMPETITION_TIER_LOCALES[tier as keyof typeof COMPETITION_TIER_LOCALES];
+  return table ? table[locale] : tier;
+}
+
+export function localizeTask<T extends { id?: string; definitionId?: string; name?: string; title?: string; description?: string; course?: string; isCourseStudyTask?: boolean }>(
   task: T,
   locale: LocaleId = activeLocale
 ): T & { title: string; name: string } {
@@ -259,8 +275,48 @@ export function localizeTask<T extends { id?: string; name?: string; title?: str
       title: task.title ?? task.name ?? '',
     };
   }
-  const overlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
   const course = (task as any).course ? tCourse((task as any).course, locale) : undefined;
+  const rawName = task.name ?? task.title ?? '';
+  if (task.isCourseStudyTask || rawName.startsWith('Lanjut Mempelajari ')) {
+    const coursePart = course ?? tCourse(rawName.replace(/^Lanjut Mempelajari\s+/, ''), locale);
+    const prefixMap: Record<Exclude<LocaleId, 'id'>, string> = {
+      en: `Continue Studying: ${coursePart}`,
+      'en-slang': `Chill Study: ${coursePart}`,
+      zh: `继续研习：${coursePart}`,
+      ja: `発展学習：${coursePart}`,
+      'es-MX': `Seguir Estudiando: ${coursePart}`,
+    };
+    const localized = prefixMap[locale];
+    return {
+      ...task,
+      name: localized,
+      title: localized,
+      ...(course ? { course } : {}),
+    };
+  }
+
+  // V2 Optional Tasks (may carry runtime IDs like OPT-... or a "(Tier)" suffix)
+  const tierMatch = rawName.match(/\s*\((Universitas|Kota|Provinsi|Nasional|Internasional)\)\s*$/);
+  const baseName = tierMatch ? rawName.slice(0, rawName.length - tierMatch[0].length).trim() : rawName;
+  const optEntry = OPTIONAL_TASK_LOCALES.find(
+    (entry) =>
+      (task.definitionId && entry.id === task.definitionId) ||
+      (task.id && task.id.startsWith(entry.id)) ||
+      entry.idName === baseName
+  );
+  if (optEntry) {
+    const locTitleBase = optEntry.titles[locale];
+    const locTitle = tierMatch ? `${locTitleBase} (${tCompetitionTier(tierMatch[1], locale)})` : locTitleBase;
+    return {
+      ...task,
+      name: locTitle,
+      title: locTitle,
+      description: optEntry.descriptions[locale],
+      ...(course ? { course } : {}),
+    };
+  }
+
+  const overlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
   return {
     ...task,
     name: overlay?.title ?? task.name ?? task.title ?? '',
@@ -731,5 +787,10 @@ export function formatActionLogDescription(item: ActionLogEntry, locale: LocaleI
 
 export function formatActionLogEffect(eff: string, locale: LocaleId = activeLocale): string {
   return formatActionLogEffectImpl(eff, locale, ACTION_LOG_CTX);
+}
+
+export function tTaskName(rawName: string, locale: LocaleId = activeLocale): string {
+  if (locale === 'id') return rawName;
+  return findLocalizedTaskName(rawName, locale, ACTION_LOG_CTX);
 }
 

@@ -24,10 +24,11 @@ export const calcSemesterRemainingBabak = (cycle: number, phase: Phase): number 
 }
 
 export const getTaskEffectiveRemainingBabak = (
-  task: Pick<TaskRunState, 'scale' | 'remainingBabak'>,
+  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask'>,
   cycle: number,
   phase: Phase
 ): number => {
+  if (task.isCourseStudyTask) return 99
   const semBabak = calcSemesterRemainingBabak(cycle, phase)
   if (task.scale === 'Tugas Akhir') {
     return semBabak
@@ -44,10 +45,19 @@ export type TaskDeadlineInfo = {
 }
 
 export const calcTaskDeadlineInfo = (
-  task: Pick<TaskRunState, 'scale' | 'remainingBabak'>,
+  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask'>,
   cycle: number,
   phase: Phase
 ): TaskDeadlineInfo => {
+  if (task.isCourseStudyTask) {
+    return {
+      deadlineCycle: TOTAL_CYCLES,
+      deadlinePhase: 'Malam',
+      effectiveRemainingBabak: 99,
+      label: 'Tanpa Tenggat',
+      shortLabel: 'Santai',
+    }
+  }
   const effectiveRemaining = getTaskEffectiveRemainingBabak(task, cycle, phase)
 
   if (task.scale === 'Tugas Akhir') {
@@ -108,6 +118,7 @@ export const calcMentalBurden = (
   const base = tasks
     .filter((t) => {
       if (t.status !== 'ACTIVE') return false
+      if (t.isCourseStudyTask || t.isOptionalTask) return false
       if (deskTaskIds && !deskTaskIds.has(t.id)) return false
       if (excluded && t.id === excluded) return false
       return true

@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # 04 — Protokol & Template 3-Halaman Warta (Developer Update Notes)
 
 ## 1. Fungsi, Prinsip & Ambang Pembaruan Warta

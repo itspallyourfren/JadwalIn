@@ -24,6 +24,7 @@ import { t, localizeEnding, localizeCharacter, localizeTechnique, tDuration } fr
 import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
 import teknikJson from '../data/teknik.json';
+import { CLOSING_PHASE_CARDS } from '../data/closingPhaseCards';
 import type { TechniqueData } from '../data/types';
 
 interface ArchiveGalleryModalProps {
@@ -50,7 +51,7 @@ const endingMap: Record<string, { title: string; tierRank: string; category: str
 );
 
 const teknikMap: Record<string, TechniqueData> = Object.fromEntries(
-  (teknikJson as TechniqueData[]).map((t) => [t.id, t])
+  [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS].map((t) => [t.id, t])
 );
 
 export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({

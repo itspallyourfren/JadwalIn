@@ -71,7 +71,6 @@ function saveSignatureToDrive(userId, dataUrl) {
 }
 
 function ensureDataHeaders(sheet) {
-  if (sheet.getLastRow() > 0) return;
   var headers = [
     'runId', 'timestamp', 'anonymousUserId', 'runSequenceNumber', 'playerLocale',
     'age', 'ageGroup', 'activityStatus', 'gender', 'signatureMeta', 'signatureDriveUrl',
@@ -82,8 +81,22 @@ function ensureDataHeaders(sheet) {
     'copingProblemFocusedRate', 'copingAvoidantRate', 'copingDominantStyle',
     'burnoutHighStressBabak', 'burnoutLowJoyBabak', 'burnoutOverloadNights', 'burnoutRiskIndex',
     'avgLatencySeconds', 'impulsiveRate', 'hesitationRate', 'taskSwitchCount', 'decisionStyleLabel',
-    'used85ClutchRule', 'avgSubmitProgressPct', 'perfectionismTendency', 'topCards'
+    'used85ClutchRule', 'avgSubmitProgressPct', 'perfectionismTendency', 'topCards',
+    'optionalTasksOfferedCount', 'optionalTasksAcceptedCount', 'optionalTasksCompletedCount',
+    'optionalCategoryBreakdown', 'competitionIpkBonus', 'endgameChoice', 'closingLifeQualityCardsUsed'
   ];
+  if (sheet.getLastRow() > 0) {
+    var existingCols = sheet.getLastColumn();
+    if (existingCols < headers.length) {
+      var missing = headers.slice(existingCols);
+      sheet.getRange(1, existingCols + 1, 1, missing.length)
+        .setValues([missing])
+        .setFontWeight('bold')
+        .setBackground('#3D2614')
+        .setFontColor('#FAF6EE');
+    }
+    return;
+  }
   sheet.appendRow(headers);
   sheet.getRange(1, 1, 1, headers.length)
     .setFontWeight('bold')
@@ -159,7 +172,11 @@ function buildSummarySheet(sheet, sep) {
     ['Decision: Laju Impulsif <2.5s (%)', 'AM'],
     ['Decision: Laju Ragu-Ragu >15s (%)', 'AN'],
     ['Decision: Jumlah Ganti Tugas (Task Switch)', 'AO'],
-    ['Perfeksionisme: Rerata Progres Kumpul (%)', 'AR']
+    ['Perfeksionisme: Rerata Progres Kumpul (%)', 'AR'],
+    ['Tugas Opsional: Jumlah Ditawarkan', 'AU'],
+    ['Tugas Opsional: Jumlah Diterima', 'AV'],
+    ['Tugas Opsional: Jumlah Tuntas', 'AW'],
+    ['Tugas Opsional: Bonus IPK Perlombaan', 'AY']
   ];
 
   var descStartRow = 7;
@@ -446,7 +463,11 @@ function doPost(e) {
       data.burnoutRiskIndex || 0, data.avgLatencySeconds || 0, data.impulsiveRate || 0,
       data.hesitationRate || 0, data.taskSwitchCount || 0, data.decisionStyleLabel || '',
       data.used85ClutchRule ? 'TRUE' : 'FALSE', data.avgSubmitProgressPct || 0,
-      data.perfectionismTendency || '', data.topCards || ''
+      data.perfectionismTendency || '', data.topCards || '',
+      data.optionalTasksOfferedCount || 0, data.optionalTasksAcceptedCount || 0,
+      data.optionalTasksCompletedCount || 0, data.optionalCategoryBreakdown || 'ORG:0,RES:0,CMP:0',
+      data.competitionIpkBonus || 0, data.endgameChoice || 'NONE',
+      data.closingLifeQualityCardsUsed || 'NONE'
     ]);
 
     recordSheet.appendRow([

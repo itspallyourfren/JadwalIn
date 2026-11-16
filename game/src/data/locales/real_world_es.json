@@ -346,5 +346,17 @@
     "cognitiveMechanism": "El pensamiento de 'todo o nada' genera una severa ansiedad anticipatoria que arruina el placer de aprender y causa parálisis.",
     "practicalApplication": "Asumir que el aprendizaje es un proceso gradual: entregar un borrador al 70% es infinitamente mejor que una obra maestra no iniciada.",
     "gameplayContext": "Pasiva en mano: provoca una caída inmediata de -2 de Joy cada vez que se juega una carta de estudio."
+  },
+  "TEK_59": {
+    "realDefinition": "La desconexión psicológica total al regresar a casa ayuda a reponer las reservas emocionales y físicas agotadas tras entregas intensas.",
+    "cognitiveMechanism": "El entorno familiar seguro reduce el cortisol crónico, restaura la regulación emocional y evita el desgaste prolongado.",
+    "practicalApplication": "Cuando termines todas tus obligaciones antes de tiempo, permítete una pausa real lejos de la presión del campus.",
+    "gameplayContext": "Carta especial de cierre (1 uso). Recupera +8 Pilas, +5 Ánimo, -6 Estrés, limpia estados negativos temporales y salta 2 ciclos sin faltas."
+  },
+  "TEK_60": {
+    "realDefinition": "El tiempo libre autónomo es descanso recreativo elegido libremente tras cumplir tus responsabilidades principales, sin culpa por descansar.",
+    "cognitiveMechanism": "Brinda una recompensa dopaminérgica saludable que asocia terminar a tiempo con calma genuina.",
+    "practicalApplication": "Disfruta tus pasatiempos o videojuegos sin remordimientos una vez que entregaste todo.",
+    "gameplayContext": "Carta especial de cierre (1 uso). Recupera +4 Pilas, +4 Ánimo, -4 Estrés, quita 1 estado negativo y suma +1 Reintento sin saltar ciclos."
   }
 }

@@ -130,5 +130,17 @@ export const createInitialRunState = (
     studyActionsToday: 0,
     recentOfficeHoursCycle: null,
     activeTechniqueChoice: null,
+
+    // --- Sistem Tugas V2 & Fase Penutup ---
+    activeMandatoryTasks: activeTasks,
+    pendingMandatoryTasks: activeTasks.filter((t) => t.status === 'QUEUED').map((t) => t.id),
+    allMandatoryTasksCompleted: false,
+    activeOptionalTasks: [],
+    offeredOptionalDefinitionIds: [],
+    pendingOptionalTaskOffer: null,
+    pendingCompetitionContinue: null,
+    competitionIpkBonus: 0,
+    endgamePhase: null,
+    pendingEndgameChoice: false,
   }
 }

@@ -9,7 +9,7 @@ import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTa
 import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTask, tCourse, tPhase } from '../engine/i18n';
+import { t, localizeTask, tCourse, tPhase, tOptionalCategory, tCompetitionTier } from '../engine/i18n';
 import { TaskScaleBadge } from './TaskScaleBadge';
 
 export interface PinnedTasksDocketProps {
@@ -47,7 +47,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
     return t && t.status === 'ACTIVE';
   });
 
-  // Slot tasks resolution (2 Slots for Rasheed, 3 Slots for others)
+  // Fixed slots resolution (2 Slots for Rasheed, strictly 3 Fixed Slots for others)
   const slotTasks: (TaskRunState | null)[] = isRasheed
     ? [
         pinnedTaskIds[0] ? run.activeTasks.find((t) => t.id === pinnedTaskIds[0] && t.status === 'ACTIVE') ?? null : null,
@@ -60,6 +60,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       });
 
   const activePinnedCount = slotTasks.filter(Boolean).length;
+  const isClosingContinue = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE');
 
   const handleUnpinSlot = (slotIdx: number, task: TaskRunState) => {
     soundManager.playCue('collapse');
@@ -80,17 +81,31 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       className="absolute left-6 top-[138px] z-20 w-[352px] flex flex-col gap-4 pointer-events-auto select-none"
     >
       {/* Header Docket Papan Tugas */}
-      <div className="flex items-center justify-between px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
+      <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
         <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
           {isRasheed ? <Bot size={15} className="text-[#0369A1]" /> : <Pin size={14} className="text-[#B45309]" />}
           <span>{isRasheed ? t('docket.titleRasheed', undefined, locale) : t('docket.title', undefined, locale)}</span>
         </span>
-        <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-          {activePinnedCount}/{slotCount} {t('docket.activeBadge', undefined, locale)}
-        </span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {isClosingContinue && (
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playCue('success');
+                useGameStore.getState().resolveFinalRun();
+              }}
+              className="px-2 py-0.5 rounded bg-[#059669] hover:bg-[#047857] text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
+            >
+              {t('endgameChoice.wrapUpNowBtn', undefined, locale)}
+            </button>
+          )}
+          <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+            {activePinnedCount}/{slotCount} {t('docket.activeBadge', undefined, locale)}
+          </span>
+        </div>
       </div>
 
-      {/* Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
+      {/* Fixed Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
       <div id="tutorial-pin-slots" className="flex flex-col gap-4 pt-1">
         {slotTasks.map((task, slotIndex) => {
           const isAiSlot = isRasheed && slotIndex === 1;
@@ -161,7 +176,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           }
 
           const isSelected = !isAiSlot && (run.selectedTaskId === task.id || (isRasheed && slotIndex === 0));
-          const currentUnderstanding = run.courseUnderstanding[task.course] ?? 0;
+          const isClosingStudy = Boolean(task.isCourseStudyTask);
+          const isOptional = Boolean(task.isOptionalTask);
+          const isCompetition = isOptional && task.optionalCategory === 'Perlombaan';
+          const isProgressOnlyOptional = isOptional && !isCompetition;
+          const currentUnderstanding = isCompetition
+            ? (task.optionalUnderstanding ?? 0)
+            : (run.courseUnderstanding[task.course] ?? 0);
           const reqUnderstanding = task.targetUnderstanding || 1;
           const understandingPercent = Math.min(
             100,
@@ -171,8 +192,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
 
           const isCelyn = run.characterId === 'CHR-03';
           const isTA = task.scale === 'Tugas Akhir';
-          const isReady = task.progress >= task.targetProgress;
-          const isClutchEligible = !isReady && canClutchSubmitTask(run, task);
+          const isReady = isClosingStudy
+            ? false
+            : isCompetition
+            ? task.progress >= task.targetProgress && currentUnderstanding >= reqUnderstanding
+            : task.progress >= task.targetProgress;
+          const isClutchEligible = !isClosingStudy && !isOptional && !isReady && canClutchSubmitTask(run, task);
           const maxProgCap = isCelyn ? 1.2 : 1.0;
           const isNindyaLockedAt70 =
             isNindya &&
@@ -230,11 +255,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               title={
                 isAiSlot
                   ? run.isAiCatastrophicCrash
-                    ? (locale === 'id' ? 'Kernel AI Crash! Klik untuk membuka Debugger Sudoku 4×4' : 'Kernel AI Crash! Click to launch 4×4 Sudoku Debugger')
-                    : (locale === 'id' ? 'Tugas ini dikerjakan secara otonom oleh AI Co-Pilot (+8~15 Progres/babak)' : 'Handled autonomously by AI Co-Pilot (+8~15 Progress/phase)')
+                    ? t('rasheed.docketAiTooltipCrash', undefined, locale)
+                    : t('rasheed.docketAiTooltipActive', undefined, locale)
                   : isRasheed
-                  ? (locale === 'id' ? 'Tugas ini terkunci aktif di Meja Manual Slot 1 (semua kartu belajar manual otomatis masuk ke tugas ini)' : 'Locked to Manual Desk Slot 1 (all played cards apply here)')
-                  : (locale === 'id' ? 'Klik untuk memilih tugas yang dikerjakan di meja manual' : 'Click to select this task on the study desk')
+                  ? t('rasheed.slot1UnpinTooltip', undefined, locale)
+                  : t('docket.activeFocusHint', undefined, locale)
               }
             >
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
@@ -251,12 +276,12 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   <Bot size={13} className={run.isAiCatastrophicCrash ? 'text-rose-600' : isAiCappedAt75 ? 'text-amber-700' : 'text-[#0284C7]'} />
                   <span>
                     {run.isAiCatastrophicCrash
-                      ? (locale === 'id' ? 'SLOT 2 · KERNEL CRASH (KLIK UNTUK DEBUG)' : 'SLOT 2 · KERNEL CRASH (CLICK TO DEBUG)')
+                      ? t('rasheed.crashDebugTooltip', undefined, locale)
                       : isAiCappedAt75
-                      ? (locale === 'id' ? 'SLOT 2 · BATAS AI 75% (LANJUTKAN MANUAL DI SLOT 1)' : 'SLOT 2 · AI CAP 75% (FINISH MANUALLY IN SLOT 1)')
+                      ? 'MAX AI 75%'
                       : (run.activeAiIssues && run.activeAiIssues.length > 0)
-                      ? `SLOT 2 · ${locale === 'id' ? 'AI PERLU DEBUG' : 'AI NEEDS DEBUG'} (${run.activeAiIssues.length} ${locale === 'id' ? 'ISU' : 'ISSUES'})`
-                      : (locale === 'id' ? 'SLOT 2 · AI CO-PILOT (AKTIF)' : 'SLOT 2 · AI CO-PILOT (ACTIVE)')}
+                      ? `${t('rasheed.docketAiNeedsDebug', undefined, locale)} (${run.activeAiIssues.length} ${t('rasheed.docketIssuesLabel', undefined, locale)})`
+                      : t('rasheed.docketSlot2Active', undefined, locale)}
                   </span>
                 </div>
               ) : isSelected ? (
@@ -359,6 +384,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               <div className="flex items-center justify-between text-xs font-black tracking-wider uppercase mb-1.5 leading-none">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <TaskScaleBadge scale={task.scale} />
+                  {isOptional && task.optionalCategory && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#0284C7]/40 text-[#0369A1] text-xs font-black whitespace-nowrap">
+                      {isCompetition
+                        ? `${tOptionalCategory(task.optionalCategory, locale)} · ${tCompetitionTier(task.optionalTier ?? 'Universitas', locale)}`
+                        : tOptionalCategory(task.optionalCategory, locale)}
+                    </span>
+                  )}
                   {task.isAiCompatible ? (
                     <span className="px-1.5 py-0.5 rounded bg-[#E0F2FE] border border-[#7DD3FC] text-[#0369A1] text-xs font-black">
                       AI
@@ -381,7 +413,11 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {(() => {
+                  {isClosingStudy ? (
+                    <span className="flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-black shrink-0 bg-[#ECFDF5] text-[#047857] border border-[#10B981]/50">
+                      <Clock size={12} /> {t('optionalTask.noDeadline', undefined, locale)}
+                    </span>
+                  ) : (() => {
                     const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
                     const localizedShortDeadline =
                       locale === 'zh'
@@ -468,10 +504,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   }`}
                   title={
                     run.isAiCatastrophicCrash
-                      ? 'AI Crash! Klik di sini untuk membuka debugger Kernel Sudoku 4×4'
+                      ? t('rasheed.docketAiTooltipCrash', undefined, locale)
                       : (run.activeAiIssues?.length ?? 0) > 0
-                      ? `AI terdegradasi (${run.activeAiIssues!.length} isu). Klik di sini untuk membuka terminal Sudoku Debugger.`
-                      : 'Terminal AI Co-Pilot. Klik untuk membuka kalibrasi Sudoku kapan saja.'
+                      ? t('rasheed.docketAiTooltipDegraded', { count: run.activeAiIssues!.length }, locale)
+                      : t('rasheed.docketAiTooltipReady', undefined, locale)
                   }
                 >
                   <div className="flex items-center justify-between">
@@ -487,7 +523,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       />
                       <span className={run.isAiCatastrophicCrash ? 'text-rose-900 font-black' : 'text-[#0369A1] font-black'}>
                         {run.isAiCatastrophicCrash
-                          ? (locale === 'id' ? 'CRASH! (SUDOKU)' : 'AI CRASH!')
+                          ? t('rasheed.docketAiCrashBtn', undefined, locale)
                           : driftRisk > 50
                           ? (locale === 'id' ? 'DRIFT TINGGI' : 'HIGH DRIFT')
                           : 'BOT RUNNING'}
@@ -505,7 +541,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                           : 'bg-rose-100 text-rose-900 border-rose-300'
                       }`}
                     >
-                      {run.isAiCatastrophicCrash ? (locale === 'id' ? 'KLIK UNTUK DEBUG' : 'CLICK TO DEBUG') : `DRIFT: ${driftRisk}%`}
+                      {run.isAiCatastrophicCrash ? t('rasheed.docketClickDebug', undefined, locale) : `DRIFT: ${driftRisk}%`}
                     </span>
                   </div>
 
@@ -530,7 +566,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               {/* Dual Objectives: Pemahaman Matkul & Progres Tugas */}
               <div className="space-y-1.5">
                 {/* 1. Pemahaman Matkul */}
-                {(() => {
+                {!isProgressOnlyOptional && (() => {
                   const hasUndDelta = isSelected && !isAiSlot && previewUnderstandingDelta !== undefined && previewUnderstandingDelta > 0;
                   const projectedUnd = hasUndDelta ? Math.min(120, currentUnderstanding + previewUnderstandingDelta) : currentUnderstanding;
                   const projectedUndPercent = Math.min(100, Math.round((projectedUnd / reqUnderstanding) * 100));
@@ -593,7 +629,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 })()}
 
                 {/* 2. Progres Tugas */}
-                {(() => {
+                {!isClosingStudy && (() => {
                   const hasProgDelta = isSelected && !isAiSlot && previewProgressDelta !== undefined && previewProgressDelta > 0;
                   const projectedProg = hasProgDelta ? Math.min(task.targetProgress, task.progress + previewProgressDelta) : task.progress;
                   const projectedProgPercent = Math.min(100, Math.round((projectedProg / task.targetProgress) * 100));

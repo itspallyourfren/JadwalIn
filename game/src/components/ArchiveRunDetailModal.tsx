@@ -24,7 +24,7 @@ import { ArchiveRunActionLog } from './ArchiveRunActionLog';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { getCardAsset, getCharacterAsset } from '../data/assetMap';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
-import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
+import { calcPartialGrade, calcPassiveCourseGrade, getProjectedGrade } from '../engine/grade';
 import { calcRunActionTiming, formatRunDuration } from '../engine/mapsReflection';
 import { evaluatePlayStyle } from '../engine/playStyle';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -44,6 +44,7 @@ import charactersData from '../data/karakter.json';
 import endingsData from '../data/ending.json';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import teknikJson from '../data/teknik.json';
+import { CLOSING_PHASE_CARDS } from '../data/closingPhaseCards';
 import type {
   CardTier,
   Grade,
@@ -76,7 +77,7 @@ const GRADE_STYLE_MAP: Record<string, string> = {
   E: 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]',
 };
 
-const allTeknik = teknikJson as TechniqueData[];
+const allTeknik = [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS];
 const teknikMap: Record<string, TechniqueData> = Object.fromEntries(allTeknik.map((t) => [t.id, t]));
 const charMap: Record<string, { id: string; name: string; major: string }> = Object.fromEntries(
   (charactersData as Array<{ id: string; name: string; major: string }>).map((c) => [c.id, c])
@@ -172,25 +173,49 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
     const uniqueNames = Array.from(new Set(matched.map((j) => j.course)));
     const tasks = run.activeTasks ?? [];
 
-    return uniqueNames.map((courseName) => {
+    const entries = uniqueNames.map((courseName) => {
       const info = matched.find((j) => j.course === courseName);
       const sks = info?.sks ?? 3;
       const isPassive =
         info?.totalActiveSessions === 0 ||
         Boolean(info?.sessionType && info.sessionType.includes('Story-Through'));
       const understanding = run.courseUnderstanding?.[courseName] ?? 0;
-      const courseTasks = tasks.filter((t) => t.course === courseName && t.status !== 'QUEUED');
-      let grade: Grade =
-        run.courseGrades?.[courseName] ??
-        getProjectedGrade(understanding, isPassive, courseTasks.length, courseTasks[0]?.targetUnderstanding);
-      if (!run.courseGrades?.[courseName] && courseTasks.length > 0) {
-        const t0 = courseTasks[0];
-        grade =
-          t0.finalGrade ??
-          calcPartialGrade(t0.progress, t0.targetProgress, understanding, t0.targetUnderstanding);
+      const courseTasks = tasks.filter(
+        (t) => t.course === courseName && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
+      );
+      let grade: Grade | null = run.courseGrades?.[courseName] ?? null;
+      if (!grade && !(isPassive && courseTasks.length === 0)) {
+        if (courseTasks.length > 0) {
+          const t0 = courseTasks[0];
+          grade =
+            t0.finalGrade ??
+            calcPartialGrade(t0.progress, t0.targetProgress, understanding, t0.targetUnderstanding);
+        } else {
+          grade = getProjectedGrade(understanding, isPassive, courseTasks.length, undefined);
+        }
       }
-      return { name: courseName, sks, understanding, grade };
+      return {
+        name: courseName,
+        sks,
+        understanding,
+        isPassiveEmpty: isPassive && courseTasks.length === 0,
+        grade,
+      };
     });
+
+    const activeGradeMap: Record<string, Grade> = {};
+    for (const e of entries) {
+      if (!e.isPassiveEmpty && e.grade) activeGradeMap[e.name] = e.grade;
+    }
+
+    return entries.map((e) => ({
+      name: e.name,
+      sks: e.sks,
+      understanding: e.understanding,
+      grade:
+        e.grade ??
+        (Object.keys(activeGradeMap).length > 0 ? calcPassiveCourseGrade(activeGradeMap) : 'E'),
+    }));
   }, [run]);
 
   if (!run) return null;
@@ -251,6 +276,19 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                 <span className="px-3 py-1 rounded-lg bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D] text-xs font-black uppercase tracking-wider">
                   {charInfo ? `${localizeCharacter(charInfo as any, locale).name} · ${localizeCharacter(charInfo as any, locale).major}` : 'Mahasiswa'}
                 </span>
+                {run.endgameChoiceMode && (
+                  <span
+                    className={`px-3 py-1 rounded-lg border text-xs font-black uppercase tracking-wider ${
+                      run.endgameChoiceMode === 'EARLY_COMPLETE'
+                        ? 'bg-[#FFF7ED] text-[#9A3412] border-[#FDBA74]'
+                        : 'bg-[#ECFDF5] text-[#065F46] border-[#6EE7B7]'
+                    }`}
+                  >
+                    {run.endgameChoiceMode === 'EARLY_COMPLETE'
+                      ? (locale === 'zh' ? '路线：提前结课' : locale === 'ja' ? '選択：早期完了' : locale === 'es-MX' ? 'Ruta: Cierre Anticipado' : (locale === 'en' || locale === 'en-slang') ? 'Path: Early Finish' : 'Jalur: Selesai Lebih Awal')
+                      : (locale === 'zh' ? '路线：结课轻松期' : locale === 'ja' ? '選択：リラックス期間' : locale === 'es-MX' ? 'Ruta: Cierre Relajado' : (locale === 'en' || locale === 'en-slang') ? 'Path: Closing Phase' : 'Jalur: Fase Penutup Santai')}
+                  </span>
+                )}
                 <span className="text-sm font-bold text-[#7A583A]">
                   {run.date} {run.finalCycle ? `· ${t('common.cycle', { cycle: run.finalCycle }, locale)} (${tPhase((run.finalPhase ?? 'Malam') as any, locale)})` : ''}
                   {timingStats.durationText !== '-' ? ` · ${locale === 'zh' ? '通关用时' : locale === 'ja' ? 'プレイ時間' : locale === 'es-MX' ? 'Duración' : locale === 'id' ? 'Durasi Run' : 'Duration'}: ${timingStats.durationText}` : ''}

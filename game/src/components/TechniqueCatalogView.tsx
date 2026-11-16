@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { getCardAsset } from '../data/assetMap';
+import { CLOSING_PHASE_CARDS, CLOSING_PHASE_REAL_WORLD_ENTRIES } from '../data/closingPhaseCards';
 import { FALLACY_CARDS, FALLACY_REAL_WORLD_ENTRIES, isFallacyCard } from '../data/fallacyCards';
 import { EXCLUSIVE_TECHNIQUE_IDS, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
@@ -29,10 +30,10 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
   onViewCardImage,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
-  const allTeknik = teknikJson as TechniqueData[];
+  const allTeknik = useMemo(() => [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS], []);
   const allCatalogCards: TechniqueData[] = useMemo(() => [...allTeknik, ...FALLACY_CARDS], [allTeknik]);
   const allRealWorld: RealWorldTechnique[] = useMemo(
-    () => [...(teknikRealitaJson as RealWorldTechnique[]), ...FALLACY_REAL_WORLD_ENTRIES],
+    () => [...(teknikRealitaJson as RealWorldTechnique[]), ...FALLACY_REAL_WORLD_ENTRIES, ...CLOSING_PHASE_REAL_WORLD_ENTRIES],
     []
   );
 

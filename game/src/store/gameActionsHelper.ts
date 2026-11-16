@@ -4,11 +4,17 @@ import type {
   RunCommitmentPlan, RunSummary, TaskId, TaskRunState, TrainingRunBackup,
 } from '../data/types'
 import { calcSemesterRemainingBabak, canClutchSubmitTask, clampStat, getCourseUnderstandingCap } from '../engine/formula'
+import { resolveTurnInMbtiAffinity } from '../engine/mbtiAffinity'
 import { isNindyaScaleLocked, calcRasheedSplashProgress } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
 import { checkLectureScheduled } from './gameTurn'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
+import {
+  applyOptionalTaskTurnIn,
+  syncClosingTasksAfterUnderstandingChange,
+  syncEndgameTrigger,
+} from './taskV2ActionsHelper'
 
 export { parseSpecialStatus, resolveEventTargetTask }
 
@@ -25,7 +31,8 @@ export const sanitizePinsAndSelected = (
   characterId?: string
 ) => {
   const activeIds = new Set(tasks.filter((t) => t.status === 'ACTIVE').map((t) => t.id))
-  const cleanedPins = pinnedIds.filter((id) => activeIds.has(id))
+  const maxPins = characterId === 'CHR-10' ? 1 : 3
+  const cleanedPins = Array.from(new Set(pinnedIds.filter((id) => activeIds.has(id)))).slice(0, maxPins)
   let cleanedSelected = selectedId
   const cleanedAiSlot = aiSlotTaskId && activeIds.has(aiSlotTaskId) ? aiSlotTaskId : null
 
@@ -197,7 +204,7 @@ export const applyLectureAttendance = (
       specialEffects,
     }
     return {
-      nextRun: {
+      nextRun: syncClosingTasksAfterUnderstandingChange({
         ...run,
         stats: {
           ...run.stats,
@@ -210,7 +217,7 @@ export const applyLectureAttendance = (
         lectureActive: false,
         decisionStartedAt: Date.now(),
         actionHistory: [logEntry, ...(run.actionHistory ?? [])],
-      },
+      }),
       isGameOver: false,
     }
   }
@@ -343,6 +350,9 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
 export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
   const target = run.activeTasks.find((t) => t.id === taskId)
   if (!target) return run
+  if (target.isOptionalTask) {
+    return applyOptionalTaskTurnIn(run, target)
+  }
 
   const decisionTimeMs = calcDecisionTimeMs(run)
   const isTA = target.scale === 'Tugas Akhir'
@@ -386,6 +396,13 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
       : 'Status: DITOLAK / INVALID (Tugas dikumpulkan sebelum rampung)',
   ]
 
+  const turnInAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (isReady) {
+    turnInAlerts.push({ text: `🎉 Tugas Selesai: ${target.name}`, type: 'gain' })
+  } else {
+    turnInAlerts.push({ text: '⚠️ Tugas Ditolak (Belum Rampung)', type: 'loss' })
+  }
+
   // Rasheed (CHR-10): Tugas yang tuntas menyumbangkan Splash Progress (+10%~15%) ke tugas induknya
   if (isReady && run.characterId === 'CHR-10' && target.parentId) {
     const pIdx = tasks.findIndex((t) => t.id === target.parentId)
@@ -398,12 +415,24 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
         progress: Math.min(parent.targetProgress, parent.progress + splash),
       }
       specialEffects.push(`🌊 Splash Progress: +${splash} Progres ke tugas induk (${parent.name})!`)
+      turnInAlerts.push({ text: `🌊 Splash Progres: +${splash} (${parent.name})`, type: 'gain' })
     }
   }
 
   let nextRerolls = run.rerollsLeft ?? 0
+  let nextJoy = run.stats.joy
   let nextStress = run.stats.stress
   let nextUnderstanding = { ...(run.courseUnderstanding ?? {}) }
+
+  if (isReady) {
+    const mbtiTurnIn = resolveTurnInMbtiAffinity(run.characterId, target.remainingBabak, false)
+    if (mbtiTurnIn.label) {
+      nextJoy = clampStat(nextJoy + mbtiTurnIn.deltaJoy)
+      nextStress = clampStat(nextStress + mbtiTurnIn.deltaStress)
+      specialEffects.push(mbtiTurnIn.label)
+      turnInAlerts.push({ text: mbtiTurnIn.label, type: 'gain' })
+    }
+  }
 
   // Pia (CHR-12): Fischer Esterification (30% splash to other desk tasks + 1 stress)
   if (isReady && run.characterId === 'CHR-12' && run.piaActiveReaction === 'fischerEsterification') {
@@ -417,6 +446,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     })
     nextStress = clampStat(nextStress + 1)
     specialEffects.push('🧪 Fischer Esterification: Surplus tuntas menciprat +30% Progres ke tugas meja lainnya (+1 Stres)!')
+    turnInAlerts.push({ text: '🧪 Fischer: +30% Splash Meja (+1 Stres)', type: 'gain' })
   }
 
   // Pia (CHR-12): Grignard Reagent Synthesis (+1 reroll permanen & +15 pemahaman)
@@ -426,6 +456,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     const cap = getCourseUnderstandingCap(run.characterId)
     nextUnderstanding[target.course] = Math.min(cap, curU + 15)
     specialEffects.push(`🧪 Grignard Reagent: +1 Reroll permanen & +15 Pemahaman (${target.course})!`)
+    turnInAlerts.push({ text: '🧪 Grignard: +1 Cari Ide & +15 Pemahaman', type: 'gain' })
   }
 
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
@@ -464,9 +495,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 
   const followUpArrival = isReady && run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
 
-  return {
+  return syncEndgameTrigger({
     ...run,
-    stats: { ...run.stats, stress: nextStress },
+    stats: { ...run.stats, joy: nextJoy, stress: nextStress },
     rerollsLeft: nextRerolls,
     courseUnderstanding: nextUnderstanding,
     activeTasks: tasks,
@@ -478,7 +509,11 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
-  }
+    pendingFloatingAlerts: [
+      ...(run.pendingFloatingAlerts ?? []),
+      ...turnInAlerts,
+    ],
+  })
 }
 
 export const applyDropTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
@@ -512,8 +547,23 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     description: `Mengumpulkan Tugas Akhir sebelum 100% tuntas (${pct}% progres)`,
     decisionTimeMs,
   }
-  return {
+  const mbtiClutch = resolveTurnInMbtiAffinity(run.characterId, taTask.remainingBabak, true)
+  const clutchStats = mbtiClutch.label
+    ? {
+        ...run.stats,
+        joy: clampStat(run.stats.joy + mbtiClutch.deltaJoy),
+        stress: clampStat(run.stats.stress + mbtiClutch.deltaStress),
+      }
+    : run.stats
+  const clutchAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = [
+    { text: '⚠️ Aturan 85%: Tugas Akhir Dikumpulkan!', type: 'info' },
+  ]
+  if (mbtiClutch.label) {
+    clutchAlerts.push({ text: mbtiClutch.label, type: 'gain' })
+  }
+  return syncEndgameTrigger({
     ...run,
+    stats: clutchStats,
     activeTasks: tasks,
     isClutchSubmitted: true,
     pinnedTaskIds: (run.pinnedTaskIds ?? []).filter((id) => id !== taTask.id),
@@ -523,9 +573,9 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     pendingFloatingAlerts: [
       ...(run.pendingFloatingAlerts ?? []),
-      { text: '⚠️ Aturan 85%: Tugas Akhir Dikumpulkan!', type: 'info' as const },
+      ...clutchAlerts,
     ],
-  }
+  })
 }
 
 export const applyCampusEventChoice = (
@@ -639,6 +689,29 @@ export const applyCampusEventChoice = (
       : [...(run.modalQueue ?? []), 'LECTURER_ASSISTANCE' as const])
     : run.modalQueue
 
+  const eventAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (choice.progress !== 0) {
+    eventAlerts.push({ text: `${choice.progress > 0 ? '+' : ''}${choice.progress} Progres`, type: 'progress' })
+  }
+  if (choice.understanding !== 0) {
+    eventAlerts.push({ text: `${choice.understanding > 0 ? '+' : ''}${choice.understanding} Pemahaman`, type: 'gain' })
+  }
+  const dE = nextStats.energy - run.stats.energy
+  if (dE !== 0) {
+    eventAlerts.push({ text: `${dE > 0 ? '+' : ''}${dE} Energi`, type: dE > 0 ? 'gain' : 'loss' })
+  }
+  const dJ = nextStats.joy - run.stats.joy
+  if (dJ !== 0) {
+    eventAlerts.push({ text: `${dJ > 0 ? '+' : ''}${dJ} Joy`, type: dJ > 0 ? 'gain' : 'loss' })
+  }
+  const dS = nextStats.stress - run.stats.stress
+  if (dS !== 0) {
+    eventAlerts.push({ text: `${dS > 0 ? '+' : ''}${dS} Stres`, type: dS < 0 ? 'gain' : 'stress' })
+  }
+  if (newCondition) {
+    eventAlerts.push({ text: `✨ + Kondisi: ${newCondition.name}`, type: 'gain' })
+  }
+
   return {
     ...run,
     stats: nextStats,
@@ -651,6 +724,10 @@ export const applyCampusEventChoice = (
     gameState: 'STATE_ACTION_SELECT',
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: [
+      ...(run.pendingFloatingAlerts ?? []),
+      ...eventAlerts,
+    ],
   }
 }
 

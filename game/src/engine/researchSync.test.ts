@@ -407,5 +407,130 @@ describe('Research Sync Engine', () => {
         globalThis.fetch = originalFetch
       }
     })
+
+    it('captures Sistem Tugas V2 optional tasks and Closing Phase choices accurately', () => {
+      const store = useGameStore.getState()
+      store.initRun('CHR-01')
+      const baseRun = useGameStore.getState().currentRun!
+      const v2Run: ActiveRunState = {
+        ...baseRun,
+        offeredOptionalDefinitionIds: ['OPT_ORG_01', 'OPT_RES_01', 'OPT_CMP_01'],
+        activeOptionalTasks: [
+          {
+            id: 'TSK-OPT-01',
+            definitionId: 'OPT_ORG_01',
+            category: 'Organisasi',
+            name: 'Buat Proposal Kegiatan Kampus',
+            status: 'COMPLETED',
+            progress: 30,
+            targetProgress: 30,
+          },
+          {
+            id: 'TSK-OPT-02',
+            definitionId: 'OPT_CMP_01',
+            category: 'Perlombaan',
+            name: 'Kompetisi Esai & Karya Ilmiah',
+            status: 'ACTIVE',
+            progress: 15,
+            targetProgress: 40,
+          },
+        ],
+        competitionIpkBonus: 0.12,
+        endgamePhase: {
+          isActive: true,
+          triggeredAtCycle: 13,
+          triggeredAtPhase: 'Siang',
+          choiceMode: 'CONTINUE',
+        },
+        actionHistory: [
+          ...(baseRun.actionHistory ?? []),
+          {
+            id: 'act-lq-1',
+            cycle: 14,
+            phase: 'Pagi',
+            type: 'CARD',
+            techniqueId: 'TEK_59',
+            title: 'Homecoming Break',
+            description: 'Pulang kampung',
+          },
+          {
+            id: 'act-lq-2',
+            cycle: 16,
+            phase: 'Sore',
+            type: 'CARD',
+            techniqueId: 'TEK_60',
+            title: 'Me Time',
+            description: 'Me Time',
+          },
+        ],
+      }
+
+      const evalData = evaluateMaps15(v2Run)
+      const payload = buildOpenResearchPayload(v2Run, evalData, {
+        anonymousUserId: 'USR-V2-TEST',
+        runSequenceNumber: 1,
+        playerLocale: 'id',
+        age: 21,
+        ageGroup: '18-21',
+        activityStatus: 'MAHASISWA',
+        gender: 'Perempuan',
+        signatureMeta: 'strokes:1|len:55|ts:2026-11-16',
+        signatureDataUrl: 'data:image/png;base64,TEST',
+      })
+
+      expect(payload.optionalTasksOfferedCount).toBe(3)
+      expect(payload.optionalTasksAcceptedCount).toBe(2)
+      expect(payload.optionalTasksCompletedCount).toBe(1)
+      expect(payload.optionalCategoryBreakdown).toBe('ORG:1,RES:0,CMP:1')
+      expect(payload.competitionIpkBonus).toBe(0.12)
+      expect(payload.endgameChoice).toBe('CONTINUE')
+      expect(payload.closingLifeQualityCardsUsed).toBe('TEK_59,TEK_60')
+    })
+
+    it('keeps replayBundleBase64 compact and non-truncated even for 100 verbose actionHistory entries', () => {
+      const store = useGameStore.getState()
+      store.initRun('CHR-01')
+      const baseRun = useGameStore.getState().currentRun!
+      const verboseHistory = Array.from({ length: 100 }, (_, i) => ({
+        id: `act-v-${i}`,
+        cycle: Math.floor(i / 4) + 1,
+        phase: (['Pagi', 'Siang', 'Sore', 'Malam'] as const)[i % 4],
+        type: 'CARD' as const,
+        techniqueId: 'TEK_01' as const,
+        title: `Pomodoro Technique #${i}`,
+        description: 'Deskripsi panjang aktivitas belajar mahasiswa selama 25 menit penuh fokus '.repeat(4),
+        specialEffects: ['Efek khusus panjang pertama pada kondisi aktif', 'Efek tambahan kedua'],
+        decisionTimeMs: 3200,
+        deltaStats: { energy: -2, joy: 0, stress: 1 },
+      }))
+
+      const heavyRun: ActiveRunState = {
+        ...baseRun,
+        actionHistory: verboseHistory,
+      }
+      const evalData = evaluateMaps15(heavyRun)
+      const payload = buildOpenResearchPayload(heavyRun, evalData, {
+        anonymousUserId: 'USR-HEAVY-01',
+        runSequenceNumber: 1,
+        playerLocale: 'id',
+        age: 20,
+        ageGroup: '18-21',
+        activityStatus: 'MAHASISWA',
+        gender: 'Laki-laki',
+        signatureMeta: 'strokes:1|len:50|ts:2026-11-16',
+        signatureDataUrl: 'data:image/png;base64,TEST',
+      })
+
+      expect(payload.replayBundleBase64).not.toContain('[TRUNCATED]')
+      expect(payload.replayBundleBase64.length).toBeLessThanOrEqual(48000)
+
+      const decoded = JSON.parse(
+        new TextDecoder().decode(
+          Uint8Array.from(atob(payload.replayBundleBase64), (c) => c.charCodeAt(0))
+        )
+      ) as { actionHistory: Array<{ id: string; techniqueId?: string }> }
+      expect(decoded.actionHistory).toHaveLength(100)
+      expect(decoded.actionHistory[0].techniqueId).toBe('TEK_01')
+    })
   })
 })

@@ -20,6 +20,8 @@ import { LecturerAssistanceModal } from './LecturerAssistanceModal'
 import { SudokuDebugModal } from './SudokuDebugModal'
 import { PiaReagentModal } from './PiaReagentModal'
 import { TechniqueChoiceModal } from './TechniqueChoiceModal'
+import { OptionalTaskArrivalModal } from './OptionalTaskArrivalModal'
+import { EndgameChoiceModal } from './EndgameChoiceModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -88,15 +90,17 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   const isCelyn = run.characterId === 'CHR-03'
 
   const readyTaskToNotify = run.activeTasks.find((t) => {
-    if (t.status !== 'ACTIVE') return false
+    if (t.status !== 'ACTIVE' || t.isCourseStudyTask) return false
     if (dismissedReadyTaskIds.includes(t.id)) return false
-    return t.progress >= t.targetProgress
+    const isProgReady = t.progress >= t.targetProgress
+    const isUndReady = t.optionalCategory === 'Perlombaan' ? (t.optionalUnderstanding ?? 0) >= t.targetUnderstanding : true
+    return isProgReady && isUndReady
   }) ?? null
   const isPiaLabActive = Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))
   const isStoryTransitioning = Boolean(
     run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION'
   )
-  const isModalSuppressed = isPiaLabActive || isStoryTransitioning
+  const isModalSuppressed = isPiaLabActive || isStoryTransitioning || Boolean(run.pendingEndgameChoice)
   return (
     <>
       <AcademicSidebar
@@ -104,6 +108,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         onClose={onCloseSidebar}
         onSelectTask={onSelectTask}
         selectedTaskId={run.selectedTaskId}
+        run={run}
       />
       <TaskArrivalModal
         task={!isModalSuppressed ? (run.pendingTaskArrival ?? null) : null}
@@ -186,7 +191,13 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       />
       <TurnInModal
         task={turnInTaskTarget}
-        currentUnderstanding={turnInTaskTarget ? (run.courseUnderstanding[turnInTaskTarget.course] ?? 0) : 0}
+        currentUnderstanding={
+          turnInTaskTarget
+            ? turnInTaskTarget.optionalCategory === 'Perlombaan'
+              ? (turnInTaskTarget.optionalUnderstanding ?? 0)
+              : (run.courseUnderstanding[turnInTaskTarget.course] ?? 0)
+            : 0
+        }
         isOpen={!!turnInTaskTarget}
         isCelyn={isCelyn}
         isTutorialMode={isTutorialMode}
@@ -243,6 +254,24 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
           onDismiss={() => useGameStore.getState().dismissTechniqueChoice()}
         />
       )}
+      {!isModalSuppressed && !isDraftOpen && !isThinningOpen && !run.pendingTaskArrival && !run.pendingEventId && (
+        <OptionalTaskArrivalModal
+          offer={run.pendingOptionalTaskOffer ?? null}
+          competitionContinue={run.pendingCompetitionContinue ?? null}
+          onAcceptOffer={() => useGameStore.getState().acceptOptionalTask()}
+          onRejectOffer={() => useGameStore.getState().rejectOptionalTask()}
+          onResolveCompetitionContinue={(shouldContinue) =>
+            useGameStore.getState().resolveCompetitionContinue(shouldContinue)
+          }
+        />
+      )}
+      <EndgameChoiceModal
+        isOpen={!isStoryTransitioning && !isPiaLabActive && Boolean(run.pendingEndgameChoice)}
+        cycle={run.cycle}
+        phase={run.phase}
+        onFinishEarly={() => useGameStore.getState().finishSemesterEarly()}
+        onContinueClosing={() => useGameStore.getState().enterClosingPhase()}
+      />
     </>
   )
 }

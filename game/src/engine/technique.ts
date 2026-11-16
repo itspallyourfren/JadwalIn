@@ -1,4 +1,6 @@
 // src/engine/technique.ts - Pure Calculation for Card Techniques TEK_01 to TEK_35
+import { getClosingPhaseCard } from '../data/closingPhaseCards'
+import { CLOSING_PHASE_ENERGY_COST_MULT, CLOSING_PHASE_UNDERSTANDING_MULT } from '../data/constants'
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
@@ -33,7 +35,11 @@ export type TechniqueResolution = {
 }
 
 export const getTechniqueData = (id: TechniqueId): TechniqueData | undefined => {
-  return (teknikJson as TechniqueData[]).find((t) => t.id === id) ?? getFallacyCard(id)
+  return (
+    (teknikJson as TechniqueData[]).find((t) => t.id === id) ??
+    getFallacyCard(id) ??
+    getClosingPhaseCard(id)
+  )
 }
 
 export const checkIsPreviousActionStudy = (run: ActiveRunState): boolean => {
@@ -70,7 +76,9 @@ export const calculateTechniqueEffect = (
   const targetTask = run.activeTasks.find((t) => t.id === targetTaskId) ??
     run.activeTasks.find((t) => t.status === 'ACTIVE')
   const course = targetTask?.course ?? 'Umum'
-  const curUnderstanding = run.courseUnderstanding[course] ?? 0
+  const curUnderstanding = targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
+    ? (targetTask.optionalUnderstanding ?? 0)
+    : (run.courseUnderstanding[course] ?? 0)
   const curProgress = targetTask?.progress ?? 0
   const targetProgress = targetTask?.targetProgress ?? 100
 
@@ -584,6 +592,27 @@ export const calculateTechniqueEffect = (
 
   if (hasBuff('buff_blurting') && techniqueId !== 'TEK_30' && extraUnderstanding > 0) {
     splashProgress = Math.max(1, Math.round(extraUnderstanding * 4))
+  }
+
+  // Fase Penutup (Closing Phase) modifiers: Understanding ×0.7, Energy Cost ×0.5, Closing Study Task Progress = 0
+  const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+  if (isClosingPhase) {
+    if (extraUnderstanding > 0) {
+      extraUnderstanding = Math.floor(extraUnderstanding * CLOSING_PHASE_UNDERSTANDING_MULT)
+    }
+    if (splashCourse && splashCourse.amount > 0) {
+      splashCourse = {
+        ...splashCourse,
+        amount: Math.floor(splashCourse.amount * CLOSING_PHASE_UNDERSTANDING_MULT),
+      }
+    }
+    if (energyCost < 0) {
+      energyCost = -Math.floor(Math.abs(energyCost) * CLOSING_PHASE_ENERGY_COST_MULT)
+    }
+    if (targetTask?.isCourseStudyTask) {
+      progressGain = 0
+      splashProgress = undefined
+    }
   }
 
   return {

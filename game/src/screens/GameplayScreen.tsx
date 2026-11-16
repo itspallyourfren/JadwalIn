@@ -17,6 +17,7 @@ import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
+import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard } from '../data/fallacyCards';
 import teknikJson from '../data/teknik.json';
 import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
@@ -108,7 +109,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     const allTek = teknikJson as TechniqueData[];
     const allowed = isTutorialMode ? 'TEK_01' : null;
     return run.hand.some((id) => {
-      const c = allTek.find((t) => t.id === id);
+      const c = allTek.find((t) => t.id === id) ?? getFallacyCard(id) ?? getClosingPhaseCard(id);
       const isFree =
         (id === 'TEK_32' && isStudyPrevAction) ||
         (id === 'TEK_31' && hasAnyLowProgressTask) ||
@@ -134,12 +135,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const draftTriggeredCycleRef = useRef<number | null>(null);
   useEffect(() => {
-    if (!run) return;
+    if (!run || run.endgamePhase?.isActive) return;
     if (run.cycle % 2 === 0 && run.lastDraftCycle !== run.cycle && draftTriggeredCycleRef.current !== run.cycle && !isDraftOpen) {
       draftTriggeredCycleRef.current = run.cycle;
       setDraftOpen(true);
     }
-  }, [run?.cycle, run?.lastDraftCycle, isDraftOpen]);
+  }, [run?.cycle, run?.lastDraftCycle, run?.endgamePhase?.isActive, isDraftOpen]);
 
   // Audio Tension: Dynamic Heartbeat driven by cumulative tension
   useEffect(() => {
@@ -198,18 +199,18 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
   const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
-  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? null;
+  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
-    run?.pendingTaskArrival
+    run?.pendingTaskArrival || run?.pendingOptionalTaskOffer || run?.pendingCompetitionContinue || run?.pendingEndgameChoice
   );
   useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
   const validSelectedCardId = !isOverlayOpen && selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
   const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode && !isOverlayOpen ? 'TEK_01' : null);
-  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? null;
+  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? getClosingPhaseCard(inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');
@@ -231,13 +232,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
     const cur = useGameStore.getState().currentRun;
-    if (cur && [4, 8, 12].includes(cur.cycle) && !cur.thinningUsed) {
+    if (cur && !cur.endgamePhase?.isActive && [4, 8, 12].includes(cur.cycle) && !cur.thinningUsed) {
       setTimeout(() => setThinningOpen(true), 200);
     }
   }, []);
 
   const handleCardPlayInitiate = useCallback((id: TechniqueId, handIndex?: number) => {
-    if (id === 'TEK_38') {
+    if (id === 'TEK_38' || id === 'TEK_59' || id === 'TEK_60') {
       soundManager.playSfx('card');
       setSelectedCardId(id);
       setSelectedCardIndex(handIndex ?? null);
@@ -336,8 +337,16 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         if (run?.phase === 'Malam') return { energy: 6, joy: -5, stress: -10 };
         return undefined;
       }
+      const isFreeCard =
+        (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+        (selectedCard.id === 'TEK_31' && hasAnyLowProgressTask) ||
+        (run?.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
+        selectedCard.id === 'TEK_36';
+      const effectiveEnergy = run
+        ? calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard).energy
+        : selectedCard.energy;
       return {
-        energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
+        energy: effectiveEnergy !== 0 ? effectiveEnergy : undefined,
         joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
         stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
       };
@@ -805,7 +814,11 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         >
           {phaseWatermarkText}
         </span>
-        <span className="text-3xl font-black text-white/30 tracking-[0.35em]">{t('common.chapter', { chapter }, locale).toUpperCase()}</span>
+        <span className="text-3xl font-black text-white/30 tracking-[0.35em]">
+          {run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE'
+            ? t('endgameChoice.closingBanner', undefined, locale).toUpperCase()
+            : t('common.chapter', { chapter }, locale).toUpperCase()}
+        </span>
       </div>
 
       {/* 2. TopBar & Left Academic Docket */}

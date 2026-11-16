@@ -316,6 +316,8 @@ export const CARD_ASSETS: Record<TechniqueId, string> = {
   TEK_56: '/assets/cards/illustrations/tek (56).jpg',
   TEK_57: '/assets/cards/illustrations/tek (57).jpg',
   TEK_58: '/assets/cards/illustrations/tek (58).jpg',
+  TEK_59: '/assets/cards/illustrations/tek (59).jpg',
+  TEK_60: '/assets/cards/illustrations/tek (60).jpg',
   FAL_01: '/assets/cards/illustrations/fallacy/tek (40).jpg',
   FAL_02: '/assets/cards/illustrations/fallacy/tek (41).jpg',
   FAL_03: '/assets/cards/illustrations/fallacy/tek (42).jpg',

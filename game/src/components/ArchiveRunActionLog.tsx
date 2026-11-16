@@ -5,6 +5,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import {
   tCourse,
   tPhase,
+  tTaskName,
   formatActionLogTitle,
   formatActionLogDescription,
   formatActionLogEffect,
@@ -194,7 +195,7 @@ export const ArchiveRunActionLog: React.FC<ArchiveRunActionLogProps> = ({ histor
                 </div>
 
                 {/* Right Deltas */}
-                <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+                <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0 sm:max-w-[44%] min-w-0">
                   {entry.deltaStats && (
                     <div className="flex items-center gap-2 text-sm font-black flex-wrap">
                       {Boolean(entry.deltaStats.energy) && (
@@ -215,13 +216,13 @@ export const ArchiveRunActionLog: React.FC<ArchiveRunActionLogProps> = ({ histor
                     </div>
                   )}
                   {entry.deltaProgress && entry.deltaProgress.length > 0 && (
-                    <div className="flex flex-wrap justify-end gap-1.5">
+                    <div className="flex flex-wrap justify-start sm:justify-end gap-1.5 w-full">
                       {entry.deltaProgress.map((p: ProgressChange, i: number) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 rounded-lg bg-[#FDF4FF] text-[#A21CAF] border border-[#F5D0FE] text-sm font-black"
+                          className="px-2.5 py-1 rounded-lg bg-[#FDF4FF] text-[#A21CAF] border border-[#F5D0FE] text-sm font-black text-left sm:text-right"
                         >
-                          {p.taskName}: {p.delta > 0 ? `+${p.delta}` : p.delta} {locale === 'zh' ? '进度' : locale === 'ja' ? '進捗' : locale === 'es-MX' ? 'Progreso' : (locale === 'en' || locale === 'en-slang') ? 'Progress' : 'Progres'} ({p.newProgress}/{p.targetProgress})
+                          {tTaskName(p.taskName, locale)}: {p.delta > 0 ? `+${p.delta}` : p.delta} {locale === 'zh' ? '进度' : locale === 'ja' ? '進捗' : locale === 'es-MX' ? 'Progreso' : (locale === 'en' || locale === 'en-slang') ? 'Progress' : 'Progres'} ({p.newProgress}/{p.targetProgress})
                         </span>
                       ))}
                     </div>

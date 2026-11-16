@@ -4,6 +4,7 @@ import { RotateCcw } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
 import { soundManager } from './AudioPlayer';
 import { CardDetailTouchModal } from './CardDetailTouchModal';
+import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
 import { calcEffectiveCardEnergy, calcEffectiveCardStats, type EffectiveCardStats } from '../engine/technique';
@@ -166,7 +167,7 @@ export const CardFan: React.FC<CardFanProps> = ({
         </div>
       )}
       {hand.map((cardId, handIndex) => {
-        const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
+        const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId);
         if (!rawCard) return null;
         const card = localizeTechnique(rawCard, locale);
         const isFallacy = isFallacyCard(cardId) || card.isPlayable === false;

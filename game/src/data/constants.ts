@@ -1,5 +1,5 @@
 // src/data/constants.ts - Balancing Constants & Thresholds
-import type { Grade, Phase, TaskScale } from './types'
+import type { CompetitionTier, Grade, Phase, TaskScale } from './types'
 
 export const TOTAL_CYCLES = 16
 export const CYCLES_PER_CHAPTER = 4
@@ -158,4 +158,51 @@ export const NINDYA_STUDIO_HANGOVER_MIN_STRESS = 5
 // --- CHR-12 Pia (Kimia Murni) ---
 export const PIA_CHAPTER_CYCLES: readonly number[] = [1, 5, 9, 13] as const
 export const PIA_REACTION_DURATION_CYCLES = 4
+
+// ============================================================================
+// SISTEM TUGAS V2 & FASE PENUTUP CONSTANTS (SPEC_SISTEM_TUGAS_V2)
+// ============================================================================
+
+export const SOFT_CAP_ACTIVE_MANDATORY_TASKS = 4
+export const EARLY_COMPLETION_PHASE_BONUS = 850
+export const EARLY_COMPLETION_UNDERSTANDING_PER_PHASE = 2
+export const CLOSING_PHASE_UNDERSTANDING_MULT = 0.7
+export const CLOSING_PHASE_ENERGY_COST_MULT = 0.5
+export const CLOSING_STUDY_TARGET_UNDERSTANDING = 120
+export const CLOSING_STUDY_COMPLETION_SCORE_BONUS = 500
+export const HOMECOMING_SKIP_CYCLES = 2
+export const CLOSING_PHASE_LIFE_QUALITY_CARDS = ['TEK_59', 'TEK_60'] as const
+
+export const OPTIONAL_ORG_REWARD_JOY = 2
+export const OPTIONAL_ORG_REWARD_STRESS = -2
+export const OPTIONAL_RESEARCH_SPLASH_UNDERSTANDING = 20
+export const OPTIONAL_RESEARCH_SPLASH_PROGRESS = 15
+export const OPTIONAL_RESEARCH_FALLBACK_UNDERSTANDING = 10
+export const OPTIONAL_COMPETITION_FAIL_STRESS_AMOUNT = 1
+export const OPTIONAL_COMPETITION_FAIL_STRESS_PHASES = 8
+
+export const COMPETITION_TIER_ORDER: readonly CompetitionTier[] = [
+  'Universitas',
+  'Kota',
+  'Provinsi',
+  'Nasional',
+  'Internasional',
+] as const
+
+export const COMPETITION_IPK_MODIFIERS: Record<CompetitionTier, number> = {
+  Universitas: 0.03,
+  Kota: 0.05,
+  Provinsi: 0.07,
+  Nasional: 0.10,
+  Internasional: 0.15,
+}
+
+export const COMPETITION_TARGETS: Record<CompetitionTier, { understanding: number; progress: number }> = {
+  Universitas: { understanding: 25, progress: 40 },
+  Kota: { understanding: 35, progress: 55 },
+  Provinsi: { understanding: 45, progress: 70 },
+  Nasional: { understanding: 60, progress: 85 },
+  Internasional: { understanding: 80, progress: 100 },
+}
+
 

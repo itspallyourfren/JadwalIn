@@ -23,13 +23,14 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { t, type LocaleId } from '../engine/i18n';
 import type { ActiveRunState, ConditionState } from '../data/types';
 import { EVENT_CONDITION_DISPLAY, getEventConditionDisplay } from '../engine/campusEvent';
-import { getCourtVariantInfo, REACTION_DEFINITIONS } from '../engine/expertMechanics';
+import { getCourtVariantInfo, REACTION_DEFINITIONS, isDraftingFatigued } from '../engine/expertMechanics';
 import {
   CAMPUS_EVENT_PREFIX,
   CONDITION_TYPE_BADGE_LABELS,
   STATIC_CONDITION_LOCALES,
 } from '../data/locales/conditionLocales';
 import { getDynamicConditionText } from '../data/locales/dynamicConditionLocales';
+import { isFallacyCard } from '../data/fallacyCards';
 
 interface ConditionTrayProps {
   conditions: ConditionState[];
@@ -92,6 +93,13 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     type: 'DEBUFF',
     icon: Moon,
     colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
+  },
+  competition_fail_stress: {
+    title: 'Tekanan Pasca-Lomba',
+    desc: 'Target lomba tidak tercapai tepat waktu: Menimbulkan +1 Stres sementara selama 2 siklus (tanpa penalti IPK).',
+    type: 'DEBUFF',
+    icon: Flame,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   taskFreeze: {
     title: 'Task Freeze (Kewalahan Tugas)',
@@ -288,6 +296,48 @@ const CONDITION_META: Record<string, ConditionMeta> = {
     type: 'DEBUFF',
     icon: Brain,
     colorClass: 'text-purple-900 border-purple-500 bg-purple-100',
+  },
+  sleep_inertia: {
+    title: 'Sleep Inertia (Kantuk Berat)',
+    desc: 'Bangun tidur mendadak: Efisiensi fokus pengerjaan tugas berkurang 30% (Progres ×0.7) selama babak ini.',
+    type: 'DEBUFF',
+    icon: Snowflake,
+    colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+  },
+  nsdr_alertness: {
+    title: 'Kewaspadaan NSDR',
+    desc: 'Fokus mendalam sehabis protokol istirahat NSDR: Perolehan Poin Pemahaman dan Progres meningkat +25% pada babak ini.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  exercise_snack_focus: {
+    title: 'Fokus Olahraga Mikro',
+    desc: 'Aliran darah dan oksigen segar ke otak: Seluruh kartu belajar hemat 1 Energi dan mendapat bonus +15% Progres.',
+    type: 'BUFF',
+    icon: Zap,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  tahu_celah: {
+    title: 'Tahu Celah Kuliah',
+    desc: 'Memahami celah penilaian dosen: Kartu belajar yang menambah progres mendapat bonus +20% Progres pada tugas aktif.',
+    type: 'BUFF',
+    icon: Sparkles,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  meja_bersih: {
+    title: 'Meja Belajar Bersih',
+    desc: 'Meja belajar rapi dan bebas distraksi: Mengurangi beban pikiran (-1 Beban Mental) dan memberi bonus +2 Progres tiap kartu.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  jam_terbang: {
+    title: 'Jam Terbang Mahasiswa',
+    desc: 'Pengalaman matang menghadapi ritme semester: Efisiensi kartu belajar meningkat +15% Progres dan hemat 1 Energi.',
+    type: 'BUFF',
+    icon: Crown,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
 };
 
@@ -512,6 +562,391 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     });
   }
 
+  if (stress >= 8 && stress < 10) {
+    const loc = dyn(
+      'hazard_high_stress',
+      `Stres Tinggi [Ambang Bahaya ${stress}/10]`,
+      `Stres berada di level ${stress}/10: Efisiensi perolehan progres belajar berkurang -25% dan sangat rentan memicu Burnout jika menyentuh angka 10. Ambil Istirahat Sejenak untuk meredakan stres!`,
+      { stress }
+    );
+    items.push({
+      key: 'hazard_high_stress',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'DEBUFF' as const,
+        icon: Flame,
+        colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
+      },
+    });
+  }
+
+  const absCount = run?.absenceCount ?? 0;
+  if (absCount >= 1) {
+    const loc = dyn(
+      'hazard_absence_warning',
+      `Batas Presensi Kritis [${absCount}/1 Bolos]`,
+      `Kamu telah membolos kuliah sebanyak ${absCount} kali (toleransi maksimal 1 kali). Jika membolos 1 kali lagi, kamu akan langsung Dikeluarkan dari Kampus (Drop Out)!`,
+      { absenceCount: absCount }
+    );
+    items.push({
+      key: 'hazard_absence_warning',
+      name: loc.title,
+      turns: absCount,
+      meta: {
+        ...loc,
+        type: 'DEBUFF' as const,
+        icon: AlertTriangle,
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+      },
+    });
+  }
+
+  const sdNights = run?.sleepDebtNights ?? 0;
+  if (sdNights >= 1 && sdNights < 3) {
+    const loc = dyn(
+      'hazard_sleep_debt_buildup',
+      `Begadang Beruntun [${sdNights}/3 Malam]`,
+      `Kamu sudah begadang ${sdNights} malam berturut-turut. Jika mencapai 3 malam tanpa tidur cukup, kamu akan mengalami Sleep Debt dan otomatis melewatkan 1 babak Pagi!`,
+      { nights: sdNights }
+    );
+    items.push({
+      key: 'hazard_sleep_debt_buildup',
+      name: loc.title,
+      turns: sdNights,
+      meta: {
+        ...loc,
+        type: 'DEBUFF' as const,
+        icon: Moon,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+  }
+
+  if (run?.isClutchSubmitted) {
+    const loc = dyn(
+      'clutch_submit_active',
+      'Aturan 85% Aktif (Kumpul Nekat)',
+      'Tugas Akhir telah dikumpulkan secara nekat di atas 85% progres! Kamu terbebas dari beban tugas akhir dan berhak melangkah menuju sidang kelulusan.'
+    );
+    items.push({
+      key: 'clutch_submit_active',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Sparkles,
+        colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
+      },
+    });
+  }
+
+  if (run?.endgamePhase?.isActive && run?.endgamePhase.choiceMode === 'CONTINUE') {
+    const loc = dyn(
+      'closing_phase_active',
+      'Fase Penutupan Semester',
+      'Seluruh siklus kuliah utama telah berakhir. Kamu berada di fase bebas untuk menyelesaikan sisa tugas atau menaikkan pemahaman sebelum sidang evaluasi IPK!'
+    );
+    items.push({
+      key: 'closing_phase_active',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Clock,
+        colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
+      },
+    });
+  }
+
+  const ipkBonus = run?.competitionIpkBonus ?? 0;
+  if (ipkBonus > 0) {
+    const loc = dyn(
+      'competition_ipk_bonus',
+      `Juara Lomba Akademik (+${ipkBonus.toFixed(2)} IPK)`,
+      `Prestasi membanggakan di kompetisi kampus! Memberikan suntikan bonus permanen sebesar +${ipkBonus.toFixed(2)} ke IPK akhir semestermu.`,
+      { bonus: ipkBonus.toFixed(2) }
+    );
+    items.push({
+      key: 'competition_ipk_bonus',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'BUFF' as const,
+        icon: Crown,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+  }
+
+  const fallacyCount = run?.hand?.filter((id) => isFallacyCard(id)).length ?? 0;
+  if (fallacyCount > 0) {
+    const fLoc = dyn(
+      'hand_fallacy_aura',
+      `Aura Kesesatan Pikir (${fallacyCount} Kartu di Tangan)`,
+      'Pikiran terdistorsi kesesatan logika! Kartu Kesesatan Logika di tangan memicu penalti pasif pada seluruh kartu belajar yang kamu mainkan. Mainkan kartu ini atau lakukan Reroll untuk membersihkan tanganmu!',
+      { count: fallacyCount }
+    );
+    items.push({
+      key: 'hand_fallacy_aura',
+      name: fLoc.title,
+      turns: fallacyCount,
+      meta: {
+        ...fLoc,
+        type: 'DEBUFF' as const,
+        icon: AlertTriangle,
+        colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+      },
+    });
+  }
+
+  if (run?.pendingHandMods) {
+    const phm = run.pendingHandMods;
+    if ((phm.handSizeBonus ?? 0) > 0) {
+      const loc = dyn(
+        'pending_hand_size_bonus',
+        `Pilihan Ide Belajar (+${phm.handSizeBonus} Kartu)`,
+        `Inspirasi belajar terbuka lebar: Di babak berikutnya, pilihan kartu di tanganmu bertambah +${phm.handSizeBonus} kartu ekstra.`,
+        { bonus: phm.handSizeBonus ?? 1 }
+      );
+      items.push({
+        key: 'pending_hand_size_bonus',
+        name: loc.title,
+        turns: phm.expiresInPhases ?? 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+        },
+      });
+    }
+
+    if ((phm.freeRerolls ?? 0) > 0) {
+      const loc = dyn(
+        'pending_free_rerolls',
+        `Peluang Cari Ide Gratis (${phm.freeRerolls} Reroll)`,
+        `Kamu memiliki ${phm.freeRerolls} kesempatan Cari Ide Lain (Reroll) gratis tanpa mengurangi kuota reroll harianmu!`,
+        { count: phm.freeRerolls ?? 1 }
+      );
+      items.push({
+        key: 'pending_free_rerolls',
+        name: loc.title,
+        turns: phm.freeRerolls ?? 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        },
+      });
+    }
+
+    if (phm.reservedCategory && phm.reservedCategory.length > 0) {
+      const catText = phm.reservedCategory.join(', ');
+      const loc = dyn(
+        'pending_reserved_category',
+        `Fokus Kategori Khusus (${catText})`,
+        `Tangan kartu pada babak berikutnya dijamin memuat kartu dengan kategori [${catText}].`,
+        { category: catText }
+      );
+      items.push({
+        key: 'pending_reserved_category',
+        name: loc.title,
+        turns: phm.expiresInPhases ?? 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+        },
+      });
+    }
+
+    if (phm.reservedStudyCard) {
+      const loc = dyn(
+        'pending_reserved_study_card',
+        'Jaminan Kartu Belajar Inti',
+        'Pikiran terfokus pada materi kuliah: Tangan kartu pada babak berikutnya dijamin memuat minimal 1 kartu teknik belajar inti!'
+      );
+      items.push({
+        key: 'pending_reserved_study_card',
+        name: loc.title,
+        turns: phm.expiresInPhases ?? 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Brain,
+          colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        },
+      });
+    }
+
+    if ((phm.focusCap ?? 0) > 0) {
+      const loc = dyn(
+        'pending_focus_cap',
+        `Kapasitas Fokus Terbatas (${phm.focusCap} Babak)`,
+        `Fokus belajar dibatasi maksimal ${phm.focusCap} babak sebelum perlu mengambil waktu istirahat penyegaran.`,
+        { cap: phm.focusCap ?? 1 }
+      );
+      items.push({
+        key: 'pending_focus_cap',
+        name: loc.title,
+        turns: phm.expiresInPhases ?? 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Clock,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+  }
+
+  if (run?.pendingEffects && run.pendingEffects.length > 0) {
+    if (run.pendingEffects.some((e) => e.type === 'sleepConsolidation')) {
+      const loc = dyn(
+        'pending_sleep_consolidation',
+        'Konsolidasi Memori Tidur',
+        'Proses konsolidasi ingatan sedang berlangsung saat tidur malam. Pemahaman materi akan otomatis dicairkan saat bangun di babak Pagi esok hari!'
+      );
+      items.push({
+        key: 'pending_sleep_consolidation',
+        name: loc.title,
+        turns: 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Moon,
+          colorClass: 'text-indigo-900 border-indigo-400 bg-indigo-100',
+        },
+      });
+    }
+    if (run.pendingEffects.some((e) => e.type === 'ifThenCheck')) {
+      const loc = dyn(
+        'pending_if_then_plan',
+        'Rencana Implementasi If-Then',
+        'Komitmen tindakan belajar telah dirancang. Jika kamu memenuhi komitmen tindakan sesuai rencana, kamu akan mendapat bonus progres dan pemulihan semangat!'
+      );
+      items.push({
+        key: 'pending_if_then_plan',
+        name: loc.title,
+        turns: 1,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        },
+      });
+    }
+  }
+
+  const defCount = run?.deferredReturnCards?.length ?? 0;
+  if (defCount > 0) {
+    const loc = dyn(
+      'deferred_return_cards',
+      `Kartu Tertunda (${defCount} Kartu)`,
+      `Ada ${defCount} kartu teknik yang sedang ditangguhkan dan akan otomatis kembali ke tangan atau tumpukan kartu pada siklus/babak berikutnya.`,
+      { count: defCount }
+    );
+    items.push({
+      key: 'deferred_return_cards',
+      name: loc.title,
+      turns: defCount,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Clock,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+  }
+
+  const ltmCount = run?.longTermMemoryPile?.length ?? 0;
+  if (ltmCount > 0) {
+    const loc = dyn(
+      'long_term_memory_pile',
+      `Memori Jangka Panjang (${ltmCount} Kartu)`,
+      `Sebanyak ${ltmCount} kartu konsep penting telah tersimpan di memori jangka panjang dan siap dipanggil kembali saat dibutuhkan tanpa membebani tumpukan kartu aktif.`,
+      { count: ltmCount }
+    );
+    items.push({
+      key: 'long_term_memory_pile',
+      name: loc.title,
+      turns: ltmCount,
+      meta: {
+        ...loc,
+        type: 'BUFF' as const,
+        icon: Brain,
+        colorClass: 'text-purple-900 border-purple-400 bg-purple-100',
+      },
+    });
+  }
+
+  const failStreak = run?.riskFailStreak ?? 0;
+  if (failStreak >= 2) {
+    const loc = dyn(
+      'taruhan_safety_net',
+      `Jaring Pengaman Taruhan (Gagal ${failStreak}x)`,
+      `Kamu telah mengalami kegagalan taruhan risiko tinggi sebanyak ${failStreak} kali berturut-turut. Jaring pengaman aktif: Efek kartu berisiko berikutnya dijamin berhasil atau meminimalkan kerugian!`,
+      { streak: failStreak }
+    );
+    items.push({
+      key: 'taruhan_safety_net',
+      name: loc.title,
+      turns: failStreak,
+      meta: {
+        ...loc,
+        type: 'BUFF' as const,
+        icon: Scale,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    });
+  }
+
+  // --- CHR-01 Raden ---
+  if (characterId === 'CHR-01') {
+    if (run?.phase === 'Malam') {
+      const loc = dyn(
+        'raden_night_fatigue',
+        'Kelelahan Malam (Raden)',
+        'Pasif Karakter: Di babak Malam, konsentrasi Raden menurun sehingga kartu belajar membutuhkan ekstra 1 Energi.'
+      );
+      items.push({
+        key: 'raden_night_fatigue',
+        name: loc.title,
+        turns: 0,
+        meta: {
+          ...loc,
+          type: 'DEBUFF' as const,
+          icon: Moon,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+    const locSoc = dyn(
+      'raden_social_rest',
+      'Rehat Sosial (Raden)',
+      'Pasif Karakter: Setiap kali mengambil Istirahat Sejenak, Raden memulihkan +1 Joy tambahan dari interaksi sosial.'
+    );
+    items.push({
+      key: 'raden_social_rest',
+      name: locSoc.title,
+      turns: 0,
+      meta: {
+        ...locSoc,
+        type: 'BUFF' as const,
+        icon: Sun,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    });
+  }
+
   if (characterId === 'CHR-02') {
     if (run?.phase === 'Pagi') {
       const loc = dyn(
@@ -549,8 +984,140 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     });
   }
 
+  // --- CHR-03 Celyn ---
+  if (characterId === 'CHR-03') {
+    const loc = dyn(
+      'celyn_perfectionist',
+      'Perfeksionis Ambisius (Celyn)',
+      'Pasif Karakter: Kualitas tugas Celyn selalu di atas rata-rata (+15% Pemahaman), tetapi setiap tugas yang tertunda menghasilkan +1 Beban Mental ekstra.'
+    );
+    items.push({
+      key: 'celyn_perfectionist',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Crown,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+  }
+
+  // --- CHR-04 Fabian ---
+  if (characterId === 'CHR-04') {
+    if (run?.phase === 'Pagi') {
+      const loc = dyn(
+        'fabian_morning_hustle',
+        'Semangat Pagi (Fabian)',
+        'Pasif Karakter: Di babak Pagi, Fabian sangat produktif mengawali hari (+20% Progres pada seluruh kartu belajar).'
+      );
+      items.push({
+        key: 'fabian_morning_hustle',
+        name: loc.title,
+        turns: 0,
+        meta: {
+          ...loc,
+          type: 'BUFF' as const,
+          icon: Sun,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+    const threatLoc = dyn(
+      'fabian_no_rest_threat',
+      'Tekanan Workaholic (Fabian)',
+      'Pasif Karakter: Jika tidak mengambil istirahat sama sekali dalam 1 hari penuh, Stres akan melonjak drastis di babak Malam.'
+    );
+    items.push({
+      key: 'fabian_no_rest_threat',
+      name: threatLoc.title,
+      turns: 0,
+      meta: {
+        ...threatLoc,
+        type: 'DEBUFF' as const,
+        icon: Flame,
+        colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+      },
+    });
+    const sideLoc = dyn(
+      'fabian_side_hustle',
+      'Side Hustle (Fabian)',
+      'Pasif Karakter: Setiap kali menyelesaikan tugas besar atau proyek sampingan, Fabian mendapat suntikan motivasi dan tabungan energi.'
+    );
+    items.push({
+      key: 'fabian_side_hustle',
+      name: sideLoc.title,
+      turns: 0,
+      meta: {
+        ...sideLoc,
+        type: 'BUFF' as const,
+        icon: Zap,
+        colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+      },
+    });
+  }
+
+  // --- CHR-05 Divan ---
+  if (characterId === 'CHR-05') {
+    const loc = dyn(
+      'divan_reflective_learner',
+      'Pembelajar Reflektif (Divan)',
+      'Pasif Karakter: Divan menyerap intisari kuliah dengan mendalam (+20% Poin Pemahaman pada tugas yang dipelajari secara bertahap).'
+    );
+    items.push({
+      key: 'divan_reflective_learner',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'BUFF' as const,
+        icon: Brain,
+        colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
+      },
+    });
+  }
+
+  // --- CHR-06 Sheva ---
+  if (characterId === 'CHR-06') {
+    const loc = dyn(
+      'sheva_deep_architect',
+      'Arsitek Sistem (Sheva)',
+      'Pasif Karakter: Pemahaman struktur kode dan logika sistematis membuat kartu berlabel Teknik Analitis memberi bonus +25% Progres.'
+    );
+    items.push({
+      key: 'sheva_deep_architect',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass: 'text-indigo-900 border-indigo-400 bg-indigo-100',
+      },
+    });
+  }
+
   // --- CHR-07 Bhumi ---
   if (characterId === 'CHR-07') {
+    if (run?.adaptUsedThisCycle) {
+      const loc = dyn(
+        'bhumi_adapt_cooldown',
+        'Cooldown Adaptasi (1x per Hari)',
+        'Kartu teknik Adapt telah digunakan pada hari ini. Kamu baru bisa menggunakan kartu Adapt kembali pada siklus berikutnya.'
+      );
+      items.push({
+        key: 'bhumi_adapt_cooldown',
+        name: loc.title,
+        turns: 1,
+        meta: {
+          ...loc,
+          type: 'DEBUFF' as const,
+          icon: Clock,
+          colorClass: 'text-stone-800 border-stone-400 bg-stone-200',
+        },
+      });
+    }
     const bStacks = run?.burdenStacks ?? 0;
     const isOverwhelmed = Boolean(run?.isOverwhelmed);
     const left = run?.overwhelmedCyclesLeft ?? 0;
@@ -966,6 +1533,25 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
 
   // --- CHR-11 Nindya ---
   if (characterId === 'CHR-11') {
+    if (isDraftingFatigued(stress, mentalBurden)) {
+      const loc = dyn(
+        'nindya_drafting_fatigue',
+        'Kelelahan Menggambar Maket',
+        'Tangan lelah sehabis maraton studio: Kartu teknik studio berikutnya memerlukan tambahan 1 Energi.'
+      );
+      items.push({
+        key: 'nindya_drafting_fatigue',
+        name: loc.title,
+        turns: 1,
+        meta: {
+          ...loc,
+          type: 'DEBUFF' as const,
+          icon: Flame,
+          colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+        },
+      });
+    }
+
     const isScaleLocked = Boolean(run?.scaleLockActive);
     const isStudio = Boolean(run?.isStudioCharrette);
     const isHangover = Boolean(run?.isStudioHangover);

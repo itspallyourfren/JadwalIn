@@ -314,6 +314,16 @@
       "name": "False Dilemma",
       "description": "Telling yourself if it’s not 100% flawless, you might as well not touch it at all.",
       "specialEffect": "Unplayable. In hand: Playing any study card tanks your Joy by -2 instantly."
+    },
+    "TEK_59": {
+      "name": "Homecoming Break",
+      "description": "Packing your bag and dipping back to your hometown for real home cooking once all main quests are done.",
+      "specialEffect": "Homecoming Skip:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +8 Stamina, +5 Vibe, -6 Panic, and wipes temporary debuffs.\n• Fast-forwards 2 full Cycles (8 Phases) ahead with zero attendance penalties.\n• Burns out permanently after 1 use."
+    },
+    "TEK_60": {
+      "name": "Me Time",
+      "description": "Taking a full personal chill session to game, binge shows, and recharge in your dorm with zero deadline stress.",
+      "specialEffect": "Chill Recharge:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +4 Stamina, +4 Vibe, -4 Panic, clears 1 debuff, and adds +1 Reroll.\n• Keeps the clock normal with no cycle skip.\n• Burns out permanently after 1 use."
     }
   },
   "courses": {
@@ -399,7 +409,8 @@
     "Kimia Analitik Spektroskopi & Kromatografi": "Analytical Chemistry & Spectroscopy",
     "Biokimia Struktur & Kinetika Enzim": "Structural Biochemistry & Enzyme Kinetics",
     "Kimia Anorganik & Struktur Kristal": "Inorganic Chemistry & Crystal Structures",
-    "Metodologi Riset Kimia & Keselamatan Lab B3": "Chemical Research Methods & Hazardous Lab Safety"
+    "Metodologi Riset Kimia & Keselamatan Lab B3": "Chemical Research Methods & Hazardous Lab Safety",
+    "Kegiatan Mahasiswa": "Campus Side Quests"
   },
   "rests": {
     "IST_01": {
@@ -462,7 +473,7 @@
       "finalProjectSpawn": "Senior thesis project spawns between Day 8 and Day 9 of the semester.",
       "description": "Friendly PR homie carrying eldest-child expectations. Vibes with the squad but burns out fast during late-night grinds.",
       "extendedLore": "Raden is the eldest kid of a big family carrying his parents' highest hopes. His younger siblings look up to him, especially Rangga, who sees Raden as an absolute role model. On campus, Raden is a charismatic Public Relations major who thrives in student clubs. Behind his bright smile, though, he deals with eldest-child overthinking: a perfectionist worried about falling short. He's tight with Divan—finding comfort in chill chats—and often vents life struggles with Bhumi.",
-      "skillName": "Social Butterfly & Squad Resonance",
+      "skillName": "Social Butterfly",
       "summary": "Recharges vibes during squad hangouts, but stamina tanks super fast when forcing late-night cram sessions.",
       "coreMechanicDesc": "Every time you take a social break (like chilling at the cafeteria or gaming with friends), Raden scores a passive +2 Joy on top of normal rest stats. But during Night shift, every study card played automatically burns +1 extra Stamina.",
       "advantageDesc": "With +2 Joy per squad hangout, keeping vibes above 7 is smooth sailing, popping the Confident buff to juice your odds of locking down straight A grades.",
@@ -473,13 +484,13 @@
       "name": "Nirmala",
       "major": "B.A. Indonesian Literature",
       "faculty": "Faculty of Humanities",
-      "traitName": "Nocturnal Muse",
+      "traitName": "Midnight Muse",
       "positiveTrait": "Peak grind kicks into overdrive after dark. All assignment progress and course mastery cooked up during Night shift get a massive 1.75x multiplier (+75%).",
       "negativeTrait": "Wakes up groggy and moving in slow-mo. During Morning Grind, card choices drop by 1 (only 2 cards in hand), and morning coffee or naps only restore 50% stamina.",
       "finalProjectSpawn": "Literary anthology thesis spawns between Day 9 and Day 12 of the semester.",
       "description": "Chill, reflective Literature student who cooks up magic during late-night hours. Pops off at midnight, but mornings are slow-mo.",
       "extendedLore": "Nirmala is a contemplative Literature major who loves her quiet solo space. She looks up to her older sibling, though they rarely hang out since her sibling moved out to live on their own. That quiet longing turns into beautiful poetry and deep essays scribbled in the dead of night. Her speech is soft, respectful, and super polite. On campus, she feels right at home with Celyn, who brings the hype, and Mahika, who brings warm, caring comfort.",
-      "skillName": "Nocturnal Muse & Midnight Grind",
+      "skillName": "Midnight Muse",
       "summary": "Productivity goes nuclear with +75% gains at night, but mornings start mad groggy with restricted card choices.",
       "coreMechanicDesc": "During Night shift, all task progress and subject understanding earned from study cards get juiced by 1.75x (+75%). On the flip side, Morning Grind cuts your hand size down by 1 (only 2 card options), and morning chill breaks only restore half stamina.",
       "advantageDesc": "Night shift is your god tier window. Big assignments and the final thesis needing huge progress can be cleared at blazing speed in just a few midnight runs.",
@@ -490,13 +501,13 @@
       "name": "Celyn",
       "major": "B.F.A. Visual Communication Design",
       "faculty": "Faculty of Arts & Design",
-      "traitName": "Perfectionist Touch",
+      "traitName": "Tinker Touch",
       "positiveTrait": "Visual perfectionism lets Celyn polish assignments past 100% up to a wild 120% cap. This over-cap progress guarantees Grade A and drops extra Rerolls.",
       "negativeTrait": "Perfectionist stress triggers +1 Panic whenever playing chunky cards (>10 progress) from detail overload, and strictly forbids the 85% Clutch Rule (all tasks must hit 100% full).",
       "finalProjectSpawn": "Design portfolio final project spawns between Day 5 and Day 8 of the semester.",
       "description": "Trendy design student who refuses anything less than 120% perfection. High standards guarantee Grade A, but she despises shortcuts.",
       "extendedLore": "Celyn is a vibrant Visual Communication Design major bursting with style and hype. She fell in love with drawing as a kid, tuning out doubters who said art wouldn't pay the bills. Celyn knows the hustle, but she doesn't care: 'So what? It's my life and art is my passion!' Her vibe is breezy and funny, mixing campus slang with English phrases. She’s super close with Mahika, Nirmala, and Nindya, always hyping them up at the studio or coffee shop.",
-      "skillName": "Perfectionist Touch & 120% Grind",
+      "skillName": "Tinker Touch",
       "summary": "Can polish assignments past 100% up to 120% to lock down top grades, but despises shortcuts and gets stressed over big tasks.",
       "coreMechanicDesc": "Celyn can keep grinding assignments past 100% all the way up to 120%. That surplus progress locks in Grade A and stacks bonus Rerolls. However, Celyn strictly cannot use the 85% Clutch Rule (everything must hit 100%), and slapping down cards with >10 progress gives +1 Panic.",
       "advantageDesc": "Tasks polished to 120% guarantee Grade A and grant extra Rerolls so you can fish for whatever study cards you want.",
@@ -507,13 +518,13 @@
       "name": "Fabian",
       "major": "B.B.A. Business Management",
       "faculty": "Faculty of Economics & Business",
-      "traitName": "Pragmatic Hustler",
+      "traitName": "Executive Excellent",
       "positiveTrait": "Big-brain hustler with dialed-in foresight. Starts Morning Grind with 4 cards in hand, packs the exclusive 'Side Hustle' card, and cuts deadline stress in half (-50%).",
       "negativeTrait": "Non-stop grinding makes him prone to sudden burnouts. Going a full 4-phase day without taking a single break slaps a -2 Stamina hangover penalty the next morning.",
       "finalProjectSpawn": "Business valuation thesis spawns between Day 5 and Day 8 of the semester.",
       "description": "Tactical business hustler treating college like a startup. Draws 4 cards every morning, but crashes hard if he grinds all day without breaks.",
       "extendedLore": "Fabian comes from a well-off family with strict discipline. In college, he’s a Business Management major who’s a certified hustler: spotting moves, reading trends, and running projects like clockwork. But his drive to prove himself without family handouts means he holds himself to insane standards. Beyond his startups and clubs, Fabian has massive respect for Divan as a chill academic mentor.",
-      "skillName": "Pragmatic Hustler & Big Moves",
+      "skillName": "Executive Excellent",
       "summary": "Draws extra cards every morning and laughs off deadline stress, but gotta take at least one breather a day to avoid crashing.",
       "coreMechanicDesc": "During Morning Grind, Fabian draws 4 cards in hand (1 more than usual), holds the exclusive Side Hustle card, and cuts deadline stress by 50%. But if a full 4-phase day passes with zero chill breaks, he gets slapped with -2 Stamina fatigue next morning.",
       "advantageDesc": "With 4 card choices every morning, you have max freedom to cook up your daily moves. Mental grit keeps you chill even when deadlines are breathing down your neck.",
@@ -524,13 +535,13 @@
       "name": "Divan",
       "major": "B.Ed. Education",
       "faculty": "Faculty of Education",
-      "traitName": "Empathetic Pedagogy",
+      "traitName": "Marvelous Prodigy",
       "positiveTrait": "Values deep understanding over just chasing raw numbers. Every rest grants +2 extra Stamina, and study-related chill breaks grant a massive +150% boost to Subject Mastery.",
       "negativeTrait": "Struggles when forced into mindless robotic grinding. Task completion efficiency drops by -15% on purely practical cards that give zero comprehension.",
       "finalProjectSpawn": "Education curriculum thesis spawns between Day 8 and Day 9 of the semester.",
       "description": "Warm, thoughtful Education major who learns by understanding concepts deeply. Crushes theory through relaxing study breaks, but hates mindless busywork.",
       "extendedLore": "Divan is a warm, patient Education major with true mentor energy. To him, studying isn't about flexing test scores, but understanding knowledge to help people out. On campus, Divan is like an older brother and trusted advisor to Raden, Fabian, and Sheva. His calm presence makes any study sesh feel grounded and low-stress.",
-      "skillName": "Empathetic Pedagogy & Deep Lore",
+      "skillName": "Marvelous Prodigy",
       "summary": "Superior stamina recovery and boosted understanding via educational chill breaks, but slumps on mindless tasks without theory.",
       "coreMechanicDesc": "Every chill break gives Divan +2 extra Stamina over baseline. Educational breaks (reading books, watching documentaries) drop a huge +150% Subject Mastery. On the flip side, task progress dips by -15% on practical cards with zero comprehension.",
       "advantageDesc": "Effortlessly maxes out subject mastery (hitting 100 points) through chill educational breaks, locking in stable Grade A transcripts.",
@@ -541,13 +552,13 @@
       "name": "Sheva",
       "major": "B.S. Computer Science",
       "faculty": "Faculty of Computer Science",
-      "traitName": "Deep Flow",
+      "traitName": "Peak Performance",
       "positiveTrait": "Packs insane hyper-efficient deep focus. When locked in ('The Zone'), task speed jumps +30% with a -2 Stamina discount on cards, plus +10% bonus progress on Small tasks.",
       "negativeTrait": "Social battery depletes super fast. Crowded breaks in loud cafeterias actually burn -1 Stamina instead of recharging (though solitary deep sleep gives +3 Joy).",
       "finalProjectSpawn": "Computer science software thesis project spawns between Day 9 and Day 12 of the semester.",
       "description": "Brilliant CS coder who shreds tasks when locked into The Zone. Blazes through small assignments, but loud crowds drain his battery.",
       "extendedLore": "Sheva is a brilliant, quiet Computer Science prodigy with natural coding instincts. To him, code is poetry that requires pure, unbroken focus. On campus, Sheva hides out in quiet computer labs or silent library corners. Though he seems quiet and standoffish, he genuinely appreciates friends who respect his space, especially Divan and Raden.",
-      "skillName": "Deep Flow & The Zone",
+      "skillName": "Peak Performance",
       "summary": "Unreal efficiency when The Zone activates and melts small tasks, but allergic to crowded social breaks.",
       "coreMechanicDesc": "While in The Zone (peak focus), task progress pops off with +30%, all study cards get a -2 Stamina discount, and Small tasks score +10% bonus progress. However, social breaks in cafeterias drain -1 Stamina (though crashing hard gives +3 Joy).",
       "advantageDesc": "In The Zone, study cards cost almost nothing (-2 Stamina) and progress goes wild. Small tasks get deleted in a flash.",
@@ -558,13 +569,13 @@
       "name": "Bhumi",
       "major": "B.S. Clinical Psychology",
       "faculty": "Faculty of Psychology",
-      "traitName": "Stoic Adaptation",
+      "traitName": "Adaptive Mind",
       "positiveTrait": "Built to adapt under insane pressure. Can convert accumulated stress into stamina bursts or joy with the Adapt card. Can surpass max stamina, banking extra juice into a reserve pool.",
       "negativeTrait": "When pressure gets too heavy and burden stacks spike, Bhumi risks sudden Overwhelmed burnout that dumps his entire stamina reserve and forces an emergency rest.",
       "finalProjectSpawn": "Clinical psychology research thesis project spawns between Day 8 and Day 9 of the semester.",
       "description": "Stoic Psychology major who converts academic stress into stamina reserves. Handles pressure like a champ, but too many piled-up tasks can trigger sudden burnout.",
       "extendedLore": "Bhumi is a calm, thoughtful Clinical Psychology major into stoicism and mental resilience. Life taught him that stress is part of the game, but how you handle it can be turned into pure drive. On campus, Bhumi is the safe harbor where Raden unloads his eldest-child overthinking, and a chill discussion partner for Divan on finding peace of mind.",
-      "skillName": "Stoic Adaptation & Stress Conversion",
+      "skillName": "Adaptive Mind",
       "summary": "Packs the exclusive 'Adapt' card (0⚡, 1x per day) converting stress into stamina or Joy, plus banks surplus stamina into an uncapped reserve pool.",
       "coreMechanicDesc": "Bhumi packs the exclusive innate card 'Adapt' (0 Stamina cost, once per cycle). Each stress point rolls independently: 30% stays stress, 25% converts 1:1 Stamina, 20% converts 1:1 Joy, 10% converts 1:2 Stamina, 5% converts 2:1 Joy, 5% spikes +3 stress, and 5% strikes 6-Stamina jackpot! When stress <= 2, 'Conscious' activates (+15% Mastery); at 0 stress, 'Subconscious' pops (+20% all stats). Overcap stamina banks into reserve. But every task adds Mental Burden (+0.75%/stack Overwhelmed risk: purges reserves and forces emergency chill).",
       "advantageDesc": "Uncapped reserve stamina lets Bhumi crush heavy assignments without worrying about stamina drain, turning stress directly into rocket fuel.",
@@ -575,13 +586,13 @@
       "name": "Mahika",
       "major": "B.M. Medicine",
       "faculty": "Faculty of Medicine",
-      "traitName": "Clinical Triage",
+      "traitName": "Critical Clinic",
       "positiveTrait": "A young medical prodigy built for cutthroat hospital rhythms. Rapidly deletes arriving tasks. The more tasks cleared, the faster upcoming ones get finished.",
       "negativeTrait": "Beneath her genius lies clinical vulnerability. Highly fragile under pressure, forcing emergency rest and triage when fatigue spikes.",
       "finalProjectSpawn": "Comprehensive OSCE clinical examination only unlocks between Day 9 and Day 12 of the semester, strictly after all prerequisite ward rotation reports and clinical skill tasks are completed.",
       "description": "Brilliant young Med student clearing clinical shifts at record speed. Gains crazy momentum as deadlines near, but cannot cut corners and must clear all 24 tasks.",
       "extendedLore": "Mahika is a brilliant Med student who hit college super young. Behind her lab coat and calm clinical focus on ward rounds, she carries old clinical trauma and intense family pressure to be flawless. She's super close with Celyn, who makes her laugh out loud, and Nirmala, who shares quiet, peaceful moments with her.",
-      "skillName": "Clinical Triage & Medical Momentum",
+      "skillName": "Critical Clinic",
       "summary": "Gains task speed boosts across 3 deadline stages and uncapped task clears, but strictly banned from 85% Clutch Rule and must clear all 24 prerequisite tasks to unlock the OSCE Exam.",
       "coreMechanicDesc": "Mahika rolls with 3 deadline tiers: Early (+15% progress), Mid (+30%), and Late (+45% when <= 4 phases left). Every cleared task stacks an uncapped permanent +3% Mastery and +4% Progress! Rest recovers +50% extra while holding 0 Critical stacks. But Mahika is strictly banned from the 85% Clutch Rule, and all 24 medical tasks must hit 100% to unlock the National OSCE Exam (120 Mastery & 260 Progress). Her exclusive 'Revival' card acts as emergency triage when stats flatline.",
       "advantageDesc": "Her late-game task speed is unmatched. The more tasks she clears, the more Mahika snowballs into an unstoppable academic machine.",
@@ -592,13 +603,13 @@
       "name": "Rendra",
       "major": "LL.B. Law",
       "faculty": "Faculty of Law",
-      "traitName": "Courtroom Gambler",
+      "traitName": "Devil in Disguise",
       "positiveTrait": "His legal intellect is crazy sharp. Flipping high-stakes cards during night shifts triggers his gamer instincts to come out on top against all odds.",
       "negativeTrait": "Rendra's gambling itch often traps him into reckless pacts with the Devil, leaving him one bad read away from academic self-destruction.",
       "finalProjectSpawn": "Legal advocacy and moot court thesis project spawns between Day 5 and Day 8 of the semester.",
       "description": "Cynical Law student with vicious moot-court debate skills. Gambles with Devil cards at night for up to 4x multipliers, but risks harsh Judgement shutdowns.",
       "extendedLore": "Rendra is a sharp, charismatic Law student with cynical wit and insane moot court rhetoric. He treats college like a high-roller casino: safe players only get average results, while daring gamblers on the edge run the whole table. Behind his swagger, Rendra hides a dark history where one reckless bet almost cost him everything.",
-      "skillName": "The Court & Devil's Pact",
+      "skillName": "Devil in Disguise",
       "summary": "Comprehension cap pushed to 200 points with 30% Devil card disguise at Night triggering The Court with up to 4x multipliers, but risks crushing Judgement verdicts.",
       "coreMechanicDesc": "Whenever drawing cards during Night shift, there is a 30% chance a study card is disguised as a Devil card (50% Positive Devil, 50% Negative Devil with 28 secret effects!). Rendra rocks the highest comprehension cap at 200 points (double normal students). At Night, Devil stacks can summon The Court, rolling 1 of 7 Tarot variants with up to 4x multiplier payouts!",
       "advantageDesc": "With a 200-point mastery ceiling and up to 4x card multipliers from The Court, Rendra can flip hopeless academic holes into massive Ws in a single night.",
@@ -609,13 +620,13 @@
       "name": "Rasheed",
       "major": "B.Eng. Robotics & AI",
       "faculty": "Faculty of Engineering",
-      "traitName": "Autonomous Co-Pilot",
+      "traitName": "AI Co-Pilot",
       "positiveTrait": "Delegates [AI]-tagged tasks to an autonomous AI bot in Slot 2 to grind concurrently up to a 75% cap. Passively feeds continuous subject mastery.",
       "negativeTrait": "AI caps progress at 75% (last 25% must be finished manually on Desk). If Drift Risk climbs over 40%, the bot risks crashing and demands a 4x4 Sudoku puzzle fix.",
       "finalProjectSpawn": "Intelligent robotics hardware prototype final project begins between Day 5 and Day 8, requiring prerequisite small programming modules to be cleared first.",
       "description": "Eccentric AI engineering student running automated scripts on assignments. Dual-tasks on autopilot, but has to solve Sudoku logic puzzles when AI crashes.",
       "extendedLore": "Rasheed is an eccentric, visionary Robotics & AI Engineering student obsessed with automating everything. His philosophy is dead simple: if a repetitive task can be handed to a bot, humans shouldn't waste brain cells doing it manually. On campus, Rasheed teams up with Sheva on code architecture and talks shop with Fabian on tech startups.",
-      "skillName": "Dual-Core Desk & Autonomous AI",
+      "skillName": "AI Co-Pilot",
       "summary": "Dual-slot desk (Slot 1 Manual & Slot 2 AI Bot) that grinds [AI] tasks concurrently up to 75%, but building Drift Risk can trigger an AI Crash requiring a 4x4 Sudoku repair.",
       "coreMechanicDesc": "Rasheed runs a dual-slot desk. Slot 1 is for manual work, while Slot 2 runs [AI]-tagged tasks on autopilot every phase (feeding passive progress and mastery). However, AI caps out at 75% progress (last 25% must be moved to Slot 1 to finish manually). Every AI move adds +3% Drift Risk; if drift tops 40%, an AI Crash can hit, cutting progress and spiking stress unless you clear a 4x4 Sudoku minigame to reboot the system.",
       "advantageDesc": "Grinds two assignments at the same time. Progress and mastery flow passively in the background without wasting player turns.",
@@ -626,13 +637,13 @@
       "name": "Nindya",
       "major": "B.Arch. Architecture",
       "faculty": "Faculty of Architecture & Planning",
-      "traitName": "Studio Marathon",
+      "traitName": "Prestressed Resilience",
       "positiveTrait": "Mental grit built like steel-reinforced concrete. The heavier the task stack, the sharper her focus, cutting energy costs. Locks into studio marathons to shred stacked blueprints.",
       "negativeTrait": "Every architecture studio sheet needs mandatory professor review at 70% progress, walking the razor's edge between instant ACC and brutal redlines.",
       "finalProjectSpawn": "Comprehensive studio architecture design and physical scale model project appears between Day 9 and Day 12.",
       "description": "Tough-as-nails Architecture student tempered by brutal studio grinds. Gets faster as homework piles up, but has to survive nerve-wracking professor critiques.",
       "extendedLore": "Nindya is an indomitable Architecture student forged in the fires of all-nighter drawing studios and ruthless professor crits. Her mental toughness is like prestressed concrete: the heavier the homework pile on her desk, the more dialed-in and energy-efficient she becomes. But architecture has zero chill: no blueprint proceeds without approval, and every design has to survive the prof's red pen before hitting 100%.",
-      "skillName": "Studio Charrette & Faculty Review",
+      "skillName": "Prestressed Resilience",
       "summary": "Energy discounts and progress buffs when tasks stack up; Immortal Studio Charrette at chapter end (0⚡ cards, Joy locked 1, Stress locked 9, 5 unique morning cards, rest as pass-turn); followed by a 1-day Studio Hangover (Max 5 Stamina/Joy, Min 5 Stress).",
       "coreMechanicDesc": "At semester start, Nindya holds 3 small foundation studio tasks. While any small task is open, Medium, Large, and Thesis tasks are locked down! When tasks pile on desk: at Mental Burden 4+, progress gets +25%; at Mental Burden 6+, all cards get a -1 Stamina discount and progress jumps to +50%! (Warning: if Stress hits 8+ at Burden 6+, hand cramps cap hand size to 2 cards for 2 phases). At 70%+ progress, tasks lock for 'Faculty Review'. ACC odds: min(95%, 40% + 0.5 x Mastery). ACC unlocks 100% submit; Redline slashes -20% progress and adds +2 Stress! On Cycles 4, 8, 12, 16, enters Immortal Studio Charrette (0⚡ costs, Joy locked 1, Stress locked 9, 5 unique morning cards with no rerolls, rest passes turn). The next day (Cycles 5, 9, 13), she suffers Studio Hangover for a WHOLE DAY: Stamina and Joy capped at 5, Stress floored at 5.",
       "advantageDesc": "While other students drown under heavy tasks, Nindya hits her absolute prime. Keeping at least 3 active tasks on desk (Burden 6+) makes all cards super cheap (-1 Stamina) and progress jumps by 1.5x (+50%).",
@@ -643,13 +654,13 @@
       "name": "Pia",
       "major": "B.S. Pure Chemistry",
       "faculty": "Faculty of Mathematics & Natural Sciences",
-      "traitName": "Laboratory Reagents",
+      "traitName": "Chemical Princess",
       "positiveTrait": "Mixes combinations of three chemical reagents (Acid, Base, Catalyst) to brew reactions that supercharge her study skills without limits.",
       "negativeTrait": "Every reaction demands an equal trade-off in stress, stamina, or stability.",
       "finalProjectSpawn": "Pure chemistry laboratory research thesis project spawns between Day 8 and Day 9 of the semester.",
       "description": "Super-smart, bubbly Chemistry student treating college like a giant lab experiment. Mixes reagent recipes each chapter for wild buffs, balancing chemical side-effects.",
       "extendedLore": "Pia is an enthusiastic Chemistry major obsessed with molecular reactions. To her, college life runs just like chemical compounds bubbling in a flask. At the start of every Chapter (Cycles 1, 5, 9, 13), Pia brews 3 lab reagents: Acid Protons [H⁺] (Speed), Hydroxide Bases [OH⁻] (Stamina & Stress), and Catalysts [Cat] (Mastery & Joy). Mixing these 3 bottles triggers 1 of 10 authentic chemical reactions active for 4 full days!",
-      "skillName": "Laboratory Reagents Trifecta",
+      "skillName": "Chemical Princess",
       "summary": "At the start of each Chapter (Cycles 1, 5, 9, 13), brews 3 reagents from [H⁺], [OH⁻], and [Cat] to trigger 1 of 10 authentic chemical reactions with paired positive lab buffs and measured trade-offs lasting 4 days.",
       "coreMechanicDesc": "At the start of each Chapter, a lab pop-up lets you select 3 reagents from [H⁺], [OH⁻], and [Cat] bottles. The brewed recipe triggers 1 of 10 real chemical reactions active for 4 full cycles (1 Chapter). You can repeat the same formula in later chapters. Each reaction grants powerful lab buffs (Positive Effect) alongside calculated trade-offs (Negative Effect).",
       "advantageDesc": "Customize your chemical formulas to whatever your semester needs right then: brew strong acids when racing tight deadlines, mix buffering salts for stamina recovery and peace of mind, or run catalyst polymerization for massive surges in subject mastery.",
@@ -821,17 +832,17 @@
     "TSK-0109": {
       "title": "Startup Pitch Deck Showcase",
       "name": "Startup Pitch Deck Showcase",
-      "course": "Presentation & Negotiation Skills"
+      "course": "Press Ethics & Media Law"
     },
     "TSK-0110": {
       "title": "B2B Brand Deal Negotiation",
       "name": "B2B Brand Deal Negotiation",
-      "course": "Presentation & Negotiation Skills"
+      "course": "Mass Communication"
     },
     "TSK-0111": {
       "title": "Clashing Stakeholders Mediation",
       "name": "Clashing Stakeholders Mediation",
-      "course": "Presentation & Negotiation Skills"
+      "course": "Press Ethics & Media Law"
     },
     "TSK-0112": {
       "title": "Cyber Defamation Case Teardown",
@@ -846,17 +857,17 @@
     "TSK-0114": {
       "title": "Street Culture Field Study",
       "name": "Street Culture Field Study",
-      "course": "Intercultural Communication"
+      "course": "Mass Communication"
     },
     "TSK-0115": {
       "title": "Indie Cultural Doc Short",
       "name": "Indie Cultural Doc Short",
-      "course": "Intercultural Communication"
+      "course": "PR & Crisis Management"
     },
     "TSK-0116": {
       "title": "Global Soft Power Diplomacy Brief",
       "name": "Global Soft Power Diplomacy Brief",
-      "course": "Intercultural Communication"
+      "course": "Press Ethics & Media Law"
     },
     "TSK-0117": {
       "title": "Focus Group Brand Vibe Check",
@@ -941,27 +952,27 @@
     "TSK-0212": {
       "title": "Ancient Temple Ruins Reflection",
       "name": "Ancient Temple Ruins Reflection",
-      "course": "Indonesian Cultural History"
+      "course": "Archipelago Philology"
     },
     "TSK-0213": {
       "title": "Literary Renaissance Movement History",
       "name": "Literary Renaissance Movement History",
-      "course": "Indonesian Cultural History"
+      "course": "Sociolinguistics"
     },
     "TSK-0214": {
       "title": "Politician Doublespeak Deconstruction",
       "name": "Politician Doublespeak Deconstruction",
-      "course": "Semantics & Pragmatics"
+      "course": "Archipelago Philology"
     },
     "TSK-0215": {
       "title": "Propaganda Discourse Teardown",
       "name": "Propaganda Discourse Teardown",
-      "course": "Semantics & Pragmatics"
+      "course": "Sociolinguistics"
     },
     "TSK-0216": {
       "title": "Newspaper Column Logic Breakdown",
       "name": "Newspaper Column Logic Breakdown",
-      "course": "Semantics & Pragmatics"
+      "course": "Creative Prose Writing"
     },
     "TSK-0217": {
       "title": "Freudian Character Psychoanalysis",
@@ -1036,17 +1047,17 @@
     "TSK-0310": {
       "title": "Product Photo Studio Light Setup",
       "name": "Product Photo Studio Light Setup",
-      "course": "Commercial Photography"
+      "course": "Applied Typography"
     },
     "TSK-0311": {
       "title": "Streetwear Fashion Lookbook",
       "name": "Streetwear Fashion Lookbook",
-      "course": "Commercial Photography"
+      "course": "Digital Illustration"
     },
     "TSK-0312": {
       "title": "Conceptual Storytelling Photo Essay",
       "name": "Conceptual Storytelling Photo Essay",
-      "course": "Commercial Photography"
+      "course": "Foundations of UI/UX"
     },
     "TSK-0313": {
       "title": "App Wireframing & User Flow",
@@ -1066,12 +1077,12 @@
     "TSK-0316": {
       "title": "Surrealism vs Pop Art Showdown",
       "name": "Surrealism vs Pop Art Showdown",
-      "course": "Modern Art History"
+      "course": "Applied Typography"
     },
     "TSK-0317": {
       "title": "VR Art Gallery Metaverse Showcase",
       "name": "VR Art Gallery Metaverse Showcase",
-      "course": "Modern Art History"
+      "course": "Digital Illustration"
     },
     "TSK-0318": {
       "title": "Logo Motion Bumper Stinger",
@@ -1151,22 +1162,22 @@
     "TSK-0412": {
       "title": "Corporate Income Tax Reconciliation",
       "name": "Corporate Income Tax Reconciliation",
-      "course": "Corporate Taxation"
+      "course": "Business Leadership & Negotiation"
     },
     "TSK-0413": {
       "title": "Tax Loophole Planning & Payroll",
       "name": "Tax Loophole Planning & Payroll",
-      "course": "Corporate Taxation"
+      "course": "Financial Statement Analysis"
     },
     "TSK-0414": {
       "title": "Demand Curve Elasticity Modeling",
       "name": "Demand Curve Elasticity Modeling",
-      "course": "Managerial Economics"
+      "course": "Advanced Marketing Management"
     },
     "TSK-0415": {
       "title": "Nash Equilibrium Pricing War Model",
       "name": "Nash Equilibrium Pricing War Model",
-      "course": "Managerial Economics"
+      "course": "Capital Markets & Investment"
     },
     "TSK-0416": {
       "title": "Labor Strike Wage Negotiation Drill",
@@ -1246,12 +1257,12 @@
     "TSK-0510": {
       "title": "ADHD & Dyslexia Student Case Study",
       "name": "ADHD & Dyslexia Student Case Study",
-      "course": "Developmental Educational Psychology"
+      "course": "Microteaching Practicum"
     },
     "TSK-0511": {
       "title": "Inclusive Education Support Plan",
       "name": "Inclusive Education Support Plan",
-      "course": "Developmental Educational Psychology"
+      "course": "Language Learning Assessment"
     },
     "TSK-0512": {
       "title": "Kahoot-Style Gamified Quiz Storyboard",
@@ -1271,17 +1282,17 @@
     "TSK-0515": {
       "title": "Rural Education Digital Divide Study",
       "name": "Rural Education Digital Divide Study",
-      "course": "Sociology of Education"
+      "course": "Lesson Planning & Curriculum"
     },
     "TSK-0516": {
       "title": "Public School Zoning Debate Essay",
       "name": "Public School Zoning Debate Essay",
-      "course": "Sociology of Education"
+      "course": "Microteaching Practicum"
     },
     "TSK-0517": {
       "title": "Low-Income Community Parent Polling",
       "name": "Low-Income Community Parent Polling",
-      "course": "Sociology of Education"
+      "course": "Language Learning Assessment"
     },
     "TSK-0518": {
       "title": "Hands-On PjBL Classroom Workshop",
@@ -1336,17 +1347,17 @@
     "TSK-0607": {
       "title": "Newton-Raphson Numerical Root Finder",
       "name": "Newton-Raphson Numerical Root Finder",
-      "course": "Numerical Methods & Optimization"
+      "course": "Advanced Algorithms & Data Structures"
     },
     "TSK-0608": {
       "title": "Fast Linear Algebra Matrix Solver",
       "name": "Fast Linear Algebra Matrix Solver",
-      "course": "Numerical Methods & Optimization"
+      "course": "Object-Oriented Programming (OOP)"
     },
     "TSK-0609": {
       "title": "RK4 Physics Differential Simulator",
       "name": "RK4 Physics Differential Simulator",
-      "course": "Numerical Methods & Optimization"
+      "course": "Computational Intelligence Foundations"
     },
     "TSK-0610": {
       "title": "3NF Database Normalization & Sharding",
@@ -1381,17 +1392,17 @@
     "TSK-0616": {
       "title": "MCMC Monte Carlo Probabilistic Simulation",
       "name": "MCMC Monte Carlo Probabilistic Simulation",
-      "course": "Advanced Probability & Statistics"
+      "course": "Advanced Algorithms & Data Structures"
     },
     "TSK-0617": {
       "title": "Multivariate Statistics ANOVA & Chi-Square",
       "name": "Multivariate Statistics ANOVA & Chi-Square",
-      "course": "Advanced Probability & Statistics"
+      "course": "Object-Oriented Programming (OOP)"
     },
     "TSK-0618": {
       "title": "Bayesian MCMC Parameter Estimation",
       "name": "Bayesian MCMC Parameter Estimation",
-      "course": "Advanced Probability & Statistics"
+      "course": "Computational Intelligence Foundations"
     },
     "TSK-0619": {
       "title": "Production Real-Time Web Service Stack",
@@ -1471,22 +1482,22 @@
     "TSK-0713": {
       "title": "Asch Social Conformity Campus Prank-Experiment",
       "name": "Asch Social Conformity Campus Prank-Experiment",
-      "course": "Experimental Social Psychology"
+      "course": "Cognitive Psychology & Neuroscience"
     },
     "TSK-0714": {
       "title": "Campus Bystander Apathy Field Study",
       "name": "Campus Bystander Apathy Field Study",
-      "course": "Experimental Social Psychology"
+      "course": "Behavior Modification & CBT"
     },
     "TSK-0715": {
       "title": "Psych Patient Confidentiality Dilemma Brief",
       "name": "Psych Patient Confidentiality Dilemma Brief",
-      "course": "Psychological Ethics Code"
+      "course": "Cognitive Psychology & Neuroscience"
     },
     "TSK-0716": {
       "title": "Online Experiment Informed Consent Legal Review",
       "name": "Online Experiment Informed Consent Legal Review",
-      "course": "Psychological Ethics Code"
+      "course": "Behavior Modification & CBT"
     },
     "TSK-0717": {
       "title": "Rogers vs Frankl Existential Therapy Faceoff",
@@ -1561,37 +1572,37 @@
     "TSK-0810": {
       "title": "IV Needle Cannula Insertion Drill",
       "name": "IV Needle Cannula Insertion Drill",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0811": {
       "title": "Wound Stitching & Knot Tying Drill",
       "name": "Wound Stitching & Knot Tying Drill",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0812": {
       "title": "Code Blue CPR & Defibrillator Portfolio",
       "name": "Code Blue CPR & Defibrillator Portfolio",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0813": {
       "title": "Terminal Patient DNR Bioethics Dilemma",
       "name": "Terminal Patient DNR Bioethics Dilemma",
-      "course": "Medical Bioethics & Humanities"
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0814": {
       "title": "Emergency Room De-escalation & Empathy Notes",
       "name": "Emergency Room De-escalation & Empathy Notes",
-      "course": "Medical Bioethics & Humanities"
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0815": {
       "title": "Dengue Outbreak Contact Tracing Field Report",
       "name": "Dengue Outbreak Contact Tracing Field Report",
-      "course": "Public Health & Epidemiology"
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0816": {
       "title": "Diabetes & Hypertension Free Clinic Screening",
       "name": "Diabetes & Hypertension Free Clinic Screening",
-      "course": "Public Health & Epidemiology"
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0817": {
       "title": "ALS & Degenerative Nerve Disease Case Workup",
@@ -1606,22 +1617,22 @@
     "TSK-0819": {
       "title": "ICU Superbug Cross-Infection Audit",
       "name": "ICU Superbug Cross-Infection Audit",
-      "course": "Public Health & Epidemiology"
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0820": {
       "title": "Emergency Epinephrine Anaphylaxis Protocol",
       "name": "Emergency Epinephrine Anaphylaxis Protocol",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0821": {
       "title": "Emergency Liver & Spleen Rupture Trauma Workup",
       "name": "Emergency Liver & Spleen Rupture Trauma Workup",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Advanced Anatomy & Physiology"
     },
     "TSK-0822": {
       "title": "Surgical Wards Inpatient Clerkship Log",
       "name": "Surgical Wards Inpatient Clerkship Log",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Clinical Pathology & Parasitology"
     },
     "TSK-0823": {
       "title": "Superbug Tropical Disease Antibiotic Audit",
@@ -1631,7 +1642,7 @@
     "TSK-0824": {
       "title": "Medical Licensing OSCE Clinical Board Exam",
       "name": "Medical Licensing OSCE Clinical Board Exam",
-      "course": "Clinical Skills & Minor Surgery"
+      "course": "Medical Pharmacology & Drug Therapy"
     },
     "TSK-0901": {
       "title": "Witness Statement Teardown",
@@ -1696,22 +1707,22 @@
     "TSK-0913": {
       "title": "Rawls Veil of Ignorance Justice Essay",
       "name": "Rawls Veil of Ignorance Justice Essay",
-      "course": "Philosophy of Law & Juridical Logic"
+      "course": "Constitutional & State Administrative Law"
     },
     "TSK-0914": {
       "title": "Kelsen Legal Positivism Teardown",
       "name": "Kelsen Legal Positivism Teardown",
-      "course": "Philosophy of Law & Juridical Logic"
+      "course": "Moot Court Practicum"
     },
     "TSK-0915": {
       "title": "Startup Trademark Legal Filing",
       "name": "Startup Trademark Legal Filing",
-      "course": "Intellectual Property Rights"
+      "course": "Constitutional & State Administrative Law"
     },
     "TSK-0916": {
       "title": "AI Art Copyright Lawsuit Defense Brief",
       "name": "AI Art Copyright Lawsuit Defense Brief",
-      "course": "Intellectual Property Rights"
+      "course": "Moot Court Practicum"
     },
     "TSK-0917": {
       "title": "Fresh Novum Murder Case Appeal",
@@ -1806,17 +1817,17 @@
     "TSK-1014": {
       "title": "LLM Transformer Tokenizer & Vector Embeds [AI]",
       "name": "LLM Transformer Tokenizer & Vector Embeds [AI]",
-      "course": "Advanced Natural Language Processing"
+      "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1015": {
       "title": "AI Model Demographic Bias Audit [AI]",
       "name": "AI Model Demographic Bias Audit [AI]",
-      "course": "Computing Ethics & AI Safety"
+      "course": "Artificial Intelligence & Neural Networks"
     },
     "TSK-1016": {
       "title": "AI Ethics & Copyright Campus Hearing [No-AI]",
       "name": "AI Ethics & Copyright Campus Hearing [No-AI]",
-      "course": "Computing Ethics & AI Safety"
+      "course": "Computer Vision & Sensor Fusion"
     },
     "TSK-1017": {
       "title": "Outdoor Autonomous Buggy Crash Test [No-AI]",
@@ -1851,7 +1862,7 @@
     "TSK-1023": {
       "title": "Vision-Language Robot Agent System [AI]",
       "name": "Vision-Language Robot Agent System [AI]",
-      "course": "Advanced Natural Language Processing"
+      "course": "Embedded Systems & Smart IoT"
     },
     "TSK-1024": {
       "title": "AI Computer-Vision 6-DOF Robotic Arm",
@@ -1886,7 +1897,7 @@
     "TSK-1104": {
       "title": "Daylighting & Passive Louver Solar Study",
       "name": "Daylighting & Passive Louver Solar Study",
-      "course": "Material Technology & Architectural Detailing"
+      "course": "Building Science & Tropical Green Architecture"
     },
     "TSK-1105": {
       "title": "Concept Massing Iterations & Model Pulls",
@@ -1911,7 +1922,7 @@
     "TSK-1109": {
       "title": "Full 5-Story DED Construction Blueprint Set",
       "name": "Full 5-Story DED Construction Blueprint Set",
-      "course": "Material Technology & Architectural Detailing"
+      "course": "Wide-Span Structures & Construction"
     },
     "TSK-1110": {
       "title": "Cultural Arts Campus Complex Blueprint",
@@ -1926,12 +1937,12 @@
     "TSK-1112": {
       "title": "Subway TOD Station Mixed-Use Masterplan",
       "name": "Subway TOD Station Mixed-Use Masterplan",
-      "course": "Contemporary Architectural Theory"
+      "course": "Building Science & Tropical Green Architecture"
     },
     "TSK-1113": {
       "title": "Winning Arch Competition Portfolio Spread",
       "name": "Winning Arch Competition Portfolio Spread",
-      "course": "Architectural Professional Ethics"
+      "course": "Wide-Span Structures & Construction"
     },
     "TSK-1114": {
       "title": "Net-Zero Green Airport Terminal Blueprint",
@@ -1956,7 +1967,7 @@
     "TSK-1202": {
       "title": "Cobalt Crystal Coordination Chemistry Lab",
       "name": "Cobalt Crystal Coordination Chemistry Lab",
-      "course": "Inorganic Chemistry & Crystal Structures"
+      "course": "Structural Biochemistry & Enzyme Kinetics"
     },
     "TSK-1203": {
       "title": "Herbal TLC Plate Chromatography Run",
@@ -2011,7 +2022,7 @@
     "TSK-1213": {
       "title": "ZnO Nanoparticle Crystal XRD Analysis",
       "name": "ZnO Nanoparticle Crystal XRD Analysis",
-      "course": "Inorganic Chemistry & Crystal Structures"
+      "course": "Structural Biochemistry & Enzyme Kinetics"
     },
     "TSK-1214": {
       "title": "2D-NMR COSY & NOESY Molecular Structure Puzzle",
@@ -2021,12 +2032,12 @@
     "TSK-1215": {
       "title": "GC-MS Gas Chromatography Mass Spec Run",
       "name": "GC-MS Gas Chromatography Mass Spec Run",
-      "course": "Chemical Research Methods & Hazardous Lab Safety"
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1216": {
       "title": "Green Mesoporous Zeolite Nano-Catalyst Lab",
       "name": "Green Mesoporous Zeolite Nano-Catalyst Lab",
-      "course": "Inorganic Chemistry & Crystal Structures"
+      "course": "Structural Biochemistry & Enzyme Kinetics"
     },
     "TSK-1217": {
       "title": "Solar Cell Dye Photovoltaic Efficiency Test",
@@ -2036,7 +2047,7 @@
     "TSK-1218": {
       "title": "Non-Enzyme Blood Sugar Electrochemical Biosensor",
       "name": "Non-Enzyme Blood Sugar Electrochemical Biosensor",
-      "course": "Chemical Research Methods & Hazardous Lab Safety"
+      "course": "Physical Chemistry & Solution Thermodynamics"
     },
     "TSK-1219": {
       "title": "Rare Rainforest Antimalarial Compound Extractions",
@@ -2052,6 +2063,42 @@
       "title": "Senior Thesis: Total Chemical Synthesis of Anti-Cancer Flavonoid",
       "name": "Senior Thesis: Total Chemical Synthesis of Anti-Cancer Flavonoid",
       "course": "Organic Synthesis & Reaction Mechanisms"
+    },
+    "TSK-OPT-OPT_ORG_01": {
+      "title": "Write Campus Event Pitch",
+      "name": "Write Campus Event Pitch"
+    },
+    "TSK-OPT-OPT_ORG_02": {
+      "title": "Pull Up to BEM Sync",
+      "name": "Pull Up to BEM Sync"
+    },
+    "TSK-OPT-OPT_ORG_03": {
+      "title": "Run Faculty Seminar Crew",
+      "name": "Run Faculty Seminar Crew"
+    },
+    "TSK-OPT-OPT_ORG_04": {
+      "title": "Wrap Committee Wrap-Up Doc",
+      "name": "Wrap Committee Wrap-Up Doc"
+    },
+    "TSK-OPT-OPT_RES_01": {
+      "title": "Campus Field Survey Run",
+      "name": "Campus Field Survey Run"
+    },
+    "TSK-OPT-OPT_RES_02": {
+      "title": "Crunch Field Observations",
+      "name": "Crunch Field Observations"
+    },
+    "TSK-OPT-OPT_RES_03": {
+      "title": "Transcribe Prof Interview Tapes",
+      "name": "Transcribe Prof Interview Tapes"
+    },
+    "TSK-OPT-OPT_CMP_01": {
+      "title": "Essay & Research Paper Tourney",
+      "name": "Essay & Research Paper Tourney"
+    },
+    "TSK-OPT-OPT_CMP_02": {
+      "title": "Case Study Olympiad Bracket",
+      "name": "Case Study Olympiad Bracket"
     }
   },
   "events": {

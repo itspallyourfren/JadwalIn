@@ -23,8 +23,9 @@ describe('Warta (Developer Update Notes) 3-Page Multi-Language Completeness', ()
       expect(content.latest.highlights).toHaveLength(4);
       expect(content.latest.changes.length).toBeGreaterThanOrEqual(8);
 
-      expect(content.cards.notes).toHaveLength(57);
-      expect(content.cards.notes.filter((n) => n.type === 'NEW')).toHaveLength(25);
+      expect(content.cards.notes).toHaveLength(4);
+      expect(content.cards.notes.filter((n) => n.type === 'NEW')).toHaveLength(2);
+      expect(content.cards.notes.filter((n) => n.type === 'REWORK')).toHaveLength(2);
       for (const note of content.cards.notes) {
         expect(note.param.trim().length).toBeGreaterThan(0);
         expect(note.after.trim().length).toBeGreaterThan(0);
@@ -52,7 +53,7 @@ describe('Warta (Developer Update Notes) 3-Page Multi-Language Completeness', ()
       expect(content.latest.headline).not.toBe(idContent.latest.headline);
       expect(content.latest.changes[0].desc).not.toBe(idContent.latest.changes[0].desc);
       expect(content.cards.notes[0].reason).not.toBe(idContent.cards.notes[0].reason);
-      expect(content.cards.notes[25].reason).not.toBe(idContent.cards.notes[25].reason);
+      expect(content.cards.notes[3].reason).not.toBe(idContent.cards.notes[3].reason);
       expect(content.cards.searchPlaceholder).not.toBe(idContent.cards.searchPlaceholder);
       expect(content.app.leftHeadline).not.toBe(idContent.app.leftHeadline);
       expect(content.app.rightCta).not.toBe(idContent.app.rightCta);

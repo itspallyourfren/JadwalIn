@@ -51,7 +51,9 @@ export const computeRunResolution = (
   }
 
   const rng = createRng(run.seed + run.cycle * 100 + run.stats.joy * 11)
-  const eligibleTasks = run.activeTasks.filter((t) => t.status !== 'QUEUED')
+  const eligibleTasks = run.activeTasks.filter(
+    (t) => t.status !== 'QUEUED' && !t.isCourseStudyTask && !t.isOptionalTask
+  )
   const gradedTasks = eligibleTasks.map((t) => {
     if (t.status === 'COMPLETED') {
       if (t.finalGrade) {
@@ -80,11 +82,16 @@ export const computeRunResolution = (
     sksMap,
     run.courseUnderstanding,
     passiveCourses,
-    rng
+    rng,
+    run.competitionIpkBonus ?? 0
   )
   const endingId: EndingId = run.finalEndingId ?? resolveEnding(run, gpa)
   const isVictory = !['END_07', 'END_08', 'END_09', 'END_10'].includes(endingId)
 
+  const earlyCompletionBonusPoints = run.endgamePhase?.earlyCompletionBonusPoints ?? 0
+  const completedClosingStudyCount = run.activeTasks.filter(
+    (t) => t.isCourseStudyTask && t.status === 'COMPLETED'
+  ).length
   const finalScore = calcFinalScore(
     gpa,
     gradedTasks,
@@ -93,7 +100,9 @@ export const computeRunResolution = (
     run.stats.stress,
     16 - run.cycle,
     !!run.isClutchSubmitted,
-    isVictory
+    isVictory,
+    earlyCompletionBonusPoints,
+    completedClosingStudyCount
   )
 
   const maps15 = evaluateMaps15({ ...run, activeTasks: gradedTasks })
@@ -125,6 +134,9 @@ export const computeRunResolution = (
     maps15,
     trainingGroupCode: run.trainingSession?.groupCode,
     trainingRunNumber: run.trainingSession?.runNumber,
+    competitionIpkBonus: run.competitionIpkBonus,
+    earlyCompletionBonusPoints,
+    endgameChoiceMode: run.endgamePhase?.choiceMode,
   }
 
   return { endingId, gpa, finalScore, summary, isVictory, gradedTasks, courseGrades }

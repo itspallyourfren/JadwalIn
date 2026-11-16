@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
 import { TaskScaleBadge } from './TaskScaleBadge';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tCourse, localizeTask, tPhase } from '../engine/i18n';
+import { t, tCourse, localizeTask, tPhase, tOptionalCategory, tCompetitionTier } from '../engine/i18n';
 import tugasJson from '../data/tugas_karakter.json';
 
 interface TaskSidebarItemProps {
@@ -73,14 +73,23 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const remainingBabak = getTaskEffectiveRemainingBabak(task, cycle, phase);
   const deadlineInfo = calcTaskDeadlineInfo(task, cycle, phase);
 
+  const isClosingStudy = Boolean(task.isCourseStudyTask);
+  const isOptional = Boolean(task.isOptionalTask);
+  const isCompetition = isOptional && task.optionalCategory === 'Perlombaan';
+  const isProgressOnlyOptional = isOptional && !isCompetition;
+
   // Use frozen snapshots if already turned in
   const effectiveProgress = task.submittedProgress ?? task.progress;
-  const effectiveUnderstanding = task.submittedUnderstanding ?? currentUnderstanding;
+  const effectiveUnderstanding =
+    task.submittedUnderstanding ?? (isCompetition ? (task.optionalUnderstanding ?? 0) : currentUnderstanding);
 
-  const canClutch = canClutchSubmitTask(
-    { characterId, cycle },
-    { ...task, progress: effectiveProgress }
-  );
+  const canClutch =
+    !isClosingStudy &&
+    !isOptional &&
+    canClutchSubmitTask(
+      { characterId, cycle },
+      { ...task, progress: effectiveProgress }
+    );
   const showCelynClutchBlockedNote =
     isTA &&
     isCelyn &&
@@ -110,6 +119,11 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   );
   const progPct = isNindyaLockedAt70 ? 70 : calcProgressPercent(effectiveProgress, task.targetProgress);
   const isProgMet = effectiveProgress >= task.targetProgress;
+  const isReadyToSubmit = isClosingStudy
+    ? false
+    : isCompetition
+    ? isProgMet && isUndMet
+    : isProgMet;
 
   const isAvailable = task.status === 'ACTIVE';
   const canPin = isAvailable && !isPinned && !isLocked;
@@ -188,7 +202,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             : isDropped
               ? 'text-rose-800 bg-rose-100 border border-rose-300'
               : task.status === 'ACTIVE'
-                ? (isProgMet ? 'text-emerald-800 bg-emerald-100 border border-emerald-300' : 'text-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30')
+                ? (isReadyToSubmit ? 'text-emerald-800 bg-emerald-100 border border-emerald-300' : 'text-[var(--color-coffee-roast)] bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30')
                 : 'text-[var(--color-ink-muted)] bg-[var(--color-paper-card)]'
             }`}
         >
@@ -196,7 +210,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             ? (locale === 'id' ? '✓ DITERIMA' : locale === 'zh' ? '✓ 已提交' : locale === 'ja' ? '✓ 提出済' : locale === 'es-MX' ? '✓ ENTREGADA' : '✓ SUBMITTED')
             : isDropped
               ? (locale === 'id' ? '✕ DITOLAK (INVALID)' : locale === 'zh' ? '✕ 已驳回 (无效)' : locale === 'ja' ? '✕ 却下 (無効)' : locale === 'es-MX' ? '✕ RECHAZADA' : '✕ REJECTED')
-              : isProgMet
+              : isReadyToSubmit
                 ? (locale === 'id' ? 'SIAP KUMPUL' : locale === 'zh' ? '可提交' : locale === 'ja' ? '提出可能' : locale === 'es-MX' ? 'LISTA' : 'READY')
                 : (locale === 'id' ? 'AKTIF' : locale === 'zh' ? '进行中' : locale === 'ja' ? '進行中' : locale === 'es-MX' ? 'ACTIVA' : 'ACTIVE')}
         </span>
@@ -206,15 +220,22 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <div className="flex items-center gap-2">
           <span className="text-[#5C3D24] font-black">{tCourse(task.course, locale)}</span>
           <TaskScaleBadge scale={task.scale} />
+          {isOptional && task.optionalCategory && (
+            <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-[#E0F2FE] text-[#0369A1] border border-[#7DD3FC] whitespace-nowrap">
+              {isCompetition
+                ? `${tOptionalCategory(task.optionalCategory, locale)} · ${tCompetitionTier(task.optionalTier ?? 'Universitas', locale)}`
+                : tOptionalCategory(task.optionalCategory, locale)}
+            </span>
+          )}
           {characterId === 'CHR-10' && (
             isAiCompatible ? (
-              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1">
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 flex items-center gap-1 whitespace-nowrap">
                 <Bot size={12} className="text-sky-600 shrink-0" />
-                <span>BISA AI CO-PILOT</span>
+                <span>{t('rasheed.aiCompatibleBadge', undefined, locale)}</span>
               </span>
             ) : (
-              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1">
-                <span>🛠️ MANDIRI (NO-AI)</span>
+              <span className="text-xs font-black tracking-wider px-2 py-0.5 rounded bg-stone-100 text-stone-700 border border-stone-300 flex items-center gap-1 whitespace-nowrap">
+                <span>{t('rasheed.manualNoAiBadge', undefined, locale)}</span>
               </span>
             )
           )}
@@ -237,14 +258,16 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
         <span className="flex items-center gap-1 text-[#B45309] font-black bg-[#FEF3C7]/80 border border-[#FCD34D] px-2 py-0.5 rounded shadow-2xs text-xs">
           <Clock size={12} />
           <span>
-            {(() => {
-              const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
-              if (locale === 'zh') return `第${deadlineInfo.deadlineCycle}天 (${deadlinePhaseTranslated}) · ${remainingBabak}回合`;
-              if (locale === 'ja') return `${deadlineInfo.deadlineCycle}日目 (${deadlinePhaseTranslated}) · ${remainingBabak}フェーズ`;
-              if (locale === 'es-MX') return `Día ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} fases`;
-              if (locale === 'en' || locale === 'en-slang') return `Day ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} phases`;
-              return `${deadlineInfo.label} · ${remainingBabak} babak`;
-            })()}
+            {isClosingStudy
+              ? t('optionalTask.noDeadline', undefined, locale)
+              : (() => {
+                  const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
+                  if (locale === 'zh') return `第${deadlineInfo.deadlineCycle}天 (${deadlinePhaseTranslated}) · ${remainingBabak}回合`;
+                  if (locale === 'ja') return `${deadlineInfo.deadlineCycle}日目 (${deadlinePhaseTranslated}) · ${remainingBabak}フェーズ`;
+                  if (locale === 'es-MX') return `Día ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} fases`;
+                  if (locale === 'en' || locale === 'en-slang') return `Day ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) · ${remainingBabak} phases`;
+                  return `${deadlineInfo.label} · ${remainingBabak} babak`;
+                })()}
           </span>
         </span>
       </div>
@@ -280,6 +303,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
       {/* Dual Objectives (Atas-Bawah): 1. Pemahaman Matkul, 2. Progres Tugas */}
       <div className="space-y-2.5 my-3">
         {/* Row 1 (Atas): Pemahaman Matkul */}
+        {!isProgressOnlyOptional && (
         <div className="space-y-1">
           <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
@@ -298,8 +322,10 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             />
           </div>
         </div>
+        )}
 
         {/* Row 2 (Bawah): Progres Pengerjaan Tugas */}
+        {!isClosingStudy && (
         <div className="space-y-1">
           <div className="flex justify-between items-center text-sm font-bold leading-tight">
             <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
@@ -322,6 +348,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             />
           </div>
         </div>
+        )}
       </div>
 
       {/* Actions (Pin, Drop, Clutch) */}
@@ -353,7 +380,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                 ? 'border-[var(--color-accent-amber)] bg-amber-100 text-amber-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
                 : 'border-[var(--color-coffee-roast)]/40 bg-[var(--color-paper-card)] text-[var(--color-ink)] hover:bg-[var(--color-paper-warm)]'
               }`}
-              title={isRasheedSlot1 ? 'Kembalikan tugas dari Meja Manual (Slot 1)' : 'Taruh tugas di Meja Manual (Slot 1)'}
+              title={isRasheedSlot1 ? t('rasheed.slot1UnpinTooltip', undefined, locale) : t('rasheed.slot1PinTooltip', undefined, locale)}
             >
               {isRasheedSlot1 ? (
                 <>
@@ -384,11 +411,11 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
 
             {!isAiCompatible ? (
               <div
-                className="px-2.5 py-1.5 text-xs font-black flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none"
-                title="Tugas ini tidak kompatibel dengan AI Co-Pilot (hanya bisa dikerjakan secara manual di Meja Manual)"
+                className="px-2.5 py-1.5 text-xs font-black flex items-center gap-1 border border-stone-300 bg-stone-100 text-stone-400 rounded-lg cursor-not-allowed select-none whitespace-nowrap"
+                title={t('rasheed.noAiLockTooltip', undefined, locale)}
               >
                 <Lock size={14} className="text-stone-400 stroke-[2.5]" />
-                <span>NO-AI</span>
+                <span>{t('rasheed.noAiShort', undefined, locale)}</span>
               </div>
             ) : isCrash ? (
               <button
@@ -398,11 +425,11 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   soundManager.playCue('warning');
                   useGameStore.getState().openSudokuDebug();
                 }}
-                className="px-3 py-1.5 text-xs font-black flex items-center gap-1.5 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen"
-                title="AI Co-Pilot Crash! Klik untuk membuka Sudoku Debugger"
+                className="px-3 py-1.5 text-xs font-black flex items-center gap-1.5 border border-rose-400 bg-rose-100 text-rose-800 rounded-lg cursor-pointer hover:bg-rose-200 select-none shadow-2xs flat-sheen whitespace-nowrap"
+                title={t('rasheed.crashDebugTooltip', undefined, locale)}
               >
                 <Cpu size={14} className="text-rose-700" />
-                <span>CRASH (DEBUG)</span>
+                <span>{t('rasheed.crashDebugBtn', undefined, locale)}</span>
               </button>
             ) : (
               <button
@@ -411,21 +438,21 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   e.stopPropagation();
                   onPinSlot2();
                 }}
-                className={`px-3 py-1.5 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen ${isRasheedSlot2
+                className={`px-3 py-1.5 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border rounded-lg flat-sheen whitespace-nowrap ${isRasheedSlot2
                   ? 'border-sky-500 bg-sky-100 text-sky-900 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 group'
                   : 'border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100'
                 }`}
-                title={isRasheedSlot2 ? 'Hentikan penugasan AI Co-Pilot (Slot 2)' : 'Tugaskan AI Co-Pilot untuk memproses tugas ini secara otonom (Slot 2)'}
+                title={isRasheedSlot2 ? t('rasheed.slot2UnpinTooltip', undefined, locale) : t('rasheed.slot2PinTooltip', undefined, locale)}
               >
                 {isRasheedSlot2 ? (
                   <>
                     <X size={14} className="text-rose-700" />
-                    <span className="tracking-wider">LEPAS [AI 2]</span>
+                    <span className="tracking-wider">{t('rasheed.unpinAiSlotBtn', undefined, locale)}</span>
                   </>
                 ) : (
                   <>
                     <Bot size={14} className="text-sky-600" />
-                    <span className="tracking-wider">+ SLOT AI</span>
+                    <span className="tracking-wider">{t('rasheed.pinAiSlotBtn', undefined, locale)}</span>
                   </>
                 )}
               </button>
@@ -515,9 +542,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <span>ASISTENSI DOSEN [70%]</span>
             </button>
           )}
-          {task.status === 'ACTIVE' && (
+          {task.status === 'ACTIVE' && !isClosingStudy && (
             <>
-              {isProgMet ? (
+              {isReadyToSubmit ? (
                 <button
                   onClick={(e) => {
                     e.stopPropagation();

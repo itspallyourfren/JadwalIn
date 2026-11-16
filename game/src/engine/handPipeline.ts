@@ -15,6 +15,7 @@ import {
   HAND_SIZE_CAP,
   RENDRA_DEVIL_REAL_CHANCE,
 } from '../data/constants'
+import { getClosingPhaseCard } from '../data/closingPhaseCards'
 import teknikJson from '../data/teknik.json'
 import {
   drawHand,
@@ -159,7 +160,7 @@ const techniqueMap = new Map<TechniqueId, TechniqueData>(
 )
 
 export function getCardData(id: TechniqueId | string): TechniqueData | undefined {
-  return techniqueMap.get(id as TechniqueId)
+  return techniqueMap.get(id as TechniqueId) ?? getClosingPhaseCard(id)
 }
 
 /**

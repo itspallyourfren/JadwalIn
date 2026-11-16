@@ -83,7 +83,8 @@ export type GameState =
   | 'STATE_MAIN_MENU' | 'STATE_CHAR_SELECT' | 'STATE_SEMESTER_INIT' | 'STATE_CYCLE_START'
   | 'STATE_PHASE_DRAW' | 'STATE_HAND_REROLL' | 'STATE_ACTION_SELECT' | 'STATE_ACTION_RESOLVE'
   | 'STATE_CAMPUS_EVENT' | 'STATE_TASK_EVAL' | 'STATE_MENTAL_CHECK' | 'STATE_PHASE_ADVANCE'
-  | 'STATE_CHAPTER_TRANSITION' | 'STATE_FINALE_CLIMAX' | 'STATE_EVALUATION_IPK'
+  | 'STATE_CHAPTER_TRANSITION' | 'STATE_ENDGAME_CHOICE' | 'STATE_CLOSING_PHASE'
+  | 'STATE_FINALE_CLIMAX' | 'STATE_EVALUATION_IPK'
   | 'STATE_RUN_COMPLETE' | 'STATE_GAME_OVER'
 
 export type PlayerStats = { energy: number; joy: number; stress: number }
@@ -146,9 +147,66 @@ export type TaskSpawnRange = {
   maxCycle: number
 }
 
+export type TaskAppearanceWindow = {
+  startCycle: number
+  endCycle: number
+  endPhase: Phase
+  appearChance: number
+}
+
+export type OptionalTaskCategory = 'Organisasi' | 'Penelitian' | 'Perlombaan'
+export type CompetitionTier = 'Universitas' | 'Kota' | 'Provinsi' | 'Nasional' | 'Internasional'
+
+export type OptionalTaskDefinition = {
+  id: string
+  category: OptionalTaskCategory
+  name: string
+  description: string
+  targetProgress: number
+  targetUnderstanding?: number
+  minCycle: number
+}
+
+export type OptionalTaskState = {
+  id: TaskId
+  definitionId?: string
+  category: OptionalTaskCategory
+  name: string
+  description?: string
+  status: TaskStatus
+  progress: number
+  targetProgress: number
+  understanding?: number
+  targetUnderstanding?: number
+  currentTier?: CompetitionTier
+  completedTiers?: CompetitionTier[]
+  ipaBoostAccumulated?: number
+  remainingBabak?: number
+  lifespanBabak?: number
+}
+
+export type ClosingStudyTask = {
+  id: TaskId
+  courseName: CourseName
+  understanding: number
+  targetUnderstanding: number
+  isCompleted: boolean
+}
+
+export type EndgamePhaseState = {
+  isActive: boolean
+  triggeredAtCycle: number
+  triggeredAtPhase: Phase
+  choiceMode: 'EARLY_COMPLETE' | 'CONTINUE'
+  earlyCompletionBonusPoints?: number
+  earlyCompletionBonusUnderstanding?: number
+  closingStudyTasks?: ClosingStudyTask[]
+}
+
 export type RawTaskData = {
   characterId: CharacterId
   course: CourseName
+  courseId?: CourseName
   sks: number
   id: TaskId
   name: string
@@ -157,6 +215,7 @@ export type RawTaskData = {
   targetProgress: number
   cycleRangeText: string
   spawnRange: TaskSpawnRange
+  appearanceWindow?: TaskAppearanceWindow
   probability: TaskProbability
   prerequisiteTaskIds?: TaskId[]
   isAiCompatible?: boolean
@@ -166,6 +225,7 @@ export type TaskRunState = {
   id: TaskId
   characterId: CharacterId
   course: CourseName
+  courseId?: CourseName
   name: string
   scale: TaskScale
   targetUnderstanding: number
@@ -175,6 +235,10 @@ export type TaskRunState = {
   remainingBabak: number
   status: TaskStatus
   spawnRange: TaskSpawnRange
+  appearanceWindow?: TaskAppearanceWindow
+  hasAppeared?: boolean
+  appearedAtCycle?: number
+  appearedAtPhase?: Phase
   probability: TaskProbability
   finalGrade?: Grade
   submittedProgress?: number
@@ -187,6 +251,11 @@ export type TaskRunState = {
   isAccApproved?: boolean
   parentId?: TaskId
   spawnCycle?: number
+  isOptionalTask?: boolean
+  optionalCategory?: OptionalTaskCategory
+  optionalTier?: CompetitionTier
+  optionalUnderstanding?: number
+  isCourseStudyTask?: boolean
 }
 
 export type ActiveModalType =
@@ -195,6 +264,9 @@ export type ActiveModalType =
   | 'CARD_DRAFT'
   | 'DECK_THINNING'
   | 'TASK_ARRIVAL'
+  | 'OPTIONAL_TASK_ARRIVAL'
+  | 'COMPETITION_CONTINUE'
+  | 'ENDGAME_CHOICE'
   | 'PIN_REPLACE'
   | 'ACADEMIC_DOSSIER'
   | 'DECK_VIEWER'
@@ -255,6 +327,18 @@ export type ActiveRunState = {
   runStartedAt?: number
   activeStoryId?: string | null
   trainingSession?: TrainingSessionState | null
+
+  // --- Sistem Tugas V2 & Fase Penutup ---
+  activeMandatoryTasks?: TaskRunState[]
+  pendingMandatoryTasks?: TaskId[]
+  allMandatoryTasksCompleted?: boolean
+  activeOptionalTasks?: OptionalTaskState[]
+  offeredOptionalDefinitionIds?: string[]
+  pendingOptionalTaskOffer?: OptionalTaskState | null
+  pendingCompetitionContinue?: OptionalTaskState | null
+  competitionIpkBonus?: number
+  endgamePhase?: EndgamePhaseState | null
+  pendingEndgameChoice?: boolean
 
   // --- CHR-07 Bhumi (Psikologi) ---
   energyReserve?: number
@@ -485,6 +569,9 @@ export type RunSummary = {
   trainingGroupCode?: string
   trainingRunNumber?: 1 | 2
   commitmentPlan?: RunCommitmentPlan
+  competitionIpkBonus?: number
+  earlyCompletionBonusPoints?: number
+  endgameChoiceMode?: 'EARLY_COMPLETE' | 'CONTINUE'
 }
 
 export type GameStoreState = {

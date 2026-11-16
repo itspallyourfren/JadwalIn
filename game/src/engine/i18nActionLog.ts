@@ -24,9 +24,9 @@ const ALL_EVENTS = eventJson as unknown as CampusEventData[];
 const pick = (locale: ActionLogLocale, map: Record<Exclude<ActionLogLocale, 'id'>, string>): string =>
   locale === 'id' ? map.en : (map[locale] ?? map.en);
 
-function findLocalizedTaskName(rawName: string, locale: ActionLogLocale, ctx: I18nActionLogCtx): string {
+export function findLocalizedTaskName(rawName: string, locale: ActionLogLocale, ctx: I18nActionLogCtx): string {
   const found = ALL_TASKS.find((t) => t.name === rawName);
-  return found ? ctx.localizeTask(found, locale).name : rawName;
+  return found ? ctx.localizeTask(found, locale).name : ctx.localizeTask({ name: rawName }, locale).name;
 }
 
 function findLocalizedEvent(rawTitle: string, locale: ActionLogLocale, ctx: I18nActionLogCtx): CampusEventData | null {
@@ -205,9 +205,964 @@ export function localizeFloatingBadgeTextImpl(
     });
   }
 
+  for (const [needle, table] of MBTI_AFFINITY_TRANSLATIONS) {
+    if (text.includes(needle)) return pick(locale, table);
+  }
+
   const efMatch = text.match(/Efek\s+(.+?)\s+Telah Aktif!?/i);
   if (efMatch) {
     return ctx.t('campusEvent.effectActiveBadge', { effect: efMatch[1].trim() }, locale);
+  }
+
+  // V2 Task System & Closing Phase floating badges
+  const urgentTaskMatch = text.match(/^⚠️\s*(.+?)\s+harus segera dikerjakan!$/i);
+  if (urgentTaskMatch) {
+    const tName = findLocalizedTaskName(urgentTaskMatch[1].trim(), locale, ctx);
+    return pick(locale, {
+      en: `⚠️ Urgent Task Arrived: ${tName}!`,
+      'en-slang': `⚠️ Drop Incoming: ${tName}!`,
+      zh: `⚠️ 紧急任务已送达：${tName}！`,
+      ja: `⚠️ 必須課題が到着：${tName}！`,
+      'es-MX': `⚠️ ¡Tarea Urgente: ${tName}!`,
+    });
+  }
+  const newTaskMatch = text.match(/^📋\s*Tugas Baru Masuk:\s*(.+)$/i);
+  if (newTaskMatch) {
+    const tName = findLocalizedTaskName(newTaskMatch[1].trim(), locale, ctx);
+    return pick(locale, {
+      en: `📋 New Task Added: ${tName}`,
+      'en-slang': `📋 New Quest Dropped: ${tName}`,
+      zh: `📋 新任务已到达：${tName}`,
+      ja: `📋 新しい課題が到着：${tName}`,
+      'es-MX': `📋 Nueva Tarea: ${tName}`,
+    });
+  }
+  if (text.includes('Pulang Kampung!')) {
+    return pick(locale, {
+      en: '🏡 Homecoming Break! Skipped 2 Cycles (No Absence)',
+      'en-slang': '🏡 Homecoming Dip! Skipped 2 Cycles (Zero Penalty)',
+      zh: '🏡 返乡休整！跳过 2 天（免除缺勤惩罚）',
+      ja: '🏡 帰省リフレッシュ！2サイクルスキップ（欠席ペナルティなし）',
+      'es-MX': '🏡 ¡Regreso a Casa! 2 Ciclos Saltados (Sin Faltas)',
+    });
+  }
+  if (text.includes('Fase Penutup Dimulai')) {
+    return pick(locale, {
+      en: '✨ Post-Task Phase Started! Homecoming Break & Me Time added!',
+      'en-slang': '✨ Chill Arc Started! Homecoming Break & Me Time dropped!',
+      zh: '✨ 结课轻松阶段开启！Homecoming Break 与 Me Time 已加入卡组！',
+      ja: '✨ 課題完了後のリラックス期間開始！特別カード2枚が追加！',
+      'es-MX': '✨ ¡Cierre Relajado Iniciado! Homecoming Break y Me Time añadidos.',
+    });
+  }
+  const masteryDoneMatch = text.match(/^🎓\s*Pemahaman\s+(.+?)\s+Tuntas/i);
+  if (masteryDoneMatch) {
+    const cName = ctx.tCourse(masteryDoneMatch[1].trim(), locale);
+    return pick(locale, {
+      en: `🎓 ${cName} Mastery Complete (120/120)!`,
+      'en-slang': `🎓 ${cName} Maxed Out (120/120)!`,
+      zh: `🎓 ${cName} 理解度已满（120/120）！`,
+      ja: `🎓 ${cName} 理解度コンプリート（120/120）！`,
+      'es-MX': `🎓 ¡Dominio de ${cName} Completo (120/120)!`,
+    });
+  }
+  if (text.includes('Organisasi Selesai:')) {
+    return pick(locale, {
+      en: '🏛️ Organization Task Complete!',
+      'en-slang': '🏛️ Org Side Quest Cleared!',
+      zh: '🏛️ 社团任务完成！',
+      ja: '🏛️ サークル課題完了！',
+      'es-MX': '🏛️ ¡Tarea de Organización Completa!',
+    });
+  }
+  if (text.includes('Riset Selesai (Fallback):')) {
+    return pick(locale, {
+      en: '🔬 Research Complete: +10 Understanding to lowest course!',
+      'en-slang': '🔬 Research Cleared: +10 Brain Juice to lowest class!',
+      zh: '🔬 科研完成：+10 理解度注入最低课程！',
+      ja: '🔬 研究完了：理解度最小科目へ +10 付与！',
+      'es-MX': '🔬 ¡Investigación Lista: +10 Entendimiento a la materia más baja!',
+    });
+  }
+  if (text.includes('Riset Selesai:')) {
+    return pick(locale, {
+      en: '🔬 Research Complete: +20 Understanding & +15 Progress Shared!',
+      'en-slang': '🔬 Research Cleared: +20 Brain Juice & +15 Progress Splashed!',
+      zh: '🔬 科研任务完成：+20 理解度与 +15 进度已分配！',
+      ja: '🔬 研究完了：理解度 +20 ＆ 進捗 +15 を配分！',
+      'es-MX': '🔬 ¡Investigación Lista: +20 Entendimiento y +15 Avance!',
+    });
+  }
+  if (text.includes('Lomba ') && text.includes('Selesai!')) {
+    return pick(locale, {
+      en: '🏆 Competition Tier Cleared! (+GPA Boost)',
+      'en-slang': '🏆 Bracket Cleared! (+GPA Boost)',
+      zh: '🏆 竞赛阶段晋级！（绩点加成已生效）',
+      ja: '🏆 大会ステージ突破！（GPAボーナス獲得）',
+      'es-MX': '🏆 ¡Nivel de Competencia Superado! (+Promedio)',
+    });
+  }
+  const compAdvMatch = text.match(/Lanjut Lomba Tingkat\s+([^!]+)!/i);
+  if (compAdvMatch) {
+    const tier = compAdvMatch[1].trim();
+    return pick(locale, {
+      en: `🏆 Advanced to ${tier} Tier!`,
+      'en-slang': `🏆 Queued Up for ${tier} Bracket!`,
+      zh: `🏆 晋级 ${tier} 级别竞赛！`,
+      ja: `🏆 ${tier}ステージへ進出！`,
+      'es-MX': `🏆 ¡Avanzaste a nivel ${tier}!`,
+    });
+  }
+  const optAccMatch = text.match(/Tugas\s+(.+?)\s+diterima!/i);
+  if (optAccMatch) {
+    const name = optAccMatch[1].trim();
+    return pick(locale, {
+      en: `📋 Optional Task Accepted: ${name}`,
+      'en-slang': `📋 Side Quest Accepted: ${name}`,
+      zh: `📋 已接取可选任务：${name}`,
+      ja: `📋 任意課題を受注：${name}`,
+      'es-MX': `📋 ¡Tarea Opcional Aceptada: ${name}!`,
+    });
+  }
+  const optSkipMatch = text.match(/Tawaran\s+(.+?)\s+dilewati/i);
+  if (optSkipMatch) {
+    const name = optSkipMatch[1].trim();
+    return pick(locale, {
+      en: `⏭️ Offer Declined: ${name}`,
+      'en-slang': `⏭️ Skipped Offer: ${name}`,
+      zh: `⏭️ 已跳过任务：${name}`,
+      ja: `⏭️ 提案を辞退：${name}`,
+      'es-MX': `⏭️ Oferta Rechazada: ${name}`,
+    });
+  }
+  const optDropMatch = text.match(/Tugas Opsional Dibatalkan:\s*(.+)$/i);
+  if (optDropMatch) {
+    const name = optDropMatch[1].trim();
+    return pick(locale, {
+      en: `📋 Optional Task Dropped: ${name}`,
+      'en-slang': `📋 Side Quest Dropped: ${name}`,
+      zh: `📋 已放弃可选任务：${name}`,
+      ja: `📋 任意課題を辞退：${name}`,
+      'es-MX': `📋 Tarea Opcional Cancelada: ${name}`,
+    });
+  }
+
+  // 6. V2 Card effects & triggers
+  if (text.includes('Konsolidasi Tidur Terjadwal')) {
+    return pick(locale, {
+      en: '🌙 Sleep Consolidation Scheduled',
+      'en-slang': '🌙 Sleep Sync Queued',
+      zh: '🌙 睡眠记忆巩固已排定',
+      ja: '🌙 睡眠記憶定着をセット',
+      'es-MX': '🌙 Consolidación del Sueño Programada',
+    });
+  }
+  if (text.includes('Pusing Tidur Siang')) {
+    return pick(locale, {
+      en: '😵 Sleep Inertia (Progress ×0.7)',
+      'en-slang': '😵 Nap Fog (Progress ×0.7)',
+      zh: '😵 睡后眩晕（进度 ×0.7）',
+      ja: '😵 睡眠慣性（進捗 ×0.7）',
+      'es-MX': '😵 Inercia del Sueño (Avance ×0.7)',
+    });
+  }
+  if (text.includes('Kewaspadaan NSDR')) {
+    return pick(locale, {
+      en: '⚡ NSDR Alertness (Understanding ×1.2)',
+      'en-slang': '⚡ NSDR Focus Surge (Brain Juice ×1.2)',
+      zh: '⚡ NSDR 清醒（理解度 ×1.2）',
+      ja: '⚡ NSDR覚醒（理解度 ×1.2）',
+      'es-MX': '⚡ Alerta NSDR (Entendimiento ×1.2)',
+    });
+  }
+  if (text.includes('Fokus Olahraga')) {
+    return pick(locale, {
+      en: '🏃 Exercise Focus (+1 Hand Card & +10% Progress)',
+      'en-slang': '🏃 Workout Pump (+1 Card & +10% Grind)',
+      zh: '🏃 运动专注（手牌 +1 且进度 +10%）',
+      ja: '🏃 運動集中（手札 +1 ＆ 進捗 +10%）',
+      'es-MX': '🏃 Enfoque de Ejercicio (+1 Carta y +10% Avance)',
+    });
+  }
+  if (text.includes('Udara Segar')) {
+    return pick(locale, {
+      en: '🌳 Fresh Air (+1 Reroll)',
+      'en-slang': '🌳 Fresh Air (+1 Reroll)',
+      zh: '🌳 新鲜空气（+1 重掷机会）',
+      ja: '🌳 外気浴（+1 リロール）',
+      'es-MX': '🌳 Aire Fresco (+1 Cambio de Idea)',
+    });
+  }
+  if (text.includes('Sinergi Peer Teaching')) {
+    return pick(locale, {
+      en: '👥 Peer Teaching Synergy (+18 Understanding)',
+      'en-slang': '👥 Study Buddy Synergy (+18 Brain Juice)',
+      zh: '👥 同伴教学联动（+18 理解度）',
+      ja: '👥 ピアティーチング共鳴（+18 理解度）',
+      'es-MX': '👥 Sinergia de Enseñanza Entre Pares (+18 Entendimiento)',
+    });
+  }
+  if (text.includes('Tahu Celah')) {
+    return pick(locale, {
+      en: '💡 Knowledge Gap Found (+25% Next Understanding)',
+      'en-slang': '💡 Gap Spotted (+25% Next Brain Juice)',
+      zh: '💡 查漏补缺（下次学习理解度 +25%）',
+      ja: '💡 弱点発見（次回の理解度 +25%）',
+      'es-MX': '💡 Brecha Detectada (+25% Próximo Entendimiento)',
+    });
+  }
+  if (text.includes('Kebanyakan Ngobrol')) {
+    return pick(locale, {
+      en: '🗣️ Too Much Chitchat (Low Focus)',
+      'en-slang': '🗣️ Yapping Too Much (Lost Focus)',
+      zh: '🗣️ 闲聊过多（注意力分散）',
+      ja: '🗣️ 雑談過多（集中力低下）',
+      'es-MX': '🗣️ Mucha Plática (Bajo Enfoque)',
+    });
+  }
+  if (text.includes('Diskusi Kelompok Produktif')) {
+    return pick(locale, {
+      en: '👥 Productive Study Group!',
+      'en-slang': '👥 Locked-in Study Sesh!',
+      zh: '👥 高效小组讨论！',
+      ja: '👥 有意義なグループ学習！',
+      'es-MX': '👥 ¡Grupo de Estudio Productivo!',
+    });
+  }
+  if (text.includes('Rapat Mendadak Dosen')) {
+    return pick(locale, {
+      en: '⚠️ Urgent Faculty Meeting (Brief Consult)',
+      'en-slang': '⚠️ Prof Meeting Interrupted (Quick Wrap)',
+      zh: '⚠️ 教师紧急会议（简短咨询）',
+      ja: '⚠️ 教授の緊急会議（短時間相談）',
+      'es-MX': '⚠️ Junta de Profesores (Consulta Rápida)',
+    });
+  }
+  if (text.includes('Bimbingan Dosen: Jaminan Kartu Kognitif')) {
+    return pick(locale, {
+      en: '🎓 Office Hours: Guaranteed Cognitive Technique',
+      'en-slang': '🎓 Office Hours: Guaranteed Meta Drop',
+      zh: '🎓 教师答疑：必出认知学习卡',
+      ja: '🎓 オフィスアワー：学習技法カード確定',
+      'es-MX': '🎓 Asesoría Docente: Técnica Cognitiva Garantizada',
+    });
+  }
+  if (text.includes('Error Log: Fokus 1 Kartu')) {
+    return pick(locale, {
+      en: '🔍 Error Log: Single-Card Focus (Effect ×1.5)',
+      'en-slang': '🔍 Error Log: Hyperfocus (Effect ×1.5)',
+      zh: '🔍 错题本：单卡极度专注（效果 ×1.5）',
+      ja: '🔍 エラーログ：1枚集中（効果 ×1.5）',
+      'es-MX': '🔍 Registro de Errores: Foco en 1 Carta (Efecto ×1.5)',
+    });
+  }
+  if (text.includes('Uji Mandiri Berhasil')) {
+    return pick(locale, {
+      en: '💯 Practice Test Aced!',
+      'en-slang': '💯 Practice Test Crushed!',
+      zh: '💯 自测大获全胜！',
+      ja: '💯 模擬テスト大成功！',
+      'es-MX': '💯 ¡Examen de Práctica Dominado!',
+    });
+  }
+  if (text.includes('Evaluasi Soal Keliru')) {
+    return pick(locale, {
+      en: '📝 Reviewing Mistaken Questions',
+      'en-slang': '📝 Checking Missed Questions',
+      zh: '📝 错题反思复盘',
+      ja: '📝 誤答の見直し',
+      'es-MX': '📝 Revisión de Errores',
+    });
+  }
+  if (text.includes('Kalibrasi Meleset')) {
+    return pick(locale, {
+      en: '⚠️ Calibration Missed',
+      'en-slang': '⚠️ Guess Missed',
+      zh: '⚠️ 校准偏差',
+      ja: '⚠️ 認識のズレ',
+      'es-MX': '⚠️ Calibración Fallida',
+    });
+  }
+  if (text.includes('Meja Bersih Bebas Distraksi')) {
+    return pick(locale, {
+      en: '✨ Clean Desk, Zero Distractions',
+      'en-slang': '✨ Clean Desk, Zero Clutter',
+      zh: '✨ 桌面整洁无干扰',
+      ja: '✨ デスク清掃完了・集中環境',
+      'es-MX': '✨ Escritorio Limpio Sin Distracciones',
+    });
+  }
+  if (text.includes('Catatan Cornell: Jaminan Kartu Belajar')) {
+    return pick(locale, {
+      en: '📑 Cornell Notes: Guaranteed Study Card',
+      'en-slang': '📑 Cornell Notes: Study Card Guaranteed',
+      zh: '📑 康奈尔笔记：必出学习卡',
+      ja: '📑 コーネル式ノート：学習カード確定',
+      'es-MX': '📑 Notas Cornell: Carta de Estudio Garantizada',
+    });
+  }
+  if (text.includes('Atasi Kertas Kosong')) {
+    return pick(locale, {
+      en: '⚡ Blank Page Conquered (+21 Progress)',
+      'en-slang': '⚡ Blank Page Beaten (+21 Progress)',
+      zh: '⚡ 克服空白纸张（+21 进度）',
+      ja: '⚡ 白紙の壁を突破（+21 進捗）',
+      'es-MX': '⚡ Página en Blanco Superada (+21 Avance)',
+    });
+  }
+  if (text.includes('Menulis Cepat')) {
+    return pick(locale, {
+      en: '⚡ Rapid Freewriting (+14 Progress)',
+      'en-slang': '⚡ Fast Freewriting (+14 Progress)',
+      zh: '⚡ 自由心流写作（+14 进度）',
+      ja: '⚡ フリーライティング（+14 進捗）',
+      'es-MX': '⚡ Escritura Rápida (+14 Avance)',
+    });
+  }
+  if (text.includes('Self-Compassion: Stres Mereda')) {
+    return pick(locale, {
+      en: '🕊️ Self-Compassion: Stress Relieved',
+      'en-slang': '🕊️ Self-Compassion: Panic Dropped',
+      zh: '🕊️ 自我关怀：压力大幅减轻',
+      ja: '🕊️ セルフ・コンパッション：ストレス解消',
+      'es-MX': '🕊️ Autocompasión: Estrés Aliviado',
+    });
+  }
+  const debuffClearMatch = text.match(/Beban\s*'(.+?)'\s*Dihapus/i);
+  if (debuffClearMatch) {
+    return pick(locale, {
+      en: `🕊️ Debuff Cleared: ${debuffClearMatch[1]}`,
+      'en-slang': `🕊️ Cleansed Debuff: ${debuffClearMatch[1]}`,
+      zh: `🕊️ 负面状态已消除：${debuffClearMatch[1]}`,
+      ja: `🕊️ デバフ解除：${debuffClearMatch[1]}`,
+      'es-MX': `🕊️ Carga Eliminada: ${debuffClearMatch[1]}`,
+    });
+  }
+  if (text.includes('Spaced Echo Tuntas: +5 Penguasaan Materi')) {
+    return pick(locale, {
+      en: '👑 Spaced Echo Complete: +5 Mastery',
+      'en-slang': '👑 Spaced Echo Maxed: +5 Mastery',
+      zh: '👑 间隔回响达成：+5 知识精通',
+      ja: '👑 分散リピート完了：+5 知識完全習得',
+      'es-MX': '👑 Eco Espaciado Completo: +5 Dominio',
+    });
+  }
+  const echoStageMatch = text.match(/Spaced Echo\s*\(Tahap\s*(\d+)\):\s*Kembali Besok/i);
+  if (echoStageMatch) {
+    const stage = echoStageMatch[1];
+    return pick(locale, {
+      en: `🔄 Spaced Echo (Stage ${stage}): Returns Tomorrow`,
+      'en-slang': `🔄 Spaced Echo (Tier ${stage}): Back Tomorrow`,
+      zh: `🔄 间隔回响（阶段 ${stage}）：明日归队`,
+      ja: `🔄 分散リピート（段階 ${stage}）：明日手札へ復帰`,
+      'es-MX': `🔄 Eco Espaciado (Etapa ${stage}): Regresa Mañana`,
+    });
+  }
+  if (text.includes('Zona Pas Belajar')) {
+    return pick(locale, {
+      en: '🎯 Optimal Learning Zone (+18 Understanding)',
+      'en-slang': '🎯 Goldilocks Zone (+18 Brain Juice)',
+      zh: '🎯 黄金挑战区间（+18 理解度）',
+      ja: '🎯 適度な難易度ゾーン（+18 理解度）',
+      'es-MX': '🎯 Zona de Aprendizaje Óptima (+18 Entendimiento)',
+    });
+  }
+  if (text.includes('Materi Terlalu Mudah')) {
+    return pick(locale, {
+      en: '📖 Material Too Easy',
+      'en-slang': '📖 Too Easy, No Challenge',
+      zh: '📖 课题过于简单',
+      ja: '📖 難易度が低すぎる',
+      'es-MX': '📖 Material Demasiado Fácil',
+    });
+  }
+  if (text.includes('Materi Terlalu Sulit')) {
+    return pick(locale, {
+      en: '⚠️ Material Too Difficult (+2 Stress)',
+      'en-slang': '⚠️ Way Too Hard (+2 Panic)',
+      zh: '⚠️ 课题过难产生超载（+2 压力）',
+      ja: '⚠️ 難易度が高すぎて混乱（+2 ストレス）',
+      'es-MX': '⚠️ Material Demasiado Difícil (+2 Estrés)',
+    });
+  }
+  if (text.includes('Konsep Sulit Ditembus')) {
+    return pick(locale, {
+      en: '💡 Hard Concept Cracked (+10 Understanding)',
+      'en-slang': '💡 Tough Concept Beaten (+10 Brain Juice)',
+      zh: '💡 攻破攻坚难点（+10 理解度）',
+      ja: '💡 難解な概念を克服（+10 理解度）',
+      'es-MX': '💡 Concepto Difícil Superado (+10 Entendimiento)',
+    });
+  }
+  if (text.includes('Ide Cemerlang Muncul!')) {
+    return pick(locale, {
+      en: '💡 Eureka Moment! (+25 Progress)',
+      'en-slang': '💡 Big Brain Epiphany! (+25 Progress)',
+      zh: '💡 灵光一闪！顿悟迸发（+25 进度）',
+      ja: '💡 ひらめき炸裂！（+25 進捗）',
+      'es-MX': '💡 ¡Momento Eureka! (+25 Avance)',
+    });
+  }
+  if (text.includes('Jalan Sore Santai')) {
+    return pick(locale, {
+      en: '🚶 Evening Walk (+4 Progress)',
+      'en-slang': '🚶 Sunset Stroll (+4 Progress)',
+      zh: '🚶 漫步傍晚校园（+4 进度）',
+      ja: '🚶 夕方のキャンパス散歩（+4 進捗）',
+      'es-MX': '🚶 Paseo Vespertino (+4 Avance)',
+    });
+  }
+  if (text.includes('Menyelidiki Fakta')) {
+    return pick(locale, {
+      en: '🧠 Investigating Facts (+10 Understanding)',
+      'en-slang': '🧠 Fact Checking Deep Dive (+10 Brain Juice)',
+      zh: '🧠 深入探究事实原理（+10 理解度）',
+      ja: '🧠 事実の深掘り調査（+10 理解度）',
+      'es-MX': '🧠 Investigando Hechos (+10 Entendimiento)',
+    });
+  }
+  if (text.includes('Membedakan Konsep Antar-Matkul')) {
+    return pick(locale, {
+      en: '🔄 Contrast Concepts Across Courses',
+      'en-slang': '🔄 Cross-Class Concept Clash',
+      zh: '🔄 跨课程对比概念差异',
+      ja: '🔄 科目間の概念比較',
+      'es-MX': '🔄 Comparando Conceptos Entre Materias',
+    });
+  }
+  if (text.includes('Menguji Batas Materi')) {
+    return pick(locale, {
+      en: '⚠️ Stress-Testing Theory (+14 Understanding, +3 Stress)',
+      'en-slang': '⚠️ Pushing Theory Limits (+14 Brain Juice, +3 Panic)',
+      zh: '⚠️ 极限辨析反思（+14 理解度，+3 压力）',
+      ja: '⚠️ 理論の限界検証（+14 理解度，+3 ストレス）',
+      'es-MX': '⚠️ Probando Límites de la Materia (+14 Entendimiento, +3 Estrés)',
+    });
+  }
+  if (text.includes('Sinergi Konsultasi Dosen: Jam Terbang Aktif!')) {
+    return pick(locale, {
+      en: '🔥 Faculty Synergy: Flight Hours Buff Active!',
+      'en-slang': '🔥 Prof Synergy: Flight Hours Buff Active!',
+      zh: '🔥 答疑联动：飞行经验专属光环已激活！',
+      ja: '🔥 教授相談シナジー：経験値ボーナス発動！',
+      'es-MX': '🔥 ¡Sinergia con Docente: Horas de Vuelo Activas!',
+    });
+  }
+  if (text.includes('Latihan Terarah di Batas Kemampuan')) {
+    return pick(locale, {
+      en: '💪 Deliberate Practice at the Limit',
+      'en-slang': '💪 Grinding at Edge of Skill',
+      zh: '💪 极限刻意练习达成',
+      ja: '💪 限界突破の意図的練習',
+      'es-MX': '💪 Práctica Deliberada al Límite',
+    });
+  }
+  if (text.includes('Me Time: Relaksasi')) {
+    return pick(locale, {
+      en: '☕ Me Time: Relaxation & +1 Reroll',
+      'en-slang': '☕ Me Time: Chill Vibes & +1 Reroll',
+      zh: '☕ 惬意独处：放松充电与 +1 重掷',
+      ja: '☕ 自由時間：リフレッシュ＆ +1 リロール',
+      'es-MX': '☕ Tiempo para Mí: Relax y +1 Cambio de Idea',
+    });
+  }
+
+  // 7. V1 cards & mechanics
+  if (text.includes('Task Chunking: Tugas Dipecah 3 Sub-Tugas')) {
+    return pick(locale, {
+      en: '✂️ Task Chunking: Split into 3 Sub-Tasks',
+      'en-slang': '✂️ Task Chunking: Chunked into 3 Quests',
+      zh: '✂️ 任务拆解：已化整为零分成 3 个子任务',
+      ja: '✂️ タスク分割：3つの小課題へ細分化',
+      'es-MX': '✂️ División de Tareas: Dividida en 3 Subtareas',
+    });
+  }
+  if (text.includes('Kumpul Nekat: Tugas Langsung Selesai!')) {
+    return pick(locale, {
+      en: '⚡ Clutch Submit: Task Finished Instantly!',
+      'en-slang': '⚡ Clutch Ship: Quest Instant Clear!',
+      zh: '⚡ 突击抢交：任务立即宣告完成！',
+      ja: '⚡ 緊急提出：課題が一瞬で完了！',
+      'es-MX': '⚡ ¡Entrega Arriesgada: Tarea Completa al Instante!',
+    });
+  }
+  if (text.includes('Kartu Kembali di Awal Chapter')) {
+    return pick(locale, {
+      en: '📦 Card Returns at Chapter Start',
+      'en-slang': '📦 Card Bounces Back Next Chapter',
+      zh: '📦 卡牌将于下个章节开始时归队',
+      ja: '📦 カードは次のチャプター開始時に復帰',
+      'es-MX': '📦 La Carta Regresará al Inicio del Capítulo',
+    });
+  }
+  if (text.includes('Melewati 1 Babak Berikutnya')) {
+    return pick(locale, {
+      en: '⏰ Skipped 1 Upcoming Phase',
+      'en-slang': '⏰ Fast-forwarded 1 Phase',
+      zh: '⏰ 跳过接下来的 1 个时段',
+      ja: '⏰ 次の1フェーズをスキップ',
+      'es-MX': '⏰ Se Salta 1 Fase Siguiente',
+    });
+  }
+  if (text.includes('Diskon Ivy Lee: Biaya Energi -50%')) {
+    return pick(locale, {
+      en: '📋 Ivy Lee Discount: Energy Cost -50%',
+      'en-slang': '📋 Ivy Lee Discount: Stamina Cost -50%',
+      zh: '📋 艾维·利折扣：体力消耗减半（-50%）',
+      ja: '📋 アイビー・リー割引：体力消費 -50%',
+      'es-MX': '📋 Descuento Ivy Lee: Costo de Pilas -50%',
+    });
+  }
+  if (text.includes('Interleaving: Bonus Rotasi Matkul')) {
+    return pick(locale, {
+      en: '🔄 Interleaving: Course Rotation Bonus',
+      'en-slang': '🔄 Interleaving: Class Swap Boost',
+      zh: '🔄 交错学习：科目轮换加成已触发',
+      ja: '🔄 インターリービング：科目ローテーション補正',
+      'es-MX': '🔄 Aprendizaje Intercalado: Bono por Rotación de Materias',
+    });
+  }
+  if (text.includes('The Zone: +4 Progres & Hemat Energi')) {
+    return pick(locale, {
+      en: '🔥 The Zone: +4 Progress & Energy Discount',
+      'en-slang': '🔥 In The Zone: +4 Progress & Cheap Stamina',
+      zh: '🔥 心流极境：+4 进度并节省体力',
+      ja: '🔥 ゾーン突入：進捗 +4 ＆ 体力節約',
+      'es-MX': '🔥 En la Zona: +4 Avance y Ahorro de Pilas',
+    });
+  }
+  if (text.includes('Deep Architect: +30% Progres The Zone')) {
+    return pick(locale, {
+      en: '📐 Deep Architect: +30% Progress in The Zone',
+      'en-slang': '📐 Deep Architect: +30% Zone Boost',
+      zh: '📐 深度架构：心流期间进度 +30%',
+      ja: '📐 ディープアーキテクト：ゾーン進捗 +30%',
+      'es-MX': '📐 Arquitecta Profunda: +30% Avance en la Zona',
+    });
+  }
+  const triageMatch = text.match(/Triase Medis\s*\(\+(\d+)%\s*Progres\)/i);
+  if (triageMatch) {
+    const num = triageMatch[1];
+    return pick(locale, {
+      en: `🩺 Medical Triage (+${num}% Progress)`,
+      'en-slang': `🩺 Triage Boost (+${num}% Grind)`,
+      zh: `🩺 战地分诊（+${num}% 进度）`,
+      ja: `🩺 トリアージ補正（+${num}% 進捗）`,
+      'es-MX': `🩺 Triaje Médico (+${num}% Avance)`,
+    });
+  }
+  const emperorMatch = text.match(/The Emperor:\s*\+(\d+)\s*Progres/i);
+  if (emperorMatch) {
+    const num = emperorMatch[1];
+    return pick(locale, {
+      en: `👑 The Emperor: +${num} Progress`,
+      'en-slang': `👑 The Emperor: +${num} Grind`,
+      zh: `👑 皇帝牌：+${num} 进度分配`,
+      ja: `👑 皇帝の配分：+${num} 進捗`,
+      'es-MX': `👑 El Emperador: +${num} Avance`,
+    });
+  }
+  if (text.includes('Sinergi Malam Nirmala')) {
+    return pick(locale, {
+      en: '🌙 Nirmala Night Synergy (1.75x Progress & Understanding)',
+      'en-slang': '🌙 Nirmala Night Mode (1.75x Progress & Brain Juice)',
+      zh: '🌙 尼尔玛拉暗夜增幅（进度与理解度 1.75x）',
+      ja: '🌙 ニルマラ夜間シナジー（進捗・理解度 1.75倍）',
+      'es-MX': '🌙 Sinergia Nocturna de Nirmala (1.75x Avance y Entendimiento)',
+    });
+  }
+  if (text.includes('Kelesuan Siang')) {
+    return pick(locale, {
+      en: '☀️ Afternoon Slump (-10% Understanding)',
+      'en-slang': '☀️ Midday Slump (-10% Brain Juice)',
+      zh: '☀️ 午后低潮（-10% 理解度）',
+      ja: '☀️ 昼下がりの倦怠感（-10% 理解度）',
+      'es-MX': '☀️ Letargo Vespertino (-10% Entendimiento)',
+    });
+  }
+  if (text.includes('Kelelahan Malam')) {
+    return pick(locale, {
+      en: '🌙 Night Fatigue (+1 Energy Cost)',
+      'en-slang': '🌙 Night Drag (+1 Stamina Cost)',
+      zh: '🌙 夜间疲劳（体力消耗 +1）',
+      ja: '🌙 夜間疲労（体力消費 +1）',
+      'es-MX': '🌙 Fatiga Nocturna (+1 Costo de Pilas)',
+    });
+  }
+  if (text.includes('Perfeksionis Celyn')) {
+    return pick(locale, {
+      en: '💎 Celyn Perfectionism (+1 Stress)',
+      'en-slang': '💎 Celyn Overthink (+1 Panic)',
+      zh: '💎 塞琳完美主义（+1 压力）',
+      ja: '💎 セリンの完璧主義（+1 ストレス）',
+      'es-MX': '💎 Perfeccionismo de Celyn (+1 Estrés)',
+    });
+  }
+  if (text.includes('Keraguan Skripsi Celyn')) {
+    return pick(locale, {
+      en: '📝 Celyn Thesis Hesitation (-5% Progress)',
+      'en-slang': '📝 Celyn Thesis Doubts (-5% Progress)',
+      zh: '📝 塞琳毕设迟疑（-5% 进度）',
+      ja: '📝 セリンの卒論ためらい（-5% 進捗）',
+      'es-MX': '📝 Dudas de Tesis de Celyn (-5% Avance)',
+    });
+  }
+  if (text.includes('Reflective Learner')) {
+    return pick(locale, {
+      en: '📖 Reflective Learner (-15% Progress)',
+      'en-slang': '📖 Reflective Learner (-15% Progress)',
+      zh: '📖 反思型学习者（-15% 进度）',
+      ja: '📖 内省的学習者（-15% 進捗）',
+      'es-MX': '📖 Aprendiz Reflexivo (-15% Avance)',
+    });
+  }
+  if (text.includes('Side Hustle: +3 Energi')) {
+    return pick(locale, {
+      en: '💼 Side Hustle: +3 Energy',
+      'en-slang': '💼 Side Hustle: +3 Stamina',
+      zh: '💼 副业回报：+3 体力',
+      ja: '💼 副業収入：+3 体力',
+      'es-MX': '💼 Chamba Extra: +3 Pilas',
+    });
+  }
+  if (text.includes('Side Hustle: +3 Joy')) {
+    return pick(locale, {
+      en: '💼 Side Hustle: +3 Joy',
+      'en-slang': '💼 Side Hustle: +3 Vibe',
+      zh: '💼 副业回报：+3 愉悦',
+      ja: '💼 副業収入：+3 メンタル',
+      'es-MX': '💼 Chamba Extra: +3 Ánimo',
+    });
+  }
+  if (text.includes('Side Hustle: -3 Stres')) {
+    return pick(locale, {
+      en: '💼 Side Hustle: -3 Stress',
+      'en-slang': '💼 Side Hustle: -3 Panic',
+      zh: '💼 副业回报：-3 压力',
+      ja: '💼 副業収入：-3 ストレス',
+      'es-MX': '💼 Chamba Extra: -3 Estrés',
+    });
+  }
+  if (text.includes('Side Hustle: +6 Pemahaman')) {
+    return pick(locale, {
+      en: '💼 Side Hustle: +6 Understanding',
+      'en-slang': '💼 Side Hustle: +6 Brain Juice',
+      zh: '💼 副业回报：+6 理解度',
+      ja: '💼 副業収入：+6 理解度',
+      'es-MX': '💼 Chamba Extra: +6 Entendimiento',
+    });
+  }
+  if (text.includes('Side Hustle: +10 Progres')) {
+    return pick(locale, {
+      en: '💼 Side Hustle: +10 Progress',
+      'en-slang': '💼 Side Hustle: +10 Grind',
+      zh: '💼 副业回报：+10 进度',
+      ja: '💼 副業収入：+10 進捗',
+      'es-MX': '💼 Chamba Extra: +10 Avance',
+    });
+  }
+  if (text.includes('JOKI FABIAN: Tugas Tuntas Seketika')) {
+    return pick(locale, {
+      en: '🎰 FABIAN GHOSTWRITE: Task Instantly Cleared (Grade A-)!',
+      'en-slang': '🎰 FABIAN CLUTCH GHOSTWRITE: Quest Cleared (A- Grade)!',
+      zh: '🎰 法比安代写大成功：任务瞬时通关（保底 A- 评级）！',
+      ja: '🎰 ファビアンの代行ジャックポット：課題が一瞬で完了（成績 A- 確定）！',
+      'es-MX': '🎰 ¡PARO DE FABIAN: Tarea Completa al Instante (Calificación A-)!',
+    });
+  }
+  if (text.includes('Tertahan di 70% (Perlu ACC Dosen)')) {
+    return pick(locale, {
+      en: '📐 Capped at 70% (Professor Review Required)',
+      'en-slang': '📐 Stuck at 70% (Needs Prof Stamp)',
+      zh: '📐 进度锁死于 70%（需导师审阅答辩）',
+      ja: '📐 70%で進行ストップ（教授の確認・承認が必須）',
+      'es-MX': '📐 Bloqueado al 70% (Requiere Visto Bueno del Docente)',
+    });
+  }
+  if (text.includes('Tugas Rampung (100%)')) {
+    return pick(locale, {
+      en: '🎉 Task 100% Finished!',
+      'en-slang': '🎉 Quest 100% Cleared!',
+      zh: '🎉 任务顺利圆满达成（100%）！',
+      ja: '🎉 課題100%達成！',
+      'es-MX': '🎉 ¡Tarea Terminada al 100%!',
+    });
+  }
+  const condAddMatch = text.match(/^\s*✨?\s*\+\s*Kondisi:\s*(.+)$/i);
+  if (condAddMatch) {
+    const cName = condAddMatch[1].trim();
+    return pick(locale, {
+      en: `✨ + Condition: ${cName}`,
+      'en-slang': `✨ + Status: ${cName}`,
+      zh: `✨ + 状态：${cName}`,
+      ja: `✨ + コンディション：${cName}`,
+      'es-MX': `✨ + Condición: ${cName}`,
+    });
+  }
+
+  // 8. Rest outcomes
+  if (text.includes('Calm Noon (+6 Progres Malam)')) {
+    return pick(locale, {
+      en: '✨ Calm Noon (+6 Night Progress)',
+      'en-slang': '✨ Calm Noon (+6 Night Grind)',
+      zh: '✨ 静谧正午（夜间阶段 +6 任务进度）',
+      ja: '✨ カームヌーン（夜フェーズで課題進捗 +6）',
+      'es-MX': '✨ Tarde Serena (+6 Avance Nocturno)',
+    });
+  }
+  if (text.includes('Tidur Nyenyak (Pemulihan 1.5x)')) {
+    return pick(locale, {
+      en: '😴 Deep Sleep (Recovery ×1.5)',
+      'en-slang': '😴 Good Night Sleep (Heal ×1.5)',
+      zh: '😴 深度好眠（全面恢复 ×1.5）',
+      ja: '😴 熟睡モード（回復効果 1.5倍）',
+      'es-MX': '😴 Sueño Profundo (Recuperación ×1.5)',
+    });
+  }
+  if (text.includes('Membaca Novel (+10% Pemahaman)')) {
+    return pick(locale, {
+      en: '📖 Reading Novel (+10% Understanding)',
+      'en-slang': '📖 Book Binging (+10% Brain Juice)',
+      zh: '📖 阅读小说（理解效率 +10%）',
+      ja: '📖 読書タイム（理解度効率 +10%）',
+      'es-MX': '📖 Leyendo Novela (+10% Entendimiento)',
+    });
+  }
+  if (text.includes('Doomscrolling (-20% Pemahaman)')) {
+    return pick(locale, {
+      en: '📱 Doomscrolling (-20% Understanding)',
+      'en-slang': '📱 Doomscrolling (-20% Brain Juice)',
+      zh: '📱 刷屏内耗（理解效率 -20%）',
+      ja: '📱 ドゥームスクロール（理解度効率 -20%）',
+      'es-MX': '📱 Doomscrolling (-20% Entendimiento)',
+    });
+  }
+  if (text.includes('Nongkrong Kemaleman (Biaya Energi 2x)')) {
+    return pick(locale, {
+      en: '☕ Late Hangout (Energy Cost ×2)',
+      'en-slang': '☕ Staying Out Late (Stamina Cost ×2)',
+      zh: '☕ 深夜聚会游荡（体力消耗翻倍 ×2）',
+      ja: '☕ 夜更かしカフェ巡り（体力消費 2倍）',
+      'es-MX': '☕ Salida Tardía (Costo de Pilas ×2)',
+    });
+  }
+  if (text.includes('Binge Watch (+1 Biaya Energi)')) {
+    return pick(locale, {
+      en: '📺 Binge Watching (+1 Energy Cost)',
+      'en-slang': '📺 Show Binging (+1 Stamina Cost)',
+      zh: '📺 连环追剧（体力消耗 +1）',
+      ja: '📺 動画一気見（体力消費 +1）',
+      'es-MX': '📺 Maratón de Series (+1 Costo de Pilas)',
+    });
+  }
+  if (text.includes('Food Coma (-15% Progres)')) {
+    return pick(locale, {
+      en: '🍔 Food Coma (-15% Progress)',
+      'en-slang': '🍔 Food Coma (-15% Grind)',
+      zh: '🍔 饱腹困倦（行动进度 -15%）',
+      ja: '🍔 満腹の眠気（進捗 -15%）',
+      'es-MX': '🍔 Mal del Puerco (-15% Avance)',
+    });
+  }
+  if (text.includes('Tidur Pulas (Lewati 1 Babak)')) {
+    return pick(locale, {
+      en: '💤 Overslept (Skipped 1 Phase)',
+      'en-slang': '💤 Slept In (Skipped 1 Phase)',
+      zh: '💤 酣睡过头（跳过 1 个时段）',
+      ja: '💤 爆睡（1フェーズスキップ）',
+      'es-MX': '💤 Sueño Pesado (1 Fase Saltada)',
+    });
+  }
+
+  // 9. Night & morning transitions
+  if (text.includes('Penalti Begadang: Joy & Energi Terbatas')) {
+    return pick(locale, {
+      en: '⚠️ All-Nighter Penalty: Joy & Energy Capped',
+      'en-slang': '⚠️ All-Nighter Penalty: Vibe & Stamina Tanked',
+      zh: '⚠️ 熬夜惩罚：体力和愉悦恢复受限',
+      ja: '⚠️ 徹夜ペナルティ：気力・体力の回復制限',
+      'es-MX': '⚠️ Penalización por Desvelo: Ánimo y Pilas Limitados',
+    });
+  }
+  if (text.includes('Tidur Cukup: Energi Pulih Maksimal')) {
+    return pick(locale, {
+      en: '✨ Good Rest: Full Energy Restored',
+      'en-slang': '✨ Solid Rest: Stamina Topped Off',
+      zh: '✨ 充足睡眠：体力恢复满格',
+      ja: '✨ 十分な睡眠：体力全快',
+      'es-MX': '✨ Buen Descanso: Pilas al Máximo',
+    });
+  }
+  if (text.includes('Drop Adrenaline Rush: Energi Drop ke 1 & Stres Naik')) {
+    return pick(locale, {
+      en: '⚠️ Adrenaline Crash: Energy Drops to 1 & Stress Surges',
+      'en-slang': '⚠️ Adrenaline Crash: Stamina to 1 & Panic Spikes',
+      zh: '⚠️ 肾上腺素骤降：体力归 1 且压力飙升',
+      ja: '⚠️ アドレナリン切れ：体力激減・ストレス急増',
+      'es-MX': '⚠️ Bajón de Adrenalina: Pilas a 1 y Estrés por los Cielos',
+    });
+  }
+  if (text.includes('Sleep Debt: Lewatkan Babak Pagi')) {
+    return pick(locale, {
+      en: '⚠️ Sleep Debt: Morning Phase Skipped',
+      'en-slang': '⚠️ Sleep Debt: Morning Phase Skipped',
+      zh: '⚠️ 睡眠负债发作：早晨时段被迫跳过',
+      ja: '⚠️ 睡眠負債：朝フェーズをスキップ',
+      'es-MX': '⚠️ Deuda de Sueño: Fase Matutina Saltada',
+    });
+  }
+  if (text.includes('Hustle Nonstop: Penalti -2 Energi Pagi')) {
+    return pick(locale, {
+      en: '💼 Nonstop Hustle: -2 Morning Energy Penalty',
+      'en-slang': '💼 Grind Never Stops: -2 Morning Stamina',
+      zh: '💼 连续连轴转：清晨体力额外 -2',
+      ja: '💼 休まぬ活動：朝の体力 -2',
+      'es-MX': '💼 Trabajo Sin Parar: Penalización de -2 Pilas en la Mañana',
+    });
+  }
+
+  // 10. Task turn-in & expert mechanics
+  const taskDoneMatch = text.match(/^🎉\s*Tugas Selesai:\s*(.+)$/i);
+  if (taskDoneMatch) {
+    const tName = findLocalizedTaskName(taskDoneMatch[1].trim(), locale, ctx);
+    return pick(locale, {
+      en: `🎉 Task Complete: ${tName}`,
+      'en-slang': `🎉 Quest Cleared: ${tName}`,
+      zh: `🎉 任务完成：${tName}`,
+      ja: `🎉 課題完了：${tName}`,
+      'es-MX': `🎉 Tarea Completa: ${tName}`,
+    });
+  }
+  if (text.includes('Tugas Ditolak (Belum Rampung)')) {
+    return pick(locale, {
+      en: '⚠️ Task Rejected (Incomplete)',
+      'en-slang': '⚠️ Quest Rejected (Unfinished)',
+      zh: '⚠️ 提交被拒（未达标驳回）',
+      ja: '⚠️ 提出却下（未完了）',
+      'es-MX': '⚠️ Tarea Rechazada (Incompleta)',
+    });
+  }
+  const splashParentMatch = text.match(/Splash Progres:\s*\+(\d+)\s*\((.+)\)/i);
+  if (splashParentMatch) {
+    const gain = splashParentMatch[1];
+    const pName = findLocalizedTaskName(splashParentMatch[2].trim(), locale, ctx);
+    const progLabel = ctx.t('common.progress', undefined, locale);
+    return pick(locale, {
+      en: `🌊 Splash Progress: +${gain} ${progLabel} (${pName})`,
+      'en-slang': `🌊 Splashed Progress: +${gain} ${progLabel} (${pName})`,
+      zh: `🌊 进度溅射分享：+${gain} ${progLabel}（${pName}）`,
+      ja: `🌊 進捗スプラッシュ配分：+${gain} ${progLabel}（${pName}）`,
+      'es-MX': `🌊 Salpicadura de Avance: +${gain} ${progLabel} (${pName})`,
+    });
+  }
+  if (text.includes('Fischer: +30% Splash Meja (+1 Stres)')) {
+    return pick(locale, {
+      en: '🧪 Fischer: +30% Desk Splash (+1 Stress)',
+      'en-slang': '🧪 Fischer: +30% Desk Splash (+1 Panic)',
+      zh: '🧪 费歇尔酯化：+30% 桌面溅射（+1 压力）',
+      ja: '🧪 フィッシャー反応：+30% デスク波及（+1 ストレス）',
+      'es-MX': '🧪 Fischer: +30% Salpicadura en Mesa (+1 Estrés)',
+    });
+  }
+  if (text.includes('Grignard: +1 Cari Ide & +15 Pemahaman')) {
+    return pick(locale, {
+      en: '🧪 Grignard: +1 Reroll & +15 Understanding',
+      'en-slang': '🧪 Grignard: +1 Reroll & +15 Brain Juice',
+      zh: '🧪 格氏试剂反应：+1 重掷与 +15 理解度',
+      ja: '🧪 グリニャール反応：+1 リロール ＆ +15 理解度',
+      'es-MX': '🧪 Grignard: +1 Cambio de Idea y +15 Entendimiento',
+    });
+  }
+  if (text.includes('Revival: Code Blue Pulih!')) {
+    return pick(locale, {
+      en: '✨ Revival: Code Blue Cleared!',
+      'en-slang': '✨ Revival: Code Blue Cleared!',
+      zh: '✨ 绝地复苏：代码危机已解除！',
+      ja: '✨ リバイバル：コードブルー脱出！',
+      'es-MX': '✨ ¡Revival: Código Azul Superado!',
+    });
+  }
+  if (text.includes('Sudoku Selesai: AI Tervalidasi!')) {
+    return pick(locale, {
+      en: '🔧 Sudoku Solved: AI Validated!',
+      'en-slang': '🔧 Sudoku Cleared: AI Validated!',
+      zh: '🔧 数独验证通关：AI 模型已校准完毕！',
+      ja: '🔧 数独クリア：AIシステムの校正完了！',
+      'es-MX': '🔧 Sudoku Resuelto: ¡IA Validada!',
+    });
+  }
+  if (text.includes('Menghabiskan 2 Babak')) {
+    return pick(locale, {
+      en: '⏳ Consumed 2 Phases',
+      'en-slang': '⏳ 2 Phases Burned',
+      zh: '⏳ 耗费 2 个时段',
+      ja: '⏳ 2フェーズ消費',
+      'es-MX': '⏳ Consumió 2 Fases',
+    });
+  }
+  if (text.includes('ACC Dosen Disetujui! Kunci 70% Terbuka')) {
+    return pick(locale, {
+      en: '📐 Professor Approved! 70% Cap Unlocked',
+      'en-slang': '📐 Prof Stamped! 70% Cap Unlocked',
+      zh: '📐 导师审核通过！70% 进度枷锁已解锁',
+      ja: '📐 教授の承認獲得！70%制限を解除',
+      'es-MX': '📐 ¡Aprobado por el Docente! Límite del 70% Desbloqueado',
+    });
+  }
+  if (text.includes('Coret Merah Dosen (-15% Progres)')) {
+    return pick(locale, {
+      en: '📐 Professor Corrections (-15% Progress)',
+      'en-slang': '📐 Red-penciled by Prof (-15% Progress)',
+      zh: '📐 导师红笔批注打回（-15% 进度）',
+      ja: '📐 教授からの赤ペン修正（-15% 進捗）',
+      'es-MX': '📐 Correcciones del Docente (-15% Avance)',
+    });
+  }
+  const synthMatch = text.match(/Sintesis:\s*(.+)$/i);
+  if (synthMatch) {
+    const rName = synthMatch[1].trim();
+    return pick(locale, {
+      en: `🧪 Synthesis: ${rName}`,
+      'en-slang': `🧪 Synthesis: ${rName}`,
+      zh: `🧪 试剂合成：${rName}`,
+      ja: `🧪 試薬合成：${rName}`,
+      'es-MX': `🧪 Síntesis: ${rName}`,
+    });
+  }
+
+  // 11. Drafting & Thinning
+  const newCardMatch = text.match(/Kartu Baru:\s*(.+)$/i);
+  if (newCardMatch) {
+    const cName = newCardMatch[1].trim();
+    return pick(locale, {
+      en: `✨ New Card: ${cName}`,
+      'en-slang': `✨ New Card: ${cName}`,
+      zh: `✨ 新增卡牌：${cName}`,
+      ja: `✨ 新カード獲得：${cName}`,
+      'es-MX': `✨ Nueva Carta: ${cName}`,
+    });
+  }
+  const thinCardMatch = text.match(/Rapikan Catatan:\s*(.+?)\s+Dibuang$/i);
+  if (thinCardMatch) {
+    const cName = thinCardMatch[1].trim();
+    return pick(locale, {
+      en: `🗑️ Deck Thinning: Discarded ${cName}`,
+      'en-slang': `🗑️ Deck Trimmed: Dropped ${cName}`,
+      zh: `🗑️ 整理笔记本：已移除 ${cName}`,
+      ja: `🗑️ ノート整理：${cName} を破棄`,
+      'es-MX': `🗑️ Depurar Apuntes: Descartada ${cName}`,
+    });
+  }
+  const purgeFallacyMatch = text.match(/Kesesatan Logika Dihapus:\s*(.+)$/i);
+  if (purgeFallacyMatch) {
+    const cName = purgeFallacyMatch[1].trim();
+    return pick(locale, {
+      en: `✨ Logical Fallacy Purged: ${cName}`,
+      'en-slang': `✨ Fallacy Cleansed: ${cName}`,
+      zh: `✨ 逻辑谬误已彻底清除：${cName}`,
+      ja: `✨ 誤謬カードを完全除外：${cName}`,
+      'es-MX': `✨ Falacia Lógica Eliminada: ${cName}`,
+    });
   }
 
   return text;
@@ -343,6 +1298,17 @@ export function formatActionLogTitleImpl(
   }
 
   if (item.type === 'REST') {
+    const hcMatch = item.title.match(/^Pulang Kampung\s*\((\d+)\s*Siklus\)$/i);
+    if (hcMatch) {
+      const n = hcMatch[1];
+      return pick(locale, {
+        en: `Homecoming Break (${n} Cycles)`,
+        'en-slang': `Homecoming Break (${n} Cycles)`,
+        zh: `返乡休整（跳过 ${n} 天）`,
+        ja: `帰省リフレッシュ（${n}サイクル）`,
+        'es-MX': `Regreso a Casa (${n} Ciclos)`,
+      });
+    }
     if (item.title === 'Istirahat Sejenak di Studio') {
       return pick(locale, {
         en: 'Quick Studio Break',
@@ -378,6 +1344,68 @@ export function formatActionLogTitleImpl(
   }
 
   if (item.type === 'TASK') {
+    if (item.title === 'Selesaikan Semester Lebih Awal') {
+      return pick(locale, {
+        en: 'Finish Semester Early',
+        'en-slang': 'Wrap Up Semester Early',
+        zh: '提前结束本学期',
+        ja: '今学期を早期完了',
+        'es-MX': 'Terminar el Semestre Anticipadamente',
+      });
+    }
+    if (item.title === 'Memasuki Fase Penutup Semester') {
+      return pick(locale, {
+        en: 'Entered Post-Task Closing Phase',
+        'en-slang': 'Entered Chill Closing Arc',
+        zh: '进入结课轻松阶段',
+        ja: '課題完了後のリラックス期間へ移行',
+        'es-MX': 'Fase de Cierre Relajado Iniciada',
+      });
+    }
+    const optAcceptMatch = item.title.match(/^Tugas Opsional\s*\(([^)]+)\):\s*(.+)$/i);
+    if (optAcceptMatch) {
+      const [, cat, name] = optAcceptMatch;
+      return pick(locale, {
+        en: `Optional Task Accepted (${cat}): ${name}`,
+        'en-slang': `Side Quest Taken (${cat}): ${name}`,
+        zh: `接取可选任务（${cat}）：${name}`,
+        ja: `任意課題を受注（${cat}）：${name}`,
+        'es-MX': `Tarea Opcional Aceptada (${cat}): ${name}`,
+      });
+    }
+    const optRejectMatch = item.title.match(/^Tolak Tugas Opsional\s*\(([^)]+)\):\s*(.+)$/i);
+    if (optRejectMatch) {
+      const [, cat, name] = optRejectMatch;
+      return pick(locale, {
+        en: `Optional Task Declined (${cat}): ${name}`,
+        'en-slang': `Side Quest Skipped (${cat}): ${name}`,
+        zh: `跳过可选任务（${cat}）：${name}`,
+        ja: `任意課題を辞退（${cat}）：${name}`,
+        'es-MX': `Tarea Opcional Rechazada (${cat}): ${name}`,
+      });
+    }
+    const compContMatch = item.title.match(/^Lanjut Lomba\s*\(([^)]+)\):\s*(.+)$/i);
+    if (compContMatch) {
+      const [, tier, name] = compContMatch;
+      return pick(locale, {
+        en: `Continue Competition (${tier}): ${name}`,
+        'en-slang': `Entered Next Bracket (${tier}): ${name}`,
+        zh: `继续晋级竞赛（${tier}）：${name}`,
+        ja: `大会の次ステージへ挑戦（${tier}）：${name}`,
+        'es-MX': `Continuar Competencia (${tier}): ${name}`,
+      });
+    }
+    const compStopMatch = item.title.match(/^Berhenti Lomba\s*\(([^)]+)\):\s*(.+)$/i);
+    if (compStopMatch) {
+      const [, tier, name] = compStopMatch;
+      return pick(locale, {
+        en: `Stopped Competition (${tier}): ${name}`,
+        'en-slang': `Cashed Out Competition (${tier}): ${name}`,
+        zh: `止步当前竞赛（${tier}）：${name}`,
+        ja: `大会の挑戦を終了（${tier}）：${name}`,
+        'es-MX': `Competencia Finalizada (${tier}): ${name}`,
+      });
+    }
     const rawTask = item.title.replace(/^Tugas Masuk:\s*/i, '').trim();
     const locTask = findLocalizedTaskName(rawTask, locale, ctx);
     return pick(locale, {
@@ -390,6 +1418,28 @@ export function formatActionLogTitleImpl(
   }
 
   if (item.type === 'TURN_IN') {
+    const optDoneMatch = item.title.match(/^Selesai\s*\(([^)]+)\):\s*(.+)$/i);
+    if (optDoneMatch) {
+      const [, cat, name] = optDoneMatch;
+      return pick(locale, {
+        en: `Completed (${cat}): ${name}`,
+        'en-slang': `Cleared (${cat}): ${name}`,
+        zh: `已完成（${cat}）：${name}`,
+        ja: `完了（${cat}）：${name}`,
+        'es-MX': `Completado (${cat}): ${name}`,
+      });
+    }
+    const optCancelMatch = item.title.match(/^Batal\s*\(([^)]+)\):\s*(.+)$/i);
+    if (optCancelMatch) {
+      const [, cat, name] = optCancelMatch;
+      return pick(locale, {
+        en: `Dropped (${cat}): ${name}`,
+        'en-slang': `Cancelled (${cat}): ${name}`,
+        zh: `已取消（${cat}）：${name}`,
+        ja: `辞退（${cat}）：${name}`,
+        'es-MX': `Cancelado (${cat}): ${name}`,
+      });
+    }
     if (item.title.includes('Kumpul Nekat TA')) {
       return pick(locale, {
         en: 'Clutch Thesis Submit (85% Rule)',
@@ -484,6 +1534,18 @@ export function formatActionLogDescriptionImpl(
   }
 
   if (item.type === 'REST') {
+    const hcDescMatch = item.description.match(/Melompati\s+(\d+)\s+siklus\s+ke\s+Hari\s+(\d+)\s+\(([^)]+)\)/i);
+    if (hcDescMatch) {
+      const [, n, day, ph] = hcDescMatch;
+      const locPhase = ctx.t(`phase.${ph}`, undefined, locale);
+      return pick(locale, {
+        en: `Skipped ${n} cycles to Day ${day} (${locPhase}) with no absence penalty.`,
+        'en-slang': `Skipped ${n} cycles to Day ${day} (${locPhase}) — zero absence penalty.`,
+        zh: `跳过 ${n} 天直接前往第 ${day} 天（${locPhase}），期间免除缺勤惩罚。`,
+        ja: `${n}サイクルをスキップし、${day}日目（${locPhase}）へ移動（欠席ペナルティなし）。`,
+        'es-MX': `Saltaste ${n} ciclos hasta el Día ${day} (${locPhase}) sin penalización por faltas.`,
+      });
+    }
     if (item.title === 'Istirahat Sejenak di Studio') {
       return pick(locale, {
         en: 'Nindya catches a brief breath during the intense model-making studio. No cards discarded, focus stays intact.',
@@ -526,6 +1588,72 @@ export function formatActionLogDescriptionImpl(
   }
 
   if (item.type === 'TASK') {
+    const earlyDesc = item.description.match(/tuntas\s+(\d+)\s+babak\s+lebih\s+cepat\s*\(\+(\d+)\s*Skor\s*Efisiensi\s*&\s*\+(\d+)\s*Pemahaman/i);
+    if (earlyDesc) {
+      const [, ph, pts, und] = earlyDesc;
+      return pick(locale, {
+        en: `All mandatory tasks completed ${ph} phases early (+${pts} Efficiency Score & +${und} Bonus Understanding).`,
+        'en-slang': `Cleared all main quests ${ph} phases early (+${pts} Efficiency Score & +${und} Bonus Brain Juice).`,
+        zh: `提前 ${ph} 个时段完成所有必修任务（+${pts} 效率分 & +${und} 额外理解度）。`,
+        ja: `すべての必修課題を ${ph} フェーズ早く完了（+${pts} 効率スコア ＆ +${und} ボーナス理解度）。`,
+        'es-MX': `Todas las tareas obligatorias completadas ${ph} fases antes (+${pts} Puntos de Eficiencia y +${und} Entendimiento extra).`,
+      });
+    }
+    const closingDesc = item.description.match(/Membuka\s+(\d+)\s+tugas\s+pendalaman/i);
+    if (closingDesc) {
+      const count = closingDesc[1];
+      return pick(locale, {
+        en: `Unlocked ${count} zero-burden course study tasks and added Homecoming Break & Me Time to your study notes.`,
+        'en-slang': `Unlocked ${count} zero-stress study quests and added Homecoming Break & Me Time to your deck.`,
+        zh: `解锁 ${count} 项零压力课程深化任务，并将 Homecoming Break 与 Me Time 加入学习笔记。`,
+        ja: `負担ゼロの科目深化課題 ${count} 件を開放し、Homecoming Break と Me Time をノートに追加。`,
+        'es-MX': `Se abrieron ${count} tareas de repaso sin carga mental y se añadieron Homecoming Break y Me Time a tus notas.`,
+      });
+    }
+    const optAccDesc = item.description.match(/Menerima tawaran tugas opsional kategori\s+([^.]+)\./i);
+    if (optAccDesc) {
+      const cat = optAccDesc[1].trim();
+      return pick(locale, {
+        en: `Accepted optional task offer in category ${cat}.`,
+        'en-slang': `Picked up a ${cat} side quest.`,
+        zh: `接取了 ${cat} 类别的可选任务。`,
+        ja: `${cat} カテゴリの任意課題を受注しました。`,
+        'es-MX': `Aceptaste una tarea opcional de categoría ${cat}.`,
+      });
+    }
+    const optRejDesc = item.description.match(/Memilih untuk melewati tawaran tugas opsional kategori\s+([^.]+)\./i);
+    if (optRejDesc) {
+      const cat = optRejDesc[1].trim();
+      return pick(locale, {
+        en: `Chose to decline optional task offer in category ${cat}.`,
+        'en-slang': `Passed on a ${cat} side quest offer.`,
+        zh: `选择跳过 ${cat} 类别的可选任务。`,
+        ja: `${cat} カテゴリの任意課題を見送りました。`,
+        'es-MX': `Elegiste pasar la tarea opcional de categoría ${cat}.`,
+      });
+    }
+    const compContDesc = item.description.match(/Memilih untuk melanjutkan perlombaan ke tingkat\s+([^.]+)\./i);
+    if (compContDesc) {
+      const tier = compContDesc[1].trim();
+      return pick(locale, {
+        en: `Chose to advance the competition to ${tier} tier.`,
+        'en-slang': `Decided to push into the ${tier} bracket.`,
+        zh: `选择继续晋级至 ${tier} 级别竞赛。`,
+        ja: `${tier} ステージへの挑戦続行を選択。`,
+        'es-MX': `Elegiste continuar la competencia hacia el nivel ${tier}.`,
+      });
+    }
+    const compStopDesc = item.description.match(/Memilih untuk mencukupkan hasil perlombaan di tingkat\s+([^.]+)\./i);
+    if (compStopDesc) {
+      const tier = compStopDesc[1].trim();
+      return pick(locale, {
+        en: `Chose to stop and keep competition results at ${tier} tier.`,
+        'en-slang': `Decided to cash out competition progress at ${tier} tier.`,
+        zh: `选择在 ${tier} 级别见好就收并保留竞赛成果。`,
+        ja: `${tier} ステージで大会挑戦を終了し成果を確定。`,
+        'es-MX': `Elegiste detenerte y conservar los resultados en el nivel ${tier}.`,
+      });
+    }
     const courseMatch = item.description.match(/:\s*([^(]+)\(Skala:\s*([^)]+)\)/i);
     if (courseMatch) {
       const course = ctx.tCourse(courseMatch[1].trim(), locale);
@@ -542,6 +1670,28 @@ export function formatActionLogDescriptionImpl(
   }
 
   if (item.type === 'TURN_IN') {
+    const optDoneDesc = item.description.match(/^Tugas opsional\s+(.+?)\s+berhasil diselesaikan\./i);
+    if (optDoneDesc) {
+      const name = optDoneDesc[1].trim();
+      return pick(locale, {
+        en: `Optional task "${name}" completed successfully.`,
+        'en-slang': `Side quest "${name}" cleared!`,
+        zh: `可选任务「${name}」已顺利完成。`,
+        ja: `任意課題「${name}」を完了しました。`,
+        'es-MX': `Tarea opcional "${name}" completada con éxito.`,
+      });
+    }
+    const optCancelDesc = item.description.match(/^Tugas opsional\s+(.+?)\s+dihentikan tanpa penalti IPK\./i);
+    if (optCancelDesc) {
+      const name = optCancelDesc[1].trim();
+      return pick(locale, {
+        en: `Optional task "${name}" dropped without GPA penalty.`,
+        'en-slang': `Side quest "${name}" dropped with zero GPA penalty.`,
+        zh: `可选任务「${name}」已放弃（无绩点惩罚）。`,
+        ja: `任意課題「${name}」を辞退（GPAペナルティなし）。`,
+        'es-MX': `Tarea opcional "${name}" cancelada sin penalización al promedio.`,
+      });
+    }
     const clutchMatch = item.description.match(/\((\d+)%\s*progres\)/i);
     if (clutchMatch) {
       const pct = clutchMatch[1];
@@ -598,12 +1748,118 @@ export function formatActionLogDescriptionImpl(
   }
 
   if (item.type === 'CARD') {
-    // Generic "Target: <TaskName> | ..." format
+    // Rasheed (CHR-10) AI Co-Pilot standby research
+    const aiStandbyMatch = item.description.match(
+      /^Slot AI sedang standby\. AI melakukan riset mandiri \(\+(\d+)\s+Pemahaman\s+(.+?)\)\.$/
+    );
+    if (aiStandbyMatch) {
+      const uGain = aiStandbyMatch[1];
+      const course = ctx.tCourse(aiStandbyMatch[2].trim(), locale);
+      const uLabel = ctx.t('common.understanding', undefined, locale);
+      return pick(locale, {
+        en: `AI slot on standby. AI ran independent research (+${uGain} ${uLabel} in ${course}).`,
+        'en-slang': `AI slot chilling on standby. Auto-researched (+${uGain} ${uLabel} for ${course}).`,
+        zh: `AI 槽位待命中。AI 已自动进行自主研究（${course} +${uGain} ${uLabel}）。`,
+        ja: `AIスロット待機中。AIが自律リサーチを実行（${course} ${uLabel}+${uGain}）。`,
+        'es-MX': `Ranura IA en espera. La IA investigó por su cuenta (+${uGain} ${uLabel} en ${course}).`,
+      });
+    }
+
+    // Rasheed (CHR-10) AI Co-Pilot crash
+    const aiCrashMatch = item.description.match(
+      /^Sistem AI mengalami malfungsi logika akibat drift \((\d+)%\)! Tugas "([^"]+)" terhenti\./
+    );
+    if (aiCrashMatch) {
+      const drift = aiCrashMatch[1];
+      const taskName = findLocalizedTaskName(aiCrashMatch[2], locale, ctx);
+      return pick(locale, {
+        en: `AI system suffered a logic malfunction due to drift (${drift}%)! "${taskName}" stalled. Solve the 4x4 Sudoku to repair the AI.`,
+        'en-slang': `AI bricked from model drift (${drift}%)! "${taskName}" froze up. Clear the 4x4 Sudoku to reboot it.`,
+        zh: `AI 因模型漂移（${drift}%）发生逻辑故障！任务“${taskName}”已暂停，请尽快完成 4x4 数独修复系统。`,
+        ja: `ドリフト（${drift}%）によりAIが論理エラーを起こした！「${taskName}」が停止中。4x4数独を解いて修復しよう。`,
+        'es-MX': `¡Fallo lógico de la IA por deriva (${drift}%)! "${taskName}" se detuvo. Resuelve el Sudoku 4x4 para repararla.`,
+      });
+    }
+
+    // Rasheed (CHR-10) AI Co-Pilot autonomous progress + research
+    const aiProgMatch = item.description.match(
+      /^AI memproses "([^"]+)" \(\+(\d+)\s+Progres\)\.\s*Riset AI:\s*\+(\d+)\s+Pemahaman\s+([^.]+)\.(.*)$/
+    );
+    if (aiProgMatch) {
+      const taskName = findLocalizedTaskName(aiProgMatch[1], locale, ctx);
+      const pGain = aiProgMatch[2];
+      const uGain = aiProgMatch[3];
+      const course = ctx.tCourse(aiProgMatch[4].trim(), locale);
+      const tail = aiProgMatch[5] ?? '';
+      const pLabel = ctx.t('common.progress', undefined, locale);
+      const uLabel = ctx.t('common.understanding', undefined, locale);
+      const readyNote = tail.includes('Target 100%')
+        ? pick(locale, {
+            en: ' ✨ 100% target reached! Ready to submit.',
+            'en-slang': ' ✨ 100% locked in! Ready to turn in.',
+            zh: ' ✨ 已达 100% 目标，可立即提交！',
+            ja: ' ✨ 目標100%達成！提出可能です。',
+            'es-MX': ' ✨ ¡100% alcanzado! Lista para entregar.',
+          })
+        : '';
+      const capNote = tail.includes('Batas AI 75%')
+        ? pick(locale, {
+            en: ' 🛑 AI 75% cap reached! Finish the remaining 25% manually in Main Desk (Slot 1).',
+            'en-slang': ' 🛑 Hit AI 75% cap! Gotta grind the last 25% solo in Main Desk (Slot 1).',
+            zh: ' 🛑 已达 AI 75% 上限！剩余 25% 需在主工作台（槽位1）手动完成。',
+            ja: ' 🛑 AI上限75%に到達！残り25%はメイン机（スロット1）で手動対応が必要です。',
+            'es-MX': ' 🛑 ¡Límite IA del 75% alcanzado! Termina el 25% restante manual en el Escritorio (Ranura 1).',
+          })
+        : '';
+      return pick(locale, {
+        en: `AI processed "${taskName}" (+${pGain} ${pLabel}). AI research: +${uGain} ${uLabel} in ${course}.${readyNote}${capNote}`,
+        'en-slang': `AI cooked "${taskName}" (+${pGain} ${pLabel}). AI research: +${uGain} ${uLabel} for ${course}.${readyNote}${capNote}`,
+        zh: `AI 推进了“${taskName}”（+${pGain} ${pLabel}）。AI 研究：${course} +${uGain} ${uLabel}。${readyNote}${capNote}`,
+        ja: `AIが「${taskName}」を進行（${pLabel}+${pGain}）。AIリサーチ：${course} ${uLabel}+${uGain}。${readyNote}${capNote}`,
+        'es-MX': `La IA avanzó "${taskName}" (+${pGain} ${pLabel}). Investigación IA: +${uGain} ${uLabel} en ${course}.${readyNote}${capNote}`,
+      });
+    }
+
+    // Rasheed (CHR-10) AI Co-Pilot 75% cap reached
+    const aiCapMatch = item.description.match(
+      /^Tugas "([^"]+)" telah mencapai batas kemampuan AI \(75%\)\.\s*Riset AI:\s*\+(\d+)\s+Pemahaman\s+([^.]+)\./
+    );
+    if (aiCapMatch) {
+      const taskName = findLocalizedTaskName(aiCapMatch[1], locale, ctx);
+      const uGain = aiCapMatch[2];
+      const course = ctx.tCourse(aiCapMatch[3].trim(), locale);
+      const uLabel = ctx.t('common.understanding', undefined, locale);
+      return pick(locale, {
+        en: `"${taskName}" has reached the AI capability cap (75%). AI research: +${uGain} ${uLabel} in ${course}. Finish the last 25% manually in Main Desk.`,
+        'en-slang': `"${taskName}" maxed out the AI cap (75%). AI research: +${uGain} ${uLabel} for ${course}. Finish the last 25% solo in Main Desk.`,
+        zh: `“${taskName}”已达 AI 能力上限（75%）。AI 研究：${course} +${uGain} ${uLabel}。请在主工作台手动完成剩余 25%。`,
+        ja: `「${taskName}」はAI上限（75%）に達しました。AIリサーチ：${course} ${uLabel}+${uGain}。残り25%はメイン机で手動完了してください。`,
+        'es-MX': `"${taskName}" llegó al límite de la IA (75%). Investigación IA: +${uGain} ${uLabel} en ${course}. Completa el 25% manual en el Escritorio.`,
+      });
+    }
+
+    // Rasheed (CHR-10) Sudoku 4x4 repair completed
+    const aiRepairMatch = item.description.match(
+      /^Sistem AI berhasil direparasi dan dikalibrasi!\s*Drift model berkurang dari\s*(\d+)%\s*menjadi\s*(\d+)%\./
+    );
+    if (aiRepairMatch) {
+      const fromDrift = aiRepairMatch[1];
+      const toDrift = aiRepairMatch[2];
+      return pick(locale, {
+        en: `AI system repaired and calibrated! Model drift dropped from ${fromDrift}% to ${toDrift}% (spent 2 phases repairing in lab).`,
+        'en-slang': `AI system rebooted & calibrated! Drift dropped ${fromDrift}% → ${toDrift}% (2 phases spent in lab).`,
+        zh: `AI 系统已修复并重新校准！模型漂移从 ${fromDrift}% 降至 ${toDrift}%（实验室修复耗时 2 阶段）。`,
+        ja: `AIシステムを修復＆キャリブレーション完了！ドリフトが ${fromDrift}% から ${toDrift}% に低下（ラボで2フェーズ消費）。`,
+        'es-MX': `¡IA reparada y calibrada! La deriva bajó de ${fromDrift}% a ${toDrift}% (2 fases en laboratorio).`,
+      });
+    }
+
+    // Generic "Target: <TaskName> (+N Progres, +M Paham, ...)" or "Target: <TaskName> | ..."
     if (item.description.startsWith('Target:')) {
-      const targetMatch = item.description.match(/^Target:\s*([^|\n]+)(.*)$/s);
+      const targetMatch = item.description.match(/^Target:\s*(.+?)\s*(\([+-]?\d+\s+Progres[^)]*\)|\|.*)?$/s);
       if (targetMatch) {
         const taskName = findLocalizedTaskName(targetMatch[1].trim(), locale, ctx);
-        const rest = targetMatch[2] ?? '';
+        const rest = targetMatch[2] ? (targetMatch[2].startsWith('(') ? ` ${targetMatch[2]}` : targetMatch[2]) : '';
         const targetPrefix = pick(locale, {
           en: 'Target',
           'en-slang': 'Target',
@@ -612,19 +1868,19 @@ export function formatActionLogDescriptionImpl(
           'es-MX': 'Objetivo',
         });
         const cleanRest = rest
-          .replace(/Progres/gi, ctx.t('common.progress', undefined, locale))
-          .replace(/Pemahaman/gi, ctx.t('common.understanding', undefined, locale))
-          .replace(/Energi/gi, ctx.t('common.energy', undefined, locale))
-          .replace(/Stres/gi, ctx.t('common.stress', undefined, locale));
+          .replace(/\bProgres\b/gi, ctx.t('common.progress', undefined, locale))
+          .replace(/\b(Pemahaman|Paham)\b/gi, ctx.t('common.understanding', undefined, locale))
+          .replace(/\bEnergi\b/gi, ctx.t('common.energy', undefined, locale))
+          .replace(/\bStres\b/gi, ctx.t('common.stress', undefined, locale));
         return `${targetPrefix}: ${taskName}${cleanRest}`;
       }
     }
     // Generic fallback cleanup for Indonesian stat words inside card log descriptions
     return item.description
-      .replace(/Pemahaman/g, ctx.t('common.understanding', undefined, locale))
-      .replace(/Progres/g, ctx.t('common.progress', undefined, locale))
-      .replace(/Energi/g, ctx.t('common.energy', undefined, locale))
-      .replace(/Stres/g, ctx.t('common.stress', undefined, locale));
+      .replace(/\b(Pemahaman|Paham)\b/g, ctx.t('common.understanding', undefined, locale))
+      .replace(/\bProgres\b/g, ctx.t('common.progress', undefined, locale))
+      .replace(/\bEnergi\b/g, ctx.t('common.energy', undefined, locale))
+      .replace(/\bStres\b/g, ctx.t('common.stress', undefined, locale));
   }
 
   return item.description;
@@ -764,6 +2020,65 @@ const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, '
     ja: '水酸化物凝集：休憩回復 2 倍＆さらにストレス -3',
     'es-MX': 'Floculación de Hidróxido: Recuperación de descanso x2 y -3 Estrés extra',
   }],
+  ['Organisasi Tuntas:', {
+    en: 'Organization Completed: Joy +2, Stress -2',
+    'en-slang': 'Org Quest Cleared: Vibe +2, Panic -2',
+    zh: '社团任务完成：愉悦 +2，压力 -2',
+    ja: 'サークル課題完了：メンタル +2、ストレス -2',
+    'es-MX': 'Organización Completada: Ánimo +2, Estrés -2',
+  }],
+  ['Gagal/Mundur Lomba:', {
+    en: 'Competition Dropped: +1 Stress for 2 cycles (8 phases), zero GPA penalty',
+    'en-slang': 'Competition Dropped: +1 Panic for 2 cycles (8 phases), zero GPA hit',
+    zh: '放弃竞赛：持续 2 天（8 回合）压力 +1，无绩点惩罚',
+    ja: '大会辞退：2サイクル（8フェーズ）ストレス +1、GPAペナルティなし',
+    'es-MX': 'Competencia Abandonada: +1 Estrés por 2 ciclos (8 fases), sin penalización al promedio',
+  }],
+  ['Tugas opsional dibatalkan tanpa penalti IPK', {
+    en: 'Optional task dropped without GPA penalty',
+    'en-slang': 'Side quest dropped with zero GPA penalty',
+    zh: '已放弃可选任务（无绩点惩罚）',
+    ja: '任意課題を辞退（GPAペナルティなし）',
+    'es-MX': 'Tarea opcional cancelada sin penalización al promedio',
+  }],
+  ['Bebas Penalti Absen:', {
+    en: 'No Absence Penalty: Skipped lectures are not counted as absences',
+    'en-slang': 'Zero Absence Penalty: Skipped classes do not count as absences',
+    zh: '免除缺勤惩罚：跳过期间的课程不计入缺勤',
+    ja: '欠席ペナルティ免除：スキップ中の講義は欠席扱いになりません',
+    'es-MX': 'Sin Penalización por Faltas: Las clases saltadas no cuentan como inasistencias',
+  }],
+];
+
+const MBTI_AFFINITY_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, 'id'>, string>]> = [
+  ['Afinitas Ekstrovert: -1 Stres', {
+    en: 'Extravert Affinity: -1 Stress',
+    'en-slang': 'Extrovert Boost: -1 Panic',
+    zh: '外向共鸣：-1 压力',
+    ja: '外向アフィニティ：ストレス -1',
+    'es-MX': 'Afinidad Extrovertida: -1 Estrés',
+  }],
+  ['Afinitas Introvert: +1 Joy', {
+    en: 'Introvert Affinity: +1 Joy',
+    'en-slang': 'Introvert Boost: +1 Vibe',
+    zh: '内向共鸣：+1 愉悦',
+    ja: '内向アフィニティ：メンタル +1',
+    'es-MX': 'Afinidad Introvertida: +1 Ánimo',
+  }],
+  ['Kepuasan Terjadwal: +1 Joy', {
+    en: 'Scheduled Satisfaction: +1 Joy',
+    'en-slang': 'Early-Bird Bliss: +1 Vibe',
+    zh: '计划达成感：+1 愉悦',
+    ja: '計画達成の満足感：メンタル +1',
+    'es-MX': 'Satisfacción Planificada: +1 Ánimo',
+  }],
+  ['Lega Setelah Kepepet: -1 Stres', {
+    en: 'Clutch Relief: -1 Stress',
+    'en-slang': 'Deadline Clutch Relief: -1 Panic',
+    zh: '极限冲刺释然：-1 压力',
+    ja: '土壇場クリアの安堵：ストレス -1',
+    'es-MX': 'Alivio al Límite: -1 Estrés',
+  }],
 ];
 
 export function formatActionLogEffectImpl(
@@ -772,8 +2087,57 @@ export function formatActionLogEffectImpl(
   ctx: I18nActionLogCtx
 ): string {
   if (locale === 'id') return eff;
+  for (const [needle, table] of MBTI_AFFINITY_TRANSLATIONS) {
+    if (eff.includes(needle)) return pick(locale, table);
+  }
   for (const [needle, table] of REST_EFFECT_TRANSLATIONS) {
     if (eff.includes(needle)) return pick(locale, table);
+  }
+  const mudikEff = eff.match(/^Lompatan Mudik:\s*Langsung ke Hari\s*(\d+)\s*\(([^)]+)\)/i);
+  if (mudikEff) {
+    const [, day, ph] = mudikEff;
+    const locPhase = ctx.t(`phase.${ph}`, undefined, locale);
+    return pick(locale, {
+      en: `Homecoming Jump: Advanced directly to Day ${day} (${locPhase})`,
+      'en-slang': `Homecoming Skip: Jumped straight to Day ${day} (${locPhase})`,
+      zh: `返乡跳跃：直接前往第 ${day} 天（${locPhase}）`,
+      ja: `帰省スキップ：${day}日目（${locPhase}）へ直接移動`,
+      'es-MX': `Salto a Casa: Avance directo al Día ${day} (${locPhase})`,
+    });
+  }
+  const resEff = eff.match(/^Penelitian Tuntas:\s*\+(\d+)\s*Pemahaman\s*&\s*\+(\d+)\s*Progres\s*disebar\s*ke\s*(\d+)/i);
+  if (resEff) {
+    const [, u, p, cnt] = resEff;
+    return pick(locale, {
+      en: `Research Completed: +${u} Understanding & +${p} Progress distributed across ${cnt} active tasks`,
+      'en-slang': `Research Cleared: +${u} Brain Juice & +${p} Progress splashed across ${cnt} active quests`,
+      zh: `科研任务完成：+${u} 理解度与 +${p} 进度已分配至 ${cnt} 项必修任务`,
+      ja: `研究完了：理解度 +${u} ＆ 進捗 +${p} を ${cnt} 件の必修課題へ配分`,
+      'es-MX': `Investigación Completada: +${u} Entendimiento y +${p} Avance repartidos en ${cnt} tareas activas`,
+    });
+  }
+  const resFallbackEff = eff.match(/^Penelitian Tuntas \(Fallback\):\s*\+(\d+)\s*Pemahaman pada\s*(.+)$/i);
+  if (resFallbackEff) {
+    const [, u, rawC] = resFallbackEff;
+    const course = ctx.tCourse(rawC.trim(), locale);
+    return pick(locale, {
+      en: `Research Completed (Fallback): +${u} Understanding added to ${course}`,
+      'en-slang': `Research Cleared (Fallback): +${u} Brain Juice added to ${course}`,
+      zh: `科研完成（保底）：向 ${course} 补充 +${u} 理解度`,
+      ja: `研究完了（代替報酬）：${course} の理解度 +${u}`,
+      'es-MX': `Investigación Completada (Respaldo): +${u} Entendimiento en ${course}`,
+    });
+  }
+  const compEff = eff.match(/^Perlombaan Tingkat\s+(.+?)\s+Tuntas:\s*Bonus IPK\s*\+([\d.]+)/i);
+  if (compEff) {
+    const [, tier, boost] = compEff;
+    return pick(locale, {
+      en: `${tier} Competition Cleared: GPA Bonus +${boost}`,
+      'en-slang': `${tier} Bracket Cleared: GPA Boost +${boost}`,
+      zh: `${tier} 竞赛晋级：绩点加成 +${boost}`,
+      ja: `${tier} 大会突破：GPAボーナス +${boost}`,
+      'es-MX': `Competencia ${tier} Superada: Bono de Promedio +${boost}`,
+    });
   }
 
   if (eff.includes('Hadir terverifikasi') || eff.includes('Absensi kuliah aman')) {

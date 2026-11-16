@@ -16,12 +16,22 @@ import { getTechniqueData } from '../engine/technique'
 import { createRng } from '../engine/rng'
 import { resolveChapterTransitionStoryId, resolvePrologueStoryId } from '../engine/story'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
+import { processMandatoryTaskRolls, rollOptionalTaskOffer } from '../engine/tasks'
 import {
   applyAcceptArrivalTask, applyCampusEventChoice, applyDropTask, applyLectureAttendance,
   applyLockGroupCharacter, applyPinTask, applySaveRunCommitmentPlan, applySelectTask,
   applySubmitClutch, applySwapPinnedSlot, applyTurnInTask, applyUnlockGroupCharacter,
   applyUnpinTask, checkForcedLectureSkip, sanitizePinsAndSelected,
 } from './gameActionsHelper'
+import {
+  applyAcceptOptionalTask,
+  applyEnterClosingPhase,
+  applyFinishSemesterEarly,
+  applyHomecomingSkip,
+  applyRejectOptionalTask,
+  applyResolveCompetitionContinue,
+  syncEndgameTrigger,
+} from './taskV2ActionsHelper'
 import { createInitialRunState } from './gameInit'
 import { advanceNightTransition } from './gameNight'
 import { rollCampusEvent } from '../engine/campusEvent'
@@ -92,6 +102,11 @@ export type GameActions = {
   saveRunCommitmentPlan: (groupCode: string, plan: RunCommitmentPlan) => void
   restoreRun1Backup: (backup: TrainingRunBackup) => void
   dismissAchievementToast: () => void
+  acceptOptionalTask: () => void
+  rejectOptionalTask: () => void
+  resolveCompetitionContinue: (shouldContinue: boolean) => void
+  finishSemesterEarly: () => void
+  enterClosingPhase: () => void
 } & ExpertActions
 
 export const useGameStore = create<GameStoreState & GameActions>()(
@@ -193,6 +208,8 @@ export const useGameStore = create<GameStoreState & GameActions>()(
                 ? run.gameState
                 : run.pendingEventId
                 ? 'STATE_CAMPUS_EVENT'
+                : run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE'
+                ? 'STATE_CLOSING_PHASE'
                 : 'STATE_ACTION_SELECT',
           },
         })
@@ -354,9 +371,28 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
         const { nextRun, skipNextPhase } = applyTechniqueToRun(run, techniqueId, targetTaskId ?? run.selectedTaskId, false, { handIndex: handIndex ?? undefined })
         const { nextRun: achievementRun, newlyUnlocked } = trackCardPlayAchievements(nextRun, techniqueId, get().archive)
-        set({ currentRun: achievementRun })
+
+        if (techniqueId === 'TEK_59') {
+          const { nextRun: skippedRun, reachedFinale } = applyHomecomingSkip(achievementRun)
+          set({ currentRun: skippedRun })
+          if (newlyUnlocked.length > 0) {
+            triggerAchievementUnlock(newlyUnlocked, get, set)
+          }
+          if (reachedFinale) {
+            get().resolveFinalRun()
+          } else {
+            get().drawPhaseHand()
+          }
+          return
+        }
+
+        const syncedRun = syncEndgameTrigger(achievementRun)
+        set({ currentRun: syncedRun })
         if (newlyUnlocked.length > 0) {
           triggerAchievementUnlock(newlyUnlocked, get, set)
+        }
+        if (syncedRun.pendingEndgameChoice) {
+          return
         }
         get().advancePhase(false, skipNextPhase)
       },
@@ -406,11 +442,13 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           if (ds?.stress && ds.stress !== 0) {
             choiceFloatingItems.push({ text: `${ds.stress > 0 ? '+' : ''}${ds.stress} Stres`, type: ds.stress < 0 ? 'gain' : 'stress' })
           }
-          if (choiceLog.description?.includes('Tebakan Akurat')) {
+          if (choiceLog.description?.includes('Tebakan metakognisi tepat') || choiceLog.description?.includes('Tebakan Akurat')) {
             choiceFloatingItems.push({ text: '🎯 Tebakan Akurat (+1 Cari Ide Lain)', type: 'gain' })
-          } else if (choiceLog.description?.includes('Terlalu Percaya Diri')) {
+          } else if (choiceLog.description?.includes('Terlalu percaya diri') || choiceLog.description?.includes('Terlalu Percaya Diri')) {
             choiceFloatingItems.push({ text: '⚠️ Tebakan Meleset (Terlalu Percaya Diri)', type: 'loss' })
-          } else if (choiceLog.description?.includes('Komitmen Diikat')) {
+          } else if (choiceLog.description?.includes('Kalibrasi meleset')) {
+            choiceFloatingItems.push({ text: '⚠️ Kalibrasi Meleset', type: 'info' })
+          } else if (choiceLog.description?.includes('Janji komitmen') || choiceLog.description?.includes('Komitmen Diikat')) {
             choiceFloatingItems.push({ text: '📝 Janji Komitmen Diikat', type: 'info' })
           }
         }
@@ -507,31 +545,110 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const cycleAdvance = Math.floor(targetIdx / PHASES.length)
         const nextCycle = run.cycle + cycleAdvance
         const semBabak = calcSemesterRemainingBabak(nextCycle, targetPhase)
-        const updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
+        let updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
         let updatedConditions = evaluatePhaseConditions(
           run.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding
         )
+
+        // Check newly expired optional Perlombaan tasks -> temporary Stres +1 for 2 cycles (8 phases)
+        const newlyExpiredComp = updatedTasks.filter((t) => {
+          if (!t.isOptionalTask || t.optionalCategory !== 'Perlombaan' || t.status !== 'EXPIRED') return false
+          const prev = run.activeTasks.find((p) => p.id === t.id)
+          return prev && prev.status === 'ACTIVE'
+        })
+        let compFailAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+        let nextStatsFromOptFail = run.stats
+        if (newlyExpiredComp.length > 0) {
+          nextStatsFromOptFail = { ...run.stats, stress: clampStat(run.stats.stress + 1) }
+          updatedConditions = [
+            ...updatedConditions.filter((c) => c.key !== 'competition_fail_stress'),
+            { key: 'competition_fail_stress', name: 'Tekanan Pasca-Lomba (+1 Stres selama 2 Siklus)', durationTurns: 8 },
+          ]
+          compFailAlerts.push({ text: '⚠️ Lomba Kedaluwarsa: +1 Stres (2 Siklus)', type: 'stress' })
+        }
+
         if (willTriggerSleepDebt) {
           const sleepDebtCond = { key: 'sleepDebt', name: 'Sleep Debt (Terlambat Bangun: Skip Pagi)', durationTurns: 1 }
           const idx = updatedConditions.findIndex((c) => c.key === 'sleepDebt')
           if (idx >= 0) updatedConditions[idx] = sleepDebtCond
           else updatedConditions.push(sleepDebtCond)
         }
-        const arrivalTask = isNightCrossed && nextCycle <= 13 ? getNextEligibleArrivalTask(updatedTasks, run.characterId, nextCycle) : null
+
+        // V2 Mandatory Task Window Rolls (every phase, guaranteed beat overrides desk capacity)
+        const rollRng = createRng(run.seed + nextCycle * 43 + PHASES.indexOf(targetPhase) * 11)
+        const v2Alerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = [...compFailAlerts]
+        let extraPinnedFromGuaranteed: TaskId[] = []
+        let windowArrivalTask = null as typeof run.pendingTaskArrival
+
+        if (!get().isTutorialMode && !run.endgamePhase?.isActive && nextCycle <= 16) {
+          const { newlyAppeared, guaranteedIds } = processMandatoryTaskRolls(
+            updatedTasks,
+            nextCycle,
+            targetPhase,
+            rollRng
+          )
+          if (newlyAppeared.length > 0) {
+            const appearedMap = new Map(newlyAppeared.map((t) => [t.id, t]))
+            updatedTasks = updatedTasks.map((t) => appearedMap.get(t.id) ?? t)
+            for (const t of newlyAppeared) {
+              if (guaranteedIds.includes(t.id)) {
+                extraPinnedFromGuaranteed.push(t.id)
+                v2Alerts.push({ text: `⚠️ ${t.name} harus segera dikerjakan!`, type: 'stress' })
+              } else {
+                v2Alerts.push({ text: `📋 Tugas Baru Masuk: ${t.name}`, type: 'info' })
+                if (!windowArrivalTask && !run.pendingTaskArrival) {
+                  windowArrivalTask = t
+                }
+              }
+            }
+          }
+        }
+
+        const arrivalTask =
+          windowArrivalTask ??
+          (isNightCrossed && nextCycle <= 13
+            ? getNextEligibleArrivalTask(updatedTasks, run.characterId, nextCycle)
+            : null)
+
         const eventRng = createRng(run.seed + nextCycle * 31 + PHASES.indexOf(targetPhase) * 7)
         let rolledEvent = !get().isTutorialMode && !run.pendingEventId && nextCycle <= 16 ? rollCampusEvent(nextCycle, targetPhase, eventRng) : null
         if (rolledEvent && run.characterId === 'CHR-10' && isRasheedEventImmune(rolledEvent)) {
           rolledEvent = null
         }
 
+        // Universal Optional Task Roll (Organisasi / Penelitian / Perlombaan)
+        const optRng = createRng(run.seed + nextCycle * 53 + PHASES.indexOf(targetPhase) * 17)
+        const isClosingMode = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+        const hasActiveMandatoryTasks = updatedTasks.some(
+          (t) => (t.status === 'ACTIVE' || t.status === 'QUEUED') && !t.isOptionalTask && !t.isCourseStudyTask
+        )
+        const offeredOpt =
+          !rolledEvent &&
+          !arrivalTask &&
+          !run.pendingTaskArrival &&
+          !run.pendingOptionalTaskOffer &&
+          !run.pendingEndgameChoice
+            ? rollOptionalTaskOffer(
+                nextCycle,
+                run.offeredOptionalDefinitionIds ?? [],
+                run.activeOptionalTasks ?? [],
+                get().isTutorialMode,
+                isClosingMode,
+                optRng,
+                undefined,
+                hasActiveMandatoryTasks
+              )
+            : null
+
         if (isNightCrossed) {
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(
-            run, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
+            { ...run, stats: nextStatsFromOptFail }, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
           const expNight = expert.applyExpertNightTransition(run, nextRun, updatedConditions)
           const expNightTasks = expNight.tasks ?? nextRun.activeTasks
+          const mergedPinInput = Array.from(new Set([...(nextRun.pinnedTaskIds ?? run.pinnedTaskIds ?? []), ...extraPinnedFromGuaranteed]))
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            expNightTasks, nextRun.pinnedTaskIds ?? run.pinnedTaskIds, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
+            expNightTasks, mergedPinInput, nextRun.selectedTaskId ?? run.selectedTaskId, nextRun.aiSlotTaskId ?? run.aiSlotTaskId, run.characterId
           )
           const isNewChapter = getChapter(nextRun.cycle) !== getChapter(run.cycle)
           let chapterStoryId: string | null = null
@@ -588,30 +705,38 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const delayedNight = resolveDelayedEffectsForPhase(v2NightState)
           v2NightState = delayedNight.run
 
+          const nextModalQueueNight = offeredOpt
+            ? [...(expNight.modalQueue ?? []).filter((m) => m !== 'OPTIONAL_TASK_ARRIVAL'), 'OPTIONAL_TASK_ARRIVAL' as const]
+            : expNight.modalQueue
+
+          const finalNightCandidate: ActiveRunState = {
+            ...v2NightState,
+            aiDriftRisk: expNight.aiDriftRisk ?? nextRun.aiDriftRisk,
+            isAiCatastrophicCrash: expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash,
+            isSudokuDebugOpen: (expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash) || (nextModalQueueNight?.includes('SUDOKU_DEBUG') ?? false),
+            actionHistory: expNight.aiLogEntry ? [expNight.aiLogEntry, ...(v2NightState.actionHistory ?? [])] : v2NightState.actionHistory,
+            activeConditions: expNight.conditions,
+            modalQueue: nextModalQueueNight,
+            energyReserve: expNight.energyReserve,
+            isOverwhelmed: expNight.overwhelmed,
+            overwhelmedCyclesLeft: expNight.overwhelmedCyclesLeft,
+            carpeDiemCyclesLeft: nextCarpeDiem,
+            carpeDiemActiveCycle: nextCarpeDiemActiveCycle,
+            judgementCyclesLeft: nextJudgement,
+            judgementActiveCycle: nextJudgementActiveCycle,
+            isStudioCharrette: expNight.isStudioCharrette,
+            isStudioHangover: expNight.isStudioHangover,
+            isLeChatelierExtinguished: expNight.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
+            pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
+            pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
+            pendingEventId: rolledEvent ?? nextRun.pendingEventId,
+            pendingFloatingAlerts: [...(v2NightState.pendingFloatingAlerts ?? []), ...v2Alerts],
+            gameState: nextGameState,
+            activeStoryId: chapterStoryId,
+          }
+
           set({
-            currentRun: {
-              ...v2NightState,
-              aiDriftRisk: expNight.aiDriftRisk ?? nextRun.aiDriftRisk,
-              isAiCatastrophicCrash: expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash,
-              isSudokuDebugOpen: (expNight.isAiCatastrophicCrash ?? nextRun.isAiCatastrophicCrash) || (expNight.modalQueue?.includes('SUDOKU_DEBUG') ?? false),
-              actionHistory: expNight.aiLogEntry ? [expNight.aiLogEntry, ...(v2NightState.actionHistory ?? [])] : v2NightState.actionHistory,
-              activeConditions: expNight.conditions,
-              modalQueue: expNight.modalQueue,
-              energyReserve: expNight.energyReserve,
-              isOverwhelmed: expNight.overwhelmed,
-              overwhelmedCyclesLeft: expNight.overwhelmedCyclesLeft,
-              carpeDiemCyclesLeft: nextCarpeDiem,
-              carpeDiemActiveCycle: nextCarpeDiemActiveCycle,
-              judgementCyclesLeft: nextJudgement,
-              judgementActiveCycle: nextJudgementActiveCycle,
-              isStudioCharrette: expNight.isStudioCharrette,
-              isStudioHangover: expNight.isStudioHangover,
-              isLeChatelierExtinguished: expNight.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
-              pendingTaskArrival: arrivalTask ?? nextRun.pendingTaskArrival,
-              pendingEventId: rolledEvent ?? nextRun.pendingEventId,
-              gameState: nextGameState,
-              activeStoryId: chapterStoryId,
-            },
+            currentRun: (isGameOver || isClimax) ? finalNightCandidate : syncEndgameTrigger(finalNightCandidate),
           })
           if (isGameOver || isClimax) {
             get().resolveFinalRun()
@@ -623,14 +748,16 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const apathyStreak = run.stats.joy === 0 ? run.apathyStreak + 1 : 0
 
           const expTurn = expert.applyExpertPhaseAdvance(
-            run, targetPhase, updatedTasks, run.stats, run.modalQueue ?? [],
+            { ...run, stats: nextStatsFromOptFail }, targetPhase, updatedTasks, nextStatsFromOptFail, run.modalQueue ?? [],
             run.aiDriftRisk ?? 0, run.isAiCatastrophicCrash ?? false,
             run.criticalStacks ?? 0, run.isCodeBlue ?? false,
             run.rerollsLeft, run.devilStacks ?? 0
           )
           const currentTasks = expTurn.tasks
           const currentStats = expTurn.stats
-          const currentModalQueue = expTurn.modalQueue
+          const currentModalQueue = offeredOpt
+            ? [...expTurn.modalQueue.filter((m) => m !== 'OPTIONAL_TASK_ARRIVAL'), 'OPTIONAL_TASK_ARRIVAL' as const]
+            : expTurn.modalQueue
           const nextDriftRisk = expTurn.driftRisk
           const nextIsCrash = expTurn.isCrash
           const nextCriticalStacks = expTurn.criticalStacks
@@ -638,8 +765,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const nextRerolls = expTurn.rerolls
           const nextDevilStacks = expTurn.devilStacks
 
+          const mergedDayPins = Array.from(new Set([...(run.pinnedTaskIds ?? []), ...extraPinnedFromGuaranteed]))
           const { pinnedTaskIds: cleanedPins, selectedTaskId: cleanedSelected, aiSlotTaskId: cleanedAiSlot } = sanitizePinsAndSelected(
-            currentTasks, run.pinnedTaskIds, run.selectedTaskId, run.aiSlotTaskId, run.characterId
+            currentTasks, mergedDayPins, run.selectedTaskId, run.aiSlotTaskId, run.characterId
           )
 
           // Code Blue relapse (8 babak / 2 cycle tanpa Revival) triggers Burnout Ending (END_07)
@@ -690,7 +818,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           const finalDayRun = delayedDay.run
 
           set({
-            currentRun: {
+            currentRun: syncEndgameTrigger({
               ...finalDayRun,
               actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(finalDayRun.actionHistory ?? [])] : finalDayRun.actionHistory,
               modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
@@ -709,8 +837,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
               courtCards: expTurn.courtCards ?? run.courtCards,
               isLeChatelierExtinguished: expTurn.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
               isAiCalibratedPhase: false,
-              pendingTaskArrival: run.pendingTaskArrival, pendingEventId: rolledEvent ?? run.pendingEventId,
-            },
+              pendingTaskArrival: arrivalTask ?? run.pendingTaskArrival,
+              pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
+              pendingEventId: rolledEvent ?? run.pendingEventId,
+              pendingFloatingAlerts: [...(finalDayRun.pendingFloatingAlerts ?? []), ...v2Alerts],
+            }),
           })
         }
         get().drawPhaseHand()
@@ -877,10 +1008,35 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       startTutorialRun: () => set(startTutorialState(get())),
       finishTutorialRun: () => set(finishTutorialState(get())),
       quitTutorialRun: () => set(finishTutorialState(get())),
+
+      acceptOptionalTask: () => {
+        const run = get().currentRun
+        if (run) set({ currentRun: applyAcceptOptionalTask(run) })
+      },
+      rejectOptionalTask: () => {
+        const run = get().currentRun
+        if (run) set({ currentRun: applyRejectOptionalTask(run) })
+      },
+      resolveCompetitionContinue: (shouldContinue) => {
+        const run = get().currentRun
+        if (run) set({ currentRun: applyResolveCompetitionContinue(run, shouldContinue) })
+      },
+      finishSemesterEarly: () => {
+        const run = get().currentRun
+        if (!run) return
+        set({ currentRun: applyFinishSemesterEarly(run) })
+        get().resolveFinalRun()
+      },
+      enterClosingPhase: () => {
+        const run = get().currentRun
+        if (!run) return
+        set({ currentRun: applyEnterClosingPhase(run) })
+        get().drawPhaseHand()
+      },
     }),
     {
       name: 'jadwalin-run',
-      version: 4,
+      version: 5,
       migrate: (persistedState: unknown) => {
         const s = (persistedState as Partial<GameStoreState>) ?? {}
         let cur = s.currentRun ?? null
@@ -911,6 +1067,16 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             studyActionsToday: cur.studyActionsToday ?? 0,
             recentOfficeHoursCycle: cur.recentOfficeHoursCycle ?? null,
             activeTechniqueChoice: cur.activeTechniqueChoice ?? null,
+            activeMandatoryTasks: cur.activeMandatoryTasks ?? cur.activeTasks,
+            pendingMandatoryTasks: cur.pendingMandatoryTasks ?? [],
+            allMandatoryTasksCompleted: cur.allMandatoryTasksCompleted ?? false,
+            activeOptionalTasks: cur.activeOptionalTasks ?? [],
+            offeredOptionalDefinitionIds: cur.offeredOptionalDefinitionIds ?? [],
+            pendingOptionalTaskOffer: cur.pendingOptionalTaskOffer ?? null,
+            pendingCompetitionContinue: cur.pendingCompetitionContinue ?? null,
+            competitionIpkBonus: cur.competitionIpkBonus ?? 0,
+            endgamePhase: cur.endgamePhase ?? null,
+            pendingEndgameChoice: cur.pendingEndgameChoice ?? false,
           }
         }
         return {
@@ -922,12 +1088,26 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         }
       },
       onRehydrateStorage: () => (state) => {
-        if (state?.currentRun && state.currentRun.characterId !== 'CHR-09') {
+        if (state?.currentRun) {
           const cur = state.currentRun
-          if (new Set(cur.hand).size < cur.hand.length || new Set(cur.deck).size < cur.deck.length) {
-            const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
-            state.currentRun = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+          const sanitizedPins = sanitizePinsAndSelected(
+            cur.activeTasks,
+            cur.pinnedTaskIds ?? [],
+            cur.selectedTaskId,
+            cur.aiSlotTaskId,
+            cur.characterId
+          )
+          let updatedRun: ActiveRunState = {
+            ...cur,
+            pinnedTaskIds: sanitizedPins.pinnedTaskIds,
+            selectedTaskId: sanitizedPins.selectedTaskId,
+            aiSlotTaskId: sanitizedPins.aiSlotTaskId,
           }
+          if (cur.characterId !== 'CHR-09' && (new Set(cur.hand).size < cur.hand.length || new Set(cur.deck).size < cur.deck.length)) {
+            const sanitized = sanitizeDeckPiles(cur.deck, cur.hand, cur.drawPile, cur.discardPile, cur.exhaustPile, cur.characterId, false)
+            updatedRun = { ...updatedRun, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+          }
+          state.currentRun = updatedRun
         }
         if (state?.archive?.completedRuns?.length) {
           state.archive = { ...state.archive, completedRuns: pruneArchiveRuns(state.archive.completedRuns) }

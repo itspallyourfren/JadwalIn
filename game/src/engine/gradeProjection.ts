@@ -1,7 +1,7 @@
 // src/engine/gradeProjection.ts - Real-time Mid-Run Grade & GPA Projection
 import { GRADE_POINT_MAP } from '../data/constants';
 import type { CourseName, Grade, TaskRunState } from '../data/types';
-import { getProjectedGrade } from './grade';
+import { calcPassiveCourseGrade, getProjectedGrade } from './grade';
 
 export interface CourseGradeProjection {
   courseName: CourseName;
@@ -40,11 +40,9 @@ export const getPointsToNextGrade = (
   taskCount = 1,
   passiveTargetUnderstanding?: number
 ): { pointsNeeded: number; nextGrade: Grade } | null => {
+  // Matkul pasif tanpa kuliah & tanpa tugas tidak punya ambang pemahaman sendiri (nilainya mengikuti rata-rata matkul aktif)
   if (isPassive && taskCount === 0) {
-    // Matkul pasif tanpa tugas otomatis diproyeksikan A-
-    const diff = Math.max(0, 100 - understanding);
-    if (diff === 0) return null;
-    return { pointsNeeded: diff, nextGrade: 'A' };
+    return null;
   }
 
   const effectiveUnd =
@@ -70,50 +68,129 @@ export const getPointsToNextGrade = (
   return null;
 };
 
+export type MidRunCourseDescriptor = {
+  name: CourseName;
+  sks: number;
+  isPassive?: boolean;
+  taskCount?: number;
+  targetUnderstanding?: number;
+  finalCourseGrade?: Grade;
+};
+
 /**
- * Memproyeksikan rentang IPK berdasarkan kondisi pemahaman matkul saat ini.
- * Memperhitungkan sks tiap mata kuliah.
+ * Memproyeksikan nilai huruf seluruh mata kuliah (aktif terlebih dahulu, lalu pasif mengikuti rata-rata aktif).
  */
-export const getProjectedGpaRange = (
-  courses: { name: CourseName; sks: number; isPassive?: boolean; targetUnderstanding?: number }[],
+export const resolveMidRunCourseGrades = (
+  courses: MidRunCourseDescriptor[],
   courseUnderstanding: Record<CourseName, number>,
   tasks: TaskRunState[] = []
+): Record<CourseName, Grade> => {
+  const result: Record<CourseName, Grade> = {};
+  const activeGrades: Record<CourseName, Grade> = {};
+
+  for (const c of courses) {
+    const courseTasks = tasks.filter(
+      (t) => t.course === c.name && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
+    );
+    const tCount = c.taskCount ?? courseTasks.length;
+    const isPassiveEmpty = Boolean(c.isPassive && tCount === 0);
+    if (isPassiveEmpty) continue;
+
+    const und = courseUnderstanding[c.name] ?? 0;
+    const g =
+      c.finalCourseGrade ??
+      getProjectedGrade(und, Boolean(c.isPassive), Math.max(1, tCount), c.targetUnderstanding ?? courseTasks[0]?.targetUnderstanding);
+    result[c.name] = g;
+    activeGrades[c.name] = g;
+  }
+
+  for (const c of courses) {
+    const courseTasks = tasks.filter(
+      (t) => t.course === c.name && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
+    );
+    const tCount = c.taskCount ?? courseTasks.length;
+    if (!(c.isPassive && tCount === 0)) continue;
+
+    result[c.name] =
+      c.finalCourseGrade ??
+      (Object.keys(activeGrades).length > 0 ? calcPassiveCourseGrade(activeGrades) : 'E');
+  }
+
+  return result;
+};
+
+/**
+ * Memproyeksikan rentang IPK berdasarkan kondisi pemahaman matkul saat ini.
+ * Matkul pasif tanpa tugas mengikuti proyeksi rata-rata matkul aktif secara real-time.
+ */
+export const getProjectedGpaRange = (
+  courses: MidRunCourseDescriptor[],
+  courseUnderstanding: Record<CourseName, number>,
+  tasks: TaskRunState[] = [],
+  competitionIpkBonus: number = 0
 ): ProjectedGpaRange => {
   if (!courses || courses.length === 0) {
     return { minGpa: 0, projectedGpa: 0, maxGpa: 4.0 };
   }
+
+  const gradeByCourse = resolveMidRunCourseGrades(courses, courseUnderstanding, tasks);
 
   let totalSks = 0;
   let totalProjectedWeightedPts = 0;
   let totalMinWeightedPts = 0;
   let totalMaxWeightedPts = 0;
 
+  let activeWeightedPts = 0;
+  let activeMinWeightedPts = 0;
+  let activeMaxWeightedPts = 0;
+  let activeSks = 0;
+  const passiveCoursesList: { name: CourseName; sks: number }[] = [];
+
   for (const c of courses) {
     const sks = c.sks || 3;
     totalSks += sks;
-    const und = courseUnderstanding[c.name] ?? 0;
-    const courseTasks = tasks.filter((t) => t.course === c.name);
-    const projGrade = getProjectedGrade(
-      und,
-      c.isPassive,
-      courseTasks.length,
-      c.targetUnderstanding ?? courseTasks[0]?.targetUnderstanding
+    const courseTasks = tasks.filter(
+      (t) => t.course === c.name && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
     );
+    const tCount = c.taskCount ?? courseTasks.length;
+    if (c.isPassive && tCount === 0) {
+      passiveCoursesList.push({ name: c.name, sks });
+      continue;
+    }
 
+    const und = courseUnderstanding[c.name] ?? 0;
+    const projGrade = gradeByCourse[c.name] ?? 'E';
     const projectedPoint = GRADE_POINT_MAP[projGrade] ?? 0;
-    totalProjectedWeightedPts += projectedPoint * sks;
-
-    // Minimum & maximum variance range (+/- 1 sub-grade variance jika belum 120)
     const minPoint = Math.max(0, projectedPoint - (und >= 120 ? 0 : 0.35));
     const maxPoint = Math.min(4.0, projectedPoint + (und >= 120 ? 0 : 0.35));
 
+    totalProjectedWeightedPts += projectedPoint * sks;
     totalMinWeightedPts += minPoint * sks;
     totalMaxWeightedPts += maxPoint * sks;
+
+    activeWeightedPts += projectedPoint * sks;
+    activeMinWeightedPts += minPoint * sks;
+    activeMaxWeightedPts += maxPoint * sks;
+    activeSks += sks;
   }
 
-  const projectedGpa = totalSks > 0 ? Number((totalProjectedWeightedPts / totalSks).toFixed(2)) : 0;
-  const minGpa = totalSks > 0 ? Number((totalMinWeightedPts / totalSks).toFixed(2)) : 0;
-  const maxGpa = totalSks > 0 ? Number((totalMaxWeightedPts / totalSks).toFixed(2)) : 4.0;
+  for (const pc of passiveCoursesList) {
+    const passiveGrade = gradeByCourse[pc.name] ?? 'E';
+    const passivePoint = GRADE_POINT_MAP[passiveGrade] ?? 0;
+    const avgMin = activeSks > 0 ? activeMinWeightedPts / activeSks : passivePoint;
+    const avgMax = activeSks > 0 ? activeMaxWeightedPts / activeSks : passivePoint;
+    totalProjectedWeightedPts += passivePoint * pc.sks;
+    totalMinWeightedPts += avgMin * pc.sks;
+    totalMaxWeightedPts += avgMax * pc.sks;
+  }
+
+  const bonus = Math.max(0, competitionIpkBonus);
+  const projectedGpa =
+    totalSks > 0 ? Math.min(4.0, Number(((totalProjectedWeightedPts / totalSks) + bonus).toFixed(2))) : 0;
+  const minGpa =
+    totalSks > 0 ? Math.min(4.0, Number(((totalMinWeightedPts / totalSks) + bonus).toFixed(2))) : 0;
+  const maxGpa =
+    totalSks > 0 ? Math.min(4.0, Number(((totalMaxWeightedPts / totalSks) + bonus).toFixed(2))) : 4.0;
 
   return {
     minGpa: Math.min(minGpa, projectedGpa),

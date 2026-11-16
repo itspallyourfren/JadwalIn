@@ -5,6 +5,7 @@ import { Trash2, X, Clock, Sparkles, AlertTriangle, ArrowRight, RotateCcw, Lock 
 import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
+import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import teknikJson from '../data/teknik.json';
@@ -35,7 +36,7 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
   const deckCards = useMemo(() => {
     if (!currentRun?.deck) return [];
     return currentRun.deck
-      .map((id) => (teknikJson as TechniqueData[]).find((t) => t && t.id === id) ?? getFallacyCard(id))
+      .map((id) => (teknikJson as TechniqueData[]).find((t) => t && t.id === id) ?? getFallacyCard(id) ?? getClosingPhaseCard(id))
       .filter((c): c is TechniqueData => Boolean(c))
       .map((c) => localizeTechnique(c, locale));
   }, [currentRun?.deck, locale]);
@@ -119,6 +120,12 @@ export const DeckThinningModal: React.FC<DeckThinningModalProps> = ({ isOpen, on
         thinnedFallacyCount: nextThinnedCount,
         thinnedUniqueFallacies: nextThinnedUnique,
         decisionStartedAt: Date.now(),
+        pendingFloatingAlerts: [
+          ...(s.currentRun.pendingFloatingAlerts ?? []),
+          isFallacy
+            ? { text: `✨ Kesesatan Logika Dihapus: ${selectedCard?.name ?? cardId}`, type: 'gain' as const }
+            : { text: `🗑️ Rapikan Catatan: ${selectedCard?.name ?? cardId} Dibuang`, type: 'info' as const },
+        ],
       };
 
       const unlockedSet = new Set<AchievementId>(s.archive.unlockedAchievements ?? []);

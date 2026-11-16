@@ -37,9 +37,11 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   if (!isOpen || !task) return null;
 
   const locTask = localizeTask(task, locale);
-  const isReady = task.progress >= task.targetProgress;
-  const isClutchMode = !isReady && Boolean(currentRun && canClutchSubmitTask(currentRun, task));
-  const percent = isReady ? 100 : Math.min(99, Math.floor((task.progress / task.targetProgress) * 100));
+  const isProgReady = task.progress >= task.targetProgress;
+  const isUndReady = task.optionalCategory === 'Perlombaan' ? currentUnderstanding >= task.targetUnderstanding : true;
+  const isReady = isProgReady && isUndReady;
+  const isClutchMode = !isReady && !task.isOptionalTask && Boolean(currentRun && canClutchSubmitTask(currentRun, task));
+  const percent = isReady ? 100 : task.targetProgress > 0 ? Math.min(99, Math.floor((task.progress / task.targetProgress) * 100)) : 0;
 
   return (
     <AnimatePresence>

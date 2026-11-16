@@ -93,11 +93,13 @@ describe('Ending & Return to Main Menu Flow', () => {
     // Active courses with high lecture understanding + completed TA
     // Fotografi Komersial (passive): 1 completed task with targetUnderstanding 30, achieved 30 -> scaled to 100 (A/A-)
     // Sejarah Seni Rupa Modern (passive): QUEUED only (0 active tasks) -> interpolated from other courses
+    let hasFoto = false
     const customTasks = run.activeTasks.map((t) => {
       if (t.scale === 'Tugas Akhir') {
         return { ...t, course: 'Desain Identitas Visual', status: 'COMPLETED' as const, progress: 100, targetProgress: 100, targetUnderstanding: 100, submittedUnderstanding: 100 }
       }
       if (t.course === 'Fotografi Komersial') {
+        hasFoto = true
         return { ...t, status: 'COMPLETED' as const, progress: 50, targetProgress: 50, targetUnderstanding: 30, submittedUnderstanding: 30 }
       }
       if (t.course === 'Sejarah Seni Rupa Modern') {
@@ -105,6 +107,19 @@ describe('Ending & Return to Main Menu Flow', () => {
       }
       return { ...t, status: 'COMPLETED' as const, progress: t.targetProgress, submittedUnderstanding: 90 }
     })
+    if (!hasFoto) {
+      customTasks.push({
+        ...run.activeTasks[0],
+        id: 'TSK-0399',
+        course: 'Fotografi Komersial',
+        scale: 'Sedang',
+        status: 'COMPLETED',
+        progress: 50,
+        targetProgress: 50,
+        targetUnderstanding: 30,
+        submittedUnderstanding: 30,
+      })
+    }
 
     useGameStore.setState({
       currentRun: {

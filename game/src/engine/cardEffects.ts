@@ -11,6 +11,8 @@ import {
 } from '../data/constants'
 import { clampStat, clampCourseUnderstanding } from './formula'
 import { createRng } from './rng'
+import { getClosingPhaseCard } from '../data/closingPhaseCards'
+import { getFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
 
 const allTechniques = teknikJson as TechniqueData[]
@@ -19,7 +21,7 @@ const techniqueMap = new Map<TechniqueId, TechniqueData>(
 )
 
 export function getCardData(id: TechniqueId | string): TechniqueData | undefined {
-  return techniqueMap.get(id as TechniqueId)
+  return techniqueMap.get(id as TechniqueId) ?? getFallacyCard(id) ?? getClosingPhaseCard(id)
 }
 
 export interface CardEffectOutcome {
@@ -218,10 +220,13 @@ export function resolveCardEffects(
   let logMessage = `${card?.name ?? techniqueId} dieksekusi.`
   let secondaryTask: CardEffectOutcome['secondaryTaskProgress'] = undefined
   let isSuccess: boolean | undefined = undefined
+  const cardAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
 
   const targetTask = run.activeTasks.find((t) => t.id === targetTaskId)
   const courseName = targetTask?.course ?? (Object.keys(run.courseUnderstanding)[0] as CourseName)
-  const poolVal = courseName ? (run.courseUnderstanding[courseName] ?? 0) : 0
+  const poolVal = targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
+    ? (targetTask.optionalUnderstanding ?? 0)
+    : courseName ? (run.courseUnderstanding[courseName] ?? 0) : 0
   const poolPercent = Math.min(100, Math.round((poolVal / UNDERSTANDING_CAP) * 100))
 
   switch (techniqueId) {
@@ -275,6 +280,7 @@ export function resolveCardEffects(
         pendingEffects,
         sleepDebtNights: 0,
       }
+      cardAlerts.push({ text: '🌙 Konsolidasi Tidur Terjadwal', type: 'info' })
       logMessage = `Sleep Consolidation: Mengistirahatkan pikiran. Kartu disimpan di Memori Jangka Panjang hingga akhir Bab.`
       break
     }
@@ -293,6 +299,7 @@ export function resolveCardEffects(
           name: 'Pusing Tidur Siang (Progres ×0.7 aksi berikutnya)',
           durationTurns: 1,
         })
+        cardAlerts.push({ text: '😵 Pusing Tidur Siang (Progres ×0.7)', type: 'loss' })
         logMessage = `Power Nap: Bangun sedikit pusing (Sleep Inertia), energi pulih +${energyGain}.`
       } else {
         nextConditions.push({
@@ -300,6 +307,7 @@ export function resolveCardEffects(
           name: 'Kewaspadaan NSDR (Pemahaman ×1.2 aksi berikutnya)',
           durationTurns: 1,
         })
+        cardAlerts.push({ text: '⚡ Kewaspadaan NSDR (Pemahaman ×1.2)', type: 'gain' })
         logMessage = `Power Nap: Tidur siang 20 menit menyegarkan otak, energi pulih +${energyGain}.`
       }
 
@@ -335,6 +343,7 @@ export function resolveCardEffects(
       ]
 
       nextRun = { ...nextRun, activeConditions: nextConditions }
+      cardAlerts.push({ text: '🏃 Fokus Olahraga (+1 Kartu & +10% Progres)', type: 'gain' })
       logMessage = `Exercise Snack: Peregangan fisik menyegarkan tubuh. Babak berikutnya tanganmu +1 kartu!`
       break
     }
@@ -360,6 +369,7 @@ export function resolveCardEffects(
         freeRerolls: (currentMods.freeRerolls ?? 0) + 1,
         expiresInPhases: Math.max(currentMods.expiresInPhases, 2),
       }
+      cardAlerts.push({ text: '🌳 Udara Segar (+1 Cari Ide Lain)', type: 'gain' })
       logMessage = `Nature Break: Menikmati udara segar. Babak berikutnya kamu mendapat 1 Cari Ide Lain gratis!`
       break
     }
@@ -377,6 +387,7 @@ export function resolveCardEffects(
         deltaU = 18 // x1.5
         isSuccess = true
         nextRun.riskFailStreak = 0
+        cardAlerts.push({ text: '👥 Sinergi Peer Teaching (+18 Pemahaman)', type: 'gain' })
         logMessage = `Peer Teaching Berhasil: Karena baru mempelajari matkul ini, pemahaman melejit +18!`
       } else {
         deltaU = 6 // x0.5
@@ -394,6 +405,7 @@ export function resolveCardEffects(
           },
         ]
         nextRun.activeConditions = nextConditions
+        cardAlerts.push({ text: '💡 Tahu Celah (+25% Pemahaman Berikutnya)', type: 'gain' })
         logMessage = `Peer Teaching Tersendat: Belum matang mempelajari materi, tapi kamu Tahu Celah untuk belajar berikutnya.`
       }
       break
@@ -415,6 +427,7 @@ export function resolveCardEffects(
         deltaP = 0
         deltaU = 4
         deltaJ += extraJoy
+        cardAlerts.push({ text: '🗣️ Kebanyakan Ngobrol (Kurang Fokus)', type: 'info' })
         logMessage = `Study Group: Kebanyakan ngobrol! Tugas tidak bergerak, tapi suasana menyenangkan (+Joy).`
       } else {
         deltaP = progress
@@ -432,6 +445,7 @@ export function resolveCardEffects(
             understanding: 4,
           }
         }
+        cardAlerts.push({ text: '👥 Diskusi Kelompok Produktif!', type: 'gain' })
         logMessage = `Study Group Efektif: Berdiskusi lancar! Tugas utama dan tugas rekan kelompok ikut maju.`
       }
       break
@@ -447,6 +461,7 @@ export function resolveCardEffects(
       const isMeetingConflict = rng() < 0.15
       if (isMeetingConflict) {
         deltaE = -1
+        cardAlerts.push({ text: '⚠️ Rapat Mendadak Dosen (Konsultasi Singkat)', type: 'info' })
         logMessage = `Office Hours: Dosen sedang ada rapat mendadak. Konsultasi selesai lebih awal (Energi -1).`
       } else {
         deltaE = -3
@@ -460,6 +475,7 @@ export function resolveCardEffects(
           expiresInPhases: Math.max(currentMods.expiresInPhases, 2),
         }
         nextRun.recentOfficeHoursCycle = run.cycle
+        cardAlerts.push({ text: '🎓 Bimbingan Dosen: Jaminan Kartu Kognitif', type: 'gain' })
         logMessage = `Office Hours: Diskusi membuka wawasan! Babak berikutnya terjamin kartu Metode Belajar/Metakognisi.`
       }
       break
@@ -486,6 +502,7 @@ export function resolveCardEffects(
         reservedStudyCard: true,
         expiresInPhases: Math.max(currentMods.expiresInPhases, 2),
       }
+      cardAlerts.push({ text: '🔍 Error Log: Fokus 1 Kartu (Efek ×1.5)', type: 'gain' })
       logMessage = `Error Log: Menemukan celah kesalahan (+${deltaU} Pemahaman). Babak berikutnya fokus satu kartu dengan efek ×1.5!`
       break
     }
@@ -513,6 +530,12 @@ export function resolveCardEffects(
       deltaS += extraStress
       nextRun.riskFailStreak = failStreak
       isSuccess = success
+
+      if (success) {
+        cardAlerts.push({ text: '💯 Uji Mandiri Berhasil!', type: 'gain' })
+      } else {
+        cardAlerts.push({ text: '📝 Evaluasi Soal Keliru', type: 'info' })
+      }
 
       logMessage = success
         ? `Practice Test (${diff}): Uji mandiri tuntas! Memahami materi dengan solid (+${deltaU} Pemahaman).`
@@ -601,6 +624,7 @@ export function resolveCardEffects(
         },
       ]
       nextRun.activeConditions = nextConditions
+      cardAlerts.push({ text: '✨ Meja Bersih Bebas Distraksi', type: 'gain' })
       logMessage = `Environment Design: Meja belajar bersih & bebas distraksi selama 3 Babak ke depan.`
       break
     }
@@ -628,6 +652,7 @@ export function resolveCardEffects(
         reservedStudyCard: true,
         expiresInPhases: Math.max(currentMods.expiresInPhases, 2),
       }
+      cardAlerts.push({ text: '📑 Catatan Cornell: Jaminan Kartu Belajar', type: 'gain' })
       logMessage = `Cornell Notes: Format catatan terstruktur rapi (+${deltaU} Pemahaman). Menjamin kartu belajar ditarik berikutnya.`
       break
     }
@@ -642,9 +667,11 @@ export function resolveCardEffects(
       const isZeroProgress = targetTask ? targetTask.progress === 0 : false
       if (isZeroProgress) {
         deltaP = 21 // 14 * 1.5
+        cardAlerts.push({ text: '⚡ Atasi Kertas Kosong (+21 Progres)', type: 'gain' })
         logMessage = `Freewriting Sprint: Mengatasi kertas kosong! Progres melonjak 1.5x menjadi +21!`
       } else {
         deltaP = 14
+        cardAlerts.push({ text: '⚡ Menulis Cepat (+14 Progres)', type: 'gain' })
         logMessage = `Freewriting Sprint: Menulis tanpa jeda menghasilkan +14 Progres.`
       }
       break
@@ -670,6 +697,12 @@ export function resolveCardEffects(
       })
       nextRun.activeConditions = filteredConditions
 
+      if (removedName) {
+        cardAlerts.push({ text: `🕊️ Beban '${removedName}' Dihapus`, type: 'gain' })
+      } else {
+        cardAlerts.push({ text: '🕊️ Self-Compassion: Stres Mereda', type: 'gain' })
+      }
+
       logMessage = removedName
         ? `Self-Compassion Break: Memaafkan diri sendiri, menghapus beban '${removedName}'.`
         : `Self-Compassion Break: Menenangkan batin dan meredakan stres (-5 Stres).`
@@ -694,6 +727,7 @@ export function resolveCardEffects(
         nextRun.exhaustPile = currentExhaust.includes('TEK_54')
           ? currentExhaust
           : [...currentExhaust, 'TEK_54']
+        cardAlerts.push({ text: '👑 Spaced Echo Tuntas: +5 Penguasaan Materi', type: 'gain' })
         logMessage = `Spaced Echo: Pengulangan ke-3 selesai! Kartu hangus permanen dan memberikan +5 Penguasaan Materi.`
       } else {
         const nextStage = currentStage + 1
@@ -715,6 +749,7 @@ export function resolveCardEffects(
           reservedFromDiscard: 1,
           expiresInPhases: Math.max(currentMods.expiresInPhases, 2),
         }
+        cardAlerts.push({ text: `🔄 Spaced Echo (Tahap ${currentStage}): Kembali Besok`, type: 'info' })
         logMessage = `Spaced Echo (Tahap ${currentStage}): Menguatkan ingatan (+${deltaU} Pemahaman). Kartu akan kembali besok pagi lebih kuat!`
       }
       break
@@ -732,10 +767,12 @@ export function resolveCardEffects(
         deltaU = 18
         isSuccess = true
         nextRun.riskFailStreak = 0
+        cardAlerts.push({ text: '🎯 Zona Pas Belajar (+18 Pemahaman)', type: 'gain' })
         logMessage = `Desirable Difficulty: Berada di Zona Pas (20–70%)! Pemahaman melonjak +18 poin!`
       } else if (poolPercent > 70) {
         deltaU = 4
         isSuccess = true
+        cardAlerts.push({ text: '📖 Materi Terlalu Mudah', type: 'info' })
         logMessage = `Desirable Difficulty: Materi terlalu mudah (>70%). Pemahaman hanya bertambah +4 poin.`
       } else {
         // Too difficult (< 20%)
@@ -746,10 +783,12 @@ export function resolveCardEffects(
           isSuccess = false
           const currentFailStreak = run.riskFailStreak ?? 0
           nextRun.riskFailStreak = currentFailStreak + 1
+          cardAlerts.push({ text: '⚠️ Materi Terlalu Sulit (+2 Stres)', type: 'stress' })
           logMessage = `Desirable Difficulty: Materi terlalu sulit (<20%) dan kamu kewalahan (+2 Stres tambahan).`
         } else {
           deltaU = 10
           isSuccess = true
+          cardAlerts.push({ text: '💡 Konsep Sulit Ditembus (+10 Pemahaman)', type: 'gain' })
           logMessage = `Desirable Difficulty: Berhasil menembus konsep sulit (+10 Pemahaman)!`
         }
       }
@@ -772,6 +811,12 @@ export function resolveCardEffects(
       nextRun.riskFailStreak = failStreak
       isSuccess = success
 
+      if (success) {
+        cardAlerts.push({ text: '💡 Ide Cemerlang Muncul! (+25 Progres)', type: 'gain' })
+      } else {
+        cardAlerts.push({ text: '🚶 Jalan Sore Santai (+4 Progres)', type: 'gain' })
+      }
+
       logMessage = success
         ? `Incubation Walk: Ide cemerlang muncul saat jalan sore! Tugas melonjak +25 Progres!`
         : `Incubation Walk: Menikmati udara sore kampus (+4 Progres, stres reda).`
@@ -788,11 +833,13 @@ export function resolveCardEffects(
       const choice = optionChoiceId || 'why_true'
       if (choice === 'why_true') {
         deltaU = 10
+        cardAlerts.push({ text: '🧠 Menyelidiki Fakta (+10 Pemahaman)', type: 'gain' })
         logMessage = `Elaborative Interrogation: Menyelidiki fakta menghasilkan pemahaman stabil (+10).`
       } else if (choice === 'why_difference') {
         const studiedOtherCourse =
           run.lastStudiedCourse && courseName && run.lastStudiedCourse !== courseName
         deltaU = studiedOtherCourse ? 11 : 7
+        cardAlerts.push({ text: '🔄 Membedakan Konsep Antar-Matkul', type: 'gain' })
         logMessage = studiedOtherCourse
           ? `Elaborative Interrogation: Membedakan konsep antar-matkul memperkuat pemahaman (+11).`
           : `Elaborative Interrogation: Memetakan perbedaan materi (+7 Pemahaman).`
@@ -800,6 +847,7 @@ export function resolveCardEffects(
         // when_invalid
         deltaU = 14
         deltaS += 3
+        cardAlerts.push({ text: '⚠️ Menguji Batas Materi (+14 Pemahaman, +3 Stres)', type: 'gain' })
         logMessage = `Elaborative Interrogation: Menguji batas materi (+14 Pemahaman, Stres +3).`
       }
       break
@@ -828,10 +876,12 @@ export function resolveCardEffects(
           },
         ]
         nextRun.activeConditions = nextConditions
+        cardAlerts.push({ text: '🔥 Sinergi Konsultasi Dosen: Jam Terbang Aktif!', type: 'gain' })
         logMessage = `Deliberate Practice Sempurna! Sinergi Konsultasi Dosen melipatgandakan hasil (U +33, P +15) dan membuka Jam Terbang!`
       } else {
         deltaU = 22
         deltaP = 10
+        cardAlerts.push({ text: '💪 Latihan Terarah di Batas Kemampuan', type: 'gain' })
         logMessage = `Deliberate Practice: Latihan terarah di batas kemampuan memberikan +22 Pemahaman dan +10 Progres.`
       }
 
@@ -843,8 +893,85 @@ export function resolveCardEffects(
       break
     }
 
+    // 🏡 TEK_59 Homecoming Break (Pulang Kampung - Fase Penutup)
+    case 'TEK_59': {
+      deltaE = 8
+      deltaJ = 5
+      deltaS = -6
+      deltaU = 0
+      deltaP = 0
+      const removable = new Set([
+        'taskFreeze',
+        'highStress',
+        'sleepDebt',
+        'debuff_doomscrolling',
+        'debuff_late_hangout',
+        'debuff_binge_watch',
+        'debuff_food_coma',
+        'competition_fail_stress',
+      ])
+      nextRun.activeConditions = (nextRun.activeConditions || []).filter(
+        (c) => !removable.has(c.key)
+      )
+      const currentExhaust = nextRun.exhaustPile || []
+      nextRun.exhaustPile = currentExhaust.includes('TEK_59')
+        ? currentExhaust
+        : [...currentExhaust, 'TEK_59']
+      cardAlerts.push({
+        text: '🏡 Pulang Kampung! Melewati 2 Siklus (Bebas Bolos)',
+        type: 'gain',
+      })
+      logMessage =
+        'Homecoming Break: Pulang kampung meredakan beban pikiran (+8 Energi, +5 Joy, -6 Stres) & melompati 2 Siklus penuh!'
+      break
+    }
+
+    // 🎧 TEK_60 Me Time (Fase Penutup)
+    case 'TEK_60': {
+      deltaE = 4
+      deltaJ = 4
+      deltaS = -4
+      deltaU = 0
+      deltaP = 0
+      const removable = [
+        'taskFreeze',
+        'highStress',
+        'sleepDebt',
+        'debuff_doomscrolling',
+        'debuff_late_hangout',
+        'debuff_binge_watch',
+        'debuff_food_coma',
+        'competition_fail_stress',
+      ]
+      const currentConds = nextRun.activeConditions || []
+      const targetCond = currentConds.find((c) => removable.includes(c.key))
+      if (targetCond) {
+        nextRun.activeConditions = currentConds.filter((c) => c.key !== targetCond.key)
+      }
+      nextRun.rerollsLeft = (nextRun.rerollsLeft ?? 0) + 1
+      const currentExhaust = nextRun.exhaustPile || []
+      nextRun.exhaustPile = currentExhaust.includes('TEK_60')
+        ? currentExhaust
+        : [...currentExhaust, 'TEK_60']
+      cardAlerts.push({
+        text: '☕ Me Time: Relaksasi & +1 Cari Ide Lain',
+        type: 'gain',
+      })
+      logMessage = targetCond
+        ? `Me Time: Menghapus kondisi ${targetCond.name}, +4 Energi, +4 Joy, -4 Stres, dan +1 Cari Ide Lain!`
+        : 'Me Time: Waktu santai pribadi memulihkan +4 Energi, +4 Joy, -4 Stres, dan +1 Cari Ide Lain!'
+      break
+    }
+
     default:
       break
+  }
+
+  if (cardAlerts.length > 0) {
+    nextRun.pendingFloatingAlerts = [
+      ...(nextRun.pendingFloatingAlerts ?? []),
+      ...cardAlerts,
+    ]
   }
 
   // Update tracking stats on run

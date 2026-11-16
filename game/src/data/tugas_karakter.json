@@ -13,7 +13,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Komunikasi Massa",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -29,7 +36,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Komunikasi Massa",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -45,7 +59,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Komunikasi Massa",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
@@ -61,7 +82,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Manajemen PR & Krisis",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -77,7 +105,14 @@
       "minCycle": 5,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Manajemen PR & Krisis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -93,7 +128,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Manajemen PR & Krisis",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
@@ -109,7 +151,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
@@ -125,11 +174,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Teknik Presentasi & Negosiasi",
+    "course": "Etika & Hukum Pers",
     "sks": 3,
     "id": "TSK-0109",
     "name": "Pitching Deck Produk Mahasiswa",
@@ -141,11 +197,18 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Etika & Hukum Pers",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Teknik Presentasi & Negosiasi",
+    "course": "Komunikasi Massa",
     "sks": 3,
     "id": "TSK-0110",
     "name": "Roleplay Negosiasi B2B Sponsorship",
@@ -157,11 +220,18 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Komunikasi Massa",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Teknik Presentasi & Negosiasi",
+    "course": "Etika & Hukum Pers",
     "sks": 3,
     "id": "TSK-0111",
     "name": "Simulasi Mediasi Sengketa Stakeholder",
@@ -173,7 +243,14 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Etika & Hukum Pers",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
@@ -189,7 +266,14 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Etika & Hukum Pers",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-01",
@@ -205,11 +289,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Etika & Hukum Pers",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Komunikasi Antarbudaya",
+    "course": "Komunikasi Massa",
     "sks": 4,
     "id": "TSK-0114",
     "name": "Observasi Etnografi Komunitas",
@@ -221,11 +312,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Komunikasi Massa",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Komunikasi Antarbudaya",
+    "course": "Manajemen PR & Krisis",
     "sks": 4,
     "id": "TSK-0115",
     "name": "Mini Dokumenter Sosio-Budaya",
@@ -237,11 +335,18 @@
       "minCycle": 7,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Manajemen PR & Krisis",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
-    "course": "Komunikasi Antarbudaya",
+    "course": "Etika & Hukum Pers",
     "sks": 4,
     "id": "TSK-0116",
     "name": "Studi Diplomasi Budaya Komparatif",
@@ -253,7 +358,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Etika & Hukum Pers",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-01",
@@ -269,7 +381,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-01",
@@ -285,7 +404,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Manajemen PR & Krisis",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-01",
@@ -301,7 +427,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -317,7 +450,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-01",
@@ -333,7 +473,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Riset Komunikasi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -349,7 +496,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -365,7 +519,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -381,7 +542,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Filologi Nusantara",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -397,7 +565,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Filologi Nusantara",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -413,7 +588,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Filologi Nusantara",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -429,7 +611,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sosiolinguistik",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -445,7 +634,14 @@
       "minCycle": 5,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sosiolinguistik",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -461,7 +657,14 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sosiolinguistik",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -477,7 +680,14 @@
       "minCycle": 1,
       "maxCycle": 5
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Penulisan Prosa Kreatif",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-02",
@@ -493,7 +703,14 @@
       "minCycle": 7,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Penulisan Prosa Kreatif",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -509,11 +726,18 @@
       "minCycle": 4,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Penulisan Prosa Kreatif",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
-    "course": "Sejarah Kebudayaan Indonesia",
+    "course": "Filologi Nusantara",
     "sks": 3,
     "id": "TSK-0212",
     "name": "Esai Refleksi Peninggalan Arkeologis",
@@ -525,11 +749,18 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Filologi Nusantara",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-02",
-    "course": "Sejarah Kebudayaan Indonesia",
+    "course": "Sosiolinguistik",
     "sks": 3,
     "id": "TSK-0213",
     "name": "Historiografi Sastra Pujangga Baru",
@@ -541,11 +772,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sosiolinguistik",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
-    "course": "Semantik & Pragmatik",
+    "course": "Filologi Nusantara",
     "sks": 4,
     "id": "TSK-0214",
     "name": "Analisis Implikatur Tuturan Politisi",
@@ -557,11 +795,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Filologi Nusantara",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-02",
-    "course": "Semantik & Pragmatik",
+    "course": "Sosiolinguistik",
     "sks": 4,
     "id": "TSK-0215",
     "name": "Laporan Dekonstruksi Wacana",
@@ -573,11 +818,18 @@
       "minCycle": 8,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Sosiolinguistik",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-02",
-    "course": "Semantik & Pragmatik",
+    "course": "Penulisan Prosa Kreatif",
     "sks": 4,
     "id": "TSK-0216",
     "name": "Analisis Kohesi & Koherensi Kolom Opini",
@@ -589,7 +841,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Penulisan Prosa Kreatif",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -605,7 +864,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-02",
@@ -621,7 +887,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Penulisan Prosa Kreatif",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-02",
@@ -637,7 +910,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -653,7 +933,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-02",
@@ -669,7 +956,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Teori Kritik Sastra",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -685,7 +979,14 @@
       "minCycle": 1,
       "maxCycle": 3
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 3,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -701,7 +1002,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -717,7 +1025,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -733,7 +1048,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Tipografi Aplikatif",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -749,7 +1071,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Tipografi Aplikatif",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -765,7 +1094,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Tipografi Aplikatif",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -781,7 +1117,14 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Ilustrasi Digital",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -797,7 +1140,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Ilustrasi Digital",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -813,11 +1163,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Ilustrasi Digital",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
-    "course": "Fotografi Komersial",
+    "course": "Tipografi Aplikatif",
     "sks": 3,
     "id": "TSK-0310",
     "name": "Teknik Lighting Produk Studio",
@@ -829,11 +1186,18 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Tipografi Aplikatif",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
-    "course": "Fotografi Komersial",
+    "course": "Ilustrasi Digital",
     "sks": 3,
     "id": "TSK-0311",
     "name": "Lookbook Katalog Fesyen",
@@ -845,11 +1209,18 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Ilustrasi Digital",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
-    "course": "Fotografi Komersial",
+    "course": "UI/UX Dasar",
     "sks": 3,
     "id": "TSK-0312",
     "name": "Seri Foto Editorial Cerita Konseptual",
@@ -861,7 +1232,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "UI/UX Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
@@ -877,7 +1255,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "UI/UX Dasar",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
@@ -893,7 +1278,14 @@
       "minCycle": 8,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "UI/UX Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -909,11 +1301,18 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "UI/UX Dasar",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
-    "course": "Sejarah Seni Rupa Modern",
+    "course": "Tipografi Aplikatif",
     "sks": 4,
     "id": "TSK-0316",
     "name": "Esai Komparasi Surealisme & Pop Art",
@@ -925,11 +1324,18 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Tipografi Aplikatif",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
-    "course": "Sejarah Seni Rupa Modern",
+    "course": "Ilustrasi Digital",
     "sks": 4,
     "id": "TSK-0317",
     "name": "Kurasi Mini Pameran Virtual Seni Rupa",
@@ -941,7 +1347,14 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Ilustrasi Digital",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-03",
@@ -957,7 +1370,14 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-03",
@@ -973,7 +1393,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -989,7 +1416,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-03",
@@ -1005,7 +1439,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Desain Identitas Visual",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1021,7 +1462,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Analisis Laporan Keuangan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1037,7 +1485,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Analisis Laporan Keuangan",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1053,7 +1508,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Analisis Laporan Keuangan",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1069,7 +1531,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Manajemen Pemasaran Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1085,7 +1554,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Manajemen Pemasaran Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1101,7 +1577,14 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Manajemen Pemasaran Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1117,7 +1600,14 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1133,7 +1623,14 @@
       "minCycle": 4,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1149,7 +1646,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Pasar Modal & Investasi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1165,7 +1669,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pasar Modal & Investasi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1181,11 +1692,18 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Pasar Modal & Investasi",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-04",
-    "course": "Perpajakan Perusahaan",
+    "course": "Kepemimpinan & Negosiasi Bisnis",
     "sks": 3,
     "id": "TSK-0412",
     "name": "Rekonsiliasi Fiskal & SPT Badan",
@@ -1197,11 +1715,18 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Kepemimpinan & Negosiasi Bisnis",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-04",
-    "course": "Perpajakan Perusahaan",
+    "course": "Analisis Laporan Keuangan",
     "sks": 3,
     "id": "TSK-0413",
     "name": "Perhitungan PPh 21/23 & Tax Planning",
@@ -1213,11 +1738,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Analisis Laporan Keuangan",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
-    "course": "Ekonomi Manajerial",
+    "course": "Manajemen Pemasaran Lanjutan",
     "sks": 3,
     "id": "TSK-0414",
     "name": "Studi Elastisitas Permintaan",
@@ -1229,11 +1761,18 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Manajemen Pemasaran Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-04",
-    "course": "Ekonomi Manajerial",
+    "course": "Pasar Modal & Investasi",
     "sks": 3,
     "id": "TSK-0415",
     "name": "Model Penetapan Harga Oligopoli Pasar",
@@ -1245,7 +1784,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pasar Modal & Investasi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1261,7 +1807,14 @@
       "minCycle": 8,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kepemimpinan & Negosiasi Bisnis",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1277,7 +1830,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Kepemimpinan & Negosiasi Bisnis",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1293,7 +1853,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1309,7 +1876,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1325,7 +1899,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-04",
@@ -1341,7 +1922,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Studi Kelayakan Bisnis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1357,7 +1945,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Perencanaan Pembelajaran (RPP)",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1373,7 +1968,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Perencanaan Pembelajaran (RPP)",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1389,7 +1991,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Perencanaan Pembelajaran (RPP)",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1405,7 +2014,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Pengajaran Mikro (Microteaching)",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1421,7 +2037,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Pengajaran Mikro (Microteaching)",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1437,7 +2060,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pengajaran Mikro (Microteaching)",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1453,7 +2083,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Evaluasi Pembelajaran Bahasa",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1469,7 +2106,14 @@
       "minCycle": 5,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Evaluasi Pembelajaran Bahasa",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1485,11 +2129,18 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Evaluasi Pembelajaran Bahasa",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
-    "course": "Psikologi Perkembangan Peserta Didik",
+    "course": "Pengajaran Mikro (Microteaching)",
     "sks": 3,
     "id": "TSK-0510",
     "name": "Studi Kasus Kesulitan Belajar Anak",
@@ -1501,11 +2152,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Pengajaran Mikro (Microteaching)",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-05",
-    "course": "Psikologi Perkembangan Peserta Didik",
+    "course": "Evaluasi Pembelajaran Bahasa",
     "sks": 3,
     "id": "TSK-0511",
     "name": "Program Intervensi Bimbingan Inklusif",
@@ -1517,7 +2175,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Evaluasi Pembelajaran Bahasa",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1533,7 +2198,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1549,7 +2221,14 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1565,11 +2244,18 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
-    "course": "Sosiologi Pendidikan",
+    "course": "Perencanaan Pembelajaran (RPP)",
     "sks": 3,
     "id": "TSK-0515",
     "name": "Analisis Ketimpangan Akses Belajar 3T",
@@ -1581,11 +2267,18 @@
       "minCycle": 7,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Perencanaan Pembelajaran (RPP)",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-05",
-    "course": "Sosiologi Pendidikan",
+    "course": "Pengajaran Mikro (Microteaching)",
     "sks": 3,
     "id": "TSK-0516",
     "name": "Esai Kebijakan Zonasi & Pemerataan Sekolah",
@@ -1597,11 +2290,18 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Pengajaran Mikro (Microteaching)",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-05",
-    "course": "Sosiologi Pendidikan",
+    "course": "Evaluasi Pembelajaran Bahasa",
     "sks": 3,
     "id": "TSK-0517",
     "name": "Survei Partisipasi Orang Tua Komunitas Marjinal",
@@ -1613,7 +2313,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Evaluasi Pembelajaran Bahasa",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1629,7 +2336,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Perencanaan Pembelajaran (RPP)",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1645,7 +2359,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1661,7 +2382,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-05",
@@ -1677,7 +2405,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Pengembangan Bahan Ajar Digital",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1693,7 +2428,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Algoritma & Struktur Data Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1709,7 +2451,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Algoritma & Struktur Data Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1725,7 +2474,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Algoritma & Struktur Data Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1741,7 +2497,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Pemrograman Berorientasi Objek",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1757,7 +2520,14 @@
       "minCycle": 5,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Pemrograman Berorientasi Objek",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1773,11 +2543,18 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pemrograman Berorientasi Objek",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Metode Numerik & Optimasi",
+    "course": "Algoritma & Struktur Data Lanjutan",
     "sks": 3,
     "id": "TSK-0607",
     "name": "Aproksimasi Akar Persamaan Non-Linier",
@@ -1789,11 +2566,18 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Algoritma & Struktur Data Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Metode Numerik & Optimasi",
+    "course": "Pemrograman Berorientasi Objek",
     "sks": 3,
     "id": "TSK-0608",
     "name": "Solusi Komputasi Matriks Multivariat",
@@ -1805,11 +2589,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Pemrograman Berorientasi Objek",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Metode Numerik & Optimasi",
+    "course": "Kecerdasan Komputasional Dasar",
     "sks": 3,
     "id": "TSK-0609",
     "name": "Simulasi Persamaan Diferensial Runge-Kutta",
@@ -1821,7 +2612,14 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kecerdasan Komputasional Dasar",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1837,7 +2635,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1853,7 +2658,14 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1869,7 +2681,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1885,7 +2704,14 @@
       "minCycle": 6,
       "maxCycle": 11
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Kecerdasan Komputasional Dasar",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1901,7 +2727,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kecerdasan Komputasional Dasar",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1917,11 +2750,18 @@
       "minCycle": 7,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kecerdasan Komputasional Dasar",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Statistika Probabilitas Lanjut",
+    "course": "Algoritma & Struktur Data Lanjutan",
     "sks": 4,
     "id": "TSK-0616",
     "name": "Pemodelan Markov Chain & Regresi Monte Carlo",
@@ -1933,11 +2773,18 @@
       "minCycle": 8,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Algoritma & Struktur Data Lanjutan",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Statistika Probabilitas Lanjut",
+    "course": "Pemrograman Berorientasi Objek",
     "sks": 4,
     "id": "TSK-0617",
     "name": "Uji Hipotesis Multivariat ANOVA & Chi-Square",
@@ -1949,11 +2796,18 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Pemrograman Berorientasi Objek",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
-    "course": "Statistika Probabilitas Lanjut",
+    "course": "Kecerdasan Komputasional Dasar",
     "sks": 4,
     "id": "TSK-0618",
     "name": "Estimasi Parameter Bayesian Inference",
@@ -1965,7 +2819,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Kecerdasan Komputasional Dasar",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1981,7 +2842,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -1997,7 +2865,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-06",
@@ -2013,7 +2888,14 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Sistem Basis Data Terdistribusi",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2029,7 +2911,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2045,7 +2934,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2061,7 +2957,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2077,7 +2980,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2093,7 +3003,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2109,7 +3026,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2125,7 +3049,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2141,7 +3072,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2157,7 +3095,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2173,7 +3118,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Modifikasi Perilaku & CBT",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2189,7 +3141,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Modifikasi Perilaku & CBT",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2205,11 +3164,18 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Modifikasi Perilaku & CBT",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
-    "course": "Psikologi Sosial Eksperimen",
+    "course": "Psikologi Kognitif & Neurosains",
     "sks": 4,
     "id": "TSK-0713",
     "name": "Eksperimen Lapangan Konformitas",
@@ -2221,11 +3187,18 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
-    "course": "Psikologi Sosial Eksperimen",
+    "course": "Modifikasi Perilaku & CBT",
     "sks": 4,
     "id": "TSK-0714",
     "name": "Laporan Bystander Effect di Kampus",
@@ -2237,11 +3210,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Modifikasi Perilaku & CBT",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
-    "course": "Kode Etik Psikologi",
+    "course": "Psikologi Kognitif & Neurosains",
     "sks": 3,
     "id": "TSK-0715",
     "name": "Dilema Etika Kerahasiaan Klien",
@@ -2253,11 +3233,18 @@
       "minCycle": 1,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Psikologi Kognitif & Neurosains",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
-    "course": "Kode Etik Psikologi",
+    "course": "Modifikasi Perilaku & CBT",
     "sks": 3,
     "id": "TSK-0716",
     "name": "Komparasi Informed Consent Riset Digital",
@@ -2269,7 +3256,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Modifikasi Perilaku & CBT",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2285,7 +3279,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2301,7 +3302,14 @@
       "minCycle": 9,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2317,7 +3325,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2333,7 +3348,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Psikometri & Alat Ukur",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-07",
@@ -2349,7 +3371,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Psikologi Klinis & Konseling Dasar",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2365,7 +3394,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2381,7 +3417,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2397,7 +3440,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2413,7 +3463,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2429,7 +3486,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2445,7 +3509,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2461,7 +3532,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2477,7 +3555,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2493,11 +3578,18 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Anatomi & Fisiologi Lanjut",
     "sks": 4,
     "id": "TSK-0810",
     "name": "Pemasangan Kateter & Jalur Infus",
@@ -2509,11 +3601,18 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Patologi Klinik & Parasitologi",
     "sks": 4,
     "id": "TSK-0811",
     "name": "Jahit Luka Interrupted Suture",
@@ -2525,11 +3624,18 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Farmakologi Medis & Terapi Obat",
     "sks": 4,
     "id": "TSK-0812",
     "name": "Portofolio Resusitasi Jantung Paru",
@@ -2541,11 +3647,18 @@
       "minCycle": 6,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Bioetika Humaniora Kedokteran",
+    "course": "Anatomi & Fisiologi Lanjut",
     "sks": 4,
     "id": "TSK-0813",
     "name": "Dilema Etik Do Not Resuscitate",
@@ -2557,11 +3670,18 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Bioetika Humaniora Kedokteran",
+    "course": "Patologi Klinik & Parasitologi",
     "sks": 4,
     "id": "TSK-0814",
     "name": "Empati Dokter-Pasien di Ruang Darurat",
@@ -2573,11 +3693,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "course": "Farmakologi Medis & Terapi Obat",
     "sks": 4,
     "id": "TSK-0815",
     "name": "Penyelidikan KLB Demam Berdarah",
@@ -2589,11 +3716,18 @@
       "minCycle": 1,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "course": "Anatomi & Fisiologi Lanjut",
     "sks": 4,
     "id": "TSK-0816",
     "name": "Skrining Sindrom Metabolik Puskesmas",
@@ -2605,7 +3739,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2621,7 +3762,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2637,11 +3785,18 @@
       "minCycle": 9,
       "maxCycle": 13
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Kesehatan Masyarakat & Epidemiologi",
+    "course": "Patologi Klinik & Parasitologi",
     "sks": 4,
     "id": "TSK-0819",
     "name": "Audit Rekam Medis Infeksi Nosokomial ICU",
@@ -2653,11 +3808,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Farmakologi Medis & Terapi Obat",
     "sks": 4,
     "id": "TSK-0820",
     "name": "Protokol Penanganan Syok Anafilaksis",
@@ -2669,11 +3831,18 @@
       "minCycle": 6,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Anatomi & Fisiologi Lanjut",
     "sks": 4,
     "id": "TSK-0821",
     "name": "Manajemen Trauma Tumpul Abdomen",
@@ -2685,11 +3854,18 @@
       "minCycle": 7,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Anatomi & Fisiologi Lanjut",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Patologi Klinik & Parasitologi",
     "sks": 4,
     "id": "TSK-0822",
     "name": "Portofolio Stase Bedah & Rawat Inap",
@@ -2701,7 +3877,14 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-08",
@@ -2721,11 +3904,18 @@
     "prerequisiteTaskIds": [
       "TSK-0806",
       "TSK-0808"
-    ]
+    ],
+    "courseId": "Patologi Klinik & Parasitologi",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-08",
-    "course": "Keterampilan Klinis & Bedah Minor",
+    "course": "Farmakologi Medis & Terapi Obat",
     "sks": 4,
     "id": "TSK-0824",
     "name": "Ujian Keterampilan Klinis (OSCE Nasional)",
@@ -2742,7 +3932,14 @@
       "TSK-0812",
       "TSK-0820",
       "TSK-0822"
-    ]
+    ],
+    "courseId": "Farmakologi Medis & Terapi Obat",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2758,7 +3955,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2774,7 +3978,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2790,7 +4001,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2806,7 +4024,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Perikatan & Kontrak Bisnis",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2822,7 +4047,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Perikatan & Kontrak Bisnis",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2838,7 +4070,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Hukum Perikatan & Kontrak Bisnis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2854,7 +4093,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Tata Negara & Konstitusi",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2870,7 +4116,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Tata Negara & Konstitusi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2886,7 +4139,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Hukum Tata Negara & Konstitusi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2902,7 +4162,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Praktik Peradilan Semu (Moot Court)",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2918,7 +4185,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Praktik Peradilan Semu (Moot Court)",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -2934,11 +4208,18 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Praktik Peradilan Semu (Moot Court)",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
-    "course": "Filsafat Hukum & Logika Yuridis",
+    "course": "Hukum Tata Negara & Konstitusi",
     "sks": 3,
     "id": "TSK-0913",
     "name": "Keadilan Distributif John Rawls",
@@ -2950,11 +4231,18 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Tata Negara & Konstitusi",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
-    "course": "Filsafat Hukum & Logika Yuridis",
+    "course": "Praktik Peradilan Semu (Moot Court)",
     "sks": 3,
     "id": "TSK-0914",
     "name": "Kritik Positivisme Hans Kelsen",
@@ -2966,11 +4254,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Praktik Peradilan Semu (Moot Court)",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
-    "course": "Hukum Kekayaan Intelektual",
+    "course": "Hukum Tata Negara & Konstitusi",
     "sks": 3,
     "id": "TSK-0915",
     "name": "Pendaftaran Merek Dagang UKM",
@@ -2982,11 +4277,18 @@
       "minCycle": 1,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Hukum Tata Negara & Konstitusi",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
-    "course": "Hukum Kekayaan Intelektual",
+    "course": "Praktik Peradilan Semu (Moot Court)",
     "sks": 3,
     "id": "TSK-0916",
     "name": "Hak Cipta Karya Seni Berbasis AI",
@@ -2998,7 +4300,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Praktik Peradilan Semu (Moot Court)",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
@@ -3014,7 +4323,14 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-09",
@@ -3030,7 +4346,14 @@
       "minCycle": 9,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Hukum Perikatan & Kontrak Bisnis",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-09",
@@ -3046,7 +4369,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -3062,7 +4392,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Hukum Perikatan & Kontrak Bisnis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-09",
@@ -3078,7 +4415,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Hukum Acara Pidana & Perdata",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3095,7 +4439,14 @@
       "maxCycle": 4
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3115,7 +4466,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1001"
-    ]
+    ],
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3135,7 +4493,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1002"
-    ]
+    ],
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3152,7 +4517,14 @@
       "maxCycle": 4
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3172,7 +4544,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1004"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3192,7 +4571,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1005"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3209,7 +4595,14 @@
       "maxCycle": 6
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3229,7 +4622,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1007"
-    ]
+    ],
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3249,7 +4649,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1008"
-    ]
+    ],
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3266,7 +4673,14 @@
       "maxCycle": 5
     },
     "probability": "Pasti",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3286,7 +4700,14 @@
     "isAiCompatible": false,
     "prerequisiteTaskIds": [
       "TSK-1010"
-    ]
+    ],
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3307,7 +4728,14 @@
     "prerequisiteTaskIds": [
       "TSK-1011",
       "TSK-1013"
-    ]
+    ],
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3324,11 +4752,18 @@
       "maxCycle": 6
     },
     "probability": "Pasti",
-    "isAiCompatible": false
+    "isAiCompatible": false,
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
-    "course": "Pemrosesan Bahasa Alami (NLP) Lanjut",
+    "course": "Computer Vision & Sensor Fusion",
     "sks": 4,
     "id": "TSK-1014",
     "name": "Tokenisasi & Embedding Transformer Model [AI]",
@@ -3341,11 +4776,18 @@
       "maxCycle": 9
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
-    "course": "Etika Komputasi & Keamanan AI",
+    "course": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
     "sks": 4,
     "id": "TSK-1015",
     "name": "Audit Bias Algoritmik Model AI [AI]",
@@ -3358,11 +4800,18 @@
       "maxCycle": 5
     },
     "probability": "Pasti",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
-    "course": "Etika Komputasi & Keamanan AI",
+    "course": "Computer Vision & Sensor Fusion",
     "sks": 4,
     "id": "TSK-1016",
     "name": "Sidang Pleno Etika AI & Hak Cipta [No-AI]",
@@ -3378,7 +4827,14 @@
     "isAiCompatible": false,
     "prerequisiteTaskIds": [
       "TSK-1015"
-    ]
+    ],
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3398,7 +4854,14 @@
     "isAiCompatible": false,
     "prerequisiteTaskIds": [
       "TSK-1011"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3418,7 +4881,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1006"
-    ]
+    ],
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3435,7 +4905,14 @@
       "maxCycle": 7
     },
     "probability": "Sedang",
-    "isAiCompatible": true
+    "isAiCompatible": true,
+    "courseId": "Kecerdasan Buatan & Jaringan Saraf Tiruan",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3455,7 +4932,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1014"
-    ]
+    ],
+    "courseId": "Computer Vision & Sensor Fusion",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3475,7 +4959,14 @@
     "isAiCompatible": false,
     "prerequisiteTaskIds": [
       "TSK-1010"
-    ]
+    ],
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3495,11 +4986,18 @@
     "isAiCompatible": false,
     "prerequisiteTaskIds": [
       "TSK-1012"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-10",
-    "course": "Pemrosesan Bahasa Alami (NLP) Lanjut",
+    "course": "Sistem Tertanam & IoT Cerdas",
     "sks": 4,
     "id": "TSK-1023",
     "name": "Arsitektur Agen Multi-Modal LLM Robotik [AI]",
@@ -3515,7 +5013,14 @@
     "isAiCompatible": true,
     "prerequisiteTaskIds": [
       "TSK-1014"
-    ]
+    ],
+    "courseId": "Sistem Tertanam & IoT Cerdas",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3536,7 +5041,14 @@
     "prerequisiteTaskIds": [
       "TSK-1004",
       "TSK-1011"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3557,7 +5069,14 @@
     "prerequisiteTaskIds": [
       "TSK-1005",
       "TSK-1013"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-10",
@@ -3578,7 +5097,14 @@
     "prerequisiteTaskIds": [
       "TSK-1002",
       "TSK-1019"
-    ]
+    ],
+    "courseId": "Kinematika & Dinamika Robot Otonom",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3594,7 +5120,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3610,7 +5143,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3626,11 +5166,18 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
-    "course": "Teknologi Bahan & Detail Arsitektur",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
     "sks": 4,
     "id": "TSK-1104",
     "name": "Kajian Pencahayaan Alami & Shading Fasad",
@@ -3642,7 +5189,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3658,7 +5212,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3674,7 +5235,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3690,7 +5258,14 @@
       "minCycle": 5,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3706,11 +5281,18 @@
       "minCycle": 6,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
-    "course": "Teknologi Bahan & Detail Arsitektur",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
     "sks": 4,
     "id": "TSK-1109",
     "name": "Detail Engineering Design (DED) Gedung 5 Lantai",
@@ -3722,7 +5304,14 @@
       "minCycle": 7,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3738,7 +5327,14 @@
       "minCycle": 8,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3754,11 +5350,18 @@
       "minCycle": 7,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-11",
-    "course": "Teori & Kritik Arsitektur Kontemporer",
+    "course": "Sains Bangunan & Arsitektur Hijau Tropis",
     "sks": 4,
     "id": "TSK-1112",
     "name": "Rencana Kawasan Mixed-Use Urban Transit Oriented Development",
@@ -3770,11 +5373,18 @@
       "minCycle": 9,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Sains Bangunan & Arsitektur Hijau Tropis",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-11",
-    "course": "Kode Etik Arsitek & Manajemen Properti",
+    "course": "Struktur & Konstruksi Bangunan Bentang Lebar",
     "sks": 3,
     "id": "TSK-1113",
     "name": "Portofolio Komprehensif Studio Sayembara Arsitektur",
@@ -3786,7 +5396,14 @@
       "minCycle": 9,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Struktur & Konstruksi Bangunan Bentang Lebar",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3802,7 +5419,14 @@
       "minCycle": 9,
       "maxCycle": 16
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3818,7 +5442,14 @@
       "minCycle": 9,
       "maxCycle": 16
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-11",
@@ -3834,7 +5465,14 @@
       "minCycle": 9,
       "maxCycle": 16
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Studio Perancangan Arsitektur Lanjut",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 9,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3850,11 +5488,18 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Analitik Spektroskopi & Kromatografi",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
-    "course": "Kimia Anorganik & Struktur Kristal",
+    "course": "Biokimia Struktur & Kinetika Enzim",
     "sks": 4,
     "id": "TSK-1202",
     "name": "Sintesis Senyawa Kompleks Koordinasi Kobalt",
@@ -3866,7 +5511,14 @@
       "minCycle": 3,
       "maxCycle": 7
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Biokimia Struktur & Kinetika Enzim",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3882,7 +5534,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kimia Analitik Spektroskopi & Kromatografi",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3898,7 +5557,14 @@
       "minCycle": 1,
       "maxCycle": 4
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3914,7 +5580,14 @@
       "minCycle": 4,
       "maxCycle": 8
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3930,7 +5603,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kimia Analitik Spektroskopi & Kromatografi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3946,7 +5626,14 @@
       "minCycle": 2,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3962,7 +5649,14 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3978,7 +5672,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kimia Analitik Spektroskopi & Kromatografi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
@@ -3994,7 +5695,14 @@
       "minCycle": 2,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Biokimia Struktur & Kinetika Enzim",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4010,7 +5718,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Biokimia Struktur & Kinetika Enzim",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4026,11 +5741,18 @@
       "minCycle": 7,
       "maxCycle": 11
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
-    "course": "Kimia Anorganik & Struktur Kristal",
+    "course": "Biokimia Struktur & Kinetika Enzim",
     "sks": 4,
     "id": "TSK-1213",
     "name": "Analisis Difraksi Sinar-X (XRD) Nanopartikel Seng Oksida",
@@ -4042,7 +5764,14 @@
       "minCycle": 3,
       "maxCycle": 6
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Biokimia Struktur & Kinetika Enzim",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4058,11 +5787,18 @@
       "minCycle": 5,
       "maxCycle": 9
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Analitik Spektroskopi & Kromatografi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
-    "course": "Metodologi Riset Kimia & Keselamatan Lab B3",
+    "course": "Kimia Fisika & Termodinamika Larutan",
     "sks": 4,
     "id": "TSK-1215",
     "name": "Validasi Metode Kromatografi Gas Spektrometri Massa (GC-MS)",
@@ -4074,11 +5810,18 @@
       "minCycle": 1,
       "maxCycle": 5
     },
-    "probability": "Pasti"
+    "probability": "Pasti",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
-    "course": "Kimia Anorganik & Struktur Kristal",
+    "course": "Biokimia Struktur & Kinetika Enzim",
     "sks": 4,
     "id": "TSK-1216",
     "name": "Sintesis Katalis Zeolit Mesopori Berbasis Silika Alam",
@@ -4090,7 +5833,14 @@
       "minCycle": 6,
       "maxCycle": 10
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Biokimia Struktur & Kinetika Enzim",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4106,11 +5856,18 @@
       "minCycle": 8,
       "maxCycle": 12
     },
-    "probability": "Sedang"
+    "probability": "Sedang",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
   },
   {
     "characterId": "CHR-12",
-    "course": "Metodologi Riset Kimia & Keselamatan Lab B3",
+    "course": "Kimia Fisika & Termodinamika Larutan",
     "sks": 4,
     "id": "TSK-1218",
     "name": "Rancang Bangun Sensor Elektrokimia Deteksi Glukosa Non-Enzimatik",
@@ -4122,7 +5879,14 @@
       "minCycle": 9,
       "maxCycle": 13
     },
-    "probability": "Kecil"
+    "probability": "Kecil",
+    "courseId": "Kimia Fisika & Termodinamika Larutan",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4138,7 +5902,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Pasti)"
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4154,7 +5925,14 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Sedang)"
+    "probability": "Pool TA (Sedang)",
+    "courseId": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   },
   {
     "characterId": "CHR-12",
@@ -4170,6 +5948,13 @@
       "minCycle": 8,
       "maxCycle": 9
     },
-    "probability": "Pool TA (Kecil)"
+    "probability": "Pool TA (Kecil)",
+    "courseId": "Kimia Organik Sintesis & Mekanisme Reaksi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 8,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
   }
 ]

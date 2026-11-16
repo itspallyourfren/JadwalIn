@@ -225,8 +225,15 @@ describe('grade engine', () => {
 
     it('getProjectedGrade provides estimation during active gameplay', () => {
       expect(getProjectedGrade(0, true, 0)).toBe('A-')
+      expect(getProjectedGrade(0, true, 0, undefined, { A: 'C', B: 'D' })).toBe('C-')
       expect(getProjectedGrade(0, false, 0)).toBe('E')
       expect(getProjectedGrade(85, false, 1)).toBe('A-')
+    })
+
+    it('calcFinalScore awards +500 bonus per completed Closing Study task (pre-victory multiplier)', () => {
+      const score0 = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0, 0)
+      const score2 = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0, 2)
+      expect(score2 - score0).toBe(Math.round(2 * 500 * 1.25))
     })
 
     it('pointsToGrade maps points correctly across hierarchy boundaries', () => {

@@ -745,7 +745,7 @@ export const expertSynthesizeReagents = (
   const mapR = (r: PiaReagent | ReagentType): ReagentType =>
     (r === 'H_PLUS' || r === 'H+') ? 'H+' : (r === 'OH_MINUS' || r === 'OH-') ? 'OH-' : 'Cat'
   const reaction = synthesizePiaReagents([mapR(reagents[0]), mapR(reagents[1]), mapR(reagents[2])])
-  const joyBonus = reaction.key === 'zieglerNattaPolymerization' ? 2 : 0
+  const joyBonus = reaction.key === 'zieglerNattaPolymerization' ? 1 : 0
   const nextStress = reaction.key === 'phosphateBufferedSaline' ? Math.min(5, run.stats.stress) : run.stats.stress
   const isExtinguished = reaction.key === 'leChatelierEquilibrium' && nextStress >= 8
   const nextReserve = (run.energyReserve ?? 0) + (reaction.key === 'leChatelierEquilibrium' && !isExtinguished ? 1 : 0)
@@ -756,7 +756,7 @@ export const expertSynthesizeReagents = (
     while (nextHand.length < 4 && nextDrawPile.length > 0) {
       nextHand.push(nextDrawPile.shift()!)
     }
-  } else if (reaction.key === 'hydroxideFlocculation' && nextHand.length > 2) {
+  } else if (reaction.key === 'hydroxideFlocculation' && run.phase === 'Pagi' && nextHand.length > 2) {
     const returned = nextHand.splice(2)
     nextDrawPile = [...returned, ...nextDrawPile]
   }
@@ -979,14 +979,16 @@ export const applyExpertNightTransition = (
   if (run.characterId === 'CHR-12' && [5, 9, 13].includes(nextRun.cycle)) {
     nextModalQueue = pushModal(nextModalQueue, 'PIA_REAGENT')
   }
-  let nextIsLeChatelierExtinguished = run.isLeChatelierExtinguished ?? false
-  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && nextRun.stats.stress >= 8) {
-    nextIsLeChatelierExtinguished = true
-  }
+  let nextIsLeChatelierExtinguished =
+    run.characterId === 'CHR-12' &&
+    (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') &&
+    nextRun.stats.stress >= 8
   let nextReserve = run.energyReserve ?? 0
-  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && !nextIsLeChatelierExtinguished && nextRun.stats.stress < 8) {
+  if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && !nextIsLeChatelierExtinguished) {
     nextReserve += 1
   }
+  const zieglerMorningJoy =
+    run.characterId === 'CHR-12' && run.piaActiveReaction === 'zieglerNattaPolymerization' ? 1 : 0
 
   let aiRes: ReturnType<typeof processRasheedAiAutonomousTurn> | undefined
   if (run.characterId === 'CHR-10') {
@@ -1010,7 +1012,9 @@ export const applyExpertNightTransition = (
     isLeChatelierExtinguished: nextIsLeChatelierExtinguished,
     tasks: aiRes?.tasks,
     courseUnderstanding: aiRes?.courseUnderstanding,
-    stats: aiRes?.stats,
+    stats: zieglerMorningJoy > 0
+      ? { ...(aiRes?.stats ?? nextRun.stats), joy: clampStat((aiRes?.stats ?? nextRun.stats).joy + zieglerMorningJoy) }
+      : aiRes?.stats,
     aiDriftRisk: aiRes?.driftRisk,
     isAiCatastrophicCrash: aiRes?.isCrash,
     aiLogEntry: aiRes?.aiLogEntry,
@@ -1057,19 +1061,19 @@ export const applyExpertPhaseAdvance = (
   let nextEnergyReserve = run.energyReserve ?? 0
   let nextUnderstanding: Record<string, number> = { ...(run.courseUnderstanding ?? {}) }
   let nextCurrentAiIssue = run.currentAiIssue ?? null
-  let nextIsLeChatelierExtinguished = run.isLeChatelierExtinguished ?? false
+  let nextIsLeChatelierExtinguished = false
 
   if (run.characterId === 'CHR-12') {
-    if (run.piaActiveReaction === 'leChatelierEquilibrium' && currentStats.stress >= 8) {
-      nextIsLeChatelierExtinguished = true
+    if (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') {
+      nextIsLeChatelierExtinguished = currentStats.stress >= 8
     }
     if (run.piaActiveReaction === 'acidicTitrationCurve' && targetPhase === 'Malam') {
-      currentStats.joy = clampStat(currentStats.joy - 2)
+      currentStats.joy = clampStat(currentStats.joy - 1)
     }
     if (run.piaActiveReaction === 'grignardReagentSynthesis') {
       const hasUrgentTask = currentTasks.some((t) => t.status === 'ACTIVE' && (t.remainingBabak ?? 99) <= 4)
       if (hasUrgentTask) {
-        currentStats.joy = Math.min(1, currentStats.joy)
+        currentStats.joy = Math.min(4, currentStats.joy)
       }
     }
     if (run.piaActiveReaction === 'phosphateBufferedSaline') {

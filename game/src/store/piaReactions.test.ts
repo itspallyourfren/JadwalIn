@@ -33,8 +33,8 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     expect(def.positiveEffect).toContain('4 kartu')
   })
 
-  // 2. Le Chatelier Equilibrium (Cat,H+,OH-): Extinction when Stress >= 8
-  it('2.1: Le Chatelier becomes extinguished permanently for the chapter when stress touches 8, even after stress drops back', () => {
+  // 2. Le Chatelier Equilibrium (Cat,H+,OH-): Paused at Stress >= 8, recovers automatically when < 8
+  it('2.1: Le Chatelier pauses when stress touches 8 and recovers automatically when stress drops below 8', () => {
     useGameStore.getState().initRun('CHR-12', 456)
     const targetTaskId = useGameStore.getState().currentRun!.activeTasks[0].id
 
@@ -54,17 +54,17 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     useGameStore.getState().executePlayCard('TEK_01')
     let run = useGameStore.getState().currentRun!
     expect(run.stats.stress).toBe(8)
-    // Must now be marked as extinguished!
+    // Must now be marked as temporarily paused!
     expect(run.isLeChatelierExtinguished).toBe(true)
 
-    // Now player rests, reducing stress to 6 (below 8)
+    // Now player rests, reducing stress below 8
     useGameStore.getState().executeQuickRest()
     run = useGameStore.getState().currentRun!
     expect(run.stats.stress).toBeLessThan(8)
-    // MUST REMAIN EXTINGUISHED for the rest of the chapter!
-    expect(run.isLeChatelierExtinguished).toBe(true)
+    // Automatically recovers once stress drops below 8!
+    expect(run.isLeChatelierExtinguished).toBe(false)
 
-    // Playing card when stress is 5 should NOT receive +15% bonus because reaction is extinguished
+    // Playing card with stress < 8 receives +15% bonus again (12 instead of 10)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
@@ -76,8 +76,7 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     useGameStore.getState().executePlayCard('TEK_01')
     const postRun = useGameStore.getState().currentRun!
     const postProg = postRun.activeTasks.find((t) => t.id === targetTaskId)!.progress
-    // Base TEK_01 progress with understanding is 10 (without Le Chatelier 1.15x bonus, which would give 12)
-    expect(postProg - prevProg).toBe(10)
+    expect(postProg - prevProg).toBe(12)
   })
 
   it('2.2: Le Chatelier does NOT grant energy reserve on card play; only grants +1 reserve upon night transition if not extinguished', () => {
@@ -115,8 +114,8 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     expect(run.energyReserve).toBe(1)
   })
 
-  // 3. Acidic Titration Curve (H+,H+,OH-): -2 Joy when entering Malam
-  it('3.1: Acidic Titration Curve deducts 2 Joy when transitioning into Malam phase', () => {
+  // 3. Acidic Titration Curve (H+,H+,OH-): -1 Joy when entering Malam
+  it('3.1: Acidic Titration Curve deducts 1 Joy when transitioning into Malam phase', () => {
     useGameStore.getState().initRun('CHR-12', 101)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
@@ -131,12 +130,12 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     useGameStore.getState().advancePhase()
     const run = useGameStore.getState().currentRun!
     expect(run.phase).toBe('Malam')
-    // Joy was 6, penalized by -2 to 4
-    expect(run.stats.joy).toBe(4)
+    // Joy was 6, penalized by -1 to 5
+    expect(run.stats.joy).toBe(5)
   })
 
   // 4. applyTurnInTask integration with Fischer Esterification and Grignard Reagent Synthesis
-  it('4.1: turnInTask triggers Fischer Esterification 30% splash to other desk tasks and +1 stress', () => {
+  it('4.1: turnInTask triggers Fischer Esterification 15% splash to other desk tasks and +1 stress', () => {
     useGameStore.getState().initRun('CHR-12', 202)
     const [task1, task2] = useGameStore.getState().currentRun!.activeTasks
 
@@ -160,13 +159,16 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     const splashed = run.activeTasks.find((t) => t.id === task2.id)!
 
     expect(turnedIn.status).toBe('COMPLETED')
-    // Task 2 receives 30% of 40 = +12 progress -> 10 + 12 = 22
-    expect(splashed.progress).toBe(22)
+    // Task 2 receives 15% of 40 = +6 progress -> 10 + 6 = 16
+    expect(splashed.progress).toBe(16)
     // Player receives +1 stress: 2 + 1 = 3
     expect(run.stats.stress).toBe(3)
+    expect(run.pendingFloatingAlerts?.some((a) => a.text.includes('Fischer: +15%'))).toBe(true)
+    expect(run.pendingFloatingAlerts?.some((a) => a.text.includes('40%'))).toBe(false)
+    expect(run.actionHistory[0]?.specialEffects?.some((s) => s.includes('+15%'))).toBe(true)
   })
 
-  it('4.2: turnInTask triggers Grignard Reagent Synthesis (+1 reroll & +15 understanding)', () => {
+  it('4.2: turnInTask triggers Grignard Reagent Synthesis (+1 reroll & +20 understanding)', () => {
     useGameStore.getState().initRun('CHR-12', 303)
     const task1 = useGameStore.getState().currentRun!.activeTasks[0]
     const initialCourseU = useGameStore.getState().currentRun!.courseUnderstanding[task1.course] ?? 0
@@ -186,6 +188,51 @@ describe('Pia (CHR-12) Chemical Reactions Verification & Fixes', () => {
     useGameStore.getState().turnInTask(task1.id)
     const run = useGameStore.getState().currentRun!
     expect(run.rerollsLeft).toBe(3) // +1 reroll
-    expect(run.courseUnderstanding[task1.course]).toBe(initialCourseU + 15) // +15 understanding
+    expect(run.courseUnderstanding[task1.course]).toBe(initialCourseU + 20) // +20 understanding
+  })
+
+  it('4.3: executePlayCard completing a task emits Fischer +15% and Grignard Float Pills + specialEffects', () => {
+    useGameStore.getState().initRun('CHR-12', 404)
+    const [task1, task2] = useGameStore.getState().currentRun!.activeTasks
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        piaActiveReaction: 'fischerEsterification',
+        stats: { energy: 10, joy: 6, stress: 1 },
+        hand: ['TEK_01'],
+        pinnedTaskIds: [task1.id, task2.id],
+        selectedTaskId: task1.id,
+        activeTasks: [
+          { ...task1, progress: task1.targetProgress - 2 },
+          { ...task2, progress: 0, targetProgress: 40 },
+          ...s.currentRun.activeTasks.slice(2),
+        ],
+      } : null,
+    }))
+    useGameStore.getState().executePlayCard('TEK_01', task1.id, 0)
+    const runF = useGameStore.getState().currentRun!
+    expect(runF.pendingFloatingAlerts?.some((a) => a.text.includes('Fischer: +15%'))).toBe(true)
+    expect(runF.actionHistory[0]?.specialEffects?.some((s) => s.includes('Fischer') && s.includes('+15%'))).toBe(true)
+
+    useGameStore.getState().initRun('CHR-12', 405)
+    const gTask = useGameStore.getState().currentRun!.activeTasks[0]
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        piaActiveReaction: 'grignardReagentSynthesis',
+        stats: { energy: 10, joy: 6, stress: 1 },
+        hand: ['TEK_01'],
+        pinnedTaskIds: [gTask.id],
+        selectedTaskId: gTask.id,
+        activeTasks: [
+          { ...gTask, progress: gTask.targetProgress - 2 },
+          ...s.currentRun.activeTasks.slice(1),
+        ],
+      } : null,
+    }))
+    useGameStore.getState().executePlayCard('TEK_01', gTask.id, 0)
+    const runG = useGameStore.getState().currentRun!
+    expect(runG.pendingFloatingAlerts?.some((a) => a.text.includes('Grignard:') && a.text.includes('+20 Pemahaman'))).toBe(true)
+    expect(runG.actionHistory[0]?.specialEffects?.some((s) => s.includes('Grignard') && s.includes('+20 Pemahaman'))).toBe(true)
   })
 })

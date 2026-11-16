@@ -20,7 +20,7 @@
     "understanding": 0,
     "progress": 12,
     "energy": -4,
-    "joy": -2,
+    "joy": -1,
     "stress": 3,
     "specialEffect": "Membagi tugas besar menjadi 3 bagian kecil: Memecah 1 tugas aktif menjadi 3 sub-tugas terpisah (masing-masing hanya butuh 1/3 target pengerjaan) agar beban terasa jauh lebih ringan (tidak berlaku untuk Tugas Akhir).",
     "description": "Daripada pusing memikirkan makalah belasan halaman sekaligus, kamu membaginya menjadi: cari referensi, buat kerangka, dan tulis pendahuluan."
@@ -44,10 +44,10 @@
     "timeRequirement": "Bebas",
     "rarity": "Tinggi",
     "understanding": 3,
-    "progress": 10,
+    "progress": 12,
     "energy": -5,
     "joy": -3,
-    "stress": 4,
+    "stress": 3,
     "specialEffect": "Pemicu rasa penasaran: Jika Poin Pemahaman mata kuliah ini masih di bawah 30 poin, kamu langsung mendapatkan lonjakan +20 Poin Pemahaman tambahan secara instan.",
     "description": "Begitu membuka bab pertama dan membaca sedikit saja, otakmu langsung merasa penasaran dan terdorong untuk terus membaca sampai tuntas."
   },
@@ -58,23 +58,23 @@
     "rarity": "Sedang",
     "understanding": 3,
     "progress": 8,
-    "energy": -3,
-    "joy": -2,
-    "stress": 2,
+    "energy": -2,
+    "joy": 0,
+    "stress": 1,
     "specialEffect": "Rantai kebiasaan beruntun: Memberikan kemajuan tugas yang meningkat jika dimainkan tanpa putus rantai: Progres = 8 + (n × 2) poin di pemakaian ke-n (ke-1: +8, ke-2: +12, ke-3: +14, dst).",
     "description": "Menempelkan kalender dinding di meja belajar dan menandai silang merah setiap kali kamu konsisten mencicil tugas hari demi hari."
   },
   {
     "id": "TEK_06",
-    "name": "The 85% Rule",
+    "name": "Rule of 85",
     "timeRequirement": "Bebas",
     "rarity": "Rendah",
     "understanding": 4,
-    "progress": 25,
+    "progress": 22,
     "energy": -5,
     "joy": -2,
-    "stress": 3,
-    "specialEffect": "Tugas Biasa (< 85%): +25 Progres dasar; Tugas Biasa (≥ 85%) atau Tugas Akhir: efektivitas turun drastis menjadi +1 Progres. Hanya bisa keluar 1x per Chapter (kembali di Chapter berikutnya, tidak hangus).",
+    "stress": 4,
+    "specialEffect": "Tugas Biasa (< 85%): +22 Progres dasar; Tugas Biasa (≥ 85%) atau Tugas Akhir: efektivitas turun drastis menjadi +1 Progres. Hanya bisa keluar 1x per Bab (kembali di awal Bab berikutnya, tidak hangus).",
     "description": "Menuntaskan bagian inti tugas secara strategis lebih cepat tanpa terjebak perfeksionisme berlebihan."
   },
   {
@@ -87,7 +87,7 @@
     "energy": -6,
     "joy": -4,
     "stress": 4,
-    "specialEffect": "Komitmen malam tanpa kompromi: Seluruh Kemajuan Tugas yang kamu hasilkan di babak Malam ini dilipatgandakan 2.5x lipat (+150% lebih cepat).",
+    "specialEffect": "Komitmen malam tanpa kompromi: Seluruh Kemajuan Tugas yang kamu hasilkan di babak Malam ini dilipatgandakan 2x lipat (+100% lebih cepat).",
     "description": "Menjauhkan HP ke dalam lemari, mematikan Wi-Fi yang tidak perlu, dan mengunci diri di meja kamar kos agar tidak ada celah untuk membuka media sosial."
   },
   {
@@ -101,7 +101,7 @@
     "joy": 1,
     "stress": 0,
     "specialEffect": "Langkah awal anti-malas (Aktif jika Joy > 3): Peluang 50% memberikan salah satu kejutan:\n• Pilihan A: +30 Kemajuan Tugas ke 1 tugas aktif acak di mejamu, ATAU\n• Pilihan B: +25 Poin Pemahaman ke 1 mata kuliah acak.",
-    "description": "Menjanjikan diri sendiri hanya akan membaca materi selama 10 menit. Namun setelah 10 menit lewat, kamu justru asyik lanjut belajar."
+    "description": "Berjanji hanya membaca materi selama 10 menit agar momentum mulai terbangun dan berlanjut santai."
   },
   {
     "id": "TEK_09",
@@ -114,7 +114,7 @@
     "joy": -3,
     "stress": 3,
     "specialEffect": "Selesaikan yang tersulit di pagi hari:\n• Tugas baru (< 25%): +12 Kemajuan Tugas & -2 Stres (beban terberat tuntas awal).\n• Tugas separuh jalan (25–59%): +6 Kemajuan Tugas.\n• Tugas hampir beres (≥ 60%): +2 Kemajuan Tugas.",
-    "description": "Membuka tugas kuliah yang paling bikin pusing tepat setelah bangun tidur. Begitu materi terberat beres, sisa harimu terasa sangat enteng."
+    "description": "Langsung membuka tugas yang paling bikin pusing tepat setelah bangun agar sisa harimu terasa ringan."
   },
   {
     "id": "TEK_10",
@@ -176,7 +176,7 @@
     "understanding": 4,
     "progress": 9,
     "energy": -4,
-    "joy": -4,
+    "joy": -3,
     "stress": 4,
     "specialEffect": "Menghadapi skenario terburuk (Berlaku 3 Babak ke depan):\n• Stres terkunci aman di angka 9 (kebal dari bahaya Burnout Game Over).\n• Seluruh perolehan Kemajuan Tugas dan Pemahaman dinaikkan 1.75x lipat (+75%).",
     "description": "Membayangkan kemungkinan terburuk jika tugasmu ditolak dosen pembimbing, lalu menyusun langkah pencegahan agar hal memalukan itu tidak terjadi."
@@ -188,10 +188,10 @@
     "rarity": "Sedang",
     "understanding": 10,
     "progress": 4,
-    "energy": -6,
+    "energy": -5,
     "joy": -3,
     "stress": 3,
-    "specialEffect": "Belajar dengan menyederhanakan materi (Berlaku 3 Babak ke depan): Seluruh perolehan Poin Pemahaman dari aktivitas apa pun bertambah +25% lebih banyak.",
+    "specialEffect": "Belajar dengan menyederhanakan materi (Berlaku 3 Babak ke depan):\n• Seluruh perolehan Poin Pemahaman dari aktivitas apa pun bertambah +25% lebih banyak.\n• Jika Stres ≤ 3 saat dimainkan, langsung mendapat +2 Poin Pemahaman instan.",
     "description": "Berpura-pura menerangkan konsep teori yang rumit kepada adik kecil menggunakan bahasa sehari-hari yang mudah dimengerti."
   },
   {
@@ -211,13 +211,13 @@
     "id": "TEK_17",
     "name": "SQ3R Method",
     "timeRequirement": "Malam",
-    "rarity": "Sedang",
+    "rarity": "Rendah",
     "understanding": 8,
-    "progress": 18,
+    "progress": 15,
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Bedah materi mendalam di malam hari: Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +18 Kemajuan Tugas.",
+    "specialEffect": "Bedah materi mendalam di malam hari: Menghasilkan kombinasi output tinggi sekaligus: +8 Poin Pemahaman dan +15 Kemajuan Tugas.",
     "description": "Duduk tenang di malam hari membaca daftar isi (Survey), membuat daftar pertanyaan (Question), membaca teliti (Read), mengulang isi (Recite), dan meninjau ulang (Review)."
   },
   {
@@ -229,7 +229,7 @@
     "progress": 7,
     "energy": -5,
     "joy": -3,
-    "stress": 4,
+    "stress": 3,
     "specialEffect": "Tumpahan ingatan ke seluruh tugas (Berlaku 2 Babak ke depan): Setiap kali kamu memperoleh +1 Poin Pemahaman, otomatis memberikan +4 Kemajuan Tugas ke seluruh tugas aktif di mejamu.",
     "description": "Membaca materi selama 10 menit, lalu menutup buku dan menumpahkan seluruh isi ingatanmu secepat mungkin ke selembar kertas kosong."
   },
@@ -244,20 +244,20 @@
     "joy": -2,
     "stress": 2,
     "specialEffect": "Belajar bersilangan antar-mata kuliah (Berlaku 4 Babak ke depan): Setiap kali berganti mengerjakan tugas dari mata kuliah berbeda, dapatkan bonus +15 Pemahaman dan +10 Kemajuan Tugas. Nilai bonus meningkat +5 di setiap pergantian matkul berikutnya.",
-    "description": "Tidak monoton belajar satu topik seharian. Kamu bergantian mengerjakan tugas statistik, disusul membaca teori komunikasi agar otak tetap segar."
+    "description": "Belajar bergantian antara beberapa materi berbeda dalam satu sesi supaya otak tetap segar dan tidak jenuh."
   },
   {
     "id": "TEK_20",
     "name": "Leitner System",
     "timeRequirement": "Bebas",
     "rarity": "Sedang",
-    "understanding": 8,
+    "understanding": 9,
     "progress": 5,
     "energy": -3,
     "joy": -2,
     "stress": 2,
-    "specialEffect": "Sistem 3 kotak hafalan bertingkat sepanjang semester:\n• Kotak 1: +10 Poin Pemahaman.\n• Kotak 2 (pemakaian ke-2): +15 Poin Pemahaman & +1 Joy.\n• Kotak 3 (pemakaian ke-3 dst): +20 Poin Pemahaman, +2 Joy, dan -1 Stres (kuasai materi permanen).",
-    "description": "Mengatur kartu hafalan ke dalam beberapa kotak kecil. Kartu yang sudah kamu kuasai hanya akan diulang beberapa hari sekali."
+    "specialEffect": "Sistem 3 kotak hafalan bertingkat sepanjang semester:\n• Kotak 1: +11 Poin Pemahaman.\n• Kotak 2 (pemakaian ke-2): +16 Poin Pemahaman & +1 Joy.\n• Kotak 3 (pemakaian ke-3 dst): +21 Poin Pemahaman, +2 Joy, dan -1 Stres (kuasai materi permanen).",
+    "description": "Mengelompokkan kartu hafalan ke kotak bertingkat sehingga materi yang dikuasai cukup diulang berkala."
   },
   {
     "id": "TEK_21",
@@ -295,7 +295,7 @@
     "energy": -2,
     "joy": 3,
     "stress": 0,
-    "specialEffect": "Proyek sampingan produktif (Eksklusif Fabian): Menurunkan Beban Mental sebesar -1 poin selama 3 babak ke depan, serta memicu roll bonus cuan (0.5% Joki Tugas non-TA langsung nilai A-, atau salah satu dari: +3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres).",
+    "specialEffect": "Proyek sampingan produktif (Eksklusif Fabian, 1x per Bab): Menurunkan Beban Mental sebesar -1 poin selama 3 babak ke depan, serta memicu roll bonus acak (+3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres / atau -1 Joy jika proyek molor).",
     "description": "Mengalihkan penat kuliah sejenak dengan mengerjakan orderan desain freelance atau proyek klien yang menghasilkan uang jajan tambahan."
   },
   {
@@ -304,11 +304,11 @@
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
-    "progress": 40,
+    "progress": 30,
     "energy": -9,
     "joy": -8,
     "stress": 7,
-    "specialEffect": "Tugas Akhir (< 85%): +40 Progres; Tugas Akhir (≥ 85%): 0 Progres; Tugas Biasa: +100 Progres. Hangus setelah dimainkan (1x per semester).",
+    "specialEffect": "Tugas Akhir (< 85%): +30 Progres; Tugas Akhir (≥ 85%): 0 Progres; Tugas Biasa: +70 Progres. Hangus setelah dimainkan (1x per semester).",
     "description": "Menenggak minuman berenergi dan memasang playlist tempo tinggi untuk menyelesaikan tumpukan tugas dalam semalam suntuk sebelum matahari terbit."
   },
   {
@@ -357,10 +357,10 @@
     "rarity": "Rendah",
     "understanding": 2,
     "progress": 9,
-    "energy": 0,
-    "joy": 2,
-    "stress": -2,
-    "specialEffect": "Perencanaan 6 prioritas malam: Aksi belajar di babak Pagi esok hari mendapat diskon -50% Energi, DAN tugas aktif di mejamu otomatis langsung menerima suntikan +10 Kemajuan Tugas.",
+    "energy": -2,
+    "joy": 1,
+    "stress": -1,
+    "specialEffect": "Perencanaan 6 prioritas malam: Aksi belajar pertama di babak Pagi esok hari mendapat diskon -1 Energi, DAN 1 tugas pilihanmu langsung menerima suntikan +6 Kemajuan Tugas.",
     "description": "Menuliskan 6 hal terpenting yang harus kamu tuntaskan besok tepat sebelum mematikan lampu kamar kos untuk tidur malam."
   },
   {
@@ -409,9 +409,9 @@
     "rarity": "Rendah",
     "understanding": 8,
     "progress": 8,
-    "energy": -4,
+    "energy": -5,
     "joy": 1,
-    "stress": 0,
+    "stress": 1,
     "specialEffect": "Bercerita ke teman meja belajar: Jika di babak sebelumnya kamu baru saja masuk kuliah atau belajar:\n• Pemakaian kartu ini menjadi GRATIS (0 Energi).\n• Poin Pemahaman dilipatgandakan 2x lipat.\n• Bonus pemulihan: +2 Energi, -3 Stres, dan +2 Joy.",
     "description": "Menaruh boneka kecil di atas meja kos dan menceritakan alur materi kuliah padanya kata demi kata sampai kamu menemukan letak kekeliruanmu sendiri."
   },
@@ -419,14 +419,14 @@
     "id": "TEK_33",
     "name": "Biological Prime Time",
     "timeRequirement": "Bebas",
-    "rarity": "Rendah",
+    "rarity": "Sangat Rendah",
     "understanding": 0,
     "progress": 0,
     "energy": 0,
     "joy": 0,
     "stress": 0,
-    "specialEffect": "Ritme biologis tubuh mahasiswa (Flat 0 Biaya):\n• Pagi: +5 Joy & +15 Pemahaman ke matkul acak.\n• Siang: +15 Progres & +20 Pemahaman ke tugas & matkul acak.\n• Sore: Pulihkan +6 Energi & Turunkan -4 Stres.\n• Malam: Turunkan -10 Stres, -5 Joy, dan Pulihkan +6 Energi.",
-    "description": "Mendengarkan alarm alami tubuhmu. Mengisi pikiran di fajar hari, memacu tenaga di siang hari, dan melepas penat di sore hingga malam."
+    "specialEffect": "Ritme biologis tubuh mahasiswa (1x per Bab, Biaya 0⚡):\n• Pagi: +3 Joy & +10 Pemahaman ke matkul acak.\n• Siang: +10 Progres & +12 Pemahaman ke tugas & matkul acak.\n• Sore: Pulihkan +4 Energi & Turunkan -3 Stres.\n• Malam: Turunkan -6 Stres, -3 Joy, dan Pulihkan +4 Energi.",
+    "description": "Menyesuaikan ritme belajar dengan jam biologis tubuhmu agar energi tetap seimbang dari pagi hingga malam."
   },
   {
     "id": "TEK_34",
@@ -465,7 +465,7 @@
     "joy": 0,
     "stress": 0,
     "specialEffect": "Konversi Stres Mandiri (Eksklusif Bhumi, 1x/Cycle, Biaya 0⚡, Tidak Melewati Babak):\nMengonversi tiap 1 poin Stres secara independen:\n• 30%: Tetap 1 Stres\n• 25%: Menjadi 1 Energi (disimpan ke Cadangan)\n• 20%: Menjadi 1 Joy\n• 10%: Menjadi 2 Energi\n• 5%: Menjadi 0.5 Joy (dibulatkan ke bawah)\n• 5%: Memburuk menjadi 3 Stres (maks 10)\n• 5%: JACKPOT! Menjadi 6 Energi!\nEnergi berlebih disimpan ke Cadangan Energi (energyReserve) tanpa batas. Memberikan 1-5 stack Burden (+0.75%/stack peluang Overwhelmed). Jika Stres akhir < 3: aktifkan Conscious (+15% Pemahaman); jika Stres = 0: aktifkan Subconscious (+20% seluruh efek).",
-    "description": "Membumilah. Mengelola ketegangan batin dan menyelaraskan energi emosi menjadi daya dorong kognitif produktif."
+    "description": "Membumikan pikiran untuk menyelaraskan ketegangan batin menjadi dorongan fokus yang produktif."
   },
   {
     "id": "TEK_37",
@@ -478,7 +478,7 @@
     "joy": -1,
     "stress": -6,
     "specialEffect": "Protokol Resusitasi Darurat (Eksklusif Mahika, 50% Muncul Saat Code Blue):\n• Mereduksi -6 Stres dan -1 Joy seketika.\n• Mengakhiri fase Code Blue dan me-reset seluruh stack Critical menjadi 0.\n• Melompati seluruh sisa babak hari ini dan langsung melompat ke babak Pagi cycle berikutnya.\n• Tiba di Pagi berikutnya dengan Energi = 0 (1 Energi yang terkunci saat Code Blue terpotong biaya kartu: 1 - 1 = 0⚡).",
-    "description": "Takdir ada bersamaku. Protokol resusitasi medis darurat untuk memulihkan kesadaran dari kelelahan fisik dan biologis kritis."
+    "description": "Menjalankan protokol pemulihan medis darurat untuk mengangkat kesadaran dari kelelahan biologis kritis."
   },
   {
     "id": "TEK_38",
@@ -491,7 +491,7 @@
     "joy": 0,
     "stress": 0,
     "specialEffect": "Taruhan Nasib & Sidang Malam (Eksklusif Rendra, Biaya 0⚡):\n• Babak Reguler: 30% peluang kartu di tangan tersamar menjadi Devil (50% kartu teknik asli berbiaya 0⚡ vs 50% Devil sebenarnya dengan 1 dari 28 efek acak: 33% Positif, 33% Netral, 33% Negatif).\n• Tiap teknik biasa yang dimainkan menambah +1 stack Devil (+1.5% peluang Sidang Malam The Court di babak Malam).\n• Sidang Malam The Court: Menarik 5 kartu Devil dalam 7 varian Tarot (The Fool, The High Priestess, Wheel of Fortune, Justice, The Hanged Man, The Hermit, Death) dengan pengali efek 1x s.d. 4x serta memicu buff Carpe Diem atau debuff Judgement.",
-    "description": "The Star, The Sun, The Moon, is I, who conquer The World. Taruhan retorika berisiko tinggi yang dapat membalikkan keadaan dalam sekejap."
+    "description": "Memasang taruhan retorika berisiko tinggi demi membalikkan keadaan di meja persidangan dalam sekejap."
   },
   {
     "id": "TEK_39",
@@ -612,15 +612,15 @@
     "name": "Study Group",
     "timeRequirement": "Bebas",
     "rarity": "Rendah",
-    "understanding": 7,
-    "progress": 12,
+    "understanding": 6,
+    "progress": 10,
     "energy": -4,
     "joy": 3,
     "stress": -1,
     "category": "Belajar Bersama & Bantuan",
     "riskProfile": "Taruhan",
     "description": "Duduk melingkar bersama teman-teman kelompok di kafe kampus dengan segelas es teh dan catatan kuliah yang saling bertukar.",
-    "specialEffect": "Kelompok Belajar Kolaboratif:\n• Jika belajar efektif: Tugas pilihanmu bertambah +12 Progres dan 1 tugas aktif di mata kuliah lain ikut maju +6 Progres serta +4 Pemahaman.\n• Peluang Ngobrol Saja (20% pada tugas Kecil/Sedang, 35% pada tugas Besar/Tugas Akhir): Tugas pilihan mendapat 0 Progres, Pemahaman menjadi 4 poin, tetapi kamu mendapatkan +3 Joy tambahan.",
+    "specialEffect": "Kelompok Belajar Kolaboratif:\n• Jika belajar efektif: Tugas pilihanmu bertambah +10 Progres dan 1 tugas aktif di mata kuliah lain ikut maju +6 Progres serta +4 Pemahaman.\n• Peluang Ngobrol Saja (25% pada tugas Kecil/Sedang, 40% pada tugas Besar/Tugas Akhir): Tugas pilihan mendapat 0 Progres, Pemahaman menjadi 4 poin, tetapi kamu mendapatkan +3 Joy tambahan.",
     "effects": [
       {
         "kind": "roll",

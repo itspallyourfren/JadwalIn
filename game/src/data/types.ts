@@ -609,6 +609,14 @@ export type TechniqueCategory =
 
 export type CardExhaustMode = 'permanent' | 'untilChapter' | 'nextCycle'
 
+export type CardLockKind = 'chapter' | 'deferred' | 'permanent'
+
+export type CardLockBadge = {
+  techniqueId: TechniqueId
+  kind: CardLockKind
+  cyclesLeft: number | null
+}
+
 export type CardEffect =
   | { kind: 'pullTutor'; category?: TechniqueCategory | TechniqueCategory[] }
   | { kind: 'pullEcho'; filterStudy?: boolean }
@@ -746,6 +754,17 @@ export type CampusEventChoice = {
   progress: number
   targetScope: EventTargetScope
   specialStatus: string
+  conditionalUnderstandingBonus?: {
+    minCourseUnderstanding: number
+    extraUnderstanding: number
+    extraJoy: number
+  }
+  deadlineExtendBabak?: number
+  randomOutcome?: {
+    winRate: number
+    success: { energy: number; joy: number; stress: number; understanding: number; progress: number }
+    fail: { energy: number; joy: number; stress: number; understanding: number; progress: number }
+  }
 }
 
 export type CampusEventData = {

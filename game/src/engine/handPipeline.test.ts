@@ -85,7 +85,8 @@ describe('calcHandSize canonical formula', () => {
       characterId: 'CHR-12',
       piaActiveReaction: 'hydroxide_flocculation',
     })
-    expect(calcHandSize('CHR-12', 'Siang', hydroxideRun)).toBe(2)
+    expect(calcHandSize('CHR-12', 'Pagi', hydroxideRun)).toBe(2)
+    expect(calcHandSize('CHR-12', 'Siang', hydroxideRun)).toBe(3)
 
     // Error Log focusCap (cap 1 for standard, cap 2 for Rendra)
     const errorLogStandard = makeMockRun({

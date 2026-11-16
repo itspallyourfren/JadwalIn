@@ -29,16 +29,16 @@ export function getDynamicConditionText(
           desc: `Stacking wins! Played Habit Stacking ${c}x (+${cur} last Progress). Next drop hits +${nxt} Progress!`,
         },
         zh: {
-          title: `ä¹ æƒ¯å åŠ ï¼ˆè¿žç»­ x${c}ï¼‰`,
-          desc: `å¾®å°ä¹ æƒ¯æŒç»­ç§¯ç´¯ï¼å·²ä½¿ç”¨ Habit Stacking ${c} æ¬¡ï¼ˆä¸Šæ¬¡ +${cur} è¿›åº¦ï¼‰ï¼Œä¸‹æ¬¡ç›´æŽ¥ +${nxt} è¿›åº¦ï¼`,
+          title: `习惯叠加（连续 x${c}）`,
+          desc: `微小习惯持续积累！已使用 Habit Stacking ${c} 次（上次 +${cur} 进度），下次直接 +${nxt} 进度！`,
         },
         ja: {
-          title: `ç¿’æ…£ã®ç©ã¿é‡ã­ï¼ˆé€£éŽ– x${c}ï¼‰`,
-          desc: `å°ã•ãªç¿’æ…£ã‚’ç¶™ç¶šä¸­ï¼Habit Stacking ã‚’ ${c} å›žä½¿ç”¨ï¼ˆå‰å›ž +${cur} é€²æ—ï¼‰ã€‚æ¬¡å›žã¯ +${nxt} é€²æ—ï¼`,
+          title: `習慣の積み重ね（連鎖 x${c}）`,
+          desc: `小さな習慣を継続中！Habit Stacking を ${c} 回使用（前回 +${cur} 進捗）。次回は +${nxt} 進捗！`,
         },
         'es-MX': {
           title: `Habit Stacking (Cadena x${c})`,
-          desc: `Â¡HÃ¡bitos apilados con constancia! Usado ${c} veces (+${cur} Progreso). Â¡El siguiente da +${nxt} Progreso!`,
+          desc: `¡Hábitos apilados con constancia! Usado ${c} veces (+${cur} Progreso). ¡El siguiente da +${nxt} Progreso!`,
         },
       };
       return map[locale];
@@ -58,16 +58,16 @@ export function getDynamicConditionText(
           desc: `Don't break the streak! Seinfeld Strategy is locked in for next phase. Hitting x${ns} gives +${nb} Progress!`,
         },
         zh: {
-          title: `å®‹é£žè¿žç»­é“¾ï¼ˆx${s}ï¼‰`,
-          desc: `åˆ«æ–­æŽ‰è¿žèƒœï¼ä¸‹å›žåˆæ‰‹ç‰Œå¿…å‡º Seinfeld Strategyã€‚è¿žç»­æ‰“å‡ºï¼ˆx${ns}ï¼‰å¯èŽ· +${nb} è¿›åº¦ï¼`,
+          title: `宋飞连续链（x${s}）`,
+          desc: `别断掉连胜！下回合手牌必出 Seinfeld Strategy。连续打出（x${ns}）可获 +${nb} 进度！`,
         },
         ja: {
-          title: `ã‚µã‚¤ãƒ³ãƒ•ã‚§ãƒ«ãƒ‰é€£ç¶šè¨˜éŒ²ï¼ˆx${s}ï¼‰`,
-          desc: `é€£ç¶šè¨˜éŒ²ã‚’æ­¢ã‚ã‚‹ãªï¼æ¬¡ã®ãƒ•ã‚§ãƒ¼ã‚ºã‚‚æ‰‹æœ­ã« Seinfeld Strategy ãŒç¢ºå®šå‡ºç¾ã€‚é€£ç¶šä½¿ç”¨ï¼ˆx${ns}ï¼‰ã§åˆè¨ˆ +${nb} é€²æ—ï¼`,
+          title: `サインフェルド連続記録（x${s}）`,
+          desc: `連続記録を止めるな！次のフェーズも手札に Seinfeld Strategy が確定出現。連続使用（x${ns}）で合計 +${nb} 進捗！`,
         },
         'es-MX': {
           title: `Racha Seinfeld (x${s})`,
-          desc: `Â¡No rompas la cadena! Seinfeld Strategy saldrÃ¡ seguro la prÃ³xima fase. Al llegar a x${ns} ganas +${nb} Progreso.`,
+          desc: `¡No rompas la cadena! Seinfeld Strategy saldrá seguro la próxima fase. Al llegar a x${ns} ganas +${nb} Progreso.`,
         },
       };
       return map[locale];
@@ -80,23 +80,23 @@ export function getDynamicConditionText(
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
           title: `Leitner System (Box ${box}/3)`,
-          desc: `Your flashcards reached Box ${box}/3. Playing Leitner System again promotes it to Box ${nextBox} (${isBox2 ? '+15 Understanding & +1 Joy' : '+20 Understanding, +2 Joy, -1 Stress'}).`,
+          desc: `Your flashcards reached Box ${box}/3. Playing Leitner System again promotes it to Box ${nextBox} (${isBox2 ? '+16 Understanding & +1 Joy' : '+21 Understanding, +2 Joy, -1 Stress'}).`,
         },
         'en-slang': {
           title: `Leitner System (Box ${box}/3)`,
-          desc: `Deck is at Box ${box}/3. Next Leitner System levels it to Box ${nextBox} (${isBox2 ? '+15 Brain Juice & +1 Vibes' : '+20 Brain Juice, +2 Vibes, -1 Panic'}).`,
+          desc: `Deck is at Box ${box}/3. Next Leitner System levels it to Box ${nextBox} (${isBox2 ? '+16 Brain Juice & +1 Vibes' : '+21 Brain Juice, +2 Vibes, -1 Panic'}).`,
         },
         zh: {
-          title: `èŽ±ç‰¹çº³è®°å¿†ç®±ï¼ˆç¬¬ ${box}/3 æ ¼ï¼‰`,
-          desc: `ç¬”è®°å¡å·²å‡è‡³ç¬¬ ${box}/3 æ ¼ã€‚å†æ¬¡æ‰“å‡º Leitner System å°†å‡è‡³ç¬¬ ${nextBox} æ ¼ï¼ˆ${isBox2 ? '+15 ç†è§£åº¦ä¸Ž +1 æ„‰æ‚¦' : '+20 ç†è§£åº¦ã€+2 æ„‰æ‚¦ã€-1 åŽ‹åŠ›'}ï¼‰ã€‚`,
+          title: `莱特纳记忆箱（第 ${box}/3 格）`,
+          desc: `笔记卡已升至第 ${box}/3 格。再次打出 Leitner System 将升至第 ${nextBox} 格（${isBox2 ? '+16 理解度与 +1 愉悦' : '+21 理解度、+2 愉悦、-1 压力'}）。`,
         },
         ja: {
-          title: `ãƒ©ã‚¤ãƒˆãƒŠãƒ¼ãƒ»ã‚·ã‚¹ãƒ†ãƒ ï¼ˆãƒœãƒƒã‚¯ã‚¹ ${box}/3ï¼‰`,
-          desc: `ãƒŽãƒ¼ãƒˆãŒãƒ¬ãƒ™ãƒ« ${box}/3 ã«åˆ°é”ã€‚ã‚‚ã†ä¸€åº¦ Leitner System ã‚’ä½¿ã†ã¨ãƒœãƒƒã‚¯ã‚¹ ${nextBox} ã¸æ˜‡æ ¼ï¼ˆ${isBox2 ? 'ç†è§£åº¦ +15 & ãƒ¡ãƒ³ã‚¿ãƒ« +1' : 'ç†è§£åº¦ +20ã€ãƒ¡ãƒ³ã‚¿ãƒ« +2ã€ã‚¹ãƒˆãƒ¬ã‚¹ -1'}ï¼‰ã€‚`,
+          title: `ライトナー・システム（ボックス ${box}/3）`,
+          desc: `ノートがレベル ${box}/3 に到達。もう一度 Leitner System を使うとボックス ${nextBox} へ昇格（${isBox2 ? '理解度 +16 & メンタル +1' : '理解度 +21、メンタル +2、ストレス -1'}）。`,
         },
         'es-MX': {
           title: `Sistema Leitner (Caja ${box}/3)`,
-          desc: `Tus fichas subieron a la Caja ${box}/3. Usar Leitner System otra vez sube a Caja ${nextBox} (${isBox2 ? '+15 ComprensiÃ³n y +1 AlegrÃ­a' : '+20 ComprensiÃ³n, +2 AlegrÃ­a, -1 EstrÃ©s'}).`,
+          desc: `Tus fichas subieron a la Caja ${box}/3. Usar Leitner System otra vez sube a Caja ${nextBox} (${isBox2 ? '+16 Comprensión y +1 Alegría' : '+21 Comprensión, +2 Alegría, -1 Estrés'}).`,
         },
       };
       return map[locale];
@@ -116,16 +116,16 @@ export function getDynamicConditionText(
           desc: `Swapped subjects ${sw}x! Next swap drops +${u} Brain Juice and +${pr} Progress!`,
         },
         zh: {
-          title: `äº¤é”™è½®æ¢ï¼ˆåˆ‡æ¢ x${sw}ï¼‰`,
-          desc: `å·²åˆ‡æ¢ç§‘ç›® ${sw} æ¬¡ï¼ä¸‹æ¬¡åˆ‡æ¢ç§‘ç›®å¯èŽ· +${u} ç†è§£åº¦ä¸Ž +${pr} è¿›åº¦ï¼`,
+          title: `交错轮换（切换 x${sw}）`,
+          desc: `已切换科目 ${sw} 次！下次切换科目可获 +${u} 理解度与 +${pr} 进度！`,
         },
         ja: {
-          title: `ã‚¤ãƒ³ã‚¿ãƒ¼ãƒªãƒ¼ãƒ“ãƒ³ã‚°ï¼ˆåˆ‡æ›¿ x${sw}ï¼‰`,
-          desc: `ç§‘ç›®ã‚’ ${sw} å›žåˆ‡ã‚Šæ›¿ãˆã¾ã—ãŸï¼æ¬¡ã®åˆ‡æ›¿ã§ç†è§£åº¦ +${u}ã€é€²æ— +${pr} ãƒœãƒ¼ãƒŠã‚¹ï¼`,
+          title: `インターリービング（切替 x${sw}）`,
+          desc: `科目を ${sw} 回切り替えました！次の切替で理解度 +${u}、進捗 +${pr} ボーナス！`,
         },
         'es-MX': {
-          title: `RotaciÃ³n Interleaving (Cambios x${sw})`,
-          desc: `Â¡Cambiaste de materia ${sw} veces! El prÃ³ximo cambio da +${u} ComprensiÃ³n y +${pr} Progreso.`,
+          title: `Rotación Interleaving (Cambios x${sw})`,
+          desc: `¡Cambiaste de materia ${sw} veces! El próximo cambio da +${u} Comprensión y +${pr} Progreso.`,
         },
       };
       return map[locale];
@@ -143,16 +143,16 @@ export function getDynamicConditionText(
           desc: `Max Panic for ${step} phases straight! Hit 3 phases and you crash out & drop out!`,
         },
         zh: {
-          title: `æžåº¦é«˜åŽ‹ [é˜¶æ®µ ${step}/3]`,
-          desc: `åŽ‹åŠ›å·²è¿žç»­ ${step} ä¸ªé˜¶æ®µè¾¾åˆ°ä¸Šé™ï¼è‹¥æŒç»­æ»¡ 3 ä¸ªé˜¶æ®µï¼Œå°†ç›´æŽ¥å´©æºƒé€€å­¦ã€‚è¯·ç«‹åˆ»ä¼‘æ¯æˆ–é™åŽ‹ï¼`,
+          title: `极度高压 [阶段 ${step}/3]`,
+          desc: `压力已连续 ${step} 个阶段达到上限！若持续满 3 个阶段，将直接崩溃退学。请立刻休息或降压！`,
         },
         ja: {
-          title: `ã‚¹ãƒˆãƒ¬ã‚¹é™ç•Œ [ãƒ•ã‚§ãƒ¼ã‚º ${step}/3]`,
-          desc: `${step} ãƒ•ã‚§ãƒ¼ã‚ºé€£ç¶šã§ã‚¹ãƒˆãƒ¬ã‚¹ãŒæœ€å¤§ã§ã™ã€‚3 ãƒ•ã‚§ãƒ¼ã‚ºç¶šãã¨ç‡ƒãˆå°½ãç—‡å€™ç¾¤ã§ä¸­é€€ã—ã¦ã—ã¾ã„ã¾ã™ã€‚ä»Šã™ãä¼‘æ†©ã‚„ã‚¹ãƒˆãƒ¬ã‚¹è§£æ¶ˆã‚’ï¼`,
+          title: `ストレス限界 [フェーズ ${step}/3]`,
+          desc: `${step} フェーズ連続でストレスが最大です。3 フェーズ続くと燃え尽き症候群で中退してしまいます。今すぐ休憩やストレス解消を！`,
         },
         'es-MX': {
-          title: `EstrÃ©s CrÃ­tico [Fase ${step}/3]`,
-          desc: `Llevas ${step} fases seguidas con estrÃ©s mÃ¡ximo. Â¡Si llegas a 3 fases colapsarÃ¡s y reprobarÃ¡s!`,
+          title: `Estrés Crítico [Fase ${step}/3]`,
+          desc: `Llevas ${step} fases seguidas con estrés máximo. ¡Si llegas a 3 fases colapsarás y reprobarás!`,
         },
       };
       return map[locale];
@@ -170,16 +170,16 @@ export function getDynamicConditionText(
           desc: `Zero motivation for ${step} phases straight! 4 phases = instant apathy drop out!`,
         },
         zh: {
-          title: `ä¸§å¤±åŠ¨åŠ› [é˜¶æ®µ ${step}/4]`,
-          desc: `å·²è¿žç»­ ${step} ä¸ªé˜¶æ®µæ„‰æ‚¦å½’é›¶ï¼è‹¥æŒç»­æ»¡ 4 ä¸ªé˜¶æ®µï¼Œå°†å› å½»åº•å€¦æ€ è€Œé€€å­¦ã€‚è¯·å°½å¿«æ”¾æ¾æ¢å¤å¿ƒæƒ…ï¼`,
+          title: `丧失动力 [阶段 ${step}/4]`,
+          desc: `已连续 ${step} 个阶段愉悦归零！若持续满 4 个阶段，将因彻底倦怠而退学。请尽快放松恢复心情！`,
         },
         ja: {
-          title: `ç„¡æ°—åŠ›è­¦å‘Š [ãƒ•ã‚§ãƒ¼ã‚º ${step}/4]`,
-          desc: `${step} ãƒ•ã‚§ãƒ¼ã‚ºé€£ç¶šã§ãƒ¡ãƒ³ã‚¿ãƒ«ãŒ 0 ã§ã™ã€‚4 ãƒ•ã‚§ãƒ¼ã‚ºç¶šãã¨æ„æ¬²å–ªå¤±ã§ä¸­é€€ã«ãªã‚Šã¾ã™ã€‚æ—©ã‚ã«ä¼‘æ†©ã‚„æ°—åˆ†è»¢æ›ã‚’ï¼`,
+          title: `無気力警告 [フェーズ ${step}/4]`,
+          desc: `${step} フェーズ連続でメンタルが 0 です。4 フェーズ続くと意欲喪失で中退になります。早めに休憩や気分転換を！`,
         },
         'es-MX': {
-          title: `Riesgo de ApatÃ­a [Fase ${step}/4]`,
-          desc: `Llevas ${step} fases seguidas sin motivaciÃ³n. Â¡Si llegas a 4 fases abandonarÃ¡s el semestre!`,
+          title: `Riesgo de Apatía [Fase ${step}/4]`,
+          desc: `Llevas ${step} fases seguidas sin motivación. ¡Si llegas a 4 fases abandonarás el semestre!`,
         },
       };
       return map[locale];
@@ -190,23 +190,23 @@ export function getDynamicConditionText(
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
           title: 'Heavy Mental Burden',
-          desc: `Active tasks accumulation (${mb}/6): Energy consumption increases if mental burden exceeds 6.`,
+          desc: `Active tasks accumulation (${mb}/6): Each point over 6 cuts Progress by -10% (max -40%) and raises Energy drain.`,
         },
         'en-slang': {
           title: 'Heavy Headache',
-          desc: `Active task load (${mb}/6): Stamina drain jumps if Headache exceeds 6.`,
+          desc: `Active task load (${mb}/6): Every point past 6 nerfs Progress by -10% (cap -40%) and spikes Stamina drain.`,
         },
         zh: {
-          title: 'æ²‰é‡å¿ƒç†è´Ÿè·',
-          desc: `è¿›è¡Œä¸­ä»»åŠ¡ç§¯åŽ‹ï¼ˆ${mb}/6ï¼‰ï¼šè‹¥å¿ƒç†è´Ÿè·è¶…è¿‡ 6ï¼Œè¡ŒåŠ¨ä½“åŠ›æ¶ˆè€—å°†ä¼šå¢žåŠ ã€‚`,
+          title: '沉重心理负荷',
+          desc: `进行中任务积压（${mb}/6）：每超出 6 点 1 分将降低 10% 进度（上限 -40%）并增加体力消耗。`,
         },
         ja: {
-          title: 'é‡ã„é ­è„³è² æ‹…',
-          desc: `é€²è¡Œä¸­èª²é¡Œã®è“„ç©ï¼ˆ${mb}/6ï¼‰ï¼šé ­è„³è² æ‹…ãŒ 6 ã‚’è¶…ãˆã‚‹ã¨å­¦ç¿’æ™‚ã®æ¶ˆè²»ä½“åŠ›ãŒå¢—åŠ ã—ã¾ã™ã€‚`,
+          title: '重い頭脳負担',
+          desc: `進行中課題の蓄積（${mb}/6）：6 を 1 超えるごとに進捗 -10%（最大 -40%）＆ 体力消費増加。`,
         },
         'es-MX': {
           title: 'Carga Mental Pesada',
-          desc: `AcumulaciÃ³n de tareas (${mb}/6): El gasto de EnergÃ­a sube si la carga mental pasa de 6.`,
+          desc: `Acumulación de tareas (${mb}/6): Cada punto arriba de 6 recorta -10% Avance (máx. -40%) y sube el gasto de Pilas.`,
         },
       };
       return map[locale];
@@ -223,16 +223,16 @@ export function getDynamicConditionText(
           desc: 'Passive: Morning hand has 1 less card (2 cards) and Chill Out Stamina heal is cut by 50%.',
         },
         zh: {
-          title: 'æ™¨é—´å€¦æ€ ï¼ˆå¤œè¡Œç¼ªæ–¯ï¼‰',
-          desc: 'è§’è‰²è¢«åŠ¨ï¼šæ—©æ™¨é˜¶æ®µæ‰‹ç‰Œæ•° -1ï¼ˆä»… 2 å¼ ï¼‰ï¼Œä¸”ä¼‘æ¯æ¢å¤çš„ä½“åŠ›å‡åŠã€‚',
+          title: '晨间倦怠（夜行缪斯）',
+          desc: '角色被动：早晨阶段手牌数 -1（仅 2 张），且休息恢复的体力减半。',
         },
         ja: {
-          title: 'æœã®æ°—ã ã‚‹ã•ï¼ˆå¤œåž‹ãƒŸãƒ¥ãƒ¼ã‚ºï¼‰',
-          desc: 'ã‚­ãƒ£ãƒ©å›ºæœ‰ï¼šæœãƒ•ã‚§ãƒ¼ã‚ºã¯æ‰‹æœ­ãŒ 1 æžšæ¸›ã‚Šï¼ˆ2æžšï¼‰ã€ä¼‘æ†©ã®ä½“åŠ›å›žå¾©ã‚‚ 50% æ¸›å°‘ã™ã‚‹ã€‚',
+          title: '朝の気だるさ（夜型ミューズ）',
+          desc: 'キャラ固有：朝フェーズは手札が 1 枚減り（2枚）、休憩の体力回復も 50% 減少する。',
         },
         'es-MX': {
           title: 'Flojera Matutina (Musa Nocturna)',
-          desc: 'Pasiva: En la MaÃ±ana robas 1 carta menos (solo 2) y recuperas 50% menos EnergÃ­a al descansar.',
+          desc: 'Pasiva: En la Mañana robas 1 carta menos (solo 2) y recuperas 50% menos Energía al descansar.',
         },
       };
       return map[locale];
@@ -242,23 +242,23 @@ export function getDynamicConditionText(
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
           title: 'Night Surge (Nirmala)',
-          desc: 'Passive: Study card Progress and Understanding gains are multiplied by 1.75x at Night.',
+          desc: 'Passive: Study card Progress and Understanding gains are multiplied by 1.5x (+50%) at Night.',
         },
         'en-slang': {
           title: 'Night Surge (Nirmala)',
-          desc: 'Passive: Study Progress & Brain Juice hit 1.75x at Night!',
+          desc: 'Passive: Study Progress & Brain Juice hit 1.5x (+50%) at Night!',
         },
         zh: {
-          title: 'å¤œé—´çˆ†å‘ï¼ˆNirmalaï¼‰',
-          desc: 'è¢«åŠ¨ï¼šå¤œæ™šé˜¶æ®µå­¦ä¹ å¡çš„è¿›åº¦ä¸Žç†è§£åº¦èŽ·å–æå‡è‡³ 1.75 å€ã€‚',
+          title: '夜间爆发（Nirmala）',
+          desc: '被动：夜晚阶段学习卡的进度与理解度获取提升至 1.5 倍（+50%）。',
         },
         ja: {
-          title: 'ãƒŠã‚¤ãƒˆã‚µãƒ¼ã‚¸ï¼ˆNirmalaï¼‰',
-          desc: 'ãƒ‘ãƒƒã‚·ãƒ–ï¼šå¤œãƒ•ã‚§ãƒ¼ã‚ºä¸­ã€å­¦ç¿’ã‚«ãƒ¼ãƒ‰ã®é€²æ—ã¨ç†è§£åº¦ç²å¾—ãŒ 1.75 å€ã«ãªã‚‹ã€‚',
+          title: 'ナイトサージ（Nirmala）',
+          desc: 'パッシブ：夜フェーズ中、学習カードの進捗と理解度獲得が 1.5 倍（+50%）になる。',
         },
         'es-MX': {
           title: 'Impulso Nocturno (Nirmala)',
-          desc: 'Pasiva: El Progreso y ComprensiÃ³n al estudiar se multiplican x1.75 en la Noche.',
+          desc: 'Pasiva: El Progreso y Comprensión al estudiar se multiplican x1.5 (+50%) en la Noche.',
         },
       };
       return map[locale];
@@ -276,16 +276,16 @@ export function getDynamicConditionText(
           desc: 'System bricked! Adapt cards locked, Reserve wiped (0), Panic min 4, Stamina max 4, Vibes max 1, -50% Progress & Brain Juice.',
         },
         zh: {
-          title: `è¿‡è½½å´©æºƒï¼ˆå‰©ä½™ ${left} å¤©ï¼‰`,
-          desc: 'é€‚åº”ç³»ç»Ÿå¡æ­»ï¼šAdapt å¡é”å®šï¼Œå‚¨å¤‡èƒ½é‡æ¸…é›¶ï¼ŒåŽ‹åŠ›æœ€ä½Ž 4ã€ä½“åŠ›ä¸Šé™ 4ã€æ„‰æ‚¦ä¸Šé™ 1ï¼Œè¿›åº¦ä¸Žç†è§£åº¦ -50%ã€‚',
+          title: `过载崩溃（剩余 ${left} 天）`,
+          desc: '适应系统卡死：Adapt 卡锁定，储备能量清零，压力最低 4、体力上限 4、愉悦上限 1，进度与理解度 -50%。',
         },
         ja: {
-          title: `éŽè² è·çŠ¶æ…‹ï¼ˆæ®‹ã‚Š ${left} æ—¥ï¼‰`,
-          desc: 'é©å¿œã‚·ã‚¹ãƒ†ãƒ åœæ­¢ï¼šAdapt ã‚«ãƒ¼ãƒ‰ãƒ­ãƒƒã‚¯ã€äºˆå‚™ã‚¨ãƒãƒ«ã‚®ãƒ¼ 0ã€ã‚¹ãƒˆãƒ¬ã‚¹ä¸‹é™ 4ã€ä½“åŠ›ä¸Šé™ 4ã€ãƒ¡ãƒ³ã‚¿ãƒ«ä¸Šé™ 1ã€é€²æ—ãƒ»ç†è§£åº¦ -50%ã€‚',
+          title: `過負荷状態（残り ${left} 日）`,
+          desc: '適応システム停止：Adapt カードロック、予備エネルギー 0、ストレス下限 4、体力上限 4、メンタル上限 1、進捗・理解度 -50%。',
         },
         'es-MX': {
-          title: `Saturado (${left} dÃ­as restantes)`,
-          desc: 'Sistema trabado: Cartas Adapt bloqueadas, Reserva en 0, EstrÃ©s mÃ­n. 4, EnergÃ­a mÃ¡x. 4, AlegrÃ­a mÃ¡x. 1, -50% Progreso y ComprensiÃ³n.',
+          title: `Saturado (${left} días restantes)`,
+          desc: 'Sistema trabado: Cartas Adapt bloqueadas, Reserva en 0, Estrés mín. 4, Energía máx. 4, Alegría máx. 1, -50% Progreso y Comprensión.',
         },
       };
       return map[locale];
@@ -297,23 +297,23 @@ export function getDynamicConditionText(
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
           title: `Adaptation Burden (${bStacks} Stacks)`,
-          desc: `Each Adapt card adds 1â€“5 burden stacks. Each stack adds +0.75% Overwhelmed risk at phase start (Current risk: ${riskPct}%).`,
+          desc: `Each Adapt card adds 1–5 burden stacks. Each stack adds +0.75% Overwhelmed risk at phase start (Current risk: ${riskPct}%).`,
         },
         'en-slang': {
           title: `Adapt Load (${bStacks} Stacks)`,
-          desc: `Every Adapt move adds 1â€“5 load stacks (+0.75% Overwhelmed risk per stack each phase. Current: ${riskPct}%).`,
+          desc: `Every Adapt move adds 1–5 load stacks (+0.75% Overwhelmed risk per stack each phase. Current: ${riskPct}%).`,
         },
         zh: {
-          title: `é€‚åº”è´Ÿè·ï¼ˆ${bStacks} å±‚ï¼‰`,
-          desc: `æ¯æ¬¡ä½¿ç”¨ Adapt å¡å¢žåŠ  1â€“5 å±‚è´Ÿè·ï¼Œæ¯å±‚åœ¨å›žåˆåˆå¸¦æ¥ +0.75% è¿‡è½½é£Žé™©ï¼ˆå½“å‰é£Žé™©ï¼š${riskPct}%ï¼‰ã€‚`,
+          title: `适应负荷（${bStacks} 层）`,
+          desc: `每次使用 Adapt 卡增加 1–5 层负荷，每层在回合初带来 +0.75% 过载风险（当前风险：${riskPct}%）。`,
         },
         ja: {
-          title: `é©å¿œè² è·ï¼ˆ${bStacks} ã‚¹ã‚¿ãƒƒã‚¯ï¼‰`,
-          desc: `Adapt ã‚«ãƒ¼ãƒ‰ä½¿ç”¨ã”ã¨ã« 1ã€œ5 ã‚¹ã‚¿ãƒƒã‚¯å¢—åŠ ã€‚1 ã‚¹ã‚¿ãƒƒã‚¯ã«ã¤ããƒ•ã‚§ãƒ¼ã‚ºé–‹å§‹æ™‚ã®éŽè² è·ãƒªã‚¹ã‚¯ +0.75%ï¼ˆç¾åœ¨ï¼š${riskPct}%ï¼‰ã€‚`,
+          title: `適応負荷（${bStacks} スタック）`,
+          desc: `Adapt カード使用ごとに 1〜5 スタック増加。1 スタックにつきフェーズ開始時の過負荷リスク +0.75%（現在：${riskPct}%）。`,
         },
         'es-MX': {
           title: `Carga Adaptativa (${bStacks} Cargas)`,
-          desc: `Cada carta Adapt suma 1â€“5 cargas (+0.75% riesgo de SaturaciÃ³n por carga. Riesgo actual: ${riskPct}%).`,
+          desc: `Cada carta Adapt suma 1–5 cargas (+0.75% riesgo de Saturación por carga. Riesgo actual: ${riskPct}%).`,
         },
       };
       return map[locale];
@@ -323,24 +323,24 @@ export function getDynamicConditionText(
       const res = p.reserve;
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
-          title: `Energy Reserve (${res}âš¡)`,
+          title: `Energy Reserve (${res}⚡)`,
           desc: 'Stored adaptive energy. Automatically spent to cover Energy shortfalls when playing technique cards.',
         },
         'en-slang': {
-          title: `Stamina Reserve (${res}âš¡)`,
+          title: `Stamina Reserve (${res}⚡)`,
           desc: 'Banked adaptive juice. Auto-covers Stamina shortages when playing cards.',
         },
         zh: {
-          title: `å‚¨å¤‡èƒ½é‡ï¼ˆ${res}âš¡ï¼‰`,
-          desc: 'è‡ªé€‚åº”è½¬æ¢å‚¨å­˜çš„èƒ½é‡ã€‚æ‰“å‡ºå­¦ä¹ å¡ä½“åŠ›ä¸è¶³æ—¶å°†è‡ªåŠ¨æŠµæ‰£ã€‚',
+          title: `储备能量（${res}⚡）`,
+          desc: '自适应转换储存的能量。打出学习卡体力不足时将自动抵扣。',
         },
         ja: {
-          title: `äºˆå‚™ã‚¨ãƒãƒ«ã‚®ãƒ¼ï¼ˆ${res}âš¡ï¼‰`,
-          desc: 'é©å¿œå¤‰æ›ã§è“„ãˆãŸã‚¨ãƒãƒ«ã‚®ãƒ¼ã€‚ã‚«ãƒ¼ãƒ‰ä½¿ç”¨æ™‚ã«ä½“åŠ›ãŒè¶³ã‚Šãªã„å ´åˆã€è‡ªå‹•çš„ã«è£œå¡«ã•ã‚Œã‚‹ã€‚',
+          title: `予備エネルギー（${res}⚡）`,
+          desc: '適応変換で蓄えたエネルギー。カード使用時に体力が足りない場合、自動的に補填される。',
         },
         'es-MX': {
-          title: `Reserva de EnergÃ­a (${res}âš¡)`,
-          desc: 'EnergÃ­a adaptativa guardada. Se usa automÃ¡ticamente para cubrir faltantes al jugar cartas.',
+          title: `Reserva de Energía (${res}⚡)`,
+          desc: 'Energía adaptativa guardada. Se usa automáticamente para cubrir faltantes al jugar cartas.',
         },
       };
       return map[locale];
@@ -358,16 +358,16 @@ export function getDynamicConditionText(
           desc: 'Clinical emergency! Stamina & Vibes locked at 1, Panic +1/phase. 33% Revival draw rate. 8 phases without Revival = game over!',
         },
         zh: {
-          title: `CODE BLUEï¼ˆ${cb}/8 é˜¶æ®µåŽå´©æºƒï¼‰`,
-          desc: 'ä¸´åºŠæ€¥æ•‘è­¦æŠ¥ï¼ä½“åŠ›ä¸Žæ„‰æ‚¦é”å®šä¸º 1ï¼Œæ¯é˜¶æ®µåŽ‹åŠ› +1ï¼ŒæŠ½åˆ° Revival æ¦‚çŽ‡ 33%ã€‚è‹¥æ’‘è¿‡ 8 é˜¶æ®µæœªæ‰“å‡º Revival å°†é€€å­¦ï¼',
+          title: `CODE BLUE（${cb}/8 阶段后崩溃）`,
+          desc: '临床急救警报！体力与愉悦锁定为 1，每阶段压力 +1，抽到 Revival 概率 33%。若撑过 8 阶段未打出 Revival 将退学！',
         },
         ja: {
-          title: `CODE BLUEï¼ˆå´©å£Šã¾ã§ ${cb}/8 ãƒ•ã‚§ãƒ¼ã‚ºï¼‰`,
-          desc: 'åŒ»ç™‚ç·Šæ€¥äº‹æ…‹ï¼ä½“åŠ›ã¨ãƒ¡ãƒ³ã‚¿ãƒ«ãŒ 1 ã«å›ºå®šã€æ¯Žãƒ•ã‚§ãƒ¼ã‚ºã‚¹ãƒˆãƒ¬ã‚¹ +1ã€‚Revival å‡ºç¾çŽ‡ 33%ã€‚8 ãƒ•ã‚§ãƒ¼ã‚ºä»¥å†…ã« Revival ã‚’å‡ºã›ãªã„ã¨å´©å£Šãƒ»ä¸­é€€ã«ãªã‚‹ï¼',
+          title: `CODE BLUE（崩壊まで ${cb}/8 フェーズ）`,
+          desc: '医療緊急事態！体力とメンタルが 1 に固定、毎フェーズストレス +1。Revival 出現率 33%。8 フェーズ以内に Revival を出せないと崩壊・中退になる！',
         },
         'es-MX': {
           title: `CODE BLUE (${cb}/8 Fases al Colapso)`,
-          desc: 'Â¡Emergencia clÃ­nica! EnergÃ­a y AlegrÃ­a en 1, EstrÃ©s +1/fase. 33% chance de robar Revival. Â¡8 fases sin Revival = colapso!',
+          desc: '¡Emergencia clínica! Energía y Alegría en 1, Estrés +1/fase. 33% chance de robar Revival. ¡8 fases sin Revival = colapso!',
         },
       };
       return map[locale];
@@ -385,16 +385,16 @@ export function getDynamicConditionText(
           desc: `Hit max Panic ${cs}x. 3x triggers CODE BLUE! Rest heal drops 33% per stack.`,
         },
         zh: {
-          title: `ä¸´ç•Œé˜ˆå€¼ï¼ˆæ»¡åŽ‹ ${cs}/3 æ¬¡ï¼‰`,
-          desc: `åŽ‹åŠ›ç´¯è®¡è¾¾åˆ°ä¸Šé™ ${cs} æ¬¡ã€‚æ»¡ 3 æ¬¡å°†ç›´æŽ¥è§¦å‘ CODE BLUEï¼æ¯å±‚ä½¿ä¼‘æ¯æ¢å¤é™ä½Ž 33%ã€‚`,
+          title: `临界阈值（满压 ${cs}/3 次）`,
+          desc: `压力累计达到上限 ${cs} 次。满 3 次将直接触发 CODE BLUE！每层使休息恢复降低 33%。`,
         },
         ja: {
-          title: `è‡¨ç•Œãƒ©ã‚¤ãƒ³ï¼ˆæœ€å¤§ã‚¹ãƒˆãƒ¬ã‚¹ ${cs}/3ï¼‰`,
-          desc: `ã‚¹ãƒˆãƒ¬ã‚¹ãŒä¸Šé™(10)ã« ${cs} å›žåˆ°é”ã€‚3 å›žã«é”ã™ã‚‹ã¨ CODE BLUE ãŒç™ºå‹•ï¼1 ã‚¹ã‚¿ãƒƒã‚¯ã”ã¨ã«ä¼‘æ†©å›žå¾©ãŒ 33% æ¸›å°‘ã€‚`,
+          title: `臨界ライン（最大ストレス ${cs}/3）`,
+          desc: `ストレスが上限(10)に ${cs} 回到達。3 回に達すると CODE BLUE が発動！1 スタックごとに休憩回復が 33% 減少。`,
         },
         'es-MX': {
-          title: `Umbral CrÃ­tico (${cs}/3 EstrÃ©s MÃ¡x.)`,
-          desc: `El estrÃ©s llegÃ³ al mÃ¡ximo ${cs} veces. Â¡A las 3 se activa CODE BLUE! CuraciÃ³n al descansar -33% por carga.`,
+          title: `Umbral Crítico (${cs}/3 Estrés Máx.)`,
+          desc: `El estrés llegó al máximo ${cs} veces. ¡A las 3 se activa CODE BLUE! Curación al descansar -33% por carga.`,
         },
       };
       return map[locale];
@@ -411,16 +411,16 @@ export function getDynamicConditionText(
           desc: 'Clean recovery: While off critical stacks, Chill Out heals +50% Stamina and clears more Panic.',
         },
         zh: {
-          title: 'ä¼˜è´¨æ¢å¤ï¼ˆ+50% æ¢å¤ï¼‰',
-          desc: 'ä¸´åºŠæ¢å¤ï¼šæœªå¤„äºŽä¸´ç•ŒçŠ¶æ€æ—¶ï¼Œå¿«é€Ÿä¼‘æ¯å¤šæ¢å¤ 50% ä½“åŠ›å¹¶æ›´æœ‰æ•ˆç¼“è§£åŽ‹åŠ›ã€‚',
+          title: '优质恢复（+50% 恢复）',
+          desc: '临床恢复：未处于临界状态时，快速休息多恢复 50% 体力并更有效缓解压力。',
         },
         ja: {
-          title: 'æœ€è‰¯ã®ä¼‘æ¯ï¼ˆå›žå¾© +50%ï¼‰',
-          desc: 'è‡¨åºŠãƒªã‚«ãƒãƒªãƒ¼ï¼šè‡¨ç•ŒçŠ¶æ…‹ã§ãªã„é™ã‚Šã€å°ä¼‘æ­¢ã§ã®ä½“åŠ›å›žå¾©ãŒ +50% å¢—åŠ ã—ã‚¹ãƒˆãƒ¬ã‚¹ã‚‚åŠ¹çŽ‡ã‚ˆãä¸‹ãŒã‚‹ã€‚',
+          title: '最良の休息（回復 +50%）',
+          desc: '臨床リカバリー：臨界状態でない限り、小休止での体力回復が +50% 増加しストレスも効率よく下がる。',
         },
         'es-MX': {
-          title: 'Descanso Ã“ptimo (+50% CuraciÃ³n)',
-          desc: 'RecuperaciÃ³n clÃ­nica: Mientras no estÃ©s en umbral crÃ­tico, Descanso RÃ¡pido cura +50% EnergÃ­a y baja mÃ¡s EstrÃ©s.',
+          title: 'Descanso Óptimo (+50% Curación)',
+          desc: 'Recuperación clínica: Mientras no estés en umbral crítico, Descanso Rápido cura +50% Energía y baja más Estrés.',
         },
       };
       return map[locale];
@@ -440,15 +440,15 @@ export function getDynamicConditionText(
         },
         zh: {
           title: String(title),
-          desc: hint ? `å½“å‰è§’è‰²çŠ¶æ€ï¼š${hint}ã€‚` : `ã€Œ${title}ã€æ­£åœ¨ç”Ÿæ•ˆå¹¶å½±å“ä½ çš„å­¦ä¹ ã€‚`,
+          desc: hint ? `当前角色状态：${hint}。` : `「${title}」正在生效并影响你的学习。`,
         },
         ja: {
           title: String(title),
-          desc: hint ? `ç™ºå‹•ä¸­ã®çŠ¶æ…‹ï¼š${hint}ã€‚` : `ã€Œ${title}ã€ãŒç™ºå‹•ä¸­ã§ã€å­¦ç¿’ã«å½±éŸ¿ã‚’ä¸Žãˆã¦ã„ã¾ã™ã€‚`,
+          desc: hint ? `発動中の状態：${hint}。` : `「${title}」が発動中で、学習に影響を与えています。`,
         },
         'es-MX': {
           title: String(title),
-          desc: hint ? `CondiciÃ³n activa: ${hint}.` : `"${title}" estÃ¡ activo e influye en tu estudio.`,
+          desc: hint ? `Condición activa: ${hint}.` : `"${title}" está activo e influye en tu estudio.`,
         },
       };
       return map[locale];

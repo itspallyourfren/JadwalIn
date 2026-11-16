@@ -86,41 +86,41 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
   })
 
   it('calculates TEK_05 Seinfeld streak bonus on progress and joy', () => {
-    // Streak 1 (base)
+    // Streak 1 (base, joy 0)
     const run1 = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
     const res1 = calculateTechniqueEffect(run1, 'TEK_05', 'TSK-0101', rng)
     expect(res1.progressGain).toBe(10) // 8 * 1.2 = 9.6 -> 10
-    expect(res1.nextJoy).toBe(4) // 6 - 2
+    expect(res1.nextJoy).toBe(6) // 6 + 0
     expect(res1.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x1', durationTurns: 2 })
 
-    // Streak 2 (bonus +4 prog, no joy)
+    // Streak 2 (bonus +4 prog, no joy loss)
     const run2 = createMockRun({
       stats: { energy: 8, joy: 6, stress: 2 },
       activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x1', durationTurns: 1 }],
     })
     const res2 = calculateTechniqueEffect(run2, 'TEK_05', 'TSK-0101', rng)
     expect(res2.progressGain).toBe(14) // 10 base + 4 bonus = 14
-    expect(res2.nextJoy).toBe(4)
+    expect(res2.nextJoy).toBe(6)
     expect(res2.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x2', durationTurns: 2 })
 
-    // Streak 3 (bonus +6 prog, no joy)
+    // Streak 3 (bonus +6 prog, no joy loss)
     const run3 = createMockRun({
       stats: { energy: 8, joy: 6, stress: 2 },
       activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x2', durationTurns: 1 }],
     })
     const res3 = calculateTechniqueEffect(run3, 'TEK_05', 'TSK-0101', rng)
     expect(res3.progressGain).toBe(16) // 10 base + 6 bonus = 16
-    expect(res3.nextJoy).toBe(4)
+    expect(res3.nextJoy).toBe(6)
     expect(res3.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x3', durationTurns: 2 })
   })
 
-  it('calculates TEK_06 85% rule with +25 base progress below 85% and drops to 1 at >=85% or on Tugas Akhir', () => {
+  it('calculates TEK_06 Rule of 85 with +22 base progress below 85% and drops to 1 at >=85% or on Tugas Akhir', () => {
     const runMid = createMockRun()
     runMid.activeTasks[0].progress = 25 // 25/40 = 62.5% (< 85%)
     const resMid = calculateTechniqueEffect(runMid, 'TEK_06', 'TSK-0101', rng)
     expect(resMid.targetCompletedInstant).toBe(false)
-    expect(resMid.progressGain).toBe(30) // 25 * 1.2 = 30
-    expect(resMid.nextStress).toBe(5) // 2 + 3
+    expect(resMid.progressGain).toBe(26) // 22 * 1.2 = 26.4 -> 26
+    expect(resMid.nextStress).toBe(6) // 2 + 4
     expect(resMid.nextJoy).toBe(4) // 6 - 2
 
     const runHigh = createMockRun()
@@ -200,21 +200,29 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(resWoop.nextStress).toBe(5) // 4 + 1 (capped!)
   })
 
-  it('calculates TEK_14 Premortem locking stress to 9 and buffing with E:-4, J:-4, S:+4', () => {
+  it('calculates TEK_14 Premortem locking stress to 9 and buffing with E:-4, J:-3, S:+4', () => {
     const run = createMockRun({ stats: { energy: 7, joy: 5, stress: 3 } })
     const res = calculateTechniqueEffect(run, 'TEK_14', 'TSK-0101', rng)
     expect(res.energyCost).toBe(-4)
-    expect(res.nextJoy).toBe(1) // 5 - 4
+    expect(res.nextJoy).toBe(2) // 5 - 3
     expect(res.nextStress).toBe(9) // locked to 9
     expect(res.newConditions.some((c) => c.key === 'buff_premortem')).toBe(true)
   })
 
-  it('calculates TEK_15 Feynman buffing understanding by +25%', () => {
-    const run = createMockRun({
+  it('calculates TEK_15 Feynman buffing understanding by +25% and +2 instant if Stress <= 3', () => {
+    const runLowStress = createMockRun({
+      stats: { energy: 8, joy: 6, stress: 3 },
       activeConditions: [{ key: 'buff_feynman', name: 'Metode Feynman (+25% Paham)', durationTurns: 3 }],
     })
-    const res = calculateTechniqueEffect(run, 'TEK_15', 'TSK-0101', rng)
-    expect(res.extraUnderstanding).toBe(13)
+    const resLow = calculateTechniqueEffect(runLowStress, 'TEK_15', 'TSK-0101', rng)
+    expect(resLow.extraUnderstanding).toBe(15) // round(10 * 1.25) + 2 = 15
+
+    const runHighStress = createMockRun({
+      stats: { energy: 8, joy: 6, stress: 5 },
+      activeConditions: [{ key: 'buff_feynman', name: 'Metode Feynman (+25% Paham)', durationTurns: 3 }],
+    })
+    const resHigh = calculateTechniqueEffect(runHighStress, 'TEK_15', 'TSK-0101', rng)
+    expect(resHigh.extraUnderstanding).toBe(13) // round(10 * 1.25) = 13
   })
 
   it('calculates TEK_16 Active Recall bonus 17% understanding and base 7 progress', () => {
@@ -229,7 +237,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     const run = createMockRun({ phase: 'Malam' })
     const res = calculateTechniqueEffect(run, 'TEK_17', 'TSK-0101', rng)
     expect(res.skipNextPhase).toBe(false)
-    expect(res.progressGain).toBe(22) // 18 * 1.2 = 21.6 -> 22
+    expect(res.progressGain).toBe(18) // 15 * 1.2 = 18
     expect(res.extraUnderstanding).toBe(8)
     expect(res.energyCost).toBe(-6) // -5 - 1 (Raden CHR-01 night trait)
   })
@@ -243,30 +251,30 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
   })
 
   it('calculates TEK_20 Leitner System with 3-box tiered progression', () => {
-    // Kotak 1: 10 understanding
+    // Kotak 1: 11 understanding
     const run1 = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
     const res1 = calculateTechniqueEffect(run1, 'TEK_20', 'TSK-0101', rng)
-    expect(res1.extraUnderstanding).toBe(10)
+    expect(res1.extraUnderstanding).toBe(11)
     expect(res1.nextJoy).toBe(4) // 6 - 2
     expect(res1.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 1' })
 
-    // Kotak 2: 15 understanding + 1 Joy
+    // Kotak 2: 16 understanding + 1 Joy
     const run2 = createMockRun({
       stats: { energy: 8, joy: 6, stress: 2 },
       activeConditions: [{ key: 'leitner_box_count', name: 'Leitner Kotak 1', durationTurns: -1 }],
     })
     const res2 = calculateTechniqueEffect(run2, 'TEK_20', 'TSK-0101', rng)
-    expect(res2.extraUnderstanding).toBe(15)
+    expect(res2.extraUnderstanding).toBe(16)
     expect(res2.nextJoy).toBe(5) // 6 - 2 + 1 = 5
     expect(res2.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 2' })
 
-    // Kotak 3: 20 understanding + 2 Joy, -1 Stress
+    // Kotak 3: 21 understanding + 2 Joy, -1 Stress
     const run3 = createMockRun({
       stats: { energy: 8, joy: 6, stress: 2 },
       activeConditions: [{ key: 'leitner_box_count', name: 'Leitner Kotak 2', durationTurns: -1 }],
     })
     const res3 = calculateTechniqueEffect(run3, 'TEK_20', 'TSK-0101', rng)
-    expect(res3.extraUnderstanding).toBe(20)
+    expect(res3.extraUnderstanding).toBe(21)
     expect(res3.nextJoy).toBe(6) // 6 - 2 + 2 = 6
     expect(res3.nextStress).toBe(3) // 2 + 2 - 1 = 3
     expect(res3.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 3' })
@@ -280,13 +288,15 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.splashCourse?.amount).toBe(10)
   })
 
-  it('calculates TEK_23 Side Hustle exclusive reducing mental burden', () => {
+  it('calculates TEK_23 Side Hustle exclusive reducing mental burden and supports mild -1 Joy roll', () => {
     const run = createMockRun({ characterId: 'CHR-04' })
-    const res = calculateTechniqueEffect(run, 'TEK_23', 'TSK-0101', rng)
+    const res = calculateTechniqueEffect(run, 'TEK_23', 'TSK-0101', () => 0.95) // subRoll 5 -> -1 Joy
     expect(res.newConditions.some((c) => c.key === 'buff_side_hustle')).toBe(true)
+    expect(res.fabianSideHustleResult).toEqual({ type: 'JOY', amount: -1 })
+    expect(res.nextJoy).toBe(8) // 6 + 3 - 1 = 8
   })
 
-  it('calculates TEK_24 Exhaust SKS (+40 TA <85%, 0 TA >=85%, +100 non-TA)', () => {
+  it('calculates TEK_24 Exhaust SKS (+30 TA <85%, 0 TA >=85%, +70 non-TA)', () => {
     const taTask: TaskRunState = {
       id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
       scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 20,
@@ -299,7 +309,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     })
     const resTaUnder = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0104', rng)
     expect(resTaUnder.course).toBe('Tugas Akhir Skripsi')
-    expect(resTaUnder.progressGain).toBe(40)
+    expect(resTaUnder.progressGain).toBe(30)
 
     const runTaOver = createMockRun({
       activeTasks: [{ ...taTask, progress: 85 }, ...createMockRun().activeTasks],
@@ -310,7 +320,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
 
     const resRegular = calculateTechniqueEffect(run, 'TEK_24', 'TSK-0101', rng)
     expect(resRegular.course).toBe('Komunikasi Massa')
-    expect(resRegular.progressGain).toBe(100)
+    expect(resRegular.progressGain).toBe(70)
   })
 
   it('calculates TEK_21 Mind Mapping +33% progress multiplier', () => {
@@ -356,10 +366,10 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(resBelow.progressGain).toBe(13)
   })
 
-  it('calculates TEK_28 Ivy Lee Method with neutral energy (0) and halving morning energy cost', () => {
+  it('calculates TEK_28 Ivy Lee Method with -2 energy and -1 morning energy discount + 6 progress', () => {
     const runMalam = createMockRun({ characterId: 'CHR-03', phase: 'Malam' })
     const res = calculateTechniqueEffect(runMalam, 'TEK_28', 'TSK-0101', rng)
-    expect(res.energyCost).toBe(0)
+    expect(res.energyCost).toBe(-2)
     expect(res.newConditions.some((c) => c.key === 'buff_ivy_lee')).toBe(true)
 
     const runPagi = createMockRun({
@@ -367,8 +377,8 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
       activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee Method', durationTurns: 1 }],
     })
     const resAction = calculateTechniqueEffect(runPagi, 'TEK_09', 'TSK-0101', rng)
-    expect(resAction.energyCost).toBe(-2) // 50% discount on -5
-    expect(resAction.progressGain).toBe(30) // 20 + 10 ivy lee bonus = 30
+    expect(resAction.energyCost).toBe(-4) // -1 discount on -5 -> -4
+    expect(resAction.progressGain).toBe(26) // 20 + 6 ivy lee bonus = 26
   })
 
   it('calculates TEK_29 Flow State Sprint adding +10 progress and locking stress when stress < 4', () => {
@@ -414,22 +424,22 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     const res = calculateTechniqueEffect(runAfterStudy, 'TEK_32', 'TSK-0101', rng)
     expect(res.extraUnderstanding).toBe(16)
     expect(res.energyCost).toBe(2)
-    expect(res.nextStress).toBe(2) // 5 + 0 - 3 = 2
+    expect(res.nextStress).toBe(3) // 5 + 1 - 3 = 3
     expect(res.nextJoy).toBe(8) // 5 + 1 + 2 = 8
   })
 
   it('calculates TEK_33 Biological Prime Time 4-Phase Flat 0 Cost Adaptive Boost', () => {
     const resPagi = calculateTechniqueEffect(createMockRun({ phase: 'Pagi', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect([resPagi.energyCost, resPagi.nextJoy, resPagi.nextStress, resPagi.extraUnderstanding, resPagi.progressGain]).toEqual([0, 10, 5, 0, 0])
+    expect([resPagi.energyCost, resPagi.nextJoy, resPagi.nextStress, resPagi.extraUnderstanding, resPagi.progressGain]).toEqual([0, 8, 5, 0, 0])
 
     const resSiang = calculateTechniqueEffect(createMockRun({ phase: 'Siang', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect([resSiang.energyCost, resSiang.nextJoy, resSiang.nextStress, resSiang.extraUnderstanding, resSiang.progressGain]).toEqual([0, 5, 5, 0, 15])
+    expect([resSiang.energyCost, resSiang.nextJoy, resSiang.nextStress, resSiang.extraUnderstanding, resSiang.progressGain]).toEqual([0, 5, 5, 0, 10])
 
     const resSore = calculateTechniqueEffect(createMockRun({ phase: 'Sore', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect([resSore.energyCost, resSore.nextJoy, resSore.nextStress, resSore.extraUnderstanding, resSore.progressGain]).toEqual([6, 5, 1, 0, 0])
+    expect([resSore.energyCost, resSore.nextJoy, resSore.nextStress, resSore.extraUnderstanding, resSore.progressGain]).toEqual([4, 5, 2, 0, 0])
 
     const resMalam = calculateTechniqueEffect(createMockRun({ phase: 'Malam', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-    expect([resMalam.energyCost, resMalam.nextJoy, resMalam.nextStress, resMalam.extraUnderstanding, resMalam.progressGain]).toEqual([6, 0, 0, 0, 0])
+    expect([resMalam.energyCost, resMalam.nextJoy, resMalam.nextStress, resMalam.extraUnderstanding, resMalam.progressGain]).toEqual([4, 2, 0, 0, 0])
   })
 
   it('calculates TEK_34 Hukum Parkinson granting +12 progress and +4 extra stress when deadline <= 2 cycles (8 babak)', () => {
@@ -510,7 +520,7 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
       stats: { energy: 6, joy: 5, stress: 5 },
     })
     const res = calculateTechniqueEffect(runAfterLecture, 'TEK_32', 'TSK-0101', rng)
-    expect([res.extraUnderstanding, res.energyCost, res.nextStress]).toEqual([16, 2, 2])
+    expect([res.extraUnderstanding, res.energyCost, res.nextStress]).toEqual([16, 2, 3])
   })
 
   it('locks stress to 9 under TEK_14 Premortem during subsequent card actions', () => {
@@ -519,46 +529,59 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.nextStress).toBe(9)
   })
 
-  it('consumes buff_ivy_lee when applying 50% energy discount in Pagi', () => {
+  it('consumes buff_ivy_lee when applying -1 energy discount in Pagi', () => {
     const runIvy = createMockRun({ phase: 'Pagi', stats: { energy: 8, joy: 5, stress: 4 }, activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 2 }] })
     const res = calculateTechniqueEffect(runIvy, 'TEK_01', 'TSK-0101', rng)
-    expect(res.energyCost).toBe(-1)
+    expect(res.energyCost).toBe(-2)
     expect(res.consumeIvyLee).toBe(true)
   })
 
-  it('applies The Zone universal bonus +4 progress and reduces energy cost by 1, plus Sheva CHR-06 synergy', () => {
+  it('applies The Zone universal bonus +5 progress and reduces energy cost by 1, plus Sheva CHR-06 synergy', () => {
     const res = calculateTechniqueEffect(createMockRun({ activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 2 }] }), 'TEK_01', 'TSK-0101', rng)
-    expect([res.progressGain, res.energyCost]).toEqual([15, -2])
+    expect([res.progressGain, res.energyCost]).toEqual([16, -2])
 
-    const resSheva = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-06', activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 2 }] }), 'TEK_01', 'TSK-0101', rng)
-    expect([resSheva.progressGain, resSheva.energyCost]).toEqual([18, 0])
+    const resSheva = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-06', activeConditions: [{ key: 'theZone', name: 'The Zone', durationTurns: 3 }] }), 'TEK_01', 'TSK-0101', rng)
+    expect([resSheva.progressGain, resSheva.energyCost]).toEqual([19, 0])
   })
 
-  it('applies Nirmala (CHR-02) 1.75x Night Surge multiplier at Malam', () => {
+  it('applies Nirmala (CHR-02) 1.5x Night Surge multiplier at Malam', () => {
     const res = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-02', phase: 'Malam' }), 'TEK_15', 'TSK-0101', rng)
-    expect([res.extraUnderstanding, res.progressGain]).toEqual([18, 8])
+    expect([res.extraUnderstanding, res.progressGain]).toEqual([17, 7])
   })
 
   it('applies Nirmala (CHR-02) In A Mood buff (+15% progress & understanding)', () => {
     const res = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-02', phase: 'Pagi', activeConditions: [{ key: 'in_a_mood', name: 'In A Mood', durationTurns: 1 }] }), 'TEK_15', 'TSK-0101', rng)
-    expect([res.extraUnderstanding, res.progressGain]).toEqual([12, 5])
+    expect([res.extraUnderstanding, res.progressGain]).toEqual([14, 5])
   })
 
-  it('applies Celyn (CHR-03) stress penalty on card with base progress > 10 and TA progress reduction', () => {
+  it('does NOT cap stacked progress multipliers above 3.0x', () => {
+    const run = createMockRun({
+      characterId: 'CHR-02',
+      phase: 'Malam',
+      courseUnderstanding: { 'Komunikasi Massa': 100 }, // baseMult = 2.0
+      activeConditions: [{ key: 'adrenalineRush', name: 'Adrenaline Rush', durationTurns: 1 }], // +1.0
+    })
+    // TEK_07 Ulysses: +1.0, Nirmala Malam: +0.75 -> total mult = 2.0 + 1.0 + 1.0 + 0.75 = 4.75 -> 14 * 4.75 = 66.5 -> 67
+    const res = calculateTechniqueEffect(run, 'TEK_07', 'TSK-0101', rng)
+    expect(res.progressGain).toBeGreaterThan(42) // > 14 * 3.0
+  })
+
+  it('applies Celyn (CHR-03) stress penalty on card with base progress > 10, +10% understanding on progress >= 10, and TA progress reduction', () => {
     // TEK_02 Task Chunking base progress 12 > 10, stress +3
     const resHigh = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-03', stats: { energy: 7, joy: 5, stress: 2 } }), 'TEK_02', 'TSK-0101', rng)
     expect(resHigh.nextStress).toBe(6) // base stress 2 + TEK_02 stress 3 + Celyn penalty 1 = 6
+    expect(resHigh.extraUnderstanding).toBe(1) // +1 min understanding bonus on >=10 progress
 
     // TEK_01 Pomodoro base progress 9 <= 10 (no penalty)
     const resLow = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-03', stats: { energy: 7, joy: 5, stress: 2 } }), 'TEK_01', 'TSK-0101', rng)
     expect(resLow.nextStress).toBe(3) // base stress 2 + TEK_01 stress 1 = 3
   })
 
-  it('applies Divan (CHR-05) -15% progress penalty on cards with 0 understanding', () => {
+  it('applies Divan (CHR-05) -20% progress penalty on cards with 0 understanding', () => {
     // TEK_02 Task Chunking has understanding: 0
     const resDivan = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-05' }), 'TEK_02', 'TSK-0101', rng)
-    // base mult 1.2 - 0.15 = 1.05 -> 12 * 1.05 = 12.6 -> 13
-    expect(resDivan.progressGain).toBe(13)
+    // base mult 1.2 - 0.20 = 1.00 -> 12 * 1.00 = 12
+    expect(resDivan.progressGain).toBe(12)
   })
 
   it('applies Fabian (CHR-04) Side Hustle random rolls', () => {
@@ -583,25 +606,48 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.targetCompletedInstant).toBeFalsy()
   })
 
-  it('applies Calm Noon granting +6 progress to active tasks in Malam phase', () => {
+  it('applies Calm Noon granting +4 progress to active tasks in Malam phase', () => {
     const res = calculateTechniqueEffect(createMockRun({ phase: 'Malam', activeConditions: [{ key: 'calmNoon', name: 'Calm Noon', durationTurns: 1 }] }), 'TEK_01', 'TSK-0101', rng)
-    expect(res.progressGain).toBe(17)
+    expect(res.progressGain).toBe(15)
   })
 
-  it('evaluatePhaseConditions triggers The Zone when Joy >= 9 and deactivates when Joy < 9', () => {
-    const condsActive = evaluatePhaseConditions({ energy: 5, joy: 9, stress: 5 }, 'Pagi', createMockRun().activeTasks, [])
-    expect(condsActive.some((c) => c.key === 'theZone')).toBe(true)
+  it('evaluatePhaseConditions triggers The Zone when Joy >= 7 && Stress <= 4, grants 3 turns to Sheva, and deactivates outside window', () => {
+    const condsActive = evaluatePhaseConditions({ energy: 5, joy: 7, stress: 4 }, 'Pagi', createMockRun().activeTasks, [])
+    expect(condsActive.find((c) => c.key === 'theZone')?.durationTurns).toBe(2)
 
-    const condsInactive = evaluatePhaseConditions({ energy: 5, joy: 8, stress: 2 }, 'Pagi', createMockRun().activeTasks, condsActive)
-    expect(condsInactive.some((c) => c.key === 'theZone')).toBe(false)
+    const shevaActive = evaluatePhaseConditions({ energy: 5, joy: 7, stress: 4 }, 'Pagi', createMockRun().activeTasks, [], undefined, 'CHR-06')
+    expect(shevaActive.find((c) => c.key === 'theZone')?.durationTurns).toBe(3)
+
+    const condsHighStress = evaluatePhaseConditions({ energy: 5, joy: 8, stress: 5 }, 'Pagi', createMockRun().activeTasks, condsActive)
+    expect(condsHighStress.some((c) => c.key === 'theZone')).toBe(false)
+
+    const condsLowJoy = evaluatePhaseConditions({ energy: 5, joy: 6, stress: 2 }, 'Pagi', createMockRun().activeTasks, condsActive)
+    expect(condsLowJoy.some((c) => c.key === 'theZone')).toBe(false)
   })
 
-  it('evaluatePhaseConditions triggers Task Freeze on low joy or many urgent tasks and clears at Joy >= 3', () => {
+  it('evaluatePhaseConditions triggers Task Freeze on low joy or many urgent tasks and clears at Joy >= 2', () => {
     const freezeLowJoy = evaluatePhaseConditions({ energy: 5, joy: 0, stress: 5 }, 'Pagi', createMockRun().activeTasks, [])
     expect(freezeLowJoy.some((c) => c.key === 'taskFreeze')).toBe(true)
 
-    const recovered = evaluatePhaseConditions({ energy: 5, joy: 3, stress: 5 }, 'Pagi', createMockRun().activeTasks, freezeLowJoy)
+    const recovered = evaluatePhaseConditions({ energy: 5, joy: 2, stress: 5 }, 'Pagi', createMockRun().activeTasks, freezeLowJoy)
     expect(recovered.some((c) => c.key === 'taskFreeze')).toBe(false)
+  })
+
+  it('applies Mental Burden -10% progress per point above 6 capped at -40%, while CHR-11 Nindya is immune', () => {
+    const makeBesar = (id: string) => ({
+      id, characterId: 'CHR-01', course: 'Komunikasi Massa', name: id, scale: 'Besar' as const,
+      targetUnderstanding: 50, targetProgress: 50, progress: 0, lifespanBabak: 20, remainingBabak: 10,
+      status: 'ACTIVE' as const, spawnRange: { minCycle: 1, maxCycle: 16 }, probability: 'Tinggi',
+    })
+    const heavyTasks = [makeBesar('TSK-0101'), makeBesar('TSK-0102'), makeBesar('TSK-0103'), makeBesar('TSK-0104')]
+    const pinnedIds = ['TSK-0101', 'TSK-0102', 'TSK-0103'] // burden = 9 + 1 unpinned = 10 -> 4 excess -> -40% cap
+    const resNormal = calculateTechniqueEffect(createMockRun({ activeTasks: heavyTasks, pinnedTaskIds: pinnedIds }), 'TEK_01', 'TSK-0101', rng)
+    const resBase = calculateTechniqueEffect(createMockRun(), 'TEK_01', 'TSK-0101', rng)
+    expect(resNormal.progressGain).toBeLessThan(resBase.progressGain)
+    expect(resNormal.progressGain).toBe(Math.round(11 * 0.7)) // stress 4 (+0.1) - burden cap 0.4 = 0.7x
+
+    const resNindya = calculateTechniqueEffect(createMockRun({ characterId: 'CHR-11', activeTasks: heavyTasks, pinnedTaskIds: pinnedIds }), 'TEK_01', 'TSK-0101', rng)
+    expect(resNindya.progressGain).toBe(resBase.progressGain)
   })
 
   it('evaluatePhaseConditions triggers Adrenaline Rush in Malam when task <= 4 babak remaining', () => {
@@ -628,10 +674,10 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
       expect(getEnergyColor(tek01.energy, cost)).toBe('#ff3600') // penalty red
     })
 
-    it('applies Ivy Lee Pagi 50% discount (cost decreases, color turns green)', () => {
+    it('applies Ivy Lee Pagi -1 energy discount (cost decreases, color turns green)', () => {
       const run = createMockRun({ phase: 'Pagi', activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 1 }] })
       const cost = calcEffectiveCardEnergy(tek01, run)
-      expect(cost).toBe(-1) // -floor(3 * 0.5) = -1
+      expect(cost).toBe(-2) // -3 + 1 = -2
       expect(getEnergyColor(tek01.energy, cost)).toBe('#16a34a') // discount green
     })
 
@@ -680,38 +726,38 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     it('evaluates TEK_33 Biological Prime Time in all 4 circadian phases', () => {
       const tek33 = getTechniqueData('TEK_33')!
 
-      // Pagi: Joy +5 (buff), Und +15 (buff), Energy 0 (neutral), Prog 0 (neutral), Stress 0 (neutral)
+      // Pagi: Joy +3 (buff), Und +10 (buff), Energy 0 (neutral), Prog 0 (neutral), Stress 0 (neutral)
       const runPagi = createMockRun({ phase: 'Pagi' })
       const pagiStats = calcEffectiveCardStats(tek33, runPagi)
       expect(pagiStats.energy).toBe(0)
-      expect(pagiStats.joy).toBe(5)
-      expect(pagiStats.understanding).toBe(15)
+      expect(pagiStats.joy).toBe(3)
+      expect(pagiStats.understanding).toBe(10)
       expect(pagiStats.progress).toBe(0)
       expect(pagiStats.status.joy).toBe('buff')
       expect(pagiStats.status.understanding).toBe('buff')
 
-      // Siang: Prog +15 (buff), Und +20 (buff), Joy 0 (neutral), Stress 0 (neutral)
+      // Siang: Prog +10 (buff), Und +12 (buff), Joy 0 (neutral), Stress 0 (neutral)
       const runSiang = createMockRun({ phase: 'Siang' })
       const siangStats = calcEffectiveCardStats(tek33, runSiang)
-      expect(siangStats.progress).toBe(15)
-      expect(siangStats.understanding).toBe(20)
+      expect(siangStats.progress).toBe(10)
+      expect(siangStats.understanding).toBe(12)
       expect(siangStats.status.progress).toBe('buff')
       expect(siangStats.status.understanding).toBe('buff')
 
-      // Sore: Energy +6 (buff), Stress -4 (buff)
+      // Sore: Energy +4 (buff), Stress -3 (buff)
       const runSore = createMockRun({ phase: 'Sore' })
       const soreStats = calcEffectiveCardStats(tek33, runSore)
-      expect(soreStats.energy).toBe(6)
-      expect(soreStats.stress).toBe(-4)
+      expect(soreStats.energy).toBe(4)
+      expect(soreStats.stress).toBe(-3)
       expect(soreStats.status.energy).toBe('buff')
       expect(soreStats.status.stress).toBe('buff')
 
-      // Malam: Energy +6 (buff), Stress -10 (buff), Joy -5 (debuff)
+      // Malam: Energy +4 (buff), Stress -6 (buff), Joy -3 (debuff)
       const runMalam = createMockRun({ phase: 'Malam' })
       const malamStats = calcEffectiveCardStats(tek33, runMalam)
-      expect(malamStats.energy).toBe(6)
-      expect(malamStats.stress).toBe(-10)
-      expect(malamStats.joy).toBe(-5)
+      expect(malamStats.energy).toBe(4)
+      expect(malamStats.stress).toBe(-6)
+      expect(malamStats.joy).toBe(-3)
       expect(malamStats.status.energy).toBe('buff')
       expect(malamStats.status.stress).toBe('buff')
       expect(malamStats.status.joy).toBe('debuff')

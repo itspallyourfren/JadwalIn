@@ -321,32 +321,22 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   }, [selectedCard, run, isStudyPrevAction, isTek31Free]);
   const previewDeltas = useMemo(() => {
     if (selectedCard) {
-      if (selectedCard.id === 'TEK_32' && isStudyPrevAction) {
-        return { energy: 2, joy: 2, stress: -3 };
-      }
-      if (selectedCard.id === 'TEK_31' && hasAnyLowProgressTask) {
+      if (selectedCard.id === 'TEK_38') return undefined;
+      if (run) {
+        const isFreeCard =
+          (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+          (selectedCard.id === 'TEK_31' && isTek31Free) ||
+          (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
+          selectedCard.id === 'TEK_36';
+        const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard);
         return {
-          energy: 0,
-          joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
-          stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
+          energy: effective.energy !== 0 ? effective.energy : undefined,
+          joy: effective.joy !== 0 ? effective.joy : undefined,
+          stress: effective.stress !== 0 ? effective.stress : undefined,
         };
       }
-      if (selectedCard.id === 'TEK_33') {
-        if (run?.phase === 'Pagi') return { joy: 5 };
-        if (run?.phase === 'Sore') return { energy: 6, stress: -4 };
-        if (run?.phase === 'Malam') return { energy: 6, joy: -5, stress: -10 };
-        return undefined;
-      }
-      const isFreeCard =
-        (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-        (selectedCard.id === 'TEK_31' && hasAnyLowProgressTask) ||
-        (run?.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
-        selectedCard.id === 'TEK_36';
-      const effectiveEnergy = run
-        ? calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard).energy
-        : selectedCard.energy;
       return {
-        energy: effectiveEnergy !== 0 ? effectiveEnergy : undefined,
+        energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
         joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
         stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
       };
@@ -358,7 +348,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       return { energy: Math.min(restEng, 10 - run.stats.energy), stress: -2 };
     }
     return undefined;
-  }, [selectedCard, isRestSelected, run?.stats.energy, run?.activeConditions, run?.phase, isStudyPrevAction, hasAnyLowProgressTask]);
+  }, [selectedCard, isRestSelected, run, isStudyPrevAction, isTek31Free]);
 
   const triggerFloatingNotification = useCallback((newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
     const batchId = `b-${Date.now()}`;
@@ -977,7 +967,6 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         onCloseTurnIn={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
         onConfirmTurnIn={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}
         onConfirmClutchTurnIn={() => { submitClutchFinalProject(); setTurnInTaskTarget(null); }}
-        onTriggerFloatingFx={triggerFloatingNotification}
         onSetInterludeMessage={setInterludeMessage}
       />
 

@@ -141,7 +141,7 @@ export function rollStudyGroup(
   rng: () => number
 ): { isChatterOnly: boolean; progress: number; understanding: number; extraJoy: number; failStreak: number } {
   const isLargeOrFinal = taskScale === 'Besar' || taskScale === 'Tugas Akhir'
-  const chatterChance = isLargeOrFinal ? 0.35 : 0.2
+  const chatterChance = isLargeOrFinal ? 0.4 : 0.25
 
   const currentFailStreak = run.riskFailStreak ?? 0
   const isGuaranteed = isSafetyNetActive(currentFailStreak)
@@ -160,8 +160,8 @@ export function rollStudyGroup(
 
   return {
     isChatterOnly: false,
-    progress: 12,
-    understanding: 7,
+    progress: 10,
+    understanding: 6,
     extraJoy: 0,
     failStreak: nextFailStreak,
   }

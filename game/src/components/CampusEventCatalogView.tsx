@@ -51,7 +51,10 @@ export const CampusEventCatalogView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const filteredEvents = allEvents.filter((e) => {
-    const rawMatches = waktuFilter === 'Semua' || e.waktuPemicu === waktuFilter;
+    const rawMatches =
+      waktuFilter === 'Semua' ||
+      e.waktuPemicu === waktuFilter ||
+      e.waktuPemicu.split(/\s*[,/]\s*/).includes(waktuFilter);
     const matchesSearch =
       searchQuery.trim() === '' ||
       e.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -233,7 +236,7 @@ export const CampusEventCatalogView: React.FC = () => {
 
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
             <Filter size={12} className="text-[#8C6D53] shrink-0" />
-            {['Semua', 'Bebas', 'Pagi', 'Siang', 'Malam'].map((waktu) => {
+            {['Semua', 'Bebas', 'Pagi', 'Siang', 'Sore', 'Malam'].map((waktu) => {
               const label =
                 waktu === 'Semua'
                   ? t('common.all', undefined, locale)
@@ -282,12 +285,13 @@ export const CampusEventCatalogView: React.FC = () => {
                       : 'border-[#D4C3A3] bg-[#FAF6EE] hover:bg-[#F5EFE6]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                  <div className="flex items-center justify-between gap-2 mb-1 min-w-0">
+                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] shrink-0">
                       {locale === 'id' ? `Dilema #${eventIndex}` : `Dilemma #${eventIndex}`}
                     </span>
-                    <span className="text-xs font-bold text-[#8C6D53] flex items-center gap-0.5">
-                      <Clock size={12} /> {timingLabel}
+                    <span className="text-xs font-bold text-[#8C6D53] flex items-center gap-1 min-w-0">
+                      <Clock size={12} className="shrink-0" />
+                      <span className="truncate">{timingLabel}</span>
                     </span>
                   </div>
 

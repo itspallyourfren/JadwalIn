@@ -227,7 +227,17 @@ describe('grade engine', () => {
       expect(getProjectedGrade(0, true, 0)).toBe('A-')
       expect(getProjectedGrade(0, true, 0, undefined, { A: 'C', B: 'D' })).toBe('C-')
       expect(getProjectedGrade(0, false, 0)).toBe('E')
-      expect(getProjectedGrade(85, false, 1)).toBe('A-')
+      expect(getProjectedGrade(75, false, 1)).toBe('A-')
+      expect(getProjectedGrade(85, false, 1)).toBe('A')
+    })
+
+    it('rollGrade clips understanding above 120 (Rendra 200) and calcFinalScore awards OVERCAP_SCORE_PER_10 bonus', () => {
+      const rng = createRng(77)
+      expect(rollGrade(200, false, 5, 2, rng)).toBe('A')
+      const scoreAt100 = calcFinalScore(3.8, [], { Hukum: 100 }, 6, 2, 0, false, true)
+      const scoreAt200 = calcFinalScore(3.8, [], { Hukum: 200 }, 6, 2, 0, false, true)
+      // +100 understanding -> 100*5 = +500 plus 10*50 = +500 overcap bonus -> total +1000 * 1.25 = +1250
+      expect(scoreAt200 - scoreAt100).toBe(1250)
     })
 
     it('calcFinalScore awards +500 bonus per completed Closing Study task (pre-victory multiplier)', () => {

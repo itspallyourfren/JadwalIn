@@ -389,7 +389,7 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     }
   })
 
-  it('5.2: Reaction 1 (Piranha Solution) grants +60% progress and adds +2 Stress on technique play', () => {
+  it('5.2: Reaction 1 (Piranha Solution) grants +50% progress and adds +1 Stress on technique play', () => {
     useGameStore.getState().initRun('CHR-12', 1201)
     const targetTask = useGameStore.getState().currentRun!.activeTasks[0].id
     useGameStore.setState((s) => ({
@@ -406,10 +406,10 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     useGameStore.getState().executePlayCard('TEK_01')
     const run = useGameStore.getState().currentRun!
     const task = run.activeTasks.find((t) => t.id === targetTask)!
-    // TEK_01 base progress is 9. With +60%, round(9 * 1.6) = 14
+    // TEK_01 base progress is 9. With +50%, round(9 * 1.5) = 14
     expect(task.progress).toBe(14)
-    // Stress: 3 base + 1 (TEK_01) + 2 (Piranha) = 6
-    expect(run.stats.stress).toBe(6)
+    // Stress: 3 base + 1 (TEK_01) + 1 (Piranha) = 5
+    expect(run.stats.stress).toBe(5)
   })
 
   it('5.3: Reaction 2 (Phosphate-Buffered Saline) clamps stress to 5 and boosts rest recovery by 50%', () => {
@@ -429,12 +429,13 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     expect(run.stats.stress).toBeLessThanOrEqual(5)
   })
 
-  it('5.4: Reaction 3 (Ziegler-Natta Polymerization) grants +50% understanding, +2 Joy, +1 Energy cost', () => {
+  it('5.4: Reaction 3 (Ziegler-Natta Polymerization) grants +20% progress, +35% understanding, +1 Energy cost only at Malam, and +1 Joy on Morning transition', () => {
     useGameStore.getState().initRun('CHR-12', 1203)
     const targetTask = useGameStore.getState().currentRun!.activeTasks[0]
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
+        phase: 'Malam',
         piaActiveReaction: 'zieglerNattaPolymerization',
         stats: { energy: 8, joy: 5, stress: 3 },
         hand: ['TEK_01'], // base cost 3
@@ -445,10 +446,11 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
 
     useGameStore.getState().executePlayCard('TEK_01')
     const run = useGameStore.getState().currentRun!
-    // Cost was 3 + 1 = 4 -> energy becomes 8 - 4 = 4
-    expect(run.stats.energy).toBe(4)
-    // Joy was 5 + 2 = 7
-    expect(run.stats.joy).toBe(7)
+    // Card log entry at Malam charged 3 + 1 = 4 Energy (-4 deltaStats.energy)
+    const cardLog = run.actionHistory.find((a) => a.type === 'CARD' && a.techniqueId === 'TEK_01')!
+    expect(cardLog.deltaStats?.energy).toBe(-4)
+    // Night transition then recovers +3 energy (8 - 4 + 3 = 7)
+    expect(run.stats.energy).toBe(7)
   })
 
   it('5.5: Reaction 4 (Acidic Titration Curve) provides +35% progress during Pagi/Siang', () => {
@@ -521,17 +523,18 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     expect(run.courseUnderstanding[targetTask.course]).toBeLessThanOrEqual(70)
   })
 
-  it('5.8: Reaction 7 (Hydroxide Flocculation) clamps hand size to 2 and doubles rest recovery', () => {
+  it('5.8: Reaction 7 (Hydroxide Flocculation) clamps hand size to 2 at Pagi (3 at Siang) and doubles rest recovery', () => {
     useGameStore.getState().initRun('CHR-12', 1207)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
+        phase: 'Pagi',
         piaActiveReaction: 'hydroxideFlocculation',
         stats: { energy: 3, joy: 3, stress: 6 },
       } : null,
     }))
 
-    // Draw hand under Hydroxide Flocculation
+    // Draw hand under Hydroxide Flocculation at Pagi -> 2 cards
     useGameStore.getState().drawPhaseHand()
     expect(useGameStore.getState().currentRun!.hand.length).toBe(2)
 
@@ -540,6 +543,13 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
     const run = useGameStore.getState().currentRun!
     expect(run.stats.energy).toBeGreaterThan(5)
     expect(run.stats.stress).toBeLessThanOrEqual(3)
+
+    // At Siang hand size returns to 3
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, phase: 'Siang', hand: [] } : null,
+    }))
+    useGameStore.getState().drawPhaseHand()
+    expect(useGameStore.getState().currentRun!.hand.length).toBe(3)
   })
 
   it('5.9: Reaction 8 (Grignard Reagent Synthesis) clamps Joy to 1 if deadline <= 4 and grants +1 reroll on task done', () => {

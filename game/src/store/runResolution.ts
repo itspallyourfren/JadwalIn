@@ -77,13 +77,24 @@ export const computeRunResolution = (
   })
 
 
+  const celynTaBonus =
+    run.characterId === 'CHR-03' &&
+    gradedTasks.some(
+      (t) =>
+        t.scale === 'Tugas Akhir' &&
+        t.status === 'COMPLETED' &&
+        (t.submittedProgress ?? t.progress) >= t.targetProgress
+    )
+      ? 0.05
+      : 0
+
   const { gpa, courseGrades } = evaluateCourseGradesAndGpa(
     gradedTasks,
     sksMap,
     run.courseUnderstanding,
     passiveCourses,
     rng,
-    run.competitionIpkBonus ?? 0
+    (run.competitionIpkBonus ?? 0) + celynTaBonus
   )
   const endingId: EndingId = run.finalEndingId ?? resolveEnding(run, gpa)
   const isVictory = !['END_07', 'END_08', 'END_09', 'END_10'].includes(endingId)

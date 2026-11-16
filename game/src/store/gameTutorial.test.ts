@@ -98,7 +98,7 @@ describe('gameTutorial sandbox unit tests', () => {
     // Execute TEK_01 (Pomodoro Sprint)
     store.executePlayCard('TEK_01', 'TSK-0101')
     const updatedTask = useGameStore.getState().currentRun!.activeTasks.find((t) => t.id === 'TSK-0101')!
-    expect(updatedTask.progress).toBe(14)
+    expect(updatedTask.progress).toBe(15)
     expect(updatedTask.progress >= updatedTask.targetProgress).toBe(true)
 
     // Turn in task

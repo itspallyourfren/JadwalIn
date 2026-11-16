@@ -98,9 +98,9 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     useGameStore.getState().executePlayCard('TEK_24', 'TSK-0104')
     const updated = useGameStore.getState().currentRun!
 
-    // Tugas Akhir (< 85%) receives flat +40 (50 + 40 = 90), remains ACTIVE (player submits via red 85% button)
+    // Tugas Akhir (< 85%) receives flat +30 (50 + 30 = 80), remains ACTIVE (player submits via red 85% button)
     const updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
-    expect(updatedTa.progress).toBe(90)
+    expect(updatedTa.progress).toBe(80)
     expect(updatedTa.status).toBe('ACTIVE')
     expect(updated.isClutchSubmitted).toBeFalsy()
 
@@ -135,12 +135,12 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
       },
     })
 
-    // Player plays TEK_24 targeting non-TA task (10 + 100 = 110)
+    // Player plays TEK_24 targeting non-TA task (10 + 70 = 80)
     useGameStore.getState().executePlayCard('TEK_24', 'TSK-0101')
     const updated = useGameStore.getState().currentRun!
 
     const updatedTask = updated.activeTasks.find((t) => t.id === 'TSK-0101')!
-    expect(updatedTask.progress).toBe(110)
+    expect(updatedTask.progress).toBe(80)
     expect(updatedTask.status).toBe('ACTIVE')
     expect(updated.isClutchSubmitted).toBeFalsy()
     expect(updated.exhaustPile).toContain('TEK_24')
@@ -170,7 +170,7 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     useGameStore.getState().executePlayCard('TEK_24', undefined)
     let updated = useGameStore.getState().currentRun!
     let updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
-    expect(updatedTa.progress).toBe(60)
+    expect(updatedTa.progress).toBe(50)
     expect(updatedTa.status).toBe('ACTIVE')
 
     // At >= 85%, TEK_24 adds 0 progress to Tugas Akhir

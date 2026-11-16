@@ -54,7 +54,7 @@ export interface ConditionMeta {
 const CONDITION_META: Record<string, ConditionMeta> = {
   theZone: {
     title: 'The Zone',
-    desc: 'Semangat lagi di puncak (Joy >= 9): Setiap kartu belajar memberi bonus +4 Progres dan hemat 1 Energi (otomatis hilang jika Joy turun di bawah 9).',
+    desc: 'Fokus puncak & tenang (Joy >= 7, Stres <= 4): Setiap kartu belajar memberi bonus +5 Progres dan hemat 1 Energi selama 2 babak (3 babak untuk Sheva), hilang jika Joy < 7 atau Stres > 4.',
     type: 'BUFF',
     icon: Zap,
     colorClass: 'text-blue-900 border-blue-400 bg-blue-100',
@@ -68,16 +68,23 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   calmNoon: {
     title: 'Calm Noon',
-    desc: 'Rehat sore yang menenangkan sehabis belajar siang: Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +6 Progres ke 2 tugas aktif secara acak.',
+    desc: 'Rehat sore yang menenangkan (-3 Stres): Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +4 Progres ke 2 tugas aktif secara acak (jeda 1 hari).',
     type: 'BUFF',
     icon: Sun,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_calm_noon: {
     title: 'Calm Noon',
-    desc: 'Rehat sore yang menenangkan sehabis belajar siang: Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +6 Progres ke 2 tugas aktif secara acak.',
+    desc: 'Rehat sore yang menenangkan (-3 Stres): Saat memasuki babak Malam, setiap aksi belajarmu otomatis menyumbang bonus +4 Progres ke 2 tugas aktif secara acak (jeda 1 hari).',
     type: 'BUFF',
     icon: Sun,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+  },
+  calm_noon_cooldown: {
+    title: 'Calm Noon (Masa Jeda)',
+    desc: 'Efek Calm Noon sedang beristirahat sementara dan bisa terpicu lagi setelah melewati jeda 1 hari penuh.',
+    type: 'SPECIAL',
+    icon: Clock,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   chronicBurnout: {
@@ -103,7 +110,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   taskFreeze: {
     title: 'Task Freeze (Kewalahan Tugas)',
-    desc: 'Pikiran buntu karena Joy habis (0) atau lebih dari 3 tugas mepet tenggat: Pemulihan Joy saat Istirahat Sejenak berkurang setengah (minimal +1) sampai Joy kembali ke angka 3.',
+    desc: 'Pikiran buntu karena Joy habis (0) atau lebih dari 3 tugas mepet tenggat: Pemulihan Joy saat Istirahat Sejenak menjadi 75% (minimal +2) sampai Joy kembali ke angka 2.',
     type: 'DEBUFF',
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
@@ -145,7 +152,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   debuff_food_coma: {
     title: 'Food Coma (Kekenyangan)',
-    desc: 'Kantuk berat sehabis makan kenyang: Progres pengerjaan tugas berkurang 15%.',
+    desc: 'Kantuk berat sehabis makan kenyang: Progres pengerjaan tugas berkurang 10%.',
     type: 'DEBUFF',
     icon: Snowflake,
     colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
@@ -250,7 +257,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_ivy_lee: {
     title: 'Metode Ivy Lee (Prioritas Pagi)',
-    desc: 'Daftar prioritas esok hari sudah disiapkan malam ini: Pada babak Pagi berikutnya, kartu belajar atau hadir kuliah hemat 50% Energi dan mendapat bonus +10 Progres.',
+    desc: 'Daftar prioritas esok hari sudah disiapkan malam ini: Pada babak Pagi berikutnya, kartu belajar atau hadir kuliah hemat 1 Energi (-1⚡) dan mendapat bonus +6 Progres.',
     type: 'BUFF',
     icon: Sun,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -381,8 +388,8 @@ export const resolveConditionMeta = (c: ConditionState, locale: LocaleId = 'id')
     const nextBox = Math.min(3, box + 1);
     const nextBoxReward =
       nextBox === 2
-        ? '+15 Pemahaman & +1 Joy'
-        : '+20 Pemahaman, +2 Joy, dan -1 Stres';
+        ? '+16 Pemahaman & +1 Joy'
+        : '+21 Pemahaman, +2 Joy, dan -1 Stres';
     const loc = getDynamicConditionText('leitner_box_count', locale, { box, nextBox });
     return {
       badgeCount: box,
@@ -546,7 +553,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const loc = dyn(
       'mental_burden',
       'Beban Mental Berat',
-      `Akumulasi tugas aktif (${mentalBurden}/6): Konsumsi energi meningkat jika beban mental melebihi 6.`,
+      `Akumulasi tugas aktif (${mentalBurden}/6): Setiap poin di atas 6 memangkas Progres -10% (maksimal -40%) dan menambah konsumsi Energi.`,
       { mentalBurden }
     );
     items.push({
@@ -969,7 +976,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const surgeLoc = dyn(
       'night_surge',
       'Night Surge (Nirmala)',
-      'Pasif: Progres pengerjaan kartu & pemahaman meningkat 1.75x lipat saat babak Malam.'
+      'Pasif: Progres pengerjaan kartu & pemahaman meningkat 1.5x lipat (+50%) saat babak Malam.'
     );
     items.push({
       key: 'night_surge',
@@ -989,7 +996,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const loc = dyn(
       'celyn_perfectionist',
       'Perfeksionis Ambisius (Celyn)',
-      'Pasif Karakter: Kualitas tugas Celyn selalu di atas rata-rata (+15% Pemahaman), tetapi setiap tugas yang tertunda menghasilkan +1 Beban Mental ekstra.'
+      'Pasif Karakter: Dapat memoles tugas hingga 120%, kartu ≥10 Progres memberi +10% Pemahaman, Tugas Akhir ≥100% memberi +0.05 IPK; kartu >10 Progres memicu +1 Stres dan dilarang memakai Aturan 85%.'
     );
     items.push({
       key: 'celyn_perfectionist',
@@ -1010,7 +1017,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       const loc = dyn(
         'fabian_morning_hustle',
         'Semangat Pagi (Fabian)',
-        'Pasif Karakter: Di babak Pagi, Fabian sangat produktif mengawali hari (+20% Progres pada seluruh kartu belajar).'
+        'Pasif Karakter: Di babak Pagi, Fabian memulai hari dengan 4 pilihan kartu di tangan (+1 kartu ekstra).'
       );
       items.push({
         key: 'fabian_morning_hustle',
@@ -1027,7 +1034,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const threatLoc = dyn(
       'fabian_no_rest_threat',
       'Tekanan Workaholic (Fabian)',
-      'Pasif Karakter: Jika tidak mengambil istirahat sama sekali dalam 1 hari penuh, Stres akan melonjak drastis di babak Malam.'
+      'Pasif Karakter: Jika melewati 1 hari penuh (4 babak) tanpa mengambil istirahat sama sekali, Fabian terkena kelelahan -3 Energi keesokan paginya.'
     );
     items.push({
       key: 'fabian_no_rest_threat',
@@ -1043,7 +1050,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const sideLoc = dyn(
       'fabian_side_hustle',
       'Side Hustle (Fabian)',
-      'Pasif Karakter: Setiap kali menyelesaikan tugas besar atau proyek sampingan, Fabian mendapat suntikan motivasi dan tabungan energi.'
+      'Pasif Karakter: Kartu eksklusif Side Hustle (1x per Chapter) mengurangi -1 Beban Mental selama 3 babak dan memicu bonus acak.'
     );
     items.push({
       key: 'fabian_side_hustle',
@@ -1063,7 +1070,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     const loc = dyn(
       'divan_reflective_learner',
       'Pembelajar Reflektif (Divan)',
-      'Pasif Karakter: Divan menyerap intisari kuliah dengan mendalam (+20% Poin Pemahaman pada tugas yang dipelajari secara bertahap).'
+      'Pasif Karakter: Setiap istirahat memberi +2 Energi ekstra & +150% Pemahaman pada rehat edukatif, namun kartu praktis (0 Pemahaman) berkurang -20% Progres.'
     );
     items.push({
       key: 'divan_reflective_learner',
@@ -1647,7 +1654,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
       'pia_reaction_katalis',
       isExtinguished ? `Katalis Kimia: ${rName} [PADAM]` : `Katalis Kimia: ${rName} (Katalis)`,
       isExtinguished
-        ? '⚠️ Seluruh buff padam untuk sisa Chapter karena Stres menyentuh angka 8.'
+        ? '⚠️ Seluruh buff padam sementara selama Stres >= 8, dan pulih otomatis jika Stres turun di bawah 8.'
         : `Efek Katalis Chapter ${ch}: ${pos}`,
       { rName, chapter: ch, pos, isExtinguished: isExtinguished ? 1 : 0 }
     );

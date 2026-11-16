@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Info, X, Sparkles } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
+import { CardLockBadges } from './CardLockBadges';
 import { ConditionTray } from './ConditionTray';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
@@ -132,6 +133,11 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               />
             </div>
           </GlassPanel>
+        </div>
+
+        {/* Kluster Tengah: Kartu Terkunci / Jeda (terpisah dari Kondisi) */}
+        <div className="flex-1 flex items-center justify-center px-3 pointer-events-none">
+          <CardLockBadges run={run} />
         </div>
 
         {/* Kluster Kanan: Vitality Gauges */}

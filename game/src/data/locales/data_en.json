@@ -26,14 +26,14 @@
       "specialEffect": "Habit streak: Grants scaling progress when played consecutively without breaking the chain: 8 + (n × 2) pts."
     },
     "TEK_06": {
-      "name": "The 85% Rule",
+      "name": "Rule of 85",
       "description": "Submitting your assignment once it reaches solid quality instead of endlessly chasing perfection.",
-      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: drops sharply to +1 Progress. Playable once per Chapter (returns next Chapter, does not exhaust)."
+      "specialEffect": "Regular Task (< 85%): +22 base Progress; Regular Task (≥ 85%) or Thesis: drops sharply to +1 Progress. Playable once per Chapter (returns next Chapter, does not exhaust)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "Handing your phone to a trusted friend until your chapter outline is completely done.",
-      "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2.5x."
+      "specialEffect": "Uncompromising Night commitment: All task progress gained during this Night phase is multiplied by 2x (+100%)."
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
@@ -73,7 +73,7 @@
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "Explaining complex course concepts in plain language as if teaching a younger classmate.",
-      "specialEffect": "Deep mastery conversion: Converts 50% of active task progress directly into permanent Course Comprehension."
+      "specialEffect": "Simplifying concepts (Active 3 Phases): +25% Comprehension from all actions. If Stress ≤ 3 on play, instantly grants +2 Comprehension."
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
@@ -83,7 +83,7 @@
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "Surveying, questioning, reading, reciting, and reviewing academic chapters thoroughly.",
-      "specialEffect": "Comprehensive textbook mastery: Massive +20 Comprehension on active subject at the cost of -4 Energy."
+      "specialEffect": "Deep Night review: Grants +8 Comprehension Points and +15 Progress in one focused session."
     },
     "TEK_18": {
       "name": "The Blurting Method",
@@ -98,7 +98,7 @@
     "TEK_20": {
       "name": "Leitner System",
       "description": "Sorting flashcards into multiple boxes based on how well you have memorized each concept.",
-      "specialEffect": "Spaced retrieval system: Reduces future study energy costs for this course by -1 permanently."
+      "specialEffect": "3-Box spaced repetition across semester:\n• Box 1: +11 Comprehension.\n• Box 2: +16 Comprehension & +1 Joy.\n• Box 3+: +21 Comprehension, +2 Joy & -1 Stress."
     },
     "TEK_21": {
       "name": "Mind Mapping",
@@ -113,12 +113,12 @@
     "TEK_23": {
       "name": "Side Hustle",
       "description": "Productive refreshing by working on a fun side quest to reset your mood.",
-      "specialEffect": "Fabian Exclusive: Converts spare Energy into +4 Joy and financial security, eliminating money-related stress."
+      "specialEffect": "Fabian Exclusive (1x per Chapter): -1 Mental Burden for 3 Phases and triggers a random bonus roll (+3⚡ / +3 Joy / -3 Stress / +6 Comprehension / +10 Progress / or -1 Joy on delay)."
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Staying up until dawn fueled by instant noodles and coffee to push assignments under tight deadlines.",
-      "specialEffect": "Thesis (< 85%): +40 Progress; Thesis (≥ 85%): 0 Progress; Regular Task: +100 Progress. Exhausted after play (1x per semester)."
+      "specialEffect": "Thesis (< 85%): +30 Progress; Thesis (≥ 85%): 0 Progress; Regular Task: +70 Progress. Exhausted after play (1x per semester)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
@@ -138,7 +138,7 @@
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "Writing down the six most crucial tasks before bed and tackling them strictly in order tomorrow.",
-      "specialEffect": "Morning setup: Your first card played in the next Morning phase costs 0 Energy and gains +5 Progress."
+      "specialEffect": "Night priority planning: First study action next Morning gets -1 Energy discount and +6 Progress to your chosen task."
     },
     "TEK_29": {
       "name": "Flow State Sprint",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Scheduling your most demanding academic work during your natural personal peak energy hours.",
-      "specialEffect": "Chronobiology bonus: Doubles card effectiveness if played during your character's designated optimal phase."
+      "specialEffect": "Circadian rhythm (1x per Chapter, 0⚡):\n• Morning: +3 Joy & +10 Comprehension (random course).\n• Noon: +10 Progress & +12 Comprehension.\n• Afternoon: +4 Energy & -3 Stress.\n• Night: -6 Stress, -3 Joy & +4 Energy."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -218,7 +218,7 @@
     "TEK_44": {
       "name": "Study Group",
       "description": "Gathering in the library to work side-by-side with friends for mutual accountability.",
-      "specialEffect": "Collaborative synergy: Increases all active group task progress by +12 points."
+      "specialEffect": "Collaborative study:\n• Effective: +10 Progress & +6 Comprehension, plus +6 Progress & +4 Comprehension to 1 other course task.\n• Chatter Only (25% Small/Med, 40% Large/Thesis): 0 Progress, 4 Comprehension & +3 extra Joy."
     },
     "TEK_45": {
       "name": "Office Hours",
@@ -468,14 +468,14 @@
       "major": "B.A. Public Relations",
       "faculty": "Faculty of Communication",
       "traitName": "Social Butterfly",
-      "positiveTrait": "Whenever taking social rest breaks such as hanging out at the cafeteria or gaming with friends, Raden gains an additional +2 Joy recovery bonus to keep his spirits high.",
+      "positiveTrait": "Whenever taking social rest breaks such as hanging out with friends, Raden gains an additional +2 Joy recovery bonus and social Hangout rests appear 2x as often.",
       "negativeTrait": "Energy drains much faster when forcing late-night study sessions. All study technique cards played during the Night phase cost +1 extra Stamina.",
       "finalProjectSpawn": "Final thesis project will spawn between Day 8 and Day 9 of the semester.",
       "description": "A friendly, highly sociable Public Relations student who acts as the eldest sibling carrying immense family expectations. Struggles with overthinking and late-night stamina drain.",
       "extendedLore": "Raden is the eldest child of a large family and the anchor of his parents' high hopes. His younger siblings adore him, especially his brother Rangga, who views Raden as an inspiring role model. On campus, Raden is a charismatic Public Relations major who thrives in student organizations. Beneath his warm, outgoing demeanor, however, he shoulders the silent anxiety of the eldest: an overthinker, a perfectionist, and constantly anxious over letting his family down. He shares a deep bond with Divan—finding comfort in reflective conversations—and frequently trades life struggles and mutual support with Bhumi.",
       "skillName": "Social Butterfly",
       "summary": "Recharges mental joy during social gatherings, but stamina plummets rapidly when forcing late-night study marathons.",
-      "coreMechanicDesc": "Every time you take a social-themed rest action (such as hanging out at the cafeteria or playing games with friends), Raden gains a passive +2 Joy bonus on top of normal rest recovery. However, during the Night phase, all study technique cards played automatically cost +1 extra Stamina.",
+      "coreMechanicDesc": "Every time you take a social-themed rest action (hanging out with friends), Raden gains a passive +2 Joy bonus and Hangout rest options appear 2x more frequently. However, during the Night phase, all study technique cards played automatically cost +1 extra Energy.",
       "advantageDesc": "With +2 Joy per social rest, keeping Joy above 7 is effortless, triggering the Confident status to dramatically boost your odds of earning Grade A in your courses.",
       "challengeDesc": "Studying during the Night phase is severely inefficient. Avoid piling up assignments for late hours as your stamina will deplete twice as fast.",
       "studentAdvice": "Use Morning, Noon, and Afternoon phases to attend lectures and chip away at tasks. When Night phase arrives, use it to unwind or sleep deeply to restore full stamina for the next day."
@@ -485,14 +485,14 @@
       "major": "B.A. Indonesian Literature",
       "faculty": "Faculty of Humanities",
       "traitName": "Midnight Muse",
-      "positiveTrait": "Peak productivity ignites at night. All task progress and course understanding gained from study technique cards during the Night phase are multiplied by 1.75x (+75%).",
+      "positiveTrait": "Peak productivity ignites at night. All task progress and course understanding gained from study technique cards during the Night phase are multiplied by 1.5x (+50%).",
       "negativeTrait": "Often drowsy and sluggish starting the day. During the Morning phase, hand size is reduced by 1 (only 2 card choices), and stamina recovery from morning rest is cut by 50%.",
       "finalProjectSpawn": "Literary anthology thesis project will spawn between Day 9 and Day 12 of the semester.",
       "description": "A gentle, contemplative Literature student who finds profound creative inspiration in the quiet of midnight. Extremely productive late at night, but struggles with early morning lethargy.",
       "extendedLore": "Nirmala is a contemplative Indonesian Literature major who finds solace in quiet solitude. She deeply admires her older sibling, though they rarely meet since her sibling moved out to live independently. That quiet longing and admiration frequently flow into poignant stanzas of poetry and reflective essays penned late into the night. Her speech is polite, gentle, and deeply considerate. On campus, Nirmala feels most at ease alongside Celyn, whose bubbly energy brightens any room, and Mahika, whose warm, considerate presence offers reassuring comfort.",
       "skillName": "Midnight Muse",
-      "summary": "Productivity surges by +75% at night, but mornings begin with grogginess and restricted card choices.",
-      "coreMechanicDesc": "During the Night phase, all Task Progress and Course Comprehension points gained from study technique cards are multiplied by 1.75x (+75%). Conversely, during the Morning phase, card options in hand are reduced by 1 (only 2 cards available), and stamina recovery from morning rest is halved.",
+      "summary": "Productivity surges by +50% at night, yet mornings start sluggish with fewer card choices.",
+      "coreMechanicDesc": "During the Night phase, all Task Progress and Course Comprehension points gained from study technique cards are multiplied by 1.5x (+50%). Conversely, during the Morning phase, card options in hand are reduced by 1 (only 2 cards available), and energy recovery from morning rest is halved.",
       "advantageDesc": "Night is your golden window. Large assignments and the final thesis demanding massive progress can be shredded and conquered at lightning speed in just a few nocturnal sessions.",
       "challengeDesc": "Morning is Nirmala's biggest vulnerability. Having only 2 cards limits tactical flexibility, and morning rest yields only half stamina.",
       "studentAdvice": "Don't push yourself to overachieve in the Morning. Attend mandatory morning lectures calmly, bank your stamina during Noon or Afternoon, and unleash your strongest cards when Night falls."
@@ -502,14 +502,14 @@
       "major": "B.F.A. Visual Communication Design",
       "faculty": "Faculty of Arts & Design",
       "traitName": "Tinker Touch",
-      "positiveTrait": "Visual perfectionism allows Celyn to polish assignments past 100% up to a 120% cap. This surplus progress elevates course grades to Grade A and grants bonus Reroll charges.",
+      "positiveTrait": "Visual perfectionism lets Celyn polish tasks up to 120% (boosting grades and Rerolls), grants +10% Comprehension on ≥10 Progress cards, and adds +0.05 GPA upon finishing Thesis ≥100%.",
       "negativeTrait": "Perfectionist anxiety triggers +1 Stress whenever playing high-progress cards (>10 progress) due to intricate detail demands, and strictly rejects the 85% Clutch Rule (all tasks must reach 100%).",
       "finalProjectSpawn": "Design portfolio final project spawns between Day 5 and Day 8 of the semester.",
       "description": "A stylish, high-spirited design student pursuing artistic perfection. Polishes projects up to 120% for flawless grades, but refuses shortcuts and stresses over heavy tasks.",
       "extendedLore": "Celyn is a vibrant Visual Communication Design major bursting with youthful energy and style. She fell in love with art as a child, facing cynical remarks that pursuing design would lead nowhere. Celyn knows the realities, but she stands unapologetic: 'So what? It's my life and art is my passion!' Her speech is breezy and expressive, blending campus slang with casual English. In campus life, she is tight with Mahika, Nirmala, and Nindya, always ready to hype them up in the design studio or over coffee.",
       "skillName": "Tinker Touch",
       "summary": "Can polish assignments beyond 100% up to 120% to guarantee top grades, but rejects shortcuts and suffers stress from heavy tasks.",
-      "coreMechanicDesc": "Celyn can continue working on assignments past 100% up to a maximum cap of 120%. This surplus progress elevates course grade index and grants bonus Reroll charges. However, Celyn is strictly forbidden from using the 85% Clutch Rule (all tasks must be completed to a full 100%), and playing cards with over 10 progress points inflicts +1 extra Stress.",
+      "coreMechanicDesc": "Celyn can polish assignments up to 120%, gains +10% Comprehension from cards with ≥10 Progress, and receives +0.05 GPA when completing the Thesis at ≥100%. However, Celyn cannot use the 85% Clutch Rule, and cards over 10 progress points inflict +1 extra Stress.",
       "advantageDesc": "Assignments polished to 120% guarantee the highest course grade (Grade A) and award extra Reroll charges to cycle towards the exact technique cards you need.",
       "challengeDesc": "There is no emergency bailout when deadlines hit; every single assignment must be 100% completed. Playing aggressive high-progress cards also directly increases stress.",
       "studentAdvice": "Adopt an incremental strategy using small-to-medium study techniques. Avoid procrastinating until final hours so you don't get trapped by deadlines without the 85% Clutch Rule safety net."
@@ -519,16 +519,16 @@
       "major": "B.B.A. Business Management",
       "faculty": "Faculty of Economics & Business",
       "traitName": "Executive Excellent",
-      "positiveTrait": "Tactical entrepreneur with sharp foresight. Starts the Morning phase with 4 cards in hand, holds the exclusive 'Side Hustle' card for unexpected benefits, and cuts deadline stress by 50%.",
-      "negativeTrait": "Relentless work pace leaves his body vulnerable to sudden crashes. Going an entire 4-phase day without resting inflicts a fatigue penalty of -2 Stamina the next morning.",
+      "positiveTrait": "Tactical entrepreneur with sharp foresight. Starts the Morning phase with 4 cards in hand, holds the exclusive 'Side Hustle' card, and cuts deadline stress by 30%.",
+      "negativeTrait": "Relentless work pace leaves his body vulnerable to sudden crashes. Going an entire 4-phase day without resting inflicts a fatigue penalty of -3 Energy the next morning.",
       "finalProjectSpawn": "Management valuation thesis project spawns between Day 5 and Day 8 of the semester.",
       "description": "A sharp, ambitious Business Management student who views college as a strategic enterprise. Highly organized with 4-card morning hands, but prone to physical burnout if rest is neglected.",
       "extendedLore": "Fabian comes from a prominent, well-to-do family that instilled rigorous principles of self-reliance and discipline. In college, he is a Business Management major active in student organizations and hailed as a consummate hustler: spotting opportunities, analyzing market trends, and mastering project timelines. Yet his fierce desire to succeed independently from his family's shadow often drives him to push his limits relentlessly. Beyond business pursuits, Fabian holds deep respect for Divan as a grounding academic mentor.",
       "skillName": "Executive Excellent",
       "summary": "Draws extra cards in the morning and resists deadline stress, but must rest at least once every day to avoid severe fatigue.",
-      "coreMechanicDesc": "During the Morning phase, Fabian starts the day with 4 cards in hand (1 extra card above regular students), wields the exclusive Side Hustle card, and cuts deadline stress by 50%. However, if an entire cycle (4 phases) passes without taking any rest action, he suffers a -2 Stamina fatigue penalty the following morning.",
+      "coreMechanicDesc": "During the Morning phase, Fabian starts the day with 4 cards in hand, wields the exclusive Side Hustle card, and cuts deadline stress by 30%. However, if an entire cycle (4 phases) passes without taking any rest action, he suffers a -3 Energy fatigue penalty the following morning.",
       "advantageDesc": "With 4 card choices every morning, you enjoy supreme tactical flexibility to map out your day. Mental resilience also keeps you composed when chipping away at close deadlines.",
-      "challengeDesc": "Never force study or lectures for 4 consecutive phases without a break. Skipping rest for a full day directly reduces your stamina capacity the next morning.",
+      "challengeDesc": "Do not push through 4 consecutive phases without a break. Skipping an entire day without resting cuts -3 Energy the next morning.",
       "studentAdvice": "Always schedule at least 1 rest phase daily (ideally at Noon or Afternoon) to refresh stamina and capitalize on your 4-card morning hand."
     },
     "CHR-05": {
@@ -537,15 +537,15 @@
       "faculty": "Faculty of Education",
       "traitName": "Marvelous Prodigy",
       "positiveTrait": "Values deep conceptual mastery over chasing numbers. Every rest break grants +2 extra Stamina, and educational rest actions yield a massive +150% boost to Course Comprehension.",
-      "negativeTrait": "Struggles when forced into purely mechanical grind. Task completion efficiency drops by -15% on purely practical cards that do not award course comprehension points.",
+      "negativeTrait": "Struggles when forced into purely mechanical grind. Task completion efficiency drops by -20% on purely practical cards that do not award course comprehension points.",
       "finalProjectSpawn": "Pedagogy curriculum thesis project spawns between Day 8 and Day 9 of the semester.",
       "description": "A patient, empathetic Education student who treats learning as a transformative journey. Recharges extra stamina through rest and masters theory effortlessly, but dislikes mindless busywork.",
       "extendedLore": "Divan is a warm, patient Education major with the heart of a true educator. To him, learning is never about chasing arbitrary metrics, but understanding the core essence of knowledge to uplift others. On campus, Divan serves as an admired elder brother and trusted sounding board for Raden, Fabian, and Sheva. His calm, listening ear creates a soothing, supportive atmosphere wherever students gather to study.",
       "skillName": "Marvelous Prodigy",
       "summary": "Superior stamina recovery and multiplied comprehension via educational rest, but less efficient on practical grind without theory.",
-      "coreMechanicDesc": "Every rest action grants Divan +2 extra Stamina above baseline. Educational rests (reading books, watching science documentaries) grant +150% Course Comprehension points. Conversely, task progress efficiency decreases by -15% when playing practical technique cards that offer zero comprehension.",
+      "coreMechanicDesc": "Every rest action grants Divan +2 extra Energy above baseline. Educational rests grant +150% Course Comprehension points. Conversely, task progress efficiency decreases by -20% when playing practical technique cards that offer zero comprehension.",
       "advantageDesc": "Effortlessly maintains stellar course comprehension (hitting 100 points) through meaningful rest breaks. Your academic grades will reliably lock into Grade A.",
-      "challengeDesc": "Pure practical cards lacking theoretical basis work slower (-15%). Avoid relying heavily on brute practical cards when rushing large task deadlines.",
+      "challengeDesc": "Playing practical technique cards that provide zero comprehension suffers a -20% task progress penalty.",
       "studentAdvice": "Pair technique cards that offer course comprehension with educational rest breaks. Keep comprehension above target thresholds to clear tasks with top honors."
     },
     "CHR-06": {
@@ -553,14 +553,14 @@
       "major": "B.S. Computer Science",
       "faculty": "Faculty of Computer Science",
       "traitName": "Peak Performance",
-      "positiveTrait": "Possesses hyper-efficient deep focus. When entering peak focus ('The Zone'), task efficiency surges by +30% with a -2 Stamina discount on study cards, and gains +10% bonus progress on Small tasks.",
+      "positiveTrait": "Possesses hyper-efficient deep focus. When entering peak focus ('The Zone', lasting 3 phases for Sheva), task efficiency surges by +30% with a -2 Energy discount, plus +10% progress on Small tasks.",
       "negativeTrait": "Very limited social battery. Crowded rest in noisy cafeterias drains -1 Stamina instead of recharging (though deep solitary sleep rewards him with +3 Joy).",
       "finalProjectSpawn": "Computer science software thesis project spawns between Day 9 and Day 12 of the semester.",
       "description": "A brilliant, introverted Computer Science student capable of entering deep algorithmic flow states. Devastatingly fast at clearing small tasks, but easily exhausted by noisy social gatherings.",
       "extendedLore": "Sheva is a brilliant, quiet Computer Science prodigy with formidable algorithmic instincts. To him, lines of code are logical poetry demanding pristine, uninterrupted focus. On campus, Sheva prefers the quiet corners of the computer lab or silent library stacks. Though appearing reserved and stoic, he deeply values friends who respect his rhythm, especially Divan and Raden, who never force him into exhausting social spotlights.",
       "skillName": "Peak Performance",
       "summary": "Extraordinary efficiency when The Zone activates and blitzes small tasks, but allergic to crowded social rest.",
-      "coreMechanicDesc": "While in The Zone (peak focus), task progress surges by +30%, all technique cards enjoy a -2 Stamina discount, and Small tasks gain +10% bonus progress. However, his social battery is fragile: taking social breaks in busy cafeterias drains -1 Stamina (though solitary deep sleep rewards +3 Joy).",
+      "coreMechanicDesc": "While in The Zone (lasting an extended 3 phases), task progress surges by +30%, all technique cards enjoy a -2 Energy discount, and Small tasks gain +10% bonus progress. However, his social battery is fragile: crowded social breaks drain -1 Energy (though solitary deep sleep rewards +3 Joy).",
       "advantageDesc": "In The Zone, technique cards become dirt cheap (-2 Stamina discount) and progress surges. Small tasks can be annihilated in the blink of an eye.",
       "challengeDesc": "Never choose crowded social rests because your stamina will drop. Always favor solitary quiet breaks or deep sleep.",
       "studentAdvice": "Keep your stamina healthy to sustain The Zone as long as possible. Knock out small assignments rapidly to clear Mental Burden from your desk."
@@ -2197,6 +2197,70 @@
       "thoughtA": "Accepting this builds real industry connections and career leverage, though I must muster the grit to grind my thesis late at night.",
       "optionB": "Decline for Now, Graduate on Time!",
       "thoughtB": "Focusing exclusively on graduation guarantees finishing with honors, even if postponing corporate portfolio building is tough."
+    },
+    "EVT_13": {
+      "title": "Sick Friend Asks for Notes",
+      "description": "A close classmate caught a high fever and asks you to send photos and summaries of this week lecture notes before the quiz. Helping takes rest time, while refusing feels awkward.",
+      "optionA": "Organize & Send Full Notes!",
+      "thoughtA": "Tidying and explaining the notes takes energy, but brings peace of mind and warms our friendship.",
+      "optionB": "Send Quick Snapshots & Focus!",
+      "thoughtB": "Sending raw photos lets me protect my own study flow and keep assignment progress steady."
+    },
+    "EVT_14": {
+      "title": "Dorm Wi-Fi Blackout",
+      "description": "Your dorm internet drops completely right as you are about to download reference papers and upload your draft. Mobile data is running low while the clock ticks.",
+      "optionA": "Rush to Library or Study Cafe!",
+      "thoughtA": "Walking out to find fast Wi-Fi tires me out, yet my assignments move forward smoothly right away.",
+      "optionB": "Study Offline Textbooks & Slides!",
+      "thoughtB": "Reviewing cached slides offline saves stamina instead of commuting mid-day."
+    },
+    "EVT_15": {
+      "title": "Scholarship Application Window",
+      "description": "Faculty announcements just opened a merit scholarship with documents due today. Preparing your motivation essay and transcript takes extra effort amidst classes.",
+      "optionA": "Submit Documents & Apply Now!",
+      "thoughtA": "Getting past screening lifts financial pressure so my stress naturally eases over the next couple of days.",
+      "optionB": "Skip for Now, Protect Study Pace!",
+      "thoughtB": "Skipping the sudden paperwork keeps my stamina intact for current active coursework."
+    },
+    "EVT_16": {
+      "title": "Chaotic Group Project Meeting",
+      "description": "Your group meeting derails into aimless chatter with zero task division while the deadline looms close. You need to decide how to step in.",
+      "optionA": "Take Charge & Assign Tasks Firmly!",
+      "thoughtA": "Being firm adds brief tension, yet everyone falls in line and project progress jumps ahead.",
+      "optionB": "Facilitate Calmly & Review Together!",
+      "thoughtB": "Keeping the mood friendly costs extra social energy, though everyone grasps the concepts better."
+    },
+    "EVT_17": {
+      "title": "Pop Quiz at Start of Class",
+      "description": "Your lecturer hands out an unannounced short essay quiz before lecture starts. If your course understanding is already solid, this can boost mastery further.",
+      "optionA": "Tackle Seriously & Push Concepts!",
+      "thoughtA": "Giving my best tests true mastery — if I already understand over half the course, bonus insights await!",
+      "optionB": "Write Calmly Without Panicking!",
+      "thoughtB": "Answering calmly at a light pace preserves stamina and keeps my mood balanced."
+    },
+    "EVT_18": {
+      "title": "Lecturer Offers Deadline Extension",
+      "description": "Seeing many students overwhelmed by lab schedules this week, the lecturer offers an extension so everyone can polish their revisions properly.",
+      "optionA": "Take +4 Phases Extra Deadline!",
+      "thoughtA": "Extra time brings huge relief and lowers pressure even if my momentum slows briefly.",
+      "optionB": "Decline & Power Through on Time!",
+      "thoughtB": "Pushing through on the original schedule is tiring, yet shoots assignment progress way up."
+    },
+    "EVT_19": {
+      "title": "Free Career & Thesis Webinar",
+      "description": "The student association hosts a free alumni webinar covering career portfolios and practical ways to finish your senior thesis smoothly.",
+      "optionA": "Join Live Session & Q&A!",
+      "thoughtA": "Hearing alumni insights lifts spirits and deepens understanding even with slightly slower task pacing.",
+      "optionB": "Play Recording While Working!",
+      "thoughtB": "Drafting while half-listening keeps progress rolling forward despite mild fatigue."
+    },
+    "EVT_20": {
+      "title": "Sudden Thesis Advisor Change",
+      "description": "Because your primary advisor left on an overseas assignment, the department assigns a substitute advisor with a sharply different review standard.",
+      "optionA": "Adapt Fast to New Style!",
+      "thoughtA": "Adapting immediately to the new framework has huge upside, though missteps could trigger heavy revisions.",
+      "optionB": "Consult Step by Step Safely!",
+      "thoughtB": "Following standard guidance carefully keeps steady thesis progress without taking big risks."
     }
   },
   "endings": {

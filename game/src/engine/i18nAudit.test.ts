@@ -1,12 +1,16 @@
 // src/engine/i18nAudit.test.ts - Regression tests for i18n coverage across conditions, campus events, floating badges, and action logs
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   t,
+  tPhase,
   type LocaleId,
   formatActionLogTitle,
   formatActionLogDescription,
   formatActionLogEffect,
   localizeFloatingBadgeText,
+  localizeRest,
 } from './i18n';
 import { getCampusEventFeedback } from './campusEvent';
 import {
@@ -14,7 +18,10 @@ import {
   STATIC_CONDITION_LOCALES,
 } from '../data/locales/conditionLocales';
 import { getDynamicConditionText } from '../data/locales/dynamicConditionLocales';
-import type { ActionLogEntry, CampusEventChoice } from '../data/types';
+import { getSpecialReference } from '../data/characterBriefingData';
+import istirahatJson from '../data/istirahat.json';
+import teknikJson from '../data/teknik.json';
+import type { ActionLogEntry, CampusEventChoice, RestData } from '../data/types';
 
 const ALL_LOCALES: LocaleId[] = ['id', 'en', 'en-slang', 'zh', 'ja', 'es-MX'];
 const NON_ID_LOCALES: Exclude<LocaleId, 'id'>[] = ['en', 'en-slang', 'zh', 'ja', 'es-MX'];
@@ -24,6 +31,11 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
     const keys = [
       'common.phase',
       'topBar.conditionsTitle',
+      'topBar.cardLocksTitle',
+      'topBar.cardLockPermanent',
+      'topBar.cardLockTagChapter',
+      'topBar.cardLockTagDeferred',
+      'topBar.cardLockTagPermanent',
       'campusEvent.badge',
       'campusEvent.chooseA',
       'campusEvent.chooseB',
@@ -142,43 +154,45 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '⚡ Kumpul Nekat: Tugas Langsung Selesai!',
       '📦 Kartu Kembali di Awal Chapter',
       '⏰ Melewati 1 Babak Berikutnya',
-      '📋 Diskon Ivy Lee: Biaya Energi -50%',
+      '📋 Diskon Ivy Lee: Hemat 1 Energi & +6 Progres',
+      '💼 Side Hustle: -1 Joy (Molor)',
       '🔄 Interleaving: Bonus Rotasi Matkul',
-      '🔥 The Zone: +4 Progres & Hemat Energi',
+      '🔥 The Zone: +5 Progres & Hemat Energi',
       '📐 Deep Architect: +30% Progres The Zone',
-      '🌙 Sinergi Malam Nirmala (1.75x Progres & Paham)',
+      '🌙 Sinergi Malam Nirmala (1.5x Progres & Paham)',
       '☀️ Kelesuan Siang (-10% Pemahaman)',
       '🌙 Kelelahan Malam (+1 Biaya Energi)',
+      '🎨 Karya Celyn (+10% Pemahaman)',
       '💎 Perfeksionis Celyn (+1 Stres)',
       '📝 Keraguan Skripsi Celyn (-5% Progres)',
-      '📖 Reflective Learner (-15% Progres)',
+      '📖 Reflective Learner (-20% Progres)',
       '💼 Side Hustle: +3 Energi',
       '💼 Side Hustle: +3 Joy',
       '💼 Side Hustle: -3 Stres',
       '💼 Side Hustle: +6 Pemahaman',
       '💼 Side Hustle: +10 Progres',
-      '🎰 JOKI FABIAN: Tugas Tuntas Seketika (Nilai A-)',
+      '🧠 Beban Mental > 6 (-20% Progres)',
       '📐 Tertahan di 70% (Perlu ACC Dosen)',
       '🎉 Tugas Rampung (100%)',
       '✨ + Kondisi: Flow State',
-      '✨ Calm Noon (+6 Progres Malam)',
+      '✨ Calm Noon (+4 Progres Malam)',
       '😴 Tidur Nyenyak (Pemulihan 1.5x)',
       '📖 Membaca Novel (+10% Pemahaman)',
       '📱 Doomscrolling (-20% Pemahaman)',
       '☕ Nongkrong Kemaleman (Biaya Energi 2x)',
       '📺 Binge Watch (+1 Biaya Energi)',
-      '🍔 Food Coma (-15% Progres)',
+      '🍔 Food Coma (-10% Progres)',
       '💤 Tidur Pulas (Lewati 1 Babak)',
       '⚠️ Penalti Begadang: Joy & Energi Terbatas',
       '✨ Tidur Cukup: Energi Pulih Maksimal',
       '⚠️ Drop Adrenaline Rush: Energi Drop ke 1 & Stres Naik',
       '⚠️ Sleep Debt: Lewatkan Babak Pagi',
-      '💼 Hustle Nonstop: Penalti -2 Energi Pagi',
+      '💼 Hustle Nonstop: Penalti -3 Energi Pagi',
       '🎉 Tugas Selesai: Tinjauan Pustaka',
       '⚠️ Tugas Ditolak (Belum Rampung)',
       '🌊 Splash Progres: +10 (Tugas Akhir)',
-      '🧪 Fischer: +30% Splash Meja (+1 Stres)',
-      '🧪 Grignard: +1 Cari Ide & +15 Pemahaman',
+      '🧪 Fischer: +15% Splash Meja (+1 Stres)',
+      '🧪 Grignard: +1 Cari Ide & +20 Pemahaman',
       '✨ Revival: Code Blue Pulih!',
       '🔧 Sudoku Selesai: AI Tervalidasi!',
       '⏳ Menghabiskan 2 Babak',
@@ -188,6 +202,9 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '✨ Kartu Baru: Pomodoro Technique',
       '🗑️ Rapikan Catatan: Belajar Bersama Dibuang',
       '✨ Kesesatan Logika Dihapus: Ad Hominem',
+      '🎓 Beasiswa Terdaftar: -1 Stres Harian',
+      '⏳ Tenggat +4 Babak',
+      '🎲 Adaptasi Sukses! (+8 Paham, +6 Progres, -2 Energi)',
     ];
     for (const loc of NON_ID_LOCALES) {
       for (const s of samples) {
@@ -223,8 +240,12 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'Tidur Cukup: Energi pulih penuh & Stres reda',
       'Beban Mental Terkendali (2/6): Tidak ada penalti malam',
       '⚠️ Appeal to Authority: Biaya Energi kartu membengkak +2⚡',
-      'Task Freeze: Pemulihan Joy dari istirahat dipotong 50% (min +1)',
-      'Calm Noon: Istirahat di babak Sore meredam -5 Stres dan memulihkan +2 Joy! Bonus +6 Progres aktif di babak Malam.',
+      'Task Freeze: Pemulihan Joy dari istirahat menjadi 75% (min +2)',
+      'Calm Noon: Istirahat di babak Sore meredam -3 Stres dan memulihkan +2 Joy! Bonus +4 Progres aktif di babak Malam.',
+      'Beasiswa Terdaftar: Stres berkurang -1 di pergantian hari',
+      '⏳ Perpanjangan Tenggat: Tugas +4 Babak',
+      '📚 Penguasaan Matkul >= 50%: +3 Pemahaman & +1 Joy',
+      '🎲 Adaptasi Sukses! (+8 Paham, +6 Progres, -2 Energi)',
       'Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra',
       'Time Blocking: Efisiensi pemulihan istirahat berkurang 25% (75% normal)',
       'Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak',
@@ -252,5 +273,86 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       expect(getDynamicConditionText('seinfeld_streak', loc, { streak: 1, nextStreak: 2, nextBonus: 12 })?.title).toBeTruthy();
       expect(getDynamicConditionText('pia_reaction_katalis', loc, { rName: 'Le Chatelier', chapter: 1, pos: '+2', isExtinguished: 0 })?.title).toBeTruthy();
     }
+  });
+
+  it('keeps V2.5 balance copy aligned across all 6 locales and 1-sentence physical card descriptions', () => {
+    for (const loc of NON_ID_LOCALES) {
+      expect(localizeFloatingBadgeText('🧠 Beban Mental > 6 (-20% Progres)', loc)).not.toBe('🧠 Beban Mental > 6 (-20% Progres)');
+
+      const nightSurge = getDynamicConditionText('night_surge', loc, {});
+      expect(nightSurge?.desc).toContain('1.5');
+      expect(nightSurge?.desc).not.toContain('1.75');
+
+      const ivy = STATIC_CONDITION_LOCALES[loc].buff_ivy_lee;
+      expect(ivy?.desc).not.toContain('50%');
+      expect(ivy?.desc).not.toContain('+10');
+      expect(ivy?.desc).toContain('+6');
+    }
+
+    const rests = istirahatJson as RestData[];
+    const ist01 = rests.find((r) => r.id === 'IST_01')!;
+    const ist02 = rests.find((r) => r.id === 'IST_02')!;
+    const ist05 = rests.find((r) => r.id === 'IST_05')!;
+    const ist11 = rests.find((r) => r.id === 'IST_11')!;
+    for (const loc of NON_ID_LOCALES) {
+      expect(localizeRest(ist01, loc).specialEffect).toContain('+3');
+      expect(localizeRest(ist01, loc).specialEffect).not.toContain('+4');
+      expect(localizeRest(ist02, loc).specialEffect).toContain('+1');
+      expect(localizeRest(ist05, loc).specialEffect).toContain('40%');
+      expect(localizeRest(ist11, loc).specialEffect).toContain('10%');
+      expect(localizeRest(ist11, loc).specialEffect).not.toContain('15%');
+    }
+
+    for (const loc of ALL_LOCALES) {
+      expect(t('conditions.theZoneDesc', undefined, loc)).toContain('7');
+      expect(t('conditions.theZoneDesc', undefined, loc)).not.toContain('>= 9');
+      expect(t('conditions.calmNoonDesc', undefined, loc)).toContain('4');
+      expect(t('conditions.calmNoonDesc', undefined, loc)).not.toContain('+6');
+      expect(t('conditions.taskFreezeDesc', undefined, loc)).toContain('75%');
+
+      const piaRef = getSpecialReference('CHR-12', loc);
+      expect(piaRef).toBeDefined();
+      const joined = piaRef!.items.map((i) => `${i.positiveEffect} ${i.negativeEffect}`).join(' ');
+      expect(joined).toContain('50%');
+      expect(joined).not.toContain('+60%');
+      expect(joined).toContain('15%');
+      expect(joined).toContain('+7');
+      expect(joined).not.toContain('+12');
+    }
+
+    for (const tek of teknikJson as Array<{ id: string; description: string }>) {
+      const sentences = tek.description.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+      expect(sentences.length, `${tek.id} description exceeds 1 sentence: "${tek.description}"`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('resolves multi-phase event timings and every static t() call across all 6 locales', () => {
+    expect(tPhase('Sore, Malam', 'id')).toBe('Sore, Malam');
+    expect(tPhase('Pagi, Malam', 'en')).toBe('Morning, Night');
+    expect(tPhase('Bebas', 'en')).toBe('Anytime');
+
+    const srcDir = path.resolve(__dirname, '..');
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((ent) => {
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) return walk(p);
+        return /\.(ts|tsx)$/.test(ent.name) && !/\.test\./.test(ent.name) ? [p] : [];
+      });
+
+    const staticKeys = new Set<string>();
+    const re = /\bt\(\s*['"]([a-zA-Z0-9_.-]+)['"]/g;
+    for (const f of walk(srcDir)) {
+      const txt = fs.readFileSync(f, 'utf8');
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(txt)) !== null) staticKeys.add(m[1]);
+    }
+
+    const missing: string[] = [];
+    for (const loc of ALL_LOCALES) {
+      for (const key of staticKeys) {
+        if (t(key, undefined, loc) === key) missing.push(`${loc}:${key}`);
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });

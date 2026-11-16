@@ -91,7 +91,7 @@ Kolom "Kategori" = field baru `category` di sheet (kunci filter `pullTutor`).
 | TEK_41 | Exercise Snack | Tubuh | `pullExtra` | Bebas | Chang et al. 2012 |
 | TEK_42 | Nature Break | Tubuh | `discardAllRedraw` | Bebas | Berman, Jonides & Kaplan 2008 |
 | TEK_43 | Peer Teaching | Sosial | combo: aksi sebelumnya Belajar | Bebas | Fiorella & Mayer 2013 |
-| TEK_44 | Study Group | Sosial | bonus bila 2 matkul berbeda berturut | Bebas | Kyndt et al. 2013 (meta); Rohrer & Taylor 2007 |
+| TEK_44 | Study Group | Belajar Bersama & Bantuan | Taruhan: +10 Progres & +6 Pemahaman + splash (+6P/+4U) atau Ngobrol Saja (25%/40%) | Bebas | Kyndt et al. 2013 (meta) |
 | TEK_45 | Office Hours | Sosial | `pullTutor` | Siang | Karabenick & Knapp 1991 |
 | TEK_46 | Error Log | Metakognisi | `discardForGain` | Bebas | Metcalfe 2017; Bjork & Bjork 2011 |
 | TEK_47 | Practice Test | Metakognisi | `popupDifficulty` → `rollRetrieval` | Bebas | Roediger & Karpicke 2006 |

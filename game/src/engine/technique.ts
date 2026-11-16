@@ -1,18 +1,23 @@
 // src/engine/technique.ts - Pure Calculation for Card Techniques TEK_01 to TEK_35
 import { getClosingPhaseCard } from '../data/closingPhaseCards'
-import { CLOSING_PHASE_ENERGY_COST_MULT, CLOSING_PHASE_UNDERSTANDING_MULT } from '../data/constants'
+import {
+  CLOSING_PHASE_ENERGY_COST_MULT,
+  CLOSING_PHASE_UNDERSTANDING_MULT,
+  MENTAL_BURDEN_PENALTY_CAP,
+  MENTAL_BURDEN_PENALTY_PER_POINT,
+  MENTAL_BURDEN_THRESHOLD,
+} from '../data/constants'
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
 import { applyEventTechniqueModifiers } from './campusEvent'
 import { calcHandFallacyModifiers } from './fallacy'
-import { clampStat, calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
+import { calcMentalBurden, clampStat, calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
 
 export type FabianSideHustleResult =
   | { type: 'ENERGY' | 'JOY' | 'STRESS'; amount: number }
   | { type: 'UNDERSTANDING'; course: string; amount: number }
   | { type: 'PROGRESS'; taskId: TaskId; taskName: string; amount: number }
-  | { type: 'JOKI'; taskId: TaskId; taskName: string; course: string }
 
 export type TechniqueResolution = {
   energyCost: number
@@ -88,41 +93,48 @@ export const calculateTechniqueEffect = (
   const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress)
   let bonusMult = 0
 
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
   if (hasBuff('in_a_mood')) bonusMult += 0.15
-  if (run.characterId === 'CHR-05' && tek.understanding === 0) bonusMult -= 0.15
+  if (run.characterId === 'CHR-05' && tek.understanding === 0) bonusMult -= 0.20
   if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
   if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
-  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+  if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
-  if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5 // Ulysses Pact (+150% / 2.5x base)
+  const burden = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds)
+  if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
+    bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
+  }
+  if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / 2x base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
-  const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
+  const mult = Math.max(0.5, baseMult + bonusMult)
   const tek24Progress =
     targetTask?.scale === 'Tugas Akhir'
-      ? (targetProgress > 0 && curProgress * 100 >= targetProgress * 85 ? 0 : 40)
-      : 100
+      ? (targetProgress > 0 && curProgress * 100 >= targetProgress * 85 ? 0 : 30)
+      : 70
   let progressGain = techniqueId === 'TEK_24' ? tek24Progress : Math.round(tek.progress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && techniqueId !== 'TEK_24') {
     progressGain = Math.round(progressGain * 0.95)
   }
   let extraUnderstanding = tek.understanding
 
-  // The Zone: Universal +4 flat progres pengerjaan
+  // The Zone: Universal +5 flat progres pengerjaan
   if (hasBuff('theZone') && techniqueId !== 'TEK_24') {
-    progressGain += 4
+    progressGain += 5
   }
   if (hasBuff('meja_bersih') && techniqueId !== 'TEK_24') {
     progressGain += 3
   }
 
   // Buff pemahaman & character traits
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') extraUnderstanding = Math.round(extraUnderstanding * 1.75)
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') extraUnderstanding = Math.round(extraUnderstanding * 1.5)
+  if (run.characterId === 'CHR-03' && tek.progress >= 10) {
+    extraUnderstanding += Math.max(1, Math.round(extraUnderstanding * 0.1))
+  }
   if (hasBuff('in_a_mood')) extraUnderstanding = Math.round(extraUnderstanding * 1.15)
   if (run.characterId === 'CHR-02' && run.phase === 'Siang') extraUnderstanding = Math.round(extraUnderstanding * 0.9)
   if (hasBuff('buff_feynman')) extraUnderstanding = Math.round(extraUnderstanding * 1.25)
@@ -162,9 +174,9 @@ export const calculateTechniqueEffect = (
   let consumeIvyLee = false
   if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
     if (energyCost < 0) {
-      energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+      energyCost = Math.min(0, energyCost + 1)
     }
-    progressGain += 10
+    progressGain += 6
     consumeIvyLee = true
   }
 
@@ -207,7 +219,7 @@ export const calculateTechniqueEffect = (
     }
   }
 
-  // Calm Noon: Di babak Malam, berikan bonus +6 Progres pada aksi apapun ke 2 tugas aktif acak
+  // Calm Noon: Di babak Malam, berikan bonus +4 Progres pada aksi apapun ke 2 tugas aktif acak
   if ((hasBuff('calmNoon') || hasBuff('buff_calm_noon')) && run.phase === 'Malam') {
     const activeTasksList = run.activeTasks.filter((t) => t.status === 'ACTIVE')
     if (activeTasksList.length > 0) {
@@ -215,9 +227,9 @@ export const calculateTechniqueEffect = (
       const picked = shuffled.slice(0, 2)
       for (const t of picked) {
         if (t.id === targetTask?.id) {
-          progressGain += 6
+          progressGain += 4
         } else {
-          addOtherTaskBonus(t.id, 6)
+          addOtherTaskBonus(t.id, 4)
         }
       }
     }
@@ -273,7 +285,7 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'seinfeld_streak', name: `Seinfeld Streak x${streak}`, durationTurns: 2 })
       break
     }
-    case 'TEK_06': { // The 85% Rule: +25 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
+    case 'TEK_06': { // Rule of 85: +22 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
       const isAtOrOver85 = targetProgress > 0 && curProgress * 100 >= targetProgress * 85
       if (targetTask?.scale === 'Tugas Akhir' || isAtOrOver85) {
         progressGain = 1
@@ -349,7 +361,8 @@ export const calculateTechniqueEffect = (
       nextStress = 9
       newConditions.push({ key: 'buff_premortem', name: 'Premortem (Lock Stress 9, 1.75x)', durationTurns: 3 })
       break
-    case 'TEK_15': // Feynman: +25% understanding for 3 turns
+    case 'TEK_15': // Feynman: +25% understanding for 3 turns, +2 instant understanding if Stress <= 3
+      if (run.stats.stress <= 3) extraUnderstanding += 2
       newConditions.push({ key: 'buff_feynman', name: 'Feynman Technique (+25% Paham)', durationTurns: 3 })
       break
     case 'TEK_16': // Active Recall: +17% total understanding
@@ -369,12 +382,12 @@ export const calculateTechniqueEffect = (
       const currentBox = match ? parseInt(match[1], 10) : 0
       const nextBox = Math.min(3, currentBox + 1)
       if (nextBox === 1) {
-        extraUnderstanding = 10
+        extraUnderstanding = 11
       } else if (nextBox === 2) {
-        extraUnderstanding = 15
+        extraUnderstanding = 16
         nextJoy = clampStat(nextJoy + 1)
       } else {
-        extraUnderstanding = 20
+        extraUnderstanding = 21
         nextJoy = clampStat(nextJoy + 2)
         nextStress = clampStat(nextStress - 1)
       }
@@ -392,31 +405,26 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_23': { // Side Hustle: Fabian exclusive, -1 mental burden buff for 3 turns + passive rolls
+    case 'TEK_23': { // Side Hustle: Fabian exclusive, -1 mental burden buff for 3 turns + passive rolls (incl. mild -1 Joy risk)
       newConditions.push({ key: 'buff_side_hustle', name: 'Side Hustle (-1 Beban Mental)', durationTurns: 3 })
       if (run.characterId === 'CHR-04') {
-        const canJoki = !run.fabianJokiUsed
-        const nonTaActiveTasks = run.activeTasks.filter((t) => t.status === 'ACTIVE' && t.scale !== 'Tugas Akhir')
-        const roll = rng()
-        if (canJoki && nonTaActiveTasks.length > 0 && roll < 0.005) {
-          const jokiTarget = nonTaActiveTasks[Math.floor(rng() * nonTaActiveTasks.length)]
-          fabianSideHustleResult = { type: 'JOKI', taskId: jokiTarget.id, taskName: jokiTarget.name, course: jokiTarget.course }
+        const subRoll = Math.floor(rng() * 6)
+        if (subRoll === 0) { energyCost += 3; fabianSideHustleResult = { type: 'ENERGY', amount: 3 } }
+        else if (subRoll === 1) { nextJoy = clampStat(nextJoy + 3); fabianSideHustleResult = { type: 'JOY', amount: 3 } }
+        else if (subRoll === 2) { nextStress = clampStat(nextStress - 3); fabianSideHustleResult = { type: 'STRESS', amount: -3 } }
+        else if (subRoll === 3) {
+          const activeCourses = Array.from(new Set(run.activeTasks.filter((t) => t.status === 'ACTIVE').map((t) => t.course)))
+          const targetCourse = activeCourses.length > 0 ? activeCourses[Math.floor(rng() * activeCourses.length)] : course
+          fabianSideHustleResult = { type: 'UNDERSTANDING', course: targetCourse, amount: 6 }
+        } else if (subRoll === 4) {
+          const activeTasks = run.activeTasks.filter((t) => t.status === 'ACTIVE')
+          if (activeTasks.length > 0) {
+            const targetProgTask = activeTasks[Math.floor(rng() * activeTasks.length)]
+            fabianSideHustleResult = { type: 'PROGRESS', taskId: targetProgTask.id, taskName: targetProgTask.name, amount: 10 }
+          } else { energyCost += 3; fabianSideHustleResult = { type: 'ENERGY', amount: 3 } }
         } else {
-          const subRoll = Math.floor(rng() * 5)
-          if (subRoll === 0) { energyCost += 3; fabianSideHustleResult = { type: 'ENERGY', amount: 3 } }
-          else if (subRoll === 1) { nextJoy = clampStat(nextJoy + 3); fabianSideHustleResult = { type: 'JOY', amount: 3 } }
-          else if (subRoll === 2) { nextStress = clampStat(nextStress - 3); fabianSideHustleResult = { type: 'STRESS', amount: -3 } }
-          else if (subRoll === 3) {
-            const activeCourses = Array.from(new Set(run.activeTasks.filter((t) => t.status === 'ACTIVE').map((t) => t.course)))
-            const targetCourse = activeCourses.length > 0 ? activeCourses[Math.floor(rng() * activeCourses.length)] : course
-            fabianSideHustleResult = { type: 'UNDERSTANDING', course: targetCourse, amount: 6 }
-          } else {
-            const activeTasks = run.activeTasks.filter((t) => t.status === 'ACTIVE')
-            if (activeTasks.length > 0) {
-              const targetProgTask = activeTasks[Math.floor(rng() * activeTasks.length)]
-              fabianSideHustleResult = { type: 'PROGRESS', taskId: targetProgTask.id, taskName: targetProgTask.name, amount: 10 }
-            } else { energyCost += 3; fabianSideHustleResult = { type: 'ENERGY', amount: 3 } }
-          }
+          nextJoy = clampStat(nextJoy - 1)
+          fabianSideHustleResult = { type: 'JOY', amount: -1 }
         }
       }
       break
@@ -447,8 +455,8 @@ export const calculateTechniqueEffect = (
       if (run.stats.energy >= 8) progressGain += 10
       extraUnderstanding = 0
       break
-    case 'TEK_28': // Ivy Lee Method: -50% energy consumption and +10 progress to active task on next morning
-      newConditions.push({ key: 'buff_ivy_lee', name: 'Ivy Lee Method (-50% Energi & +10 Progres Pagi)', durationTurns: 2 })
+    case 'TEK_28': // Ivy Lee Method: -1 energy discount and +6 progress to 1 chosen task on next morning
+      newConditions.push({ key: 'buff_ivy_lee', name: 'Ivy Lee Method (-1⚡ & +6 Progres Pagi)', durationTurns: 2 })
       break
     case 'TEK_29': // Flow State Sprint: if stress < 4 -> +10 progress & lock stress for 2 turns
       if (run.stats.stress < 4) {
@@ -479,11 +487,11 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
+    case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, 1x per Chapter Adaptive Circadian Boost
       energyCost = 0
       if (run.phase === 'Pagi') {
-        // Morning Clarity: +5 Joy, +15 Pemahaman ke matkul acak
-        nextJoy = clampStat(run.stats.joy + 5)
+        // Morning Clarity: +3 Joy, +10 Pemahaman ke matkul acak
+        nextJoy = clampStat(run.stats.joy + 3)
         nextStress = run.stats.stress
         extraUnderstanding = 0
         progressGain = 0
@@ -492,12 +500,12 @@ export const calculateTechniqueEffect = (
           : [course]
         const pickedCourse = courseKeys[Math.floor(rng() * courseKeys.length)]
         if (pickedCourse === course) {
-          extraUnderstanding = 15
+          extraUnderstanding = 10
         } else {
-          splashCourse = { course: pickedCourse, amount: 15 }
+          splashCourse = { course: pickedCourse, amount: 10 }
         }
       } else if (run.phase === 'Siang') {
-        // Midday Execution: +15 Progres ke tugas acak, +20 Pemahaman ke matkul acak
+        // Midday Execution: +10 Progres ke tugas acak, +12 Pemahaman ke matkul acak
         nextJoy = run.stats.joy
         nextStress = run.stats.stress
         extraUnderstanding = 0
@@ -506,9 +514,9 @@ export const calculateTechniqueEffect = (
         const chosenTask = activeList.length > 0 ? activeList[Math.floor(rng() * activeList.length)] : targetTask
         if (chosenTask) {
           if (chosenTask.id === targetTask?.id) {
-            progressGain = 15
+            progressGain = 10
           } else {
-            addOtherTaskBonus(chosenTask.id, 15)
+            addOtherTaskBonus(chosenTask.id, 10)
           }
         }
         const courseKeys = Object.keys(run.courseUnderstanding).length > 0
@@ -516,22 +524,22 @@ export const calculateTechniqueEffect = (
           : [course]
         const pickedCourse = courseKeys[Math.floor(rng() * courseKeys.length)]
         if (pickedCourse === course) {
-          extraUnderstanding = 20
+          extraUnderstanding = 12
         } else {
-          splashCourse = { course: pickedCourse, amount: 20 }
+          splashCourse = { course: pickedCourse, amount: 12 }
         }
       } else if (run.phase === 'Sore') {
-        // Afternoon Unwind: +6 Energi, -4 Stres
-        energyCost = 6
+        // Afternoon Unwind: +4 Energi, -3 Stres
+        energyCost = 4
         nextJoy = run.stats.joy
-        nextStress = clampStat(run.stats.stress - 4)
+        nextStress = clampStat(run.stats.stress - 3)
         extraUnderstanding = 0
         progressGain = 0
       } else if (run.phase === 'Malam') {
-        // Night Recovery: -10 Stres, -5 Joy, +6 Energi
-        energyCost = 6
-        nextJoy = clampStat(run.stats.joy - 5)
-        nextStress = clampStat(run.stats.stress - 10)
+        // Night Recovery: -6 Stres, -3 Joy, +4 Energi
+        energyCost = 4
+        nextJoy = clampStat(run.stats.joy - 3)
+        nextStress = clampStat(run.stats.stress - 6)
         extraUnderstanding = 0
         progressGain = 0
       }

@@ -704,6 +704,15 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '⏰ Se Salta 1 Fase Siguiente',
     });
   }
+  if (text.includes('Diskon Ivy Lee: Hemat 1 Energi & +6 Progres')) {
+    return pick(locale, {
+      en: '📋 Ivy Lee Discount: -1 Energy & +6 Progress',
+      'en-slang': '📋 Ivy Lee Discount: -1 Stamina & +6 Grind',
+      zh: '📋 艾维·利折扣：节省 1 体力且进度 +6',
+      ja: '📋 アイビー・リー割引：体力 -1 & 進捗 +6',
+      'es-MX': '📋 Descuento Ivy Lee: -1 Pilas y +6 Avance',
+    });
+  }
   if (text.includes('Diskon Ivy Lee: Biaya Energi -50%')) {
     return pick(locale, {
       en: '📋 Ivy Lee Discount: Energy Cost -50%',
@@ -722,13 +731,13 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '🔄 Aprendizaje Intercalado: Bono por Rotación de Materias',
     });
   }
-  if (text.includes('The Zone: +4 Progres & Hemat Energi')) {
+  if (text.includes('The Zone: +5 Progres & Hemat Energi') || text.includes('The Zone: +4 Progres & Hemat Energi')) {
     return pick(locale, {
-      en: '🔥 The Zone: +4 Progress & Energy Discount',
-      'en-slang': '🔥 In The Zone: +4 Progress & Cheap Stamina',
-      zh: '🔥 心流极境：+4 进度并节省体力',
-      ja: '🔥 ゾーン突入：進捗 +4 ＆ 体力節約',
-      'es-MX': '🔥 En la Zona: +4 Avance y Ahorro de Pilas',
+      en: '🔥 The Zone: +5 Progress & Energy Discount',
+      'en-slang': '🔥 In The Zone: +5 Progress & Cheap Stamina',
+      zh: '🔥 心流极境：+5 进度并节省体力',
+      ja: '🔥 ゾーン突入：進捗 +5 ＆ 体力節約',
+      'es-MX': '🔥 En la Zona: +5 Avance y Ahorro de Pilas',
     });
   }
   if (text.includes('Deep Architect: +30% Progres The Zone')) {
@@ -764,11 +773,11 @@ export function localizeFloatingBadgeTextImpl(
   }
   if (text.includes('Sinergi Malam Nirmala')) {
     return pick(locale, {
-      en: '🌙 Nirmala Night Synergy (1.75x Progress & Understanding)',
-      'en-slang': '🌙 Nirmala Night Mode (1.75x Progress & Brain Juice)',
-      zh: '🌙 尼尔玛拉暗夜增幅（进度与理解度 1.75x）',
-      ja: '🌙 ニルマラ夜間シナジー（進捗・理解度 1.75倍）',
-      'es-MX': '🌙 Sinergia Nocturna de Nirmala (1.75x Avance y Entendimiento)',
+      en: '🌙 Nirmala Night Synergy (1.5x Progress & Understanding)',
+      'en-slang': '🌙 Nirmala Night Mode (1.5x Progress & Brain Juice)',
+      zh: '🌙 尼尔玛拉暗夜增幅（进度与理解度 1.5x）',
+      ja: '🌙 ニルマラ夜間シナジー（進捗・理解度 1.5倍）',
+      'es-MX': '🌙 Sinergia Nocturna de Nirmala (1.5x Avance y Entendimiento)',
     });
   }
   if (text.includes('Kelesuan Siang')) {
@@ -787,6 +796,15 @@ export function localizeFloatingBadgeTextImpl(
       zh: '🌙 夜间疲劳（体力消耗 +1）',
       ja: '🌙 夜間疲労（体力消費 +1）',
       'es-MX': '🌙 Fatiga Nocturna (+1 Costo de Pilas)',
+    });
+  }
+  if (text.includes('Karya Celyn')) {
+    return pick(locale, {
+      en: '🎨 Celyn Craft (+10% Understanding)',
+      'en-slang': '🎨 Celyn Craft (+10% Brain Juice)',
+      zh: '🎨 塞琳匠心（+10% 理解度）',
+      ja: '🎨 セリンの技巧（+10% 理解度）',
+      'es-MX': '🎨 Trazo de Celyn (+10% Entendimiento)',
     });
   }
   if (text.includes('Perfeksionis Celyn')) {
@@ -809,11 +827,11 @@ export function localizeFloatingBadgeTextImpl(
   }
   if (text.includes('Reflective Learner')) {
     return pick(locale, {
-      en: '📖 Reflective Learner (-15% Progress)',
-      'en-slang': '📖 Reflective Learner (-15% Progress)',
-      zh: '📖 反思型学习者（-15% 进度）',
-      ja: '📖 内省的学習者（-15% 進捗）',
-      'es-MX': '📖 Aprendiz Reflexivo (-15% Avance)',
+      en: '📖 Reflective Learner (-20% Progress)',
+      'en-slang': '📖 Reflective Learner (-20% Progress)',
+      zh: '📖 反思型学习者（-20% 进度）',
+      ja: '📖 内省的学習者（-20% 進捗）',
+      'es-MX': '📖 Aprendiz Reflexivo (-20% Avance)',
     });
   }
   if (text.includes('Side Hustle: +3 Energi')) {
@@ -861,13 +879,13 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '💼 Chamba Extra: +10 Avance',
     });
   }
-  if (text.includes('JOKI FABIAN: Tugas Tuntas Seketika')) {
+  if (text.includes('Side Hustle: -1 Joy (Molor)')) {
     return pick(locale, {
-      en: '🎰 FABIAN GHOSTWRITE: Task Instantly Cleared (Grade A-)!',
-      'en-slang': '🎰 FABIAN CLUTCH GHOSTWRITE: Quest Cleared (A- Grade)!',
-      zh: '🎰 法比安代写大成功：任务瞬时通关（保底 A- 评级）！',
-      ja: '🎰 ファビアンの代行ジャックポット：課題が一瞬で完了（成績 A- 確定）！',
-      'es-MX': '🎰 ¡PARO DE FABIAN: Tarea Completa al Instante (Calificación A-)!',
+      en: '💼 Side Hustle: -1 Joy (Overtime)',
+      'en-slang': '💼 Side Hustle: -1 Vibe (Delayed)',
+      zh: '💼 副业拖延：-1 愉悦（小幅延误）',
+      ja: '💼 副業遅延：-1 メンタル（軽微な遅れ）',
+      'es-MX': '💼 Chamba Extra: -1 Ánimo (Atraso)',
     });
   }
   if (text.includes('Tertahan di 70% (Perlu ACC Dosen)')) {
@@ -877,6 +895,16 @@ export function localizeFloatingBadgeTextImpl(
       zh: '📐 进度锁死于 70%（需导师审阅答辩）',
       ja: '📐 70%で進行ストップ（教授の確認・承認が必須）',
       'es-MX': '📐 Bloqueado al 70% (Requiere Visto Bueno del Docente)',
+    });
+  }
+  if (text.includes('Beban Mental > 6')) {
+    const pct = text.match(/-(\d+%)/)?.[1] ?? '10%';
+    return pick(locale, {
+      en: `🧠 Mental Burden > 6 (-${pct} Progress)`,
+      'en-slang': `🧠 Heavy Mental Load > 6 (-${pct} Grind)`,
+      zh: `🧠 心理负荷 > 6（-${pct} 进度）`,
+      ja: `🧠 精神負荷 > 6（進捗 -${pct}）`,
+      'es-MX': `🧠 Carga Mental > 6 (-${pct} Avance)`,
     });
   }
   if (text.includes('Tugas Rampung (100%)')) {
@@ -901,13 +929,13 @@ export function localizeFloatingBadgeTextImpl(
   }
 
   // 8. Rest outcomes
-  if (text.includes('Calm Noon (+6 Progres Malam)')) {
+  if (text.includes('Calm Noon (+4 Progres Malam)') || text.includes('Calm Noon (+6 Progres Malam)')) {
     return pick(locale, {
-      en: '✨ Calm Noon (+6 Night Progress)',
-      'en-slang': '✨ Calm Noon (+6 Night Grind)',
-      zh: '✨ 静谧正午（夜间阶段 +6 任务进度）',
-      ja: '✨ カームヌーン（夜フェーズで課題進捗 +6）',
-      'es-MX': '✨ Tarde Serena (+6 Avance Nocturno)',
+      en: '✨ Calm Noon (+4 Night Progress)',
+      'en-slang': '✨ Calm Noon (+4 Night Grind)',
+      zh: '✨ 静谧正午（夜间阶段 +4 任务进度）',
+      ja: '✨ カームヌーン（夜フェーズで課題進捗 +4）',
+      'es-MX': '✨ Tarde Serena (+4 Avance Nocturno)',
     });
   }
   if (text.includes('Tidur Nyenyak (Pemulihan 1.5x)')) {
@@ -955,13 +983,13 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '📺 Maratón de Series (+1 Costo de Pilas)',
     });
   }
-  if (text.includes('Food Coma (-15% Progres)')) {
+  if (text.includes('Food Coma (-10% Progres)') || text.includes('Food Coma (-15% Progres)')) {
     return pick(locale, {
-      en: '🍔 Food Coma (-15% Progress)',
-      'en-slang': '🍔 Food Coma (-15% Grind)',
-      zh: '🍔 饱腹困倦（行动进度 -15%）',
-      ja: '🍔 満腹の眠気（進捗 -15%）',
-      'es-MX': '🍔 Mal del Puerco (-15% Avance)',
+      en: '🍔 Food Coma (-10% Progress)',
+      'en-slang': '🍔 Food Coma (-10% Grind)',
+      zh: '🍔 饱腹困倦（行动进度 -10%）',
+      ja: '🍔 満腹の眠気（進捗 -10%）',
+      'es-MX': '🍔 Mal del Puerco (-10% Avance)',
     });
   }
   if (text.includes('Tidur Pulas (Lewati 1 Babak)')) {
@@ -1011,13 +1039,13 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '⚠️ Deuda de Sueño: Fase Matutina Saltada',
     });
   }
-  if (text.includes('Hustle Nonstop: Penalti -2 Energi Pagi')) {
+  if (text.includes('Hustle Nonstop: Penalti -3 Energi Pagi') || text.includes('Hustle Nonstop: Penalti -2 Energi Pagi')) {
     return pick(locale, {
-      en: '💼 Nonstop Hustle: -2 Morning Energy Penalty',
-      'en-slang': '💼 Grind Never Stops: -2 Morning Stamina',
-      zh: '💼 连续连轴转：清晨体力额外 -2',
-      ja: '💼 休まぬ活動：朝の体力 -2',
-      'es-MX': '💼 Trabajo Sin Parar: Penalización de -2 Pilas en la Mañana',
+      en: '💼 Nonstop Hustle: -3 Morning Energy Penalty',
+      'en-slang': '💼 Grind Never Stops: -3 Morning Stamina',
+      zh: '💼 连续连轴转：清晨体力额外 -3',
+      ja: '💼 休まぬ活動：朝の体力 -3',
+      'es-MX': '💼 Trabajo Sin Parar: Penalización de -3 Pilas en la Mañana',
     });
   }
 
@@ -1055,22 +1083,70 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': `🌊 Salpicadura de Avance: +${gain} ${progLabel} (${pName})`,
     });
   }
-  if (text.includes('Fischer: +30% Splash Meja (+1 Stres)')) {
+  if (text.includes('Fischer:')) {
+    const pct = text.match(/\+(\d+%)/)?.[1] ?? '15%';
     return pick(locale, {
-      en: '🧪 Fischer: +30% Desk Splash (+1 Stress)',
-      'en-slang': '🧪 Fischer: +30% Desk Splash (+1 Panic)',
-      zh: '🧪 费歇尔酯化：+30% 桌面溅射（+1 压力）',
-      ja: '🧪 フィッシャー反応：+30% デスク波及（+1 ストレス）',
-      'es-MX': '🧪 Fischer: +30% Salpicadura en Mesa (+1 Estrés)',
+      en: `🧪 Fischer: +${pct} Desk Splash (+1 Stress)`,
+      'en-slang': `🧪 Fischer: +${pct} Desk Splash (+1 Panic)`,
+      zh: `🧪 费歇尔酯化：+${pct} 桌面溅射（+1 压力）`,
+      ja: `🧪 フィッシャー反応：+${pct} デスク波及（+1 ストレス）`,
+      'es-MX': `🧪 Fischer: +${pct} Salpicadura en Mesa (+1 Estrés)`,
     });
   }
-  if (text.includes('Grignard: +1 Cari Ide & +15 Pemahaman')) {
+  if (text.includes('Grignard:')) {
+    const uVal = text.match(/\+(\d+)\s*Pemahaman/)?.[1] ?? '20';
     return pick(locale, {
-      en: '🧪 Grignard: +1 Reroll & +15 Understanding',
-      'en-slang': '🧪 Grignard: +1 Reroll & +15 Brain Juice',
-      zh: '🧪 格氏试剂反应：+1 重掷与 +15 理解度',
-      ja: '🧪 グリニャール反応：+1 リロール ＆ +15 理解度',
-      'es-MX': '🧪 Grignard: +1 Cambio de Idea y +15 Entendimiento',
+      en: `🧪 Grignard: +1 Reroll & +${uVal} Understanding`,
+      'en-slang': `🧪 Grignard: +1 Reroll & +${uVal} Brain Juice`,
+      zh: `🧪 格氏试剂反应：+1 重掷与 +${uVal} 理解度`,
+      ja: `🧪 グリニャール反応：+1 リロール ＆ +${uVal} 理解度`,
+      'es-MX': `🧪 Grignard: +1 Cambio de Idea y +${uVal} Entendimiento`,
+    });
+  }
+  if (text.includes('Beasiswa Terdaftar: -1 Stres Harian')) {
+    return pick(locale, {
+      en: '🎓 Scholarship Applicant: -1 Daily Stress',
+      'en-slang': '🎓 Scholarship Pending: -1 Daily Panic',
+      zh: '🎓 奖学金在审：每日压力 -1',
+      ja: '🎓 奨学金申請中：毎日のストレス -1',
+      'es-MX': '🎓 Beca Registrada: -1 Estrés Diario',
+    });
+  }
+  if (text.includes('Tenggat +')) {
+    const n = text.match(/\+(\d+)/)?.[1] ?? '4';
+    return pick(locale, {
+      en: `⏳ Deadline +${n} Phases`,
+      'en-slang': `⏳ Deadline +${n} Phases`,
+      zh: `⏳ 截止期限 +${n} 阶段`,
+      ja: `⏳ 締切 +${n} フェーズ延長`,
+      'es-MX': `⏳ Plazo +${n} Fases`,
+    });
+  }
+  if (text.includes('Penguasaan Matkul >= 50%')) {
+    return pick(locale, {
+      en: '📚 Course Mastery >= 50%: +3 Understanding & +1 Joy',
+      'en-slang': '📚 Subject Juice >= 50%: +3 Brain Juice & +1 Vibe',
+      zh: '📚 课程理解 >= 50%：+3 理解度与 +1 愉悦',
+      ja: '📚 科目理解 >= 50%：理解度 +3 ＆ メンタル +1',
+      'es-MX': '📚 Dominio >= 50%: +3 Entendimiento y +1 Ánimo',
+    });
+  }
+  if (text.includes('Adaptasi Sukses!')) {
+    return pick(locale, {
+      en: '🎲 Swift Adaptation Success! (+8 Mastery, +6 Progress, -2 Energy)',
+      'en-slang': '🎲 Clutch Adaptation Win! (+8 Juice, +6 Progress, -2 Stamina)',
+      zh: '🎲 快速适应成功！（+8 理解度，+6 进度，-2 体力）',
+      ja: '🎲 迅速適応成功！（理解度 +8、進捗 +6、体力 -2）',
+      'es-MX': '🎲 ¡Adaptación Exitosa! (+8 Entendimiento, +6 Avance, -2 Pilas)',
+    });
+  }
+  if (text.includes('Adaptasi Terhambat')) {
+    return pick(locale, {
+      en: '🎲 Adaptation Setback (-3 Mastery, -4 Progress, +3 Stress)',
+      'en-slang': '🎲 Adaptation Scuffed (-3 Juice, -4 Progress, +3 Panic)',
+      zh: '🎲 适应受挫（-3 理解度，-4 进度，+3 压力）',
+      ja: '🎲 適応に苦戦（理解度 -3、進捗 -4、ストレス +3）',
+      'es-MX': '🎲 Adaptación Complicada (-3 Entendimiento, -4 Avance, +3 Estrés)',
     });
   }
   if (text.includes('Revival: Code Blue Pulih!')) {
@@ -1537,7 +1613,7 @@ export function formatActionLogDescriptionImpl(
     const hcDescMatch = item.description.match(/Melompati\s+(\d+)\s+siklus\s+ke\s+Hari\s+(\d+)\s+\(([^)]+)\)/i);
     if (hcDescMatch) {
       const [, n, day, ph] = hcDescMatch;
-      const locPhase = ctx.t(`phase.${ph}`, undefined, locale);
+      const locPhase = ctx.t(`phases.${ph}`, undefined, locale);
       return pick(locale, {
         en: `Skipped ${n} cycles to Day ${day} (${locPhase}) with no absence penalty.`,
         'en-slang': `Skipped ${n} cycles to Day ${day} (${locPhase}) — zero absence penalty.`,
@@ -1888,11 +1964,11 @@ export function formatActionLogDescriptionImpl(
 
 const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, 'id'>, string>]> = [
   ['Istirahat di babak Sore', {
-    en: 'Calm Noon: Afternoon rest reduces -5 Stress & restores +2 Joy! +6 Progress bonus active at Night.',
-    'en-slang': 'Calm Noon: Afternoon chill cuts -5 Stress & gives +2 Vibe! +6 Progress bonus active at Night.',
-    zh: '宁静午后：下午休息降低 -5 压力并恢复 +2 愉悦！夜晚阶段将触发 +6 进度加成。',
-    ja: '穏やかな午後：夕方の休憩でストレス -5・メンタル +2 回復！夜フェーズに進捗 +6 ボーナス発動。',
-    'es-MX': 'Tarde Tranquila: ¡Descansar en la tarde baja -5 Estrés y recupera +2 Ánimo! Bono de +6 Avance activo en la Noche.',
+    en: 'Calm Noon: Afternoon rest reduces -3 Stress & restores +2 Joy! +4 Progress bonus active at Night.',
+    'en-slang': 'Calm Noon: Afternoon chill cuts -3 Panic & gives +2 Vibe! +4 Progress bonus active at Night.',
+    zh: '宁静午后：下午休息降低 -3 压力并恢复 +2 愉悦！夜晚阶段将触发 +4 进度加成。',
+    ja: '穏やかな午後：夕方の休憩でストレス -3・メンタル +2 回復！夜フェーズに進捗 +4 ボーナス発動。',
+    'es-MX': 'Tarde Tranquila: ¡Descansar en la tarde baja -3 Estrés y recupera +2 Ánimo! Bono de +4 Avance activo en la Noche.',
   }],
   ['Time Blocking:', {
     en: 'Time Blocking: Rest recovery efficiency reduced by 25% (75% normal)',
@@ -1944,11 +2020,11 @@ const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, '
     'es-MX': 'Maratón de Series: Costo de Pilas al estudiar en la siguiente fase +1⚡',
   }],
   ['Food Coma:', {
-    en: 'Food Coma: Heavy drowsiness lowers next phase study Progress efficiency -15%',
-    'en-slang': 'Food Coma: Food coma cuts next phase study Progress by -15%',
-    zh: '食困：严重困意使下阶段学习进度效率降低 -15%',
-    ja: '食後の眠気：強い眠気で次フェーズの課題進捗効率 -15%',
-    'es-MX': 'Mal del Puerco: El sueño pesado baja -15% la eficiencia de avance al estudiar',
+    en: 'Food Coma: Heavy drowsiness lowers next phase study Progress efficiency -10%',
+    'en-slang': 'Food Coma: Food coma cuts next phase study Progress by -10%',
+    zh: '食困：严重困意使下阶段学习进度效率降低 -10%',
+    ja: '食後の眠気：強い眠気で次フェーズの課題進捗効率 -10%',
+    'es-MX': 'Mal del Puerco: El sueño pesado baja -10% la eficiencia de avance al estudiar',
   }],
   ['Prokrastinasi Produktif:', {
     en: 'Productive Procrastination: Energy completely drained tidying up the room',
@@ -2096,7 +2172,7 @@ export function formatActionLogEffectImpl(
   const mudikEff = eff.match(/^Lompatan Mudik:\s*Langsung ke Hari\s*(\d+)\s*\(([^)]+)\)/i);
   if (mudikEff) {
     const [, day, ph] = mudikEff;
-    const locPhase = ctx.t(`phase.${ph}`, undefined, locale);
+    const locPhase = ctx.t(`phases.${ph}`, undefined, locale);
     return pick(locale, {
       en: `Homecoming Jump: Advanced directly to Day ${day} (${locPhase})`,
       'en-slang': `Homecoming Skip: Jumped straight to Day ${day} (${locPhase})`,
@@ -2149,13 +2225,40 @@ export function formatActionLogEffectImpl(
       'es-MX': 'Asistencia verificada (Expediente de asistencia seguro)',
     });
   }
+  if (eff.includes('Diskon Ivy Lee: Hemat 1 Energi & +6 Progres')) {
+    return pick(locale, {
+      en: 'Ivy Lee Discount: -1 Energy cost & +6 Progress',
+      'en-slang': 'Ivy Lee Perk: -1 Stamina cost & +6 Grind',
+      zh: '艾维·利折扣：体力消耗 -1 且进度 +6',
+      ja: 'アイビー・リー割引：体力消費 -1 & 進捗 +6',
+      'es-MX': 'Descuento Ivy Lee: -1 Pilas y +6 Avance',
+    });
+  }
+  if (eff.includes('Diskon Ivy Lee: Hemat 1 Energi')) {
+    return pick(locale, {
+      en: 'Ivy Lee Discount: Saved 1 Energy',
+      'en-slang': 'Ivy Lee Perk: Saved 1 Stamina',
+      zh: '艾维·利折扣：节省 1 体力',
+      ja: 'アイビー・リー割引：体力 1 節約',
+      'es-MX': 'Descuento Ivy Lee: 1 Pilas ahorrada',
+    });
+  }
   if (eff.includes('Diskon Ivy Lee')) {
     return pick(locale, {
       en: 'Ivy Lee Discount: Energy cost cut by 50%',
       'en-slang': 'Ivy Lee Perk: Stamina cost halved',
-      zh: '艾维·李折扣：体力消耗减半',
+      zh: '艾维·利折扣：体力消耗减半',
       ja: 'アイビー・リー割引：体力消費 50% カット',
       'es-MX': 'Descuento Ivy Lee: Costo de Energía a la mitad',
+    });
+  }
+  if (eff.includes('Proyek sampingan agak molor')) {
+    return pick(locale, {
+      en: 'Pragmatic Hustler: Side hustle ran late (-1 Joy)',
+      'en-slang': 'Pragmatic Hustler: Side hustle dragged (-1 Vibe)',
+      zh: '务实副业：副业小幅延误（-1 愉悦）',
+      ja: '現実的な副業家：副業が長引いた（-1 メンタル）',
+      'es-MX': 'Chamba pragmática: El proyecto se atrasó (-1 Ánimo)',
     });
   }
   if (eff.includes('Peringatan Absensi') || eff.includes('Bolos ke-')) {
@@ -2192,6 +2295,52 @@ export function formatActionLogEffectImpl(
       zh: '充足睡眠：体力恢复，压力缓解',
       ja: '十分な睡眠：体力回復＆ストレス軽減',
       'es-MX': 'Sueño Suficiente: Energía restaurada y Estrés aliviado',
+    });
+  }
+  if (eff.includes('Beasiswa Terdaftar:')) {
+    return pick(locale, {
+      en: 'Scholarship Applicant: Stress reduced -1 at day transition',
+      'en-slang': 'Scholarship Pending: Panic drops -1 overnight',
+      zh: '奖学金在审：日夜交替时压力减少 -1',
+      ja: '奨学金申請中：日付変更時にストレス -1',
+      'es-MX': 'Beca Registrada: Estrés reducido -1 en cambio de día',
+    });
+  }
+  if (eff.includes('Perpanjangan Tenggat:')) {
+    const n = eff.match(/\+(\d+)\s*Babak/)?.[1] ?? '4';
+    return pick(locale, {
+      en: `⏳ Deadline Extended: +${n} Phases`,
+      'en-slang': `⏳ Deadline Extended: +${n} Phases`,
+      zh: `⏳ 截止期延长：+${n} 阶段`,
+      ja: `⏳ 締切延長：+${n} フェーズ`,
+      'es-MX': `⏳ Prórroga de Plazo: +${n} Fases`,
+    });
+  }
+  if (eff.includes('Penguasaan Matkul >= 50%')) {
+    return pick(locale, {
+      en: '📚 Course Mastery >= 50%: +3 Understanding & +1 Joy',
+      'en-slang': '📚 Subject Juice >= 50%: +3 Brain Juice & +1 Vibe',
+      zh: '📚 课程理解 >= 50%：+3 理解度与 +1 愉悦',
+      ja: '📚 科目理解 >= 50%：理解度 +3 ＆ メンタル +1',
+      'es-MX': '📚 Dominio >= 50%: +3 Entendimiento y +1 Ánimo',
+    });
+  }
+  if (eff.includes('Adaptasi Sukses!')) {
+    return pick(locale, {
+      en: '🎲 Swift Adaptation Success! (+8 Mastery, +6 Progress, -2 Energy)',
+      'en-slang': '🎲 Clutch Adaptation Win! (+8 Juice, +6 Progress, -2 Stamina)',
+      zh: '🎲 快速适应成功！（+8 理解度，+6 进度，-2 体力）',
+      ja: '🎲 迅速適応成功！（理解度 +8、進捗 +6、体力 -2）',
+      'es-MX': '🎲 ¡Adaptación Exitosa! (+8 Entendimiento, +6 Avance, -2 Pilas)',
+    });
+  }
+  if (eff.includes('Adaptasi Terhambat')) {
+    return pick(locale, {
+      en: '🎲 Adaptation Setback (-3 Mastery, -4 Progress, +3 Stress)',
+      'en-slang': '🎲 Adaptation Scuffed (-3 Juice, -4 Progress, +3 Panic)',
+      zh: '🎲 适应受挫（-3 理解度，-4 进度，+3 压力）',
+      ja: '🎲 適応に苦戦（理解度 -3、進捗 -4、ストレス +3）',
+      'es-MX': '🎲 Adaptación Complicada (-3 Entendimiento, -4 Avance, +3 Estrés)',
     });
   }
   if (eff.includes('Beban Mental Terkendali')) {
@@ -2247,11 +2396,11 @@ export function formatActionLogEffectImpl(
   }
   if (eff.includes('Task Freeze')) {
     return pick(locale, {
-      en: 'Task Freeze: Joy recovery halved while Joy is low',
-      'en-slang': 'Task Freeze: Vibes recovery halved',
-      zh: '任务僵局：愉悦恢复减半',
-      ja: 'タスク・フリーズ：休憩でのメンタル回復が半減',
-      'es-MX': 'Bloqueo de Tareas: Recuperación de Alegría a la mitad',
+      en: 'Task Freeze: Joy recovery from Rest set to 75% (min +2) while Joy is low',
+      'en-slang': 'Task Freeze: Vibes recovery from Rest nerfed to 75% (min +2)',
+      zh: '任务僵局：愉悦较低时，休息恢复愉悦降至 75%（最少 +2）',
+      ja: 'タスク・フリーズ：メンタル低迷時は休憩の回復が 75%（最低 +2）',
+      'es-MX': 'Bloqueo de Tareas: Recuperación de Ánimo al 75% (mín. +2)',
     });
   }
   if (eff.includes('Straw Man:')) {
@@ -2321,11 +2470,11 @@ export function formatActionLogEffectImpl(
   }
   if (eff.includes('Calm Noon:')) {
     return pick(locale, {
-      en: 'Calm Noon: +6 bonus Progress to 2 random tasks at Night',
-      'en-slang': 'Calm Noon: +6 Progress splash onto 2 random tasks at Night',
-      zh: '宁静午后：夜晚阶段为 2 个随机任务 +6 进度',
-      ja: '穏やかな午後：夜フェーズにランダムな課題 2 つへ進捗 +6',
-      'es-MX': 'Tarde Tranquila: +6 Progreso a 2 tareas al azar en la Noche',
+      en: 'Calm Noon: +4 bonus Progress to 2 random tasks at Night',
+      'en-slang': 'Calm Noon: +4 Progress splash onto 2 random tasks at Night',
+      zh: '宁静午后：夜晚阶段为 2 个随机任务 +4 进度',
+      ja: '穏やかな午後：夜フェーズにランダムな課題 2 つへ進捗 +4',
+      'es-MX': 'Tarde Tranquila: +4 Progreso a 2 tareas al azar en la Noche',
     });
   }
   if (eff.includes('Flow State:')) {

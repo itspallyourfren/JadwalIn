@@ -23,7 +23,13 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { t, type LocaleId } from '../engine/i18n';
 import type { ActiveRunState, ConditionState } from '../data/types';
 import { EVENT_CONDITION_DISPLAY, getEventConditionDisplay } from '../engine/campusEvent';
-import { getCourtVariantInfo, REACTION_DEFINITIONS, isDraftingFatigued } from '../engine/expertMechanics';
+import {
+  getCourtVariantInfo,
+  REACTION_DEFINITIONS,
+  isDraftingFatigued,
+  calcRasheedEasyAiProgress,
+  calcNindyaEasyUncollectedBonus,
+} from '../engine/expertMechanics';
 import {
   CAMPUS_EVENT_PREFIX,
   CONDITION_TYPE_BADGE_LABELS,
@@ -1687,6 +1693,82 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         type: 'DEBUFF' as const,
         icon: AlertTriangle,
         colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+      },
+    });
+  }
+
+  // --- CHR-22 Bhumi (Mindfulness) ---
+  if (characterId === 'CHR-22') {
+    const loc = dyn(
+      'bhumi_mindfulness',
+      'Mindfulness (Peredam Stres)',
+      'Kenaikan Stres > +3 ditahan di +3 dan kelebihannya otomatis menjadi Energi & Joy. Tugas Besar/TA -20% progres dasar, tugas baru +1 Stres, dan Joy positif -1.',
+      {}
+    );
+    items.push({
+      key: 'bhumi_mindfulness',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Brain,
+        colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+  }
+
+  // --- CHR-23 Rasheed (Friendly Companion) ---
+  if (characterId === 'CHR-23' && run) {
+    const pinnedIds = run.pinnedTaskIds ?? [];
+    const target =
+      (run.selectedTaskId ? run.activeTasks.find((t) => t.id === run.selectedTaskId && t.status === 'ACTIVE') : undefined) ??
+      pinnedIds.map((pid) => run.activeTasks.find((t) => t.id === pid && t.status === 'ACTIVE')).find(Boolean);
+    const und = target ? (run.courseUnderstanding[target.course] ?? 0) : 0;
+    const aiProg = calcRasheedEasyAiProgress(und);
+    const loc = dyn(
+      'rasheed_friendly_companion',
+      `Friendly Companion (+${aiProg} Progres/Babak)`,
+      `Asisten AI membantu mencicil +${aiProg} Progres otomatis setiap pergantian babak (berdasarkan Pemahaman matkul). Perolehan Pemahaman -30% & Beban Mental +1 per tugas.`,
+      { aiProg }
+    );
+    items.push({
+      key: 'rasheed_friendly_companion',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: 'SPECIAL' as const,
+        icon: Bot,
+        colorClass: 'text-cyan-900 border-cyan-400 bg-cyan-100',
+      },
+    });
+  }
+
+  // --- CHR-24 Nindya (Resilient Builder) ---
+  if (characterId === 'CHR-24' && run) {
+    const uncollected = calcNindyaEasyUncollectedBonus(run.activeTasks ?? []);
+    const pinnedCount = (run.pinnedTaskIds ?? []).filter((id) =>
+      run.activeTasks?.some((t) => t.id === id && t.status === 'ACTIVE')
+    ).length;
+    const isLowDesk = pinnedCount < 2;
+    const loc = dyn(
+      'nindya_resilient_builder',
+      `Resilient Builder (+${uncollected} Progres)`,
+      `Bonus +${uncollected} Progres dari tugas belum dikumpul & +1 Energi saat tugas tuntas. Meja < 2 tugas: biaya kartu +2⚡ (${isLowDesk ? 'AKTIF SEKARANG' : 'Aman'}). Asistensi otomatis di 50%/75% (TA: 25%/50%/75%/90%).`,
+      { uncollected, isLowDesk: isLowDesk ? 1 : 0 }
+    );
+    items.push({
+      key: 'nindya_resilient_builder',
+      name: loc.title,
+      turns: 0,
+      meta: {
+        ...loc,
+        type: isLowDesk ? ('DEBUFF' as const) : ('SPECIAL' as const),
+        icon: Zap,
+        colorClass: isLowDesk
+          ? 'text-rose-900 border-rose-400 bg-rose-100'
+          : 'text-blue-900 border-blue-400 bg-blue-100',
       },
     });
   }

@@ -5,7 +5,13 @@ import type {
 } from '../data/types'
 import { calcSemesterRemainingBabak, canClutchSubmitTask, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { resolveTurnInMbtiAffinity } from '../engine/mbtiAffinity'
-import { isNindyaScaleLocked, calcRasheedSplashProgress } from '../engine/expertMechanics'
+import {
+  applyBhumiMindfulnessJoyModifier,
+  applyBhumiMindfulnessStressCap,
+  calcRasheedSplashProgress,
+  getNindyaEasyNextCheckpointCap,
+  isNindyaScaleLocked,
+} from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
 import { checkLectureScheduled } from './gameTurn'
@@ -167,7 +173,8 @@ export const applyLectureAttendance = (
 
   if (attended) {
     const curUnd = run.courseUnderstanding[targetCourse] ?? 0
-    const bonusUnd = run.characterId === 'CHR-03' ? 25 : 20
+    const rawBonusUnd = run.characterId === 'CHR-03' ? 25 : 20
+    const bonusUnd = run.characterId === 'CHR-23' ? Math.round(rawBonusUnd * 0.7) : rawBonusUnd
     const nextUnderstanding = {
       ...run.courseUnderstanding,
       [targetCourse]: Math.min(getCourseUnderstandingCap(run.characterId), curUnd + bonusUnd),
@@ -213,6 +220,7 @@ export const applyLectureAttendance = (
     const specialEffects: string[] = ['Hadir terverifikasi (Absensi kuliah aman)']
     if (hasIvyLee) specialEffects.push('Diskon Ivy Lee: Hemat 1 Energi & +6 Progres')
     if (run.characterId === 'CHR-03') specialEffects.push('Bonus Celyn: +5 Paham Tambahan')
+    if (run.characterId === 'CHR-23') specialEffects.push('🤖 Friendly Companion: Pemahaman kuliah -30%')
 
     const logEntry = {
       id: entryId,
@@ -371,13 +379,18 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
     ],
   }
   const followUpArrival = run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
+  const isBhumiEasy = run.characterId === 'CHR-22'
   return {
     ...run,
+    stats: isBhumiEasy ? { ...run.stats, stress: clampStat(run.stats.stress + 1) } : run.stats,
     activeTasks: tasks,
     selectedTaskId: run.selectedTaskId ?? arrival.id,
     pendingTaskArrival: followUpArrival,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: isBhumiEasy
+      ? [...(run.pendingFloatingAlerts ?? []), { text: '🧘 Beban Tugas Baru: +1 Stres', type: 'stress' as const }]
+      : run.pendingFloatingAlerts,
   }
 }
 
@@ -454,14 +467,22 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   }
 
   let nextRerolls = run.rerollsLeft ?? 0
+  let nextEnergy = run.stats.energy
   let nextJoy = run.stats.joy
   let nextStress = run.stats.stress
   let nextUnderstanding = { ...(run.courseUnderstanding ?? {}) }
 
+  if (isReady && run.characterId === 'CHR-24') {
+    nextEnergy = clampStat(nextEnergy + 1)
+    specialEffects.push('⚡ Resilient Builder: Mengumpulkan tugas memulihkan +1 Energi')
+    turnInAlerts.push({ text: '⚡ Resilient Builder: +1 Energi', type: 'gain' })
+  }
+
   if (isReady) {
     const mbtiTurnIn = resolveTurnInMbtiAffinity(run.characterId, target.remainingBabak, false)
     if (mbtiTurnIn.label) {
-      nextJoy = clampStat(nextJoy + mbtiTurnIn.deltaJoy)
+      const mbtiJoy = run.characterId === 'CHR-22' ? applyBhumiMindfulnessJoyModifier(mbtiTurnIn.deltaJoy) : mbtiTurnIn.deltaJoy
+      nextJoy = clampStat(nextJoy + mbtiJoy)
       nextStress = clampStat(nextStress + mbtiTurnIn.deltaStress)
       specialEffects.push(mbtiTurnIn.label)
       turnInAlerts.push({ text: mbtiTurnIn.label, type: 'gain' })
@@ -546,7 +567,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 
   return syncEndgameTrigger({
     ...run,
-    stats: { ...run.stats, joy: nextJoy, stress: nextStress },
+    stats: { ...run.stats, energy: nextEnergy, joy: nextJoy, stress: nextStress },
     rerollsLeft: nextRerolls,
     courseUnderstanding: nextUnderstanding,
     activeTasks: tasks,
@@ -597,19 +618,23 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     decisionTimeMs,
   }
   const mbtiClutch = resolveTurnInMbtiAffinity(run.characterId, taTask.remainingBabak, true)
-  const clutchStats = mbtiClutch.label
-    ? {
-        ...run.stats,
-        joy: clampStat(run.stats.joy + mbtiClutch.deltaJoy),
-        stress: clampStat(run.stats.stress + mbtiClutch.deltaStress),
-      }
-    : run.stats
+  let clutchEnergy = run.stats.energy
+  let clutchJoy = run.stats.joy
+  let clutchStress = run.stats.stress
   const clutchAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = [
     { text: '⚠️ Aturan 85%: Tugas Akhir Dikumpulkan!', type: 'info' },
   ]
+  if (run.characterId === 'CHR-24') {
+    clutchEnergy = clampStat(clutchEnergy + 1)
+    clutchAlerts.push({ text: '⚡ Resilient Builder: +1 Energi', type: 'gain' })
+  }
   if (mbtiClutch.label) {
+    const mbtiJoy = run.characterId === 'CHR-22' ? applyBhumiMindfulnessJoyModifier(mbtiClutch.deltaJoy) : mbtiClutch.deltaJoy
+    clutchJoy = clampStat(clutchJoy + mbtiJoy)
+    clutchStress = clampStat(clutchStress + mbtiClutch.deltaStress)
     clutchAlerts.push({ text: mbtiClutch.label, type: 'gain' })
   }
+  const clutchStats = { energy: clutchEnergy, joy: clutchJoy, stress: clutchStress }
   return syncEndgameTrigger({
     ...run,
     stats: clutchStats,
@@ -677,6 +702,20 @@ export const applyCampusEventChoice = (
   if (hasWoop && stressGain > 1) {
     stressGain = 1
   }
+  let bhumiEventConvNote: string | null = null
+  if (run.characterId === 'CHR-22') {
+    effJoy = applyBhumiMindfulnessJoyModifier(effJoy)
+    if (stressGain > 3) {
+      const conv = applyBhumiMindfulnessStressCap(stressGain, run.stats.energy + effEnergy, run.stats.joy + effJoy)
+      stressGain = conv.cappedStressDelta
+      effEnergy += conv.bonusEnergy
+      effJoy += conv.bonusJoy
+      bhumiEventConvNote = `🧘 Mindfulness: Stres Diredam (+${conv.bonusEnergy}⚡, +${conv.bonusJoy}😊)`
+    }
+  }
+  if (run.characterId === 'CHR-23' && effUnderstanding > 0) {
+    effUnderstanding = Math.round(effUnderstanding * 0.7)
+  }
   let nextStress = clampStat(run.stats.stress + stressGain)
   if (hasFlowState && nextStress > run.stats.stress) nextStress = run.stats.stress
   if (hasPremortem) nextStress = 9
@@ -700,7 +739,13 @@ export const applyCampusEventChoice = (
         : targetTask.targetProgress
     updatedTasks = run.activeTasks.map((t) => {
       if (t.id === targetTask.id) {
-        const nextProg = Math.max(0, Math.min(maxCap, t.progress + effProgress))
+        let nextProg = Math.max(0, Math.min(maxCap, t.progress + effProgress))
+        if (run.characterId === 'CHR-24' && effProgress > 0) {
+          const easyCap = getNindyaEasyNextCheckpointCap(t)
+          if (easyCap !== null && nextProg >= easyCap && t.progress < easyCap) {
+            nextProg = easyCap
+          }
+        }
         if (isNindyaUnapproved && nextProg >= maxCap && effProgress > 0) {
           nindyaLockedByEvent = true
         }
@@ -809,6 +854,9 @@ export const applyCampusEventChoice = (
   }
   if (randomNote) {
     eventAlerts.push({ text: randomNote.text, type: randomNote.isSuccess ? 'gain' : 'loss' })
+  }
+  if (bhumiEventConvNote) {
+    eventAlerts.push({ text: bhumiEventConvNote, type: 'gain' })
   }
 
   return {

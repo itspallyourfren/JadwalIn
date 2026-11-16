@@ -8,13 +8,17 @@ import { resolveCardEffects, type CardEffectOutcome } from '../engine/cardEffect
 import { calcHandFallacyModifiers } from '../engine/fallacy'
 import { isFallacyCard } from '../data/fallacyCards'
 import {
+  applyBhumiMindfulnessJoyModifier,
+  applyBhumiMindfulnessStressCap,
   applyExpertTechniqueAdjustments,
   applyOverwhelmedStatClamps,
   calcMahikaRestRecovery,
+  calcNindyaEasyUncollectedBonus,
   calcRendraEmperorSplash,
   calcTriageProgressBonus,
   consumeEnergyHierarchical,
   distributeEmperorSplash,
+  getNindyaEasyNextCheckpointCap,
   isDraftingFatigued,
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
@@ -168,6 +172,10 @@ export const applyTechniqueToRun = (
       ? Math.ceil(t.targetProgress * 0.70)
       : null
 
+  let nindyaEasyCheckpointPct: number | null = null
+  const getNindyaEasyCap = (t: TaskRunState): number | null =>
+    run.characterId === 'CHR-24' ? getNindyaEasyNextCheckpointCap(t) : null
+
   let updatedTasks: TaskRunState[] = []
   if (res.chunkedTasks) {
     for (const t of run.activeTasks) {
@@ -185,6 +193,12 @@ export const applyTechniqueToRun = (
         if (nindyaCap !== null) {
           newProg = Math.min(nindyaCap, newProg)
         }
+        // Nindya Easy (CHR-24): Checkpoint asistensi otomatis (50%/75% atau 25%/50%/75%/90%)
+        const easyCap = !res.targetCompletedInstant ? getNindyaEasyCap(t) : null
+        if (easyCap !== null && newProg >= easyCap && t.progress < easyCap) {
+          newProg = easyCap
+          nindyaEasyCheckpointPct = Math.round((easyCap / Math.max(1, t.targetProgress)) * 100)
+        }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
@@ -193,7 +207,11 @@ export const applyTechniqueToRun = (
       if (bonusMap?.has(t.id) && t.status === 'ACTIVE') extra += bonusMap.get(t.id)!
       if (extra > 0) {
         const nindyaCap = getNindyaCap(t)
-        const newProg = nindyaCap !== null ? Math.min(nindyaCap, t.progress + extra) : t.progress + extra
+        let newProg = nindyaCap !== null ? Math.min(nindyaCap, t.progress + extra) : t.progress + extra
+        const easyCap = getNindyaEasyCap(t)
+        if (easyCap !== null && newProg >= easyCap && t.progress < easyCap) {
+          newProg = easyCap
+        }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
@@ -594,7 +612,7 @@ export const applyTechniqueToRun = (
     else if (f.type === 'UNDERSTANDING') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +6 Pemahaman', type: 'gain' })
     else if (f.type === 'PROGRESS') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +10 Progres', type: 'gain' })
   }
-  const activeBurdenForAlert = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds)
+  const activeBurdenForAlert = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds, undefined, undefined, run.characterId)
   if (activeBurdenForAlert > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11' && tek.progress > 0 && !isFallacyCard(techniqueId)) {
     const burdenPenaltyPct = Math.round(Math.min(MENTAL_BURDEN_PENALTY_CAP, (activeBurdenForAlert - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT) * 100)
     if (burdenPenaltyPct > 0) {
@@ -609,6 +627,37 @@ export const applyTechniqueToRun = (
   }
   if (newlyLockedNindyaTask) {
     techniqueFloatingAlerts.push({ text: '📐 Tertahan di 70% (Perlu ACC Dosen)', type: 'info' })
+  }
+  if (nindyaEasyCheckpointPct !== null) {
+    specialEffects.push(`📐 Resilient Builder: Asistensi tahap ${nindyaEasyCheckpointPct}% selesai (Auto-ACC babak berikutnya)`)
+    techniqueFloatingAlerts.push({ text: `📐 Asistensi Tahap ${nindyaEasyCheckpointPct}% Tuntas (Auto-ACC!)`, type: 'info' })
+  }
+  if (run.characterId === 'CHR-24') {
+    const pinnedCount = (run.pinnedTaskIds ?? []).filter((id) =>
+      run.activeTasks?.some((t) => t.id === id && t.status === 'ACTIVE')
+    ).length
+    if (!isFreeEnergy && pinnedCount < 2) {
+      specialEffects.push('📐 Resilient Builder: Meja < 2 tugas (+2 Biaya Energi)')
+      techniqueFloatingAlerts.push({ text: '📐 Meja Sepi (+2 Biaya Energi)', type: 'loss' })
+    }
+    if (res.progressGain > 0) {
+      const uncollected = calcNindyaEasyUncollectedBonus(run.activeTasks)
+      if (uncollected > 0) {
+        specialEffects.push(`📐 Resilient Builder: +${uncollected} Progres dari tugas aktif belum dikumpul`)
+      }
+    }
+  }
+  if (run.characterId === 'CHR-22') {
+    if (targetTask && (targetTask.scale === 'Besar' || targetTask.scale === 'Tugas Akhir')) {
+      specialEffects.push('🧘 Mindfulness: Efisiensi tugas Besar/Tugas Akhir -20%')
+    }
+    if (tek.stress > 3 && res.nextStress - run.stats.stress === 3) {
+      specialEffects.push('🧘 Mindfulness: Stres berlebih (>+3) dikonversi ke Energi & Joy!')
+      techniqueFloatingAlerts.push({ text: '🧘 Mindfulness: Stres Berlebih Dikonversi!', type: 'gain' })
+    }
+  }
+  if (run.characterId === 'CHR-23' && tek.understanding > 0) {
+    specialEffects.push('🤖 Friendly Companion: Perolehan Pemahaman -30%')
   }
   if (targetTask && updatedTasks.find((t) => t.id === targetTask.id)?.status === 'COMPLETED') {
     techniqueFloatingAlerts.push({ text: '🎉 Tugas Rampung (100%)', type: 'gain' })
@@ -740,8 +789,11 @@ export const applyRestToRun = (
 
   const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking')
   const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
+  const hasSub50Task = run.characterId === 'CHR-24' && run.activeTasks.some(
+    (t) => t.status === 'ACTIVE' && !t.isCourseStudyTask && t.targetProgress > 0 && t.progress / t.targetProgress < 0.5
+  )
   const rng = createRng(run.seed + run.cycle * 50 + run.stats.energy * 7)
-  const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress, isClosingPhase)
+  const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress, isClosingPhase, hasSub50Task)
   const is135 = run.activeConditions?.some((c) => c.key === 'buff_135_rule')
   const isDeepSleep = run.activeConditions?.some((c) => c.key === 'buff_deep_sleep')
   let deltaEnergy = is135 ? roll.deltaEnergy * 2 : roll.deltaEnergy
@@ -814,6 +866,18 @@ export const applyRestToRun = (
   deltaJoy += mbtiRest.deltaJoy
   deltaStress += mbtiRest.deltaStress
 
+  let bhumiRestConvNote = ''
+  if (run.characterId === 'CHR-22') {
+    deltaJoy = applyBhumiMindfulnessJoyModifier(deltaJoy)
+    if (deltaStress > 3) {
+      const conv = applyBhumiMindfulnessStressCap(deltaStress, run.stats.energy + deltaEnergy, run.stats.joy + deltaJoy)
+      deltaStress = conv.cappedStressDelta
+      deltaEnergy += conv.bonusEnergy
+      deltaJoy += conv.bonusJoy
+      bhumiRestConvNote = `🧘 Mindfulness: Stres Diredam (+${conv.bonusEnergy}⚡, +${conv.bonusJoy}😊)`
+    }
+  }
+
   const nextJoy = roll.rest.id === 'IST_06' && run.stats.joy < 5 && !isTimeBlocking
     ? (isTaskFreeze ? Math.min(8, run.stats.joy + Math.max(2, Math.floor((8 - run.stats.joy) * 0.75))) : 8)
     : clampStat(run.stats.joy + deltaJoy)
@@ -830,6 +894,7 @@ export const applyRestToRun = (
     const bonus = roll.rest.id === 'IST_04' && curUnd < 40 ? 5 : 0
     let restUnd = roll.rest.understanding + bonus
     if (run.characterId === 'CHR-05' && restUnd > 0) restUnd = Math.round(restUnd * 2.5)
+    if (run.characterId === 'CHR-23' && restUnd > 0) restUnd = Math.round(restUnd * 0.7)
     if (isRadenNongkrong) restUnd += 7
     nextUnderstanding[targetCourse] = Math.min(getCourseUnderstandingCap(run.characterId), curUnd + restUnd)
     restUndAmount = restUnd
@@ -889,6 +954,7 @@ export const applyRestToRun = (
     [run.characterId === 'CHR-06' && roll.rest.id === 'IST_03', 'Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy'],
     [run.characterId === 'CHR-08' && (run.criticalStacks ?? 0) >= MAHIKA_CRITICAL_MAX_STACKS, 'Spaced Out Mahika: Kelelahan biologis ekstrem membuat rehat tidak memulihkan apa pun.'],
     [run.characterId === 'CHR-12' && run.piaActiveReaction === 'hydroxideFlocculation', 'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra'],
+    [Boolean(bhumiRestConvNote), bhumiRestConvNote],
     [Boolean(mbtiRest.label), mbtiRest.label ?? ''],
   ]
   for (const [cond, msg] of restEffects) if (cond) specialEffects.push(msg)
@@ -923,6 +989,9 @@ export const applyRestToRun = (
   }
 
   const restFloatingAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (bhumiRestConvNote) {
+    restFloatingAlerts.push({ text: bhumiRestConvNote, type: 'gain' })
+  }
   if (mbtiRest.label) {
     restFloatingAlerts.push({ text: mbtiRest.label, type: 'gain' })
   }

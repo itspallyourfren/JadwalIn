@@ -729,33 +729,63 @@
     },
     "CHR-22": {
       "name": "Bhumi",
-      "major": "B.S. Clinical Psychology",
+      "major": "B.S. Psychology",
       "faculty": "Faculty of Psychology",
       "traitName": "Mindfulness",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A reflective psychology student practicing mindful study routines. Gently absorbs stress into quiet energy, free from clinical burnout spirals."
+      "finalProjectSpawn": "Final thesis project spawns between Day 8 and Day 9 of the semester.",
+      "positiveTrait": "Whenever Stress rises by more than +3 at once (+4 or higher), Bhumi caps the gain at +3 and converts the excess into Energy and Joy (prioritizing Energy).",
+      "negativeTrait": "Slightly slower on Large and Thesis tasks (-20% base progress). Accepting any new task immediately inflicts +1 Stress, and all positive Joy gains are reduced by -1 (except stress conversion).",
+      "description": "A reflective psychology student practicing mindful study routines. Gently absorbs stress into quiet energy, free from clinical burnout spirals.",
+      "extendedLore": "This calmer version of Bhumi chooses a grounded, mindful academic rhythm. Instead of carrying heavy emotional strain alone, he practices breath regulation and healthy boundaries so sudden stress spikes turn into productive energy without sudden burnout.",
+      "skillName": "Mindfulness",
+      "summary": "Caps single-turn stress spikes at +3 and converts excess into Energy and Joy, with a relaxed 7-task curriculum.",
+      "coreMechanicTitle": "HOW THIS STUDENT ABILITY WORKS",
+      "coreMechanicDesc": "Whenever any card or event would increase Stress by +4 or more at once, Bhumi caps the stress gain at +3 and automatically converts the remaining stress into Energy and Joy (Energy first). Features a lighter semester of at most 7 tasks.",
+      "advantageTitle": "STRENGTH: AUTOMATIC STRESS BUFFER",
+      "advantageDesc": "You can safely play high-stress study cards or tackle tough campus events without fear, turning excess pressure into Energy and Joy fuel.",
+      "challengeTitle": "CHALLENGE: NEW TASKS ADD +1 STRESS & -1 JOY GAIN",
+      "challengeDesc": "Every newly received task adds +1 Stress immediately, positive Joy gains are reduced by -1 (excluding stress conversion), and Large/Thesis tasks progress -20% slower.",
+      "studentAdvice": "Start Large and Thesis tasks early so the -20% pace never catches you off guard, and keep Joy steady with relaxing rests."
     },
     "CHR-23": {
       "name": "Rasheed",
       "major": "B.Eng. Robotics & AI",
       "faculty": "Faculty of Engineering",
       "traitName": "Friendly Companion",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A robotics enthusiast accompanied by a helpful desktop AI companion. Casually chips away at assignments without catastrophic logic crashes."
+      "finalProjectSpawn": "Robotics prototype project spawns between Day 8 and Day 9 of the semester.",
+      "positiveTrait": "Uses 3 standard desk task slots. A friendly AI companion automatically chips away at your main desk task every phase advance (starting at +1 progress and scaling with course Understanding, with zero crash risk).",
+      "negativeTrait": "Relying on the digital assistant reduces all Understanding gains by -30%. More sensitive to workload: each active task on the desk adds +1 extra Mental Burden.",
+      "description": "A robotics enthusiast accompanied by a helpful desktop AI companion. Casually chips away at assignments without catastrophic logic crashes.",
+      "extendedLore": "This relaxed version of Rasheed built a stable, friendly desktop assistant instead of risky experimental models. With 3 normal desk slots and steady passive progress every phase, he cruises through his 7-task semester stress-free.",
+      "skillName": "Friendly Companion",
+      "summary": "3 normal desk slots with a reliable AI assistant chipping in progress every phase without crash risk, at -30% Understanding.",
+      "coreMechanicTitle": "HOW THIS STUDENT ABILITY WORKS",
+      "coreMechanicDesc": "Rasheed has 3 standard desk slots. Every phase advance, his AI companion automatically adds +1 to +5 Progress to the active desk task (scaling with your Understanding in that course), with no 75% cap and zero Sudoku crashes.",
+      "advantageTitle": "STRENGTH: STEADY PASSIVE PROGRESS EVERY PHASE",
+      "advantageDesc": "Your digital assistant works in the background after every action or rest, making it effortless to clear up to 7 semester tasks.",
+      "challengeTitle": "CHALLENGE: -30% UNDERSTANDING & +1 BURDEN PER TASK",
+      "challengeDesc": "All Understanding gains are reduced by -30%, and each active task on your desk adds +1 Mental Burden.",
+      "studentAdvice": "Attend lectures or play Understanding cards early to boost your AI companion's progress rate, and avoid hoarding too many active tasks on the desk."
     },
     "CHR-24": {
       "name": "Nindya",
       "major": "B.Arch. Architecture",
       "faculty": "Faculty of Architecture & Planning",
       "traitName": "Resilient Builder",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "An architecture student maintaining a steady studio rhythm. Advances through checkpoint reviews with guaranteed approvals and zero faculty redline drama."
+      "finalProjectSpawn": "Architecture studio thesis project spawns between Day 8 and Day 9 of the semester.",
+      "positiveTrait": "Submitting any completed task restores +1 Energy instantly. Progress cards gain flat bonus progress equal to the total number of uncollected active tasks across your drawer and desk.",
+      "negativeTrait": "If fewer than 2 active tasks are on your desk, study cards cost +2 extra Energy. Medium/Large tasks pause at 50% & 75% (Thesis at 25%, 50%, 75%, 90%) for automatic approval next phase. Tasks below 50% increase negative rest odds.",
+      "description": "An architecture student maintaining a steady studio rhythm. Advances through checkpoint reviews with guaranteed approvals and zero faculty redline drama.",
+      "extendedLore": "This composed version of Nindya keeps a healthy studio schedule and smooth communication with her advisors. Every studio review checkpoint passes automatically without redline setbacks as long as she keeps her desk active.",
+      "skillName": "Resilient Builder",
+      "summary": "Restores +1 Energy per submitted task and gains bonus progress from uncollected tasks, with automatic review checkpoints.",
+      "coreMechanicTitle": "HOW THIS STUDENT ABILITY WORKS",
+      "coreMechanicDesc": "Turning in any task restores +1 Energy immediately. Progress cards gain flat bonus progress equal to your total uncollected active tasks. Medium/Large tasks pause at 50% & 75% (Thesis at 25%, 50%, 75%, 90%) and auto-approve on the next phase without popups.",
+      "advantageTitle": "STRENGTH: TASK TURN-IN ENERGY & STACK BONUS",
+      "advantageDesc": "Uncollected tasks fuel your progress cards early on, and finishing each of your max 7 tasks refunds +1 Energy.",
+      "challengeTitle": "CHALLENGE: LOW DESK PENALTY (+2 ENERGY) & CHECKPOINTS",
+      "challengeDesc": "Keeping fewer than 2 active tasks on your desk increases card Energy cost by +2. Checkpoints pause single-turn progress bursts, and sub-50% tasks raise negative rest odds.",
+      "studentAdvice": "Always keep at least 2 active tasks pinned on your desk to avoid the +2 Energy penalty, and advance Medium/Large tasks steadily across checkpoints."
     },
     "CHR-13": {
       "name": "Seruni",
@@ -2099,6 +2129,87 @@
     "TSK-OPT-OPT_CMP_02": {
       "title": "Student Case Study Olympiad",
       "name": "Student Case Study Olympiad"
+    },
+    "TSK-2201": {
+      "name": "Supportive Counseling Interview Reflection"
+    },
+    "TSK-2202": {
+      "name": "Generalized Anxiety Disorder Case Analysis"
+    },
+    "TSK-2203": {
+      "name": "Emotion Regulation Scale Item Drafting"
+    },
+    "TSK-2204": {
+      "name": "Alpha Validity & Reliability Testing"
+    },
+    "TSK-2205": {
+      "name": "Stroop Effect Visual Perception Experiment"
+    },
+    "TSK-2206": {
+      "name": "Working Memory Architecture Paper"
+    },
+    "TSK-2207": {
+      "name": "Student Self-Regulation Intervention Case Study"
+    },
+    "TSK-2208": {
+      "name": "Quantitative Research on Academic Procrastination"
+    },
+    "TSK-2209": {
+      "name": "Integrated Cognitive-Behavioral Experimental Thesis"
+    },
+    "TSK-2301": {
+      "name": "Image Dataset Classification with CNN"
+    },
+    "TSK-2302": {
+      "name": "Transformer Model Tokenization & Embeddings"
+    },
+    "TSK-2303": {
+      "name": "3-DOF Arm Inverse Kinematics Simulation"
+    },
+    "TSK-2304": {
+      "name": "DC Motor PID Controller Calibration"
+    },
+    "TSK-2305": {
+      "name": "Stereo Camera & Depth Map Calibration"
+    },
+    "TSK-2306": {
+      "name": "Real-Time Object Detection with YOLOv8"
+    },
+    "TSK-2307": {
+      "name": "6-DOF Autonomous AI Robotic Arm Prototype"
+    },
+    "TSK-2308": {
+      "name": "Mini Autonomous Rover SLAM Lidar Navigation"
+    },
+    "TSK-2309": {
+      "name": "Thesis: Deep Reinforcement Learning in Robotics"
+    },
+    "TSK-2401": {
+      "name": "Residential Communal Space Typology Study"
+    },
+    "TSK-2402": {
+      "name": "Mass Concept Transformation & Form Composition"
+    },
+    "TSK-2403": {
+      "name": "Steel Joint & Glass Facade Detailing"
+    },
+    "TSK-2404": {
+      "name": "Wide-Span Shell Structure & Facade Model"
+    },
+    "TSK-2405": {
+      "name": "Site Analysis & Tropical Microclimate Study"
+    },
+    "TSK-2406": {
+      "name": "Natural Daylighting & Facade Shading Study"
+    },
+    "TSK-2407": {
+      "name": "Eco-Friendly Airport Terminal Design"
+    },
+    "TSK-2408": {
+      "name": "Floating Concrete-Shell Oceanography Center"
+    },
+    "TSK-2409": {
+      "name": "Thesis & Master Model: 1:100 Waterfront Heritage"
     }
   },
   "events": {

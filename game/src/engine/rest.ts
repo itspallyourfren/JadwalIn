@@ -19,7 +19,12 @@ const RARITY_WEIGHTS: Record<string, number> = {
   Rendah: 10,
 }
 
-export const getRestWeight = (rest: RestData, phase: Phase, characterId?: CharacterId): number => {
+export const getRestWeight = (
+  rest: RestData,
+  phase: Phase,
+  characterId?: CharacterId,
+  hasSub50Task: boolean = false
+): number => {
   let base = RARITY_WEIGHTS[rest.rarity] ?? 20
   if (rest.id === 'IST_01') base = 30
   else if (rest.id === 'IST_09') base = phase === 'Siang' ? 35 : 25
@@ -29,6 +34,9 @@ export const getRestWeight = (rest: RestData, phase: Phase, characterId?: Charac
 
   if (characterId === 'CHR-01' && (rest.id === 'IST_06' || rest.id === 'IST_07')) {
     return base * RADEN_NONGKRONG_WEIGHT_MULT
+  }
+  if (characterId === 'CHR-24' && hasSub50Task && NEGATIVE_REST_IDS.has(rest.id)) {
+    return Math.round(base * 1.75)
   }
   return base
 }
@@ -48,7 +56,8 @@ export const rollRandomRest = (
   rng: () => number,
   characterId?: CharacterId,
   currentStress?: number,
-  isClosingPhase: boolean = false
+  isClosingPhase: boolean = false,
+  hasSub50Task: boolean = false
 ): RestResolution => {
   const allRests = istirahatJson as RestData[]
   const rests = allRests.filter((r) => {
@@ -56,13 +65,13 @@ export const rollRandomRest = (
     if (isClosingPhase && NEGATIVE_REST_IDS.has(r.id)) return false
     return true
   })
-  const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase, characterId), 0)
+  const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase, characterId, hasSub50Task), 0)
   const roll = rng() * totalWeight
   let cumulative = 0
   let chosen = rests[0]
 
   for (const r of rests) {
-    cumulative += getRestWeight(r, phase, characterId)
+    cumulative += getRestWeight(r, phase, characterId, hasSub50Task)
     if (roll <= cumulative) {
       chosen = r
       break

@@ -729,33 +729,63 @@
     },
     "CHR-22": {
       "name": "Bhumi",
-      "major": "Licenciatura en Psicología Clínica",
+      "major": "Lic. en Psicología",
       "faculty": "Facultad de Psicología",
       "traitName": "Mindfulness",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Estudiante de psicología con hábitos de estudio tranquilos y conscientes. Convierte el estrés en energía serena, inmune al colapso por exámenes."
+      "finalProjectSpawn": "La tesis final aparece entre el Día 8 y el Día 9 del semestre.",
+      "positiveTrait": "Cuando el Estrés sube más de +3 de golpe (+4 o más), Bhumi lo topa en +3 y convierte el exceso en Pilas y Ánimo (prioridad a Pilas).",
+      "negativeTrait": "Avance -20% más lento en tareas Grandes y Tesis. Recibir una tarea nueva suma +1 Estrés al instante y toda ganancia positiva de Ánimo baja -1 (salvo conversión).",
+      "description": "Estudiante de psicología con enfoque sereno. Absorbe los picos de estrés en energía tranquila sin riesgo de colapso.",
+      "extendedLore": "Esta versión serena de Bhumi prioriza la regulación emocional y los límites sanos, transformando el exceso de estrés en combustible durante un semestre ligero de máx. 7 tareas.",
+      "skillName": "Mindfulness",
+      "summary": "Topa picos de estrés en +3 y convierte el exceso en Pilas y Ánimo en un semestre ligero de máx. 7 tareas.",
+      "coreMechanicTitle": "CÓMO FUNCIONA ESTA HABILIDAD",
+      "coreMechanicDesc": "Si una carta o evento sube el Estrés en +4 o más, Bhumi lo topa en +3 y convierte el sobrante en Pilas y Ánimo (Pilas primero). Máximo 7 tareas en todo el semestre.",
+      "advantageTitle": "VENTAJA: AMORTIGUADOR DE ESTRÉS",
+      "advantageDesc": "Usa cartas de alto estrés o enfrenta eventos difíciles sin miedo: el exceso se vuelve Pilas y Ánimo.",
+      "challengeTitle": "RETO: NUEVA TAREA +1 ESTRÉS Y -1 ÁNIMO",
+      "challengeDesc": "Cada tarea nueva suma +1 Estrés, las ganancias positivas de Ánimo bajan -1 y las tareas Grandes/Tesis avanzan -20%.",
+      "studentAdvice": "Adelanta las tareas Grandes y la Tesis temprano y mantén tu Ánimo estable con descansos relajantes."
     },
     "CHR-23": {
       "name": "Rasheed",
-      "major": "Ingeniería en Robótica e Inteligencia Artificial",
+      "major": "Ing. en Robótica e IA",
       "faculty": "Facultad de Ingeniería",
       "traitName": "Friendly Companion",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Joven ingeniero de robótica respaldado por un leal bot asistente en su escritorio. Avanza tareas con calma sin fallos catastróficos de sistema."
+      "finalProjectSpawn": "El proyecto prototipo de robótica aparece entre el Día 8 y el Día 9.",
+      "positiveTrait": "Tiene 3 espacios normales en mesa. Un asistente de IA aporta automáticamente +1 a +5 de Avance cada cambio de fase (escala con tu Entendimiento, sin fallos).",
+      "negativeTrait": "Toda ganancia de Entendimiento se reduce en -30%. Más sensible a la carga: cada tarea activa en mesa suma +1 de Carga Mental.",
+      "description": "Estudiante de robótica acompañado por un amigable asistente de IA. Avanza sus tareas con calma sin fallos críticos.",
+      "extendedLore": "Esta versión relajada de Rasheed usa un asistente digital estable con 3 espacios normales en mesa y cero emergencias de Sudoku en un semestre de máx. 7 tareas.",
+      "skillName": "Friendly Companion",
+      "summary": "3 espacios normales con bot AI que aporta +1 a +5 de Avance cada fase sin fallos, con -30% Entendimiento.",
+      "coreMechanicTitle": "CÓMO FUNCIONA ESTA HABILIDAD",
+      "coreMechanicDesc": "Tiene 3 espacios normales en mesa. Cada cambio de fase, el bot AI suma +1 a +5 de Avance a tu tarea principal según tu Entendimiento de la materia, hasta el 100% y sin fallos.",
+      "advantageTitle": "VENTAJA: AVANCE PASIVO CONSTANTE",
+      "advantageDesc": "Tu asistente digital trabaja en segundo plano cada turno, facilitando completar las 7 tareas máx.",
+      "challengeTitle": "RETO: -30% ENTENDIMIENTO Y +1 CARGA POR TAREA",
+      "challengeDesc": "El Entendimiento ganado baja -30% y cada tarea activa en mesa suma +1 de Carga Mental.",
+      "studentAdvice": "Asiste a clases o estudia teoría al inicio para potenciar al bot AI y no satures tu mesa."
     },
     "CHR-24": {
       "name": "Nindya",
-      "major": "Licenciatura en Arquitectura",
-      "faculty": "Facultad de Arquitectura y Urbanismo",
+      "major": "Arq. Arquitectura",
+      "faculty": "Facultad de Arquitectura y Planeación",
       "traitName": "Resilient Builder",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Estudiante de arquitectura con un ritmo constante en el taller. Supera las revisiones docentes con aprobaciones totales y sin correcciones dramáticas."
+      "finalProjectSpawn": "La tesis de taller arquitectónico aparece entre el Día 8 y el Día 9.",
+      "positiveTrait": "Entregar cualquier tarea recupera +1 Pilas al instante. Las cartas de avance suman un bono plano igual al total de tareas activas sin entregar.",
+      "negativeTrait": "Con menos de 2 tareas activas en mesa, las cartas cuestan +2 Pilas extra. Tareas Medianas/Grandes pausan en 50%/75% (Tesis en 25%/50%/75%/90%) y se aprueban solas la siguiente fase. Tareas <50% suben probabilidad de mal descanso.",
+      "description": "Estudiante de arquitectura con ritmo estable. Supera cada punto de revisión con aprobación garantizada y cero drama.",
+      "extendedLore": "Esta versión serena de Nindya mantiene su taller en orden y pasa cada revisión docente automáticamente sin rechazos en un semestre de máx. 7 tareas.",
+      "skillName": "Resilient Builder",
+      "summary": "+1 Pilas al entregar tareas y bono de avance por tareas pendientes, con puntos de control auto-aprobados.",
+      "coreMechanicTitle": "CÓMO FUNCIONA ESTA HABILIDAD",
+      "coreMechanicDesc": "Entregar tareas recupera +1 Pilas. Las cartas de avance suman +1 por cada tarea activa pendiente. Medianas/Grandes pausan en 50%/75% (Tesis 25%/50%/75%/90%) y se aprueban solas en la siguiente fase.",
+      "advantageTitle": "VENTAJA: PILAS AL ENTREGAR Y BONO DE TAREAS",
+      "advantageDesc": "Las tareas pendientes potencian tus cartas y cada entrega te devuelve +1 Pilas.",
+      "challengeTitle": "RETO: MESA VACÍA (+2 PILAS) Y PUNTOS DE CONTROL",
+      "challengeDesc": "Mantén al menos 2 tareas en mesa para evitar +2 Pilas de costo; tareas bajo 50% suben descansos negativos.",
+      "studentAdvice": "Fija siempre 2 o más tareas en tu mesa y avanza por cada punto de control con calma."
     },
     "CHR-13": {
       "name": "Seruni",
@@ -2099,6 +2129,87 @@
     "TSK-OPT-OPT_CMP_02": {
       "title": "Olimpiada de Casos de Estudio",
       "name": "Olimpiada de Casos de Estudio"
+    },
+    "TSK-2201": {
+      "name": "Reflexión de Entrevista de Consejería"
+    },
+    "TSK-2202": {
+      "name": "Análisis de Caso de Ansiedad Generalizada"
+    },
+    "TSK-2203": {
+      "name": "Diseño de Ítems de Regulación Emocional"
+    },
+    "TSK-2204": {
+      "name": "Pruebas de Validez y Confiabilidad Alpha"
+    },
+    "TSK-2205": {
+      "name": "Experimento Visual del Efecto Stroop"
+    },
+    "TSK-2206": {
+      "name": "Artículo de Arquitectura de Memoria de Trabajo"
+    },
+    "TSK-2207": {
+      "name": "Estudio de Caso de Autorregulación Estudiantil"
+    },
+    "TSK-2208": {
+      "name": "Investigación Cuantitativa de Procrastinación"
+    },
+    "TSK-2209": {
+      "name": "Tesis Experimental Cognitivo-Conductual"
+    },
+    "TSK-2301": {
+      "name": "Clasificación de Imágenes con CNN"
+    },
+    "TSK-2302": {
+      "name": "Tokenización y Embeddings de Transformer"
+    },
+    "TSK-2303": {
+      "name": "Simulación Cinemática Inversa 3-DOF"
+    },
+    "TSK-2304": {
+      "name": "Calibración de Controlador PID Motor DC"
+    },
+    "TSK-2305": {
+      "name": "Calibración de Cámara Estéreo y Profundidad"
+    },
+    "TSK-2306": {
+      "name": "Detección de Objetos en Tiempo Real YOLOv8"
+    },
+    "TSK-2307": {
+      "name": "Prototipo de Brazo Robótico AI 6-DOF"
+    },
+    "TSK-2308": {
+      "name": "Navegación SLAM Lidar en Mini Rover"
+    },
+    "TSK-2309": {
+      "name": "Tesis: Aprendizaje por Refuerzo en Robótica"
+    },
+    "TSK-2401": {
+      "name": "Estudio de Tipología de Espacios Comunales"
+    },
+    "TSK-2402": {
+      "name": "Transformación de Masa y Composición Formal"
+    },
+    "TSK-2403": {
+      "name": "Detalle de Uniones de Acero y Fachada"
+    },
+    "TSK-2404": {
+      "name": "Maqueta de Estructura Cáscara y Fachada"
+    },
+    "TSK-2405": {
+      "name": "Análisis de Sitio y Microclima Tropical"
+    },
+    "TSK-2406": {
+      "name": "Estudio de Iluminación Natural y Sombreado"
+    },
+    "TSK-2407": {
+      "name": "Diseño de Terminal Aérea Ecológica"
+    },
+    "TSK-2408": {
+      "name": "Centro Oceanográfico Flotante de Concreto"
+    },
+    "TSK-2409": {
+      "name": "Tesis y Maqueta: Revitalización Urbana 1:100"
     }
   },
   "events": {

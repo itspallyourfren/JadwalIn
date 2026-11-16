@@ -104,7 +104,7 @@ export const calculateTechniqueEffect = (
   if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
-  const burden = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds)
+  const burden = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds, undefined, undefined, run.characterId)
   if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
     bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
   }

@@ -395,6 +395,54 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       ],
     },
   },
+  'CHR-22': {
+    characterId: 'CHR-22',
+    extendedLore:
+      'Bhumi versi ini memilih pendekatan akademik yang lebih tenang dan penuh kesadaran diri. Alih-alih memaksakan diri menampung beban emosi berat sendirian di ruang konseling, ia melatih teknik regulasi napas dan batasan sehat sehingga lonjakan stres dapat ia ubah menjadi energi produktif tanpa risiko burnout mendadak.',
+    laymanSkill: {
+      skillName: 'Mindfulness',
+      summary: 'Menahan kenaikan stres maksimal di +3 dan mengonversi sisanya menjadi Energi dan Joy, dengan ritme tugas besar yang lebih santai.',
+      coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
+      coreMechanicDesc: 'Setiap kali suatu peristiwa atau kartu berpotensi menaikkan Stres di atas +3 sekaligus (+4 atau lebih), Bhumi menahan kenaikan stresnya di +3 dan otomatis mengonversi kelebihannya menjadi Energi dan Joy (prioritas Energi terlebih dahulu). Kurikulumnya ringkas dengan maksimal 7 tugas sepanjang semester.',
+      advantageTitle: 'KEUNGGULAN: PEREDAM STRES OTOMATIS (ANTI-LONJAKAN)',
+      advantageDesc: 'Kamu tidak perlu takut mengambil kartu teknik berisiko stres tinggi maupun event kampus berat, karena stres berlebih justru menjadi bahan bakar Energi dan Joy.',
+      challengeTitle: 'TANTANGAN UTAMA: TUGAS BARU MEMICU +1 STRES & JOY BERKURANG -1',
+      challengeDesc: 'Setiap kali tugas baru masuk ke laci langsung menambah +1 Stres, perolehan Joy positif selalu berkurang -1 (kecuali hasil konversi stres), dan pengerjaan tugas skala Besar/TA lebih pelan (-20% progres dasar).',
+      studentAdvice: 'Manfaatkan ketenanganmu untuk mencicil tugas Besar dan Skripsi lebih awal, serta jaga Joy tetap stabil melalui istirahat santai agar tidak melorot.',
+    },
+  },
+  'CHR-23': {
+    characterId: 'CHR-23',
+    extendedLore:
+      'Rasheed versi ini merancang asisten digital sederhana yang stabil dan dapat diandalkan tanpa eksperimen ekstrem yang memicu korsleting. Dengan 3 slot meja belajar biasa dan bantuan progres otomatis tiap babak, ia bisa menjalani semester dengan nyaman dan bebas dari kepanikan perbaikan sistem.',
+    laymanSkill: {
+      skillName: 'Friendly Companion',
+      summary: 'Meja belajar 3 slot normal ditemani asisten digital AI yang mencicil progres tiap babak tanpa risiko crash, namun pemahaman matkul tumbuh lebih lambat.',
+      coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
+      coreMechanicDesc: 'Rasheed menggunakan 3 slot tugas meja seperti biasa. Setiap pergantian babak, asisten AI otomatis menyumbangkan progres ke tugas utama di meja mulai dari +1 progres dan terus meningkat seiring tingginya Pemahaman mata kuliah tersebut (hingga +5 progres/babak) tanpa batas 75% dan tanpa crash.',
+      advantageTitle: 'KEUNGGULAN: PROGRES PASIF STABIL TIAP BABAK',
+      advantageDesc: 'Asisten digital bekerja di latar belakang setiap kali kamu selesai beraksi atau beristirahat, sangat membantu menyelesaikan maksimal 7 tugas semester dengan santai.',
+      challengeTitle: 'TANTANGAN UTAMA: PEMAHAMAN -30% & BEBAN MENTAL +1/TUGAS',
+      challengeDesc: 'Karena terlalu mengandalkan asisten digital, seluruh perolehan Poin Pemahaman berkurang -30%. Setiap tugas aktif di meja juga terasa lebih membebani (+1 Beban Mental per tugas).',
+      studentAdvice: 'Sesekali hadiri kuliah atau mainkan kartu pemahaman di awal agar kontribusi progres AI cepat naik, dan hindari menumpuk terlalu banyak tugas sekaligus di meja.',
+    },
+  },
+  'CHR-24': {
+    characterId: 'CHR-24',
+    extendedLore:
+      'Nindya versi ini menata studio arsitekturnya dengan jadwal yang sehat dan komunikasi yang lancar bersama dosen pembimbing. Setiap tahapan asistensi studio selalu disetujui tepat waktu tanpa drama coretan merah, selama ia menjaga meja kerjanya tetap terisi.',
+    laymanSkill: {
+      skillName: 'Resilient Builder',
+      summary: 'Memulihkan +1 Energi tiap tugas tuntas dan mendapat bonus progres dari total tugas tersisa, dengan tahap asistensi otomatis di tengah pengerjaan.',
+      coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
+      coreMechanicDesc: 'Mengumpulkan tugas tuntas memulihkan +1 Energi instan. Kartu belajar berprogres mendapat bonus tambahan sebesar jumlah total unit tugas aktif yang belum dikumpulkan di laci dan meja. Tugas Sedang/Besar berhenti sejenak di 50% & 75% (Tugas Akhir di 25%, 50%, 75%, 90%) dan langsung disetujui otomatis pada babak berikutnya.',
+      advantageTitle: 'KEUNGGULAN: ENERGI TAMBAHAN & BONUS TUMPUKAN TUGAS',
+      advantageDesc: 'Di awal hingga pertengahan semester, banyaknya tugas di laci memberimu dorongan progres ekstra pada setiap kartu, dan setiap tugas selesai langsung memulihkan +1 Energi.',
+      challengeTitle: 'TANTANGAN UTAMA: MEJA SEPI (+2 ENERGI) & CHECKPOINT TAHAP',
+      challengeDesc: 'Jika tugas aktif di meja kurang dari 2, biaya kartu naik +2 Energi. Progres tugas juga berhenti sejenak di setiap titik asistensi sehingga kamu tidak bisa menuntaskan tugas besar sekaligus dalam satu babak.',
+      studentAdvice: 'Selalu pasang minimal 2 tugas aktif di meja agar biaya kartu tetap normal, dan cicil tugas Sedang/Besar melampaui checkpoint-nya secara bertahap.',
+    },
+  },
 };
 
 export function getSpecialReference(

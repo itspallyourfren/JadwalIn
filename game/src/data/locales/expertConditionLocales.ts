@@ -589,6 +589,87 @@ export function getExpertConditionText(
       };
       return map[locale];
     }
+    case 'bhumi_mindfulness': {
+      const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
+        en: {
+          title: 'Mindfulness (Stress Buffer)',
+          desc: 'Stress spikes above +3 are capped at +3 and converted into Energy & Joy. Large/Thesis tasks -20% base progress, new tasks +1 Stress, positive Joy -1.',
+        },
+        'en-slang': {
+          title: 'Mindfulness (Chill Buffer)',
+          desc: 'Stress gains over +3 cap at +3 & turn into Stamina + Vibe. Big/Thesis tasks -20% prog, new tasks +1 Panic, positive Vibe -1.',
+        },
+        zh: {
+          title: '正念（压力缓冲）',
+          desc: '单次超过 +3 的压力增幅封顶于 +3 并转化为体力与愉悦。大型/毕业任务基础进度 -20%，新任务 +1 压力，正面愉悦 -1。',
+        },
+        ja: {
+          title: 'マインドフルネス（ストレス緩衝）',
+          desc: '+3 を超えるストレス増加を +3 に抑え、余剰を体力とメンタルへ変換。大/卒論課題の基礎進捗 -20%、新課題 +1 ストレス、ポジティブ回復 -1。',
+        },
+        'es-MX': {
+          title: 'Mindfulness (Amortiguador)',
+          desc: 'Subidas de estrés > +3 se topan en +3 y se convierten en Pilas y Ánimo. Tareas grandes/Tesis -20% avance, nueva tarea +1 Estrés, Ánimo positivo -1.',
+        },
+      };
+      return map[locale];
+    }
+
+    case 'rasheed_friendly_companion': {
+      const ap = p.aiProg ?? 1;
+      const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
+        en: {
+          title: `Friendly Companion (+${ap} Progress/Phase)`,
+          desc: `AI companion adds +${ap} Progress every phase advance (scales with course understanding, no crashes). Understanding gain -30% & Mental Burden +1 per task.`,
+        },
+        'en-slang': {
+          title: `Friendly Companion (+${ap} Prog/Phase)`,
+          desc: `Chill AI bot ticks +${ap} Progress every phase (scales with Brain Juice, zero crashes). Brain Juice -30% & Mental Load +1 per task.`,
+        },
+        zh: {
+          title: `友善伙伴（每阶段 +${ap} 进度）`,
+          desc: `AI 助手每次推进自动增加 +${ap} 进度（随学科理解度提升，无崩溃风险）。理解度获取 -30%，每项任务精神负担 +1。`,
+        },
+        ja: {
+          title: `フレンドリー・コンパニオン（毎フェーズ +${ap} 進捗）`,
+          desc: 'フェーズ進行ごとにAIが自動で +' + ap + ' 進捗を補助（理解度で成長・クラッシュなし）。理解度獲得 -30%、課題ごとに精神負担 +1。',
+        },
+        'es-MX': {
+          title: `Compañero Amigable (+${ap} Avance/Fase)`,
+          desc: `El bot AI aporta +${ap} Avance cada cambio de fase (escala con entendimiento, sin fallos). Entendimiento -30% y Carga Mental +1 por tarea.`,
+        },
+      };
+      return map[locale];
+    }
+
+    case 'nindya_resilient_builder': {
+      const uc = p.uncollected ?? 0;
+      const low = Number(p.isLowDesk ?? 0) === 1;
+      const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
+        en: {
+          title: `Resilient Builder (+${uc} Progress)`,
+          desc: `+${uc} Progress from uncollected tasks & +1 Energy on turn-in. Desk < 2 tasks: +2 Energy card cost (${low ? 'ACTIVE NOW' : 'Safe'}). Auto-ACC checkpoints at 50%/75% (Thesis: 25%/50%/75%/90%).`,
+        },
+        'en-slang': {
+          title: `Resilient Builder (+${uc} Prog)`,
+          desc: `+${uc} Progress from pending tasks & +1 Stamina per turn-in. < 2 desk tasks: +2 Stamina cost (${low ? 'ACTIVE' : 'Safe'}). Auto-ACC checkpoints at 50%/75% (Thesis: 25%/50%/75%/90%).`,
+        },
+        zh: {
+          title: `坚韧建造者（+${uc} 进度）`,
+          desc: `未提交任务提供 +${uc} 额外进度，提交恢复 +1 体力。桌面少于2项任务时出牌 +2 体力（${low ? '当前生效' : '安全'}）。在 50%/75%（毕业 25%/50%/75%/90%）自动通过节点审核。`,
+        },
+        ja: {
+          title: `レジリエント・ビルダー（進捗 +${uc}）`,
+          desc: `未提出課題数に応じ進捗 +${uc}、提出で体力 +1。机の課題が2未満でコスト +2（${low ? '発動中' : '安全'}）。50%/75%（卒論 25%/50%/75%/90%）で自動承認チェックポイント。`,
+        },
+        'es-MX': {
+          title: `Constructora Resiliente (+${uc} Avance)`,
+          desc: `+${uc} Avance por tareas pendientes y +1 Pilas al entregar. Mesa < 2 tareas: +2 Pilas de costo (${low ? 'ACTIVO' : 'Seguro'}). Puntos de control auto-ACC en 50%/75% (Tesis: 25%/50%/75%/90%).`,
+        },
+      };
+      return map[locale];
+    }
+
     default:
       return null;
   }

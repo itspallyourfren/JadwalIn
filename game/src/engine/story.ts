@@ -50,20 +50,30 @@ export function determineMentalCondition(
   return 'Stabil'
 }
 
+const STORY_CHARACTER_FALLBACK: Partial<Record<CharacterId, CharacterId>> = {
+  'CHR-22': 'CHR-07',
+  'CHR-23': 'CHR-10',
+  'CHR-24': 'CHR-11',
+}
+
+const resolveStoryCharacterId = (charId: CharacterId): CharacterId =>
+  STORY_CHARACTER_FALLBACK[charId] ?? charId
+
 /**
  * Resolves the Prologue story ID for a given character using seeded or deterministic RNG.
  */
 export function resolvePrologueStoryId(charId: CharacterId, rng: () => number = createRng(42)): string {
+  const effectiveCharId = resolveStoryCharacterId(charId)
   const matchingScenes = Array.from(
     new Set(
       allLines
-        .filter((l) => l.Kategori === 'Prologue' && (l.Character_Id === charId || l.Character_Id === 'ALL'))
+        .filter((l) => l.Kategori === 'Prologue' && (l.Character_Id === effectiveCharId || l.Character_Id === 'ALL'))
         .map((l) => l.Story_Id)
     )
   )
 
   if (matchingScenes.length === 0) {
-    const charNum = charId.replace('CHR-', '')
+    const charNum = effectiveCharId.replace('CHR-', '')
     return `STR_PRO_${charNum}`
   }
 
@@ -82,6 +92,7 @@ export function resolveChapterTransitionStoryId(
   mentalBurden: number,
   rng: () => number = createRng(42)
 ): string {
+  const effectiveCharId = resolveStoryCharacterId(charId)
   const condition = determineMentalCondition(stats, mentalBurden, rng)
   const isMatchingChapter = (ch: string | number) => {
     const parsed = parseFloat(String(ch))
@@ -95,7 +106,7 @@ export function resolveChapterTransitionStoryId(
         .filter(
           (l) =>
             l.Kategori === 'Chapter_Transition' &&
-            (l.Character_Id === charId || l.Character_Id === 'ALL') &&
+            (l.Character_Id === effectiveCharId || l.Character_Id === 'ALL') &&
             isMatchingChapter(l.Chapter) &&
             l.Kondisi_Pemicu === condition
         )
@@ -111,7 +122,7 @@ export function resolveChapterTransitionStoryId(
           .filter(
             (l) =>
               l.Kategori === 'Chapter_Transition' &&
-              (l.Character_Id === charId || l.Character_Id === 'ALL') &&
+              (l.Character_Id === effectiveCharId || l.Character_Id === 'ALL') &&
               isMatchingChapter(l.Chapter) &&
               l.Kondisi_Pemicu === 'Stabil'
           )
@@ -128,7 +139,7 @@ export function resolveChapterTransitionStoryId(
           .filter(
             (l) =>
               l.Kategori === 'Chapter_Transition' &&
-              (l.Character_Id === charId || l.Character_Id === 'ALL') &&
+              (l.Character_Id === effectiveCharId || l.Character_Id === 'ALL') &&
               isMatchingChapter(l.Chapter)
           )
           .map((l) => l.Story_Id)
@@ -137,7 +148,7 @@ export function resolveChapterTransitionStoryId(
   }
 
   if (matchingScenes.length === 0) {
-    const charNum = charId.replace('CHR-', '')
+    const charNum = effectiveCharId.replace('CHR-', '')
     return `STR_CH${fromChapter}_${charNum}_STABIL`
   }
 
@@ -167,6 +178,7 @@ export function resolveEndingEpilogueStoryId(
   endingId: EndingId | string,
   rng: () => number = createRng(42)
 ): string {
+  const effectiveCharId = resolveStoryCharacterId(charId)
   const normEnding = endingId.toUpperCase()
   const matchingScenes = Array.from(
     new Set(
@@ -174,7 +186,7 @@ export function resolveEndingEpilogueStoryId(
         .filter(
           (l) =>
             l.Kategori === 'Ending_Epilogue' &&
-            l.Character_Id === charId &&
+            l.Character_Id === effectiveCharId &&
             l.Kondisi_Pemicu === normEnding
         )
         .map((l) => l.Story_Id)
@@ -189,7 +201,7 @@ export function resolveEndingEpilogueStoryId(
   const charEpilogues = Array.from(
     new Set(
       allLines
-        .filter((l) => l.Kategori === 'Ending_Epilogue' && l.Character_Id === charId)
+        .filter((l) => l.Kategori === 'Ending_Epilogue' && l.Character_Id === effectiveCharId)
         .map((l) => l.Story_Id)
     )
   )

@@ -485,7 +485,10 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleExecute = useCallback(() => {
     const s = stateRef.current;
     if (s.selectedCardId) {
-      const card = (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId);
+      const card =
+        (teknikJson as TechniqueData[]).find((t) => t.id === s.selectedCardId) ??
+        getFallacyCard(s.selectedCardId) ??
+        getClosingPhaseCard(s.selectedCardId);
       if (!card) return;
       soundManager.playCue('snap');
 

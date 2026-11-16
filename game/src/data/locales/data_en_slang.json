@@ -729,33 +729,63 @@
     },
     "CHR-22": {
       "name": "Bhumi",
-      "major": "B.S. Clinical Psychology",
+      "major": "B.S. Psychology",
       "faculty": "Faculty of Psychology",
       "traitName": "Mindfulness",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A chill psychology student radiating zero-stress zen vibes. Turns hectic deadlines into calm energy, completely immune to tilt."
+      "finalProjectSpawn": "Final thesis drops between Day 8 and Day 9.",
+      "positiveTrait": "Any Panic spike over +3 (+4 or more) caps at +3 and converts the leftover straight into Stamina and Vibe (Stamina first).",
+      "negativeTrait": "Big and Thesis tasks move -20% slower. Taking a new task gives +1 Panic right away, and positive Vibe gains drop by -1 (except stress conversion).",
+      "description": "Chill psych student with mindful study habits. Turns big stress spikes into quiet Stamina without any burnout drama.",
+      "extendedLore": "This chill version of Bhumi keeps his mental peace locked in. Instead of tanking burnout alone, he flips excess panic into Stamina and Vibe across a light 7-task semester.",
+      "skillName": "Mindfulness",
+      "summary": "Caps Panic spikes at +3 and flips the excess into Stamina & Vibe across a chill max-7-task semester.",
+      "coreMechanicTitle": "HOW THIS VIBE WORKS",
+      "coreMechanicDesc": "Whenever an action would slap you with +4 or more Panic, Bhumi caps it at +3 and turns the extra into Stamina and Vibe (Stamina first). Max 7 tasks all semester.",
+      "advantageTitle": "PERK: AUTO PANIC CONVERTER",
+      "advantageDesc": "Play risky cards without sweating—extra Panic literally turns into Stamina and Vibe.",
+      "challengeTitle": "CATCH: NEW TASKS +1 PANIC & -1 VIBE GAIN",
+      "challengeDesc": "New tasks add +1 Panic on arrival, positive Vibe gains are -1, and Big/Thesis tasks are -20% slower.",
+      "studentAdvice": "Chip away at Big/Thesis tasks early and keep your Vibe topped up with chill rests."
     },
     "CHR-23": {
       "name": "Rasheed",
       "major": "B.Eng. Robotics & AI",
       "faculty": "Faculty of Engineering",
       "traitName": "Friendly Companion",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A wholesome tech tinkerer with a loyal desktop bot. Casual passive assignment gains with zero glitchy sudoku stress."
+      "finalProjectSpawn": "Robotics prototype drops between Day 8 and Day 9.",
+      "positiveTrait": "3 normal desk slots. A friendly AI bot ticks +1 to +5 Progress onto your main desk task every phase (scales with Brain Juice, zero crashes).",
+      "negativeTrait": "Brain Juice gains are -30% across the board, and every active task on your desk adds +1 Mental Load.",
+      "description": "Robotics student with a chill desktop AI buddy. Slowly grinds tasks every phase with zero crash drama.",
+      "extendedLore": "This relaxed Rasheed built a cozy AI helper instead of a crash-prone monster. With 3 normal desk slots and zero Sudoku emergencies, he coasts through max 7 tasks.",
+      "skillName": "Friendly Companion",
+      "summary": "3 normal desk slots + reliable AI bot adding +1..+5 Progress every phase with zero crashes, at -30% Brain Juice.",
+      "coreMechanicTitle": "HOW THIS VIBE WORKS",
+      "coreMechanicDesc": "3 normal desk slots. Every phase change, the AI bot adds +1 to +5 Progress to your main desk task based on your course Brain Juice—all the way to 100%, zero crashes.",
+      "advantageTitle": "PERK: FREE PASSIVE PROGRESS EVERY PHASE",
+      "advantageDesc": "Your AI buddy grinds in the background every turn, making the 7-task semester super comfy.",
+      "challengeTitle": "CATCH: -30% BRAIN JUICE & +1 LOAD PER TASK",
+      "challengeDesc": "All Brain Juice gains are -30% and each desk task weighs +1 extra Mental Load.",
+      "studentAdvice": "Grab Brain Juice early so your AI buddy hits harder, and don't overstuff your desk."
     },
     "CHR-24": {
       "name": "Nindya",
       "major": "B.Arch. Architecture",
       "faculty": "Faculty of Architecture & Planning",
       "traitName": "Resilient Builder",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A steady architecture major coasting through drafting marathons. Pure 100% faculty approval rates with zero drafting tears."
+      "finalProjectSpawn": "Architecture studio thesis drops between Day 8 and Day 9.",
+      "positiveTrait": "Turning in any task gives +1 Stamina instantly. Progress cards get flat bonus progress equal to your total uncollected active tasks.",
+      "negativeTrait": "Under 2 active desk tasks = +2 Stamina cost on study cards. Medium/Large tasks pause at 50%/75% (Thesis at 25%/50%/75%/90%) and auto-pass next phase. Sub-50% tasks boost bad rest odds.",
+      "description": "Steady architecture student cruising through studio checkpoints with guaranteed auto-passes and zero redline drama.",
+      "extendedLore": "This composed Nindya keeps her studio desk stocked and her advisors happy. Checkpoints auto-approve next phase with zero rejection stress.",
+      "skillName": "Resilient Builder",
+      "summary": "+1 Stamina per turn-in and bonus progress from pending tasks, with smooth auto-pass checkpoints.",
+      "coreMechanicTitle": "HOW THIS VIBE WORKS",
+      "coreMechanicDesc": "Every turn-in refunds +1 Stamina. Progress cards gain +1 flat progress per uncollected active task. Medium/Large pause at 50%/75% (Thesis 25%/50%/75%/90%) and auto-unlock next phase.",
+      "advantageTitle": "PERK: TURN-IN STAMINA & PENDING TASK BOOST",
+      "advantageDesc": "Pending tasks power up your cards, and every completed task gives +1 Stamina back.",
+      "challengeTitle": "CATCH: EMPTY DESK +2 STAMINA & CHECKPOINTS",
+      "challengeDesc": "Keep at least 2 tasks on your desk or cards cost +2 Stamina. Tasks below 50% raise bad rest odds.",
+      "studentAdvice": "Always pin 2+ tasks on your desk and step through checkpoints cleanly."
     },
     "CHR-13": {
       "name": "Seruni",
@@ -2099,6 +2129,87 @@
     "TSK-OPT-OPT_CMP_02": {
       "title": "Case Study Olympiad Bracket",
       "name": "Case Study Olympiad Bracket"
+    },
+    "TSK-2201": {
+      "name": "Supportive Counseling Interview Reflection"
+    },
+    "TSK-2202": {
+      "name": "Generalized Anxiety Case Breakdown"
+    },
+    "TSK-2203": {
+      "name": "Emotion Regulation Scale Item Drafting"
+    },
+    "TSK-2204": {
+      "name": "Alpha Validity & Reliability Check"
+    },
+    "TSK-2205": {
+      "name": "Stroop Effect Visual Perception Lab"
+    },
+    "TSK-2206": {
+      "name": "Working Memory Architecture Paper"
+    },
+    "TSK-2207": {
+      "name": "Student Self-Regulation Case Study"
+    },
+    "TSK-2208": {
+      "name": "Academic Procrastination Quant Study"
+    },
+    "TSK-2209": {
+      "name": "Cognitive-Behavioral Experimental Thesis"
+    },
+    "TSK-2301": {
+      "name": "CNN Image Dataset Classification"
+    },
+    "TSK-2302": {
+      "name": "Transformer Tokenization & Embeddings"
+    },
+    "TSK-2303": {
+      "name": "3-DOF Arm Inverse Kinematics Sim"
+    },
+    "TSK-2304": {
+      "name": "DC Motor PID Controller Tuning"
+    },
+    "TSK-2305": {
+      "name": "Stereo Camera & Depth Map Calibration"
+    },
+    "TSK-2306": {
+      "name": "Real-Time YOLOv8 Object Detection"
+    },
+    "TSK-2307": {
+      "name": "6-DOF AI Robotic Arm Prototype"
+    },
+    "TSK-2308": {
+      "name": "Mini Autonomous SLAM Lidar Rover"
+    },
+    "TSK-2309": {
+      "name": "Thesis: Deep RL Robotics"
+    },
+    "TSK-2401": {
+      "name": "Residential Communal Space Study"
+    },
+    "TSK-2402": {
+      "name": "Mass Concept & Form Composition"
+    },
+    "TSK-2403": {
+      "name": "Steel Joint & Glass Facade Detail"
+    },
+    "TSK-2404": {
+      "name": "Wide-Span Shell & Facade Model"
+    },
+    "TSK-2405": {
+      "name": "Site & Tropical Microclimate Study"
+    },
+    "TSK-2406": {
+      "name": "Daylighting & Facade Shading Study"
+    },
+    "TSK-2407": {
+      "name": "Eco-Friendly Airport Terminal Design"
+    },
+    "TSK-2408": {
+      "name": "Floating Concrete-Shell Ocean Center"
+    },
+    "TSK-2409": {
+      "name": "Thesis & Model: 1:100 Waterfront Heritage"
     }
   },
   "events": {

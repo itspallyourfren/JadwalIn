@@ -15,6 +15,7 @@ import {
   applyCarpeDiemModifiers, applyJudgementModifiers, applyOverwhelmedStatClamps,
   applyStudioHangoverClamps, applyNindyaStudioClamps, calcEnergyReserveAddition, calcLecturerAssistanceOdds,
   calcRasheedAiAutonomousProgress, calcRasheedAiCappedProgress, calcRasheedAiContinuousUnderstanding, calcRasheedDriftReduction,
+  calcRasheedEasyAiProgress,
   calcRendraEmperorSplash, calcTriageProgressBonus,
   checkOverwhelmedTrigger, checkPrerequisitesMet, checkRasheedAiCrash, checkTheCourtTrigger, clampCourseUnderstanding,
   consumeEnergyHierarchical, distributeEmperorSplash, executeRevival, isNindyaScaleLocked,
@@ -940,6 +941,74 @@ export const processRasheedAiAutonomousTurn = (
   }
 }
 
+export const processRasheedEasyAiTurn = (
+  run: ActiveRunState,
+  currentTasks: TaskRunState[],
+  courseUnderstanding: Record<CourseName, number>
+): {
+  tasks: TaskRunState[]
+  aiLogEntry: ActionLogEntry | null
+  floatingAlert: { text: string; type: 'progress' } | null
+} => {
+  if (run.characterId !== 'CHR-23') {
+    return { tasks: currentTasks, aiLogEntry: null, floatingAlert: null }
+  }
+  const pinnedIds = run.pinnedTaskIds ?? []
+  const isEligible = (t: TaskRunState) =>
+    t.status === 'ACTIVE' && !t.isCourseStudyTask && !t.isOptionalTask && t.progress < t.targetProgress
+
+  const target =
+    (run.selectedTaskId ? currentTasks.find((t) => t.id === run.selectedTaskId && isEligible(t)) : undefined) ??
+    pinnedIds.map((pid) => currentTasks.find((t) => t.id === pid && isEligible(t))).find(Boolean) ??
+    currentTasks.find(isEligible)
+
+  if (!target) {
+    return { tasks: currentTasks, aiLogEntry: null, floatingAlert: null }
+  }
+
+  const understanding = courseUnderstanding[target.course] ?? 0
+  const rawGain = calcRasheedEasyAiProgress(understanding)
+  const nextProgress = Math.min(target.targetProgress, target.progress + rawGain)
+  const actualGain = nextProgress - target.progress
+  if (actualGain <= 0) {
+    return { tasks: currentTasks, aiLogEntry: null, floatingAlert: null }
+  }
+
+  const updatedTasks = currentTasks.map((t) =>
+    t.id === target.id
+      ? {
+          ...t,
+          progress: nextProgress,
+          firstTouchedDelayBabak: t.progress === 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak,
+        }
+      : t
+  )
+
+  const aiLogEntry: ActionLogEntry = {
+    id: `ai-easy-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    cycle: run.cycle,
+    phase: run.phase,
+    type: 'CARD',
+    title: '🤖 Friendly Companion: Progres Santai',
+    description: `Asisten AI membantu mencicil "${target.name}" (+${actualGain} Progres).`,
+    deltaProgress: [{
+      taskId: target.id,
+      taskName: target.name,
+      delta: actualGain,
+      prevProgress: target.progress,
+      newProgress: nextProgress,
+      targetProgress: target.targetProgress,
+      remainingBabak: target.remainingBabak,
+    }],
+  }
+
+  return {
+    tasks: updatedTasks,
+    aiLogEntry,
+    floatingAlert: { text: `🤖 Friendly Companion: +${actualGain} Progres`, type: 'progress' },
+  }
+}
+
 export const applyExpertNightTransition = (
   run: ActiveRunState,
   nextRun: ActiveRunState,
@@ -951,6 +1020,7 @@ export const applyExpertNightTransition = (
   tasks?: TaskRunState[]; courseUnderstanding?: Record<CourseName, number>;
   stats?: PlayerStats; aiDriftRisk?: number; isAiCatastrophicCrash?: boolean;
   aiLogEntry?: ActionLogEntry | null;
+  easyAiAlert?: { text: string; type: 'progress' } | null;
 } => {
   let nextOverwhelmed = run.isOverwhelmed ?? false
   let nextOverwhelmedCyclesLeft = run.overwhelmedCyclesLeft ?? 0
@@ -991,6 +1061,7 @@ export const applyExpertNightTransition = (
     run.characterId === 'CHR-12' && run.piaActiveReaction === 'zieglerNattaPolymerization' ? 1 : 0
 
   let aiRes: ReturnType<typeof processRasheedAiAutonomousTurn> | undefined
+  let easyAiRes: ReturnType<typeof processRasheedEasyAiTurn> | undefined
   if (run.characterId === 'CHR-10') {
     aiRes = processRasheedAiAutonomousTurn(
       run,
@@ -1003,6 +1074,12 @@ export const applyExpertNightTransition = (
       run.aiDriftRisk ?? 0
     )
     nextModalQueue = aiRes.modalQueue
+  } else if (run.characterId === 'CHR-23') {
+    easyAiRes = processRasheedEasyAiTurn(
+      run,
+      nextRun.activeTasks,
+      nextRun.courseUnderstanding ?? run.courseUnderstanding
+    )
   }
 
   return {
@@ -1010,14 +1087,15 @@ export const applyExpertNightTransition = (
     overwhelmedCyclesLeft: nextOverwhelmedCyclesLeft, isStudioCharrette: nextIsStudioCharrette,
     isStudioHangover: nextIsStudioHangover, modalQueue: nextModalQueue, energyReserve: nextReserve,
     isLeChatelierExtinguished: nextIsLeChatelierExtinguished,
-    tasks: aiRes?.tasks,
+    tasks: aiRes?.tasks ?? easyAiRes?.tasks,
     courseUnderstanding: aiRes?.courseUnderstanding,
     stats: zieglerMorningJoy > 0
       ? { ...(aiRes?.stats ?? nextRun.stats), joy: clampStat((aiRes?.stats ?? nextRun.stats).joy + zieglerMorningJoy) }
       : aiRes?.stats,
     aiDriftRisk: aiRes?.driftRisk,
     isAiCatastrophicCrash: aiRes?.isCrash,
-    aiLogEntry: aiRes?.aiLogEntry,
+    aiLogEntry: aiRes?.aiLogEntry ?? easyAiRes?.aiLogEntry,
+    easyAiAlert: easyAiRes?.floatingAlert ?? null,
   }
 }
 
@@ -1040,6 +1118,7 @@ export const applyExpertPhaseAdvance = (
   rerolls: number; devilStacks: number; isOverwhelmed?: boolean; overwhelmedCyclesLeft?: number;
   burdenStacks?: number; energyReserve?: number; isTheCourt?: boolean; courtVariant?: string | null; courtCards?: any[] | null;
   aiLogEntry?: ActionLogEntry | null;
+  easyAiAlert?: { text: string; type: 'progress' } | null;
   courseUnderstanding?: Record<string, number>;
   currentAiIssue?: AiIssueType | null;
   isLeChatelierExtinguished?: boolean;
@@ -1154,6 +1233,7 @@ export const applyExpertPhaseAdvance = (
   }
 
   let aiLogEntry: ActionLogEntry | null = null
+  let easyAiAlert: { text: string; type: 'progress' } | null = null
   if (run.characterId === 'CHR-10') {
     const aiRes = processRasheedAiAutonomousTurn(
       run,
@@ -1172,6 +1252,11 @@ export const applyExpertPhaseAdvance = (
     nextDriftRisk = aiRes.driftRisk
     nextIsCrash = aiRes.isCrash
     aiLogEntry = aiRes.aiLogEntry
+  } else if (run.characterId === 'CHR-23') {
+    const easyAiRes = processRasheedEasyAiTurn(run, currentTasks, nextUnderstanding)
+    currentTasks = easyAiRes.tasks
+    aiLogEntry = easyAiRes.aiLogEntry
+    easyAiAlert = easyAiRes.floatingAlert
   }
 
   return {
@@ -1183,6 +1268,7 @@ export const applyExpertPhaseAdvance = (
     burdenStacks: nextBurdenStacks, energyReserve: nextEnergyReserve,
     isTheCourt: nextIsTheCourt, courtVariant: nextCourtVariant, courtCards: nextCourtCards,
     aiLogEntry,
+    easyAiAlert,
     courseUnderstanding: nextUnderstanding,
     currentAiIssue: nextCurrentAiIssue,
     isLeChatelierExtinguished: nextIsLeChatelierExtinguished,

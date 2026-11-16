@@ -70,12 +70,12 @@
     "timeRequirement": "Bebas",
     "rarity": "Rendah",
     "understanding": 4,
-    "progress": 14,
-    "energy": -4,
+    "progress": 25,
+    "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Penuntasan kilat (Anti-Perfeksionisme): Jika pengerjaan tugas sudah mencapai 85% atau lebih, tugas langsung dianggap selesai sempurna (100%) seketika (tidak berlaku untuk Tugas Akhir).",
-    "description": "Menghentikan kebiasaan mengutak-atik format atau detail kecil yang tidak penting. Tugas yang sudah 85% rapi langsung dikumpulkan tanpa ragu."
+    "specialEffect": "Tugas Biasa (< 85%): +25 Progres dasar; Tugas Biasa (≥ 85%) atau Tugas Akhir: efektivitas turun drastis menjadi +1 Progres. Hanya bisa keluar 1x per Chapter (kembali di Chapter berikutnya, tidak hangus).",
+    "description": "Menuntaskan bagian inti tugas secara strategis lebih cepat tanpa terjebak perfeksionisme berlebihan."
   },
   {
     "id": "TEK_07",
@@ -304,11 +304,11 @@
     "timeRequirement": "Bebas",
     "rarity": "Sangat Rendah",
     "understanding": 0,
-    "progress": 39,
+    "progress": 40,
     "energy": -9,
-    "joy": -6,
-    "stress": 6,
-    "specialEffect": "Mengerahkan seluruh sisa tenaga di Day 16 untuk menuntaskan tugas. Hanya dapat digunakan 1 kali seumur semester (kartu hangus setelah dipakai). Memberikan lonjakan +39 Kemajuan Tugas. Jika dipakai ke Tugas Akhir dan mencapai ≥ 85%, memicu Aturan 85% (Kumpul Nekat) dan terkumpul otomatis. Jika dipakai ke tugas lain, langsung terkumpul paksa berapapun persentasenya.",
+    "joy": -8,
+    "stress": 7,
+    "specialEffect": "Tugas Akhir (< 85%): +40 Progres; Tugas Akhir (≥ 85%): 0 Progres; Tugas Biasa: +100 Progres. Hangus setelah dimainkan (1x per semester).",
     "description": "Menenggak minuman berenergi dan memasang playlist tempo tinggi untuk menyelesaikan tumpukan tugas dalam semalam suntuk sebelum matahari terbit."
   },
   {

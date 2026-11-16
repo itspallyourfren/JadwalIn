@@ -1,7 +1,7 @@
 import React from 'react';
 import { Clock, Zap, X, Pin, Lock, Bot, Cpu, Activity, Ruler } from 'lucide-react';
 import type { TaskRunState } from '../data/types';
-import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
+import { calcProgressPercent, getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask } from '../engine/formula';
 import { isNindyaScaleLocked, getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { soundManager } from './AudioPlayer';
@@ -77,7 +77,19 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
   const effectiveProgress = task.submittedProgress ?? task.progress;
   const effectiveUnderstanding = task.submittedUnderstanding ?? currentUnderstanding;
 
-  const canClutch = isTA && effectiveProgress >= 85 && !isCompleted && !isExpired && !isDropped;
+  const canClutch = canClutchSubmitTask(
+    { characterId, cycle },
+    { ...task, progress: effectiveProgress }
+  );
+  const showCelynClutchBlockedNote =
+    isTA &&
+    isCelyn &&
+    !isCompleted &&
+    !isExpired &&
+    !isDropped &&
+    task.targetProgress > 0 &&
+    effectiveProgress < task.targetProgress &&
+    effectiveProgress * 100 >= task.targetProgress * 85;
 
   // Dual Objectives calculations
   const targetUnd = task.targetUnderstanding || 1;
@@ -516,13 +528,13 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
                   <Zap size={15} />
                   <span>{t('academicDrawer.submitNow', undefined, locale)}</span>
                 </button>
-              ) : canClutch && !isCelyn ? (
+              ) : canClutch ? (
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     onClutch();
                   }}
-                  className="px-4 py-2 bg-[var(--color-accent-amber)] hover:bg-[var(--color-accent-orange)] text-[var(--color-coffee-dark)] font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
+                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 font-black rounded-lg text-sm flex items-center gap-1.5 cursor-pointer transition-colors flat-sheen shadow-2xs"
                 >
                   <Zap size={15} />
                   <span>{t('academicDrawer.clutchSubmit', undefined, locale)}</span>
@@ -558,7 +570,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               )}
             </>
           )}
-          {canClutch && isCelyn && (
+          {showCelynClutchBlockedNote && (
             <span className="text-xs text-[var(--color-stress)] font-black italic">
               {locale === 'id' ? '[Trait Celyn: Tolak 85%]' :
                locale === 'en-slang' ? '[Celyn Trait: Rejects 85% Rule]' :

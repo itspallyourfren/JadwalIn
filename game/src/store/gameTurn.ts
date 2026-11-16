@@ -1,5 +1,5 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
-import { HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
+import { CYCLES_PER_CHAPTER, HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
@@ -21,7 +21,7 @@ import {
   isDraftingFatigued,
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
-import { calcMentalBurden, clampStat, getCourseUnderstandingCap } from '../engine/formula'
+import { calcMentalBurden, clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
 import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
@@ -141,12 +141,11 @@ export const applyTechniqueToRun = (
     res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
     if (isFreeEnergy) res.energyCost = 0
   }
-  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask =
     effectiveTargetTaskId
       ? (run.activeTasks.find((t) => t.id === effectiveTargetTaskId && (run.characterId !== 'CHR-10' || t.id !== run.aiSlotTaskId)) ??
          (run.characterId === 'CHR-10' ? (run.pinnedTaskIds?.[0] ? run.activeTasks.find((t) => t.id === run.pinnedTaskIds?.[0]) : undefined) : run.activeTasks.find((t) => t.status === 'ACTIVE')))
-      : (techniqueId === 'TEK_24' && taTask ? taTask : run.activeTasks.find((t) => t.status === 'ACTIVE'))
+      : run.activeTasks.find((t) => t.status === 'ACTIVE')
 
   // --- Expert Character Technique Adjustments ---
   if (run.characterId === 'CHR-08') {
@@ -270,32 +269,6 @@ export const applyTechniqueToRun = (
           newProg = Math.min(nindyaCap, newProg)
         }
         const touchedDelay = t.progress === 0 && newProg > 0 ? (t.firstTouchedDelayBabak ?? t.unstartedBabakCount ?? 0) : t.firstTouchedDelayBabak
-        if (techniqueId === 'TEK_24' && nindyaCap === null) {
-          if (t.scale === 'Tugas Akhir') {
-            const isClutchValid = run.characterId !== 'CHR-03' && run.characterId !== 'CHR-08' && (newProg / t.targetProgress >= 0.85)
-            if (isClutchValid || newProg >= t.targetProgress) {
-              return {
-                ...t,
-                progress: newProg,
-                status: 'COMPLETED' as const,
-                submittedProgress: newProg,
-                submittedUnderstanding: run.courseUnderstanding[t.course] ?? 0,
-                isSubmittedInvalid: false,
-                firstTouchedDelayBabak: touchedDelay,
-              }
-            }
-          } else {
-            return {
-              ...t,
-              progress: newProg,
-              status: 'COMPLETED' as const,
-              submittedProgress: newProg,
-              submittedUnderstanding: run.courseUnderstanding[t.course] ?? 0,
-              isSubmittedInvalid: false,
-              firstTouchedDelayBabak: touchedDelay,
-            }
-          }
-        }
         return { ...t, progress: newProg, firstTouchedDelayBabak: touchedDelay }
       }
       let extra = 0
@@ -383,6 +356,16 @@ export const applyTechniqueToRun = (
     v2Run.exhaustPile,
     v2Run.longTermMemoryPile
   )
+  const nextDeferredReturnCards = techniqueId === 'TEK_06'
+    ? [
+        ...(v2Run.deferredReturnCards || []),
+        {
+          techniqueId: 'TEK_06' as TechniqueId,
+          returnAtCycle: getChapter(run.cycle) * CYCLES_PER_CHAPTER + 1,
+          returnAtPhase: 'Pagi' as const,
+        },
+      ]
+    : v2Run.deferredReturnCards
   let combinedConditions = isV2 ? [...(v2Run.activeConditions ?? [])] : [...(run.activeConditions ?? [])]
   if (!isV2) {
     for (const nc of res.newConditions) {
@@ -411,20 +394,11 @@ export const applyTechniqueToRun = (
 
   const undStr = res.extraUnderstanding >= 0 ? `+${res.extraUnderstanding}` : `${res.extraUnderstanding}`
   const engStr = res.energyCost > 0 ? `+${res.energyCost}` : `${res.energyCost}`
-  let desc = v2Outcome?.logMessage
+  const desc = v2Outcome?.logMessage
     ? v2Outcome.logMessage
     : res.chunkedTasks
     ? `Memecah ${targetTask?.name} menjadi 3 sub-tugas [Chunk-1..3]`
     : `Target: ${targetTask?.name ?? 'Tugas'} (+${res.progressGain} Progres, ${undStr} Paham, ${engStr}⚡)`
-  if (techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir') {
-    const nextProg = targetTask.progress + res.progressGain
-    const isClutchValid = run.characterId !== 'CHR-03' && (nextProg / targetTask.targetProgress >= 0.85)
-    if (nextProg >= targetTask.targetProgress) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT LENGKAP 100%!⚡)`
-    else if (isClutchValid) desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT via Kumpul Darurat (85%)!⚡)`
-    else desc = `Target: ${targetTask.name} (+39 Progres, ${nextProg}/${targetTask.targetProgress} - Gagal mencapai 85% untuk submit)`
-  } else if (techniqueId === 'TEK_24' && targetTask) {
-    desc = `Target: ${targetTask.name} (+39 Progres, TERSUBMIT PAKSA (${targetTask.progress + res.progressGain}/${targetTask.targetProgress})!⚡)`
-  }
 
   const deltaProgress: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number; remainingBabak?: number }> = []
   if (targetTask && res.progressGain !== 0) {
@@ -589,13 +563,6 @@ export const applyTechniqueToRun = (
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
 
-  const isClutchSubmittedNow = techniqueId === 'TEK_24' && targetTask?.scale === 'Tugas Akhir' &&
-    run.characterId !== 'CHR-03' &&
-    run.characterId !== 'CHR-08' &&
-    !(run.characterId === 'CHR-11' && !targetTask.isAccApproved) &&
-    ((targetTask.progress + res.progressGain) / targetTask.targetProgress >= 0.85) &&
-    ((targetTask.progress + res.progressGain) < targetTask.targetProgress)
-
   const nextModalQueue = newlyLockedNindyaTask
     ? ((run.modalQueue ?? []).includes('LECTURER_ASSISTANCE')
       ? (run.modalQueue ?? [])
@@ -640,7 +607,8 @@ export const applyTechniqueToRun = (
       discardPile,
       exhaustPile,
       longTermMemoryPile,
-      isClutchSubmitted: run.isClutchSubmitted || isClutchSubmittedNow,
+      deferredReturnCards: nextDeferredReturnCards,
+      isClutchSubmitted: run.isClutchSubmitted,
       lastRestResult: null,
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
       fabianJokiUsed: run.fabianJokiUsed || fabianJokiTriggered,

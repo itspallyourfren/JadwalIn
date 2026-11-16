@@ -5,7 +5,7 @@ import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2, Bot, Cpu, Ruler, Act
 import { soundManager } from './AudioPlayer';
 import type { ActiveRunState, TaskId, TaskRunState } from '../data/types';
 import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
-import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo } from '../engine/formula';
+import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask } from '../engine/formula';
 import { getMahikaTaskTriageInfo } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -172,6 +172,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
           const isCelyn = run.characterId === 'CHR-03';
           const isTA = task.scale === 'Tugas Akhir';
           const isReady = task.progress >= task.targetProgress;
+          const isClutchEligible = !isReady && canClutchSubmitTask(run, task);
           const maxProgCap = isCelyn ? 1.2 : 1.0;
           const isNindyaLockedAt70 =
             isNindya &&
@@ -180,6 +181,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             task.progress >= Math.ceil(task.targetProgress * 0.70);
           const progressPercent = isNindyaLockedAt70
             ? 70
+            : task.progress < task.targetProgress
+            ? Math.floor((task.progress / task.targetProgress) * 100)
             : Math.min(
                 100 * maxProgCap,
                 Math.round((task.progress / task.targetProgress) * 100)
@@ -302,8 +305,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 </div>
               )}
 
-              {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas) */}
-              {isReady && (
+              {/* Klip Pembatas Binder di Kanan (Index Tab / Bookmark Clip untuk Kumpul Tugas 100% atau 85% Nekat) */}
+              {isReady ? (
                 <motion.button
                   id={task.id === 'TSK-0101' ? 'tutorial-turnin-button' : undefined}
                   whileHover={{ x: 4, scale: 1.03 }}
@@ -327,7 +330,30 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     </span>
                   </div>
                 </motion.button>
-              )}
+              ) : isClutchEligible ? (
+                <motion.button
+                  whileHover={{ x: 4, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    soundManager.playCue('open');
+                    onTurnInClick?.(task);
+                  }}
+                  className="pointer-events-auto absolute left-full -ml-1.5 top-3.5 z-30 flex items-center gap-1.5 px-3.5 py-1.5 rounded-r-xl border-y-2 border-r-2 shadow-md cursor-pointer select-none transition-colors flat-sheen bg-rose-600 hover:bg-rose-500 text-white border-rose-400 shadow-rose-950/20"
+                  title={t('docket.clutchSubmitTooltip', undefined, locale)}
+                >
+                  <Sparkles size={14} className="shrink-0 text-white" />
+                  <div className="flex flex-col items-start leading-none gap-0.5">
+                    <span className="text-xs font-extrabold tracking-wider uppercase opacity-85">
+                      {t('docket.clutchTargetLabel', undefined, locale)}
+                    </span>
+                    <span className="text-xs font-black tracking-wider uppercase flex items-center gap-1">
+                      <span>{t('docket.clutchSubmitBtn', undefined, locale)}</span>
+                      <span className="text-xs leading-none">➔</span>
+                    </span>
+                  </div>
+                </motion.button>
+              ) : null}
 
               {/* Top Row: Scale Tag di Kiri, Deadline & Unpin di Kanan */}
               <div className="flex items-center justify-between text-xs font-black tracking-wider uppercase mb-1.5 leading-none">

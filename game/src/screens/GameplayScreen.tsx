@@ -47,6 +47,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const pinTask = useGameStore((s) => s.pinTask);
   const setSelectedTaskIdStore = useGameStore((s) => s.setSelectedTaskId);
   const turnInTask = useGameStore((s) => s.turnInTask);
+  const submitClutchFinalProject = useGameStore((s) => s.submitClutchFinalProject);
 
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [isPauseOpen, setPauseOpen] = useState(false);
@@ -831,15 +832,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           className="flex-1 flex flex-col items-center justify-end relative z-10 pb-1"
           onClick={() => { if (hoveredCardId) setHoveredCardId(null); }}
         >
-          {/* Top Emergency SKS Alert Banner if active */}
-          <div className="text-center flex flex-col items-center pb-2 min-h-[32px]">
-            {run.hand.includes('TEK_24') && (
-              <div className="px-6 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/50 shadow-lg flex items-center gap-2.5 text-xs font-black text-rose-300 select-none">
-                <span>🚨</span>
-                <span>{t('hud.emergencyCardActive', undefined, locale)}</span>
-              </div>
-            )}
-          </div>
+          <div className="text-center flex flex-col items-center pb-2 min-h-[32px]" />
 
           {/* 3 Playing Cards Fan */}
           <div id="tutorial-hand-cards" className="w-full flex justify-center items-end relative">
@@ -899,7 +892,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       {/* 6. Lecture Pop-up if Active (Wrapped with AnimatePresence & Unique Session Key) */}
       <AnimatePresence>
-        {run.lectureActive && !isLectureTransitioning && !isPiaLabActive && (
+        {run.lectureActive && !isLectureTransitioning && !isPiaLabActive && !(run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION') && (
           <div
             id="tutorial-lecture"
             key={`lecture-slot-${run.cycle}-${run.phase}-${run.scheduledLectureCourse}`}
@@ -970,6 +963,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         turnInTaskTarget={turnInTaskTarget}
         onCloseTurnIn={() => { if (!isTutorialMode) setTurnInTaskTarget(null); }}
         onConfirmTurnIn={(id) => { turnInTask(id); setTurnInTaskTarget(null); }}
+        onConfirmClutchTurnIn={() => { submitClutchFinalProject(); setTurnInTaskTarget(null); }}
         onTriggerFloatingFx={triggerFloatingNotification}
         onSetInterludeMessage={setInterludeMessage}
       />

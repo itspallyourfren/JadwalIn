@@ -42,18 +42,16 @@ describe('deck engine', () => {
     expect(unique.size).toBe(8)
   })
 
-  it('generateStarterDeck and generateDraftOptions strictly exclude TEK_06 for Celyn and Mahika', () => {
-    for (let seed = 1; seed <= 20; seed++) {
-      const celynDeck = generateStarterDeck('CHR-03', createRng(seed))
-      const mahikaDeck = generateStarterDeck('CHR-08', createRng(seed))
-      expect(celynDeck).not.toContain('TEK_06')
-      expect(mahikaDeck).not.toContain('TEK_06')
-
+  it('generateStarterDeck and generateDraftOptions allow TEK_06 and TEK_24 in general pool for Celyn and Mahika', () => {
+    let sawTek06Or24 = false
+    for (let seed = 1; seed <= 30; seed++) {
       const celynDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-03')
       const mahikaDraft = generateDraftOptions([], createRng(seed), 3, 1, 'CHR-08')
-      expect(celynDraft.map((c) => c.id)).not.toContain('TEK_06')
-      expect(mahikaDraft.map((c) => c.id)).not.toContain('TEK_06')
+      if (celynDraft.some((c) => c.id === 'TEK_06' || c.id === 'TEK_24') || mahikaDraft.some((c) => c.id === 'TEK_06' || c.id === 'TEK_24')) {
+        sawTek06Or24 = true
+      }
     }
+    expect(sawTek06Or24).toBe(true)
   })
 
   it('generateStarterDeck generates varied decks with different seeds', () => {
@@ -194,11 +192,11 @@ describe('deck engine', () => {
     expect(isTechniquePlayable(tek07, 3, 'Malam')).toBe(true)
     expect(isTechniquePlayable(tek07, 3, 'Siang')).toBe(false)
 
-    // TEK_24: SKS (playable in any phase, rejected for Celyn and Mahika)
-    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'SKS', timeRequirement: 'Bebas' as const, energy: -9, rarity: 'Sangat Rendah' as const, understanding: 0, progress: 39, joy: -6, stress: 6, specialEffect: '', description: '' }
+    // TEK_24: SKS (now general technique card, playable in any phase for all characters including Celyn and Mahika)
+    const tek24 = { id: 'TEK_24' as TechniqueId, name: 'SKS', timeRequirement: 'Bebas' as const, energy: -9, rarity: 'Sangat Rendah' as const, understanding: 0, progress: 40, joy: -8, stress: 7, specialEffect: '', description: '' }
     expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-01')).toBe(true)
-    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-03')).toBe(false)
-    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-08')).toBe(false)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-03')).toBe(true)
+    expect(isTechniquePlayable(tek24, 9, 'Sore', false, null, 'CHR-08')).toBe(true)
 
     // allowedCardId (Tutorial constraint)
     expect(isTechniquePlayable(tek01, 5, 'Pagi', false, 'TEK_01')).toBe(true)

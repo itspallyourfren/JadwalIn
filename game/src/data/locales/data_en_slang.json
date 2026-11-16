@@ -27,8 +27,8 @@
     },
     "TEK_06": {
       "name": "The 85% Rule",
-      "description": "Turning that paper in once it hits a solid 85% instead of overthinking perfection all night.",
-      "specialEffect": "Anti-perfection clutch: If task is at 85%+, straight up marks it 100% complete no cap (no Thesis)."
+      "description": "Wrapping up the core parts fast instead of overthinking perfection all night.",
+      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: drops hard to +1 Progress. Once per Chapter only (comes back next Chapter, no exhaust)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
@@ -118,7 +118,7 @@
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Pulling an all-nighter powered by coffee and energy drinks to beat the morning deadline.",
-      "specialEffect": "Desperation mode: Drops a colossal +25 Progress on target, but gives you +4 Stress and hangover next day."
+      "specialEffect": "Thesis (< 85%): +40 Progress; Thesis (≥ 85%): 0 Progress; Regular Task: +100 Progress. Burns out after use (1x per run)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",

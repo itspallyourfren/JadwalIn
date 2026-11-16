@@ -362,11 +362,11 @@ export const WARTA_EN: WartaLocaleContent = {
       },
       {
         "name": "The 85% Rule",
-        "type": "ADJUST",
-        "param": "Card Rarity",
-        "before": "Medium (Rare)",
-        "after": "Low (Epic)",
-        "reason": "Moved to Epic tier to reflect how clutch early thesis submission can be."
+        "type": "REWORK",
+        "param": "Stats & Completion Effect",
+        "before": "+14 Progress (-4 Energy) · Instant finish on regular tasks ≥ 85%",
+        "after": "+25 Progress (-5 Energy) · Drops to +1 on tasks ≥ 85% or Final Thesis · 1x/Chapter (no exhaust)",
+        "reason": "Shifted from a finisher into an early core-progress driver below 85%, encouraging timely submission instead of over-polishing."
       },
       {
         "name": "Ulysses Pact",
@@ -499,10 +499,10 @@ export const WARTA_EN: WartaLocaleContent = {
       {
         "name": "All-Nighter Cramming",
         "type": "REWORK",
-        "param": "Timing & Execution Mechanic",
-        "before": "Night-only & Thesis",
-        "after": "Anytime, auto/clutch submit, guaranteed Day 16",
-        "reason": "Reworked into a reliable Day 16 closer to help finish remaining coursework."
+        "param": "Targeting, Stats & Availability",
+        "before": "+39 Progress (-6 Joy, +6 Stress) · Guaranteed Day 16",
+        "after": "Regular +100 / Thesis (<85%) +40 (-8 Joy, +7 Stress) · General Draft (1-Use Exhaust)",
+        "reason": "Now enters the general draft as a single-use emergency exhaust card to finish regular tasks outright or push Final Thesis toward the 85% clutch threshold."
       },
       {
         "name": "Eisenhower Matrix",

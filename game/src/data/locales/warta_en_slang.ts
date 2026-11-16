@@ -362,11 +362,11 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
       },
       {
         "name": "The 85% Rule",
-        "type": "ADJUST",
-        "param": "Card Rarity",
-        "before": "Medium (Rare)",
-        "after": "Low (Epic)",
-        "reason": "Bumped to Epic because clutch early thesis turn-ins are huge."
+        "type": "REWORK",
+        "param": "Stats & Finish Effect",
+        "before": "+14 Progress (-4 Energy) · Insta-clear regular tasks ≥ 85%",
+        "after": "+25 Progress (-5 Energy) · Drops to +1 at ≥ 85% or on Final Thesis · 1x/Chapter (no exhaust)",
+        "reason": "Flipped from a closer into a pre-85% powerhouse so you ship good-enough work instead of endlessly tweaking."
       },
       {
         "name": "Ulysses Pact",
@@ -499,10 +499,10 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
       {
         "name": "All-Nighter Cramming",
         "type": "REWORK",
-        "param": "Timing & Execution Mechanic",
-        "before": "Night-only & Thesis",
-        "after": "Anytime, auto/clutch submit, guaranteed Day 16",
-        "reason": "Turned into a reliable Day 16 closer to wrap up leftover tasks."
+        "param": "Targeting, Stats & Pool",
+        "before": "+39 Progress (-6 Joy, +6 Stress) · Locked to Day 16",
+        "after": "Regular +100 / Thesis (<85%) +40 (-8 Joy, +7 Stress) · General Draft (1-Use Burn)",
+        "reason": "Moved into the general draft as a one-shot panic button—instantly clears normal tasks or rockets your Thesis toward that 85% clutch."
       },
       {
         "name": "Eisenhower Matrix",

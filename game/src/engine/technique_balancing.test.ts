@@ -82,9 +82,9 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
     expect(tek23?.specialEffect).toContain('+3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres')
 
     const tek24 = teknikJson.find((c) => c.id === 'TEK_24')
-    expect(tek24?.specialEffect).toContain('+39 Kemajuan Tugas')
+    expect(tek24?.specialEffect).toContain('+40 Progres')
     expect(tek24?.specialEffect).toContain('Tugas Akhir')
-    expect(tek24?.specialEffect).toContain('Aturan 85% (Kumpul Nekat)')
+    expect(tek24?.specialEffect).toContain('+100 Progres')
 
     const tek29 = teknikJson.find((c) => c.id === 'TEK_29')
     expect(tek29?.specialEffect).toContain('total +22 poin')

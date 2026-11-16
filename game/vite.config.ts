@@ -75,7 +75,7 @@ export default defineConfig({
             }
             return 'vendor-core'
           }
-          if (id.includes('storyDialogue.json') || id.includes('storyDialogueExpert.json')) {
+          if (id.includes('storyDialogue.json')) {
             return 'game-story'
           }
           if (id.includes('src/data/locales/data_') || id.includes('src/data/locales/real_world_')) {

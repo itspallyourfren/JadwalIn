@@ -853,4 +853,61 @@ describe('EMPIRICAL CHALLENGER: Milestone 4 Docket & Card Disguise', () => {
       expect(fb.interludeText).toBe('⚡ Dilema Kampus: Pilihan "Bedrest Total & Minum Obat!" diambil. Efek Masa Pemulihan telah aktif!')
     })
   })
+
+  // =========================================================================
+  // 7. RED 85% CLUTCH BUTTON & BOOKMARK CLIP SSR (PinnedTasksDocket.tsx)
+  // =========================================================================
+  describe('7. Red 85% Clutch Bookmark Clip SSR', () => {
+    it('renders red bg-rose-600 bookmark clip when Tugas Akhir reaches >= 85% (128/150) and hides at 127/150', () => {
+      useGameStore.getState().initRun('CHR-01', 42)
+      const baseRun = useGameStore.getState().currentRun!
+      const ta128: TaskRunState = {
+        id: 'TSK-0108',
+        name: 'Skripsi Bab Akhir',
+        course: 'Skripsi',
+        scale: 'Tugas Akhir',
+        progress: 128,
+        targetProgress: 150,
+        targetUnderstanding: 100,
+        spawnCycle: 1,
+        deadlineCycle: 16,
+        deadlinePhase: 'Malam',
+        status: 'ACTIVE',
+      }
+      const run128: ActiveRunState = {
+        ...baseRun,
+        activeTasks: [ta128],
+        pinnedTaskIds: ['TSK-0108'],
+      }
+      const html128 = cleanHtml(
+        renderToString(
+          React.createElement(PinnedTasksDocket, {
+            run: run128,
+            onSelectTaskId: () => {},
+            onOpenSidebar: () => {},
+            onTurnInTask: () => {},
+          })
+        )
+      )
+      expect(html128).toContain('bg-rose-600')
+      expect(html128).toContain('85%')
+
+      const run127: ActiveRunState = {
+        ...baseRun,
+        activeTasks: [{ ...ta128, progress: 127 }],
+        pinnedTaskIds: ['TSK-0108'],
+      }
+      const html127 = cleanHtml(
+        renderToString(
+          React.createElement(PinnedTasksDocket, {
+            run: run127,
+            onSelectTaskId: () => {},
+            onOpenSidebar: () => {},
+            onTurnInTask: () => {},
+          })
+        )
+      )
+      expect(html127).not.toContain('bg-rose-600')
+    })
+  })
 })

@@ -308,10 +308,12 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <CharacterSelectScreen
-                onProceedToBriefing={handleProceedToBriefing}
-                onBack={() => setIsCharSelect(false)}
-              />
+              <AnimatePresence>
+                <CharacterSelectScreen
+                  onProceedToBriefing={handleProceedToBriefing}
+                  onBack={() => setIsCharSelect(false)}
+                />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -324,11 +326,13 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <CharacterBriefingScreen
-                characterId={briefingCharId}
-                onBack={handleBackToCharSelect}
-                onConfirmStart={handleConfirmStartBriefing}
-              />
+              <AnimatePresence>
+                <CharacterBriefingScreen
+                  characterId={briefingCharId}
+                  onBack={handleBackToCharSelect}
+                  onConfirmStart={handleConfirmStartBriefing}
+                />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -341,13 +345,15 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <MainMenuScreen
-                onStartNewRun={handleStartNewRun}
-                onResumeRun={handleResumeRun}
-                onStartInteractiveTutorial={handleStartInteractiveTutorial}
-                onOpenPrototype={() => setIsPrototype(true)}
-                onOpenStoryPrototype={() => setIsStoryPrototype(true)}
-              />
+              <AnimatePresence>
+                <MainMenuScreen
+                  onStartNewRun={handleStartNewRun}
+                  onResumeRun={handleResumeRun}
+                  onStartInteractiveTutorial={handleStartInteractiveTutorial}
+                  onOpenPrototype={() => setIsPrototype(true)}
+                  onOpenStoryPrototype={() => setIsStoryPrototype(true)}
+                />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -360,14 +366,16 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              {currentRun?.activeStoryId ? (
-                <StoryDialoguePlayer
-                  key={currentRun.activeStoryId}
-                  storyId={currentRun.activeStoryId}
-                  characterId={currentRun.characterId}
-                  onComplete={() => useGameStore.getState().dismissStoryAction()}
-                />
-              ) : null}
+              <AnimatePresence>
+                {currentRun?.activeStoryId ? (
+                  <StoryDialoguePlayer
+                    key={currentRun.activeStoryId}
+                    storyId={currentRun.activeStoryId}
+                    characterId={currentRun.characterId}
+                    onComplete={() => useGameStore.getState().dismissStoryAction()}
+                  />
+                ) : null}
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -380,7 +388,9 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <StoryPrototypeScreen onBackToMainMenu={handleReturnToMainMenu} />
+              <AnimatePresence>
+                <StoryPrototypeScreen onBackToMainMenu={handleReturnToMainMenu} />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -393,7 +403,9 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <GameplayPrototypeScreen onReturnToMainMenu={handleReturnToMainMenu} />
+              <AnimatePresence>
+                <GameplayPrototypeScreen onReturnToMainMenu={handleReturnToMainMenu} />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -406,7 +418,9 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
+              <AnimatePresence>
+                <EndingScreen onReturnToMainMenu={handleReturnToMainMenu} />
+              </AnimatePresence>
             </motion.div>
           )}
 
@@ -419,10 +433,12 @@ export function App() {
               exit="exit"
               className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
             >
-              <GameplayScreen
-                onQuit={handleReturnToMainMenu}
-                onStartNewRun={handleStartNewRun}
-              />
+              <AnimatePresence>
+                <GameplayScreen
+                  onQuit={handleReturnToMainMenu}
+                  onStartNewRun={handleStartNewRun}
+                />
+              </AnimatePresence>
             </motion.div>
           )}
         </AnimatePresence>

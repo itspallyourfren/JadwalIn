@@ -3,7 +3,7 @@ import type {
   ActionLogEntry, ActiveRunState, CampusEventChoice, CharacterId,
   RunCommitmentPlan, RunSummary, TaskId, TaskRunState, TrainingRunBackup,
 } from '../data/types'
-import { calcSemesterRemainingBabak, clampStat, getCourseUnderstandingCap } from '../engine/formula'
+import { calcSemesterRemainingBabak, canClutchSubmitTask, clampStat, getCourseUnderstandingCap } from '../engine/formula'
 import { isNindyaScaleLocked, calcRasheedSplashProgress } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
@@ -488,28 +488,28 @@ export const applyDropTask = (run: ActiveRunState, taskId: TaskId): ActiveRunSta
 }
 
 export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
-  if (run.characterId === 'CHR-03') return run
-  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  if (!taTask || taTask.progress < 85) return run
-  if (run.characterId === 'CHR-11' && !taTask.isAccApproved) return run
+  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
+  if (!taTask || !canClutchSubmitTask(run, taTask)) return run
   const curUnd = run.courseUnderstanding[taTask.course] ?? 0
-  let tasks = run.activeTasks.map((t) => {
+  const tasks = run.activeTasks.map((t) => {
     if (t.id !== taTask.id) return t
     return {
       ...t,
       status: 'COMPLETED' as const,
       submittedProgress: t.progress,
       submittedUnderstanding: curUnd,
+      isSubmittedInvalid: false,
     }
   })
   const decisionTimeMs = calcDecisionTimeMs(run)
+  const pct = Math.floor((taTask.progress * 100) / taTask.targetProgress)
   const logEntry = {
     id: `act-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     cycle: run.cycle,
     phase: run.phase,
     type: 'TURN_IN' as const,
     title: 'Kumpul Nekat TA (Aturan 85%)',
-    description: `Mengumpulkan Tugas Akhir sebelum 100% tuntas (${taTask.progress}% progres)`,
+    description: `Mengumpulkan Tugas Akhir sebelum 100% tuntas (${pct}% progres)`,
     decisionTimeMs,
   }
   return {
@@ -521,6 +521,10 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     selectedTaskId: run.selectedTaskId === taTask.id ? null : run.selectedTaskId,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: [
+      ...(run.pendingFloatingAlerts ?? []),
+      { text: '⚠️ Aturan 85%: Tugas Akhir Dikumpulkan!', type: 'info' as const },
+    ],
   }
 }
 

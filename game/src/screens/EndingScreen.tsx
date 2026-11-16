@@ -27,6 +27,12 @@ import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeEnding, localizeCharacter } from '../engine/i18n';
+import { evaluateMaps15 } from '../engine/mapsReflection';
+import {
+  buildOpenResearchPayload,
+  enqueueOpenResearchRun,
+  flushResearchOutbox,
+} from '../engine/researchSync';
 
 type EndingScreenProps = {
   onReturnToMainMenu: () => void;
@@ -73,6 +79,33 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   }
   const isPreview = typeof window !== 'undefined' && window.location.search.includes('preview=ending');
   const displayRun = currentRun ?? (isPreview ? MOCK_PREVIEW_RUN : lastRunRef.current ?? MOCK_PREVIEW_RUN);
+
+  const hasSyncedResearchRef = React.useRef(false);
+  React.useEffect(() => {
+    if (hasSyncedResearchRef.current || isPreview || !currentRun) return;
+    const settings = useSettingsStore.getState();
+    if (settings.researchConsent !== 'GRANTED' || !settings.researchDemographics) return;
+
+    hasSyncedResearchRef.current = true;
+    const nextRunSeq = (settings.completedResearchRuns ?? 0) + 1;
+    settings.incrementCompletedResearchRuns();
+
+    const evalData = evaluateMaps15(currentRun);
+    const payload = buildOpenResearchPayload(currentRun, evalData, {
+      anonymousUserId: settings.anonymousUserId,
+      runSequenceNumber: nextRunSeq,
+      playerLocale: settings.locale,
+      age: settings.researchDemographics.age,
+      ageGroup: settings.researchDemographics.ageGroup,
+      activityStatus: settings.researchDemographics.activityStatus,
+      gender: settings.researchDemographics.gender,
+      signatureMeta: settings.researchDemographics.signatureMeta,
+      signatureDataUrl: settings.researchDemographics.signatureDataUrl,
+    });
+
+    enqueueOpenResearchRun(payload);
+    void flushResearchOutbox();
+  }, [currentRun, isPreview]);
 
   const endingId = displayRun.finalEndingId ?? 'END_01';
   const charId = displayRun.characterId ?? 'CHR-01';

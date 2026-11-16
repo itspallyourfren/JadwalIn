@@ -1,5 +1,6 @@
 import {
   BURNOUT_STREAK,
+  CLUTCH_SUBMIT_THRESHOLD,
   CYCLES_PER_CHAPTER,
   MAHIKA_BURNOUT_STREAK,
   MAHIKA_CODE_BLUE_MAX_PHASES,
@@ -266,5 +267,20 @@ export const getSkippedPhasesBetween = (
     skipped.push({ cycle, phase })
   }
   return skipped
+}
+
+/**
+ * Single source of truth for whether a Tugas Akhir qualifies for the 85% Clutch Submit button.
+ */
+export const canClutchSubmitTask = (
+  run: { characterId?: CharacterId | string; cycle?: number } | null | undefined,
+  task: Pick<TaskRunState, 'scale' | 'status' | 'progress' | 'targetProgress' | 'isAccApproved'> | null | undefined
+): boolean => {
+  if (!run || !task) return false
+  if (task.scale !== 'Tugas Akhir' || task.status !== 'ACTIVE') return false
+  if (run.characterId === 'CHR-03' || run.characterId === 'CHR-08') return false
+  if (run.characterId === 'CHR-11' && !task.isAccApproved) return false
+  if (task.targetProgress <= 0 || task.progress >= task.targetProgress) return false
+  return task.progress * 100 >= task.targetProgress * CLUTCH_SUBMIT_THRESHOLD
 }
 

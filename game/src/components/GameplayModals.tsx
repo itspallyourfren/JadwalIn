@@ -49,6 +49,7 @@ type GameplayModalsProps = {
   turnInTaskTarget?: TaskRunState | null
   onCloseTurnIn?: () => void
   onConfirmTurnIn?: (id: TaskId) => void
+  onConfirmClutchTurnIn?: (id: TaskId) => void
   onTriggerFloatingFx?: (items: Omit<FloatingItem, 'id' | 'batchId'>[]) => void
   onSetInterludeMessage?: (msg: string | null) => void
 }
@@ -79,6 +80,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   turnInTaskTarget = null,
   onCloseTurnIn,
   onConfirmTurnIn,
+  onConfirmClutchTurnIn,
   onTriggerFloatingFx,
   onSetInterludeMessage,
 }) => {
@@ -91,6 +93,10 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
     return t.progress >= t.targetProgress
   }) ?? null
   const isPiaLabActive = Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))
+  const isStoryTransitioning = Boolean(
+    run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION'
+  )
+  const isModalSuppressed = isPiaLabActive || isStoryTransitioning
   return (
     <>
       <AcademicSidebar
@@ -100,7 +106,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         selectedTaskId={run.selectedTaskId}
       />
       <TaskArrivalModal
-        task={!isPiaLabActive ? (run.pendingTaskArrival ?? null) : null}
+        task={!isModalSuppressed ? (run.pendingTaskArrival ?? null) : null}
         onAccept={onAcceptArrivalTask}
         canPinToDesk={canPinToDesk}
       />
@@ -128,8 +134,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         actionHistory={run.actionHistory ?? []}
       />
       <PauseMenu isOpen={isPauseOpen} onResume={onResumePause} onQuit={onQuit} />
-      <CardDraftModal isOpen={!isPiaLabActive && isDraftOpen} onClose={onCloseDraft} />
-      <DeckThinningModal isOpen={!isPiaLabActive && isThinningOpen} onClose={onCloseThinning} run={run} />
+      <CardDraftModal isOpen={!isModalSuppressed && isDraftOpen} onClose={onCloseDraft} />
+      <DeckThinningModal isOpen={!isModalSuppressed && isThinningOpen} onClose={onCloseThinning} run={run} />
       <PinReplaceModal
         isOpen={Boolean(run.pendingPinSwapTaskId)}
         newTaskId={run.pendingPinSwapTaskId ?? null}
@@ -140,7 +146,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
       />
       <CampusEventModal
         eventId={
-          !isPiaLabActive &&
+          !isModalSuppressed &&
           !isDraftOpen &&
           !isThinningOpen &&
           !run.pendingTaskArrival &&
@@ -157,11 +163,11 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         onSetInterludeMessage={onSetInterludeMessage}
       />
       <RestOutcomeModal
-        result={!isPiaLabActive ? (run.lastRestResult ?? null) : null}
+        result={!isModalSuppressed ? (run.lastRestResult ?? null) : null}
         onClose={() => useGameStore.getState().clearLastRestResult()}
       />
       <TaskReadyPopup
-        task={!isPiaLabActive ? readyTaskToNotify : null}
+        task={!isModalSuppressed ? readyTaskToNotify : null}
         isCelyn={isCelyn}
         isTutorialMode={isTutorialMode}
         onClose={() => {
@@ -186,15 +192,16 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         isTutorialMode={isTutorialMode}
         onClose={onCloseTurnIn ?? (() => {})}
         onConfirm={onConfirmTurnIn ?? (() => {})}
+        onConfirmClutch={onConfirmClutchTurnIn}
       />
       {/* Expert Modals (CHR-07 .. CHR-12) */}
       <CriticalConditionNoticeModal
-        isOpen={Boolean(run.modalQueue?.includes('CRITICAL_CONDITION_NOTICE'))}
+        isOpen={!isStoryTransitioning && Boolean(run.modalQueue?.includes('CRITICAL_CONDITION_NOTICE'))}
         run={run}
         onClose={() => useGameStore.getState().dismissCriticalNotice()}
       />
       <LecturerAssistanceModal
-        isOpen={Boolean(run.modalQueue?.includes('LECTURER_ASSISTANCE'))}
+        isOpen={!isStoryTransitioning && Boolean(run.modalQueue?.includes('LECTURER_ASSISTANCE'))}
         taskId={run.selectedTaskId}
         run={run}
         onClose={() => {
@@ -209,13 +216,13 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         }}
       />
       <SudokuDebugModal
-        isOpen={Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))}
+        isOpen={!isStoryTransitioning && Boolean(run.isSudokuDebugOpen || run.modalQueue?.includes('SUDOKU_DEBUG'))}
         run={run}
         onClose={() => useGameStore.getState().resolveSudokuDebug(false)}
         onResolve={(solved) => useGameStore.getState().resolveSudokuDebug(solved)}
       />
       <PiaReagentModal
-        isOpen={Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))}
+        isOpen={!isStoryTransitioning && Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))}
         run={run}
         onSynthesize={(reagents) => useGameStore.getState().synthesizePiaReaction(reagents)}
         onClose={() => {
@@ -229,7 +236,7 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
           }))
         }}
       />
-      {run.activeTechniqueChoice && run.modalQueue?.includes('TECHNIQUE_CHOICE') && (
+      {!isStoryTransitioning && run.activeTechniqueChoice && run.modalQueue?.includes('TECHNIQUE_CHOICE') && (
         <TechniqueChoiceModal
           choice={run.activeTechniqueChoice}
           onSelect={(optId) => useGameStore.getState().resolveTechniqueChoice(optId)}

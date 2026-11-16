@@ -27,8 +27,8 @@
     },
     "TEK_06": {
       "name": "The 85% Rule",
-      "description": "Entregas la tarea en cuanto llega al 85% en vez de quedarte puliendo pendejadas toda la noche.",
-      "specialEffect": "Remate anti-perfeccionismo: Si una tarea alcanza el 85% o más, se marca de inmediato como 100% completada (no aplica a Tesis)."
+      "description": "Cierras lo esencial de la tarea sin quedarte puliendo detalles innecesarios toda la noche.",
+      "specialEffect": "Tarea normal (< 85%): +25 Avance base; Tarea normal (≥ 85%) o Tesis: cae drásticamente a +1 Avance. Solo 1 vez por Capítulo (regresa en el siguiente, no se agota)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
@@ -118,7 +118,7 @@
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Quedarte en vela toda la madrugada a base de café para entregar antes de que cante el gallo.",
-      "specialEffect": "Sprint de desesperación: Inyecta un masivo +25 de Avance a la tarea objetivo, pero inflige +4 de Estrés y resaca al día siguiente."
+      "specialEffect": "Tesis (< 85%): +40 Avance; Tesis (≥ 85%): 0 Avance; Tarea normal: +100 Avance. Se agota tras jugarla (1x por semestre)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",

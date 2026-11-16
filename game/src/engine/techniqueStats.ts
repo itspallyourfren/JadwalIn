@@ -165,7 +165,13 @@ const applySharedProgressModifiers = (
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
 
   const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
-  let effProgress = card.id === 'TEK_24' ? 39 : Math.round(baseProgress * mult)
+  const curTargetProg = targetTask?.targetProgress ?? 100
+  const curTaskProg = targetTask?.progress ?? 0
+  const tek24Progress =
+    targetTask?.scale === 'Tugas Akhir'
+      ? (curTargetProg > 0 && curTaskProg * 100 >= curTargetProg * 85 ? 0 : 40)
+      : 100
+  let effProgress = card.id === 'TEK_24' ? tek24Progress : Math.round(baseProgress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
     effProgress = Math.round(effProgress * 0.95)
   }
@@ -234,12 +240,9 @@ export const calcEffectiveCardStats = (
   const effEnergy = calcEffectiveCardEnergy(card, run, targetTaskId, isFree)
 
   // 2. Target task determination
-  const taTask = run.activeTasks?.find((t) => t.scale === 'Tugas Akhir')
   const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
-    (card.id === 'TEK_24' && taTask
-      ? taTask
-      : run.activeTasks?.find((t) => (run.pinnedTaskIds ?? []).includes(t.id)) ??
-        run.activeTasks?.find((t) => t.status === 'ACTIVE'))
+    run.activeTasks?.find((t) => (run.pinnedTaskIds ?? []).includes(t.id)) ??
+    run.activeTasks?.find((t) => t.status === 'ACTIVE')
 
   const course = targetTask?.course ?? 'Umum'
   const curUnderstanding = run.courseUnderstanding?.[course] ?? 0
@@ -369,10 +372,10 @@ export const calcEffectiveCardStats = (
         }
         break
       }
-      case 'TEK_06': { // 85% Rule
-        const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
-        if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
-          effProgress = Math.max(effProgress, targetProgress - curProgress)
+      case 'TEK_06': { // The 85% Rule: +25 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
+        const isAtOrOver85 = targetProgress > 0 && curProgress * 100 >= targetProgress * 85
+        if (targetTask?.scale === 'Tugas Akhir' || isAtOrOver85) {
+          effProgress = 1
         }
         break
       }

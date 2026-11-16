@@ -67,9 +67,8 @@ export const calculateTechniqueEffect = (
   const tek = getTechniqueData(techniqueId)
   if (!tek) throw new Error(`Unknown technique: ${techniqueId}`)
 
-  const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir')
   const targetTask = run.activeTasks.find((t) => t.id === targetTaskId) ??
-    (techniqueId === 'TEK_24' && taTask ? taTask : run.activeTasks.find((t) => t.status === 'ACTIVE'))
+    run.activeTasks.find((t) => t.status === 'ACTIVE')
   const course = targetTask?.course ?? 'Umum'
   const curUnderstanding = run.courseUnderstanding[course] ?? 0
   const curProgress = targetTask?.progress ?? 0
@@ -96,7 +95,11 @@ export const calculateTechniqueEffect = (
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
   const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
-  let progressGain = techniqueId === 'TEK_24' ? 39 : Math.round(tek.progress * mult)
+  const tek24Progress =
+    targetTask?.scale === 'Tugas Akhir'
+      ? (targetProgress > 0 && curProgress * 100 >= targetProgress * 85 ? 0 : 40)
+      : 100
+  let progressGain = techniqueId === 'TEK_24' ? tek24Progress : Math.round(tek.progress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && techniqueId !== 'TEK_24') {
     progressGain = Math.round(progressGain * 0.95)
   }
@@ -262,11 +265,10 @@ export const calculateTechniqueEffect = (
       newConditions.push({ key: 'seinfeld_streak', name: `Seinfeld Streak x${streak}`, durationTurns: 2 })
       break
     }
-    case 'TEK_06': { // The 85% Rule: Finisher murni (hanya aktif jika progres >= 85% untuk menuntaskan 100%)
-      const ratio = targetProgress > 0 ? curProgress / targetProgress : 0
-      if (ratio >= 0.85 && targetTask?.scale !== 'Tugas Akhir' && run.characterId !== 'CHR-03') {
-        targetCompletedInstant = true
-        progressGain = Math.max(progressGain, targetProgress - curProgress)
+    case 'TEK_06': { // The 85% Rule: +25 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
+      const isAtOrOver85 = targetProgress > 0 && curProgress * 100 >= targetProgress * 85
+      if (targetTask?.scale === 'Tugas Akhir' || isAtOrOver85) {
+        progressGain = 1
       }
       break
     }

@@ -352,7 +352,7 @@ describe('useGameStore state machine', () => {
     expect(run.gameState).toBe('STATE_ACTION_SELECT')
   })
 
-  it('playing TEK_06 finishes task progress to 100% instantly when progress is at least 85%', () => {
+  it('playing TEK_06 drops progress gain to +1 when task progress is at least 85%', () => {
     useGameStore.getState().initRun('CHR-01', 1234)
     const task = useGameStore.getState().currentRun!.activeTasks[0]
     useGameStore.setState((s) => ({
@@ -366,8 +366,55 @@ describe('useGameStore state machine', () => {
     useGameStore.getState().executePlayCard('TEK_06', task.id)
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
-    expect(updatedTask.progress).toBeGreaterThanOrEqual(100)
+    expect(updatedTask.progress).toBe(86)
     expect(run.stats.stress).toBe(8)
+  })
+
+  it('TEK_06 can only be played once per chapter (deferred until next chapter Pagi, not exhausted)', () => {
+    useGameStore.getState().initRun('CHR-01', 1234)
+    const task = useGameStore.getState().currentRun!.activeTasks[0]
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 2,
+        phase: 'Siang',
+        deck: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_05', 'TEK_06', 'TEK_07'],
+        hand: ['TEK_06', 'TEK_01', 'TEK_02'],
+        drawPile: ['TEK_03', 'TEK_04'],
+        discardPile: ['TEK_05', 'TEK_07'],
+        exhaustPile: [],
+        deferredReturnCards: [],
+        selectedTaskId: task.id,
+        stats: { energy: 8, joy: 5, stress: 2 },
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_06', task.id)
+    let run = useGameStore.getState().currentRun!
+    expect(run.exhaustPile).not.toContain('TEK_06')
+    expect(run.discardPile).not.toContain('TEK_06')
+    expect(run.deferredReturnCards).toEqual([
+      { techniqueId: 'TEK_06', returnAtCycle: 5, returnAtPhase: 'Pagi' },
+    ])
+
+    // Still in Chapter 1 (Cycle 3 Pagi): TEK_06 must NOT return or be drawn
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, cycle: 3, phase: 'Pagi' } : null,
+    }))
+    useGameStore.getState().drawPhaseHand()
+    run = useGameStore.getState().currentRun!
+    expect(run.hand).not.toContain('TEK_06')
+    expect(run.discardPile).not.toContain('TEK_06')
+    expect(run.drawPile).not.toContain('TEK_06')
+
+    // Chapter 2 starts (Cycle 5 Pagi): TEK_06 returns to circulation
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, cycle: 5, phase: 'Pagi', drawPile: [], discardPile: [] } : null,
+    }))
+    useGameStore.getState().drawPhaseHand()
+    run = useGameStore.getState().currentRun!
+    expect(run.deferredReturnCards).toEqual([])
+    expect([...run.hand, ...run.drawPile, ...run.discardPile]).toContain('TEK_06')
   })
 
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {

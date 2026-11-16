@@ -53,6 +53,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   const currentRun = useGameStore((s) => s.currentRun);
   const locale = useSettingsStore((s) => s.locale);
   const turnInTask = useGameStore((s) => s.turnInTask);
+  const submitClutchFinalProject = useGameStore((s) => s.submitClutchFinalProject);
   const pinTask = useGameStore((s) => s.pinTask);
   const unpinTask = useGameStore((s) => s.unpinTask);
 
@@ -480,6 +481,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
             onClose={() => setTurnInTarget(null)}
             onConfirm={(id) => {
               turnInTask(id);
+              setTurnInTarget(null);
+            }}
+            onConfirmClutch={() => {
+              submitClutchFinalProject();
               setTurnInTarget(null);
             }}
           />

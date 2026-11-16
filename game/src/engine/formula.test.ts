@@ -11,6 +11,7 @@ import {
   getTaskEffectiveRemainingBabak,
   calcTaskDeadlineInfo,
   calcTensionMetrics,
+  canClutchSubmitTask,
   getSkippedPhasesBetween,
 } from './formula'
 
@@ -196,5 +197,31 @@ describe('formula engine', () => {
     // Same phase or reset/backwards returns empty array
     expect(getSkippedPhasesBetween({ cycle: 2, phase: 'Pagi' }, { cycle: 2, phase: 'Pagi' })).toEqual([])
     expect(getSkippedPhasesBetween({ cycle: 2, phase: 'Sore' }, { cycle: 1, phase: 'Pagi' })).toEqual([])
+  })
+
+  it('canClutchSubmitTask enforces exact >= 85% ratio and character gating', () => {
+    const baseTA: TaskRunState = {
+      id: 'TSK-0121',
+      characterId: 'CHR-01',
+      course: 'Matkul',
+      name: 'TA',
+      scale: 'Tugas Akhir',
+      targetUnderstanding: 120,
+      targetProgress: 150,
+      progress: 127, // 84.67% < 85%
+      lifespanBabak: 32,
+      remainingBabak: 4,
+      status: 'ACTIVE',
+      spawnRange: { minCycle: 8, maxCycle: 9 },
+      probability: 'Pool TA (Kecil)',
+    }
+    expect(canClutchSubmitTask({ characterId: 'CHR-01', cycle: 16 }, baseTA)).toBe(false)
+    expect(canClutchSubmitTask({ characterId: 'CHR-01', cycle: 16 }, { ...baseTA, progress: 128 })).toBe(true) // 85.33%
+    expect(canClutchSubmitTask({ characterId: 'CHR-01', cycle: 16 }, { ...baseTA, progress: 150 })).toBe(false) // 100% uses normal turn-in
+    expect(canClutchSubmitTask({ characterId: 'CHR-01', cycle: 16 }, { ...baseTA, scale: 'Besar', progress: 140 })).toBe(false)
+    expect(canClutchSubmitTask({ characterId: 'CHR-03', cycle: 16 }, { ...baseTA, progress: 130 })).toBe(false) // Celyn blocked
+    expect(canClutchSubmitTask({ characterId: 'CHR-08', cycle: 16 }, { ...baseTA, progress: 130 })).toBe(false) // Mahika blocked
+    expect(canClutchSubmitTask({ characterId: 'CHR-11', cycle: 16 }, { ...baseTA, progress: 130, isAccApproved: false })).toBe(false) // Nindya pre-ACC blocked
+    expect(canClutchSubmitTask({ characterId: 'CHR-11', cycle: 16 }, { ...baseTA, progress: 130, isAccApproved: true })).toBe(true)
   })
 })

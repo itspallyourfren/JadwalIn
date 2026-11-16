@@ -98,11 +98,11 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     useGameStore.getState().executePlayCard('TEK_24', 'TSK-0104')
     const updated = useGameStore.getState().currentRun!
 
-    // Tugas Akhir must receive flat +39 (50 + 39 = 89 >= 85%) -> COMPLETED & isClutchSubmitted
+    // Tugas Akhir (< 85%) receives flat +40 (50 + 40 = 90), remains ACTIVE (player submits via red 85% button)
     const updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
-    expect(updatedTa.progress).toBe(89)
-    expect(updatedTa.status).toBe('COMPLETED')
-    expect(updated.isClutchSubmitted).toBe(true)
+    expect(updatedTa.progress).toBe(90)
+    expect(updatedTa.status).toBe('ACTIVE')
+    expect(updated.isClutchSubmitted).toBeFalsy()
 
     // The regular task must remain untouched
     const updatedRegular = updated.activeTasks.find((t) => t.id === 'TSK-0101')!
@@ -113,7 +113,7 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     expect(updated.discardPile).not.toContain('TEK_24')
   })
 
-  it('applies flat +39 progress to non-TA task and forcefully completes it without setting isClutchSubmitted', () => {
+  it('applies flat +100 progress to non-TA task and exhausts TEK_24 without setting isClutchSubmitted', () => {
     useGameStore.getState().initRun('CHR-01', 8888)
     const run = useGameStore.getState().currentRun!
 
@@ -135,24 +135,22 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
       },
     })
 
-    // Player plays TEK_24 targeting non-TA task (10 + 39 = 49 / 100 -> forcefully completed)
+    // Player plays TEK_24 targeting non-TA task (10 + 100 = 110)
     useGameStore.getState().executePlayCard('TEK_24', 'TSK-0101')
     const updated = useGameStore.getState().currentRun!
 
     const updatedTask = updated.activeTasks.find((t) => t.id === 'TSK-0101')!
-    expect(updatedTask.progress).toBe(49)
-    expect(updatedTask.status).toBe('COMPLETED')
-    expect(updatedTask.submittedProgress).toBe(49)
-    // Non-TA task must NOT trigger clutch submit ending flag
+    expect(updatedTask.progress).toBe(110)
+    expect(updatedTask.status).toBe('ACTIVE')
     expect(updated.isClutchSubmitted).toBeFalsy()
     expect(updated.exhaustPile).toContain('TEK_24')
   })
 
-  it('applies flat +39 progress to Tugas Akhir but does not submit if total < 85%', () => {
+  it('applies 0 progress to Tugas Akhir when already >= 85% and +40 when < 85%', () => {
     useGameStore.getState().initRun('CHR-01', 8888)
     const run = useGameStore.getState().currentRun!
 
-    const taTask: TaskRunState = {
+    const taTaskUnder: TaskRunState = {
       id: 'TSK-0104', characterId: 'CHR-01', course: 'Tugas Akhir Skripsi', name: 'Skripsi Akhir',
       scale: 'Tugas Akhir', targetUnderstanding: 60, targetProgress: 100, progress: 20,
       lifespanBabak: 16, remainingBabak: 16, status: 'ACTIVE',
@@ -162,7 +160,7 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     useGameStore.setState({
       currentRun: {
         ...run,
-        activeTasks: [taTask],
+        activeTasks: [taTaskUnder],
         hand: ['TEK_24', 'TEK_02', 'TEK_03'],
         stats: { energy: 10, joy: 8, stress: 2 },
         exhaustPile: [],
@@ -170,16 +168,28 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
     })
 
     useGameStore.getState().executePlayCard('TEK_24', undefined)
-    const updated = useGameStore.getState().currentRun!
-
-    // 20 + 39 = 59 < 85% -> ACTIVE, not submitted
-    const updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
-    expect(updatedTa.progress).toBe(59)
+    let updated = useGameStore.getState().currentRun!
+    let updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
+    expect(updatedTa.progress).toBe(60)
     expect(updatedTa.status).toBe('ACTIVE')
-    expect(updated.isClutchSubmitted).toBeFalsy()
+
+    // At >= 85%, TEK_24 adds 0 progress to Tugas Akhir
+    useGameStore.setState({
+      currentRun: {
+        ...updated,
+        activeTasks: [{ ...taTaskUnder, progress: 85 }],
+        hand: ['TEK_24', 'TEK_02', 'TEK_03'],
+        stats: { energy: 10, joy: 8, stress: 2 },
+        exhaustPile: [],
+      },
+    })
+    useGameStore.getState().executePlayCard('TEK_24', 'TSK-0104')
+    updated = useGameStore.getState().currentRun!
+    updatedTa = updated.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
+    expect(updatedTa.progress).toBe(85)
   })
 
-  it('drawPhaseHand spawns TEK_24 throughout Cycle 16 (Pagi s.d. Malam) for non-Celyn and non-Mahika until exhausted', () => {
+  it('drawPhaseHand does not force-spawn TEK_24 in Cycle 16 (normal deck card)', () => {
     useGameStore.getState().initRun('CHR-01', 7777)
     const run = useGameStore.getState().currentRun!
 
@@ -190,43 +200,22 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
       spawnRange: { minCycle: 8, maxCycle: 12 }, probability: 'Pool TA (Pasti)',
     }
 
-    // 1. Cycle 15 Malam: must never spawn TEK_24
     useGameStore.setState({
-      currentRun: { ...run, cycle: 15, phase: 'Malam', activeTasks: [taTask], exhaustPile: [] },
-    })
-    useGameStore.getState().drawPhaseHand()
-    expect(useGameStore.getState().currentRun?.hand).not.toContain('TEK_24')
-
-    // 2. Cycle 16 Siang: MUST spawn TEK_24 (Day 16 throughout all phases)
-    useGameStore.setState({
-      currentRun: { ...run, cycle: 16, phase: 'Siang', activeTasks: [taTask], exhaustPile: [] },
-    })
-    useGameStore.getState().drawPhaseHand()
-    expect(useGameStore.getState().currentRun?.hand).toContain('TEK_24')
-
-    // 3. Cycle 16 for Celyn (CHR-03): must never spawn TEK_24
-    useGameStore.setState({
-      currentRun: { ...run, characterId: 'CHR-03', cycle: 16, phase: 'Malam', activeTasks: [taTask], exhaustPile: [] },
-    })
-    useGameStore.getState().drawPhaseHand()
-    expect(useGameStore.getState().currentRun?.hand).not.toContain('TEK_24')
-
-    // 4. Cycle 16 for Mahika (CHR-08): must never spawn TEK_24
-    useGameStore.setState({
-      currentRun: { ...run, characterId: 'CHR-08', cycle: 16, phase: 'Malam', activeTasks: [taTask], exhaustPile: [] },
-    })
-    useGameStore.getState().drawPhaseHand()
-    expect(useGameStore.getState().currentRun?.hand).not.toContain('TEK_24')
-
-    // 5. Cycle 16 when TEK_24 is already exhausted: must never spawn TEK_24
-    useGameStore.setState({
-      currentRun: { ...run, characterId: 'CHR-01', cycle: 16, phase: 'Malam', activeTasks: [taTask], exhaustPile: ['TEK_24'] },
+      currentRun: {
+        ...run,
+        cycle: 16,
+        phase: 'Siang',
+        activeTasks: [taTask],
+        drawPile: ['TEK_01', 'TEK_02', 'TEK_03'],
+        discardPile: [],
+        exhaustPile: [],
+      },
     })
     useGameStore.getState().drawPhaseHand()
     expect(useGameStore.getState().currentRun?.hand).not.toContain('TEK_24')
   })
 
-  it('locks TEK_24 in hand during Day 16 rerolls until exhausted', () => {
+  it('allows TEK_24 to cycle normally during rerolls when not played', () => {
     useGameStore.getState().initRun('CHR-01', 7777)
     const run = useGameStore.getState().currentRun!
 
@@ -248,8 +237,7 @@ describe('Exhaust Card (TEK_24) Mechanics', () => {
 
     expect(updated.rerollsLeft).toBe(1)
     expect(updated.hand.length).toBe(3)
-    // SKS must remain locked in hand on Day 16
-    expect(updated.hand).toContain('TEK_24')
-    expect(updated.discardPile).not.toContain('TEK_24')
+    expect(updated.hand).not.toContain('TEK_24')
+    expect(updated.discardPile).toContain('TEK_24')
   })
 })

@@ -353,7 +353,7 @@ describe('Research Sync Engine', () => {
       ).toBeNull()
     })
 
-    it('renders ResearchConsentModal cleanly via SSR without throwing', () => {
+    it('renders ResearchConsentModal cleanly via SSR without throwing (STEP1 and STEP2)', () => {
       const html = renderToString(
         React.createElement(ResearchConsentModal, { onComplete: () => {} })
       )
@@ -361,6 +361,18 @@ describe('Research Sync Engine', () => {
       expect(html).toContain('Setuju untuk Partisipasi')
       expect(html).toContain('Tidak Setuju untuk Partisipasi')
       expect(html).not.toContain('>SLANG<')
+
+      const htmlStep2 = renderToString(
+        React.createElement(ResearchConsentModal, {
+          onComplete: () => {},
+          initialStep: 'STEP2',
+        })
+      )
+      expect(htmlStep2).toContain('-5')
+      expect(htmlStep2).toContain('-1')
+      expect(htmlStep2).toContain('+1')
+      expect(htmlStep2).toContain('+5')
+      expect(htmlStep2).toContain('inputMode="numeric"')
     })
 
     it('flushes payloads exceeding 64 KiB without keepalive: true so browsers do not silently drop full runs', async () => {

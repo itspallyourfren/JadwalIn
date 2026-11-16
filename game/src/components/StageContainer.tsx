@@ -36,10 +36,25 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
 
+  const isKeyboardInputFocused = () => {
+    if (typeof document === 'undefined') return false;
+    const el = document.activeElement;
+    if (!el) return false;
+    const tag = el.tagName;
+    return (
+      tag === 'INPUT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'SELECT' ||
+      (el as HTMLElement).isContentEditable === true
+    );
+  };
+
   const getVisibleDimensions = () => {
     if (typeof window === 'undefined') return { width: 1920, height: 1080 };
-    const w = window.visualViewport?.width ? Math.round(window.visualViewport.width) : window.innerWidth;
-    const h = window.visualViewport?.height ? Math.round(window.visualViewport.height) : window.innerHeight;
+    const vvW = window.visualViewport?.width ? Math.round(window.visualViewport.width) : 0;
+    const vvH = window.visualViewport?.height ? Math.round(window.visualViewport.height) : 0;
+    const w = Math.max(window.innerWidth || 0, vvW);
+    const h = Math.max(window.innerHeight || 0, vvH);
     return { width: Math.max(1, w), height: Math.max(1, h) };
   };
 
@@ -53,9 +68,25 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
   useEffect(() => {
     const handleResize = () => {
       const { width, height } = getVisibleDimensions();
+      const prev = prevDimensionsRef.current;
+
+      // Mobile virtual keyboard guard: when the on-screen keyboard slides up in landscape,
+      // visualViewport/innerHeight can drop below MIN_LANDSCAPE_HEIGHT (270px) while width stays
+      // unchanged. Never unmount the game or trigger SCREEN_TOO_SMALL due to soft-keyboard resize.
+      const isLikelySoftKeyboardShrink =
+        isKeyboardInputFocused() ||
+        (prev.width >= 480 &&
+          prev.height >= 270 &&
+          Math.abs(width - prev.width) <= 24 &&
+          height < prev.height * 0.78);
+
+      if (isLikelySoftKeyboardShrink && prev.width > 0 && prev.height > 0) {
+        return;
+      }
+
       if (
-        Math.abs(width - prevDimensionsRef.current.width) <= 1 &&
-        Math.abs(height - prevDimensionsRef.current.height) <= 1
+        Math.abs(width - prev.width) <= 1 &&
+        Math.abs(height - prev.height) <= 1
       ) {
         return;
       }

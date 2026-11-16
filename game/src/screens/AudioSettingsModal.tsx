@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   X, RotateCcw, Settings, Maximize, Minimize, Volume2, VolumeX,
   Music, Sparkles,
-  BookOpen, Keyboard, Sliders, MessageSquare, Radio, ShieldCheck,
+  BookOpen, Keyboard, Sliders, Radio, ShieldCheck,
 } from 'lucide-react';
 import { ResearchConsentModal } from '../components/ResearchConsentModal';
 import { CreditsTabContent } from '../components/CreditsTabContent';
@@ -23,7 +23,7 @@ interface AudioSettingsModalProps {
   onClose: () => void;
 }
 
-type SettingsTab = 'DISPLAY' | 'AUDIO' | 'TEXT' | 'PRIVACY' | 'CREDITS';
+type SettingsTab = 'DISPLAY' | 'AUDIO' | 'PRIVACY' | 'CREDITS';
 
 const VolumeFader: React.FC<{
   label: string;
@@ -201,7 +201,6 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
             {[
               { id: 'DISPLAY' as SettingsTab, label: t('settingsModal.tabDisplay', undefined, locale), icon: Keyboard },
               { id: 'AUDIO' as SettingsTab, label: t('settingsModal.tabAudio', undefined, locale), icon: Sliders },
-              { id: 'TEXT' as SettingsTab, label: t('settingsModal.tabText', undefined, locale), icon: MessageSquare },
               { id: 'PRIVACY' as SettingsTab, label: t('settingsModal.tabPrivacy', undefined, locale), icon: ShieldCheck },
               { id: 'CREDITS' as SettingsTab, label: t('settingsModal.tabCredits', undefined, locale), icon: BookOpen },
             ].map((tab) => {
@@ -215,7 +214,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                     soundManager.playCue('select');
                     setActiveTab(tab.id);
                   }}
-                  className={`flat-sheen px-4 py-2 rounded-xl text-sm font-black flex items-center gap-2 transition-all cursor-pointer border ${
+                  className={`flat-sheen px-4 py-2 rounded-xl text-sm font-black flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer border ${
                     isActive
                       ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53] shadow-xs'
                       : 'bg-[#F5EFE6] text-[#6F5643] hover:text-[#3D2614] border-[#D4C3A3]'
@@ -503,129 +502,7 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
               </div>
             )}
 
-            {/* TAB 2: TEKS & CERITA VISUAL NOVEL */}
-            {activeTab === 'TEXT' && (
-              <div className="space-y-5">
-                {/* Mode Adegan Cerita Mahasiswa */}
-                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] flex items-center justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <BookOpen size={18} className="text-[#8C6D53]" />
-                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
-                        {t('settingsModal.vnStoryTitle', undefined, locale)}
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[520px]">
-                      {isStoryEnabled
-                        ? t('settingsModal.vnStoryActiveDesc', undefined, locale)
-                        : t('settingsModal.vnStorySkippedDesc', undefined, locale)}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
-                      toggleStoryEnabled();
-                    }}
-                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 ${
-                      isStoryEnabled
-                        ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
-                        : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
-                    }`}
-                  >
-                    {isStoryEnabled ? t('settingsModal.vnStoryActiveBtn', undefined, locale) : t('settingsModal.vnStorySkippedBtn', undefined, locale)}
-                  </button>
-                </div>
-
-                {/* Kecepatan Ketik Dialog (Text Speed) */}
-                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
-                        {t('settingsModal.textSpeedTitle', undefined, locale)}
-                      </span>
-                      <span className="text-xs font-semibold text-[#6F5643]">
-                        {t('settingsModal.textSpeedDesc', undefined, locale)}
-                      </span>
-                    </div>
-                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
-                      {tSpeedOption(textSpeed, locale)}
-                    </span>
-                  </div>
-
-                  {/* 3 Speed Options */}
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {(['Normal', 'Cepat', 'Instan'] as TextSpeed[]).map((spd) => (
-                      <button
-                        key={spd}
-                        type="button"
-                        onClick={() => handleTriggerTypingPreview(spd)}
-                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
-                          textSpeed === spd
-                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
-                        }`}
-                      >
-                        {tSpeedOption(spd, locale)}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Interactive Animated Preview Box */}
-                  <div className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3] mt-2">
-                    <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
-                      {t('settingsModal.textSpeedPreviewLabel', undefined, locale)}
-                    </span>
-                    <p
-                      key={typingPreviewKey}
-                      className="text-xs font-bold text-[#3D2614] italic leading-relaxed"
-                    >
-                      {t('settingsModal.textSpeedPreviewSample', undefined, locale)}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Kecepatan Auto-Play Dialog */}
-                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
-                        {t('settingsModal.autoPlayTitle', undefined, locale)}
-                      </span>
-                      <span className="text-xs font-semibold text-[#6F5643]">
-                        {t('settingsModal.autoPlayDesc', undefined, locale)}
-                      </span>
-                    </div>
-                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
-                      {tAutoPlayDelayOption(autoPlaySpeed, locale)}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {(['Santai', 'Normal', 'Cepat'] as AutoPlaySpeed[]).map((spd) => (
-                      <button
-                        key={spd}
-                        type="button"
-                        onClick={() => {
-                          soundManager.playCue('select');
-                          setAutoPlaySpeed(spd);
-                        }}
-                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
-                          autoPlaySpeed === spd
-                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
-                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
-                        }`}
-                      >
-                        {tAutoPlayDelayOption(spd, locale)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* TAB 3: TAMPILAN & KONTROL */}
+            {/* TAB 1: PERMAINAN & TAMPILAN */}
             {activeTab === 'DISPLAY' && (
               <div className="space-y-5">
                 {/* Bahasa Game (Multi-Language Selector) */}
@@ -840,6 +717,123 @@ export const AudioSettingsModal: React.FC<AudioSettingsModalProps> = ({ onClose 
                         );
                       })}
                     </div>
+                  </div>
+                </div>
+
+                {/* Mode Adegan Cerita Mahasiswa */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] flex items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <BookOpen size={18} className="text-[#8C6D53]" />
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide">
+                        {t('settingsModal.vnStoryTitle', undefined, locale)}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#6F5643] mt-1 leading-relaxed max-w-[520px]">
+                      {isStoryEnabled
+                        ? t('settingsModal.vnStoryActiveDesc', undefined, locale)
+                        : t('settingsModal.vnStorySkippedDesc', undefined, locale)}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playCue(isStoryEnabled ? 'toggle-off' : 'toggle-on');
+                      toggleStoryEnabled();
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 ${
+                      isStoryEnabled
+                        ? 'bg-[#2D6A4F] text-[#FAF6EE] border-[#81C784]'
+                        : 'bg-[#991B1B] text-[#FAF6EE] border-[#F87171]'
+                    }`}
+                  >
+                    {isStoryEnabled ? t('settingsModal.vnStoryActiveBtn', undefined, locale) : t('settingsModal.vnStorySkippedBtn', undefined, locale)}
+                  </button>
+                </div>
+
+                {/* Kecepatan Ketik Dialog (Text Speed) */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
+                        {t('settingsModal.textSpeedTitle', undefined, locale)}
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643]">
+                        {t('settingsModal.textSpeedDesc', undefined, locale)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                      {tSpeedOption(textSpeed, locale)}
+                    </span>
+                  </div>
+
+                  {/* 3 Speed Options */}
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {(['Normal', 'Cepat', 'Instan'] as TextSpeed[]).map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => handleTriggerTypingPreview(spd)}
+                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
+                          textSpeed === spd
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                        }`}
+                      >
+                        {tSpeedOption(spd, locale)}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Interactive Animated Preview Box */}
+                  <div className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#D4C3A3] mt-2">
+                    <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block mb-1">
+                      {t('settingsModal.textSpeedPreviewLabel', undefined, locale)}
+                    </span>
+                    <p
+                      key={typingPreviewKey}
+                      className="text-xs font-bold text-[#3D2614] italic leading-relaxed"
+                    >
+                      {t('settingsModal.textSpeedPreviewSample', undefined, locale)}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Kecepatan Auto-Play Dialog */}
+                <div className="p-4 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-black text-[#3D2614] uppercase tracking-wide block">
+                        {t('settingsModal.autoPlayTitle', undefined, locale)}
+                      </span>
+                      <span className="text-xs font-semibold text-[#6F5643]">
+                        {t('settingsModal.autoPlayDesc', undefined, locale)}
+                      </span>
+                    </div>
+                    <span className="text-xs font-black px-2.5 py-1 rounded-md bg-[#EADBCE] text-[#3D2614] border border-[#CBB59D]">
+                      {tAutoPlayDelayOption(autoPlaySpeed, locale)}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {(['Santai', 'Normal', 'Cepat'] as AutoPlaySpeed[]).map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => {
+                          soundManager.playCue('select');
+                          setAutoPlaySpeed(spd);
+                        }}
+                        className={`flat-sheen py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wide border-2 transition-all cursor-pointer ${
+                          autoPlaySpeed === spd
+                            ? 'bg-[#3D2614] text-[#FAF6EE] border-[#8C6D53]'
+                            : 'bg-[#FAF6EE] text-[#5C3D24] border-[#D4C3A3] hover:border-[#8C6D53]'
+                        }`}
+                      >
+                        {tAutoPlayDelayOption(spd, locale)}
+                      </button>
+                    ))}
                   </div>
                 </div>
 

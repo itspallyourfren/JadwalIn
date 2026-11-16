@@ -365,7 +365,7 @@ export const WARTA_ES_MX: WartaLocaleContent = {
         "type": "REWORK",
         "param": "Estadísticas y Efecto de Cierre",
         "before": "+14 Progreso (-4 Energía) · Cierre instantáneo en tareas ≥ 85%",
-        "after": "+25 Progreso (-5 Energía) · Baja a +1 si la tarea ≥ 85% o es Tesis Final",
+        "after": "+25 Progreso (-5 Energía) · Baja a +1 si la tarea ≥ 85% o es Tesis Final · 1x/Capítulo (no se agota)",
         "reason": "Pasó de carta rematadora a impulsor principal antes del 85%, premiando entregar a tiempo en lugar de pulir de más."
       },
       {

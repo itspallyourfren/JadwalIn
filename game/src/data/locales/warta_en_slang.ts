@@ -365,7 +365,7 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
         "type": "REWORK",
         "param": "Stats & Finish Effect",
         "before": "+14 Progress (-4 Energy) · Insta-clear regular tasks ≥ 85%",
-        "after": "+25 Progress (-5 Energy) · Drops to +1 at ≥ 85% or on Final Thesis",
+        "after": "+25 Progress (-5 Energy) · Drops to +1 at ≥ 85% or on Final Thesis · 1x/Chapter (no exhaust)",
         "reason": "Flipped from a closer into a pre-85% powerhouse so you ship good-enough work instead of endlessly tweaking."
       },
       {

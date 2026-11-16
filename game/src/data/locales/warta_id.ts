@@ -365,7 +365,7 @@ export const WARTA_ID: WartaLocaleContent = {
         "type": "REWORK",
         "param": "Stat & Efek Penuntasan",
         "before": "+14 Progres (-4 Energi) · Penuntasan instan tugas biasa ≥ 85%",
-        "after": "+25 Progres (-5 Energi) · Turun ke +1 jika tugas ≥ 85% atau Tugas Akhir",
+        "after": "+25 Progres (-5 Energi) · Turun ke +1 jika tugas ≥ 85% atau Tugas Akhir · 1x/Chapter (tidak hangus)",
         "reason": "Diubah dari kartu finisher menjadi pendorong inti sebelum ambang 85%, sehingga pemain lebih terdorong mengumpulkan tugas yang sudah layak."
       },
       {

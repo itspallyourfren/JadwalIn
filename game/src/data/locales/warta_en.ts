@@ -365,7 +365,7 @@ export const WARTA_EN: WartaLocaleContent = {
         "type": "REWORK",
         "param": "Stats & Completion Effect",
         "before": "+14 Progress (-4 Energy) · Instant finish on regular tasks ≥ 85%",
-        "after": "+25 Progress (-5 Energy) · Drops to +1 on tasks ≥ 85% or Final Thesis",
+        "after": "+25 Progress (-5 Energy) · Drops to +1 on tasks ≥ 85% or Final Thesis · 1x/Chapter (no exhaust)",
         "reason": "Shifted from a finisher into an early core-progress driver below 85%, encouraging timely submission instead of over-polishing."
       },
       {

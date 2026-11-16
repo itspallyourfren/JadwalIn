@@ -6,7 +6,8 @@
 - **Gaya Komunikasi:** Lugas, jujur, ramah mahasiswa/non-gamer, dan fokus pada dampak nyata bagi pemain (hindari bahasa promosi kosong atau jargon teknis mesin game).
 - **Aturan Rilis Warta (Noticeable-Update-Only Rule):**
   - **Wajib Update Warta:** Setiap rilis versi baru yang membawa perubahan **masif dan terasa langsung (*noticeable*) oleh pemain** (mis. fitur baru, mode/karakter baru, kartu baru, penyeimbangan kartu besar, perombakan UI/UX mayor, atau ekspansi bahasa penuh) **WAJIB** memperbarui Warta.
-  - **Tidak Perlu Rilis Warta Baru:** Perbaikan *hotfix* kecil, typo, atau *refactor* internal yang tidak mengubah pengalaman bermain tidak perlu menaikkan edisi Warta secara terpisah.
+  - **Kewajiban Mutlak Pembaruan Kartu (`Page 02 — Card Tuning`):** **Setiap kali ada perubahan terkait kartu** — termasuk mekanik, cara kerja/aturan kemunculan/cooldown, stat angka, maupun perubahan narasi/copywriting kartu — **WAJIB** langsung memperbarui entri kartu tersebut di **Warta Kartu** (`Page 02 / cards` pada keenam file `src/data/locales/warta_*.ts`). Tidak boleh ada perubahan kartu yang tertinggal dari catatan Warta.
+  - **Tidak Perlu Rilis Warta Baru:** Perbaikan *hotfix* kecil, typo non-kartu, atau *refactor* internal yang tidak mengubah pengalaman bermain tidak perlu menaikkan edisi Warta secara terpisah.
 
 ---
 

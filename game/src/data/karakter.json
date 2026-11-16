@@ -11,7 +11,7 @@
     "initialStress": 0,
     "traitName": "Social Butterfly",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
-    "positiveTrait": "Setiap mengambil waktu istirahat sosial seperti nongkrong di kantin atau bermain game bersama teman, Raden memperoleh bonus pemulihan +2 Joy tambahan untuk menjaga suasana hatinya selalu ceria.",
+    "positiveTrait": "Setiap mengambil waktu istirahat sosial seperti nongkrong di kantin atau bermain game bersama teman, Raden memperoleh bonus pemulihan +2 Joy tambahan dan peluang munculnya istirahat Nongkrong berlipat ganda 2x lebih sering untuk menjaga suasana hatinya selalu ceria.",
     "negativeTrait": "Energi terbuang lebih cepat saat memaksakan diri belajar di waktu larut. Semua kartu teknik belajar yang dimainkan pada babak Malam membutuhkan biaya +1 Energi lebih banyak.",
     "description": "Mahasiswa Hubungan Masyarakat yang ramah, supel, dan berjiwa sulung. Menjadi panutan bagi adik-adiknya terutama Rangga, serta bersahabat dekat dengan Divan dan Bhumi di kampus. Semangatnya menyala saat bersama orang lain, namun rentan cemas dan boros energi bila belajar sendirian larut malam."
   },
@@ -27,7 +27,7 @@
     "initialStress": 1,
     "traitName": "Midnight Muse",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
-    "positiveTrait": "Produktivitas puncaknya menyala di malam hari. Seluruh perolehan progres tugas dan pemahaman materi yang dikerjakan pada babak Malam berlipat ganda sebesar 1.75x lipat (+75%).",
+    "positiveTrait": "Produktivitas puncaknya menyala di malam hari. Seluruh perolehan progres tugas dan pemahaman materi yang dikerjakan pada babak Malam berlipat ganda sebesar 1.5x lipat (+50%).",
     "negativeTrait": "Sering mengantuk dan lamban saat memulai hari. Pada babak Pagi, pilihan kartu di tangan berkurang 1 kartu (hanya 2 pilihan), dan pemulihan energi dari istirahat pagi terpotong sebesar 50%.",
     "description": "Mahasiswi Sastra Indonesia yang santun, bertutur kata sangat sopan, dan sebenarnya suka menyendiri. Menyimpan kekaguman mendalam pada sang kakak mandiri lewat bait-bait puisi, serta bersahabat hangat dengan Celyn dan Mahika. Puncak inspirasinya menyala di malam hari, namun lesu di pagi hari."
   },
@@ -43,7 +43,7 @@
     "initialStress": 3,
     "traitName": "Tinker Touch",
     "finalProjectSpawn": "Tugas akhir portofolio karya akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
-    "positiveTrait": "Tuntutan karya visual sempurna memungkinkan Celyn mengerjakan tugas melampaui batas maksimal hingga 120%. Kelebihan progres ini mendongkrak nilai kelulusan dan memberi bonus kuota Cari Ide Lain (Reroll).",
+    "positiveTrait": "Tuntutan karya visual sempurna memungkinkan Celyn mengerjakan tugas melampaui batas maksimal hingga 120% (mendongkrak nilai dan memberi bonus Cari Ide Lain). Kartu berprogres ≥ 10 poin memberi +10% Pemahaman, dan Tugas Akhir tuntas ≥ 100% memberi +0.05 IPK.",
     "negativeTrait": "Beban perfeksionis memicu +1 Stres setiap kali memainkan kartu dengan target progres besar (di atas 10 poin) karena tekanan detail yang rumit, serta menolak keras jalan pintas Aturan 85% Kumpul Nekat (tugas wajib tuntas 100%).",
     "description": "Mahasiswi DKV yang asik, seru, gaul, dan penuh energi positif. Gemar menggambar sejak kecil dan teguh menghadapi stigma dengan prinsip 'so what?', serta bersahabat karib dengan Mahika, Nirmala, dan Nindya. Karyanya dipoles paripurna hingga 120%, namun rentan tertekan target rumit."
   },
@@ -59,8 +59,8 @@
     "initialStress": 1,
     "traitName": "Executive Excellent",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-5 sampai ke-8 perkuliahan.",
-    "positiveTrait": "Pebisnis taktis dengan perencanaan matang. Memulai babak Pagi dengan 4 pilihan kartu di tangan, dibekali kartu eksklusif 'Side Hustle' yang memberikan keuntungan tak terduga, serta memiliki ketahanan mental yang memotong stres deadline sebesar 50%.",
-    "negativeTrait": "Ritme kerja yang terlalu padat membuat fisiknya rentan ambruk. Jika melewati satu hari perkuliahan penuh tanpa mengambil istirahat sama sekali, Fabian akan terkena penalti kelelahan sebesar -2 Energi di keesokan paginya.",
+    "positiveTrait": "Pebisnis taktis dengan perencanaan matang. Memulai babak Pagi dengan 4 pilihan kartu di tangan, dibekali kartu eksklusif 'Side Hustle', serta memiliki ketahanan mental yang memotong stres deadline sebesar 30%.",
+    "negativeTrait": "Ritme kerja yang terlalu padat membuat fisiknya rentan ambruk. Jika melewati satu hari perkuliahan penuh tanpa mengambil istirahat sama sekali, Fabian akan terkena penalti kelelahan sebesar -3 Energi di keesokan paginya.",
     "description": "Mahasiswa Manajemen Keuangan berjiwa pebisnis dari keluarga Sunda terpandang yang kultural. Bicaranya santai bercampur celetukan Sunda, namun berubah sangat profesional saat situasi serius. Menganggap Rendra sebagai rival sekaligus sahabat sejatinya, dan fisiknya rentan drop jika lupa rehat."
   },
   {
@@ -76,7 +76,7 @@
     "traitName": "Marvelous Prodigy",
     "finalProjectSpawn": "Tugas akhir akan mulai muncul di antara hari ke-8 sampai ke-9 perkuliahan.",
     "positiveTrait": "Mengutamakan pemahaman konsep mendalam daripada sekadar mengejar angka. Setiap mengambil istirahat, Divan mendapatkan tambahan +2 Energi ekstra serta lonjakan perolehan materi pemahaman sebesar +150% pada kegiatan rehat yang bermuatan edukatif.",
-    "negativeTrait": "Mengalami hambatan saat dipaksa mengerjakan tugas secara mekanis. Efisiensi pengerjaan tugas berkurang -15% jika memainkan kartu teknik praktis murni yang tidak menyertakan poin pemahaman materi.",
+    "negativeTrait": "Mengalami hambatan saat dipaksa mengerjakan tugas secara mekanis. Efisiensi pengerjaan tugas berkurang -20% jika memainkan kartu teknik praktis murni yang tidak menyertakan poin pemahaman materi.",
     "description": "Calon pendidik bahasa Inggris yang santun, bicaranya pelan diperhitungkan, dan sangat pemalu. Menggemari rakitan robot sejak kecil, menjadi figur kakak bagi Rasheed, serta akrab dengan Raden. Kerap menyisipkan kutipan filsafat Latin untuk memaknai materi dan gejolak hidup."
   },
   {
@@ -91,7 +91,7 @@
     "initialStress": 2,
     "traitName": "Peak Performance",
     "finalProjectSpawn": "Tugas akhir proyek komputasi akan mulai muncul di antara hari ke-9 sampai ke-12 perkuliahan.",
-    "positiveTrait": "Memiliki daya fokus mendalam yang sangat efisien. Saat berada dalam kondisi fokus puncak ('The Zone'), efisiensi pengerjaan tugas melonjak +30% dengan diskon hemat -2 Energi untuk kartu teknik, serta memperoleh bonus +10% progres pada tugas-tugas berskala kecil.",
+    "positiveTrait": "Memiliki daya fokus mendalam yang sangat efisien. Saat berada dalam kondisi fokus puncak ('The Zone' yang bertahan lebih lama hingga 3 babak), efisiensi pengerjaan tugas melonjak +30% dengan diskon hemat -2 Energi untuk kartu teknik, serta memperoleh bonus +10% progres pada tugas-tugas berskala kecil.",
     "negativeTrait": "Baterai sosialnya sangat terbatas. Berada di keramaian saat istirahat nongkrong di kantin justru menguras -1 Energi alih-alih menyegarkan diri (meski tidur lelap kebablasan memberinya kepuasan batin +3 Joy).",
     "description": "Mahasiswa Informatika analitikal yang irit bicara dan terbiasa berbicara dalam kalimat-kalimat pendek. Mulai mengembangkan rasa peduli pada perhatian Pia, berteman akrab dengan Nindya sejak masa SMA, dan sesekali bersama Bhumi. Sangat efisien di kondisi The Zone, namun benci kebisingan sosial."
   },

@@ -1,9 +1,10 @@
 // src/engine/deck.ts - Deterministic Deck Cycle & Card Mechanics
-import { DRAFT_OPTION_COUNT, HAND_SIZE, STARTER_DECK_SIZE } from '../data/constants'
+import { CYCLES_PER_CHAPTER, DRAFT_OPTION_COUNT, HAND_SIZE, PER_CHAPTER_COOLDOWN_CARDS, STARTER_DECK_SIZE } from '../data/constants'
 import { isFallacyCard } from '../data/fallacyCards'
 import teknikJson from '../data/teknik.json'
-import type { CardTier, CharacterId, Phase, Rarity, TaskScale, TechniqueData, TechniqueId } from '../data/types'
+import type { ActiveRunState, CardLockBadge, CardTier, CharacterId, Phase, Rarity, TaskScale, TechniqueData, TechniqueId } from '../data/types'
 import type { LocaleId } from '../data/locales/types'
+import { getChapter } from './formula'
 import { getActiveLocale, tPhase } from './i18n'
 
 export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
@@ -400,7 +401,7 @@ export const resolveCardPlayed = (
       longTermMemoryPile: longTermMemoryPile.includes(cardId) ? longTermMemoryPile : [...longTermMemoryPile, cardId],
     }
   }
-  if (cardId === 'TEK_54' || cardId === 'TEK_06') {
+  if (cardId === 'TEK_54' || (PER_CHAPTER_COOLDOWN_CARDS as readonly string[]).includes(cardId)) {
     // Spaced echo / per-chapter cooldown is handled via deferredReturnCards, not immediately into discard
     return {
       discardPile,
@@ -496,5 +497,46 @@ export const sanitizeDeckPiles = (
     drawPile: cleanDraw,
     discardPile: cleanDiscard,
   }
+}
+
+export const getCardLockBadges = (
+  run: Pick<ActiveRunState, 'cycle' | 'deferredReturnCards' | 'longTermMemoryPile' | 'exhaustPile'>
+): CardLockBadge[] => {
+  const badges: CardLockBadge[] = []
+  const seen = new Set<TechniqueId>()
+
+  for (const d of run.deferredReturnCards ?? []) {
+    if (seen.has(d.techniqueId)) continue
+    seen.add(d.techniqueId)
+    const isChapter = (PER_CHAPTER_COOLDOWN_CARDS as readonly string[]).includes(d.techniqueId)
+    badges.push({
+      techniqueId: d.techniqueId,
+      kind: isChapter ? 'chapter' : 'deferred',
+      cyclesLeft: Math.max(1, d.returnAtCycle - run.cycle),
+    })
+  }
+
+  const nextChapterStartCycle = getChapter(run.cycle) * CYCLES_PER_CHAPTER + 1
+  for (const id of run.longTermMemoryPile ?? []) {
+    if (seen.has(id)) continue
+    seen.add(id)
+    badges.push({
+      techniqueId: id,
+      kind: 'chapter',
+      cyclesLeft: Math.max(1, nextChapterStartCycle - run.cycle),
+    })
+  }
+
+  for (const id of run.exhaustPile ?? []) {
+    if (seen.has(id)) continue
+    seen.add(id)
+    badges.push({
+      techniqueId: id,
+      kind: 'permanent',
+      cyclesLeft: null,
+    })
+  }
+
+  return badges
 }
 

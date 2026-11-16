@@ -185,4 +185,87 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
       expect(actualStress, `${tekId} stress`).toBe(preview.stress)
     }
   })
+
+  it('matches WYSIWYG calcEffectiveCardStats across tweaked V1 cards, character passives, and Pia reactions', () => {
+    const scenarios = [
+      { char: 'CHR-01' as const, phase: 'Pagi' as const, card: 'TEK_28' as const, conds: [{ key: 'buff_ivy_lee', name: 'Ivy', durationTurns: 2 }] },
+      { char: 'CHR-01' as const, phase: 'Malam' as const, card: 'TEK_01' as const, conds: [] },
+      { char: 'CHR-02' as const, phase: 'Malam' as const, card: 'TEK_07' as const, conds: [] },
+      { char: 'CHR-02' as const, phase: 'Malam' as const, card: 'TEK_17' as const, conds: [] },
+      { char: 'CHR-02' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [] },
+      { char: 'CHR-03' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [] },
+      { char: 'CHR-03' as const, phase: 'Siang' as const, card: 'TEK_06' as const, conds: [] },
+      { char: 'CHR-05' as const, phase: 'Siang' as const, card: 'TEK_24' as const, conds: [] },
+      { char: 'CHR-06' as const, phase: 'Sore' as const, card: 'TEK_01' as const, conds: [{ key: 'theZone', name: 'The Zone', durationTurns: 3 }] },
+      { char: 'CHR-01' as const, phase: 'Siang' as const, card: 'TEK_15' as const, conds: [] },
+      { char: 'CHR-01' as const, phase: 'Malam' as const, card: 'TEK_33' as const, conds: [] },
+      { char: 'CHR-01' as const, phase: 'Sore' as const, card: 'TEK_33' as const, conds: [] },
+      { char: 'CHR-01' as const, phase: 'Siang' as const, card: 'TEK_20' as const, conds: [] },
+      { char: 'CHR-01' as const, phase: 'Pagi' as const, card: 'TEK_05' as const, conds: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x1', durationTurns: 2 }] },
+      { char: 'CHR-01' as const, phase: 'Siang' as const, card: 'TEK_32' as const, conds: [] },
+      { char: 'CHR-12' as const, phase: 'Pagi' as const, card: 'TEK_01' as const, conds: [], pia: 'piranhaSolution' as const },
+      { char: 'CHR-12' as const, phase: 'Malam' as const, card: 'TEK_01' as const, conds: [], pia: 'zieglerNattaPolymerization' as const },
+      { char: 'CHR-12' as const, phase: 'Pagi' as const, card: 'TEK_01' as const, conds: [], pia: 'acidicTitrationCurve' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'grignardReagentSynthesis' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'phosphateBufferedSaline' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_19' as const, conds: [], pia: 'alkalineBufferSalt' as const },
+      { char: 'CHR-12' as const, phase: 'Pagi' as const, card: 'TEK_01' as const, conds: [], pia: 'fractionalCrystallization' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'hydroxideFlocculation' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'fischerEsterification' as const },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'leChatelierEquilibrium' as const, stress: 3 },
+      { char: 'CHR-12' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], pia: 'leChatelierEquilibrium' as const, stress: 8 },
+      { char: 'CHR-07' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [{ key: 'buff_conscious', name: 'Conscious', durationTurns: 2 }, { key: 'buff_subconscious', name: 'Subconscious', durationTurns: 2 }] },
+      { char: 'CHR-07' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], isOverwhelmed: true, stress: 9 },
+      { char: 'CHR-08' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [] },
+      { char: 'CHR-09' as const, phase: 'Siang' as const, card: 'TEK_01' as const, conds: [], judgementCyclesLeft: 2 },
+      { char: 'CHR-11' as const, phase: 'Siang' as const, card: 'TEK_19' as const, conds: [], isStudioCharrette: true },
+      { char: 'CHR-11' as const, phase: 'Siang' as const, card: 'TEK_19' as const, conds: [], cycle: 5 },
+    ]
+
+    for (const sc of scenarios) {
+      const base = createInitialRunState(sc.char, 777)
+      const task = { ...base.activeTasks[0], progress: 0, targetProgress: 120 }
+      const course = task.course
+      const run = {
+        ...base,
+        cycle: sc.cycle ?? base.cycle,
+        phase: sc.phase,
+        piaActiveReaction: sc.pia ?? base.piaActiveReaction,
+        isOverwhelmed: sc.isOverwhelmed ?? base.isOverwhelmed,
+        judgementCyclesLeft: sc.judgementCyclesLeft ?? base.judgementCyclesLeft,
+        isStudioCharrette: sc.isStudioCharrette ?? base.isStudioCharrette,
+        stats: {
+          energy: sc.card === 'TEK_24' ? 10 : sc.card === 'TEK_33' ? 5 : 8,
+          joy: sc.card === 'TEK_24' ? 9 : 6,
+          stress: sc.stress ?? (sc.card === 'TEK_33' ? 7 : 3),
+        },
+        activeTasks: [task],
+        courseUnderstanding: sc.char === 'CHR-09'
+          ? { [course]: 0 }
+          : { ...base.courseUnderstanding, [course]: 60 },
+        activeConditions: sc.conds,
+        actionHistory: sc.card === 'TEK_32' ? [{
+          id: 'prev', cycle: 1, phase: 'Pagi' as const, type: 'CARD' as const,
+          title: 'Pomodoro', description: 'prev study', deltaStats: { energy: -2, joy: -1, stress: 2 },
+        }] : [],
+      }
+
+      const cardData = getTechniqueData(sc.card)!
+      const preview = calcEffectiveCardStats(cardData, run, task.id)
+      const { nextRun } = applyTechniqueToRun(run, sc.card, task.id)
+      const updatedTask = nextRun.activeTasks.find((t) => t.id === task.id)!
+
+      const actualProg = updatedTask.progress - task.progress
+      const actualUnd = (nextRun.courseUnderstanding[course] ?? 0) - (run.courseUnderstanding[course] ?? 0)
+      const actualEnergy = nextRun.stats.energy - run.stats.energy
+      const actualJoy = nextRun.stats.joy - run.stats.joy
+      const actualStress = nextRun.stats.stress - run.stats.stress
+
+      expect(actualProg, `${sc.char}/${sc.phase}/${sc.card}/${sc.pia ?? ''} prog`).toBe(preview.progress)
+      expect(actualUnd, `${sc.char}/${sc.phase}/${sc.card}/${sc.pia ?? ''} und`).toBe(preview.understanding)
+      expect(actualEnergy, `${sc.char}/${sc.phase}/${sc.card}/${sc.pia ?? ''} energy`).toBe(preview.energy)
+      expect(actualJoy, `${sc.char}/${sc.phase}/${sc.card}/${sc.pia ?? ''} joy`).toBe(preview.joy)
+      expect(actualStress, `${sc.char}/${sc.phase}/${sc.card}/${sc.pia ?? ''} stress`).toBe(preview.stress)
+    }
+  })
 })

@@ -7,7 +7,6 @@ import { DeckThinningModal } from '../screens/DeckThinningModal'
 import { PauseMenu } from '../screens/PauseMenu'
 import { ActionLogModal } from './ActionLogModal'
 import { DeckViewerModal, type TabType } from './DeckViewerModal'
-import type { FloatingItem } from './FloatingNumbersFx'
 import { PinReplaceModal } from './PinReplaceModal'
 import { TaskArrivalModal } from './TaskArrivalModal'
 import { TaskTargetSelectorModal } from './TaskTargetSelectorModal'
@@ -52,7 +51,6 @@ type GameplayModalsProps = {
   onCloseTurnIn?: () => void
   onConfirmTurnIn?: (id: TaskId) => void
   onConfirmClutchTurnIn?: (id: TaskId) => void
-  onTriggerFloatingFx?: (items: Omit<FloatingItem, 'id' | 'batchId'>[]) => void
   onSetInterludeMessage?: (msg: string | null) => void
 }
 
@@ -83,7 +81,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
   onCloseTurnIn,
   onConfirmTurnIn,
   onConfirmClutchTurnIn,
-  onTriggerFloatingFx,
   onSetInterludeMessage,
 }) => {
   const [dismissedReadyTaskIds, setDismissedReadyTaskIds] = useState<TaskId[]>([])
@@ -164,7 +161,6 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
             currentRun: s.currentRun ? { ...s.currentRun, pendingEventId: null, gameState: 'STATE_ACTION_SELECT', decisionStartedAt: Date.now() } : null,
           }))
         }
-        onTriggerFloatingFx={onTriggerFloatingFx}
         onSetInterludeMessage={onSetInterludeMessage}
       />
       <RestOutcomeModal

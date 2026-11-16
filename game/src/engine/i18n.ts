@@ -164,8 +164,18 @@ export function t(key: TranslationKey, params?: TranslationParams, locale: Local
   return interpolate(key, params);
 }
 
-export function tPhase(phase: Phase, locale: LocaleId = activeLocale): string {
-  return t(`phases.${phase}`, undefined, locale);
+export function tPhase(phase: Phase | string, locale: LocaleId = activeLocale): string {
+  const trimmed = String(phase).trim();
+  if (!trimmed) return '';
+  if (trimmed === 'Bebas') return t('common.anytime', undefined, locale);
+  if (trimmed.includes(',') || trimmed.includes('/')) {
+    return trimmed
+      .split(/\s*[,/]\s*/)
+      .filter(Boolean)
+      .map((part) => (part === 'Bebas' ? t('common.anytime', undefined, locale) : t(`phases.${part}`, undefined, locale)))
+      .join(', ');
+  }
+  return t(`phases.${trimmed}`, undefined, locale);
 }
 
 export function tScale(scale: TaskScale, locale: LocaleId = activeLocale): string {
@@ -328,18 +338,18 @@ export function localizeTask<T extends { id?: string; definitionId?: string; nam
 
 const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = {
   IST_01: {
-    en: 'If triggered during the Noon phase, restores an extra +4 Stamina and lowers Stress by an extra -2. If triggered during any other phase, grants the standard vital changes.',
-    'en-slang': 'If triggered during the Noon phase, restores an extra +4 Stamina and lowers Stress by an extra -2. If triggered during any other phase, grants the standard vital changes.',
-    ja: '昼フェーズに発動した場合、追加で体力+4を回復し、ストレスをさらに-2軽減します。それ以外のフェーズでは表記通りの通常効果となります。',
-    zh: '若在中午回合触发，额外恢复+4精力并多消除-2压力。若在其他回合触发，则获得标准的数值变动。',
-    'es-MX': 'Si ocurre en la fase del Mediodía, recupera +4 de Energía extra y reduce -2 de Estrés adicional. En cualquier otra fase, aplica los valores estándar.',
+    en: 'If triggered during the Noon phase, restores an extra +3 Energy and lowers Stress by an extra -2. If triggered during any other phase, grants the standard vital changes.',
+    'en-slang': 'If triggered during the Noon phase, restores an extra +3 Stamina and lowers Panic by an extra -2. If triggered during any other phase, grants the standard vital changes.',
+    ja: '昼フェーズに発動した場合、追加で体力+3を回復し、ストレスをさらに-2軽減します。それ以外のフェーズでは表記通りの通常効果となります。',
+    zh: '若在中午回合触发，额外恢复+3体力并多消除-2压力。若在其他回合触发，则获得标准的数值变动。',
+    'es-MX': 'Si ocurre en la fase del Mediodía, recupera +3 de Energía extra y reduce -2 de Estrés adicional. En cualquier otra fase, aplica los valores estándar.',
   },
   IST_02: {
-    en: 'If triggered during the Night phase, all Stamina recovery and Stress reduction effects are boosted by 1.5x throughout the next cycle.',
-    'en-slang': 'If triggered during the Night phase, all Stamina recovery and Stress reduction effects are boosted by 1.5x throughout the next cycle.',
-    ja: '夜フェーズに発動した場合、翌サイクルの間、すべての体力回復およびストレス軽減効果が1.5倍に強化されます。',
-    zh: '若在夜晚回合触发，次日整天内所有精力恢复与压力降低效果均提升至1.5倍。',
-    'es-MX': 'Si ocurre en la fase de la Noche, toda recuperación de Energía y reducción de Estrés aumenta 1.5x durante el siguiente ciclo.',
+    en: 'If triggered during the Night phase, grants an extra +1 Joy and all Energy recovery and Stress reduction effects are boosted by 1.5x throughout the next cycle.',
+    'en-slang': 'If triggered during the Night phase, drops an extra +1 Vibes and boosts all Stamina recovery & Panic relief by 1.5x throughout the next cycle.',
+    ja: '夜フェーズに発動した場合、追加でやる気+1を回復し、翌サイクルの間すべての体力回復およびストレス軽減効果が1.5倍に強化されます。',
+    zh: '若在夜晚回合触发，额外恢复+1心情，且次日整天内所有体力恢复与压力降低效果均提升至1.5倍。',
+    'es-MX': 'Si ocurre en la fase de la Noche, da +1 Joy extra y toda recuperación de Energía y reducción de Estrés aumenta 1.5x durante el siguiente ciclo.',
   },
   IST_03: {
     en: 'Wake up in total panic; instantly skips the next phase due to running late (PRIORITY EFFECT).',
@@ -356,11 +366,11 @@ const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = 
     'es-MX': 'Otorga puntos de Comprensión a una materia al azar. Da un bono extra de +5 si la comprensión de esa materia está por debajo de 40.',
   },
   IST_05: {
-    en: 'Reduces Comprehension point effectiveness by 20% on study actions for the next 2 phases.',
-    'en-slang': 'Reduces Comprehension point effectiveness by 20% on study actions for the next 2 phases.',
-    ja: '今後2フェーズの間、学習アクションによる理解度獲得効率が20%低下します。',
-    zh: '接下来2个回合内的学习行动中，理解度获得效率降低20%。',
-    'es-MX': 'Reduce la efectividad de los puntos de Comprensión en un 20% en las acciones de estudio durante las siguientes 2 fases.',
+    en: 'Reduces Understanding point effectiveness by 20% on study actions for the next 2 phases. 40% chance to amuse you with funny content (+1 Joy).',
+    'en-slang': 'Cuts Brain Juice effectiveness by 20% on grind moves for the next 2 phases. 40% chance to catch funny memes (+1 Vibes).',
+    ja: '今後2フェーズの間、学習アクションによる理解度獲得効率が20%低下します。40%の確率で面白い投稿に癒やされやる気+1。',
+    zh: '接下来2个回合内的学习行动中，理解度获得效率降低20%。有40%概率刷到搞笑内容（+1心情）。',
+    'es-MX': 'Reduce la efectividad de Entendimiento en 20% en las siguientes 2 fases. 40% de probabilidad de alegrarte con memes (+1 Ánimo).',
   },
   IST_06: {
     en: 'If Vibes are currently below 5, instantly boosts Vibes up to exactly 8.',
@@ -398,11 +408,11 @@ const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = 
     'es-MX': 'Frecuente en la Noche. El costo de Energía de tu siguiente acción de estudio aumentará en +1.',
   },
   IST_11: {
-    en: 'Food coma drowsiness: Progress efficiency on your next study action drops by 15%.',
-    'en-slang': 'Food coma drowsiness: Progress efficiency on your next study action drops by 15%.',
-    ja: '満腹による強烈な眠気：次フェーズの課題進捗効率が15%低下します。',
-    zh: '饱餐后的困意昏沉：下个回合的学习行动进度效率降低15%。',
-    'es-MX': 'Somnolencia por el mal del puerco: La eficiencia de progreso en la siguiente acción de estudio baja 15%.',
+    en: 'Food coma drowsiness: Progress efficiency on your next study action drops by 10%.',
+    'en-slang': 'Food coma drowsiness: Grind progress on your next study action drops by 10%.',
+    ja: '満腹による強烈な眠気：次フェーズの課題進捗効率が10%低下します。',
+    zh: '饱餐后的困意昏沉：下个回合的学习行动进度效率降低10%。',
+    'es-MX': 'Somnolencia por el mal del puerco: La eficiencia de avance en la siguiente acción de estudio baja 10%.',
   },
   IST_12: {
     en: 'Productive procrastination: Stamina is burned organizing the dorm room instead of tackling assignments.',

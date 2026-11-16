@@ -26,7 +26,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
   en: {
     theZone: {
       title: 'The Zone',
-      desc: 'Peak enthusiasm (Joy >= 9): Every study card grants +4 Progress and saves 1 Energy (ends if Joy drops below 9).',
+      desc: 'Calm peak focus (Joy >= 7, Stress <= 4): Every study card grants +5 Progress and saves 1 Energy for 2 turns (3 for Sheva; ends if Joy < 7 or Stress > 4).',
     },
     adrenalineRush: {
       title: 'Adrenaline Rush',
@@ -34,11 +34,15 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     calmNoon: {
       title: 'Calm Noon',
-      desc: 'Restorative afternoon break: At Night, every study action adds +6 Progress to 2 random active tasks.',
+      desc: 'Restorative afternoon break (-3 Stress): At Night, every study action adds +4 Progress to 2 random active tasks (1-day cooldown).',
     },
     buff_calm_noon: {
       title: 'Calm Noon',
-      desc: 'Restorative afternoon break: At Night, every study action adds +6 Progress to 2 random active tasks.',
+      desc: 'Restorative afternoon break (-3 Stress): At Night, every study action adds +4 Progress to 2 random active tasks (1-day cooldown).',
+    },
+    calm_noon_cooldown: {
+      title: 'Calm Noon (Cooldown)',
+      desc: 'Calm Noon is temporarily resting and can trigger again after a full 1-day cooldown.',
     },
     chronicBurnout: {
       title: 'Chronic Burnout',
@@ -54,7 +58,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     taskFreeze: {
       title: 'Task Freeze',
-      desc: 'Overwhelmed mind (Joy 0 or >3 urgent tasks): Joy recovery from Rest is halved (min +1) until Joy reaches 3.',
+      desc: 'Overwhelmed mind (Joy 0 or >3 urgent tasks): Joy recovery from Rest becomes 75% (min +2) until Joy reaches 2.',
     },
     overCapMastery: {
       title: 'Deep Course Mastery',
@@ -78,7 +82,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     debuff_food_coma: {
       title: 'Food Coma',
-      desc: 'Heavy drowsiness after a big meal: Task progress gain is reduced by 15%.',
+      desc: 'Heavy drowsiness after a big meal: Task progress gain is reduced by 10%.',
     },
     buff_conscious: {
       title: 'Conscious Focus',
@@ -138,7 +142,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_ivy_lee: {
       title: 'Ivy Lee Method (Morning Priority)',
-      desc: 'Tomorrow’s priorities prepared tonight: Next Morning, study cards or attending lecture cost 50% less Energy and gain +10 Progress.',
+      desc: 'Tomorrow’s priorities prepared tonight: Next Morning, study cards or attending lecture save 1 Energy (-1⚡) and gain +6 Progress.',
     },
     buff_flow_state: {
       title: 'Flow State (Deep Focus)',
@@ -192,7 +196,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
   'en-slang': {
     theZone: {
       title: 'The Zone',
-      desc: 'Vibes maxed out (Joy >= 9): Study cards hit +4 Progress and save 1 Stamina (drops if Joy < 9).',
+      desc: 'Locked-in chill focus (Joy >= 7, Panic <= 4): Study cards hit +5 Progress and save 1 Stamina for 2 turns (3 for Sheva; drops if Joy < 7 or Panic > 4).',
     },
     adrenalineRush: {
       title: 'Adrenaline Rush',
@@ -200,11 +204,15 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     calmNoon: {
       title: 'Calm Noon',
-      desc: 'Chill afternoon reset: At Night, every study move splashes +6 Progress onto 2 random active tasks.',
+      desc: 'Chill afternoon reset (-3 Panic): At Night, every study move splashes +4 Progress onto 2 random active tasks (1-day cooldown).',
     },
     buff_calm_noon: {
       title: 'Calm Noon',
-      desc: 'Chill afternoon reset: At Night, every study move splashes +6 Progress onto 2 random active tasks.',
+      desc: 'Chill afternoon reset (-3 Panic): At Night, every study move splashes +4 Progress onto 2 random active tasks (1-day cooldown).',
+    },
+    calm_noon_cooldown: {
+      title: 'Calm Noon (On Cooldown)',
+      desc: 'Calm Noon is on a 1-day breather before it can proc again.',
     },
     chronicBurnout: {
       title: 'Chronic Burnout',
@@ -220,7 +228,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     taskFreeze: {
       title: 'Task Freeze',
-      desc: 'Zero vibes or >3 urgent tasks: Rest Vibes recovery is halved (min +1) until Vibes hit 3.',
+      desc: 'Zero vibes or >3 urgent tasks: Rest Vibes recovery drops to 75% (min +2) until Vibes hit 2.',
     },
     overCapMastery: {
       title: 'Over-Cap Mastery',
@@ -244,7 +252,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     debuff_food_coma: {
       title: 'Food Coma',
-      desc: 'Too full to think: Task progress drops by 15%.',
+      desc: 'Too full to think: Task progress drops by 10%.',
     },
     buff_conscious: {
       title: 'Conscious Focus',
@@ -304,7 +312,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_ivy_lee: {
       title: 'Ivy Lee Method (Morning Priority)',
-      desc: 'Priorities prepped tonight: Next Morning, study cards or lecture save 50% Stamina and gain +10 Progress.',
+      desc: 'Priorities prepped tonight: Next Morning, study cards or lecture save 1 Stamina (-1⚡) and gain +6 Progress.',
     },
     buff_flow_state: {
       title: 'Flow State (Deep Focus)',
@@ -358,7 +366,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
   zh: {
     theZone: {
       title: '心流状态 (The Zone)',
-      desc: '士气高涨（愉悦 >= 9）：每张学习卡额外 +4 进度且省 1 体力（愉悦低于 9 时解除）。',
+      desc: '冷静专注（愉悦 >= 7 且压力 <= 4）：学习卡额外 +5 进度并省 1 体力，持续 2 回合（Sheva 3 回合；愉悦 < 7 或压力 > 4 解除）。',
     },
     adrenalineRush: {
       title: '肾上腺素飙升',
@@ -366,11 +374,15 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     calmNoon: {
       title: '宁静午后',
-      desc: '午后舒缓小憩：进入夜晚阶段后，每次学习行动自动为 2 个随机进行中任务 +6 进度。',
+      desc: '午后舒缓小憩（-3 压力）：进入夜晚阶段后，每次学习行动自动为 2 个随机进行中任务 +4 进度（冷却 1 天）。',
     },
     buff_calm_noon: {
       title: '宁静午后',
-      desc: '午后舒缓小憩：进入夜晚阶段后，每次学习行动自动为 2 个随机进行中任务 +6 进度。',
+      desc: '午后舒缓小憩（-3 压力）：进入夜晚阶段后，每次学习行动自动为 2 个随机进行中任务 +4 进度（冷却 1 天）。',
+    },
+    calm_noon_cooldown: {
+      title: '宁静午后（冷却中）',
+      desc: '宁静午后正在短暂冷却，需经过完整 1 天间隔后才能再次触发。',
     },
     chronicBurnout: {
       title: '深度倦怠',
@@ -386,7 +398,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     taskFreeze: {
       title: '任务僵局',
-      desc: '愉悦归零或积压过多：休息恢复愉悦减半（最少 +1），直到愉悦回到 3。',
+      desc: '愉悦归零或积压过多：休息恢复愉悦降至 75%（最少 +2），直到愉悦回到 2。',
     },
     overCapMastery: {
       title: '超纲精通',
@@ -410,7 +422,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     debuff_food_coma: {
       title: '饭气攻心',
-      desc: '吃太饱犯困：任务进度获取降低 15%。',
+      desc: '吃太饱犯困：任务进度获取降低 10%。',
     },
     buff_conscious: {
       title: '清醒专注',
@@ -470,7 +482,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_ivy_lee: {
       title: '艾维·李法则（晨间优先）',
-      desc: '今晚已拟定明日要事：次日早晨，使用学习卡或上课节省 50% 体力消耗并额外获得 +10 进度。',
+      desc: '今晚已拟定明日要事：次日早晨，使用学习卡或上课节省 1 点体力（-1⚡）并额外获得 +6 进度。',
     },
     buff_flow_state: {
       title: '心流状态（深度专注）',
@@ -524,7 +536,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
   ja: {
     theZone: {
       title: 'ザ・ゾーン',
-      desc: '絶好調（メンタル >= 9）：学習カードごとに進捗 +4、体力消費 -1（メンタルが 9 未満になると解除）。',
+      desc: '落ち着いた集中（メンタル >= 7・ストレス <= 4）：2ターン（Shevaは3ターン）学習ごとに進捗 +5 ＆ 体力 -1（条件崩れで解除）。',
     },
     adrenalineRush: {
       title: 'アドレナリン・ラッシュ',
@@ -532,11 +544,15 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     calmNoon: {
       title: '穏やかな午後',
-      desc: '昼下がりの小休止：夜フェーズに入ると、学習するたびにランダムな進行中課題 2 つへ進捗 +6。',
+      desc: '昼下がりの小休止（ストレス -3）：夜フェーズで学習するたびに進行中課題 2 つへ進捗 +4（クールダウン 1日）。',
     },
     buff_calm_noon: {
       title: '穏やかな午後',
-      desc: '昼下がりの小休止：夜フェーズに入ると、学習するたびにランダムな進行中課題 2 つへ進捗 +6。',
+      desc: '昼下がりの小休止（ストレス -3）：夜フェーズで学習するたびに進行中課題 2 つへ進捗 +4（クールダウン 1日）。',
+    },
+    calm_noon_cooldown: {
+      title: '穏やかな午後（待機中）',
+      desc: '穏やかな午後は一時休止中です。丸1日経過すると再び発動できるようになります。',
     },
     chronicBurnout: {
       title: '慢性バーンアウト',
@@ -552,7 +568,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     taskFreeze: {
       title: 'タスク・フリーズ',
-      desc: 'メンタル枯渇や課題過多：メンタルが 3 に戻るまで、休憩でのメンタル回復が半減（最低 +1）。',
+      desc: 'メンタル枯渇や課題過多：メンタルが 2 に戻るまで、休憩でのメンタル回復が 75%（最低 +2）になります。',
     },
     overCapMastery: {
       title: '発展的完全習得',
@@ -576,7 +592,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     debuff_food_coma: {
       title: '満腹眠気',
-      desc: '食べ過ぎによる強い眠気：課題進捗の獲得が 15% 減少。',
+      desc: '食べ過ぎによる強い眠気：課題進捗の獲得が 10% 減少。',
     },
     buff_conscious: {
       title: 'コンシャス集中',
@@ -636,7 +652,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_ivy_lee: {
       title: 'アイビー・リー・メソッド（朝の優先度）',
-      desc: '今夜のうちに優先順位を整理：翌朝フェーズで学習カード使用または講義出席の体力消費が 50% 軽減し、進捗 +10 を獲得。',
+      desc: '今夜のうちに優先順位を整理：翌朝フェーズで学習カード使用または講義出席の体力消費が 1 軽減（-1⚡）し、進捗 +6 を獲得。',
     },
     buff_flow_state: {
       title: 'フロー状態（極限集中）',
@@ -690,7 +706,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
   'es-MX': {
     theZone: {
       title: 'En la Zona',
-      desc: 'Ánimo al máximo (Alegría >= 9): Cada carta de estudio da +4 Progreso y ahorra 1 Energía (termina si baja de 9).',
+      desc: 'Enfoque sereno (Alegría >= 7, Estrés <= 4): Da +5 Avance y ahorra 1 Energía por 2 turnos (3 para Sheva; termina si cambia).',
     },
     adrenalineRush: {
       title: 'Subidón de Adrenalina',
@@ -698,11 +714,15 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     calmNoon: {
       title: 'Tarde Tranquila',
-      desc: 'Descanso reparador: En la Noche, cada acción de estudio suma +6 Progreso a 2 tareas activas al azar.',
+      desc: 'Descanso reparador (-3 Estrés): En la Noche, cada estudio suma +4 Avance a 2 tareas activas al azar (enfriamiento de 1 día).',
     },
     buff_calm_noon: {
       title: 'Tarde Tranquila',
-      desc: 'Descanso reparador: En la Noche, cada acción de estudio suma +6 Progreso a 2 tareas activas al azar.',
+      desc: 'Descanso reparador (-3 Estrés): En la Noche, cada estudio suma +4 Avance a 2 tareas activas al azar (enfriamiento de 1 día).',
+    },
+    calm_noon_cooldown: {
+      title: 'Tarde Tranquila (En Pausa)',
+      desc: 'Tarde Tranquila está en pausa temporal y podrá activarse de nuevo tras 1 día completo.',
     },
     chronicBurnout: {
       title: 'Burnout Crónico',
@@ -718,7 +738,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     taskFreeze: {
       title: 'Bloqueo de Tareas',
-      desc: 'Mente saturada: La recuperación de Alegría al descansar se reduce a la mitad (mín. +1) hasta llegar a 3.',
+      desc: 'Mente saturada: La recuperación de Ánimo al descansar baja al 75% (mín. +2) hasta llegar a 2.',
     },
     overCapMastery: {
       title: 'Dominio Profundo',
@@ -742,7 +762,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     debuff_food_coma: {
       title: 'Mal del Puerco',
-      desc: 'Sueño pesado tras comer mucho: El progreso de tareas baja un 15%.',
+      desc: 'Sueño pesado tras comer mucho: El avance de tareas baja un 10%.',
     },
     buff_conscious: {
       title: 'Enfoque Consciente',
@@ -802,7 +822,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_ivy_lee: {
       title: 'Método Ivy Lee (Prioridad Matutina)',
-      desc: 'Prioridades listas desde anoche: Mañana, las cartas de estudio o asistir a clase ahorran 50% de Energía y dan +10 Progreso.',
+      desc: 'Prioridades listas desde anoche: Mañana, las cartas de estudio o asistir a clase ahorran 1 de Energía (-1⚡) y dan +6 Progreso.',
     },
     buff_flow_state: {
       title: 'Estado de Flow (Enfoque Total)',

@@ -26,14 +26,14 @@
       "specialEffect": "Streak multiplier: Rewards scaling progress as long as you don't drop the bag: 8 + (n × 2) pts."
     },
     "TEK_06": {
-      "name": "The 85% Rule",
+      "name": "Rule of 85",
       "description": "Wrapping up the core parts fast instead of overthinking perfection all night.",
-      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: drops hard to +1 Progress. Once per Chapter only (comes back next Chapter, no exhaust)."
+      "specialEffect": "Regular Task (< 85%): +22 base Grind; Regular Task (≥ 85%) or Thesis: drops hard to +1 Grind. Once per Chapter only (comes back next Chapter)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "Tossing your phone to your homie until you finish writing up your whole chapter.",
-      "specialEffect": "No-mercy night grind: All task progress gained tonight hits with a 2.5x multiplier."
+      "specialEffect": "Locked-in Night grind: All task Grind gained this Night phase is doubled (2x)."
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
@@ -73,7 +73,7 @@
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "Breaking down complex college topics in simple terms as if explaining them to a freshman.",
-      "specialEffect": "Core mastery flip: Turns 50% of active task progress directly into permanent course comprehension."
+      "specialEffect": "ELI5 Mode (3 Phases): +25% Brain Juice from all plays. If Panic ≤ 3 on play, instant +2 Brain Juice."
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
@@ -83,7 +83,7 @@
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "Scanning, questioning, reading, reciting, and reviewing heavy textbook chapters.",
-      "specialEffect": "Deep dive: Massive +20 Comprehension on active course for -4 Energy."
+      "specialEffect": "Late-night deep dive: +8 Brain Juice and +15 Grind in one go."
     },
     "TEK_18": {
       "name": "The Blurting Method",
@@ -98,7 +98,7 @@
     "TEK_20": {
       "name": "Leitner System",
       "description": "Sorting study cards into boxes so you only review the hard ones more often.",
-      "specialEffect": "Card mastery: Permanently knocks -1 off future study energy costs for this subject."
+      "specialEffect": "3-Box flashcard ladder:\n• Box 1: +11 Brain Juice.\n• Box 2: +16 Brain Juice & +1 Vibe.\n• Box 3+: +21 Brain Juice, +2 Vibe & -1 Panic."
     },
     "TEK_21": {
       "name": "Mind Mapping",
@@ -113,12 +113,12 @@
     "TEK_23": {
       "name": "Side Hustle",
       "description": "Taking a chill side quest to reset your vibes while still staying productive.",
-      "specialEffect": "Fabian Exclusive: Turns spare Energy into +4 Joy and financial peace, erasing broke student stress."
+      "specialEffect": "Fabian Exclusive (1x per Chapter): -1 Mental Burden for 3 Phases + random hustle roll (+3⚡ / +3 Vibe / -3 Panic / +6 Brain Juice / +10 Grind / or -1 Vibe if delayed)."
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Pulling an all-nighter powered by coffee and energy drinks to beat the morning deadline.",
-      "specialEffect": "Thesis (< 85%): +40 Progress; Thesis (≥ 85%): 0 Progress; Regular Task: +100 Progress. Burns out after use (1x per run)."
+      "specialEffect": "Thesis (< 85%): +30 Grind; Thesis (≥ 85%): 0 Grind; Regular Task: +70 Grind. Burned after play (1x per semester)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
@@ -138,7 +138,7 @@
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "Listing 6 top tasks before hitting the bed and tackling them one by one tomorrow.",
-      "specialEffect": "Tomorrow's setup: First card played in tomorrow's Morning phase costs 0 Energy and gives +5 Progress."
+      "specialEffect": "Bedtime top-6 list: First study play next Morning gets -1 Stamina discount & +6 Grind on your target task."
     },
     "TEK_29": {
       "name": "Flow State Sprint",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Saving your hardest homework for when your brain is naturally buzzing at peak energy.",
-      "specialEffect": "Circadian buff: Doubles card numbers if played during your character's peak hours."
+      "specialEffect": "Body clock hack (1x per Chapter, 0⚡):\n• Morning: +3 Vibe & +10 Brain Juice.\n• Noon: +10 Grind & +12 Brain Juice.\n• Afternoon: +4 Stamina & -3 Panic.\n• Night: -6 Panic, -3 Vibe & +4 Stamina."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -218,7 +218,7 @@
     "TEK_44": {
       "name": "Study Group",
       "description": "Hitting the library table with your crew so everyone stays accountable and on task.",
-      "specialEffect": "Team synergy: Pumps all active group task progress by +12 points."
+      "specialEffect": "Squad study:\n• Locked in: +10 Grind & +6 Brain Juice, plus +6 Grind & +4 Brain Juice to another course.\n• Yapping Only (25% Small/Med, 40% Big/Thesis): 0 Grind, 4 Brain Juice & +3 extra Vibe."
     },
     "TEK_45": {
       "name": "Office Hours",
@@ -468,14 +468,14 @@
       "major": "B.A. Public Relations",
       "faculty": "Faculty of Communication",
       "traitName": "Social Butterfly",
-      "positiveTrait": "Whenever taking social breaks like kicking back at the cafeteria or gaming with the squad, Raden gets a sweet +2 Joy recovery bonus to keep his vibes immaculate.",
+      "positiveTrait": "Whenever Raden hits social rest breaks like hanging out with the squad, he gets +2 bonus Vibe and Hangout rests pop up 2x as often.",
       "negativeTrait": "Energy burns out mad quick when pulling late-night cram sessions. All study cards played during Night shift cost +1 extra Stamina.",
       "finalProjectSpawn": "Senior thesis project spawns between Day 8 and Day 9 of the semester.",
       "description": "Friendly PR homie carrying eldest-child expectations. Vibes with the squad but burns out fast during late-night grinds.",
       "extendedLore": "Raden is the eldest kid of a big family carrying his parents' highest hopes. His younger siblings look up to him, especially Rangga, who sees Raden as an absolute role model. On campus, Raden is a charismatic Public Relations major who thrives in student clubs. Behind his bright smile, though, he deals with eldest-child overthinking: a perfectionist worried about falling short. He's tight with Divan—finding comfort in chill chats—and often vents life struggles with Bhumi.",
       "skillName": "Social Butterfly",
       "summary": "Recharges vibes during squad hangouts, but stamina tanks super fast when forcing late-night cram sessions.",
-      "coreMechanicDesc": "Every time you take a social break (like chilling at the cafeteria or gaming with friends), Raden scores a passive +2 Joy on top of normal rest stats. But during Night shift, every study card played automatically burns +1 extra Stamina.",
+      "coreMechanicDesc": "Every social rest gives Raden +2 extra Vibe and doubles how often Hangout rests show up. At Night though, every study card costs +1 extra Stamina.",
       "advantageDesc": "With +2 Joy per squad hangout, keeping vibes above 7 is smooth sailing, popping the Confident buff to juice your odds of locking down straight A grades.",
       "challengeDesc": "Grinding during Night shift is wildly inefficient. Don't hoard homework for midnight hours since your stamina will drain double-time.",
       "studentAdvice": "Lock in during Morning, High Noon, and Sunset to hit lectures and smash tasks. When Night rolls in, chill out or crash hard to wake up with max stamina tomorrow."
@@ -485,14 +485,14 @@
       "major": "B.A. Indonesian Literature",
       "faculty": "Faculty of Humanities",
       "traitName": "Midnight Muse",
-      "positiveTrait": "Peak grind kicks into overdrive after dark. All assignment progress and course mastery cooked up during Night shift get a massive 1.75x multiplier (+75%).",
+      "positiveTrait": "Peak grind unlocks at night. All Grind Meter and Brain Juice gains from study cards at Night get boosted by 1.5x (+50%).",
       "negativeTrait": "Wakes up groggy and moving in slow-mo. During Morning Grind, card choices drop by 1 (only 2 cards in hand), and morning coffee or naps only restore 50% stamina.",
       "finalProjectSpawn": "Literary anthology thesis spawns between Day 9 and Day 12 of the semester.",
       "description": "Chill, reflective Literature student who cooks up magic during late-night hours. Pops off at midnight, but mornings are slow-mo.",
       "extendedLore": "Nirmala is a contemplative Literature major who loves her quiet solo space. She looks up to her older sibling, though they rarely hang out since her sibling moved out to live on their own. That quiet longing turns into beautiful poetry and deep essays scribbled in the dead of night. Her speech is soft, respectful, and super polite. On campus, she feels right at home with Celyn, who brings the hype, and Mahika, who brings warm, caring comfort.",
       "skillName": "Midnight Muse",
-      "summary": "Productivity goes nuclear with +75% gains at night, but mornings start mad groggy with restricted card choices.",
-      "coreMechanicDesc": "During Night shift, all task progress and subject understanding earned from study cards get juiced by 1.75x (+75%). On the flip side, Morning Grind cuts your hand size down by 1 (only 2 card options), and morning chill breaks only restore half stamina.",
+      "summary": "Night grind hits +50% harder, but mornings start slow with only 2 cards.",
+      "coreMechanicDesc": "During Night phase, all Grind and Brain Juice gains multiply by 1.5x (+50%). In the Morning, you only draw 2 cards and morning rest Stamina recovery is cut in half.",
       "advantageDesc": "Night shift is your god tier window. Big assignments and the final thesis needing huge progress can be cleared at blazing speed in just a few midnight runs.",
       "challengeDesc": "Morning Grind is Nirmala’s kryptonite. Having only 2 cards caps your tactical plays, and morning naps give only half energy.",
       "studentAdvice": "Don't sweat overworking in the morning. Breeze through morning classes, save your stamina at Noon and Sunset, then pop off with your best cards once midnight hits."
@@ -502,14 +502,14 @@
       "major": "B.F.A. Visual Communication Design",
       "faculty": "Faculty of Arts & Design",
       "traitName": "Tinker Touch",
-      "positiveTrait": "Visual perfectionism lets Celyn polish assignments past 100% up to a wild 120% cap. This over-cap progress guarantees Grade A and drops extra Rerolls.",
+      "positiveTrait": "Perfectionist polish goes up to 120%, cards with ≥10 Grind give +10% Brain Juice, and finishing Thesis ≥100% awards +0.05 GPA.",
       "negativeTrait": "Perfectionist stress triggers +1 Panic whenever playing chunky cards (>10 progress) from detail overload, and strictly forbids the 85% Clutch Rule (all tasks must hit 100% full).",
       "finalProjectSpawn": "Design portfolio final project spawns between Day 5 and Day 8 of the semester.",
       "description": "Trendy design student who refuses anything less than 120% perfection. High standards guarantee Grade A, but she despises shortcuts.",
       "extendedLore": "Celyn is a vibrant Visual Communication Design major bursting with style and hype. She fell in love with drawing as a kid, tuning out doubters who said art wouldn't pay the bills. Celyn knows the hustle, but she doesn't care: 'So what? It's my life and art is my passion!' Her vibe is breezy and funny, mixing campus slang with English phrases. She’s super close with Mahika, Nirmala, and Nindya, always hyping them up at the studio or coffee shop.",
       "skillName": "Tinker Touch",
       "summary": "Can polish assignments past 100% up to 120% to lock down top grades, but despises shortcuts and gets stressed over big tasks.",
-      "coreMechanicDesc": "Celyn can keep grinding assignments past 100% all the way up to 120%. That surplus progress locks in Grade A and stacks bonus Rerolls. However, Celyn strictly cannot use the 85% Clutch Rule (everything must hit 100%), and slapping down cards with >10 progress gives +1 Panic.",
+      "coreMechanicDesc": "Celyn can push tasks to 120%, scores +10% Brain Juice on cards with ≥10 Grind, and earns +0.05 GPA on a full ≥100% Thesis clear. No 85% Clutch shortcuts allowed, and >10 Grind cards add +1 Panic.",
       "advantageDesc": "Tasks polished to 120% guarantee Grade A and grant extra Rerolls so you can fish for whatever study cards you want.",
       "challengeDesc": "No emergency bailouts when deadlines get tight; every task must reach 100%. Dropping big progress cards also instantly spikes your Panic.",
       "studentAdvice": "Chip away bit by bit with small-to-mid cards. Never procrastinate until the final wire or you’ll get trapped by deadlines with zero 85% Clutch bailout."
@@ -519,16 +519,16 @@
       "major": "B.B.A. Business Management",
       "faculty": "Faculty of Economics & Business",
       "traitName": "Executive Excellent",
-      "positiveTrait": "Big-brain hustler with dialed-in foresight. Starts Morning Grind with 4 cards in hand, packs the exclusive 'Side Hustle' card, and cuts deadline stress in half (-50%).",
-      "negativeTrait": "Non-stop grinding makes him prone to sudden burnouts. Going a full 4-phase day without taking a single break slaps a -2 Stamina hangover penalty the next morning.",
+      "positiveTrait": "Starts Morning with 4 cards in hand, holds exclusive Side Hustle, and cuts deadline Panic by 30%.",
+      "negativeTrait": "Skipping rest for a full 4-phase day hits Fabian with a -3 Stamina crash the next morning.",
       "finalProjectSpawn": "Business valuation thesis spawns between Day 5 and Day 8 of the semester.",
       "description": "Tactical business hustler treating college like a startup. Draws 4 cards every morning, but crashes hard if he grinds all day without breaks.",
       "extendedLore": "Fabian comes from a well-off family with strict discipline. In college, he’s a Business Management major who’s a certified hustler: spotting moves, reading trends, and running projects like clockwork. But his drive to prove himself without family handouts means he holds himself to insane standards. Beyond his startups and clubs, Fabian has massive respect for Divan as a chill academic mentor.",
       "skillName": "Executive Excellent",
       "summary": "Draws extra cards every morning and laughs off deadline stress, but gotta take at least one breather a day to avoid crashing.",
-      "coreMechanicDesc": "During Morning Grind, Fabian draws 4 cards in hand (1 more than usual), holds the exclusive Side Hustle card, and cuts deadline stress by 50%. But if a full 4-phase day passes with zero chill breaks, he gets slapped with -2 Stamina fatigue next morning.",
+      "coreMechanicDesc": "Starts Morning with 4 cards, packs Side Hustle, and shaves 30% off deadline Panic. Skip resting all day and you eat a -3 Stamina hangover next morning.",
       "advantageDesc": "With 4 card choices every morning, you have max freedom to cook up your daily moves. Mental grit keeps you chill even when deadlines are breathing down your neck.",
-      "challengeDesc": "Don’t chain 4 study or class phases in a row with zero breaks. Skipping rest for a full day cuts into your morning stamina tomorrow.",
+      "challengeDesc": "Never grind 4 phases straight with zero rest or wake up with -3 Stamina.",
       "studentAdvice": "Always carve out at least 1 phase every day (Noon or Sunset is clutch) for a chill break to keep stamina topped off."
     },
     "CHR-05": {
@@ -537,15 +537,15 @@
       "faculty": "Faculty of Education",
       "traitName": "Marvelous Prodigy",
       "positiveTrait": "Values deep understanding over just chasing raw numbers. Every rest grants +2 extra Stamina, and study-related chill breaks grant a massive +150% boost to Subject Mastery.",
-      "negativeTrait": "Struggles when forced into mindless robotic grinding. Task completion efficiency drops by -15% on purely practical cards that give zero comprehension.",
+      "negativeTrait": "Pure mechanical grind slows him down: -20% Grind efficiency on practical cards with zero Brain Juice.",
       "finalProjectSpawn": "Education curriculum thesis spawns between Day 8 and Day 9 of the semester.",
       "description": "Warm, thoughtful Education major who learns by understanding concepts deeply. Crushes theory through relaxing study breaks, but hates mindless busywork.",
       "extendedLore": "Divan is a warm, patient Education major with true mentor energy. To him, studying isn't about flexing test scores, but understanding knowledge to help people out. On campus, Divan is like an older brother and trusted advisor to Raden, Fabian, and Sheva. His calm presence makes any study sesh feel grounded and low-stress.",
       "skillName": "Marvelous Prodigy",
       "summary": "Superior stamina recovery and boosted understanding via educational chill breaks, but slumps on mindless tasks without theory.",
-      "coreMechanicDesc": "Every chill break gives Divan +2 extra Stamina over baseline. Educational breaks (reading books, watching documentaries) drop a huge +150% Subject Mastery. On the flip side, task progress dips by -15% on practical cards with zero comprehension.",
+      "coreMechanicDesc": "Every rest gives +2 bonus Stamina and edu-rests give +150% Brain Juice, while zero-Brain-Juice practical cards take a -20% Grind hit.",
       "advantageDesc": "Effortlessly maxes out subject mastery (hitting 100 points) through chill educational breaks, locking in stable Grade A transcripts.",
-      "challengeDesc": "Pure practical cards with zero theory move slower (-15%). Avoid relying on raw brute grind when racing against big deadlines.",
+      "challengeDesc": "Zero-Brain-Juice practical cards lose -20% Grind speed.",
       "studentAdvice": "Stack study cards that award comprehension with educational breaks. Keep your understanding above targets to submit assignments with top honors."
     },
     "CHR-06": {
@@ -553,14 +553,14 @@
       "major": "B.S. Computer Science",
       "faculty": "Faculty of Computer Science",
       "traitName": "Peak Performance",
-      "positiveTrait": "Packs insane hyper-efficient deep focus. When locked in ('The Zone'), task speed jumps +30% with a -2 Stamina discount on cards, plus +10% bonus progress on Small tasks.",
+      "positiveTrait": "Deep focus mode ('The Zone', lasting 3 rounds for Sheva) boosts Grind +30%, cuts card Stamina cost by 2, and buffs Small tasks +10%.",
       "negativeTrait": "Social battery depletes super fast. Crowded breaks in loud cafeterias actually burn -1 Stamina instead of recharging (though solitary deep sleep gives +3 Joy).",
       "finalProjectSpawn": "Computer science software thesis project spawns between Day 9 and Day 12 of the semester.",
       "description": "Brilliant CS coder who shreds tasks when locked into The Zone. Blazes through small assignments, but loud crowds drain his battery.",
       "extendedLore": "Sheva is a brilliant, quiet Computer Science prodigy with natural coding instincts. To him, code is poetry that requires pure, unbroken focus. On campus, Sheva hides out in quiet computer labs or silent library corners. Though he seems quiet and standoffish, he genuinely appreciates friends who respect his space, especially Divan and Raden.",
       "skillName": "Peak Performance",
       "summary": "Unreal efficiency when The Zone activates and melts small tasks, but allergic to crowded social breaks.",
-      "coreMechanicDesc": "While in The Zone (peak focus), task progress pops off with +30%, all study cards get a -2 Stamina discount, and Small tasks score +10% bonus progress. However, social breaks in cafeterias drain -1 Stamina (though crashing hard gives +3 Joy).",
+      "coreMechanicDesc": "In The Zone (extended to 3 rounds), Grind jumps +30%, cards get -2 Stamina off, and Small tasks get +10%. Crowded hangouts drain -1 Stamina.",
       "advantageDesc": "In The Zone, study cards cost almost nothing (-2 Stamina) and progress goes wild. Small tasks get deleted in a flash.",
       "challengeDesc": "Never pick crowded cafeteria hangouts because your stamina will drop. Stick to solo quiet chill or deep sleep.",
       "studentAdvice": "Keep stamina steady to ride The Zone for as long as possible. Clear small tasks rapidly to wipe Mental Burden off your homework desk."
@@ -2197,6 +2197,70 @@
       "thoughtA": "Taking the offer puts a gold stamp on my resume, but balancing thesis grind after 5 PM is going to be brutal.",
       "optionB": "Decline and Speedrun Graduation!",
       "thoughtB": "Focusing 100% on the thesis locks in my degree on time with high honors, even if passing on the corporate bag hurts."
+    },
+    "EVT_13": {
+      "title": "Sick Bestie Needs Class Notes",
+      "description": "Your classmate caught a bad fever and begs for your neat weekly notes before the quiz. Helping eats up downtime, saying no feels super awkward.",
+      "optionA": "Send Clean Highlighted Notes!",
+      "thoughtA": "Prepping the notes drains stamina, yet feels good and boosts the friendship vibes.",
+      "optionB": "Drop Blurry Pics & Keep Grinding!",
+      "thoughtB": "Sending quick pics lets me protect my own brain juice and assignment grind."
+    },
+    "EVT_14": {
+      "title": "Dorm Wi-Fi Totally Dead",
+      "description": "The dorm router flatlined right when you needed papers and uploads. Your mobile hotspot is basically on life support.",
+      "optionA": "Trek to Library / Coffee Shop!",
+      "thoughtA": "Hauling my laptop out drains energy, but my tasks actually move fast once I connect.",
+      "optionB": "Go Full Offline Textbook Mode!",
+      "thoughtB": "Reading saved PDFs offline saves stamina instead of commuting around campus."
+    },
+    "EVT_15": {
+      "title": "Pop-Up Scholarship Drop",
+      "description": "Faculty just dropped a merit scholarship form due tonight. Putting together your essay and grades takes real work mid-week.",
+      "optionA": "Send Application Right Now!",
+      "thoughtA": "Getting that scholarship shot takes money stress off my back for the next few days.",
+      "optionB": "Pass & Protect Current Grind!",
+      "thoughtB": "Skipping the last-minute paperwork saves stamina for piling deadlines."
+    },
+    "EVT_16": {
+      "title": "Group Meeting Going Off Rails",
+      "description": "Your squad meeting turned into two hours of memes with zero work split up before deadline. Time to make a call.",
+      "optionA": "Step Up & Assign Roles Hard!",
+      "thoughtA": "Being strict makes things tense for a sec, yet the squad locks in and progress flies.",
+      "optionB": "Chill Vibe & Walk Through Material!",
+      "thoughtB": "Keeping vibes chill costs more stamina, though everyone finally understands the topic."
+    },
+    "EVT_17": {
+      "title": "Surprise Pop Quiz",
+      "description": "Professor slaps down a surprise essay quiz at the door. If your Brain Juice on this subject is solid, it is free real estate.",
+      "optionA": "Lock In & Crush Every Question!",
+      "thoughtA": "Going hard tests my mastery — if I already passed 50% Brain Juice, extra gains lock in!",
+      "optionB": "Cruise Through Without Stressing!",
+      "thoughtB": "Writing just enough keeps my vibes and stamina intact for later."
+    },
+    "EVT_18": {
+      "title": "Professor Grants Extension",
+      "description": "Everyone is drowning in lab reports, so the lecturer offers extra deadline breathing room for cleaner drafts.",
+      "optionA": "Grab +4 Phases Extra Time!",
+      "thoughtA": "Extra time melts my panic away even if my task momentum pauses a bit.",
+      "optionB": "No Thanks, Finish On Time!",
+      "thoughtB": "Grinding to hit the first deadline hurts stamina, yet rockets task progress up."
+    },
+    "EVT_19": {
+      "title": "Free Career & Thesis Webinar",
+      "description": "Student council runs a free alumni talk on building portfolios and surviving your Senior Thesis.",
+      "optionA": "Tune In Live & Ask Questions!",
+      "thoughtA": "Alumni tips recharge my vibe and brain juice even if task progress dips slightly.",
+      "optionB": "Second-Screen Audio While Grinding!",
+      "thoughtB": "Multitasking keeps progress ticking up even if it drains a bit of stamina."
+    },
+    "EVT_20": {
+      "title": "New Thesis Advisor Switch",
+      "description": "Your main advisor went abroad and the department swapped in a strict substitute with totally new formatting rules.",
+      "optionA": "Coin-Flip Speed Adapt!",
+      "thoughtA": "Trying to match the new style overnight could pay off big or blow up into revisions.",
+      "optionB": "Play Safe & Consult Gradually!",
+      "thoughtB": "Taking careful baby steps guarantees steady thesis progress with zero drama."
     }
   },
   "endings": {
@@ -2729,7 +2793,7 @@
     },
     "ACH_096": {
       "name": "Pure Thesis (No 85% Bailout)",
-      "desc": "Got 100% progress AND 100% understanding on your Thesis without the 85% rule bailout. Masterpiece.",
+      "desc": "Got 100% progress AND 100% understanding on your Thesis without the 85% clutch bailout. Masterpiece.",
       "hint": "Don't use clutch submit. Grind both comprehension and progress to 100% legitimately."
     },
     "ACH_097": {

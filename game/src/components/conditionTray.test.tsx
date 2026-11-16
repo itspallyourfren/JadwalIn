@@ -20,6 +20,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
       { key: 'tahu_celah', expectedType: 'BUFF' },
       { key: 'meja_bersih', expectedType: 'BUFF' },
       { key: 'jam_terbang', expectedType: 'BUFF' },
+      { key: 'calm_noon_cooldown', expectedType: 'SPECIAL' },
     ];
 
     for (const { key, expectedType } of v2Keys) {

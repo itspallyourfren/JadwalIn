@@ -26,14 +26,14 @@
       "specialEffect": "Racha de constancia: Otorga avance progresivo al jugarse de forma consecutiva sin romper la cadena: 8 + (n × 2) pts."
     },
     "TEK_06": {
-      "name": "The 85% Rule",
+      "name": "Rule of 85",
       "description": "Cierras lo esencial de la tarea sin quedarte puliendo detalles innecesarios toda la noche.",
-      "specialEffect": "Tarea normal (< 85%): +25 Avance base; Tarea normal (≥ 85%) o Tesis: cae drásticamente a +1 Avance. Solo 1 vez por Capítulo (regresa en el siguiente, no se agota)."
+      "specialEffect": "Tarea normal (< 85%): +22 Avance base; Tarea normal (≥ 85%) o Tesis: cae drásticamente a +1 Avance. Solo 1 vez por Capítulo (regresa en el siguiente)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",
       "description": "Le dejas tu celular a un compa hasta que no acabes todo el esquema del capítulo.",
-      "specialEffect": "Pacto nocturno inquebrantable: Todo el avance de tareas obtenido durante esta fase Nocturna se multiplica por 2.5x."
+      "specialEffect": "Pacto nocturno firme: Todo el avance ganado en esta fase de Noche se multiplica por 2x (+100%)."
     },
     "TEK_08": {
       "name": "The 10-Minute Rule",
@@ -73,7 +73,7 @@
     "TEK_15": {
       "name": "Feynman Technique",
       "description": "Explicas conceptos complicados con palabras tan sencillas que hasta tu hermanito te entendería.",
-      "specialEffect": "Conversión a maestría profunda: Convierte el 50% del avance de la tarea activa directamente en Comprensión permanente."
+      "specialEffect": "Explicación simple (3 Fases): +25% Entendimiento en toda acción. Si Estrés ≤ 3 al jugarla, +2 Entendimiento extra al instante."
     },
     "TEK_16": {
       "name": "Active Recall & Flashcard",
@@ -83,7 +83,7 @@
     "TEK_17": {
       "name": "SQ3R Method",
       "description": "Revisas, preguntas, lees, recitas y repasas cada capítulo para que se te quede grabado.",
-      "specialEffect": "Dominio exhaustivo del texto: Otorga un masivo +20 de Comprensión en la materia activa a cambio de -4 de Energía."
+      "specialEffect": "Lectura nocturna profunda: Otorga +8 Entendimiento y +15 Avance de golpe."
     },
     "TEK_18": {
       "name": "The Blurting Method",
@@ -98,7 +98,7 @@
     "TEK_20": {
       "name": "Leitner System",
       "description": "Separas tus tarjetas en cajitas para repasar más seguido solo los temas que se te complican.",
-      "specialEffect": "Sistema de repaso espaciado: Reduce permanentemente en -1 el coste de Energía de futuros estudios en esta materia."
+      "specialEffect": "3 cajas espaciadas:\n• Caja 1: +11 Entendimiento.\n• Caja 2: +16 Entendimiento y +1 Ánimo.\n• Caja 3+: +21 Entendimiento, +2 Ánimo y -1 Estrés."
     },
     "TEK_21": {
       "name": "Mind Mapping",
@@ -113,12 +113,12 @@
     "TEK_23": {
       "name": "Side Hustle",
       "description": "Despejarte avanzando en un proyecto secundario chido para recuperar el ánimo.",
-      "specialEffect": "Exclusivo de Fabian: Convierte la Energía sobrante en +4 de Joy y ganancias, disolviendo el estrés financiero."
+      "specialEffect": "Exclusiva de Fabian (1x por Capítulo): -1 Carga Mental por 3 Fases y tirada aleatoria (+3⚡ / +3 Ánimo / -3 Estrés / +6 Entendimiento / +10 Avance / o -1 Ánimo si se atrasa)."
     },
     "TEK_24": {
       "name": "All-Nighter Cramming",
       "description": "Quedarte en vela toda la madrugada a base de café para entregar antes de que cante el gallo.",
-      "specialEffect": "Tesis (< 85%): +40 Avance; Tesis (≥ 85%): 0 Avance; Tarea normal: +100 Avance. Se agota tras jugarla (1x por semestre)."
+      "specialEffect": "Tesis (< 85%): +30 Avance; Tesis (≥ 85%): 0 Avance; Tarea normal: +70 Avance. Se agota tras usarla (1x por semestre)."
     },
     "TEK_25": {
       "name": "Eisenhower Matrix",
@@ -138,7 +138,7 @@
     "TEK_28": {
       "name": "Ivy Lee Method",
       "description": "Anotas las seis tareas clave antes de dormir y las vas tachando en orden al día siguiente.",
-      "specialEffect": "Preparación matutina: Tu primera carta jugada en la siguiente fase de la Mañana cuesta 0 Energía y gana +5 de Avance."
+      "specialEffect": "Lista nocturna de 6 prioridades: La primera acción de estudio mañana cuesta -1 Pilas y suma +6 Avance a tu tarea elegida."
     },
     "TEK_29": {
       "name": "Flow State Sprint",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Haces la tarea más pesada en las horas del día en que tu mente está al tiro y con más pila.",
-      "specialEffect": "Ritmo biológico óptimo: Duplica la efectividad de la carta si se juega durante la fase designada de tu personaje."
+      "specialEffect": "Ritmo biológico (1x por Capítulo, 0⚡):\n• Mañana: +3 Ánimo y +10 Entendimiento.\n• Mediodía: +10 Avance y +12 Entendimiento.\n• Tarde: +4 Pilas y -3 Estrés.\n• Noche: -6 Estrés, -3 Ánimo y +4 Pilas."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -218,7 +218,7 @@
     "TEK_44": {
       "name": "Study Group",
       "description": "Te sientas en la biblioteca con amigos para que la presencia del grupo te obligue a jalar.",
-      "specialEffect": "Sinergia colaborativa: Incrementa el avance de todas las tareas grupales activas en el escritorio en +12 puntos."
+      "specialEffect": "Estudio en equipo:\n• Efectivo: +10 Avance y +6 Entendimiento, más +6 Avance y +4 Entendimiento en otra materia.\n• Puro chisme (25% Peq/Med, 40% Grande/Tesis): 0 Avance, 4 Entendimiento y +3 Ánimo extra."
     },
     "TEK_45": {
       "name": "Office Hours",
@@ -468,14 +468,14 @@
       "major": "Licenciatura en Relaciones Públicas",
       "faculty": "Facultad de Comunicación",
       "traitName": "Social Butterfly",
-      "positiveTrait": "Al tomar descansos sociales como pasar el rato en la cafetería o jugar videojuegos con amigos, Raden gana un bono de recuperación adicional de +2 Joy para mantener el ánimo a tope.",
+      "positiveTrait": "Al descansar socializando con amigos, Raden recupera +2 Ánimo extra y los descansos de Salir de Rol aparecen el doble (2x) de seguido.",
       "negativeTrait": "La energía se drena mucho más rápido al forzar el estudio nocturno. Todas las cartas de técnica jugadas en la Noche cuestan +1⚡ más de Energía.",
       "finalProjectSpawn": "El proyecto de tesis aparecerá entre el Día 8 y el Día 9 del semestre.",
       "description": "Estudiante de Relaciones Públicas carismático y sociable que carga con las expectativas de hermano mayor. Brilla con los amigos, pero estudiar de madrugada lo desgasta al doble.",
       "extendedLore": "Raden es el primogénito de una familia numerosa y el pilar de las altas expectativas de sus padres. Sus hermanos menores lo adoran, especialmente Rangga, quien lo ve como un modelo a seguir ejemplar. En el campus, Raden es un líder estudiantil activo y extrovertido. Sin embargo, bajo su sonrisa amable carga con la ansiedad del hermano mayor: perfeccionista y temeroso de fallar y defraudar a su familia. Es muy cercano a Divan —con quien calma su ansiedad mediante charlas reflexivas— y suele desahogarse y darse apoyo mutuo con Bhumi.",
       "skillName": "Social Butterfly",
       "summary": "Recarga Joy mental en actividades sociales, pero su energía cae en picada si fuerza el estudio a altas horas de la noche.",
-      "coreMechanicDesc": "Cada vez que realiza un descanso social (como convivir en la cafetería o jugar con amigos), Raden obtiene una bonificación pasiva de +2 Joy por encima de la recuperación normal. Sin embargo, en el turno de la Noche, todas las cartas de técnica de estudio cuestan automáticamente +1 Energía adicional.",
+      "coreMechanicDesc": "Cada descanso social suma +2 Ánimo extra y duplica (2x) la probabilidad de que salga Salir de Rol. En cambio, estudiar de Noche cuesta +1 Pilas adicional.",
       "advantageDesc": "Con +2 Joy por cada descanso social, es facilísimo mantener Joy arriba de 7, activando el estado de Confianza para elevar drásticamente las probabilidades de sacar calificación A en tus materias.",
       "challengeDesc": "Estudiar de noche es sumamente ineficiente. Evita acumular tareas para la madrugada porque tu energía se consumirá al doble de velocidad.",
       "studentAdvice": "Aprovecha la Mañana, Mediodía y Tarde para asistir a clases y avanzar tareas. Cuando llegue la Noche, úsala para relajarte o dormir profundamente para recargar toda tu energía para el día siguiente."
@@ -485,14 +485,14 @@
       "major": "Licenciatura en Literatura Indonesia",
       "faculty": "Facultad de Humanidades",
       "traitName": "Midnight Muse",
-      "positiveTrait": "Su productividad máxima estalla en la noche. Todo el progreso de tareas y la comprensión obtenidos mediante cartas en la Noche se multiplican por 1.75x (+75%).",
+      "positiveTrait": "Su pico de productividad brilla de noche. Todo el avance y entendimiento de cartas de estudio en Noche se multiplica por 1.5x (+50%).",
       "negativeTrait": "Despierta somnolienta y lenta por la mañana. En la Mañana, las opciones de cartas en mano se reducen en 1 (solo 2 cartas disponibles) y el descanso matutino rinde la mitad.",
       "finalProjectSpawn": "La tesis de antología literaria aparecerá entre el Día 9 y el Día 12 del semestre.",
       "description": "Estudiante de Literatura contemplativa y solitaria que halla profunda inspiración en el silencio de la medianoche. Brutalmente productiva de noche, pero le cuesta arrancar por la mañana.",
       "extendedLore": "Nirmala es una estudiante de Literatura reflexiva que encuentra paz en la soledad. Admira profundamente a su hermano mayor, aunque casi no se ven desde que él se independizó. Esa añoranza silenciosa se transforma en hermosos versos y ensayos que escribe en la quietud de la noche. Su hablar es dulce, respetuoso y considerado. En el campus se siente cómoda junto a Celyn, quien siempre llena de alegría el ambiente, y Mahika, quien le brinda un cariño cálido y atento.",
       "skillName": "Midnight Muse",
-      "summary": "La productividad se dispara un +75% por la noche, pero las mañanas inician lentas y con cartas limitadas.",
-      "coreMechanicDesc": "Durante la Noche, todo el Progreso de Tareas y los Puntos de Comprensión de cartas se multiplican por 1.75x (+75%). Por el contrario, en la Mañana, las cartas en mano se reducen en 1 (solo 2 opciones) y la energía recuperada al descansar por la mañana se reduce a la mitad.",
+      "summary": "La productividad nocturna sube +50%, pero las mañanas arrancan lentas con 2 cartas.",
+      "coreMechanicDesc": "En Noche el Avance y Entendimiento suben a 1.5x (+50%). En Mañana solo roba 2 cartas y su recuperación matutina se reduce a la mitad.",
       "advantageDesc": "La noche es tu momento de oro. Las tareas grandes y la tesis que demandan enorme progreso pueden liquidarse a velocidad récord en unas cuantas noches de estudio.",
       "challengeDesc": "La mañana es el punto más débil de Nirmala. Tener solo 2 cartas limita tus opciones tácticas, y descansar por la mañana rinde solo la mitad de energía.",
       "studentAdvice": "No te sobreexijas por la mañana. Asiste a tus clases temprano con calma, reserva tu energía al mediodía o tarde, y desata tus mejores cartas cuando caiga la noche."
@@ -502,14 +502,14 @@
       "major": "Licenciatura en Diseño de Comunicación Visual",
       "faculty": "Facultad de Artes y Diseño",
       "traitName": "Tinker Touch",
-      "positiveTrait": "Su exigencia visual le permite pulir tareas más allá del 100% hasta un tope del 120%. Este progreso extra asegura calificaciones A y otorga giros extra de Buscar Ideas (Reroll).",
+      "positiveTrait": "Pule tareas hasta 120%, las cartas con ≥10 de Avance dan +10% Entendimiento y completar la Tesis al ≥100% otorga +0.05 GPA.",
       "negativeTrait": "El perfeccionismo le causa +1 Estrés cada vez que juega cartas con progreso alto (>10 puntos) por el exceso de detalle, y rechaza tajantemente la Regla del 85% (todo al 100%).",
       "finalProjectSpawn": "El portafolio de diseño final aparecerá entre el Día 5 y el Día 8 del semestre.",
       "description": "Estudiante de diseño moderna y apasionada que no acepta nada inferior al 120% de perfección. Garantiza excelentes notas, pero detesta los atajos y se estresa con proyectos pesados.",
       "extendedLore": "Celyn es una estudiante de Diseño vibrante, llena de estilo y energía. Se enamoró del dibujo desde niña, ignorando a quienes decían que el arte no tenía futuro: \"¡¿Y qué?! ¡Es mi vida y el arte es mi pasión!\". Habla con frescura, mezclando modismos locales e inglés casual. En el campus es inseparable de Mahika, Nirmala y Nindya, siempre lista para animarlas en el taller de diseño o con un buen café.",
       "skillName": "Tinker Touch",
       "summary": "Capaz de pulir tareas hasta el 120% para asegurar la nota máxima, pero prohíbe atajos y se estresa con tareas grandes.",
-      "coreMechanicDesc": "Celyn puede continuar trabajando en tareas después del 100% hasta alcanzar un tope máximo del 120%. El progreso excedente mejora la calificación final y otorga cargas adicionales de Buscar Ideas (Reroll). Sin embargo, Celyn tiene estrictamente prohibido usar la Regla del 85% Entrega de Pánico (todo debe estar al 100%), y jugar cartas de más de 10 puntos de progreso genera +1 Estrés.",
+      "coreMechanicDesc": "Puede llevar tareas al 120%, gana +10% Entendimiento en cartas de ≥10 Avance y +0.05 GPA al entregar la Tesis al ≥100%. No puede usar la Regla del 85% y cartas >10 Avance dan +1 Estrés.",
       "advantageDesc": "Las tareas pulidas al 120% garantizan la calificación más alta (Grado A) y otorgan cargas de Reroll adicionales para buscar las cartas de técnica deseadas.",
       "challengeDesc": "No hay salidas de emergencia cuando el tiempo apremia; cada tarea debe completarse al 100%. Jugar cartas agresivas de mucho progreso elevará de inmediato el nivel de estrés.",
       "studentAdvice": "Adopta una estrategia paso a paso usando cartas de escala pequeña a mediana. Evita postergar el trabajo hasta el final para no quedar atrapado por la entrega sin el salvavidas del 85%."
@@ -519,16 +519,16 @@
       "major": "Licenciatura en Administración de Empresas",
       "faculty": "Facultad de Economía y Negocios",
       "traitName": "Executive Excellent",
-      "positiveTrait": "Estratega de negocios con gran visión. Inicia la Mañana con 4 cartas en mano, cuenta con la carta exclusiva \"Side Hustle\" y reduce el estrés por entregas en un 50%.",
-      "negativeTrait": "Su ritmo imparable lo expone a colapsos físicos. Pasar un día completo (4 turnos) sin descansar le impone una penalización de fatiga de -2 Energía a la mañana siguiente.",
+      "positiveTrait": "Arranca la Mañana con 4 cartas, tiene la carta exclusiva Chamba Extra y reduce el estrés de fechas límite en 30%.",
+      "negativeTrait": "Pasar un día completo (4 fases) sin descansar le aplica -3 Pilas de fatiga a la mañana siguiente.",
       "finalProjectSpawn": "La tesis de valuación empresarial aparecerá entre el Día 5 y el Día 8 del semestre.",
       "description": "Estudiante de Administración con mente de tiburón que gestiona el semestre como una empresa. Inicia con 4 cartas matutinas, pero colapsa si no descansa en todo el día.",
       "extendedLore": "Fabian proviene de una familia acomodada y de férrea disciplina. En la universidad es un líder estudiantil y un auténtico \"hustler\": detecta oportunidades, analiza tendencias y maneja calendarios como un reloj. Sin embargo, su afán por destacar sin la sombra familiar lo lleva a exigirse demasiado. Fuera de sus negocios y proyectos, respeta profundamente a Divan como un mentor académico sabio y sereno.",
       "skillName": "Executive Excellent",
       "summary": "Más cartas por la mañana y gran resistencia al estrés de entrega, pero debe descansar al menos una vez al día para no colapsar.",
-      "coreMechanicDesc": "En la Mañana, Fabian inicia con 4 cartas en mano (1 más que el resto), cuenta con la carta exclusiva Side Hustle y reduce el estrés de entregas en 50%. No obstante, si pasa un día completo (4 turnos) sin descansar, a la mañana siguiente sufrirá una penalización de -2 Energía por fatiga.",
+      "coreMechanicDesc": "Inicia la Mañana con 4 cartas, posee Chamba Extra y recorta 30% del estrés límite. Si pasa un día entero sin descansar, sufre -3 Pilas al amanecer.",
       "advantageDesc": "Tener 4 cartas cada mañana te da una libertad enorme para planear tu día. Su fortaleza mental también te permite avanzar tareas con tranquilidad aun con el tiempo encima.",
-      "challengeDesc": "No te obligues a estudiar o tomar clases 4 turnos seguidos sin parar. Saltarte el descanso de un día completo mermará directamente tu energía matutina.",
+      "challengeDesc": "Si pasas las 4 fases sin descansar, despiertas con -3 Pilas.",
       "studentAdvice": "Reserva siempre al menos 1 turno al día (Mediodía o Tarde son ideales) para tomar un descanso y recargar tu energía para aprovechar las 4 cartas matutinas."
     },
     "CHR-05": {
@@ -537,15 +537,15 @@
       "faculty": "Facultad de Educación",
       "traitName": "Marvelous Prodigy",
       "positiveTrait": "Prioriza la comprensión conceptual profunda sobre memorizar cifras. Todo descanso otorga +2 Energía extra y los descansos educativos potencian la Comprensión en +150%.",
-      "negativeTrait": "Se traba cuando se le obliga a hacer tareas mecánicas. La eficiencia disminuye un -15% en cartas prácticas que no otorgan puntos de comprensión.",
+      "negativeTrait": "Se frena con tareas mecánicas: la eficiencia de avance cae -20% en cartas prácticas sin puntos de entendimiento.",
       "finalProjectSpawn": "La tesis de desarrollo curricular educativo aparecerá entre el Día 8 y el Día 9 del semestre.",
       "description": "Estudiante de Educación paciente y sabio que concibe el aprendizaje como un viaje transformador. Recupera más energía al descansar y domina la teoría, pero detesta el trabajo monótono.",
       "extendedLore": "Divan es un estudiante de Educación cálido, paciente y con vocación genuina de maestro. Para él, estudiar no es presumir calificaciones, sino entender la esencia del conocimiento para servir a los demás. En el campus es visto como un hermano mayor y consejero de confianza por Raden, Fabian y Sheva. Su serenidad disipa cualquier tensión en el estudio.",
       "skillName": "Marvelous Prodigy",
       "summary": "Mayor recuperación de energía y multiplica la comprensión mediante descansos educativos, pero es menos eficiente en tareas prácticas sin teoría.",
-      "coreMechanicDesc": "Cada vez que descansa, Divan obtiene +2 Energía por encima de lo normal. Los descansos educativos (leer libros, ver documentales) otorgan un bono de +150% de Comprensión. En cambio, su eficiencia de progreso baja -15% si usa cartas prácticas sin contenido teórico.",
+      "coreMechanicDesc": "Cada descanso le da +2 Pilas extra y los descansos educativos +150% Entendimiento, pero cartas prácticas sin entendimiento rinden -20% en avance.",
       "advantageDesc": "Mantiene con facilidad una comprensión sobresaliente (hasta 100 puntos) con descansos provechosos, asegurando calificaciones finales de Grado A.",
-      "challengeDesc": "Las cartas prácticas sin teoría avanzan más lento (-15%). Evita depender solo de cartas de fuerza bruta para entregas grandes.",
+      "challengeDesc": "Las cartas prácticas sin entendimiento sufren -20% de avance.",
       "studentAdvice": "Combina cartas que aporten comprensión con descansos educativos. Mantén la comprensión por encima de las metas para entregar tareas con honores."
     },
     "CHR-06": {
@@ -553,14 +553,14 @@
       "major": "Licenciatura en Ciencias de la Computación",
       "faculty": "Facultad de Ciencias de la Computación",
       "traitName": "Peak Performance",
-      "positiveTrait": "Capacidad de hiperconcentración formidable. Al entrar en \"La Zona\" (The Zone), la eficiencia sube +30%, las cartas tienen descuento de -2⚡ y las tareas Pequeñas ganan +10% de progreso.",
+      "positiveTrait": "En estado de enfoque total (La Zona, extendida a 3 fases para Sheva), el avance sube +30%, las cartas ahorran -2 Pilas y tareas pequeñas ganan +10%.",
       "negativeTrait": "Batería social muy limitada. Estar en cafeterías ruidosas le resta -1 Energía en vez de recuperarlo (aunque dormir profundamente a solas le otorga +3 Joy).",
       "finalProjectSpawn": "El proyecto de software de tesis en ciencias computacionales aparecerá entre el Día 9 y el Día 12 del semestre.",
       "description": "Genio informático callado e intuitivo. Al entrar en estado de flujo destruye tareas pequeñas en instantes, pero las multitudes lo agotan rápidamente.",
       "extendedLore": "Sheva es un prodigio de la computación brillante y reservado, con una intuición algorítmica descomunal. Para él, el código es poesía lógica que requiere concentración total. En la universidad prefiere los laboratorios solitarios o los rincones tranquilos de la biblioteca. Aunque parezca distante, valora mucho a amigos como Divan y Raden, quienes jamás invaden su espacio personal.",
       "skillName": "Peak Performance",
       "summary": "Eficiencia letal al activar La Zona arrasando tareas pequeñas, pero alérgico al descanso en lugares concurridos.",
-      "coreMechanicDesc": "En La Zona (The Zone), la eficiencia de tareas sube +30%, todas las cartas reciben descuento de -2 Energía y las tareas Pequeñas reciben +10% de progreso adicional. Sin embargo, su energía social es frágil: descansar en cafeterías abarrotadas le resta -1 Energía (aunque el sueño profundo le da +3 Joy).",
+      "coreMechanicDesc": "En La Zona (3 fases de duración), gana +30% de avance, -2 Pilas de costo y +10% en tareas pequeñas. Descansar en lugares concurridos le drena -1 Pilas.",
       "advantageDesc": "En La Zona, las cartas cuestan casi nada (descuento de -2⚡) y el progreso vuela. Las tareas pequeñas desaparecen en un abrir y cerrar de ojos.",
       "challengeDesc": "Nunca elijas descansos sociales concurridos porque perderás energía. Opta siempre por descansos silenciosos a solas o sueño profundo.",
       "studentAdvice": "Conserva tu energía alta para prolongar La Zona lo más posible. Liquida tareas pequeñas con rapidez para limpiar la Carga Mental de tu escritorio."
@@ -2197,6 +2197,70 @@
       "thoughtA": "Aceptar me abre las puertas al campo laboral real, aunque tendré que partirme el lomo avanzando la tesis de noche.",
       "optionB": "¡Rechazar y Enfocarme en Graduarme a Tiempo!",
       "thoughtB": "Dedicarme al 100% a la tesis me asegura titularme a tiempo con honores, aunque posponga entrar al mundo corporativo."
+    },
+    "EVT_13": {
+      "title": "Amigo Enfermo Pide Apuntes",
+      "description": "Tu compañero tiene fiebre alta y te ruega fotos y un resumen de los apuntes antes del quiz. Ayudarlo consume descanso, pero decirle que no da pena.",
+      "optionA": "¡Ordenar y Mandar Apuntes Completos!",
+      "thoughtA": "Pasar en limpio los apuntes cansa un poco, pero me deja tranquilo y fortalece la amistad.",
+      "optionB": "¡Mandar Fotos Rápidas y Seguir Estudiando!",
+      "thoughtB": "Mando fotos rápidas para no frenar mi propio avance y comprensión en la materia."
+    },
+    "EVT_14": {
+      "title": "Apagón Total de Wi-Fi",
+      "description": "El internet del cuarto murió justo cuando ibas a descargar lecturas y subir tu borrador. Tus datos móviles están casi en cero.",
+      "optionA": "¡Correr a la Biblioteca o Cafetería!",
+      "thoughtA": "Caminar buscando buen Wi-Fi gasta pilas, pero al menos mis tareas avanzan de volada.",
+      "optionB": "¡Repasar Libros y Archivos Offline!",
+      "thoughtB": "Mejor ahorro pilas leyendo el material guardado en la lap sin salir a dar vueltas."
+    },
+    "EVT_15": {
+      "title": "Convocatoria Exprés de Beca",
+      "description": "La facultad abrió una beca de excelencia cuyo papeleo cierra hoy mismo. Armar la carta de motivos entre clases exige esfuerzo extra.",
+      "optionA": "¡Subir Papeles y Aplicar Ya!",
+      "thoughtA": "Quedar registrado me quita un peso financiero de encima y bajará el estrés los próximos días.",
+      "optionB": "¡Pasar Esta Vez y Cuidar mi Ritmo!",
+      "thoughtB": "Evitar trámites de último minuto conserva mis pilas intactas para las entregas actuales."
+    },
+    "EVT_16": {
+      "title": "Junta de Equipo Hecha un Caos",
+      "description": "La reunión de equipo se fue en puro chisme sin repartir nada y la fecha límite está encima. Toca decidir cómo reaccionar.",
+      "optionA": "¡Tomar el Mando y Repartir Tareas!",
+      "thoughtA": "Ponerse firme tensa un poco el ambiente, pero el equipo responde y el avance se dispara.",
+      "optionB": "¡Guiar con Calma y Repasar el Tema!",
+      "thoughtB": "Mantener buena vibra gasta más pilas sociales, aunque todos entendemos mejor la materia."
+    },
+    "EVT_17": {
+      "title": "Quiz Sorpresa al Inicio de Clase",
+      "description": "El profe reparte un quiz sorpresa antes de empezar la clase. Si ya dominas bien la materia, es oportunidad de oro para lucirte.",
+      "optionA": "¡Contestar en Serio a Fondo!",
+      "thoughtA": "Exprimirme aquí prueba cuánto domino — si ya paso del 50% de Entendimiento habrá bono extra.",
+      "optionB": "¡Responder Tranquilo sin Paniquear!",
+      "thoughtB": "Contesto lo básico sin desgastarme de más para cuidar ánimo y pilas."
+    },
+    "EVT_18": {
+      "title": "El Profe Ofrece Prórroga",
+      "description": "Al ver a todo el grupo saturado con prácticas, el profesor ofrece extender la fecha límite para entregar trabajos mejor pulidos.",
+      "optionA": "¡Aceptar +4 Fases Extra de Plazo!",
+      "thoughtA": "Ese respiro extra baja muchísimo la presión aunque mi avance baje un poquito hoy.",
+      "optionB": "¡Rechazar y Terminar a Tiempo!",
+      "thoughtB": "Acelerar hacia la entrega original cansa bastante, pero dispara el avance de la tarea."
+    },
+    "EVT_19": {
+      "title": "Webinar Gratis de Carrera y Tesis",
+      "description": "La sociedad de alumnos organiza una charla gratuita con egresados sobre portafolio laboral y cómo sacar adelante la tesis.",
+      "optionA": "¡Entrar en Vivo y Preguntar!",
+      "thoughtA": "Escuchar consejos reales sube el ánimo y la comprensión aunque pause tantito la tarea.",
+      "optionB": "¡Dejarlo de Fondo Mientras Avanzo!",
+      "thoughtB": "Escribir mientras escucho de reojo mantiene el avance andando pese al cansancio."
+    },
+    "EVT_20": {
+      "title": "Cambio Repentino de Asesor de Tesis",
+      "description": "Tu asesor principal salió de viaje y el departamento asignó a un suplente con criterios y estilo de revisión totalmente distintos.",
+      "optionA": "¡Adaptación Relámpago al Nuevo Estilo!",
+      "thoughtA": "Ajustar toda la tesis de golpe es volado: si pega avanzo muchísimo, si falla toca doble estrés.",
+      "optionB": "¡Consultar Paso a Paso sin Riesgos!",
+      "thoughtB": "Ir con calma paso a paso asegura avance constante en la tesis sin arriesgarlo todo."
     }
   },
   "endings": {

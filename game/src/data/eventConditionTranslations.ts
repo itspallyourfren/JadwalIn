@@ -618,6 +618,50 @@ export const EVENT_CONDITION_TRANSLATIONS: Record<string, Partial<Record<string,
       desc: 'Enfoque en titularse: Cada acción en la Tesis otorga +3 Progreso adicional.',
     },
   },
+  evt_beasiswa_terdaftar: {
+    en: {
+      title: 'Scholarship Applicant',
+      desc: 'Scholarship relief keeps stress down: Every day transition automatically reduces Stress by -1 for 2 days.',
+    },
+    'en-slang': {
+      title: 'Scholarship Pending',
+      desc: 'Financial peace of mind: Overnight cycle shifts automatically drop Panic by -1 for 2 days.',
+    },
+    zh: {
+      title: '奖学金在审',
+      desc: '奖学金减轻财务顾虑: 连续 2 天每次日夜交替时，压力自动减少 -1 点。',
+    },
+    ja: {
+      title: '奨学金申請中',
+      desc: '給付への安心感: 2日間のあいだ、日付変更ごとにストレスが自動で -1 緩和されます。',
+    },
+    'es-MX': {
+      title: 'Beca Registrada',
+      desc: 'Alivio financiero: Cada cambio de día reduce automáticamente el Estrés en -1 durante 2 días.',
+    },
+  },
+  evt_disegani: {
+    en: {
+      title: 'Commanding Respect',
+      desc: 'Assertive leadership in your team: Every study card played for 2 phases grants an extra +1 Understanding.',
+    },
+    'en-slang': {
+      title: 'Team Respect',
+      desc: 'Took charge like a boss: Every study card over the next 2 phases scores +1 extra Brain Juice.',
+    },
+    zh: {
+      title: '备受敬重',
+      desc: '展现团队领导力: 未来 2 个阶段内，每次打出的学习行动额外获得 +1 理解度。',
+    },
+    ja: {
+      title: '一目置かれる存在',
+      desc: 'リーダーシップを発揮: 2フェーズの間、各学習カードで追加の理解度 +1 を獲得。',
+    },
+    'es-MX': {
+      title: 'Respetado por el Equipo',
+      desc: 'Liderazgo firme: Cada carta de estudio durante 2 fases suma +1 de Entendimiento extra.',
+    },
+  },
 };
 
 export function getEventConditionDisplay(

@@ -74,17 +74,17 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
 
   it('verifies that specialEffect texts strictly reflect actual engine mechanics and stat math', () => {
     const tek17 = teknikJson.find((c) => c.id === 'TEK_17')
-    expect(tek17?.specialEffect).toContain('+18 Kemajuan Tugas')
+    expect(tek17?.specialEffect).toContain('+15 Kemajuan Tugas')
 
     const tek23 = teknikJson.find((c) => c.id === 'TEK_23')
     expect(tek23?.specialEffect).toContain('Beban Mental sebesar -1 poin selama 3 babak')
-    expect(tek23?.specialEffect).toContain('0.5% Joki Tugas non-TA')
+    expect(tek23?.specialEffect).not.toContain('Joki')
     expect(tek23?.specialEffect).toContain('+3⚡ / +3 Joy / -3 Stres / +6 Pemahaman / +10 Progres')
 
     const tek24 = teknikJson.find((c) => c.id === 'TEK_24')
-    expect(tek24?.specialEffect).toContain('+40 Progres')
+    expect(tek24?.specialEffect).toContain('+30 Progres')
     expect(tek24?.specialEffect).toContain('Tugas Akhir')
-    expect(tek24?.specialEffect).toContain('+100 Progres')
+    expect(tek24?.specialEffect).toContain('+70 Progres')
 
     const tek29 = teknikJson.find((c) => c.id === 'TEK_29')
     expect(tek29?.specialEffect).toContain('total +22 poin')
@@ -126,27 +126,27 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
       const run1 = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
       const res1 = calculateTechniqueEffect(run1, 'TEK_05', 'TSK-0101', rng)
       expect(res1.progressGain).toBe(10) // 8 * 1.2 = 9.6 -> 10
-      expect(res1.nextJoy).toBe(4) // 6 - 2 = 4
+      expect(res1.nextJoy).toBe(6) // 6 + 0 = 6
       expect(res1.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x1' })
 
-      // Streak 2 (bonus +4 prog, no joy)
+      // Streak 2 (bonus +4 prog, no joy loss)
       const run2 = createMockRun({
         stats: { energy: 8, joy: 6, stress: 2 },
         activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x1', durationTurns: 1 }],
       })
       const res2 = calculateTechniqueEffect(run2, 'TEK_05', 'TSK-0101', rng)
       expect(res2.progressGain).toBe(14) // 10 + 4 = 14
-      expect(res2.nextJoy).toBe(4)
+      expect(res2.nextJoy).toBe(6)
       expect(res2.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x2' })
 
-      // Streak 3 (bonus +6 prog, no joy)
+      // Streak 3 (bonus +6 prog, no joy loss)
       const run3 = createMockRun({
         stats: { energy: 8, joy: 6, stress: 2 },
         activeConditions: [{ key: 'seinfeld_streak', name: 'Seinfeld Streak x2', durationTurns: 1 }],
       })
       const res3 = calculateTechniqueEffect(run3, 'TEK_05', 'TSK-0101', rng)
       expect(res3.progressGain).toBe(16) // 10 + 6 = 16
-      expect(res3.nextJoy).toBe(4)
+      expect(res3.nextJoy).toBe(6)
       expect(res3.newConditions[0]).toMatchObject({ key: 'seinfeld_streak', name: 'Seinfeld Streak x3' })
     })
   })
@@ -202,30 +202,30 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
   // 5. TEK_20 Leitner System (3-Box Tiered Mastery)
   describe('TEK_20: Leitner System (3-Box Mastery)', () => {
     it('advances through Kotak 1, 2, and 3 with escalating rewards', () => {
-      // 1st play -> Kotak 1 (+10 Pemahaman)
+      // 1st play -> Kotak 1 (+11 Pemahaman)
       const run1 = createMockRun({ stats: { energy: 8, joy: 6, stress: 2 } })
       const res1 = calculateTechniqueEffect(run1, 'TEK_20', 'TSK-0101', rng)
-      expect(res1.extraUnderstanding).toBe(10)
+      expect(res1.extraUnderstanding).toBe(11)
       expect(res1.nextJoy).toBe(4) // 6 - 2
       expect(res1.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 1' })
 
-      // 2nd play -> Kotak 2 (+15 Pemahaman & +1 Joy)
+      // 2nd play -> Kotak 2 (+16 Pemahaman & +1 Joy)
       const run2 = createMockRun({
         stats: { energy: 8, joy: 6, stress: 2 },
         activeConditions: [{ key: 'leitner_box_count', name: 'Leitner Kotak 1', durationTurns: -1 }],
       })
       const res2 = calculateTechniqueEffect(run2, 'TEK_20', 'TSK-0101', rng)
-      expect(res2.extraUnderstanding).toBe(15)
+      expect(res2.extraUnderstanding).toBe(16)
       expect(res2.nextJoy).toBe(5) // 6 - 2 + 1 = 5
       expect(res2.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 2' })
 
-      // 3rd play -> Kotak 3 (+20 Pemahaman, +2 Joy, -1 Stres)
+      // 3rd play -> Kotak 3 (+21 Pemahaman, +2 Joy, -1 Stres)
       const run3 = createMockRun({
         stats: { energy: 8, joy: 6, stress: 2 },
         activeConditions: [{ key: 'leitner_box_count', name: 'Leitner Kotak 2', durationTurns: -1 }],
       })
       const res3 = calculateTechniqueEffect(run3, 'TEK_20', 'TSK-0101', rng)
-      expect(res3.extraUnderstanding).toBe(20)
+      expect(res3.extraUnderstanding).toBe(21)
       expect(res3.nextJoy).toBe(6) // 6 - 2 + 2 = 6
       expect(res3.nextStress).toBe(3) // 2 + 2 - 1 = 3
       expect(res3.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 3' })
@@ -236,7 +236,7 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
         activeConditions: [{ key: 'leitner_box_count', name: 'Leitner Kotak 3', durationTurns: -1 }],
       })
       const res4 = calculateTechniqueEffect(run4, 'TEK_20', 'TSK-0101', rng)
-      expect(res4.extraUnderstanding).toBe(20)
+      expect(res4.extraUnderstanding).toBe(21)
       expect(res4.newConditions[0]).toMatchObject({ key: 'leitner_box_count', name: 'Leitner Kotak 3' })
     })
   })
@@ -257,12 +257,12 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
 
   // 7. TEK_28 Ivy Lee Method (Night Preparation -> Morning Bonus)
   describe('TEK_28: Ivy Lee Method', () => {
-    it('has 0 energy cost, +2 Joy, -2 Stress, and grants morning 50% energy discount + 10 progress', () => {
+    it('has -2 energy cost, +1 Joy, -1 Stress, and grants morning -1 energy discount + 6 progress', () => {
       const runMalam = createMockRun({ characterId: 'CHR-03', phase: 'Malam', stats: { energy: 5, joy: 4, stress: 6 } })
       const resMalam = calculateTechniqueEffect(runMalam, 'TEK_28', 'TSK-0101', rng)
-      expect(resMalam.energyCost).toBe(0)
-      expect(resMalam.nextJoy).toBe(6) // 4 + 2
-      expect(resMalam.nextStress).toBe(4) // 6 - 2
+      expect(resMalam.energyCost).toBe(-2)
+      expect(resMalam.nextJoy).toBe(5) // 4 + 1
+      expect(resMalam.nextStress).toBe(5) // 6 - 1
       expect(resMalam.newConditions.some((c) => c.key === 'buff_ivy_lee')).toBe(true)
 
       // When morning comes
@@ -273,8 +273,8 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
       })
       // TEK_01 base energy is -3, base progress is 9 (* 1.2 = 11)
       const resPagi = calculateTechniqueEffect(runPagi, 'TEK_01', 'TSK-0101', rng)
-      expect(resPagi.energyCost).toBe(-1) // 50% discount on -3 -> -1
-      expect(resPagi.progressGain).toBe(21) // 11 + 10 bonus = 21
+      expect(resPagi.energyCost).toBe(-2) // -1 discount on -3 -> -2
+      expect(resPagi.progressGain).toBe(17) // 11 + 6 bonus = 17
       expect(resPagi.consumeIvyLee).toBe(true)
     })
   })
@@ -333,21 +333,21 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
   // 10. TEK_33 Biological Prime Time (Flat 0 Cost Adaptive Boost)
   describe('TEK_33: Biological Prime Time (Circadian Rhythm)', () => {
     it('guarantees 0 cost in all phases and provides adaptive benefits', () => {
-      // Pagi: +5 Joy, +15 Pemahaman ke acak
+      // Pagi: +3 Joy, +10 Pemahaman ke acak
       const resPagi = calculateTechniqueEffect(createMockRun({ phase: 'Pagi', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-      expect([resPagi.energyCost, resPagi.nextJoy, resPagi.nextStress, resPagi.extraUnderstanding, resPagi.progressGain]).toEqual([0, 10, 5, 0, 0])
+      expect([resPagi.energyCost, resPagi.nextJoy, resPagi.nextStress, resPagi.extraUnderstanding, resPagi.progressGain]).toEqual([0, 8, 5, 0, 0])
 
-      // Siang: +15 Progres, +20 Pemahaman ke acak
+      // Siang: +10 Progres, +12 Pemahaman ke acak
       const resSiang = calculateTechniqueEffect(createMockRun({ phase: 'Siang', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-      expect([resSiang.energyCost, resSiang.nextJoy, resSiang.nextStress, resSiang.extraUnderstanding, resSiang.progressGain]).toEqual([0, 5, 5, 0, 15])
+      expect([resSiang.energyCost, resSiang.nextJoy, resSiang.nextStress, resSiang.extraUnderstanding, resSiang.progressGain]).toEqual([0, 5, 5, 0, 10])
 
-      // Sore: +6 Energi refund, -4 Stres
+      // Sore: +4 Energi refund, -3 Stres
       const resSore = calculateTechniqueEffect(createMockRun({ phase: 'Sore', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-      expect([resSore.energyCost, resSore.nextJoy, resSore.nextStress, resSore.extraUnderstanding, resSore.progressGain]).toEqual([6, 5, 1, 0, 0])
+      expect([resSore.energyCost, resSore.nextJoy, resSore.nextStress, resSore.extraUnderstanding, resSore.progressGain]).toEqual([4, 5, 2, 0, 0])
 
-      // Malam: +6 Energi refund, -5 Joy, -10 Stres
+      // Malam: +4 Energi refund, -3 Joy, -6 Stres
       const resMalam = calculateTechniqueEffect(createMockRun({ phase: 'Malam', stats: { energy: 5, joy: 5, stress: 5 } }), 'TEK_33', 'TSK-0101', rng)
-      expect([resMalam.energyCost, resMalam.nextJoy, resMalam.nextStress, resMalam.extraUnderstanding, resMalam.progressGain]).toEqual([6, 0, 0, 0, 0])
+      expect([resMalam.energyCost, resMalam.nextJoy, resMalam.nextStress, resMalam.extraUnderstanding, resMalam.progressGain]).toEqual([4, 2, 0, 0, 0])
     })
   })
 })

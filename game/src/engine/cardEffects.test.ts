@@ -111,7 +111,8 @@ describe('Jaring Pengaman & Randomizer Rolls', () => {
     }
     const run = makeTestRun({ activeTasks: [makeTestRun().activeTasks[0], otherTask] })
     const res = resolveCardEffects(run, 'TEK_44', 'TSK-0101', rng)
-    expect(res.deltaProgress).toBe(12)
+    expect(res.deltaProgress).toBe(10)
+    expect(res.deltaUnderstanding).toBe(6)
     expect(res.secondaryTaskProgress).toBeDefined()
     expect(res.secondaryTaskProgress?.taskId).toBe('TSK-0102')
     expect(res.secondaryTaskProgress?.progress).toBe(6)

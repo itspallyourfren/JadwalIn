@@ -416,7 +416,8 @@ describe('Fase Penutup (850 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality B
     expect(afterMeTime.exhaustPile).toContain('TEK_60')
     expect(afterMeTime.stats.joy).toBeGreaterThanOrEqual(7)
     expect(afterMeTime.rerollsLeft).toBeGreaterThanOrEqual(1)
-    expect(afterMeTime.activeConditions.length).toBe(0)
+    expect(afterMeTime.activeConditions.some((c) => c.key === 'doomscrolling_penalty')).toBe(false)
+    expect(afterMeTime.activeConditions.some((c) => c.key === 'theZone')).toBe(true)
 
     // Play Homecoming Break -> skips 2 full cycles (+2 days) with 0 absence penalty
     const cycleBeforeHc = afterMeTime.cycle

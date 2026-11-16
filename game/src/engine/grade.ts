@@ -3,6 +3,7 @@ import {
   CLOSING_STUDY_COMPLETION_SCORE_BONUS,
   GRADE_HIERARCHY,
   GRADE_POINT_MAP,
+  OVERCAP_SCORE_PER_10,
 } from '../data/constants'
 import type { CourseName, Grade, TaskRunState } from '../data/types'
 
@@ -27,34 +28,66 @@ const GRADE_TABLE: GradeWeightEntry[] = [
   },
   {
     min: 26,
+    max: 35,
+    lowest: 'C',
+    weights: [
+      { grade: 'C', weight: 0.35 },
+      { grade: 'C+', weight: 0.40 },
+      { grade: 'B-', weight: 0.20 },
+      { grade: 'B', weight: 0.05 },
+    ],
+  },
+  {
+    min: 36,
     max: 45,
     lowest: 'C',
     weights: [
-      { grade: 'C', weight: 0.25 },
-      { grade: 'C+', weight: 0.35 },
-      { grade: 'B-', weight: 0.25 },
-      { grade: 'B', weight: 0.15 },
+      { grade: 'C', weight: 0.15 },
+      { grade: 'C+', weight: 0.30 },
+      { grade: 'B-', weight: 0.35 },
+      { grade: 'B', weight: 0.20 },
     ],
   },
   {
     min: 46,
+    max: 58,
+    lowest: 'B-',
+    weights: [
+      { grade: 'B-', weight: 0.20 },
+      { grade: 'B', weight: 0.40 },
+      { grade: 'B+', weight: 0.30 },
+      { grade: 'A-', weight: 0.10 },
+    ],
+  },
+  {
+    min: 59,
     max: 70,
     lowest: 'B-',
     weights: [
-      { grade: 'B-', weight: 0.10 },
-      { grade: 'B', weight: 0.30 },
-      { grade: 'B+', weight: 0.40 },
-      { grade: 'A-', weight: 0.20 },
+      { grade: 'B-', weight: 0.05 },
+      { grade: 'B', weight: 0.20 },
+      { grade: 'B+', weight: 0.45 },
+      { grade: 'A-', weight: 0.30 },
     ],
   },
   {
     min: 71,
+    max: 80,
+    lowest: 'B+',
+    weights: [
+      { grade: 'B+', weight: 0.30 },
+      { grade: 'A-', weight: 0.50 },
+      { grade: 'A', weight: 0.20 },
+    ],
+  },
+  {
+    min: 81,
     max: 90,
     lowest: 'B+',
     weights: [
-      { grade: 'B+', weight: 0.15 },
-      { grade: 'A-', weight: 0.45 },
-      { grade: 'A', weight: 0.40 },
+      { grade: 'B+', weight: 0.10 },
+      { grade: 'A-', weight: 0.40 },
+      { grade: 'A', weight: 0.50 },
     ],
   },
   {
@@ -456,13 +489,18 @@ export const calcFinalScore = (
     (acc, v) => acc + v,
     0
   )
+  const totalOvercap = Object.values(courseUnderstanding).reduce(
+    (acc, v) => acc + Math.max(0, v - 100),
+    0
+  )
+  const overcapScoreBonus = Math.floor(totalOvercap / 10) * OVERCAP_SCORE_PER_10
   const closingStudyBonus = Math.max(0, completedClosingStudyCount) * CLOSING_STUDY_COMPLETION_SCORE_BONUS
   const timeBonus =
     earlyCompletionBonusPoints > 0
       ? earlyCompletionBonusPoints
       : Math.max(0, remainingCycles) * 100
   const efficiencyBonus =
-    totalUnderstanding * 5 + joy * 50 + timeBonus + closingStudyBonus
+    totalUnderstanding * 5 + overcapScoreBonus + joy * 50 + timeBonus + closingStudyBonus
 
   const failedCount = mandatoryTasks.filter(
     (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'

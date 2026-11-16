@@ -19,8 +19,9 @@ import {
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
   RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED,
 } from '../data/constants'
-import type { AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
+import type { ActiveRunState, AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
+import { calcMentalBurden, clampStat } from './formula'
 
 // CHR-07 Bhumi (Adaptive Mind, Energize, Overwhelmed)
 
@@ -841,16 +842,16 @@ export type ChemicalReactionResult = {
 }
 
 export const REACTION_DEFINITIONS: Record<string, ChemicalReactionResult> = {
-  'H+,H+,H+': { name: 'Piranha Solution', positiveEffect: '+60% Progres Pengerjaan pada seluruh kartu teknik belajar', negativeEffect: '+2 Stres setiap kali memainkan kartu teknik belajar', key: 'piranhaSolution' },
-  'OH-,OH-,OH-': { name: 'Phosphate-Buffered Saline', positiveEffect: 'Stres tidak bisa melebihi angka 5; pemulihan istirahat +50%', negativeEffect: 'Progres dipotong -30%', key: 'phosphateBufferedSaline' },
-  'Cat,Cat,Cat': { name: 'Ziegler-Natta Polymerization', positiveEffect: 'Selalu menarik 4 kartu di tangan tiap babak (Hand Size 4); +50% Poin Pemahaman di seluruh matkul; +2 Joy', negativeEffect: 'Biaya seluruh kartu teknik bertambah +1 Energi', key: 'zieglerNattaPolymerization' },
-  'H+,H+,OH-': { name: 'Acidic Titration Curve', positiveEffect: '+35% Progres dan diskon -1 Biaya Energi pada babak Pagi & Siang', negativeEffect: '-2 Joy setiap babak Malam', key: 'acidicTitrationCurve' },
-  'Cat,H+,H+': { name: 'Fischer Esterification', positiveEffect: 'Surplus progres tugas tuntas menciprat +30% ke seluruh tugas di meja', negativeEffect: '+1 Stres setiap kali splash terpicu', key: 'fischerEsterification' },
-  'H+,OH-,OH-': { name: 'Alkaline Buffer Salt', positiveEffect: 'Biaya Energi kartu teknik tidak pernah melebihi 1 Energi (cap 1 E)', negativeEffect: 'Poin pemahaman maksimal tertahan dan dikunci di angka 70 per matkul', key: 'alkalineBufferSalt' },
-  'Cat,OH-,OH-': { name: 'Hydroxide Flocculation', positiveEffect: 'Aksi istirahat memulihkan stat 2x lipat (+100%) dan mereduksi -3 Stres', negativeEffect: 'Opsi kartu di tangan dibatasi hanya 2 kartu saja', key: 'hydroxideFlocculation' },
-  'Cat,Cat,H+': { name: 'Grignard Reagent Synthesis', positiveEffect: 'Setiap tugas tuntas memberi +1 Reroll permanen & +15 Pemahaman acak', negativeEffect: 'Jika ada deadline <= 4 babak, Joy dikunci di angka 1', key: 'grignardReagentSynthesis' },
-  'Cat,Cat,OH-': { name: 'Fractional Crystallization', positiveEffect: 'Setiap Pemahaman naik, otomatis menambah +10 Progres gratis ke tugas terkait', negativeEffect: 'Tidak dapat memainkan kartu teknik pada babak Malam', key: 'fractionalCrystallization' },
-  'Cat,H+,OH-': { name: "Le Chatelier's Dynamic Equilibrium", positiveEffect: '+15% Progres, +15% Pemahaman, dan +1 Cadangan Energi tiap Pagi', negativeEffect: 'Jika Stres menyentuh angka 8, seluruh buff padam untuk sisa Chapter', key: 'leChatelierEquilibrium' },
+  'H+,H+,H+': { name: 'Piranha Solution', positiveEffect: '+50% Progres Pengerjaan pada seluruh kartu teknik belajar', negativeEffect: '+1 Stres setiap kali memainkan kartu teknik belajar', key: 'piranhaSolution' },
+  'OH-,OH-,OH-': { name: 'Phosphate-Buffered Saline', positiveEffect: 'Stres tidak bisa melebihi angka 5; pemulihan istirahat +50%; +35% Pemahaman', negativeEffect: 'Progres dipotong -5%', key: 'phosphateBufferedSaline' },
+  'Cat,Cat,Cat': { name: 'Ziegler-Natta Polymerization', positiveEffect: 'Selalu menarik 4 kartu di tangan tiap babak (Hand Size 4); +20% Progres & +35% Pemahaman; +1 Joy setiap Pagi', negativeEffect: 'Biaya kartu teknik pada babak Malam bertambah +1 Energi', key: 'zieglerNattaPolymerization' },
+  'H+,H+,OH-': { name: 'Acidic Titration Curve', positiveEffect: '+35% Progres, +15% Pemahaman, dan diskon -1 Biaya Energi pada babak Pagi & Siang', negativeEffect: '-1 Joy setiap babak Malam', key: 'acidicTitrationCurve' },
+  'Cat,H+,H+': { name: 'Fischer Esterification', positiveEffect: 'Surplus progres tugas tuntas menciprat +15% ke seluruh tugas di meja', negativeEffect: '+1 Stres saat efek splash terpicu (maks 1x per babak)', key: 'fischerEsterification' },
+  'H+,OH-,OH-': { name: 'Alkaline Buffer Salt', positiveEffect: 'Biaya Energi kartu teknik tidak pernah melebihi 1 Energi (cap 1 E)', negativeEffect: 'Poin pemahaman maksimal tertahan dan dikunci di angka 70 per matkul selama Chapter aktif', key: 'alkalineBufferSalt' },
+  'Cat,OH-,OH-': { name: 'Hydroxide Flocculation', positiveEffect: 'Aksi istirahat memulihkan stat 2x lipat (+100%) dan mereduksi -3 Stres', negativeEffect: 'Opsi kartu di tangan dibatasi hanya 2 kartu pada babak Pagi', key: 'hydroxideFlocculation' },
+  'Cat,Cat,H+': { name: 'Grignard Reagent Synthesis', positiveEffect: 'Setiap tugas tuntas memberi +1 Cari Ide permanen & +20 Pemahaman; +15% Progres & +15% Pemahaman', negativeEffect: 'Jika ada deadline <= 4 babak, Joy dibatasi maksimal 4', key: 'grignardReagentSynthesis' },
+  'Cat,Cat,OH-': { name: 'Fractional Crystallization', positiveEffect: 'Setiap Pemahaman naik, otomatis menambah +7 Progres gratis ke tugas terkait', negativeEffect: 'Tidak dapat memainkan kartu teknik pada babak Malam', key: 'fractionalCrystallization' },
+  'Cat,H+,OH-': { name: "Le Chatelier's Dynamic Equilibrium", positiveEffect: '+15% Progres, +15% Pemahaman, dan +1 Cadangan Energi tiap Pagi', negativeEffect: 'Jika Stres menyentuh angka 8, seluruh buff padam sementara hingga Stres turun < 8', key: 'leChatelierEquilibrium' },
 }
 
 export const synthesizePiaReagents = (
@@ -892,3 +893,142 @@ export const checkBurnoutTrigger = (
 
 export const checkMahikaCodeBlueRelapse = (codeBluePhasesCount: number): boolean =>
   codeBluePhasesCount >= MAHIKA_CODE_BLUE_MAX_PHASES
+
+export type ExpertAdjustmentOutcome = {
+  energyCost: number
+  progressGain: number
+  extraUnderstanding: number
+  nextJoy: number
+  nextStress: number
+}
+
+export type ExpertAdjustmentRun = Pick<
+  ActiveRunState,
+  'characterId' | 'phase' | 'stats' | 'activeTasks' | 'activeConditions'
+> &
+  Partial<
+    Pick<
+      ActiveRunState,
+      | 'pinnedTaskIds'
+      | 'isStudioCharrette'
+      | 'isStudioHangover'
+      | 'cycle'
+      | 'isOverwhelmed'
+      | 'judgementCyclesLeft'
+      | 'piaActiveReaction'
+    >
+  >
+
+/**
+ * Shared pure expert-character & Pia chemical-reaction technique adjustments.
+ * Used identically by `gameTurn.ts` execution and `techniqueStats.ts` WYSIWYG card preview.
+ */
+export const applyExpertTechniqueAdjustments = (
+  run: ExpertAdjustmentRun,
+  targetTask: TaskRunState | undefined,
+  input: ExpertAdjustmentOutcome,
+  options?: { isFreeEnergy?: boolean }
+): ExpertAdjustmentOutcome => {
+  const res = { ...input }
+  const curStats = run.stats ?? { energy: 5, joy: 5, stress: 0 }
+
+  if (run.characterId === 'CHR-08') {
+    if (targetTask) {
+      const triageBonus = calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28)
+      res.progressGain = Math.round(res.progressGain * (1 + triageBonus))
+    }
+    const completedTasksCount = run.activeTasks?.filter((t) => t.status === 'COMPLETED').length ?? 0
+    const vvv = calcVeniVidiViciBonus(completedTasksCount)
+    res.progressGain = Math.round(res.progressGain * vvv.progressMult)
+    res.extraUnderstanding = Math.round(res.extraUnderstanding * vvv.understandingMult)
+  }
+
+  if (run.characterId === 'CHR-11') {
+    const burden = calcMentalBurden(run.activeTasks ?? [], run.activeConditions ?? [], run.pinnedTaskIds)
+    const pres = calcPrestressedMentalResilience(burden)
+    res.progressGain = Math.round(res.progressGain * pres.progressMultiplier)
+    if (!options?.isFreeEnergy && res.energyCost < 0 && pres.costDiscount > 0) {
+      res.energyCost = Math.min(0, res.energyCost + pres.costDiscount)
+    }
+    if (run.isStudioCharrette) {
+      res.energyCost = 0
+      res.progressGain = Math.round(res.progressGain * 1.4)
+      res.nextJoy = 1
+      res.nextStress = 9
+    } else if ((run.cycle !== undefined && [5, 9, 13].includes(run.cycle)) || run.isStudioHangover) {
+      res.nextJoy = Math.min(5, res.nextJoy)
+      res.nextStress = Math.max(5, res.nextStress)
+    }
+  }
+
+  if (run.characterId === 'CHR-07') {
+    if (run.isOverwhelmed) {
+      const pen = calcOverwhelmedPenalty(res.extraUnderstanding, res.progressGain)
+      res.extraUnderstanding = pen.understanding
+      res.progressGain = pen.progress
+    } else {
+      const hasConscious = run.activeConditions?.some((c) => c.key === 'buff_conscious') ?? false
+      const hasSubconscious = run.activeConditions?.some((c) => c.key === 'buff_subconscious') ?? false
+      if (hasConscious || hasSubconscious) {
+        const bMult = calcBhumiBuffMultipliers(hasConscious, hasSubconscious)
+        res.extraUnderstanding = Math.round(res.extraUnderstanding * bMult.understandingMultiplier)
+        res.progressGain = Math.round(res.progressGain * bMult.progressMultiplier)
+      }
+    }
+  }
+
+  if (run.characterId === 'CHR-09' && (run.judgementCyclesLeft ?? 0) > 0) {
+    res.progressGain = Math.round(res.progressGain * 0.3)
+    res.extraUnderstanding = Math.round(res.extraUnderstanding * 0.3)
+    if (res.nextJoy > curStats.joy) res.nextJoy = clampStat(curStats.joy + Math.round((res.nextJoy - curStats.joy) * 0.5))
+    if (res.nextStress > curStats.stress) res.nextStress = clampStat(curStats.stress + (res.nextStress - curStats.stress) * 2)
+  }
+
+  if (run.characterId === 'CHR-12') {
+    if (run.piaActiveReaction === 'piranhaSolution') {
+      res.progressGain = Math.round(res.progressGain * 1.5)
+      res.nextStress = clampStat(res.nextStress + 1)
+    } else if (run.piaActiveReaction === 'phosphateBufferedSaline') {
+      res.progressGain = Math.round(res.progressGain * 0.95)
+      res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.35)
+      res.nextStress = Math.min(5, res.nextStress)
+    } else if (run.piaActiveReaction === 'zieglerNattaPolymerization') {
+      res.progressGain = Math.round(res.progressGain * 1.2)
+      res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.35)
+      if (!options?.isFreeEnergy && run.phase === 'Malam' && res.energyCost < 0) {
+        res.energyCost = res.energyCost - 1
+      }
+    } else if (run.piaActiveReaction === 'acidicTitrationCurve') {
+      if (run.phase === 'Pagi' || run.phase === 'Siang') {
+        res.progressGain = Math.round(res.progressGain * 1.35)
+        res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.15)
+        if (!options?.isFreeEnergy && res.energyCost < 0) res.energyCost = Math.min(0, res.energyCost + 1)
+      } else if (run.phase === 'Malam') {
+        res.nextJoy = clampStat(res.nextJoy - 1)
+      }
+    } else if (run.piaActiveReaction === 'fischerEsterification') {
+      // Splash +15% desk tasks handled on completion without flat card progress buff
+    } else if (run.piaActiveReaction === 'alkalineBufferSalt') {
+      if (!options?.isFreeEnergy && res.energyCost < -1) res.energyCost = -1
+    } else if (run.piaActiveReaction === 'hydroxideFlocculation') {
+      // Rest x2 + -3 Stress & morning hand cap handled natively in rest & handPipeline
+    } else if (run.piaActiveReaction === 'grignardReagentSynthesis') {
+      res.progressGain = Math.round(res.progressGain * 1.15)
+      res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.15)
+      if (run.activeTasks?.some((t) => t.status === 'ACTIVE' && t.remainingBabak <= 4)) {
+        res.nextJoy = Math.min(4, res.nextJoy)
+      }
+    } else if (run.piaActiveReaction === 'fractionalCrystallization') {
+      if (res.extraUnderstanding > 0 && targetTask) {
+        res.progressGain += 7
+      }
+    } else if (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') {
+      if (curStats.stress < 8) {
+        res.progressGain = Math.round(res.progressGain * 1.15)
+        res.extraUnderstanding = Math.round(res.extraUnderstanding * 1.15)
+      }
+    }
+  }
+
+  return res
+}

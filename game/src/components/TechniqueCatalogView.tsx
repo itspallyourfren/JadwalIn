@@ -239,16 +239,16 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
           soundManager.playSfx('click');
           setInspectedCardId(card.id);
         }}
-        className="group relative bg-[#F5EFE6] hover:bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#3D2614] rounded-2xl p-2.5 flex flex-col items-center gap-2 cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-xs hover:shadow-md will-change-transform"
+        className="group relative w-full max-w-[210px] min-w-0 bg-[#F5EFE6] hover:bg-[#FAF6EE] border-2 border-[#D4C3A3] hover:border-[#3D2614] rounded-2xl p-2.5 flex flex-col items-center gap-2 cursor-pointer transition-all duration-200 hover:-translate-y-1.5 shadow-xs hover:shadow-md will-change-transform"
       >
         {/* Top Binder Pocket Tab: Tier & Time Requirement */}
-        <div className="w-full flex items-center justify-between gap-1.5 px-1">
-          <span className={`px-2 py-0.5 rounded-md text-xs uppercase border ${tierStyle}`}>
+        <div className="w-full min-w-0 flex items-center justify-between gap-1.5 px-1">
+          <span className={`shrink-0 px-2 py-0.5 rounded-md text-xs uppercase border ${tierStyle}`}>
             {isFallacy || !tier ? t('common.passive', undefined, locale) : tTier(tier, locale)}
           </span>
-          <span className="text-xs font-black text-[#7A583A] flex items-center gap-1">
-            <Clock size={12} />
-            <span>{isFallacy ? t('common.passive', undefined, locale) : card.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : tPhase(card.timeRequirement as any, locale)}</span>
+          <span className="min-w-0 text-xs font-black text-[#7A583A] flex items-center gap-1">
+            <Clock size={12} className="shrink-0" />
+            <span className="truncate">{isFallacy ? t('common.passive', undefined, locale) : card.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : tPhase(card.timeRequirement as any, locale)}</span>
           </span>
         </div>
 

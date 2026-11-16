@@ -311,20 +311,25 @@ describe('useGameStore state machine', () => {
     expect(run.pinnedTaskIds?.some((id) => id.startsWith(parentTask.id))).toBe(true)
   })
 
-  it('handleLectureAction applies 50% discount and consumes buff_ivy_lee in Pagi', () => {
+  it('handleLectureAction applies -1 energy discount, +6 progress, and consumes buff_ivy_lee in Pagi', () => {
     useGameStore.getState().initRun('CHR-01', 1234)
+    const targetTask = useGameStore.getState().currentRun!.activeTasks[0]
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,
         phase: 'Pagi',
+        selectedTaskId: targetTask.id,
         stats: { energy: 5, joy: 5, stress: 2 },
         activeConditions: [{ key: 'buff_ivy_lee', name: 'Ivy Lee', durationTurns: 2 }],
       } : null,
     }))
     useGameStore.getState().handleLectureAction(true)
     const run = useGameStore.getState().currentRun!
-    expect(run.stats.energy).toBe(4)
+    const updatedTask = run.activeTasks.find((t) => t.id === targetTask.id)!
+    expect(run.stats.energy).toBe(3)
+    expect(updatedTask.progress).toBe(targetTask.progress + 6)
     expect(run.activeConditions.some((c) => c.key === 'buff_ivy_lee')).toBe(false)
+    expect(run.pendingFloatingAlerts?.some((a) => a.text.includes('Ivy Lee'))).toBe(true)
   })
 
   it('resolveCampusEvent modifies stats and task progress according to choice and clamps', () => {
@@ -367,7 +372,7 @@ describe('useGameStore state machine', () => {
     const run = useGameStore.getState().currentRun!
     const updatedTask = run.activeTasks.find((t) => t.id === task.id)!
     expect(updatedTask.progress).toBe(86)
-    expect(run.stats.stress).toBe(8)
+    expect(run.stats.stress).toBe(9)
   })
 
   it('TEK_06 can only be played once per chapter (deferred until next chapter Pagi, not exhausted)', () => {
@@ -415,6 +420,34 @@ describe('useGameStore state machine', () => {
     run = useGameStore.getState().currentRun!
     expect(run.deferredReturnCards).toEqual([])
     expect([...run.hand, ...run.drawPile, ...run.discardPile]).toContain('TEK_06')
+  })
+
+  it('TEK_23, TEK_33, and TEK_53 also enforce once-per-chapter deferral until next chapter', () => {
+    for (const cardId of ['TEK_23', 'TEK_33', 'TEK_53'] as const) {
+      useGameStore.getState().initRun('CHR-04', 1234)
+      const task = useGameStore.getState().currentRun!.activeTasks[0]
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          cycle: 6,
+          phase: 'Siang',
+          hand: [cardId, 'TEK_01', 'TEK_02'],
+          drawPile: ['TEK_03'],
+          discardPile: ['TEK_04'],
+          exhaustPile: [],
+          deferredReturnCards: [],
+          selectedTaskId: task.id,
+          stats: { energy: 8, joy: 5, stress: 4 },
+        } : null,
+      }))
+      useGameStore.getState().executePlayCard(cardId, task.id)
+      const run = useGameStore.getState().currentRun!
+      expect(run.discardPile).not.toContain(cardId)
+      expect(run.exhaustPile).not.toContain(cardId)
+      expect(run.deferredReturnCards).toEqual([
+        { techniqueId: cardId, returnAtCycle: 9, returnAtPhase: 'Pagi' },
+      ])
+    }
   })
 
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {

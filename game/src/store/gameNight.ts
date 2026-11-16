@@ -40,17 +40,21 @@ export const advanceNightTransition = (
 
   const hasAdrenaline = run.activeConditions?.some((c) => c.key === 'adrenalineRush')
   const hasIndustri = run.activeConditions?.some((c) => c.key === 'evt_pengalaman_industri')
+  const hasBeasiswa = run.activeConditions?.some((c) => c.key === 'evt_beasiswa_terdaftar')
   const burden = calcMentalBurden(updatedTasks, run.activeConditions, run.pinnedTaskIds)
   const nextStats = calcDailyTransition(run.stats, burden, tookSleepRest)
+  if (hasBeasiswa) {
+    nextStats.stress = clampStat(nextStats.stress - 1)
+  }
   if (run.characterId === 'CHR-04' && nextStats.stress > run.stats.stress) {
     const rawDelta = nextStats.stress - run.stats.stress
-    nextStats.stress = clampStat(run.stats.stress + Math.floor(rawDelta * 0.5))
+    nextStats.stress = clampStat(run.stats.stress + Math.floor(rawDelta * 0.7))
   }
   if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
-    nextStats.energy = clampStat(nextStats.energy - 2)
+    nextStats.energy = clampStat(nextStats.energy - 3)
   }
   if (hasAdrenaline) {
-    const adrenalineStress = run.characterId === 'CHR-04' ? 2 : 4
+    const adrenalineStress = run.characterId === 'CHR-04' ? 3 : 4
     nextStats.stress = clampStat(nextStats.stress + adrenalineStress)
     nextStats.energy = 1
   }
@@ -116,13 +120,16 @@ export const advanceNightTransition = (
       : 'Penalti Begadang: Kurang tidur menghambat pemulihan energi penuh (-2 Joy, pemulihan energi dibatasi)',
     burdenEffectText,
   ]
+  if (hasBeasiswa) {
+    specialEffects.push('Beasiswa Terdaftar: Stres berkurang -1 di pergantian hari')
+  }
   if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
-    specialEffects.push('Pragmatic Hustler Fabian: Tidak ada istirahat di cycle sebelumnya, penalti -2 Energi di pagi hari!')
+    specialEffects.push('Pragmatic Hustler Fabian: Tidak ada istirahat di cycle sebelumnya, penalti -3 Energi di pagi hari!')
   }
   if (hasAdrenaline) {
     specialEffects.push(
       run.characterId === 'CHR-04'
-        ? 'Penalti Adrenaline Rush (Reduksi Fabian -50%): +2 Stres dan Energi drop ke 1'
+        ? 'Penalti Adrenaline Rush (Reduksi Fabian -30%): +3 Stres dan Energi drop ke 1'
         : 'Penalti Adrenaline Rush: Begadang ekstrem semalam memicu +4 Stres dan Energi drop ke 1'
     )
   }
@@ -194,6 +201,9 @@ export const advanceNightTransition = (
   }
 
   const nextPendingAlerts = [...(run.pendingFloatingAlerts ?? [])]
+  if (hasBeasiswa) {
+    nextPendingAlerts.push({ text: '🎓 Beasiswa Terdaftar: -1 Stres Harian', type: 'gain' })
+  }
   if (inflowResult.addedFallacy) {
     nextPendingAlerts.push({
       text: `⚠️ Kesesatan Logika Masuk: ${inflowResult.addedFallacy.name}`,
@@ -225,7 +235,7 @@ export const advanceNightTransition = (
   }
   if (run.characterId === 'CHR-04' && (run.fabianRestsThisCycle ?? 0) === 0) {
     nextPendingAlerts.push({
-      text: '💼 Hustle Nonstop: Penalti -2 Energi Pagi',
+      text: '💼 Hustle Nonstop: Penalti -3 Energi Pagi',
       type: 'loss',
     })
   }

@@ -174,7 +174,7 @@ export const applyLectureAttendance = (
     }
 
     const hasIvyLee = run.phase === 'Pagi' && (run.activeConditions ?? []).some((c) => c.key === 'buff_ivy_lee')
-    const energyDelta = hasIvyLee ? -1 : -3
+    const energyDelta = hasIvyLee ? -2 : -3
     const updatedConditions = hasIvyLee
       ? (run.activeConditions ?? []).filter((c) => c.key !== 'buff_ivy_lee')
       : run.activeConditions
@@ -182,8 +182,36 @@ export const applyLectureAttendance = (
     const hasPremortem = (run.activeConditions ?? []).some((c) => c.key === 'buff_premortem')
     const finalStress = hasPremortem ? 9 : clampStat(run.stats.stress + 1)
 
+    let nextTasks = run.activeTasks
+    let ivyDeltaProg: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number }> = []
+    if (hasIvyLee) {
+      const targetTask =
+        run.activeTasks.find((t) => t.id === run.selectedTaskId && t.status === 'ACTIVE') ??
+        run.activeTasks.find((t) => t.status === 'ACTIVE')
+      if (targetTask) {
+        const cap =
+          run.characterId === 'CHR-11' && targetTask.scale !== 'Kecil' && !targetTask.isAccApproved
+            ? Math.ceil(targetTask.targetProgress * 0.70)
+            : targetTask.targetProgress
+        const newProgress = Math.min(cap, targetTask.progress + 6)
+        const delta = newProgress - targetTask.progress
+        nextTasks = run.activeTasks.map((t) =>
+          t.id === targetTask.id ? { ...t, progress: newProgress } : t
+        )
+        if (delta > 0) {
+          ivyDeltaProg = [{
+            taskName: targetTask.name,
+            delta,
+            prevProgress: targetTask.progress,
+            newProgress,
+            targetProgress: targetTask.targetProgress,
+          }]
+        }
+      }
+    }
+
     const specialEffects: string[] = ['Hadir terverifikasi (Absensi kuliah aman)']
-    if (hasIvyLee) specialEffects.push('Diskon Ivy Lee: Biaya energi dipotong 50%')
+    if (hasIvyLee) specialEffects.push('Diskon Ivy Lee: Hemat 1 Energi & +6 Progres')
     if (run.characterId === 'CHR-03') specialEffects.push('Bonus Celyn: +5 Paham Tambahan')
 
     const logEntry = {
@@ -201,11 +229,16 @@ export const applyLectureAttendance = (
         prevUnderstanding: curUnd,
         newUnderstanding: nextUnderstanding[targetCourse] ?? curUnd + bonusUnd,
       }],
+      ...(ivyDeltaProg.length > 0 ? { deltaProgress: ivyDeltaProg } : {}),
       specialEffects,
     }
+    const nextPendingAlerts = hasIvyLee
+      ? [...(run.pendingFloatingAlerts ?? []), { text: '📋 Diskon Ivy Lee: Hemat 1 Energi & +6 Progres', type: 'gain' as const }]
+      : run.pendingFloatingAlerts
     return {
       nextRun: syncClosingTasksAfterUnderstandingChange({
         ...run,
+        activeTasks: nextTasks,
         stats: {
           ...run.stats,
           energy: clampStat(run.stats.energy + energyDelta),
@@ -216,6 +249,7 @@ export const applyLectureAttendance = (
         activeConditions: updatedConditions,
         lectureActive: false,
         decisionStartedAt: Date.now(),
+        pendingFloatingAlerts: nextPendingAlerts,
         actionHistory: [logEntry, ...(run.actionHistory ?? [])],
       }),
       isGameOver: false,
@@ -434,29 +468,44 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     }
   }
 
-  // Pia (CHR-12): Fischer Esterification (30% splash to other desk tasks + 1 stress)
+  // Pia (CHR-12): Fischer Esterification (+40% splash to other desk tasks + 1 stress, max 1x per phase; skip if card completion already splashed)
   if (isReady && run.characterId === 'CHR-12' && run.piaActiveReaction === 'fischerEsterification') {
-    const pinnedDesk = run.pinnedTaskIds ?? []
-    tasks = tasks.map((t) => {
-      if (t.id !== taskId && t.status === 'ACTIVE' && pinnedDesk.includes(t.id)) {
-        const splashAmt = Math.round(t.targetProgress * 0.3)
-        return { ...t, progress: Math.min(t.targetProgress, t.progress + splashAmt) }
+    const alreadySplashedThisTask = (run.actionHistory ?? []).some(
+      (a) => a.type === 'CARD' && a.deltaProgress?.some((d) => d.taskName === target.name && d.newProgress >= target.targetProgress)
+    )
+    if (!alreadySplashedThisTask) {
+      const pinnedDesk = run.pinnedTaskIds ?? []
+      tasks = tasks.map((t) => {
+        if (t.id !== taskId && t.status === 'ACTIVE' && pinnedDesk.includes(t.id)) {
+          const splashAmt = Math.round(t.targetProgress * 0.15)
+          return { ...t, progress: Math.min(t.targetProgress, t.progress + splashAmt) }
+        }
+        return t
+      })
+      const alreadySplashedThisPhase = (run.actionHistory ?? []).some(
+        (a) => a.cycle === run.cycle && a.phase === run.phase && a.specialEffects?.some((s) => s.includes('Fischer'))
+      )
+      if (!alreadySplashedThisPhase) {
+        nextStress = clampStat(nextStress + 1)
       }
-      return t
-    })
-    nextStress = clampStat(nextStress + 1)
-    specialEffects.push('🧪 Fischer Esterification: Surplus tuntas menciprat +30% Progres ke tugas meja lainnya (+1 Stres)!')
-    turnInAlerts.push({ text: '🧪 Fischer: +30% Splash Meja (+1 Stres)', type: 'gain' })
+      specialEffects.push('🧪 Fischer Esterification: Surplus tuntas menciprat +15% Progres ke tugas meja lainnya (+1 Stres maks 1x/babak)!')
+      turnInAlerts.push({ text: '🧪 Fischer: +15% Splash Meja (+1 Stres)', type: 'gain' })
+    }
   }
 
-  // Pia (CHR-12): Grignard Reagent Synthesis (+1 reroll permanen & +15 pemahaman)
+  // Pia (CHR-12): Grignard Reagent Synthesis (+1 reroll permanen & +20 pemahaman; skip if card completion already granted)
   if (isReady && run.characterId === 'CHR-12' && run.piaActiveReaction === 'grignardReagentSynthesis') {
-    nextRerolls += 1
-    const curU = nextUnderstanding[target.course] ?? 0
-    const cap = getCourseUnderstandingCap(run.characterId)
-    nextUnderstanding[target.course] = Math.min(cap, curU + 15)
-    specialEffects.push(`🧪 Grignard Reagent: +1 Reroll permanen & +15 Pemahaman (${target.course})!`)
-    turnInAlerts.push({ text: '🧪 Grignard: +1 Cari Ide & +15 Pemahaman', type: 'gain' })
+    const alreadyGrantedThisTask = (run.actionHistory ?? []).some(
+      (a) => a.type === 'CARD' && a.deltaProgress?.some((d) => d.taskName === target.name && d.newProgress >= target.targetProgress)
+    )
+    if (!alreadyGrantedThisTask) {
+      nextRerolls += 1
+      const curU = nextUnderstanding[target.course] ?? 0
+      const cap = getCourseUnderstandingCap(run.characterId)
+      nextUnderstanding[target.course] = Math.min(cap, curU + 20)
+      specialEffects.push(`🧪 Grignard Reagent: +1 Reroll permanen & +20 Pemahaman (${target.course})!`)
+      turnInAlerts.push({ text: '🧪 Grignard: +1 Cari Ide & +20 Pemahaman', type: 'gain' })
+    }
   }
 
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
@@ -584,10 +633,47 @@ export const applyCampusEventChoice = (
   eventTitle: string
 ): ActiveRunState => {
   const decisionTimeMs = calcDecisionTimeMs(run)
+  const targetTask = resolveEventTargetTask(
+    run.activeTasks,
+    run.selectedTaskId,
+    choice.targetScope ?? 'Acak (Semua Tugas Aktif)'
+  )
+
+  let effEnergy = choice.energy
+  let effJoy = choice.joy
+  let effStress = choice.stress
+  let effUnderstanding = choice.understanding
+  let effProgress = choice.progress
+  let randomNote: { text: string; isSuccess: boolean } | null = null
+  let condBonusNote: string | null = null
+
+  if (choice.randomOutcome) {
+    const evtRng = createRng(run.seed + run.cycle * 131 + run.phase.length * 17 + (run.actionHistory?.length ?? 0))
+    const isSuccess = evtRng() < choice.randomOutcome.winRate
+    const picked = isSuccess ? choice.randomOutcome.success : choice.randomOutcome.fail
+    effEnergy = picked.energy
+    effJoy = picked.joy
+    effStress = picked.stress
+    effUnderstanding = picked.understanding
+    effProgress = picked.progress
+    randomNote = isSuccess
+      ? { text: '🎲 Adaptasi Sukses! (+8 Paham, +6 Progres, -2 Energi)', isSuccess: true }
+      : { text: '🎲 Adaptasi Terhambat (-3 Paham, -4 Progres, +3 Stres)', isSuccess: false }
+  }
+
+  if (choice.conditionalUnderstandingBonus && targetTask) {
+    const curCourseU = run.courseUnderstanding[targetTask.course] ?? 0
+    if (curCourseU >= choice.conditionalUnderstandingBonus.minCourseUnderstanding) {
+      effUnderstanding += choice.conditionalUnderstandingBonus.extraUnderstanding
+      effJoy += choice.conditionalUnderstandingBonus.extraJoy
+      condBonusNote = `📚 Penguasaan Matkul >= 50%: +${choice.conditionalUnderstandingBonus.extraUnderstanding} Pemahaman & +${choice.conditionalUnderstandingBonus.extraJoy} Joy`
+    }
+  }
+
   const hasPremortem = (run.activeConditions ?? []).some((c) => c.key === 'buff_premortem')
   const hasFlowState = (run.activeConditions ?? []).some((c) => c.key === 'buff_flow_state')
   const hasWoop = (run.activeConditions ?? []).some((c) => c.key === 'buff_woop')
-  let stressGain = choice.stress
+  let stressGain = effStress
   if (hasWoop && stressGain > 1) {
     stressGain = 1
   }
@@ -596,20 +682,15 @@ export const applyCampusEventChoice = (
   if (hasPremortem) nextStress = 9
 
   const nextStats = {
-    energy: clampStat(run.stats.energy + choice.energy),
-    joy: clampStat(run.stats.joy + choice.joy),
+    energy: clampStat(run.stats.energy + effEnergy),
+    joy: clampStat(run.stats.joy + effJoy),
     stress: nextStress,
   }
 
-  const targetTask = resolveEventTargetTask(
-    run.activeTasks,
-    run.selectedTaskId,
-    choice.targetScope ?? 'Acak (Semua Tugas Aktif)'
-  )
-
+  const extendBabak = choice.deadlineExtendBabak ?? 0
   let updatedTasks = run.activeTasks
   let nindyaLockedByEvent = false
-  if (targetTask && choice.progress !== 0) {
+  if (targetTask && (effProgress !== 0 || extendBabak > 0)) {
     const isCelyn = run.characterId === 'CHR-03'
     const isNindyaUnapproved = run.characterId === 'CHR-11' && targetTask.scale !== 'Kecil' && !targetTask.isAccApproved
     const maxCap = isNindyaUnapproved
@@ -619,24 +700,30 @@ export const applyCampusEventChoice = (
         : targetTask.targetProgress
     updatedTasks = run.activeTasks.map((t) => {
       if (t.id === targetTask.id) {
-        const nextProg = Math.max(0, Math.min(maxCap, t.progress + choice.progress))
-        if (isNindyaUnapproved && nextProg >= maxCap) {
+        const nextProg = Math.max(0, Math.min(maxCap, t.progress + effProgress))
+        if (isNindyaUnapproved && nextProg >= maxCap && effProgress > 0) {
           nindyaLockedByEvent = true
         }
         const touchedDelay =
           t.progress === 0 && nextProg > 0
             ? t.firstTouchedDelayBabak ?? (t.unstartedBabakCount ?? 0)
             : t.firstTouchedDelayBabak
-        return { ...t, progress: nextProg, firstTouchedDelayBabak: touchedDelay }
+        return {
+          ...t,
+          progress: nextProg,
+          remainingBabak: t.remainingBabak + extendBabak,
+          lifespanBabak: t.lifespanBabak + extendBabak,
+          firstTouchedDelayBabak: touchedDelay,
+        }
       }
       return t
     })
   }
 
   const nextUnderstanding = { ...run.courseUnderstanding }
-  if (targetTask && choice.understanding !== 0) {
+  if (targetTask && effUnderstanding !== 0) {
     const curUnd = nextUnderstanding[targetTask.course] ?? 0
-    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(getCourseUnderstandingCap(run.characterId), curUnd + choice.understanding))
+    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(getCourseUnderstandingCap(run.characterId), curUnd + effUnderstanding))
   }
 
   const newCondition = parseSpecialStatus(choice.specialStatus, run.cycle)
@@ -648,23 +735,26 @@ export const applyCampusEventChoice = (
 
   const specialEffects: string[] = []
   if (newCondition) specialEffects.push(`+ Kondisi: ${newCondition.name} (${newCondition.durationTurns} babak)`)
-  if (hasFlowState && choice.stress > 0) specialEffects.push('Flow State: Kenaikan stres dibatalkan')
+  if (randomNote) specialEffects.push(randomNote.text)
+  if (condBonusNote) specialEffects.push(condBonusNote)
+  if (extendBabak > 0 && targetTask) specialEffects.push(`⏳ Perpanjangan Tenggat: ${targetTask.name} +${extendBabak} Babak`)
+  if (hasFlowState && effStress > 0) specialEffects.push('Flow State: Kenaikan stres dibatalkan')
   if (hasPremortem) specialEffects.push('Pre-Mortem: Stres dikunci pada nilai aman 9')
   if (nindyaLockedByEvent && targetTask) specialEffects.push(`📐 Tertahan di 70%: Tugas "${targetTask.name}" wajib Asistensi Dosen (ACC)!`)
 
   const updatedTargetAfterEvent = targetTask ? updatedTasks.find((t) => t.id === targetTask.id) : undefined
-  const deltaProgress = targetTask && choice.progress !== 0 ? [{
+  const deltaProgress = targetTask && effProgress !== 0 ? [{
     taskName: targetTask.name,
-    delta: choice.progress,
+    delta: effProgress,
     prevProgress: targetTask.progress,
     newProgress: updatedTargetAfterEvent ? updatedTargetAfterEvent.progress : targetTask.progress,
     targetProgress: targetTask.targetProgress,
   }] : undefined
 
-  const deltaUnderstanding = targetTask && choice.understanding !== 0 ? [{
+  const deltaUnderstanding = targetTask && effUnderstanding !== 0 ? [{
     course: targetTask.course,
-    delta: choice.understanding,
-    prevUnderstanding: nextUnderstanding[targetTask.course] ? (nextUnderstanding[targetTask.course] - choice.understanding) : 0,
+    delta: effUnderstanding,
+    prevUnderstanding: nextUnderstanding[targetTask.course] ? (nextUnderstanding[targetTask.course] - effUnderstanding) : 0,
     newUnderstanding: nextUnderstanding[targetTask.course] ?? 0,
   }] : undefined
 
@@ -677,7 +767,7 @@ export const applyCampusEventChoice = (
     title: `Event: ${eventTitle}`,
     description: `Pilihan: "${choiceTitle}"`,
     decisionTimeMs,
-    deltaStats: { energy: choice.energy, joy: choice.joy, stress: choice.stress },
+    deltaStats: { energy: effEnergy, joy: effJoy, stress: effStress },
     deltaProgress,
     deltaUnderstanding,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
@@ -690,11 +780,11 @@ export const applyCampusEventChoice = (
     : run.modalQueue
 
   const eventAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
-  if (choice.progress !== 0) {
-    eventAlerts.push({ text: `${choice.progress > 0 ? '+' : ''}${choice.progress} Progres`, type: 'progress' })
+  if (effProgress !== 0) {
+    eventAlerts.push({ text: `${effProgress > 0 ? '+' : ''}${effProgress} Progres`, type: 'progress' })
   }
-  if (choice.understanding !== 0) {
-    eventAlerts.push({ text: `${choice.understanding > 0 ? '+' : ''}${choice.understanding} Pemahaman`, type: 'gain' })
+  if (effUnderstanding !== 0) {
+    eventAlerts.push({ text: `${effUnderstanding > 0 ? '+' : ''}${effUnderstanding} Pemahaman`, type: 'gain' })
   }
   const dE = nextStats.energy - run.stats.energy
   if (dE !== 0) {
@@ -710,6 +800,15 @@ export const applyCampusEventChoice = (
   }
   if (newCondition) {
     eventAlerts.push({ text: `✨ + Kondisi: ${newCondition.name}`, type: 'gain' })
+  }
+  if (extendBabak > 0) {
+    eventAlerts.push({ text: `⏳ Tenggat +${extendBabak} Babak`, type: 'gain' })
+  }
+  if (condBonusNote) {
+    eventAlerts.push({ text: condBonusNote, type: 'gain' })
+  }
+  if (randomNote) {
+    eventAlerts.push({ text: randomNote.text, type: randomNote.isSuccess ? 'gain' : 'loss' })
   }
 
   return {

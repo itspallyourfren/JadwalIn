@@ -243,9 +243,10 @@ export function calcHandSize(
       return 0
     }
 
-    // Pia Hydroxide Flocculation (cap 2)
+    // Pia Hydroxide Flocculation (cap 2 only at Pagi)
     if (
       characterId === 'CHR-12' &&
+      phase === 'Pagi' &&
       (run.piaActiveReaction === 'hydroxideFlocculation' ||
         run.piaActiveReaction === 'hydroxide_flocculation')
     ) {
@@ -379,12 +380,16 @@ export function resolvePhaseHand(
   ]
   let cleanDrawPile = sanitized.drawPile.filter((id) => !isNonCyclingCard(id))
 
-  // --- Step 3: Return deferred cards (e.g. Spaced Echo returning at morning) ---
+  // --- Step 3: Return deferred cards (e.g. Spaced Echo & 1x/Chapter cards returning at morning or after skipped Pagi) ---
   let nextDeferredReturn = [...(run.deferredReturnCards || [])]
   let nextEchoStages = { ...(run.echoStages || {}) }
-  if (run.phase === 'Pagi' && nextDeferredReturn.length > 0) {
-    const dueCards = nextDeferredReturn.filter((d) => d.returnAtCycle <= run.cycle)
-    nextDeferredReturn = nextDeferredReturn.filter((d) => d.returnAtCycle > run.cycle)
+  if (nextDeferredReturn.length > 0) {
+    const phaseOrder: Record<Phase, number> = { Pagi: 0, Siang: 1, Sore: 2, Malam: 3 }
+    const isDue = (d: { returnAtCycle: number; returnAtPhase: Phase }) =>
+      d.returnAtCycle < run.cycle ||
+      (d.returnAtCycle === run.cycle && (phaseOrder[run.phase] ?? 0) >= (phaseOrder[d.returnAtPhase] ?? 0))
+    const dueCards = nextDeferredReturn.filter(isDue)
+    nextDeferredReturn = nextDeferredReturn.filter((d) => !isDue(d))
     for (const d of dueCards) {
       cleanDiscard.push(d.techniqueId)
       if (d.echoStage !== undefined) {

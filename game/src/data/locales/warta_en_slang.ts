@@ -1,13 +1,13 @@
-// src/data/locales/warta_en_slang.ts — Developer Update Notes (Street English)
+// src/data/locales/warta_en_slang.ts — Developer Patch Notes (Campus Slang)
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_EN_SLANG: WartaLocaleContent = {
   "shell": {
-    "buttonLabel": "Patch Notes",
+    "buttonLabel": "Updates",
     "mastheadBadge": "Official Dev Patch Notes",
-    "mastheadLine": "Jadwal-In! Real Talk Changelog · Edition V2.4 · Quest System V2, Side Quests & Endgame Phase",
-    "title": "Dev Update Notes",
-    "activeVersionPill": "V2.4 LIVE NOW",
+    "mastheadLine": "Jadwal-In! Patch 2.5 · Mega Balance Overhaul, 8 New Events & Card Cooldown Chips",
+    "title": "Patch Notes",
+    "activeVersionPill": "PATCH 2.5 LIVE",
     "prevPageTitle": "Prev Page",
     "nextPageTitle": "Next Page",
     "closeTitle": "Close Patch Notes",
@@ -18,125 +18,131 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
     {
       "id": "latest",
       "pageLabel": "P. 01",
-      "label": "Update V2.4",
-      "sub": "Quest V2 & Endgame",
-      "footerTip": "Knock out all main tasks early to cash out (+850 pts/phase) or vibe in Closing Phase."
+      "label": "Patch 2.5",
+      "sub": "Balance & 8 Events",
+      "footerTip": "Multipliers stay totally uncapped! Peep the new Card Lock timers up top and try the 8 new Campus Events."
     },
     {
       "id": "cards",
       "pageLabel": "P. 02",
-      "label": "Card Tuning & New",
-      "sub": "2 New & 2 Reworked",
-      "footerTip": "Filter by New, Buff, Adjust, or Rework or search to see every card tweak and why we made it."
+      "label": "Card Tweaks 2.5",
+      "sub": "17 Card Updates",
+      "footerTip": "Filter by Buff, Adjust, or Rework or search any card to check why numbers moved."
     },
     {
       "id": "app",
       "pageLabel": "P. 03",
       "label": "Jadwal-In App",
       "sub": "app.jadwalin.xyz",
-      "footerTip": "Check out app.jadwalin.xyz for the real-life student task manager — 100% free, zero ads."
+      "footerTip": "Hit app.jadwalin.xyz for the free, zero-ad student planner built for real campus life."
     }
   ],
   "latest": {
-    "badge": "LATEST DROP · V2.4",
-    "subtitle": "Quest System V2, Side Quests & Endgame Freeplay",
-    "headline": "Task V2 Drop: Synced Courses, Side Hustles & Endgame Choice!",
-    "summary": "V2.4 locks assignments onto classes you actually attend, grades off-schedule passive classes by average, introduces 3 universal Side Quest paths, and lets speedrunners cash out +850/phase OR keep grinding the Closing Phase with 2 brand-new chill cards!",
-    "pillarHeader": "V2.4 CORE PILLARS",
+    "badge": "LIVE PATCH · V2.5",
+    "subtitle": "Full Balance Pass, 8 New Campus Events & Top-Bar Card Timers",
+    "headline": "Mega V2.5 Drop: 17 Card Tweaks, Equalized Chem Reactions & 8 New Campus Events!",
+    "summary": "Patch 2.5 tightens the whole semester loop without capping your crazy combo multipliers: 17 cards tuned, live Card Lock countdown chips up top, all 10 Pia chem reactions equalized over 10,000 test runs, smoother grade bands + over-cap score bonuses, and 8 spicy new Campus Events!",
+    "pillarHeader": "V2.5 HEADLINE CHANGES",
     "highlights": [
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Quest V2",
+        "badgeLabel": "Cards",
         "badgeBg": "bg-[#DCFCE7]",
         "badgeText": "text-[#166534]",
         "badgeBorder": "border-[#86EFAC]",
-        "title": "Real Class Sync & Guaranteed Beats",
-        "desc": "Mandatory quests only roll on active classes, and key beats guarantee spawn even if your desk is packed."
+        "title": "17 Card Tweaks & Uncapped Combos",
+        "desc": "Rule of 85, Ivy Lee, Prime Time, Seinfeld, Feynman, Leitner, and Side Hustle rebalanced while combo multipliers stay completely uncapped."
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Side Quests",
+        "categoryKey": "UX",
+        "badgeLabel": "HUD",
         "badgeBg": "bg-[#DBEAFE]",
         "badgeText": "text-[#1D4ED8]",
         "badgeBorder": "border-[#93C5FD]",
-        "title": "3 Universal Side Quest Hustles",
-        "desc": "Join Orgs (+2 Vibe, -2 Panic), do Research (+20 Brain Juice & +15 Grind splashed to quests), or sweep Competitions (+0.03 to +0.15 GPA)."
+        "title": "Card Cooldown Chips in Top Bar",
+        "desc": "Locked cards show their own separate countdown chip in days (or X if burned forever) and vanish the instant they unlock."
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "Endgame",
+        "categoryKey": "FEATURE",
+        "badgeLabel": "Roster",
         "badgeBg": "bg-[#FEF3C7]",
         "badgeText": "text-[#B45309]",
         "badgeBorder": "border-[#FCD34D]",
-        "title": "Cash Out Early (+850/phase) or Chill Out",
-        "desc": "Clear all mandatory tasks to grab +850 score & +2 Brain Juice per leftover phase, or stay in Closing Phase at half stamina cost."
+        "title": "Character Buffs & 10 Equal Chem Reactions",
+        "desc": "Celyn buffs, 3-turn Zone for Sheva, 2x Hangout odds for Raden, Fabian/Nirmala/Divan tweaks, and all 10 Pia reactions hitting A-tier parity."
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "UI & Log",
+        "categoryKey": "FEATURE",
+        "badgeLabel": "Events",
         "badgeBg": "bg-[#F3E8FF]",
         "badgeText": "text-[#6B21A8]",
         "badgeBorder": "border-[#D8B4FE]",
-        "title": "Homecoming Break, Me Time & Foldable Courses",
-        "desc": "Two special Endgame cards join your deck on Continue, Courses fold into a neat drawer, and all your choices save to Action Log & History."
+        "title": "8 New Campus Events & Condition Rework",
+        "desc": "New deadline extensions, >=50% pop quizzes, 50/50 advisor flips, plus updated Zone, Calm Noon, Task Freeze, Mental Burden, and Rest pools."
       }
     ],
-    "changesHeader": "V2.4 FULL PATCH BREAKDOWN:",
+    "changesHeader": "V2.5 FULL PATCH LIST:",
     "filterAllLabel": "All",
     "changes": [
       {
-        "title": "MBTI Brain Wiring, Playstyle Mirror & Micro-Boosts",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "MBTI",
-        "desc": "Briefings break down each character's MBTI focus & slacking traps, Ending reports mirror your actual run MBTI, and subtle E/I rest & J/P turn-in boosts pop off in-game."
-      },
-      {
-        "title": "Active Class Sync & Passive Course Averaging",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Quest V2",
-        "desc": "Off-schedule passive courses never spawn mandatory tasks and get graded off your active courses' GPA average."
-      },
-      {
-        "title": "Structured Window Task Spawning",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Quest V2",
-        "desc": "Starter, mid-term, and Thesis quests roll within crisp windows under a soft cap of 4 active tasks, Day 14 random freeze, and guaranteed beat drops."
-      },
-      {
-        "title": "Org & Research Side Quests",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Side Quests",
-        "desc": "Student Orgs recharge +2 Vibe & -2 Panic; Research splashes +20 Brain Juice & +15 Grind across active mandatory work (or +10 Brain Juice to your lowest class if none remain)."
-      },
-      {
-        "title": "5-Tier GPA-Boosting Competitions",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Side Quests",
-        "desc": "Climb from Campus (+0.03) all the way to Worlds (+0.15 GPA), or eat +1 Panic for 8 phases if you flop or bail."
-      },
-      {
-        "title": "Early Finish Cash-Out (+850/Phase)",
+        "title": "Top-Bar Card Cooldown Chips",
         "categoryKey": "UX",
-        "categoryLabel": "Endgame",
-        "desc": "Speedrun all mandatory quests to wrap the semester early and bank 850 bonus points + 2 random Brain Juice per leftover phase."
+        "categoryLabel": "HUD",
+        "desc": "1 card = 1 chip showing days left until unlock (or permanent X), cleanly separated from buffs/debuffs."
       },
       {
-        "title": "Closing Phase Study Grind & Chill Rules",
-        "categoryKey": "UX",
-        "categoryLabel": "Endgame",
-        "desc": "Staying unlocks zero-deadline Course Study targets (120 cap), 50% card stamina cost, x0.7 Brain Juice, and zero negative rest RNG."
-      },
-      {
-        "title": "Homecoming Break & Me Time Special Cards",
+        "title": "Uncapped Combos & 17 Card Tweaks",
         "categoryKey": "FEATURE",
-        "categoryLabel": "New Cards",
-        "desc": "Homecoming Break skips 2 days penalty-free for huge recovery, while Me Time heals +4/+4/-4 & adds +1 Reroll with brand-new card art."
+        "categoryLabel": "Cards",
+        "desc": "Zero multiplier ceiling! Rebalanced Rule of 85, Ivy Lee, Prime Time, All-Nighter, Ulysses Pact, SQ3R, Feynman, Seinfeld, Leitner, and Side Hustle."
       },
       {
-        "title": "Foldable Course Drawer, Fixed 3-Slot Desk & Choice Logs",
+        "title": "Spaced Echo Delayed Return Fix",
         "categoryKey": "FIX",
-        "categoryLabel": "UI & Log",
-        "desc": "Courses fold cleanly with mid-run grade projections, the desk stays locked to 3 fixed slots, and every optional, competition, and endgame pick is logged in History."
+        "categoryLabel": "Bug Fix",
+        "desc": "Deferred cards always return after 2 full days even if Morning was skipped."
+      },
+      {
+        "title": "Celyn, Sheva, Raden Buffs & Regular Tuning",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Roster",
+        "desc": "Celyn gets +10% Brain Juice on 10+ Grind cards & +0.05 GPA on Thesis; Sheva holds Zone for 3 phases; Raden gets 2x Hangout frequency."
+      },
+      {
+        "title": "All 10 Pia Reactions Balanced to Parity",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Chem Lab",
+        "desc": "10,000-run tested: recoverable Le Chatelier, Morning-only Hydroxide cap, locked-Night Fractional, and adjusted Fischer/Alkaline/Grignard/Ziegler all score within +-10%."
+      },
+      {
+        "title": "Smooth Grade Tiers & Over-Cap Bonus",
+        "categoryKey": "UX",
+        "categoryLabel": "Grades",
+        "desc": "Split the 26-90 cliff into 6 smooth bands and added +50 Final Score per 10 Brain Juice over 100."
+      },
+      {
+        "title": "Zone, Calm Noon, Task Freeze & Headache Tuning",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Conditions",
+        "desc": "The Zone triggers at Vibe >= 7 & Panic <= 4 (+5 Grind); Calm Noon has a 1-day cooldown (-3 Panic, +4 Night); Headache > 6 nerfs Grind -10%/pt (max -40%, Nindya immune)."
+      },
+      {
+        "title": "Rest Pool Rebalancing",
+        "categoryKey": "UX",
+        "categoryLabel": "Rest",
+        "desc": "Power Nap Noon (+3 Energy), Deep Sleep Night (+1 Vibe), Doomscrolling (40% +1 Vibe), and Food Coma (-10% Grind)."
+      },
+      {
+        "title": "8 Fresh Campus Events",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Events",
+        "desc": "Sick Bestie Notes, Dead Wi-Fi, Pop-Up Scholarship (-1 Panic/day), Squad Chaos (+1 Juice/play), Pop Quiz (>=50% bonus), Extension (+4 phases), Webinar, and 50/50 Advisor Switch."
+      },
+      {
+        "title": "3 Classic Event Option B Fixes",
+        "categoryKey": "FIX",
+        "categoryLabel": "Events",
+        "desc": "Tightened free/skewed B options on Library War, Health Warning, and Internship."
       }
     ]
   },
@@ -146,48 +152,162 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
       "ALL": "All",
       "NEW": "New",
       "BUFF": "Buffs",
-      "ADJUST": "Tweaks",
-      "REWORK": "Rework"
+      "ADJUST": "Adjusts",
+      "REWORK": "Reworks"
     },
     "typeBadges": {
-      "NEW": "NEW CARD",
+      "NEW": "NEW DROP",
       "BUFF": "BUFF",
-      "ADJUST": "TWEAK",
+      "ADJUST": "ADJUST",
       "REWORK": "REWORK"
     },
-    "searchPlaceholder": "Search card (e.g. Pomodoro, Cramming)...",
-    "emptyTemplate": "No card notes matched \"{query}\".",
-    "paramPrefix": "Tweaked:",
+    "searchPlaceholder": "Search cards (e.g. Rule of 85, Ivy Lee)...",
+    "emptyTemplate": "Zero card notes matching \"{query}\".",
+    "paramPrefix": "Focus:",
     "notes": [
       {
-        "name": "Homecoming Break",
-        "type": "NEW",
-        "param": "Health & Recovery · Any · God (Endgame)",
-        "after": "+8⚡ · +5 Vibes · -6 Panic · Skip 2 Full Cycles",
-        "reason": "Exclusive endgame chill card when you keep playing: go back home to skip 2 full days with zero truancy penalty, mega-heal your stats, wipe temp debuffs, and exhaust on use."
-      },
-      {
-        "name": "Me Time",
-        "type": "NEW",
-        "param": "Self-Regulation & Psychology · Any · God (Endgame)",
-        "after": "+4⚡ · +4 Vibes · -4 Panic · +1 Reroll",
-        "reason": "Exclusive endgame chill card when you keep playing: instant cozy reset with no day skip, clears 1 temp debuff, adds +1 reroll, and exhausts on use."
-      },
-      {
-        "name": "The 85% Rule",
+        "name": "Ivy Lee Method",
         "type": "REWORK",
-        "param": "Stats & Finish Effect",
-        "before": "+14 Progress (-4 Energy) · Insta-clear regular tasks ≥ 85%",
-        "after": "+25 Progress (-5 Energy) · Drops to +1 at ≥ 85% or on Final Thesis · 1x/Chapter (no exhaust)",
-        "reason": "Flipped from a closer into a pre-85% powerhouse so you ship good-enough work instead of endlessly tweaking."
+        "param": "Cost, Morning Discount & Target",
+        "before": "0 E · +2 Vibe · -2 Panic · -50% E tomorrow · +10P all",
+        "after": "-2 E · +1 Vibe · -1 Panic · -1 E tomorrow · +6P on chosen task",
+        "reason": "Stops free zero-energy loops and locks the Morning buff onto your target grind."
+      },
+      {
+        "name": "Biological Prime Time",
+        "type": "REWORK",
+        "param": "Usage Limit & Circadian Tuning",
+        "before": "0 Stamina unlimited plays",
+        "after": "1x per Chapter · Very Low rarity · Tuned across all 4 phases",
+        "reason": "Keeps the 0-cost body-clock flex while preventing spam every single day."
       },
       {
         "name": "All-Nighter Cramming",
+        "type": "ADJUST",
+        "param": "Task & Thesis Burst",
+        "before": "Regular +100 Prog · Thesis (<85%) +40",
+        "after": "Regular +70 Prog · Thesis (<85%) +30 (1x/semester)",
+        "reason": "Still a clutch emergency nuke without erasing massive projects in one click."
+      },
+      {
+        "name": "Ulysses Pact",
+        "type": "ADJUST",
+        "param": "Night Multiplier",
+        "before": "Night Progress x2.5",
+        "after": "Night Progress x2.0 — still completely uncapped stacking",
+        "reason": "Keeps crazy multiplier combos alive while smoothing the base spike."
+      },
+      {
+        "name": "Rule of 85",
+        "type": "ADJUST",
+        "param": "Name & Core Stats",
+        "before": "The 85% Rule · +25 Prog · +3 Panic",
+        "after": "Rule of 85 · +22 Prog · +4 Panic · 1x/Chapter",
+        "reason": "Clean name split from the 85% Thesis rule plus fairer burst numbers."
+      },
+      {
+        "name": "SQ3R Method",
+        "type": "ADJUST",
+        "param": "Drop Rate & Grind",
+        "before": "Medium rarity · +18 Prog",
+        "after": "Low rarity · +15 Prog",
+        "reason": "Balances late-night double stats against drop rate."
+      },
+      {
+        "name": "Study Group",
+        "type": "ADJUST",
+        "param": "Gains & Yapping Risk",
+        "before": "+7 Juice · +12 Prog · 20%/35% yap",
+        "after": "+6 Juice · +10 Prog · 25%/40% yap",
+        "reason": "Keeps squad sessions from completely outclassing solo cards."
+      },
+      {
+        "name": "Rubber Duck Debugging",
+        "type": "ADJUST",
+        "param": "Stamina & Panic",
+        "before": "-4 Stamina · 0 Panic",
+        "after": "-5 Stamina · +1 Panic",
+        "reason": "Fair price for straight-up doubling Brain Juice."
+      },
+      {
+        "name": "Seinfeld Strategy",
+        "type": "BUFF",
+        "param": "Cost, Vibe & Streak",
+        "before": "-3 E · -2 Vibe · +2 Panic",
+        "after": "-2 E · 0 Vibe · +1 Panic · +2 Prog on 2+ streak",
+        "reason": "Zero Vibe loss lets you actually keep the streak rolling smoothly."
+      },
+      {
+        "name": "Metode Feynman",
+        "type": "BUFF",
+        "param": "Cheaper Cost & Chill Perk",
+        "before": "-6 Stamina",
+        "after": "-5 Stamina · +2 instant Brain Juice at Panic <= 3",
+        "reason": "Cheaper play plus a clean reward for keeping cool."
+      },
+      {
+        "name": "Zeigarnik Effect",
+        "type": "BUFF",
+        "param": "Burst & Stress",
+        "before": "+10 Prog · +4 Panic",
+        "after": "+12 Prog · +3 Panic",
+        "reason": "Better opener when Brain Juice is still low."
+      },
+      {
+        "name": "Task Chunking",
+        "type": "BUFF",
+        "param": "Vibe Cost",
+        "before": "-2 Vibe",
+        "after": "-1 Vibe",
+        "reason": "Less tilt when slicing big tasks into mini chunks."
+      },
+      {
+        "name": "Leitner System",
+        "type": "BUFF",
+        "param": "Flashcard Scaling",
+        "before": "+8/+13/+18 Brain Juice",
+        "after": "+11/+16/+21 Brain Juice",
+        "reason": "Better Brain Juice climb across all 3 boxes."
+      },
+      {
+        "name": "Blurting",
+        "type": "BUFF",
+        "param": "Panic Cost",
+        "before": "+4 Panic",
+        "after": "+3 Panic",
+        "reason": "Slightly less stress for fast recall splashes."
+      },
+      {
+        "name": "Premortem",
+        "type": "BUFF",
+        "param": "Vibe Cost",
+        "before": "-4 Vibe",
+        "after": "-3 Vibe",
+        "reason": "Easier on your Vibe bar when gambling at Panic 9."
+      },
+      {
+        "name": "Side Hustle",
         "type": "REWORK",
-        "param": "Targeting, Stats & Pool",
-        "before": "+39 Progress (-6 Joy, +6 Stress) · Locked to Day 16",
-        "after": "Regular +100 / Thesis (<85%) +40 (-8 Joy, +7 Stress) · General Draft (1-Use Burn)",
-        "reason": "Moved into the general draft as a one-shot panic button—instantly clears normal tasks or rockets your Thesis toward that 85% clutch."
+        "param": "Hustle Rolls & Limit",
+        "before": "Zero bad rolls + rare free A-",
+        "after": "Mild -1 Vibe roll added · Free A- removed · 1x/Chapter",
+        "reason": "Removes weird RNG A- cheese and aligns with Chapter limits."
+      },
+      {
+        "name": "Spaced Echo",
+        "type": "ADJUST",
+        "param": "Echo Return Fix",
+        "before": "Could desync if Morning was skipped",
+        "after": "Always returns cleanly after 2 days + shown on lock badge",
+        "reason": "Fixes skipped-Morning return bug cleanly."
+      },
+      {
+        "name": "The 10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival & The Devil Himself",
+        "type": "ADJUST",
+        "param": "Card Face Blurb (1 Sentence)",
+        "before": "Base ID card faces held 2 sentences on these 8 cards",
+        "after": "Cleaned up to 1 crisp formula-free sentence per card",
+        "reason": "Keeps card faces super clean to scan while deep math stays in the inspector."
       }
     ]
   },

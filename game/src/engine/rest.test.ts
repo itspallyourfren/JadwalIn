@@ -14,18 +14,19 @@ describe('rest engine', () => {
     const mockRng = () => 0.01
     const resSiang = rollRandomRest('Siang', mockRng)
     expect(resSiang.rest.id).toBe('IST_01')
-    expect(resSiang.deltaEnergy).toBe(5 + 4) // 9
+    expect(resSiang.deltaEnergy).toBe(5 + 3) // 8
     expect(resSiang.deltaStress).toBe(-3 - 2) // -5
     expect(resSiang.bonusNote).toContain('Bonus Siang')
   })
 
-  it('applies Malam multiplier and sleep flag for IST_02 Tidur Nyenyak', () => {
+  it('applies Malam multiplier, +1 Joy bonus, and sleep flag for IST_02 Tidur Nyenyak', () => {
     // Mock RNG to pick IST_02 (cumulative weight between 30 and 50 out of 300 -> 40 / 300 ~ 0.133)
     const mockRng = () => 0.13
     const resMalam = rollRandomRest('Malam', mockRng)
     expect(resMalam.rest.id).toBe('IST_02')
     expect(resMalam.tookSleepRest).toBe(true)
     expect(resMalam.deltaEnergy).toBe(15) // 10 * 1.5
+    expect(resMalam.deltaJoy).toBe(5) // 4 + 1 Malam bonus
     expect(resMalam.deltaStress).toBe(-9) // -6 * 1.5
     expect(resMalam.bonusNote).toContain('Tidur Nyenyak Malam')
   })
@@ -111,5 +112,19 @@ describe('rest engine', () => {
     const res = rollRandomRest('Pagi', mockRng, undefined, 9)
     expect(res.deltaStress).toBe(-2)
     expect(res.bonusNote).toContain('[Darurat Stres]')
+  })
+
+  it('doubles Nongkrong (IST_06, IST_07) appearance frequency for Raden (CHR-01)', () => {
+    let radenHits = 0
+    let otherHits = 0
+    const rngA = createRng(999)
+    const rngB = createRng(999)
+    for (let i = 0; i < 400; i++) {
+      const rA = rollRandomRest('Malam', rngA, 'CHR-01')
+      const rB = rollRandomRest('Malam', rngB, 'CHR-02')
+      if (rA.rest.id === 'IST_06' || rA.rest.id === 'IST_07') radenHits++
+      if (rB.rest.id === 'IST_06' || rB.rest.id === 'IST_07') otherHits++
+    }
+    expect(radenHits).toBeGreaterThan(otherHits)
   })
 })

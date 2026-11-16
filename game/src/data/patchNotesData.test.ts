@@ -23,9 +23,10 @@ describe('Warta (Developer Update Notes) 3-Page Multi-Language Completeness', ()
       expect(content.latest.highlights).toHaveLength(4);
       expect(content.latest.changes.length).toBeGreaterThanOrEqual(8);
 
-      expect(content.cards.notes).toHaveLength(4);
-      expect(content.cards.notes.filter((n) => n.type === 'NEW')).toHaveLength(2);
-      expect(content.cards.notes.filter((n) => n.type === 'REWORK')).toHaveLength(2);
+      expect(content.cards.notes.length).toBeGreaterThanOrEqual(16);
+      expect(content.cards.notes.filter((n) => n.type === 'BUFF').length).toBeGreaterThanOrEqual(6);
+      expect(content.cards.notes.filter((n) => n.type === 'ADJUST').length).toBeGreaterThanOrEqual(6);
+      expect(content.cards.notes.filter((n) => n.type === 'REWORK').length).toBeGreaterThanOrEqual(3);
       for (const note of content.cards.notes) {
         expect(note.param.trim().length).toBeGreaterThan(0);
         expect(note.after.trim().length).toBeGreaterThan(0);

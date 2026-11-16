@@ -54,11 +54,11 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
     });
   });
 
-  describe('2. CampusEventCatalogView (Katalog 12 Event Kampus & Dual Choices)', () => {
+  describe('2. CampusEventCatalogView (Katalog 20 Event Kampus & Dual Choices)', () => {
     it('renders all campus events from event_kampus.json', () => {
       const html = cleanHtml(renderToString(React.createElement(CampusEventCatalogView)));
 
-      expect(eventJson).toHaveLength(12);
+      expect(eventJson).toHaveLength(20);
       // Check the first event is selected and rendered by default
       const firstEvent = eventJson[0];
       expect(html).toContain(firstEvent.title);
@@ -174,7 +174,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
         )
       );
 
-      expect(htmlEvent).toContain('Katalog Dilema Event Kampus (12 Event & Pilihan A vs B)');
+      expect(htmlEvent).toContain('Katalog Dilema Event Kampus (20 Event & Pilihan A vs B)');
       expect(htmlEvent).toContain('PILIHAN A');
       expect(htmlEvent).toContain('PILIHAN B');
 

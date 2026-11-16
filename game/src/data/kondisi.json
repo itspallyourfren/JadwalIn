@@ -2,8 +2,8 @@
   {
     "name": "The Zone",
     "type": "Buff",
-    "description": "Terpicu jika stat Joy lebih dari sama dengan 8 dan Stres kurang dari sama dengan 3 di akhir babak sebelumnya. Bertahan selama 2 babak berturut-turut.",
-    "effect": "Setiap kartu aksi belajar/nugas memberikan bonus PROGRES PENGERJAAN Plus 4 poin per babak. Biaya konsumsi Energi berkurang 1 poin per aksi."
+    "description": "Terpicu jika stat Joy lebih dari sama dengan 7 dan Stres kurang dari sama dengan 4 di akhir babak sebelumnya. Bertahan selama 2 babak berturut-turut (3 babak untuk Sheva).",
+    "effect": "Setiap kartu aksi belajar/nugas memberikan bonus PROGRES PENGERJAAN Plus 5 poin per babak. Biaya konsumsi Energi berkurang 1 poin per aksi."
   },
   {
     "name": "Adrenaline Rush",
@@ -14,14 +14,14 @@
   {
     "name": "Calm Noon",
     "type": "Buff",
-    "description": "Terpicu jika pemain menyempatkan aksi istirahat di babak Sore setelah belajar di babak Siang. Bertahan selama babak Malam.",
-    "effect": "Mengurangi 5 poin Stres seketika dan memulihkan 2 poin Joy. Memberikan bonus Plus 6 PROGRES PENGERJAAN pada aksi apapun di babak Malam kepada 2 tugas acak."
+    "description": "Terpicu jika pemain menyempatkan aksi istirahat di babak Sore setelah belajar di babak Siang (jeda 1 hari sebelum aktif lagi). Bertahan selama babak Malam.",
+    "effect": "Mengurangi 3 poin Stres seketika dan memulihkan 2 poin Joy. Memberikan bonus Plus 4 PROGRES PENGERJAAN pada aksi apapun di babak Malam kepada 2 tugas acak."
   },
   {
     "name": "Task Freeze",
     "type": "Debuff",
-    "description": "Terpicu jika Joy kurang dari sama dengan 0 atau terdapat lebih dari 3 tugas aktif mendekati tenggat (Kurang dari 1 minggu). Bertahan sampai Joy meningkat ke minimal 3.",
-    "effect": "Aksi istirahat hanya memulihkan 50% Joy dari nilai normal., minimal memulihkan 1 Joy."
+    "description": "Terpicu jika Joy kurang dari sama dengan 0 atau terdapat lebih dari 3 tugas aktif mendekati tenggat (Kurang dari 1 minggu). Bertahan sampai Joy meningkat ke minimal 2.",
+    "effect": "Aksi istirahat hanya memulihkan 75% Joy dari nilai normal, minimal memulihkan 2 Joy."
   },
   {
     "name": "Burnout Kronis",
@@ -39,7 +39,7 @@
     "name": "Beban Mental Berlebih (Mental Burden)",
     "type": "Debuff",
     "description": "Terpicu jika Total Beban Mental tugas aktif melebihi ambang batas toleransi (> 6 Beban Kumulatif: Kecil = 1, Sedang = 2, Besar = 3, TA = 4). Bertahan selama beban > 6.",
-    "effect": "Penalti +1 Stres pasif per cycle dan penurunan efisiensi progres tugas (-15% per poin kelebihan beban). Mitigasi via Drop Tugas atau istirahat."
+    "effect": "Penalti +1 Stres pasif per cycle dan penurunan efisiensi progres tugas (-10% per poin kelebihan beban, maksimal -40%). Mitigasi via Drop Tugas atau istirahat."
   },
   {
     "name": "Penalti Stres Tinggi (High Stress)",
@@ -54,7 +54,7 @@
     "effect": "Peringatan status bahaya: jika bolos sekali lagi (>= 2x bolos), mata kuliah terkait otomatis Gugur / Nilai E (0 SKS) yang memicu kegagalan run (Loss Condition)."
   },
   {
-    "name": "The 85% Rule (Ambang Submit Darurat)",
+    "name": "Aturan 85% (Ambang Submit Darurat)",
     "type": "Mekanik Khusus",
     "description": "Terpicu saat Progres Tugas Akhir mencapai minimal 85% (>= 85 poin) di Chapter Finale (Cycle 13-16).",
     "effect": "Membuka opsi submit instan untuk menuntaskan Tugas Akhir seketika tanpa harus mencapai 100%, dengan penalti penurunan 1 tier rolling grade evaluasi."

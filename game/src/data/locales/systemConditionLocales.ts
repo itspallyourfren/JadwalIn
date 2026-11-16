@@ -109,12 +109,12 @@ export function getSystemConditionText(
           desc: 'Tugas Akhir dikumpulkan sebelum 100% menggunakan Aturan 85% Clutch. Kartu Clutch Submit disimpan dan akan kembali di awal semester berikutnya.',
         },
         en: {
-          title: 'The 85% Rule (Clutch Submit)',
-          desc: 'Final project turned in at 85%+ progress. Clutch Submit card is preserved and will return at the start of the next semester.',
+          title: '85% Clutch Rule (Clutch Submit)',
+          desc: 'Final project turned in at 85%+ progress. Saved progress is locked and will return at the start of the next semester.',
         },
         'en-slang': {
-          title: 'The 85% Rule (Clutch Send)',
-          desc: 'Sent thesis at 85%+! Clutch Submit card is stashed away and returns next semester.',
+          title: '85% Clutch Rule (Clutch Send)',
+          desc: 'Sent thesis at 85%+! Saved progress locks in for the semester wrap-up.',
         },
         zh: {
           title: '85% 冲刺法则 (Clutch Submit)',

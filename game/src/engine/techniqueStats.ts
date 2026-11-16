@@ -1,10 +1,17 @@
 // src/engine/techniqueStats.ts - Deterministic 5-Stat WYSIWYG & Visual State Calculator
 import type { ActiveRunState, TaskId, TechniqueData, TechniqueId } from '../data/types'
-import { CLOSING_PHASE_ENERGY_COST_MULT, CLOSING_PHASE_UNDERSTANDING_MULT } from '../data/constants'
+import {
+  CLOSING_PHASE_ENERGY_COST_MULT,
+  CLOSING_PHASE_UNDERSTANDING_MULT,
+  MENTAL_BURDEN_PENALTY_CAP,
+  MENTAL_BURDEN_PENALTY_PER_POINT,
+  MENTAL_BURDEN_THRESHOLD,
+} from '../data/constants'
 import { applyEventTechniqueModifiers } from './campusEvent'
+import { applyExpertTechniqueAdjustments, type ExpertAdjustmentRun } from './expertMechanics'
 import { calcHandFallacyModifiers } from './fallacy'
 import { isFallacyCard } from '../data/fallacyCards'
-import { calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
+import { calcMentalBurden, calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
 import { checkIsPreviousActionStudy } from './technique'
 
 export const getEnergyColor = (baseEnergy: number, currentEnergy: number): string => {
@@ -58,7 +65,19 @@ export const getStatColor = (
 
 export const calcEffectiveCardEnergy = (
   card: TechniqueData,
-  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory' | 'endgamePhase'> & { hand?: TechniqueId[] },
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'activeConditions' | 'activeTasks' | 'stats' | 'actionHistory' | 'endgamePhase'> &
+    Partial<
+      Pick<
+        ActiveRunState,
+        | 'pinnedTaskIds'
+        | 'isStudioCharrette'
+        | 'isStudioHangover'
+        | 'cycle'
+        | 'isOverwhelmed'
+        | 'judgementCyclesLeft'
+        | 'piaActiveReaction'
+      >
+    > & { hand?: TechniqueId[] },
   targetTaskId?: TaskId | null,
   isFree?: boolean
 ): number => {
@@ -76,7 +95,7 @@ export const calcEffectiveCardEnergy = (
   if (hasBuff('buff_time_blocking') && energyCost < 0) energyCost += 1
 
   if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee') && energyCost < 0) {
-    energyCost = -Math.floor(Math.abs(energyCost) * 0.5)
+    energyCost = Math.min(0, energyCost + 1)
   }
 
   // 2. Specific card overrides
@@ -97,7 +116,7 @@ export const calcEffectiveCardEnergy = (
 
   if (card.id === 'TEK_33') {
     if (run.phase === 'Sore' || run.phase === 'Malam') {
-      energyCost = 6
+      energyCost = 4
     } else {
       energyCost = 0
     }
@@ -121,16 +140,33 @@ export const calcEffectiveCardEnergy = (
   if (isClosingPhase && energyCost < 0) {
     energyCost = -Math.floor(Math.abs(energyCost) * CLOSING_PHASE_ENERGY_COST_MULT)
   }
-  return energyCost
+  const curStats = run.stats ?? { energy: 5, joy: 5, stress: 0 }
+  const expAdj = applyExpertTechniqueAdjustments(
+    run as ExpertAdjustmentRun,
+    targetTask,
+    {
+      energyCost,
+      progressGain: card.progress,
+      extraUnderstanding: card.understanding,
+      nextJoy: curStats.joy,
+      nextStress: curStats.stress,
+    },
+    { isFreeEnergy: isFree }
+  )
+  return expAdj.energyCost
 }
 
 const applySharedUnderstandingModifiers = (
   baseUnderstanding: number,
   run: Pick<ActiveRunState, 'characterId' | 'phase'>,
-  hasBuff: (key: string) => boolean
+  hasBuff: (key: string) => boolean,
+  card?: Pick<TechniqueData, 'progress'>
 ): number => {
   let understanding = baseUnderstanding
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') understanding = Math.round(understanding * 1.75)
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') understanding = Math.round(understanding * 1.5)
+  if (run.characterId === 'CHR-03' && card && card.progress >= 10) {
+    understanding += Math.max(1, Math.round(understanding * 0.1))
+  }
   if (hasBuff('in_a_mood')) understanding = Math.round(understanding * 1.15)
   if (run.characterId === 'CHR-02' && run.phase === 'Siang') understanding = Math.round(understanding * 0.9)
   if (hasBuff('buff_feynman')) understanding = Math.round(understanding * 1.25)
@@ -146,7 +182,7 @@ const applySharedUnderstandingModifiers = (
 const applySharedProgressModifiers = (
   baseProgress: number,
   card: TechniqueData,
-  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'stats'>,
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'stats'> & Partial<Pick<ActiveRunState, 'activeTasks' | 'activeConditions' | 'pinnedTaskIds'>>,
   targetTask: ActiveRunState['activeTasks'][number] | undefined,
   curUnderstanding: number,
   hasBuff: (key: string) => boolean,
@@ -155,27 +191,31 @@ const applySharedProgressModifiers = (
   const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
   let bonusMult = 0
 
-  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.75
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
   if (hasBuff('in_a_mood')) bonusMult += 0.15
-  if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.15
+  if (run.characterId === 'CHR-05' && card.understanding === 0) bonusMult -= 0.20
   if (run.characterId === 'CHR-06' && hasBuff('theZone')) bonusMult += 0.3
   if (run.characterId === 'CHR-06' && targetTask?.scale === 'Kecil') bonusMult += 0.1
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
-  if (hasBuff('debuff_food_coma')) bonusMult -= 0.15
+  if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
-  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.5
+  const burden = calcMentalBurden(run.activeTasks ?? [], run.activeConditions, run.pinnedTaskIds)
+  if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
+    bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
+  }
+  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
 
-  const mult = Math.min(3.0, Math.max(0.5, baseMult + bonusMult))
+  const mult = Math.max(0.5, baseMult + bonusMult)
   const curTargetProg = targetTask?.targetProgress ?? 100
   const curTaskProg = targetTask?.progress ?? 0
   const tek24Progress =
     targetTask?.scale === 'Tugas Akhir'
-      ? (curTargetProg > 0 && curTaskProg * 100 >= curTargetProg * 85 ? 0 : 40)
-      : 100
+      ? (curTargetProg > 0 && curTaskProg * 100 >= curTargetProg * 85 ? 0 : 30)
+      : 70
   let effProgress = card.id === 'TEK_24' ? tek24Progress : Math.round(baseProgress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
     effProgress = Math.round(effProgress * 0.95)
@@ -187,10 +227,10 @@ const applySharedProgressModifiers = (
   const allowFlatProgressBonuses = card.id !== 'TEK_24' && (!isV2 || baseProgress > 0)
 
   if (allowFlatProgressBonuses) {
-    if (hasBuff('theZone')) effProgress += 4
+    if (hasBuff('theZone')) effProgress += 5
     if (hasBuff('meja_bersih')) effProgress += 3
     if (hasBuff('buff_eisenhower') && effProgress > 0) effProgress += 8
-    if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) effProgress += 10
+    if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) effProgress += 6
   }
 
   return effProgress
@@ -350,14 +390,14 @@ export const calcEffectiveCardStats = (
     effProgress = baseProg > 0
       ? applySharedProgressModifiers(baseProg, card, run, targetTask, curUnderstanding, hasBuff, extraProgBonus)
       : 0
-    effUnderstanding = applySharedUnderstandingModifiers(baseUnd, run, hasBuff)
+    effUnderstanding = applySharedUnderstandingModifiers(baseUnd, run, hasBuff, card)
     const js = applySharedJoyStressModifiers(baseJoy, baseStress, card, run, hasBuff)
     effJoy = js.joy
     effStress = js.stress
   } else {
     // 3-5. Shared V1 Progress, Understanding, Joy, Stress modifiers
     effProgress = applySharedProgressModifiers(card.progress, card, run, targetTask, curUnderstanding, hasBuff)
-    effUnderstanding = applySharedUnderstandingModifiers(card.understanding, run, hasBuff)
+    effUnderstanding = applySharedUnderstandingModifiers(card.understanding, run, hasBuff, card)
     const js = applySharedJoyStressModifiers(card.joy, card.stress, card, run, hasBuff)
     effJoy = js.joy
     effStress = js.stress
@@ -379,7 +419,7 @@ export const calcEffectiveCardStats = (
         }
         break
       }
-      case 'TEK_06': { // The 85% Rule: +25 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
+      case 'TEK_06': { // Rule of 85: +22 base progress on non-TA < 85%; drops to 1 on non-TA >= 85% or any Tugas Akhir
         const isAtOrOver85 = targetProgress > 0 && curProgress * 100 >= targetProgress * 85
         if (targetTask?.scale === 'Tugas Akhir' || isAtOrOver85) {
           effProgress = 1
@@ -410,6 +450,9 @@ export const calcEffectiveCardStats = (
       case 'TEK_14': // Premortem
         effStress = 9 - (run.stats?.stress ?? 0)
         break
+      case 'TEK_15': // Feynman Technique
+        if ((run.stats?.stress ?? 0) <= 3) effUnderstanding += 2
+        break
       case 'TEK_16': // Active Recall
         effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.17))
         break
@@ -419,12 +462,12 @@ export const calcEffectiveCardStats = (
         const currentBox = match ? parseInt(match[1], 10) : 0
         const nextBox = Math.min(3, currentBox + 1)
         if (nextBox === 1) {
-          effUnderstanding = 10
+          effUnderstanding = 11
         } else if (nextBox === 2) {
-          effUnderstanding = 15
+          effUnderstanding = 16
           effJoy += 1
         } else {
-          effUnderstanding = 20
+          effUnderstanding = 21
           effJoy += 2
           effStress -= 1
         }
@@ -462,25 +505,25 @@ export const calcEffectiveCardStats = (
         }
         break
       }
-      case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, Adaptive Circadian Boost
+      case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, 1x per Chapter Adaptive Circadian Boost
         if (run.phase === 'Pagi') {
-          effJoy = 5
-          effUnderstanding = 15
+          effJoy = 3
+          effUnderstanding = 10
           effProgress = 0
           effStress = 0
         } else if (run.phase === 'Siang') {
           effJoy = 0
           effStress = 0
-          effProgress = 15
-          effUnderstanding = 20
+          effProgress = 10
+          effUnderstanding = 12
         } else if (run.phase === 'Sore') {
           effJoy = 0
-          effStress = -4
+          effStress = -3
           effProgress = 0
           effUnderstanding = 0
         } else if (run.phase === 'Malam') {
-          effJoy = -5
-          effStress = -10
+          effJoy = -3
+          effStress = -6
           effProgress = 0
           effUnderstanding = 0
         }
@@ -542,6 +585,24 @@ export const calcEffectiveCardStats = (
       effProgress = 0
     }
   }
+
+  const curStats = run.stats ?? { energy: 5, joy: 5, stress: 0 }
+  const expAdj = applyExpertTechniqueAdjustments(
+    run as ExpertAdjustmentRun,
+    targetTask,
+    {
+      energyCost: effEnergy,
+      progressGain: effProgress,
+      extraUnderstanding: effUnderstanding,
+      nextJoy: curStats.joy + effJoy,
+      nextStress: curStats.stress + effStress,
+    },
+    { isFreeEnergy: isFree || card.id === 'TEK_36' }
+  )
+  effProgress = expAdj.progressGain
+  effUnderstanding = expAdj.extraUnderstanding
+  effJoy = expAdj.nextJoy - curStats.joy
+  effStress = expAdj.nextStress - curStats.stress
   // 8. Calculate status: 'buff' | 'debuff' | 'neutral'
   const energyStatus: StatOutcomeStatus = (() => {
     if (effEnergy > 0 && card.energy <= 0) return 'buff'
@@ -609,7 +670,7 @@ export const applySharedV2Modifiers = (
     if (run.characterId === 'CHR-06' && hasBuff('theZone')) energy += 2
     if (hasBuff('buff_time_blocking')) energy += 1
     if (run.phase === 'Pagi' && hasBuff('buff_ivy_lee')) {
-      energy = -Math.floor(Math.abs(energy) * 0.5)
+      energy = Math.min(0, energy + 1)
     }
   } else if (!isFreeEnergy && run.characterId === 'CHR-01' && run.phase === 'Malam') {
     energy -= 1
@@ -629,7 +690,7 @@ export const applySharedV2Modifiers = (
     : 0
 
   // Understanding
-  let understanding = applySharedUnderstandingModifiers(baseDeltas.understanding, run, hasBuff)
+  let understanding = applySharedUnderstandingModifiers(baseDeltas.understanding, run, hasBuff, card)
   if (run.pendingHandMods?.understandingMult && understanding > 0) {
     understanding = Math.round(understanding * run.pendingHandMods.understandingMult)
   }

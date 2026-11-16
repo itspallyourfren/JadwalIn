@@ -547,7 +547,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const semBabak = calcSemesterRemainingBabak(nextCycle, targetPhase)
         let updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
         let updatedConditions = evaluatePhaseConditions(
-          run.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding
+          run.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding, run.characterId
         )
 
         // Check newly expired optional Perlombaan tasks -> temporary Stres +1 for 2 cycles (8 phases)

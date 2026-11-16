@@ -19,9 +19,9 @@ import type { CampusEventData, EventTargetScope, Phase, TaskRunState } from '../
 import { useGameStore } from '../store/useGameStore'
 
 describe('Campus Event Engine v2.0', () => {
-  it('Uji Parsing Data: All 12 events have clean numeric values and valid types', () => {
+  it('Uji Parsing Data: All 20 events have clean numeric values and valid types', () => {
     const events = eventJson as CampusEventData[]
-    expect(events.length).toBe(12)
+    expect(events.length).toBe(20)
 
     const expectedScopes: EventTargetScope[] = [
       'Acak (Semua Tugas Aktif)',
@@ -326,13 +326,13 @@ describe('Campus Event Engine v2.0', () => {
       expect(mod.deltaStress).toBe(-3)
     })
 
-    it('Fabian (CHR-04) draws 4 cards in Pagi and reduces night deadline stress by 50%', () => {
+    it('Fabian (CHR-04) draws 4 cards in Pagi and reduces night deadline stress by 30%', () => {
       useGameStore.getState().initRun('CHR-04', 2026)
       const runPagi = useGameStore.getState().currentRun!
       expect(runPagi.phase).toBe('Pagi')
       expect(runPagi.hand.length).toBe(4)
 
-      // Advance from Malam with adrenalineRush active (deadline <= 4 babak) to verify -50% stress (+2 instead of +4)
+      // Advance from Malam with adrenalineRush active (deadline <= 4 babak) to verify -30% stress (+3 instead of +4)
       const task = runPagi.activeTasks[0]
       useGameStore.setState((s) => ({
         currentRun: s.currentRun ? {
@@ -347,8 +347,8 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().advancePhase()
       const afterNight = useGameStore.getState().currentRun!
-      // Base stress 2 - 1 (burden <= 5) + 2 (Fabian 50% of +4 adrenalineRush) = 3 (would be 5 without Fabian passive)
-      expect(afterNight.stats.stress).toBe(3)
+      // Base stress 2 - 1 (burden <= 5) + 3 (Fabian 30% reduction on +4 adrenalineRush) = 4 (would be 5 without Fabian passive)
+      expect(afterNight.stats.stress).toBe(4)
     })
 
     it('Time Blocking (buff_time_blocking) and evt_masa_pemulihan report modified joy in lastRestResult and actionHistory', () => {
@@ -390,11 +390,11 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().executePlayCard('TEK_33', task.id)
       const afterPlay = useGameStore.getState().currentRun!
-      // Sore TEK_33 gives +6 energy, -4 stress, 0 cost flat, understanding preserved
+      // Sore TEK_33 gives +4 energy, -3 stress, 0 cost flat, understanding preserved
       expect(afterPlay.courseUnderstanding[task.course]).toBe(2)
-      expect(afterPlay.stats.energy).toBe(10)
-      expect(afterPlay.stats.stress).toBe(2)
-      expect(afterPlay.actionHistory[0].description).toContain('+6⚡')
+      expect(afterPlay.stats.energy).toBe(8)
+      expect(afterPlay.stats.stress).toBe(3)
+      expect(afterPlay.actionHistory[0].description).toContain('+4⚡')
     })
 
     it('applies TEK_06 +25 base progress when task < 85% and drops to 1 at >= 85% even under evt_masa_pemulihan', () => {
@@ -585,6 +585,58 @@ describe('Campus Event Engine v2.0', () => {
         expect(res.meta.desc).not.toBe('Efek aktif pada karakter.')
         expect(res.meta.desc.length).toBeGreaterThan(20)
       }
+    })
+
+    it('verifies EVT_04/09/12 rebalances and EVT_13..EVT_20 new mechanics (deadline extension, conditional mastery, seeded 50/50, and conditions)', () => {
+      const e04 = getCampusEventData('EVT_04')!
+      expect([e04.choiceB.energy, e04.choiceB.joy]).toEqual([-1, 0])
+      const e09 = getCampusEventData('EVT_09')!
+      expect([e09.choiceB.stress, e09.choiceB.joy, e09.choiceB.progress]).toEqual([2, -1, 8])
+      const e12 = getCampusEventData('EVT_12')!
+      expect([e12.choiceB.energy, e12.choiceB.progress, e12.choiceB.stress]).toEqual([-2, 8, 1])
+
+      // evt_disegani grants +1 Understanding per card
+      const diseganiMod = applyEventTechniqueModifiers(
+        [{ key: 'evt_disegani', name: 'Disegani', durationTurns: 2 }],
+        'Siang',
+        undefined,
+        { energy: 8, joy: 5, stress: 3 },
+        { progressGain: 10, extraUnderstanding: 5, energyCost: -2, nextJoy: 5, nextStress: 3 }
+      )
+      expect(diseganiMod.extraUnderstanding).toBe(6)
+
+      // EVT_17 conditional bonus >= 50 understanding vs < 50 understanding
+      useGameStore.getState().initRun('CHR-01', 7017)
+      const e17 = getCampusEventData('EVT_17')!
+      const t17 = useGameStore.getState().currentRun!.activeTasks[0]
+      useGameStore.setState((s) => ({
+        currentRun: s.currentRun ? {
+          ...s.currentRun,
+          selectedTaskId: t17.id,
+          courseUnderstanding: { ...s.currentRun.courseUnderstanding, [t17.course]: 50 },
+        } : null,
+      }))
+      useGameStore.getState().resolveCampusEvent(e17.choiceA, e17.title)
+      const afterE17 = useGameStore.getState().currentRun!
+      expect(afterE17.courseUnderstanding[t17.course]).toBe(50 + 8 + 3)
+
+      // EVT_18 Choice A extends target task remainingBabak by +4
+      useGameStore.getState().initRun('CHR-01', 7018)
+      const e18 = getCampusEventData('EVT_18')!
+      const t18 = useGameStore.getState().currentRun!.activeTasks[0]
+      const prevRem = t18.remainingBabak
+      useGameStore.getState().resolveCampusEvent(e18.choiceA, e18.title)
+      const afterE18 = useGameStore.getState().currentRun!
+      const upd18 = afterE18.activeTasks.find((t) => t.id === t18.id)!
+      expect(upd18.remainingBabak).toBe(prevRem + 4)
+      expect(afterE18.pendingFloatingAlerts?.some((a) => a.text.includes('+4 Babak'))).toBe(true)
+
+      // EVT_20 Choice A resolves deterministically via seeded RNG and updates TA / stats
+      useGameStore.getState().initRun('CHR-01', 7020)
+      const e20 = getCampusEventData('EVT_20')!
+      useGameStore.getState().resolveCampusEvent(e20.choiceA, e20.title)
+      const afterE20 = useGameStore.getState().currentRun!
+      expect(afterE20.pendingFloatingAlerts?.some((a) => a.text.includes('Adaptasi'))).toBe(true)
     })
   })
 })

@@ -15,6 +15,9 @@ export const HAND_SIZE_CAP = 5
 export const REROLLS_PER_CYCLE = 2
 export const DRAFT_OPTION_COUNT = 3
 export const THINNING_PER_CHAPTER = 1
+export const PER_CHAPTER_COOLDOWN_CARDS = ['TEK_06', 'TEK_23', 'TEK_33', 'TEK_53'] as const
+export const RADEN_NONGKRONG_WEIGHT_MULT = 2
+export const OVERCAP_SCORE_PER_10 = 50
 
 export const MENTAL_BURDEN_BY_SCALE: Record<TaskScale, number> = {
   Kecil: 1,
@@ -38,6 +41,8 @@ export const LIFESPAN_BABAK_BY_SCALE: Record<TaskScale, number> = {
 }
 
 export const MENTAL_BURDEN_THRESHOLD = 6
+export const MENTAL_BURDEN_PENALTY_PER_POINT = 0.10
+export const MENTAL_BURDEN_PENALTY_CAP = 0.40
 export const HIGH_STRESS_THRESHOLD = 8
 export const CLUTCH_SUBMIT_THRESHOLD = 85
 export const ABSENCE_TOLERANCE = 1

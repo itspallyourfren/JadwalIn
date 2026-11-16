@@ -6,6 +6,7 @@ import {
   drawHand,
   generateDraftOptions,
   generateStarterDeck,
+  getCardLockBadges,
   getCardTier,
   getCardTierBadgeStyle,
   getTechniqueRarityWeights,
@@ -317,5 +318,33 @@ describe('deck engine', () => {
     expect(new Set(totalInGame).size).toBe(7)
     expect(sanitized.drawPile).not.toContain('TEK_12')
     expect(sanitized.discardPile).not.toContain('TEK_12')
+  })
+
+  it('getCardLockBadges computes remaining cycles for chapter, deferred, longTermMemory, and null for permanent exhaust', () => {
+    const badgesCycle6 = getCardLockBadges({
+      cycle: 6,
+      deferredReturnCards: [
+        { techniqueId: 'TEK_06', returnAtCycle: 9, returnAtPhase: 'Pagi' },
+        { techniqueId: 'TEK_54', returnAtCycle: 7, returnAtPhase: 'Pagi', echoStage: 2 },
+      ],
+      longTermMemoryPile: ['TEK_39'],
+      exhaustPile: ['TEK_24'],
+    })
+    expect(badgesCycle6).toEqual([
+      { techniqueId: 'TEK_06', kind: 'chapter', cyclesLeft: 3 },
+      { techniqueId: 'TEK_54', kind: 'deferred', cyclesLeft: 1 },
+      { techniqueId: 'TEK_39', kind: 'chapter', cyclesLeft: 3 },
+      { techniqueId: 'TEK_24', kind: 'permanent', cyclesLeft: null },
+    ])
+
+    const badgesCycle9 = getCardLockBadges({
+      cycle: 9,
+      deferredReturnCards: [],
+      longTermMemoryPile: [],
+      exhaustPile: ['TEK_24'],
+    })
+    expect(badgesCycle9).toEqual([
+      { techniqueId: 'TEK_24', kind: 'permanent', cyclesLeft: null },
+    ])
   })
 })

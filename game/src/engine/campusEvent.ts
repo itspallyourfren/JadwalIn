@@ -63,6 +63,8 @@ export const EVENT_CONDITION_MODIFIERS: Record<string, EventModifierRule> = {
   evt_riset_empiris_solid: { understandingDelta: 3, progressScales: ['Tugas Akhir'] },
   evt_pengalaman_industri: { stressDelta: -1, energyDelta: -1 },
   evt_fokus_kelulusan: { progressDelta: 3, progressScales: ['Tugas Akhir'] },
+  evt_beasiswa_terdaftar: {},
+  evt_disegani: { understandingDelta: 1 },
 }
 
 export type EventConditionDisplayInfo = {
@@ -210,6 +212,16 @@ export const EVENT_CONDITION_DISPLAY: Record<string, EventConditionDisplayInfo> 
   evt_fokus_kelulusan: {
     title: 'Fokus Kelulusan',
     desc: 'Fokus penuh mengejar wisuda tepat waktu: Setiap aksi pengerjaan Tugas Akhir (Skripsi) mendapat bonus tambahan +3 Progres.',
+    type: 'BUFF',
+  },
+  evt_beasiswa_terdaftar: {
+    title: 'Beasiswa Terdaftar',
+    desc: 'Harapan lolos beasiswa menenangkan pikiran: Di setiap pergantian hari selama 2 hari ke depan, Stres otomatis berkurang -1.',
+    type: 'BUFF',
+  },
+  evt_disegani: {
+    title: 'Disegani',
+    desc: 'Keberanian bersikap membuatmu disegani tim: Setiap aksi belajar selama 2 babak mendapat tambahan +1 Poin Pemahaman.',
     type: 'BUFF',
   },
 }

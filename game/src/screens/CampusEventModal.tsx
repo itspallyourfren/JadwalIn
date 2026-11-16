@@ -6,7 +6,6 @@ import { soundManager } from '../components/AudioPlayer';
 import { GlassPanel } from '../components/GlassPanel';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
-import type { FloatingItem } from '../components/FloatingNumbersFx';
 import { getCharacterAsset } from '../data/assetMap';
 import eventJson from '../data/event_kampus.json';
 import type { CampusEventChoice, CampusEventData, EventId } from '../data/types';
@@ -18,14 +17,12 @@ import { t, tPhase, localizeEvent } from '../engine/i18n';
 export interface CampusEventModalProps {
   eventId: EventId | null;
   onClose: () => void;
-  onTriggerFloatingFx?: (items: Omit<FloatingItem, 'id' | 'batchId'>[]) => void;
   onSetInterludeMessage?: (msg: string | null) => void;
 }
 
 export const CampusEventModal: React.FC<CampusEventModalProps> = ({
   eventId,
   onClose,
-  onTriggerFloatingFx,
   onSetInterludeMessage,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
@@ -49,16 +46,13 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
     soundManager.playSfx('success');
 
     const feedback = getCampusEventFeedback(choice, currentRun, locale);
-    if (feedback.items.length > 0) {
-      onTriggerFloatingFx?.(feedback.items);
-    }
     if (feedback.interludeText) {
       onSetInterludeMessage?.(feedback.interludeText);
     }
 
     resolveCampusEvent(choice, event.title);
     onClose();
-  }, [isResolving, currentRun, eventId, event.title, locale, onTriggerFloatingFx, onSetInterludeMessage, resolveCampusEvent, onClose]);
+  }, [isResolving, currentRun, eventId, event.title, locale, onSetInterludeMessage, resolveCampusEvent, onClose]);
 
   // Keyboard accessibility: 1 / A for Choice A, 2 / B for Choice B
   React.useEffect(() => {
@@ -136,7 +130,26 @@ export const CampusEventModal: React.FC<CampusEventModalProps> = ({
                   : 'bg-[#FEF2F2] border border-[#F87171] text-[#991B1B]'
               }`}
             >
-              {choice.stress > 0 ? `+${choice.stress}` : choice.stress} {t('common.stress', undefined, locale)}
+                {choice.stress > 0 ? `+${choice.stress}` : choice.stress} {t('common.stress', undefined, locale)}
+            </span>
+          )}
+          {choice.deadlineExtendBabak && choice.deadlineExtendBabak > 0 && (
+            <span className="px-2 py-0.5 rounded-md text-xs font-black tracking-wide bg-[#EFF6FF] border border-[#60A5FA] text-[#1E40AF]">
+              {t('campusEvent.deadlineExtendPill', { n: choice.deadlineExtendBabak }, locale)}
+            </span>
+          )}
+          {choice.conditionalUnderstandingBonus && (
+            <span className="px-2 py-0.5 rounded-md text-xs font-black tracking-wide bg-[#FFF7ED] border border-[#FB923C] text-[#9A3412]">
+              {t('campusEvent.conditionalBonusPill', {
+                min: choice.conditionalUnderstandingBonus.minCourseUnderstanding,
+                und: choice.conditionalUnderstandingBonus.extraUnderstanding,
+                joy: choice.conditionalUnderstandingBonus.extraJoy,
+              }, locale)}
+            </span>
+          )}
+          {choice.randomOutcome && (
+            <span className="px-2 py-0.5 rounded-md text-xs font-black tracking-wide bg-[#FEFCE8] border border-[#FACC15] text-[#854D0E]">
+              {t('campusEvent.randomGamblePill', undefined, locale)}
             </span>
           )}
         </div>

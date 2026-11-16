@@ -19,16 +19,16 @@ export function getExpertConditionText(
           desc: 'ER instinct: Tags desk tasks into 3 tiers (Stable +15%, Priority +30%, Emergency +45% Progress). Check the sticky notes!',
         },
         zh: {
-          title: 'ä¸´åºŠåˆ†è¯Šï¼ˆä¹¦æ¡Œç›´è§‰ï¼‰',
-          desc: 'æ€¥è¯Šç›´è§‰ï¼šMahika å°†ä¹¦æ¡Œä»»åŠ¡åˆ†ä¸ºä¸‰çº§ï¼ˆç¨³å®š +15%ã€ä¼˜å…ˆ +30%ã€ç´§æ€¥ +45% è¿›åº¦ï¼‰ï¼Œç•™æ„ä»»åŠ¡ä¸Šçš„ä¾¿åˆ©è´´æ ‡ç­¾ï¼',
+          title: '临床分诊（书桌直觉）',
+          desc: '急诊直觉：Mahika 将书桌任务分为三级（稳定 +15%、优先 +30%、紧急 +45% 进度），留意任务上的便利贴标签！',
         },
         ja: {
-          title: 'è‡¨åºŠãƒˆãƒªã‚¢ãƒ¼ã‚¸ï¼ˆå­¦ç¿’ç›´æ„Ÿï¼‰',
-          desc: 'æ•‘å‘½åŒ»ã®ç›´æ„Ÿï¼šæœºã®èª²é¡Œã‚’ 3 æ®µéšŽã§è©•ä¾¡ï¼ˆå®‰å®š +15%ã€å„ªå…ˆ +30%ã€ç·Šæ€¥ +45% é€²æ—ï¼‰ã€‚èª²é¡Œã‚«ãƒ¼ãƒ‰ã®ä»˜ç®‹ã‚’ãƒã‚§ãƒƒã‚¯ï¼',
+          title: '臨床トリアージ（学習直感）',
+          desc: '救命医の直感：机の課題を 3 段階で評価（安定 +15%、優先 +30%、緊急 +45% 進捗）。課題カードの付箋をチェック！',
         },
         'es-MX': {
-          title: 'Triaje ClÃ­nico',
-          desc: 'Instinto mÃ©dico: Clasifica tareas en 3 niveles (Estable +15%, Prioridad +30%, Emergencia +45% Progreso).',
+          title: 'Triaje Clínico',
+          desc: 'Instinto médico: Clasifica tareas en 3 niveles (Estable +15%, Prioridad +30%, Emergencia +45% Progreso).',
         },
       };
       return map[locale];
@@ -48,16 +48,16 @@ export function getExpertConditionText(
           desc: `Every turned-in task snowballs: +${pb}% Progress & +${ub}% Brain Juice permanently (${cc} done).`,
         },
         zh: {
-          title: `Veni Vidi Viciï¼ˆ+${pb}% è¿›åº¦ï¼Œ+${ub}% ç†è§£åº¦ï¼‰`,
-          desc: `æ¯å®Œæˆæäº¤ä¸€ä»½ä»»åŠ¡ï¼Œæ°¸ä¹…æå‡å…¨è¡ŒåŠ¨ +${pb}% è¿›åº¦ä¸Ž +${ub}% ç†è§£åº¦ï¼ˆå½“å‰å·²å®Œæˆ ${cc} ä»½ï¼‰ã€‚`,
+          title: `Veni Vidi Vici（+${pb}% 进度，+${ub}% 理解度）`,
+          desc: `每完成提交一份任务，永久提升全行动 +${pb}% 进度与 +${ub}% 理解度（当前已完成 ${cc} 份）。`,
         },
         ja: {
-          title: `Veni Vidi Viciï¼ˆé€²æ— +${pb}%ã€ç†è§£åº¦ +${ub}%ï¼‰`,
-          desc: `èª²é¡Œã‚’æå‡ºã™ã‚‹ãŸã³æ°¸ä¹…å¼·åŒ–ï¼šå…¨è¡Œå‹•ã®é€²æ— +${pb}%ã€ç†è§£åº¦ +${ub}%ï¼ˆç¾åœ¨ ${cc} ä»¶å®Œäº†ï¼‰ã€‚`,
+          title: `Veni Vidi Vici（進捗 +${pb}%、理解度 +${ub}%）`,
+          desc: `課題を提出するたび永久強化：全行動の進捗 +${pb}%、理解度 +${ub}%（現在 ${cc} 件完了）。`,
         },
         'es-MX': {
           title: `Veni Vidi Vici (+${pb}% Prog., +${ub}% Comp.)`,
-          desc: `Cada tarea entregada da impulso permanente: +${pb}% Progreso y +${ub}% ComprensiÃ³n (${cc} completadas).`,
+          desc: `Cada tarea entregada da impulso permanente: +${pb}% Progreso y +${ub}% Comprensión (${cc} completadas).`,
         },
       };
       return map[locale];
@@ -76,16 +76,16 @@ export function getExpertConditionText(
           desc: `Big-brain aura: Total Brain Juice (${tu}) splashes +${sp} Progress across all active tasks every study move (boosted by Night Court!).`,
         },
         zh: {
-          title: `çš‡å¸ï¼ˆ+${sp} æ‰©æ•£è¿›åº¦ï¼‰`,
-          desc: `å…¨å±€æŽŒæŽ§ï¼šå…¨ç§‘æ€»ç†è§£åº¦ï¼ˆ${tu} ç‚¹ï¼‰æ¯æ¬¡å­¦ä¹ éƒ½ä¼šé¢å¤–å‘æ‰€æœ‰è¿›è¡Œä¸­ä»»åŠ¡å¹³å‡æ‰©æ•£ +${sp} è¿›åº¦ï¼ˆå—å¤œé—´æ³•åº­å€çŽ‡åŠ æˆï¼ï¼‰ã€‚`,
+          title: `皇帝（+${sp} 扩散进度）`,
+          desc: `全局掌控：全科总理解度（${tu} 点）每次学习都会额外向所有进行中任务平均扩散 +${sp} 进度（受夜间法庭倍率加成！）。`,
         },
         ja: {
-          title: `ã‚¸ãƒ»ã‚¨ãƒ³ãƒšãƒ©ãƒ¼ï¼ˆå…¨ä½“é€²æ— +${sp}ï¼‰`,
-          desc: `ä¿¯çž°çš„ã‚«ãƒªã‚¹ãƒžï¼šå…¨ç§‘ç›®ã®åˆè¨ˆç†è§£åº¦ï¼ˆ${tu}ptï¼‰ã«å¿œã˜ã€å­¦ç¿’ã™ã‚‹ãŸã³é€²è¡Œä¸­ã®å…¨èª²é¡Œã¸ +${sp} ã®é€²æ—ãŒå‡ç­‰ã«æ³¢åŠã™ã‚‹ï¼ˆå¤œã®å¯©åˆ¤å€çŽ‡ã‚‚é©ç”¨ï¼ï¼‰ã€‚`,
+          title: `ジ・エンペラー（全体進捗 +${sp}）`,
+          desc: `俯瞰的カリスマ：全科目の合計理解度（${tu}pt）に応じ、学習するたび進行中の全課題へ +${sp} の進捗が均等に波及する（夜の審判倍率も適用！）。`,
         },
         'es-MX': {
           title: `El Emperador (+${sp} Progreso Grupal)`,
-          desc: `VisiÃ³n total: Tu comprensiÃ³n global (${tu} pts) reparte +${sp} Progreso a todas tus tareas activas cada vez que estudias.`,
+          desc: `Visión total: Tu comprensión global (${tu} pts) reparte +${sp} Progreso a todas tus tareas activas cada vez que estudias.`,
         },
       };
       return map[locale];
@@ -100,23 +100,23 @@ export function getExpertConditionText(
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
           title: `Night Court: ${lbl}`,
-          desc: `Multiplier: ${mult} Â· Blessing Chance: ${pct}%\nDeck Composition: ${comp}\nðŸ’¡ Hint: ${hint}`,
+          desc: `Multiplier: ${mult} · Blessing Chance: ${pct}%\nDeck Composition: ${comp}\n💡 Hint: ${hint}`,
         },
         'en-slang': {
           title: `Night Court: ${lbl}`,
-          desc: `Mult: ${mult} Â· Blessing Odds: ${pct}%\nHand Mix: ${comp}\nðŸ’¡ Tip: ${hint}`,
+          desc: `Mult: ${mult} · Blessing Odds: ${pct}%\nHand Mix: ${comp}\n💡 Tip: ${hint}`,
         },
         zh: {
-          title: `å¤œé—´å®¡åˆ¤ï¼š${lbl}`,
-          desc: `æ•ˆæžœå€çŽ‡ï¼š${mult} Â· ç¥ç¦æ¦‚çŽ‡ï¼š${pct}%\nç‰Œæ¡Œæž„æˆï¼š${comp}\nðŸ’¡ æç¤ºï¼š${hint}`,
+          title: `夜间审判：${lbl}`,
+          desc: `效果倍率：${mult} · 祝福概率：${pct}%\n牌桌构成：${comp}\n💡 提示：${hint}`,
         },
         ja: {
-          title: `å¤œã®å¯©åˆ¤ï¼š${lbl}`,
-          desc: `åŠ¹æžœå€çŽ‡ï¼š${mult} Â· æ©æµç¢ºçŽ‡ï¼š${pct}%\nãƒ†ãƒ¼ãƒ–ãƒ«æ§‹æˆï¼š${comp}\nðŸ’¡ ãƒ’ãƒ³ãƒˆï¼š${hint}`,
+          title: `夜の審判：${lbl}`,
+          desc: `効果倍率：${mult} · 恩恵確率：${pct}%\nテーブル構成：${comp}\n💡 ヒント：${hint}`,
         },
         'es-MX': {
           title: `Corte Nocturna: ${lbl}`,
-          desc: `Multiplicador: ${mult} Â· Prob. BendiciÃ³n: ${pct}%\nMesa: ${comp}\nðŸ’¡ Pista: ${hint}`,
+          desc: `Multiplicador: ${mult} · Prob. Bendición: ${pct}%\nMesa: ${comp}\n💡 Pista: ${hint}`,
         },
       };
       return map[locale];
@@ -135,12 +135,12 @@ export function getExpertConditionText(
           desc: `Wager stacks: Every regular card adds +1 stack (+1.5% Night Court odds). Current odds: ${cc}%.`,
         },
         zh: {
-          title: `æ¶é­”èµŒæ³¨ï¼ˆ${ds} å±‚ï¼‰`,
-          desc: `å¤œæ™šç­¹ç ç´¯ç§¯ï¼šæ¯æ‰“å‡º 1 å¼ å¸¸è§„å­¦ä¹ å¡ +1 å±‚ï¼ˆ+1.5% è§¦å‘å¤œé—´æ³•åº­æ¦‚çŽ‡ï¼‰ã€‚å½“å‰è§¦å‘æ¦‚çŽ‡ï¼š${cc}%ã€‚`,
+          title: `恶魔赌注（${ds} 层）`,
+          desc: `夜晚筹码累积：每打出 1 张常规学习卡 +1 层（+1.5% 触发夜间法庭概率）。当前触发概率：${cc}%。`,
         },
         ja: {
-          title: `ãƒ‡ãƒ“ãƒ«ã‚ºãƒ»ã‚¹ãƒ†ãƒ¼ã‚¯ï¼ˆ${ds} ã‚¹ã‚¿ãƒƒã‚¯ï¼‰`,
-          desc: `å¤œã®è³­ã‘é‡‘ï¼šé€šå¸¸å­¦ç¿’ã‚«ãƒ¼ãƒ‰ 1 æžšã”ã¨ã« +1 ã‚¹ã‚¿ãƒƒã‚¯ï¼ˆå¤œã®å¯©åˆ¤ç™ºç”ŸçŽ‡ +1.5%ï¼‰ã€‚ç¾åœ¨ã®ç™ºç”ŸçŽ‡ï¼š${cc}%ã€‚`,
+          title: `デビルズ・ステーク（${ds} スタック）`,
+          desc: `夜の賭け金：通常学習カード 1 枚ごとに +1 スタック（夜の審判発生率 +1.5%）。現在の発生率：${cc}%。`,
         },
         'es-MX': {
           title: `Apuesta del Diablo (${ds} Cargas)`,
@@ -162,16 +162,16 @@ export function getExpertConditionText(
           desc: 'Huge Night Court win! Progress & Brain Juice are juiced and Stamina overflows!',
         },
         zh: {
-          title: `åŠæ—¶è¡Œä¹ Carpe Diemï¼ˆ${cd} å¤©ï¼‰`,
-          desc: 'å¤œé—´æ³•åº­å¤§èƒœï¼è¿›åº¦ä¸Žç†è§£åº¦èŽ·å–å€å¢žï¼Œç²¾åŠ›å……æ²›ï¼',
+          title: `及时行乐 Carpe Diem（${cd} 天）`,
+          desc: '夜间法庭大胜！进度与理解度获取倍增，精力充沛！',
         },
         ja: {
-          title: `ã‚«ãƒ«ãƒšãƒ»ãƒ‡ã‚£ã‚¨ãƒ ï¼ˆ${cd} æ—¥é–“ï¼‰`,
-          desc: 'å¤œã®å¯©åˆ¤ã§å¤§å‹åˆ©ï¼é€²æ—ã¨ç†è§£åº¦ã®ç²å¾—é‡ãŒå€å¢—ã—ã€ä½“åŠ›ãŒæº¢ã‚Œå‡ºã™ï¼',
+          title: `カルペ・ディエム（${cd} 日間）`,
+          desc: '夜の審判で大勝利！進捗と理解度の獲得量が倍増し、体力が溢れ出す！',
         },
         'es-MX': {
-          title: `Carpe Diem (${cd} DÃ­as)`,
-          desc: 'Â¡Victoria Ã©pica en la Corte Nocturna! Progreso y ComprensiÃ³n multiplicados y EnergÃ­a desbordante.',
+          title: `Carpe Diem (${cd} Días)`,
+          desc: '¡Victoria épica en la Corte Nocturna! Progreso y Comprensión multiplicados y Energía desbordante.',
         },
       };
       return map[locale];
@@ -189,16 +189,16 @@ export function getExpertConditionText(
           desc: 'Lost the Night Court bet: Stamina capped + extra Panic penalty.',
         },
         zh: {
-          title: `å®¡åˆ¤æƒ©ç½š Judgementï¼ˆ${jm} å¤©ï¼‰`,
-          desc: 'å¤œé—´æ³•åº­èµŒè¾“æƒ©ç½šï¼šä½“åŠ›ä¸Šé™å—é™å¹¶é™„å¸¦é¢å¤–åŽ‹åŠ›æƒ©ç½šã€‚',
+          title: `审判惩罚 Judgement（${jm} 天）`,
+          desc: '夜间法庭赌输惩罚：体力上限受限并附带额外压力惩罚。',
         },
         ja: {
-          title: `ã‚¸ãƒ£ãƒƒã‚¸ãƒ¡ãƒ³ãƒˆï¼ˆ${jm} æ—¥é–“ï¼‰`,
-          desc: 'å¤œã®å¯©åˆ¤ã®æ•—åŒ—ãƒšãƒŠãƒ«ãƒ†ã‚£ï¼šä½“åŠ›ä¸Šé™ãŒåˆ¶é™ã•ã‚Œã€ã‚¹ãƒˆãƒ¬ã‚¹å¢—åŠ ãƒšãƒŠãƒ«ãƒ†ã‚£ã‚’å—ã‘ã‚‹ã€‚',
+          title: `ジャッジメント（${jm} 日間）`,
+          desc: '夜の審判の敗北ペナルティ：体力上限が制限され、ストレス増加ペナルティを受ける。',
         },
         'es-MX': {
-          title: `Juicio (${jm} DÃ­as)`,
-          desc: 'Castigo por perder la apuesta nocturna: EnergÃ­a limitada y penalizaciÃ³n de EstrÃ©s.',
+          title: `Juicio (${jm} Días)`,
+          desc: 'Castigo por perder la apuesta nocturna: Energía limitada y penalización de Estrés.',
         },
       };
       return map[locale];
@@ -220,22 +220,22 @@ export function getExpertConditionText(
             : 'AI bot is crawling papers (+5~15 Brain Juice/phase for a random course).',
         },
         zh: {
-          title: 'AI è®¤çŸ¥é¢„è®­ç»ƒï¼ˆå›ºæœ‰è¢«åŠ¨ï¼‰',
+          title: 'AI 认知预训练（固有被动）',
           desc: hasAi
-            ? 'AI åŠ©æ‰‹æ­£åœ¨ç§¯æžå»ºæ¨¡ç ”ç©¶ï¼ˆæ¯é˜¶æ®µä¸º 2 å·æ§½ä½è¯¾ç¨‹æä¾› +8~20 ç†è§£åº¦ï¼‰ã€‚'
-            : 'AI åŠ©æ‰‹æ­£åœ¨è‡ªä¸»æŠ“å–æ–‡çŒ®ï¼ˆæ¯é˜¶æ®µä¸ºéšæœºè¯¾ç¨‹æä¾› +5~15 ç†è§£åº¦ï¼‰ã€‚',
+            ? 'AI 助手正在积极建模研究（每阶段为 2 号槽位课程提供 +8~20 理解度）。'
+            : 'AI 助手正在自主抓取文献（每阶段为随机课程提供 +5~15 理解度）。',
         },
         ja: {
-          title: 'AI èªçŸ¥ãƒªã‚µãƒ¼ãƒï¼ˆå›ºæœ‰ãƒ‘ãƒƒã‚·ãƒ–ï¼‰',
+          title: 'AI 認知リサーチ（固有パッシブ）',
           desc: hasAi
-            ? 'AI ã‚¢ã‚·ã‚¹ã‚¿ãƒ³ãƒˆãŒç ”ç©¶ãƒ»ãƒ¢ãƒ‡ãƒªãƒ³ã‚°ä¸­ï¼ˆæ¯Žãƒ•ã‚§ãƒ¼ã‚º ã‚¹ãƒ­ãƒƒãƒˆ2ã®ç§‘ç›®ã«ç†è§£åº¦ +8ã€œ20ï¼‰ã€‚'
-            : 'AI ã‚¢ã‚·ã‚¹ã‚¿ãƒ³ãƒˆãŒè‡ªå¾‹ã‚¯ãƒ­ãƒ¼ãƒ«ç ”ç©¶ä¸­ï¼ˆæ¯Žãƒ•ã‚§ãƒ¼ã‚º ãƒ©ãƒ³ãƒ€ãƒ ç§‘ç›®ã«ç†è§£åº¦ +5ã€œ15ï¼‰ã€‚',
+            ? 'AI アシスタントが研究・モデリング中（毎フェーズ スロット2の科目に理解度 +8〜20）。'
+            : 'AI アシスタントが自律クロール研究中（毎フェーズ ランダム科目に理解度 +5〜15）。',
         },
         'es-MX': {
-          title: 'InvestigaciÃ³n Cognitiva IA (Pasiva)',
+          title: 'Investigación Cognitiva IA (Pasiva)',
           desc: hasAi
-            ? 'Tu asistente IA investiga y modela (+8~20 ComprensiÃ³n por fase en la materia del Slot 2).'
-            : 'Tu asistente IA investiga por su cuenta (+5~15 ComprensiÃ³n por fase en una materia al azar).',
+            ? 'Tu asistente IA investiga y modela (+8~20 Comprensión por fase en la materia del Slot 2).'
+            : 'Tu asistente IA investiga por su cuenta (+5~15 Comprensión por fase en una materia al azar).',
         },
       };
       return map[locale];
@@ -251,7 +251,7 @@ export function getExpertConditionText(
           title: isCrash
             ? 'AI Co-Pilot (CRASHED / ERROR)'
             : hasAi
-            ? `AI Co-Pilot Active (${drift}% Drift${eb > 0 ? ` Â· +${eb} Burden` : ''})`
+            ? `AI Co-Pilot Active (${drift}% Drift${eb > 0 ? ` · +${eb} Burden` : ''})`
             : 'AI Co-Pilot (Standby)',
           desc: isCrash
             ? 'AI logic crashed! Open the 4x4 Sudoku terminal to repair model weights (takes 2 lab study phases).'
@@ -263,7 +263,7 @@ export function getExpertConditionText(
           title: isCrash
             ? 'AI Co-Pilot (BRICKED)'
             : hasAi
-            ? `AI Co-Pilot Live (${drift}% Drift${eb > 0 ? ` Â· +${eb} Load` : ''})`
+            ? `AI Co-Pilot Live (${drift}% Drift${eb > 0 ? ` · +${eb} Load` : ''})`
             : 'AI Co-Pilot (Idle)',
           desc: isCrash
             ? 'AI crashed! Open the 4x4 Sudoku terminal to patch weights (costs 2 lab phases).'
@@ -273,39 +273,39 @@ export function getExpertConditionText(
         },
         zh: {
           title: isCrash
-            ? 'AI å‰¯é©¾é©¶ï¼ˆå´©æºƒ / ERRORï¼‰'
+            ? 'AI 副驾驶（崩溃 / ERROR）'
             : hasAi
-            ? `AI å‰¯é©¾é©¶è¿è¡Œä¸­ï¼ˆ${drift}% æ¼‚ç§»${eb > 0 ? ` Â· +${eb} è´Ÿè·` : ''}ï¼‰`
-            : 'AI å‰¯é©¾é©¶ï¼ˆå¾…å‘½ï¼‰',
+            ? `AI 副驾驶运行中（${drift}% 漂移${eb > 0 ? ` · +${eb} 负荷` : ''}）`
+            : 'AI 副驾驶（待命）',
           desc: isCrash
-            ? 'AI å‘ç”Ÿé€»è¾‘å´©æºƒï¼æ‰“å¼€ 4x4 æ•°ç‹¬ç»ˆç«¯ä¿®å¤æ¨¡åž‹æƒé‡ï¼ˆè€—æ—¶ 2 ä¸ªå®žéªŒå®¤å­¦ä¹ é˜¶æ®µï¼‰ã€‚'
+            ? 'AI 发生逻辑崩溃！打开 4x4 数独终端修复模型权重（耗时 2 个实验室学习阶段）。'
             : hasAi
-            ? `2 å·æ§½ä½ä»»åŠ¡ç”± AI è‡ªåŠ¨æŽ¨è¿›ï¼ˆæ¯é˜¶æ®µ +8~15 è¿›åº¦ï¼‰ã€‚å‡ºé”™çŽ‡ï¼š${drift}%ã€‚æ¯ 25% æ¼‚ç§»å¢žåŠ  +1 å¿ƒç†è´Ÿè·ï¼ˆ${eb > 0 ? `å½“å‰ +${eb}` : 'æš‚æ— '}ï¼‰ã€‚`
-            : '2 å·æ§½ä½ä¸ºç©ºã€‚å°†å¸¦æœ‰ [AI] æ ‡ç­¾çš„ä»»åŠ¡æ”¾å…¥å‰¯é©¾é©¶æ§½ä½å³å¯æ¯é˜¶æ®µè‡ªåŠ¨æŽ¨è¿›ã€‚',
+            ? `2 号槽位任务由 AI 自动推进（每阶段 +8~15 进度）。出错率：${drift}%。每 25% 漂移增加 +1 心理负荷（${eb > 0 ? `当前 +${eb}` : '暂无'}）。`
+            : '2 号槽位为空。将带有 [AI] 标签的任务放入副驾驶槽位即可每阶段自动推进。',
         },
         ja: {
           title: isCrash
-            ? 'AI Co-Pilotï¼ˆã‚¯ãƒ©ãƒƒã‚·ãƒ¥ / ERRORï¼‰'
+            ? 'AI Co-Pilot（クラッシュ / ERROR）'
             : hasAi
-            ? `AI Co-Pilot ç¨¼åƒä¸­ï¼ˆãƒ‰ãƒªãƒ•ãƒˆ ${drift}%${eb > 0 ? ` Â· è² æ‹… +${eb}` : ''}ï¼‰`
-            : 'AI Co-Pilotï¼ˆå¾…æ©Ÿä¸­ï¼‰',
+            ? `AI Co-Pilot 稼働中（ドリフト ${drift}%${eb > 0 ? ` · 負担 +${eb}` : ''}）`
+            : 'AI Co-Pilot（待機中）',
           desc: isCrash
-            ? 'AI ãŒè«–ç†ã‚¯ãƒ©ãƒƒã‚·ãƒ¥ï¼4x4 æ•°ç‹¬ã‚¿ãƒ¼ãƒŸãƒŠãƒ«ã‚’é–‹ã„ã¦ãƒ¢ãƒ‡ãƒ«é‡ã¿ã‚’ä¿®å¾©ã›ã‚ˆï¼ˆãƒ©ãƒœ 2 ãƒ•ã‚§ãƒ¼ã‚ºæ¶ˆè²»ï¼‰ã€‚'
+            ? 'AI が論理クラッシュ！4x4 数独ターミナルを開いてモデル重みを修復せよ（ラボ 2 フェーズ消費）。'
             : hasAi
-            ? `ã‚¹ãƒ­ãƒƒãƒˆ2ã®èª²é¡Œã‚’ AI ãŒè‡ªå‹•é€²è¡Œï¼ˆæ¯Žãƒ•ã‚§ãƒ¼ã‚ºé€²æ— +8ã€œ15ï¼‰ã€‚ã‚¨ãƒ©ãƒ¼ç¢ºçŽ‡ï¼š${drift}%ã€‚25% ã”ã¨ã«é ­è„³è² æ‹… +1ï¼ˆ${eb > 0 ? `ç¾åœ¨ +${eb}` : 'ãªã—'}ï¼‰ã€‚`
-            : 'ã‚¹ãƒ­ãƒƒãƒˆ2ãŒç©ºã§ã™ã€‚[AI] ã‚¿ã‚°ä»˜ãèª²é¡Œã‚’ã‚»ãƒƒãƒˆã™ã‚‹ã¨æ¯Žãƒ•ã‚§ãƒ¼ã‚ºè‡ªå‹•ã§é€²ã¿ã¾ã™ã€‚',
+            ? `スロット2の課題を AI が自動進行（毎フェーズ進捗 +8〜15）。エラー確率：${drift}%。25% ごとに頭脳負担 +1（${eb > 0 ? `現在 +${eb}` : 'なし'}）。`
+            : 'スロット2が空です。[AI] タグ付き課題をセットすると毎フェーズ自動で進みます。',
         },
         'es-MX': {
           title: isCrash
-            ? 'AI Co-Pilot (CAÃDO / ERROR)'
+            ? 'AI Co-Pilot (CAÍDO / ERROR)'
             : hasAi
-            ? `AI Co-Pilot Activo (${drift}% Deriva${eb > 0 ? ` Â· +${eb} Carga` : ''})`
+            ? `AI Co-Pilot Activo (${drift}% Deriva${eb > 0 ? ` · +${eb} Carga` : ''})`
             : 'AI Co-Pilot (En Espera)',
           desc: isCrash
-            ? 'Â¡La IA fallÃ³! Abre la terminal Sudoku 4x4 para reparar los pesos (toma 2 fases de laboratorio).'
+            ? '¡La IA falló! Abre la terminal Sudoku 4x4 para reparar los pesos (toma 2 fases de laboratorio).'
             : hasAi
             ? `La tarea del Slot 2 avanza sola (+8~15 Progreso/fase). Riesgo de error: ${drift}%. Cada 25% suma +1 Carga Mental (${eb > 0 ? `actual +${eb}` : 'ninguna'}).`
-            : 'Slot 2 vacÃ­o. Asigna una tarea [AI] al Co-Piloto para avanzar automÃ¡ticamente.',
+            : 'Slot 2 vacío. Asigna una tarea [AI] al Co-Piloto para avanzar automáticamente.',
         },
       };
       return map[locale];
@@ -322,16 +322,16 @@ export function getExpertConditionText(
           desc: 'Weights cooked: Slot 2 risks -2~4 Progress glitches and adds +1 blank Sudoku cell.',
         },
         zh: {
-          title: 'AI å¼‚å¸¸ï¼šæ¨¡åž‹å¹»è§‰',
-          desc: 'æ¨¡åž‹æƒé‡å¤±çœŸï¼š2 å·æ§½ä½è¾“å‡ºå¯èƒ½å¼‚å¸¸ï¼ˆ-2~4 è¿›åº¦ï¼‰ï¼Œå¹¶åœ¨è°ƒè¯•æ—¶å¢žåŠ  +1 ä¸ªæ•°ç‹¬ç©ºæ ¼ã€‚',
+          title: 'AI 异常：模型幻觉',
+          desc: '模型权重失真：2 号槽位输出可能异常（-2~4 进度），并在调试时增加 +1 个数独空格。',
         },
         ja: {
-          title: 'AI ãƒ‡ãƒãƒ•ï¼šãƒ¢ãƒ‡ãƒ«å¹»è¦š',
-          desc: 'é‡ã¿ãŒæ­ªã‚“ã§ã„ã‚‹ï¼šã‚¹ãƒ­ãƒƒãƒˆ2ã®å‡ºåŠ›ãŒç•°å¸¸ã‚’èµ·ã“ã—ï¼ˆé€²æ— -2ã€œ4ï¼‰ã€ãƒ‡ãƒãƒƒã‚°æ™‚ã®æ•°ç‹¬ãƒžã‚¹ãŒ +1 å¢—ãˆã‚‹ã€‚',
+          title: 'AI デバフ：モデル幻覚',
+          desc: '重みが歪んでいる：スロット2の出力が異常を起こし（進捗 -2〜4）、デバッグ時の数独マスが +1 増える。',
         },
         'es-MX': {
-          title: 'Fallo IA: AlucinaciÃ³n',
-          desc: 'Pesos distorsionados: El Slot 2 arriesga anomalÃ­as (-2~4 Progreso) y suma +1 celda vacÃ­a al Sudoku.',
+          title: 'Fallo IA: Alucinación',
+          desc: 'Pesos distorsionados: El Slot 2 arriesga anomalías (-2~4 Progreso) y suma +1 celda vacía al Sudoku.',
         },
       };
       return map[locale];
@@ -348,16 +348,16 @@ export function getExpertConditionText(
           desc: 'Cloud rate-limited: AI stalls at 0 Progress and adds +1 blank Sudoku cell.',
         },
         zh: {
-          title: 'AI å¼‚å¸¸ï¼šAPI è¿‡è½½æŠ¥é”™',
-          desc: 'äº‘ç«¯ API è¶…æ—¶æˆ–é™æµï¼šAI å‰¯é©¾é©¶åœæ­¢æŽ¨è¿›ï¼ˆ0 è¿›åº¦ï¼‰ï¼Œå¹¶åœ¨è°ƒè¯•æ—¶å¢žåŠ  +1 ä¸ªæ•°ç‹¬ç©ºæ ¼ã€‚',
+          title: 'AI 异常：API 过载报错',
+          desc: '云端 API 超时或限流：AI 副驾驶停止推进（0 进度），并在调试时增加 +1 个数独空格。',
         },
         ja: {
-          title: 'AI ãƒ‡ãƒãƒ•ï¼šAPI éŽè² è·ã‚¨ãƒ©ãƒ¼',
-          desc: 'ã‚¯ãƒ©ã‚¦ãƒ‰ API ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆï¼šAI ãŒåœæ­¢ã—ï¼ˆé€²æ— 0ï¼‰ã€ãƒ‡ãƒãƒƒã‚°æ™‚ã®æ•°ç‹¬ãƒžã‚¹ãŒ +1 å¢—ãˆã‚‹ã€‚',
+          title: 'AI デバフ：API 過負荷エラー',
+          desc: 'クラウド API タイムアウト：AI が停止し（進捗 0）、デバッグ時の数独マスが +1 増える。',
         },
         'es-MX': {
           title: 'Fallo IA: Error de API',
-          desc: 'LÃ­mite de API excedido: El Co-Piloto se detiene (0 Progreso) y suma +1 celda vacÃ­a al Sudoku.',
+          desc: 'Límite de API excedido: El Co-Piloto se detiene (0 Progreso) y suma +1 celda vacía al Sudoku.',
         },
       };
       return map[locale];
@@ -374,16 +374,16 @@ export function getExpertConditionText(
           desc: 'Lab GPU melting: Slot 2 AI speed halved and adds +1 blank Sudoku cell.',
         },
         zh: {
-          title: 'AI å¼‚å¸¸ï¼šæ•£çƒ­é™é¢‘',
-          desc: 'å®žéªŒå®¤ç®—åŠ›è¿‡çƒ­é™é¢‘ï¼š2 å·æ§½ä½ AI æŽ¨è¿›é€Ÿåº¦å‡åŠï¼Œå¹¶åœ¨è°ƒè¯•æ—¶å¢žåŠ  +1 ä¸ªæ•°ç‹¬ç©ºæ ¼ã€‚',
+          title: 'AI 异常：散热降频',
+          desc: '实验室算力过热降频：2 号槽位 AI 推进速度减半，并在调试时增加 +1 个数独空格。',
         },
         ja: {
-          title: 'AI ãƒ‡ãƒãƒ•ï¼šã‚µãƒ¼ãƒžãƒ«ã‚¹ãƒ­ãƒƒãƒˆãƒªãƒ³ã‚°',
-          desc: 'ãƒ©ãƒœ GPU ç™ºç†±ï¼šã‚¹ãƒ­ãƒƒãƒˆ2ã® AI å‡¦ç†é€Ÿåº¦ãŒ 50% ä½Žä¸‹ã—ã€ãƒ‡ãƒãƒƒã‚°æ™‚ã®æ•°ç‹¬ãƒžã‚¹ãŒ +1 å¢—ãˆã‚‹ã€‚',
+          title: 'AI デバフ：サーマルスロットリング',
+          desc: 'ラボ GPU 発熱：スロット2の AI 処理速度が 50% 低下し、デバッグ時の数独マスが +1 増える。',
         },
         'es-MX': {
           title: 'Fallo IA: Sobrecalentamiento',
-          desc: 'GPU caliente: La velocidad del Slot 2 baja un 50% y suma +1 celda vacÃ­a al Sudoku.',
+          desc: 'GPU caliente: La velocidad del Slot 2 baja un 50% y suma +1 celda vacía al Sudoku.',
         },
       };
       return map[locale];
@@ -400,16 +400,16 @@ export function getExpertConditionText(
           desc: 'Server disconnected: Passive AI Brain Juice = 0 and adds +2 blank Sudoku cells.',
         },
         zh: {
-          title: 'AI å¼‚å¸¸ï¼šè¿žæŽ¥æ–­å¼€',
-          desc: 'å®žéªŒå®¤æœåŠ¡å™¨æ–­å¼€ï¼šAI æŒç»­ç†è§£åº¦è¢«åŠ¨å½’é›¶ï¼Œå¹¶åœ¨è°ƒè¯•æ—¶å¢žåŠ  +2 ä¸ªæ•°ç‹¬ç©ºæ ¼ã€‚',
+          title: 'AI 异常：连接断开',
+          desc: '实验室服务器断开：AI 持续理解度被动归零，并在调试时增加 +2 个数独空格。',
         },
         ja: {
-          title: 'AI ãƒ‡ãƒãƒ•ï¼šã‚½ã‚±ãƒƒãƒˆåˆ‡æ–­',
-          desc: 'ãƒ©ãƒœã‚µãƒ¼ãƒãƒ¼ã¨ã®æŽ¥ç¶šãŒåˆ‡æ–­ï¼šAI ã®ç¶™ç¶šç†è§£åº¦ãƒ‘ãƒƒã‚·ãƒ–ãŒ 0 ã«ãªã‚Šã€æ•°ç‹¬ãƒžã‚¹ãŒ +2 å¢—ãˆã‚‹ã€‚',
+          title: 'AI デバフ：ソケット切断',
+          desc: 'ラボサーバーとの接続が切断：AI の継続理解度パッシブが 0 になり、数独マスが +2 増える。',
         },
         'es-MX': {
-          title: 'Fallo IA: DesconexiÃ³n',
-          desc: 'ConexiÃ³n perdida: La pasiva de ComprensiÃ³n IA da 0 y suma +2 celdas vacÃ­as al Sudoku.',
+          title: 'Fallo IA: Desconexión',
+          desc: 'Conexión perdida: La pasiva de Comprensión IA da 0 y suma +2 celdas vacías al Sudoku.',
         },
       };
       return map[locale];
@@ -426,16 +426,16 @@ export function getExpertConditionText(
           desc: 'Strict prof: Clear all 3 Quick Snack tasks first before Medium, Big, or Thesis tasks unlock.',
         },
         zh: {
-          title: 'å°ºåº¦é”å®šï¼ˆåŸºç¡€å·¥ä½œå®¤ï¼‰',
-          desc: 'å¯¼å¸ˆä¸¥æ ¼è¦æ±‚ï¼šå¿…é¡»å…ˆå®Œæˆå¹¶æäº¤å…¨éƒ¨ 3 ä¸ªå°åž‹å·¥ä½œå®¤ä»»åŠ¡ï¼Œæ‰èƒ½å¼€å§‹ä¸­åž‹ã€å¤§åž‹æˆ–æ¯•ä¸šè®¾è®¡ã€‚',
+          title: '尺度锁定（基础工作室）',
+          desc: '导师严格要求：必须先完成并提交全部 3 个小型工作室任务，才能开始中型、大型或毕业设计。',
         },
         ja: {
-          title: 'ã‚¹ã‚±ãƒ¼ãƒ«ãƒ­ãƒƒã‚¯ï¼ˆåŸºç¤Žã‚¹ã‚¿ã‚¸ã‚ªï¼‰',
-          desc: 'æŒ‡å°Žæ•™å“¡ã®åŽ³å‘½ï¼šå°èª²é¡Œ 3 ã¤ã‚’ã™ã¹ã¦æå‡ºã™ã‚‹ã¾ã§ã€ä¸­èª²é¡Œãƒ»å¤§èª²é¡Œãƒ»å’æ¥­åˆ¶ä½œã«ã¯ç€æ‰‹ã§ããªã„ã€‚',
+          title: 'スケールロック（基礎スタジオ）',
+          desc: '指導教員の厳命：小課題 3 つをすべて提出するまで、中課題・大課題・卒業制作には着手できない。',
         },
         'es-MX': {
           title: 'Bloqueo de Escala (Taller Base)',
-          desc: 'Regla estricta: Debes completar y entregar las 3 tareas PequeÃ±as antes de tocar Medianas, Grandes o Tesis.',
+          desc: 'Regla estricta: Debes completar y entregar las 3 tareas Pequeñas antes de tocar Medianas, Grandes o Tesis.',
         },
       };
       return map[locale];
@@ -454,15 +454,15 @@ export function getExpertConditionText(
           desc: `Built different: More Headache boosts your Progress speed (Load ${mb}/6 -> +${bp}% Bonus).`,
         },
         zh: {
-          title: `å»ºç­‘æŠ—åŽ‹æ‰¿è½½ï¼ˆ+${bp}% è¿›åº¦ï¼‰`,
-          desc: `å»ºç­‘ç”ŸéŸ§æ€§ï¼šæ¡Œé¢ä»»åŠ¡å¿ƒç†è´Ÿè·è¶Šé«˜ï¼Œä½œå“æŽ¨è¿›è¶Šå¿«ï¼ˆå½“å‰è´Ÿè· ${mb}/6 -> åŠ æˆ +${bp}%ï¼‰ã€‚`,
+          title: `建筑抗压承载（+${bp}% 进度）`,
+          desc: `建筑生韧性：桌面任务心理负荷越高，作品推进越快（当前负荷 ${mb}/6 -> 加成 +${bp}%）。`,
         },
         ja: {
-          title: `å»ºç¯‰è€ä¹…åŠ›ï¼ˆé€²æ— +${bp}%ï¼‰`,
-          desc: `å»ºç¯‰å­¦ç”Ÿã®ç²˜ã‚Šå¼·ã•ï¼šæœºã®èª²é¡Œã«ã‚ˆã‚‹é ­è„³è² æ‹…ãŒé«˜ã„ã»ã©é€²æ—ãŒåŠ é€Ÿï¼ˆè² æ‹… ${mb}/6 -> ãƒœãƒ¼ãƒŠã‚¹ +${bp}%ï¼‰ã€‚`,
+          title: `建築耐久力（進捗 +${bp}%）`,
+          desc: `建築学生の粘り強さ：机の課題による頭脳負担が高いほど進捗が加速（負担 ${mb}/6 -> ボーナス +${bp}%）。`,
         },
         'es-MX': {
-          title: `Resistencia ArquitectÃ³nica (+${bp}% Prog.)`,
+          title: `Resistencia Arquitectónica (+${bp}% Prog.)`,
           desc: `Aguante de taller: Mayor Carga Mental acelera tu avance (Carga ${mb}/6 -> Bono +${bp}%).`,
         },
       };
@@ -480,16 +480,16 @@ export function getExpertConditionText(
           desc: 'All-out model sprint: 0 Stamina cost, Vibes locked at 1, Panic locked at 9. Only 5 cards playable today.',
         },
         zh: {
-          title: 'é€šå®µå¿«é¢˜ Charretteï¼ˆä¸æœ½ä¸“æ³¨ï¼‰',
-          desc: 'å»ºç­‘æ¨¡åž‹å†²åˆºä¸­ï¼šä½“åŠ›é›¶æ¶ˆè€—ï¼Œæ„‰æ‚¦é”å®šä¸º 1ï¼ŒåŽ‹åŠ›é”å®šä¸º 9ã€‚ä»Šæ—¥ä»…å¯æ‰“å‡º 5 å¼ é€‰å®šå¡ç‰Œã€‚',
+          title: '通宵快题 Charrette（不朽专注）',
+          desc: '建筑模型冲刺中：体力零消耗，愉悦锁定为 1，压力锁定为 9。今日仅可打出 5 张选定卡牌。',
         },
         ja: {
-          title: 'ã‚¹ã‚¿ã‚¸ã‚ªãƒ»ã‚·ãƒ£ãƒ¬ãƒƒãƒˆï¼ˆä¸æ»…ã®é›†ä¸­ï¼‰',
-          desc: 'æ¨¡åž‹åˆ¶ä½œã‚¹ãƒ—ãƒªãƒ³ãƒˆä¸­ï¼šä½“åŠ›æ¶ˆè²» 0ã€ãƒ¡ãƒ³ã‚¿ãƒ« 1 å›ºå®šã€ã‚¹ãƒˆãƒ¬ã‚¹ 9 å›ºå®šã€‚ä»Šæ—¥ãƒ—ãƒ¬ã‚¤ã§ãã‚‹ã®ã¯é¸ã‚“ã  5 æžšã®ã¿ã€‚',
+          title: 'スタジオ・シャレット（不滅の集中）',
+          desc: '模型制作スプリント中：体力消費 0、メンタル 1 固定、ストレス 9 固定。今日プレイできるのは選んだ 5 枚のみ。',
         },
         'es-MX': {
           title: 'Repentina de Taller (Enfoque Inmortal)',
-          desc: 'Entrega de maqueta activa: EnergÃ­a no baja (costo 0), AlegrÃ­a en 1, EstrÃ©s en 9. Solo 5 cartas hoy.',
+          desc: 'Entrega de maqueta activa: Energía no baja (costo 0), Alegría en 1, Estrés en 9. Solo 5 cartas hoy.',
         },
       };
       return map[locale];
@@ -506,16 +506,16 @@ export function getExpertConditionText(
           desc: 'Post-crunch crash: Max Stamina 5, Max Vibes 5, Min Panic 5 all day.',
         },
         zh: {
-          title: 'å¿«é¢˜å®¿é†‰ï¼ˆæŒç»­ 1 å¤©ï¼‰',
-          desc: 'é€šå®µèµ¶å›¾åŽé—ç—‡ï¼šå…¨å¤©ä½“åŠ›ä¸Šé™é™è‡³ 5ã€æ„‰æ‚¦ä¸Šé™é™è‡³ 5ã€åŽ‹åŠ›ä¸‹é™å‡è‡³ 5ã€‚',
+          title: '快题宿醉（持续 1 天）',
+          desc: '通宵赶图后遗症：全天体力上限降至 5、愉悦上限降至 5、压力下限升至 5。',
         },
         ja: {
-          title: 'ã‚¹ã‚¿ã‚¸ã‚ªãƒ»ãƒãƒ³ã‚°ã‚ªãƒ¼ãƒãƒ¼ï¼ˆ1 æ—¥é–“ï¼‰',
-          desc: 'å¾¹å¤œä½œæ¥­ã®åå‹•ï¼šçµ‚æ—¥ã€æœ€å¤§ä½“åŠ› 5ã€æœ€å¤§ãƒ¡ãƒ³ã‚¿ãƒ« 5ã€æœ€å°ã‚¹ãƒˆãƒ¬ã‚¹ 5 ã«åˆ¶é™ã•ã‚Œã‚‹ã€‚',
+          title: 'スタジオ・ハングオーバー（1 日間）',
+          desc: '徹夜作業の反動：終日、最大体力 5、最大メンタル 5、最小ストレス 5 に制限される。',
         },
         'es-MX': {
-          title: 'Resaca de Taller (1 DÃ­a)',
-          desc: 'Secuela del desvelo: EnergÃ­a mÃ¡x. 5, AlegrÃ­a mÃ¡x. 5 y EstrÃ©s mÃ­n. 5 todo el dÃ­a.',
+          title: 'Resaca de Taller (1 Día)',
+          desc: 'Secuela del desvelo: Energía máx. 5, Alegría máx. 5 y Estrés mín. 5 todo el día.',
         },
       };
       return map[locale];
@@ -528,33 +528,33 @@ export function getExpertConditionText(
       const isExt = Boolean(p.isExtinguished);
       const map: Record<Exclude<LocaleId, 'id'>, ConditionText> = {
         en: {
-          title: isExt ? `Chemical Catalyst: ${rName} [EXTINGUISHED]` : `Chemical Catalyst: ${rName} (Catalyst)`,
+          title: isExt ? `Chemical Catalyst: ${rName} [PAUSED]` : `Chemical Catalyst: ${rName} (Catalyst)`,
           desc: isExt
-            ? 'âš ï¸ All catalyst buffs extinguished for the rest of the Chapter because Stress reached 8.'
+            ? '⚠️ Catalyst buffs paused while Stress >= 8; automatically recovers once Stress drops below 8.'
             : `Chapter ${ch} Catalyst Effect: ${eff}`,
         },
         'en-slang': {
-          title: isExt ? `Catalyst: ${rName} [DEAD]` : `Catalyst: ${rName}`,
+          title: isExt ? `Catalyst: ${rName} [PAUSED]` : `Catalyst: ${rName}`,
           desc: isExt
-            ? 'âš ï¸ Catalyst killed for the rest of the Act because Panic hit 8.'
+            ? '⚠️ Catalyst paused while Panic >= 8 — pops right back once Panic drops below 8.'
             : `Act ${ch} Catalyst Buff: ${eff}`,
         },
         zh: {
-          title: isExt ? `åŒ–å­¦å‚¬åŒ–ï¼š${rName} [å·²ç†„ç­]` : `åŒ–å­¦å‚¬åŒ–ï¼š${rName}ï¼ˆå‚¬åŒ–å‰‚ï¼‰`,
+          title: isExt ? `化学催化：${rName} [暂停中]` : `化学催化：${rName}（催化剂）`,
           desc: isExt
-            ? 'âš ï¸ å› åŽ‹åŠ›è§¦åŠ 8ï¼Œæœ¬ç« èŠ‚å‰©ä½™æ—¶é—´å†…æ‰€æœ‰å‚¬åŒ–å¢žç›Šå·²ç†„ç­ã€‚'
-            : `ç¬¬ ${ch} ç« å‚¬åŒ–æ•ˆæžœï¼š${eff}`,
+            ? '⚠️ 因压力 >= 8 增益暂时熄灭；压力降至 8 以下时自动恢复。'
+            : `第 ${ch} 章催化效果：${eff}`,
         },
         ja: {
-          title: isExt ? `åŒ–å­¦è§¦åª’ï¼š${rName} [æ¶ˆæ»…]` : `åŒ–å­¦è§¦åª’ï¼š${rName}ï¼ˆè§¦åª’ï¼‰`,
+          title: isExt ? `化学触媒：${rName} [一時停止]` : `化学触媒：${rName}（触媒）`,
           desc: isExt
-            ? 'âš ï¸ ã‚¹ãƒˆãƒ¬ã‚¹ãŒ 8 ã«é”ã—ãŸãŸã‚ã€ã“ã®ãƒãƒ£ãƒ—ã‚¿ãƒ¼ã®æ®‹ã‚ŠæœŸé–“ã¯ã™ã¹ã¦ã®è§¦åª’ãƒãƒ•ãŒæ¶ˆæ»…ã€‚'
-            : `ãƒãƒ£ãƒ—ã‚¿ãƒ¼ ${ch} è§¦åª’åŠ¹æžœï¼š${eff}`,
+            ? '⚠️ ストレスが 8 以上の間は一時停止中。8 未満に下がると自動で再発動します。'
+            : `チャプター ${ch} 触媒効果：${eff}`,
         },
         'es-MX': {
-          title: isExt ? `Catalizador: ${rName} [APAGADO]` : `Catalizador: ${rName}`,
+          title: isExt ? `Catalizador: ${rName} [EN PAUSA]` : `Catalizador: ${rName}`,
           desc: isExt
-            ? 'âš ï¸ Todos los buffs del catalizador se apagaron por el resto del CapÃ­tulo porque el EstrÃ©s llegÃ³ a 8.'
+            ? '⚠️ Bonos en pausa mientras el Estrés >= 8; se recuperan automáticamente al bajar de 8.'
             : `Efecto Catalizador Cap. ${ch}: ${eff}`,
         },
       };
@@ -575,15 +575,15 @@ export function getExpertConditionText(
           desc: `Act ${ch} Side Effect: ${eff}`,
         },
         zh: {
-          title: `æ¯’æ€§è´Ÿè·ï¼š${rName}ï¼ˆå‰¯ä½œç”¨ï¼‰`,
-          desc: `ç¬¬ ${ch} ç« å‰¯ä½œç”¨ï¼š${eff}`,
+          title: `毒性负荷：${rName}（副作用）`,
+          desc: `第 ${ch} 章副作用：${eff}`,
         },
         ja: {
-          title: `æ¯’æ€§è² è·ï¼š${rName}ï¼ˆå‰¯ä½œç”¨ï¼‰`,
-          desc: `ãƒãƒ£ãƒ—ã‚¿ãƒ¼ ${ch} å‰¯ä½œç”¨ï¼š${eff}`,
+          title: `毒性負荷：${rName}（副作用）`,
+          desc: `チャプター ${ch} 副作用：${eff}`,
         },
         'es-MX': {
-          title: `Carga TÃ³xica: ${rName}`,
+          title: `Carga Tóxica: ${rName}`,
           desc: `Efecto Secundario Cap. ${ch}: ${eff}`,
         },
       };

@@ -1,4 +1,5 @@
 // src/engine/rest.ts - Pure RNG Rest Roller with Character Traits verbatim from sheet
+import { RADEN_NONGKRONG_WEIGHT_MULT } from '../data/constants'
 import istirahatJson from '../data/istirahat.json'
 import type { CharacterId, Phase, RestData } from '../data/types'
 
@@ -18,13 +19,18 @@ const RARITY_WEIGHTS: Record<string, number> = {
   Rendah: 10,
 }
 
-export const getRestWeight = (rest: RestData, phase: Phase): number => {
-  if (rest.id === 'IST_01') return 30
-  if (rest.id === 'IST_09') return phase === 'Siang' ? 35 : 25
-  if (rest.id === 'IST_10') return phase === 'Malam' ? 35 : 25
-  if (rest.id === 'IST_07') return 20
-  if (rest.id === 'IST_03') return 20
-  return RARITY_WEIGHTS[rest.rarity] ?? 20
+export const getRestWeight = (rest: RestData, phase: Phase, characterId?: CharacterId): number => {
+  let base = RARITY_WEIGHTS[rest.rarity] ?? 20
+  if (rest.id === 'IST_01') base = 30
+  else if (rest.id === 'IST_09') base = phase === 'Siang' ? 35 : 25
+  else if (rest.id === 'IST_10') base = phase === 'Malam' ? 35 : 25
+  else if (rest.id === 'IST_07') base = 20
+  else if (rest.id === 'IST_03') base = 20
+
+  if (characterId === 'CHR-01' && (rest.id === 'IST_06' || rest.id === 'IST_07')) {
+    return base * RADEN_NONGKRONG_WEIGHT_MULT
+  }
+  return base
 }
 
 const NEGATIVE_REST_IDS = new Set([
@@ -50,13 +56,13 @@ export const rollRandomRest = (
     if (isClosingPhase && NEGATIVE_REST_IDS.has(r.id)) return false
     return true
   })
-  const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase), 0)
+  const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase, characterId), 0)
   const roll = rng() * totalWeight
   let cumulative = 0
   let chosen = rests[0]
 
   for (const r of rests) {
-    cumulative += getRestWeight(r, phase)
+    cumulative += getRestWeight(r, phase, characterId)
     if (roll <= cumulative) {
       chosen = r
       break
@@ -71,17 +77,23 @@ export const rollRandomRest = (
   let bonusNote = ''
 
   if (chosen.id === 'IST_01' && phase === 'Siang') {
-    deltaEnergy += 4
+    deltaEnergy += 3
     deltaStress -= 2
-    bonusNote = 'Bonus Siang: +4 Energi & -2 Stres!'
+    bonusNote = 'Bonus Siang: +3 Energi & -2 Stres!'
   } else if (chosen.id === 'IST_02' && phase === 'Malam') {
     deltaEnergy = Math.round(deltaEnergy * 1.5)
     deltaStress = Math.round(deltaStress * 1.5)
+    deltaJoy += 1
     tookSleepRest = true
-    bonusNote = 'Tidur Nyenyak Malam: Pemulihan 1.5x & Efek 1.5x berlanjut selama cycle berikutnya!'
+    bonusNote = 'Tidur Nyenyak Malam: Pemulihan 1.5x, +1 Joy, & Efek 1.5x berlanjut selama cycle berikutnya!'
   } else if (chosen.id === 'IST_03') {
     skipNextPhase = true
     bonusNote = 'Tidur Kebablasan: Karakter terlambat & melewati 1 babak!'
+  } else if (chosen.id === 'IST_05') {
+    if (rng() < 0.4) {
+      deltaJoy += 1
+      bonusNote = 'Doomscrolling: Terhibur meme (+1 Joy), tapi pemahaman belajar berikutnya -20%!'
+    }
   } else if (chosen.id === 'IST_08') {
     bonusNote = 'Membaca Novel Ringan: +4 Paham Materi Acak & +10% Pemahaman babak berikutnya!'
   } else if (chosen.id === 'IST_09') {
@@ -89,7 +101,7 @@ export const rollRandomRest = (
   } else if (chosen.id === 'IST_10') {
     bonusNote = 'Binge Watch Maraton: Keasyikan nonton menguras energi & aksi belajar berikutnya +1⚡!'
   } else if (chosen.id === 'IST_11') {
-    bonusNote = 'Makan Berat & Food Coma: Kenyang bertenaga (+2 Energi), tapi kantuk menurunkan efisiensi progres belajar -15%!'
+    bonusNote = 'Makan Berat & Food Coma: Kenyang bertenaga (+2 Energi), tapi kantuk menurunkan efisiensi progres belajar -10%!'
   } else if (chosen.id === 'IST_12') {
     bonusNote = 'Bersih-bersih Kamar Impulsif: Lelah fisik beres-beres (-4 Energi), kamar rapi (+3 Joy) tapi tugas kuliah terabaikan!'
   }

@@ -65,11 +65,12 @@ describe('Mid-Run Grade & GPA Projection Engine', () => {
     const zeroRange = getProjectedGpaRange(courses, { 'Matkul Aktif 1': 0, 'Matkul Aktif 2': 0 }, []);
     expect(zeroRange.projectedGpa).toBe(0.0);
 
-    // Active 1 at 120 ('A' = 4.0) & Active 2 at 46 ('B+' = 3.3 via GRADE_TABLE highest weight) -> avg 3.65 -> 'A-' for Passive
-    const mixedUnd = { 'Matkul Aktif 1': 120, 'Matkul Aktif 2': 46 };
+    // Active 1 at 120 ('A' = 4.0) & Active 2 at 59 ('B+' = 3.3 via split band 59-70) -> avg 3.65 -> 'A-' for Passive
+    const mixedUnd = { 'Matkul Aktif 1': 120, 'Matkul Aktif 2': 59 };
     const mixedMap = resolveMidRunCourseGrades(courses, mixedUnd);
     expect(mixedMap['Matkul Aktif 1']).toBe('A');
     expect(mixedMap['Matkul Aktif 2']).toBe('B+');
+    expect(resolveMidRunCourseGrades(courses, { 'Matkul Aktif 1': 120, 'Matkul Aktif 2': 46 })['Matkul Aktif 2']).toBe('B');
     expect(mixedMap['Matkul Pasif']).toBe('A-');
 
     const baseRange = getProjectedGpaRange(courses, mixedUnd, []);

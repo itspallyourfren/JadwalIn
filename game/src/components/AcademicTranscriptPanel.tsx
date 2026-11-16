@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState, Grade } from '../data/types';
-import { calcPartialGrade, getProjectedGrade } from '../engine/grade';
+import { calcPartialGrade, calcPassiveCourseGrade, getProjectedGrade } from '../engine/grade';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tCourse, tScale, localizeTask } from '../engine/i18n';
 
@@ -39,7 +39,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
     ).filter((j) => j.characterId === currentRun.characterId && j.course);
     const uniqueCourseNames = Array.from(new Set(matched.map((j) => j.course)));
 
-    return uniqueCourseNames.map((courseName) => {
+    const baseEntries = uniqueCourseNames.map((courseName) => {
       const matchedCourse = matched.find((j) => j.course === courseName);
       const sks = matchedCourse?.sks ?? 3;
       const isPassive =
@@ -47,17 +47,12 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         Boolean(matchedCourse?.sessionType && matchedCourse.sessionType.includes('Story-Through'));
       const val = currentRun.courseUnderstanding[courseName] ?? 0;
       const tasksForCourse = currentRun.activeTasks.filter(
-        (t) => t.course === courseName && t.status !== 'QUEUED'
+        (t) => t.course === courseName && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
       );
       const completedTasks = tasksForCourse.filter((t) => t.status === 'COMPLETED');
 
-      let grade: Grade = currentRun.courseGrades?.[courseName] ?? getProjectedGrade(
-        val,
-        isPassive,
-        tasksForCourse.length,
-        tasksForCourse[0]?.targetUnderstanding
-      );
-      if (!currentRun.courseGrades?.[courseName]) {
+      let grade: Grade | null = currentRun.courseGrades?.[courseName] ?? null;
+      if (!grade && !(isPassive && tasksForCourse.length === 0)) {
         if (completedTasks.length > 0 && completedTasks[0].finalGrade) {
           grade = completedTasks[0].finalGrade;
         } else if (tasksForCourse.length > 0) {
@@ -65,6 +60,8 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           grade =
             topTask.finalGrade ??
             calcPartialGrade(topTask.progress, topTask.targetProgress, val, topTask.targetUnderstanding);
+        } else {
+          grade = getProjectedGrade(val, isPassive, tasksForCourse.length, undefined);
         }
       }
 
@@ -72,12 +69,31 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
         name: courseName,
         sks,
         understanding: val,
-        grade,
         isPassive,
         taskCount: tasksForCourse.length,
         completedCount: completedTasks.length,
+        grade,
       };
     });
+
+    const activeGradeMap: Record<string, Grade> = {};
+    for (const entry of baseEntries) {
+      if (!(entry.isPassive && entry.taskCount === 0) && entry.grade) {
+        activeGradeMap[entry.name] = entry.grade;
+      }
+    }
+
+    return baseEntries.map((entry) => ({
+      name: entry.name,
+      sks: entry.sks,
+      understanding: entry.understanding,
+      grade:
+        entry.grade ??
+        (Object.keys(activeGradeMap).length > 0 ? calcPassiveCourseGrade(activeGradeMap) : 'E'),
+      isPassive: entry.isPassive,
+      taskCount: entry.taskCount,
+      completedCount: entry.completedCount,
+    }));
   }, [currentRun.characterId, currentRun.courseUnderstanding, currentRun.activeTasks, currentRun.courseGrades]);
 
   // Tasks Analysis

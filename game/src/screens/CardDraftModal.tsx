@@ -58,6 +58,10 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
           drawPile: isAlreadyInDeck ? s.currentRun.drawPile : [...s.currentRun.drawPile, cardId],
           lastDraftCycle: s.currentRun.cycle,
           decisionStartedAt: Date.now(),
+          pendingFloatingAlerts: [
+            ...(s.currentRun.pendingFloatingAlerts ?? []),
+            { text: `✨ Kartu Baru: ${rawSelectedCard?.name ?? cardId}`, type: 'gain' },
+          ],
         },
       };
     });

@@ -139,6 +139,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   const charData = (karakterJson as CharacterData[]).find(
     (c) => c.id === displayRun.characterId
   );
+  const localizedChar = charData ? localizeCharacter(charData as any, locale) : undefined;
 
   // Navigasi Multi-Halaman Hasil Akhir:
   // TRANSCRIPT (Hal 1) -> FINAL_DECK (Hal 2) -> DECISION_TIMING (Hal 3) -> ACTION_LOG (Hal 4)
@@ -266,17 +267,23 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                       : 'bg-[#FEE2E2] text-[#B91C1C] border-[#F87171]'
                   }`}
                 >
-                  {isVictory ? 'SEMESTER LULUS' : 'SEMESTER GUGUR'}
+                  {isVictory
+                    ? t('endingScreen.climaxPassBadge', undefined, locale)
+                    : t('endingScreen.climaxFailBadge', undefined, locale)}
                 </span>
                 <span className="text-base font-bold text-[#8C6D53]">|</span>
                 <span className="text-xs font-black text-[#5C3D28] tracking-wider uppercase">
-                  EPILOG KELULUSAN AKHIR MAHASISWA
+                  {t('endingScreen.climaxSubtitle', undefined, locale)}
                 </span>
               </div>
 
               <div className="flex items-center gap-2.5 text-xs font-bold text-[#6F5643]">
-                <span>HASIL EVALUASI:</span>
-                <span className="text-[#3D2614] font-black">{isVictory ? 'LULUS SEMESTER' : 'SEMESTER GUGUR'}</span>
+                <span>{t('endingScreen.evalResultLabel', undefined, locale)}</span>
+                <span className="text-[#3D2614] font-black">
+                  {isVictory
+                    ? t('endingScreen.evalPass', undefined, locale)
+                    : t('endingScreen.evalFail', undefined, locale)}
+                </span>
               </div>
             </div>
 
@@ -307,12 +314,12 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   className="w-[460px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-2"
                 >
                   <div className="flex items-center gap-2 text-[#5C3D28] border-b-2 border-[#EADBCE] pb-2">
-                    <BookOpen size={16} />
-                    <span className="text-xs font-black tracking-wider uppercase">
-                      KILAS BALIK AKHIR SEMESTER
+                    <BookOpen size={18} />
+                    <span className="text-sm font-black tracking-wider uppercase">
+                      {t('endingScreen.flashbackHeader', undefined, locale)}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-[#3D2614] leading-relaxed italic max-h-36 overflow-y-auto custom-scrollbar pr-1">
+                  <p className="text-base font-semibold text-[#3D2614] leading-relaxed italic max-h-48 overflow-y-auto custom-scrollbar pr-1">
                     "{ending.epilogue}"
                   </p>
                 </motion.div>
@@ -322,16 +329,16 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                   initial={{ opacity: 0, x: 25 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.35 }}
-                  className="w-[440px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-2"
+                  className="w-[440px] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 shadow-md space-y-2.5"
                 >
                   <div className="flex items-center gap-2 text-[#5C3D28] border-b-2 border-[#EADBCE] pb-2">
-                    <Sparkles size={16} className="text-[#B45309]" />
-                    <span className="text-xs font-black tracking-wider uppercase">
-                      REFLEKSI REGULASI DIRI
+                    <Sparkles size={18} className="text-[#B45309]" />
+                    <span className="text-sm font-black tracking-wider uppercase">
+                      {t('endingScreen.reflectionHeader', undefined, locale)}
                     </span>
                   </div>
-                  <div className="p-3 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl">
-                    <p className="text-xs font-semibold text-[#4A321F] leading-relaxed">
+                  <div className="p-3.5 bg-[#F5EFE6] border border-[#D4C3A3] rounded-xl max-h-48 overflow-y-auto custom-scrollbar">
+                    <p className="text-base font-semibold text-[#4A321F] leading-relaxed">
                       {ending.reflection}
                     </p>
                   </div>
@@ -352,20 +359,20 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     <div className="flex items-center justify-between">
                       <div>
                         <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-                          PROFIL MAHASISWA
+                          {t('endingScreen.studentProfileLabel', undefined, locale)}
                         </span>
                         <h3 className="text-2xl font-black text-[#3D2614] leading-tight">
-                          {charData?.name}
+                          {localizedChar?.name ?? charData?.name}
                         </h3>
                         <p className="text-xs text-[#6F5643] font-bold">
-                          {charData?.faculty} — {charData?.major} · {charData?.totalSks ?? 20} SKS
+                          {localizedChar?.faculty ?? charData?.faculty} — {localizedChar?.major ?? charData?.major} · {charData?.totalSks ?? 20} SKS
                         </p>
                       </div>
                     </div>
 
                     <div className="pt-1 border-t border-[#EADBCE]">
                       <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-                        CAPAIAN AKHIR SEMESTER
+                        {t('endingScreen.finalOutcomeLabel', undefined, locale)}
                       </span>
                       <h2 className="text-lg sm:text-xl font-black text-[#5C3D24] tracking-tight leading-snug truncate">
                         {ending.title}
@@ -391,7 +398,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                         {ending.tierRank}
                       </span>
                       <span className="text-xs font-black tracking-widest uppercase mt-1 opacity-90">
-                        PREDIKAT
+                        {t('endingScreen.tierRankLabel', undefined, locale)}
                       </span>
                     </div>
 
@@ -399,7 +406,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     <div className="space-y-2 min-w-[170px]">
                       <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
                         <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                          IPK AKHIR
+                          {t('endingScreen.finalGpaLabel', undefined, locale)}
                         </span>
                         <span className="text-xl font-black text-[#2D6A4F]">
                           {displayRun.finalGpa.toFixed(2)}{' '}
@@ -409,7 +416,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
 
                       <div className="p-2 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] flex items-center justify-between">
                         <span className="text-xs font-black text-[#6F5643] uppercase tracking-wider">
-                          {locale === 'id' ? 'SKOR' : locale === 'zh' ? '总分' : locale === 'ja' ? 'スコア' : locale === 'es-MX' ? 'PUNTAJE' : 'SCORE'}
+                          {t('endingScreen.scoreLabel', undefined, locale)}
                         </span>
                         <span className="text-xl font-black text-[#B45309]">
                           {displayRun.finalScore}{' '}
@@ -430,7 +437,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                     }}
                     className="px-5 py-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#5C3D28] border-2 border-[#D4C3A3] text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                   >
-                    {locale === 'id' ? 'Tonton Ulang Cerita' : locale === 'zh' ? '重温结局剧情' : locale === 'ja' ? 'ストーリーを再視聴' : locale === 'es-MX' ? 'Volver a Ver la Historia' : locale === 'en-slang' ? 'Rewatch Story' : 'Rewatch Epilogue'}
+                    {t('endingScreen.rewatchStory', undefined, locale)}
                   </button>
 
                   <motion.button
@@ -570,7 +577,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
               <div className="flex items-center gap-3 bg-[#F5EFE6] px-3.5 py-1.5 rounded-xl border border-[#D4C3A3]">
                 <div className="text-right">
                   <span className="text-[#6F5643] text-xs font-black tracking-wider block uppercase">
-                    {locale === 'zh' ? '最终绩点' : locale === 'ja' ? '最終GPA' : locale === 'es-MX' ? 'GPA FINAL' : locale === 'id' ? 'IPK AKHIR' : 'FINAL GPA'}
+                    {t('endingScreen.finalGpaLabel', undefined, locale)}
                   </span>
                   <span className="text-2xl font-black text-[#2D6A4F] leading-none">
                     {displayRun.finalGpa.toFixed(2)}
@@ -618,13 +625,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
                 <span>
                   {currentPageIndex > 0
                     ? `${t('common.back', undefined, locale).toUpperCase()} ${getTabTitle(reportPages[currentPageIndex - 1])}`
-                    : (locale === 'zh' ? '查看故事剧情回顾' : locale === 'ja' ? 'ストーリーの回想を見る' : locale === 'es-MX' ? 'VER RETROSPECTIVA DE HISTORIA' : locale === 'id' ? 'LIHAT KILAS BALIK CERITA' : 'VIEW STORY FLASHBACK')}
+                    : t('endingScreen.viewFlashback', undefined, locale)}
                 </span>
               </motion.button>
 
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold text-[#8C6D53]">
-                  {locale === 'zh' ? `第 ${currentPageIndex + 1} 页，共 ${reportPages.length} 页` : locale === 'ja' ? `${currentPageIndex + 1} / ${reportPages.length} ページ` : locale === 'es-MX' ? `Página ${currentPageIndex + 1} de ${reportPages.length}` : locale === 'id' ? `Halaman ${currentPageIndex + 1} dari ${reportPages.length}` : `Page ${currentPageIndex + 1} of ${reportPages.length}`}
+                  {t('endingScreen.pageOf', { current: currentPageIndex + 1, total: reportPages.length }, locale)}
                 </span>
 
                 <motion.button

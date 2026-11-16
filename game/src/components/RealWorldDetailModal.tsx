@@ -4,6 +4,7 @@ import { X, ChevronLeft, ChevronRight, BookOpen, Brain, GraduationCap, Gamepad2,
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import { getCardAsset } from '../data/assetMap';
+import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -54,7 +55,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
 
   const cardImg = getCardAsset(technique.id);
   const fallacyCard = getFallacyCard(technique.id);
-  const rawFullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard;
+  const rawFullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard ?? getClosingPhaseCard(technique.id);
   const fullCard = rawFullCard ? localizeTechnique(rawFullCard, locale) : null;
 
   return (

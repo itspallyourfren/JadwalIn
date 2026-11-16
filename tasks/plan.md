@@ -261,42 +261,49 @@ flowchart TD
 
 ---
 
-## [Fase 27: Sistem Fase "AKHIR SEMESTER" (End vs Continue Mode — `docs/SPEC_AKHIR_SEMESTER.md`)]
+## [Fase 27: Sistem Tugas & Mata Kuliah V2 + Fase Penutup Pasca-Tugas (`docs/SPEC_SISTEM_TUGAS_V2.md`)]
 
 ### Tujuan & Ruang Lingkup
-1. **Pop-up Keputusan Pasca-Tuntas Tugas (`EndOfSemesterChoiceModal`)**: Ketika seluruh tugas aktif & antrean (termasuk Tugas Akhir) selesai dikumpulkan sebelum Siklus 16 Malam, pemain diberi 2 pilihan strategis:
-   - **Tutup Semester Lebih Awal (`END`)**: Langsung menuju evaluasi KHS dengan bonus skor **`+925 poin` per sisa babak**.
-   - **Lanjut Bab Akhir Semester (`CONTINUE`)**: Masuk ke fase `"AKHIR SEMESTER"` untuk mendalami mata kuliah dan memulihkan kondisi mental.
-2. **Netralisasi 100% Kemampuan Khusus Karakter**: Seluruh 12 karakter (`CHR-01` s.d. `CHR-12`) dinormalisasi menjadi flat (tanpa trait positif/negatif maupun mekanik krisis Expert di Akhir Semester).
-3. **Tugas Mata Kuliah di Laci (`"Lanjut mempelajari [Nama Mata Kuliah]"`)**: Hanya untuk mata kuliah aktif/mandiri (bukan pasif interpolasi) dengan Pemahaman $< 120$. Menampilkan 1 indikator bar tunggal (`Pemahaman: X / 120`), beban mental 0, tanpa tenggat.
-4. **Aturan Pemahaman -25% & Progres Hangus (0)**: Semua kartu belajar di meja menghasilkan 0 progres (hangus) dan pemahamannya dipotong 25% (tampil WYSIWYG di kartu fisik). Panggilan kuliah harian & event kampus tetap berjalan normal, dan pemahaman dari hadir kuliah tetap 100% (tidak dipotong 25%).
-5. **Deck Tetap 20 Kartu (10 Teknik Belajar + 10 Kartu Baru *Life Quality* Exhaust) & Animasi Transisi Deck**: Mengganti seluruh deck pemain menjadi 20 kartu tetap dengan animasi transisi kartu di atas meja, serta mematikan *Drafting* & *Thinning* di sisa semester.
-6. **Visual Meja & Label Bab `"AKHIR SEMESTER"`**: Mengganti teks chapter di HUD/Watermark menjadi `"AKHIR SEMESTER"` dan mengganti latar meja (`CrystalBackdrop`), sementara VN transisi chapter tetap berjalan normal 100%.
+1. **Sistem Window Kemunculan Tugas Wajib & Mata Kuliah Pasif**:
+   - Tugas wajib tidak lagi mengantre slot meja, melainkan menggunakan `appearanceWindow` (`startCycle`, `endCycle`, `endPhase`, `appearChance`) dengan babak jaminan (*guaranteed beat*) dan dapat menumpuk di `PinnedTasksDocket` (scrollable).
+   - Mata kuliah aktif memiliki kuliah & tugas wajib; mata kuliah pasif nilainya dihitung sebagai rata-rata derivatif dari matkul aktif (`calcPassiveCourseGrade`).
+2. **Sistem Tugas Opsional Universal (3 Kategori)**:
+   - **Organisasi**: Hanya membutuhkan Progres; reward langsung & tetap `Joy +2, Stres -2`.
+   - **Penelitian**: Hanya membutuhkan Progres; reward *splash distribution* `+20 Pemahaman` & `+15 Progres` disebar acak tidak merata ke tugas wajib yang masih `ACTIVE`.
+   - **Perlombaan**: Membutuhkan pool Pemahaman eksklusif & Progres; berjenjang (Universitas `+0.03` → Kota `+0.05` → Provinsi `+0.07` → Nasional `+0.10` → Internasional `+0.15` additive IPK modifier); gagal lomba memberi `Stres +1` selama 2 siklus (8 babak).
+3. **Fase Penutup Pasca-Tugas (`EndgameChoiceModal`)**:
+   - Terpicu saat `allMandatoryTasksCompleted === true` sebelum Siklus 16 Malam:
+   - **Pilihan 1 — Selesaikan Sekarang (`EARLY_COMPLETE`)**: Bonus skor **`sisa_babak × 850` poin** (`EARLY_COMPLETION_PHASE_BONUS = 850`) + bonus **`sisa_babak × 2` poin Pemahaman** yang dibagikan acak ke matkul aktif $\rightarrow$ langsung evaluasi akhir IPK & ending.
+   - **Pilihan 2 — Lanjutkan Bermain / Fase Penutup (`CONTINUE`)**:
+     - Muncul tugas `"Lanjut Mempelajari [Nama Matkul]"` untuk setiap matkul aktif (hanya butuh Poin Pemahaman, beban mental `0`, tanpa penalti jika belum selesai di akhir semester).
+     - Modifier Fase Penutup: Progres untuk tugas penutup = `0`, Progres untuk tugas opsional aktif tetap normal, perolehan Pemahaman dipotong 30% (`× 0.7`), pemakaian Energi kartu dipotong 50% (`× 0.5`), dan istirahat negatif dieliminasi.
+4. **2 Kartu Khusus *Life Quality* Fase Penutup (`TEK_59` & `TEK_60`)**:
+   - Hanya disuntikkan ke deck pemain jika memilih **Lanjutkan Bermain** di Fase Penutup (keduanya *Exhaust* / 1x pakai):
+     - **`TEK_59` (`Homecoming Break` / Pulang Kampung)**: Langsung melompati (**skip**) **2 Siklus penuh (8 Babak)** ke depan tanpa penalti bolos kuliah (`absenceCount` aman), memulihkan `+8 Energi`, `+5 Joy`, `-6 Stres`, dan menghapus kondisi Beban Pikiran sementara.
+     - **`TEK_60` (`Me Time` / Waktu Luang Pribadi)**: Memulihkan `+4 Energi`, `+4 Joy`, `-4 Stres`, menghapus 1 kondisi Beban Pikiran aktif, dan memberi `+1` kuota *Cari Ide Lain `[R]`* dalam 1 babak normal tanpa melompati siklus.
 
 ### Urutan Implementasi Atomik (Vertical Slices)
-1. **Slice 1 — Data & Kontrak Tipe (`src/data/types.ts`, `src/data/constants.ts`, `src/data/teknik.json`, `src/data/teknik_realita.json`, `src/data/assetMap.ts`)**:
-   - Tambahkan 10 kartu baru *Life Quality* (`TEK_59` s.d. `TEK_68`) berstatus *Exhaust* (1x pakai) beserta entri katalog & asset mapping.
-   - Tambahkan konstanta `EARLY_FINISH_BABAK_BONUS = 925`, `END_OF_SEMESTER_UNDERSTANDING_MULT = 0.75`, dan daftar 20 kartu `END_OF_SEMESTER_DECK`.
-   - Perluas `TaskRunState` (`isCourseStudyTask?: boolean`) dan `ActiveRunState` (`isEndOfSemesterPhase?: boolean`, `pendingEndOfSemesterPrompt?: boolean`, `earlyExitBabakRemaining?: number`).
-2. **Slice 2 — Engine Kalkulasi, Netralisasi Karakter, & Skor Akhir (`src/engine/formula.ts`, `src/engine/technique.ts`, `src/engine/cardEffects.ts`, `src/engine/handPipeline.ts`, `src/engine/grade.ts`, `src/prototype/card_lab/FigmaCardView.tsx`)**:
-   - Buat helper netralisasi karakter saat `run.isEndOfSemesterPhase === true` sehingga seluruh perhitungan energi, joy, stres, ukuran tangan (3 kartu), dan istirahat menjadi 100% flat untuk semua karakter.
-   - Terapkan pemangkasan -25% pemahaman dan 0 progres pada `calculateTechniqueEffect`, `resolveCardEffects`, dan `calcEffectiveCardStats` (WYSIWYG pada kartu fisik).
-   - Pastikan `attendLecture` tidak terkena potongan -25% pemahaman.
-   - Update `calcFinalScore` dan `evaluateCourseGradesAndGpa` di `src/engine/grade.ts` untuk mendukung bonus `+925 × remainingBabak` serta mengabaikan item `isCourseStudyTask` dari perhitungan jumlah tugas fisik.
-3. **Slice 3 — Store State Machine & Transisi Fase (`src/store/gameActionsHelper.ts`, `src/store/gameTurn.ts`, `src/store/useGameStore.ts`, `src/store/runResolution.ts`)**:
-   - Deteksi otomatis saat seluruh tugas wajib (termasuk Tugas Akhir) selesai $\rightarrow$ set `pendingEndOfSemesterPrompt: true`.
-   - Tambahkan store actions:
-     - `finishSemesterEarly()`: Menyimpan `earlyExitBabakRemaining` dan langsung memicu `resolveFinalRun()`.
-     - `enterEndOfSemesterPhase()`: Mengaktifkan `isEndOfSemesterPhase: true`, mereset seluruh state khusus karakter (Code Blue, The Court, AI Drift, Studio, Reagen, dll.), menyuntikkan tugas `"Lanjut mempelajari [Nama Matkul]"` ke `activeTasks`, mengganti deck dengan 20 kartu Akhir Semester, dan menarik 3 kartu tangan awal.
-   - Auto-complete tugas `"Lanjut mempelajari [Nama Matkul]"` begitu pemahaman mata kuliahnya menyentuh 120.
-4. **Slice 4 — Komponen UI, Animasi Transisi Deck, & Visual Meja (`src/components/EndOfSemesterChoiceModal.tsx`, `src/components/PinnedTasksDocket.tsx`, `src/components/TaskSidebarItem.tsx`, `src/screens/AcademicSidebar.tsx`, `src/components/GameplayTopBar.tsx`, `src/screens/GameplayScreen.tsx`)**:
-   - Buat `EndOfSemesterChoiceModal.tsx` (Pop-up pilihan End `+925/babak` vs Continue + animasi sinematik pergantian deck 20 kartu).
-   - Update `PinnedTasksDocket.tsx` & `TaskSidebarItem.tsx`: Untuk tugas `isCourseStudyTask`, sembunyikan bar Progres dan tampilkan hanya **1 Bar Pemahaman (`X / 120`)** tanpa tenggat waktu.
-   - Tambahkan tombol akses cepat **"Tutup Semester Sekarang"** di meja saat `isEndOfSemesterPhase` aktif.
-   - Update `GameplayScreen.tsx` & `GameplayTopBar.tsx`: Ganti teks `CHAPTER X` menjadi **`AKHIR SEMESTER`**, matikan trigger `CardDraftModal` / `DeckThinningModal`, dan arahkan latar meja ke `/assets/bg/tabletop_akhir_semester.webp` (fallback aman).
-5. **Slice 5 — Pengujian Otomatis Vitest & Verifikasi DoD**:
-   - Buat unit & integration test `src/engine/endOfSemester.test.ts` yang menguji: trigger pop-up, skor `+925/babak`, netralisasi 12 karakter, pemotongan -25% pemahaman kartu (dan 100% saat kuliah), 10 kartu *Life Quality* Exhaust, serta auto-complete matkul di 120 pemahaman.
-   - Jalankan `npm test -- --run` (100% pass) dan `npm run build` (0 error, semua file patuh batas baris).
+1. **Slice 1 — Data, Kontrak Tipe, Konstanta & 2 Kartu *Life Quality* (`src/data/types.ts`, `src/data/constants.ts`, `src/data/teknik.json`, `src/data/teknik_realita.json`, `src/data/tugas_karakter.json`)**:
+   - Tambahkan konstanta `EARLY_COMPLETION_PHASE_BONUS = 850`, `EARLY_COMPLETION_UNDERSTANDING_PER_PHASE = 2`, `CLOSING_PHASE_UNDERSTANDING_MULT = 0.7`, `CLOSING_PHASE_ENERGY_COST_MULT = 0.5`, `HOMECOMING_SKIP_CYCLES = 2`, `CLOSING_PHASE_LIFE_QUALITY_CARDS = ['TEK_59', 'TEK_60']`, dan `COMPETITION_IPK_MODIFIERS`.
+   - Daftarkan 2 kartu khusus Fase Penutup: `TEK_59` (`Homecoming Break` — skip 2 siklus bebas absen + pulihkan vitalitas, Exhaust) dan `TEK_60` (`Me Time` — pulihkan vitalitas + hapus 1 beban pikiran + `+1` reroll tanpa skip siklus, Exhaust).
+   - Audit & lengkapi `courseId` serta `appearanceWindow` pada `tugas_karakter.json` dengan menjaga kurasi 1 kalimat ramah non-gamer.
+2. **Slice 2 — Engine Window Tugas Wajib, Matkul Pasif, & Tugas Opsional Universal (`src/engine/tasks.ts`, `src/engine/grade.ts`, `src/engine/formula.ts`)**:
+   - Implementasikan `rollMandatoryTaskAppearance`, `processMandatoryTaskRolls`, `checkAllMandatoryTasksCompleted`, dan `calcPassiveCourseGrade` menggunakan seeded RNG (`src/engine/rng.ts`).
+   - Implementasikan engine resolusi 3 kategori Tugas Opsional Universal: Organisasi (`Joy +2, Stres -2` tetap), Penelitian (`splashResearchReward` +20U/+15P acak tidak merata), dan Perlombaan (multi-tier + additive IPK modifier + penalti gagal `Stres +1` 8 babak).
+3. **Slice 3 — Engine & Store Fase Penutup, Skor 850, & Efek Skip Siklus `TEK_59` (`src/engine/cardEffects.ts`, `src/engine/handPipeline.ts`, `src/store/gameTurn.ts`, `src/store/useGameStore.ts`, `src/prototype/card_lab/FigmaCardView.tsx`)**:
+   - Implementasikan `resolveEarlyCompletion` (`remainingPhases * 850` poin + `remainingPhases * 2` pemahaman acak).
+   - Implementasikan transisi Fase Penutup (`enterClosingPhase`): suntikkan tugas `"Lanjut Mempelajari [Matkul]"` (beban mental 0) dan suntikkan 2 kartu *Life Quality* (`TEK_59`, `TEK_60`) ke deck.
+   - Terapkan modifier Fase Penutup (`Pemahaman × 0.7`, `Energi × 0.5`, Progres 0 pada tugas penutup secara WYSIWYG di `FigmaCardView`, serta blokir istirahat negatif di `applyRest`).
+   - Implementasikan efek lompat 2 siklus bebas penalti absen untuk `TEK_59` (`Homecoming Break`).
+   - Naikkan `version` Zustand persist store beserta fungsi `migrate` aman.
+4. **Slice 4 — Komponen UI Modal & Meja Scrollable (`src/components/OptionalTaskArrivalModal.tsx`, `src/components/EndgameChoiceModal.tsx`, `src/components/PinnedTasksDocket.tsx`, `src/components/TaskSidebarItem.tsx`)**:
+   - Buat `OptionalTaskArrivalModal.tsx` dengan tombol **Terima** dan **Tolak** yang seimbang beserta preview kategori & reward.
+   - Buat `EndgameChoiceModal.tsx` untuk memilih **Selesaikan Sekarang** (`+850 poin/babak`) atau **Lanjutkan Bermain** (Fase Penutup + 2 kartu *Life Quality*).
+   - Perbarui `PinnedTasksDocket.tsx` agar mendukung daftar scrollable saat tugas menumpuk $>3$ serta menampilkan 1 bar Pemahaman tunggal pada tugas `"Lanjut Mempelajari"`.
+5. **Slice 5 — Lokalisasi 6 Bahasa, Warta Kampus, & Pengujian Vitest (`src/data/locales/`, `src/engine/tasks.test.ts`)**:
+   - Sinkronkan seluruh teks UI, nama tugas opsional/penutup, kartu `TEK_59` & `TEK_60`, log, float badge, dan Warta Kampus ke 6 locale (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`).
+   - Buat suite pengujian `src/engine/tasks.test.ts` (window kemunculan, splash penelitian, jenjang lomba, skor 850, skip siklus Pulang Kampung `TEK_59`, Me Time `TEK_60`, modifier Fase Penutup).
+   - Verifikasi `npm test -- --run` (100% lulus) dan `npm run build` (0 error).
 
 ---
 
@@ -340,3 +347,42 @@ flowchart TD
 
 Urutan: 29 (Proyeksi Nilai) → 30 (Memo Anna) → 31 (Gaya Main) → 32 (Koleksi Meja). Detail, risiko, dan keputusan terbuka: docs/SPEC_QOL_V23.md.
 Setiap slice = 1 commit atomik di branch prototype; logika baru wajib di file terpisah (GameplayScreen 866 baris, jangan ditambah lebih dari ±10 baris).
+
+
+---
+
+## [Fase 33: Standardisasi Trait V3 & Integrasi Sistem MBTI 3-Tahap (`docs/SPEC_MBTI_INTEGRATION.md`)]
+
+### Tujuan & Ruang Lingkup
+1. **Standardisasi Nama Trait Bahasa Inggris Murni (Standar V3)**:
+   - Menyelaraskan nama trait ke-12 karakter utama (`CHR-01` s.d. `CHR-12`) menjadi nama bahasa Inggris kanonik tanpa tanda kurung atau embel-embel bahasa Indonesia di `karakter.json`, `expertCharacters.ts`, `characterBriefingData.ts` (`laymanSkill.skillName`), dan 5 file `src/data/locales/data_<locale>.json`:
+     `Social Butterfly`, `Midnight Muse`, `Tinker Touch`, `Executive Excellent`, `Marvelous Prodigy`, `Peak Performance`, `Adaptive Mind`, `Critical Clinic`, `Devil in Disguise`, `AI Co-Pilot`, `Prestressed Resilience`, `Chemical Princess`.
+2. **Tahap 1 (Opsi 2 — Segera): Bedah Psikologi & Jebakan Prokrastinasi MBTI di Laman Briefing (`PG-02B`)**:
+   - Modul baru `src/data/mbtiProfileData.ts` berisi `energyAndFocus` (`E/I` & `S/N`) dan `procrastinationTrap` (`T/F` & `J/P`) dalam 6 bahasa (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`) tanpa "Julukan Kampus" tambahan.
+   - Integrasi kartu **Profil Psikologi & Pola Tunda MBTI** pada Tab 1 `CharacterBriefingScreen.tsx` dengan menjaga batas baris di bawah 1.000 baris.
+3. **Tahap 2 (Opsi 4): Rapor Cermin MBTI di Akhir Semester (`PlayStyleCard.tsx` & `playStyle.ts`)**:
+   - Fungsi murni `evaluateRunMbtiMirror(summary, characterId, locale)` di `src/engine/playStyle.ts` yang memetakan 4 huruf MBTI Gaya Main Aktual Pemain (`E/I`, `S/N`, `T/F`, `J/P`) dari `actionHistory` dan menghitung persentase sinkronisasi (`0%`–`100%`) terhadap MBTI karakter.
+   - Tampilan pita perbandingan **MBTI Karakter vs MBTI Gaya Mainmu** di `src/components/PlayStyleCard.tsx`.
+4. **Tahap 3 (Opsi 3): Sinergi Mikro 4-Huruf MBTI di Engine (`src/engine/mbtiAffinity.ts` & `src/store/gameTurn.ts`)**:
+   - Afinitas `E`/`I` saat Aksi Istirahat (`IST_nn`): Karakter `E` pada rehat sosial saat Stres $\ge 5$ mendapat `-1 Stres` (`"Afinitas Ekstrovert: -1 Stres"`); Karakter `I` pada rehat mandiri saat Joy $\le 5$ mendapat `+1 Joy` (`"Afinitas Introvert: +1 Joy"`).
+   - Afinitas `J`/`P` saat Pengumpulan Tugas (`turnInTask`): Karakter `J` saat kumpul tugas 100% dengan sisa $\ge 3$ babak mendapat `+1 Joy` (`"Kepuasan Terjadwal: +1 Joy"`); Karakter `P` saat kumpul tugas sisa $\le 1$ babak atau Kumpul Nekat 85% mendapat `-1 Stres` (`"Lega Setelah Kepepet: -1 Stres"`).
+   - Dilengkapi Float Badge (`FloatingNumbersFx`), translasi 6 bahasa di `i18nActionLog.ts`, dan pembaruan Warta Kampus (`warta_*.ts`).
+
+### Urutan Implementasi Atomik (Vertical Slices) & Protokol Review Mendalam
+1. **Slice 1 — Standardisasi Nama Trait V3 & Data Profil MBTI 6 Bahasa (`karakter.json`, `expertCharacters.ts`, `characterBriefingData.ts`, `data_<locale>.json`, `mbtiProfileData.ts`, `ui_<locale>.ts`)**:
+   - Update seluruh `traitName` & `skillName` ke nama bahasa Inggris V3.
+   - Buat `src/data/mbtiProfileData.ts` dan tambahkan key UI briefing/rapor MBTI di ke-6 file `ui_*.ts`.
+2. **Slice 2 — Integrasi UI Laman Briefing (`CharacterBriefingScreen.tsx`)**:
+   - Tampilkan blok **Gaya Belajar & Jebakan Prokrastinasi MBTI** di Tab 1 (`profile`) `CharacterBriefingScreen.tsx` menggunakan `t()` dan `getMbtiCampusInsight(charData.id, locale)`.
+3. **Slice 3 — Evaluator Cermin MBTI & Integrasi `PlayStyleCard` (`src/engine/playStyle.ts`, `src/components/PlayStyleCard.tsx`)**:
+   - Implementasikan `evaluateRunMbtiMirror` di `playStyle.ts` dan tampilkan badge perbandingan MBTI Karakter vs Gaya Main di `PlayStyleCard.tsx`.
+4. **Slice 4 — Engine Sinergi Mikro MBTI, Float Badge, & Warta Kampus (`src/engine/mbtiAffinity.ts`, `src/store/gameTurn.ts`, `src/engine/i18nActionLog.ts`, `src/data/locales/warta_*.ts`)**:
+   - Buat helper murni `resolveRestMbtiAffinity` dan `resolveTurnInMbtiAffinity` di `src/engine/mbtiAffinity.ts`.
+   - Hubungkan ke `executeQuickRest` dan `turnInTask` di `src/store/gameTurn.ts` lengkap dengan `FloatingNumbersFx`.
+   - Daftarkan terjemahan log/badge di `i18nActionLog.ts` dan catat pembaruan di ke-6 file `warta_*.ts`.
+5. **Slice 5 — Protokol Review Mendalam 5-Axis & Pengujian Otomatis (`src/engine/mbtiIntegration.test.ts`)**:
+   - **Review Axis 1 (Konstitusi #13, #14, #18)**: Grep 0 kebocoran kode internal, 0 font mikro `text-[8px]`..`text-[11px]`, verifikasi float badge.
+   - **Review Axis 2 (Audit i18n 6 Bahasa)**: Lulus `i18nAudit.test.ts`, `i18n.test.ts`, dan `patchNotesData.test.ts`.
+   - **Review Axis 3 (Batas Baris Hukum #2)**: Audit jumlah baris semua file yang diedit.
+   - **Review Axis 4 (Unit Test Dedikasi)**: Buat dan jalankan `src/engine/mbtiIntegration.test.ts`.
+   - **Review Axis 5 (Build & Full Suite Gate)**: `npm test -- --run` (100% hijau) dan `npm run build` (`tsc -b && vite build` 0 error).

@@ -1,6 +1,8 @@
 // src/engine/playStyle.ts - Game-based & Theory-informed Play Style Profile Evaluator
-import type { RunSummary } from '../data/types';
+import type { CharacterData, RunSummary } from '../data/types';
 import type { LocaleId } from '../data/locales/types';
+import karakterJson from '../data/karakter.json';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import { getActiveLocale } from './i18n';
 
 export interface PlayStyleDimension {
@@ -11,6 +13,13 @@ export interface PlayStyleDimension {
   score: number; // 0 - 100
 }
 
+export interface MbtiMirrorSummary {
+  characterMbti: string;
+  playerRunMbti: string;
+  syncPercent: number; // 0 | 25 | 50 | 75 | 100
+  mirrorNote: string;
+}
+
 export interface PlayStyleProfile {
   title: string;
   tagline: string;
@@ -18,6 +27,7 @@ export interface PlayStyleProfile {
   badgeColor: string;
   dimensions: PlayStyleDimension[];
   dominantCategory: 'KONSISTEN' | 'DEADLINER' | 'STRATEGIS' | 'REHAT' | 'SEIMBANG';
+  mbtiMirror: MbtiMirrorSummary;
 }
 
 const PLAY_STYLE_LOCALES: Record<
@@ -346,5 +356,96 @@ export const evaluatePlayStyle = (
     badgeColor,
     dimensions,
     dominantCategory,
+    mbtiMirror: evaluateRunMbtiMirror(summary, locale),
+  };
+};
+
+const SOCIAL_REST_KEYWORDS = ['nongkrong', 'ngobrol', 'teman', 'kantin', 'makan', 'kafe', 'main'];
+const ALL_CHARS: CharacterData[] = [...(karakterJson as CharacterData[]), ...EXPERT_CHARACTERS];
+
+/**
+ * Memetakan 4 huruf MBTI gaya main aktual pemain dari riwayat aksi dan
+ * membandingkannya dengan MBTI bawaan karakter.
+ */
+export const evaluateRunMbtiMirror = (
+  summary: RunSummary,
+  locale: LocaleId = getActiveLocale()
+): MbtiMirrorSummary => {
+  const char = ALL_CHARS.find((c) => c.id === summary.characterId);
+  const characterMbti = (char?.mbti ?? 'ENFJ').toUpperCase();
+  const history = summary.actionHistory ?? [];
+
+  let socialRestCount = 0;
+  let soloRestCount = 0;
+  let dayCardCount = 0;
+  let nightCardCount = 0;
+  let totalProg = 0;
+  let totalUnd = 0;
+  let hasClutch = false;
+
+  for (const a of history) {
+    if (a.type === 'REST') {
+      const lowerTitle = a.title.toLowerCase();
+      if (SOCIAL_REST_KEYWORDS.some((kw) => lowerTitle.includes(kw))) socialRestCount += 1;
+      else soloRestCount += 1;
+    } else if (a.type === 'CARD') {
+      if (a.phase === 'Malam') nightCardCount += 1;
+      else dayCardCount += 1;
+    } else if (a.type === 'TURN_IN') {
+      const lower = a.title.toLowerCase();
+      if (lower.includes('nekat') || lower.includes('85%')) hasClutch = true;
+    }
+    if (a.deltaProgress) {
+      for (const p of a.deltaProgress) totalProg += p.delta;
+    }
+    if (a.deltaUnderstanding) {
+      for (const u of a.deltaUnderstanding) totalUnd += u.delta;
+    }
+  }
+
+  const cardCount = Math.max(1, dayCardCount + nightCardCount);
+  const restCount = socialRestCount + soloRestCount;
+  const restRatio = restCount / Math.max(1, cardCount + restCount);
+  const nightRatio = nightCardCount / cardCount;
+
+  const letter1 = (socialRestCount > soloRestCount || (restCount === 0 && dayCardCount >= nightCardCount * 2)) ? 'E' : 'I';
+  const letter2 = totalProg >= totalUnd ? 'S' : 'N';
+  const letter3 = (restRatio >= 0.25 || (summary.finalJoy ?? 0) >= 6) ? 'F' : 'T';
+  const letter4 = (hasClutch || nightRatio >= 0.32) ? 'P' : 'J';
+
+  const playerRunMbti = `${letter1}${letter2}${letter3}${letter4}`;
+  let matches = 0;
+  for (let i = 0; i < 4; i++) {
+    if (characterMbti[i] === playerRunMbti[i]) matches += 1;
+  }
+  const syncPercent = matches * 25;
+
+  const mirrorNote =
+    syncPercent >= 75
+      ? (locale === 'id' ? 'Kamu menyatu penuh dengan ritme alami karakter ini!' :
+         locale === 'zh' ? '你的打法与该角色的天生节奏高度契合！' :
+         locale === 'ja' ? 'このキャラ本来のリズムと完璧にシンクロしています！' :
+         locale === 'es-MX' ? '¡Sincronizaste casi por completo con el ritmo natural del personaje!' :
+         locale === 'en-slang' ? 'Total mind-meld with this character’s natural vibe!' :
+         'You played in close harmony with this character’s natural rhythm!')
+      : syncPercent === 50
+      ? (locale === 'id' ? 'Perpaduan unik antara watak bawaan dan gaya adaptasimu sendiri.' :
+         locale === 'zh' ? '角色本性与你个人临场策略的奇妙平衡。' :
+         locale === 'ja' ? 'キャラの気質とあなた自身の戦略が絶妙に混ざり合っています。' :
+         locale === 'es-MX' ? 'Una mezcla equilibrada entre el carácter del personaje y tu propio estilo.' :
+         locale === 'en-slang' ? 'Half-canon, half your own custom plot twist!' :
+         'A balanced blend of the character’s nature and your own adaptation.')
+      : (locale === 'id' ? 'Gaya mainmu bertolak belakang—kamu menaklukkan semester dengan caramu sendiri!' :
+         locale === 'zh' ? '反差感拉满！你用完全属于自己的方式通关了这学期！' :
+         locale === 'ja' ? '真逆のスタイル！完全にあなた独自のやり方で学期を乗り切りました！' :
+         locale === 'es-MX' ? '¡Estilo opuesto! Conquistaste el semestre totalmente a tu manera.' :
+         locale === 'en-slang' ? 'Complete plot-twist playstyle—you broke the mold and did it your way!' :
+         'A striking contrast—you conquered the semester completely on your own terms!');
+
+  return {
+    characterMbti,
+    playerRunMbti,
+    syncPercent,
+    mirrorNote,
   };
 };

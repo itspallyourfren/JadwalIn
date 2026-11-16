@@ -4,12 +4,12 @@
 
 | Field | Value |
 |---|---|
-| Versi | 2.0.0 |
-| Tanggal | 2026-11-13 |
-| Status | DRAFT — Menunggu Review |
-| Scope | Semua 15 karakter (12 lama + 3 baru) |
-| Berlaku Sejak | Implementasi engine baru (breaking change dari V1) |
-| Dokumen Terkait | `SPEC_KARAKTER_*.md`, `02-naming-glossary.md`, `01-architecture.md` |
+| Versi | 2.1.0 (Final Locked) |
+| Tanggal | 2026-11-16 |
+| Status | FINAL SPEC — Disetujui & Terkunci (Single Source of Truth) |
+| Scope | Semua karakter, Sistem Tugas Wajib & Opsional Universal, serta Fase Penutup Pasca-Tugas |
+| Berlaku Sejak | Implementasi engine V2 |
+| Dokumen Terkait | `SPEC_KARAKTER_*.md`, `02-naming-glossary.md`, `01-architecture.md`, `05-i18n-l10n-protocol.md` |
 
 ---
 
@@ -477,8 +477,34 @@ Tugas ini:
 
 ---
 
-### 3.4 State Fields Baru
+### 3.4 Dua Kartu Khusus *Life Quality* Fase Penutup (`TEK_59` & `TEK_60`)
 
+Ketika pemain memilih **[Lanjutkan Bermain]** (masuk ke Fase Penutup), deck yang sudah dirakit pemain tetap dipertahankan dan langsung disuntikkan **2 kartu spesial *Life Quality*** (`CLOSING_PHASE_LIFE_QUALITY_CARDS = ['TEK_59', 'TEK_60'] as const`). Kedua kartu ini **hanya masuk ke deck jika pemain memilih Lanjut Main** dan bersifat **1x Pakai (*Exhaust* permanen)**.
+
+| ID | Nama Kartu Kanonik | Waktu | Energi | Joy | Stres | Pemahaman | Progres | Mekanik & Efek Khusus (`specialEffect`) |
+|---|---|---|---|---|---|---|---|---|
+| `TEK_59` | **`Homecoming Break`** *(Pulang Kampung)* | `Bebas` | `+8` | `+5` | `-6` | `0` | `0` | **Lompatan Siklus Mudik (Skip Siklus)**:<br>• Langsung melompati (**skip**) **2 Siklus penuh (8 Babak)** ke depan (atau berhenti tepat di Siklus 16 Malam jika sisa semester $< 2$ siklus).<br>• **Bebas Penalti Absen**: Selama siklus mudik yang dilewati, pemain tidak terkena penalti bolos kuliah (`absenceCount` tidak bertambah).<br>• Memulihkan `+8 Energi`, `+5 Joy`, menurunkan `-6 Stres`, dan menghapus kondisi Beban Pikiran sementara (*Sleep Debt* / *Stres Tinggi* / *Task Freeze*).<br>• **1x Pakai (*Exhaust*)**: Kartu hangus permanen setelah digunakan. |
+| `TEK_60` | **`Me Time`** *(Waktu Luang Pribadi)* | `Bebas` | `+4` | `+4` | `-4` | `0` | `0` | **Apresiasi Diri Tanpa Lompat Waktu**:<br>• Memulihkan `+4 Energi`, `+4 Joy`, dan meredakan `-4 Stres` dalam 1 babak normal tanpa melompati siklus (ideal dimainkan di sela-sela mengejar Pemahaman matkul atau menyelesaikan tugas Perlombaan/Organisasi).<br>• Menghapus 1 kondisi Beban Pikiran aktif dan memberikan `+1` kuota *Cari Ide Lain `[R]`*.<br>• **1x Pakai (*Exhaust*)**: Kartu hangus permanen setelah digunakan. |
+
+**Deskripsi Kartu Fisik (`FigmaCardView` — Patuh Hukum #16, 1 Kalimat Bebas Rumus)**:
+- **`TEK_59` (`Homecoming Break`)**: *"Mengemas tas ransel dan pulang ke kampung halaman untuk beristirahat tenang menikmati masakan rumah setelah seluruh tugas wajib tuntas."*
+- **`TEK_60` (`Me Time`)**: *"Menghabiskan waktu luang pribadi seharian untuk bermain gim favorit, menonton film, dan memanjakan diri di kamar kos tanpa beban tenggat."*
+
+---
+
+### 3.5 State Fields & Konstanta Baru
+
+**Konstanta Terkunci di `src/data/constants.ts`**:
+```ts
+export const EARLY_COMPLETION_PHASE_BONUS = 850
+export const EARLY_COMPLETION_UNDERSTANDING_PER_PHASE = 2
+export const CLOSING_PHASE_UNDERSTANDING_MULT = 0.7
+export const CLOSING_PHASE_ENERGY_COST_MULT = 0.5
+export const HOMECOMING_SKIP_CYCLES = 2
+export const CLOSING_PHASE_LIFE_QUALITY_CARDS = ['TEK_59', 'TEK_60'] as const
+```
+
+**State di `src/data/types.ts`**:
 ```ts
 type EndgamePhaseState = {
   isActive: boolean
@@ -623,17 +649,19 @@ Sebuah implementasi dianggap **Done** jika memenuhi semua kriteria berikut:
 - [ ] Tugas opsional Perlombaan: pool Pemahaman eksklusif, jenjang bertahap, modifier IPK akumulatif
 - [ ] Gagal perlombaan: Stres +1 selama 2 babak (8 fase), tidak lebih
 - [ ] Trigger Fase Penutup muncul saat semua tugas wajib selesai sebelum siklus 16 malam
-- [ ] Pilihan 1 (Selesaikan Sekarang): kalkulasi bonus poin dan Pemahaman benar, langsung ke evaluasi
+- [ ] Pilihan 1 (Selesaikan Sekarang): kalkulasi bonus `sisa_babak × 850` poin dan `sisa_babak × 2` Pemahaman acak benar, langsung ke evaluasi
 - [ ] Pilihan 2 (Fase Penutup): modifier aktif (Pemahaman ×0.7, Energi ×0.5, no negative rest, no progress for closing tasks)
 - [ ] Tugas "Lanjut Mempelajari" tidak memberikan beban mental
+- [ ] Saat memilih Lanjut Bermain (Fase Penutup), 2 kartu khusus *Life Quality* (`TEK_59` `Homecoming Break` / Pulang Kampung yang skip 2 siklus tanpa penalti bolos & `TEK_60` `Me Time` yang memulihkan stat + hapus 1 beban pikiran tanpa skip siklus, keduanya *Exhaust* 1x pakai) otomatis disuntikkan ke deck pemain
 
-### Teknis
+### Teknis & Lokalisasi (Hukum #18 & #19)
 - [ ] `npm run build` bersih tanpa error TypeScript (`tsc -b && vite build`)
-- [ ] `npm test -- --run` lulus 100%
-- [ ] Semua roll window kemunculan menggunakan seeded RNG
+- [ ] `npm test -- --run` lulus 100% (termasuk `i18nAudit.test.ts`)
+- [ ] Semua roll window kemunculan, splash penelitian, dan istirahat menggunakan seeded RNG (`src/engine/rng.ts`)
 - [ ] Persist version dinaikkan dan migrate function ter-implementasi
 - [ ] Tidak ada `Math.random()` di path gameplay baru
 - [ ] Tidak ada hardcoded magic number — semua konstanta di `constants.ts`
+- [ ] Seluruh UI modal baru, tugas opsional, tugas penutup, log, float badge, 2 kartu *Life Quality* (`TEK_59`, `TEK_60`), dan Warta Kampus (`warta_*.ts`) tersedia lengkap di 6 bahasa aktif (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`)
 
 ### UI
 - [ ] `OptionalTaskArrivalModal` menampilkan tombol "Terima" dan "Tolak" keduanya menonjol

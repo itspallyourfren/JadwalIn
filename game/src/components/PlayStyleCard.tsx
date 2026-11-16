@@ -50,9 +50,30 @@ export const PlayStyleCard: React.FC<PlayStyleCardProps> = ({ profile }) => {
       </div>
 
       {/* Main Narrative Description */}
-      <p className="text-sm font-medium text-[#5C3D24] leading-relaxed bg-[#F5EFE6] p-3 rounded-xl border border-[#D4C3A3]/50 mb-4">
+      <p className="text-sm font-medium text-[#5C3D24] leading-relaxed bg-[#F5EFE6] p-3 rounded-xl border border-[#D4C3A3]/50 mb-3.5">
         {profile.description}
       </p>
+
+      {/* MBTI Mirror Strip */}
+      {profile.mbtiMirror && (
+        <div className="mb-3.5 p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2 text-xs font-black text-[#3D2614]">
+              <span className="text-[#7A583A] uppercase tracking-wider">{t('playStyle.mbtiCharLabel', undefined, locale)}:</span>
+              <span className="px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE] tracking-wider">{profile.mbtiMirror.characterMbti}</span>
+              <span className="text-[#8C6D53]">vs</span>
+              <span className="text-[#7A583A] uppercase tracking-wider">{t('playStyle.mbtiRunLabel', undefined, locale)}:</span>
+              <span className="px-2 py-0.5 rounded bg-[#B45309] text-white tracking-wider">{profile.mbtiMirror.playerRunMbti}</span>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-black">
+              {t('playStyle.mbtiSyncLabel', { percent: profile.mbtiMirror.syncPercent }, locale)}
+            </span>
+          </div>
+          <p className="text-xs font-semibold text-[#78350F] leading-snug">
+            {profile.mbtiMirror.mirrorNote}
+          </p>
+        </div>
+      )}
 
       {/* 4 Dimension Meters Grid */}
       <div className="grid grid-cols-2 gap-3">

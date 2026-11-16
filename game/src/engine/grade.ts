@@ -1,7 +1,10 @@
 // src/engine/grade.ts - Weighted Grade Rolling, GPA & Score Computation
-import { GRADE_HIERARCHY, GRADE_POINT_MAP } from '../data/constants'
+import {
+  CLOSING_STUDY_COMPLETION_SCORE_BONUS,
+  GRADE_HIERARCHY,
+  GRADE_POINT_MAP,
+} from '../data/constants'
 import type { CourseName, Grade, TaskRunState } from '../data/types'
-import { createRng } from './rng'
 
 type GradeWeightEntry = {
   min: number
@@ -166,9 +169,13 @@ export const getProjectedGrade = (
   understanding: number,
   isPassive = false,
   taskCount = 1,
-  passiveTargetUnderstanding?: number
+  passiveTargetUnderstanding?: number,
+  activeCourseGrades?: Record<CourseName, Grade>
 ): Grade => {
   if (isPassive && taskCount === 0) {
+    if (activeCourseGrades && Object.keys(activeCourseGrades).length > 0) {
+      return calcPassiveCourseGrade(activeCourseGrades)
+    }
     return 'A-'
   }
   const effectiveUnd =
@@ -231,17 +238,28 @@ export type CourseEvaluationResult = {
   courseGrades: Record<CourseName, Grade>
 }
 
+export const calcPassiveCourseGrade = (
+  activeGrades: Record<CourseName, Grade>
+): Grade => {
+  const grades = Object.values(activeGrades)
+  if (grades.length === 0) return 'E'
+  const totalPts = grades.reduce((sum, g) => sum + (GRADE_POINT_MAP[g] ?? 0.0), 0)
+  return pointsToGrade(totalPts / grades.length)
+}
+
 export const evaluateCourseGradesAndGpa = (
   tasks: TaskRunState[],
   courseSks: Record<CourseName, number>,
   courseUnderstanding?: Record<CourseName, number>,
   passiveCourses?: CourseName[],
-  rng?: () => number
+  _rng?: () => number,
+  competitionIpkBonus: number = 0
 ): CourseEvaluationResult => {
   const passiveSet = new Set(passiveCourses ?? [])
-  // Group tasks by course to prevent SKS duplication from chunked tasks
+  // Group mandatory tasks by course (exclude optional & closing study tasks) to prevent SKS duplication
   const courseTasksMap: Record<CourseName, TaskRunState[]> = {}
   for (const t of tasks) {
+    if (t.isOptionalTask || t.isCourseStudyTask) continue
     if (!courseTasksMap[t.course]) courseTasksMap[t.course] = []
     courseTasksMap[t.course].push(t)
   }
@@ -372,25 +390,16 @@ export const evaluateCourseGradesAndGpa = (
 
   if (needsInterpolation.length > 0) {
     if (evaluatedCourses.length > 0) {
-      const indices = evaluatedCourses
-        .map((c) => GRADE_HIERARCHY.indexOf(c.grade))
-        .filter((i) => i !== -1)
-      const minIdx = Math.min(...indices) // Nilai terbaik (misal index 0 untuk A)
-      const maxIdx = Math.max(...indices) // Nilai terburuk (misal index 4 untuk B-)
-      const candidates = GRADE_HIERARCHY.slice(minIdx, maxIdx + 1)
+      const activeGradeMap: Record<CourseName, Grade> = {}
+      for (const c of evaluatedCourses) {
+        activeGradeMap[c.course] = c.grade
+      }
+      const derivedGrade = calcPassiveCourseGrade(activeGradeMap)
+      const derivedPts = GRADE_POINT_MAP[derivedGrade] ?? 0.0
 
       for (const emptyCourse of needsInterpolation) {
-        let pickedGrade: Grade
-        if (candidates.length <= 1) {
-          pickedGrade = candidates[0]
-        } else {
-          const roll = (rng ?? createRng(42))()
-          const pickIdx = Math.min(candidates.length - 1, Math.floor(roll * candidates.length))
-          pickedGrade = candidates[pickIdx]
-        }
-        const pts = GRADE_POINT_MAP[pickedGrade] ?? 0.0
-        courseGrades[emptyCourse.course] = pickedGrade
-        totalWeighted += pts * emptyCourse.sks
+        courseGrades[emptyCourse.course] = derivedGrade
+        totalWeighted += derivedPts * emptyCourse.sks
         totalSks += emptyCourse.sks
       }
     } else {
@@ -401,7 +410,8 @@ export const evaluateCourseGradesAndGpa = (
     }
   }
 
-  const gpa = totalSks > 0 ? Math.round((totalWeighted / totalSks) * 100) / 100 : 0
+  const baseGpa = totalSks > 0 ? totalWeighted / totalSks : 0
+  const gpa = Math.min(4.0, Math.round((baseGpa + Math.max(0, competitionIpkBonus)) * 100) / 100)
   return { gpa, courseGrades }
 }
 
@@ -410,9 +420,17 @@ export const calcGpa = (
   courseSks: Record<CourseName, number>,
   courseUnderstanding?: Record<CourseName, number>,
   passiveCourses?: CourseName[],
-  rng?: () => number
+  rng?: () => number,
+  competitionIpkBonus: number = 0
 ): number => {
-  return evaluateCourseGradesAndGpa(tasks, courseSks, courseUnderstanding, passiveCourses, rng).gpa
+  return evaluateCourseGradesAndGpa(
+    tasks,
+    courseSks,
+    courseUnderstanding,
+    passiveCourses,
+    rng,
+    competitionIpkBonus
+  ).gpa
 }
 
 
@@ -424,9 +442,12 @@ export const calcFinalScore = (
   stress: number,
   remainingCycles: number,
   isClutch: boolean,
-  isVictory: boolean
+  isVictory: boolean,
+  earlyCompletionBonusPoints: number = 0,
+  completedClosingStudyCount: number = 0
 ): number => {
-  const totalCompletedProgress = tasks
+  const mandatoryTasks = tasks.filter((t) => !t.isCourseStudyTask && !t.isOptionalTask)
+  const totalCompletedProgress = mandatoryTasks
     .filter((t) => t.status === 'COMPLETED')
     .reduce((acc, t) => acc + t.progress, 0)
   const academicBase = gpa * 1000 + totalCompletedProgress * 10
@@ -435,10 +456,15 @@ export const calcFinalScore = (
     (acc, v) => acc + v,
     0
   )
+  const closingStudyBonus = Math.max(0, completedClosingStudyCount) * CLOSING_STUDY_COMPLETION_SCORE_BONUS
+  const timeBonus =
+    earlyCompletionBonusPoints > 0
+      ? earlyCompletionBonusPoints
+      : Math.max(0, remainingCycles) * 100
   const efficiencyBonus =
-    totalUnderstanding * 5 + joy * 50 + Math.max(0, remainingCycles) * 100
+    totalUnderstanding * 5 + joy * 50 + timeBonus + closingStudyBonus
 
-  const failedCount = tasks.filter(
+  const failedCount = mandatoryTasks.filter(
     (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'
   ).length
   const crisisPenalty =

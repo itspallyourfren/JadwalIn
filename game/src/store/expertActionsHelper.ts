@@ -259,6 +259,11 @@ export const expertExecuteRevival = (set: ExpertStoreSet, get: ExpertStoreGet): 
       cycle: isGameOver ? 16 : nextCycle, phase: 'Pagi',
       gameState: isGameOver ? 'STATE_FINALE_CLIMAX' : run.gameState,
       hand: [], activeConditions: (run.activeConditions ?? []).filter((c) => c.key !== 'code_blue'),
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        { text: '✨ Revival: Code Blue Pulih!', type: 'gain' },
+        { text: '-6 Stres', type: 'gain' },
+      ],
     },
   })
   if (!isGameOver) get().drawPhaseHand()
@@ -621,6 +626,14 @@ export const expertResolveSudoku = (set: ExpertStoreSet, get: ExpertStoreGet, so
     currentAiIssue: null,
     modalQueue: popModal(popModal(run.modalQueue, 'SUDOKU_DEBUG'), 'CRITICAL_CONDITION_NOTICE'),
     actionHistory: [debugLog, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: [
+      ...(run.pendingFloatingAlerts ?? []),
+      { text: '🔧 Sudoku Selesai: AI Tervalidasi!', type: 'gain' },
+      { text: '+15 Pemahaman', type: 'gain' },
+      { text: '-2 Stres', type: 'gain' },
+      { text: '+1 Joy', type: 'gain' },
+      { text: '⏳ Menghabiskan 2 Babak', type: 'info' },
+    ],
   }
 
   if (isGameOver) {
@@ -678,8 +691,15 @@ export const expertRequestLecturerAssistance = (
 
   const updatedTasks = [...run.activeTasks]
   const nextTask = { ...task }
-  if (roll.acc) nextTask.isAccApproved = true
-  else nextTask.progress = Math.max(0, nextTask.progress + roll.progressDelta)
+  const assistanceAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (roll.acc) {
+    nextTask.isAccApproved = true
+    assistanceAlerts.push({ text: '📐 ACC Dosen Disetujui! Kunci 70% Terbuka', type: 'gain' })
+  } else {
+    nextTask.progress = Math.max(0, nextTask.progress + roll.progressDelta)
+    assistanceAlerts.push({ text: '📐 Coret Merah Dosen (-15% Progres)', type: 'loss' })
+    assistanceAlerts.push({ text: '+2 Stres', type: 'stress' })
+  }
   updatedTasks[taskIndex] = nextTask
 
   set({
@@ -687,6 +707,10 @@ export const expertRequestLecturerAssistance = (
       ...run, activeTasks: updatedTasks,
       stats: { ...run.stats, stress: clampStat(run.stats.stress + roll.stressDelta) },
       modalQueue: pushModal(run.modalQueue, 'LECTURER_ASSISTANCE'),
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        ...assistanceAlerts,
+      ],
     },
   })
 
@@ -748,6 +772,10 @@ export const expertSynthesizeReagents = (
       drawPile: nextDrawPile,
       stats: { ...run.stats, joy: clampStat(run.stats.joy + joyBonus), stress: nextStress },
       modalQueue: popModal(run.modalQueue, 'PIA_REAGENT'),
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        { text: `🧪 Sintesis: ${reaction.name}`, type: 'gain' },
+      ],
     },
   })
 }

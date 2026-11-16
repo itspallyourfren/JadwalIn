@@ -23,6 +23,7 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { useSettingsStore } from '../store/useSettingsStore';
 import {
   t,
+  tTaskName,
   tCourse,
   tPhase,
   formatActionLogTitle,
@@ -408,7 +409,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 text-[var(--color-coffee-roast)] font-bold truncate">
                                   <Target size={15} className={isComplete ? "text-emerald-600 shrink-0" : "text-[#FF73FE] shrink-0"} />
-                                  <span className="truncate">{p.taskName}</span>
+                                  <span className="truncate">{tTaskName(p.taskName, locale)}</span>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span className={`font-black ${isComplete ? 'text-emerald-700' : 'text-[#FF73FE]'}`}>

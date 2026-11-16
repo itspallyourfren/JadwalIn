@@ -298,6 +298,14 @@ export type OpenResearchPayload = {
   courseUnderstandingJson: string
   deckAndConditionsJson: string
   replayBundleBase64: string
+  // 8. Sistem Tugas V2 & Fase Penutup (Boundary Setting & Psychological Detachment)
+  optionalTasksOfferedCount: number
+  optionalTasksAcceptedCount: number
+  optionalTasksCompletedCount: number
+  optionalCategoryBreakdown: string
+  competitionIpkBonus: number
+  endgameChoice: 'EARLY_COMPLETE' | 'CONTINUE' | 'NONE'
+  closingLifeQualityCardsUsed: string
 }
 
 const encodeUtf8Base64 = (text: string): string => {
@@ -483,7 +491,46 @@ export const buildOpenResearchPayload = (
       durationTurns: c.durationTurns,
     })),
   })
-  const replayBundleBase64 = truncateCellSafe(
+  // 8. Sistem Tugas V2 & Fase Penutup (Optional Tasks & Closing Phase)
+  const optionalTasks = run.activeOptionalTasks ?? []
+  const optionalTasksOfferedCount = Math.max(
+    run.offeredOptionalDefinitionIds?.length ?? 0,
+    optionalTasks.length
+  )
+  const optionalTasksAcceptedCount = optionalTasks.length
+  const optionalTasksCompletedCount = optionalTasks.filter((t) => t.status === 'COMPLETED').length
+  let orgCount = 0
+  let resCount = 0
+  let cmpCount = 0
+  for (const ot of optionalTasks) {
+    if (ot.category === 'Organisasi') orgCount += 1
+    else if (ot.category === 'Penelitian') resCount += 1
+    else if (ot.category === 'Perlombaan') cmpCount += 1
+  }
+  const optionalCategoryBreakdown = `ORG:${orgCount},RES:${resCount},CMP:${cmpCount}`
+  const competitionIpkBonus = Number((run.competitionIpkBonus ?? 0).toFixed(2))
+  const endgameChoice: OpenResearchPayload['endgameChoice'] = run.endgamePhase?.choiceMode ?? 'NONE'
+  const closingCardsUsedSet = new Set<string>()
+  for (const h of history) {
+    if (h.type === 'CARD' && (h.techniqueId === 'TEK_59' || h.techniqueId === 'TEK_60')) {
+      closingCardsUsedSet.add(h.techniqueId)
+    }
+  }
+  const closingLifeQualityCardsUsed =
+    closingCardsUsedSet.size > 0 ? Array.from(closingCardsUsedSet).sort().join(',') : 'NONE'
+
+  const compactHistory = history.map((h) => ({
+    id: h.id,
+    cycle: h.cycle,
+    phase: h.phase,
+    type: h.type,
+    ...(h.techniqueId ? { techniqueId: h.techniqueId } : {}),
+    title: h.title,
+    ...(typeof h.decisionTimeMs === 'number' ? { decisionTimeMs: h.decisionTimeMs } : {}),
+    ...(h.deltaStats ? { deltaStats: h.deltaStats } : {}),
+  }))
+
+  const buildReplayBundle = (includeTitles: boolean): string =>
     encodeUtf8Base64(
       JSON.stringify({
         v: 3,
@@ -497,6 +544,8 @@ export const buildOpenResearchPayload = (
         courseUnderstanding: run.courseUnderstanding ?? {},
         courseGrades: run.courseGrades ?? {},
         deck: run.deck ?? [],
+        competitionIpkBonus,
+        endgamePhase: run.endgamePhase ?? null,
         tasks: tasks.map((t) => ({
           id: t.id,
           name: t.name,
@@ -507,10 +556,16 @@ export const buildOpenResearchPayload = (
           targetProgress: t.targetProgress,
           finalGrade: t.finalGrade,
         })),
-        actionHistory: history,
+        actionHistory: includeTitles
+          ? compactHistory
+          : compactHistory.map(({ title: _t, ...rest }) => rest),
       })
     )
-  )
+
+  let replayBundleBase64 = buildReplayBundle(true)
+  if (replayBundleBase64.length > 48000) {
+    replayBundleBase64 = buildReplayBundle(false)
+  }
 
   return {
     runId,
@@ -565,6 +620,13 @@ export const buildOpenResearchPayload = (
     courseUnderstandingJson,
     deckAndConditionsJson,
     replayBundleBase64,
+    optionalTasksOfferedCount,
+    optionalTasksAcceptedCount,
+    optionalTasksCompletedCount,
+    optionalCategoryBreakdown,
+    competitionIpkBonus,
+    endgameChoice,
+    closingLifeQualityCardsUsed,
   }
 }
 

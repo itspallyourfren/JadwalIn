@@ -346,5 +346,17 @@
     "cognitiveMechanism": "Drives maladaptive perfectionism and severe anticipatory anxiety, robbing the student of learning joy and encouraging paralysis.",
     "practicalApplication": "Accepting that learning is an incremental journey; submitting an 80% draft is far superior to an unstarted perfect fantasy.",
     "gameplayContext": "Unplayable passive burden in hand: causes Joy to drop by -2 every time a study card is played."
+  },
+  "TEK_59": {
+    "realDefinition": "Complete psychological detachment through returning home helps replenish emotional and physical energy reserves depleted by intense academic deadlines.",
+    "cognitiveMechanism": "A supportive home environment lowers chronic cortisol activation, restores emotional regulation, and prevents prolonged burnout before a new semester.",
+    "practicalApplication": "Once urgent obligations are finished ahead of schedule, allow yourself a genuine break away from campus pressure.",
+    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +8 Energy, +5 Joy, -6 Stress, clears temporary debuffs, and skips 2 full cycles (8 phases) with zero absence penalty."
+  },
+  "TEK_60": {
+    "realDefinition": "Autonomous leisure time (me time) is recreational rest chosen freely after primary responsibilities are completed, without productivity guilt.",
+    "cognitiveMechanism": "Provides healthy dopamine self-reward signaling, reinforcing positive associations between timely task completion and genuine calm.",
+    "practicalApplication": "Enjoy hobbies, games, or shows guilt-free once your tasks are done so motivation remains sustainable.",
+    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +4 Energy, +4 Joy, -4 Stress, removes 1 active debuff, and grants +1 Reroll without skipping cycles."
   }
 }

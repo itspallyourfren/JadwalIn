@@ -1,7 +1,7 @@
 // src/screens/AcademicSidebar.tsx - Unified Student Academic Dossier [TAB / M]
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Brain, GraduationCap, Award, BookOpen, Layers } from 'lucide-react';
+import { X, Brain, GraduationCap, Award, BookOpen, Layers, ChevronDown } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { drawerVariants } from '../components/motion';
 import { TaskSidebarItem } from '../components/TaskSidebarItem';
@@ -9,10 +9,9 @@ import { TurnInModal } from '../components/TurnInModal';
 import { MENTAL_BURDEN_THRESHOLD } from '../data/constants';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import karakterJson from '../data/karakter.json';
-import type { TaskId, TaskRunState, TaskScale } from '../data/types';
+import type { ActiveRunState, TaskId, TaskRunState, TaskScale } from '../data/types';
 import { calcMentalBurden } from '../engine/formula';
-import { getProjectedGrade } from '../engine/grade';
-import { getPointsToNextGrade, getProjectedGpaRange } from '../engine/gradeProjection';
+import { getPointsToNextGrade, getProjectedGpaRange, resolveMidRunCourseGrades } from '../engine/gradeProjection';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tCourse, tScale } from '../engine/i18n';
@@ -22,6 +21,7 @@ export interface AcademicSidebarProps {
   onClose: () => void;
   onSelectTask: (taskId: TaskId) => void;
   selectedTaskId: TaskId | null;
+  run?: ActiveRunState | null;
 }
 
 const SCALE_WEIGHT: Record<TaskScale, number> = {
@@ -49,8 +49,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   onClose,
   onSelectTask,
   selectedTaskId,
+  run: propRun,
 }) => {
-  const currentRun = useGameStore((s) => s.currentRun);
+  const storeRun = useGameStore((s) => s.currentRun);
+  const currentRun = propRun !== undefined ? propRun : storeRun;
   const locale = useSettingsStore((s) => s.locale);
   const turnInTask = useGameStore((s) => s.turnInTask);
   const submitClutchFinalProject = useGameStore((s) => s.submitClutchFinalProject);
@@ -58,6 +60,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   const unpinTask = useGameStore((s) => s.unpinTask);
 
   const [filterScale, setFilterScale] = useState<TaskScale | 'ALL'>('ALL');
+  const [isCoursesOpen, setIsCoursesOpen] = useState<boolean>(false);
   const [turnInTarget, setTurnInTarget] = useState<TaskRunState | null>(null);
   const taskListRef = React.useRef<HTMLDivElement>(null);
 
@@ -85,40 +88,63 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
       }[]
     ).filter((j) => j.characterId === currentRun.characterId && j.course);
     const uniqueCourseNames = Array.from(new Set(matched.map((j) => j.course)));
-    return uniqueCourseNames.map((courseName) => {
+    const descriptors = uniqueCourseNames.map((courseName) => {
       const matchedCourse = matched.find((j) => j.course === courseName);
       const sks = matchedCourse?.sks ?? 3;
       const isPassive =
         matchedCourse?.totalActiveSessions === 0 ||
         Boolean(matchedCourse?.sessionType && matchedCourse.sessionType.includes('Story-Through'));
-      const val = currentRun.courseUnderstanding[courseName] ?? 0;
       const tasksForCourse = currentRun.activeTasks.filter(
-        (t) => t.course === courseName && t.status !== 'QUEUED'
-      );
-      const grade =
-        currentRun.courseGrades?.[courseName] ??
-        getProjectedGrade(
-          val,
-          isPassive,
-          tasksForCourse.length,
-          tasksForCourse[0]?.targetUnderstanding
-        );
-      const nextGradeInfo = getPointsToNextGrade(
-        val,
-        isPassive,
-        tasksForCourse.length,
-        tasksForCourse[0]?.targetUnderstanding
+        (t) => t.course === courseName && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
       );
       return {
         name: courseName,
         sks,
+        isPassive,
+        taskCount: tasksForCourse.length,
+        targetUnderstanding: tasksForCourse[0]?.targetUnderstanding,
+        finalCourseGrade: currentRun.courseGrades?.[courseName],
+        completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
+      };
+    });
+
+    const midGrades = resolveMidRunCourseGrades(
+      descriptors,
+      currentRun.courseUnderstanding,
+      currentRun.activeTasks
+    );
+
+    const activeUndVals = descriptors
+      .filter((d) => !(d.isPassive && d.taskCount === 0))
+      .map((d) => currentRun.courseUnderstanding[d.name] ?? 0);
+    const avgActiveUnderstanding =
+      activeUndVals.length > 0
+        ? Math.round(activeUndVals.reduce((acc, v) => acc + v, 0) / activeUndVals.length)
+        : 0;
+
+    return descriptors.map((d) => {
+      const val =
+        d.isPassive && d.taskCount === 0
+          ? avgActiveUnderstanding
+          : (currentRun.courseUnderstanding[d.name] ?? 0);
+      const grade = d.finalCourseGrade ?? midGrades[d.name] ?? 'E';
+      const nextGradeInfo = getPointsToNextGrade(
+        val,
+        d.isPassive,
+        d.taskCount,
+        d.targetUnderstanding
+      );
+      return {
+        name: d.name,
+        sks: d.sks,
         understanding: val,
         projectedGrade: grade,
         pointsToNextGrade: nextGradeInfo?.pointsNeeded ?? null,
         nextGrade: nextGradeInfo?.nextGrade ?? null,
-        isPassive,
-        taskCount: tasksForCourse.length,
-        completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
+        isPassive: d.isPassive,
+        taskCount: d.taskCount,
+        completedCount: d.completedCount,
+        targetUnderstanding: d.targetUnderstanding,
       };
     });
   }, [currentRun?.characterId, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.courseGrades]);
@@ -128,9 +154,10 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
     return getProjectedGpaRange(
       characterCourses,
       currentRun.courseUnderstanding,
-      currentRun.activeTasks
+      currentRun.activeTasks,
+      currentRun.competitionIpkBonus ?? 0
     );
-  }, [characterCourses, currentRun?.courseUnderstanding, currentRun?.activeTasks]);
+  }, [characterCourses, currentRun?.courseUnderstanding, currentRun?.activeTasks, currentRun?.competitionIpkBonus]);
 
   if (!currentRun) return null;
   const rasheedExtraBurden = (currentRun.characterId === 'CHR-10' && !currentRun.isAiCatastrophicCrash)
@@ -186,21 +213,19 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
   });
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Zero-Blur Flat Scrim Backdrop Overlay */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 z-40 pointer-events-auto bg-[var(--color-coffee-dark)]/75"
-          />
-
-          {/* Right Sliding Drawer */}
-          <motion.div
-            variants={drawerVariants}
+    <>
+      <AnimatePresence>
+        {isOpen && (
+          <div key="academic-sidebar-root" className="fixed inset-0 z-40 pointer-events-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={onClose}
+              className="fixed inset-0 z-40 pointer-events-auto bg-[var(--color-coffee-dark)]/75"
+            />
+            <motion.div
+              variants={drawerVariants}
             initial="closed"
             animate="open"
             exit="closed"
@@ -234,100 +259,142 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                 </button>
               </div>
 
-              {/* 2. Top Section: 2 Columns of Character Course Progress */}
+              {/* 2. Top Section: Laci Dropdown Mata Kuliah & Estimasi IPK */}
               <div id="tutorial-dossier-courses" className="mt-4 shrink-0">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
-                    <GraduationCap size={19} />
-                    <span>{t('academicDrawer.coursesTab', { count: characterCourses.length }, locale)}</span>
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center gap-1.5 shadow-2xs">
-                      <span>ESTIMASI IPK:</span>
-                      <span className="text-amber-800 text-sm font-black">
-                        {projectedGpaRange.projectedGpa.toFixed(2)}
-                      </span>
-                      <span className="text-[var(--color-ink-muted)] text-xs font-bold">
-                        ({projectedGpaRange.minGpa.toFixed(2)}–{projectedGpaRange.maxGpa.toFixed(2)})
-                      </span>
+                <button
+                  type="button"
+                  aria-expanded={isCoursesOpen}
+                  aria-controls="courses-drawer-panel"
+                  aria-label={t('academicDrawer.coursesTab', { count: characterCourses.length }, locale)}
+                  onClick={() => {
+                    const next = !isCoursesOpen;
+                    soundManager.playCue(next ? 'open' : 'collapse');
+                    setIsCoursesOpen(next);
+                  }}
+                  className={`w-full flex flex-col items-center px-3.5 py-2.5 rounded-xl border-2 transition-colors cursor-pointer select-none flat-sheen ${
+                    isCoursesOpen
+                      ? 'bg-[#EDE3D5] border-[var(--color-coffee-roast)]/45 rounded-b-none'
+                      : 'bg-[#F5EFE6] hover:bg-[#EDE3D5] border-[var(--color-coffee-roast)]/30 shadow-xs'
+                  }`}
+                >
+                  <div className="w-full flex items-center justify-between gap-2">
+                    <span className="text-sm font-black text-[var(--color-coffee-roast)] uppercase tracking-wider flex items-center gap-2">
+                      <GraduationCap size={19} />
+                      <span>{t('academicDrawer.coursesTab', { count: characterCourses.length }, locale)}</span>
                     </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 text-xs font-black text-[var(--color-ink)] flex items-center gap-1.5 shadow-2xs">
+                        <span>IPK:</span>
+                        <span className="text-amber-800 text-sm font-black">
+                          {projectedGpaRange.projectedGpa.toFixed(2)}
+                        </span>
+                        <span className="text-[var(--color-ink-muted)] text-xs font-bold">
+                          ({projectedGpaRange.minGpa.toFixed(2)}–{projectedGpaRange.maxGpa.toFixed(2)})
+                        </span>
+                      </span>
+                      <span className="w-7 h-7 rounded-lg bg-[#FAF6EE] border border-[var(--color-coffee-roast)]/30 flex items-center justify-center text-[var(--color-coffee-roast)]">
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform duration-200 ${isCoursesOpen ? 'rotate-180' : 'rotate-0'}`}
+                        />
+                      </span>
+                    </div>
                   </div>
-                </div>
+                  {/* Pegangan Laci Fisik (Drawer Pull Handle) */}
+                  <span className="mt-1.5 w-12 h-1 rounded-full bg-[var(--color-coffee-roast)]/25" />
+                </button>
 
-                <div className="grid grid-cols-2 gap-3.5">
-                  {characterCourses.map((course) => {
-                    const visualPercent = Math.min(100, Math.round((course.understanding / 120) * 100));
-                    const isOvercap = course.understanding > 100;
-                    const gradeStyle = GRADE_COLOR_MAP[course.projectedGrade] ?? 'bg-[var(--color-paper-card)] text-[var(--color-ink)] border-[var(--color-coffee-roast)]/30';
+                <AnimatePresence initial={false}>
+                  {isCoursesOpen && (
+                    <motion.div
+                      id="courses-drawer-panel"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
+                      className="overflow-hidden border-x-2 border-b-2 border-[var(--color-coffee-roast)]/45 rounded-b-xl bg-[#FAF6EE]"
+                    >
+                      <div className="p-3 grid grid-cols-2 gap-3.5">
+                        {characterCourses.map((course) => {
+                          const visualPercent = Math.min(100, Math.round((course.understanding / 120) * 100));
+                          const isOvercap = course.understanding > 100;
+                          const gradeStyle = GRADE_COLOR_MAP[course.projectedGrade] ?? 'bg-[var(--color-paper-card)] text-[var(--color-ink)] border-[var(--color-coffee-roast)]/30';
 
-                    return (
-                      <div
-                        key={course.name}
-                        className="p-4 rounded-xl bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/30 transition-all flex flex-col justify-between shadow-xs"
-                      >
-                        {/* Top: Course Name & SKS */}
-                        <div className="flex items-start justify-between gap-1.5 mb-1.5">
-                          <div className="min-w-0 flex-1">
-                            <h4
-                              className="font-black text-lg text-[var(--color-ink)] truncate leading-tight"
-                              title={tCourse(course.name, locale)}
-                            >
-                              {tCourse(course.name, locale)}
-                            </h4>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="px-2 py-0.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 rounded text-sm font-black text-[var(--color-ink)]">
-                                {course.sks} SKS
-                              </span>
-                              <span className="text-sm text-[var(--color-ink-muted)] font-bold">
-                                {course.isPassive && course.taskCount === 0
-                                  ? t('academicDrawer.selfStudy', undefined, locale)
-                                  : course.taskCount > 0
-                                    ? t('academicDrawer.tasksCount', { completed: course.completedCount, total: course.taskCount }, locale)
-                                    : t('academicDrawer.noTasksYet', undefined, locale)}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-col items-end gap-1 shrink-0">
-                            <span className={`px-2.5 py-1 border rounded text-sm font-black uppercase tracking-wider flex items-center gap-1.5 ${gradeStyle}`}>
-                              <Award size={16} />
-                              <span>{course.projectedGrade}</span>
-                            </span>
-                            {course.pointsToNextGrade !== null ? (
-                              <span className="text-xs font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
-                                +{course.pointsToNextGrade} pt → {course.nextGrade}
-                              </span>
-                            ) : (
-                              <span className="text-xs font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
-                                {t('academicDrawer.targetMax', undefined, locale)}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Bottom: Mini Gauge */}
-                        <div className="space-y-1">
-                          <div className="flex justify-between text-sm font-black leading-none">
-                            <span className="text-[var(--color-ink-muted)]">
-                              {course.isPassive && course.taskCount === 0 ? t('academicDrawer.evaluation', undefined, locale) : t('common.understanding', undefined, locale)}
-                            </span>
-                            <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
-                              {course.isPassive && course.taskCount === 0
-                                ? t('academicDrawer.creditInterpolation', undefined, locale)
-                                : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
-                            </span>
-                          </div>
-                          <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+                          return (
                             <div
-                              className={`h-full transition-all duration-300 ${visualPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
-                              style={{ width: `${visualPercent}%` }}
-                            />
-                          </div>
-                        </div>
+                              key={course.name}
+                              className="p-4 rounded-xl bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/30 transition-all flex flex-col justify-between shadow-xs"
+                            >
+                              {/* Top: Course Name & SKS */}
+                              <div className="flex items-start justify-between gap-1.5 mb-1.5">
+                                <div className="min-w-0 flex-1">
+                                  <h4
+                                    className="font-black text-lg text-[var(--color-ink)] truncate leading-tight"
+                                    title={tCourse(course.name, locale)}
+                                  >
+                                    {tCourse(course.name, locale)}
+                                  </h4>
+                                  <div className="flex items-center gap-2 mt-1">
+                                    <span className="px-2 py-0.5 bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/30 rounded text-sm font-black text-[var(--color-ink)]">
+                                      {course.sks} SKS
+                                    </span>
+                                    <span className="text-sm text-[var(--color-ink-muted)] font-bold">
+                                      {course.isPassive && course.taskCount === 0
+                                        ? t('academicDrawer.selfStudy', undefined, locale)
+                                        : course.taskCount > 0
+                                          ? t('academicDrawer.tasksCount', { completed: course.completedCount, total: course.taskCount }, locale)
+                                          : t('academicDrawer.noTasksYet', undefined, locale)}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="flex flex-col items-end gap-1 shrink-0">
+                                  <span className={`px-2.5 py-1 border rounded text-sm font-black uppercase tracking-wider flex items-center gap-1.5 ${gradeStyle}`}>
+                                    <Award size={16} />
+                                    <span>{course.projectedGrade}</span>
+                                  </span>
+                                  {course.pointsToNextGrade !== null ? (
+                                    <span className="text-xs font-bold text-[#C2410C] bg-[#FFF7ED] px-1.5 py-0.5 rounded border border-[#FDBA74]/50 leading-none">
+                                      +{course.pointsToNextGrade} pt → {course.nextGrade}
+                                    </span>
+                                  ) : course.isPassive && course.taskCount === 0 ? (
+                                    <span className="text-xs font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-300 leading-none">
+                                      {t('academicDrawer.creditInterpolation', undefined, locale)}
+                                    </span>
+                                  ) : (
+                                    <span className="text-xs font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 leading-none">
+                                      {t('academicDrawer.targetMax', undefined, locale)}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Bottom: Mini Gauge */}
+                              <div className="space-y-1">
+                                <div className="flex justify-between text-sm font-black leading-none">
+                                  <span className="text-[var(--color-ink-muted)]">
+                                    {course.isPassive && course.taskCount === 0 ? t('academicDrawer.evaluation', undefined, locale) : t('common.understanding', undefined, locale)}
+                                  </span>
+                                  <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
+                                    {course.isPassive && course.taskCount === 0
+                                      ? t('academicDrawer.creditInterpolation', undefined, locale)
+                                      : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
+                                  </span>
+                                </div>
+                                <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+                                  <div
+                                    className={`h-full transition-all duration-300 ${visualPercent >= 100 ? 'bg-emerald-600' : 'bg-[#FF976A]'}`}
+                                    style={{ width: `${visualPercent}%` }}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
-                    );
-                  })}
-                </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* 3. Middle Section: Tasks Header, Mental Burden & Scale Filters */}
@@ -472,24 +539,25 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
               </div>
             </div>
           </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
-          <TurnInModal
-            task={turnInTarget}
-            currentUnderstanding={turnInTarget ? (currentRun.courseUnderstanding[turnInTarget.course] ?? 0) : 0}
-            isOpen={!!turnInTarget}
-            isCelyn={isCelyn}
-            onClose={() => setTurnInTarget(null)}
-            onConfirm={(id) => {
-              turnInTask(id);
-              setTurnInTarget(null);
-            }}
-            onConfirmClutch={() => {
-              submitClutchFinalProject();
-              setTurnInTarget(null);
-            }}
-          />
-        </>
-      )}
-    </AnimatePresence>
+      <TurnInModal
+        task={turnInTarget}
+        currentUnderstanding={turnInTarget ? (currentRun.courseUnderstanding[turnInTarget.course] ?? 0) : 0}
+        isOpen={!!turnInTarget}
+        isCelyn={isCelyn}
+        onClose={() => setTurnInTarget(null)}
+        onConfirm={(id) => {
+          turnInTask(id);
+          setTurnInTarget(null);
+        }}
+        onConfirmClutch={() => {
+          submitClutchFinalProject();
+          setTurnInTarget(null);
+        }}
+      />
+    </>
   );
 };

@@ -20,6 +20,7 @@ import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { getCharacterAsset } from '../data/assetMap';
 import { CHARACTER_BRIEFINGS, CHARACTER_THEMES, getSpecialReference } from '../data/characterBriefingData';
+import { getMbtiCampusInsight } from '../data/mbtiProfileData';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import karakterJson from '../data/karakter.json';
@@ -99,6 +100,7 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
   const asset = getCharacterAsset(characterId);
   const theme = CHARACTER_THEMES[characterId];
   const rawBriefing = CHARACTER_BRIEFINGS[characterId];
+  const mbtiInsight = useMemo(() => getMbtiCampusInsight(charData.mbti, locale), [charData.mbti, locale]);
   const briefingInfo = useMemo(() => {
     if (!rawBriefing) return undefined;
     const loc = localizeBriefing(rawBriefing, locale);
@@ -301,6 +303,50 @@ export const CharacterBriefingScreen: React.FC<CharacterBriefingScreenProps> = (
                     {briefingInfo?.extendedLore ?? localizedChar.description ?? charData.description}
                   </p>
                 </div>
+
+                {/* Profil Psikologi & Jebakan Prokrastinasi MBTI */}
+                {mbtiInsight && (
+                  <div className="p-5 rounded-xl bg-[#F5EFE6] border-2 border-[#D4C3A3] shadow-xs space-y-3.5">
+                    <div className="flex items-center justify-between border-b-2 border-[#D4C3A3] pb-2.5">
+                      <div className="flex items-center gap-2.5">
+                        <BookOpen size={20} style={{ color: theme.primary }} />
+                        <h4 className="text-lg font-black text-[#3D2614] uppercase tracking-wider">
+                          {t('characterBriefing.mbtiSectionTitle', { mbti: mbtiInsight.mbti }, locale)}
+                        </h4>
+                      </div>
+                      <span className="text-sm font-black px-3 py-0.5 rounded text-white" style={{ backgroundColor: theme.primary }}>
+                        {mbtiInsight.mbti}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3.5">
+                      <div className="p-4 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3]">
+                        <span className="block text-sm font-black uppercase tracking-wider text-[#5C3D24] mb-1.5">
+                          {t('characterBriefing.mbtiEnergyFocusLabel', undefined, locale)}
+                        </span>
+                        <p className="text-base font-semibold text-[#3D2614] leading-relaxed">
+                          {mbtiInsight.energyAndFocus}
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">
+                        <span className="block text-sm font-black uppercase tracking-wider text-[#991B1B] mb-1.5">
+                          {t('characterBriefing.mbtiTrapLabel', undefined, locale)}
+                        </span>
+                        <p className="text-base font-semibold text-[#7F1D1D] leading-relaxed">
+                          {mbtiInsight.procrastinationTrap}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]">
+                      <span className="block text-sm font-black uppercase tracking-wider text-[#3730A3] mb-1.5">
+                        {t('characterBriefing.mbtiEffectLabel', undefined, locale)}
+                      </span>
+                      <div className="grid grid-cols-2 gap-3 text-base font-semibold text-[#1E1B4B] leading-relaxed">
+                        <p>&bull; {mbtiInsight.restAffinityDesc}</p>
+                        <p>&bull; {mbtiInsight.turnInAffinityDesc}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Penjelasan Kemampuan Karakter */}
                 <div className="p-5 rounded-xl bg-[#FFFBEB] border-2 border-[#FDE68A] space-y-3.5 shadow-xs">

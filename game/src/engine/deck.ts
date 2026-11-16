@@ -386,7 +386,7 @@ export const resolveCardPlayed = (
   exhaustPile: TechniqueId[],
   longTermMemoryPile: TechniqueId[] = []
 ): { discardPile: TechniqueId[]; exhaustPile: TechniqueId[]; longTermMemoryPile: TechniqueId[] } => {
-  if (cardId === 'TEK_24' || cardId === 'TEK_58') {
+  if (cardId === 'TEK_24' || cardId === 'TEK_58' || cardId === 'TEK_59' || cardId === 'TEK_60') {
     return {
       discardPile,
       exhaustPile: exhaustPile.includes(cardId) ? exhaustPile : [...exhaustPile, cardId],

@@ -9,6 +9,8 @@ import {
   tCourse,
   localizeRealWorldTechnique,
   localizeAchievement,
+  formatActionLogTitle,
+  formatActionLogDescription,
   tAchievementCategory,
   tAchievementSubCategory,
   registerDataOverlay,
@@ -53,7 +55,41 @@ describe('Pure i18n Engine', () => {
     expect(tPhase('Malam', 'en')).toBe('Night');
     expect(tScale('Tugas Akhir', 'en-slang')).toBe('Final Boss (Thesis)');
     expect(tTier('Paripurna', 'ja')).toBe('マスター');
-    expect(tRarity('Sangat Rendah', 'zh')).toBe('极低概率');
+    expect(tRarity('Sangat Rendah', 'zh')).toBe('极低');
+  });
+
+  it('localizes Rasheed AI Co-Pilot standby action log description cleanly', () => {
+    const entry = {
+      id: 'ai-turn-1',
+      cycle: 16,
+      phase: 'Siang' as const,
+      type: 'CARD' as const,
+      title: '🤖 AI Co-Pilot: Riset Latar Belakang',
+      description: 'Slot AI sedang standby. AI melakukan riset mandiri (+6 Pemahaman Kegiatan Mahasiswa).',
+    };
+    const title = formatActionLogTitle(entry, 'en-slang');
+    const desc = formatActionLogDescription(entry, 'en-slang');
+    expect(title).toBe('🤖 AI Co-Pilot: Background Crawling');
+    expect(desc).not.toContain('sedang standby');
+    expect(desc).not.toContain('Kegiatan Mahasiswa');
+    expect(desc).toContain('Brain Juice');
+  });
+
+  it('localizes Target: <TaskName> (+0 Progres, +0 Paham, +6⚡) card descriptions', () => {
+    const entry = {
+      id: 'card-1',
+      cycle: 16,
+      phase: 'Malam' as const,
+      type: 'CARD' as const,
+      title: 'Played: Biological Prime Time',
+      description: 'Target: Skripsi: Deep Reinforcement Learning Robotika (+0 Progres, +0 Paham, +6⚡)',
+    };
+    const desc = formatActionLogDescription(entry, 'en-slang');
+    expect(desc).not.toContain('Skripsi: Deep Reinforcement Learning Robotika');
+    expect(desc).not.toContain('Progres');
+    expect(desc).not.toContain('Paham');
+    expect(desc).toContain('Grind Meter');
+    expect(desc).toContain('Brain Juice');
   });
 
   it('translates courses via registered data overlays and keeps Indonesian as default', () => {

@@ -5,7 +5,7 @@ import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
 import type { TaskId, TaskRunState } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tCourse, tScale } from '../engine/i18n';
+import { t, tCourse, tScale, localizeTask } from '../engine/i18n';
 
 interface TaskTargetSelectorModalProps {
   isOpen: boolean;
@@ -87,14 +87,12 @@ export const TaskTargetSelectorModal: React.FC<TaskTargetSelectorModalProps> = (
                         {tCourse(task.course, locale)} · {tScale(task.scale, locale)}
                       </span>
                       <span className="text-base font-black text-[var(--color-coffee-roast)] truncate">
-                        {task.name}
+                        {localizeTask(task, locale).title}
                       </span>
                       <span className="text-xs text-[var(--color-coffee-umber)] font-bold">
-                        {t('common.progress', undefined, locale)}:{' '}
-                        <strong className="text-sm font-black text-[var(--color-coffee-roast)]">
-                          {task.progress}
-                        </strong>
-                        /{task.targetProgress} pt
+                        {task.isCourseStudyTask
+                          ? `${t('common.understanding', undefined, locale)}`
+                          : `${t('common.progress', undefined, locale)}: ${task.progress}/${task.targetProgress} pt`}
                       </span>
                     </div>
 

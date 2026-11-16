@@ -13,6 +13,7 @@ import { TechniqueCatalogView } from './TechniqueCatalogView';
 import { EndingCatalogView } from './EndingCatalogView';
 import { AchievementGalleryView } from './AchievementGalleryView';
 import { getCardAsset } from '../data/assetMap';
+import { CLOSING_PHASE_REAL_WORLD_ENTRIES, getClosingPhaseCard } from '../data/closingPhaseCards';
 import { FALLACY_REAL_WORLD_ENTRIES, getFallacyCard, isFallacyCard } from '../data/fallacyCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import eventJson from '../data/event_kampus.json';
@@ -103,6 +104,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const allRealWorld: RealWorldTechnique[] = [
     ...(teknikRealitaJson as RealWorldTechnique[]),
     ...FALLACY_REAL_WORLD_ENTRIES,
+    ...CLOSING_PHASE_REAL_WORLD_ENTRIES,
   ];
   const allCampusEvents = eventJson as unknown as CampusEventData[];
   const allRests = istirahatJson as RestData[];
@@ -144,7 +146,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
   const currentCards = getCardList();
   const activeDetailCard = selectedCardId
-    ? allTeknik.find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? null
+    ? allTeknik.find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? null
     : null;
 
   const realWorldSelectedCard = selectedRealWorldCardId
@@ -623,7 +625,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                         </div>
                       ) : (
                         currentCards.map((cardId, index) => {
-                          const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId);
+                          const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId);
                           if (!rawCard) return null;
                           const card = localizeTechnique(rawCard, locale);
                           const isFallacy = isFallacyCard(card.id);
@@ -799,7 +801,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Full FigmaCardView for all cards */}
               {(() => {
-                const zoomCard = allTeknik.find((t) => t.id === fullCardViewId) ?? getFallacyCard(fullCardViewId);
+                const zoomCard = allTeknik.find((t) => t.id === fullCardViewId) ?? getFallacyCard(fullCardViewId) ?? getClosingPhaseCard(fullCardViewId);
                 if (zoomCard) {
                   return (
                     <div

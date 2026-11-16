@@ -1,5 +1,5 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
-import { CYCLES_PER_CHAPTER, HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
+import { CLOSING_STUDY_TARGET_UNDERSTANDING, CYCLES_PER_CHAPTER, HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
@@ -22,6 +22,7 @@ import {
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
 import { calcMentalBurden, clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
+import { resolveRestMbtiAffinity } from '../engine/mbtiAffinity'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
 import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
@@ -284,10 +285,26 @@ export const applyTechniqueToRun = (
     })
   }
 
+  const isTargetClosingStudy = Boolean(targetTask?.isCourseStudyTask)
+  const isTargetCompetitionOpt = Boolean(
+    targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
+  )
+
   let curCap = getCourseUnderstandingCap(run.characterId)
   if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'alkalineBufferSalt') curCap = Math.min(curCap, 70)
-  const curUnd = run.courseUnderstanding[res.course] ?? 0
-  const nextUnderstanding = { ...run.courseUnderstanding, [res.course]: Math.max(0, Math.min(curCap, curUnd + res.extraUnderstanding)) }
+  const curUnd = isTargetCompetitionOpt
+    ? (targetTask?.optionalUnderstanding ?? 0)
+    : (run.courseUnderstanding[res.course] ?? 0)
+  const nextUnderstanding = { ...run.courseUnderstanding }
+  if (isTargetCompetitionOpt && targetTask) {
+    updatedTasks = updatedTasks.map((t) =>
+      t.id === targetTask.id
+        ? { ...t, optionalUnderstanding: Math.max(0, (t.optionalUnderstanding ?? 0) + res.extraUnderstanding) }
+        : t
+    )
+  } else {
+    nextUnderstanding[res.course] = Math.max(0, Math.min(curCap, curUnd + res.extraUnderstanding))
+  }
   if (res.splashCourse) {
     const oldSplash = nextUnderstanding[res.splashCourse.course] ?? 0
     nextUnderstanding[res.splashCourse.course] = Math.min(curCap, oldSplash + res.splashCourse.amount)
@@ -389,6 +406,50 @@ export const applyTechniqueToRun = (
     nextPinnedIds = [...remainingPins, ...chunkIds].slice(0, 3)
   }
 
+  // Closing Phase: auto-complete "Lanjut Mempelajari" tasks once course understanding hits 120
+  const closingStudyAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  let nextEndgamePhase = run.endgamePhase ?? null
+  if (nextEndgamePhase?.isActive && nextEndgamePhase.choiceMode === 'CONTINUE') {
+    updatedTasks = updatedTasks.map((t) => {
+      if (!t.isCourseStudyTask || t.status !== 'ACTIVE') return t
+      const u = nextUnderstanding[t.course] ?? 0
+      if (u >= CLOSING_STUDY_TARGET_UNDERSTANDING) {
+        nextPinnedIds = nextPinnedIds.filter((pid) => pid !== t.id)
+        closingStudyAlerts.push({
+          text: `🎓 Pemahaman ${t.course} Tuntas (120/120)!`,
+          type: 'gain',
+        })
+        return { ...t, status: 'COMPLETED' as const, submittedUnderstanding: u }
+      }
+      return t
+    })
+    if (nextEndgamePhase.closingStudyTasks) {
+      nextEndgamePhase = {
+        ...nextEndgamePhase,
+        closingStudyTasks: nextEndgamePhase.closingStudyTasks.map((ct) => {
+          const u = nextUnderstanding[ct.courseName] ?? ct.understanding
+          return {
+            ...ct,
+            understanding: u,
+            isCompleted: u >= ct.targetUnderstanding,
+          }
+        }),
+      }
+    }
+  }
+
+  // Sync optional tasks progress & understanding
+  const nextActiveOptionalTasks = (run.activeOptionalTasks ?? []).map((opt) => {
+    const linked = updatedTasks.find((t) => t.id === opt.id)
+    if (!linked) return opt
+    return {
+      ...opt,
+      progress: linked.progress,
+      understanding: linked.optionalUnderstanding ?? opt.understanding,
+      status: linked.status,
+    }
+  })
+
   let finalStress = combinedConditions.some((c) => c.key === 'buff_premortem') ? 9 : res.nextStress
   if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'phosphateBufferedSaline') finalStress = Math.min(5, finalStress)
 
@@ -433,7 +494,16 @@ export const applyTechniqueToRun = (
   })
 
   const deltaUnderstanding = []
-  if (res.extraUnderstanding !== 0) deltaUnderstanding.push({ course: res.course, delta: res.extraUnderstanding, prevUnderstanding: curUnd, newUnderstanding: nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding) })
+  if (res.extraUnderstanding !== 0) {
+    deltaUnderstanding.push({
+      course: isTargetCompetitionOpt ? (targetTask?.name ?? res.course) : res.course,
+      delta: res.extraUnderstanding,
+      prevUnderstanding: curUnd,
+      newUnderstanding: isTargetCompetitionOpt
+        ? curUnd + res.extraUnderstanding
+        : (nextUnderstanding[res.course] ?? Math.max(0, curUnd + res.extraUnderstanding)),
+    })
+  }
   if (res.splashCourse && res.splashCourse.amount > 0) {
     const oldSplash = run.courseUnderstanding[res.splashCourse.course] ?? 0
     deltaUnderstanding.push({ course: res.splashCourse.course, delta: res.splashCourse.amount, prevUnderstanding: oldSplash, newUnderstanding: nextUnderstanding[res.splashCourse.course] ?? oldSplash + res.splashCourse.amount })
@@ -525,6 +595,74 @@ export const applyTechniqueToRun = (
     }
   }
 
+  const techniqueFloatingAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (res.chunkedTasks) {
+    techniqueFloatingAlerts.push({ text: '✂️ Task Chunking: Tugas Dipecah 3 Sub-Tugas', type: 'info' })
+  }
+  if (res.targetCompletedInstant) {
+    techniqueFloatingAlerts.push({ text: '⚡ Kumpul Nekat: Tugas Langsung Selesai!', type: 'gain' })
+  }
+  if (res.skipNextPhase) {
+    techniqueFloatingAlerts.push({ text: '⏰ Melewati 1 Babak Berikutnya', type: 'loss' })
+  }
+  if (res.consumeIvyLee) {
+    techniqueFloatingAlerts.push({ text: '📋 Diskon Ivy Lee: Biaya Energi -50%', type: 'gain' })
+  }
+  if (res.consumeInterleaving) {
+    techniqueFloatingAlerts.push({ text: '🔄 Interleaving: Bonus Rotasi Matkul', type: 'gain' })
+  }
+  if (techniqueId === 'TEK_06') {
+    techniqueFloatingAlerts.push({ text: '📦 Kartu Kembali di Awal Chapter', type: 'info' })
+  }
+  for (const nc of res.newConditions) {
+    techniqueFloatingAlerts.push({ text: `✨ + Kondisi: ${nc.name}`, type: 'gain' })
+  }
+  if (emperorSplashInfo) {
+    techniqueFloatingAlerts.push({ text: `👑 The Emperor: +${emperorSplashInfo.splash} Progres`, type: 'gain' })
+  }
+  if (run.characterId === 'CHR-08' && targetTask) {
+    techniqueFloatingAlerts.push({ text: `🩺 Triase Medis (+${Math.round(calcTriageProgressBonus(targetTask.remainingBabak, targetTask.lifespanBabak || 28) * 100)}% Progres)`, type: 'gain' })
+  }
+  if (run.characterId === 'CHR-02' && run.phase === 'Malam') {
+    techniqueFloatingAlerts.push({ text: '🌙 Sinergi Malam Nirmala (1.75x Progres & Paham)', type: 'gain' })
+  }
+  if (run.characterId === 'CHR-02' && run.phase === 'Siang') {
+    techniqueFloatingAlerts.push({ text: '☀️ Kelesuan Siang (-10% Pemahaman)', type: 'loss' })
+  }
+  if (run.characterId === 'CHR-01' && run.phase === 'Malam') {
+    techniqueFloatingAlerts.push({ text: '🌙 Kelelahan Malam (+1 Biaya Energi)', type: 'loss' })
+  }
+  if (run.characterId === 'CHR-03' && tek.progress > 10) {
+    techniqueFloatingAlerts.push({ text: '💎 Perfeksionis Celyn (+1 Stres)', type: 'stress' })
+  }
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir') {
+    techniqueFloatingAlerts.push({ text: '📝 Keraguan Skripsi Celyn (-5% Progres)', type: 'loss' })
+  }
+  if (run.characterId === 'CHR-05' && tek.understanding === 0) {
+    techniqueFloatingAlerts.push({ text: '📖 Reflective Learner (-15% Progres)', type: 'loss' })
+  }
+  if (run.activeConditions?.some((c) => c.key === 'theZone')) {
+    techniqueFloatingAlerts.push({ text: '🔥 The Zone: +4 Progres & Hemat Energi', type: 'gain' })
+    if (run.characterId === 'CHR-06') {
+      techniqueFloatingAlerts.push({ text: '📐 Deep Architect: +30% Progres The Zone', type: 'gain' })
+    }
+  }
+  if (res.fabianSideHustleResult) {
+    const f = res.fabianSideHustleResult
+    if (f.type === 'ENERGY') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +3 Energi', type: 'gain' })
+    else if (f.type === 'JOY') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +3 Joy', type: 'gain' })
+    else if (f.type === 'STRESS') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: -3 Stres', type: 'gain' })
+    else if (f.type === 'UNDERSTANDING') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +6 Pemahaman', type: 'gain' })
+    else if (f.type === 'PROGRESS') techniqueFloatingAlerts.push({ text: '💼 Side Hustle: +10 Progres', type: 'gain' })
+    else if (f.type === 'JOKI') techniqueFloatingAlerts.push({ text: '🎰 JOKI FABIAN: Tugas Tuntas Seketika (Nilai A-)', type: 'gain' })
+  }
+  if (newlyLockedNindyaTask) {
+    techniqueFloatingAlerts.push({ text: '📐 Tertahan di 70% (Perlu ACC Dosen)', type: 'info' })
+  }
+  if (targetTask && updatedTasks.find((t) => t.id === targetTask.id)?.status === 'COMPLETED') {
+    techniqueFloatingAlerts.push({ text: '🎉 Tugas Rampung (100%)', type: 'gain' })
+  }
+
   let effectiveEnergy = run.stats.energy
   let nextReserve = run.energyReserve ?? 0
   const reqCost = Math.abs(res.energyCost)
@@ -574,11 +712,13 @@ export const applyTechniqueToRun = (
       ...v2Run,
       stats: { energy: effectiveEnergy, joy: res.nextJoy, stress: finalStress },
       energyReserve: nextReserve,
-      rerollsLeft: (run.rerollsLeft ?? 0) + piaGrignardRerolls,
+      rerollsLeft: (v2Run.rerollsLeft ?? 0) + piaGrignardRerolls,
       devilStacks: nextDevilStacks,
       scaleLockActive: nextScaleLockActive,
       isLeChatelierExtinguished: nextLeChatelierExtinguished,
       activeTasks: updatedTasks,
+      activeOptionalTasks: nextActiveOptionalTasks,
+      endgamePhase: nextEndgamePhase,
       pinnedTaskIds: nextPinnedIds,
       courseUnderstanding: nextUnderstanding,
       activeConditions: combinedConditions,
@@ -610,12 +750,14 @@ export const applyTechniqueToRun = (
       deferredReturnCards: nextDeferredReturnCards,
       isClutchSubmitted: run.isClutchSubmitted,
       lastRestResult: null,
-      lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,
+      lastStudiedCourse: isTargetClosingStudy || !isTargetCompetitionOpt ? (res.studiedCourse ?? run.lastStudiedCourse) : run.lastStudiedCourse,
       fabianJokiUsed: run.fabianJokiUsed || fabianJokiTriggered,
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
       pendingFloatingAlerts: [
         ...(v2Run.pendingFloatingAlerts ?? run.pendingFloatingAlerts ?? []),
         ...fallacyFloatingAlerts,
+        ...closingStudyAlerts,
+        ...techniqueFloatingAlerts,
       ],
     },
     skipNextPhase: !!res.skipNextPhase,
@@ -646,8 +788,9 @@ export const applyRestToRun = (
   }
 
   const isTimeBlocking = run.activeConditions?.some((c) => c.key === 'buff_time_blocking')
+  const isClosingPhase = Boolean(run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE')
   const rng = createRng(run.seed + run.cycle * 50 + run.stats.energy * 7)
-  const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress)
+  const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress, isClosingPhase)
   const is135 = run.activeConditions?.some((c) => c.key === 'buff_135_rule')
   const isDeepSleep = run.activeConditions?.some((c) => c.key === 'buff_deep_sleep')
   let deltaEnergy = is135 ? roll.deltaEnergy * 2 : roll.deltaEnergy
@@ -711,6 +854,15 @@ export const applyRestToRun = (
     if (deltaJoy > 0) deltaJoy = Math.round(deltaJoy * 0.75)
     if (deltaStress < 0) deltaStress = Math.round(deltaStress * 0.75)
   }
+
+  const mbtiRest = resolveRestMbtiAffinity(
+    run.characterId,
+    roll.rest.id,
+    clampStat(run.stats.joy + deltaJoy),
+    clampStat(run.stats.stress + deltaStress)
+  )
+  deltaJoy += mbtiRest.deltaJoy
+  deltaStress += mbtiRest.deltaStress
 
   const nextJoy = roll.rest.id === 'IST_06' && run.stats.joy < 5 && !isTimeBlocking
     ? (isTaskFreeze ? Math.min(8, run.stats.joy + Math.max(1, Math.floor((8 - run.stats.joy) * 0.5))) : 8)
@@ -781,6 +933,7 @@ export const applyRestToRun = (
     [run.characterId === 'CHR-06' && roll.rest.id === 'IST_03', 'Deep Architect Sheva: Tidur lelap kebablasan memulihkan +3 Joy'],
     [run.characterId === 'CHR-08' && (run.criticalStacks ?? 0) >= MAHIKA_CRITICAL_MAX_STACKS, 'Spaced Out Mahika: Kelelahan biologis ekstrem membuat rehat tidak memulihkan apa pun.'],
     [run.characterId === 'CHR-12' && run.piaActiveReaction === 'hydroxideFlocculation', 'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra'],
+    [Boolean(mbtiRest.label), mbtiRest.label ?? ''],
   ]
   for (const [cond, msg] of restEffects) if (cond) specialEffects.push(msg)
 
@@ -813,6 +966,38 @@ export const applyRestToRun = (
     }
   }
 
+  const restFloatingAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  if (mbtiRest.label) {
+    restFloatingAlerts.push({ text: mbtiRest.label, type: 'gain' })
+  }
+  if (restUndAmount > 0) {
+    restFloatingAlerts.push({ text: `+${restUndAmount} Pemahaman (${restUndCourse})`, type: 'gain' })
+  }
+  if (studiedAtSiang) {
+    restFloatingAlerts.push({ text: '✨ Calm Noon (+6 Progres Malam)', type: 'gain' })
+  }
+  if (roll.rest.id === 'IST_02' && run.phase === 'Malam') {
+    restFloatingAlerts.push({ text: '😴 Tidur Nyenyak (Pemulihan 1.5x)', type: 'gain' })
+  }
+  if (roll.rest.id === 'IST_08') {
+    restFloatingAlerts.push({ text: '📖 Membaca Novel (+10% Pemahaman)', type: 'gain' })
+  }
+  if (roll.rest.id === 'IST_05') {
+    restFloatingAlerts.push({ text: '📱 Doomscrolling (-20% Pemahaman)', type: 'loss' })
+  }
+  if (roll.rest.id === 'IST_07') {
+    restFloatingAlerts.push({ text: '☕ Nongkrong Kemaleman (Biaya Energi 2x)', type: 'loss' })
+  }
+  if (roll.rest.id === 'IST_10') {
+    restFloatingAlerts.push({ text: '📺 Binge Watch (+1 Biaya Energi)', type: 'loss' })
+  }
+  if (roll.rest.id === 'IST_11') {
+    restFloatingAlerts.push({ text: '🍔 Food Coma (-15% Progres)', type: 'loss' })
+  }
+  if (roll.skipNextPhase) {
+    restFloatingAlerts.push({ text: '💤 Tidur Pulas (Lewati 1 Babak)', type: 'info' })
+  }
+
   return {
     nextRun: {
       ...run,
@@ -823,6 +1008,10 @@ export const applyRestToRun = (
       isLeChatelierExtinguished: run.isLeChatelierExtinguished || (run.characterId === 'CHR-12' && run.piaActiveReaction === 'leChatelierEquilibrium' && finalRestStress >= 8),
       lastRestResult: restResult,
       actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        ...restFloatingAlerts,
+      ],
     },
     tookSleepRest: roll.tookSleepRest,
     skipNextPhase: roll.skipNextPhase,
@@ -835,14 +1024,14 @@ export const decrementTasksCountdown = (
   semesterRemaining?: number
 ): TaskRunState[] => {
   return tasks.map((t) => {
-    if (t.status !== 'ACTIVE') return t
+    if (t.status !== 'ACTIVE' || t.isCourseStudyTask) return t
     let remaining = Math.max(0, t.remainingBabak - step)
-    if (semesterRemaining !== undefined) {
+    if (semesterRemaining !== undefined && !t.isOptionalTask) {
       remaining = t.scale === 'Tugas Akhir' ? semesterRemaining : Math.min(remaining, semesterRemaining)
     }
     const unstarted = t.progress === 0 ? (t.unstartedBabakCount ?? 0) + step : (t.unstartedBabakCount ?? 0)
     if (remaining <= 0) {
-      if (t.progress >= t.targetProgress) {
+      if (t.progress >= t.targetProgress && (!t.isOptionalTask || t.optionalCategory !== 'Perlombaan' || (t.optionalUnderstanding ?? 0) >= t.targetUnderstanding)) {
         return { ...t, remainingBabak: 0, status: 'COMPLETED' as const, submittedProgress: t.progress, unstartedBabakCount: unstarted }
       }
       return { ...t, remainingBabak: 0, status: 'EXPIRED' as const, unstartedBabakCount: unstarted }

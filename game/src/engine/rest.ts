@@ -27,14 +27,29 @@ export const getRestWeight = (rest: RestData, phase: Phase): number => {
   return RARITY_WEIGHTS[rest.rarity] ?? 20
 }
 
+const NEGATIVE_REST_IDS = new Set([
+  'IST_03',
+  'IST_05',
+  'IST_07',
+  'IST_09',
+  'IST_10',
+  'IST_11',
+  'IST_12',
+])
+
 export const rollRandomRest = (
   phase: Phase,
   rng: () => number,
   characterId?: CharacterId,
-  currentStress?: number
+  currentStress?: number,
+  isClosingPhase: boolean = false
 ): RestResolution => {
   const allRests = istirahatJson as RestData[]
-  const rests = allRests.filter((r) => r.id !== 'IST_07' || phase === 'Malam')
+  const rests = allRests.filter((r) => {
+    if (r.id === 'IST_07' && phase !== 'Malam') return false
+    if (isClosingPhase && NEGATIVE_REST_IDS.has(r.id)) return false
+    return true
+  })
   const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase), 0)
   const roll = rng() * totalWeight
   let cumulative = 0

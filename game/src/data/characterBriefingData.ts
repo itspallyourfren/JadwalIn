@@ -72,7 +72,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Di kampus, Raden adalah mahasiswa Humas yang supel dan aktif berorganisasi. Namun di balik sifatnya yang ramah, ia memikul beban psikologis anak sulung: ia overthinker, perfeksionis, dan cemas berlebih jika rencananya meleset karena takut mengecewakan adik-adiknya. ' +
       'Dalam pergaulan kampus, Raden memiliki hubungan yang sangat dekat dengan Divan—tempat ia belajar meredakan kecemasan lewat obrolan reflektif—serta sering berbagi keluh kesah dan saling menguatkan beban pikiran bersama Bhumi.',
     laymanSkill: {
-      skillName: 'Jiwa Sosial & Resonansi Komunitas (Social Butterfly)',
+      skillName: 'Social Butterfly',
       summary: 'Mengisi kegembiraan mental saat berinteraksi sosial, namun staminanya cepat anjlok jika memaksakan diri belajar larut malam.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Setiap mengambil aksi istirahat bertema sosial (seperti nongkrong di kantin atau main bareng teman), Raden mendapat bonus pasif +2 Joy ekstra di atas nilai istirahat normal. Namun pada babak Malam, seluruh kartu teknik belajar yang dimainkan otomatis memakan biaya +1 Energi lebih banyak.',
@@ -90,7 +90,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Ia memiliki seorang kakak kandung yang sangat ia kagumi, namun keduanya sudah jarang bertemu sejak sang kakak memutuskan tinggal mandiri. Kerinduan dan kekaguman itu kerap Nirmala tuangkan ke dalam bait-bait puisi dan esai reflektif yang ia tulis dalam hening. ' +
       'Dalam bertutur kata, Nirmala sangat sopan, halus, dan menghargai orang lain. Di lingkungan kampus, Nirmala menemukan kenyamanan berteman bersama Celyn yang selalu ceria menghidupkan suasana serta Mahika yang hangat dan penuh perhatian.',
     laymanSkill: {
-      skillName: 'Daya Cipta Jam Larut (Nocturnal Muse)',
+      skillName: 'Midnight Muse',
       summary: 'Produktivitas melonjak drastis sebesar +75% pada malam hari, namun mengawali pagi hari dengan langkah gontai dan pilihan aksi terbatas.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Pada babak Malam, seluruh perolehan Progres Tugas dan Poin Pemahaman Materi dari kartu teknik belajar berlipat ganda 1.75 kali lipat (+75%). Sebaliknya pada babak Pagi, pilihan kartu di tangan berkurang 1 kartu (hanya 2 pilihan kartu), dan pemulihan stamina dari istirahat pagi terpotong separuh.',
@@ -108,7 +108,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Sejak kecil ia sudah jatuh cinta pada dunia menggambar. Ia sempat menghadapi stigma sinis dari sekitarnya bahwa menekuni seni tidak akan pernah menghasilkan masa depan menjanjikan. Celyn memahami realitas itu, namun ia memilih bersikap tegas: "So what? Ini hidup gue dan seni adalah passion gue!" ' +
       'Gaya bicaranya khas anak muda gaul yang mencampurkan bahasa Indonesia dan istilah santai Inggris. Di kampus, Celyn menjadi sahabat karib yang sangat dekat dengan Mahika, Nirmala, dan Nindya, selalu siap memberi semangat di studio maupun saat nongkrong.',
     laymanSkill: {
-      skillName: 'Sentuhan Perfeksionis (Perfectionist Touch)',
+      skillName: 'Tinker Touch',
       summary: 'Mampu memoles tugas hingga melampaui 100% untuk mendongkrak nilai akhir, namun anti jalan pintas dan rentan tertekan target besar.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Celyn dapat terus mengerjakan tugas melampaui 100% hingga mencapai batas maksimal 120%. Kelebihan progres ini menaikkan indeks kelulusan dan memberi bonus kuota Cari Ide Lain. Namun, Celyn dilarang menggunakan Aturan 85% Kumpul Nekat (seluruh tugas wajib tuntas 100%), dan memainkan kartu dengan target progres di atas 10 poin memicu +1 Stres.',
@@ -126,7 +126,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Kepribadiannya memiliki keunikan kontras: dalam keseharian ia senang berbicara santai mencampurkan bahasa Indonesia dan celetukan Sunda yang blak-blakan, namun begitu situasi beralih ke ranah profesional, presentasi, atau negosiasi bisnis, gaya bicaranya berubah total menjadi sangat terstruktur, lugas, dan berkelas. ' +
       'Di kampus, Fabian merupakan rival berat dari Rendra dalam memperebutkan prestasi dan pengaruh; kendati sering bersitegang argumen, jauh di lubuk hatinya Fabian menganggap Rendra sebagai sahabat sejati yang paling ia hormati.',
     laymanSkill: {
-      skillName: 'Perencana Taktis & Eksekusi Bisnis (Pragmatic Hustler)',
+      skillName: 'Executive Excellent',
       summary: 'Pilihan kartu lebih banyak di pagi hari dan sangat tahan stres deadline, namun wajib istirahat minimal sekali sehari agar tidak tumbang.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Pada babak Pagi, Fabian memulai hari dengan 4 kartu di tangan (1 kartu lebih banyak dari mahasiswa biasa), dibekali kartu eksklusif Side Hustle, dan stres akibat deadline berkurang 50%. Namun, jika melewati satu hari penuh (4 babak) tanpa mengambil istirahat sama sekali, keesokan paginya ia terkena penalti kelelahan sebesar -2 Energi.',
@@ -144,7 +144,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Ia memiliki ketertarikan mendalam pada robotika dan mecha sejak kecil, di mana ia gemar merakit mainan robot yang melatih ketelitiannya. Bagi Rasheed, Divan adalah figur kakak yang dapat diandalkan—meskipun sebenarnya mereka sebaya, Rasheed selalu menaruh rasa hormat tinggi dan menjadikannya tempat berteduh. ' +
       'Divan gemar menikmati teh atau kopi hangat sambil membaca buku sastra dan filsafat. Ia kerap menggambarkan perasaannya melalui kutipan filsafat Latin klasik. Di lingkungan kampus, ia juga merupakan sahabat dekat bagi Raden.',
     laymanSkill: {
-      skillName: 'Pembelajar Reflektif & Makna Esensial (Reflective Learner)',
+      skillName: 'Marvelous Prodigy',
       summary: 'Menyerap pemahaman materi bahkan saat sedang bersantai, namun lamban jika dipaksa mengerjakan tugas tanpa pemahaman teori.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Setiap mengambil aksi istirahat jenis apa pun, Divan mendapat bonus pasif +2 Energi ekstra. Pada aksi rehat yang bermuatan edukatif (seperti membaca buku atau mendengarkan rekaman materi), perolehan Poin Pemahaman materi melonjak drastis sebesar +150%. Namun, efisiensi tugas berkurang -15% jika memainkan kartu teknik praktis murni yang tidak menyertakan poin pemahaman materi kuliah.',
@@ -162,7 +162,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Sheva sadar bahwa Pia menaruh rasa suka dan kerap mendekatinya; awalnya ia merasa aneh dan tidak memedulikan hal tersebut, namun perlahan kepedulian tulus Pia menumbuhkan getaran rasa tersendiri di hatinya. ' +
       'Sheva membenci basa-basi sosial yang menguras energinya. Di kampus, ia terkadang menghabiskan waktu tenang bersama Bhumi, dan menjalin hubungan pertemanan santai tanpa canggung dengan Nindya yang merupakan teman masa SMA-nya.',
     laymanSkill: {
-      skillName: 'Arsitektur Fokus Puncak (Deep Architect & The Zone)',
+      skillName: 'Peak Performance',
       summary: 'Kecepatan kerja melonjak +30% dan hemat energi saat fokus penuh (The Zone), namun baterai sosialnya sangat cepat terkuras di keramaian.',
       coreMechanicTitle: 'CARA KERJA KEMAMPUAN MAHASISWA',
       coreMechanicDesc: 'Saat berada dalam status fokus puncak (The Zone), efisiensi tugas melonjak +30%, seluruh kartu teknik mendapat potongan hemat -2 Energi, dan tugas kecil mendapat bonus +10% progres. Namun, mengambil istirahat di tempat ramai (seperti kantin kampus) justru mengurangi -1 Energi (meskipun tidur lelap saat begadang memberinya kepuasan batin +3 Joy).',
@@ -180,7 +180,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Dengan keilmuan psikologinya, Bhumi memiliki keahlian meregulasi energi psikisnya secara dinamis melalui kartu eksklusif Adapt—mengonversi kepenatan stres menjadi dorongan stamina murni. ' +
       'Namun proses adaptasi kognitif ini menumpuk beban bawah sadar: jika terlalu sering dipaksa berkompromi, jiwanya dapat mengalami Overwhelmed di mana seluruh mekanisme pertahanannya runtuh seketika.',
     laymanSkill: {
-      skillName: 'Pikiran Adaptif, Tabungan Cadangan & Beban Kritis (Adaptive Mind & Overwhelmed)',
+      skillName: 'Adaptive Mind',
       summary: 'Selalu menarik kartu ekstra ke-4 Adapt (0 Energi, 1 kali setiap hari) untuk mengundi konversi mandiri per 1 poin Stres, menabung energi ekstra tanpa batas, namun menumpuk beban yang berisiko memicu kondisi kelumpuhan pikiran (Overwhelmed).',
       coreMechanicTitle: 'CARA KERJA KARTU ADAPT & GACHA MANDIRI PER 1 STRES',
       coreMechanicDesc: 'Di setiap babak, Bhumi selalu menarik kartu eksklusif Adapt (0 Energi) sebagai kartu ekstra ke-4 di tangannya (3 teknik biasa ditambah 1 Adapt). Kartu ini hanya bisa dipakai 1 kali setiap hari dan tidak menghabiskan waktu babak. Saat dimainkan, setiap 1 poin Stres diundi mandiri: 30% tetap Stres, 25% jadi Energi 1:1, 20% jadi Joy 1:1, 10% jadi Energi 1:2, 5% jadi Joy 2:1, 5% memburuk jadi Stres 1:3, dan 5% kejutan jackpot jadi Energi 1:6! Jika pasca-Adapt nilai Stres bernilai 1 atau 2, aktif kondisi positif Conscious (+15% Pemahaman); jika Stres bernilai 0, aktif kondisi positif Subconscious (+20% semua perolehan stat dan progres). Kartu terkunci jika Stres bernilai 0 atau sedang mengalami Overwhelmed.',
@@ -198,7 +198,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Ia mampu memprioritaskan pasien dan kasus medis secara metodis melalui sistem Triage, serta memperoleh rasa percaya diri permanen (Veni, Vidi, Vici) setiap kali menuntaskan suatu laporan stase klinis. ' +
       'Namun tubuh manusia memiliki batasan biologis mutlak: Mahika tidak tahan dipaksa bekerja di bawah stres puncak (10 Stres). Jika tanda-tanda kritis diabaikan, tubuhnya mogok total dan masuk ke status darurat Code Blue.',
     laymanSkill: {
-      skillName: 'Triase Klinis, Rantai Prasyarat & Kode Biru (Clinical Triage & Code Blue)',
+      skillName: 'Critical Clinic',
       summary: 'Progres melonjak saat batas waktu mendekat (+15%, +30%, +45%), bonus stat permanen setiap kali tugas tuntas, pantang kumpul nekat tanpa Aturan 85%, dan 5 tumpukan Kritis memicu fase darurat Code Blue.',
       coreMechanicTitle: 'CARA KERJA TRIASE KLINIS & REKOR PRESTASI',
       coreMechanicDesc: 'Durasi batas waktu tugas dibagi 3 tahap rata: tahap awal (+15% progres), tahap tengah (+30% progres), dan tahap akhir yang sangat mendekati batas pengumpulan (+45% progres!). Setiap 1 tugas tuntas memberi bonus permanen +3% Pemahaman dan +4% Progres pengerjaan tanpa batas maksimal. Jika tidak memiliki tumpukan Kritis, pemulihan Energi saat istirahat mendapat bonus +50%. Mahika dilarang keras menggunakan Aturan 85% Kumpul Nekat; seluruh 24 tugas wajib diselesaikan 100% penuh untuk membuka Tugas Akhir tunggal: Ujian Praktik OSCE Nasional (120 Pemahaman dan 260 Progres).',
@@ -216,7 +216,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Rendra memiliki kapasitas intelektual yang sangat luas—batas pemahaman mata kuliahnya dapat ditembus hingga 200 poin. ' +
       'Namun kegemarannya bertaruh malam lewat kartu misterius The Devil Himself mengikatnya pada sidang malam The Court: sebuah pengadilan kartu tarot yang dapat menganugerahkannya berkah kebebasan tanpa batas (Carpe Diem) atau hukuman peradilan mutlak (Judgement).',
     laymanSkill: {
-      skillName: 'Kartu Penyamaran The Devil & Sidang Malam (The Court & Tarot)',
+      skillName: 'Devil in Disguise',
       summary: 'Batas pemahaman matkul ekspansi hingga 200 poin, peluang 30% kartu disamarkan menjadi kartu The Devil Himself gratis (0 Energi, 50:50), menumpuk kartu Devil untuk memicu sidang malam The Court dengan 7 varian Tarot (Carpe Diem vs Judgement).',
       coreMechanicTitle: 'CARA KERJA KARTU PENYAMARAN THE DEVIL',
       coreMechanicDesc: 'Deck awal Rendra berisi 5 teknik biasa ditambah 1 kartu eksklusif The Devil Himself. Batas Pemahaman per matkul mencapai 200 poin (selaras dengan Tugas Akhir 140, 140, dan 190 poin). Di babak reguler, ada peluang 30% kartu di tangan tampil sebagai The Devil Himself berbiaya 0 Energi (Gratis!). Kartu ini memiliki peluang 50:50: separuh waktu adalah kartu teknik biasa yang disamarkan menjadi 0 Energi, dan separuh waktu adalah kartu The Devil asli dengan 1 dari 28 efek rahasia (Efek Positif, Efek Netral, atau Efek Negatif).',
@@ -282,7 +282,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Bot AI ini bekerja mendampinginya di meja belajar, secara mandiri memproses kalkulasi dan kode tugas komputasi di latar belakang tanpa menguras energi fisik Rasheed. ' +
       'Namun algoritma pembelajaran mesin rentan mengalami penurunan akurasi (drift). Semakin tinggi drift, semakin berat beban pikiran Rasheed dan semakin besar peluang model mengalami malfungsi. Jika AI rusak, Rasheed wajib langsung memperbaikinya di terminal laboratorium lewat Sudoku 4×4.',
     laymanSkill: {
-      skillName: 'Asisten AI Sub-Agen Otonom & Sudoku Debugging (Co-Pilot AI)',
+      skillName: 'AI Co-Pilot',
       summary: 'Meja belajar 2 slot (Slot 1 Manual dan Slot 2 Bot AI Otonom), AI otomatis menambah +8 sampai 15 Progres serta +8 sampai 20 Pemahaman per babak tanpa energi, tugas AI bebas Beban Mental, cipratan progres +10% sampai 15%. Setiap 25% drift memberi +1 Beban Mental, dan jika AI rusak wajib langsung diperbaiki lewat Sudoku 4×4 (melewati 2 babak & risiko bolos kuliah).',
       coreMechanicTitle: 'CARA KERJA DUA MEJA & CIPRATAN PROGRES',
       coreMechanicDesc: 'Meja belajar Rasheed memiliki 2 slot khusus: Slot 1 dikerjakan manual oleh Rasheed, dan Slot 2 dikerjakan otomatis oleh bot AI. Tugas berlabel [AI] (seperti koding, simulasi numerik, dan dataset) dapat dipasang di Slot AI, sedangkan tugas [No-AI] (seperti solder fisik dan etika komputasi) wajib dikerjakan manual di Slot 1. Setiap pergantian babak (Pagi ke Siang ke Sore ke Malam), tugas di Slot AI otomatis memperoleh +8 sampai 15 Progres dan +8 sampai 20 Pemahaman tanpa memotong Energi! Tugas di Slot AI juga dikecualikan dari perhitungan Beban Mental. Setiap sub-tugas kecil yang tuntas memberikan cipratan Progres +10% sampai 15% ke tugas besar atau Tugas Akhir induknya. Rasheed kebal terhadap Kejutan Prompt AI dan War Kursi Perpustakaan.',
@@ -300,7 +300,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Karakteristik mentalnya seperti beton pratekan (prestressed concrete): semakin berat beban tugas yang menumpuk di mejanya, struktur kinerjanya justru semakin padat, fokus, dan hemat energi. ' +
       'Namun dunia arsitektur memiliki hukum baku: tidak ada gambar kerja yang boleh dieksekusi sebelum tahap dasar disetujui, dan setiap desain wajib lolos meja asistensi dosen sebelum boleh dituntaskan 100%.',
     laymanSkill: {
-      skillName: 'Ketahanan Buku Studio, Asistensi Dosen 70% & Karantina (Prestressed Resilience)',
+      skillName: 'Prestressed Resilience',
       summary: 'Kinerja makin hemat dan kencang saat beban tugas menumpuk (diskon -1 Energi dan +50% progres), wajib menuntaskan 3 tugas kecil studio di awal (Scale Lock), asistensi dosen wajib pada progres 70% (peluang ACC berbasis pemahaman vs coret merah -20% dan +2 Stres), Karantina Studio Abadi pada akhir chapter (kartu 0 Energi, Joy terkunci 1, Stres terkunci 9, 5 kartu unik dari pagi tanpa tarik ulang, istirahat sebagai pass-turn), serta Kelelahan Studio (Hangover) 1 hari penuh (Energi & Joy maks 5, Stres min 5).',
       coreMechanicTitle: 'CARA KERJA KETAHANAN BUKU STUDIO & GERBANG TUGAS',
       coreMechanicDesc: 'Di awal semester, Nindya dibekali 3 tugas kecil studio dasar. Selama masih ada tugas kecil yang belum selesai, seluruh tugas sedang, besar, dan Tugas Akhir di Laci Tugas terkunci rapat. Nindya wajib menyelesaikan ke-3 tugas kecil ini terlebih dahulu! Namun saat tugas mulai menumpuk di meja: jika Beban Mental mencapai 4 atau lebih, progres kartu naik +25%; jika Beban Mental mencapai 6 atau lebih, biaya seluruh kartu teknik mendapat diskon -1 Energi dan bonus progres melonjak menjadi +50%! (Peringatan: jika Stres mencapai 8 atau lebih saat Beban 6 ke atas, tangan Nindya kram kelelahan menggambar dan pilihan kartu dibatasi hanya 2 kartu per babak selama 2 babak).',
@@ -318,7 +318,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       'Di setiap awal babak Chapter baru (Cycle 1, 5, 9, 13), Pia meracik formulasi dari 3 botol reagen laboratorium: Proton Asam Kuat [H⁺] (Kecepatan Progres), Basa Hidroksida [OH⁻] (Stabilitas Energi dan Stres), dan Katalis Organologam [Cat] (Pemahaman Teori dan Joy). ' +
       'Kombinasi 3 reagen ini memicu salah satu dari 10 Reaksi Kimia Nyata yang aktif memberikan efek laboratoris selama 4 hari penuh!',
     laymanSkill: {
-      skillName: 'Trifecta Reagen Kimia Laboratorium (10 Reaksi Kimia Asli)',
+      skillName: 'Chemical Princess',
       summary: 'Setiap awal Chapter (Cycle 1, 5, 9, 13) wajib meracik formulasi dari 3 botol reagen [H⁺], [OH⁻], dan [Cat] yang menghasilkan 1 dari 10 reaksi kimia asli bahasa Inggris dengan kombinasi efek positif laboratorium dan risiko reaksi terukur selama 4 cycle.',
       coreMechanicTitle: 'CARA KERJA RACIKAN REAGEN KIMIA',
       coreMechanicDesc: 'Di awal setiap Chapter, muncul pop-up lembar praktikum untuk memilih 3 reagen dari botol [H⁺], [OH⁻], dan [Cat]. Formula yang diracik menghasilkan 1 dari 10 reaksi kimia nyata dalam bahasa Inggris yang langsung aktif selama 4 hari (1 Chapter). Pemain bebas memilih kembali kombinasi yang sama di chapter berikutnya. Setiap reaksi kimia memberikan dorongan laboratorium istimewa (Efek Positif) sekaligus efek samping reaksi (Efek Negatif) yang harus diantisipasi.',

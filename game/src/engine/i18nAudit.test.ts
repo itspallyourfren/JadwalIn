@@ -46,6 +46,12 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'researchConsent.actNonAktif',
       'researchConsent.sigClear',
       'researchConsent.settingsBtnStop',
+      'settingsModal.tabPrivacy',
+      'settingsModal.tabCredits',
+      'privacyLegal.privacyTitle',
+      'privacyLegal.medicalDisclaimerTitle',
+      'credits.devTitle',
+      'credits.audioTitle',
     ] as const;
 
     for (const loc of ALL_LOCALES) {

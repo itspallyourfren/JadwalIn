@@ -28,7 +28,7 @@
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "Cierras lo esencial de la tarea sin quedarte puliendo detalles innecesarios toda la noche.",
-      "specialEffect": "Tarea normal (< 85%): +25 Avance base; Tarea normal (≥ 85%) o Tesis: cae drásticamente a +1 Avance."
+      "specialEffect": "Tarea normal (< 85%): +25 Avance base; Tarea normal (≥ 85%) o Tesis: cae drásticamente a +1 Avance. Solo 1 vez por Capítulo (regresa en el siguiente, no se agota)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",

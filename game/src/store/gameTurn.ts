@@ -1,5 +1,5 @@
 // src/store/gameTurn.ts - Turn Logic, Card Actions & Lecture Checks
-import { HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
+import { CYCLES_PER_CHAPTER, HAND_SIZE, MAHIKA_CRITICAL_MAX_STACKS, UNDERSTANDING_CAP } from '../data/constants'
 import jadwalJson from '../data/jadwal_kuliah.json'
 import type { ActionLogEntry, ActiveRunState, CharacterId, ConditionState, CourseName, Phase, PlayerStats, TaskId, TaskRunState, TechniqueId } from '../data/types'
 import { applyEventRestModifiers } from '../engine/campusEvent'
@@ -21,7 +21,7 @@ import {
   isDraftingFatigued,
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
-import { calcMentalBurden, clampStat, getCourseUnderstandingCap } from '../engine/formula'
+import { calcMentalBurden, clampStat, getChapter, getCourseUnderstandingCap } from '../engine/formula'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
 import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
@@ -356,6 +356,16 @@ export const applyTechniqueToRun = (
     v2Run.exhaustPile,
     v2Run.longTermMemoryPile
   )
+  const nextDeferredReturnCards = techniqueId === 'TEK_06'
+    ? [
+        ...(v2Run.deferredReturnCards || []),
+        {
+          techniqueId: 'TEK_06' as TechniqueId,
+          returnAtCycle: getChapter(run.cycle) * CYCLES_PER_CHAPTER + 1,
+          returnAtPhase: 'Pagi' as const,
+        },
+      ]
+    : v2Run.deferredReturnCards
   let combinedConditions = isV2 ? [...(v2Run.activeConditions ?? [])] : [...(run.activeConditions ?? [])]
   if (!isV2) {
     for (const nc of res.newConditions) {
@@ -597,6 +607,7 @@ export const applyTechniqueToRun = (
       discardPile,
       exhaustPile,
       longTermMemoryPile,
+      deferredReturnCards: nextDeferredReturnCards,
       isClutchSubmitted: run.isClutchSubmitted,
       lastRestResult: null,
       lastStudiedCourse: res.studiedCourse ?? run.lastStudiedCourse,

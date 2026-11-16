@@ -400,8 +400,8 @@ export const resolveCardPlayed = (
       longTermMemoryPile: longTermMemoryPile.includes(cardId) ? longTermMemoryPile : [...longTermMemoryPile, cardId],
     }
   }
-  if (cardId === 'TEK_54') {
-    // Spaced echo is handled via deferredReturnCards, not immediately into discard
+  if (cardId === 'TEK_54' || cardId === 'TEK_06') {
+    // Spaced echo / per-chapter cooldown is handled via deferredReturnCards, not immediately into discard
     return {
       discardPile,
       exhaustPile,

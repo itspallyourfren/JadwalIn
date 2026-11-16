@@ -370,6 +370,53 @@ describe('useGameStore state machine', () => {
     expect(run.stats.stress).toBe(8)
   })
 
+  it('TEK_06 can only be played once per chapter (deferred until next chapter Pagi, not exhausted)', () => {
+    useGameStore.getState().initRun('CHR-01', 1234)
+    const task = useGameStore.getState().currentRun!.activeTasks[0]
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? {
+        ...s.currentRun,
+        cycle: 2,
+        phase: 'Siang',
+        deck: ['TEK_01', 'TEK_02', 'TEK_03', 'TEK_04', 'TEK_05', 'TEK_06', 'TEK_07'],
+        hand: ['TEK_06', 'TEK_01', 'TEK_02'],
+        drawPile: ['TEK_03', 'TEK_04'],
+        discardPile: ['TEK_05', 'TEK_07'],
+        exhaustPile: [],
+        deferredReturnCards: [],
+        selectedTaskId: task.id,
+        stats: { energy: 8, joy: 5, stress: 2 },
+      } : null,
+    }))
+
+    useGameStore.getState().executePlayCard('TEK_06', task.id)
+    let run = useGameStore.getState().currentRun!
+    expect(run.exhaustPile).not.toContain('TEK_06')
+    expect(run.discardPile).not.toContain('TEK_06')
+    expect(run.deferredReturnCards).toEqual([
+      { techniqueId: 'TEK_06', returnAtCycle: 5, returnAtPhase: 'Pagi' },
+    ])
+
+    // Still in Chapter 1 (Cycle 3 Pagi): TEK_06 must NOT return or be drawn
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, cycle: 3, phase: 'Pagi' } : null,
+    }))
+    useGameStore.getState().drawPhaseHand()
+    run = useGameStore.getState().currentRun!
+    expect(run.hand).not.toContain('TEK_06')
+    expect(run.discardPile).not.toContain('TEK_06')
+    expect(run.drawPile).not.toContain('TEK_06')
+
+    // Chapter 2 starts (Cycle 5 Pagi): TEK_06 returns to circulation
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun ? { ...s.currentRun, cycle: 5, phase: 'Pagi', drawPile: [], discardPile: [] } : null,
+    }))
+    useGameStore.getState().drawPhaseHand()
+    run = useGameStore.getState().currentRun!
+    expect(run.deferredReturnCards).toEqual([])
+    expect([...run.hand, ...run.drawPile, ...run.discardPile]).toContain('TEK_06')
+  })
+
   it('decrementTasksCountdown auto-completes task if progress meets target when countdown hits 0', () => {
     useGameStore.getState().initRun('CHR-01', 1234)
     const task = useGameStore.getState().currentRun!.activeTasks[0]

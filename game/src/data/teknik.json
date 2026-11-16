@@ -74,7 +74,7 @@
     "energy": -5,
     "joy": -2,
     "stress": 3,
-    "specialEffect": "Tugas Biasa (< 85%): +25 Progres dasar; Tugas Biasa (≥ 85%) atau Tugas Akhir: efektivitas turun drastis menjadi +1 Progres.",
+    "specialEffect": "Tugas Biasa (< 85%): +25 Progres dasar; Tugas Biasa (≥ 85%) atau Tugas Akhir: efektivitas turun drastis menjadi +1 Progres. Hanya bisa keluar 1x per Chapter (kembali di Chapter berikutnya, tidak hangus).",
     "description": "Menuntaskan bagian inti tugas secara strategis lebih cepat tanpa terjebak perfeksionisme berlebihan."
   },
   {

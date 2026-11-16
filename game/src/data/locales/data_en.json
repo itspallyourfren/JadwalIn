@@ -28,7 +28,7 @@
     "TEK_06": {
       "name": "The 85% Rule",
       "description": "Submitting your assignment once it reaches solid quality instead of endlessly chasing perfection.",
-      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: effectiveness drops sharply to +1 Progress."
+      "specialEffect": "Regular Task (< 85%): +25 base Progress; Regular Task (≥ 85%) or Thesis: drops sharply to +1 Progress. Playable once per Chapter (returns next Chapter, does not exhaust)."
     },
     "TEK_07": {
       "name": "Ulysses Pact",

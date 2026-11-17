@@ -33,7 +33,8 @@
     "realDefinition": "Heurística anti-perfeccionismo que postula que alcanzar el 85% de la calidad óptima maximiza la eficiencia a largo plazo, evitando rendimientos decrecientes y parálisis por ansiedad.",
     "cognitiveMechanism": "Frena la utilidad marginal decreciente y el perfeccionismo destructivo. El último 15% de perfección suele consumir el 85% del tiempo y la energía emocional sin marcar una diferencia real en la calificación.",
     "practicalApplication": "Entregar un ensayo con argumentos sólidos y redacción impecable en lugar de pasar la noche en vela obsesionándote con detalles tipográficos mínimos.",
-    "gameplayContext": "Permite entregar de inmediato una tarea cuando alcanza el 85% de avance, dándola por completada al 100% (no aplica a Tesis)."
+    "gameplayContext": "Permite entregar de inmediato una tarea cuando alcanza el 85% de avance, dándola por completada al 100% (no aplica a Tesis).",
+    "creator": "Robert Wilson et al. y Carl Lewis"
   },
   "TEK_07": {
     "realDefinition": "Pre-compromiso irrevocable que ata las decisiones presentes a acciones futuras, eliminando de antemano las tentaciones mediante restricciones autoimpuestas o costos sociales.",
@@ -45,7 +46,8 @@
     "realDefinition": "Protocolo de inicio cognitivo que consiste en comprometerte a trabajar en una tarea temida durante exactamente 10 minutos, con el permiso expreso de detenerte si aún deseas hacerlo.",
     "cognitiveMechanism": "Reduce al mínimo la resistencia psicológica inicial y la energía de activación cognitiva. En más del 80% de los casos, el cerebro supera la inercia y continúa trabajando con naturalidad.",
     "practicalApplication": "Abrir una hoja de cálculo compleja diciéndote: 'Solo organizaré las filas durante 10 minutos; si sigo frustrado, puedo cerrarla'.",
-    "gameplayContext": "Rompe el estancamiento con un 50% de probabilidad de otorgar una gran inyección de avance o una subida directa de comprensión."
+    "gameplayContext": "Rompe el estancamiento con un 50% de probabilidad de otorgar una gran inyección de avance o una subida directa de comprensión.",
+    "originYear": "década de 1970"
   },
   "TEK_09": {
     "realDefinition": "Principio de priorización matutina que establece que la tarea más demandante, ambigua o intimidante (el sapo) debe abordarse en primer lugar antes de atender pendientes menores.",
@@ -93,7 +95,8 @@
     "realDefinition": "Estrategia de estudio activo basada en la recuperación forzada de información de la memoria mediante tarjetas de repaso en lugar de la relectura pasiva.",
     "cognitiveMechanism": "Desencadena el efecto de evaluación (Testing Effect), fortaleciendo las vías de recuperación neural y consolidando la memoria a largo plazo.",
     "practicalApplication": "Mirar el anverso de la tarjeta e intentar recitar la definición en voz alta antes de girarla para comprobar la respuesta.",
-    "gameplayContext": "Ejecuta una prueba inmediata de retención con bonificaciones adicionales si cuentas con suficiente energía."
+    "gameplayContext": "Ejecuta una prueba inmediata de retención con bonificaciones adicionales si cuentas con suficiente energía.",
+    "creator": "Hermann Ebbinghaus y John Dunlosky et al."
   },
   "TEK_17": {
     "realDefinition": "Sistema de lectura activa en 5 fases: Explorar (Survey), Preguntar (Question), Leer (Read), Recitar (Recite) y Repasar (Review), para dominar textos académicos densos.",
@@ -165,7 +168,8 @@
     "realDefinition": "Tablero visual ágil que monitoriza el flujo de tareas en columnas: Por Hacer, En Proceso y Hecho, con un límite estricto de tareas simultáneas (WIP).",
     "cognitiveMechanism": "Proporciona retroalimentación visual continua y externaliza la memoria de trabajo, impidiendo la saturación por multitarea.",
     "practicalApplication": "Mover notas adhesivas de 'Redacción' a 'Revisión' en una pizarra, asegurando no tener más de 2 tareas activas en la mesa.",
-    "gameplayContext": "Roba cartas adicionales cada vez que una tarea activa en el escritorio llega a su término."
+    "gameplayContext": "Roba cartas adicionales cada vez que una tarea activa en el escritorio llega a su término.",
+    "originYear": "década de 1940 / 2010"
   },
   "TEK_31": {
     "realDefinition": "Herramienta metacognitiva: contar en cuenta regresiva '5-4-3-2-1' y ponerse en movimiento físico antes de que el cerebro invente excusas.",
@@ -321,13 +325,16 @@
     "realDefinition": "Falacia informal que rechaza el valor de una clase o tarea basándose en la aversión personal hacia el profesor en lugar del contenido académico.",
     "cognitiveMechanism": "Mecanismo de racionalización defensiva que permite al estudiante evadir el esfuerzo de una materia exigente justificándose en su desagrado.",
     "practicalApplication": "Separar con madurez tus emociones hacia el docente del valor formativo real que sus contenidos aportan a tu carrera.",
-    "gameplayContext": "Pasiva en mano: incrementa en +2 el estrés ocasionado por cualquier carta de estudio jugada durante la fase."
+    "gameplayContext": "Pasiva en mano: incrementa en +2 el estrés ocasionado por cualquier carta de estudio jugada durante la fase.",
+    "creator": "John Locke y la Tradición Lógica Clásica"
   },
   "FAL_02": {
     "realDefinition": "Falacia que distorsiona una rúbrica o tarea compleja convirtiéndola en una caricatura absurda para justificar hacer un trabajo mediocre.",
     "cognitiveMechanism": "Reduce la ansiedad ante estándares elevados minimizando el valor de la tarea y convenciéndote de que no merece ser tomada en serio.",
     "practicalApplication": "Entender los objetivos de aprendizaje genuinos detrás de una rúbrica estricta en lugar de tacharla de burocracia inútil.",
-    "gameplayContext": "Pasiva en mano: reduce a 0 todos los Puntos de Comprensión obtenidos mediante cartas de estudio en esta fase."
+    "gameplayContext": "Pasiva en mano: reduce a 0 todos los Puntos de Comprensión obtenidos mediante cartas de estudio en esta fase.",
+    "creator": "Aristóteles y la Lógica Informal Moderna",
+    "originYear": "350 a.C. / 1950s"
   },
   "FAL_03": {
     "realDefinition": "Sesgo cognitivo que se enfoca en los pocos casos que aprobaron sin estudiar, ignorando a la inmensa mayoría que reprobó por postergar.",
@@ -345,18 +352,95 @@
     "realDefinition": "Distorsión cognitiva que reduce una situación académica compleja a dos extremos opuestos: o entrega perfecta o fracaso absoluto.",
     "cognitiveMechanism": "El pensamiento de 'todo o nada' genera una severa ansiedad anticipatoria que arruina el placer de aprender y causa parálisis.",
     "practicalApplication": "Asumir que el aprendizaje es un proceso gradual: entregar un borrador al 70% es infinitamente mejor que una obra maestra no iniciada.",
-    "gameplayContext": "Pasiva en mano: provoca una caída inmediata de -2 de Joy cada vez que se juega una carta de estudio."
+    "gameplayContext": "Pasiva en mano: provoca una caída inmediata de -2 de Joy cada vez que se juega una carta de estudio.",
+    "creator": "Tradición Lógica Dicotómica y Aaron T. Beck"
   },
   "TEK_59": {
     "realDefinition": "La desconexión psicológica total al regresar a casa ayuda a reponer las reservas emocionales y físicas agotadas tras entregas intensas.",
     "cognitiveMechanism": "El entorno familiar seguro reduce el cortisol crónico, restaura la regulación emocional y evita el desgaste prolongado.",
     "practicalApplication": "Cuando termines todas tus obligaciones antes de tiempo, permítete una pausa real lejos de la presión del campus.",
-    "gameplayContext": "Carta especial de cierre (1 uso). Recupera +8 Pilas, +5 Ánimo, -6 Estrés, limpia estados negativos temporales y salta 2 ciclos sin faltas."
+    "gameplayContext": "Carta especial de cierre (1 uso). Recupera +8 Pilas, +5 Ánimo, -6 Estrés, limpia estados negativos temporales y salta 2 ciclos sin faltas.",
+    "creator": "Psicología de Recuperación y Restauración Social"
   },
   "TEK_60": {
     "realDefinition": "El tiempo libre autónomo es descanso recreativo elegido libremente tras cumplir tus responsabilidades principales, sin culpa por descansar.",
     "cognitiveMechanism": "Brinda una recompensa dopaminérgica saludable que asocia terminar a tiempo con calma genuina.",
     "practicalApplication": "Disfruta tus pasatiempos o videojuegos sin remordimientos una vez que entregaste todo.",
     "gameplayContext": "Carta especial de cierre (1 uso). Recupera +4 Pilas, +4 Ánimo, -4 Estrés, quita 1 estado negativo y suma +1 Reintento sin saltar ciclos."
+  },
+  "NEG_01": {
+    "realDefinition": "Tendencia psicológica a idealizar recuerdos pasados como refugio cálido frente a la presión de las tareas actuales.",
+    "cognitiveMechanism": "Bajo estrés agudo, los recuerdos pueden impulsar la motivación (Memoria Positiva) o volverse una sobrecarga maldita si la ansiedad supera tu energía.",
+    "practicalApplication": "Usa tus logros previos como evidencia de capacidad para superar retos hoy, no como excusa para evadir el presente.",
+    "gameplayContext": "Carta exclusiva de Pensamiento Negativo de Senja. En normal resta -3 Ánimo y bloquea mano 2 fases; en Rumiación añade Memoria (todas x3, y con Estrés > Costo se agota al jugarla).",
+    "creator": "Rumiación Nostálgica y Retrospección Rosa",
+    "originYear": "Psicología Cognitiva Moderna"
+  },
+  "NEG_02": {
+    "realDefinition": "Sensación psicológica de encierro y ahogo cuando exigencias, entregas y pensamientos se estrechan a la vez.",
+    "cognitiveMechanism": "La presión sostenida induce visión de túnel atencional, reduciendo las opciones percibidas hasta sentir falta de aire.",
+    "practicalApplication": "Cuando el escritorio agobie, cambia brevemente de lugar o reduce el foco a un único paso diminuto.",
+    "gameplayContext": "Carta exclusiva de Senja. Limita el robo a 1 carta en modo normal o agota toda la mano tras actuar en Rumiación.",
+    "originYear": "Psicología Clínica"
+  },
+  "NEG_03": {
+    "realDefinition": "Estado en el que la persona deja de intentar cambiar una situación adversa creyendo que su esfuerzo no altera el resultado.",
+    "cognitiveMechanism": "Tropiezos repetidos condicionan pasividad en el autocontrol aunque existan vías reales de recuperación.",
+    "practicalApplication": "Recupera agencia con metas cortas de 10 minutos para demostrarle a tu mente que tus acciones siguen moviendo la aguja.",
+    "gameplayContext": "Carta exclusiva de Senja. Fija Pilas en 3 por 2 fases normalmente, o fuerza 1 carta con Pilas en 10 durante Rumiación."
+  },
+  "NEG_04": {
+    "realDefinition": "Patrón de regulación emocional a corto plazo que pospone o suelta deberes para calmar la ansiedad inmediata.",
+    "cognitiveMechanism": "El cerebro prioriza aliviar el malestar evitando el detonante (la tarea), agravando la acumulación posterior.",
+    "practicalApplication": "Reduce la exigencia perfeccionista en los primeros minutos para no huir antes de empezar.",
+    "gameplayContext": "Carta exclusiva de Senja. Bloquea robo técnico normalmente, o devuelve las tareas al cajón, suma +2 Estrés y quita -20 Avance a hasta 2 tareas normales (sin tocar la Tesis) en Rumiación."
+  },
+  "NEG_05": {
+    "realDefinition": "Distorsión cognitiva de imponerse etiquetas negativas permanentes ('soy inútil', 'soy tonto') tras errores puntuales.",
+    "cognitiveMechanism": "Confundir un fallo conductual con identidad defectuosa hunde la autoeficacia.",
+    "practicalApplication": "Separa tu valor personal del resultado de una entrega: falla la estrategia, no tu valía.",
+    "gameplayContext": "Carta exclusiva de Senja. Apaga efectos especiales 2 fases normalmente o grava un Título Negativo permanente en Rumiación."
+  },
+  "SIN_01": {
+    "realDefinition": "Canalizar la frustración o enojo agudo en activación explosiva a corto plazo para romper bloqueos.",
+    "cognitiveMechanism": "La ira eleva la respuesta simpática e impulsa la acción inmediata (Ello), aunque multiplica la fatiga y el estrés cognitivo.",
+    "practicalApplication": "Usa ráfagas de urgencia solo para destrabar el arranque y cambia pronto a un ritmo calmado.",
+    "gameplayContext": "La máscara Wrath duplica el Avance (2x) pero también duplica el Estrés ganado y suma +2 de Pilas fuera de Finale."
+  },
+  "SIN_02": {
+    "realDefinition": "Perfeccionismo de reflector único que brilla al enfocarse en una meta y se quiebra bajo multitarea.",
+    "cognitiveMechanism": "El enfoque único elimina el residuo atencional, mientras que dividir la atención genera tensión perfeccionista.",
+    "practicalApplication": "Deja solo 1 prioridad real sobre el escritorio cuando apliques trabajo profundo y no rechaces pausas necesarias.",
+    "gameplayContext": "Pride otorga +20 Avance, +20 Entendimiento y 15% al cajón con 1 tarea en mesa, pero bloquea cambios y penaliza múltiples tareas."
+  },
+  "SIN_03": {
+    "realDefinition": "Acaparar opciones y materiales sin descanso hasta bloquear la memoria de trabajo y la regulación de energía.",
+    "cognitiveMechanism": "Ampliar alternativas ayuda a conectar ideas, pero el exceso cognitivo bloquea la recuperación y la flexibilidad.",
+    "practicalApplication": "Abre grandes volúmenes de estudio únicamente con reservas de energía estables y pausas garantizadas.",
+    "gameplayContext": "Greed amplía la mano a 6 cartas y duplica Entendimiento (2x), fijando las Pilas en 4 y prohibiendo Descanso y Cambio."
+  },
+  "SIN_04": {
+    "realDefinition": "Estrategia de ahorro energético que sacrifica velocidad inmediata para acelerar la recarga psicofisiológica.",
+    "cognitiveMechanism": "Reducir el esfuerzo exigido mientras se potencia el descanso reactiva el sistema parasimpático y repone funciones ejecutivas.",
+    "practicalApplication": "Cuando estés agotado, bajar temporalmente la exigencia acelera un regreso sostenible mucho más que forzar el ritmo.",
+    "gameplayContext": "Sloth reduce a 0 el costo de Pilas de cartas y duplica el descanso (2x), reduciendo un -60% el Avance fuera de Finale."
+  },
+  "SIN_05": {
+    "realDefinition": "Impulso de estudio en atracón que consume múltiples materiales de golpe sin filtrar su desgaste pico.",
+    "cognitiveMechanism": "Agrupar tareas dispara el volumen momentáneo, pero cobra al instante los picos máximos de fatiga y carga emocional.",
+    "practicalApplication": "Evalúa el costo combinado emocional y energético antes de apilar varias entregas exigentes en un mismo bloque.",
+    "gameplayContext": "Gluttony activa hasta 3 cartas simultáneas conservando 2 en el mazo, aplicando el mayor costo, peor Ánimo y mayor Estrés."
+  },
+  "SIN_06": {
+    "realDefinition": "Impulso competitivo que arde cuando vas muy atrás y se apaga al sentir que la ventaja ya está cerca.",
+    "cognitiveMechanism": "La comparación ascendente detona compensación fuerte al inicio (0-50%), perdiendo fuerza intrínseca arriba del 50%.",
+    "practicalApplication": "Aprovecha la urgencia inicial para despegar rápido y usa metas estructuradas para cerrar el tramo final.",
+    "gameplayContext": "Envy otorga 2x Avance en 0-25% y +50% en 26-50%, cayendo a 0.5x en 51-75% y 0 arriba de 75% fuera de Finale."
+  },
+  "SIN_07": {
+    "realDefinition": "Entrega total al entusiasmo y pasión creativa que transforma afecto positivo en avance masivo vaciando la energía.",
+    "cognitiveMechanism": "El arousal dopaminérgico acelera la fluidez creativa, aunque sin freno agota por completo las reservas físicas.",
+    "practicalApplication": "Aprovecha olas altas de entusiasmo en retos exigentes asegurando un plan de descanso justo al terminar.",
+    "gameplayContext": "Lust suma +15% Avance y +15% Entendimiento por punto de Ánimo y vacía las Pilas a 0 tras jugar fuera de Finale."
   }
 }

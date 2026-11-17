@@ -10,10 +10,12 @@ import { soundManager } from './AudioPlayer';
 import { getCardAsset } from '../data/assetMap';
 import { CLOSING_PHASE_CARDS, CLOSING_PHASE_REAL_WORLD_ENTRIES } from '../data/closingPhaseCards';
 import { FALLACY_CARDS, FALLACY_REAL_WORLD_ENTRIES, isFallacyCard } from '../data/fallacyCards';
+import { SENJA_NEGATIVE_THOUGHT_CARDS, SENJA_REAL_WORLD_ENTRIES, isSenjaNegativeThoughtCard } from '../data/senjaCards';
+import { KARSA_SEVEN_SINS_CARDS, KARSA_REAL_WORLD_ENTRIES, isKarsaSinCard } from '../data/karsaCards';
 import { EXCLUSIVE_TECHNIQUE_IDS, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, tTier, tPhase, localizeTechnique, cleanCardName } from '../engine/i18n';
+import { t, tTier, tPhase, localizeTechnique, localizeRealWorldTechnique, cleanCardName } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
 import teknikRealitaJson from '../data/teknik_realita.json';
 import type { CardTier, TechniqueData, TechniqueId, RealWorldTechnique } from '../data/types';
@@ -31,9 +33,18 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
 }) => {
   const locale = useSettingsStore((s) => s.locale);
   const allTeknik = useMemo(() => [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS], []);
-  const allCatalogCards: TechniqueData[] = useMemo(() => [...allTeknik, ...FALLACY_CARDS], [allTeknik]);
+  const allCatalogCards: TechniqueData[] = useMemo(
+    () => [...allTeknik, ...FALLACY_CARDS, ...SENJA_NEGATIVE_THOUGHT_CARDS, ...KARSA_SEVEN_SINS_CARDS],
+    [allTeknik]
+  );
   const allRealWorld: RealWorldTechnique[] = useMemo(
-    () => [...(teknikRealitaJson as RealWorldTechnique[]), ...FALLACY_REAL_WORLD_ENTRIES, ...CLOSING_PHASE_REAL_WORLD_ENTRIES],
+    () => [
+      ...(teknikRealitaJson as RealWorldTechnique[]),
+      ...FALLACY_REAL_WORLD_ENTRIES,
+      ...CLOSING_PHASE_REAL_WORLD_ENTRIES,
+      ...SENJA_REAL_WORLD_ENTRIES,
+      ...KARSA_REAL_WORLD_ENTRIES,
+    ],
     []
   );
 
@@ -42,12 +53,12 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
   const [inspectedCardId, setInspectedCardId] = useState<TechniqueId | null>(null);
 
   const isFictionalCard = (id: TechniqueId): boolean => {
-    return EXCLUSIVE_TECHNIQUE_IDS.includes(id);
+    return EXCLUSIVE_TECHNIQUE_IDS.includes(id) || isKarsaSinCard(id);
   };
 
   const matchesTier = (card: TechniqueData): boolean => {
     if (tierFilter !== 'ALL') {
-      if (isFallacyCard(card.id)) return false;
+      if (isFallacyCard(card.id) || isSenjaNegativeThoughtCard(card.id)) return false;
       if (getCardTier(card.rarity) !== tierFilter) return false;
     }
     return true;
@@ -58,11 +69,11 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
     [allTeknik, tierFilter]
   );
   const fictionalCards = useMemo(
-    () => allTeknik.filter((t) => isFictionalCard(t.id) && matchesTier(t)),
+    () => [...allTeknik, ...KARSA_SEVEN_SINS_CARDS].filter((t) => isFictionalCard(t.id) && matchesTier(t)),
     [allTeknik, tierFilter]
   );
   const fallacyCards = useMemo(
-    () => FALLACY_CARDS.filter((t) => matchesTier(t)),
+    () => [...FALLACY_CARDS, ...SENJA_NEGATIVE_THOUGHT_CARDS].filter((t) => matchesTier(t)),
     [tierFilter]
   );
 
@@ -194,6 +205,27 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
               : locale === 'es-MX'
               ? 'Farol psicológico judicial de Rendra: Disfraza cartas en mano para maniobras tácticas en The Court.'
               : 'Rendras psychological court bluff: Disguises cards in hand for tactical maneuvers in The Court.',
+        };
+      case 'SIN_01':
+      case 'SIN_02':
+      case 'SIN_03':
+      case 'SIN_04':
+      case 'SIN_05':
+      case 'SIN_06':
+      case 'SIN_07':
+        return {
+          owner: 'Karsa',
+          role: isExclRole,
+          desc:
+            locale === 'id'
+              ? 'Topeng Seven Deadly Sins Karsa: menyulap kartu teknik menjadi salah satu topeng panggung ekstrem hingga memuncak di Finale Performance.'
+              : locale === 'ja'
+              ? 'カルサの「七つの大罪」仮面：学習カードを極限の舞台マスクへと変貌させ、フィナーレ演出へ繋げる。'
+              : locale === 'zh'
+              ? '卡尔萨的七宗罪面具：将学习技巧牌转化为极端戏剧面具，最终积蓄至终章高潮 Finale Performance。'
+              : locale === 'es-MX'
+              ? 'Máscaras de los Siete Pecados de Karsa: transforma cartas de estudio en máscaras teatrales extremas rumbo al Finale Performance.'
+              : 'Karsa’s Seven Deadly Sins stage masks: transforms technique cards into extreme theatrical personas building toward Finale Performance.',
         };
       default:
         return {
@@ -604,7 +636,9 @@ export const TechniqueCatalogView: React.FC<TechniqueCatalogViewProps> = ({
                           <span>{t('catalog.creatorRef', undefined, locale)}</span>
                         </span>
                         <strong className="text-base font-black text-[#3D2614] block">
-                          {activeRealWorldTheory?.creator ?? (locale === 'id' ? 'Literatur Psikologi & Manajemen Waktu' : 'Psychology & Time Management Literature')}
+                          {activeRealWorldTheory
+                            ? localizeRealWorldTechnique(activeRealWorldTheory, locale).creator
+                            : t('catalog.generalLiterature', undefined, locale)}
                         </strong>
                       </div>
 

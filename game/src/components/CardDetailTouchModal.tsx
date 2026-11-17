@@ -5,7 +5,11 @@ import { X, Check, Sparkles } from 'lucide-react';
 import { AnimeCardView } from './AnimeCardView';
 import { ModalBackdrop } from './ModalBackdrop';
 import { modalVariants } from './motion';
-import type { TechniqueData, TechniqueId } from '../data/types';
+import type { KarsaSinId, TechniqueData, TechniqueId } from '../data/types';
+import { KARSA_MASK_ICONS } from '../data/assetMap';
+import { KARSA_SINS_META } from '../data/karsaCards';
+import { isFallacyCard } from '../data/fallacyCards';
+import { getSenjaNegativeThoughtSpecialEffect, isSenjaNegativeThoughtCard } from '../data/senjaCards';
 import type { EffectiveCardStats } from '../engine/technique';
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { soundManager } from './AudioPlayer';
@@ -20,6 +24,14 @@ export interface CardDetailTouchModalProps {
   isFree?: boolean;
   effectiveEnergy?: number;
   effectiveStats?: EffectiveCardStats;
+  isSenjaRumination?: boolean;
+  isSenjaTitledActive?: boolean;
+  characterId?: string;
+  senjaMemoryStatus?: 'POSITIVE_3X' | 'NEGATIVE_EXHAUST' | null;
+  isSenjaForcedCard?: boolean;
+  isSenjaClaustrum?: boolean;
+  karsaMask?: KarsaSinId | null;
+  isKarsaFinale?: boolean;
   onPlaceOnTable: (cardId: TechniqueId) => void;
   onClose: () => void;
 }
@@ -32,6 +44,14 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
   isFree,
   effectiveEnergy,
   effectiveStats,
+  isSenjaRumination,
+  isSenjaTitledActive,
+  characterId,
+  senjaMemoryStatus,
+  isSenjaForcedCard,
+  isSenjaClaustrum,
+  karsaMask,
+  isKarsaFinale,
   onPlaceOnTable,
   onClose,
 }) => {
@@ -105,6 +125,12 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 disabledReason={disabledReason}
                 effectiveEnergy={effectiveEnergy}
                 effectiveStats={effectiveStats}
+                characterId={characterId}
+                senjaMemoryStatus={senjaMemoryStatus}
+                isSenjaForcedCard={isSenjaForcedCard}
+                isSenjaClaustrum={isSenjaClaustrum}
+                karsaMask={karsaMask}
+                locale={locale}
               />
             </div>
 
@@ -117,60 +143,130 @@ export const CardDetailTouchModal: React.FC<CardDetailTouchModalProps> = ({
                 <p className="text-xs font-bold text-[#7A583A] mt-0.5">
                   {card.description}
                 </p>
+                {characterId === 'CHR-15' && karsaMask && (() => {
+                  const meta = KARSA_SINS_META[karsaMask];
+                  const sinName = t(`karsa.sin_${karsaMask}_name`, undefined, locale);
+                  return (
+                    <div
+                      className="mt-2 rounded-xl border-2 p-2.5 flex items-start gap-2.5"
+                      style={{ backgroundColor: meta.paperTintHex, borderColor: meta.borderHex }}
+                    >
+                      <img src={KARSA_MASK_ICONS[karsaMask]} alt={sinName} className="w-8 h-8 object-contain shrink-0" />
+                      <div className="text-xs leading-snug min-w-0">
+                        <span className="font-black uppercase tracking-wider block" style={{ color: meta.accentHex }}>
+                          {t('karsa.maskBadgeCard', { sin: sinName }, locale)}
+                        </span>
+                        <span className="block font-bold text-[#065F46]">+ {t(`karsa.sin_${karsaMask}_pos`, undefined, locale)}</span>
+                        {!isKarsaFinale && (
+                          <span className="block font-bold text-[#9F1239]">− {t(`karsa.sin_${karsaMask}_neg`, undefined, locale)}</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
-              {/* Stat Impact Grid */}
-              <div className="grid grid-cols-3 gap-2 text-xs font-black">
-                <div className="p-2 rounded-xl bg-[#5170FF]/10 border border-[#5170FF]/30 text-center">
-                  <span className="block text-xs text-[#5170FF] font-black uppercase">
-                    {t('common.energy', undefined, locale).toUpperCase()}
-                  </span>
-                  <span className="text-base text-[#5170FF]">
-                    {isFree ? `${t('common.free', undefined, locale)} (0⚡)` : card.energy > 0 ? `+${card.energy}` : card.energy}
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#F0E714]/15 border border-[#F0E714]/40 text-center">
-                  <span className="block text-xs text-[#854D0E] font-black uppercase">
-                    {t('common.joy', undefined, locale).toUpperCase()}
-                  </span>
-                  <span className="text-base text-[#854D0E]">
-                    {card.joy > 0 ? `+${card.joy}` : card.joy}
-                  </span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#FF3600]/10 border border-[#FF3600]/30 text-center">
-                  <span className="block text-xs text-[#FF3600] font-black uppercase">
-                    {t('common.stress', undefined, locale).toUpperCase()}
-                  </span>
-                  <span className="text-base text-[#FF3600]">
-                    {card.stress > 0 ? `+${card.stress}` : card.stress}
-                  </span>
-                </div>
-              </div>
+              {/* Stat Impact Grid (WYSIWYG-synchronized) */}
+              {(() => {
+                const effE = effectiveStats?.energy ?? effectiveEnergy ?? (isFree ? 0 : card.energy);
+                const effJ = effectiveStats?.joy ?? card.joy;
+                const effS = effectiveStats?.stress ?? card.stress;
+                const effU = effectiveStats?.understanding ?? card.understanding;
+                const effP = effectiveStats?.progress ?? card.progress;
+                return (
+                  <>
+                    <div className="grid grid-cols-3 gap-2 text-xs font-black">
+                      <div className="p-2 rounded-xl bg-[#5170FF]/10 border border-[#5170FF]/30 text-center">
+                        <span className="block text-xs text-[#5170FF] font-black uppercase">
+                          {t('common.energy', undefined, locale).toUpperCase()}
+                        </span>
+                        <span className="text-base text-[#5170FF]">
+                          {isFree || effE === 0 ? `${t('common.free', undefined, locale)} (0⚡)` : effE > 0 ? `+${effE}` : effE}
+                        </span>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#F0E714]/15 border border-[#F0E714]/40 text-center">
+                        <span className="block text-xs text-[#854D0E] font-black uppercase">
+                          {t('common.joy', undefined, locale).toUpperCase()}
+                        </span>
+                        <span className="text-base text-[#854D0E]">
+                          {effJ > 0 ? `+${effJ}` : effJ}
+                        </span>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#FF3600]/10 border border-[#FF3600]/30 text-center">
+                        <span className="block text-xs text-[#FF3600] font-black uppercase">
+                          {t('common.stress', undefined, locale).toUpperCase()}
+                        </span>
+                        <span className="text-base text-[#FF3600]">
+                          {effS > 0 ? `+${effS}` : effS}
+                        </span>
+                      </div>
+                    </div>
 
-              {/* Output: Pemahaman & Progres */}
-              <div className="grid grid-cols-2 gap-2 text-xs font-black">
-                <div className="p-2 rounded-xl bg-[#FF976A]/10 border border-[#FF976A]/30 flex justify-between items-center px-3">
-                  <span className="text-[#9A3412]">{t('common.understanding', undefined, locale)}</span>
-                  <span className="text-[#EA580C] text-sm font-black">+{card.understanding} pt</span>
-                </div>
-                <div className="p-2 rounded-xl bg-[#FF73FE]/10 border border-[#FF73FE]/30 flex justify-between items-center px-3">
-                  <span className="text-[#86198F]">{t('common.progress', undefined, locale)}</span>
-                  <span className="text-[#C026D3] text-sm font-black">+{card.progress} pt</span>
-                </div>
-              </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs font-black">
+                      <div className="p-2 rounded-xl bg-[#FF976A]/10 border border-[#FF976A]/30 flex justify-between items-center px-3">
+                        <span className="text-[#9A3412]">{t('common.understanding', undefined, locale)}</span>
+                        <span className="text-[#EA580C] text-sm font-black">+{effU} pt</span>
+                      </div>
+                      <div className="p-2 rounded-xl bg-[#FF73FE]/10 border border-[#FF73FE]/30 flex justify-between items-center px-3">
+                        <span className="text-[#86198F]">{t('common.progress', undefined, locale)}</span>
+                        <span className="text-[#C026D3] text-sm font-black">+{effP} pt</span>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
 
-              {/* Special Effect Box if present */}
-              {card.specialEffect && (
-                <div className="p-3 rounded-xl bg-[#FAF0E6] border border-[#D4C3A3] text-xs font-bold text-[#3D2614] flex items-start gap-2">
-                  <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
-                  <div className="flex-1 min-w-0">
-                    <span className="text-xs font-black text-[#B45309] uppercase tracking-wider block mb-0.5">
-                      {t('cardInspector.specialEffectTitle', undefined, locale)}:
-                    </span>
-                    <p className="leading-snug">{card.specialEffect}</p>
-                  </div>
-                </div>
-              )}
+              {/* Titled Flat-Only Notice + Special Effect Box */}
+              {(() => {
+                const isNegThought = isSenjaNegativeThoughtCard(card.id);
+                const isSpecialMuted =
+                  Boolean(isSenjaTitledActive) && !isNegThought && !isFallacyCard(card.id) && card.isPlayable !== false;
+                const displayedSpecialEffect =
+                  isNegThought && isSenjaRumination !== undefined
+                    ? (getSenjaNegativeThoughtSpecialEffect(card.id, isSenjaRumination, locale) ?? card.specialEffect)
+                    : card.specialEffect;
+                return (
+                  <>
+                    {isSpecialMuted && (
+                      <div className="p-2.5 rounded-xl bg-[#EFECE6] border border-[#78716C] text-xs font-black text-[#292524]">
+                        {t('senja.titledActiveNotice', undefined, locale)}
+                      </div>
+                    )}
+                    {displayedSpecialEffect && (
+                      <div className="p-3 rounded-xl bg-[#FAF0E6] border border-[#D4C3A3] text-xs font-bold text-[#3D2614] flex items-start gap-2">
+                        <Sparkles size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+                        <div className="flex-1 min-w-0">
+                          <span className="text-xs font-black text-[#B45309] uppercase tracking-wider block mb-0.5">
+                            {t('cardInspector.specialEffectTitle', undefined, locale)}:
+                          </span>
+                          <p className={`leading-snug whitespace-pre-line ${isSpecialMuted ? 'opacity-50 line-through' : ''}`}>
+                            {displayedSpecialEffect}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {characterId === 'CHR-14' && (senjaMemoryStatus || isSenjaForcedCard || isSenjaClaustrum) && (
+                      <div className="p-3 rounded-xl bg-[#EEF2FF] border border-[#818CF8] text-xs font-semibold text-[#1E1B4B] space-y-1.5">
+                        <span className="text-xs font-black text-[#3730A3] uppercase tracking-wider block">
+                          {t('senja.badgeInfoTitle', undefined, locale)}
+                        </span>
+                        {isSenjaForcedCard && (
+                          <p className="leading-snug">• {t('senja.forcedCardInfo', undefined, locale)}</p>
+                        )}
+                        {senjaMemoryStatus === 'POSITIVE_3X' && (
+                          <p className="leading-snug text-[#065F46]">• {t('senja.memoryPositiveInfo', undefined, locale)}</p>
+                        )}
+                        {senjaMemoryStatus === 'NEGATIVE_EXHAUST' && (
+                          <p className="leading-snug text-[#9F1239]">• {t('senja.memoryExhaustInfo', undefined, locale)}</p>
+                        )}
+                        {isSenjaClaustrum && (
+                          <p className="leading-snug text-[#312E81]">• {t('senja.claustrumInfo', undefined, locale)}</p>
+                        )}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
 
               {/* Disabled Alert if cannot be played */}
               {!isPlayable && (

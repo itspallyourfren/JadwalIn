@@ -5,9 +5,9 @@ export const WARTA_EN: WartaLocaleContent = {
   "shell": {
     "buttonLabel": "Updates",
     "mastheadBadge": "Official Developer Patch Notes",
-    "mastheadLine": "Jadwal-In! Transparent Changelog · Edition V2.5 · Full Balance Overhaul, 8 New Events & Card Timers",
+    "mastheadLine": "Jadwal-In! Transparent Changelog · Edition V2.6 · New Character Karsa, 7 Deadly Sins & Finale Performance",
     "title": "Update Notes",
-    "activeVersionPill": "VERSION 2.5 ACTIVE",
+    "activeVersionPill": "VERSION 2.6 ACTIVE",
     "prevPageTitle": "Previous Page",
     "nextPageTitle": "Next Page",
     "closeTitle": "Close Update Notes",
@@ -18,15 +18,15 @@ export const WARTA_EN: WartaLocaleContent = {
     {
       "id": "latest",
       "pageLabel": "P. 01",
-      "label": "Update V2.5",
-      "sub": "Balance & 8 Events",
-      "footerTip": "Multipliers stay uncapped! Watch the new top-bar Card Lock timers and explore 8 new Campus Events."
+      "label": "Update V2.6",
+      "sub": "Karsa & 7 Deadly Sins",
+      "footerTip": "Play Karsa with the 7 Deadly Sins masks and push the FP Counter to 49 to unlock a penalty-free Finale Performance!"
     },
     {
       "id": "cards",
       "pageLabel": "P. 02",
-      "label": "Card Tuning V2.5",
-      "sub": "17 Card Updates",
+      "label": "Card Tuning V2.6",
+      "sub": "7 New Masks + 23 Logs",
       "footerTip": "Use the Buff, Adjust, or Rework filters and search box to inspect every card change and developer reason."
     },
     {
@@ -38,52 +38,82 @@ export const WARTA_EN: WartaLocaleContent = {
     }
   ],
   "latest": {
-    "badge": "LATEST RELEASE · V2.5",
-    "subtitle": "Comprehensive Balance Pass, 8 New Campus Events & Card Lock Chips",
-    "headline": "Major V2.5 Balance Update: 17 Cards Tuned, Equalized Lab Reactions & 8 New Events!",
-    "summary": "Version 2.5 delivers a comprehensive balance overhaul while keeping combo multipliers completely uncapped: 17 cards rebalanced, dedicated Card Lock countdown badges in the top bar, all 10 Pia lab reactions balanced via 10,000 simulated runs, smoother grade bands with >100 over-cap score bonuses, and 8 new Campus Events!",
-    "pillarHeader": "V2.5 KEY RELEASE PILLARS",
+    "badge": "LATEST RELEASE · V2.6",
+    "subtitle": "New Character Karsa (Theatre Arts), 7 Deadly Sins Masks & Out-of-Time Finale Performance",
+    "headline": "Major V2.6 Release: Meet Karsa, 7 Deadly Sins Masks, Custom Card Frames & Finale Performance!",
+    "summary": "Version 2.6 introduces Karsa from B.A. Theatre Arts (FIB)! Balance Freudian Id, Superego, and Ego across 7 Deadly Sins masks that transform how your hand behaves—then seize the spotlight in Finale Performance outside normal time with every downside removed.",
+    "pillarHeader": "V2.6 KEY RELEASE PILLARS",
     "highlights": [
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Cards",
+        "badgeLabel": "New Hero",
         "badgeBg": "bg-[#DCFCE7]",
         "badgeText": "text-[#166534]",
         "badgeBorder": "border-[#86EFAC]",
-        "title": "17 Card Tweaks & Uncapped Multipliers",
-        "desc": "Rule of 85, Ivy Lee, Biological Prime Time, Seinfeld, Feynman, Leitner, and Side Hustle tuned while multipliers remain uncapped."
-      },
-      {
-        "categoryKey": "UX",
-        "badgeLabel": "Top Bar",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "Card Lock Countdown Badges",
-        "desc": "Each locked card (Chapter limit, cycle wait, delayed echo, or permanent use) displays its own chip with remaining days until return."
+        "title": "Playable Character Karsa (Seven Deadly Sins)",
+        "desc": "Theatre Arts actor featuring 6 courses (23 SKS), 20 bespoke tasks, and 7 game-altering Deadly Sins masks."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Characters",
+        "badgeLabel": "Finale",
         "badgeBg": "bg-[#FEF3C7]",
         "badgeText": "text-[#B45309]",
         "badgeBorder": "border-[#FCD34D]",
-        "title": "Character Tuning & Equalized Lab Reactions",
-        "desc": "Pure buffs for Celyn, 3-turn Zone for Sheva, 2x Hangout odds for Raden, balanced Fabian/Nirmala/Divan, and 10 equal A-tier Pia reactions."
+        "title": "Freudian Dynamics & Finale Performance",
+        "desc": "Hitting FP Counter 20 (Superego + Id - Ego) triggers 4 out-of-time Finale actions with zero drawbacks and a Performance Bar burst."
+      },
+      {
+        "categoryKey": "UX",
+        "badgeLabel": "Cards & UI",
+        "badgeBg": "bg-[#DBEAFE]",
+        "badgeText": "text-[#1D4ED8]",
+        "badgeBorder": "border-[#93C5FD]",
+        "title": "Custom 7-Mask Frames & Mobile Stage HUD",
+        "desc": "In-game masked cards swap frame artwork while keeping technique illustrations, paired with a themed top-left Status Bar HUD and mobile layout."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Events",
+        "badgeLabel": "V2.5 Base",
         "badgeBg": "bg-[#F3E8FF]",
         "badgeText": "text-[#6B21A8]",
         "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 New Campus Events, Conditions & Rests",
-        "desc": "Deadline extensions (+4 phases), conditional quizzes (>=50% mastery), 50/50 advisor adaptation, plus updated The Zone, Calm Noon, and Rest outcomes."
+        "title": "V2.5 Rebalancing & 8 Events Intact",
+        "desc": "All 17 V2.5 card adjustments, uncapped combo multipliers, 8 Campus Events, equalized lab reactions, and top-bar lock timers carry forward."
       }
     ],
-    "changesHeader": "V2.5 DETAILED CHANGELOG & REBALANCING:",
+    "changesHeader": "V2.6 DETAILED CHANGELOG & V2.5 ARCHIVE:",
     "filterAllLabel": "All",
     "changes": [
+      {
+        "title": "New Playable Character: Karsa (Theatre Arts · Seven Deadly Sins)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "New Character",
+        "desc": "Hand cards have a 21% base chance (35% when their trigger is active) to bear one of 7 Deadly Sins masks (+1 Id on play). Plain cards grant +1 Superego, and Rest or Lecture grants +1 Ego. Equipped masks stay active until replaced."
+      },
+      {
+        "title": "Finale Performance & Performance Bar Burst",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Core Mechanic",
+        "desc": "Reaching 20 FP Counter (or guaranteed before Day 16) opens a 4-action Finale Performance outside normal time. Pick any 1 Mask with zero negative effects and bank Progress & Understanding into the Performance Bar to detonate across all mandatory tasks afterward!"
+      },
+      {
+        "title": "7 Deadly Sins Card Frames, Playbill HUD & Mobile Polish",
+        "categoryKey": "UX",
+        "categoryLabel": "UI & Cards",
+        "desc": "Masked cards render bespoke 7-Sin frames around each technique illustration during play, while the Card Gallery showcases full animal-mask artwork. Includes the themed right-side Stage Playbill tray and adaptive 5-card hand spacing on desktop and mobile."
+      },
+      {
+        "title": "New Playable Character: Senja (Film & Television · Memoire)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "New Character",
+        "desc": "Play as Senja with his Analog Camera (5 Film Rolls, 3-slot Album, glowing NOSTALGIA time-leap button on crisis states—Stress 10 x2, Joy 0 x2, or Stress 10 & Joy 0—triggering 4-phase Rumination), full High-Stress penalty immunity, Resilience (+1% Prog / +0.5% Und per phase, max +80%), Iceberg (+2 Flat per Exhaust), 85% Rule locked, 5 banned cards, and 5 exclusive Negative Thought cards."
+      },
+      {
+        "title": "New Playable Character: Seruni (Music & Composition · Magical Melody)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "New Character",
+        "desc": "Play as Seruni with her permanent Sarasvati passive (+1/note & +3/explosion = 10 stacks/cycle, Stress-scaled), 7-slot Solfege Score with zero dead notes (~60% hand note rate), +1 Energy & +1 Joy per unique note, instant 7→1 auto-explosion with buffed note values, Perfect Scale, Si improvisation, Joy Reserve, and chained Recitals (100 & 250 Understanding)."
+      },
       {
         "title": "Top-Bar Card Lock Countdown Chips",
         "categoryKey": "UX",
@@ -165,6 +195,90 @@ export const WARTA_EN: WartaLocaleContent = {
     "emptyTemplate": "No card notes found matching \"{query}\".",
     "paramPrefix": "Scope:",
     "notes": [
+      {
+        "name": "Mask of Wrath",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: Stress = 10)",
+        "after": "Buff: Task Progress doubled (2x / +100%) · Cost: Stress gain doubled (2x) & card Energy cost +2 (disabled in Finale)",
+        "reason": "Delivers high-stakes breakthrough acceleration when pushing through peak semester tension."
+      },
+      {
+        "name": "Mask of Pride",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: After Task Submit)",
+        "after": "Buff: Exactly 1 desk task -> +20 Progress, +20 Understanding & 15% drawer splash · Cost: No Redraw, negative Rest, >1 task +3 Stress",
+        "reason": "Rewards single-spotlight discipline on one priority while punishing divided attention on the desk."
+      },
+      {
+        "name": "Mask of Greed",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: Joy >= 8)",
+        "after": "Buff: 5-card hand & Understanding gain 2x · Cost: No Resting, no Redraw, & Energy locked strictly at 4",
+        "reason": "Unlocks sprawling 6-card options and rapid concept mastery in exchange for giving up recovery actions."
+      },
+      {
+        "name": "Mask of Sloth",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: Energy <= 3)",
+        "after": "Buff: Card Energy cost drops to 0 & Rest Energy/Joy recovery 2x · Cost: Task Progress reduced by -60%",
+        "reason": "Acts as a zero-cost recovery valve when Karsa runs dangerously low on stamina."
+      },
+      {
+        "name": "Mask of Gluttony",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: After Redrawing)",
+        "after": "Buff: Playing 1 card fires up to 3 hand cards together (2 companions safely return to deck) · Cost: Peak Energy/Stress & worst Joy apply",
+        "reason": "Enables sweeping three-card stage combos while charging the combined peak hand strain."
+      },
+      {
+        "name": "Mask of Envy",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: Task at 0%)",
+        "after": "Buff: Progress 2x (0-25%) & +50% (26-50%) · Cost: Drops to 0.5x (51-75%) & stops at 0 above 75%",
+        "reason": "Sparks rapid catch-up momentum on fresh tasks while daring players to switch masks before finishing."
+      },
+      {
+        "name": "Mask of Lust",
+        "type": "NEW",
+        "param": "Karsa Exclusive Mask (Trigger: All Tasks on Desk)",
+        "after": "Buff: +25% Progress & +25% Understanding (+1 Joy/play) per point of Joy · Cost: Drains remaining Energy straight to 0 after playing",
+        "reason": "Converts overflowing morale into an all-out performance surge at the cost of empty stamina."
+      },
+      {
+        "name": "Memorabilia",
+        "type": "REWORK",
+        "param": "Senja Exclusive Negative Thought Card (Normal & Rumination)",
+        "after": "Normal (20%): -3 Joy & locks hand 2 phases · Rumination (100%): Permanent Memory tag (every card gains 3x; Stress > Cost turns Cursed 3x + Exhaust on play)",
+        "reason": "Turns Negative Memory into a cursed surge: cards still deliver full 3x output under high stress while burning permanently afterward."
+      },
+      {
+        "name": "Claustrophobia",
+        "type": "NEW",
+        "param": "Senja Exclusive Negative Thought Card (Normal & Rumination)",
+        "after": "Normal (20%): Next phase 1 clean study card only · Rumination (100%): Claustrum sends all study & Fallacy cards in hand to Exhaust",
+        "reason": "Simulates cognitive tunneling closing in around tight academic spaces while fairly exhausting Fallacies in hand too."
+      },
+      {
+        "name": "Learned Helplessness",
+        "type": "NEW",
+        "param": "Senja Exclusive Negative Thought Card (Normal & Rumination)",
+        "after": "Normal (20%): Energy locked at 3 for 2 phases · Rumination (100%): Next phase Energy 10 + 1 forced card (Fight-back -> Energy 0)",
+        "reason": "Challenges the player between complying with forced habits or fighting back at heavy stamina cost."
+      },
+      {
+        "name": "Avoidant",
+        "type": "ADJUST",
+        "param": "Senja Exclusive Negative Thought Card (Normal & Rumination)",
+        "after": "Normal (20%): Zero study cards next phase · Rumination (100%): Returns desk tasks to drawer, +2 Stress, & -20 Progress on up to 2 regular tasks (Final Project immune)",
+        "reason": "Sharpens momentum setback on daily assignments when avoiding the desk while protecting your Final Project from unfair progress loss."
+      },
+      {
+        "name": "Titled",
+        "type": "NEW",
+        "param": "Senja Exclusive Negative Thought Card (Normal & Rumination)",
+        "after": "Normal (20%): Vanilla stats only 2 phases · Rumination (100%): Stamps 1 of 5 Permanent Negative Titles",
+        "reason": "Embodies internalized negative labels from past trauma leaving lasting scars throughout the semester."
+      },
       {
         "name": "Ivy Lee Method",
         "type": "REWORK",

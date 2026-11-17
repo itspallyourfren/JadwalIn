@@ -6577,5 +6577,1528 @@
       "endPhase": "Pagi",
       "appearChance": 1
     }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Solmisasi & Pelatihan Pendengaran",
+    "sks": 4,
+    "id": "TSK-1301",
+    "name": "Dikte Melodi & Identifikasi Interval",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 25,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Solmisasi & Pelatihan Pendengaran",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Musik Kamar & Ansambel Resital",
+    "sks": 3,
+    "id": "TSK-1302",
+    "name": "Latihan Pembacaan Prima Vista",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "courseId": "Musik Kamar & Ansambel Resital",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Solmisasi & Pelatihan Pendengaran",
+    "sks": 4,
+    "id": "TSK-1303",
+    "name": "Transkripsi Solo Instrumen Pop-Klasik",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Sedang",
+    "courseId": "Solmisasi & Pelatihan Pendengaran",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1304",
+    "name": "Sketsa Motif Melodi & Kadensia",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 25,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Harmoni Lanjut & Kontrapung",
+    "sks": 4,
+    "id": "TSK-1305",
+    "name": "Analisis Progresi Akor Empat Suara",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Harmoni Lanjut & Kontrapung",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Solmisasi & Pelatihan Pendengaran",
+    "sks": 4,
+    "id": "TSK-1306",
+    "name": "Etude Ketukan Majemuk & Sinkopasi",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Sedang",
+    "courseId": "Solmisasi & Pelatihan Pendengaran",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1307",
+    "name": "Aransemen Kuartet Gesek Miniatur",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1308",
+    "name": "Notasi Partitur Orkestra Kamar",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Solmisasi & Pelatihan Pendengaran",
+    "sks": 4,
+    "id": "TSK-1309",
+    "name": "Uji Kepekaan Tangga Nada Modal",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 25,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "courseId": "Solmisasi & Pelatihan Pendengaran",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Musik Kamar & Ansambel Resital",
+    "sks": 3,
+    "id": "TSK-1310",
+    "name": "Penyelarasan Tempo Ansambel Tiup",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 25,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Pasti",
+    "courseId": "Musik Kamar & Ansambel Resital",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Musik Kamar & Ansambel Resital",
+    "sks": 3,
+    "id": "TSK-1311",
+    "name": "Gladi Kotor Repertoar Tengah Semester",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 55,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti",
+    "courseId": "Musik Kamar & Ansambel Resital",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Harmoni Lanjut & Kontrapung",
+    "sks": 4,
+    "id": "TSK-1312",
+    "name": "Fuga Tiga Suara Gaya Barok",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Sedang",
+    "courseId": "Harmoni Lanjut & Kontrapung",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Musik Kamar & Ansambel Resital",
+    "sks": 3,
+    "id": "TSK-1313",
+    "name": "Catatan Dinamika & Artikulasi Panggung",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 25,
+    "cycleRangeText": "Cycle 3 - 6",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "courseId": "Musik Kamar & Ansambel Resital",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Solmisasi & Pelatihan Pendengaran",
+    "sks": 4,
+    "id": "TSK-1314",
+    "name": "Latihan Intonasi A Cappella Polifonik",
+    "scale": "Sedang",
+    "targetUnderstanding": 35,
+    "targetProgress": 45,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Solmisasi & Pelatihan Pendengaran",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1315",
+    "name": "Kajian Warna Suara Instrumen Kayu",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Musik Kamar & Ansambel Resital",
+    "sks": 3,
+    "id": "TSK-1316",
+    "name": "Simulasi Konduktor & Penanda Masuk",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 50,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "courseId": "Musik Kamar & Ansambel Resital",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1317",
+    "name": "Orkestrasi Lengkap Tema Pembuka",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 80,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Harmoni Lanjut & Kontrapung",
+    "sks": 4,
+    "id": "TSK-1318",
+    "name": "Modulasi Kromatik & Reharmonisasi Jazz",
+    "scale": "Besar",
+    "targetUnderstanding": 75,
+    "targetProgress": 90,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Kecil",
+    "courseId": "Harmoni Lanjut & Kontrapung",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.25
+    }
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1319",
+    "name": "Perancangan Komposisi Musik",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 5 - 12",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 12
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 5,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    },
+    "hardDeadlineCycle": 12
+  },
+  {
+    "characterId": "CHR-13",
+    "course": "Komposisi & Orkestrasi Modern",
+    "sks": 4,
+    "id": "TSK-1320",
+    "name": "Resital Penampilan Musik",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 250,
+    "targetProgress": 120,
+    "cycleRangeText": "Cycle 13 - 16",
+    "spawnRange": {
+      "minCycle": 13,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Komposisi & Orkestrasi Modern",
+    "appearanceWindow": {
+      "startCycle": 13,
+      "endCycle": 13,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    },
+    "prerequisiteTaskIds": [
+      "TSK-1319"
+    ],
+    "requiresScoreExplosion": true
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1401",
+    "name": "Uji Exposure Film 35mm Hitam-Putih",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 34,
+    "cycleRangeText": "Cycle 1 - 3",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 3
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 3,
+      "endPhase": "Malam",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1402",
+    "name": "Pembuatan Storyboard Adegan Pembuka",
+    "scale": "Kecil",
+    "targetUnderstanding": 21,
+    "targetProgress": 36,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 0.4
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1403",
+    "name": "Logline & Premis Tiga Babak Skenario",
+    "scale": "Kecil",
+    "targetUnderstanding": 22,
+    "targetProgress": 38,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 0.4
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1404",
+    "name": "Sinkronisasi Foley & Atmosfer Ruang",
+    "scale": "Kecil",
+    "targetUnderstanding": 23,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1405",
+    "name": "Kalibrasi Lensa Prime & Depth of Field",
+    "scale": "Sedang",
+    "targetUnderstanding": 32,
+    "targetProgress": 58,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1406",
+    "name": "Blocking Kamera & Arah Pandang Aktor",
+    "scale": "Sedang",
+    "targetUnderstanding": 34,
+    "targetProgress": 61,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1407",
+    "name": "Analisis Dialog Subteks Adegan Konflik",
+    "scale": "Kecil",
+    "targetUnderstanding": 24,
+    "targetProgress": 42,
+    "cycleRangeText": "Cycle 2 - 7",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1408",
+    "name": "Pemotongan Ritme J-Cut dan L-Cut",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 34,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1409",
+    "name": "Uji Exposure Film 35mm Hitam-Putih",
+    "scale": "Sedang",
+    "targetUnderstanding": 36,
+    "targetProgress": 64,
+    "cycleRangeText": "Cycle 3 - 8",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1410",
+    "name": "Pembuatan Storyboard Adegan Pembuka (Revisi)",
+    "scale": "Sedang",
+    "targetUnderstanding": 38,
+    "targetProgress": 67,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1411",
+    "name": "Penulisan Draf Skenario Babak Tengah",
+    "scale": "Besar",
+    "targetUnderstanding": 52,
+    "targetProgress": 95,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1412",
+    "name": "Sinkronisasi Foley & Atmosfer Ruang",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1413",
+    "name": "Cuci Cetak Negatif di Kamar Gelap",
+    "scale": "Kecil",
+    "targetUnderstanding": 21,
+    "targetProgress": 36,
+    "cycleRangeText": "Cycle 5 - 10",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 10
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1414",
+    "name": "Shot List & Floor Plan Adegan Klimaks",
+    "scale": "Sedang",
+    "targetUnderstanding": 32,
+    "targetProgress": 58,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1415",
+    "name": "Analisis Dialog Subteks Adegan Konflik",
+    "scale": "Sedang",
+    "targetUnderstanding": 34,
+    "targetProgress": 61,
+    "cycleRangeText": "Cycle 6 - 11",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1416",
+    "name": "Mixing Audio Dialog & Skor Musik Latar",
+    "scale": "Besar",
+    "targetUnderstanding": 54,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1417",
+    "name": "Kalibrasi Lensa Prime & Depth of Field (Revisi)",
+    "scale": "Kecil",
+    "targetUnderstanding": 22,
+    "targetProgress": 38,
+    "cycleRangeText": "Cycle 7 - 11",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 11
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1418",
+    "name": "Blocking Kamera & Arah Pandang Aktor",
+    "scale": "Sedang",
+    "targetUnderstanding": 36,
+    "targetProgress": 64,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1419",
+    "name": "Penulisan Draf Skenario Babak Tengah (Revisi)",
+    "scale": "Kecil",
+    "targetUnderstanding": 23,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1420",
+    "name": "Pemotongan Ritme J-Cut dan L-Cut (Improvisasi)",
+    "scale": "Sedang",
+    "targetUnderstanding": 38,
+    "targetProgress": 67,
+    "cycleRangeText": "Cycle 9 - 12",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 12
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1421",
+    "name": "Cuci Cetak Negatif di Kamar Gelap",
+    "scale": "Kecil",
+    "targetUnderstanding": 24,
+    "targetProgress": 42,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyutradaraan Film Fiksi",
+    "sks": 4,
+    "id": "TSK-1422",
+    "name": "Evaluasi Rough Cut & Improvisasi Adegan",
+    "scale": "Besar",
+    "targetUnderstanding": 56,
+    "targetProgress": 105,
+    "cycleRangeText": "Cycle 10 - 13",
+    "spawnRange": {
+      "minCycle": 10,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Film Fiksi",
+    "appearanceWindow": {
+      "startCycle": 10,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penulisan Skenario & Dramaturgi",
+    "sks": 4,
+    "id": "TSK-1423",
+    "name": "Penulisan Draf Skenario Babak Tengah",
+    "scale": "Sedang",
+    "targetUnderstanding": 40,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 10 - 13",
+    "spawnRange": {
+      "minCycle": 10,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Penulisan Skenario & Dramaturgi",
+    "appearanceWindow": {
+      "startCycle": 10,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Penyuntingan Film & Tata Suara",
+    "sks": 3,
+    "id": "TSK-1424",
+    "name": "Mixing Audio Dialog & Skor Musik Latar (Revisi)",
+    "scale": "Sedang",
+    "targetUnderstanding": 32,
+    "targetProgress": 58,
+    "cycleRangeText": "Cycle 11 - 13",
+    "spawnRange": {
+      "minCycle": 11,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Penyuntingan Film & Tata Suara",
+    "appearanceWindow": {
+      "startCycle": 11,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1425",
+    "name": "Arsip Contact Sheet & Kurasi Frame Akhir",
+    "scale": "Besar",
+    "targetUnderstanding": 58,
+    "targetProgress": 110,
+    "cycleRangeText": "Cycle 11 - 13",
+    "spawnRange": {
+      "minCycle": 11,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 11,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.35
+    }
+  },
+  {
+    "characterId": "CHR-14",
+    "course": "Sinematografi & Tata Kamera Analog",
+    "sks": 4,
+    "id": "TSK-1426",
+    "name": "Produksi Film Pendek 16mm: Memoar Senja",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 300,
+    "targetProgress": 250,
+    "cycleRangeText": "Cycle 3 - 16",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Sinematografi & Tata Kamera Analog",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 3,
+      "endPhase": "Pagi",
+      "appearChance": 1
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Seni Peran & Method Acting",
+    "sks": 4,
+    "id": "TSK-1501",
+    "name": "Jurnal Observasi Emosi & Gestur Jalanan",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 32,
+    "cycleRangeText": "Cycle 1 - 3",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 3
+    },
+    "probability": "Pasti",
+    "courseId": "Seni Peran & Method Acting",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 3,
+      "endPhase": "Malam",
+      "appearChance": 1.0
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Dramaturgi & Analisis Naskah",
+    "sks": 4,
+    "id": "TSK-1502",
+    "name": "Peta Konflik Babak Pertama Naskah Klasik",
+    "scale": "Kecil",
+    "targetUnderstanding": 22,
+    "targetProgress": 34,
+    "cycleRangeText": "Cycle 1 - 4",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 4
+    },
+    "probability": "Pasti",
+    "courseId": "Dramaturgi & Analisis Naskah",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 4,
+      "endPhase": "Malam",
+      "appearChance": 0.85
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Vokal Panggung & Olah Tubuh",
+    "sks": 4,
+    "id": "TSK-1503",
+    "name": "Latihan Pernapasan Diafragma & Resonansi Ruang",
+    "scale": "Kecil",
+    "targetUnderstanding": 20,
+    "targetProgress": 30,
+    "cycleRangeText": "Cycle 1 - 5",
+    "spawnRange": {
+      "minCycle": 1,
+      "maxCycle": 5
+    },
+    "probability": "Pasti",
+    "courseId": "Vokal Panggung & Olah Tubuh",
+    "appearanceWindow": {
+      "startCycle": 1,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.75
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Penyutradaraan Teater Kontemporer",
+    "sks": 4,
+    "id": "TSK-1504",
+    "name": "Sketsa Blocking Panggung Sudut Tiga",
+    "scale": "Kecil",
+    "targetUnderstanding": 22,
+    "targetProgress": 35,
+    "cycleRangeText": "Cycle 2 - 5",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 5
+    },
+    "probability": "Sedang",
+    "courseId": "Penyutradaraan Teater Kontemporer",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 5,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Seni Peran & Method Acting",
+    "sks": 4,
+    "id": "TSK-1505",
+    "name": "Studi Memori Afektif: Adegan Konfrontasi",
+    "scale": "Sedang",
+    "targetUnderstanding": 36,
+    "targetProgress": 56,
+    "cycleRangeText": "Cycle 2 - 6",
+    "spawnRange": {
+      "minCycle": 2,
+      "maxCycle": 6
+    },
+    "probability": "Pasti",
+    "courseId": "Seni Peran & Method Acting",
+    "appearanceWindow": {
+      "startCycle": 2,
+      "endCycle": 6,
+      "endPhase": "Malam",
+      "appearChance": 0.65
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Dramaturgi & Analisis Naskah",
+    "sks": 4,
+    "id": "TSK-1506",
+    "name": "Bedah Subteks Karakter Antagonis",
+    "scale": "Sedang",
+    "targetUnderstanding": 38,
+    "targetProgress": 60,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Pasti",
+    "courseId": "Dramaturgi & Analisis Naskah",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.6
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Vokal Panggung & Olah Tubuh",
+    "sks": 4,
+    "id": "TSK-1507",
+    "name": "Koreografi Ekspresi Topeng & Postur",
+    "scale": "Kecil",
+    "targetUnderstanding": 24,
+    "targetProgress": 36,
+    "cycleRangeText": "Cycle 3 - 7",
+    "spawnRange": {
+      "minCycle": 3,
+      "maxCycle": 7
+    },
+    "probability": "Sedang",
+    "courseId": "Vokal Panggung & Olah Tubuh",
+    "appearanceWindow": {
+      "startCycle": 3,
+      "endCycle": 7,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Penyutradaraan Teater Kontemporer",
+    "sks": 4,
+    "id": "TSK-1508",
+    "name": "Rancangan Tata Lampu & Fokus Aktor",
+    "scale": "Sedang",
+    "targetUnderstanding": 38,
+    "targetProgress": 58,
+    "cycleRangeText": "Cycle 4 - 8",
+    "spawnRange": {
+      "minCycle": 4,
+      "maxCycle": 8
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Teater Kontemporer",
+    "appearanceWindow": {
+      "startCycle": 4,
+      "endCycle": 8,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Seni Peran & Method Acting",
+    "sks": 4,
+    "id": "TSK-1509",
+    "name": "Improvisasi Tujuh Watak Berlawanan",
+    "scale": "Sedang",
+    "targetUnderstanding": 42,
+    "targetProgress": 65,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Seni Peran & Method Acting",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.6
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Dramaturgi & Analisis Naskah",
+    "sks": 4,
+    "id": "TSK-1510",
+    "name": "Adaptasi Monolog Tragedi ke Konteks Modern",
+    "scale": "Besar",
+    "targetUnderstanding": 60,
+    "targetProgress": 100,
+    "cycleRangeText": "Cycle 5 - 9",
+    "spawnRange": {
+      "minCycle": 5,
+      "maxCycle": 9
+    },
+    "probability": "Pasti",
+    "courseId": "Dramaturgi & Analisis Naskah",
+    "appearanceWindow": {
+      "startCycle": 5,
+      "endCycle": 9,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Vokal Panggung & Olah Tubuh",
+    "sks": 4,
+    "id": "TSK-1511",
+    "name": "Artikulasi Cepat Naskah Absurd",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 38,
+    "cycleRangeText": "Cycle 6 - 10",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 10
+    },
+    "probability": "Sedang",
+    "courseId": "Vokal Panggung & Olah Tubuh",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 10,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Penyutradaraan Teater Kontemporer",
+    "sks": 4,
+    "id": "TSK-1512",
+    "name": "Catatan Penyutradaraan Tempo Ketegangan",
+    "scale": "Kecil",
+    "targetUnderstanding": 25,
+    "targetProgress": 40,
+    "cycleRangeText": "Cycle 6 - 11",
+    "spawnRange": {
+      "minCycle": 6,
+      "maxCycle": 11
+    },
+    "probability": "Kecil",
+    "courseId": "Penyutradaraan Teater Kontemporer",
+    "appearanceWindow": {
+      "startCycle": 6,
+      "endCycle": 11,
+      "endPhase": "Malam",
+      "appearChance": 0.45
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Seni Peran & Method Acting",
+    "sks": 4,
+    "id": "TSK-1513",
+    "name": "Gladi Ruang Tanpa Properti: Penguasaan Panggung",
+    "scale": "Besar",
+    "targetUnderstanding": 62,
+    "targetProgress": 105,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Pasti",
+    "courseId": "Seni Peran & Method Acting",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Vokal Panggung & Olah Tubuh",
+    "sks": 4,
+    "id": "TSK-1514",
+    "name": "Daya Tahan Stamina Monolog 20 Menit",
+    "scale": "Sedang",
+    "targetUnderstanding": 44,
+    "targetProgress": 70,
+    "cycleRangeText": "Cycle 8 - 12",
+    "spawnRange": {
+      "minCycle": 8,
+      "maxCycle": 12
+    },
+    "probability": "Sedang",
+    "courseId": "Vokal Panggung & Olah Tubuh",
+    "appearanceWindow": {
+      "startCycle": 8,
+      "endCycle": 12,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Dramaturgi & Analisis Naskah",
+    "sks": 4,
+    "id": "TSK-1515",
+    "name": "Revisi Final Naskah Klimaks Tiga Lapis",
+    "scale": "Sedang",
+    "targetUnderstanding": 45,
+    "targetProgress": 72,
+    "cycleRangeText": "Cycle 9 - 13",
+    "spawnRange": {
+      "minCycle": 9,
+      "maxCycle": 13
+    },
+    "probability": "Pasti",
+    "courseId": "Dramaturgi & Analisis Naskah",
+    "appearanceWindow": {
+      "startCycle": 9,
+      "endCycle": 13,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Penyutradaraan Teater Kontemporer",
+    "sks": 4,
+    "id": "TSK-1516",
+    "name": "Evaluasi Mise-en-Scène & Arah Tatapan Penonton",
+    "scale": "Besar",
+    "targetUnderstanding": 65,
+    "targetProgress": 110,
+    "cycleRangeText": "Cycle 10 - 14",
+    "spawnRange": {
+      "minCycle": 10,
+      "maxCycle": 14
+    },
+    "probability": "Pasti",
+    "courseId": "Penyutradaraan Teater Kontemporer",
+    "appearanceWindow": {
+      "startCycle": 10,
+      "endCycle": 14,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Vokal Panggung & Olah Tubuh",
+    "sks": 4,
+    "id": "TSK-1517",
+    "name": "Kalibrasi Bisikan & Ledakan Vokal Auditorium",
+    "scale": "Kecil",
+    "targetUnderstanding": 28,
+    "targetProgress": 42,
+    "cycleRangeText": "Cycle 10 - 14",
+    "spawnRange": {
+      "minCycle": 10,
+      "maxCycle": 14
+    },
+    "probability": "Kecil",
+    "courseId": "Vokal Panggung & Olah Tubuh",
+    "appearanceWindow": {
+      "startCycle": 10,
+      "endCycle": 14,
+      "endPhase": "Malam",
+      "appearChance": 0.45
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Dramaturgi & Analisis Naskah",
+    "sks": 4,
+    "id": "TSK-1518",
+    "name": "Esai Refleksi Persona: Antara Aktor dan Diri",
+    "scale": "Sedang",
+    "targetUnderstanding": 46,
+    "targetProgress": 75,
+    "cycleRangeText": "Cycle 11 - 15",
+    "spawnRange": {
+      "minCycle": 11,
+      "maxCycle": 15
+    },
+    "probability": "Pasti",
+    "courseId": "Dramaturgi & Analisis Naskah",
+    "appearanceWindow": {
+      "startCycle": 11,
+      "endCycle": 15,
+      "endPhase": "Malam",
+      "appearChance": 0.5
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Penyutradaraan Teater Kontemporer",
+    "sks": 4,
+    "id": "TSK-1519",
+    "name": "Simulasi Gladi Bersih Panggung Auditorium",
+    "scale": "Besar",
+    "targetUnderstanding": 68,
+    "targetProgress": 115,
+    "cycleRangeText": "Cycle 12 - 15",
+    "spawnRange": {
+      "minCycle": 12,
+      "maxCycle": 15
+    },
+    "probability": "Sedang",
+    "courseId": "Penyutradaraan Teater Kontemporer",
+    "appearanceWindow": {
+      "startCycle": 12,
+      "endCycle": 15,
+      "endPhase": "Malam",
+      "appearChance": 0.55
+    }
+  },
+  {
+    "characterId": "CHR-15",
+    "course": "Seni Peran & Method Acting",
+    "sks": 4,
+    "id": "TSK-1520",
+    "name": "Pementasan Monolog Agung",
+    "scale": "Tugas Akhir",
+    "targetUnderstanding": 100,
+    "targetProgress": 150,
+    "cycleRangeText": "Cycle 7 - 16",
+    "spawnRange": {
+      "minCycle": 7,
+      "maxCycle": 16
+    },
+    "probability": "Pool TA (Pasti)",
+    "courseId": "Seni Peran & Method Acting",
+    "appearanceWindow": {
+      "startCycle": 7,
+      "endCycle": 7,
+      "endPhase": "Pagi",
+      "appearChance": 1.0
+    }
   }
 ]

@@ -64,17 +64,17 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   return (
     <div className="relative z-30 w-full mb-2 flex flex-col gap-2 pointer-events-none">
       {/* 1. Floating Asymmetric RPG HUD: Left Character Crest & Right Vitality Cluster */}
-      <div className="flex items-center justify-between w-full">
+      <div className="flex items-start justify-between gap-3 w-full min-w-0">
         {/* Kluster Kiri: Character Crest */}
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto min-w-0 shrink">
           <GlassPanel
             shape="cutTR"
             tone="glass-strong"
-            className="h-22"
-            innerClassName="px-5 py-2.5 flex items-center gap-4"
+            className="h-22 max-w-full"
+            innerClassName="px-4 py-2.5 flex items-center gap-3"
           >
             {/* Avatar & Nama Karakter */}
-            <div id="tutorial-char-crest" className="flex items-center gap-4">
+            <div id="tutorial-char-crest" className="flex items-center gap-3.5 shrink-0">
               <div className="relative group cursor-pointer" onClick={() => setShowCharModal(true)}>
                 <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-[var(--color-coffee-roast)] shadow-xs group-hover:border-[var(--color-accent-amber)] transition-colors">
                   <img
@@ -120,7 +120,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
             </div>
 
             {/* Mini Condition Tray */}
-            <div id="tutorial-condition-tray" className="ml-3 pl-3.5 border-l border-[var(--color-coffee-roast)]/20">
+            <div id="tutorial-condition-tray" className="ml-2 pl-3 border-l border-[var(--color-coffee-roast)]/20 shrink-0">
               <ConditionTray
                 conditions={run.activeConditions}
                 characterId={run.characterId}
@@ -136,12 +136,12 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
         </div>
 
         {/* Kluster Tengah: Kartu Terkunci / Jeda (terpisah dari Kondisi) */}
-        <div className="flex-1 flex items-center justify-center px-3 pointer-events-none">
+        <div className="flex-1 min-w-0 flex items-center justify-center px-2 pointer-events-none">
           <CardLockBadges run={run} />
         </div>
 
         {/* Kluster Kanan: Vitality Gauges */}
-        <div id="tutorial-vitals" className="pointer-events-auto">
+        <div id="tutorial-vitals" className="pointer-events-auto shrink-0">
           <GlassPanel
             shape="cutBL"
             tone="glass-strong"
@@ -152,6 +152,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               <StatGauge
                 label={t('common.energy', undefined, locale)}
                 value={run.stats.energy}
+                reserve={run.energyReserve ?? 0}
                 type="energy"
                 delta={previewDeltas?.energy}
               />
@@ -160,6 +161,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
               <StatGauge
                 label={t('common.joy', undefined, locale)}
                 value={run.stats.joy}
+                reserve={run.characterId === 'CHR-13' ? (run.seruniOverchargeJoy ?? 0) : (run.joyReserve ?? 0)}
                 type="joy"
                 delta={previewDeltas?.joy}
                 dangerBadge={run.stats.joy === 0 ? t('topBar.dangerApathy', { streak: Math.min(run.apathyStreak + 1, 4) }, locale) : undefined}

@@ -13,8 +13,10 @@ import {
   isNindyaScaleLocked,
 } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
+import { calcHardDeadlineRemainingBabak, consumeJoyWithOvercharge } from '../engine/seruniMechanics'
 import { parseSpecialStatus, resolveEventTargetTask } from '../engine/campusEvent'
 import { checkLectureScheduled } from './gameTurn'
+import { applyKarsaRestOrLecture } from './karsaActionsHelper'
 import { getNextEligibleArrivalTask } from '../engine/taskSpawn'
 import {
   applyOptionalTaskTurnIn,
@@ -97,6 +99,7 @@ export const applyPinTask = (
   run: ActiveRunState,
   taskId: TaskId
 ): { nextRun: ActiveRunState; pinned: boolean } => {
+  if (run.characterId === 'CHR-15' && run.karsaIsInFinale) return { nextRun: run, pinned: false }
   const targetTask = run.activeTasks.find((t) => t.id === taskId)
   if (!targetTask || targetTask.status !== 'ACTIVE') return { nextRun: run, pinned: false }
 
@@ -128,6 +131,7 @@ export const applyPinTask = (
 }
 
 export const applyUnpinTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
+  if (run.characterId === 'CHR-15' && run.karsaIsInFinale) return run
   const remainingPins = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
   const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   let nextSelectedId =
@@ -172,22 +176,23 @@ export const applyLectureAttendance = (
   const targetCourse = course ?? (run.activeTasks[0]?.course || 'Umum')
 
   if (attended) {
+    const isSeruniFreeLecture = run.characterId === 'CHR-13' && Boolean(run.seruniIsScoreReady)
     const curUnd = run.courseUnderstanding[targetCourse] ?? 0
     const rawBonusUnd = run.characterId === 'CHR-03' ? 25 : 20
     const bonusUnd = run.characterId === 'CHR-23' ? Math.round(rawBonusUnd * 0.7) : rawBonusUnd
     const nextUnderstanding = {
       ...run.courseUnderstanding,
-      [targetCourse]: Math.min(getCourseUnderstandingCap(run.characterId), curUnd + bonusUnd),
+      [targetCourse]: Math.min(getCourseUnderstandingCap(run.characterId, targetCourse), curUnd + bonusUnd),
     }
 
-    const hasIvyLee = run.phase === 'Pagi' && (run.activeConditions ?? []).some((c) => c.key === 'buff_ivy_lee')
-    const energyDelta = hasIvyLee ? -2 : -3
+    const hasIvyLee = !isSeruniFreeLecture && run.phase === 'Pagi' && (run.activeConditions ?? []).some((c) => c.key === 'buff_ivy_lee')
+    const energyDelta = isSeruniFreeLecture ? 0 : (hasIvyLee ? -2 : -3)
     const updatedConditions = hasIvyLee
       ? (run.activeConditions ?? []).filter((c) => c.key !== 'buff_ivy_lee')
       : run.activeConditions
 
     const hasPremortem = (run.activeConditions ?? []).some((c) => c.key === 'buff_premortem')
-    const finalStress = hasPremortem ? 9 : clampStat(run.stats.stress + 1)
+    const finalStress = hasPremortem ? 9 : (isSeruniFreeLecture ? run.stats.stress : clampStat(run.stats.stress + 1))
 
     let nextTasks = run.activeTasks
     let ivyDeltaProg: Array<{ taskName: string; delta: number; prevProgress: number; newProgress: number; targetProgress: number }> = []
@@ -217,7 +222,11 @@ export const applyLectureAttendance = (
       }
     }
 
-    const specialEffects: string[] = ['Hadir terverifikasi (Absensi kuliah aman)']
+    const specialEffects: string[] = [
+      isSeruniFreeLecture
+        ? '🎼 Dispensasi Partitur 7/7: Kuliah gratis (0⚡, 0⚠️) & partitur tetap aman!'
+        : 'Hadir terverifikasi (Absensi kuliah aman)',
+    ]
     if (hasIvyLee) specialEffects.push('Diskon Ivy Lee: Hemat 1 Energi & +6 Progres')
     if (run.characterId === 'CHR-03') specialEffects.push('Bonus Celyn: +5 Paham Tambahan')
     if (run.characterId === 'CHR-23') specialEffects.push('🤖 Friendly Companion: Pemahaman kuliah -30%')
@@ -227,10 +236,12 @@ export const applyLectureAttendance = (
       cycle: run.cycle,
       phase: run.phase,
       type: 'LECTURE' as const,
-      title: `Hadir Kuliah: ${targetCourse}`,
-      description: `Hadir perkuliahan ${targetCourse} (+${bonusUnd} Paham, ${energyDelta}⚡, +1⚠)`,
+      title: isSeruniFreeLecture ? `Kuliah Gratis: ${targetCourse}` : `Hadir Kuliah: ${targetCourse}`,
+      description: isSeruniFreeLecture
+        ? `Dispensasi partitur 7/7 pada ${targetCourse} (+${bonusUnd} Paham, 0⚡, 0⚠️)`
+        : `Hadir perkuliahan ${targetCourse} (+${bonusUnd} Paham, ${energyDelta}⚡, +1⚠)`,
       decisionTimeMs,
-      deltaStats: { energy: energyDelta, joy: 0, stress: 1 },
+      deltaStats: { energy: energyDelta, joy: 0, stress: finalStress - run.stats.stress },
       deltaUnderstanding: [{
         course: targetCourse,
         delta: bonusUnd,
@@ -240,26 +251,33 @@ export const applyLectureAttendance = (
       ...(ivyDeltaProg.length > 0 ? { deltaProgress: ivyDeltaProg } : {}),
       specialEffects,
     }
-    const nextPendingAlerts = hasIvyLee
-      ? [...(run.pendingFloatingAlerts ?? []), { text: '📋 Diskon Ivy Lee: Hemat 1 Energi & +6 Progres', type: 'gain' as const }]
-      : run.pendingFloatingAlerts
+    const nextPendingAlerts = isSeruniFreeLecture
+      ? [...(run.pendingFloatingAlerts ?? []), { text: `🎼 Kuliah Gratis (Partitur 7/7): +${bonusUnd} Pemahaman (${targetCourse}), 0 Biaya!`, type: 'gain' as const }]
+      : hasIvyLee
+        ? [...(run.pendingFloatingAlerts ?? []), { text: '📋 Diskon Ivy Lee: Hemat 1 Energi & +6 Progres', type: 'gain' as const }]
+        : run.pendingFloatingAlerts
     return {
-      nextRun: syncClosingTasksAfterUnderstandingChange({
-        ...run,
-        activeTasks: nextTasks,
-        stats: {
-          ...run.stats,
-          energy: clampStat(run.stats.energy + energyDelta),
-          joy: run.stats.joy,
-          stress: finalStress,
-        },
-        courseUnderstanding: nextUnderstanding,
-        activeConditions: updatedConditions,
-        lectureActive: false,
-        decisionStartedAt: Date.now(),
-        pendingFloatingAlerts: nextPendingAlerts,
-        actionHistory: [logEntry, ...(run.actionHistory ?? [])],
-      }),
+      nextRun: applyKarsaRestOrLecture(
+        run,
+        syncClosingTasksAfterUnderstandingChange({
+          ...run,
+          activeTasks: nextTasks,
+          stats: {
+            ...run.stats,
+            energy: clampStat(run.stats.energy + energyDelta),
+            joy: run.stats.joy,
+            stress: finalStress,
+          },
+          courseUnderstanding: nextUnderstanding,
+          activeConditions: updatedConditions,
+          lectureActive: false,
+          decisionStartedAt: Date.now(),
+          pendingFloatingAlerts: nextPendingAlerts,
+          actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+        }),
+        'LECTURE',
+        bonusUnd
+      ),
       isGameOver: false,
     }
   }
@@ -359,9 +377,19 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
   const arrival = run.pendingTaskArrival
   const decisionTimeMs = calcDecisionTimeMs(run)
   const semBabak = calcSemesterRemainingBabak(run.cycle, run.phase)
-  const actualRemaining = arrival.scale === 'Tugas Akhir' ? semBabak : Math.min(arrival.remainingBabak, semBabak)
+  const actualRemaining = arrival.hardDeadlineCycle
+    ? calcHardDeadlineRemainingBabak(run.cycle, run.phase, arrival.hardDeadlineCycle, arrival.hardDeadlinePhase ?? 'Malam')
+    : arrival.scale === 'Tugas Akhir'
+      ? semBabak
+      : Math.min(arrival.remainingBabak, semBabak)
   const tasks = run.activeTasks.map((t) =>
-    t.id === arrival.id ? { ...t, status: 'ACTIVE' as const, remainingBabak: actualRemaining } : t
+    t.id === arrival.id
+      ? {
+          ...t,
+          status: 'ACTIVE' as const,
+          remainingBabak: actualRemaining,
+        }
+      : t
   )
   const logEntry = {
     id: `act-${Date.now()}`,
@@ -407,6 +435,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   // Mekanik 85% HANYA bisa terjadi via kartu SKS/Exhaust saat dimainkan.
   const isReady = target.progress >= target.targetProgress
   if (isTA && !isReady) return run
+  if (target.requiresScoreExplosion && !target.isScoreExplosionMet) return run
 
   // Nindya (CHR-11): Tugas studio non-kecil wajib lolos Asistensi Dosen (ACC) sebelum dikumpulkan
   if (run.characterId === 'CHR-11' && target.scale !== 'Kecil' && !target.isAccApproved) {
@@ -563,6 +592,9 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     specialEffects,
   }
 
+  if (run.characterId === 'CHR-15' && run.karsaIsInFinale) {
+    return run
+  }
   const followUpArrival = isReady && run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
 
   return syncEndgameTrigger({
@@ -577,6 +609,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
     scaleLockActive: run.characterId === 'CHR-11' ? isNindyaScaleLocked(tasks) : run.scaleLockActive,
     isClutchSubmitted: run.isClutchSubmitted,
     pendingTaskArrival: followUpArrival ?? run.pendingTaskArrival,
+    ...(run.characterId === 'CHR-15' && isReady ? { karsaJustSubmittedTask: true } : {}),
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     pendingFloatingAlerts: [
@@ -587,12 +620,14 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
 }
 
 export const applyDropTask = (run: ActiveRunState, taskId: TaskId): ActiveRunState => {
+  if (run.characterId === 'CHR-15' && run.karsaIsInFinale) return run
   const target = run.activeTasks.find((t) => t.id === taskId)
   if (!target || target.scale === 'Tugas Akhir') return run
   return applyTurnInTask(run, taskId)
 }
 
 export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
+  if (run.characterId === 'CHR-15' && run.karsaIsInFinale) return run
   const taTask = run.activeTasks.find((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
   if (!taTask || !canClutchSubmitTask(run, taTask)) return run
   const curUnd = run.courseUnderstanding[taTask.course] ?? 0
@@ -643,6 +678,7 @@ export const applySubmitClutch = (run: ActiveRunState): ActiveRunState => {
     pinnedTaskIds: (run.pinnedTaskIds ?? []).filter((id) => id !== taTask.id),
     aiSlotTaskId: run.aiSlotTaskId === taTask.id ? null : (run.aiSlotTaskId ?? null),
     selectedTaskId: run.selectedTaskId === taTask.id ? null : run.selectedTaskId,
+    ...(run.characterId === 'CHR-15' ? { karsaJustSubmittedTask: true } : {}),
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
     pendingFloatingAlerts: [
@@ -720,9 +756,17 @@ export const applyCampusEventChoice = (
   if (hasFlowState && nextStress > run.stats.stress) nextStress = run.stats.stress
   if (hasPremortem) nextStress = 9
 
+  let nextOverchargeJoy = run.seruniOverchargeJoy ?? 0
+  let resolvedJoy = clampStat(run.stats.joy + effJoy)
+  if (run.characterId === 'CHR-13' && effJoy < 0 && nextOverchargeJoy > 0) {
+    const joyShield = consumeJoyWithOvercharge(run.stats.joy, nextOverchargeJoy, effJoy)
+    resolvedJoy = joyShield.nextJoy
+    nextOverchargeJoy = joyShield.nextOverchargeJoy
+  }
+
   const nextStats = {
     energy: clampStat(run.stats.energy + effEnergy),
-    joy: clampStat(run.stats.joy + effJoy),
+    joy: resolvedJoy,
     stress: nextStress,
   }
 
@@ -768,7 +812,7 @@ export const applyCampusEventChoice = (
   const nextUnderstanding = { ...run.courseUnderstanding }
   if (targetTask && effUnderstanding !== 0) {
     const curUnd = nextUnderstanding[targetTask.course] ?? 0
-    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(getCourseUnderstandingCap(run.characterId), curUnd + effUnderstanding))
+    nextUnderstanding[targetTask.course] = Math.max(0, Math.min(getCourseUnderstandingCap(run.characterId, targetTask.course), curUnd + effUnderstanding))
   }
 
   const newCondition = parseSpecialStatus(choice.specialStatus, run.cycle)
@@ -862,6 +906,7 @@ export const applyCampusEventChoice = (
   return {
     ...run,
     stats: nextStats,
+    ...(run.characterId === 'CHR-13' ? { seruniOverchargeJoy: nextOverchargeJoy } : {}),
     activeTasks: updatedTasks,
     courseUnderstanding: nextUnderstanding,
     activeConditions: updatedConditions,

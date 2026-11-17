@@ -26,12 +26,21 @@ import { calcMentalBurden, clampStat, getChapter, getCourseUnderstandingCap } fr
 import { resolveRestMbtiAffinity } from '../engine/mbtiAffinity'
 import { rollRandomRest } from '../engine/rest'
 import { createRng } from '../engine/rng'
+import { consumeJoyWithOvercharge, calcHardDeadlineRemainingBabak } from '../engine/seruniMechanics'
+import { applyJoyReserveProtection } from '../engine/karsaMechanics'
 import { calculateTechniqueEffect, getTechniqueData, type TechniqueResolution } from '../engine/technique'
 import { applySharedV2Modifiers } from '../engine/techniqueStats'
+import { applySeruniPostCardPlay } from './seruniActionsHelper'
+import { applySenjaPostAction } from './senjaActionsHelper'
+import { applyKarsaPostCardPlay, applyKarsaRestOrLecture, prepareKarsaCardPlayContext } from './karsaActionsHelper'
 
 export const checkLectureScheduled = (characterId: CharacterId, cycle: number, phase: Phase) => {
   const match = (jadwalJson as Array<{ characterId: string; course: string; activeCycles: string; phase: string; sessionType: string }>).find(
-    (j) => j.characterId === characterId && j.phase === phase && j.sessionType.includes('Playable') && j.activeCycles.includes(`Cycle ${cycle}`)
+    (j) =>
+      j.characterId === characterId &&
+      j.phase === phase &&
+      j.sessionType.includes('Playable') &&
+      Boolean(j.activeCycles?.match(/\d+/g)?.includes(String(cycle)))
   )
   return { isScheduled: !!match, course: match?.course }
 }
@@ -49,6 +58,12 @@ export const getHandSizeForPhase = (
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'hydroxideFlocculation' && phase === 'Pagi') return 2
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'fractionalCrystallization' && phase === 'Malam') return 0
   if (characterId === 'CHR-12' && run?.piaActiveReaction === 'zieglerNattaPolymerization') return 4
+  if (characterId === 'CHR-13' && (run?.seruniPostConcertFatigueTurns ?? 0) > 0) return Math.max(1, HAND_SIZE - 1)
+  if (characterId === 'CHR-14') {
+    if (run?.senjaNextTurnNoTechCards) return 0
+    if (run?.senjaNextTurnSingleTechOnly) return 1
+    if ((run?.senjaRuminationTurnsLeft ?? 0) > 0) return HAND_SIZE + 2
+  }
 
   if (phase === 'Pagi') {
     if (characterId === 'CHR-02') return 2
@@ -73,6 +88,9 @@ export const applyTechniqueToRun = (
       ? (run.pinnedTaskIds?.[0] ?? null)
       : (targetTaskId && targetTaskId === run.aiSlotTaskId ? run.pinnedTaskIds?.[0] ?? null : targetTaskId)
 
+  const karsaPre = prepareKarsaCardPlayContext(run, techniqueId, effectiveTargetTaskId, options?.handIndex, isFreeEnergy)
+  const effectiveRun = karsaPre.effectiveRun
+
   const tekNum = parseInt(techniqueId.replace('TEK_', ''), 10)
   const isV2 = tekNum >= 39
   let v2Run = run
@@ -92,15 +110,32 @@ export const applyTechniqueToRun = (
   }
 
   if (isV2) {
-    v2Outcome = resolveCardEffects(run, techniqueId, {
-      targetTaskId: effectiveTargetTaskId ?? undefined,
-      choiceOptionId: options?.choiceOptionId,
-      rng,
-    })
-    v2Run = v2Outcome.run
+    const isSenjaTitledFlatOnly =
+      run.characterId === 'CHR-14' && (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+    if (isSenjaTitledFlatOnly) {
+      v2Run = run
+      v2Outcome = {
+        run,
+        deltaStats: {
+          energy: tek.energy,
+          joy: tek.joy,
+          stress: tek.stress,
+        },
+        deltaUnderstanding: tek.understanding,
+        deltaProgress: tek.progress,
+        logMessage: `${tek.name} dieksekusi (efek khusus dinonaktifkan oleh Titled).`,
+      }
+    } else {
+      v2Outcome = resolveCardEffects(effectiveRun, techniqueId, {
+        targetTaskId: effectiveTargetTaskId ?? undefined,
+        choiceOptionId: options?.choiceOptionId,
+        rng,
+      })
+      v2Run = v2Outcome.run
+    }
     const modV2 = applySharedV2Modifiers(
       tek,
-      run,
+      effectiveRun,
       effectiveTargetTaskId,
       {
         energy: v2Outcome.deltaStats.energy,
@@ -140,7 +175,7 @@ export const applyTechniqueToRun = (
       res.nextJoy = clampStat(res.nextJoy - fMods.extraJoyDrain)
     }
   } else {
-    res = calculateTechniqueEffect(run, techniqueId, effectiveTargetTaskId, rng)
+    res = calculateTechniqueEffect(effectiveRun, techniqueId, effectiveTargetTaskId, rng)
     if (isFreeEnergy) res.energyCost = 0
   }
   const targetTask =
@@ -152,7 +187,15 @@ export const applyTechniqueToRun = (
   // --- Expert Character Technique Adjustments ---
   res = {
     ...res,
-    ...applyExpertTechniqueAdjustments(run, targetTask, res, { isFreeEnergy }),
+    ...applyExpertTechniqueAdjustments(effectiveRun, targetTask, res, { isFreeEnergy }),
+  }
+
+  if (karsaPre.gluttonyAggregate) {
+    res.energyCost = karsaPre.gluttonyAggregate.energyCost
+    res.nextJoy = karsaPre.gluttonyAggregate.nextJoy
+    res.nextStress = karsaPre.gluttonyAggregate.nextStress
+    res.progressGain = karsaPre.gluttonyAggregate.progressGain
+    res.extraUnderstanding = karsaPre.gluttonyAggregate.extraUnderstanding
   }
 
   const handFallacyMods = calcHandFallacyModifiers(run.hand)
@@ -224,7 +267,7 @@ export const applyTechniqueToRun = (
     targetTask?.isOptionalTask && targetTask.optionalCategory === 'Perlombaan'
   )
 
-  let curCap = getCourseUnderstandingCap(run.characterId)
+  let curCap = getCourseUnderstandingCap(run.characterId, res.course)
   if (run.characterId === 'CHR-12' && run.piaActiveReaction === 'alkalineBufferSalt') curCap = Math.min(curCap, 70)
   const curUnd = isTargetCompetitionOpt
     ? (targetTask?.optionalUnderstanding ?? 0)
@@ -568,6 +611,9 @@ export const applyTechniqueToRun = (
   if (isPerChapterCooldown) {
     techniqueFloatingAlerts.push({ text: '📦 Kartu Kembali di Awal Chapter', type: 'info' })
   }
+  if (techniqueId === 'TEK_24') {
+    techniqueFloatingAlerts.push({ text: `🔥 Kartu Keluar (Exhaust): ${tek.name}`, type: 'loss' })
+  }
   for (const nc of res.newConditions) {
     techniqueFloatingAlerts.push({ text: `✨ + Kondisi: ${nc.name}`, type: 'gain' })
   }
@@ -669,13 +715,17 @@ export const applyTechniqueToRun = (
 
   if ((run.carpeDiemCyclesLeft ?? 0) > 0) {
     effectiveEnergy = 10
-  } else if ((run.characterId === 'CHR-07' || run.characterId === 'CHR-12') && nextReserve > 0 && res.energyCost < 0) {
+  } else if ((run.characterId === 'CHR-07' || run.characterId === 'CHR-12' || run.characterId === 'CHR-15') && nextReserve > 0 && res.energyCost < 0) {
     const hRes = consumeEnergyHierarchical(reqCost, effectiveEnergy, nextReserve)
     effectiveEnergy = hRes.energy
     nextReserve = hRes.reserve
   } else if (res.energyCost !== 0) {
     effectiveEnergy = clampStat(effectiveEnergy + res.energyCost)
   }
+
+  const joyShield = applyJoyReserveProtection(run.stats.joy, res.nextJoy, run.joyReserve ?? 0)
+  const finalJoy = joyShield.nextJoy
+  const nextJoyReserve = joyShield.nextJoyReserve
 
   let nextDevilStacks = run.devilStacks ?? 0
   if (
@@ -707,59 +757,88 @@ export const applyTechniqueToRun = (
       : [...(run.modalQueue ?? []), 'LECTURER_ASSISTANCE' as const])
     : run.modalQueue
 
-  return {
-    nextRun: {
-      ...v2Run,
-      stats: { energy: effectiveEnergy, joy: res.nextJoy, stress: finalStress },
-      energyReserve: nextReserve,
-      rerollsLeft: (v2Run.rerollsLeft ?? 0) + piaGrignardRerolls,
-      devilStacks: nextDevilStacks,
-      scaleLockActive: nextScaleLockActive,
-      isLeChatelierExtinguished: nextLeChatelierExtinguished,
-      activeTasks: updatedTasks,
-      activeOptionalTasks: nextActiveOptionalTasks,
-      endgamePhase: nextEndgamePhase,
-      pinnedTaskIds: nextPinnedIds,
-      courseUnderstanding: nextUnderstanding,
-      activeConditions: combinedConditions,
-      modalQueue: nextModalQueue,
-      selectedTaskId: newlyLockedNindyaTask
-        ? newlyLockedNindyaTask.id
-        : run.characterId === 'CHR-10'
-          ? (nextPinnedIds[0] ?? null)
-          : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
-      hand: (() => {
-        if (options?.skipHandRemoval) return run.hand
-        const nextHand = [...run.hand]
-        if (options?.handIndex !== undefined && options.handIndex !== null && options.handIndex >= 0 && options.handIndex < nextHand.length) {
-          nextHand.splice(options.handIndex, 1)
-          return nextHand
-        }
-        const idx = nextHand.indexOf(techniqueId)
-        if (idx >= 0) {
-          nextHand.splice(idx, 1)
-        } else {
-          const dIdx = nextHand.indexOf('TEK_38')
-          if (dIdx >= 0) nextHand.splice(dIdx, 1)
-        }
+  const rawNextRun: ActiveRunState = {
+    ...v2Run,
+    stats: { energy: effectiveEnergy, joy: finalJoy, stress: finalStress },
+    energyReserve: nextReserve,
+    joyReserve: nextJoyReserve,
+    rerollsLeft: (v2Run.rerollsLeft ?? 0) + piaGrignardRerolls,
+    devilStacks: nextDevilStacks,
+    scaleLockActive: nextScaleLockActive,
+    isLeChatelierExtinguished: nextLeChatelierExtinguished,
+    activeTasks: updatedTasks,
+    activeOptionalTasks: nextActiveOptionalTasks,
+    endgamePhase: nextEndgamePhase,
+    pinnedTaskIds: nextPinnedIds,
+    courseUnderstanding: nextUnderstanding,
+    activeConditions: combinedConditions,
+    modalQueue: nextModalQueue,
+    selectedTaskId: newlyLockedNindyaTask
+      ? newlyLockedNindyaTask.id
+      : run.characterId === 'CHR-10'
+        ? (nextPinnedIds[0] ?? null)
+        : (res.chunkedTasks && run.selectedTaskId === targetTask?.id ? res.chunkedTasks[0].id : run.selectedTaskId),
+    hand: (() => {
+      if (options?.skipHandRemoval) return run.hand
+      const nextHand = [...run.hand]
+      if (options?.handIndex !== undefined && options.handIndex !== null && options.handIndex >= 0 && options.handIndex < nextHand.length) {
+        nextHand.splice(options.handIndex, 1)
         return nextHand
-      })(),
-      discardPile,
-      exhaustPile,
-      longTermMemoryPile,
-      deferredReturnCards: nextDeferredReturnCards,
-      isClutchSubmitted: run.isClutchSubmitted,
-      lastRestResult: null,
-      lastStudiedCourse: isTargetClosingStudy || !isTargetCompetitionOpt ? (res.studiedCourse ?? run.lastStudiedCourse) : run.lastStudiedCourse,
-      fabianJokiUsed: run.fabianJokiUsed,
-      actionHistory: [logEntry, ...(run.actionHistory ?? [])],
-      pendingFloatingAlerts: [
-        ...(v2Run.pendingFloatingAlerts ?? run.pendingFloatingAlerts ?? []),
-        ...fallacyFloatingAlerts,
-        ...closingStudyAlerts,
-        ...techniqueFloatingAlerts,
-      ],
-    },
+      }
+      const idx = nextHand.indexOf(techniqueId)
+      if (idx >= 0) {
+        nextHand.splice(idx, 1)
+      } else {
+        const dIdx = nextHand.indexOf('TEK_38')
+        if (dIdx >= 0) nextHand.splice(dIdx, 1)
+      }
+      return nextHand
+    })(),
+    discardPile,
+    exhaustPile,
+    longTermMemoryPile,
+    deferredReturnCards: nextDeferredReturnCards,
+    isClutchSubmitted: run.isClutchSubmitted,
+    lastRestResult: null,
+    lastStudiedCourse: isTargetClosingStudy || !isTargetCompetitionOpt ? (res.studiedCourse ?? run.lastStudiedCourse) : run.lastStudiedCourse,
+    fabianJokiUsed: run.fabianJokiUsed,
+    actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: [
+      ...(v2Run.pendingFloatingAlerts ?? run.pendingFloatingAlerts ?? []),
+      ...fallacyFloatingAlerts,
+      ...closingStudyAlerts,
+      ...techniqueFloatingAlerts,
+    ],
+  }
+
+  const seruniHandledRun = applySeruniPostCardPlay(
+    run,
+    rawNextRun,
+    targetTask?.id ?? effectiveTargetTaskId ?? null,
+    res.course,
+    options?.handIndex,
+    !!res.skipNextPhase
+  )
+
+  const senjaHandledRun = applySenjaPostAction(run, seruniHandledRun, 'CARD', {
+    playedCardId: techniqueId,
+    playedHandIndex: options?.handIndex,
+    effectiveEnergyCost: res.energyCost,
+  })
+
+  const finalNextRun = applyKarsaPostCardPlay(run, senjaHandledRun, {
+    handMask: karsaPre.handMask,
+    effectiveMask: karsaPre.effectiveMask,
+    playedHandIndex: options?.handIndex,
+    companionIndices: karsaPre.gluttonyAggregate?.companionIndices ?? [],
+    companionCards: karsaPre.gluttonyAggregate?.companionCards ?? [],
+    progressDelta: res.progressGain,
+    understandingDelta: res.extraUnderstanding,
+    studiedCourse: res.course,
+  })
+
+  return {
+    nextRun: finalNextRun,
     skipNextPhase: !!res.skipNextPhase,
   }
 }
@@ -793,7 +872,17 @@ export const applyRestToRun = (
     (t) => t.status === 'ACTIVE' && !t.isCourseStudyTask && t.targetProgress > 0 && t.progress / t.targetProgress < 0.5
   )
   const rng = createRng(run.seed + run.cycle * 50 + run.stats.energy * 7)
-  const roll = rollRandomRest(run.phase, rng, run.characterId, run.stats.stress, isClosingPhase, hasSub50Task)
+  const roll = rollRandomRest(
+    run.phase,
+    rng,
+    run.characterId,
+    run.stats.stress,
+    isClosingPhase,
+    hasSub50Task,
+    run.seruniPostConcertFatigueTurns ?? 0,
+    run.karsaActiveMask,
+    Boolean(run.karsaIsInFinale)
+  )
   const is135 = run.activeConditions?.some((c) => c.key === 'buff_135_rule')
   const isDeepSleep = run.activeConditions?.some((c) => c.key === 'buff_deep_sleep')
   let deltaEnergy = is135 ? roll.deltaEnergy * 2 : roll.deltaEnergy
@@ -896,7 +985,7 @@ export const applyRestToRun = (
     if (run.characterId === 'CHR-05' && restUnd > 0) restUnd = Math.round(restUnd * 2.5)
     if (run.characterId === 'CHR-23' && restUnd > 0) restUnd = Math.round(restUnd * 0.7)
     if (isRadenNongkrong) restUnd += 7
-    nextUnderstanding[targetCourse] = Math.min(getCourseUnderstandingCap(run.characterId), curUnd + restUnd)
+    nextUnderstanding[targetCourse] = Math.min(getCourseUnderstandingCap(run.characterId, targetCourse), curUnd + restUnd)
     restUndAmount = restUnd
     restUndCourse = targetCourse
     prevUnd = curUnd
@@ -989,6 +1078,18 @@ export const applyRestToRun = (
   }
 
   const restFloatingAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+  let nextSeruniOverchargeJoy = run.seruniOverchargeJoy ?? 0
+  if (run.characterId === 'CHR-13' && nextRestStats.joy < run.stats.joy && nextSeruniOverchargeJoy > 0) {
+    const joyShield = consumeJoyWithOvercharge(run.stats.joy, nextSeruniOverchargeJoy, nextRestStats.joy - run.stats.joy)
+    nextRestStats = { ...nextRestStats, joy: joyShield.nextJoy }
+    nextSeruniOverchargeJoy = joyShield.nextOverchargeJoy
+    if (joyShield.absorbedByOvercharge > 0) {
+      restFloatingAlerts.push({
+        text: `🛡️ Cadangan Joy menahan -${joyShield.absorbedByOvercharge} Joy`,
+        type: 'info',
+      })
+    }
+  }
   if (bhumiRestConvNote) {
     restFloatingAlerts.push({ text: bhumiRestConvNote, type: 'gain' })
   }
@@ -1023,21 +1124,25 @@ export const applyRestToRun = (
     restFloatingAlerts.push({ text: '💤 Tidur Pulas (Lewati 1 Babak)', type: 'info' })
   }
 
+  const rawRestReturnRun: ActiveRunState = {
+    ...run,
+    fabianRestsThisCycle: run.characterId === 'CHR-04' ? (run.fabianRestsThisCycle ?? 0) + 1 : run.fabianRestsThisCycle,
+    stats: nextRestStats,
+    courseUnderstanding: nextUnderstanding,
+    activeConditions: restConditions,
+    isLeChatelierExtinguished: run.characterId === 'CHR-12' && (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') && finalRestStress >= 8,
+    ...(run.characterId === 'CHR-13' ? { seruniOverchargeJoy: nextSeruniOverchargeJoy } : {}),
+    lastRestResult: restResult,
+    actionHistory: [logEntry, ...(run.actionHistory ?? [])],
+    pendingFloatingAlerts: [
+      ...(run.pendingFloatingAlerts ?? []),
+      ...restFloatingAlerts,
+    ],
+  }
+
+  const senjaRestRun = run.characterId === 'CHR-14' ? applySenjaPostAction(run, rawRestReturnRun, 'REST') : rawRestReturnRun
   return {
-    nextRun: {
-      ...run,
-      fabianRestsThisCycle: run.characterId === 'CHR-04' ? (run.fabianRestsThisCycle ?? 0) + 1 : run.fabianRestsThisCycle,
-      stats: nextRestStats,
-      courseUnderstanding: nextUnderstanding,
-      activeConditions: restConditions,
-      isLeChatelierExtinguished: run.characterId === 'CHR-12' && (run.piaActiveReaction === 'leChatelierEquilibrium' || run.piaActiveReaction === 'leChatelierDynamicEquilibrium') && finalRestStress >= 8,
-      lastRestResult: restResult,
-      actionHistory: [logEntry, ...(run.actionHistory ?? [])],
-      pendingFloatingAlerts: [
-        ...(run.pendingFloatingAlerts ?? []),
-        ...restFloatingAlerts,
-      ],
-    },
+    nextRun: applyKarsaRestOrLecture(run, senjaRestRun, 'REST', restUndAmount),
     tookSleepRest: roll.tookSleepRest,
     skipNextPhase: roll.skipNextPhase,
   }
@@ -1046,12 +1151,21 @@ export const applyRestToRun = (
 export const decrementTasksCountdown = (
   tasks: TaskRunState[],
   step: number = 1,
-  semesterRemaining?: number
+  semesterRemaining?: number,
+  currentCycle?: number,
+  currentPhase?: Phase
 ): TaskRunState[] => {
   return tasks.map((t) => {
     if (t.status !== 'ACTIVE' || t.isCourseStudyTask) return t
     let remaining = Math.max(0, t.remainingBabak - step)
-    if (semesterRemaining !== undefined && !t.isOptionalTask) {
+    if (t.hardDeadlineCycle && currentCycle !== undefined && currentPhase !== undefined) {
+      remaining = calcHardDeadlineRemainingBabak(
+        currentCycle,
+        currentPhase,
+        t.hardDeadlineCycle,
+        t.hardDeadlinePhase ?? 'Malam'
+      )
+    } else if (semesterRemaining !== undefined && !t.isOptionalTask && !t.hardDeadlineCycle) {
       remaining = t.scale === 'Tugas Akhir' ? semesterRemaining : Math.min(remaining, semesterRemaining)
     }
     const unstarted = t.progress === 0 ? (t.unstartedBabakCount ?? 0) + step : (t.unstartedBabakCount ?? 0)

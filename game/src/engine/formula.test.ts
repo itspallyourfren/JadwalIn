@@ -9,6 +9,7 @@ import {
   clampStat,
   getChapter,
   getTaskEffectiveRemainingBabak,
+  calcStageBoundDeadline,
   calcTaskDeadlineInfo,
   calcTensionMetrics,
   canClutchSubmitTask,
@@ -172,6 +173,20 @@ describe('formula engine', () => {
     expect(ta.deadlinePhase).toBe('Malam')
     expect(ta.label).toBe('Hari 16 (Malam)')
     expect(ta.shortLabel).toBe('H16 Malam')
+
+    // Stage-bound deadline with non-Malam phase respects hardDeadlinePhase accurately
+    const sb = calcStageBoundDeadline(1, 'Pagi', 32, 3, 'Malam', 1)
+    expect(sb).toEqual({ deadlineCycle: 9, deadlinePhase: 'Pagi' })
+    const sbInfo = calcTaskDeadlineInfo(
+      { scale: 'Kecil', remainingBabak: 99, hardDeadlineCycle: sb.deadlineCycle, hardDeadlinePhase: sb.deadlinePhase },
+      2,
+      'Siang'
+    )
+    expect(sbInfo.deadlineCycle).toBe(9)
+    expect(sbInfo.deadlinePhase).toBe('Pagi')
+    expect(sbInfo.label).toBe('Hari 9 (Pagi)')
+    expect(sbInfo.shortLabel).toBe('H9 Pagi')
+    expect(sbInfo.effectiveRemainingBabak).toBe(28)
   })
 
   it('getSkippedPhasesBetween identifies any skipped phases accurately', () => {

@@ -6,6 +6,7 @@ import { RestCatalogView } from './RestCatalogView';
 import { CampusEventCatalogView } from './CampusEventCatalogView';
 import { TechniqueCatalogView } from './TechniqueCatalogView';
 import { DeckViewerModal } from './DeckViewerModal';
+import { useSettingsStore } from '../store/useSettingsStore';
 import istirahatJson from '../data/istirahat.json';
 import eventJson from '../data/event_kampus.json';
 import teknikJson from '../data/teknik.json';
@@ -278,6 +279,41 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
       // Verifies default collapsible state: 3-column full-width grid and hidden inspector
       expect(htmlAchievement).toContain('grid-cols-3');
       expect(htmlAchievement).not.toContain('Kisah & Makna Capaian');
+    });
+
+    it('renders REAL_WORLD tab with TEK_59 and TEK_60 as full cards and localizes creators in English', () => {
+      useSettingsStore.getState().setLocale('en');
+      const htmlRealWorld = cleanHtml(
+        renderToString(
+          React.createElement(DeckViewerModal, {
+            isOpen: true,
+            onClose: () => {},
+            deck: [],
+            drawPile: [],
+            hand: [],
+            discardPile: [],
+            exhaustPile: [],
+            initialTab: 'REAL_WORLD',
+            allowRealWorldCatalog: true,
+          })
+        )
+      );
+
+      // Verify TEK_59 and TEK_60 cards exist
+      expect(htmlRealWorld).toContain('Homecoming Break');
+      expect(htmlRealWorld).toContain('Me Time');
+
+      // Verify creators are localized in English (no Indonesian leftovers)
+      expect(htmlRealWorld).toContain('Recovery Psychology & Social Restoration');
+      expect(htmlRealWorld).toContain('Dichotomous Logic Tradition & Aaron T. Beck');
+      expect(htmlRealWorld).toContain('Aristotle & Modern Informal Logic');
+      expect(htmlRealWorld).toContain('John Locke & Classical Logic Tradition');
+
+      // Verify both TEK_59 and TEK_60 use FigmaCardView (checking frame_standar asset)
+      expect(htmlRealWorld).toContain('frame_standar.webp');
+
+      // Reset locale
+      useSettingsStore.getState().setLocale('id');
     });
   });
 });

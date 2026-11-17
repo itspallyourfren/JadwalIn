@@ -22,6 +22,7 @@ import { getCharacterAsset } from '../data/assetMap';
 import { createRng } from '../engine/rng';
 import { resolveEndingEpilogueStoryId, resolveEndingUniversalStoryId } from '../engine/story';
 import endingJson from '../data/ending.json';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import karakterJson from '../data/karakter.json';
 import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
@@ -136,9 +137,9 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
     (endingJson as EndingData[]).find((e) => e.id === endingId) ?? endingJson[0];
   const ending = localizeEnding(rawEnding, locale);
   const charAsset = getCharacterAsset(displayRun.characterId);
-  const charData = (karakterJson as CharacterData[]).find(
-    (c) => c.id === displayRun.characterId
-  );
+  const charData =
+    (karakterJson as CharacterData[]).find((c) => c.id === displayRun.characterId) ??
+    EXPERT_CHARACTERS.find((c) => c.id === displayRun.characterId);
   const localizedChar = charData ? localizeCharacter(charData as any, locale) : undefined;
 
   // Navigasi Multi-Halaman Hasil Akhir:

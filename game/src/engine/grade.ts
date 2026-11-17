@@ -1,11 +1,17 @@
 // src/engine/grade.ts - Weighted Grade Rolling, GPA & Score Computation
 import {
+  CANONICAL_ACTIVE_COURSES,
+  CANONICAL_CURRICULUM_SCORE_CAP,
   CLOSING_STUDY_COMPLETION_SCORE_BONUS,
+  EARLY_COMPLETION_PHASE_BONUS,
   GRADE_HIERARCHY,
   GRADE_POINT_MAP,
+  OPTIONAL_TASK_COMPLETION_SCORE_BONUS,
   OVERCAP_SCORE_PER_10,
+  UNDERSTANDING_CAP_RENDRA,
 } from '../data/constants'
-import type { CourseName, Grade, TaskRunState } from '../data/types'
+import type { CharacterId, CourseName, Grade, RunSummary, TaskRunState } from '../data/types'
+import { getCourseUnderstandingCap } from './formula'
 
 type GradeWeightEntry = {
   min: number
@@ -144,16 +150,21 @@ export const rollGrade = (
   joy: number,
   stress: number,
   rng: () => number,
-  passiveTargetUnderstanding?: number
+  passiveTargetUnderstanding?: number,
+  characterId?: CharacterId | string
 ): Grade => {
   const effectiveUnd =
-    passiveTargetUnderstanding && passiveTargetUnderstanding > 0
-      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
-      : understanding
+    passiveTargetUnderstanding && passiveTargetUnderstanding > 120
+      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 120))
+      : passiveTargetUnderstanding && passiveTargetUnderstanding > 0
+        ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
+        : understanding
   let u = Math.max(0, Math.min(120, effectiveUnd))
 
-  // Stres >= 8 mengunci bonus pemahaman over-cap (maksimal 100%)
-  if (stress >= 8 && u > 100) {
+  const isHighStressImmune = characterId === 'CHR-14'
+
+  // Stres >= 8 mengunci bonus pemahaman over-cap (maksimal 100%), kecuali Senja (imun)
+  if (!isHighStressImmune && stress >= 8 && u > 100) {
     u = 100
   }
 
@@ -172,8 +183,8 @@ export const rollGrade = (
     grade = sampleWeightedGrade(entry, rng)
   }
 
-  // Stress Penalty (stress >= 8): 25% chance downgrade 1 step
-  if (stress >= 8 && rng() < 0.25) {
+  // Stress Penalty (stress >= 8): 25% chance downgrade 1 step, kecuali Senja (imun)
+  if (!isHighStressImmune && stress >= 8 && rng() < 0.25) {
     grade = downgradeGrade(grade, 1)
   }
 
@@ -212,9 +223,11 @@ export const getProjectedGrade = (
     return 'A-'
   }
   const effectiveUnd =
-    isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
-      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
-      : understanding
+    passiveTargetUnderstanding && passiveTargetUnderstanding > 120
+      ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 120))
+      : isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
+        ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
+        : understanding
   const u = Math.max(0, Math.min(120, effectiveUnd))
   if (u >= 120) return 'A'
   const entry = GRADE_TABLE.find((e) => u >= e.min && u <= e.max) ?? GRADE_TABLE[0]
@@ -371,11 +384,14 @@ export const evaluateCourseGradesAndGpa = (
       let coursePts = 0
 
       if (completedTasks.length > 0) {
+        const maxTargetUnd = completedTasks.reduce((m, t) => Math.max(m, t.targetUnderstanding ?? 0), 0)
         const refTargetUnd = completedTasks[0].targetUnderstanding
         const effectiveUnd =
-          isPassive && refTargetUnd && refTargetUnd > 0
-            ? Math.min(120, Math.round((Math.max(0, understanding) / refTargetUnd) * 100))
-            : understanding
+          maxTargetUnd > 120
+            ? Math.min(120, Math.round((Math.max(0, understanding) / maxTargetUnd) * 120))
+            : isPassive && refTargetUnd && refTargetUnd > 0
+              ? Math.min(120, Math.round((Math.max(0, understanding) / refTargetUnd) * 100))
+              : understanding
         const undBonus = effectiveUnd >= 80 ? 0.2 : effectiveUnd >= 50 ? 0.1 : 0.0
         coursePts = Math.max(0.0, Math.min(4.0, taskAvg + undBonus - failedCount * 0.15))
       } else {
@@ -467,6 +483,34 @@ export const calcGpa = (
 }
 
 
+const normalizeCourseUnderstandingForScore = (
+  rawVal: number,
+  courseName: CourseName,
+  characterId: CharacterId | string | undefined,
+  mandatoryTasks: TaskRunState[]
+): number => {
+  const baseCap = getCourseUnderstandingCap(characterId, courseName)
+  const taskTargetUnd = mandatoryTasks
+    .filter((t) => t.course === courseName)
+    .reduce((m, t) => Math.max(m, t.targetUnderstanding ?? 0), 0)
+  const inferredCap = !characterId && rawVal > 120 ? Math.max(baseCap, UNDERSTANDING_CAP_RENDRA) : baseCap
+  const effectiveCap = Math.max(inferredCap, taskTargetUnd)
+  const v = Math.max(0, Math.min(effectiveCap, rawVal))
+
+  if (effectiveCap <= 120) {
+    return v
+  }
+  // Courses whose 100%/120% mastery target scales up to effectiveCap (Seruni 250, Senja 300)
+  if (taskTargetUnd > 120 || characterId === 'CHR-13' || characterId === 'CHR-14') {
+    return (v / effectiveCap) * 120
+  }
+  // Expanded overcap pool characters (Rendra 200, Rasheed 160): 0..100 is base, 100..cap maps to 100..120
+  if (v <= 100) {
+    return v
+  }
+  return 100 + ((v - 100) / (effectiveCap - 100)) * 20
+}
+
 export const calcFinalScore = (
   gpa: number,
   tasks: TaskRunState[],
@@ -477,30 +521,59 @@ export const calcFinalScore = (
   isClutch: boolean,
   isVictory: boolean,
   earlyCompletionBonusPoints: number = 0,
-  completedClosingStudyCount: number = 0
+  completedClosingStudyCount: number = 0,
+  characterId?: CharacterId | string,
+  completedOptionalTasksCount?: number
 ): number => {
   const mandatoryTasks = tasks.filter((t) => !t.isCourseStudyTask && !t.isOptionalTask)
-  const totalCompletedProgress = mandatoryTasks
-    .filter((t) => t.status === 'COMPLETED')
-    .reduce((acc, t) => acc + t.progress, 0)
-  const academicBase = gpa * 1000 + totalCompletedProgress * 10
+  const inferredCharId = characterId ?? mandatoryTasks[0]?.characterId ?? tasks[0]?.characterId
 
-  const totalUnderstanding = Object.values(courseUnderstanding).reduce(
-    (acc, v) => acc + v,
-    0
-  )
-  const totalOvercap = Object.values(courseUnderstanding).reduce(
-    (acc, v) => acc + Math.max(0, v - 100),
-    0
-  )
-  const overcapScoreBonus = Math.floor(totalOvercap / 10) * OVERCAP_SCORE_PER_10
+  let curriculumScore = 0
+  if (mandatoryTasks.length > 0) {
+    const totalTarget = mandatoryTasks.reduce(
+      (acc, t) => acc + (t.targetProgress && t.targetProgress > 0 ? t.targetProgress : Math.max(1, t.progress || 100)),
+      0
+    )
+    const totalEarned = mandatoryTasks
+      .filter((t) => t.status === 'COMPLETED')
+      .reduce((acc, t) => {
+        const target = t.targetProgress && t.targetProgress > 0 ? t.targetProgress : Math.max(1, t.progress || 100)
+        const rawProg = Math.max(0, t.submittedProgress ?? t.progress ?? target)
+        return acc + Math.min(target, rawProg)
+      }, 0)
+    const completionRatio = totalTarget > 0 ? Math.min(1, totalEarned / totalTarget) : 0
+    curriculumScore = Math.round(completionRatio * CANONICAL_CURRICULUM_SCORE_CAP)
+  }
+
+  const academicBase = gpa * 1000 + curriculumScore
+
+  const courseEntries = Object.entries(courseUnderstanding ?? {})
+  let understandingScore = 0
+  if (courseEntries.length > 0) {
+    let sumNormU = 0
+    let sumNormOvercap = 0
+    for (const [courseName, rawVal] of courseEntries) {
+      const normU = normalizeCourseUnderstandingForScore(rawVal, courseName, inferredCharId, mandatoryTasks)
+      sumNormU += normU
+      sumNormOvercap += Math.max(0, normU - 100)
+    }
+    const canonicalTotalUnderstanding = (sumNormU / courseEntries.length) * CANONICAL_ACTIVE_COURSES
+    const canonicalTotalOvercap = (sumNormOvercap / courseEntries.length) * CANONICAL_ACTIVE_COURSES
+    const overcapScoreBonus = Math.floor((canonicalTotalOvercap + 1e-9) / 10) * OVERCAP_SCORE_PER_10
+    understandingScore = Math.round(canonicalTotalUnderstanding * 5) + overcapScoreBonus
+  }
+
+  const derivedOptionalCount =
+    completedOptionalTasksCount ??
+    tasks.filter((t) => t.isOptionalTask && t.status === 'COMPLETED').length
+  const optionalTaskBonus = Math.max(0, derivedOptionalCount) * OPTIONAL_TASK_COMPLETION_SCORE_BONUS
   const closingStudyBonus = Math.max(0, completedClosingStudyCount) * CLOSING_STUDY_COMPLETION_SCORE_BONUS
   const timeBonus =
     earlyCompletionBonusPoints > 0
       ? earlyCompletionBonusPoints
       : Math.max(0, remainingCycles) * 100
   const efficiencyBonus =
-    totalUnderstanding * 5 + overcapScoreBonus + joy * 50 + timeBonus + closingStudyBonus
+    understandingScore + joy * 50 + timeBonus + closingStudyBonus + optionalTaskBonus
 
   const failedCount = mandatoryTasks.filter(
     (t) => t.status === 'DROPPED' || t.status === 'EXPIRED'
@@ -511,4 +584,48 @@ export const calcFinalScore = (
   const mult = isVictory ? 1.25 : 0.75
   const raw = (academicBase + efficiencyBonus - crisisPenalty) * mult
   return Math.max(0, Math.round(raw))
+}
+
+export const reconcileArchiveRunScore = (run: RunSummary): RunSummary => {
+  if (!run.activeTasks || run.activeTasks.length === 0 || !run.courseUnderstanding) {
+    return run
+  }
+  const rawEarlyBonus = run.earlyCompletionBonusPoints ?? 0
+  // Migrate legacy 850-per-phase early bonus to 250-per-phase if divisible by 850
+  const normalizedEarlyBonus =
+    rawEarlyBonus > 0 && rawEarlyBonus % 850 === 0
+      ? (rawEarlyBonus / 850) * EARLY_COMPLETION_PHASE_BONUS
+      : rawEarlyBonus
+  const isVictory =
+    run.isVictory ?? !['END_07', 'END_08', 'END_09', 'END_10'].includes(run.endingId)
+  const isClutch = run.endingId === 'END_05'
+  const remainingCycles =
+    normalizedEarlyBonus > 0 ? 0 : Math.max(0, 16 - (run.finalCycle ?? 16))
+  const closingCount = run.activeTasks.filter(
+    (t) => t.isCourseStudyTask && t.status === 'COMPLETED'
+  ).length
+  const optionalCount = run.activeTasks.filter(
+    (t) => t.isOptionalTask && t.status === 'COMPLETED'
+  ).length
+
+  const recalculatedScore = calcFinalScore(
+    run.finalGpa,
+    run.activeTasks,
+    run.courseUnderstanding,
+    run.finalJoy ?? 5,
+    run.finalStress ?? 2,
+    remainingCycles,
+    isClutch,
+    isVictory,
+    normalizedEarlyBonus,
+    closingCount,
+    run.characterId,
+    optionalCount
+  )
+
+  return {
+    ...run,
+    earlyCompletionBonusPoints: normalizedEarlyBonus || run.earlyCompletionBonusPoints,
+    finalScore: recalculatedScore,
+  }
 }

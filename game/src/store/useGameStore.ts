@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { APATHY_STREAK, PHASES } from '../data/constants'
 import type {
-  ActiveModalType, ActiveRunState, CampusEventChoice, CharacterId, GameStoreState,
+  ActiveModalType, ActiveRunState, CampusEventChoice, CharacterId, GameStoreState, KarsaSinId,
   Phase, RestId, RunCommitmentPlan, TaskId, TechniqueId, TrainingRunBackup, TrainingSessionState,
 } from '../data/types'
 import { sanitizeDeckPiles } from '../engine/deck'
@@ -40,7 +40,19 @@ import {
   decrementConditionsCountdown, decrementTasksCountdown, evaluatePhaseConditions,
 } from './gameTurn'
 import { resolveFinalRunState } from './runResolution'
+import { reconcileArchiveRunScore } from '../engine/grade'
 import { pruneArchiveRuns, toggleArchivePin } from '../engine/mapsReflection'
+import { isSeruniTa1MissedDeadline } from '../engine/seruniMechanics'
+import { applySeruniPhaseAdvance } from './seruniActionsHelper'
+import {
+  applySenjaHandEffectsOnDraw,
+  applySenjaNostalgiaLeap,
+  applySenjaPhaseAdvance,
+  applySenjaPhotoCapture,
+  sanitizeSenjaHandPiles,
+} from './senjaActionsHelper'
+import { applySelectKarsaFinaleMask, handleKarsaFinalePhaseAdvance, hasKarsaPlayableCard } from './karsaActionsHelper'
+import { canKarsaRest, canKarsaReroll } from '../engine/karsaMechanics'
 import { finishTutorialState, startTutorialState } from './gameTutorial'
 import { useSettingsStore } from './useSettingsStore'
 import type { ExpertActions } from './expertActionsHelper'
@@ -74,7 +86,7 @@ export type GameActions = {
   rerollHandAction: () => void
   handleLectureAction: (attended: boolean) => void
   resolveCampusEvent: (choice: CampusEventChoice, eventTitle: string) => void
-  advancePhase: (tookSleepRest?: boolean, skipPhase?: boolean, didRest?: boolean) => void
+  advancePhase: (tookSleepRest?: boolean, skipPhase?: boolean, didRest?: boolean, keepSeruniScore?: boolean) => void
   submitClutchFinalProject: () => void
   turnInTask: (taskId: TaskId) => void
   dropTask: (taskId: TaskId) => void
@@ -107,6 +119,9 @@ export type GameActions = {
   resolveCompetitionContinue: (shouldContinue: boolean) => void
   finishSemesterEarly: () => void
   enterClosingPhase: () => void
+  captureSenjaPhoto: () => void
+  triggerSenjaNostalgia: (photoId: string) => void
+  selectKarsaFinaleMask: (sin: KarsaSinId) => void
 } & ExpertActions
 
 export const useGameStore = create<GameStoreState & GameActions>()(
@@ -166,7 +181,38 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const phaseIdx = PHASES.indexOf(run.phase)
         const rng = createRng(run.seed + run.cycle * 100 + phaseIdx * 19 + run.hand.length * 7 + run.discardPile.length)
         const phaseHandRes = resolvePhaseHand(run, get().isTutorialMode, rng)
-        const nextRunState = phaseHandRes.run
+
+        // Emit float alerts for cards entering/returning to hand/deck this draw
+        const entryAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
+        const prevDeferredIds = new Set((run.deferredReturnCards ?? []).map((d) => d.techniqueId))
+        const nextDeferredIds = new Set((phaseHandRes.run.deferredReturnCards ?? []).map((d) => d.techniqueId))
+        for (const returnedId of prevDeferredIds) {
+          if (!nextDeferredIds.has(returnedId)) {
+            const cName = getTechniqueData(returnedId)?.name ?? returnedId
+            entryAlerts.push({ text: `✨ Kartu Kembali ke Dek: ${cName}`, type: 'gain' })
+          }
+        }
+        if (run.characterId === 'CHR-07' && phaseHandRes.run.hand.includes('TEK_36') && !run.hand.includes('TEK_36')) {
+          entryAlerts.push({ text: '🌿 Kartu Masuk Tangan: Adapt', type: 'info' })
+        }
+
+        const baseDrawRun =
+          entryAlerts.length > 0
+            ? {
+                ...phaseHandRes.run,
+                pendingFloatingAlerts: [...(phaseHandRes.run.pendingFloatingAlerts ?? []), ...entryAlerts],
+              }
+            : phaseHandRes.run
+
+        const nextRunState =
+          baseDrawRun.characterId === 'CHR-14'
+            ? applySenjaHandEffectsOnDraw(
+                baseDrawRun,
+                baseDrawRun.hand,
+                phaseHandRes.senjaDrawnNegativeThought ?? null,
+                rng
+              )
+            : baseDrawRun
 
         let activeConditions = [...(nextRunState.activeConditions ?? [])]
         let nirmalaCycleTriggered = nextRunState.nirmalaInAMoodCycleTriggered
@@ -193,26 +239,26 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           ? { isScheduled: false, course: undefined }
           : checkLectureScheduled(nextRunState.characterId, nextRunState.cycle, nextRunState.phase)
 
-        set({
-          currentRun: {
-            ...nextRunState,
-            activeConditions,
-            malamRerollCount: phaseHandRes.malamRerollCount,
-            devilDisguise: phaseHandRes.disguise,
-            nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
-            lectureActive: isScheduled,
-            scheduledLectureCourse: isScheduled ? (course ?? null) : null,
-            decisionStartedAt: Date.now(),
-            gameState:
-              run.gameState === 'STATE_CHAPTER_TRANSITION' || run.gameState === 'STATE_SEMESTER_INIT'
-                ? run.gameState
-                : run.pendingEventId
-                ? 'STATE_CAMPUS_EVENT'
-                : run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE'
-                ? 'STATE_CLOSING_PHASE'
-                : 'STATE_ACTION_SELECT',
-          },
-        })
+        const preparedRun: ActiveRunState = {
+          ...nextRunState,
+          activeConditions,
+          malamRerollCount: phaseHandRes.malamRerollCount,
+          devilDisguise: phaseHandRes.disguise,
+          nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered,
+          lectureActive: isScheduled,
+          scheduledLectureCourse: isScheduled ? (course ?? null) : null,
+          decisionStartedAt: Date.now(),
+          gameState:
+            run.gameState === 'STATE_CHAPTER_TRANSITION' || run.gameState === 'STATE_SEMESTER_INIT'
+              ? run.gameState
+              : run.pendingEventId
+              ? 'STATE_CAMPUS_EVENT'
+              : run.endgamePhase?.isActive && run.endgamePhase.choiceMode === 'CONTINUE'
+              ? 'STATE_CLOSING_PHASE'
+              : 'STATE_ACTION_SELECT',
+        }
+
+        set({ currentRun: preparedRun })
       },
 
       executePlayCard: (techniqueId, targetTaskId, handIndex) => {
@@ -355,7 +401,11 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           get().advancePhase()
           return
         }
-        if (['TEK_47', 'TEK_48', 'TEK_49', 'TEK_55', 'TEK_57'].includes(techniqueId)) {
+        const isSenjaTitledFlat =
+          run.characterId === 'CHR-14' &&
+          (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+          (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+        if (!isSenjaTitledFlat && ['TEK_47', 'TEK_48', 'TEK_49', 'TEK_55', 'TEK_57'].includes(techniqueId)) {
           const choiceState = createTechniqueChoiceState(techniqueId, run, targetTaskId ?? run.selectedTaskId, handIndex)
           const currentQueue = run.modalQueue ?? []
           set({
@@ -483,6 +533,19 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       executeQuickRest: () => {
         const run = get().currentRun
         if (!run || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
+        const restGuard = canKarsaRest(run, run.characterId === 'CHR-15' ? hasKarsaPlayableCard(run) : true)
+        if (!restGuard.allowed) {
+          set({
+            currentRun: {
+              ...run,
+              pendingFloatingAlerts: [
+                ...(run.pendingFloatingAlerts ?? []),
+                { text: '🔒 Topeng Greed melarang aksi Istirahat!', type: 'loss' },
+              ],
+            },
+          })
+          return
+        }
         const { nextRun, tookSleepRest, skipNextPhase } = applyRestToRun(run)
         const restId = (nextRun.lastRestResult?.id ?? 'IST_01') as RestId
         const { nextRun: achievementRun, newlyUnlocked } = trackRestAchievements(nextRun, restId, get().archive)
@@ -506,16 +569,72 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       rerollHandAction: () => {
         const run = get().currentRun
         if (!run || run.isStudioCharrette || run.rerollsLeft <= 0 || run.isTheCourt || (run.courtCards && run.courtCards.length > 0)) return
+        const rerollGuard = canKarsaReroll(run, run.characterId === 'CHR-15' ? hasKarsaPlayableCard(run) : true)
+        if (!rerollGuard.allowed) {
+          set({
+            currentRun: {
+              ...run,
+              pendingFloatingAlerts: [
+                ...(run.pendingFloatingAlerts ?? []),
+                {
+                  text:
+                    rerollGuard.reason === 'pride'
+                      ? '🔒 Topeng Pride melarang Cari Ide Lain!'
+                      : '🔒 Topeng Greed melarang Cari Ide Lain!',
+                  type: 'loss',
+                },
+              ],
+            },
+          })
+          return
+        }
+        if (
+          run.characterId === 'CHR-14' &&
+          ((run.senjaHelplessnessForcedCardIdx !== null && run.senjaHelplessnessForcedCardIdx !== undefined) ||
+            (run.senjaMemorabiliaLockedHand && run.senjaMemorabiliaLockedHand.turnsLeft > 0))
+        ) {
+          return
+        }
         const rng = createRng(run.seed + run.cycle * 77 + run.rerollsLeft * 13)
         const rerollRes = resolveRerollHand(run, rng)
+        const drawnCount = rerollRes.run.hand.filter((id) => !run.hand.includes(id)).length || rerollRes.run.hand.length
         set({
           currentRun: {
             ...rerollRes.run,
             devilDisguise: rerollRes.disguise,
             rerollsLeft: Math.max(0, run.rerollsLeft - 1),
             malamRerollCount: rerollRes.nextMalamRerollCount,
+            pendingFloatingAlerts: [
+              ...(rerollRes.run.pendingFloatingAlerts ?? []),
+              { text: `🔄 Cari Ide Lain: ${drawnCount} Kartu Baru Ditarik`, type: 'info' },
+            ],
           },
         })
+      },
+
+      captureSenjaPhoto: () => {
+        const run = get().currentRun
+        if (!run || run.characterId !== 'CHR-14') return
+        set({ currentRun: applySenjaPhotoCapture(run) })
+      },
+
+      triggerSenjaNostalgia: (photoId) => {
+        const run = get().currentRun
+        if (!run || run.characterId !== 'CHR-14') return
+        const leaped = applySenjaNostalgiaLeap(run, photoId)
+        set({
+          currentRun: {
+            ...leaped,
+            gameState: 'STATE_ACTION_SELECT',
+            decisionStartedAt: Date.now(),
+          },
+        })
+      },
+
+      selectKarsaFinaleMask: (sin) => {
+        const run = get().currentRun
+        if (!run || run.characterId !== 'CHR-15') return
+        set({ currentRun: applySelectKarsaFinaleMask(run, sin) })
       },
 
       resolveCampusEvent: (choice, eventTitle) => {
@@ -526,15 +645,53 @@ export const useGameStore = create<GameStoreState & GameActions>()(
       handleLectureAction: (attended) => {
         const run = get().currentRun
         if (!run) return
+        const keepSeruniScore = attended && run.characterId === 'CHR-13' && Boolean(run.seruniIsScoreReady)
         const { nextRun, isGameOver } = applyLectureAttendance(run, attended)
         set({ currentRun: nextRun })
         if (isGameOver) get().resolveFinalRun()
-        else if (attended) get().advancePhase()
+        else if (attended) get().advancePhase(false, false, false, keepSeruniScore)
       },
 
-      advancePhase: (tookSleepRest = false, skipPhase = false, didRest = false) => {
+      advancePhase: (tookSleepRest = false, skipPhase = false, didRest = false, keepSeruniScore = false) => {
         const run = get().currentRun
         if (!run) return
+        if (run.characterId === 'CHR-15' && run.karsaIsInFinale) {
+          const curIdxFin = PHASES.indexOf(run.phase)
+          const stepFin = skipPhase ? 2 : 1
+          const targetIdxFin = curIdxFin + stepFin
+          const targetPhaseFin = PHASES[targetIdxFin % PHASES.length] as Phase
+          const updatedConditionsFin = evaluatePhaseConditions(
+            run.stats,
+            targetPhaseFin,
+            run.activeTasks,
+            decrementConditionsCountdown(run.activeConditions, stepFin),
+            run.courseUnderstanding,
+            run.characterId
+          )
+          const delayedFin = resolveDelayedEffectsForPhase({
+            ...run,
+            phase: targetPhaseFin,
+            activeConditions: updatedConditionsFin,
+          })
+          const karsaFinaleRes = handleKarsaFinalePhaseAdvance({
+            prevRun: run,
+            baseRunWithStatsAndTasks: delayedFin.run,
+            targetPhase: targetPhaseFin,
+            step: stepFin,
+            isNightCrossed: targetIdxFin >= PHASES.length,
+            nextCycle: run.cycle + 1,
+            chapterStoryId: null,
+          })
+          if (karsaFinaleRes) {
+            set({
+              currentRun: karsaFinaleRes.karsaIsInFinale
+                ? karsaFinaleRes
+                : syncEndgameTrigger(karsaFinaleRes),
+            })
+            get().drawPhaseHand()
+            return
+          }
+        }
         const willTriggerSleepDebt = run.phase === 'Malam' && !tookSleepRest && !didRest && ((run.sleepDebtNights ?? 0) + 1 >= 3)
         const effectiveSkipPhase = skipPhase || willTriggerSleepDebt
         const curPhaseIdx = PHASES.indexOf(run.phase)
@@ -545,9 +702,37 @@ export const useGameStore = create<GameStoreState & GameActions>()(
         const cycleAdvance = Math.floor(targetIdx / PHASES.length)
         const nextCycle = run.cycle + cycleAdvance
         const semBabak = calcSemesterRemainingBabak(nextCycle, targetPhase)
-        let updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak)
+        let updatedTasks = decrementTasksCountdown(run.activeTasks, step, semBabak, nextCycle, targetPhase)
+        if (isSeruniTa1MissedDeadline(run.characterId, updatedTasks, nextCycle)) {
+          set({
+            currentRun: {
+              ...run,
+              cycle: nextCycle,
+              phase: targetPhase,
+              activeTasks: updatedTasks,
+              gameState: 'STATE_GAME_OVER',
+              finalEndingId: 'END_10',
+              actionHistory: [
+                {
+                  id: `act-ta1-fail-${Date.now()}`,
+                  cycle: run.cycle,
+                  phase: run.phase,
+                  type: 'TASK',
+                  title: 'Gagal Resital Awal (Batas Hari 12)',
+                  description: 'Tugas Akhir pertama belum tuntas sebelum Hari 12 Malam berakhir.',
+                  specialEffects: ['Batas wajib Chapter 3 terlewati'],
+                },
+                ...(run.actionHistory ?? []),
+              ],
+            },
+          })
+          get().resolveFinalRun()
+          return
+        }
+
+        const seruniBaseRun = applySeruniPhaseAdvance(run, step, targetPhase, keepSeruniScore)
         let updatedConditions = evaluatePhaseConditions(
-          run.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding, run.characterId
+          seruniBaseRun.stats, targetPhase, updatedTasks, decrementConditionsCountdown(run.activeConditions, step), run.courseUnderstanding, run.characterId
         )
 
         // Check newly expired optional Perlombaan tasks -> temporary Stres +1 for 2 cycles (8 phases)
@@ -557,9 +742,9 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           return prev && prev.status === 'ACTIVE'
         })
         let compFailAlerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = []
-        let nextStatsFromOptFail = run.stats
+        let nextStatsFromOptFail = seruniBaseRun.stats
         if (newlyExpiredComp.length > 0) {
-          nextStatsFromOptFail = { ...run.stats, stress: clampStat(run.stats.stress + 1) }
+          nextStatsFromOptFail = { ...nextStatsFromOptFail, stress: clampStat(nextStatsFromOptFail.stress + 1) }
           updatedConditions = [
             ...updatedConditions.filter((c) => c.key !== 'competition_fail_stress'),
             { key: 'competition_fail_stress', name: 'Tekanan Pasca-Lomba (+1 Stres selama 2 Siklus)', durationTurns: 8 },
@@ -649,7 +834,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
 
         if (isNightCrossed) {
           const { nextRun, isGameOver, isClimax } = advanceNightTransition(
-            { ...run, stats: nextStatsFromOptFail }, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
+            { ...seruniBaseRun, stats: nextStatsFromOptFail }, updatedTasks, tookSleepRest || didRest, targetPhase, willTriggerSleepDebt
           )
           const expNight = expert.applyExpertNightTransition(run, nextRun, updatedConditions)
           const expNightTasks = expNight.tasks ?? nextRun.activeTasks
@@ -746,8 +931,68 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             activeStoryId: chapterStoryId,
           }
 
+          const senjaNightAdv =
+            run.characterId === 'CHR-14' && !isGameOver && !isClimax
+              ? applySenjaPhaseAdvance(
+                  run,
+                  nextRun.cycle,
+                  targetPhase,
+                  step,
+                  finalNightCandidate.stats,
+                  cleanedPins.length
+                )
+              : null
+
+          const finalNightCandidateWithSenja: ActiveRunState = senjaNightAdv
+            ? {
+                ...finalNightCandidate,
+                stats: senjaNightAdv.stats,
+                senjaVisitedPhases: senjaNightAdv.resilience.nextVisitedPhases,
+                senjaResilienceBonusPct: senjaNightAdv.resilience.nextResilienceBonusPct,
+                senjaRuminationTurnsLeft: senjaNightAdv.ruminationTurnsLeft,
+                senjaHelplessnessLockTurns: senjaNightAdv.helplessnessLockTurns,
+                senjaTitledFlatOnlyTurns: senjaNightAdv.titledFlatOnlyTurns,
+                senjaMemoryTaggedActive: senjaNightAdv.memoryTaggedActive,
+                senjaHelplessnessRuminationPending: senjaNightAdv.helplessnessRuminationPending,
+                senjaHelplessnessForcedCardIdx: senjaNightAdv.helplessnessForcedCardIdx,
+                senjaClaustrumActiveThisTurn: senjaNightAdv.claustrumActiveThisTurn,
+                senjaFightBackPenaltyNextTurn: senjaNightAdv.fightBackPenaltyNextTurn,
+                pendingFloatingAlerts: [
+                  ...(finalNightCandidate.pendingFloatingAlerts ?? []),
+                  ...senjaNightAdv.alerts,
+                ],
+              }
+            : finalNightCandidate
+
+          const karsaFinaleEnter =
+            !isGameOver && !isClimax && run.characterId === 'CHR-15'
+              ? handleKarsaFinalePhaseAdvance({
+                  prevRun: run,
+                  baseRunWithStatsAndTasks: finalNightCandidateWithSenja,
+                  targetPhase,
+                  step,
+                  isNightCrossed: true,
+                  nextCycle: nextRun.cycle,
+                  chapterStoryId,
+                })
+              : null
+
+          if (karsaFinaleEnter) {
+            set({ currentRun: karsaFinaleEnter })
+            get().drawPhaseHand()
+            return
+          }
+
+          const finalNightWithKarsaLock =
+            run.characterId === 'CHR-15' && finalNightCandidateWithSenja.karsaActiveMask === 'greed' && !finalNightCandidateWithSenja.karsaIsInFinale
+              ? {
+                  ...finalNightCandidateWithSenja,
+                  stats: { ...finalNightCandidateWithSenja.stats, energy: 4 },
+                }
+              : finalNightCandidateWithSenja
+
           set({
-            currentRun: (isGameOver || isClimax) ? finalNightCandidate : syncEndgameTrigger(finalNightCandidate),
+            currentRun: (isGameOver || isClimax) ? finalNightWithKarsaLock : syncEndgameTrigger(finalNightWithKarsaLock),
           })
           if (isGameOver || isClimax) {
             get().resolveFinalRun()
@@ -821,42 +1066,96 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           }
 
           const dayPreDelayed = {
-            ...run, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
+            ...seruniBaseRun, stats: currentStats, phase: targetPhase, activeTasks: currentTasks,
             pinnedTaskIds: cleanedPins, aiSlotTaskId: cleanedAiSlot, selectedTaskId: cleanedSelected, activeConditions: updatedConditions,
             courseUnderstanding: expTurn.courseUnderstanding ?? run.courseUnderstanding,
           }
           const delayedDay = resolveDelayedEffectsForPhase(dayPreDelayed)
           const finalDayRun = delayedDay.run
+          const senjaDayAdv =
+            run.characterId === 'CHR-14'
+              ? applySenjaPhaseAdvance(
+                  run,
+                  run.cycle,
+                  targetPhase,
+                  step,
+                  finalDayRun.stats,
+                  cleanedPins.length
+                )
+              : null
+
+          const baseDayStats = senjaDayAdv ? senjaDayAdv.stats : finalDayRun.stats
+          const finalDayStats =
+            run.characterId === 'CHR-15' && run.karsaActiveMask === 'greed' && !run.karsaIsInFinale
+              ? { ...baseDayStats, energy: 4 }
+              : baseDayStats
+
+          const dayCandidateRun: ActiveRunState = {
+            ...finalDayRun,
+            stats: finalDayStats,
+            ...(senjaDayAdv
+              ? {
+                  senjaVisitedPhases: senjaDayAdv.resilience.nextVisitedPhases,
+                  senjaResilienceBonusPct: senjaDayAdv.resilience.nextResilienceBonusPct,
+                  senjaRuminationTurnsLeft: senjaDayAdv.ruminationTurnsLeft,
+                  senjaHelplessnessLockTurns: senjaDayAdv.helplessnessLockTurns,
+                  senjaTitledFlatOnlyTurns: senjaDayAdv.titledFlatOnlyTurns,
+                  senjaFightBackPenaltyNextTurn: senjaDayAdv.fightBackPenaltyNextTurn,
+                  senjaMemoryTaggedActive: senjaDayAdv.memoryTaggedActive,
+                  senjaHelplessnessRuminationPending: senjaDayAdv.helplessnessRuminationPending,
+                  senjaHelplessnessForcedCardIdx: senjaDayAdv.helplessnessForcedCardIdx,
+                  senjaClaustrumActiveThisTurn: senjaDayAdv.claustrumActiveThisTurn,
+                }
+              : {}),
+            actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(finalDayRun.actionHistory ?? [])] : finalDayRun.actionHistory,
+            modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
+            isSudokuDebugOpen: nextIsCrash || (currentModalQueue?.includes('SUDOKU_DEBUG') ?? false),
+            currentAiIssue: expTurn.currentAiIssue ?? run.currentAiIssue,
+            criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
+            codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
+            rerollsLeft: nextRerolls,
+            devilStacks: nextDevilStacks, burnoutStreak, apathyStreak,
+            isOverwhelmed: expTurn.isOverwhelmed ?? run.isOverwhelmed,
+            overwhelmedCyclesLeft: expTurn.overwhelmedCyclesLeft ?? run.overwhelmedCyclesLeft,
+            burdenStacks: expTurn.burdenStacks ?? run.burdenStacks,
+            energyReserve: expTurn.energyReserve ?? run.energyReserve,
+            isTheCourt: expTurn.isTheCourt ?? run.isTheCourt,
+            courtVariant: expTurn.courtVariant ?? run.courtVariant,
+            courtCards: expTurn.courtCards ?? run.courtCards,
+            isLeChatelierExtinguished: expTurn.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
+            isAiCalibratedPhase: false,
+            pendingTaskArrival: arrivalTask ?? run.pendingTaskArrival,
+            pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
+            pendingEventId: rolledEvent ?? run.pendingEventId,
+            pendingFloatingAlerts: [
+              ...(finalDayRun.pendingFloatingAlerts ?? []),
+              ...v2Alerts,
+              ...(expTurn.easyAiAlert ? [expTurn.easyAiAlert] : []),
+              ...(senjaDayAdv ? senjaDayAdv.alerts : []),
+            ],
+          }
+
+          const karsaDayFinaleEnter =
+            run.characterId === 'CHR-15'
+              ? handleKarsaFinalePhaseAdvance({
+                  prevRun: run,
+                  baseRunWithStatsAndTasks: dayCandidateRun,
+                  targetPhase,
+                  step,
+                  isNightCrossed: false,
+                  nextCycle: run.cycle,
+                  chapterStoryId: null,
+                })
+              : null
+
+          if (karsaDayFinaleEnter) {
+            set({ currentRun: karsaDayFinaleEnter })
+            get().drawPhaseHand()
+            return
+          }
 
           set({
-            currentRun: syncEndgameTrigger({
-              ...finalDayRun,
-              actionHistory: expTurn.aiLogEntry ? [expTurn.aiLogEntry, ...(finalDayRun.actionHistory ?? [])] : finalDayRun.actionHistory,
-              modalQueue: currentModalQueue, aiDriftRisk: nextDriftRisk, isAiCatastrophicCrash: nextIsCrash,
-              isSudokuDebugOpen: nextIsCrash || (currentModalQueue?.includes('SUDOKU_DEBUG') ?? false),
-              currentAiIssue: expTurn.currentAiIssue ?? run.currentAiIssue,
-              criticalStacks: nextCriticalStacks, isCodeBlue: nextIsCodeBlue,
-              codeBluePhasesCount: expTurn.codeBluePhasesCount ?? run.codeBluePhasesCount,
-              rerollsLeft: nextRerolls,
-              devilStacks: nextDevilStacks, burnoutStreak, apathyStreak,
-              isOverwhelmed: expTurn.isOverwhelmed ?? run.isOverwhelmed,
-              overwhelmedCyclesLeft: expTurn.overwhelmedCyclesLeft ?? run.overwhelmedCyclesLeft,
-              burdenStacks: expTurn.burdenStacks ?? run.burdenStacks,
-              energyReserve: expTurn.energyReserve ?? run.energyReserve,
-              isTheCourt: expTurn.isTheCourt ?? run.isTheCourt,
-              courtVariant: expTurn.courtVariant ?? run.courtVariant,
-              courtCards: expTurn.courtCards ?? run.courtCards,
-              isLeChatelierExtinguished: expTurn.isLeChatelierExtinguished ?? run.isLeChatelierExtinguished,
-              isAiCalibratedPhase: false,
-              pendingTaskArrival: arrivalTask ?? run.pendingTaskArrival,
-              pendingOptionalTaskOffer: offeredOpt ?? run.pendingOptionalTaskOffer,
-              pendingEventId: rolledEvent ?? run.pendingEventId,
-              pendingFloatingAlerts: [
-                ...(finalDayRun.pendingFloatingAlerts ?? []),
-                ...v2Alerts,
-                ...(expTurn.easyAiAlert ? [expTurn.easyAiAlert] : []),
-              ],
-            }),
+            currentRun: syncEndgameTrigger(dayCandidateRun),
           })
         }
         get().drawPhaseHand()
@@ -1051,7 +1350,7 @@ export const useGameStore = create<GameStoreState & GameActions>()(
     }),
     {
       name: 'jadwalin-run',
-      version: 5,
+      version: 7,
       migrate: (persistedState: unknown) => {
         const s = (persistedState as Partial<GameStoreState>) ?? {}
         let cur = s.currentRun ?? null
@@ -1067,7 +1366,17 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             cur.longTermMemoryPile,
             (cur.deferredReturnCards || []).map((d) => d.techniqueId)
           )
-          cur = { ...cur, deck: sanitized.deck, hand: sanitized.hand, drawPile: sanitized.drawPile, discardPile: sanitized.discardPile }
+          const cleanPiles =
+            cur.characterId === 'CHR-14'
+              ? sanitizeSenjaHandPiles(sanitized.hand, sanitized.drawPile, sanitized.discardPile)
+              : sanitized
+          cur = {
+            ...cur,
+            deck: sanitized.deck,
+            hand: cleanPiles.hand,
+            drawPile: cleanPiles.drawPile,
+            discardPile: cleanPiles.discardPile,
+          }
         }
         if (cur) {
           cur = {
@@ -1092,6 +1401,34 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             competitionIpkBonus: cur.competitionIpkBonus ?? 0,
             endgamePhase: cur.endgamePhase ?? null,
             pendingEndgameChoice: cur.pendingEndgameChoice ?? false,
+            ...(cur.characterId === 'CHR-14'
+              ? {
+                  senjaFilmRollsLeft: cur.senjaFilmRollsLeft ?? 5,
+                  senjaAlbum: cur.senjaAlbum ?? [],
+                  senjaResilienceBonusPct: cur.senjaResilienceBonusPct ?? 0,
+                  senjaVisitedPhases: cur.senjaVisitedPhases ?? {},
+                  senjaRuminationTurnsLeft: cur.senjaRuminationTurnsLeft ?? 0,
+                  senjaRuminationSeenNegatives: cur.senjaRuminationSeenNegatives ?? [],
+                  senjaPermanentTitles: cur.senjaPermanentTitles ?? [],
+                  senjaIcebergStacks: cur.senjaIcebergStacks ?? cur.exhaustPile?.length ?? 0,
+                }
+              : {}),
+            ...(cur.characterId === 'CHR-15'
+              ? {
+                  karsaActiveMask: cur.karsaActiveMask ?? null,
+                  karsaPreviousMask: cur.karsaPreviousMask ?? null,
+                  karsaHandMasks: cur.karsaHandMasks ?? [],
+                  karsaIdStacks: cur.karsaIdStacks ?? 0,
+                  karsaEgoStacks: cur.karsaEgoStacks ?? 0,
+                  karsaSuperegoStacks: cur.karsaSuperegoStacks ?? 0,
+                  karsaFpTriggered: cur.karsaFpTriggered ?? false,
+                  karsaIsInFinale: cur.karsaIsInFinale ?? false,
+                  karsaFinaleTurnsLeft: cur.karsaFinaleTurnsLeft ?? 0,
+                  karsaFinalePoolProgress: cur.karsaFinalePoolProgress ?? 0,
+                  karsaFinalePoolUnderstanding: cur.karsaFinalePoolUnderstanding ?? 0,
+                  karsaPendingChapterStory: cur.karsaPendingChapterStory ?? null,
+                }
+              : {}),
           }
         }
         return {
@@ -1125,7 +1462,10 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           state.currentRun = updatedRun
         }
         if (state?.archive?.completedRuns?.length) {
-          state.archive = { ...state.archive, completedRuns: pruneArchiveRuns(state.archive.completedRuns) }
+          state.archive = {
+            ...state.archive,
+            completedRuns: pruneArchiveRuns(state.archive.completedRuns.map(reconcileArchiveRunScore)),
+          }
         }
       },
       partialize: (state) => ({

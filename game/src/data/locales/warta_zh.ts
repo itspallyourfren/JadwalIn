@@ -5,9 +5,9 @@ export const WARTA_ZH: WartaLocaleContent = {
   "shell": {
     "buttonLabel": "公告",
     "mastheadBadge": "开发者官方更新日志",
-    "mastheadLine": "Jadwal-In! 透明更新 · 第 2.5 版 · 全面平衡调整、8 个新校园事件与卡牌冷却徽章",
+    "mastheadLine": "Jadwal-In! 透明更新 · 第 2.6 版 · 新角色 Karsa、七宗罪面具与终幕演出",
     "title": "版本更新公告",
-    "activeVersionPill": "V2.5 已上线",
+    "activeVersionPill": "V2.6 已上线",
     "prevPageTitle": "上一页",
     "nextPageTitle": "下一页",
     "closeTitle": "关闭公告",
@@ -18,15 +18,15 @@ export const WARTA_ZH: WartaLocaleContent = {
     {
       "id": "latest",
       "pageLabel": "第 01 页",
-      "label": "V2.5 更新",
-      "sub": "平衡与 8 新事件",
-      "footerTip": "进度倍率仍完全不设上限！留意顶栏新增的卡牌冷却倒计时徽章，并体验 8 个全新校园事件。"
+      "label": "V2.6 更新",
+      "sub": "Karsa 与七宗罪面具",
+      "footerTip": "体验 Karsa 的七宗罪面具机制，将 FP 计数推至 20 即可开启零惩罚「终幕演出」！"
     },
     {
       "id": "cards",
       "pageLabel": "第 02 页",
-      "label": "17 张卡牌调整",
-      "sub": "数值与机制说明",
+      "label": "卡牌图鉴 V2.6",
+      "sub": "7 张新面具 + 23 调优",
       "footerTip": "使用筛选器或搜索框查看每张卡牌的改前对比、改后数值及调整原因。"
     },
     {
@@ -38,52 +38,82 @@ export const WARTA_ZH: WartaLocaleContent = {
     }
   ],
   "latest": {
-    "badge": "最新版本 · V2.5",
-    "subtitle": "全面平衡重构、8 个新校园事件与卡牌冷却徽章",
-    "headline": "V2.5 重大平衡更新：17 张卡牌调优、10 种实验室反应均等化及 8 个新事件！",
-    "summary": "V2.5 在保留连击倍率无上限爽感的前提下完成全盘平衡：调整 17 张技巧卡、顶栏上线卡牌冷却倒计时徽章、通过 10,000 局模拟把 Pia 的 10 种化学反应调至同等 A 级强度、细化成绩区间并新增超百理解度加分，还加入 8 个机制丰富的全新校园事件！",
-    "pillarHeader": "V2.5 核心更新支柱",
+    "badge": "最新版本 · V2.6",
+    "subtitle": "全新可游玩角色 Karsa（戏剧艺术）、七宗罪面具与脱离计时的终幕演出",
+    "headline": "V2.6 重磅上线：戏剧系 Karsa 登场，7 副定制面具牌框与终幕演出开幕！",
+    "summary": "第 2.6 版迎来人文学院戏剧艺术系新角色 Karsa！在每回合与本我、超我、自我博弈的同时佩戴七宗罪面具彻底改写战局规则，并在 FP 达标时步入零惩罚的「终幕演出」引爆舞台！",
+    "pillarHeader": "V2.6 核心更新支柱",
     "highlights": [
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "卡牌",
+        "badgeLabel": "新角色",
         "badgeBg": "bg-[#DCFCE7]",
         "badgeText": "text-[#166534]",
         "badgeBorder": "border-[#86EFAC]",
-        "title": "17 张卡牌平衡与无上限倍率",
-        "desc": "Rule of 85、Ivy Lee、生物黄金时间、塞因菲尔德、费曼等全面调优，倍率叠加继续保持零上限。"
-      },
-      {
-        "categoryKey": "UX",
-        "badgeLabel": "顶栏",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "卡牌冷却倒计时徽章",
-        "desc": "每张进入章节冷却、跨日锁定、延迟返手或永久耗尽的卡牌都会独立显示剩余天数，解锁即自动消失。"
+        "title": "全新专家角色 Karsa（七宗罪）",
+        "desc": "戏剧艺术专业 6 门课程（23 学分）、20 项专属任务，以及 7 副改写游戏规则的七宗罪面具。"
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "角色",
+        "badgeLabel": "终幕演出",
         "badgeBg": "bg-[#FEF3C7]",
         "badgeText": "text-[#B45309]",
         "badgeBorder": "border-[#FCD34D]",
-        "title": "角色加强与 10 种化学反应均衡",
-        "desc": "Celyn 获双项加强、Sheva 心流延至 3 回合、Raden 社交休息权重翻倍，Pia 10 种反应经万局模拟均等达标。"
+        "title": "精神动力机制与终幕演出",
+        "desc": "FP 计数（超我 + 本我 - 自我）达到 20 即开启 7 次脱离计时的零惩罚行动，并将终幕能量注入所有必做任务。"
+      },
+      {
+        "categoryKey": "UX",
+        "badgeLabel": "卡框与适配",
+        "badgeBg": "bg-[#DBEAFE]",
+        "badgeText": "text-[#1D4ED8]",
+        "badgeBorder": "border-[#93C5FD]",
+        "title": "七面具专属牌框与移动端舞台 HUD",
+        "desc": "局内保留学习牌原画并叠加专属面具牌框，搭配右侧剧本面板与 6 手牌自适应手机交互布局。"
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "事件",
+        "badgeLabel": "V2.5 延续",
         "badgeBg": "bg-[#F3E8FF]",
         "badgeText": "text-[#6B21A8]",
         "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 个新校园事件与状态调优",
-        "desc": "包含截止期延长 4 阶段、理解度达标加分小测、50/50 导师适应，以及心流、宁静午后、任务僵局与休息池优化。"
+        "title": "完整保留 V2.5 平衡与 8 个新事件",
+        "desc": "17 张牌调优、无上限倍率、8 个新校园事件、10 种均衡实验室反应与顶栏冷却徽章悉数保留。"
       }
     ],
-    "changesHeader": "V2.5 详细更新与平衡明细：",
+    "changesHeader": "V2.6 详细更新与 V2.5 归档记录：",
     "filterAllLabel": "全部",
     "changes": [
+      {
+        "title": "全新可游玩角色：Karsa（戏剧艺术学士 · 七宗罪）",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "新角色",
+        "desc": "手牌有 21% 基础几率（满足触发条件时升至 35%）附带七宗罪面具印记（打出佩戴面具并 +1 本我），无面具牌 +1 超我，休息或上课 +1 自我。面具持续生效直至被新面具替换。"
+      },
+      {
+        "title": "脱离常规计时的「终幕演出」与舞台能量爆发",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "核心机制",
+        "desc": "FP 计数达到 49（或最迟第 15 天结束前）开启不消耗天数的 4 幕终幕演出！任选 1 副零负面面具出牌，将所有进度与理解度蓄入终幕能量条，谢幕后随机引爆至全部必做任务！"
+      },
+      {
+        "title": "七宗罪定制牌框、剧本 HUD 与移动端全面优化",
+        "categoryKey": "UX",
+        "categoryLabel": "界面与卡牌",
+        "desc": "局内面具牌在保留技巧原画的同时更换为 1:1 定制面具牌框，图鉴内展示完整动物面具插画；右侧剧本面板、7 面具指南弹窗与 5 张贪婪手牌均已适配移动端触控体验。"
+      },
+      {
+        "title": "全新可游玩角色：Senja（影视制作 · Memoire）",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "新角色",
+        "desc": "使用胶片相机拍摄定格当前状态（5 卷胶卷、3 相册槽），在危机状态（连满 10 压力 2 回合、愉悦 0 连续 2 回合，或压力 10 且愉悦 0）时点亮「怀旧」按钮回溯至过去（开启 4 回合反刍期），免疫一切高压惩罚，配备韧性（每回合 +1% 进度/+0.5% 理解，上限 +80%）、冰山（每消耗+2固定）与 5 张专属消极思绪牌。"
+      },
+      {
+        "title": "全新可游玩角色：Seruni（音乐系 · Magical Melody）",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "新角色",
+        "desc": "体验 Seruni 专属萨拉斯瓦蒂永久天赋（每音符+1层/爆发+3层=每轮10层，效果随压力变化）、零空音 7 音阶乐谱（约60%出牌带音符）、首次新音符+1体力+1愉悦、第7音当场按7→1连续爆发（大幅强化音符效果）、完美音阶、Si即兴表及两阶段独奏任务（100与250理解度）。"
+      },
       {
         "title": "顶栏卡牌冷却倒计时徽章",
         "categoryKey": "UX",
@@ -165,6 +195,90 @@ export const WARTA_ZH: WartaLocaleContent = {
     "emptyTemplate": "未找到包含“{query}”的卡牌调整记录。",
     "paramPrefix": "改动项:",
     "notes": [
+      {
+        "name": "Mask of Wrath",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：压力 = 10）",
+        "after": "增益：任务进度 2x（+100%） · 代价：压力增加 2x 且出牌体力 +2（终幕中失效）",
+        "reason": "在高压极限状态下带来双倍进度的破局冲刺能力。"
+      },
+      {
+        "name": "Mask of Pride",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：提交任务后）",
+        "after": "增益：桌面恰 1 项任务 -> +20 进度、+20 理解、15% 抽屉溅射 · 代价：禁换牌、休息负面、多任务 +3 压力",
+        "reason": "奖赏高度自律的单目标聚焦，并惩罚分散精力的多任务操作。"
+      },
+      {
+        "name": "Mask of Greed",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：愉悦 >= 8）",
+        "after": "增益：5 张手牌且理解度收益 2x · 代价：禁止休息与换牌，体力锁定在 4",
+        "reason": "以放弃休息灵活性为代价，换取庞大的牌库选择面与概念深化速度。"
+      },
+      {
+        "name": "Mask of Sloth",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：体力 <= 3）",
+        "after": "增益：出牌体力 0 消耗且休息体力/愉悦恢复 2x · 代价：任务进度收益削减 -60%",
+        "reason": "在体力枯竭时充当零消耗喘息阀，帮助状态回稳。"
+      },
+      {
+        "name": "Mask of Gluttony",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：换牌重抽后）",
+        "after": "增益：出 1 张牌最多同步触发 3 张牌（另 2 张安全归牌库） · 代价：套用手牌最高消耗/压力与最低愉悦",
+        "reason": "一回合打出三倍牌效连击，同时承担手牌中最苛刻的组合成本。"
+      },
+      {
+        "name": "Mask of Envy",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：存在 0% 任务）",
+        "after": "增益：0-25% 进度 2x，26-50% +50% · 代价：51-75% 降至 0.5x，>75% 归 0 停滞",
+        "reason": "在新任务起步期强势追赶，考验玩家在临近收尾前及时切换面具。"
+      },
+      {
+        "name": "Mask of Lust",
+        "type": "NEW",
+        "param": "Karsa 专属面具（触发：全部任务在桌面）",
+        "after": "增益：每 1 点愉悦提供 +25% 进度与理解度（+1愉悦/次） · 代价：出牌后剩余体力直接归零",
+        "reason": "将高涨的情绪势能化为震撼全场的单发爆发，并耗尽当下全部体力。"
+      },
+      {
+        "name": "Memorabilia",
+        "type": "REWORK",
+        "param": "Senja 专属消极思绪卡（普通与反刍）",
+        "after": "普通(20%)：愉悦-3且锁手牌2回合 · 反刍(100%)：永久记忆标签（全卡均享 3×；若压力>消耗则转为诅咒 3× 并打出消耗）",
+        "reason": "让负面记忆呈现诅咒般的爆发力：即便高压触发消耗，依然会先释放完整的 3 倍效果。"
+      },
+      {
+        "name": "Claustrophobia",
+        "type": "NEW",
+        "param": "Senja 专属消极思绪卡（普通与反刍）",
+        "after": "普通(20%)：下回合仅抽1张安全技巧卡 · 反刍(100%)：幽闭空间令手中所有学习卡与逻辑谬误卡直接消耗",
+        "reason": "还原压力与环境挤压下的隧道视野与呼吸收窄感，同时公平消耗手中的逻辑谬误卡。"
+      },
+      {
+        "name": "Learned Helplessness",
+        "type": "NEW",
+        "param": "Senja 专属消极思绪卡（普通与反刍）",
+        "after": "普通(20%)：精力锁定3点（2回合） · 反刍(100%)：精力升至10并强制指定1牌（反抗则下回合归0）",
+        "reason": "考验玩家在无力感压迫下选择顺从或是咬牙承受反噬反抗。"
+      },
+      {
+        "name": "Avoidant",
+        "type": "ADJUST",
+        "param": "Senja 专属消极思绪卡（普通与反刍）",
+        "after": "普通(20%)：下回合抽0张技巧卡 · 反刍(100%)：桌面任务退回抽屉、压力+2，且至多2项常规任务倒退-20进度（不波及毕业设计）",
+        "reason": "加大日常任务回避退步惩罚（-20 进度），同时彻底保护毕业设计进度免受波及。"
+      },
+      {
+        "name": "Titled",
+        "type": "NEW",
+        "param": "Senja 专属消极思绪卡（普通与反刍）",
+        "after": "普通(20%)：禁用卡面特效2回合 · 反刍(100%)：永久刻下 5 种负面称号之一",
+        "reason": "将内化的过往贬低标签具象化为随反刍沉淀的永久印记。"
+      },
       {
         "name": "Ivy Lee Method",
         "type": "REWORK",

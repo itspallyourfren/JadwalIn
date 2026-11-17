@@ -5,7 +5,7 @@ import { Pin, X, Sparkles, FolderOpen, Clock, CheckCircle2, Bot, Cpu, Ruler, Act
 import { soundManager } from './AudioPlayer';
 import type { ActiveRunState, TaskId, TaskRunState } from '../data/types';
 import { NINDYA_ASSISTANCE_PROGRESS_THRESHOLD } from '../data/constants';
-import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask } from '../engine/formula';
+import { getTaskEffectiveRemainingBabak, calcTaskDeadlineInfo, canClutchSubmitTask, getCourseUnderstandingCap } from '../engine/formula';
 import { getMahikaTaskTriageInfo, getNindyaEasyNextCheckpointCap } from '../engine/expertMechanics';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -41,6 +41,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   const isNindya = run.characterId === 'CHR-11';
   const isNindyaEasy = run.characterId === 'CHR-24';
   const isMahika = run.characterId === 'CHR-08';
+  const isKarsaFinaleLocked = run.characterId === 'CHR-15' && Boolean(run.karsaIsInFinale);
   const slotCount = isRasheed ? 2 : 3;
 
   const pinnedTaskIds = (run.pinnedTaskIds ?? []).filter((id) => {
@@ -81,33 +82,45 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
       id="tutorial-active-tasks"
       className="absolute left-6 top-[138px] z-20 w-[352px] flex flex-col gap-4 pointer-events-auto select-none"
     >
-      {/* Header Docket Papan Tugas */}
-      <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
-        <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
-          {isRasheed ? <Bot size={15} className="text-[#0369A1]" /> : <Pin size={14} className="text-[#B45309]" />}
-          <span>{isRasheed ? t('docket.titleRasheed', undefined, locale) : t('docket.title', undefined, locale)}</span>
-        </span>
-        <div className="flex items-center gap-1.5 shrink-0">
-          {isClosingContinue && (
-            <button
-              type="button"
-              onClick={() => {
-                soundManager.playCue('success');
-                useGameStore.getState().resolveFinalRun();
-              }}
-              className="px-2 py-0.5 rounded bg-[#059669] hover:bg-[#047857] text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
-            >
-              {t('endgameChoice.wrapUpNowBtn', undefined, locale)}
-            </button>
-          )}
-          <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
-            {activePinnedCount}/{slotCount} {t('docket.activeBadge', undefined, locale)}
+      {/* Header Docket + Optional Karsa Finale Lock Banner */}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF6EE]/85 border border-[#D4C3A3] rounded-lg shadow-xs">
+          <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-[#3D2614] uppercase">
+            {isRasheed ? <Bot size={15} className="text-[#0369A1]" /> : <Pin size={14} className="text-[#B45309]" />}
+            <span>{isRasheed ? t('docket.titleRasheed', undefined, locale) : t('docket.title', undefined, locale)}</span>
           </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {isClosingContinue && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundManager.playCue('success');
+                  useGameStore.getState().resolveFinalRun();
+                }}
+                className="px-2 py-0.5 rounded bg-[#059669] hover:bg-[#047857] text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
+              >
+                {t('endgameChoice.wrapUpNowBtn', undefined, locale)}
+              </button>
+            )}
+            <span className="text-xs font-black text-[#5C3D28] bg-[#EADBCE] px-2 py-0.5 rounded border border-[#CBB59D]">
+              {activePinnedCount}/{slotCount} {t('docket.activeBadge', undefined, locale)}
+            </span>
+          </div>
         </div>
+
+        {/* Karsa Finale Performance Lock Notice */}
+        {isKarsaFinaleLocked && (
+          <div className="px-3 py-2 rounded-xl bg-[#FEF3C7] border-2 border-[#B45309] text-[#78350F] text-xs font-bold leading-snug shadow-xs">
+            <span className="block font-black uppercase tracking-wider text-[#92400E]">
+              🎭 {t('karsa.finaleLockDocket', undefined, locale)}
+            </span>
+            <span className="block mt-0.5">{t('karsa.finaleLockDocketDesc', undefined, locale)}</span>
+          </div>
+        )}
       </div>
 
       {/* Fixed Slots List (2 Slots for Rasheed, 3 Slots for Others) */}
-      <div id="tutorial-pin-slots" className="flex flex-col gap-4 pt-1">
+      <div id="tutorial-pin-slots" className={`flex flex-col gap-4 pt-1 ${isKarsaFinaleLocked ? 'opacity-75 pointer-events-none' : ''}`}>
         {slotTasks.map((task, slotIndex) => {
           const isAiSlot = isRasheed && slotIndex === 1;
 
@@ -197,7 +210,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             ? false
             : isCompetition
             ? task.progress >= task.targetProgress && currentUnderstanding >= reqUnderstanding
-            : task.progress >= task.targetProgress;
+            : task.progress >= task.targetProgress && (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet));
           const isClutchEligible = !isClosingStudy && !isOptional && !isReady && canClutchSubmitTask(run, task);
           const maxProgCap = isCelyn ? 1.2 : 1.0;
           const isNindyaLockedAt70 =
@@ -582,7 +595,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 {/* 1. Pemahaman Matkul */}
                 {!isProgressOnlyOptional && (() => {
                   const hasUndDelta = isSelected && !isAiSlot && previewUnderstandingDelta !== undefined && previewUnderstandingDelta > 0;
-                  const projectedUnd = hasUndDelta ? Math.min(120, currentUnderstanding + previewUnderstandingDelta) : currentUnderstanding;
+                  const undCap = getCourseUnderstandingCap(run.characterId, task.course);
+                  const projectedUnd = hasUndDelta ? Math.min(undCap, currentUnderstanding + previewUnderstandingDelta) : currentUnderstanding;
                   const projectedUndPercent = Math.min(100, Math.round((projectedUnd / reqUnderstanding) * 100));
 
                   return (
@@ -702,6 +716,33 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     </div>
                   );
                 })()}
+
+                {/* 3. Syarat Khusus Ledakan Partitur (Seruni TA-2) */}
+                {task.requiresScoreExplosion && (
+                  <div className="space-y-0.5" title={t('seruni.scoreExplosionReqTooltip', undefined, locale)}>
+                    <div className="flex justify-between items-center text-xs font-bold leading-none">
+                      <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'
+                          }`}
+                        />
+                        <span>🎼 {t('seruni.scoreExplosionObj', undefined, locale)}</span>
+                      </span>
+                      <span className={task.isScoreExplosionMet ? 'text-emerald-700 font-black' : 'text-[#B45309] font-black'}>
+                        {task.isScoreExplosionMet ? '1/1 ✓' : '0/1'}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
+                      <div
+                        className={`h-full transition-all rounded-full ${
+                          task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'
+                        }`}
+                        style={{ width: task.isScoreExplosionMet ? '100%' : '0%' }}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Nindya Asistensi Dosen Action Chip */}

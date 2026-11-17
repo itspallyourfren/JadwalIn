@@ -326,12 +326,16 @@ export function localizeTask<T extends { id?: string; definitionId?: string; nam
     };
   }
 
-  const overlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
+  const rawOverlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
+  const overlayTitle =
+    typeof rawOverlay === 'string'
+      ? rawOverlay
+      : (rawOverlay?.title ?? rawOverlay?.name);
   return {
     ...task,
-    name: overlay?.title ?? task.name ?? task.title ?? '',
-    title: overlay?.title ?? task.title ?? task.name ?? '',
-    description: (overlay as any)?.description ?? task.description,
+    name: overlayTitle ?? task.name ?? task.title ?? '',
+    title: overlayTitle ?? task.title ?? task.name ?? '',
+    description: typeof rawOverlay === 'string' ? task.description : ((rawOverlay as any)?.description ?? task.description),
     ...(course ? { course } : {}),
   };
 }
@@ -613,7 +617,110 @@ export function tCardCategory(cat: string, locale: LocaleId = activeLocale): str
   return CARD_CATEGORIES[cat]?.[locale] ?? cat;
 }
 
-const realWorldOverlays: Record<string, Record<string, { realDefinition?: string; cognitiveMechanism?: string; practicalApplication?: string; gameplayContext?: string }>> = {
+const REAL_WORLD_CREATOR_LOCALES: Record<string, Partial<Record<LocaleId, string>>> = {
+  TEK_06: {
+    en: 'Robert Wilson et al. & Carl Lewis',
+    'en-slang': 'Robert Wilson et al. & Carl Lewis',
+    zh: '罗伯特·威尔逊等与卡尔·刘易斯',
+    ja: 'ロバート・ウィルソン他＆カール・ルイス',
+    'es-MX': 'Robert Wilson et al. y Carl Lewis',
+  },
+  TEK_16: {
+    en: 'Hermann Ebbinghaus & John Dunlosky et al.',
+    'en-slang': 'Hermann Ebbinghaus & John Dunlosky et al.',
+    zh: '赫尔曼·艾宾浩斯与约翰·邓罗斯基等',
+    ja: 'ヘルマン・エビングハウス＆ジョン・ダンロスキー他',
+    'es-MX': 'Hermann Ebbinghaus y John Dunlosky et al.',
+  },
+  FAL_01: {
+    en: 'John Locke & Classical Logic Tradition',
+    'en-slang': 'John Locke & Classical Logic Tradition',
+    zh: '约翰·洛克与古典逻辑传统',
+    ja: 'ジョン・ロック＆古典論理学の伝統',
+    'es-MX': 'John Locke y la Tradición Lógica Clásica',
+  },
+  FAL_02: {
+    en: 'Aristotle & Modern Informal Logic',
+    'en-slang': 'Aristotle & Modern Informal Logic',
+    zh: '亚里士多德与现代非形式逻辑',
+    ja: 'アリストテレス＆現代非形式論理学',
+    'es-MX': 'Aristóteles y la Lógica Informal Moderna',
+  },
+  FAL_05: {
+    en: 'Dichotomous Logic Tradition & Aaron T. Beck',
+    'en-slang': 'Dichotomous Logic Tradition & Aaron T. Beck',
+    zh: '二分逻辑传统与阿伦·贝克',
+    ja: '二分法論理の伝統＆アーロン・ベック',
+    'es-MX': 'Tradición Lógica Dicotómica y Aaron T. Beck',
+  },
+  TEK_59: {
+    en: 'Recovery Psychology & Social Restoration',
+    'en-slang': 'Recovery Psychology & Social Restoration',
+    zh: '复原心理学与社会修复',
+    ja: '回復心理学＆社会関係の修復',
+    'es-MX': 'Psicología de Recuperación y Restauración Social',
+  },
+  NEG_01: {
+    en: 'Nostalgic Rumination & Rosy Retrospection',
+    'en-slang': 'Nostalgic Rumination & Rosy Retrospection',
+    zh: '怀旧反刍与美好回忆偏误',
+    ja: 'ノスタルジア的反芻＆バラ色の回顧',
+    'es-MX': 'Rumiación Nostálgica y Retrospección Rosa',
+  },
+};
+
+const REAL_WORLD_YEAR_LOCALES: Record<string, Partial<Record<LocaleId, string>>> = {
+  FAL_02: {
+    en: '350 BCE / 1950s',
+    'en-slang': '350 BCE / 1950s',
+    zh: '公元前350年 / 20世纪50年代',
+    ja: '紀元前350年 / 1950年代',
+    'es-MX': '350 a.C. / 1950s',
+  },
+  TEK_08: {
+    en: '1970s',
+    'en-slang': '1970s',
+    zh: '20世纪70年代',
+    ja: '1970年代',
+    'es-MX': 'década de 1970',
+  },
+  TEK_30: {
+    en: '1940s / 2010',
+    'en-slang': '1940s / 2010',
+    zh: '20世纪40年代 / 2010',
+    ja: '1940年代 / 2010',
+    'es-MX': 'década de 1940 / 2010',
+  },
+  NEG_01: {
+    en: 'Modern Cognitive Psychology',
+    'en-slang': 'Modern Cognitive Psychology',
+    zh: '现代认知心理学',
+    ja: '現代認知心理学',
+    'es-MX': 'Psicología Cognitiva Moderna',
+  },
+  NEG_02: {
+    en: 'Clinical Psychology',
+    'en-slang': 'Clinical Psychology',
+    zh: '临床心理学',
+    ja: '臨床心理学',
+    'es-MX': 'Psicología Clínica',
+  },
+};
+
+const realWorldOverlays: Record<
+  string,
+  Record<
+    string,
+    {
+      realDefinition?: string;
+      cognitiveMechanism?: string;
+      practicalApplication?: string;
+      gameplayContext?: string;
+      creator?: string;
+      originYear?: string;
+    }
+  >
+> = {
   en: realWorldEn,
   'en-slang': realWorldEn,
   ja: realWorldJa,
@@ -627,9 +734,13 @@ export function localizeRealWorldTechnique(
 ): RealWorldTechnique {
   if (locale === 'id') return technique;
   const overlay = realWorldOverlays[locale]?.[technique.id];
+  const localizedCreator = overlay?.creator ?? REAL_WORLD_CREATOR_LOCALES[technique.id]?.[locale] ?? technique.creator;
+  const localizedYear = overlay?.originYear ?? REAL_WORLD_YEAR_LOCALES[technique.id]?.[locale] ?? technique.originYear;
   return {
     ...technique,
     category: tCardCategory(technique.category, locale) as any,
+    creator: localizedCreator,
+    originYear: localizedYear,
     realDefinition: overlay?.realDefinition ?? technique.realDefinition,
     cognitiveMechanism: overlay?.cognitiveMechanism ?? technique.cognitiveMechanism,
     practicalApplication: overlay?.practicalApplication ?? technique.practicalApplication,

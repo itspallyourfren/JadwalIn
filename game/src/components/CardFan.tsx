@@ -6,13 +6,16 @@ import { soundManager } from './AudioPlayer';
 import { CardDetailTouchModal } from './CardDetailTouchModal';
 import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
+import { getSenjaNegativeThoughtCard, isSenjaNegativeThoughtCard } from '../data/senjaCards';
+import { resolveSenjaMemoryTagStatus } from '../engine/senjaMechanics';
 import { getTechniqueDisabledReason, isTechniquePlayable } from '../engine/deck';
 import { calcEffectiveCardEnergy, calcEffectiveCardStats, type EffectiveCardStats } from '../engine/technique';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeTechnique } from '../engine/i18n';
 import teknikJson from '../data/teknik.json';
-import type { Phase, TechniqueData, TechniqueId } from '../data/types';
+import { isSeruniGugupPanggung } from '../engine/seruniMechanics';
+import type { KarsaSinId, Phase, SeruniNoteType, TechniqueData, TechniqueId } from '../data/types';
 
 export type CardFanProps = {
   hand: TechniqueId[];
@@ -21,6 +24,7 @@ export type CardFanProps = {
   selectedCardIndex?: number | null;
   hoveredCardIndex?: number | null;
   currentEnergy: number;
+  currentStress?: number;
   currentPhase?: Phase;
   hasActiveFinalProject?: boolean;
   allowedCardId?: TechniqueId | null;
@@ -28,6 +32,8 @@ export type CardFanProps = {
   isCodeBlue?: boolean;
   isStudyPrevAction?: boolean;
   isTargetTaskLowProgress?: boolean;
+  seruniHandNotes?: Array<SeruniNoteType | null>;
+  seruniIsScoreReady?: boolean;
   onPlayCard: (id: TechniqueId, handIndex?: number) => void;
   onCancelCard: () => void;
   onHoverCard?: (id: TechniqueId | null, handIndex?: number | null) => void;
@@ -60,6 +66,7 @@ export const CardFan: React.FC<CardFanProps> = ({
   selectedCardIndex,
   hoveredCardIndex,
   currentEnergy,
+  currentStress = 0,
   currentPhase,
   hasActiveFinalProject,
   allowedCardId,
@@ -67,6 +74,8 @@ export const CardFan: React.FC<CardFanProps> = ({
   isCodeBlue,
   isStudyPrevAction,
   isTargetTaskLowProgress,
+  seruniHandNotes,
+  seruniIsScoreReady,
   onPlayCard,
   onCancelCard,
   onHoverCard,
@@ -85,6 +94,7 @@ export const CardFan: React.FC<CardFanProps> = ({
     isFree?: boolean;
     effectiveEnergy?: number;
     effectiveStats?: EffectiveCardStats;
+    karsaMask?: KarsaSinId | null;
   } | null>(null);
   const run = useGameStore((s) => s.currentRun);
   const allTeknik = teknikJson as TechniqueData[];
@@ -167,26 +177,35 @@ export const CardFan: React.FC<CardFanProps> = ({
         </div>
       )}
       {hand.map((cardId, handIndex) => {
-        const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId);
+        const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId) ?? getSenjaNegativeThoughtCard(cardId);
         if (!rawCard) return null;
         const card = localizeTechnique(rawCard, locale);
-        const isFallacy = isFallacyCard(cardId) || card.isPlayable === false;
+        const isNegCard = isSenjaNegativeThoughtCard(cardId);
+        const isFallacy = isFallacyCard(cardId) || isNegCard || card.isPlayable === false;
 
         const isPlayed =
           selectedCardIndex !== undefined && selectedCardIndex !== null
             ? handIndex === selectedCardIndex
             : cardId === selectedCardId;
         const isCardAllowed = allowedCardId === undefined || allowedCardId === null || cardId === allowedCardId;
+        const isSenjaTitledActive =
+          characterId === 'CHR-14' &&
+          (run?.senjaRuminationTurnsLeft ?? 0) === 0 &&
+          (run?.senjaTitledFlatOnlyTurns ?? 0) > 0;
         const isFree =
-          (card.id === 'TEK_32' && isStudyPrevAction) ||
-          (card.id === 'TEK_31' && isTargetTaskLowProgress) ||
+          (!isSenjaTitledActive && card.id === 'TEK_32' && isStudyPrevAction) ||
+          (!isSenjaTitledActive && card.id === 'TEK_31' && isTargetTaskLowProgress) ||
           (characterId === 'CHR-09' && card.id === 'TEK_38') ||
           card.id === 'TEK_36';
+        const cardKarsaMask =
+          characterId === 'CHR-15' && !run?.karsaIsInFinale && !isFallacy
+            ? (run?.karsaHandMasks?.[handIndex] ?? null)
+            : null;
         const effectiveStats = run
-          ? calcEffectiveCardStats(card, run, run.selectedTaskId, isFree)
+          ? calcEffectiveCardStats(card, run, run.selectedTaskId, isFree, cardKarsaMask, handIndex)
           : undefined;
         const effectiveEnergy = effectiveStats?.energy ?? (run
-          ? calcEffectiveCardEnergy(card, run, run.selectedTaskId, isFree)
+          ? calcEffectiveCardEnergy(card, run, run.selectedTaskId, isFree, cardKarsaMask)
           : (isFree ? 0 : card.energy));
         const selectedTask = run?.activeTasks?.find((t) => t.id === run.selectedTaskId) ?? run?.activeTasks?.find((t) => t.status === 'ACTIVE');
         const targetCourseUnderstanding = selectedTask && run ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
@@ -233,7 +252,8 @@ export const CardFan: React.FC<CardFanProps> = ({
           // Played card always commands highest z-index
           zIndex = 50;
         } else {
-          const fan = fanTransform(handIndex, hand.length, fanSpacing);
+          const dynamicFanSpacing = hand.length >= 6 ? 158 : hand.length >= 5 ? 182 : fanSpacing;
+          const fan = fanTransform(handIndex, hand.length, dynamicFanSpacing);
           const hoveredIdx = activeHoveredIndex !== null ? activeHoveredIndex : hand.indexOf(activeHoveredId as TechniqueId);
           const neighborShift =
             hoveredIdx !== -1 && !isHovered
@@ -304,7 +324,7 @@ export const CardFan: React.FC<CardFanProps> = ({
                   onPlayCard(cardId, handIndex);
                 } else {
                   // Jika kartu tidak bisa dimainkan (energi kurang / jam tidak cocok), buka modal info penjelas
-                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree, effectiveEnergy, effectiveStats });
+                  setTouchInspectCard({ card, handIndex, isPlayable, disabledReason, isFree, effectiveEnergy, effectiveStats, karsaMask: cardKarsaMask });
                 }
               }}
               onMouseEnter={() => {
@@ -346,6 +366,33 @@ export const CardFan: React.FC<CardFanProps> = ({
                 disabledReason={disabledReason}
                 effectiveEnergy={effectiveEnergy}
                 effectiveStats={effectiveStats}
+                characterId={characterId}
+                seruniNote={seruniHandNotes?.[handIndex] ?? null}
+                seruniIsScoreReady={Boolean(seruniIsScoreReady)}
+                seruniIsGugup={characterId === 'CHR-13' && isSeruniGugupPanggung(currentStress)}
+                senjaMemoryStatus={
+                  characterId === 'CHR-14' &&
+                  (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+                  run?.senjaMemoryTaggedActive &&
+                  !isFallacy
+                    ? resolveSenjaMemoryTagStatus(run.stats.stress, effectiveEnergy)
+                    : null
+                }
+                isSenjaForcedCard={
+                  characterId === 'CHR-14' &&
+                  (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+                  run?.senjaHelplessnessForcedCardIdx !== null &&
+                  run?.senjaHelplessnessForcedCardIdx !== undefined &&
+                  handIndex === run.senjaHelplessnessForcedCardIdx
+                }
+                isSenjaClaustrum={
+                  characterId === 'CHR-14' &&
+                  (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+                  Boolean(run?.senjaClaustrumActiveThisTurn) &&
+                  !isSenjaNegativeThoughtCard(cardId)
+                }
+                karsaMask={cardKarsaMask}
+                locale={locale}
               />
             </motion.div>
 
@@ -400,6 +447,36 @@ export const CardFan: React.FC<CardFanProps> = ({
         isFree={touchInspectCard?.isFree}
         effectiveEnergy={touchInspectCard?.effectiveEnergy}
         effectiveStats={touchInspectCard?.effectiveStats}
+        isSenjaRumination={characterId === 'CHR-14' ? (run?.senjaRuminationTurnsLeft ?? 0) > 0 : undefined}
+        isSenjaTitledActive={characterId === 'CHR-14' && (run?.senjaRuminationTurnsLeft ?? 0) === 0 && (run?.senjaTitledFlatOnlyTurns ?? 0) > 0}
+        characterId={characterId}
+        karsaMask={touchInspectCard?.karsaMask ?? null}
+        isKarsaFinale={Boolean(characterId === 'CHR-15' && run?.karsaIsInFinale)}
+        senjaMemoryStatus={
+          characterId === 'CHR-14' &&
+          (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+          run?.senjaMemoryTaggedActive &&
+          touchInspectCard?.card &&
+          !isFallacyCard(touchInspectCard.card.id) &&
+          !isSenjaNegativeThoughtCard(touchInspectCard.card.id)
+            ? resolveSenjaMemoryTagStatus(run.stats.stress, touchInspectCard.effectiveEnergy ?? touchInspectCard.card.energy)
+            : null
+        }
+        isSenjaForcedCard={
+          characterId === 'CHR-14' &&
+          (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+          Boolean(touchInspectCard) &&
+          run?.senjaHelplessnessForcedCardIdx !== null &&
+          run?.senjaHelplessnessForcedCardIdx !== undefined &&
+          touchInspectCard?.handIndex === run.senjaHelplessnessForcedCardIdx
+        }
+        isSenjaClaustrum={
+          characterId === 'CHR-14' &&
+          (run?.senjaRuminationTurnsLeft ?? 0) > 0 &&
+          Boolean(run?.senjaClaustrumActiveThisTurn) &&
+          Boolean(touchInspectCard?.card) &&
+          !isSenjaNegativeThoughtCard(touchInspectCard!.card.id)
+        }
         onPlaceOnTable={(id) => {
           if (touchInspectCard) {
             onPlayCard(id, touchInspectCard.handIndex);

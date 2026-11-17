@@ -300,7 +300,7 @@ describe('Tugas Opsional Universal (Organisasi, Penelitian, Perlombaan)', () => 
   })
 })
 
-describe('Fase Penutup (850 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality Baru', () => {
+describe('Fase Penutup (250 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality Baru', () => {
   beforeEach(() => {
     useGameStore.setState({ currentRun: null })
   })
@@ -314,7 +314,7 @@ describe('Fase Penutup (850 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality B
     expect(checkAllMandatoryTasksCompleted(tasks)).toBe(true)
   })
 
-  it('computes 850 bonus points + 2 understanding per remaining phase when choosing Finish Early', () => {
+  it('computes 250 bonus points + 2 understanding per remaining phase when choosing Finish Early', () => {
     // Cycle 15 Pagi -> remaining phases until Cycle 16 Malam = 7 phases (Siang, Sore, Malam on day 15 + 4 on day 16)
     const remaining = calcRemainingPhasesUntilEnd(15, 'Pagi')
     expect(remaining).toBe(7)
@@ -327,12 +327,12 @@ describe('Fase Penutup (850 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality B
       createRng(12)
     )
     expect(resolved.bonusPoints).toBe(7 * EARLY_COMPLETION_PHASE_BONUS)
-    expect(resolved.bonusPoints).toBe(5950)
+    expect(resolved.bonusPoints).toBe(1750)
     expect(resolved.bonusUnderstandingTotal).toBe(7 * EARLY_COMPLETION_UNDERSTANDING_PER_PHASE)
 
     const scoreWithEarlyBonus = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, resolved.bonusPoints)
     const scoreWithout = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0)
-    expect(scoreWithEarlyBonus - scoreWithout).toBe(Math.round(5950 * 1.25))
+    expect(scoreWithEarlyBonus - scoreWithout).toBe(Math.round(1750 * 1.25))
   })
 
   it('injects Homecoming Break & Me Time, creates Lanjut Mempelajari tasks, and enforces x0.7/x0.5/0-progress/no-neg-rest rules', () => {
@@ -523,7 +523,7 @@ describe('Fase Penutup (850 Poin/Babak vs Lanjut Bermain) & Kartu Life Quality B
         onContinueClosing: () => {},
       })
     )
-    expect(endgameHtml).toContain('850')
+    expect(endgameHtml).toContain('250')
 
     const offerHtml = renderToString(
       React.createElement(OptionalTaskArrivalModal, {

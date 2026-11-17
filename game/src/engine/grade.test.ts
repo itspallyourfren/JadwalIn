@@ -7,6 +7,7 @@ import {
   evaluateCourseGradesAndGpa,
   getProjectedGrade,
   pointsToGrade,
+  reconcileArchiveRunScore,
   rollGrade,
 } from './grade'
 import { createRng } from './rng'
@@ -231,19 +232,149 @@ describe('grade engine', () => {
       expect(getProjectedGrade(85, false, 1)).toBe('A')
     })
 
-    it('rollGrade clips understanding above 120 (Rendra 200) and calcFinalScore awards OVERCAP_SCORE_PER_10 bonus', () => {
+    it('rollGrade clips understanding above 120 (Rendra 200) and calcFinalScore awards normalized OVERCAP_SCORE_PER_10 bonus', () => {
       const rng = createRng(77)
       expect(rollGrade(200, false, 5, 2, rng)).toBe('A')
-      const scoreAt100 = calcFinalScore(3.8, [], { Hukum: 100 }, 6, 2, 0, false, true)
-      const scoreAt200 = calcFinalScore(3.8, [], { Hukum: 200 }, 6, 2, 0, false, true)
-      // +100 understanding -> 100*5 = +500 plus 10*50 = +500 overcap bonus -> total +1000 * 1.25 = +1250
-      expect(scoreAt200 - scoreAt100).toBe(1250)
+      const scoreAt100 = calcFinalScore(3.8, [], { Hukum: 100 }, 6, 2, 0, false, true, 0, 0, 'CHR-09')
+      const scoreAt200 = calcFinalScore(3.8, [], { Hukum: 200 }, 6, 2, 0, false, true, 0, 0, 'CHR-09')
+      // Normalized to 4 canonical courses: 100->120 canonical = +80 understanding (+400) + 8*50 overcap (+400) = +800 raw * 1.25 = +1000
+      expect(scoreAt200 - scoreAt100).toBe(1000)
     })
 
-    it('calcFinalScore awards +500 bonus per completed Closing Study task (pre-victory multiplier)', () => {
+    it('normalizes calcFinalScore fairly across Regular and Expert characters regardless of task count, targetProgress volume, or course cap', () => {
+      // Raden (CHR-01): 4 courses @ 120 cap, 10 tasks with 740 total progress
+      const radenTasks = [
+        { characterId: 'CHR-01', course: 'M1', status: 'COMPLETED', progress: 740, targetProgress: 740 },
+      ] as TaskRunState[]
+      const radenScore = calcFinalScore(
+        4.0,
+        radenTasks,
+        { M1: 120, M2: 120, M3: 120, M4: 120 },
+        10,
+        0,
+        0,
+        false,
+        true,
+        0,
+        0,
+        'CHR-01'
+      )
+
+      // Seruni (CHR-13): 6 courses (TA @ 250 cap), 8 tasks with 449 total progress
+      const seruniTasks = [
+        {
+          characterId: 'CHR-13',
+          course: 'Komposisi & Orkestrasi Modern',
+          status: 'COMPLETED',
+          progress: 449,
+          targetProgress: 449,
+          targetUnderstanding: 250,
+        },
+      ] as TaskRunState[]
+      const seruniScore = calcFinalScore(
+        4.0,
+        seruniTasks,
+        {
+          'Komposisi & Orkestrasi Modern': 250,
+          M2: 120,
+          M3: 120,
+          M4: 120,
+        },
+        10,
+        0,
+        0,
+        false,
+        true,
+        0,
+        0,
+        'CHR-13'
+      )
+
+      // Mahika (CHR-08): 3 active courses @ 120 cap, 19 tasks with 1472 total progress
+      const mahikaTasks = [
+        { characterId: 'CHR-08', course: 'K1', status: 'COMPLETED', progress: 1472, targetProgress: 1472 },
+      ] as TaskRunState[]
+      const mahikaScore = calcFinalScore(
+        4.0,
+        mahikaTasks,
+        { K1: 120, K2: 120, K3: 120 },
+        10,
+        0,
+        0,
+        false,
+        true,
+        0,
+        0,
+        'CHR-08'
+      )
+
+      // Senja (CHR-14): 26 tasks with 1738 total progress, TA course @ 300 cap
+      const senjaTasks = [
+        {
+          characterId: 'CHR-14',
+          course: 'Sinematografi & Tata Kamera Analog',
+          status: 'COMPLETED',
+          progress: 1738,
+          targetProgress: 1738,
+          targetUnderstanding: 300,
+        },
+      ] as TaskRunState[]
+      const senjaScore = calcFinalScore(
+        4.0,
+        senjaTasks,
+        {
+          'Sinematografi & Tata Kamera Analog': 300,
+          S2: 120,
+          S3: 120,
+          S4: 120,
+        },
+        10,
+        0,
+        0,
+        false,
+        true,
+        0,
+        0,
+        'CHR-14'
+      )
+
+      expect(radenScore).toBe(19125)
+      expect(seruniScore).toBe(19125)
+      expect(mahikaScore).toBe(19125)
+      expect(senjaScore).toBe(19125)
+
+      // Reconciles legacy inflated archive scores & 850 early bonus down to fair normalized scale
+      const reconciled = reconcileArchiveRunScore({
+        runId: 'RUN-LEGACY',
+        characterId: 'CHR-14',
+        endingId: 'END_01',
+        finalGpa: 4.0,
+        finalScore: 39999,
+        finalJoy: 10,
+        finalStress: 0,
+        completedTasksCount: 26,
+        date: '17/11/2026',
+        isVictory: true,
+        earlyCompletionBonusPoints: 850 * 4,
+        activeTasks: senjaTasks,
+        courseUnderstanding: {
+          'Sinematografi & Tata Kamera Analog': 300,
+          S2: 120,
+          S3: 120,
+          S4: 120,
+        },
+      })
+      expect(reconciled.earlyCompletionBonusPoints).toBe(250 * 4)
+      expect(reconciled.finalScore).toBe(Math.round(19125 + 250 * 4 * 1.25))
+    })
+
+    it('calcFinalScore awards +500 bonus per completed Closing Study task and +250 per completed Optional task (pre-victory multiplier)', () => {
       const score0 = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0, 0)
       const score2 = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0, 2)
       expect(score2 - score0).toBe(Math.round(2 * 500 * 1.25))
+
+      const scoreOpt = calcFinalScore(3.8, [], {}, 6, 2, 0, false, true, 0, 0, 'CHR-01', 2)
+      expect(scoreOpt - score0).toBe(Math.round(2 * 250 * 1.25))
     })
 
     it('pointsToGrade maps points correctly across hierarchy boundaries', () => {

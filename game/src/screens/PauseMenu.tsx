@@ -22,6 +22,7 @@ import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { TutorialModal } from '../components/TutorialModal';
 import charactersData from '../data/karakter.json';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import { getChapter } from '../engine/formula';
 import { toggleFullscreen, isFullscreenActive, addFullscreenChangeListener } from '../engine/fullscreen';
 import { useGameStore } from '../store/useGameStore';
@@ -58,7 +59,9 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ isOpen, onResume, onQuit }
   if (!isOpen) return null;
 
   const chapter = getChapter(cycle);
-  const character = charactersData.find((c) => c.id === characterId);
+  const character =
+    charactersData.find((c) => c.id === characterId) ??
+    EXPERT_CHARACTERS.find((c) => c.id === characterId);
   const characterName = character ? character.name : 'Mahasiswa';
 
   const handleSaveAndQuit = () => {

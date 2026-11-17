@@ -41,10 +41,13 @@ import {
 } from '../engine/i18n';
 import { PlayStyleCard } from './PlayStyleCard';
 import charactersData from '../data/karakter.json';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import endingsData from '../data/ending.json';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import teknikJson from '../data/teknik.json';
 import { CLOSING_PHASE_CARDS } from '../data/closingPhaseCards';
+import { SENJA_NEGATIVE_THOUGHT_CARDS } from '../data/senjaCards';
+import { KARSA_SEVEN_SINS_CARDS } from '../data/karsaCards';
 import type {
   CardTier,
   Grade,
@@ -77,10 +80,10 @@ const GRADE_STYLE_MAP: Record<string, string> = {
   E: 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]',
 };
 
-const allTeknik = [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS];
+const allTeknik = [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS, ...SENJA_NEGATIVE_THOUGHT_CARDS, ...KARSA_SEVEN_SINS_CARDS];
 const teknikMap: Record<string, TechniqueData> = Object.fromEntries(allTeknik.map((t) => [t.id, t]));
 const charMap: Record<string, { id: string; name: string; major: string }> = Object.fromEntries(
-  (charactersData as Array<{ id: string; name: string; major: string }>).map((c) => [c.id, c])
+  [...(charactersData as Array<{ id: string; name: string; major: string }>), ...EXPERT_CHARACTERS].map((c) => [c.id, c])
 );
 const endingMap: Record<string, { id: string; title: string; tierRank: string; category: string }> = Object.fromEntries(
   (endingsData as Array<{ id: string; title: string; tierRank: string; category: string }>).map((e) => [e.id, e])
@@ -265,6 +268,12 @@ export const ArchiveRunDetailModal: React.FC<ArchiveRunDetailModalProps> = ({
                   <span className="px-3 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E] border-2 border-[#F59E0B] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
                     <Trophy size={14} />
                     <span>{locale === 'zh' ? '最佳记录' : locale === 'ja' ? 'ベストラン' : locale === 'es-MX' ? 'MEJOR PARTIDA' : locale === 'id' ? 'REKOR TERBAIK' : 'BEST RUN'}</span>
+                  </span>
+                )}
+                {run.isPersonalBest && (
+                  <span className="px-3 py-1 rounded-lg bg-[#D1FAE5] text-[#065F46] border-2 border-[#10B981] text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                    <Trophy size={14} />
+                    <span>{t('archiveDetail.personalBestBadge', undefined, locale)}</span>
                   </span>
                 )}
                 {run.isPinned && (

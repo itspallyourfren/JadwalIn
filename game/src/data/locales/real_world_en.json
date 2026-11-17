@@ -33,7 +33,8 @@
     "realDefinition": "An anti-perfectionism heuristic stipulating that achieving 85% of optimal quality yields maximum long-term efficiency while avoiding diminishing returns and paralyzing anxiety.",
     "cognitiveMechanism": "Counters diminishing marginal utility and catastrophic perfectionism. The final 15% of perfection often consumes 85% of total emotional and temporal bandwidth without meaningful grade differentiation.",
     "practicalApplication": "Submitting a polished, coherent course essay with minor formatting blemishes rather than staying awake all night obsessing over redundant phrasing.",
-    "gameplayContext": "Enables immediate clutch submission once a task reaches 85% progress, treating it as 100% complete."
+    "gameplayContext": "Enables immediate clutch submission once a task reaches 85% progress, treating it as 100% complete.",
+    "creator": "Robert Wilson et al. & Carl Lewis"
   },
   "TEK_07": {
     "realDefinition": "An irrevocable pre-commitment binding current decisions to future actions, preemptively eliminating future temptations through self-imposed constraints or social costs.",
@@ -45,7 +46,8 @@
     "realDefinition": "A cognitive initiation protocol committing to work on a dreaded assignment for exactly 10 minutes, after which you retain full permission to quit.",
     "cognitiveMechanism": "Minimizes initial psychological resistance and cognitive activation energy. In over 80% of cases, the brain transitions into task momentum once the baseline inertia is broken.",
     "practicalApplication": "Opening a complicated accounting spreadsheet with the mental agreement: 'I will just organize cells for 10 minutes; if I still hate it, I can walk away.'",
-    "gameplayContext": "Acts as a slump-breaker, offering a 50% chance for a massive progress injection or instant comprehension boost."
+    "gameplayContext": "Acts as a slump-breaker, offering a 50% chance for a massive progress injection or instant comprehension boost.",
+    "originYear": "1970s"
   },
   "TEK_09": {
     "realDefinition": "A morning prioritization principle dictating that the most demanding, ambiguous, or intimidating task must be tackled first before any minor errands.",
@@ -93,7 +95,8 @@
     "realDefinition": "A high-efficacy revision technique prioritizing active cognitive retrieval over passive rereading, reinforced through systematic self-testing flashcards.",
     "cognitiveMechanism": "Triggers the testing effect (Roediger & Karpicke), strengthening neural retrieval pathways and reconsolidating memory traces in long-term storage.",
     "practicalApplication": "Reviewing terminology cards by forcing yourself to recall definitions aloud before flipping the card over to verify.",
-    "gameplayContext": "Delivers an immediate comprehension test bonus with stamina-linked performance multipliers."
+    "gameplayContext": "Delivers an immediate comprehension test bonus with stamina-linked performance multipliers.",
+    "creator": "Hermann Ebbinghaus & John Dunlosky et al."
   },
   "TEK_17": {
     "realDefinition": "A 5-step active reading system: Survey, Question, Read, Recite, and Review, designed to deeply digest complex academic literature.",
@@ -165,7 +168,8 @@
     "realDefinition": "An agile visual workflow board tracking tasks across explicit stages: To Do, In Progress, and Done, with strict limits on Work-In-Progress (WIP).",
     "cognitiveMechanism": "Provides tangible visual progress feedback and externalizes working memory state, preventing cognitive overload from multitasking.",
     "practicalApplication": "Moving sticky notes from 'Drafting' to 'Review' on a whiteboard, enforcing a rule of having no more than 2 active assignments on the desk.",
-    "gameplayContext": "Draws bonus cards whenever an active desk task reaches completion."
+    "gameplayContext": "Draws bonus cards whenever an active desk task reaches completion.",
+    "originYear": "1940s / 2010"
   },
   "TEK_31": {
     "realDefinition": "A metacognitive initiation tool: counting down backwards '5-4-3-2-1' and physically moving into action before the brain can rationalize hesitation.",
@@ -321,13 +325,16 @@
     "realDefinition": "An informal logical fallacy rejecting an argument, lecture, or assignment based on personal dislike or bias toward the instructor rather than the merit of the content.",
     "cognitiveMechanism": "Serves as an emotional rationalization and defensive avoidance mechanism, allowing the anxious student to evade challenging course material.",
     "practicalApplication": "Separating personal feelings about an eccentric professor from the vital analytical skills their coursework imparts.",
-    "gameplayContext": "Unplayable passive burden in hand: increases stress penalties on all executed study cards by +2."
+    "gameplayContext": "Unplayable passive burden in hand: increases stress penalties on all executed study cards by +2.",
+    "creator": "John Locke & Classical Logic Tradition"
   },
   "FAL_02": {
     "realDefinition": "Distorting or oversimplifying a complex academic requirement into an absurd caricature to justify performing slipshod, minimal work.",
     "cognitiveMechanism": "Reduces acute performance anxiety by framing demanding rubrics as 'pointless bureaucratic busywork', sabotaging genuine learning.",
     "practicalApplication": "Recognizing the genuine learning competencies behind detailed assignment rubrics instead of dismissing them as pointless hurdles.",
-    "gameplayContext": "Unplayable passive burden in hand: reduces all Course Comprehension gains from study cards to 0."
+    "gameplayContext": "Unplayable passive burden in hand: reduces all Course Comprehension gains from study cards to 0.",
+    "creator": "Aristotle & Modern Informal Logic",
+    "originYear": "350 BCE / 1950s"
   },
   "FAL_03": {
     "realDefinition": "A cognitive bias where a student focuses only on exceptional success stories while overlooking the overwhelming majority who suffered academic penalties from procrastination.",
@@ -345,18 +352,95 @@
     "realDefinition": "A cognitive distortion constraining complex academic situations into two extreme, mutually exclusive binaries: flawless perfection or catastrophic ruin.",
     "cognitiveMechanism": "Drives maladaptive perfectionism and severe anticipatory anxiety, robbing the student of learning joy and encouraging paralysis.",
     "practicalApplication": "Accepting that learning is an incremental journey; submitting an 80% draft is far superior to an unstarted perfect fantasy.",
-    "gameplayContext": "Unplayable passive burden in hand: causes Joy to drop by -2 every time a study card is played."
+    "gameplayContext": "Unplayable passive burden in hand: causes Joy to drop by -2 every time a study card is played.",
+    "creator": "Dichotomous Logic Tradition & Aaron T. Beck"
   },
   "TEK_59": {
     "realDefinition": "Complete psychological detachment through returning home helps replenish emotional and physical energy reserves depleted by intense academic deadlines.",
     "cognitiveMechanism": "A supportive home environment lowers chronic cortisol activation, restores emotional regulation, and prevents prolonged burnout before a new semester.",
     "practicalApplication": "Once urgent obligations are finished ahead of schedule, allow yourself a genuine break away from campus pressure.",
-    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +8 Energy, +5 Joy, -6 Stress, clears temporary debuffs, and skips 2 full cycles (8 phases) with zero absence penalty."
+    "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +8 Energy, +5 Joy, -6 Stress, clears temporary debuffs, and skips 2 full cycles (8 phases) with zero absence penalty.",
+    "creator": "Recovery Psychology & Social Restoration"
   },
   "TEK_60": {
     "realDefinition": "Autonomous leisure time (me time) is recreational rest chosen freely after primary responsibilities are completed, without productivity guilt.",
     "cognitiveMechanism": "Provides healthy dopamine self-reward signaling, reinforcing positive associations between timely task completion and genuine calm.",
     "practicalApplication": "Enjoy hobbies, games, or shows guilt-free once your tasks are done so motivation remains sustainable.",
     "gameplayContext": "Post-task closing phase card (1x Exhaust). Restores +4 Energy, +4 Joy, -4 Stress, removes 1 active debuff, and grants +1 Reroll without skipping cycles."
+  },
+  "NEG_01": {
+    "realDefinition": "The psychological tendency to view past memories as far warmer and safer than current reality as an emotional escape from task pressure.",
+    "cognitiveMechanism": "Under peak stress, positive memories can act as motivational fuel (Memory Positive) or turn into a cursed high-voltage burst when anxiety exceeds available mental energy.",
+    "practicalApplication": "Treat past successes as proof that you can overcome hard stretches, rather than retreating into nostalgia to avoid starting today's work.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Normal cuts Joy -3 and locks hand 2 phases; Rumination tags cards with Memory (all cards gain 3x, and Stress > Cost burns the card to Exhaust on play).",
+    "creator": "Nostalgic Rumination & Rosy Retrospection",
+    "originYear": "Modern Cognitive Psychology"
+  },
+  "NEG_02": {
+    "realDefinition": "Feeling psychologically trapped and suffocated when workspace demands, deadlines, and intrusive thoughts close in simultaneously.",
+    "cognitiveMechanism": "Chronic pressure triggers attentional narrowing (tunnel vision), shrinking the behavioral options your mind perceives until no breathing room remains.",
+    "practicalApplication": "When your study corner feels suffocating, step briefly into a different spot or break focus down into one small reachable step.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Restricts next draw to 1 card in Normal mode, or exhausts all remaining hand cards after acting during Rumination.",
+    "originYear": "Clinical Psychology"
+  },
+  "NEG_03": {
+    "realDefinition": "A psychological state where a person stops trying to improve a hard situation after believing past failures proved their efforts no longer matter.",
+    "cognitiveMechanism": "Repeated setbacks condition self-regulation into passivity, even when real opportunities to regain agency are open again.",
+    "practicalApplication": "Rebuild your sense of agency through 10-minute micro-goals to prove to your brain that deliberate action still shifts outcomes.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Locks Energy at 3 for 2 phases in Normal mode, or sets Energy to 10 with 1 forced card during Rumination (defiance drops Energy to 0 next turn)."
+  },
+  "NEG_04": {
+    "realDefinition": "A short-term mood-repair coping pattern of postponing or abandoning obligations to escape immediate anxiety.",
+    "cognitiveMechanism": "The brain prioritizes instant emotional relief by pushing away stress triggers (tasks), which worsens long-term backlog and dread.",
+    "practicalApplication": "Lower perfectionistic standards during the first five minutes of a dreaded task so fear of failure doesn't push you to abandon it.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Prevents technique draws next phase in Normal mode, or returns desk tasks to drawer, +2 Stress, and cuts -20 Progress on up to 2 non-Final-Project tasks during Rumination."
+  },
+  "NEG_05": {
+    "realDefinition": "A cognitive distortion of slapping harsh permanent labels onto yourself ('I'm useless', 'I'm stupid') after situational mistakes.",
+    "cognitiveMechanism": "Equating a behavioral slip with a flawed core identity erodes self-efficacy and sabotages emotional recovery.",
+    "practicalApplication": "Separate performance feedback from personal worth: an unsatisfactory draft means the strategy needs adjusting, not that you are broken.",
+    "gameplayContext": "Senja's exclusive Negative Thought card. Disables special card effects for 2 phases normally, or stamps a permanent Negative Title scar during Rumination."
+  },
+  "SIN_01": {
+    "realDefinition": "Channeling acute frustration or aggression into short-burst arousal to break through stalled work.",
+    "cognitiveMechanism": "Anger elevates sympathetic activation and impulsive initiation (Id drive), yet accelerates cortisol fatigue and cognitive Stress accumulation.",
+    "practicalApplication": "Use urgency bursts strictly to crack an initial stalemate, then transition to calmer pacing before emotional overload hijacks focus.",
+    "gameplayContext": "Karsa's Wrath mask doubles task Progress (2x) while doubling Stress gain and adding +2 card Energy cost outside Finale Performance."
+  },
+  "SIN_02": {
+    "realDefinition": "Single-spotlight perfectionism that produces strong output on 1 clear target but fractures under multitasking.",
+    "cognitiveMechanism": "Single-task commitment cuts attention residue; dividing focus threatens ego-ideal self-esteem and triggers perfectionistic tension.",
+    "practicalApplication": "Clear your physical desk down to 1 top-priority task when doing deep solitary work, and avoid rejecting needed breaks.",
+    "gameplayContext": "Karsa's Pride mask grants +20 Progress, +20 Understanding, and 15% drawer splash with 1 desk task, while blocking Redraw and penalizing multi-task desks."
+  },
+  "SIN_03": {
+    "realDefinition": "Impulsive hoarding of excessive options and materials until working memory and energy control lock in place.",
+    "cognitiveMechanism": "Expanding available study options increases cross-concept synthesis, but cognitive greed clogs rest recovery and adaptive flexibility.",
+    "practicalApplication": "Only pull large reference sets when your stamina baseline is stable—too many open options without recovery accelerates burnout.",
+    "gameplayContext": "Karsa's Greed mask widens hand size to 6 and doubles Understanding (2x), while locking Energy at 4 and forbidding Rest and Redraw."
+  },
+  "SIN_04": {
+    "realDefinition": "Deliberate or defensive energy-conservation mode that sacrifices rapid output to replenish psychophysiological reserves.",
+    "cognitiveMechanism": "Dropping action demands while amplifying rest quality allows the parasympathetic system to restore executive resources faster.",
+    "practicalApplication": "When exhausted, temporarily lowering output targets rather than forcing full speed enables faster sustainable rebound.",
+    "gameplayContext": "Karsa's Sloth mask drops card Energy cost to 0 and doubles Rest recovery (2x), trading off -60% Progress outside Finale Performance."
+  },
+  "SIN_05": {
+    "realDefinition": "Binge-studying impulse that consumes multiple materials in one marathon gulp without filtering hidden strain.",
+    "cognitiveMechanism": "Batch execution spikes short-term volume, yet peak emotional and fatigue costs across all batched items hit simultaneously.",
+    "practicalApplication": "Check total emotional and stamina overhead before bundling multiple heavy deliverables into a single block.",
+    "gameplayContext": "Karsa's Gluttony mask fires up to 3 hand cards together when 1 is played while discarding only the primary choice, applying peak hand costs."
+  },
+  "SIN_06": {
+    "realDefinition": "Catch-up competitive drive that burns hottest when far behind and cools rapidly once parity feels within reach.",
+    "cognitiveMechanism": "Upward social comparison ignites fierce early compensation (0-50%), yet loses intrinsic fuel once relative inferiority fades (>50%).",
+    "practicalApplication": "Use initial catch-up urgency to launch overdue starts, then rely on structured milestones to finish the final 25% steadily.",
+    "gameplayContext": "Karsa's Envy mask boosts Progress 2x at 0-25% and +50% at 26-50%, then slows to 0.5x at 51-75% and 0 above 75% outside Finale."
+  },
+  "SIN_07": {
+    "realDefinition": "Unrestrained immersion in euphoria and creative passion that turns positive affect into soaring output at full stamina cost.",
+    "cognitiveMechanism": "High dopaminergic arousal widens creative fluency and speed, yet without pacing brakes can drain physical reserves completely.",
+    "practicalApplication": "Ride high-enthusiasm waves intentionally on demanding work while scheduling guaranteed recovery immediately afterward.",
+    "gameplayContext": "Karsa's Lust mask adds +15% Progress & +15% Understanding per Joy point, then drains remaining Energy to 0 outside Finale."
   }
 }

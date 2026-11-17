@@ -6,6 +6,8 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { getCardAsset } from '../data/assetMap';
 import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard } from '../data/fallacyCards';
+import { getKarsaSinCard } from '../data/karsaCards';
+import { getSenjaNegativeThoughtCard } from '../data/senjaCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeTechnique, localizeRealWorldTechnique, tCardCategory } from '../engine/i18n';
@@ -54,7 +56,7 @@ export const RealWorldDetailModal: React.FC<RealWorldDetailModalProps> = ({
   if (!isOpen || !technique) return null;
 
   const cardImg = getCardAsset(technique.id);
-  const fallacyCard = getFallacyCard(technique.id);
+  const fallacyCard = getFallacyCard(technique.id) ?? getSenjaNegativeThoughtCard(technique.id) ?? getKarsaSinCard(technique.id);
   const rawFullCard = (teknikJson as TechniqueData[]).find((t) => t.id === technique.id) ?? fallacyCard ?? getClosingPhaseCard(technique.id);
   const fullCard = rawFullCard ? localizeTechnique(rawFullCard, locale) : null;
 

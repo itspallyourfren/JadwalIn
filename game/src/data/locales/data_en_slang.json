@@ -324,6 +324,66 @@
       "name": "Me Time",
       "description": "Taking a full personal chill session to game, binge shows, and recharge in your dorm with zero deadline stress.",
       "specialEffect": "Chill Recharge:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +4 Stamina, +4 Vibe, -4 Panic, clears 1 debuff, and adds +1 Reroll.\n• Keeps the clock normal with no cycle skip.\n• Burns out permanently after 1 use."
+    },
+    "NEG_01": {
+      "name": "Memorabilia",
+      "description": "Living inside those old snapshots feels way warmer than grinding today's tasks.",
+      "specialEffect": "Unplayable & un-discardable.\n\nNormal (20%): -3 Vibe and freezes your current hand on replay for 2 phases.\n\nRumination Upgrade: Tags every study card with 'Memory' during Rumination—every card triples 3x! If Panic <= Cost, clean Positive 3x; if Panic > Cost, Cursed 3x (still triples everything, then burns straight to Exhaust)."
+    },
+    "NEG_02": {
+      "name": "Claustrophobia",
+      "description": "Film rolls and dorm shelves feel like they're closing in until breathing gets tight.",
+      "specialEffect": "Unplayable & un-discardable.\n\nNormal (20%): Next phase draws strictly 1 study card (zero Fallacies or Dark Thoughts).\n\nRumination Upgrade: Slaps 'Claustrum' on your hand. After your turn action, every study card in hand immediately burns to Exhaust."
+    },
+    "NEG_03": {
+      "name": "Learned Helplessness",
+      "description": "No matter how neatly I map this schedule out, it feels rigged to crash anyway.",
+      "specialEffect": "Unplayable & un-discardable.\n\nNormal (20%): Stamina locked at 3 for 2 phases.\n\nRumination Upgrade: Next phase jumps to 10 Stamina with 1 forced card. Ignoring that forced card tanks Stamina to 0 the phase after."
+    },
+    "NEG_04": {
+      "name": "Avoidant",
+      "description": "Easier to shut my eyes to that towering task pile before my brain melts.",
+      "specialEffect": "Unplayable & un-discardable.\n\nNormal (20%): Zero study cards drawn next phase (Quick Rest required).\n\nRumination Upgrade: Whatever you pick this turn, desk tasks bounce back to drawer, +2 Panic, and up to 2 regular active tasks lose -20 Grind (Final Project safe, zero dropped)."
+    },
+    "NEG_05": {
+      "name": "Titled",
+      "description": "Stamps and whispered insults from back then keep looping inside my head.",
+      "specialEffect": "Unplayable & un-discardable.\n\nNormal (20%): Disables special card effects for 2 phases (vanilla numbers only).\n\nRumination Upgrade: Brands you with 1 permanent Negative Title (Bad Kid -3 Und, Ugly -1 Rest Vibe, Filthy -1 Rest Stamina, Worthless -5 Grind, Dumb Min Burden 6)."
+    },
+    "SIN_01": {
+      "name": "Mask of Wrath",
+      "description": "Pure onstage rage turns into an explosive burst to smash stuck tasks.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Grind Meter doubles (2x) & Brain Juice +25%. Drawback: Panic jumps 2x and card Stamina cost +2. Boosted odds when Panic hits 10."
+    },
+    "SIN_02": {
+      "name": "Mask of Pride",
+      "description": "Main-character spotlight ego demands pure solo focus with zero rivals onstage.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: With 1 solo desk task, +25 Grind Meter, +25 Brain Juice & 20% drawer splash. Drawback: No Fresh Draws (unless hand bricks), Chill flops negative, & >1 desk task adds +3 Panic."
+    },
+    "SIN_03": {
+      "name": "Mask of Greed",
+      "description": "Hoarding every script on set floods your hand with options while locking your stamina gauge.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: 5-card hand, Brain Juice 2x, plus +1 Vibe & -1 Panic per play. Drawback: Stamina locked at 4 (>4 Stamina cards unplayable); no Chill/Fresh Draw unless bricked or Panic>=8 / Vibe<=2."
+    },
+    "SIN_04": {
+      "name": "Mask of Sloth",
+      "description": "Coasting at zero effort creates cozy breathing room to recharge an exhausted actor.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Cards cost 0 Stamina (priority), -1 Panic per play, and Chill heals 2x. Drawback: Grind Meter gains get chopped -45%."
+    },
+    "SIN_05": {
+      "name": "Mask of Gluttony",
+      "description": "Pure stage gluttony gobbles up three scenes in one massive multi-play slam.",
+      "specialEffect": "Karsa's exclusive Sin Mask. Buff: Playing 1 card triggers up to 3 cards in hand together while returning companions safely. Catch: Steepest Stamina/Panic and lowest Vibe in hand trigger."
+    },
+    "SIN_06": {
+      "name": "Mask of Envy",
+      "description": "Jealous hustle fires up hard at 0% progress, then fizzles out near the finish line.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Grind hits 2.2x (0-25%), 1.6x (26-50%), & +10 Brain Juice at <=50%. Drawback: Slumps to 0.6x at 51-75% and 0.2x past 75%."
+    },
+    "SIN_07": {
+      "name": "Mask of Lust",
+      "description": "Pure crowd-applause euphoria funnels every point of Vibe into massive output before wiping Stamina.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Each Vibe point piles on +25% Grind & Brain Juice, plus +1 Vibe per play. Drawback: Drains remaining Stamina straight to 0 after play."
     }
   },
   "courses": {
@@ -410,7 +470,25 @@
     "Biokimia Struktur & Kinetika Enzim": "Structural Biochemistry & Enzyme Kinetics",
     "Kimia Anorganik & Struktur Kristal": "Inorganic Chemistry & Crystal Structures",
     "Metodologi Riset Kimia & Keselamatan Lab B3": "Chemical Research Methods & Hazardous Lab Safety",
-    "Kegiatan Mahasiswa": "Campus Side Quests"
+    "Kegiatan Mahasiswa": "Campus Side Quests",
+    "Komposisi & Orkestrasi Modern": "Modern Composition & Orchestration",
+    "Harmoni Lanjut & Kontrapung": "Advanced Harmony & Counterpoint",
+    "Solmisasi & Pelatihan Pendengaran": "Solfege & Ear Training",
+    "Musik Kamar & Ansambel Resital": "Chamber Music & Recital Ensemble",
+    "Sejarah Musik Klasik & Estetika": "Classical Music History & Vibes",
+    "Manajemen Pertunjukan & Akustik": "Live Show Prep & Acoustics",
+    "Sinematografi & Tata Kamera Analog": "Cinematography & Analog Cam",
+    "Penulisan Skenario & Dramaturgi": "Screenwriting & Drama",
+    "Penyuntingan Film & Tata Suara": "Editing & Sound Design",
+    "Penyutradaraan Film Fiksi": "Fiction Directing",
+    "Produksi & Manajemen Film Independen": "Indie Film Production",
+    "Sejarah Perfilman Dunia & Estetika": "Cinema History & Aesthetics",
+    "Seni Peran & Method Acting": "Acting & Method Acting",
+    "Dramaturgi & Analisis Naskah": "Dramaturgy & Script Breakdown",
+    "Vokal Panggung & Olah Tubuh": "Stage Voice & Movement",
+    "Penyutradaraan Teater Kontemporer": "Contemporary Directing",
+    "Sejarah Teater Klasik & Modern": "Classic & Modern Theatre History",
+    "Tata Artistik & Manajemen Panggung": "Stage Art & Crew Management"
   },
   "rests": {
     "IST_01": {
@@ -789,33 +867,54 @@
     },
     "CHR-13": {
       "name": "Seruni",
-      "major": "B.M. Music Performance",
+      "major": "B.A. Music & Composition",
       "faculty": "Faculty of Performing Arts",
       "traitName": "Magical Melody",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A gifted music student who turns every study grind into a symphony score."
+      "positiveTrait": "Sarasvati Buff & 7-Slot Score: +1 Sarasvati stack per note & +3 per Symphony Drop (10/cycle; permanent +1 Brain Juice & Grind/stack scaled by Panic). ~60% cards roll active notes, fresh notes pay +1 Stamina/+1 Vibe, and note #7 blasts 7→1 up to 7x!",
+      "negativeTrait": "Post-Concert Drain (1 full day: -1 card & Rest Stamina capped at +1), Stage Adrenaline (-4 Stamina, +2 Panic), and Stage Freeze at Panic 10.",
+      "finalProjectSpawn": "Early Recital (Days 5-12, 100 Juice / 100 Grind) & Grad Concert (Days 13-16, 250 Total Juice [+150 more = 100% Grade A], 120 Grind + 1x Symphony Drop).",
+      "description": "A vibey music prodigy turning every study grind into musical notes stacking toward back-to-back concert recitals.",
+      "extendedLore": "Seruni treats every study grind like laying down tracks on a live orchestral score. Instead of dry bullet points, she chains Do through Si until the whole stage lights up. This semester throws two linked finals at her: nail the Early Recital before Day 12 Night or wipe out, then bring home the Graduation Concert finale.",
+      "skillName": "Magical Melody",
+      "summary": "~60% of hand cards roll live Do–Si notes (zero duds). Each note feeds +1 Sarasvati stack (+3 on activation = 10/cycle) boosting card Brain Juice & Grind permanently vs Panic! Fresh notes give +1 Stamina & +1 Vibe, and note #7 drops 7→1 right away.",
+      "coreMechanicDesc": "Sarasvati Passive: +1 stack per note & +3 on Symphony Drop (10/cycle), permanently adding +1 Brain Juice & +1 Grind/stack to cards (100% at Panic 0–3, 75% at 4–6, 50% at 7–9, 25% at 10). ~60% cards roll notes; note #7 instantly blasts 7→1 (Do +14, Re +2, Mi -2, Fa 25%, Sol +16, La +3, Si wild/improv) with up to 7x resonance!",
+      "advantageDesc": "Sarasvati ramps your deck permanently all semester—keep Panic low for 100% juice! Every note lands 100% live, fresh notes grant +1 Stamina & +1 Vibe, and note #7 explodes on contact with +10 Vibe & +10 Shield.",
+      "challengeDesc": "Not every card rolls a note (~60% odds), so plan your play order. After note #7 explodes, expect -4 Stamina & +2 Panic plus 1 full day of Post-Concert Drain (-1 hand size, Rest Stamina max +1). Panic 10 freezes note drops. Early Recital must clear by Day 12 Night!",
+      "studentAdvice": "Stack dupes for filthy 7x nukes or grab all 7 unique notes for Perfect Scale! Keep at least 4 Stamina before dropping your 7th note, and rush Early Recital before Day 12 closes."
     },
     "CHR-14": {
       "name": "Senja",
-      "major": "B.A. Film & Television",
-      "faculty": "Faculty of Communication",
-      "traitName": "La Nostalgia",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A gorgeous film student capturing nostalgic snapshots of study phases into polaroid albums."
+      "major": "Film & Television",
+      "faculty": "Faculty of Communication (FIKOM)",
+      "traitName": "Memoire",
+      "positiveTrait": "35mm Analog Cam (SNAP savepoints into 3-slot Album across 5 film rolls, glowing NOSTALGIA time-leap button on Panic 10 x2, Vibe 0 x2, or Panic 10 & Vibe 0 at once), full High-Panic penalty immunity, Resilience (+1% Grind / +0.5% Brain Juice, boosts on loops, cap +80%), & Iceberg (+2 FLAT per Burnt card).",
+      "negativeTrait": "4 Stress Weakness passives, 85% Rule locked, 5 core cards banned, & 5 haunting Dark Thought cards.",
+      "finalProjectSpawn": "16mm Short Film Thesis (Day 3 Morning, Deadline Day 16 Night, 300 Brain Juice / 250 Grind).",
+      "description": "A quiet Film student with a 35mm camera who rewinds saved moments through blinding film light—trading time loops for heavy Rumination.",
+      "extendedLore": "Senja keeps a beat-up analog camera stocked with 5 rolls of film wherever he hides on campus. Capturing snapshots lets him hit rewind whenever a crash hits (Panic 10 for 2 phases, Vibe 0 for 2 phases, or Panic 10 & Vibe 0 simultaneously)—rewinding the clock back to safety while plunging him into 4 phases of intense Rumination.",
+      "skillName": "Memoire",
+      "summary": "35mm Camera (5 film, 3 Album slots, free SNAP, glowing NOSTALGIA rewind button + 4-phase Rumination), full High-Panic immunity, Resilience (+1% Grind / +0.5% Juice, cap +80%), Iceberg (+2 FLAT per Exhaust), 85% locked, 5 bans, & 5 Dark Thought cards.",
+      "coreMechanicDesc": "Hit SNAP freely to save your state into the 3-slot Album (snapping at 3/3 burns film!). Whenever you have a saved pic and hit a crisis (Panic 10 for 2 phases, Vibe 0 for 2 phases, or Panic 10 & Vibe 0 together), NOSTALGIA glows bright: leap back keeping all task progress and understanding while sparking 4-phase Rumination.",
+      "advantageDesc": "Zero High-Panic efficiency or grade penalties! Stack loops via Resilience and burn cards into Exhaust to power up huge flat Iceberg bonuses.",
+      "challengeDesc": "Four stress weakness rules stack panic fast after noon or with 3 desk tasks. Five strong cards are banned, 85% Rule is locked, and 5 Dark Thought cards wreck your hand if unchecked.",
+      "studentAdvice": "Bank clean SNAP savepoints early, avoid pinning 3 tasks unless pushing fast, and turn Rumination burns into Iceberg fuel."
     },
     "CHR-15": {
       "name": "Karsa",
       "major": "B.A. Theatre Arts",
-      "faculty": "Faculty of Humanities",
+      "faculty": "Faculty of Humanities (FIB)",
       "traitName": "Seven Deadly Sins",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A powerhouse method actor donning seven wild sin masks to bend semester rules."
+      "positiveTrait": "Slips on 7 Deadly Masks with wild game-breakers (2x Grind/Brain Juice, 6-Card Hand, 3-Card combo pops) plus penalty-free Finale Performance.",
+      "negativeTrait": "Every active mask hits back hard (2x Panic, Stamina welded at 4, -45% Grind, or Stamina wiped to 0) until swapped or cleared in Finale.",
+      "finalProjectSpawn": "Day 7 (Pagi) · Grand Monologue Staging (150 Grind Target, 100 Brain Juice Target).",
+      "description": "A booming-voiced theatre major who explores the wildest sides of humanity through seven dramatic sin masks.",
+      "extendedLore": "Karsa is a Theatre Arts actor famous for going full extreme Method Acting—cycling through seven masks to channel every flawed human impulse onstage. Behind his loud hallway laugh and main-character energy, his raw impulse (Id), inner critic (Superego), and reality check (Ego) battle nonstop.",
+      "skillName": "Seven Deadly Sins",
+      "summary": "Cards randomly roll 1 of 7 Sin Masks that bend the rules, while stacking Id, Superego, and Ego fires a penalty-free Finale Performance.",
+      "coreMechanicDesc": "Each card in hand has a 21% chance (35% when its trigger pops) to rock one of the 7 Deadly Sins masks. Mask effects have priority over normal card/debuff rules and stick until replaced. Masked plays add +1 Id, clean cards add +1 Superego, and Chill or Class adds +1 Ego. Hitting 15 on the FP Counter (Superego + Id - Ego)fires Finale Performance: pick 1 penalty-free mask for 7 out-of-time actions and charge the Hype Bar to blast all required quests!",
+      "advantageDesc": "Each mask gives wild spikes: 2x Grind & +25% Brain Juice (Wrath), 2.2x opener (Envy), 6-card hand & max 4 Stamina cost (Greed), 0-Stamina & -1 Panic (Sloth), 3-card combos (Gluttony), or +25%/Vibe +1 Vibe (Lust)—zero downsides in Finale.",
+      "challengeDesc": "Outside Finale, masks bite: 2x Panic & +2 Stamina (Wrath), no Fresh Draw & >1 desk task penalty (Pride), Stamina locked at 4 & no Chill (Greed), -45% Grind (Sloth), Stamina wipe to 0 (Lust), or slowed Grind past 75% (Envy). Emergency controls unlock if your hand bricks.",
+      "studentAdvice": "Pivot masks smartly: open tasks with Envy/Wrath, heal up safely with Sloth, solo-grind one quest under Pride, and manage Ego so Finale drops right on crunch time."
     }
   },
   "tasks": {
@@ -2210,6 +2309,152 @@
     },
     "TSK-2409": {
       "name": "Thesis & Model: 1:100 Waterfront Heritage"
+    },
+    "TSK-1301": "Melodic Dictation & Interval Ear Test",
+    "TSK-1302": "Prima Vista Sight-Reading Run",
+    "TSK-1303": "Pop-Classical Solo Transcription",
+    "TSK-1304": "Melodic Motif & Cadence Sketchbook",
+    "TSK-1305": "4-Voice Chord Progression Breakdown",
+    "TSK-1306": "Odd Meter & Syncopation Etude",
+    "TSK-1307": "Mini String Quartet Arrangement",
+    "TSK-1308": "Chamber Orchestra Full Score",
+    "TSK-1309": "Modal Scale Ear Check",
+    "TSK-1310": "Wind Ensemble Tempo Sync",
+    "TSK-1311": "Midterm Repertoire Dress Rehearsal",
+    "TSK-1312": "Baroque 3-Voice Fugue Piece",
+    "TSK-1313": "Stage Dynamics & Articulation Notes",
+    "TSK-1314": "Polyphonic A Cappella Intonation Grind",
+    "TSK-1315": "Woodwind Timbre & Tone Study",
+    "TSK-1316": "Conducting & Cue Timing Sim",
+    "TSK-1317": "Full Opening Overture Score",
+    "TSK-1318": "Chromatic Modulation & Jazz Reharm",
+    "TSK-1319": "Music Composition Project (Early Recital)",
+    "TSK-1320": "Graduation Concert Recital",
+    "TSK-1401": "35mm B&W Exposure Test",
+    "TSK-1402": "Opening Storyboard Draft",
+    "TSK-1403": "Three-Act Logline & Premise",
+    "TSK-1404": "Foley & Room Tone Sync",
+    "TSK-1405": "Prime Lens & DoF Calibration",
+    "TSK-1406": "Camera Blocking & Eyelines",
+    "TSK-1407": "Subtext Dialogue Breakdown",
+    "TSK-1408": "J-Cut & L-Cut Rhythm Edit",
+    "TSK-1409": "35mm B&W Film Exposure Test",
+    "TSK-1410": "Opening Scene Storyboard Sketches (Revision)",
+    "TSK-1411": "Act II Screenplay Draft",
+    "TSK-1412": "Foley & Room Tone Sync",
+    "TSK-1413": "Darkroom Negative Developing",
+    "TSK-1414": "Climax Shot List & Floor Plan",
+    "TSK-1415": "Conflict Scene Subtext Check",
+    "TSK-1416": "Dialogue & Score Mix",
+    "TSK-1417": "Prime Lens & Depth of Field Dial-In (Revision)",
+    "TSK-1418": "Camera Blocking & Eyeline Map",
+    "TSK-1419": "Midpoint Script Draft (Revision)",
+    "TSK-1420": "J-Cut & L-Cut Flow Cut (Improvisation)",
+    "TSK-1421": "Darkroom Negative Print",
+    "TSK-1422": "Rough Cut Review & Scene Improv",
+    "TSK-1423": "Midpoint Script Draft",
+    "TSK-1424": "Dialogue & Score Audio Mix (Revision)",
+    "TSK-1425": "Contact Sheet Archive",
+    "TSK-1426": "16mm Thesis: Twilight Memoir",
+    "TSK-1501": {
+      "title": "Street Emotion & Gesture Notes",
+      "name": "Street Emotion & Gesture Notes",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1502": {
+      "title": "Classic Script Act 1 Conflict Map",
+      "name": "Classic Script Act 1 Conflict Map",
+      "course": "Dramaturgy & Script Breakdown"
+    },
+    "TSK-1503": {
+      "title": "Diaphragm Breath & Hall Resonance Drill",
+      "name": "Diaphragm Breath & Hall Resonance Drill",
+      "course": "Stage Voice & Movement"
+    },
+    "TSK-1504": {
+      "title": "3-Angle Stage Blocking Sketch",
+      "name": "3-Angle Stage Blocking Sketch",
+      "course": "Contemporary Directing"
+    },
+    "TSK-1505": {
+      "title": "Affective Memory: Showdown Scene",
+      "name": "Affective Memory: Showdown Scene",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1506": {
+      "title": "Villain Subtext Deep-Dive",
+      "name": "Villain Subtext Deep-Dive",
+      "course": "Dramaturgy & Script Breakdown"
+    },
+    "TSK-1507": {
+      "title": "Mask Vibe & Posture Choreography",
+      "name": "Mask Vibe & Posture Choreography",
+      "course": "Stage Voice & Movement"
+    },
+    "TSK-1508": {
+      "title": "Lighting Plot & Spotlight Focus Plan",
+      "name": "Lighting Plot & Spotlight Focus Plan",
+      "course": "Contemporary Directing"
+    },
+    "TSK-1509": {
+      "title": "7 Clashing Personas Improv Jam",
+      "name": "7 Clashing Personas Improv Jam",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1510": {
+      "title": "Modern Flip of a Tragic Monologue",
+      "name": "Modern Flip of a Tragic Monologue",
+      "course": "Dramaturgy & Script Breakdown"
+    },
+    "TSK-1511": {
+      "title": "Absurdist Rapid-Fire Line Drill",
+      "name": "Absurdist Rapid-Fire Line Drill",
+      "course": "Stage Voice & Movement"
+    },
+    "TSK-1512": {
+      "title": "Director Pacing & Suspense Notes",
+      "name": "Director Pacing & Suspense Notes",
+      "course": "Contemporary Directing"
+    },
+    "TSK-1513": {
+      "title": "Prop-Free Stage Dominance Run",
+      "name": "Prop-Free Stage Dominance Run",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1514": {
+      "title": "20-Min Nonstop Monologue Endurance",
+      "name": "20-Min Nonstop Monologue Endurance",
+      "course": "Stage Voice & Movement"
+    },
+    "TSK-1515": {
+      "title": "Triple-Layer Climax Final Draft",
+      "name": "Triple-Layer Climax Final Draft",
+      "course": "Dramaturgy & Script Breakdown"
+    },
+    "TSK-1516": {
+      "title": "Blocking & Crowd Sightline Check",
+      "name": "Blocking & Crowd Sightline Check",
+      "course": "Contemporary Directing"
+    },
+    "TSK-1517": {
+      "title": "Auditorium Whisper-to-Roar Calibration",
+      "name": "Auditorium Whisper-to-Roar Calibration",
+      "course": "Stage Voice & Movement"
+    },
+    "TSK-1518": {
+      "title": "Persona Essay: Actor vs. Real Self",
+      "name": "Persona Essay: Actor vs. Real Self",
+      "course": "Dramaturgy & Script Breakdown"
+    },
+    "TSK-1519": {
+      "title": "Full Auditorium Dress Rehearsal",
+      "name": "Full Auditorium Dress Rehearsal",
+      "course": "Contemporary Directing"
+    },
+    "TSK-1520": {
+      "title": "Grand Monologue Live Showcase",
+      "name": "Grand Monologue Live Showcase",
+      "course": "Acting & Method Acting"
     }
   },
   "events": {

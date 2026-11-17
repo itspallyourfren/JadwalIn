@@ -6,6 +6,7 @@ import type {
   HandLockReason,
   PendingHandMods,
   Phase,
+  SenjaNegativeThoughtId,
   TechniqueData,
   TechniqueId,
 } from '../data/types'
@@ -16,6 +17,7 @@ import {
   RENDRA_DEVIL_REAL_CHANCE,
 } from '../data/constants'
 import { getClosingPhaseCard } from '../data/closingPhaseCards'
+import { getSenjaNegativeThoughtCard, isSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 import {
   drawHand,
@@ -29,6 +31,9 @@ import {
   rollRevivalDraw,
   type DevilEffect,
 } from './expertMechanics'
+import { rollSenjaNegativeThought } from './senjaMechanics'
+import { generateSeruniHandNotes } from './seruniMechanics'
+import { calcKarsaHandSizeOverride, rollKarsaHandMasks } from './karsaMechanics'
 
 export type ModifiedDrawnHandResult = {
   hand: TechniqueId[]
@@ -160,7 +165,7 @@ const techniqueMap = new Map<TechniqueId, TechniqueData>(
 )
 
 export function getCardData(id: TechniqueId | string): TechniqueData | undefined {
-  return techniqueMap.get(id as TechniqueId) ?? getClosingPhaseCard(id)
+  return techniqueMap.get(id as TechniqueId) ?? getClosingPhaseCard(id) ?? getSenjaNegativeThoughtCard(id)
 }
 
 /**
@@ -265,6 +270,14 @@ export function calcHandSize(
     ) {
       base = 4
     }
+    if (characterId === 'CHR-14') {
+      if ((run.senjaRuminationTurnsLeft ?? 0) > 0) {
+        base = HAND_SIZE + 2
+      } else {
+        if (run.senjaNextTurnNoTechCards) return 0
+        if (run.senjaNextTurnSingleTechOnly) capRestriction = capRestriction !== null ? Math.min(capRestriction, 1) : 1
+      }
+    }
 
     // Card bonus (Exercise Snack: +1, disabled for Bhumi CHR-07)
     let cardBonus = 0
@@ -272,7 +285,22 @@ export function calcHandSize(
       cardBonus = Math.min(1, run.pendingHandMods.handSizeBonus)
     }
 
-    const clampedCalculated = Math.max(1, Math.min(HAND_SIZE_CAP, base + cardBonus))
+    // Seruni Pasca-Konser Lelah: ukuran tangan -1 (minimal 1 kartu)
+    const seruniFatiguePenalty =
+      characterId === 'CHR-13' && (run.seruniPostConcertFatigueTurns ?? 0) > 0 ? 1 : 0
+
+    // Karsa Topeng Greed: ukuran tangan menjadi 6 kartu
+    const karsaGreedSize = calcKarsaHandSizeOverride(run)
+    if (karsaGreedSize !== null) {
+      return capRestriction !== null
+        ? Math.min(capRestriction, karsaGreedSize)
+        : karsaGreedSize
+    }
+
+    const clampedCalculated = Math.max(
+      1,
+      Math.min(HAND_SIZE_CAP, base + cardBonus - seruniFatiguePenalty)
+    )
     if (capRestriction !== null) {
       return Math.min(capRestriction, clampedCalculated)
     }
@@ -290,6 +318,7 @@ export interface PhaseHandResult {
   disguise: any
   malamRerollCount: number
   nirmalaCycleTriggered?: number
+  senjaDrawnNegativeThought?: SenjaNegativeThoughtId | null
   isScheduled: boolean
   scheduledCourse?: CourseName | null
 }
@@ -523,17 +552,40 @@ export function resolvePhaseHand(
     }
   }
 
-  // --- Step 6: Draw remaining cards with drawHand ---
-  const remainingCount = Math.max(0, handSize - reservedCards.length)
-  let { hand: drawnRest, drawPile, discardPile } = drawHand(
-    cleanDrawPile,
-    cleanDiscard,
-    remainingCount,
-    rng,
-    run.phase
-  )
+  // --- Step 6: Draw remaining cards with drawHand (or restore Memorabilia locked hand for Senja) ---
+  let hand: TechniqueId[] = []
+  let drawPile = cleanDrawPile
+  let discardPile = cleanDiscard
+  let nextMemorabiliaLock = run.senjaMemorabiliaLockedHand ?? null
 
-  let hand: TechniqueId[] = [...reservedCards, ...drawnRest]
+  if (
+    run.characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    nextMemorabiliaLock &&
+    nextMemorabiliaLock.turnsLeft > 0
+  ) {
+    const excluded = new Set([...(run.exhaustPile || []), ...(run.longTermMemoryPile || [])])
+    const lockedTech = nextMemorabiliaLock.cards.filter((id) => !excluded.has(id))
+    const lockedSet = new Set(lockedTech)
+    const allPool = [...cleanDrawPile, ...cleanDiscard].filter((id) => !lockedSet.has(id))
+    hand = lockedTech
+    drawPile = allPool
+    discardPile = []
+    const rem = nextMemorabiliaLock.turnsLeft - 1
+    nextMemorabiliaLock = rem > 0 ? { ...nextMemorabiliaLock, turnsLeft: rem } : null
+  } else {
+    const remainingCount = Math.max(0, handSize - reservedCards.length)
+    const drawRes = drawHand(
+      cleanDrawPile,
+      cleanDiscard,
+      remainingCount,
+      rng,
+      run.phase
+    )
+    hand = [...reservedCards, ...drawRes.hand]
+    drawPile = drawRes.drawPile
+    discardPile = drawRes.discardPile
+  }
 
   if (isCourtActive) {
     discardPile = [...discardPile, ...hand.filter((id) => id !== 'TEK_38')]
@@ -584,6 +636,32 @@ export function resolvePhaseHand(
   hand = modified.hand
   const disguise = modified.disguise
 
+  // --- Step 8b: Senja (CHR-14) Negative Thought injection (20% normal / 100% unique during Rumination) ---
+  let senjaDrawnNegativeThought: SenjaNegativeThoughtId | null = null
+  const isSenjaRuminationDraw = (run.senjaRuminationTurnsLeft ?? 0) > 0
+  const isMemorabiliaLocked = Boolean(
+    run.characterId === 'CHR-14' &&
+      !isSenjaRuminationDraw &&
+      run.senjaMemorabiliaLockedHand &&
+      run.senjaMemorabiliaLockedHand.turnsLeft > 0
+  )
+  if (
+    run.characterId === 'CHR-14' &&
+    (isSenjaRuminationDraw ||
+      (!run.senjaNextTurnSingleTechOnly &&
+        !run.senjaNextTurnNoTechCards &&
+        !isMemorabiliaLocked))
+  ) {
+    senjaDrawnNegativeThought = rollSenjaNegativeThought(
+      isSenjaRuminationDraw,
+      run.senjaRuminationSeenNegatives,
+      rng
+    )
+    if (senjaDrawnNegativeThought) {
+      hand = [...hand, senjaDrawnNegativeThought]
+    }
+  }
+
   // --- Step 9: Invariant guard for CHR-07 Bhumi ---
   if (run.characterId === 'CHR-07') {
     if (!hand.includes('TEK_36') && hand.length > handSize) {
@@ -615,6 +693,20 @@ export function resolvePhaseHand(
   }
 
   const nextRerollsLeft = run.rerollsLeft + grantedFreeRerolls
+  const seruniHandNotes =
+    run.characterId === 'CHR-13'
+      ? generateSeruniHandNotes(
+          hand.length,
+          Boolean(run.seruniIsScoreReady),
+          run.stats?.stress ?? 0,
+          rng,
+          hand
+        )
+      : undefined
+  const karsaHandMasks =
+    run.characterId === 'CHR-15'
+      ? rollKarsaHandMasks(hand, run, rng, false)
+      : undefined
 
   return {
     run: {
@@ -627,10 +719,20 @@ export function resolvePhaseHand(
       pendingHandMods: nextPendingHandMods,
       deferredReturnCards: nextDeferredReturn,
       echoStages: nextEchoStages,
+      ...(run.characterId === 'CHR-14' ? { senjaMemorabiliaLockedHand: nextMemorabiliaLock } : {}),
+      ...(seruniHandNotes !== undefined ? { seruniHandNotes } : {}),
+      ...(karsaHandMasks !== undefined
+        ? {
+            karsaHandMasks,
+            karsaJustSubmittedTask: false,
+            karsaJustRerolledHand: false,
+          }
+        : {}),
     },
     disguise,
     malamRerollCount,
     nirmalaCycleTriggered: run.nirmalaInAMoodCycleTriggered,
+    senjaDrawnNegativeThought,
     isScheduled: false,
     scheduledCourse: null,
   }
@@ -650,7 +752,11 @@ export function resolveRerollHand(
   run: ActiveRunState,
   rng: () => number
 ): RerollHandResult {
-  const handSize = calcHandSize(run.characterId, run.phase, run)
+  const handSizeRun =
+    run.characterId === 'CHR-14'
+      ? { ...run, senjaNextTurnSingleTechOnly: false, senjaNextTurnNoTechCards: false }
+      : run
+  const handSize = calcHandSize(run.characterId, run.phase, handSizeRun)
 
   const deferredReturnList = (run.deferredReturnCards || []).map((d) => d.techniqueId)
   const sanitized = sanitizeDeckPiles(
@@ -674,7 +780,8 @@ export function resolveRerollHand(
     (id) =>
       reservedSet.has(id) ||
       id === 'TEK_36' ||
-      id === 'TEK_37'
+      id === 'TEK_37' ||
+      isSenjaNegativeThoughtCard(id)
   )
 
   // Cards to be discarded & rerolled
@@ -690,9 +797,9 @@ export function resolveRerollHand(
     ...cardsToReroll,
   ]
 
-  const nonAdaptPreserved = hadBhumiAdapt
-    ? preservedInHand.filter((id) => id !== 'TEK_36')
-    : preservedInHand
+  const nonAdaptPreserved = preservedInHand.filter(
+    (id) => !(hadBhumiAdapt && id === 'TEK_36') && !isSenjaNegativeThoughtCard(id)
+  )
   const slotsNeeded = Math.max(0, handSize - nonAdaptPreserved.length)
   const currentRerollTotal = cleanDraw.length + cleanDiscard.length
   if (currentRerollTotal < slotsNeeded && sanitized.deck && sanitized.deck.length > 0) {
@@ -773,6 +880,21 @@ export function resolveRerollHand(
     }
   }
 
+  const seruniHandNotes =
+    run.characterId === 'CHR-13'
+      ? generateSeruniHandNotes(
+          hand.length,
+          Boolean(run.seruniIsScoreReady),
+          run.stats?.stress ?? 0,
+          rng,
+          hand
+        )
+      : undefined
+  const karsaHandMasks =
+    run.characterId === 'CHR-15'
+      ? rollKarsaHandMasks(hand, { ...run, karsaJustRerolledHand: true }, rng, true)
+      : undefined
+
   return {
     run: {
       ...run,
@@ -783,6 +905,13 @@ export function resolveRerollHand(
       malamRerollCount: nextMalamRerollCount,
       devilDisguise: disguise,
       decisionStartedAt: Date.now(),
+      ...(seruniHandNotes !== undefined ? { seruniHandNotes } : {}),
+      ...(karsaHandMasks !== undefined
+        ? {
+            karsaHandMasks,
+            karsaJustRerolledHand: true,
+          }
+        : {}),
     },
     disguise,
     nextMalamRerollCount,

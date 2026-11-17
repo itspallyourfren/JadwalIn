@@ -42,7 +42,7 @@
     "Senja": "Senja",
     "Karsa": "Karsa",
     "Mahasiswa Sekelas": "Compañero de Clase",
-    "Dosen Sinematografi": "Profesor de Cinematografía",
+    "Dosen Sinematografi": "Profe de Cinematografía",
     "Teman Kelas": "Compañero de Clase",
     "Teman Sekelas": "Compañero de Clase",
     "Mahasiswa Lain": "Otro Estudiante"
@@ -9507,15 +9507,15 @@
     "STR_PRO_14_A": [
       {
         "speaker": "Narrador",
-        "text": "El pasillo del rincón del segundo piso está vacío. Senja está de pie abrazando su vieja cámara analógica, mirando con la vista perdida las manecillas del reloj de pared."
+        "text": "El rincón del pasillo del segundo piso luce desierto. Senja abraza su vieja cámara analógica mirando con ojos vacíos las manecillas del reloj."
       },
       {
         "speaker": "Senja",
-        "text": "Otro semestre ha comenzado. Supongo que debería sentirme entusiasmado como los demás estudiantes, pero por alguna razón solo siento miedo de repetir los mismos errores."
+        "text": "Comenzó otro semestre. Debería sentir entusiasmo como los demás, pero solo siento pánico de repetir los mismos errores."
       },
       {
         "speaker": "Compañero de Clase",
-        "text": "¡Qué onda, Senja! ¿Listo para la clase de cinematografía? Oye, te ves súper pálido, ¿pasa algo?"
+        "text": "¡Hey, Senja! ¿Listo para clase de cine? Oye, te ves súper pálido, ¿pasa algo?"
       },
       {
         "speaker": "Senja",
@@ -9523,13 +9523,13 @@
       },
       {
         "speaker": "Narrador",
-        "text": "Senja no dice ni una palabra. Baja la mirada despacio, da la vuelta y se aleja de la gente."
+        "text": "Senja no responde ni una palabra. Baja la vista, da media vuelta y se aleja de la multitud."
       }
     ],
     "STR_PRO_14_B": [
       {
         "speaker": "Senja",
-        "text": "Estos cinco rollos de película son mi única forma de retener el tiempo. Si cometo un error hoy, tal vez pueda volver y arreglarlo antes de que mi futuro se destruya."
+        "text": "Estos cinco rollos son mi única forma de retener el tiempo. Si me equivoco hoy, quizá pueda volver y corregirlo antes de que mi futuro se desmorone."
       },
       {
         "speaker": "Senja",
@@ -9537,23 +9537,23 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Siempre es lo mismo...\") Senja suelta un suspiro casi inaudible; le arden los ojos aunque ya no le salga ni una sola lágrima."
+        "text": "(\"Siempre es lo mismo...\") Senja suelta un suspiro casi inaudible; le arden los ojos aunque no logra caer ni una lágrima."
       }
     ],
     "STR_CH1_14_PROD_A": [
       {
         "speaker": "Narrador",
-        "text": "Senja termina los primeros cuatro días con notas sobresalientes. Sin embargo, su expresión sigue plana, sin el menor rastro de una sonrisa."
+        "text": "Senja supera los primeros cuatro días con notas sobresalientes. Aun así, su rostro permanece inexpresivo, sin asomo de sonrisa."
       },
       {
         "speaker": "Senja",
-        "text": "Todas las tareas de esta semana se entregaron a tiempo, es cierto. Pero siento que no es suficiente; seguro dejé pasar algún error que arruinará mis notas después."
+        "text": "Entregué todo a tiempo esta semana. Pero siento que no basta; seguro hay algún fallo oculto que arruinará mi promedio después."
       }
     ],
     "STR_CH1_14_PROD_B": [
       {
-        "speaker": "Profesor de Cinematografía",
-        "text": "La edición de tu cortometraje está impecable, Senja. Has estado muy productivo esta semana. ¿Tienes alguna duda antes de cerrar?"
+        "speaker": "Profe de Cinematografía",
+        "text": "Tu corte del corto quedó muy limpio, Senja. Has sido muy productivo esta semana. ¿Alguna duda antes de cerrar?"
       },
       {
         "speaker": "Senja",
@@ -9565,17 +9565,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"No, gracias. Me tengo que ir.\") Sin esperar respuesta, Senja guarda sus cosas y sale del salón de inmediato."
+        "text": "(\"No, gracias. Debo irme.\") Sin esperar respuesta, Senja recoge su mochila y sale enseguida del salón."
       }
     ],
     "STR_CH1_14_SANT_A": [
       {
         "speaker": "Narrador",
-        "text": "El jardín trasero del campus se siente tranquilo. La carga de la primera semana aún no es pesada, pero Senja sigue sentado solo en la banca más lejana."
+        "text": "El patio trasero luce tranquilo y sombreado. La carga inicial aún es ligera, pero Senja se sienta solo en la banca más alejada."
       },
       {
         "speaker": "Senja",
-        "text": "La gente dice que hoy me veo relajado. En realidad, solo intento calmar los latidos de mi pecho para que esos malos recuerdos no vuelvan."
+        "text": "Dicen que me veo relajado hoy. En realidad solo intento calmar mis latidos para que esos malos recuerdos no vuelvan a salir."
       }
     ],
     "STR_CH1_14_SANT_B": [
@@ -9585,23 +9585,23 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Hace un poco de frío hoy, pero está bien.\") Aunque diga que está bien, su mirada sigue vacía, atrapada en sombras del pasado."
+        "text": "(\"Hace un poco de frío hoy, pero está bien.\") Aunque dice estar bien, su mirada sigue perdida en las sombras del pasado."
       }
     ],
     "STR_CH1_14_STAB_A": [
       {
         "speaker": "Narrador",
-        "text": "La primera semana termina a un ritmo estable. Senja cumple con lo básico sin cruzar palabra con nadie."
+        "text": "La primera semana termina con ritmo estable. Senja cumple sus entregas básicas sin hablar con nadie."
       },
       {
         "speaker": "Senja",
-        "text": "Ya pasaron cuatro días. Hoy no cometí ningún error grave, pero la ansiedad por las próximas semanas sigue nublando mi mente."
+        "text": "Ya pasaron cuatro días. No cometí un fallo grave hoy, pero la ansiedad por las semanas que vienen sigue rondándome."
       }
     ],
     "STR_CH1_14_STAB_B": [
       {
         "speaker": "Compañero de Clase",
-        "text": "Sen, ya acabó la primera semana. ¿Seguro que estás bien siempre solo en el rincón? ¿No quieres ir a comer con nosotros?"
+        "text": "Sen, se acabó la primera semana. ¿Seguro estás bien siempre solo en la esquina? ¿Vienes a comer con nosotros?"
       },
       {
         "speaker": "Senja",
@@ -9609,17 +9609,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "Senja solo niega despacio con la cabeza sin emitir sonido, luego se levanta de su lugar y se va rumbo a las escaleras de emergencia."
+        "text": "Senja solo niega en silencio, se levanta de su silla y se aleja hacia las escaleras de emergencia."
       }
     ],
     "STR_CH1_14_KEWA_A": [
       {
         "speaker": "Narrador",
-        "text": "El montón de tareas golpea la mente de Senja al cierre de la primera semana. Siente la cabeza pesada por una culpa que no cede."
+        "text": "La acumulación de tareas golpea fuerte a Senja al cierre de semana. Siente la cabeza pesada por una culpa constante."
       },
       {
         "speaker": "Senja",
-        "text": "Siempre fracaso manejando mi propio tiempo. Cada vez que intento arreglar las cosas, todo se vuelve más desastroso. ¿Por qué nunca puedo ser como los demás?"
+        "text": "Siempre fallo manejando mi tiempo. Cada intento de arreglar las cosas solo las enreda más. ¿Por qué nunca puedo ser como los demás?"
       }
     ],
     "STR_CH1_14_KEWA_B": [
@@ -9629,17 +9629,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Volví a fallar... lo siento mucho.\") No hay nadie en el cuarto para escuchar su disculpa, y ni una lágrima cae de sus ojos secos."
+        "text": "(\"Fallé otra vez... de verdad lo siento.\") No hay nadie en el cuarto para oír su disculpa y ni una lágrima cae de sus ojos secos."
       }
     ],
     "STR_CH2_14_PROD_A": [
       {
         "speaker": "Narrador",
-        "text": "A mitad del semestre, todos los archivos de producción de Senja están entregados mucho antes de la fecha. Pero la sombra del fracaso sigue rondando su mente."
+        "text": "A mitad del semestre, Senja entrega sus archivos de producción mucho antes de tiempo. Aun así, las sombras del fracaso siguen rondándolo."
       },
       {
         "speaker": "Senja",
-        "text": "Tal vez ahora parezca que todo va bien. Pero sé que un error mínimo en el futuro puede derrumbar todo lo que me costó construir hoy."
+        "text": "Puede parecer que todo marcha bien ahora. Pero sé que un mínimo error futuro podría derrumbar todo lo que construí hoy."
       }
     ],
     "STR_CH2_14_PROD_B": [
@@ -9649,23 +9649,23 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Todo está bien, supongo.\") Ni él mismo parece creerse lo que acaba de decir."
+        "text": "(\"Todo está bien, supongo.\") Ni él mismo parece convencido de las palabras que acaba de decir."
       }
     ],
     "STR_CH2_14_SANT_A": [
       {
         "speaker": "Narrador",
-        "text": "En una pausa ligera entre clases, Senja se refugia en el cuarto oscuro de revelado. El olor a químicos lo calma más que el bullicio del campus."
+        "text": "En un respiro del horario, Senja se encierra en el cuarto oscuro de revelado. El olor a químicos le da más calma que el bullicio del campus."
       },
       {
         "speaker": "Senja",
-        "text": "Aquí nadie me pregunta por qué siempre estoy callado. Puedo mirar el pasado a través de los negativos, deseando poder arreglarlo un poco más."
+        "text": "Aquí nadie pregunta por qué callo. Puedo mirar el pasado en estas tiras de negativos, deseando poder repararlo un poco más."
       }
     ],
     "STR_CH2_14_SANT_B": [
       {
         "speaker": "Compañero de Clase",
-        "text": "¡Sen! Qué coincidencia encontrarte aquí. ¿Andas relajado? Oye, ¿por qué siempre estás solo? ¿Qué te pasa últimamente?"
+        "text": "¡Sen! Qué casualidad verte aquí. ¿Tomando un respiro? ¿Por qué andas siempre tan solo últimamente?"
       },
       {
         "speaker": "Senja",
@@ -9677,17 +9677,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Déjalo así / olvídalo.\") Senja se aleja sin mirar atrás ni una vez."
+        "text": "(\"Déjalo así.\") Senja se marcha sin voltear ni una sola vez."
       }
     ],
     "STR_CH2_14_STAB_A": [
       {
         "speaker": "Narrador",
-        "text": "Ya pasó la mitad del semestre. Senja sigue caminando en silencio, cargando solo el miedo al mañana."
+        "text": "Ya pasó medio semestre. Senja avanza en silencio cargando solo el temor del mañana."
       },
       {
         "speaker": "Senja",
-        "text": "Han pasado ocho días. Intento ordenar el presente lo mejor posible para no arruinar mi futuro, aunque por dentro me sienta igual de vacío."
+        "text": "Pasaron ocho días. Intento ordenar bien mi presente para no arruinar mi futuro, aunque por dentro me sienta hueco."
       }
     ],
     "STR_CH2_14_STAB_B": [
@@ -9697,17 +9697,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"El tiempo pasa demasiado rápido, y yo sigo teniendo miedo.\") Su voz suena suave, pero cargada de una angustia guardada."
+        "text": "(\"El tiempo pasa muy rápido y sigo teniendo miedo.\") Su voz suena suave pero cargada de inquietud reprimida."
       }
     ],
     "STR_CH2_14_KEWA_A": [
       {
         "speaker": "Narrador",
-        "text": "La carga de medio semestre despierta los recuerdos más dolorosos de Senja. Se sienta en el piso de su cuarto con la mirada perdida."
+        "text": "La presión de medio semestre despierta los peores recuerdos de Senja. Se sienta en el piso del cuarto con la mirada perdida."
       },
       {
         "speaker": "Senja",
-        "text": "Todos esos recuerdos horribles volvieron. Intenté retroceder el tiempo y arreglarlo, pero ¿por qué este nudo en el pecho nunca se va? De verdad no merezco estar aquí."
+        "text": "Vuelven todos esos malos recuerdos. Intenté retroceder el tiempo para arreglarlo, ¿por qué esta opresión en el pecho no desaparece? No merezco estar aquí."
       }
     ],
     "STR_CH2_14_KEWA_B": [
@@ -9717,17 +9717,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Ya no puedo más... nunca cambia nada.\") Quisiera llorar para soltar el peso del pecho, pero sus ojos siguen tan secos como siempre."
+        "text": "(\"No aguanto más... nada cambia nunca.\") Quisiera llorar para soltar el nudo del pecho, pero sus ojos siguen tan secos como siempre."
       }
     ],
     "STR_CH3_14_PROD_A": [
       {
         "speaker": "Narrador",
-        "text": "Llegando a la última semana, el proyecto documental de Senja está casi terminado. Objetivamente, su trabajo supera por mucho el estándar."
+        "text": "Acercándose la semana final, el proyecto documental de Senja está casi terminado. Objetivamente supera con creces la rúbrica."
       },
       {
         "speaker": "Senja",
-        "text": "Reedité cada escena una y otra vez. Aun así, en el fondo siento que este trabajo está lleno de fallas vergonzosas."
+        "text": "He reeditado cada escena mil veces. Aun así, en el fondo siento que esta obra está llena de fallos vergonzosos."
       }
     ],
     "STR_CH3_14_PROD_B": [
@@ -9737,17 +9737,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Tengo miedo de arruinarlo todo al final.\") Incluso con el éxito frente a sus ojos, la sombra del fracaso nunca lo suelta."
+        "text": "(\"Temo arruinarlo todo al final.\") Incluso con el éxito frente a él, la sombra del fracaso se niega a soltarlo."
       }
     ],
     "STR_CH3_14_SANT_A": [
       {
         "speaker": "Narrador",
-        "text": "El día doce termina con un horario algo ligero. Senja se sienta en la azotea de la facultad viendo oscurecer el cielo de la tarde."
+        "text": "El día doce termina con un horario algo holgado. Senja se sienta en la azotea mirando cómo se apaga la tarde."
       },
       {
         "speaker": "Senja",
-        "text": "El cielo está naranja, igual que mi nombre. Ojalá el tiempo pudiera detenerse un momento aquí, antes de que llegue la última semana con nuevas preocupaciones."
+        "text": "El cielo se tiñe de ámbar, igual que mi nombre. Ojalá el tiempo se detuviera un momento antes de la ansiedad de la última semana."
       }
     ],
     "STR_CH3_14_SANT_B": [
@@ -9757,23 +9757,23 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Mañana veremos. Por ahora, todo está en calma.\") Habla en voz baja, intentando hacer las paces consigo mismo aunque sea un instante."
+        "text": "(\"Ya veremos mañana. Por ahora todo está en calma.\") Susurra suave, intentando hacer las paces consigo mismo aunque sea un instante."
       }
     ],
     "STR_CH3_14_STAB_A": [
       {
         "speaker": "Narrador",
-        "text": "Solo quedan cuatro días para cerrar el semestre. Senja entra a la etapa decisiva con una calma fría y cerrada."
+        "text": "Solo quedan cuatro días para cerrar el semestre. Senja entra a la recta final con calma fría y hermética."
       },
       {
         "speaker": "Senja",
-        "text": "Intenté con todas mis fuerzas arreglar cada detalle del presente. Pase lo que pase en el futuro, solo me queda aceptarlo en silencio."
+        "text": "Puse todo mi empeño en pulir cada detalle del presente. Lo que venga en el futuro solo podré aceptarlo en silencio."
       }
     ],
     "STR_CH3_14_STAB_B": [
       {
         "speaker": "Otro Estudiante",
-        "text": "Senja, ¿ya quedó tu corto final? Te ves agotado, ¿por qué no nos dices si necesitas ayuda?"
+        "text": "Senja, ¿ya quedó tu corto final? Te ves agotado, ¿por qué no nos pides ayuda si la necesitas?"
       },
       {
         "speaker": "Senja",
@@ -9785,17 +9785,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Gracias de todas formas.\") Senja se aleja por el pasillo cada vez más solo, volviendo a su propio mundo."
+        "text": "(\"Gracias de todos modos.\") Senja se aleja por el pasillo vacío volviendo a su propio mundo."
       }
     ],
     "STR_CH3_14_KEWA_A": [
       {
         "speaker": "Narrador",
-        "text": "Al entrar a la última semana, la ansiedad de Senja por el futuro se desborda. Cada vez que intenta rehacer sus pasos, el peso en su cabeza se vuelve más insoportable."
+        "text": "Al entrar a la última semana, el pánico de Senja por el futuro se desborda. Cuanto más intenta rehacer sus pasos, más le pesa la cabeza."
       },
       {
         "speaker": "Senja",
-        "text": "¿Por qué todo siempre vuelve al peor punto? Fotografié mis mejores momentos, retrocedí para arreglarlos, y aun así terminé arruinándolo todo."
+        "text": "¿Por qué todo regresa siempre al peor punto? Capturé mis mejores momentos, volví atrás para arreglarlos y aun así sigo arruinándolo todo."
       }
     ],
     "STR_CH3_14_KEWA_B": [
@@ -9805,17 +9805,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Ya no sé qué hacer. Perdónenme.\") Su rostro sigue plano y sin lágrimas, como si su tristeza hubiera rebasado hace mucho el límite del llanto."
+        "text": "(\"Ya no sé qué hacer. Perdónenme.\") Su rostro sigue impasible sin llanto, como si la tristeza hubiera rebasado el límite de las lágrimas."
       }
     ],
     "STR_END_01_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "El proyecto final de cine de Senja gana el premio principal y le da la calificación más alta de la generación. Todo el auditorio estalla en aplausos."
+        "text": "El corto final de Senja gana el premio mayor y le asegura el mejor promedio de su generación. El auditorio estalla en aplausos."
       },
       {
         "speaker": "Senja",
-        "text": "Gracias por la evaluación. Aunque, siendo honesto, no siento merecer un elogio así; solo tenía tanto pánico a fallar que me obligué a repetirlo todo."
+        "text": "Gracias por la calificación. Aunque siendo honesto, no merezco tantos elogios; solo tenía pánico a fallar y me obligué a repetirlo todo."
       }
     ],
     "STR_END_01_EPI_CHR14_B": [
@@ -9825,17 +9825,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Se acabó... Al menos no lo arruiné todo.\") Senja da la vuelta despacio y sale del auditorio antes de que la gente se le acerque."
+        "text": "(\"Se acabó... Al menos no lo arruiné todo.\") Senja da media vuelta y sale en silencio del salón antes de que la gente lo rodee."
       }
     ],
     "STR_END_02_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "Las notas finales de Senja están hasta arriba, pero nadie se sienta a su lado cuando anuncian los resultados."
+        "text": "Sus calificaciones finales son altísimas, pero no hay nadie sentado a su lado cuando leen los resultados."
       },
       {
         "speaker": "Senja",
-        "text": "Obtuve las calificaciones que necesitaba para asegurar mi futuro. Pero por alguna razón, este salón se siente helado y sigo igual de solo que siempre."
+        "text": "Saqué las notas necesarias para asegurar mi futuro. Pero este salón se siente helado y sigo tan solo como siempre."
       }
     ],
     "STR_END_02_EPI_CHR14_B": [
@@ -9845,17 +9845,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Estoy solo, como siempre. Pero está bien.\") Guarda su cámara en la mochila y desaparece tras la reja del campus."
+        "text": "(\"Estoy solo, como siempre. Pero está bien.\") Guarda la cámara en su mochila y desaparece tras el portón."
       }
     ],
     "STR_END_03_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "El semestre termina con resultados buenos y equilibrados. Senja logra terminar sin hacerse demasiado daño."
+        "text": "El semestre cierra con resultados sólidos y equilibrados. Senja termina sus materias sin haberse lastimado demasiado."
       },
       {
         "speaker": "Senja",
-        "text": "Tal vez no todo salió perfecto, y el futuro sigue dando algo de miedo. Pero por primera vez siento que puedo respirar un poco más tranquilo."
+        "text": "Quizá no todo fue perfecto y el futuro aún impone algo de miedo. Pero por primera vez siento que puedo respirar con un poco más de alivio."
       }
     ],
     "STR_END_03_EPI_CHR14_B": [
@@ -9865,17 +9865,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Con esto ya me basta. Gracias.\") Por un segundo, la tensión en sus hombros parece bajar un poco."
+        "text": "(\"Con esto me doy por bien servido. Gracias.\") Por una fracción de segundo, la tensión en sus hombros parece ceder."
       }
     ],
     "STR_END_04_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "Senja logra pasar a tiempo con notas promedio y observaciones moderadas."
+        "text": "Senja logra aprobar a tiempo con notas promedio y varias observaciones de revisión."
       },
       {
         "speaker": "Senja",
-        "text": "Mis calificaciones son apenas regulares. Debí haberlo hecho mucho mejor antes. Perdón por solo haber aguantado hasta aquí."
+        "text": "Mis notas apenas cumplen. Debí hacerlo mejor ayer. Perdón por solo resistir hasta este punto."
       }
     ],
     "STR_END_04_EPI_CHR14_B": [
@@ -9885,17 +9885,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Al menos logré pasar esta etapa.\") Dobla su boleta con cuidado y se marcha sin decir una palabra más."
+        "text": "(\"Al menos logré pasar esta etapa.\") Dobla el papel con cuidado y se marcha sin decir más."
       }
     ],
     "STR_END_05_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "En los últimos minutos antes del cierre, Senja mandó un borrador al ochenta y cinco por ciento y apenas logró pasar."
+        "text": "A minutos de cerrar la entrega, Senja se arriesga a mandar el corte al 85% y logra aprobar."
       },
       {
         "speaker": "Senja",
-        "text": "Casi destruyo todo mi futuro por dudar tanto y repetir la misma escena. Fui muy descuidado; fue pura suerte que entrara a tiempo."
+        "text": "Casi arruino todo mi futuro por dudar y repetir la misma escena. Qué descuidado fui; por suerte alcanzó a entrar."
       }
     ],
     "STR_END_05_EPI_CHR14_B": [
@@ -9905,17 +9905,17 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Tuve muchísimo miedo. Nunca más.\") En cuanto confirma que recibieron el archivo, se apresura a irse."
+        "text": "(\"Tuve muchísimo miedo. Nunca más.\") Tras confirmar que recibieron el archivo, se apresura a salir."
       }
     ],
     "STR_END_06_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "Senja pasa de panzazo en el límite más delgado, lleno de correcciones del jurado."
+        "text": "Senja pasa en la línea más delgada posible, cargado de correcciones del jurado."
       },
       {
         "speaker": "Senja",
-        "text": "Este resultado demuestra todas mis deficiencias. Aunque me hayan dado por aprobado, sé que igual fallé a mis propias expectativas."
+        "text": "Este resultado exhibe todas mis carencias. Aunque oficialmente aprobé, sé que seguí fallándome a mí mismo."
       }
     ],
     "STR_END_06_EPI_CHR14_B": [
@@ -9925,87 +9925,167 @@
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Perdón por ser tan débil.\") Le habla muy bajito a su propio reflejo en la ventana, luego toma su mochila y sale rumbo a la parada vacía."
+        "text": "(\"Perdón por ser tan débil.\") Toma su mochila y sale caminando hacia la parada vacía."
       }
     ],
     "STR_END_07_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "El miedo al futuro y el agotamiento extremo derrumban el cuerpo de Senja en la sala de edición. Tiene que tomar incapacidad médica total y pausar sus estudios."
+        "text": "Esa mañana, el pasillo de edición de la facultad se llenó de murmullos bajos. El escritorio del fondo quedó vacío, con solo la vieja cámara analógica de Senja descansando en frío."
       },
       {
-        "speaker": "Senja",
-        "text": "Al final igual fallé. Incluso después de intentar retroceder el tiempo mil veces, terminé destruyéndome en el presente. Ya ni siquiera puedo llorar... solo siento vacío."
+        "speaker": "Fabian",
+        "text": "Me acaban de decir los de su pensión... que Senja ya no está desde anoche. Y eso que todavía lo vieron editando solo hasta bien tarde."
+      },
+      {
+        "speaker": "Sarah (La Amiga)",
+        "text": "¿Neta, Fabian? ¿Es cierto ese rumor? Qué escalofrío... ayer me lo topé en las escaleras pálido como papel, y cuando lo saludé solo agachó la cabeza y siguió."
+      },
+      {
+        "speaker": "Fabian",
+        "text": "Entre la presión de la tesis y repetir todo mil veces, la carga se le pasó por completo de límite. Nadie pensó que anoche de plano dejaría todo así."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "La luz piloto de la mesa de edición siguió parpadeando suave en un rincón, iluminando un último rollo que jamás sería revelado."
       }
     ],
     "STR_END_07_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Je veux juste dormir. Laissez-moi tranquille."
+        "speaker": "Celyn",
+        "text": "¿Viste lo que pusieron en el grupo de la generación? El chavo de Cine que siempre traía cámara vieja... dicen que desde la madrugada ya no está."
+      },
+      {
+        "speaker": "Compañero de Clase",
+        "text": "¿Hablas de Senja? ¿En serio es verdad? Su foco se quedaba prendido casi todas las noches hasta el alba; todos creíamos que nomás andaba desvelado con correcciones."
+      },
+      {
+        "speaker": "Celyn",
+        "text": "Dicen que cuando revisaron en la mañana ya se había encerrado de plano anoche porque no aguantó más el semestre. Qué miedo, con lo callado que era..."
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Solo quiero dormir. Déjenme en paz.\") Mira fijamente el techo de la clínica, se voltea hacia la pared y se cierra por completo al mundo."
+        "text": "En el tablero de la facultad pegaron una breve esquela junto a los horarios de exámenes extraordinarios. Los pasos apresurados de Senja no volverán a sonar por ese pasillo, jamás."
       }
     ],
     "STR_END_08_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "El vacío consume lo último de motivación que le quedaba a Senja. Sin despedirse de nadie, entrega su baja definitiva de la universidad."
+        "text": "Un mensaje reenviado corrió rápido por los chats estudiantiles antes del mediodía, dejando en silencio un rincón de la cafetería."
       },
       {
-        "speaker": "Senja",
-        "text": "No tiene caso seguir intentando arreglar algo que estuvo roto desde el principio. Mi futuro es demasiado sombrío para seguir luchando. Es mejor detenerme aquí."
+        "speaker": "Maya (La Amiga)",
+        "text": "Oye, mira este chat. Ese chavo de Cine que siempre se sentaba hasta atrás... ¿Senja se llamaba? Dicen que hoy en la mañana ya no estaba en su cuarto."
+      },
+      {
+        "speaker": "Dimas (El Compa)",
+        "text": "¿En serio? ¿Sí será cierto eso? Qué feo se siente... con razón llevábamos dos semanas sin verlo en clase. La última vez tenía la mirada completamente ida."
+      },
+      {
+        "speaker": "Maya (La Amiga)",
+        "text": "Cuentan que en su mesa solo dejó su baja arrugada y puras fotos en blanco. De verdad decidió parar con todo."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Ese asiento de la esquina permaneció vacío hasta el final del semestre, testigo mudo de alguien que se apagó mucho antes de marcharse."
       }
     ],
     "STR_END_08_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Ça ne sert à rien. Adieu."
+        "speaker": "Nirmala",
+        "text": "Raden, ¿leíste lo que avisaron en Comunicación esta mañana? El estudiante que metió su baja ayer... dicen que desde anoche ya no está."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Senja, el de Cine, ¿verdad? No puede ser... ayer por la tarde lo vi salir caminando despacito por la puerta del campus. Jamás pensé que sería la última vez que se le veía."
+      },
+      {
+        "speaker": "Nirmala",
+        "text": "Sus vecinos dicen que nadie notó lo hondo que había caído. Su cuarto quedó en silencio total toda la noche, y para el alba ya no hubo forma de alcanzarlo."
       },
       {
         "speaker": "Narrador",
-        "text": "(\"No sirve de nada. Adiós.\") Senja deja su carta de renuncia y su credencial en el escritorio, y cruza la puerta del campus sin volver la vista atrás."
+        "text": "El viento de la tarde movió hojas secas frente al portón principal. Nadie supo en qué instante exacto se apagó del todo la luz de Senja."
       }
     ],
     "STR_END_09_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "Por encerrarse demasiado en su cuarto y faltar a las clases obligatorias, le revocan los derechos académicos a Senja por rebasar el límite de inasistencias."
+        "text": "Frente al tablero de listas de examen, dos estudiantes se detuvieron ante un nombre tachado con tinta roja junto al aviso luctuoso del consejo estudiantil."
       },
       {
-        "speaker": "Senja",
-        "text": "Esto es completamente mi culpa. Tuve demasiado miedo de ver a la gente en clase, hasta que perdí el derecho de seguir aquí. Con razón terminó así. Voy a terminar con todo esta noche."
+        "speaker": "Sarah (La Amiga)",
+        "text": "Mira esta lista de asistencias... ayer apenas dieron de baja a Senja por faltas. Y esa misma noche empezó a correr la voz de que ya no estaba."
+      },
+      {
+        "speaker": "Compañero de Clase",
+        "text": "Ay, qué miedo... ¿sí será cierto? Los de su pensión dicen que cerró con seguro desde adentro apenas llegó la baja, y no se oyó ni un ruido hasta la mañana."
+      },
+      {
+        "speaker": "Sarah (La Amiga)",
+        "text": "Sí, el jefe de grupo ya lo confirmó. Seguro le daba terror volver a ver a los profes y al salón; en cuanto lo corrieron, tomó esa salida sin regreso."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Tras las cortinas cerradas de aquel cuarto oscuro, una cámara sin rollo reposa inmóvil. Nunca volverá a salir un sonido de esa habitación, jamás."
       }
     ],
     "STR_END_09_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "C'est entièrement ma faute."
+        "speaker": "Dimas (El Compa)",
+        "text": "Divan, el cuarto del fondo arriba que siempre olía a líquido revelador ya lo vaciaron hoy... el chavo que vivía ahí ya no está desde anoche."
+      },
+      {
+        "speaker": "Divan",
+        "text": "¿Eh? ¿El cuarto de Senja, el de Cine que casi ni salía? ¿Neta? Si apenas sentía que me lo había cruzado el otro día."
+      },
+      {
+        "speaker": "Dimas (El Compa)",
+        "text": "Sí, en cuanto recibió la baja por acumular faltas, cerró la puerta a piedra y lodo. La casera se dio cuenta al alba porque la luz seguía apagada y nadie contestó."
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Es totalmente mi culpa.\") Sin defensas, sin lágrimas. Poco a poco, el sonido desaparece del cuarto de Senja. La luz se apaga bajo el viento frío de la noche. Nunca volvió a salir ningún sonido de ese cuarto, para siempre."
+        "text": "La brisa fría de la madrugada se disipó con el amanecer, dejando aquel cuarto del rincón vacío para siempre."
       }
     ],
     "STR_END_10_EPI_CHR14_A": [
       {
         "speaker": "Narrador",
-        "text": "El plazo del semestre cierra, mientras los rollos de película del proyecto final de Senja siguen sin terminar sobre su escritorio."
+        "text": "El cierre de entregas de tesis en la facultad amaneció con un silencio sombrío. El registro del cortometraje de 16mm de Senja seguía vacío en el portal."
       },
       {
-        "speaker": "Senja",
-        "text": "Es demasiado tarde. Ni siquiera esta cámara puede llevarme atrás para salvar el semestre. Siempre fracaso protegiendo mi propio futuro. Voy a terminar con todo esta noche."
+        "speaker": "Fabian",
+        "text": "Sheva, me tiemblan las manos... anoche fui a su pensión para llevarle su disco duro y el velador ya había forzado la puerta. Senja se fue antes."
+      },
+      {
+        "speaker": "Sheva",
+        "text": "Dios mío... ¿por no alcanzar a subir su corto antes del cierre de ayer? Dicen que sobre su escritorio aún quedaban notas de corrección sin terminar."
+      },
+      {
+        "speaker": "Fabian",
+        "text": "Sí. Dejó su cámara analógica con la tapa del lente bien puesta y una nota corta. De verdad sintió que su vida entera terminó al reprobar este semestre."
+      },
+      {
+        "speaker": "Narrador",
+        "text": "Los ciclos siguieron avanzando para nuevas generaciones, mientras un solo nombre quedó atrapado en archivos que jamás pisarán una graduación."
       }
     ],
     "STR_END_10_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Tout est gâché... Encore une fois."
+        "speaker": "Sarah (La Amiga)",
+        "text": "Oye, ¿supiste el rumor de ese chavo de arriba que reprobó su tesis varias veces? Dicen que ya no está, eh."
+      },
+      {
+        "speaker": "Maya (La Amiga)",
+        "text": "¿En serio? ¿Sí será verdad? Qué escalofrío... anoche se llenó el foro del campus diciendo que apenas cerró el portal de entrega, se encerró y simplemente se fue."
+      },
+      {
+        "speaker": "Sarah (La Amiga)",
+        "text": "Sí, los de Cine ya hasta subieron fotos en blanco y negro a sus historias. Qué tristeza... nadie supo lo oscuro que se volvió todo en su cabeza cuando falló."
       },
       {
         "speaker": "Narrador",
-        "text": "(\"Todo está arruinado... Otra vez.\") La noche cae en silencio, envolviendo el cuarto. Nunca volvió a salir ningún sonido de ese cuarto, para siempre."
+        "text": "La noche descendió en silencio sobre la explanada desierta. En un rincón del archivo, los rollos de Senja jamás volverán a proyectarse en pantalla alguna."
       }
     ],
     "STR_PRO_15_A": [

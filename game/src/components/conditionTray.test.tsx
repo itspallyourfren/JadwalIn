@@ -93,6 +93,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
       'sheva_deep_architect',
       'bhumi_adapt_cooldown',
       'nindya_drafting_fatigue',
+      'exhausted_cards_summary',
     ];
 
     for (const key of systemKeys) {
@@ -168,6 +169,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
         { techniqueId: 'TEK_05', returnAtCycle: 2, returnAtPhase: 'Pagi' },
       ],
       longTermMemoryPile: ['TEK_39'],
+      exhaustPile: ['TEK_01', 'TEK_03', 'TEK_04'],
       riskFailStreak: 2,
     };
 
@@ -191,6 +193,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
 
       expect(html).toBeTruthy();
       expect(html).toContain('relative');
+      expect(html).toContain('>3<');
     }
   });
 
@@ -223,6 +226,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
       'sheva_deep_architect',
       'bhumi_adapt_cooldown',
       'nindya_drafting_fatigue',
+      'exhausted_cards_summary',
     ];
 
     const forbiddenRegex = /\b(TEK_\d+|FAL_\d+|CHR-\d+|TSK-\d+|END_\d+|ACH_\d+)\b/i;
@@ -243,6 +247,51 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
         expect(text!.title).not.toMatch(forbiddenRegex);
         expect(text!.desc).not.toMatch(forbiddenRegex);
       }
+    }
+  });
+
+  it('localizes CHR-15 Karsa conditions (karsa_active_mask & karsa_freud_fp) across all 6 locales and SSR renders cleanly', () => {
+    const karsaMaskParams = { sin: 'Wrath', pos: '+100%', neg: 'Stress 2x', finale: 0 };
+    const karsaFpParams = { fp: 16, threshold: 49, id: 6, superego: 9, ego: 1, prog: 0, und: 0, finale: 0 };
+
+    for (const loc of ALL_LOCALES) {
+      if (loc !== 'id') {
+        const mRes = getDynamicConditionText('karsa_active_mask', loc, karsaMaskParams);
+        const fpRes = getDynamicConditionText('karsa_freud_fp', loc, karsaFpParams);
+        expect(mRes?.title, `karsa_active_mask title missing in ${loc}`).toBeTruthy();
+        expect(mRes?.desc, `karsa_active_mask desc missing in ${loc}`).toBeTruthy();
+        expect(fpRes?.title, `karsa_freud_fp title missing in ${loc}`).toBeTruthy();
+        expect(fpRes?.desc, `karsa_freud_fp desc missing in ${loc}`).toBeTruthy();
+        expect(mRes!.title).not.toContain('Topeng Aktif');
+        expect(fpRes!.title).toContain('Final Performance');
+      }
+
+      useSettingsStore.setState({ locale: loc });
+      const html = renderToString(
+        <ConditionTray
+          conditions={[]}
+          characterId="CHR-15"
+          mentalBurden={3}
+          stress={4}
+          burnoutStreak={0}
+          joy={7}
+          apathyStreak={0}
+          run={
+            {
+              characterId: 'CHR-15',
+              phase: 'Siang',
+              cycle: 4,
+              karsaActiveMask: 'wrath',
+              karsaIsInFinale: false,
+              karsaIdStacks: 8,
+              karsaSuperegoStacks: 9,
+              karsaEgoStacks: 1,
+            } as Partial<ActiveRunState> as ActiveRunState
+          }
+        />
+      );
+      expect(html).toBeTruthy();
+      expect(html).toContain('18/49');
     }
   });
 });

@@ -18729,8 +18729,8 @@
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Ketakutan akan masa depan dan kelelahan ekstrem membuat fisik Senja ambruk di ruang penyuntingan. Ia harus menjalani istirahat medis total dan menghentikan studinya semester ini.",
-    "Catatan_Konteks": "Defeat karena burnout."
+    "Teks_Dialog": "Pagi itu koridor ruang penyuntingan FIKOM penuh bisik-bisik pelan. Meja kerja paling sudut tampak kosong, menyisakan kamera analog tua milik Senja yang tergeletak dingin.",
+    "Catatan_Konteks": "Ruang penyuntingan sepi pasca kepergian Senja akibat kelelahan ekstrem."
   },
   {
     "Story_Id": "STR_END_07_EPI_CHR14_A",
@@ -18739,11 +18739,50 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_07",
     "Urutan_Dialog": 2,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Fabian",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Fokus",
+    "Teks_Dialog": "Gue baru dapet kabar dari anak kosannya... katanya Senja udah nggak ada semalem. Padahal malemnya masih sempet ngedit sendirian di studio.",
+    "Catatan_Konteks": "Fabian menceritakan kabar duka dengan nada tertahan."
+  },
+  {
+    "Story_Id": "STR_END_07_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_07",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Sarah (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Panik",
+    "Teks_Dialog": "Hah, seriusan, Fab?! Emang infonya bener ya? Serem ih... kemarin sore gue papasan di tangga mukanya udah pucet banget, tapi pas disapa cuma nunduk terus ngeloyor pergi.",
+    "Catatan_Konteks": "Sarah terkejut mengingat pertemuan terakhirnya dengan Senja."
+  },
+  {
+    "Story_Id": "STR_END_07_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_07",
+    "Urutan_Dialog": 4,
+    "Nama_Pembicara": "Fabian",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Pada akhirnya, aku tetap gagal. Bahkan setelah mencoba mengulang waktu berkali-kali, aku justru menghancurkan diriku sendiri di masa kini. Aku tidak bisa menangis lagi... hanya terasa sangat kosong.",
-    "Catatan_Konteks": "Kekosongan tanpa tangis."
+    "Teks_Dialog": "Kayaknya tekanan tugas sama kerjaan yang dia ulang terus udah kelewat berat buat dia. Nggak nyangka aja dia beneran bakal nekat ninggalin semuanya semalem.",
+    "Catatan_Konteks": "Fabian menatap meja kosong."
+  },
+  {
+    "Story_Id": "STR_END_07_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_07",
+    "Urutan_Dialog": 5,
+    "Nama_Pembicara": "Narator",
+    "Posisi_Sprite": "None",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Lampu indikator meja penyuntingan masih berkedip pelan di sudut ruangan, menyorot gulungan film terakhir yang tak akan pernah selesai dicetak.",
+    "Catatan_Konteks": "Penutup Narator untuk kekalahan burnout."
   },
   {
     "Story_Id": "STR_END_07_EPI_CHR14_B",
@@ -18752,11 +18791,11 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_07",
     "Urutan_Dialog": 1,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Celyn",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Je veux juste dormir. Laissez-moi tranquille.",
-    "Catatan_Konteks": "Senja menatap langit-langit ruang klinik dengan mata terbuka datar."
+    "Teks_Dialog": "Tadi baca kabar di grup angkatan nggak? Mahasiswa film yang sering bawa kamera analog tua itu... katanya udah nggak ada tadi subuh.",
+    "Catatan_Konteks": "Celyn berbisik prihatin di lorong kampus."
   },
   {
     "Story_Id": "STR_END_07_EPI_CHR14_B",
@@ -18765,11 +18804,37 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_07",
     "Urutan_Dialog": 2,
+    "Nama_Pembicara": "Mahasiswa Sekelas",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Oh, Senja? Seriusan, beneran kah? Padahal tiap malem lampu kamarnya selalu nyala sampai subuh. Anak-anak kira dia cuma kecapekan lembur revisi.",
+    "Catatan_Konteks": "Mahasiswa Sekelas menimpali gosip yang beredar."
+  },
+  {
+    "Story_Id": "STR_END_07_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_07",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Celyn",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Panik",
+    "Teks_Dialog": "Katanya pas dicek pagi, dia emang sengaja nutup semuanya semalem gara-gara nggak kuat lagi lanjutin semester. Serem banget ya, pendiem banget padahal...",
+    "Catatan_Konteks": "Celyn menggeleng pelan."
+  },
+  {
+    "Story_Id": "STR_END_07_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_07",
+    "Urutan_Dialog": 4,
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "(\"Aku hanya ingin tidur. Biarkan aku sendiri.\") Ia membalikkan badan menghadap dinding, menutup diri sepenuhnya dari dunia luar.",
-    "Catatan_Konteks": "Terjemahan Narator."
+    "Teks_Dialog": "Papan pengumuman fakultas menempelkan selembar berita duka singkat di samping jadwal ujian susulan. Tak ada lagi langkah kaki terburu-buru milik Senja di lorong itu, selamanya.",
+    "Catatan_Konteks": "Penutup Narator varian B burnout."
   },
   {
     "Story_Id": "STR_END_08_EPI_CHR14_A",
@@ -18781,8 +18846,8 @@
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Rasa hampa menelan sisa motivasi Senja. Tanpa sepatah kata perpisahan kepada siapa pun, ia mengajukan pengunduran diri dari perkuliahan.",
-    "Catatan_Konteks": "Defeat karena apatis."
+    "Teks_Dialog": "Sebuah pesan berantai di grup mahasiswa menyebar cepat menjelang siang, membuat sudut kantin fakultas mendadak hening.",
+    "Catatan_Konteks": "Kabar apatis dan pengunduran diri Senja."
   },
   {
     "Story_Id": "STR_END_08_EPI_CHR14_A",
@@ -18791,11 +18856,50 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_08",
     "Urutan_Dialog": 2,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Maya (Teman)",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Tidak ada gunanya terus mencoba memperbaiki sesuatu yang sejak awal sudah rusak. Masa depanku terlalu suram untuk kuperjuangkan lagi. Lebih baik aku berhenti di sini.",
-    "Catatan_Konteks": "Keputusasaan lembut namun dalam."
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Eh, liat chat ini deh. Anak film yang sering duduk di pojokan itu... Senja ya namanya? Katanya tadi pagi udah nggak ada di kosannya.",
+    "Catatan_Konteks": "Maya menunjukkan layar ponsel ke Dimas."
+  },
+  {
+    "Story_Id": "STR_END_08_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_08",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Dimas (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Hah, yang bener? Emang infonya valid ya? Serem banget... pantesan dua minggu ini udah nggak pernah kelihatan lagi di kelas. Terakhir gue liat, tatapannya udah kosong banget.",
+    "Catatan_Konteks": "Dimas merespons kabar tersebut."
+  },
+  {
+    "Story_Id": "STR_END_08_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_08",
+    "Urutan_Dialog": 4,
+    "Nama_Pembicara": "Maya (Teman)",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Katanya di mejanya cuma ditinggalin surat pengunduran diri sama foto-foto kosong doang. Kayaknya dia beneran udah mutusin buat berhenti dari semuanya.",
+    "Catatan_Konteks": "Maya menutup ponselnya pelan."
+  },
+  {
+    "Story_Id": "STR_END_08_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_08",
+    "Urutan_Dialog": 5,
+    "Nama_Pembicara": "Narator",
+    "Posisi_Sprite": "None",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Bangku pojok di ruang kuliah sore itu tetap kosong hingga akhir semester, menjadi saksi bisu seseorang yang perlahan menghilang sebelum akhirnya benar-benar pergi.",
+    "Catatan_Konteks": "Penutup Narator untuk kekalahan apatis."
   },
   {
     "Story_Id": "STR_END_08_EPI_CHR14_B",
@@ -18804,11 +18908,11 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_08",
     "Urutan_Dialog": 1,
-    "Nama_Pembicara": "Senja",
-    "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Datar",
-    "Teks_Dialog": "Ça ne sert à rien. Adieu.",
-    "Catatan_Konteks": "Senja meletakkan surat pengunduran diri dan kartu mahasiswanya di atas meja."
+    "Nama_Pembicara": "Nirmala",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Panik",
+    "Teks_Dialog": "Den, kamu udah baca kabar dari anak komunikasi pagi ini? Mahasiswa yang kemarin ngajuin pengunduran diri itu... katanya semalem udah nggak ada.",
+    "Catatan_Konteks": "Nirmala memberi tahu Raden di pelataran kampus."
   },
   {
     "Story_Id": "STR_END_08_EPI_CHR14_B",
@@ -18817,11 +18921,37 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_08",
     "Urutan_Dialog": 2,
+    "Nama_Pembicara": "Raden",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Lelah",
+    "Teks_Dialog": "Senja, anak film itu kan? Astaga... kemarin sore aku sempet liat dia jalan keluar gerbang kampus pelan banget. Nggak nyangka itu terakhir kalinya dia kelihatan di sini.",
+    "Catatan_Konteks": "Raden tertegun."
+  },
+  {
+    "Story_Id": "STR_END_08_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_08",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Nirmala",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Anak-anak kosnya bilang nggak ada yang sadar dia udah sampai di titik segelap itu. Katanya kamarnya sepi banget sejak malem, pas subuh udah nggak keburu ketolong.",
+    "Catatan_Konteks": "Nirmala menunduk."
+  },
+  {
+    "Story_Id": "STR_END_08_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_08",
+    "Urutan_Dialog": 4,
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "(\"Ini tidak ada gunanya. Selamat tinggal.\") Ia melangkah keluar gerbang kampus tanpa menoleh ke belakang lagi.",
-    "Catatan_Konteks": "Terjemahan Narator."
+    "Teks_Dialog": "Angin sore menggoyangkan daun-daun kering di depan gerbang utama kampus. Tak seorang pun tahu di titik mana tepatnya harapan Senja padam sepenuhnya.",
+    "Catatan_Konteks": "Penutup Narator varian B apatis."
   },
   {
     "Story_Id": "STR_END_09_EPI_CHR14_A",
@@ -18833,8 +18963,8 @@
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Karena terlalu sering mengurung diri di kamar kos dan melewatkan kelas wajib, hak studi Senja dicabut akibat pelanggaran batas presensi.",
-    "Catatan_Konteks": "Defeat karena bolos."
+    "Teks_Dialog": "Di depan papan daftar peserta ujian, dua mahasiswa berhenti sejenak menatap satu nama yang dicoret tinta merah, tepat di sebelah selebaran berita duka dari himpunan.",
+    "Catatan_Konteks": "Kabar DO dan akhir hidup Senja."
   },
   {
     "Story_Id": "STR_END_09_EPI_CHR14_A",
@@ -18843,11 +18973,50 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_09",
     "Urutan_Dialog": 2,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Sarah (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Panik",
+    "Teks_Dialog": "Liat daftar absen ini deh... nama Senja kemarin baru aja dicoret DO gara-gara kebanyakan bolos. Terus malemnya langsung ada kabar dia udah nggak ada.",
+    "Catatan_Konteks": "Sarah berbicara lirih di depan mading."
+  },
+  {
+    "Story_Id": "STR_END_09_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_09",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Mahasiswa Sekelas",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Ini sepenuhnya kesalahanku sendiri. Aku terlalu takut bertemu orang-orang di kelas, hingga akhirnya aku kehilangan hakku berada di sini. Pantas saja semuanya berakhir seperti ini. Aku akan mengakhiri semuanya malam ini.",
-    "Catatan_Konteks": "Menyalahkan diri atas penarikan diri sosialnya."
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Ih serem banget... emang infonya bener ya? Anak kosnya bilang pintu kamarnya dikunci dari dalem sejak surat DO keluar, nggak ada suara apa-apa sampai pagi.",
+    "Catatan_Konteks": "Mahasiswa Sekelas bergidik pelan."
+  },
+  {
+    "Story_Id": "STR_END_09_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_09",
+    "Urutan_Dialog": 4,
+    "Nama_Pembicara": "Sarah (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Iya katanya beneran udah dikonfirmasi ketua angkatan. Dia kayaknya ketakutan banget ketemu orang, giliran hak kuliahnya dicabut malah milih jalan paling akhir itu.",
+    "Catatan_Konteks": "Sarah menghela napas berat."
+  },
+  {
+    "Story_Id": "STR_END_09_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_09",
+    "Urutan_Dialog": 5,
+    "Nama_Pembicara": "Narator",
+    "Posisi_Sprite": "None",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Dari balik jendela kamar kos yang dibiarkan tertutup tirai gelap, kamera tua tanpa gulungan film terdiam kaku. Tak akan pernah ada suara lagi yang keluar dari kamar itu, selamanya.",
+    "Catatan_Konteks": "Penutup Narator kekalahan presensi."
   },
   {
     "Story_Id": "STR_END_09_EPI_CHR14_B",
@@ -18856,11 +19025,11 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_09",
     "Urutan_Dialog": 1,
-    "Nama_Pembicara": "Senja",
-    "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Datar",
-    "Teks_Dialog": "C'est entièrement ma faute.",
-    "Catatan_Konteks": "Senja menatap surat pemberhentian studi itu tanpa ekspresi."
+    "Nama_Pembicara": "Dimas (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Van, kamar ujung lantai dua yang suka bau cairan cuci film itu sekarang dikosongin lho, penghuninya udah nggak ada semalem.",
+    "Catatan_Konteks": "Dimas bercerita pelan ke Divan di gang kos."
   },
   {
     "Story_Id": "STR_END_09_EPI_CHR14_B",
@@ -18869,11 +19038,37 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_09",
     "Urutan_Dialog": 2,
+    "Nama_Pembicara": "Divan",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Lelah",
+    "Teks_Dialog": "Hah? Kamarnya Senja, anak FIKOM yang jarang keluar itu? Seriusan? Kemarin perasaan masih sempet papasan.",
+    "Catatan_Konteks": "Divan menoleh kaget."
+  },
+  {
+    "Story_Id": "STR_END_09_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_09",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Dimas (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Iya, abis dapet surat pemberhentian kuliah gara-gara absensinya jebol, dia langsung nutup kamar rapat-rapat. Ibu kos baru sadar pas subuh lampunya mati total dan nggak ada sahutan sama sekali.",
+    "Catatan_Konteks": "Dimas menelan ludah."
+  },
+  {
+    "Story_Id": "STR_END_09_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_09",
+    "Urutan_Dialog": 4,
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "(\"Ini sepenuhnya salahku.\") Tidak ada pembelaan, tidak ada tangis. Perlahan, suara hilang dari kamar kos Senja. Lampu gelap, dan angin dingin dari desiran malam kota. Tidak ada suara lagi yang keluar dari kamar itu, selamanya.",
-    "Catatan_Konteks": "Terjemahan Narator."
+    "Teks_Dialog": "Desir angin malam yang dingin memudar bersama fajar pagi, menyisakan kamar kos bernomor ujung yang kini kosong selamanya.",
+    "Catatan_Konteks": "Penutup Narator varian B presensi."
   },
   {
     "Story_Id": "STR_END_10_EPI_CHR14_A",
@@ -18885,7 +19080,7 @@
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "Batas waktu semester telah tertutup, sementara gulungan film tugas akhir Senja masih tergeletak belum terselesaikan di meja kerjanya.",
+    "Teks_Dialog": "Hari penutupan pengumpulan tugas akhir di gedung FIKOM justru disambut suasana muram. Proyek film 16mm atas nama Senja masih berstatus kosong di sistem akademik.",
     "Catatan_Konteks": "Defeat karena TA gagal tuntas."
   },
   {
@@ -18895,11 +19090,50 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_10",
     "Urutan_Dialog": 2,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Fabian",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Panik",
+    "Teks_Dialog": "Shev, gue gemeteran... semalem gue ke kosannya mau bantu nganter hardisk, tapi pintunya udah dibuka paksa sama penjaga kos. Senja udah pergi duluan.",
+    "Catatan_Konteks": "Fabian berbicara dengan suara bergetar."
+  },
+  {
+    "Story_Id": "STR_END_10_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_10",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Sheva",
     "Posisi_Sprite": "Kiri",
     "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Sudah terlambat. Bahkan kamera ini tidak bisa membawaku mundur lagi untuk menyelamatkan semester ini. Aku selalu gagal menjaga masa depanku sendiri. Aku akan mengakhiri semuanya malam ini.",
-    "Catatan_Konteks": "Kegagalan total dan penyesalan."
+    "Teks_Dialog": "Ya Tuhan... gara-gara proyek filmnya nggak kekumpul sebelum tenggat kemarin ya? Padahal di atas mejanya masih ada catatan revisi yang belum selesai dicoret.",
+    "Catatan_Konteks": "Sheva memejamkan mata."
+  },
+  {
+    "Story_Id": "STR_END_10_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_10",
+    "Urutan_Dialog": 4,
+    "Nama_Pembicara": "Fabian",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Lelah",
+    "Teks_Dialog": "Iya. Dia ninggalin kamera analognya yang lensanya udah ditutup rapi sama catatan singkat. Kayaknya dia beneran ngerasa hidupnya udah ikut tamat waktu gagal lulus semester ini.",
+    "Catatan_Konteks": "Fabian mengepalkan tangannya pelan."
+  },
+  {
+    "Story_Id": "STR_END_10_EPI_CHR14_A",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_10",
+    "Urutan_Dialog": 5,
+    "Nama_Pembicara": "Narator",
+    "Posisi_Sprite": "None",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Waktu terus bergulir menyambut angkatan baru, sementara satu nama hanya tersisa di berkas arsip yang tak pernah sempat diwisuda.",
+    "Catatan_Konteks": "Penutup Narator kekalahan TA."
   },
   {
     "Story_Id": "STR_END_10_EPI_CHR14_B",
@@ -18908,11 +19142,11 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_10",
     "Urutan_Dialog": 1,
-    "Nama_Pembicara": "Senja",
+    "Nama_Pembicara": "Sarah (Teman)",
     "Posisi_Sprite": "Kiri",
-    "Ekspresi_Sprite": "Lelah",
-    "Teks_Dialog": "Tout est gâché... Encore une fois.",
-    "Catatan_Konteks": "Senja menutup lensa kameranya dengan gerakan sangat pelan."
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Eh, denger nggak gosip soal anak angkatan atas yang tugas akhirnya gagal terus ngulang berkali-kali itu? Katanya dia sekarang udah nggak ada lho.",
+    "Catatan_Konteks": "Sarah berbisik di bangku taman kampus."
   },
   {
     "Story_Id": "STR_END_10_EPI_CHR14_B",
@@ -18921,11 +19155,37 @@
     "Chapter": "4",
     "Kondisi_Pemicu": "END_10",
     "Urutan_Dialog": 2,
+    "Nama_Pembicara": "Maya (Teman)",
+    "Posisi_Sprite": "Kanan",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Hah, seriusan? Emang infonya bener ya? Serem ih... rame banget di base kampus tadi malem katanya abis portal submit tutup, dia langsung ngunci diri terus pergi gitu aja.",
+    "Catatan_Konteks": "Maya membalas lirih."
+  },
+  {
+    "Story_Id": "STR_END_10_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_10",
+    "Urutan_Dialog": 3,
+    "Nama_Pembicara": "Sarah (Teman)",
+    "Posisi_Sprite": "Kiri",
+    "Ekspresi_Sprite": "Biasa",
+    "Teks_Dialog": "Iya, anak film juga udah pada pasang foto hitam-putih di story. Kasian banget sih... nggak ada yang tahu seberapa gelap kepalanya waktu semuanya gagal.",
+    "Catatan_Konteks": "Sarah menatap halaman kampus yang mulai sepi."
+  },
+  {
+    "Story_Id": "STR_END_10_EPI_CHR14_B",
+    "Kategori": "Ending_Epilogue",
+    "Character_Id": "CHR-14",
+    "Chapter": "4",
+    "Kondisi_Pemicu": "END_10",
+    "Urutan_Dialog": 4,
     "Nama_Pembicara": "Narator",
     "Posisi_Sprite": "None",
     "Ekspresi_Sprite": "Biasa",
-    "Teks_Dialog": "(\"Semuanya hancur... Sekali lagi.\") Malam turun dengan sunyi, menyelimuti kamar kos. Tidak ada suara lagi yang keluar dari kamar itu, selamanya.",
-    "Catatan_Konteks": "Terjemahan Narator."
+    "Teks_Dialog": "Malam turun perlahan menyelimuti gedung kuliah yang lengang. Di sudut ruang arsip, gulungan film pendek milik Senja tidak akan pernah diputar di layar mana pun, selamanya.",
+    "Catatan_Konteks": "Penutup Narator varian B TA gagal."
   },
   {
     "Story_Id": "STR_PRO_15_A",

@@ -8,6 +8,8 @@ import {
   MENTAL_BURDEN_THRESHOLD,
 } from '../data/constants'
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards'
+import { getKarsaSinCard } from '../data/karsaCards'
+import { getSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
 import { applyEventTechniqueModifiers } from './campusEvent'
@@ -43,7 +45,9 @@ export const getTechniqueData = (id: TechniqueId): TechniqueData | undefined => 
   return (
     (teknikJson as TechniqueData[]).find((t) => t.id === id) ??
     getFallacyCard(id) ??
-    getClosingPhaseCard(id)
+    getClosingPhaseCard(id) ??
+    getSenjaNegativeThoughtCard(id) ??
+    getKarsaSinCard(id)
   )
 }
 
@@ -90,7 +94,7 @@ export const calculateTechniqueEffect = (
   // Multiplier calculation from active conditions & traits: Additive bonus stacking to prevent runaway spikes
   const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key)
 
-  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress)
+  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress, run.characterId)
   let bonusMult = 0
 
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
@@ -108,7 +112,11 @@ export const calculateTechniqueEffect = (
   if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
     bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
   }
-  if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / 2x base)
+  const isSenjaTitledFlatOnly =
+    run.characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+  if (!isSenjaTitledFlatOnly && techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / 2x base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
   const mult = Math.max(0.5, baseMult + bonusMult)
@@ -116,7 +124,7 @@ export const calculateTechniqueEffect = (
     targetTask?.scale === 'Tugas Akhir'
       ? (targetProgress > 0 && curProgress * 100 >= targetProgress * 85 ? 0 : 30)
       : 70
-  let progressGain = techniqueId === 'TEK_24' ? tek24Progress : Math.round(tek.progress * mult)
+  let progressGain = (!isSenjaTitledFlatOnly && techniqueId === 'TEK_24') ? tek24Progress : Math.round(tek.progress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && techniqueId !== 'TEK_24') {
     progressGain = Math.round(progressGain * 0.95)
   }
@@ -195,7 +203,7 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_premortem')) nextStress = 9
 
   // Eisenhower flat progress bonus for actions that generate progress
-  if (hasBuff('buff_eisenhower') && progressGain > 0 && techniqueId !== 'TEK_24') {
+  if (hasBuff('buff_eisenhower') && progressGain > 0 && (isSenjaTitledFlatOnly || techniqueId !== 'TEK_24')) {
     progressGain += 8
   }
 
@@ -235,8 +243,8 @@ export const calculateTechniqueEffect = (
     }
   }
 
-  // Special Card Effects
-  switch (techniqueId) {
+  // Special Card Effects (disabled if Senja Titled Normal flat-only debuff is active)
+  if (!isSenjaTitledFlatOnly) switch (techniqueId) {
     case 'TEK_01': // Pomodoro: +0.15 * curUnderstanding (min 1)
       extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
       break
@@ -596,7 +604,7 @@ export const calculateTechniqueEffect = (
     progressGain = Math.max(progressGain, targetProgress - curProgress)
   }
   if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress
-  if (hasBuff('buff_premortem') || techniqueId === 'TEK_14') nextStress = 9
+  if (hasBuff('buff_premortem') || (!isSenjaTitledFlatOnly && techniqueId === 'TEK_14')) nextStress = 9
 
   if (hasBuff('buff_blurting') && techniqueId !== 'TEK_30' && extraUnderstanding > 0) {
     splashProgress = Math.max(1, Math.round(extraUnderstanding * 4))

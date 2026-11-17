@@ -146,6 +146,42 @@ describe('Pure i18n Engine', () => {
     const esRes = localizeRealWorldTechnique(rawTechnique, 'es-MX');
     expect(esRes.category).toBe('Gestión del Tiempo');
     expect(esRes.realDefinition).toContain('temporizador físico');
+
+    // FAL_05 (False Dilemma) creator localization
+    const fal05Raw: RealWorldTechnique = {
+      id: 'FAL_05',
+      name: 'False Dilemma',
+      category: 'Regulasi Diri & Psikologi',
+      creator: 'Tradisi Logika Dikotomis & Aaron T. Beck',
+      originYear: '1967',
+      sourceBookOrPaper: 'Cognitive Therapy and the Emotional Disorders',
+      realDefinition: 'Def',
+      cognitiveMechanism: 'Mec',
+      practicalApplication: 'App',
+      gameplayContext: 'Ctx',
+    };
+    expect(localizeRealWorldTechnique(fal05Raw, 'id').creator).toBe('Tradisi Logika Dikotomis & Aaron T. Beck');
+    expect(localizeRealWorldTechnique(fal05Raw, 'en').creator).toBe('Dichotomous Logic Tradition & Aaron T. Beck');
+    expect(localizeRealWorldTechnique(fal05Raw, 'es-MX').creator).toBe('Tradición Lógica Dicotómica y Aaron T. Beck');
+    expect(localizeRealWorldTechnique(fal05Raw, 'ja').creator).toBe('二分法論理の伝統＆アーロン・ベック');
+    expect(localizeRealWorldTechnique(fal05Raw, 'zh').creator).toBe('二分逻辑传统与阿伦·贝克');
+
+    // TEK_59 (Homecoming Break) creator localization
+    const tek59Raw: RealWorldTechnique = {
+      id: 'TEK_59',
+      name: 'Homecoming Break',
+      category: 'Kesehatan & Pemulihan',
+      creator: 'Psikologi Pemulihan & Restorasi Sosial',
+      originYear: '2011',
+      sourceBookOrPaper: 'Paper',
+      realDefinition: 'Def',
+      cognitiveMechanism: 'Mec',
+      practicalApplication: 'App',
+      gameplayContext: 'Ctx',
+    };
+    expect(localizeRealWorldTechnique(tek59Raw, 'id').creator).toBe('Psikologi Pemulihan & Restorasi Sosial');
+    expect(localizeRealWorldTechnique(tek59Raw, 'en').creator).toBe('Recovery Psychology & Social Restoration');
+    expect(localizeRealWorldTechnique(tek59Raw, 'es-MX').creator).toBe('Psicología de Recuperación y Restauración Social');
   });
 
   it('localizes achievements and prevents rarities.Langka fallback', () => {

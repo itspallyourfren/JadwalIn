@@ -14,6 +14,7 @@ import {
 import { getStorySceneLines } from '../engine/story'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { t, tStoryExpression } from '../engine/i18n'
+import { EXPERT_CHARACTERS } from '../data/expertCharacters'
 import karakterJson from '../data/karakter.json'
 import type { CharacterId, StoryDialogueLine, StorySpriteExpression } from '../data/types'
 
@@ -64,7 +65,10 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const hasCompletedRef = useRef<boolean>(false)
 
   const charAsset = getCharacterAsset(characterId)
-  const charData = karakterJson.find((c) => c.id === characterId) ?? karakterJson[0]
+  const charData =
+    karakterJson.find((c) => c.id === characterId) ??
+    EXPERT_CHARACTERS.find((c) => c.id === characterId) ??
+    karakterJson[0]
 
   const sceneLines: StoryDialogueLine[] = useMemo(() => {
     return getStorySceneLines(storyId, locale)
@@ -74,8 +78,9 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const safeDialogueIndex = dialogueIndex < sceneLines.length ? dialogueIndex : 0
   const currentLine: StoryDialogueLine | undefined = sceneLines[safeDialogueIndex]
 
-  // Track the protagonist's last active spoken expression
+  // Track the protagonist's (or left-side speaker's) last active spoken expression
   const [lastProtagonistExpression, setLastProtagonistExpression] = useState<StorySpriteExpression>('Biasa')
+  const [interlocutorExpressions, setInterlocutorExpressions] = useState<Record<string, StorySpriteExpression>>({})
 
   // Reset all scene state when storyId changes
   useEffect(() => {
@@ -124,16 +129,24 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     )
   }, [])
 
+  const isEpilogueWithoutProtagonist = useMemo(() => {
+    return (
+      sceneLines.some((l) => l.Kategori === 'Ending_Epilogue') &&
+      !sceneLines.some((l) => isProtagonistSpeaker(l.Nama_Pembicara))
+    )
+  }, [sceneLines, isProtagonistSpeaker])
+
   useEffect(() => {
-    if (currentLine && (isProtagonistSpeaker(currentLine.Nama_Pembicara) || currentLine.Posisi_Sprite === 'Kiri')) {
+    if (
+      currentLine &&
+      (isProtagonistSpeaker(currentLine.Nama_Pembicara) ||
+        (!isEpilogueWithoutProtagonist && currentLine.Posisi_Sprite === 'Kiri'))
+    ) {
       if (currentLine.Ekspresi_Sprite) {
         setLastProtagonistExpression(currentLine.Ekspresi_Sprite as StorySpriteExpression)
       }
     }
-  }, [currentLine, isProtagonistSpeaker])
-
-  // Track interlocutors' latest active spoken expressions (keyed by speaker name)
-  const [interlocutorExpressions, setInterlocutorExpressions] = useState<Record<string, StorySpriteExpression>>({})
+  }, [currentLine, isProtagonistSpeaker, isEpilogueWithoutProtagonist])
 
   useEffect(() => {
     if (!currentLine) return
@@ -302,13 +315,29 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   const isNpcDialogueLine = useCallback(
     (line: StoryDialogueLine) =>
       !isNarratorSpeaker(line.Nama_Pembicara, line.Posisi_Sprite) &&
-      !isProtagonistSpeaker(line.Nama_Pembicara),
-    [isNarratorSpeaker, isProtagonistSpeaker]
+      !isProtagonistSpeaker(line.Nama_Pembicara) &&
+      (!isEpilogueWithoutProtagonist || line.Posisi_Sprite !== 'Kiri'),
+    [isNarratorSpeaker, isProtagonistSpeaker, isEpilogueWithoutProtagonist]
   )
 
   const hasNpcInScene = useMemo(() => {
     return sceneLines.some(isNpcDialogueLine)
   }, [sceneLines, isNpcDialogueLine])
+
+  const leftNpcName = useMemo(() => {
+    if (!isEpilogueWithoutProtagonist) return null
+    if (currentLine && currentLine.Posisi_Sprite === 'Kiri' && !isNarratorSpeaker(currentLine.Nama_Pembicara, currentLine.Posisi_Sprite)) {
+      return currentLine.Nama_Pembicara
+    }
+    for (let i = safeDialogueIndex - 1; i >= 0; i--) {
+      const l = sceneLines[i]
+      if (l && l.Posisi_Sprite === 'Kiri' && !isNarratorSpeaker(l.Nama_Pembicara, l.Posisi_Sprite)) {
+        return l.Nama_Pembicara
+      }
+    }
+    const firstLeft = sceneLines.find((l) => l.Posisi_Sprite === 'Kiri' && !isNarratorSpeaker(l.Nama_Pembicara, l.Posisi_Sprite))
+    return firstLeft?.Nama_Pembicara ?? null
+  }, [isEpilogueWithoutProtagonist, currentLine, safeDialogueIndex, sceneLines, isNarratorSpeaker])
 
   const interlocutorName = useMemo(() => {
     if (currentLine && isNpcDialogueLine(currentLine)) {
@@ -324,18 +353,25 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
   }, [currentLine, safeDialogueIndex, sceneLines, isNpcDialogueLine])
 
   const hasProtagonistInScene = useMemo(() => {
+    if (isEpilogueWithoutProtagonist) {
+      return Boolean(leftNpcName)
+    }
     return sceneLines.some(
       (line) =>
         isProtagonistSpeaker(line.Nama_Pembicara) ||
         line.Posisi_Sprite === 'Kiri' ||
         !isNarratorSpeaker(line.Nama_Pembicara, line.Posisi_Sprite)
     )
-  }, [sceneLines, isProtagonistSpeaker, isNarratorSpeaker])
+  }, [isEpilogueWithoutProtagonist, leftNpcName, sceneLines, isProtagonistSpeaker, isNarratorSpeaker])
 
   const isNarrator = isNarratorSpeaker(currentLine?.Nama_Pembicara, currentLine?.Posisi_Sprite)
 
-  const isSpeakerLeft = !isNarrator && isProtagonistSpeaker(currentLine?.Nama_Pembicara)
-  const isSpeakerRight = !isNarrator && hasNpcInScene && !isProtagonistSpeaker(currentLine?.Nama_Pembicara)
+  const isSpeakerLeft =
+    !isNarrator &&
+    (isEpilogueWithoutProtagonist
+      ? currentLine?.Posisi_Sprite === 'Kiri'
+      : isProtagonistSpeaker(currentLine?.Nama_Pembicara))
+  const isSpeakerRight = !isNarrator && hasNpcInScene && !isSpeakerLeft
 
   const sceneContextText = useMemo(() => {
     return sceneLines.map((l) => `${l.Teks_Dialog} ${l.Catatan_Konteks ?? ''}`).join(' ')
@@ -354,7 +390,16 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
     return charAsset.bg
   }, [currentLine, charAsset.bg])
 
-  const characterExpressionSrc = getCharacterExpressionAsset(characterId, lastProtagonistExpression)
+  const leftNpcCharId = leftNpcName ? getPlayableCharacterIdFromName(leftNpcName) : null
+  const activeLeftExpression = leftNpcName
+    ? (interlocutorExpressions[leftNpcName] ?? 'Biasa')
+    : lastProtagonistExpression
+  const leftSpriteName = leftNpcName ?? charData.name
+  const characterExpressionSrc = leftNpcName
+    ? (leftNpcCharId
+        ? getCharacterExpressionAsset(leftNpcCharId, activeLeftExpression)
+        : getNpcAsset(leftNpcName, sceneContextText))
+    : getCharacterExpressionAsset(characterId, lastProtagonistExpression)
   const interlocutorCharId = getPlayableCharacterIdFromName(interlocutorName)
   const activeInterlocutorExpression = interlocutorExpressions[interlocutorName] ?? 'Biasa'
   const rightSpriteSrc = interlocutorCharId
@@ -466,9 +511,9 @@ export const StoryDialoguePlayer: React.FC<StoryDialoguePlayerProps> = ({
             <div className="relative w-full h-full flex items-end justify-center">
               <AnimatePresence mode="sync">
                 <motion.img
-                  key={`sprite-protagonist-${characterId}-${lastProtagonistExpression}`}
+                  key={`sprite-left-${leftSpriteName}-${activeLeftExpression}-${characterExpressionSrc}`}
                   src={characterExpressionSrc}
-                  alt={`${charData.name} - ${lastProtagonistExpression}`}
+                  alt={`${leftSpriteName} - ${activeLeftExpression}`}
                   initial={{ opacity: 0 }}
                   animate={{
                     opacity: 1,

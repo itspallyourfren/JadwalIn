@@ -123,7 +123,7 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
     ? false
     : isCompetition
     ? isProgMet && isUndMet
-    : isProgMet;
+    : isProgMet && (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet));
 
   const isAvailable = task.status === 'ACTIVE';
   const canPin = isAvailable && !isPinned && !isLocked;
@@ -359,6 +359,27 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
             />
           </div>
         </div>
+        )}
+
+        {/* Row 3 (Khusus TA-2 Seruni): Wajib 1x Ledakan Partitur */}
+        {task.requiresScoreExplosion && (
+          <div className="space-y-1">
+            <div className="flex justify-between items-center text-sm font-bold leading-tight">
+              <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
+                <span className={`w-2.5 h-2.5 rounded-full inline-block ${task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'}`} />
+                <span>🎼 {t('seruni.scoreExplosionObj', undefined, locale)}:</span>
+              </span>
+              <span className={task.isScoreExplosionMet ? 'text-emerald-700 text-sm font-black' : 'text-[#B45309] text-sm font-black'}>
+                {task.isScoreExplosionMet ? '1/1 (100%) ✓' : '0/1 (0%)'}
+              </span>
+            </div>
+            <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+              <div
+                className={`h-full transition-all duration-200 ${task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'}`}
+                style={{ width: task.isScoreExplosionMet ? '100%' : '0%' }}
+              />
+            </div>
+          </div>
         )}
       </div>
 

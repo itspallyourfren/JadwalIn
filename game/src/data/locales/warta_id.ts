@@ -5,9 +5,9 @@ export const WARTA_ID: WartaLocaleContent = {
   "shell": {
     "buttonLabel": "Warta",
     "mastheadBadge": "Catatan Rilis Resmi Pengembang",
-    "mastheadLine": "Pembaruan Transparan Jadwal-In! · Edisi V2.5 · Penyeimbangan Total, 8 Event Baru & Lencana Kunci Kartu",
+    "mastheadLine": "Pembaruan Transparan Jadwal-In! · Edisi V2.6 · Karakter Baru Karsa, 7 Topeng Dosa & Finale Performance",
     "title": "Warta Pembaruan",
-    "activeVersionPill": "VERSI 2.5 AKTIF",
+    "activeVersionPill": "VERSI 2.6 AKTIF",
     "prevPageTitle": "Halaman Sebelumnya",
     "nextPageTitle": "Halaman Berikutnya",
     "closeTitle": "Tutup Warta",
@@ -18,15 +18,15 @@ export const WARTA_ID: WartaLocaleContent = {
     {
       "id": "latest",
       "pageLabel": "HAL. 01",
-      "label": "Update V2.5",
-      "sub": "Balance & 8 Event",
-      "footerTip": "Pengali progres tetap bebas tanpa batas! Pantau lencana hitung mundur kartu di bar atas dan jelajahi 8 Dilema Kampus baru."
+      "label": "Update V2.6",
+      "sub": "Karsa & 7 Topeng Dosa",
+      "footerTip": "Mainkan Karsa dengan 7 Topeng Dosa dan kumpulkan FP Counter hingga 49 untuk membuka babak Finale Performance di luar waktu normal!"
     },
     {
       "id": "cards",
       "pageLabel": "HAL. 02",
-      "label": "Info Kartu V2.5",
-      "sub": "17 Penyesuaian Kartu",
+      "label": "Info Kartu V2.6",
+      "sub": "7 Topeng Baru + 23 Catatan",
       "footerTip": "Gunakan filter Buff, Penyesuaian, atau Rework serta kotak Cari untuk mengecek alasan perubahan tiap kartu."
     },
     {
@@ -38,52 +38,82 @@ export const WARTA_ID: WartaLocaleContent = {
     }
   ],
   "latest": {
-    "badge": "RILIS AKTIF · V2.5",
-    "subtitle": "Penyeimbangan Menyeluruh, 8 Dilema Kampus Baru & Lencana Kunci Kartu",
-    "headline": "Update Besar V2.5: Penyeimbangan 17 Kartu, 10 Reaksi Kimia Setara & 8 Event Baru!",
-    "summary": "Versi 2.5 menyempurnakan keseimbangan permainan secara menyeluruh tanpa membatasi serunya menumpuk pengali combo: 17 kartu ditata ulang, lencana hitung mundur kunci kartu hadir di bar atas, 10 reaksi kimia Pia disetarakan lewat 10.000 simulasi, rentang nilai & bonus pemahaman >100 diperhalus, plus 8 Dilema Kampus baru siap mewarnai semestermu!",
-    "pillarHeader": "PILAR UTAMA PEMBARUAN V2.5",
+    "badge": "RILIS AKTIF · V2.6",
+    "subtitle": "Karakter Baru Karsa (S1 Seni Teater), 7 Topeng Dosa & Babak Khusus Finale Performance",
+    "headline": "Update Besar V2.6: Sambut Karsa, 7 Topeng Dosa, Bingkai Kartu Kustom & Finale Performance!",
+    "summary": "Versi 2.6 menghadirkan karakter Expert terbaru, Karsa dari S1 Seni Teater FIB! Jelajahi dinamika Id, Superego, dan Ego lewat 7 Topeng Dosa yang merombak aturan kartu di tangan—lalu puncaki panggung dengan Finale Performance di luar waktu normal tanpa efek negatif sedikit pun.",
+    "pillarHeader": "PILAR UTAMA PEMBARUAN V2.6",
     "highlights": [
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Kartu",
+        "badgeLabel": "Karakter Baru",
         "badgeBg": "bg-[#DCFCE7]",
         "badgeText": "text-[#166534]",
         "badgeBorder": "border-[#86EFAC]",
-        "title": "17 Kartu Disesuaikan & Pengali Bebas Batas",
-        "desc": "Rule of 85, Ivy Lee, Biological Prime Time, Seinfeld, Feynman, Leitner hingga Side Hustle diseimbangkan ulang sementara pengali combo tetap bebas tanpa cap."
-      },
-      {
-        "categoryKey": "UX",
-        "badgeLabel": "Bar Atas",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "Lencana Hitung Mundur Kunci Kartu",
-        "desc": "Setiap kartu yang sedang jeda per Chapter, jeda hari, tertunda, atau terpakai permanen tampil sebagai chip mandiri berisi sisa harinya dan otomatis hilang saat aktif kembali."
+        "title": "Karakter Expert Karsa (Seven Deadly Sins)",
+        "desc": "Aktor Seni Teater dengan 6 mata kuliah (23 SKS), 20 tugas khusus, dan naskah panggung 7 Topeng Dosa yang mengubah aturan main."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Karakter",
+        "badgeLabel": "Finale",
         "badgeBg": "bg-[#FEF3C7]",
         "badgeText": "text-[#B45309]",
         "badgeBorder": "border-[#FCD34D]",
-        "title": "Karakter Reguler & 10 Reaksi Kimia Setara",
-        "desc": "Buff khusus Celyn, Sheva 3 babak The Zone, Raden peluang Nongkrong 2x, plus 10 reaksi lab Pia yang kini seimbang setara pada seluruh kombinasi."
+        "title": "Psikodinamika Freud & Finale Performance",
+        "desc": "FP Counter (Id + Superego + Ego = 49) membuka 7 aksi panggung di luar waktu normal tanpa efek negatif dan ledakan Bar Performa."
+      },
+      {
+        "categoryKey": "UX",
+        "badgeLabel": "Kartu & UI",
+        "badgeBg": "bg-[#DBEAFE]",
+        "badgeText": "text-[#1D4ED8]",
+        "badgeBorder": "border-[#93C5FD]",
+        "title": "Bingkai 7 Topeng Kustom & HUD Mobile",
+        "desc": "Tiap kartu bertopeng mengenakan bingkai topeng unik sembari menjaga ilustrasi aslinya, dilengkapi ikon Status Bar kiri atas dan dukungan layar HP."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Event & Kondisi",
+        "badgeLabel": "Balance V2.5",
         "badgeBg": "bg-[#F3E8FF]",
         "badgeText": "text-[#6B21A8]",
         "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 Dilema Kampus Baru, Kondisi & Rest",
-        "desc": "Hadir 8 event baru dengan perpanjangan tenggat, kuis bersyarat pemahaman >= 50%, dan peluang 50/50, beserta penyegaran The Zone, Calm Noon, dan Beban Mental."
+        "title": "Fondasi Penyeimbangan V2.5 Tetap Aktif",
+        "desc": "17 kartu V2.5, pengali progres tanpa cap, 8 Dilema Kampus baru, 10 reaksi kimia Pia setara, dan lencana kunci kartu tetap terjaga."
       }
     ],
-    "changesHeader": "RINCIAN PEMBARUAN & PENYEIMBANGAN V2.5:",
+    "changesHeader": "RINCIAN PEMBARUAN V2.6 & CATATAN V2.5:",
     "filterAllLabel": "Semua",
     "changes": [
+      {
+        "title": "Karakter Baru Karsa (S1 Seni Teater · Seven Deadly Sins)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Karakter Baru",
+        "desc": "Kartu belajar di tangan berpeluang 21% (35% saat kondisi pemicunya aktif) memakai salah satu dari 7 Topeng Dosa (+1 Id), kartu polos menambah +1 Superego, dan Istirahat atau Kuliah menambah +1 Ego. Topeng aktif bertahan hingga diganti oleh topeng baru."
+      },
+      {
+        "title": "Babak Khusus Finale Performance & Bar Performa",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Mekanik Utama",
+        "desc": "Saat FP Counter mencapai 49, pergantian siklus memicu 7 aksi Finale Performance di luar waktu normal. Pilih 1 Topeng bebas efek negatif sama sekali dan kumpulkan seluruh Progres serta Pemahaman ke Bar Performa untuk diledakkan acak ke semua tugas wajib!"
+      },
+      {
+        "title": "Bingkai 7 Topeng Dosa, Naskah Panggung & Optimasi Mobile",
+        "categoryKey": "UX",
+        "categoryLabel": "UI & Kartu",
+        "desc": "Saat bermain, kartu bertopeng tampil dalam bingkai topeng khas Karsa sambil tetap mempertahankan ilustrasi teknik belajarnya; di Galeri Kartu, 7 kartu Mask tampil utuh bersama simbol topeng binatangnya. Ikon topeng & FP Counter di Status Bar kiri atas dan jarak 5 kartu Greed sudah dioptimalkan untuk layar desktop maupun mobile."
+      },
+      {
+        "title": "Karakter Baru Senja (Film & Televisi · Memoire)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Karakter Baru",
+        "desc": "Mainkan Senja dengan Kamera Analog (5 Roll Film, Album 3 slot, tombol POTRET & NOSTALGIA bercahaya saat kondisi krisis—Stres 10 dua babak, Joy 0 dua babak, atau Stres 10 & Joy 0 bersamaan—untuk melompat ke masa lalu sambil memicu Ruminasi 4 babak), kebal seluruh penalti Stres Tinggi, Resiliensi (+1% Progres / +0.5% Pemahaman per babak, maks +80%), Iceberg (+2 Flat per Exhaust), Aturan 85% terkunci, 5 kartu terlarang, dan 5 kartu Pikiran Negatif."
+      },
+      {
+        "title": "Karakter Baru Seruni (Seni Musik · Magical Melody)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Karakter Baru",
+        "desc": "Hadiri panggung musik Seruni dengan pasif permanen Sarasvati (+1/not & +3/ledakan = 10 stack/siklus sesuai Stres), 7 Slot Partitur Do-Si bebas not kosong (~60% peluang not), +1 Energi & +1 Joy tiap nada unik baru, aktivasi langsung 7→1 di not ke-7 (efek not ditingkatkan), Tangga Nada Sempurna, improvisasi Si, Cadangan Joy, serta dua Tugas Akhir berantai (100 & 250 Pemahaman)."
+      },
       {
         "title": "Lencana Hitung Mundur Kunci Kartu di Bar Atas",
         "categoryKey": "UX",
@@ -165,6 +195,90 @@ export const WARTA_ID: WartaLocaleContent = {
     "emptyTemplate": "Tidak ditemukan catatan kartu untuk \"{query}\".",
     "paramPrefix": "Aspek:",
     "notes": [
+      {
+        "name": "Mask of Wrath",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Stres = 10)",
+        "after": "Buff: Progres tugas 2x lipat (+100%) · Beban: Kenaikan Stres 2x lipat & biaya Energi kartu +2 (hilang saat Finale)",
+        "reason": "Menghadirkan dorongan ledakan berisiko tinggi ketika Karsa memaksa terobosan di tengah tekanan puncak."
+      },
+      {
+        "name": "Mask of Pride",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Setelah Kumpul Tugas)",
+        "after": "Buff: Tepat 1 tugas di meja -> +20 Progres, +20 Pemahaman & 15% percikan ke laci · Beban: Dilarang Cari Ide Lain, Istirahat selalu negatif, >1 tugas +3 Stres",
+        "reason": "Menghargai disiplin sorotan tunggal pada satu prioritas dan menghukum pemecahan fokus di atas meja."
+      },
+      {
+        "name": "Mask of Greed",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Joy >= 8)",
+        "after": "Buff: Ukuran tangan melebar jadi 5 kartu & Pemahaman 2x lipat · Beban: Dilarang Istirahat, dilarang Cari Ide Lain, & Energi terkunci tetap di 4",
+        "reason": "Memberi pilihan kartu melimpah dan lonjakan penguasaan konsep saat Karsa mengorbankan ruang pemulihan."
+      },
+      {
+        "name": "Mask of Sloth",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Energi <= 3)",
+        "after": "Buff: Biaya Energi kartu jadi 0 & pemulihan Energi/Joy saat Istirahat 2x lipat · Beban: Perolehan Progres terpotong -60%",
+        "reason": "Menjadi katup penyelamat saat stamina menipis agar Karsa bisa memulihkan diri tanpa biaya bermain kartu."
+      },
+      {
+        "name": "Mask of Gluttony",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Setelah Cari Ide Lain)",
+        "after": "Buff: Memainkan 1 kartu mengeksekusi hingga 3 kartu sekaligus (2 pendamping kembali ke dek) · Beban: Biaya Energi, Stres tertinggi & Joy terburuk di tangan ikut berlaku",
+        "reason": "Memungkinkan kombo tiga adegan dalam satu langkah sembari menagih beban gabungan puncak di tangan."
+      },
+      {
+        "name": "Mask of Envy",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Ada Tugas 0%)",
+        "after": "Buff: Progres 2x (0-25%) & +50% (26-50%) · Beban: Progres turun menjadi 0.5x (51-75%) dan berhenti di 0 di atas 75%",
+        "reason": "Mendorong akselerasi tajam pada awal tugas baru dan menantang pemain mengganti topeng sebelum menyentuh garis akhir."
+      },
+      {
+        "name": "Mask of Lust",
+        "type": "NEW",
+        "param": "Topeng Eksklusif Karsa (Pemicu: Semua Tugas di Meja)",
+        "after": "Buff: +25% Progres & +25% Pemahaman (+1 Joy/kartu) per 1 poin Joy · Beban: Seluruh sisa Energi langsung terkuras menjadi 0 setelah bermain kartu",
+        "reason": "Mengonversi suasana hati positif menjadi lompatan performa raksasa dengan taruhan kehabisan stamina total."
+      },
+      {
+        "name": "Memorabilia",
+        "type": "REWORK",
+        "param": "Kartu Pikiran Negatif Eksklusif Senja (Normal & Ruminasi)",
+        "after": "Normal (20%): -3 Joy & kunci tangan 2 babak · Ruminasi (100%): Tag Memori permanen (semua kartu 3x efek; jika Stres > Biaya Energi, menjadi Kutukan 3x + langsung Exhaust saat dimainkan)",
+        "reason": "Menjadikan Memori Negatif terasa seperti kutukan berenergi tinggi: hasil tetap dilipatgandakan 3x tetapi kartu hangus permanen setelah dipakai."
+      },
+      {
+        "name": "Claustrophobia",
+        "type": "NEW",
+        "param": "Kartu Pikiran Negatif Eksklusif Senja (Normal & Ruminasi)",
+        "after": "Normal (20%): Babak depan hanya 1 kartu teknik bersih · Ruminasi (100%): Claustrum langsung Exhaust seluruh kartu teknik & Kesesatan Logika di tangan",
+        "reason": "Mensimulasikan penyempitan fokus ruang gerak sekaligus berlaku adil pada kartu Kesesatan Logika di tangan."
+      },
+      {
+        "name": "Learned Helplessness",
+        "type": "NEW",
+        "param": "Kartu Pikiran Negatif Eksklusif Senja (Normal & Ruminasi)",
+        "after": "Normal (20%): Energi terkunci 3 selama 2 babak · Ruminasi (100%): Babak depan Energi 10 + 1 kartu wajib (Fight-Back -> Energi 0)",
+        "reason": "Menguji ketahanan pemain antara menyerah pada dorongan pasif atau nekat melawan meski konsekuensinya berat."
+      },
+      {
+        "name": "Avoidant",
+        "type": "ADJUST",
+        "param": "Kartu Pikiran Negatif Eksklusif Senja (Normal & Ruminasi)",
+        "after": "Normal (20%): Babak depan 0 kartu teknik · Ruminasi (100%): Melepas tugas di meja ke laci, +2 Stres, & -20 Progres hingga 2 tugas biasa (tidak menyentuh Tugas Akhir)",
+        "reason": "Mempertegas dampak kemunduran progres tugas harian saat menghindar sekaligus melindungi progres Tugas Akhir agar tetap adil."
+      },
+      {
+        "name": "Titled",
+        "type": "NEW",
+        "param": "Kartu Pikiran Negatif Eksklusif Senja (Normal & Ruminasi)",
+        "after": "Normal (20%): Matikan efek khusus kartu 2 babak · Ruminasi (100%): Memberi 1 dari 5 Gelar Permanen (Anak Nakal/Jelek/Kotor/Tidak Berguna/Bodoh)",
+        "reason": "Merefleksikan beban stigma masa lalu yang membekas sebagai penalti permanen ketika Senja tenggelam dalam ruminasi."
+      },
       {
         "name": "Ivy Lee Method",
         "type": "REWORK",

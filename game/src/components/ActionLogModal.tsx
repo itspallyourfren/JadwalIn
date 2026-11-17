@@ -20,7 +20,9 @@ import {
 } from 'lucide-react';
 import { GlassPanel } from './GlassPanel';
 import { ModalBackdrop } from './ModalBackdrop';
+import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { getCourseUnderstandingCap } from '../engine/formula';
 import {
   t,
   tTaskName,
@@ -448,8 +450,9 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                           {locale === 'zh' ? '课程理解度变动:' : locale === 'ja' ? '科目理解度の変動:' : locale === 'es-MX' ? 'Fluctuación de Puntos de Comprensión:' : (locale === 'en-slang' ? 'Brain Juice Fluctuations:' : (locale === 'en' ? 'Course Comprehension Fluctuations:' : 'Fluktuasi Poin Pemahaman Mata Kuliah:'))}
                         </span>
                         {item.deltaUnderstanding.map((u, idx) => {
-                          const pct = Math.min(100, (u.newUnderstanding / 120) * 100);
-                          const isComplete = u.newUnderstanding >= 120;
+                          const undCap = getCourseUnderstandingCap(useGameStore.getState().currentRun?.characterId, u.course);
+                          const pct = Math.min(100, (u.newUnderstanding / undCap) * 100);
+                          const isComplete = u.newUnderstanding >= undCap;
                           const tier = getUnderstandingTier(u.newUnderstanding, locale);
 
                           return (
@@ -467,7 +470,7 @@ export const ActionLogModal: React.FC<ActionLogModalProps> = ({
                                     {u.delta > 0 ? `▲ +${u.delta}` : u.delta < 0 ? `▼ ${u.delta}` : '0'} {locale === 'id' ? 'Paham' : (locale === 'zh' ? '理解度' : locale === 'ja' ? '理解度' : locale === 'es-MX' ? 'Comp' : (locale === 'en-slang' ? 'pts' : 'pts'))}
                                   </span>
                                   <span className="text-xs font-bold text-[var(--color-coffee-umber)]">
-                                    ({u.prevUnderstanding} → {u.newUnderstanding}/120)
+                                    ({u.prevUnderstanding} → {u.newUnderstanding}/{undCap})
                                   </span>
                                   <span className={`text-xs font-black ${tier.color}`}>
                                     [{tier.label}]

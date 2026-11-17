@@ -1,7 +1,8 @@
 // src/engine/rest.ts - Pure RNG Rest Roller with Character Traits verbatim from sheet
 import { RADEN_NONGKRONG_WEIGHT_MULT } from '../data/constants'
 import istirahatJson from '../data/istirahat.json'
-import type { CharacterId, Phase, RestData } from '../data/types'
+import type { CharacterId, KarsaSinId, Phase, RestData } from '../data/types'
+import { applySeruniPostConcertRestCap } from './seruniMechanics'
 
 export type RestResolution = {
   rest: RestData
@@ -57,11 +58,17 @@ export const rollRandomRest = (
   characterId?: CharacterId,
   currentStress?: number,
   isClosingPhase: boolean = false,
-  hasSub50Task: boolean = false
+  hasSub50Task: boolean = false,
+  seruniPostConcertFatigueTurns: number = 0,
+  karsaActiveMask?: KarsaSinId | null,
+  karsaIsInFinale: boolean = false
 ): RestResolution => {
   const allRests = istirahatJson as RestData[]
+  const forceNegativeByKarsaPride =
+    characterId === 'CHR-15' && karsaActiveMask === 'pride' && !karsaIsInFinale
   const rests = allRests.filter((r) => {
     if (r.id === 'IST_07' && phase !== 'Malam') return false
+    if (forceNegativeByKarsaPride) return NEGATIVE_REST_IDS.has(r.id)
     if (isClosingPhase && NEGATIVE_REST_IDS.has(r.id)) return false
     return true
   })
@@ -140,6 +147,26 @@ export const rollRandomRest = (
     if (deltaStress > -2) {
       deltaStress = -2
       bonusNote = `${bonusNote} [Darurat Stres]: Dijamin meredam stres minimal -2.`.trim()
+    }
+  }
+
+  // Seruni Pasca-Konser Lelah: pemulihan Energi positif istirahat dibatasi maks +1
+  if (characterId === 'CHR-13' && seruniPostConcertFatigueTurns > 0) {
+    const cappedEnergy = applySeruniPostConcertRestCap(deltaEnergy, seruniPostConcertFatigueTurns)
+    if (cappedEnergy !== deltaEnergy) {
+      deltaEnergy = cappedEnergy
+      bonusNote = `${bonusNote} [Seruni Pasca-Konser]: Pemulihan Energi istirahat dibatasi maks +1.`.trim()
+    }
+  }
+
+  // Karsa Seven Deadly Sins (Sloth: 2x Energi & Joy recovery; Pride: paksa istirahat negatif)
+  if (characterId === 'CHR-15') {
+    if (karsaActiveMask === 'sloth') {
+      if (deltaEnergy > 0) deltaEnergy *= 2
+      if (deltaJoy > 0) deltaJoy *= 2
+      bonusNote = `${bonusNote} [Sloth]: Pemulihan Energi & Joy 2x lipat.`.trim()
+    } else if (forceNegativeByKarsaPride) {
+      bonusNote = `${bonusNote} [Pride]: Topeng Kesombongan memicu istirahat negatif.`.trim()
     }
   }
 

@@ -5,9 +5,9 @@ export const WARTA_ES_MX: WartaLocaleContent = {
   "shell": {
     "buttonLabel": "Novedades",
     "mastheadBadge": "Notas Oficiales de Desarrollo",
-    "mastheadLine": "Jadwal-In! Notas Claras · Edición V2.5 · Ajuste de Balance, 8 Eventos Nuevos y Contadores",
+    "mastheadLine": "Jadwal-In! Notas Claras · Edición V2.6 · Nuevo Personaje Karsa, 7 Máscaras y Finale",
     "title": "Notas de Versión",
-    "activeVersionPill": "VERSIÓN 2.5 ACTIVA",
+    "activeVersionPill": "VERSIÓN 2.6 ACTIVA",
     "prevPageTitle": "Página Anterior",
     "nextPageTitle": "Página Siguiente",
     "closeTitle": "Cerrar Notas",
@@ -18,15 +18,15 @@ export const WARTA_ES_MX: WartaLocaleContent = {
     {
       "id": "latest",
       "pageLabel": "P. 01",
-      "label": "Update V2.5",
-      "sub": "Balance y 8 Eventos",
-      "footerTip": "¡Los multiplicadores siguen sin límite! Mira los nuevos chips de cartas bloqueadas arriba y prueba los 8 eventos nuevos."
+      "label": "Update V2.6",
+      "sub": "Karsa y 7 Máscaras",
+      "footerTip": "¡Domina las 7 Máscaras de Karsa y llega a 49 en el Contador FP para activar el Finale Performance sin castigos!"
     },
     {
       "id": "cards",
       "pageLabel": "P. 02",
-      "label": "Cartas V2.5",
-      "sub": "17 Ajustes de Cartas",
+      "label": "Cartas V2.6",
+      "sub": "7 Máscaras + 23 Notas",
       "footerTip": "Filtra por Buff, Ajuste o Rework o usa el buscador para ver el antes, después y razón de cada carta."
     },
     {
@@ -38,52 +38,82 @@ export const WARTA_ES_MX: WartaLocaleContent = {
     }
   ],
   "latest": {
-    "badge": "VERSIÓN ACTUAL · V2.5",
-    "subtitle": "Reajuste Integral de Balance, 8 Eventos de Campus y Contadores de Cartas",
-    "headline": "Gran Parche V2.5: 17 Cartas Ajustadas, 10 Reacciones Parejas y 8 Eventos Nuevos",
-    "summary": "La versión 2.5 equilibra todo el juego sin limitar la emoción de apilar multiplicadores: 17 cartas reajustadas, chips de cuenta regresiva para cartas bloqueadas, 10 reacciones de Pia niveladas en 10,000 partidas simuladas, bandas de nota más suaves con bono >100 y 8 eventos nuevos de campus.",
-    "pillarHeader": "PILARES DEL PARCHE V2.5",
+    "badge": "VERSIÓN ACTUAL · V2.6",
+    "subtitle": "Nuevo Personaje Karsa (Arte Teatral), 7 Máscaras de Pecados y Finale Performance",
+    "headline": "Parche V2.6: ¡Llega Karsa con 7 Máscaras, Marcos Propios y Finale Performance!",
+    "summary": "La versión 2.6 estrena a Karsa, actor de Arte Teatral (FIB). Equilibra el Ello, Superyó y Yo mientras las 7 Máscaras de Pecados transforman las reglas en escena—y desata el Finale Performance fuera del reloj sin ninguna penalización.",
+    "pillarHeader": "PILARES DEL PARCHE V2.6",
     "highlights": [
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Cartas",
+        "badgeLabel": "Personaje",
         "badgeBg": "bg-[#DCFCE7]",
         "badgeText": "text-[#166534]",
         "badgeBorder": "border-[#86EFAC]",
-        "title": "17 Cartas Ajustadas y Multiplicadores Libres",
-        "desc": "Rule of 85, Ivy Lee, Prime Time, Seinfeld, Feynman, Leitner y Side Hustle niveladas sin poner tope a tus combos."
-      },
-      {
-        "categoryKey": "UX",
-        "badgeLabel": "Barra Superior",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "Chips de Espera de Cartas",
-        "desc": "Cada carta bloqueada (por Capítulo, ciclo, eco diferido o uso único) muestra su chip con días restantes y desaparece al volver."
+        "title": "Nuevo Personaje Karsa (Seven Deadly Sins)",
+        "desc": "Estudiante de Arte Teatral con 6 materias (23 créditos), 20 tareas únicas y 7 Máscaras que reescriben cada jugada."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Personajes",
+        "badgeLabel": "Finale",
         "badgeBg": "bg-[#FEF3C7]",
         "badgeText": "text-[#B45309]",
         "badgeBorder": "border-[#FCD34D]",
-        "title": "Mejoras de Personajes y 10 Reacciones Niveladas",
-        "desc": "Bonos para Celyn, Zona de 3 turnos para Sheva, salidas x2 para Raden y las 10 reacciones químicas de Pia igualadas en nivel A."
+        "title": "Psicodinámica Freudiana y Finale Performance",
+        "desc": "Llegar a 20 FP (Superyó + Ello - Yo) abre 4 turnos fuera del reloj sin desventajas para cargar y detonar la Barra Finale."
+      },
+      {
+        "categoryKey": "UX",
+        "badgeLabel": "Cartas y UI",
+        "badgeBg": "bg-[#DBEAFE]",
+        "badgeText": "text-[#1D4ED8]",
+        "badgeBorder": "border-[#93C5FD]",
+        "title": "7 Marcos Exclusivos y HUD Móvil",
+        "desc": "En partida las cartas con máscara lucen marcos propios preservando su ilustración, junto a un panel derecho optimizado para celular."
       },
       {
         "categoryKey": "FEATURE",
-        "badgeLabel": "Eventos",
+        "badgeLabel": "Base V2.5",
         "badgeBg": "bg-[#F3E8FF]",
         "badgeText": "text-[#6B21A8]",
         "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 Eventos Nuevos, Condiciones y Descansos",
-        "desc": "Prórroga de plazo (+4 fases), quiz condicional (>=50%), cambio de asesor 50/50 y reajuste de La Zona, Tarde Serena y Carga Mental."
+        "title": "Rebalance V2.5 y 8 Eventos Vigentes",
+        "desc": "Se mantienen los 17 ajustes de cartas, multiplicadores libres, 8 eventos nuevos, reacciones de Pia y chips de espera."
       }
     ],
-    "changesHeader": "LISTA DETALLADA DE CAMBIOS V2.5:",
+    "changesHeader": "LISTA DETALLADA V2.6 Y ARCHIVO V2.5:",
     "filterAllLabel": "Todos",
     "changes": [
+      {
+        "title": "Nuevo Personaje Jugable: Karsa (Arte Teatral · Seven Deadly Sins)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Personaje",
+        "desc": "Las cartas en mano tienen 21% de probabilidad (35% con detonante activo) de llevar 1 de 7 Máscaras (+1 Ello), cartas limpias suman +1 Superyó y Descanso/Clase da +1 Yo. La máscara activa persiste hasta relevarla."
+      },
+      {
+        "title": "Acto Especial Finale Performance y Explosión de Barra",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Mecánica Central",
+        "desc": "Al juntar 20 FP (o antes del Día 16) arranca un acto de 7 jugadas fuera del reloj normal: elige 1 Máscara libre de castigos y acumula Avance y Entendimiento para detonarlos al azar sobre tus tareas obligatorias."
+      },
+      {
+        "title": "7 Marcos de Máscaras, Libreto Escénico y Ajuste Móvil",
+        "categoryKey": "UX",
+        "categoryLabel": "UI y Cartas",
+        "desc": "Durante el juego las cartas enmascaradas muestran marcos dedicados conservando su arte de estudio, mientras la Galería luce las ilustraciones completas de máscaras animales. Incluye abanico adaptado a 5 cartas y guía táctil móvil."
+      },
+      {
+        "title": "Nuevo Personaje Jugable: Senja (Cine y TV · Memoire)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Personaje",
+        "desc": "Usa su Cámara Analógica (5 rollos, Álbum de 3 fotos y botón luminoso NOSTALGIA en crisis—Estrés 10 x2, Ánimo 0 x2 o ambos a la vez—para volver al pasado e iniciar 4 fases de Rumiación), inmunidad al Estrés Alto, Resiliencia (+1% Avance / +0.5% Ent. por fase, máx. +80%), Iceberg (+2 Fijos por Agotada), 85% bloqueado y 5 Pensamientos Negativos."
+      },
+      {
+        "title": "Nuevo Personaje Jugable: Seruni (Música · Magical Melody)",
+        "categoryKey": "FEATURE",
+        "categoryLabel": "Personaje",
+        "desc": "Juega con Seruni y su pasiva permanente Sarasvati (+1/nota y +3/explosión = 10 cargas/ciclo según Estrés), Partitura Do-Si sin notas vacías (~60% de cartas con nota), +1 Pilas y +1 Ánimo por nota nueva, explosión instantánea 7→1 con notas potenciadas, Escala Perfecta, improvisación de Si, Reserva y dos Recitales (100 y 250 Entendimiento)."
+      },
       {
         "title": "Contadores de Cartas Bloqueadas Arriba",
         "categoryKey": "UX",
@@ -165,6 +195,90 @@ export const WARTA_ES_MX: WartaLocaleContent = {
     "emptyTemplate": "Sin notas de cartas para \"{query}\".",
     "paramPrefix": "Área:",
     "notes": [
+      {
+        "name": "Mask of Wrath",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Estrés = 10)",
+        "after": "Poder: Avance 2x (+100%) · Costo: Estrés 2x y +2 Pilas por carta (anulado en Finale)",
+        "reason": "Ofrece aceleración explosiva de alto riesgo cuando la tensión llega al límite."
+      },
+      {
+        "name": "Mask of Pride",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Tras Entregar Tarea)",
+        "after": "Poder: Con 1 tarea -> +20 Avance, +20 Entendimiento y 15% al cajón · Costo: Sin Cambios, Descanso negativo y >1 tareas +3 Estrés",
+        "reason": "Premia el enfoque absoluto en una sola meta y castiga saturar el escritorio."
+      },
+      {
+        "name": "Mask of Greed",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Ánimo >= 8)",
+        "after": "Poder: Mano de 5 cartas y Entendimiento 2x · Costo: Prohíbe Descansar y Cambiar Cartas; Pilas fijas en 4",
+        "reason": "Multiplica tus opciones en mano y dominio teórico a cambio de suspender el descanso."
+      },
+      {
+        "name": "Mask of Sloth",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Pilas <= 3)",
+        "after": "Poder: Cartas a 0 Pilas y descanso 2x · Costo: Avance en tareas reducido un -60%",
+        "reason": "Sirve como válvula segura de recuperación sin gastar energía cuando las pilas caen."
+      },
+      {
+        "name": "Mask of Gluttony",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Tras Cambiar Cartas)",
+        "after": "Poder: Jugar 1 carta dispara hasta 3 de tu mano (2 vuelven seguras) · Costo: Aplican mayor Pilas, peor Ánimo y mayor Estrés en mano",
+        "reason": "Condensa tres jugadas en una sola acción asumiendo el desgaste pico combinado."
+      },
+      {
+        "name": "Mask of Envy",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Tarea en 0%)",
+        "after": "Poder: Avance 2x (0-25%) y +50% (26-50%) · Costo: Cae a 0.5x (51-75%) y 0 arriba de 75%",
+        "reason": "Impulsa arranques veloces en tareas nuevas y obliga a cambiar de máscara antes del cierre."
+      },
+      {
+        "name": "Mask of Lust",
+        "type": "NEW",
+        "param": "Máscara de Karsa (Detonante: Todas en Escritorio)",
+        "after": "Poder: +15% Avance y +15% Entendimiento por punto de Ánimo · Costo: Vacía tus Pilas a 0 tras jugar",
+        "reason": "Transforma un estado de ánimo alto en un estallido enorme vaciando toda tu reserva."
+      },
+      {
+        "name": "Memorabilia",
+        "type": "REWORK",
+        "param": "Carta de Pensamiento Negativo de Senja (Normal y Rumiación)",
+        "after": "Normal (20%): -3 Ánimo y mano fija 2 fases · Rumiación (100%): Etiqueta Memoria (todas multiplican x3; Estrés > Costo = Maldita x3 + Agotada)",
+        "reason": "Convierte la Memoria Negativa en una maldición poderosa: conserva el multiplicador 3x incluso cuando quema la carta."
+      },
+      {
+        "name": "Claustrophobia",
+        "type": "NEW",
+        "param": "Carta de Pensamiento Negativo de Senja (Normal y Rumiación)",
+        "after": "Normal (20%): Próxima fase solo 1 carta limpia · Rumiación (100%): Claustrum agota todas tus cartas de estudio y Falacias en mano",
+        "reason": "Representa la visión de túnel y la sensación de ahogo, agotando también las Falacias en mano por equidad."
+      },
+      {
+        "name": "Learned Helplessness",
+        "type": "NEW",
+        "param": "Carta de Pensamiento Negativo de Senja (Normal y Rumiación)",
+        "after": "Normal (20%): Pilas fijas en 3 por 2 fases · Rumiación (100%): Pilas en 10 + 1 carta forzada (Desafiar -> 0 Pilas)",
+        "reason": "Pone al jugador entre ceder a la inercia o rebelarse asumiendo un desplome de energía."
+      },
+      {
+        "name": "Avoidant",
+        "type": "ADJUST",
+        "param": "Carta de Pensamiento Negativo de Senja (Normal y Rumiación)",
+        "after": "Normal (20%): 0 cartas técnicas próxima fase · Rumiación (100%): Devuelve tareas del escritorio al cajón, +2 Estrés y -20 Avance hasta en 2 tareas normales (Tesis protegida)",
+        "reason": "Hace más palpable el retroceso en tareas diarias (-20 Avance) manteniendo a salvo tu Tesis Final."
+      },
+      {
+        "name": "Titled",
+        "type": "NEW",
+        "param": "Carta de Pensamiento Negativo de Senja (Normal y Rumiación)",
+        "after": "Normal (20%): Apaga efectos especiales 2 fases · Rumiación (100%): Graba 1 de 5 Títulos Negativos permanentes",
+        "reason": "Materializa etiquetas dolorosas del pasado como cicatrices permanentes si brotan durante la rumiación."
+      },
       {
         "name": "Ivy Lee Method",
         "type": "REWORK",

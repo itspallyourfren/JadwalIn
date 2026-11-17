@@ -8,10 +8,14 @@ import {
   PHASES,
   STAT_MAX,
   STAT_MIN,
+  SERUNI_TA_COURSE,
   TOTAL_CYCLES,
   UNDERSTANDING_CAP,
   UNDERSTANDING_CAP_RENDRA,
   UNDERSTANDING_CAP_RASHEED,
+  UNDERSTANDING_CAP_SENJA,
+  UNDERSTANDING_CAP_SERUNI,
+  SENJA_TA_COURSE,
 } from '../data/constants'
 import type { CharacterId, ConditionState, Phase, PlayerStats, TaskId, TaskRunState } from '../data/types'
 
@@ -24,16 +28,44 @@ export const calcSemesterRemainingBabak = (cycle: number, phase: Phase): number 
 }
 
 export const getTaskEffectiveRemainingBabak = (
-  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask'>,
+  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask' | 'hardDeadlineCycle' | 'hardDeadlinePhase'>,
   cycle: number,
   phase: Phase
 ): number => {
   if (task.isCourseStudyTask) return 99
   const semBabak = calcSemesterRemainingBabak(cycle, phase)
+  if (task.hardDeadlineCycle) {
+    const phaseIdx = Math.max(0, PHASES.indexOf(phase))
+    const dlPhaseIdx = Math.max(0, PHASES.indexOf(task.hardDeadlinePhase ?? 'Malam'))
+    const curBabak = (cycle - 1) * 4 + phaseIdx
+    const endBabak = (task.hardDeadlineCycle - 1) * 4 + dlPhaseIdx
+    return Math.max(0, Math.min(semBabak, endBabak - curBabak + 1))
+  }
   if (task.scale === 'Tugas Akhir') {
     return semBabak
   }
   return Math.min(task.remainingBabak, semBabak)
+}
+
+export const calcStageBoundDeadline = (
+  startCycle: number,
+  startPhase: Phase,
+  durationBabak: number,
+  minEndCycle?: number,
+  minEndPhase?: Phase,
+  phaseOffset: number = 0
+): { deadlineCycle: number; deadlinePhase: Phase } => {
+  const maxAbs = TOTAL_CYCLES * 4 - 1
+  const startAbs = (Math.max(1, startCycle) - 1) * 4 + Math.max(0, PHASES.indexOf(startPhase))
+  const windowEndAbs =
+    minEndCycle !== undefined
+      ? (Math.max(1, minEndCycle) - 1) * 4 + Math.max(0, PHASES.indexOf(minEndPhase ?? 'Malam')) + 8
+      : 0
+  const targetAbs = Math.min(maxAbs, Math.max(windowEndAbs, startAbs + Math.max(1, durationBabak) - 1 + phaseOffset))
+  return {
+    deadlineCycle: Math.floor(targetAbs / 4) + 1,
+    deadlinePhase: PHASES[targetAbs % 4],
+  }
 }
 
 export type TaskDeadlineInfo = {
@@ -45,7 +77,7 @@ export type TaskDeadlineInfo = {
 }
 
 export const calcTaskDeadlineInfo = (
-  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask'>,
+  task: Pick<TaskRunState, 'scale' | 'remainingBabak' | 'isCourseStudyTask' | 'hardDeadlineCycle' | 'hardDeadlinePhase'>,
   cycle: number,
   phase: Phase
 ): TaskDeadlineInfo => {
@@ -59,6 +91,17 @@ export const calcTaskDeadlineInfo = (
     }
   }
   const effectiveRemaining = getTaskEffectiveRemainingBabak(task, cycle, phase)
+
+  if (task.hardDeadlineCycle) {
+    const dlPhase = task.hardDeadlinePhase ?? 'Malam'
+    return {
+      deadlineCycle: task.hardDeadlineCycle,
+      deadlinePhase: dlPhase,
+      effectiveRemainingBabak: effectiveRemaining,
+      label: `Hari ${task.hardDeadlineCycle} (${dlPhase})`,
+      shortLabel: `H${task.hardDeadlineCycle} ${dlPhase}`,
+    }
+  }
 
   if (task.scale === 'Tugas Akhir') {
     return {
@@ -132,17 +175,24 @@ export const calcMentalBurden = (
     }, 0)
   const discount = conditions?.some((c) => c.key === 'buff_side_hustle') ? 1 : 0
   const rawBurden = Math.max(0, base - discount + (extraBurden ?? 0))
+  const flooredBurden = conditions?.some((c) => c.key === 'senja_title_bodoh')
+    ? Math.max(6, rawBurden)
+    : rawBurden
   if (conditions?.some((c) => c.key === 'buff_sleep_clarity')) {
-    return Math.min(1, rawBurden)
+    return Math.min(1, flooredBurden)
   }
-  return rawBurden
+  return flooredBurden
 }
 
 export const calcProgressMultiplier = (
   understanding: number,
-  stress: number
+  stress: number,
+  characterId?: CharacterId | string
 ): number => {
   const understandingMult = Math.min(2.0, 1 + Math.max(0, understanding) / 100)
+  if (characterId === 'CHR-14') {
+    return understandingMult
+  }
   let stressMult = 1.0
   if (stress >= 10) {
     stressMult = 0.65
@@ -232,17 +282,24 @@ export const calcTensionMetrics = (
   }
 }
 
-export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number => {
+export const getCourseUnderstandingCap = (characterId?: CharacterId | string, courseName?: string): number => {
   if (characterId === 'CHR-09') return UNDERSTANDING_CAP_RENDRA
   if (characterId === 'CHR-10') return UNDERSTANDING_CAP_RASHEED
+  if (characterId === 'CHR-13') {
+    if (!courseName || courseName === SERUNI_TA_COURSE) return UNDERSTANDING_CAP_SERUNI
+  }
+  if (characterId === 'CHR-14') {
+    if (!courseName || courseName === SENJA_TA_COURSE) return UNDERSTANDING_CAP_SENJA
+  }
   return UNDERSTANDING_CAP
 }
 
 export const clampCourseUnderstanding = (
   val: number,
-  characterId?: CharacterId | string
+  characterId?: CharacterId | string,
+  courseName?: string
 ): number => {
-  return Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
+  return Math.max(0, Math.min(getCourseUnderstandingCap(characterId, courseName), val))
 }
 
 export const getBurnoutStreakThreshold = (characterId?: CharacterId | string): number => {
@@ -287,12 +344,13 @@ export const getSkippedPhasesBetween = (
  */
 export const canClutchSubmitTask = (
   run: { characterId?: CharacterId | string; cycle?: number } | null | undefined,
-  task: Pick<TaskRunState, 'scale' | 'status' | 'progress' | 'targetProgress' | 'isAccApproved'> | null | undefined
+  task: Pick<TaskRunState, 'scale' | 'status' | 'progress' | 'targetProgress' | 'isAccApproved' | 'requiresScoreExplosion' | 'isScoreExplosionMet'> | null | undefined
 ): boolean => {
   if (!run || !task) return false
   if (task.scale !== 'Tugas Akhir' || task.status !== 'ACTIVE') return false
-  if (run.characterId === 'CHR-03' || run.characterId === 'CHR-08') return false
+  if (run.characterId === 'CHR-03' || run.characterId === 'CHR-08' || run.characterId === 'CHR-14') return false
   if (run.characterId === 'CHR-11' && !task.isAccApproved) return false
+  if (task.requiresScoreExplosion && !task.isScoreExplosionMet) return false
   if (task.targetProgress <= 0 || task.progress >= task.targetProgress) return false
   return task.progress * 100 >= task.targetProgress * CLUTCH_SUBMIT_THRESHOLD
 }

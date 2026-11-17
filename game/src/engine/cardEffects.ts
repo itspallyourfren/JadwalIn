@@ -13,6 +13,8 @@ import { clampStat, clampCourseUnderstanding } from './formula'
 import { createRng } from './rng'
 import { getClosingPhaseCard } from '../data/closingPhaseCards'
 import { getFallacyCard } from '../data/fallacyCards'
+import { getKarsaSinCard } from '../data/karsaCards'
+import { getSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 
 const allTechniques = teknikJson as TechniqueData[]
@@ -21,7 +23,13 @@ const techniqueMap = new Map<TechniqueId, TechniqueData>(
 )
 
 export function getCardData(id: TechniqueId | string): TechniqueData | undefined {
-  return techniqueMap.get(id as TechniqueId) ?? getFallacyCard(id) ?? getClosingPhaseCard(id)
+  return (
+    techniqueMap.get(id as TechniqueId) ??
+    getFallacyCard(id) ??
+    getClosingPhaseCard(id) ??
+    getSenjaNegativeThoughtCard(id) ??
+    getKarsaSinCard(id)
+  )
 }
 
 export interface CardEffectOutcome {
@@ -62,8 +70,8 @@ export function rollRetrieval(
 
   // Modifier: +1% per 10% course understanding (max +10%)
   const poolBonus = Math.min(0.1, Math.floor(poolPercent / 10) * 0.01)
-  // Penalty if Stress >= 8: -15%
-  const stressPenalty = run.stats.stress >= 8 ? 0.15 : 0
+  // Penalty if Stress >= 8: -15% (Senja CHR-14 immune)
+  const stressPenalty = run.characterId !== 'CHR-14' && run.stats.stress >= 8 ? 0.15 : 0
 
   const finalChance = Math.max(0.05, Math.min(0.98, baseChance + poolBonus - stressPenalty))
   const currentFailStreak = run.riskFailStreak ?? 0
@@ -255,8 +263,8 @@ export function resolveCardEffects(
         ? currentLtm
         : [...currentLtm, 'TEK_39' as TechniqueId]
 
-      // Delayed effect: next cycle Pagi
-      const isHighStressSleep = run.stats.stress >= 8
+      // Delayed effect: next cycle Pagi (Senja CHR-14 immune to high-stress sleep penalty)
+      const isHighStressSleep = run.characterId !== 'CHR-14' && run.stats.stress >= 8
       const pendingEffects = [...(nextRun.pendingEffects || [])]
       pendingEffects.push({
         id: `delayed-${Date.now()}-TEK_39`,
@@ -281,6 +289,7 @@ export function resolveCardEffects(
         sleepDebtNights: 0,
       }
       cardAlerts.push({ text: '🌙 Konsolidasi Tidur Terjadwal', type: 'info' })
+      cardAlerts.push({ text: `🧠 Kartu Disimpan Sementara: ${card?.name ?? 'Sleep Consolidation'}`, type: 'info' })
       logMessage = `Sleep Consolidation: Mengistirahatkan pikiran. Kartu disimpan di Memori Jangka Panjang hingga akhir Bab.`
       break
     }
@@ -728,6 +737,7 @@ export function resolveCardEffects(
           ? currentExhaust
           : [...currentExhaust, 'TEK_54']
         cardAlerts.push({ text: '👑 Spaced Echo Tuntas: +5 Penguasaan Materi', type: 'gain' })
+        cardAlerts.push({ text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Spaced Echo'}`, type: 'info' })
         logMessage = `Spaced Echo: Pengulangan ke-3 selesai! Kartu hangus permanen dan memberikan +5 Penguasaan Materi.`
       } else {
         const nextStage = currentStage + 1
@@ -890,6 +900,7 @@ export function resolveCardEffects(
       nextRun.exhaustPile = currentExhaust.includes('TEK_58')
         ? currentExhaust
         : [...currentExhaust, 'TEK_58']
+      cardAlerts.push({ text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Deliberate Practice'}`, type: 'info' })
       break
     }
 
@@ -920,6 +931,10 @@ export function resolveCardEffects(
       cardAlerts.push({
         text: '🏡 Pulang Kampung! Melewati 2 Siklus (Bebas Bolos)',
         type: 'gain',
+      })
+      cardAlerts.push({
+        text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Homecoming Break'}`,
+        type: 'info',
       })
       logMessage =
         'Homecoming Break: Pulang kampung meredakan beban pikiran (+8 Energi, +5 Joy, -6 Stres) & melompati 2 Siklus penuh!'
@@ -956,6 +971,10 @@ export function resolveCardEffects(
       cardAlerts.push({
         text: '☕ Me Time: Relaksasi & +1 Cari Ide Lain',
         type: 'gain',
+      })
+      cardAlerts.push({
+        text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Me Time'}`,
+        type: 'info',
       })
       logMessage = targetCond
         ? `Me Time: Menghapus kondisi ${targetCond.name}, +4 Energi, +4 Joy, -4 Stres, dan +1 Cari Ide Lain!`
@@ -1111,11 +1130,16 @@ export function resolveChapterTransitionEffects(
   }
 
   const cleanDiscard = [...run.discardPile, ...ltm]
+  const recoveredNames = ltm.map((id) => getCardData(id)?.name ?? id).join(', ')
   return {
     run: {
       ...run,
       discardPile: cleanDiscard,
       longTermMemoryPile: [],
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        { text: `✨ Kartu Kembali ke Dek: ${recoveredNames}`, type: 'gain' },
+      ],
     },
     recoveredCards: [...ltm],
   }

@@ -252,8 +252,8 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
   it('CARD_ASSETS & getCardAsset correctly map all 20 new cards (TEK_39 to TEK_58)', () => {
     for (let i = 39; i <= 58; i++) {
       const id = `TEK_${i}` as TechniqueId
-      expect(CARD_ASSETS[id]).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
-      expect(getCardAsset(id)).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
+      expect(CARD_ASSETS[id]).toBe(`/assets/cards/illustrations/tek (${i}).webp`)
+      expect(getCardAsset(id)).toBe(`/assets/cards/illustrations/tek (${i}).webp`)
     }
   })
 

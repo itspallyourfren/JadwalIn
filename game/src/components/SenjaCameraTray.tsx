@@ -4,8 +4,12 @@ import { motion } from 'framer-motion';
 import { Lock, Sparkles } from 'lucide-react';
 import { SENJA_ALBUM_MAX_SLOTS, SENJA_FILM_ROLLS_INIT } from '../data/constants';
 import type { ActiveRunState } from '../data/types';
-import { t } from '../engine/i18n';
-import { calcSenjaIcebergFlatBonus, isSenjaNostalgiaReady } from '../engine/senjaMechanics';
+import { t, type LocaleId } from '../engine/i18n';
+import {
+  calcSenjaIcebergFlatBonus,
+  getSenjaNostalgiaStatus,
+  type SenjaNostalgiaStatus,
+} from '../engine/senjaMechanics';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { soundManager } from './AudioPlayer';
 
@@ -96,6 +100,85 @@ const NostalgiaLoopSvg: React.FC<{ size?: number }> = ({ size = 36 }) => (
   </svg>
 );
 
+const resolveNostalgiaIndicatorView = (
+  status: SenjaNostalgiaStatus,
+  locale: LocaleId
+): { label: string; className: string } => {
+  switch (status.state) {
+    case 'READY_CRITICAL':
+      return {
+        label:
+          status.stressFull && status.stressStep >= 3
+            ? t('senja.nostalgiaIndReadyCriticalStress', { step: status.stressStep }, locale)
+            : t('senja.nostalgiaIndReadyCriticalJoy', { step: status.joyStep }, locale),
+        className: 'bg-[#7F1D1D]/95 border-[#FCA5A5] text-[#FEF2F2] animate-pulse',
+      };
+    case 'READY_DUAL':
+      return {
+        label: t(
+          'senja.nostalgiaIndReadyDual',
+          { stressStep: status.stressStep, joyStep: status.joyStep },
+          locale
+        ),
+        className: 'bg-[#78350F]/95 border-[#FCD34D] text-[#FEF3C7]',
+      };
+    case 'READY_STREAK':
+      return {
+        label: status.isStressReady
+          ? t('senja.nostalgiaIndReadyStress', { step: status.stressStep }, locale)
+          : t('senja.nostalgiaIndReadyJoy', { step: status.joyStep }, locale),
+        className: 'bg-[#78350F]/95 border-[#FCD34D] text-[#FEF3C7]',
+      };
+    case 'NEED_PHOTO': {
+      if (status.isImminentFail) {
+        return {
+          label:
+            status.stressFull && status.stressStep >= 3
+              ? t('senja.nostalgiaIndNeedPhotoCriticalStress', { step: status.stressStep }, locale)
+              : t('senja.nostalgiaIndNeedPhotoCriticalJoy', { step: status.joyStep }, locale),
+          className: 'bg-[#7F1D1D]/95 border-[#FCA5A5] text-[#FEF2F2] animate-pulse',
+        };
+      }
+      if (status.isDualCrash) {
+        return {
+          label: t('senja.nostalgiaIndNeedPhotoDual', { stressStep: status.stressStep }, locale),
+          className: 'bg-[#7C2D12]/90 border-[#FDBA74] text-[#FFEDD5]',
+        };
+      }
+      return {
+        label: status.isStressReady
+          ? t('senja.nostalgiaIndNeedPhotoStress', { step: status.stressStep }, locale)
+          : t('senja.nostalgiaIndNeedPhotoJoy', { step: status.joyStep }, locale),
+        className: 'bg-[#7C2D12]/90 border-[#FDBA74] text-[#FFEDD5]',
+      };
+    }
+    case 'CHARGING_STRESS':
+      return {
+        label: status.hasPhoto
+          ? t('senja.nostalgiaIndChargingStressWithPhoto', { step: status.stressStep }, locale)
+          : t('senja.nostalgiaIndChargingStressNoPhoto', { step: status.stressStep }, locale),
+        className: 'bg-[#7C2D12]/80 border-[#FDBA74]/80 text-[#FFEDD5]',
+      };
+    case 'CHARGING_JOY':
+      return {
+        label: status.hasPhoto
+          ? t('senja.nostalgiaIndChargingJoyWithPhoto', { step: status.joyStep }, locale)
+          : t('senja.nostalgiaIndChargingJoyNoPhoto', { step: status.joyStep }, locale),
+        className: 'bg-[#422006]/85 border-[#FACC15]/75 text-[#FEF08A]',
+      };
+    case 'IDLE_NO_PHOTO':
+      return {
+        label: t('senja.nostalgiaIndIdleNoPhoto', undefined, locale),
+        className: 'bg-[#241711]/70 border-[#F59E0B]/60 text-[#FDE68A]',
+      };
+    case 'IDLE_HAS_PHOTO':
+      return {
+        label: t('senja.nostalgiaIndIdleHasPhoto', undefined, locale),
+        className: 'bg-[#241711]/65 border-[#E2E8F0]/45 text-[#F1F5F9]',
+      };
+  }
+};
+
 export const SenjaCameraTray: React.FC<SenjaCameraTrayProps> = ({
   run,
   onCapturePhoto,
@@ -109,7 +192,9 @@ export const SenjaCameraTray: React.FC<SenjaCameraTrayProps> = ({
   const resiliencePct = run.senjaResilienceBonusPct ?? 0;
   const icebergFlat = calcSenjaIcebergFlatBonus(run.exhaustPile);
   const ruminationLeft = run.senjaRuminationTurnsLeft ?? 0;
-  const nostalgiaReady = isSenjaNostalgiaReady(run);
+  const nostalgiaStatus = getSenjaNostalgiaStatus(run);
+  const nostalgiaReady = nostalgiaStatus.ready;
+  const nostalgiaIndicator = resolveNostalgiaIndicatorView(nostalgiaStatus, locale);
 
   const canCapture = !disabled && filmRollsLeft > 0;
   const canNostalgia = !disabled && nostalgiaReady;
@@ -263,6 +348,16 @@ export const SenjaCameraTray: React.FC<SenjaCameraTrayProps> = ({
             {t('senja.ruminationBadge', { turns: ruminationLeft }, locale)}
           </span>
         )}
+      </div>
+      {/* Dedicated Nostalgia Readiness & Stress/Joy Streak Indicator */}
+      <div className="flex justify-end">
+        <span
+          data-testid="senja-nostalgia-indicator"
+          data-nostalgia-state={nostalgiaStatus.state}
+          className={`px-3 py-1 rounded-full border text-xs font-black leading-snug text-right shadow-sm ${nostalgiaIndicator.className}`}
+        >
+          {nostalgiaIndicator.label}
+        </span>
       </div>
     </div>
   );

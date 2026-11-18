@@ -145,17 +145,18 @@ describe('Senja Store & UI Lifecycle (CHR-14 Memoire)', () => {
     useGameStore.getState().captureSenjaPhoto()
     const snapId = useGameStore.getState().currentRun!.senjaAlbum![0].id
 
-    // Simulate future progress at Cycle 5 Sore with Stress 10 & burnoutStreak 2
+    // Simulate holding Stress 10 across a phase advance (burnoutStreak 0 -> 1, HUD step 2/3) before END_07
     useGameStore.setState((s) => {
       if (!s.currentRun) return { currentRun: null }
       const firstActive = s.currentRun.activeTasks.find((tk) => tk.status === 'ACTIVE')!
       return {
         currentRun: {
           ...s.currentRun,
+          gameState: 'STATE_ACTION_SELECT',
           cycle: 5,
-          phase: 'Sore',
-          stats: { energy: 2, joy: 2, stress: 10 },
-          burnoutStreak: 2,
+          phase: 'Pagi',
+          stats: { energy: 4, joy: 5, stress: 10 },
+          burnoutStreak: 0,
           courseUnderstanding: {
             ...s.currentRun.courseUnderstanding,
             [firstActive.course]: 66,
@@ -166,8 +167,12 @@ describe('Senja Store & UI Lifecycle (CHR-14 Memoire)', () => {
         },
       }
     })
+    expect(isSenjaNostalgiaReady(useGameStore.getState().currentRun)).toBe(false)
+    useGameStore.getState().advancePhase(false, false, false)
 
     const readyRun = useGameStore.getState().currentRun!
+    expect(readyRun.gameState).toBe('STATE_ACTION_SELECT')
+    expect(readyRun.burnoutStreak).toBe(1)
     expect(isSenjaNostalgiaReady(readyRun)).toBe(true)
 
     // Perform Nostalgia Leap
@@ -491,7 +496,52 @@ describe('Senja Store & UI Lifecycle (CHR-14 Memoire)', () => {
     const normalizedTrayHtml = trayHtml.replace(/<!-- -->/g, '')
     expect(normalizedTrayHtml).toContain('4/5')
     expect(normalizedTrayHtml).toContain('1/3')
+    expect(normalizedTrayHtml).toContain('senja-nostalgia-indicator')
     expect(trayHtml).not.toMatch(/\b(CHR-14|TEK_\d+|NEG_\d+)\b/)
+
+    const chargingTrayHtml = renderToString(
+      React.createElement(SenjaCameraTray, {
+        run: { ...run, stats: { energy: 4, joy: 5, stress: 10 }, burnoutStreak: 0 },
+        onCapturePhoto: () => {},
+        onOpenAlbum: () => {},
+        onOpenNostalgia: () => {},
+      })
+    ).replace(/<!-- -->/g, '')
+    expect(chargingTrayHtml).toContain('data-nostalgia-state="CHARGING_STRESS"')
+    expect(chargingTrayHtml).toContain('1/3')
+
+    const readyTrayHtml = renderToString(
+      React.createElement(SenjaCameraTray, {
+        run: { ...run, stats: { energy: 4, joy: 5, stress: 10 }, burnoutStreak: 1 },
+        onCapturePhoto: () => {},
+        onOpenAlbum: () => {},
+        onOpenNostalgia: () => {},
+      })
+    ).replace(/<!-- -->/g, '')
+    expect(readyTrayHtml).toContain('data-nostalgia-state="READY_STREAK"')
+    expect(readyTrayHtml).toContain('2/3')
+
+    const criticalTrayHtml = renderToString(
+      React.createElement(SenjaCameraTray, {
+        run: { ...run, stats: { energy: 4, joy: 5, stress: 10 }, burnoutStreak: 2 },
+        onCapturePhoto: () => {},
+        onOpenAlbum: () => {},
+        onOpenNostalgia: () => {},
+      })
+    ).replace(/<!-- -->/g, '')
+    expect(criticalTrayHtml).toContain('data-nostalgia-state="READY_CRITICAL"')
+    expect(criticalTrayHtml).toContain('3/3')
+
+    const needPhotoTrayHtml = renderToString(
+      React.createElement(SenjaCameraTray, {
+        run: { ...run, stats: { energy: 4, joy: 5, stress: 10 }, burnoutStreak: 1, senjaAlbum: [] },
+        onCapturePhoto: () => {},
+        onOpenAlbum: () => {},
+        onOpenNostalgia: () => {},
+      })
+    ).replace(/<!-- -->/g, '')
+    expect(needPhotoTrayHtml).toContain('data-nostalgia-state="NEED_PHOTO"')
+    expect(needPhotoTrayHtml).toContain('2/3')
 
     const albumHtml = renderToString(
       React.createElement(SenjaAlbumModal, {
@@ -523,6 +573,11 @@ describe('Senja Store & UI Lifecycle (CHR-14 Memoire)', () => {
       expect(t('senja.nostalgiaBtn', undefined, loc)).not.toBe('senja.nostalgiaBtn')
       expect(t('senja.cutsceneTitle', { cycle: 2, phase: 'Pagi' }, loc)).not.toBe('senja.cutsceneTitle')
       expect(t('senja.titledActiveNotice', undefined, loc)).not.toBe('senja.titledActiveNotice')
+      expect(t('senja.nostalgiaIndReadyCriticalStress', { step: 3 }, loc)).not.toBe('senja.nostalgiaIndReadyCriticalStress')
+      expect(t('senja.nostalgiaIndReadyStress', { step: 2 }, loc)).not.toBe('senja.nostalgiaIndReadyStress')
+      expect(t('senja.nostalgiaIndChargingStressWithPhoto', { step: 1 }, loc)).not.toBe('senja.nostalgiaIndChargingStressWithPhoto')
+      expect(t('senja.nostalgiaIndNeedPhotoStress', { step: 2 }, loc)).not.toBe('senja.nostalgiaIndNeedPhotoStress')
+      expect(t('senja.nostalgiaIndIdleHasPhoto', undefined, loc)).not.toBe('senja.nostalgiaIndIdleHasPhoto')
     }
   })
 

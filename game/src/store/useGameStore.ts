@@ -224,18 +224,21 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           ]
         }
 
-        const forcedLectureCheck = checkForcedLectureSkip(
-          { ...nextRunState, activeConditions, nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered },
-          get().isTutorialMode
-        )
-        if (forcedLectureCheck.isForcedSkip) {
-          set({ currentRun: forcedLectureCheck.nextRun })
-          if (forcedLectureCheck.isGameOver) get().resolveFinalRun()
-          else get().advancePhase()
-          return
+        const isKarsaFinale = nextRunState.characterId === 'CHR-15' && Boolean(nextRunState.karsaIsInFinale)
+        if (!isKarsaFinale) {
+          const forcedLectureCheck = checkForcedLectureSkip(
+            { ...nextRunState, activeConditions, nirmalaInAMoodCycleTriggered: nirmalaCycleTriggered },
+            get().isTutorialMode
+          )
+          if (forcedLectureCheck.isForcedSkip) {
+            set({ currentRun: forcedLectureCheck.nextRun })
+            if (forcedLectureCheck.isGameOver) get().resolveFinalRun()
+            else get().advancePhase()
+            return
+          }
         }
 
-        const { isScheduled, course } = get().isTutorialMode
+        const { isScheduled, course } = (get().isTutorialMode || isKarsaFinale)
           ? { isScheduled: false, course: undefined }
           : checkLectureScheduled(nextRunState.characterId, nextRunState.cycle, nextRunState.phase)
 

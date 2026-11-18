@@ -11,6 +11,7 @@ import {
   calcSenjaStartOfPhasePassiveStress,
   captureSenjaPhotoSnapshot,
   exhaustHandForClaustrum,
+  getSenjaNostalgiaStatus,
   isSenjaBannedCard,
   isSenjaHighStressImmune,
   isSenjaNostalgiaReady,
@@ -136,47 +137,97 @@ describe('CHR-14 Senja (Memoire) Pure Engine', () => {
     expect(burnedShot.album).toHaveLength(3)
   })
 
-  it('activates Nostalgia glow button on 2nd consecutive phase at Stress 10 and executes Time-Leap without resetting tasks', () => {
+  it('activates Nostalgia at Stress 10 step 2/3 (burnoutStreak >= 1) and reports exact readiness status across all states', () => {
     const photoRun = makeSenjaRun({ cycle: 2, phase: 'Pagi', stats: { energy: 6, joy: 7, stress: 2 }, hand: ['TEK_01', 'TEK_03', 'TEK_08'] })
     const cap = captureSenjaPhotoSnapshot(photoRun)
-    const stressedRun = makeSenjaRun({
+
+    // Idle with & without photo
+    expect(getSenjaNostalgiaStatus(makeSenjaRun({ senjaAlbum: [] })).state).toBe('IDLE_NO_PHOTO')
+    expect(getSenjaNostalgiaStatus(makeSenjaRun({ senjaAlbum: cap.album })).state).toBe('IDLE_HAS_PHOTO')
+
+    // Phase 1 at Stress 10 (burnoutStreak: 0 -> HUD 1/3): still charging
+    const firstStressRun = makeSenjaRun({
       cycle: 7,
       phase: 'Malam',
       stats: { energy: 1, joy: 2, stress: 10 },
-      burnoutStreak: 1,
+      burnoutStreak: 0,
       senjaAlbum: cap.album,
     })
-    expect(isSenjaNostalgiaReady(stressedRun)).toBe(false)
+    expect(isSenjaNostalgiaReady(firstStressRun)).toBe(false)
+    expect(getSenjaNostalgiaStatus(firstStressRun)).toMatchObject({
+      ready: false,
+      state: 'CHARGING_STRESS',
+      stressStep: 1,
+      isImminentFail: false,
+    })
 
-    const readyRun = { ...stressedRun, burnoutStreak: 2 }
+    // Phase 2 at Stress 10 (burnoutStreak: 1 -> HUD 2/3): Nostalgia unlocks safely before Burnout 3/3!
+    const readyRun = { ...firstStressRun, burnoutStreak: 1 }
     expect(isSenjaNostalgiaReady(readyRun)).toBe(true)
+    expect(getSenjaNostalgiaStatus(readyRun)).toMatchObject({
+      ready: true,
+      state: 'READY_STREAK',
+      stressStep: 2,
+      isImminentFail: false,
+    })
 
-    // Also ready when Stress 10 & Joy 0 simultaneously, or Joy 0 for 2 consecutive phases
+    // Phase 3 at Stress 10 (burnoutStreak: 2 -> HUD 3/3): Still ready, flagged as imminent fail
+    const criticalRun = { ...firstStressRun, burnoutStreak: 2 }
+    expect(isSenjaNostalgiaReady(criticalRun)).toBe(true)
+    expect(getSenjaNostalgiaStatus(criticalRun)).toMatchObject({
+      ready: true,
+      state: 'READY_CRITICAL',
+      stressStep: 3,
+      isImminentFail: true,
+    })
+
+    // Dual crash (Stress 10 & Joy 0 simultaneously) unlocks immediately
+    const dualRun = {
+      ...firstStressRun,
+      stats: { energy: 4, joy: 0, stress: 10 },
+      burnoutStreak: 0,
+      apathyStreak: 0,
+    }
+    expect(isSenjaNostalgiaReady(dualRun)).toBe(true)
+    expect(getSenjaNostalgiaStatus(dualRun).state).toBe('READY_DUAL')
+
+    // Joy 0 charging (1/4) -> ready at 2/4 (apathyStreak: 1) -> critical at 4/4 (apathyStreak: 3)
     expect(
-      isSenjaNostalgiaReady({
-        ...stressedRun,
-        stats: { energy: 4, joy: 0, stress: 10 },
+      getSenjaNostalgiaStatus({
+        ...firstStressRun,
+        stats: { energy: 4, joy: 0, stress: 2 },
         burnoutStreak: 0,
         apathyStreak: 0,
       })
-    ).toBe(true)
+    ).toMatchObject({ ready: false, state: 'CHARGING_JOY', joyStep: 1 })
     expect(
-      isSenjaNostalgiaReady({
-        ...stressedRun,
+      getSenjaNostalgiaStatus({
+        ...firstStressRun,
         stats: { energy: 4, joy: 0, stress: 2 },
         burnoutStreak: 0,
-        apathyStreak: 2,
+        apathyStreak: 1,
       })
-    ).toBe(true)
+    ).toMatchObject({ ready: true, state: 'READY_STREAK', joyStep: 2, isImminentFail: false })
     expect(
-      isSenjaNostalgiaReady({
-        ...stressedRun,
-        stats: { energy: 4, joy: 0, stress: 10 },
-        burnoutStreak: 2,
-        apathyStreak: 2,
-        senjaAlbum: [],
+      getSenjaNostalgiaStatus({
+        ...firstStressRun,
+        stats: { energy: 4, joy: 0, stress: 2 },
+        burnoutStreak: 0,
+        apathyStreak: 3,
       })
-    ).toBe(false)
+    ).toMatchObject({ ready: true, state: 'READY_CRITICAL', joyStep: 4, isImminentFail: true })
+
+    // Trigger met but Album empty -> locked with NEED_PHOTO explanation
+    const missingPhotoStatus = getSenjaNostalgiaStatus({
+      ...firstStressRun,
+      stats: { energy: 4, joy: 0, stress: 10 },
+      burnoutStreak: 2,
+      apathyStreak: 2,
+      senjaAlbum: [],
+    })
+    expect(missingPhotoStatus.ready).toBe(false)
+    expect(missingPhotoStatus.state).toBe('NEED_PHOTO')
+    expect(missingPhotoStatus.isImminentFail).toBe(true)
 
     const leap = resolveSenjaNostalgiaTimeLeap(
       {

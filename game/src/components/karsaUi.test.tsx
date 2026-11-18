@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { ConditionTray } from './ConditionTray';
+import { GameplayTopBar } from './GameplayTopBar';
 import { KarsaFinaleModal } from './KarsaFinaleModal';
 import { CardDetailTouchModal } from './CardDetailTouchModal';
 import { CardInspectorPanel } from './CardInspectorPanel';
@@ -153,6 +154,33 @@ describe('CHR-15 Karsa UI, Figma Mask Rendering, & Mobile/Locale Parity', () => 
     expect(touchModalHtml).toContain('/assets/cards/masks/mask_icon_pride.webp');
     expect(touchModalHtml).toContain('Pride');
     expect(touchModalHtml).toContain('overflow-y-auto');
+  });
+
+  it('keeps Vitality gauges visible and hides Mental Burden in GameplayTopBar during Final Performance', () => {
+    const finaleTopBarHtml = renderToString(
+      <GameplayTopBar
+        run={{
+          ...(baseKarsaRun as unknown as ActiveRunState),
+          activeConditions: [],
+          burnoutStreak: 0,
+          apathyStreak: 0,
+          karsaIsInFinale: true,
+          karsaFinaleTurnsLeft: 5,
+        }}
+        targetTask={undefined}
+        chapter={2}
+        mentalBurden={3}
+        isKarsaFinale
+        onSelectTaskId={() => {}}
+        onOpenSidebar={() => {}}
+        onOpenPause={() => {}}
+      />
+    );
+    expect(finaleTopBarHtml).toContain('id="tutorial-vitals"');
+    expect(finaleTopBarHtml).toContain('id="tutorial-stat-energy"');
+    expect(finaleTopBarHtml).toContain('id="tutorial-stat-joy"');
+    expect(finaleTopBarHtml).toContain('id="tutorial-stat-stress"');
+    expect(finaleTopBarHtml).not.toContain('id="tutorial-stat-burden"');
   });
 
   it('exposes all 7 Mask cards in TechniqueCatalogView and RealWorldDetailModal cleanly with zero raw IDs', () => {

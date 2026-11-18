@@ -33,17 +33,108 @@ export function isSenjaHighStressImmune(characterId?: string): boolean {
   return characterId === 'CHR-14'
 }
 
+export type SenjaNostalgiaReadinessState =
+  | 'READY_CRITICAL'
+  | 'READY_DUAL'
+  | 'READY_STREAK'
+  | 'NEED_PHOTO'
+  | 'CHARGING_STRESS'
+  | 'CHARGING_JOY'
+  | 'IDLE_NO_PHOTO'
+  | 'IDLE_HAS_PHOTO'
+
+export interface SenjaNostalgiaStatus {
+  ready: boolean
+  hasPhoto: boolean
+  albumCount: number
+  stressFull: boolean
+  joyEmpty: boolean
+  /** 1-based step aligned with TopBar/ConditionTray (0 when Stress < 10, 1..3 when Stress >= 10) */
+  stressStep: number
+  /** 1-based step aligned with TopBar/ConditionTray (0 when Joy > 0, 1..4 when Joy <= 0) */
+  joyStep: number
+  isStressReady: boolean
+  isJoyReady: boolean
+  isDualCrash: boolean
+  /** True at final grace phase before END_07 (3/3) or END_08 (4/4) */
+  isImminentFail: boolean
+  state: SenjaNostalgiaReadinessState
+}
+
+export function getSenjaNostalgiaStatus(
+  run: (Pick<ActiveRunState, 'characterId' | 'stats' | 'burnoutStreak' | 'senjaAlbum'> & {
+    apathyStreak?: number
+  }) | null | undefined
+): SenjaNostalgiaStatus {
+  if (!run || run.characterId !== 'CHR-14') {
+    return {
+      ready: false,
+      hasPhoto: false,
+      albumCount: 0,
+      stressFull: false,
+      joyEmpty: false,
+      stressStep: 0,
+      joyStep: 0,
+      isStressReady: false,
+      isJoyReady: false,
+      isDualCrash: false,
+      isImminentFail: false,
+      state: 'IDLE_NO_PHOTO',
+    }
+  }
+  const albumCount = run.senjaAlbum?.length ?? 0
+  const hasPhoto = albumCount > 0
+  const stressFull = run.stats.stress >= 10
+  const joyEmpty = run.stats.joy <= 0
+  const burnoutStreak = run.burnoutStreak ?? 0
+  const apathyStreak = run.apathyStreak ?? 0
+  const stressStep = stressFull ? Math.min(burnoutStreak + 1, 3) : 0
+  const joyStep = joyEmpty ? Math.min(apathyStreak + 1, 4) : 0
+  // HUD displays 1-based step (burnoutStreak + 1): step 2/3 corresponds to burnoutStreak >= 1
+  const isStressReady = stressFull && burnoutStreak >= 1
+  const isJoyReady = joyEmpty && apathyStreak >= 1
+  const isDualCrash = stressFull && joyEmpty
+  const conditionMet = isStressReady || isJoyReady || isDualCrash
+  const ready = hasPhoto && conditionMet
+  const isImminentFail = (stressFull && burnoutStreak >= 2) || (joyEmpty && apathyStreak >= 3)
+
+  let state: SenjaNostalgiaReadinessState
+  if (ready) {
+    if (isImminentFail) state = 'READY_CRITICAL'
+    else if (isDualCrash) state = 'READY_DUAL'
+    else state = 'READY_STREAK'
+  } else if (conditionMet) {
+    state = 'NEED_PHOTO'
+  } else if (stressFull) {
+    state = 'CHARGING_STRESS'
+  } else if (joyEmpty) {
+    state = 'CHARGING_JOY'
+  } else {
+    state = hasPhoto ? 'IDLE_HAS_PHOTO' : 'IDLE_NO_PHOTO'
+  }
+
+  return {
+    ready,
+    hasPhoto,
+    albumCount,
+    stressFull,
+    joyEmpty,
+    stressStep,
+    joyStep,
+    isStressReady,
+    isJoyReady,
+    isDualCrash,
+    isImminentFail,
+    state,
+  }
+}
+
 export function isSenjaNostalgiaReady(
   run: (Pick<ActiveRunState, 'characterId' | 'stats' | 'burnoutStreak' | 'senjaAlbum'> & {
     apathyStreak?: number
   }) | null | undefined
 ): boolean {
-  if (!run || run.characterId !== 'CHR-14') return false
-  if ((run.senjaAlbum?.length ?? 0) <= 0) return false
-  const isStressBurnout = run.stats.stress >= 10 && (run.burnoutStreak ?? 0) >= 2
-  const isDualCrash = run.stats.stress >= 10 && run.stats.joy <= 0
-  const isJoyApathy = run.stats.joy <= 0 && (run.apathyStreak ?? 0) >= 2
-  return isStressBurnout || isDualCrash || isJoyApathy
+  return getSenjaNostalgiaStatus(run).ready
 }
 
 export function captureSenjaPhotoSnapshot(

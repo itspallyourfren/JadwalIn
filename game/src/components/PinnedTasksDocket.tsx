@@ -18,6 +18,7 @@ export interface PinnedTasksDocketProps {
   isTutorialMode?: boolean;
   previewUnderstandingDelta?: number;
   previewProgressDelta?: number;
+  previewCourseName?: string;
   onSelectTaskId: (taskId: TaskId) => void;
   onOpenSidebar: () => void;
   onTurnInClick?: (task: TaskRunState) => void;
@@ -28,6 +29,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
   isTutorialMode = false,
   previewUnderstandingDelta,
   previewProgressDelta,
+  previewCourseName,
   onSelectTaskId,
   onOpenSidebar,
   onTurnInClick,
@@ -583,7 +585,8 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
               <div className="space-y-1.5">
                 {/* 1. Pemahaman Matkul */}
                 {!isProgressOnlyOptional && (() => {
-                  const hasUndDelta = isSelected && !isAiSlot && previewUnderstandingDelta !== undefined && previewUnderstandingDelta > 0;
+                  const isCourseSharedMatch = !isCompetition && Boolean(previewCourseName && task.course === previewCourseName);
+                  const hasUndDelta = (isSelected || isCourseSharedMatch) && !isAiSlot && previewUnderstandingDelta !== undefined && previewUnderstandingDelta > 0;
                   const undCap = getCourseUnderstandingCap(run.characterId, task.course);
                   const projectedUnd = hasUndDelta ? Math.min(undCap, currentUnderstanding + previewUnderstandingDelta) : currentUnderstanding;
                   const projectedUndPercent = Math.min(100, Math.round((projectedUnd / reqUnderstanding) * 100));
@@ -600,7 +603,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                               isUnderstandingMet ? 'bg-emerald-600' : 'bg-[#FF976A]'
                             }`}
                           />
-                          <span className="truncate">{t('docket.objectiveUnderstanding', undefined, locale)} ({tCourse(task.course, locale)})</span>
+                          <span className="truncate">{t('docket.objectiveUnderstanding', undefined, locale)}</span>
                         </span>
                         <div className="flex items-center gap-1 shrink-0">
                           <span

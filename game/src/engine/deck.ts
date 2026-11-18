@@ -213,7 +213,10 @@ export type PlayableContext = {
   targetTaskScale?: TaskScale
   targetCourseUnderstanding?: number
   targetCourseName?: string
+  hasNoDeskTask?: boolean
 }
+
+const TARGETLESS_TECHNIQUE_IDS = new Set(['TEK_36', 'TEK_37', 'TEK_59', 'TEK_60'])
 
 export const isTechniquePlayable = (
   card: TechniqueData,
@@ -229,6 +232,7 @@ export const isTechniquePlayable = (
   if (card.isPlayable === false || isFallacyCard(card.id) || isSenjaNegativeThoughtCard(card.id)) return false
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   if (characterId === 'CHR-14' && isSenjaBannedCard(card.id)) return false
+  if (context?.hasNoDeskTask && !TARGETLESS_TECHNIQUE_IDS.has(card.id)) return false
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') return false
   if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined) {
     const undCap = getCourseUnderstandingCap(characterId, context.targetCourseName)
@@ -273,6 +277,14 @@ export const getTechniqueDisabledReason = (
     if (locale === 'es-MX') return 'Prohibido por Profesor (Asesoría Obligatoria)'
     if (locale === 'en-slang') return 'Banned by Prof (Need Full Review)'
     return 'Forbidden by Lecturer (Assistance Required)'
+  }
+  if (context?.hasNoDeskTask && !TARGETLESS_TECHNIQUE_IDS.has(card.id)) {
+    if (locale === 'id') return 'Meja Kosong (Ambil Tugas dari Laci [TAB])'
+    if (locale === 'zh') return '书桌为空（请按 [TAB] 从抽屉放置任务）'
+    if (locale === 'ja') return '机が空です（[TAB] で引き出しから配置）'
+    if (locale === 'es-MX') return 'Mesa Vacía (Fija una Tarea del Cajón [TAB])'
+    if (locale === 'en-slang') return 'Desk Empty (Grab a Quest from Drawer [TAB])'
+    return 'Desk Empty (Pin a Task from Drawer [TAB])'
   }
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') {
     if (locale === 'id') return 'Wajib Tugas Sedang, Besar, atau TA'

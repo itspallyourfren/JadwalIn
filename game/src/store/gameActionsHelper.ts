@@ -49,7 +49,7 @@ export const sanitizePinsAndSelected = (
     // Meja manual Slot 1 SELALU terkunci sebagai tugas aktif manual jika terisi
     cleanedSelected = cleanedPins[0] ?? null
   } else {
-    if (!cleanedSelected || !activeIds.has(cleanedSelected)) {
+    if (!cleanedSelected || !cleanedPins.includes(cleanedSelected)) {
       cleanedSelected = cleanedPins[0] ?? null
     }
   }
@@ -408,11 +408,13 @@ export const applyAcceptArrivalTask = (run: ActiveRunState): ActiveRunState => {
   }
   const followUpArrival = run.cycle <= 13 ? getNextEligibleArrivalTask(tasks, run.characterId, run.cycle) : null
   const isBhumiEasy = run.characterId === 'CHR-22'
+  const validPins = (run.pinnedTaskIds ?? []).filter((pid) => tasks.some((t) => t.id === pid && t.status === 'ACTIVE'))
+  const nextSelectedId = run.selectedTaskId && validPins.includes(run.selectedTaskId) ? run.selectedTaskId : (validPins[0] ?? null)
   return {
     ...run,
     stats: isBhumiEasy ? { ...run.stats, stress: clampStat(run.stats.stress + 1) } : run.stats,
     activeTasks: tasks,
-    selectedTaskId: run.selectedTaskId ?? arrival.id,
+    selectedTaskId: nextSelectedId,
     pendingTaskArrival: followUpArrival,
     decisionStartedAt: Date.now(),
     actionHistory: [logEntry, ...(run.actionHistory ?? [])],
@@ -561,8 +563,8 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== taskId)
   const nextAiSlotTaskId = run.aiSlotTaskId === taskId ? null : (run.aiSlotTaskId ?? null)
   let nextSelectedId = run.selectedTaskId
-  if (run.selectedTaskId === taskId) {
-    nextSelectedId = nextPinned[0] ?? (run.characterId === 'CHR-10' ? null : tasks.find((t) => t.status === 'ACTIVE')?.id ?? null)
+  if (run.selectedTaskId === taskId || !nextPinned.includes(run.selectedTaskId as TaskId)) {
+    nextSelectedId = nextPinned[0] ?? null
   }
   const sanitized = sanitizePinsAndSelected(tasks, nextPinned, nextSelectedId, nextAiSlotTaskId, run.characterId)
 

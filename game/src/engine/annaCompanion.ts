@@ -1,10 +1,46 @@
 // src/engine/annaCompanion.ts - Pure Contextual Evaluator for Reactive Anna Companion
-import type { ActiveRunState, Phase } from '../data/types';
+import jadwalJson from '../data/jadwal_kuliah.json';
+import type { ActiveRunState, CharacterId, Phase } from '../data/types';
+import type { LocaleId } from '../data/locales/types';
 import {
   ANNA_CHARACTER_TIPS,
   ANNA_CHARACTER_TIPS_I18N,
   type AnnaSpeechEntry,
 } from '../data/annaCompanionData';
+import { tCourse, tPhase } from './i18n';
+
+const NEXT_PHASE_MAP: Record<Phase, { nextPhase: Phase; cycleDelta: number }> = {
+  Pagi: { nextPhase: 'Siang', cycleDelta: 0 },
+  Siang: { nextPhase: 'Sore', cycleDelta: 0 },
+  Sore: { nextPhase: 'Malam', cycleDelta: 0 },
+  Malam: { nextPhase: 'Pagi', cycleDelta: 1 },
+};
+
+const findUpcomingLectureCourse = (
+  characterId: CharacterId,
+  cycle: number,
+  phase: Phase
+): { nextCycle: number; nextPhase: Phase; course: string } | null => {
+  const { nextPhase, cycleDelta } = NEXT_PHASE_MAP[phase];
+  const nextCycle = cycle + cycleDelta;
+  if (nextCycle > 16) return null;
+  const match = (
+    jadwalJson as Array<{
+      characterId: string;
+      course: string;
+      activeCycles: string;
+      phase: string;
+      sessionType: string;
+    }>
+  ).find(
+    (j) =>
+      j.characterId === characterId &&
+      j.phase === nextPhase &&
+      j.sessionType.includes('Playable') &&
+      Boolean(j.activeCycles?.match(/\d+/g)?.includes(String(nextCycle)))
+  );
+  return match ? { nextCycle, nextPhase, course: match.course } : null;
+};
 
 const PHASE_ORDER: Record<Phase, number> = {
   Pagi: 0,
@@ -296,6 +332,71 @@ export const evaluateAnnaCompanionSpeech = (
           ? 'Your Energy and Joy are in great shape right now! Take a quick SNAP to save this golden moment into your Album for later.'
           : 'Energi dan Joy lagi bagus banget sekarang! Yuk ambil POTRET babak ini buat disimpan ke Album jaga-jaga kalau nanti butuh balik.',
       };
+    }
+  }
+
+  // 10. Pengingat Jadwal Kuliah Babak Berikutnya saat Energi <= 4 (Wajib sisakan minimal 3 Energi)
+  if (stats.energy <= 4 && !run.lectureActive && !run.endgamePhase?.isActive && !run.karsaIsInFinale) {
+    const upcoming = findUpcomingLectureCourse(characterId, cycle, phase);
+    if (upcoming) {
+      const key = `lecture-rem-${upcoming.nextCycle}-${upcoming.nextPhase}`;
+      if (!alreadyTriggeredSet.has(key)) {
+        const loc = (locale as LocaleId) || 'id';
+        const courseLabel = tCourse(upcoming.course, loc);
+        const nextPhaseLabel = tPhase(upcoming.nextPhase, loc);
+        const isEnergyShort = stats.energy < 3;
+        return {
+          id: key,
+          category: 'lecture_reminder',
+          pose: isEnergyShort ? 'hmm' : 'ngomong',
+          tone: isEnergyShort ? 'warning' : 'tip',
+          badgeText: isZh
+            ? `📅 下回合上课 · 需 3 体力`
+            : isJa
+            ? `📅 次フェーズ講義 · 体力 3 必要`
+            : isEs
+            ? `📅 CLASE PRÓXIMA · REQUIERE 3 ENERGÍA`
+            : isEn
+            ? `📅 NEXT PHASE LECTURE · NEEDS 3 ENERGY`
+            : `📅 KULIAH BABAK DEPAN · BUTUH 3 ENERGI`,
+          actionLabel: isZh ? '查看出勤规则' : isJa ? '出席ルール' : isEs ? 'Ver Asistencia' : isEn ? 'Lecture Guide' : 'Aturan Kuliah',
+          targetChapter: 'lectures',
+          title: isZh
+            ? '即将开始必修课程！'
+            : isJa
+            ? 'もうすぐ講義の時間です！'
+            : isEs
+            ? '¡Clase Obligatoria en Breve!'
+            : isSlang
+            ? 'Class Coming Up Next!'
+            : isEn
+            ? 'Upcoming Lecture Reminder!'
+            : 'Pengingat Jadwal Kuliah!',
+          message: isZh
+            ? isEnergyShort
+              ? `下个${nextPhaseLabel}时段有《${courseLabel}》必修课！你目前只有 ${stats.energy} 点体力，快先休息一下攒够至少 3 点体力去上课吧。`
+              : `提醒一下，下个${nextPhaseLabel}时段有《${courseLabel}》课程！请务必留出至少 3 点体力，以免被迫旷课。`
+            : isJa
+            ? isEnergyShort
+              ? `次の${nextPhaseLabel}フェーズに『${courseLabel}』の講義があります！今の体力は ${stats.energy} しかないので、欠席にならないよう今すぐ休憩して体力を 3 以上確保しましょう。`
+              : `次の${nextPhaseLabel}フェーズは『${courseLabel}』の講義ですよ！欠席にならないよう、体力を最低 3 は残しておきましょうね。`
+            : isEs
+            ? isEnergyShort
+              ? `¡En la siguiente fase (${nextPhaseLabel}) tienes clase de ${courseLabel}! Solo tienes ${stats.energy} de Energía; toma un Descanso ahorita para juntar al menos 3 de Energía y asistir.`
+              : `¡Ojo! En la siguiente fase (${nextPhaseLabel}) toca clase de ${courseLabel}. Asegúrate de guardar al menos 3 de Energía para no faltar.`
+            : isSlang
+            ? isEnergyShort
+              ? `Yo, ${courseLabel} class is next in ${nextPhaseLabel} and your Stamina is at ${stats.energy}! Hit Quick Rest right now so you have the 3 Stamina needed to show up.`
+              : `Heads up! ${courseLabel} lecture is coming up next in ${nextPhaseLabel}. Keep at least 3 Stamina in the tank so you don't catch an absence!`
+            : isEn
+            ? isEnergyShort
+              ? `You have ${courseLabel} lecture in the upcoming ${nextPhaseLabel} phase! Your Energy is only ${stats.energy} right now—take a Quick Rest so you have at least 3 Energy to attend.`
+              : `Heads up! You have ${courseLabel} lecture in the upcoming ${nextPhaseLabel} phase. Make sure to keep at least 3 Energy ready so you do not miss class.`
+            : isEnergyShort
+            ? `Babak ${nextPhaseLabel} nanti ada kuliah ${courseLabel}! Energimu sekarang cuma ${stats.energy}, yuk ambil Istirahat Sejenak sekarang supaya cukup minimal 3 Energi untuk hadir kuliah.`
+            : `Siap-siap ya, babak ${nextPhaseLabel} nanti ada jadwal kuliah ${courseLabel}! Pastikan kamu menyisakan minimal 3 Energi supaya tidak terpaksa bolos.`,
+        };
+      }
     }
   }
 

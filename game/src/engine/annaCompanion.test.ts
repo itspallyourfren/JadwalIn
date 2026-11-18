@@ -157,4 +157,26 @@ describe('Anna Companion Speech Evaluator', () => {
       )
     ).toBeNull();
   });
+
+  it('triggers lecture_reminder across all 6 locales when energy <= 4 right before a scheduled lecture phase', () => {
+    const locales = ['id', 'en', 'en-slang', 'zh', 'ja', 'es-MX'];
+    // CHR-01 has a scheduled playable lecture at Cycle 2 Siang -> so at Cycle 2 Pagi with energy = 4, Anna reminds about the upcoming lecture
+    for (const loc of locales) {
+      const runBeforeLecture = createMockRun({
+        characterId: 'CHR-01',
+        cycle: 2,
+        phase: 'Pagi',
+        stats: { energy: 4, joy: 7, stress: 2 },
+      });
+      const res = evaluateAnnaCompanionSpeech(
+        runBeforeLecture,
+        null,
+        new Set(['char-tip-CHR-01']),
+        loc
+      );
+      expect(res).not.toBeNull();
+      expect(res?.category).toBe('lecture_reminder');
+      expect(res?.message).toContain('3');
+    }
+  });
 });

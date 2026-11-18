@@ -709,4 +709,30 @@ describe('useGameStore state machine', () => {
     expect(deltaNames).toContain('Tugas Sampingan 1')
     expect(deltaNames).toContain('Tugas Sampingan 2')
   })
+
+  it('keeps desk empty after lecture or guaranteed task roll if player unpinned all desk tasks (full desk-drawer autonomy)', () => {
+    useGameStore.getState().initRun('CHR-01', 1234)
+    const initialRun = useGameStore.getState().currentRun!
+    for (const pid of [...(initialRun.pinnedTaskIds ?? [])]) {
+      useGameStore.getState().unpinTask(pid)
+    }
+    expect(useGameStore.getState().currentRun!.pinnedTaskIds).toEqual([])
+    expect(useGameStore.getState().currentRun!.selectedTaskId).toBeNull()
+
+    // Simulate attending a lecture when desk is empty and drawer has active tasks
+    useGameStore.setState((s) => ({
+      currentRun: s.currentRun
+        ? {
+            ...s.currentRun,
+            phase: 'Siang',
+            lectureActive: true,
+            scheduledLectureCourse: 'Komunikasi Massa',
+          }
+        : null,
+    }))
+    useGameStore.getState().handleLectureAction(true)
+    const afterLecture = useGameStore.getState().currentRun!
+    expect(afterLecture.pinnedTaskIds).toEqual([])
+    expect(afterLecture.selectedTaskId).toBeNull()
+  })
 })

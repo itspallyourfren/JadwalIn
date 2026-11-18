@@ -308,6 +308,11 @@ export const UI_EN_SLANG = {
     shortDeadline: "D{{cycle}} {{phase}}",
     remainingUnit: "{{rem}}p",
     deadlineTooltip: "Deadline: Day {{cycle}} ({{phase}}) ({{rem}} phases remaining)",
+    emptyDeskPlayWarn: "⚠️ Study Desk is empty! Pop open the Homework Drawer [TAB] and pin a task to your desk first.",
+    splashDrawerTitle: "🌊 Splash Grind Hit Your Homework Drawer!",
+    splashDrawerHint: "Click anywhere to dismiss",
+    splashDrawerCount: "{{count}} Drawer Tasks",
+    deckSummaryLabel: "Study Deck ({{total}} Cards):",
   },
   academicDrawer: {
     title: "HOMEWORK DRAWER & SEMESTER DOSSIER",

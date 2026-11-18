@@ -386,3 +386,26 @@ Setiap slice = 1 commit atomik di branch prototype; logika baru wajib di file te
    - **Review Axis 3 (Batas Baris Hukum #2)**: Audit jumlah baris semua file yang diedit.
    - **Review Axis 4 (Unit Test Dedikasi)**: Buat dan jalankan `src/engine/mbtiIntegration.test.ts`.
    - **Review Axis 5 (Build & Full Suite Gate)**: `npm test -- --run` (100% hijau) dan `npm run build` (`tsc -b && vite build` 0 error).
+
+---
+
+## [Fase 40: Paket Lightweight UX/QoL, Guardrail Otonomi Meja-Laci, Pengingat Kuliah Anna, & Pop-up Splash Laci]
+
+### Tujuan & Keputusan Arsitektur (ADR)
+1. **Otonomi Penuh Meja Belajar vs Laci Tugas (Bugfix Kritis)**:
+   - Tugas di dalam laci (`status === 'ACTIVE'`, tidak di `pinnedTaskIds`) dilarang loncat sendiri ke meja (`pinnedTaskIds`) setelah kuliah atau pergantian babak (`extraPinnedFromGuaranteed` dihapus dari auto-pin `advancePhase` dan dialirkan ke `windowArrivalTask` / laci).
+   - `sanitizePinsAndSelected`, `applyAcceptArrivalTask`, `applyTurnInTask`, `applyOptionalTaskTurnIn`, dan `advanceNightTransition` hanya mengizinkan `selectedTaskId` menunjuk ke tugas yang ada di `pinnedTaskIds` (meja manual). Bila meja kosong, `selectedTaskId = null`.
+   - Kartu teknik biasa tidak bisa dimainkan bila meja manual kosong (`hasNoDeskTask: true` pada `PlayableContext`), menampilkan alasan 6 bahasa *"Meja Kosong (Ambil Tugas dari Laci [TAB])"*.
+2. **Kejelasan Visual Pembatalan Kartu Saat Memilih Istirahat**:
+   - Saat pemain menekan tombol **Istirahat** (`handleToggleRest`) atau `Esc` ketika ada kartu yang sedang berada di meja, `selectedCardIndex` dan `hoveredCardIndex` wajib ikut di-reset ke `null` agar kartu fisik di `CardFan` tertarik kembali ke tangan.
+3. **Konfirmasi Eksekusi Aman (Enter / Klik Tombol Eksekusi, Tanpa Double-Click)**:
+   - Menghindari *double-click to execute* demi mencegah *human error*; eksekusi tetap membutuhkan klik tombol Eksekusi atau tombol `Enter`.
+   - Menambahkan dukungan tombol angka `4` dan `5` untuk kartu tangan ke-4 dan ke-5 (`HAND_SIZE_CAP = 5`), serta tombol `Q` untuk memutar fokus antar tugas di meja belajar.
+4. **Live Hover Consequence Preview (WYSIWYG)**:
+   - `previewDeltas` (HUD TopBar) dan `previewTaskDeltas` (Docket Meja) langsung merespons kartu yang sedang di-*hover* (`selectedCard ?? hoveredCard`) serta *hover* pada tombol Istirahat.
+5. **Mini Deck Summary Strip Saat Drafting (`PG-05`)**:
+   - Menampilkan ringkasan distribusi syarat jam kartu di tas belajar (`Bebas`, `Pagi`, `Siang`, `Sore`, `Malam`) pada header `CardDraftModal.tsx`.
+6. **Dialog Pengingat Kuliah Terdekat oleh Anna (`annaCompanion.ts`)**:
+   - Anna mendeteksi jadwal kuliah wajib pada babak berikutnya dan mengingatkan pemain untuk menyiapkan minimal **3 Energi** dalam 6 bahasa.
+7. **Pop-Up Efek Splash Tugas Laci (`DrawerSplashPopup.tsx`)**:
+   - Mendeteksi kenaikan progres cipratan (*splash*) pada tugas yang berada di **Laci Tugas** (tidak di meja) dan menampilkan pop-up deretan bar progres yang meningkat (*klik di mana saja untuk tutup*).

@@ -201,18 +201,29 @@ export const CardFan: React.FC<CardFanProps> = ({
           characterId === 'CHR-15' && !run?.karsaIsInFinale && !isFallacy
             ? (run?.karsaHandMasks?.[handIndex] ?? null)
             : null;
+        const activeDeskTasks = (run?.pinnedTaskIds ?? [])
+          .map((pid) => run?.activeTasks?.find((t) => t.id === pid && t.status === 'ACTIVE'))
+          .filter((t): t is NonNullable<typeof t> => Boolean(t));
+        const selectedTask =
+          (run?.selectedTaskId && (run?.pinnedTaskIds ?? []).includes(run.selectedTaskId)
+            ? run?.activeTasks?.find((t) => t.id === run.selectedTaskId && t.status === 'ACTIVE')
+            : undefined) ?? activeDeskTasks[0];
+        const isCourtOrFinale =
+          Boolean(run?.karsaIsInFinale) ||
+          Boolean(run?.isTheCourt || (run?.courtCards && run.courtCards.length > 0));
+        const hasNoDeskTask = Boolean(run && !isCourtOrFinale && activeDeskTasks.length === 0 && card.id !== 'TEK_38');
         const effectiveStats = run
-          ? calcEffectiveCardStats(card, run, run.selectedTaskId, isFree, cardKarsaMask, handIndex)
+          ? calcEffectiveCardStats(card, run, selectedTask?.id ?? null, isFree, cardKarsaMask, handIndex)
           : undefined;
         const effectiveEnergy = effectiveStats?.energy ?? (run
-          ? calcEffectiveCardEnergy(card, run, run.selectedTaskId, isFree, cardKarsaMask)
+          ? calcEffectiveCardEnergy(card, run, selectedTask?.id ?? null, isFree, cardKarsaMask)
           : (isFree ? 0 : card.energy));
-        const selectedTask = run?.activeTasks?.find((t) => t.id === run.selectedTaskId) ?? run?.activeTasks?.find((t) => t.status === 'ACTIVE');
         const targetCourseUnderstanding = selectedTask && run ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
         const cardContext = {
           targetTaskScale: selectedTask?.scale,
           targetCourseUnderstanding,
           targetCourseName: selectedTask?.course,
+          hasNoDeskTask,
         };
         const isPlayable = isTechniquePlayable(
           card,

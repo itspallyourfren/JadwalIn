@@ -225,8 +225,8 @@ export const applyOptionalTaskTurnIn = (
 
   const nextPinned = (run.pinnedTaskIds ?? []).filter((id) => id !== target.id)
   const nextSelected =
-    run.selectedTaskId === target.id
-      ? (nextPinned[0] ?? nextTasks.find((t) => t.status === 'ACTIVE')?.id ?? null)
+    run.selectedTaskId === target.id || !nextPinned.includes(run.selectedTaskId as TaskId)
+      ? (nextPinned[0] ?? null)
       : run.selectedTaskId
 
   const logEntry: ActionLogEntry = {

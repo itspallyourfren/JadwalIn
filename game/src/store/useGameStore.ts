@@ -762,10 +762,10 @@ export const useGameStore = create<GameStoreState & GameActions>()(
           else updatedConditions.push(sleepDebtCond)
         }
 
-        // V2 Mandatory Task Window Rolls (every phase, guaranteed beat overrides desk capacity)
+        // V2 Mandatory Task Window Rolls (every phase; new tasks enter drawer/arrival modal, never auto-pin to desk)
         const rollRng = createRng(run.seed + nextCycle * 43 + PHASES.indexOf(targetPhase) * 11)
         const v2Alerts: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }> = [...compFailAlerts]
-        let extraPinnedFromGuaranteed: TaskId[] = []
+        const extraPinnedFromGuaranteed: TaskId[] = []
         let windowArrivalTask = null as typeof run.pendingTaskArrival
 
         if (!get().isTutorialMode && !run.endgamePhase?.isActive && nextCycle <= 16) {
@@ -780,13 +780,12 @@ export const useGameStore = create<GameStoreState & GameActions>()(
             updatedTasks = updatedTasks.map((t) => appearedMap.get(t.id) ?? t)
             for (const t of newlyAppeared) {
               if (guaranteedIds.includes(t.id)) {
-                extraPinnedFromGuaranteed.push(t.id)
                 v2Alerts.push({ text: `⚠️ ${t.name} harus segera dikerjakan!`, type: 'stress' })
               } else {
                 v2Alerts.push({ text: `📋 Tugas Baru Masuk: ${t.name}`, type: 'info' })
-                if (!windowArrivalTask && !run.pendingTaskArrival) {
-                  windowArrivalTask = t
-                }
+              }
+              if (!windowArrivalTask && !run.pendingTaskArrival) {
+                windowArrivalTask = t
               }
             }
             if (run.characterId === 'CHR-22') {

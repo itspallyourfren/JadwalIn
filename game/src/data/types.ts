@@ -235,6 +235,7 @@ export type RawTaskData = {
   hardDeadlineCycle?: number
   hardDeadlinePhase?: Phase
   requiresScoreExplosion?: boolean
+  requiresFinalPerformance?: boolean
 }
 
 export type TaskRunState = {
@@ -276,6 +277,8 @@ export type TaskRunState = {
   hardDeadlinePhase?: Phase
   requiresScoreExplosion?: boolean
   isScoreExplosionMet?: boolean
+  requiresFinalPerformance?: boolean
+  isFinalPerformanceMet?: boolean
 }
 
 export type ActiveModalType =

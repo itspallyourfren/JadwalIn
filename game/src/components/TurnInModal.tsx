@@ -48,7 +48,8 @@ export const TurnInModal: React.FC<TurnInModalProps> = ({
   const isProgReady = task.progress >= task.targetProgress;
   const isUndReady = task.optionalCategory === 'Perlombaan' ? currentUnderstanding >= task.targetUnderstanding : true;
   const isScoreExpReady = !task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet);
-  const isReady = isProgReady && isUndReady && isScoreExpReady;
+  const isFinalPerfReady = !task.requiresFinalPerformance || Boolean(task.isFinalPerformanceMet);
+  const isReady = isProgReady && isUndReady && isScoreExpReady && isFinalPerfReady;
   const isClutchMode = !isReady && !task.isOptionalTask && Boolean(currentRun && canClutchSubmitTask(currentRun, task));
   const percent = isReady ? 100 : task.targetProgress > 0 ? Math.min(99, Math.floor((task.progress / task.targetProgress) * 100)) : 0;
 

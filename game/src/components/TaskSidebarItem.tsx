@@ -123,7 +123,9 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
     ? false
     : isCompetition
     ? isProgMet && isUndMet
-    : isProgMet && (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet));
+    : isProgMet &&
+      (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet)) &&
+      (!task.requiresFinalPerformance || Boolean(task.isFinalPerformanceMet));
 
   const isAvailable = task.status === 'ACTIVE';
   const canPin = isAvailable && !isPinned && !isLocked;
@@ -377,6 +379,27 @@ export const TaskSidebarItem: React.FC<TaskSidebarItemProps> = ({
               <div
                 className={`h-full transition-all duration-200 ${task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'}`}
                 style={{ width: task.isScoreExplosionMet ? '100%' : '0%' }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Row 3b (Khusus TA Karsa): Wajib 1x Final Performance */}
+        {task.requiresFinalPerformance && (
+          <div className="space-y-1">
+            <div className="flex justify-between items-center text-sm font-bold leading-tight">
+              <span className="text-[var(--color-ink-muted)] flex items-center gap-1.5">
+                <span className={`w-2.5 h-2.5 rounded-full inline-block ${task.isFinalPerformanceMet ? 'bg-emerald-600' : 'bg-[#D97706]'}`} />
+                <span>🎭 {t('karsa.finalPerformanceObj', undefined, locale)}:</span>
+              </span>
+              <span className={task.isFinalPerformanceMet ? 'text-emerald-700 text-sm font-black' : 'text-[#B45309] text-sm font-black'}>
+                {task.isFinalPerformanceMet ? '1/1 (100%) ✓' : '0/1 (0%)'}
+              </span>
+            </div>
+            <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">
+              <div
+                className={`h-full transition-all duration-200 ${task.isFinalPerformanceMet ? 'bg-emerald-600' : 'bg-[#D97706]'}`}
+                style={{ width: task.isFinalPerformanceMet ? '100%' : '0%' }}
               />
             </div>
           </div>

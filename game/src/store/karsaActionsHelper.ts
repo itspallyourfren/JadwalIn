@@ -549,7 +549,9 @@ export function handleKarsaFinalePhaseAdvance(params: {
       stats: nextStats,
       energyReserve: vitDist.nextEnergyReserve,
       joyReserve: vitDist.nextJoyReserve,
-      activeTasks: dist.tasks,
+      activeTasks: dist.tasks.map((t) =>
+        t.requiresFinalPerformance ? { ...t, isFinalPerformanceMet: true } : t
+      ),
       courseUnderstanding: dist.courseUnderstanding,
       karsaIsInFinale: false,
       karsaFinaleTurnsLeft: 0,
@@ -646,9 +648,18 @@ export function hasKarsaPlayableCard(run: ActiveRunState): boolean {
   if (!run.hand || run.hand.length === 0) return false
   const allTek = teknikJson as TechniqueData[]
   const hasTa = run.activeTasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
-  const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
+  const activeDeskTasks = (run.pinnedTaskIds ?? [])
+    .map((pid) => run.activeTasks.find((t) => t.id === pid && t.status === 'ACTIVE'))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+  const isCourtOrFinale =
+    Boolean(run.karsaIsInFinale) ||
+    Boolean(run.isTheCourt || (run.courtCards && run.courtCards.length > 0))
+  const selectedTask =
+    (run.selectedTaskId && (run.pinnedTaskIds ?? []).includes(run.selectedTaskId)
+      ? run.activeTasks.find((t) => t.id === run.selectedTaskId && t.status === 'ACTIVE')
+      : undefined) ?? activeDeskTasks[0]
   const targetCourseUnderstanding = selectedTask ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined
-  const hasAnyLowProgress = run.activeTasks.some((t) => t.status === 'ACTIVE' && t.targetProgress > 0 && t.progress / t.targetProgress < 0.25)
+  const hasAnyLowProgress = activeDeskTasks.some((t) => t.targetProgress > 0 && t.progress / t.targetProgress < 0.25)
   const isStudyPrev = checkIsPreviousActionStudy(run)
   return run.hand.some((id, idx) => {
     const c = allTek.find((t) => t.id === id) ?? getFallacyCard(id) ?? getClosingPhaseCard(id)
@@ -658,11 +669,12 @@ export function hasKarsaPlayableCard(run: ActiveRunState): boolean {
       (id === 'TEK_31' && hasAnyLowProgress) ||
       id === 'TEK_36'
     const karsaMaskOverride = run.characterId === 'CHR-15' && !run.karsaIsInFinale ? (run.karsaHandMasks?.[idx] ?? null) : null
-    const effE = calcEffectiveCardEnergy(c, run, run.selectedTaskId, isFree, karsaMaskOverride)
+    const effE = calcEffectiveCardEnergy(c, run, selectedTask?.id ?? null, isFree, karsaMaskOverride)
     return isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, null, run.characterId, isFree, effE, {
       targetTaskScale: selectedTask?.scale,
       targetCourseUnderstanding,
       targetCourseName: selectedTask?.course,
+      hasNoDeskTask: !isCourtOrFinale && activeDeskTasks.length === 0 && id !== 'TEK_38',
     })
   })
 }

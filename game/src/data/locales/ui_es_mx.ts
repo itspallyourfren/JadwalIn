@@ -1256,6 +1256,8 @@ export const UI_ES_MX = {
     finalePickModalBtn: 'Usar Máscara {{sin}}',
     finaleMaskHint: 'Durante Finale Performance, tus tareas del escritorio se bloquean temporalmente mientras todo el Avance y Entendimiento cargan la Barra.',
     fpCounterLabel: 'Final Performance (Meta 60 Stacks)',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: 'Debes completar 1× Final Performance antes de entregar esta Tesis Final',
     fpReadyTag: '¡FINALE LISTO!',
     fpFormulaHint: 'Total Stacks Final Performance = Ello (+2 máscara) + Superyó (+1 normal) + Yo (+1 Descanso/Clase). ¡Al llegar a 60 Stacks de Final Performance se activa el escenario! Dominio Ello: 1.8× Académico · Superyó: +8 Académico/jugada y −2 Estrés · Yo: +8 Vitalidad inicial y −3 Estrés.',
     idLabel: 'Ello',

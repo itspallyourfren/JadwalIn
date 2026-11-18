@@ -1256,6 +1256,8 @@ export const UI_EN = {
     finalePickModalBtn: 'Don {{sin}} Mask',
     finaleMaskHint: 'During Finale Performance, desk tasks are temporarily locked while all gained Progress and Understanding fill the Performance Bar.',
     fpCounterLabel: 'Final Performance (Target 60 Stack)',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: 'Must complete 1× Final Performance before submitting this Final Project',
     fpReadyTag: 'FINALE READY!',
     fpFormulaHint: 'Total Final Performance Stacks = Id (+2 masked) + Superego (+1 plain) + Ego (+1 Rest/Lecture). Reaching 60 Final Performance Stacks triggers the stage! Dominant Id: 1.8× Academic · Superego: +8 Academic/action & −2 Stress · Ego: +8 Starting Vitality & −3 Stress.',
     idLabel: 'Id',

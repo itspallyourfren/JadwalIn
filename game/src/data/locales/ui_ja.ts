@@ -1256,6 +1256,8 @@ export const UI_JA = {
     finalePickModalBtn: '{{sin}} の仮面をつける',
     finaleMaskHint: 'フィナーレ公演中、机の課題は一時ロックされ、学習カードの進捗と理解度はすべて公演バーに蓄積されます。',
     fpCounterLabel: 'Final Performance (目標 60 スタック)',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: '卒業課題を提出する前に Final Performance を 1 回完了する必要があります',
     fpReadyTag: 'フィナーレ準備完了！',
     fpFormulaHint: 'Final Performance 合計スタック = エス (仮面+2) + 超自我 (通常+1) + 自我 (休憩/講義+1)。60 スタック到達で Final Performance 発動！エス優勢：1.8× 学業出力 · 超自我優勢：毎手+8学業＆-2ストレス · 自我優勢：初期+8バイタリティ＆-3ストレス。',
     idLabel: 'エス (Id)',

@@ -241,6 +241,8 @@ export const selectRunTaskPool = (
       hardDeadlinePhase,
       requiresScoreExplosion: t.requiresScoreExplosion,
       isScoreExplosionMet: t.requiresScoreExplosion ? false : undefined,
+      requiresFinalPerformance: Boolean(t.requiresFinalPerformance) || (t.characterId === 'CHR-15' && t.scale === 'Tugas Akhir'),
+      isFinalPerformanceMet: (Boolean(t.requiresFinalPerformance) || (t.characterId === 'CHR-15' && t.scale === 'Tugas Akhir')) ? false : undefined,
     }
   })
 }
